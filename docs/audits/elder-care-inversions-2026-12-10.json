@@ -1,0 +1,2874 @@
+{
+  "run_kind": "dry_run_local_files_no_database",
+  "inputs": {
+    "providers": {
+      "file_sha256": "7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d",
+      "rows": 14681,
+      "held": []
+    },
+    "health": {
+      "file_sha256": "3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35"
+    },
+    "penalties": {
+      "file_sha256": "9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20"
+    },
+    "offsets_note": "offset = data row number in the named file (0 = first data row)"
+  },
+  "gate": {
+    "run_hash": "665f2b7f9f1aeda94249e0cace689910ea58e02a77c07cf1decab333d7393e44",
+    "status": "ran",
+    "lanes": {
+      "cms_health_deficiency": {
+        "admitted": 418221,
+        "held": {}
+      },
+      "cms_penalty": {
+        "admitted": 14540,
+        "held": {}
+      }
+    },
+    "as_of": "2026-12-10",
+    "releases": {
+      "cms_health_deficiency": "2026-11-01",
+      "cms_penalty": "2026-11-01"
+    }
+  },
+  "engine": {
+    "engine_id": "atlas.lanes.elder_care_inversions",
+    "engine_version": "1.0.0"
+  },
+  "release_date": "2026-11-01",
+  "newest_survey_in_release": "2026-10-21",
+  "penalty_window_start": "2023-11-01",
+  "state_average_survey_gaps": [
+    {
+      "state": "AK",
+      "homes": 20,
+      "average_days_between_last_two_standard_surveys": 438
+    },
+    {
+      "state": "AL",
+      "homes": 14,
+      "average_days_between_last_two_standard_surveys": 658
+    },
+    {
+      "state": "AR",
+      "homes": 218,
+      "average_days_between_last_two_standard_surveys": 495
+    },
+    {
+      "state": "AZ",
+      "homes": 140,
+      "average_days_between_last_two_standard_surveys": 580
+    },
+    {
+      "state": "CA",
+      "homes": 1135,
+      "average_days_between_last_two_standard_surveys": 465
+    },
+    {
+      "state": "CO",
+      "homes": 208,
+      "average_days_between_last_two_standard_surveys": 652
+    },
+    {
+      "state": "CT",
+      "homes": 188,
+      "average_days_between_last_two_standard_surveys": 658
+    },
+    {
+      "state": "DC",
+      "homes": 12,
+      "average_days_between_last_two_standard_surveys": 511
+    },
+    {
+      "state": "DE",
+      "homes": 44,
+      "average_days_between_last_two_standard_surveys": 404
+    },
+    {
+      "state": "FL",
+      "homes": 673,
+      "average_days_between_last_two_standard_surveys": 608
+    },
+    {
+      "state": "GA",
+      "homes": 355,
+      "average_days_between_last_two_standard_surveys": 456
+    },
+    {
+      "state": "GU",
+      "homes": 1,
+      "average_days_between_last_two_standard_surveys": 288
+    },
+    {
+      "state": "HI",
+      "homes": 42,
+      "average_days_between_last_two_standard_surveys": 415
+    },
+    {
+      "state": "IA",
+      "homes": 387,
+      "average_days_between_last_two_standard_surveys": 384
+    },
+    {
+      "state": "ID",
+      "homes": 80,
+      "average_days_between_last_two_standard_surveys": 430
+    },
+    {
+      "state": "IL",
+      "homes": 662,
+      "average_days_between_last_two_standard_surveys": 409
+    },
+    {
+      "state": "IN",
+      "homes": 507,
+      "average_days_between_last_two_standard_surveys": 387
+    },
+    {
+      "state": "KS",
+      "homes": 295,
+      "average_days_between_last_two_standard_surveys": 628
+    },
+    {
+      "state": "KY",
+      "homes": 258,
+      "average_days_between_last_two_standard_surveys": 467
+    },
+    {
+      "state": "LA",
+      "homes": 265,
+      "average_days_between_last_two_standard_surveys": 393
+    },
+    {
+      "state": "MA",
+      "homes": 341,
+      "average_days_between_last_two_standard_surveys": 403
+    },
+    {
+      "state": "MD",
+      "homes": 215,
+      "average_days_between_last_two_standard_surveys": 536
+    },
+    {
+      "state": "ME",
+      "homes": 78,
+      "average_days_between_last_two_standard_surveys": 497
+    },
+    {
+      "state": "MI",
+      "homes": 422,
+      "average_days_between_last_two_standard_surveys": 408
+    },
+    {
+      "state": "MN",
+      "homes": 336,
+      "average_days_between_last_two_standard_surveys": 406
+    },
+    {
+      "state": "MO",
+      "homes": 482,
+      "average_days_between_last_two_standard_surveys": 549
+    },
+    {
+      "state": "MS",
+      "homes": 200,
+      "average_days_between_last_two_standard_surveys": 508
+    },
+    {
+      "state": "MT",
+      "homes": 60,
+      "average_days_between_last_two_standard_surveys": 391
+    },
+    {
+      "state": "NC",
+      "homes": 416,
+      "average_days_between_last_two_standard_surveys": 430
+    },
+    {
+      "state": "ND",
+      "homes": 72,
+      "average_days_between_last_two_standard_surveys": 419
+    },
+    {
+      "state": "NE",
+      "homes": 179,
+      "average_days_between_last_two_standard_surveys": 439
+    },
+    {
+      "state": "NH",
+      "homes": 73,
+      "average_days_between_last_two_standard_surveys": 392
+    },
+    {
+      "state": "NJ",
+      "homes": 348,
+      "average_days_between_last_two_standard_surveys": 547
+    },
+    {
+      "state": "NM",
+      "homes": 67,
+      "average_days_between_last_two_standard_surveys": 452
+    },
+    {
+      "state": "NV",
+      "homes": 65,
+      "average_days_between_last_two_standard_surveys": 382
+    },
+    {
+      "state": "NY",
+      "homes": 557,
+      "average_days_between_last_two_standard_surveys": 675
+    },
+    {
+      "state": "OH",
+      "homes": 909,
+      "average_days_between_last_two_standard_surveys": 750
+    },
+    {
+      "state": "OK",
+      "homes": 281,
+      "average_days_between_last_two_standard_surveys": 530
+    },
+    {
+      "state": "OR",
+      "homes": 127,
+      "average_days_between_last_two_standard_surveys": 479
+    },
+    {
+      "state": "PA",
+      "homes": 656,
+      "average_days_between_last_two_standard_surveys": 360
+    },
+    {
+      "state": "PR",
+      "homes": 9,
+      "average_days_between_last_two_standard_surveys": 454
+    },
+    {
+      "state": "RI",
+      "homes": 71,
+      "average_days_between_last_two_standard_surveys": 417
+    },
+    {
+      "state": "SC",
+      "homes": 187,
+      "average_days_between_last_two_standard_surveys": 414
+    },
+    {
+      "state": "SD",
+      "homes": 95,
+      "average_days_between_last_two_standard_surveys": 447
+    },
+    {
+      "state": "TN",
+      "homes": 241,
+      "average_days_between_last_two_standard_surveys": 813
+    },
+    {
+      "state": "TX",
+      "homes": 1173,
+      "average_days_between_last_two_standard_surveys": 430
+    },
+    {
+      "state": "UT",
+      "homes": 97,
+      "average_days_between_last_two_standard_surveys": 643
+    },
+    {
+      "state": "VA",
+      "homes": 185,
+      "average_days_between_last_two_standard_surveys": 924
+    },
+    {
+      "state": "VT",
+      "homes": 33,
+      "average_days_between_last_two_standard_surveys": 378
+    },
+    {
+      "state": "WA",
+      "homes": 193,
+      "average_days_between_last_two_standard_surveys": 408
+    },
+    {
+      "state": "WI",
+      "homes": 323,
+      "average_days_between_last_two_standard_surveys": 445
+    },
+    {
+      "state": "WV",
+      "homes": 123,
+      "average_days_between_last_two_standard_surveys": 535
+    },
+    {
+      "state": "WY",
+      "homes": 36,
+      "average_days_between_last_two_standard_surveys": 499
+    }
+  ],
+  "findings": [
+    {
+      "definition_id": "atlas.inversion.standard_survey_overdue",
+      "definition_version": "1.0.0",
+      "label": "Standard survey overdue: more than 15 months since the last standard survey, as of the newest survey date anywhere in the release (how current the release is)",
+      "domains": [
+        "law_text",
+        "cms_record"
+      ],
+      "law": {
+        "cite": "42 CFR 488.308(a)-(b)",
+        "quote": [
+          "The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.",
+          "The statewide average interval between standard surveys must be 12 months or less."
+        ],
+        "source_url": "https://www.law.cornell.edu/cfr/text/42/488.308",
+        "read_on": "2026-12-10",
+        "read_by": "quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent"
+      },
+      "unproven": [
+        "a standard survey done after the newest survey in this release would not show yet",
+        "CMS lists one date per survey; the law counts from the last day of the survey",
+        "complaint surveys are not standard surveys and do not reset the 15 months"
+      ],
+      "count": 2809,
+      "count_unit": "homes",
+      "by_state": {
+        "AK": 2,
+        "AL": 199,
+        "AR": 47,
+        "AZ": 34,
+        "CA": 245,
+        "CO": 79,
+        "CT": 50,
+        "DC": 16,
+        "DE": 3,
+        "FL": 248,
+        "GA": 16,
+        "HI": 20,
+        "IA": 6,
+        "IL": 215,
+        "IN": 96,
+        "KS": 87,
+        "KY": 7,
+        "LA": 2,
+        "MA": 19,
+        "MD": 2,
+        "ME": 11,
+        "MI": 10,
+        "MN": 3,
+        "MO": 169,
+        "MS": 39,
+        "MT": 4,
+        "NC": 6,
+        "ND": 1,
+        "NE": 17,
+        "NJ": 83,
+        "NM": 16,
+        "NY": 322,
+        "OH": 238,
+        "OK": 100,
+        "OR": 6,
+        "PA": 22,
+        "RI": 10,
+        "SC": 6,
+        "TN": 44,
+        "TX": 43,
+        "UT": 38,
+        "VA": 188,
+        "WA": 10,
+        "WI": 13,
+        "WV": 2,
+        "WY": 15
+      },
+      "finding_hash": "2b971f8459abe9ea55e0039594b9b676b2818f253df5d68fa0f4c17863be846a",
+      "items_wa": [
+        {
+          "ccn": "505181",
+          "state": "WA",
+          "name_as_listed": "REDMOND CARE AND REHABILITATION CENTER",
+          "last_standard_survey": "2025-06-13",
+          "fifteen_months_after": "2026-09-13",
+          "days_past_due_at_newest_survey_in_release": 38
+        },
+        {
+          "ccn": "505251",
+          "state": "WA",
+          "name_as_listed": "Colfax Health and Rehabilitation of Cascadia",
+          "last_standard_survey": "2025-06-14",
+          "fifteen_months_after": "2026-09-14",
+          "days_past_due_at_newest_survey_in_release": 37
+        },
+        {
+          "ccn": "505275",
+          "state": "WA",
+          "name_as_listed": "Colville Health and Rehabilitation of Cascadia",
+          "last_standard_survey": "2025-05-23",
+          "fifteen_months_after": "2026-08-23",
+          "days_past_due_at_newest_survey_in_release": 59
+        },
+        {
+          "ccn": "505322",
+          "state": "WA",
+          "name_as_listed": "SPOKANE HEALTH & REHABILITATION",
+          "last_standard_survey": "2025-04-24",
+          "fifteen_months_after": "2026-07-24",
+          "days_past_due_at_newest_survey_in_release": 89
+        },
+        {
+          "ccn": "505376",
+          "state": "WA",
+          "name_as_listed": "MT BAKER CARE CENTER",
+          "last_standard_survey": "2025-07-02",
+          "fifteen_months_after": "2026-10-02",
+          "days_past_due_at_newest_survey_in_release": 19
+        },
+        {
+          "ccn": "505414",
+          "state": "WA",
+          "name_as_listed": "South Hill Rehabilitation and Care Center",
+          "last_standard_survey": "2025-06-18",
+          "fifteen_months_after": "2026-09-18",
+          "days_past_due_at_newest_survey_in_release": 33
+        },
+        {
+          "ccn": "505416",
+          "state": "WA",
+          "name_as_listed": "THE BROADVIEW CENTER",
+          "last_standard_survey": "2025-06-06",
+          "fifteen_months_after": "2026-09-06",
+          "days_past_due_at_newest_survey_in_release": 45
+        },
+        {
+          "ccn": "505434",
+          "state": "WA",
+          "name_as_listed": "LYNNWOOD POST ACUTE REHABILITATION CENTER",
+          "last_standard_survey": "2025-07-08",
+          "fifteen_months_after": "2026-10-08",
+          "days_past_due_at_newest_survey_in_release": 13
+        },
+        {
+          "ccn": "505520",
+          "state": "WA",
+          "name_as_listed": "Mirabella",
+          "last_standard_survey": "2025-06-27",
+          "fifteen_months_after": "2026-09-27",
+          "days_past_due_at_newest_survey_in_release": 24
+        },
+        {
+          "ccn": "505532",
+          "state": "WA",
+          "name_as_listed": "CEDAR RIVER HEALTHCARE CENTER",
+          "last_standard_survey": "2025-04-21",
+          "fifteen_months_after": "2026-07-21",
+          "days_past_due_at_newest_survey_in_release": 92
+        }
+      ]
+    },
+    {
+      "definition_id": "atlas.inversion.standard_survey_gap_over_15_months",
+      "definition_version": "1.0.0",
+      "label": "More than 15 months between the last two standard surveys (both on or after 2022-01-01, after the federal survey pause)",
+      "domains": [
+        "law_text",
+        "cms_record"
+      ],
+      "law": {
+        "cite": "42 CFR 488.308(a)-(b)",
+        "quote": [
+          "The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.",
+          "The statewide average interval between standard surveys must be 12 months or less."
+        ],
+        "source_url": "https://www.law.cornell.edu/cfr/text/42/488.308",
+        "read_on": "2026-12-10",
+        "read_by": "quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent"
+      },
+      "unproven": [
+        "whether CMS granted any extension or waiver for this facility",
+        "CMS lists one date per survey; the law counts from the last day of the survey"
+      ],
+      "count": 6267,
+      "count_unit": "homes",
+      "by_state": {
+        "AK": 7,
+        "AL": 11,
+        "AR": 153,
+        "AZ": 101,
+        "CA": 442,
+        "CO": 196,
+        "CT": 185,
+        "DC": 9,
+        "DE": 4,
+        "FL": 607,
+        "GA": 162,
+        "HI": 10,
+        "IA": 3,
+        "ID": 22,
+        "IL": 83,
+        "IN": 30,
+        "KS": 280,
+        "KY": 72,
+        "LA": 15,
+        "MA": 60,
+        "MD": 119,
+        "ME": 17,
+        "MI": 12,
+        "MN": 26,
+        "MO": 347,
+        "MS": 138,
+        "MT": 2,
+        "NC": 110,
+        "ND": 7,
+        "NE": 68,
+        "NH": 1,
+        "NJ": 325,
+        "NM": 40,
+        "NY": 503,
+        "OH": 802,
+        "OK": 213,
+        "OR": 102,
+        "PA": 22,
+        "PR": 5,
+        "RI": 15,
+        "SC": 34,
+        "SD": 51,
+        "TN": 162,
+        "TX": 146,
+        "UT": 86,
+        "VA": 168,
+        "VT": 3,
+        "WA": 51,
+        "WI": 128,
+        "WV": 89,
+        "WY": 23
+      },
+      "finding_hash": "b49dc42f169a003c170f2eedf6b93a9e7941b7d2ab526af9d2e8500d767dc9e6",
+      "items_wa": [
+        {
+          "ccn": "505004",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION OF ISSAQUAH",
+          "previous_standard_survey": "2025-03-27",
+          "last_standard_survey": "2026-07-02",
+          "days_between": 462
+        },
+        {
+          "ccn": "505009",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION OF SHORELINE",
+          "previous_standard_survey": "2025-05-17",
+          "last_standard_survey": "2026-08-21",
+          "days_between": 461
+        },
+        {
+          "ccn": "505017",
+          "state": "WA",
+          "name_as_listed": "WASHINGTON CARE CENTER",
+          "previous_standard_survey": "2024-08-21",
+          "last_standard_survey": "2025-12-16",
+          "days_between": 482
+        },
+        {
+          "ccn": "505024",
+          "state": "WA",
+          "name_as_listed": "SPOKANE FALLS CARE",
+          "previous_standard_survey": "2024-12-17",
+          "last_standard_survey": "2026-04-13",
+          "days_between": 482
+        },
+        {
+          "ccn": "505033",
+          "state": "WA",
+          "name_as_listed": "ROCKWOOD SOUTH HILL",
+          "previous_standard_survey": "2024-12-09",
+          "last_standard_survey": "2026-03-23",
+          "days_between": 469
+        },
+        {
+          "ccn": "505042",
+          "state": "WA",
+          "name_as_listed": "BALLARD  CENTER",
+          "previous_standard_survey": "2025-01-08",
+          "last_standard_survey": "2026-04-16",
+          "days_between": 463
+        },
+        {
+          "ccn": "505059",
+          "state": "WA",
+          "name_as_listed": "PANORAMA CITY CONV & REHAB CTR",
+          "previous_standard_survey": "2024-10-15",
+          "last_standard_survey": "2026-01-27",
+          "days_between": 469
+        },
+        {
+          "ccn": "505099",
+          "state": "WA",
+          "name_as_listed": "SPOKANE VALLEY HEALTH AND REHABILITATION OF CASCAD",
+          "previous_standard_survey": "2024-08-13",
+          "last_standard_survey": "2025-11-24",
+          "days_between": 468
+        },
+        {
+          "ccn": "505123",
+          "state": "WA",
+          "name_as_listed": "Bremerton Trails Post Acute",
+          "previous_standard_survey": "2024-07-13",
+          "last_standard_survey": "2025-11-18",
+          "days_between": 493
+        },
+        {
+          "ccn": "505182",
+          "state": "WA",
+          "name_as_listed": "PROVIDENCE MOUNT ST VINCENT",
+          "previous_standard_survey": "2025-01-10",
+          "last_standard_survey": "2026-04-13",
+          "days_between": 458
+        },
+        {
+          "ccn": "505195",
+          "state": "WA",
+          "name_as_listed": "North Auburn Care",
+          "previous_standard_survey": "2025-04-21",
+          "last_standard_survey": "2026-07-28",
+          "days_between": 463
+        },
+        {
+          "ccn": "505202",
+          "state": "WA",
+          "name_as_listed": "VALLEY VIEW SKILLED NURSING AND REHABILITATION",
+          "previous_standard_survey": "2024-12-13",
+          "last_standard_survey": "2026-03-24",
+          "days_between": 466
+        },
+        {
+          "ccn": "505204",
+          "state": "WA",
+          "name_as_listed": "QUEEN ANNE HEALTHCARE",
+          "previous_standard_survey": "2025-02-03",
+          "last_standard_survey": "2026-05-05",
+          "days_between": 456
+        },
+        {
+          "ccn": "505236",
+          "state": "WA",
+          "name_as_listed": "Edmonds Post Acute",
+          "previous_standard_survey": "2024-11-26",
+          "last_standard_survey": "2026-03-04",
+          "days_between": 463
+        },
+        {
+          "ccn": "505246",
+          "state": "WA",
+          "name_as_listed": "Three Creeks Post Acute",
+          "previous_standard_survey": "2024-11-17",
+          "last_standard_survey": "2026-03-03",
+          "days_between": 471
+        },
+        {
+          "ccn": "505257",
+          "state": "WA",
+          "name_as_listed": "ALDERWOOD MANOR",
+          "previous_standard_survey": "2024-10-30",
+          "last_standard_survey": "2026-02-13",
+          "days_between": 471
+        },
+        {
+          "ccn": "505262",
+          "state": "WA",
+          "name_as_listed": "SHORELINE HEALTH AND REHABILITATION",
+          "previous_standard_survey": "2024-12-19",
+          "last_standard_survey": "2026-03-24",
+          "days_between": 460
+        },
+        {
+          "ccn": "505270",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION AT PARK WEST",
+          "previous_standard_survey": "2024-04-22",
+          "last_standard_survey": "2025-07-29",
+          "days_between": 463
+        },
+        {
+          "ccn": "505272",
+          "state": "WA",
+          "name_as_listed": "LIFE CARE CENTER OF MOUNT VERNON",
+          "previous_standard_survey": "2025-04-09",
+          "last_standard_survey": "2026-07-27",
+          "days_between": 474
+        },
+        {
+          "ccn": "505280",
+          "state": "WA",
+          "name_as_listed": "RENTON HEALTH & REHABILITATION",
+          "previous_standard_survey": "2024-09-16",
+          "last_standard_survey": "2026-01-13",
+          "days_between": 484
+        },
+        {
+          "ccn": "505283",
+          "state": "WA",
+          "name_as_listed": "CLARKSTON HEALTH AND REHAB OF CASCADIA",
+          "previous_standard_survey": "2024-01-26",
+          "last_standard_survey": "2025-08-18",
+          "days_between": 570
+        },
+        {
+          "ccn": "505290",
+          "state": "WA",
+          "name_as_listed": "BELMONT TERRACE",
+          "previous_standard_survey": "2024-11-14",
+          "last_standard_survey": "2026-03-02",
+          "days_between": 473
+        },
+        {
+          "ccn": "505303",
+          "state": "WA",
+          "name_as_listed": "REGENCY OMAK",
+          "previous_standard_survey": "2024-10-11",
+          "last_standard_survey": "2026-01-24",
+          "days_between": 470
+        },
+        {
+          "ccn": "505313",
+          "state": "WA",
+          "name_as_listed": "HALLMARK MANOR",
+          "previous_standard_survey": "2025-05-13",
+          "last_standard_survey": "2026-09-03",
+          "days_between": 478
+        },
+        {
+          "ccn": "505322",
+          "state": "WA",
+          "name_as_listed": "SPOKANE HEALTH & REHABILITATION",
+          "previous_standard_survey": "2024-01-19",
+          "last_standard_survey": "2025-04-24",
+          "days_between": 461
+        },
+        {
+          "ccn": "505329",
+          "state": "WA",
+          "name_as_listed": "BUENA VISTA HEALTHCARE",
+          "previous_standard_survey": "2025-02-14",
+          "last_standard_survey": "2026-06-13",
+          "days_between": 484
+        },
+        {
+          "ccn": "505344",
+          "state": "WA",
+          "name_as_listed": "Canterbury House",
+          "previous_standard_survey": "2024-10-04",
+          "last_standard_survey": "2026-01-16",
+          "days_between": 469
+        },
+        {
+          "ccn": "505347",
+          "state": "WA",
+          "name_as_listed": "THE OAKS AT LAKEWOOD",
+          "previous_standard_survey": "2024-10-22",
+          "last_standard_survey": "2026-01-29",
+          "days_between": 464
+        },
+        {
+          "ccn": "505355",
+          "state": "WA",
+          "name_as_listed": "AUBURN POST ACUTE",
+          "previous_standard_survey": "2025-01-31",
+          "last_standard_survey": "2026-05-06",
+          "days_between": 460
+        },
+        {
+          "ccn": "505369",
+          "state": "WA",
+          "name_as_listed": "REGENCY AT NORTHPOINTE",
+          "previous_standard_survey": "2024-08-27",
+          "last_standard_survey": "2025-12-12",
+          "days_between": 472
+        },
+        {
+          "ccn": "505372",
+          "state": "WA",
+          "name_as_listed": "REGENCY CANYON LAKES REHAB AND NURSING CENTER",
+          "previous_standard_survey": "2025-04-10",
+          "last_standard_survey": "2026-07-16",
+          "days_between": 462
+        },
+        {
+          "ccn": "505379",
+          "state": "WA",
+          "name_as_listed": "Royal Park Health and Rehabilitation",
+          "previous_standard_survey": "2025-01-17",
+          "last_standard_survey": "2026-05-05",
+          "days_between": 473
+        },
+        {
+          "ccn": "505383",
+          "state": "WA",
+          "name_as_listed": "SULLIVAN PARK CARE CENTER",
+          "previous_standard_survey": "2025-03-06",
+          "last_standard_survey": "2026-06-25",
+          "days_between": 476
+        },
+        {
+          "ccn": "505389",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION OF CASCADE PARK",
+          "previous_standard_survey": "2024-08-09",
+          "last_standard_survey": "2025-11-21",
+          "days_between": 469
+        },
+        {
+          "ccn": "505411",
+          "state": "WA",
+          "name_as_listed": "SUNSHINE HEALTH & REHAB",
+          "previous_standard_survey": "2024-10-29",
+          "last_standard_survey": "2026-01-30",
+          "days_between": 458
+        },
+        {
+          "ccn": "505414",
+          "state": "WA",
+          "name_as_listed": "South Hill Rehabilitation and Care Center",
+          "previous_standard_survey": "2024-02-22",
+          "last_standard_survey": "2025-06-18",
+          "days_between": 482
+        },
+        {
+          "ccn": "505418",
+          "state": "WA",
+          "name_as_listed": "MARIANWOOD HEALTH AND REHABILITATION",
+          "previous_standard_survey": "2024-08-01",
+          "last_standard_survey": "2025-11-21",
+          "days_between": 477
+        },
+        {
+          "ccn": "505431",
+          "state": "WA",
+          "name_as_listed": "BOTHELL HEALTH CARE",
+          "previous_standard_survey": "2025-04-02",
+          "last_standard_survey": "2026-07-13",
+          "days_between": 467
+        },
+        {
+          "ccn": "505441",
+          "state": "WA",
+          "name_as_listed": "Emerson Health & Rehabilitation",
+          "previous_standard_survey": "2024-03-29",
+          "last_standard_survey": "2025-07-28",
+          "days_between": 486
+        },
+        {
+          "ccn": "505442",
+          "state": "WA",
+          "name_as_listed": "CAROLINE KLINE GALLAND HOME",
+          "previous_standard_survey": "2024-11-21",
+          "last_standard_survey": "2026-03-04",
+          "days_between": 468
+        },
+        {
+          "ccn": "505453",
+          "state": "WA",
+          "name_as_listed": "KIN ON HEALTH CARE CENTER",
+          "previous_standard_survey": "2025-02-26",
+          "last_standard_survey": "2026-05-27",
+          "days_between": 455
+        },
+        {
+          "ccn": "505454",
+          "state": "WA",
+          "name_as_listed": "NORTH VALLEY HOSPITAL",
+          "previous_standard_survey": "2024-11-16",
+          "last_standard_survey": "2026-02-28",
+          "days_between": 469
+        },
+        {
+          "ccn": "505455",
+          "state": "WA",
+          "name_as_listed": "JUDSON PARK HEALTH CENTER",
+          "previous_standard_survey": "2024-05-09",
+          "last_standard_survey": "2025-08-28",
+          "days_between": 476
+        },
+        {
+          "ccn": "505470",
+          "state": "WA",
+          "name_as_listed": "COLUMBIA LUTHERAN HOME",
+          "previous_standard_survey": "2025-03-20",
+          "last_standard_survey": "2026-07-08",
+          "days_between": 475
+        },
+        {
+          "ccn": "505475",
+          "state": "WA",
+          "name_as_listed": "WESLEY HOMES DES MOINES HEALTH CENTER",
+          "previous_standard_survey": "2024-10-29",
+          "last_standard_survey": "2026-02-12",
+          "days_between": 471
+        },
+        {
+          "ccn": "505478",
+          "state": "WA",
+          "name_as_listed": "Corwin Center At Emerald Heights",
+          "previous_standard_survey": "2025-04-23",
+          "last_standard_survey": "2026-07-30",
+          "days_between": 463
+        },
+        {
+          "ccn": "505496",
+          "state": "WA",
+          "name_as_listed": "AVALON CARE CENTER AT NORTHPOINTE",
+          "previous_standard_survey": "2025-02-07",
+          "last_standard_survey": "2026-05-28",
+          "days_between": 475
+        },
+        {
+          "ccn": "505509",
+          "state": "WA",
+          "name_as_listed": "Spokane Veterans Home",
+          "previous_standard_survey": "2025-03-25",
+          "last_standard_survey": "2026-07-22",
+          "days_between": 484
+        },
+        {
+          "ccn": "505510",
+          "state": "WA",
+          "name_as_listed": "Avalon Care Center Federal Way, L.L.C.",
+          "previous_standard_survey": "2024-07-24",
+          "last_standard_survey": "2025-11-21",
+          "days_between": 485
+        },
+        {
+          "ccn": "505527",
+          "state": "WA",
+          "name_as_listed": "PINE RIDGE POST ACUTE",
+          "previous_standard_survey": "2024-12-18",
+          "last_standard_survey": "2026-03-25",
+          "days_between": 462
+        },
+        {
+          "ccn": "505534",
+          "state": "WA",
+          "name_as_listed": "Transitional Care Of Seattle",
+          "previous_standard_survey": "2024-06-13",
+          "last_standard_survey": "2025-09-23",
+          "days_between": 467
+        }
+      ]
+    },
+    {
+      "definition_id": "atlas.inversion.state_average_interval_over_12_months",
+      "definition_version": "1.0.0",
+      "label": "State average gap between the last two standard surveys is over 12 months (pairs on or after 2022-01-01)",
+      "domains": [
+        "law_text",
+        "cms_record"
+      ],
+      "law": {
+        "cite": "42 CFR 488.308(a)-(b)",
+        "quote": [
+          "The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.",
+          "The statewide average interval between standard surveys must be 12 months or less."
+        ],
+        "source_url": "https://www.law.cornell.edu/cfr/text/42/488.308",
+        "read_on": "2026-12-10",
+        "read_by": "quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent"
+      },
+      "unproven": [
+        "this is an Atlas average of the two most recent standard surveys per home; 42 CFR 488.308(d) defines its own computation, which needs data not in these files"
+      ],
+      "count": 51,
+      "count_unit": "states",
+      "by_state": {
+        "AK": 1,
+        "AL": 1,
+        "AR": 1,
+        "AZ": 1,
+        "CA": 1,
+        "CO": 1,
+        "CT": 1,
+        "DC": 1,
+        "DE": 1,
+        "FL": 1,
+        "GA": 1,
+        "HI": 1,
+        "IA": 1,
+        "ID": 1,
+        "IL": 1,
+        "IN": 1,
+        "KS": 1,
+        "KY": 1,
+        "LA": 1,
+        "MA": 1,
+        "MD": 1,
+        "ME": 1,
+        "MI": 1,
+        "MN": 1,
+        "MO": 1,
+        "MS": 1,
+        "MT": 1,
+        "NC": 1,
+        "ND": 1,
+        "NE": 1,
+        "NH": 1,
+        "NJ": 1,
+        "NM": 1,
+        "NV": 1,
+        "NY": 1,
+        "OH": 1,
+        "OK": 1,
+        "OR": 1,
+        "PR": 1,
+        "RI": 1,
+        "SC": 1,
+        "SD": 1,
+        "TN": 1,
+        "TX": 1,
+        "UT": 1,
+        "VA": 1,
+        "VT": 1,
+        "WA": 1,
+        "WI": 1,
+        "WV": 1,
+        "WY": 1
+      },
+      "finding_hash": "f7d32773807c1b78fd42bf2550475bc0e10f34e34b44917c724a164087e0eb90",
+      "items_wa": [
+        {
+          "state": "WA",
+          "homes": 193,
+          "average_days_between_last_two_standard_surveys": 408,
+          "compared_with_days": 365
+        }
+      ]
+    },
+    {
+      "definition_id": "atlas.inversion.immediate_jeopardy_still_certified",
+      "definition_version": "1.0.0",
+      "label": "Immediate jeopardy cited; the home is still certified; the public files have no field showing whether a temporary manager was appointed",
+      "domains": [
+        "law_text",
+        "cms_record"
+      ],
+      "law": {
+        "cite": "42 CFR 488.410(a)",
+        "quote": [
+          "If there is immediate jeopardy to resident health or safety, the State must (and CMS does) either terminate the provider agreement within 23 calendar days of the last date of the survey or appoint a temporary manager to remove the immediate jeopardy."
+        ],
+        "source_url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-F/section-488.410",
+        "read_on": "2026-12-10",
+        "read_by": "eCFR (current to 2026-12-08), read first-hand by Luminar 2026-12-10 (eCFR re-confirmation note); not yet read by Rosetta"
+      },
+      "unproven": [
+        "whether a temporary manager was appointed (no public CMS file in this run carries it)",
+        "whether the jeopardy was removed within the 23 days, which ends the termination clock"
+      ],
+      "count": 4310,
+      "count_unit": "homes",
+      "by_state": {
+        "AK": 2,
+        "AL": 38,
+        "AR": 53,
+        "AZ": 6,
+        "CA": 213,
+        "CO": 65,
+        "CT": 54,
+        "DC": 9,
+        "DE": 23,
+        "FL": 165,
+        "GA": 60,
+        "HI": 6,
+        "IA": 103,
+        "ID": 8,
+        "IL": 259,
+        "IN": 76,
+        "KS": 120,
+        "KY": 66,
+        "LA": 85,
+        "MA": 37,
+        "MD": 70,
+        "ME": 12,
+        "MI": 78,
+        "MN": 146,
+        "MO": 165,
+        "MS": 50,
+        "MT": 15,
+        "NC": 161,
+        "ND": 21,
+        "NE": 30,
+        "NH": 13,
+        "NJ": 124,
+        "NM": 33,
+        "NV": 8,
+        "NY": 126,
+        "OH": 201,
+        "OK": 117,
+        "OR": 33,
+        "PA": 170,
+        "PR": 2,
+        "RI": 35,
+        "SC": 74,
+        "SD": 25,
+        "TN": 85,
+        "TX": 714,
+        "UT": 29,
+        "VA": 71,
+        "VT": 12,
+        "WA": 42,
+        "WI": 141,
+        "WV": 53,
+        "WY": 6
+      },
+      "finding_hash": "d69bb7a7287c5af629374e6b7bd97a7e6ffd5bdb83351867b6e31f4b2f2356c1",
+      "items_wa": [
+        {
+          "ccn": "505004",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION OF ISSAQUAH",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-02-06"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505010",
+          "state": "WA",
+          "name_as_listed": "GARDEN VILLAGE",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-10-29"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505075",
+          "state": "WA",
+          "name_as_listed": "REGENCY AT THE PARK",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-01-18"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505080",
+          "state": "WA",
+          "name_as_listed": "LIFE CARE CENTER OF KENNEWICK",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2024-08-26"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505086",
+          "state": "WA",
+          "name_as_listed": "Englewood Health & Rehabilitation",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-03-12"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505093",
+          "state": "WA",
+          "name_as_listed": "ORCHARD PARK HEALTH CARE & REHAB CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2026-09-01"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505098",
+          "state": "WA",
+          "name_as_listed": "Rock Hill Health & Rehabilitation",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2025-05-01"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505123",
+          "state": "WA",
+          "name_as_listed": "Bremerton Trails Post Acute",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2023-12-06",
+            "2024-01-04"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505128",
+          "state": "WA",
+          "name_as_listed": "SEQUIM BAY POST ACUTE",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2023-07-31"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505195",
+          "state": "WA",
+          "name_as_listed": "North Auburn Care",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2023-12-14"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505230",
+          "state": "WA",
+          "name_as_listed": "FIR LANE CARE",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-12-17"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505240",
+          "state": "WA",
+          "name_as_listed": "Port Washington Post Acute",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-06-18"
+          ],
+          "fines_on_record": 4,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505246",
+          "state": "WA",
+          "name_as_listed": "Three Creeks Post Acute",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-12-22"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505251",
+          "state": "WA",
+          "name_as_listed": "Colfax Health and Rehabilitation of Cascadia",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-07-22"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505254",
+          "state": "WA",
+          "name_as_listed": "Crystal Cove Post Acute",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2024-08-19",
+            "2025-03-12"
+          ],
+          "fines_on_record": 4,
+          "payment_denials_on_record": 2
+        },
+        {
+          "ccn": "505270",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION AT PARK WEST",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-02-06"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505272",
+          "state": "WA",
+          "name_as_listed": "LIFE CARE CENTER OF MOUNT VERNON",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-05-20"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505275",
+          "state": "WA",
+          "name_as_listed": "Colville Health and Rehabilitation of Cascadia",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2025-05-23"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505280",
+          "state": "WA",
+          "name_as_listed": "RENTON HEALTH & REHABILITATION",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-06-25"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505309",
+          "state": "WA",
+          "name_as_listed": "REGENCY COUPEVILLE REHAB AND NURSING CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-06-12"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505313",
+          "state": "WA",
+          "name_as_listed": "HALLMARK MANOR",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2026-09-03"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505320",
+          "state": "WA",
+          "name_as_listed": "COLUMBIA CREST CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-11-19"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505322",
+          "state": "WA",
+          "name_as_listed": "SPOKANE HEALTH & REHABILITATION",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-04-24"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505338",
+          "state": "WA",
+          "name_as_listed": "Snohomish Health and Rehabilitation of Cascadia",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2026-05-01"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505341",
+          "state": "WA",
+          "name_as_listed": "Bridge Crest Post Acute",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2023-11-14"
+          ],
+          "fines_on_record": 3,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505351",
+          "state": "WA",
+          "name_as_listed": "Arlington Health and Rehabilitation",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-08-23"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505355",
+          "state": "WA",
+          "name_as_listed": "AUBURN POST ACUTE",
+          "immediate_jeopardy_citations": 3,
+          "survey_dates": [
+            "2024-05-02",
+            "2026-02-26"
+          ],
+          "fines_on_record": 4,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505367",
+          "state": "WA",
+          "name_as_listed": "Apple Valley Health & Rehabilitation",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2023-07-22"
+          ],
+          "fines_on_record": 0,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505387",
+          "state": "WA",
+          "name_as_listed": "Woodard Creek Health & Rehabilitation",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2026-05-29"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505393",
+          "state": "WA",
+          "name_as_listed": "North Cascades Health and Rehabilitation",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2025-01-24",
+            "2026-02-06"
+          ],
+          "fines_on_record": 5,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505401",
+          "state": "WA",
+          "name_as_listed": "Parkside Care",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-10-21"
+          ],
+          "fines_on_record": 4,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505416",
+          "state": "WA",
+          "name_as_listed": "THE BROADVIEW CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-09-16"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505418",
+          "state": "WA",
+          "name_as_listed": "MARIANWOOD HEALTH AND REHABILITATION",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-08-01"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505453",
+          "state": "WA",
+          "name_as_listed": "KIN ON HEALTH CARE CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-05-20"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 1
+        },
+        {
+          "ccn": "505483",
+          "state": "WA",
+          "name_as_listed": "Alaska Gardens Health and Rehabilitation",
+          "immediate_jeopardy_citations": 2,
+          "survey_dates": [
+            "2025-03-19",
+            "2025-10-09"
+          ],
+          "fines_on_record": 2,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505485",
+          "state": "WA",
+          "name_as_listed": "LINDEN GROVE HEALTH CARE CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-08-20"
+          ],
+          "fines_on_record": 6,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505491",
+          "state": "WA",
+          "name_as_listed": "EVERETT CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-02-07"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505507",
+          "state": "WA",
+          "name_as_listed": "Shelton Health and Rehabilitation",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-03-06"
+          ],
+          "fines_on_record": 4,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505513",
+          "state": "WA",
+          "name_as_listed": "PUGET SOUND TRANSITIONAL CARE",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2025-07-01"
+          ],
+          "fines_on_record": 0,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "505532",
+          "state": "WA",
+          "name_as_listed": "CEDAR RIVER HEALTHCARE CENTER",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-08-13"
+          ],
+          "fines_on_record": 1,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "50A261",
+          "state": "WA",
+          "name_as_listed": "YAKIMA VALLEY SCHOOL",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-09-03"
+          ],
+          "fines_on_record": 0,
+          "payment_denials_on_record": 0
+        },
+        {
+          "ccn": "50A263",
+          "state": "WA",
+          "name_as_listed": "LAKELAND VILLAGE NURSING FACILITY",
+          "immediate_jeopardy_citations": 1,
+          "survey_dates": [
+            "2024-09-27"
+          ],
+          "fines_on_record": 0,
+          "payment_denials_on_record": 0
+        }
+      ]
+    },
+    {
+      "definition_id": "atlas.inversion.top_rating_with_immediate_jeopardy",
+      "definition_version": "1.0.0",
+      "label": "Five-star overall rating while carrying an immediate-jeopardy citation from a survey cycle the rating uses (cycle 1 or 2)",
+      "domains": [
+        "cms_record"
+      ],
+      "law": null,
+      "unproven": [
+        "how much the citation weighed in the rating (CMS publishes the method, not each home's calculation)"
+      ],
+      "count": 89,
+      "count_unit": "homes",
+      "by_state": {
+        "AR": 5,
+        "CA": 4,
+        "CT": 1,
+        "DC": 1,
+        "FL": 2,
+        "HI": 2,
+        "IA": 2,
+        "IL": 3,
+        "IN": 1,
+        "KS": 3,
+        "LA": 1,
+        "MD": 5,
+        "MI": 3,
+        "MN": 6,
+        "MO": 1,
+        "MS": 1,
+        "NC": 2,
+        "ND": 1,
+        "NJ": 4,
+        "NM": 1,
+        "NY": 3,
+        "OH": 3,
+        "OR": 1,
+        "PA": 5,
+        "SD": 1,
+        "TN": 1,
+        "TX": 16,
+        "UT": 1,
+        "VA": 4,
+        "WI": 4,
+        "WV": 1
+      },
+      "finding_hash": "5a2455ced5ed9900a2e5e65b944bd6accd1d1a8ffbcd3d9f7cf5f81e67814703",
+      "items_wa": []
+    },
+    {
+      "definition_id": "atlas.inversion.high_performing_icon_with_harm",
+      "definition_version": "1.0.0",
+      "label": "CMS shows its High Performing icon for a home that has a harm-level or worse citation in the file",
+      "domains": [
+        "cms_record"
+      ],
+      "law": null,
+      "unproven": [
+        "the period the icon covers versus the citation date (the file does not give the icon's period)"
+      ],
+      "count": 399,
+      "count_unit": "homes",
+      "by_state": {
+        "AR": 8,
+        "AZ": 1,
+        "CA": 34,
+        "CO": 11,
+        "CT": 8,
+        "DE": 2,
+        "FL": 10,
+        "GA": 3,
+        "HI": 2,
+        "IA": 14,
+        "ID": 1,
+        "IL": 24,
+        "IN": 11,
+        "KS": 17,
+        "KY": 5,
+        "LA": 2,
+        "MA": 8,
+        "MD": 8,
+        "MI": 24,
+        "MN": 25,
+        "MO": 9,
+        "MS": 5,
+        "MT": 3,
+        "NC": 10,
+        "ND": 11,
+        "NE": 3,
+        "NJ": 8,
+        "NM": 4,
+        "NV": 4,
+        "NY": 6,
+        "OH": 12,
+        "OK": 3,
+        "OR": 7,
+        "PA": 19,
+        "PR": 1,
+        "RI": 2,
+        "SC": 4,
+        "SD": 8,
+        "TN": 2,
+        "TX": 17,
+        "UT": 3,
+        "VA": 1,
+        "VT": 2,
+        "WA": 18,
+        "WI": 15,
+        "WV": 2,
+        "WY": 2
+      },
+      "finding_hash": "3365bf377d6fb6c8017f4d70636c85dffcbea814d2ede67ffc4218a56191968f",
+      "items_wa": [
+        {
+          "ccn": "505074",
+          "state": "WA",
+          "name_as_listed": "PARK MANOR REHABILITATION CTR",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2025-03-28"
+          ]
+        },
+        {
+          "ccn": "505075",
+          "state": "WA",
+          "name_as_listed": "REGENCY AT THE PARK",
+          "harm_or_worse_citations": 4,
+          "survey_dates": [
+            "2024-01-18",
+            "2025-03-04"
+          ]
+        },
+        {
+          "ccn": "505154",
+          "state": "WA",
+          "name_as_listed": "TACOMA NURSING AND REHABILITATION CENTER",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2024-03-06"
+          ]
+        },
+        {
+          "ccn": "505217",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION AT RIDGEMONT",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2024-10-23"
+          ]
+        },
+        {
+          "ccn": "505294",
+          "state": "WA",
+          "name_as_listed": "Beacon Hill Rehabilitation",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2025-03-07"
+          ]
+        },
+        {
+          "ccn": "505296",
+          "state": "WA",
+          "name_as_listed": "Avalon Healthcare Bellingham",
+          "harm_or_worse_citations": 2,
+          "survey_dates": [
+            "2024-09-03",
+            "2025-04-24"
+          ]
+        },
+        {
+          "ccn": "505303",
+          "state": "WA",
+          "name_as_listed": "REGENCY OMAK",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2023-06-01"
+          ]
+        },
+        {
+          "ccn": "505329",
+          "state": "WA",
+          "name_as_listed": "BUENA VISTA HEALTHCARE",
+          "harm_or_worse_citations": 3,
+          "survey_dates": [
+            "2024-04-12"
+          ]
+        },
+        {
+          "ccn": "505369",
+          "state": "WA",
+          "name_as_listed": "REGENCY AT NORTHPOINTE",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2025-05-09"
+          ]
+        },
+        {
+          "ccn": "505372",
+          "state": "WA",
+          "name_as_listed": "REGENCY CANYON LAKES REHAB AND NURSING CENTER",
+          "harm_or_worse_citations": 2,
+          "survey_dates": [
+            "2024-09-04",
+            "2024-12-26"
+          ]
+        },
+        {
+          "ccn": "505382",
+          "state": "WA",
+          "name_as_listed": "REGENCY WENATCHEE REHABILIATION & NURSING CENTER",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2025-05-06"
+          ]
+        },
+        {
+          "ccn": "505389",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION OF CASCADE PARK",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2024-08-09"
+          ]
+        },
+        {
+          "ccn": "505403",
+          "state": "WA",
+          "name_as_listed": "BETHANY AT SILVER LAKE",
+          "harm_or_worse_citations": 2,
+          "survey_dates": [
+            "2023-10-31",
+            "2024-05-02"
+          ]
+        },
+        {
+          "ccn": "505406",
+          "state": "WA",
+          "name_as_listed": "Christian Health Care Center",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2025-05-27"
+          ]
+        },
+        {
+          "ccn": "505412",
+          "state": "WA",
+          "name_as_listed": "COLVILLE TRIBAL CONVALESCENT C",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2024-02-21"
+          ]
+        },
+        {
+          "ccn": "505499",
+          "state": "WA",
+          "name_as_listed": "COTTESMORE OF LIFE CARE",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2025-08-18"
+          ]
+        },
+        {
+          "ccn": "505515",
+          "state": "WA",
+          "name_as_listed": "REGENCY OLYMPIA REHABILITATION AND NURSING CENTER",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2025-01-13"
+          ]
+        },
+        {
+          "ccn": "505526",
+          "state": "WA",
+          "name_as_listed": "LIFE CARE CENTER OF SOUTH HILL",
+          "harm_or_worse_citations": 1,
+          "survey_dates": [
+            "2024-10-31"
+          ]
+        }
+      ]
+    },
+    {
+      "definition_id": "atlas.inversion.harm_without_penalty_in_window",
+      "definition_version": "1.0.0",
+      "label": "Harm-level or worse citation inside the penalty file's three-year window, and no fine or payment denial on record",
+      "domains": [
+        "cms_record"
+      ],
+      "law": null,
+      "unproven": [
+        "remedies the penalty file does not list (directed plans of correction, in-service training, state monitoring, temporary management)",
+        "penalties still under appeal that CMS has not posted"
+      ],
+      "count": 1245,
+      "count_unit": "homes",
+      "by_state": {
+        "AK": 1,
+        "AL": 1,
+        "AR": 4,
+        "AZ": 6,
+        "CA": 107,
+        "CO": 24,
+        "CT": 14,
+        "DC": 1,
+        "DE": 2,
+        "FL": 27,
+        "GA": 25,
+        "HI": 3,
+        "IA": 72,
+        "ID": 9,
+        "IL": 92,
+        "IN": 84,
+        "KS": 34,
+        "KY": 10,
+        "LA": 3,
+        "MA": 7,
+        "MD": 17,
+        "ME": 4,
+        "MI": 99,
+        "MN": 69,
+        "MO": 69,
+        "MS": 12,
+        "MT": 2,
+        "NC": 6,
+        "ND": 8,
+        "NE": 7,
+        "NH": 1,
+        "NJ": 12,
+        "NM": 2,
+        "NV": 2,
+        "NY": 48,
+        "OH": 155,
+        "OK": 13,
+        "OR": 14,
+        "PA": 27,
+        "PR": 2,
+        "RI": 5,
+        "SC": 6,
+        "SD": 2,
+        "TN": 8,
+        "TX": 27,
+        "UT": 16,
+        "WA": 14,
+        "WI": 67,
+        "WV": 4,
+        "WY": 1
+      },
+      "finding_hash": "c23f49af4409250fac7e7a98b7f65edc547dd90e46e004578fe0d556aa876d00",
+      "items_wa": [
+        {
+          "ccn": "505126",
+          "state": "WA",
+          "name_as_listed": "AVALON HEALTH & REHABILITATION CENTER - PASCO",
+          "harm_or_worse_citations_in_window": 2,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-02-14",
+            "2024-03-15"
+          ]
+        },
+        {
+          "ccn": "505216",
+          "state": "WA",
+          "name_as_listed": "Anacortes Health and Rehabilitation",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-04-25"
+          ]
+        },
+        {
+          "ccn": "505217",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION AT RIDGEMONT",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-10-23"
+          ]
+        },
+        {
+          "ccn": "505243",
+          "state": "WA",
+          "name_as_listed": "OLYMPIA TRANSITIONAL CARE AND REHABILITATION",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-05-22"
+          ]
+        },
+        {
+          "ccn": "505257",
+          "state": "WA",
+          "name_as_listed": "ALDERWOOD MANOR",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-07-26"
+          ]
+        },
+        {
+          "ccn": "505361",
+          "state": "WA",
+          "name_as_listed": "Americana Health and Rehabilitation",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-05-28"
+          ]
+        },
+        {
+          "ccn": "505389",
+          "state": "WA",
+          "name_as_listed": "AVAMERE REHABILITATION OF CASCADE PARK",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-08-09"
+          ]
+        },
+        {
+          "ccn": "505435",
+          "state": "WA",
+          "name_as_listed": "ELISEO",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-10-25"
+          ]
+        },
+        {
+          "ccn": "505465",
+          "state": "WA",
+          "name_as_listed": "JOSEPHINE CARING COMMUNITY",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-07-15"
+          ]
+        },
+        {
+          "ccn": "505513",
+          "state": "WA",
+          "name_as_listed": "PUGET SOUND TRANSITIONAL CARE",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2025-07-01"
+          ]
+        },
+        {
+          "ccn": "505534",
+          "state": "WA",
+          "name_as_listed": "Transitional Care Of Seattle",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-05-31"
+          ]
+        },
+        {
+          "ccn": "505537",
+          "state": "WA",
+          "name_as_listed": "Montesano Health-Rehab Center",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2026-09-30"
+          ]
+        },
+        {
+          "ccn": "50A261",
+          "state": "WA",
+          "name_as_listed": "YAKIMA VALLEY SCHOOL",
+          "harm_or_worse_citations_in_window": 4,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-09-03",
+            "2025-05-28",
+            "2025-08-20"
+          ]
+        },
+        {
+          "ccn": "50A263",
+          "state": "WA",
+          "name_as_listed": "LAKELAND VILLAGE NURSING FACILITY",
+          "harm_or_worse_citations_in_window": 1,
+          "window_start": "2023-11-01",
+          "survey_dates": [
+            "2024-09-27"
+          ]
+        }
+      ]
+    },
+    {
+      "definition_id": "atlas.inversion.repeat_grouping_then_lower_fine",
+      "definition_version": "1.0.0",
+      "label": "Same deficiency category cited at two consecutive standard surveys, a fine after the first, and a lower fine after the second",
+      "domains": [
+        "law_text",
+        "cms_record"
+      ],
+      "law": {
+        "cite": "42 CFR 488.438(d)(2)-(3)",
+        "quote": [
+          "CMS does and the State must increase the per day penalty amount for any repeated deficiencies for which a lower level penalty amount was previously imposed",
+          "Repeated deficiencies are deficiencies in the same regulatory grouping of requirements found at the last survey, subsequently corrected, and found again at the next survey."
+        ],
+        "source_url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-F/section-488.438",
+        "read_on": "2026-12-10",
+        "read_by": "eCFR (current to 2026-12-08), read first-hand by Luminar 2026-12-10: both quotes match verbatim; not yet read by Rosetta"
+      },
+      "unproven": [
+        "the law speaks of the per-day amount; the file gives the total fine, not the per-day amount or whether it was per-instance",
+        "which survey each fine answers (the penalty file does not name it)",
+        "CMS deficiency category is used for \"regulatory grouping\"; the regulation does not say they are the same",
+        "whether the earlier deficiency was \"subsequently corrected\" before the next survey"
+      ],
+      "count": 716,
+      "count_unit": "homes",
+      "by_state": {
+        "AL": 2,
+        "AR": 3,
+        "AZ": 3,
+        "CA": 54,
+        "CO": 11,
+        "CT": 7,
+        "DC": 1,
+        "DE": 7,
+        "FL": 18,
+        "HI": 1,
+        "IA": 10,
+        "IL": 128,
+        "IN": 2,
+        "KS": 23,
+        "KY": 3,
+        "LA": 14,
+        "MA": 17,
+        "MD": 6,
+        "MI": 16,
+        "MN": 8,
+        "MO": 22,
+        "MS": 8,
+        "MT": 8,
+        "NC": 35,
+        "ND": 4,
+        "NE": 4,
+        "NJ": 12,
+        "NM": 4,
+        "NY": 11,
+        "OH": 20,
+        "OK": 11,
+        "OR": 5,
+        "PA": 32,
+        "RI": 14,
+        "SC": 9,
+        "SD": 12,
+        "TN": 6,
+        "TX": 107,
+        "UT": 6,
+        "VA": 4,
+        "VT": 2,
+        "WA": 20,
+        "WI": 19,
+        "WV": 6,
+        "WY": 1
+      },
+      "finding_hash": "9c3e3e1f5ff722afc75f5edb049035d8e7ee7d50671632de6c4ecba81ab74828",
+      "items_wa": [
+        {
+          "ccn": "505017",
+          "state": "WA",
+          "name_as_listed": "WASHINGTON CARE CENTER",
+          "first_survey": "2023-06-14",
+          "next_survey": "2024-08-21",
+          "categories_cited_at_both": [
+            "Infection Control Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-05-30",
+            "fine_amount": 29211,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11920
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-08-07",
+            "fine_amount": 10358,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11918
+            }
+          }
+        },
+        {
+          "ccn": "505085",
+          "state": "WA",
+          "name_as_listed": "CRESCENT HEALTH CARE",
+          "first_survey": "2024-12-09",
+          "next_survey": "2025-12-05",
+          "categories_cited_at_both": [
+            "Environmental Deficiencies",
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-12-09",
+            "fine_amount": 116471,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11932
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-12-05",
+            "fine_amount": 53606,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11931
+            }
+          }
+        },
+        {
+          "ccn": "505093",
+          "state": "WA",
+          "name_as_listed": "ORCHARD PARK HEALTH CARE & REHAB CENTER",
+          "first_survey": "2024-09-09",
+          "next_survey": "2025-06-12",
+          "categories_cited_at_both": [
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Infection Control Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-09-09",
+            "fine_amount": 101384,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11938
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-06-12",
+            "fine_amount": 34671,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11937
+            }
+          }
+        },
+        {
+          "ccn": "505246",
+          "state": "WA",
+          "name_as_listed": "Three Creeks Post Acute",
+          "first_survey": "2023-08-19",
+          "next_survey": "2024-11-17",
+          "categories_cited_at_both": [
+            "Nutrition and Dietary Deficiencies",
+            "Quality of Life and Care Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-05-01",
+            "fine_amount": 32175,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11977
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-11-10",
+            "fine_amount": 18675,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11976
+            }
+          }
+        },
+        {
+          "ccn": "505264",
+          "state": "WA",
+          "name_as_listed": "AVAMERE AT PACIFIC RIDGE",
+          "first_survey": "2024-04-26",
+          "next_survey": "2025-03-27",
+          "categories_cited_at_both": [
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2025-01-17",
+            "fine_amount": 22432,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11998
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2026-04-23",
+            "fine_amount": 10628,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 11997
+            }
+          }
+        },
+        {
+          "ccn": "505272",
+          "state": "WA",
+          "name_as_listed": "LIFE CARE CENTER OF MOUNT VERNON",
+          "first_survey": "2024-05-01",
+          "next_survey": "2025-04-09",
+          "categories_cited_at_both": [
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Nursing and Physician Services Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-05-01",
+            "fine_amount": 48588,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12004
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-07-31",
+            "fine_amount": 26598,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12003
+            }
+          }
+        },
+        {
+          "ccn": "505309",
+          "state": "WA",
+          "name_as_listed": "REGENCY COUPEVILLE REHAB AND NURSING CENTER",
+          "first_survey": "2023-11-22",
+          "next_survey": "2024-10-29",
+          "categories_cited_at_both": [
+            "Nursing and Physician Services Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2023-11-22",
+            "fine_amount": 107120,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12015
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-05-22",
+            "fine_amount": 9110,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12013
+            }
+          }
+        },
+        {
+          "ccn": "505311",
+          "state": "WA",
+          "name_as_listed": "SEATTLE MEDICAL POST ACUTE CARE",
+          "first_survey": "2023-06-02",
+          "next_survey": "2024-09-27",
+          "categories_cited_at_both": [
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Infection Control Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-02-14",
+            "fine_amount": 17934,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12022
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-03-03",
+            "fine_amount": 9310,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12018
+            }
+          }
+        },
+        {
+          "ccn": "505311",
+          "state": "WA",
+          "name_as_listed": "SEATTLE MEDICAL POST ACUTE CARE",
+          "first_survey": "2024-09-27",
+          "next_survey": "2025-09-11",
+          "categories_cited_at_both": [
+            "Infection Control Deficiencies",
+            "Nursing and Physician Services Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2025-07-21",
+            "fine_amount": 13991,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12021
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2026-04-17",
+            "fine_amount": 13270,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12020
+            }
+          }
+        },
+        {
+          "ccn": "505313",
+          "state": "WA",
+          "name_as_listed": "HALLMARK MANOR",
+          "first_survey": "2024-03-06",
+          "next_survey": "2025-05-13",
+          "categories_cited_at_both": [
+            "Infection Control Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-06-12",
+            "fine_amount": 32175,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12024
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2026-05-12",
+            "fine_amount": 9347,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12023
+            }
+          }
+        },
+        {
+          "ccn": "505322",
+          "state": "WA",
+          "name_as_listed": "SPOKANE HEALTH & REHABILITATION",
+          "first_survey": "2024-01-19",
+          "next_survey": "2025-04-24",
+          "categories_cited_at_both": [
+            "Infection Control Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2025-01-23",
+            "fine_amount": 54581,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12036
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-07-25",
+            "fine_amount": 38786,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12034
+            }
+          }
+        },
+        {
+          "ccn": "505334",
+          "state": "WA",
+          "name_as_listed": "LIFE CARE CENTER OF KIRKLAND",
+          "first_survey": "2023-05-04",
+          "next_survey": "2024-09-06",
+          "categories_cited_at_both": [
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-02-01",
+            "fine_amount": 38610,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12047
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-08-29",
+            "fine_amount": 14950,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12046
+            }
+          }
+        },
+        {
+          "ccn": "505338",
+          "state": "WA",
+          "name_as_listed": "Snohomish Health and Rehabilitation of Cascadia",
+          "first_survey": "2024-02-09",
+          "next_survey": "2025-03-31",
+          "categories_cited_at_both": [
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-02-09",
+            "fine_amount": 142428,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12049
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2026-04-14",
+            "fine_amount": 12750,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12048
+            }
+          }
+        },
+        {
+          "ccn": "505379",
+          "state": "WA",
+          "name_as_listed": "Royal Park Health and Rehabilitation",
+          "first_survey": "2023-10-04",
+          "next_survey": "2025-01-17",
+          "categories_cited_at_both": [
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Infection Control Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-08-02",
+            "fine_amount": 54145,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12070
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-04-14",
+            "fine_amount": 34356,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12069
+            }
+          }
+        },
+        {
+          "ccn": "505401",
+          "state": "WA",
+          "name_as_listed": "Parkside Care",
+          "first_survey": "2024-01-12",
+          "next_survey": "2025-02-07",
+          "categories_cited_at_both": [
+            "Environmental Deficiencies",
+            "Infection Control Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-09-09",
+            "fine_amount": 105923,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12091
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-11-18",
+            "fine_amount": 11543,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12089
+            }
+          }
+        },
+        {
+          "ccn": "505409",
+          "state": "WA",
+          "name_as_listed": "SUMMITVIEW REHAB AND HEALTH CENTER",
+          "first_survey": "2024-06-12",
+          "next_survey": "2025-04-18",
+          "categories_cited_at_both": [
+            "Infection Control Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2025-01-24",
+            "fine_amount": 91985,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12097
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2026-03-24",
+            "fine_amount": 10358,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12095
+            }
+          }
+        },
+        {
+          "ccn": "505436",
+          "state": "WA",
+          "name_as_listed": "GIG HARBOR HEALTH AND REHABILITATION",
+          "first_survey": "2024-02-28",
+          "next_survey": "2024-12-11",
+          "categories_cited_at_both": [
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Infection Control Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2024-02-28",
+            "fine_amount": 115343,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12110
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-06-05",
+            "fine_amount": 12438,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12109
+            }
+          }
+        },
+        {
+          "ccn": "505436",
+          "state": "WA",
+          "name_as_listed": "GIG HARBOR HEALTH AND REHABILITATION",
+          "first_survey": "2024-12-11",
+          "next_survey": "2025-12-09",
+          "categories_cited_at_both": [
+            "Administration Deficiencies",
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Infection Control Deficiencies",
+            "Nutrition and Dietary Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2025-06-05",
+            "fine_amount": 12438,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12109
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2026-06-05",
+            "fine_amount": 10628,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12108
+            }
+          }
+        },
+        {
+          "ccn": "505485",
+          "state": "WA",
+          "name_as_listed": "LINDEN GROVE HEALTH CARE CENTER",
+          "first_survey": "2024-01-26",
+          "next_survey": "2025-01-29",
+          "categories_cited_at_both": [
+            "Administration Deficiencies",
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Nursing and Physician Services Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Quality of Life and Care Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2025-01-23",
+            "fine_amount": 24502,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12125
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2025-05-22",
+            "fine_amount": 16624,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12122
+            }
+          }
+        },
+        {
+          "ccn": "505507",
+          "state": "WA",
+          "name_as_listed": "Shelton Health and Rehabilitation",
+          "first_survey": "2025-03-19",
+          "next_survey": "2026-03-27",
+          "categories_cited_at_both": [
+            "Administration Deficiencies",
+            "Freedom from Abuse, Neglect, and Exploitation Deficiencies",
+            "Infection Control Deficiencies",
+            "Pharmacy Service Deficiencies",
+            "Resident Assessment and Care Planning Deficiencies",
+            "Resident Rights Deficiencies"
+          ],
+          "earlier_fine": {
+            "penalty_date": "2026-01-16",
+            "fine_amount": 34356,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12134
+            }
+          },
+          "later_fine": {
+            "penalty_date": "2026-07-28",
+            "fine_amount": 27378,
+            "ref": {
+              "stream_id": "cms_nh_penalties_national",
+              "offset": 12133
+            }
+          }
+        }
+      ]
+    },
+    {
+      "definition_id": "atlas.inversion.citation_without_plan_of_correction",
+      "definition_version": "1.0.0",
+      "label": "CMS lists the citation as \"Deficient, Provider has no plan of correction\"",
+      "domains": [
+        "cms_record"
+      ],
+      "law": null,
+      "unproven": [
+        "how long the plan has been missing (the file gives the survey date only); each home carries the days from its oldest such survey to the newest survey in the release"
+      ],
+      "count": 502,
+      "count_unit": "homes",
+      "by_state": {
+        "AK": 2,
+        "AL": 2,
+        "AR": 1,
+        "AZ": 8,
+        "CA": 93,
+        "CO": 2,
+        "CT": 11,
+        "DC": 3,
+        "FL": 14,
+        "GA": 3,
+        "HI": 1,
+        "IA": 8,
+        "ID": 1,
+        "IL": 9,
+        "IN": 2,
+        "KS": 16,
+        "KY": 3,
+        "LA": 5,
+        "MD": 18,
+        "ME": 4,
+        "MI": 4,
+        "MN": 15,
+        "MO": 16,
+        "MT": 1,
+        "NC": 10,
+        "NE": 8,
+        "NH": 2,
+        "NJ": 6,
+        "NM": 7,
+        "NV": 9,
+        "NY": 19,
+        "OH": 5,
+        "OK": 6,
+        "PA": 72,
+        "RI": 1,
+        "SC": 2,
+        "SD": 1,
+        "TN": 7,
+        "TX": 74,
+        "UT": 1,
+        "VA": 6,
+        "VT": 7,
+        "WA": 4,
+        "WI": 11,
+        "WV": 1,
+        "WY": 1
+      },
+      "finding_hash": "439b6de2633f61ecb01f52635fa0298efe564d72e8697e104939925435b6f436",
+      "items_wa": [
+        {
+          "ccn": "505182",
+          "state": "WA",
+          "name_as_listed": "PROVIDENCE MOUNT ST VINCENT",
+          "citations": 1,
+          "oldest_survey_date": "2026-09-22",
+          "days_from_oldest_to_newest_survey_in_release": 29
+        },
+        {
+          "ccn": "505283",
+          "state": "WA",
+          "name_as_listed": "CLARKSTON HEALTH AND REHAB OF CASCADIA",
+          "citations": 1,
+          "oldest_survey_date": "2026-09-10",
+          "days_from_oldest_to_newest_survey_in_release": 41
+        },
+        {
+          "ccn": "505324",
+          "state": "WA",
+          "name_as_listed": "LIFE CARE CENTER OF PUYALLUP",
+          "citations": 2,
+          "oldest_survey_date": "2026-10-01",
+          "days_from_oldest_to_newest_survey_in_release": 20
+        },
+        {
+          "ccn": "505341",
+          "state": "WA",
+          "name_as_listed": "Bridge Crest Post Acute",
+          "citations": 2,
+          "oldest_survey_date": "2026-09-23",
+          "days_from_oldest_to_newest_survey_in_release": 28
+        }
+      ]
+    }
+  ],
+  "findings_hash": "16cbcb1e454e927f286eeded2ccf8d4a94005f72492c92d41444e659d58b9673",
+  "note": "Repo copy keeps WA items only (refs dropped); the full national report with every home and reference is in project files atlas-elder-care-inversions/."
+}

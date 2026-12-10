@@ -1,0 +1,292 @@
+{
+ "_source": "Real rows read from Atlas Supabase public.signal_events (project bjdjjgnkhxblnpdrjqtw) on 2026-12-10, read-only. Each row keeps its real stream_id and offset. Payloads are trimmed to the fields the gate reads plus identifying fields (raw, provenance_tracking and narrative removed). Nothing was edited.",
+ "rows": [
+  {
+   "stream_id": "cms_nh_health_deficiencies",
+   "offset": "7413",
+   "payload": {
+    "zip": "98118",
+    "city": "SEATTLE",
+    "state": "WA",
+    "external_id": "cms_nh_def_505442_2023-08-04_F0689",
+    "survey_date": "2023-08-04",
+    "survey_type": "Health",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "deficiency_tag": "F0689",
+    "correction_date": "2023-09-07",
+    "processing_date": "2026-10-01",
+    "deficiency_prefix": "F",
+    "canonical_entity_id": "cms_provider:505442",
+    "scope_severity_code": "D",
+    "standard_deficiency": "Y",
+    "complaint_deficiency": "N",
+    "deficiency_tag_number": "0689",
+    "cms_certification_number_ccn": "505442"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies",
+   "offset": "16981",
+   "payload": {
+    "zip": "98118",
+    "city": "SEATTLE",
+    "state": "WA",
+    "external_id": "cms_nh_def_505442_2023-08-04_F0689",
+    "survey_date": "2023-08-04",
+    "survey_type": "Health",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "deficiency_tag": "F0689",
+    "correction_date": "2023-09-07",
+    "processing_date": "2026-11-01",
+    "deficiency_prefix": "F",
+    "canonical_entity_id": "cms_provider:505442",
+    "scope_severity_code": "D",
+    "standard_deficiency": "Y",
+    "complaint_deficiency": "N",
+    "deficiency_tag_number": "0689",
+    "cms_certification_number_ccn": "505442"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies",
+   "offset": "16982",
+   "payload": {
+    "zip": "98118",
+    "city": "SEATTLE",
+    "state": "WA",
+    "external_id": "cms_nh_def_505442_2023-08-04_F0690",
+    "survey_date": "2023-08-04",
+    "survey_type": "Health",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "deficiency_tag": "F0690",
+    "correction_date": "2023-09-07",
+    "processing_date": "2026-11-01",
+    "deficiency_prefix": "F",
+    "canonical_entity_id": "cms_provider:505442",
+    "scope_severity_code": "D",
+    "standard_deficiency": "Y",
+    "complaint_deficiency": "N",
+    "deficiency_tag_number": "0690",
+    "cms_certification_number_ccn": "505442"
+   }
+  },
+  {
+   "stream_id": "cms_nh_penalties",
+   "offset": "0",
+   "payload": {
+    "zip": "98027",
+    "city": "ISSAQUAH",
+    "state": "WA",
+    "fine_id": "43587",
+    "external_id": "cms_nh_penalty_43587",
+    "fine_amount": 48663,
+    "penalty_date": "2024-02-06",
+    "penalty_type": "Fine",
+    "provider_name": "AVAMERE REHABILITATION OF ISSAQUAH",
+    "processing_date": "2026-10-01",
+    "canonical_entity_id": "cms_provider:505004",
+    "payment_denial_start_date": "",
+    "cms_certification_number_ccn": "505004"
+   }
+  },
+  {
+   "stream_id": "dol_whd_violations",
+   "offset": "49989",
+   "payload": {
+    "zip": "44105",
+    "city": "Cleveland",
+    "state": "OH",
+    "case_id": 1766129,
+    "external_id": "whd_1766129",
+    "findings_end_date": "3021-05-01T00:00:00",
+    "findings_start_date": "2016-04-01T00:00:00",
+    "employer_legal_name": "Citywide Security Services Inc.",
+    "employer_trade_name": "Citywide Protective Services"
+   }
+  },
+  {
+   "stream_id": "cfpb_complaints",
+   "offset": "0",
+   "payload": {
+    "employer": "Sample Atlas Financial Services",
+    "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/atlas-1778317220801-0",
+    "external_id": "atlas-cfpb-1778317220801-0",
+    "complaint_type": "mortgage_complaint"
+   }
+  },
+  {
+   "stream_id": "cfpb_complaints",
+   "offset": "1778372879521173",
+   "payload": {
+    "issue": "Improper use of your report",
+    "company": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+    "product": "Credit reporting or other personal consumer reports",
+    "complaint_id": "22042857",
+    "date_received": "2026-05-09T12:00:00-05:00"
+   }
+  },
+  {
+   "stream_id": "osha_inspections",
+   "offset": "0",
+   "payload": {
+    "zip": "99206",
+    "city": "SPOKANE VALLEY",
+    "state": "WA",
+    "open_date": "2026-10-26T00:00:00",
+    "naics_code": "238160",
+    "activity_nr": 349246165,
+    "external_id": "osha_349246165",
+    "inspection_type": "C",
+    "establishment_name": "WA317993483 - ROMERO CRISTIAN"
+   }
+  },
+  {
+   "stream_id": "chicago_311_service_requests",
+   "offset": "0",
+   "payload": {
+    "city": "Chicago",
+    "state": "Illinois",
+    "request_id": "SR26-01603108",
+    "external_id": "chi311_SR26-01603108",
+    "created_date": "2026-08-11T02:20:45.000",
+    "request_type": "311 INFORMATION ONLY CALL"
+   }
+  },
+  {
+   "stream_id": "pro_publica",
+   "offset": "1778372879521223",
+   "payload": {
+    "ein": 205112198,
+    "city": "Eastsound",
+    "name": "Music Advocacy Group",
+    "state": "WA"
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "805",
+   "payload": {
+    "opened_date": "2026-07-30T00:00:00.000",
+    "complaint_id": "728518",
+    "business_state": "  "
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "2965",
+   "payload": {
+    "opened_date": "2026-06-29T00:00:00.000",
+    "complaint_id": "726089",
+    "business_state": "  "
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "0",
+   "payload": {
+    "opened_date": "2026-08-10T00:00:00.000",
+    "complaint_id": "729247",
+    "business_state": "WA"
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "10630",
+   "payload": {
+    "opened_date": "2026-08-10T00:00:00.000",
+    "complaint_id": "729247",
+    "business_state": "WA"
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "22",
+   "payload": {
+    "opened_date": "2026-08-10T00:00:00.000",
+    "complaint_id": "729230",
+    "business_state": "WA"
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "10276",
+   "payload": {
+    "opened_date": "2026-08-10T00:00:00.000",
+    "complaint_id": "729230",
+    "business_state": "WA"
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "11747",
+   "payload": {
+    "opened_date": "2026-08-10T00:00:00.000",
+    "complaint_id": "729230",
+    "business_state": "WA"
+   }
+  },
+  {
+   "stream_id": "wa_ag_consumer_complaints",
+   "offset": "10270",
+   "payload": {
+    "opened_date": "2026-08-13T00:00:00.000",
+    "complaint_id": "729172",
+    "business_state": "CA"
+   }
+  },
+  {
+   "stream_id": "cfpb_complaints",
+   "offset": "1778372879521179",
+   "payload": {
+    "state": null,
+    "complaint_id": "22042614",
+    "date_received": "2026-05-09T12:00:00-05:00"
+   }
+  },
+  {
+   "stream_id": "dol_whd_violations",
+   "offset": "0",
+   "payload": {
+    "state": "LA",
+    "case_id": 5110767,
+    "findings_end_date": ""
+   }
+  },
+  {
+   "stream_id": "dol_whd_violations",
+   "offset": "17",
+   "payload": {
+    "state": "PR",
+    "case_id": 5111839,
+    "findings_end_date": ""
+   }
+  },
+  {
+   "stream_id": "or_doj_consumer_complaints",
+   "offset": "3033",
+   "payload": {
+    "opened_date": "2019-05-28T00:00:00.000",
+    "complaint_id": "FF2679-19",
+    "business_state": "UK"
+   }
+  },
+  {
+   "stream_id": "or_doj_consumer_complaints",
+   "offset": "3223",
+   "payload": {
+    "opened_date": "2019-05-14T00:00:00.000",
+    "complaint_id": "FF2447-19",
+    "business_state": "UA"
+   }
+  },
+  {
+   "stream_id": "or_doj_consumer_complaints",
+   "offset": "4937",
+   "payload": {
+    "opened_date": "2019-01-29T00:00:00.000",
+    "complaint_id": "FF0449-19",
+    "business_state": "CY"
+   }
+  }
+ ]
+}
