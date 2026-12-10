@@ -1,0 +1,125 @@
+{
+  "report": "atlas.foundation.gate full-population dry run",
+  "date": "2026-12-10",
+  "as_of": "2026-12-10",
+  "gate": {
+    "gate_id": "atlas.foundation.gate",
+    "gate_version": "1.0.0",
+    "lane_registry_version": "1.0.0",
+    "place_registry": "atlas.places.usps_states_dc_territories v1.0.0"
+  },
+  "releases_pinned": {
+    "cms_health_deficiency": "2026-10-01",
+    "cms_fire_safety_deficiency": "2026-10-01",
+    "cms_penalty": "2026-10-01"
+  },
+  "release_pin_reason": "National CMS streams hold only the 2026-10-01 release. WA streams hold 2026-10-01 and 2026-11-01. Every state must come from one release. Pooling WA Oct+Nov and de-duplicating gives 9,949 health citations, the trap the WA elder-care key spec names; pinning gives 9,622 (Oct).",
+  "method": "Read-only SQL over Atlas public.signal_events that mirrors src/foundation/gate.js rule for rule (same hold order, same date regex and calendar check, same place registry, first-by-offset wins on duplicates). The JS gate itself is tested on real rows in test/foundationGate.test.js (fixture test/fixtures/foundation/atlas-real-rows-2026-12-10.json). The JS gate was not run over all 2.3 million rows: that needs an export, not done. No database writes.",
+  "lanes": {
+    "cms_health_deficiency": {
+      "admitted": 418682,
+      "admitted_parts": {
+        "national_2026-10-01": 409060,
+        "wa_2026-10-01": 9622
+      },
+      "held": {
+        "other_release": 9565
+      }
+    },
+    "cms_fire_safety_deficiency": {
+      "admitted": 200387,
+      "admitted_parts": {
+        "national_2026-10-01": 194096,
+        "wa_2026-10-01": 6291
+      },
+      "held": {
+        "other_release": 6245
+      }
+    },
+    "cms_penalty": {
+      "admitted": 15007,
+      "admitted_parts": {
+        "national_2026-10-01": 14759,
+        "wa_2026-10-01": 248
+      },
+      "held": {
+        "other_release": 238
+      }
+    },
+    "dol_whd_case": {
+      "admitted": 369571,
+      "held": {
+        "no_source_date": 2975,
+        "source_date_after_as_of": 1,
+        "no_place": 3,
+        "duplicate": 25
+      },
+      "note": "the one after-as-of row is dated year 3021; it drives the 'Atlas freshness 4/30/3021' header"
+    },
+    "osha_inspection": {
+      "admitted": 632,
+      "held": {
+        "duplicate": 4
+      }
+    },
+    "cfpb_complaint": {
+      "admitted": 12438,
+      "held": {
+        "record_key_incomplete": 4,
+        "no_place": 59,
+        "place_not_in_registry": 1
+      },
+      "note": "the 4 key-incomplete rows are the synthetic 'Sample Atlas Financial Services' rows"
+    },
+    "state_ag_complaint_wa": {
+      "admitted": 16083,
+      "held": {
+        "no_place": 2227,
+        "place_not_in_registry": 9,
+        "duplicate": 16971
+      },
+      "note": "no_place = business_state blank or spaces; duplicates are the same complaint_id stored more than once"
+    },
+    "state_ag_complaint_or": {
+      "admitted": 4974,
+      "held": {
+        "place_not_in_registry": 3
+      },
+      "note": "UK, UA, CY: foreign businesses, not US places"
+    },
+    "municipal_311_nyc": {
+      "admitted": 534991,
+      "held": {
+        "duplicate": 3
+      }
+    },
+    "municipal_311_chicago": {
+      "admitted": 229685,
+      "held": {
+        "duplicate": 6998
+      }
+    }
+  },
+  "totals": {
+    "admitted": 1802450,
+    "held": 45331
+  },
+  "not_admitted_streams": "21 streams, each with its reason, in src/foundation/laneRegistry.js NOT_ADMITTED",
+  "coverage_limits": "Only WHD has a multi-year history. CMS files are rolling windows (penalties 3 years). CFPB, WA AG and 311 start May-Aug 2026. OSHA partial. OR is 2019 only. A lane compared with its own past is not meaningful for most lanes; lanes must meet on official IDs.",
+  "sql_files_sha256": {
+    "f_wa.sql": "77c7ca08bf0f3a67f6ab90c2f719adf20d96a2648bf0a8b51711f514dd0750ad",
+    "h_wa.sql": "f67ccd6eb5b9a84c03efb668a975d02f64837d36ae633907725d64b53caa4931",
+    "lane0.sql": "7e2d2dd372617105aea63b4cd02cb821ad0473049c10f462481fc5ddf9ce07ce",
+    "lane1.sql": "d31a95996c26408a415b3ee176ffb79be76ac1afaa24c7fa3fe474bc82c089d4",
+    "lane2.sql": "0fb4d4f9f595a57e883e9d05fc5446a34353a8a7c496850e015f37e7eb385994",
+    "lane3.sql": "9564b838903c6f42cf1364923497c030b82bfbceef1ec4ee79e7d0ec9f6b60d9",
+    "lane4.sql": "ab3466fe2e535fdaa9950192b47b84acddd9ed44bf4f341da70565c06e297cda",
+    "lane5.sql": "cb4ce92f6b95889a714bbc679daa9535fca60e7e2ba746e9263ea465b1ff1060",
+    "lane6.sql": "fa1917e03341fac8ca9e6819a578e667c3f7dabd0ed957c43179fe78f963d969",
+    "lane7.sql": "b1937f6542c58657109af9427486b73a47db84070b4c873cd66cd0c09a114907",
+    "lane8.sql": "4b2ed3cba80800d008d47ea4c4260ebce274b03fba4795b74681b49267931121",
+    "lane9.sql": "568d253cc38e36a0b40de2c24e61f999b5b63560d798b1211b6297ae404e02a7",
+    "wa_both.sql": "b82ccca903f8ed9d9fe0dfc2ce0fad524d4a6ba2c97618b6effd47b7bff79ebb"
+  },
+  "undo": "Read-only. Nothing to undo in the database. Code: revert the commit that adds src/foundation/."
+}

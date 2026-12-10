@@ -1,0 +1,177 @@
+// Declared lanes: what each Atlas stream is, and the only fields the
+// foundation gate may read from it.
+//
+// A lane is one kind of real-world event (a nursing-home citation, a
+// wage-and-hour case, a consumer complaint). Several streams can feed
+// one lane (the Washington CMS stream and the national CMS stream both
+// feed the CMS lanes); the gate removes the overlap by record key.
+//
+// For every admitted lane the registry names, from the source's own
+// fields:
+//   date_field   the event date as the source writes it, and what it means
+//   place_field  where the event is, and what that place means
+//   key_fields   the source's own identity for one event
+//   joinable_ids official IDs other lanes can join on (none = name only)
+//   release_field (CMS only) which monthly release a row came from; a
+//                run must pick one release per lane, so every state is
+//                counted from the same file
+// It never reads Atlas's own timestamp or ingested_at columns: those
+// can be ingest times (the November 1 audit found ProPublica rows
+// stamped at ingest).
+//
+// A stream that cannot meet that bar is listed as not admitted, with
+// the reason. Nothing is silently left out.
+
+export const LANE_REGISTRY_VERSION = '1.0.0';
+
+const cmsDeficiency = (laneId, label, streams) => ({
+  lane_id: laneId,
+  label,
+  streams,
+  date_field: 'survey_date',
+  date_meaning: 'date of the CMS survey (inspection) that cited the deficiency',
+  place_field: 'state',
+  place_meaning: 'state where the facility is',
+  key_fields: ['cms_certification_number_ccn', 'survey_date', 'deficiency_prefix', 'deficiency_tag_number'],
+  joinable_ids: ['cms_certification_number_ccn'],
+  release_field: 'processing_date',
+  release_meaning: 'CMS monthly release the row came from; every state must be read from the same release, or one state gains citations the others lack',
+  coverage_note: 'CMS keeps a rolling window of recent survey cycles per facility; older months are incomplete by design and are not a baseline',
+});
+
+export const LANES = Object.freeze([
+  cmsDeficiency('cms_health_deficiency', 'CMS nursing-home health citations',
+    ['cms_nh_health_deficiencies_national', 'cms_nh_health_deficiencies']),
+  cmsDeficiency('cms_fire_safety_deficiency', 'CMS nursing-home fire-safety citations',
+    ['cms_nh_fire_safety_deficiencies_national', 'cms_nh_fire_safety_deficiencies']),
+  {
+    lane_id: 'cms_penalty',
+    label: 'CMS nursing-home penalties (fines and payment denials)',
+    streams: ['cms_nh_penalties_national', 'cms_nh_penalties'],
+    date_field: 'penalty_date',
+    date_meaning: 'date CMS gives for the penalty',
+    place_field: 'state',
+    place_meaning: 'state where the facility is',
+    // fine_id alone is not unique (12,420 values over 14,759 rows); with
+    // CCN, type and date it is (checked 2026-12-10, national stream).
+    key_fields: ['cms_certification_number_ccn', 'fine_id', 'penalty_type', 'penalty_date', 'payment_denial_start_date'],
+    key_fields_may_be_blank: ['fine_id', 'payment_denial_start_date'],
+    joinable_ids: ['cms_certification_number_ccn'],
+    release_field: 'processing_date',
+    release_meaning: 'CMS monthly release the row came from; every state must be read from the same release',
+    coverage_note: 'CMS penalties file is a rolling three-year window',
+  },
+  {
+    lane_id: 'dol_whd_case',
+    label: 'U.S. Department of Labor wage-and-hour compliance cases',
+    streams: ['dol_whd_violations'],
+    date_field: 'findings_end_date',
+    date_meaning: 'end of the period the investigation covered (not the date a violation happened)',
+    place_field: 'state',
+    place_meaning: 'state of the employer address on the case',
+    key_fields: ['case_id'],
+    joinable_ids: [],
+    coverage_note: 'WHD publishes no employer ID; joins to other lanes are by name and address only, shown as shared detail, never identity',
+  },
+  {
+    lane_id: 'osha_inspection',
+    label: 'OSHA workplace-safety inspections',
+    streams: ['osha_inspections'],
+    date_field: 'open_date',
+    date_meaning: 'date the inspection opened',
+    place_field: 'state',
+    place_meaning: 'state of the inspected establishment',
+    key_fields: ['activity_nr'],
+    joinable_ids: [],
+    coverage_note: 'Atlas holds a partial pull (hundreds of inspections), not the national history',
+  },
+  {
+    lane_id: 'cfpb_complaint',
+    label: 'CFPB consumer complaints',
+    streams: ['cfpb_complaints'],
+    date_field: 'date_received',
+    date_meaning: 'date CFPB received the complaint',
+    place_field: 'state',
+    place_meaning: 'state of the consumer who complained (not the company)',
+    key_fields: ['complaint_id'],
+    joinable_ids: [],
+    coverage_note: 'Atlas holds complaints pulled since May 2026, not the full CFPB history',
+  },
+  {
+    lane_id: 'state_ag_complaint_wa',
+    label: 'Washington Attorney General consumer complaints',
+    streams: ['wa_ag_consumer_complaints'],
+    date_field: 'opened_date',
+    date_meaning: 'date the Attorney General opened the complaint',
+    place_field: 'business_state',
+    place_meaning: 'state of the business complained about, as filed',
+    key_fields: ['complaint_id'],
+    joinable_ids: [],
+    coverage_note: 'Atlas holds complaints opened since June 2026 only',
+  },
+  {
+    lane_id: 'state_ag_complaint_or',
+    label: 'Oregon Department of Justice consumer complaints',
+    streams: ['or_doj_consumer_complaints'],
+    date_field: 'opened_date',
+    date_meaning: 'date the complaint was opened',
+    place_field: 'business_state',
+    place_meaning: 'state of the business complained about, as filed',
+    key_fields: ['complaint_id'],
+    joinable_ids: [],
+    coverage_note: 'Atlas holds 2019 only',
+  },
+  {
+    lane_id: 'municipal_311_nyc',
+    label: 'New York City 311 service requests',
+    streams: ['nyc_311_service_requests'],
+    date_field: 'created_date',
+    date_meaning: 'date the request was created',
+    place_constant: 'NY',
+    place_meaning: 'New York City only (the lane covers one city, filed under NY)',
+    key_fields: ['request_id'],
+    joinable_ids: [],
+    coverage_note: 'Atlas holds requests since August 2026 only',
+  },
+  {
+    lane_id: 'municipal_311_chicago',
+    label: 'Chicago 311 service requests',
+    streams: ['chicago_311_service_requests'],
+    date_field: 'created_date',
+    date_meaning: 'date the request was created',
+    place_constant: 'IL',
+    place_meaning: 'Chicago only (the lane covers one city, filed under IL)',
+    key_fields: ['request_id'],
+    joinable_ids: [],
+    coverage_note: 'Atlas holds requests since August 2026 only',
+  },
+].map((lane) => Object.freeze(lane)));
+
+// Streams Atlas holds that are not event lanes, each with its reason.
+export const NOT_ADMITTED = Object.freeze({
+  cms_nh_provider_info_national: 'facility snapshot (ratings, counts), not dated events',
+  cms_nh_provider_info: 'facility snapshot (ratings, counts), not dated events',
+  wa_dshs_afh_directory: 'licensing directory snapshot, not dated events',
+  wa_dshs_alf_directory: 'licensing directory snapshot, not dated events',
+  pro_publica: 'source dates were stamped at ingest (Atlas audit 2026-11-01); not admitted until rows carry a real source date',
+  irs_exempt_orgs: 'reads ProPublica, not the IRS (Atlas audit 2026-11-01)',
+  atlas_integrity_observations: 'derived from dol_whd_violations; admitting it would count the same cases twice',
+  grants_gov: 'grant opportunities, not events about an entity',
+  regulations_gov: 'rulemaking documents, not events about an entity',
+  sec_edgar: 'filing references with no place; joins by ID in the integrity rules, not as a lane',
+  court_listener: 'first page only and no place (Atlas audit 2026-11-01)',
+  fec_campaign_finance: 'joins by ID in the integrity rules, not as a lane',
+  fara_foreign_agents: 'joins by ID in the integrity rules, not as a lane',
+  open_secrets: 'Senate LDA filings; join by ID in the integrity rules, not as a lane',
+  census_acs: 'statistics, not events',
+  bls_employment: 'statistics, not events',
+  hud_housing: 'statistics, not events',
+  usda_snap: 'statistics, not events',
+  usa_spending: 'latest pulls failed (Atlas audit 2026-11-01); 50 historical rows only',
+  civic_genome_legislative_versions: 'bill-version structure owned by Civic Genome and Docket, not an event lane',
+  eeoc_filings: 'rows carry no record key and no source date',
+});
+
+export function laneForStream(streamId) {
+  return LANES.find((lane) => lane.streams.includes(streamId)) ?? null;
+}
