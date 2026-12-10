@@ -73,11 +73,12 @@ export const INVERSION_DEFINITIONS = Object.freeze({
     unproven: ['whether CMS granted any extension or waiver for this facility', 'CMS lists one date per survey; the law counts from the last day of the survey'],
   },
   state_average_interval_over_12_months: {
-    label: 'State average gap between the last two standard surveys is over 12 months (pairs on or after 2022-01-01)',
+    label: "Atlas proxy, not the 42 CFR 488.308(d) computation: state average gap between each home's last two standard surveys in this release is over 12 months (pairs on or after 2022-01-01)",
     domains: ['law_text', 'cms_record'],
     law: LAW.survey_interval,
     unproven: [
-      'this is an Atlas average of the two most recent standard surveys per home; 42 CFR 488.308(d) defines its own computation, which needs data not in these files',
+      "the figure is a rolling proxy taken at this release; 42 CFR 488.308(d) computes the average at the end of each federal fiscal year, from the last day of each facility's most recent and previous standard surveys, and that computation is not in these files",
+      'CMS lists one date per survey, not the last day of the survey',
     ],
   },
   immediate_jeopardy_still_certified: {

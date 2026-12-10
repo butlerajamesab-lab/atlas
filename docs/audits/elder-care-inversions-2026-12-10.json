@@ -957,7 +957,7 @@
     {
       "definition_id": "atlas.inversion.state_average_interval_over_12_months",
       "definition_version": "1.0.0",
-      "label": "State average gap between the last two standard surveys is over 12 months (pairs on or after 2022-01-01)",
+      "label": "Atlas proxy, not the 42 CFR 488.308(d) computation: state average gap between each home's last two standard surveys in this release is over 12 months (pairs on or after 2022-01-01)",
       "domains": [
         "law_text",
         "cms_record"
@@ -973,7 +973,8 @@
         "read_by": "eCFR, read first-hand by Luminar 2026-12-10: both quotes match verbatim; not yet read by Rosetta"
       },
       "unproven": [
-        "this is an Atlas average of the two most recent standard surveys per home; 42 CFR 488.308(d) defines its own computation, which needs data not in these files"
+        "the figure is a rolling proxy taken at this release; 42 CFR 488.308(d) computes the average at the end of each federal fiscal year, from the last day of each facility's most recent and previous standard surveys, and that computation is not in these files",
+        "CMS lists one date per survey, not the last day of the survey"
       ],
       "count": 51,
       "count_unit": "states",
@@ -1030,7 +1031,7 @@
         "WV": 1,
         "WY": 1
       },
-      "finding_hash": "58964180b6798832fe937d7c03cdb95e1f7c91dea88eefe6945855c0b92f8435",
+      "finding_hash": "7b34844a5d8ce1fa072a30370d9488ac9e1cc610cd8204c6ed7a32a1e20db167",
       "items_wa": [
         {
           "state": "WA",
@@ -2869,6 +2870,6 @@
       ]
     }
   ],
-  "findings_hash": "a5dccbabfa34552ed0cb9f1f8c8e2bea009bd7ad0c8f45b4c4c450ffc63994ff",
+  "findings_hash": "0f43660ee0b7c7c5e1bf13b88289bfbaff2b5e78c92956def321707c1e8eeb07",
   "note": "Repo copy keeps WA items only (refs dropped); the full national report with every home and reference is in project files atlas-elder-care-inversions/."
 }
