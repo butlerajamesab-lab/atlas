@@ -48,7 +48,7 @@ export const COUNT_DEFINITIONS = Object.freeze({
   fine_amount_recorded: "sum of Fine Amount on those rows, as the file records it ('recorded', not 'collected': the file does not say what was paid)",
   payment_denials: "penalty rows with Penalty Type 'Payment Denial'",
   complaint_then_penalty_pairs:
-    'penalties with a complaint citation at the same CCN in the 365 days before (rule atlas.linked_pair.cms_complaint_then_penalty; which survey a penalty answers is not established)',
+    'penalties with a complaint citation at the same CCN in the 365 days before (definition atlas.linked_pair.cms_complaint_then_penalty; which survey a penalty answers is not established)',
 });
 
 function blankHealth() {
@@ -185,7 +185,7 @@ export function buildCmsFacilityLanes(records, { as_of: asOf, releases }) {
     engine: FACILITY_LANES_ENGINE,
     definitions: COUNT_DEFINITIONS,
     gate: gateSummary,
-    pairs: { rule: pairs.rule, counts: pairs.counts, output_hash: pairs.output_hash },
+    pairs: { definition: pairs.definition, counts: pairs.counts, output_hash: pairs.output_hash },
     facilities: out,
     states: summarize(out, (f) => f.state),
     nation: summarize(out, () => 'ALL').ALL ?? null,

@@ -92,7 +92,7 @@ export function grade(result, key) {
     passed: checks.filter((c) => c.pass).length,
     failed: checks.filter((c) => !c.pass).length,
     checks,
-    open_conflict: { note: key.open_conflict_not_graded, spec_rule_top_three: exact2 },
+    open_conflict: { note: key.open_conflict_not_graded, spec_criteria_top_three: exact2 },
   };
 }
 

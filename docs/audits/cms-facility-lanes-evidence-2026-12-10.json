@@ -39,7 +39,7 @@
     "fines": "penalty rows with Penalty Type 'Fine'",
     "fine_amount_recorded": "sum of Fine Amount on those rows, as the file records it ('recorded', not 'collected': the file does not say what was paid)",
     "payment_denials": "penalty rows with Penalty Type 'Payment Denial'",
-    "complaint_then_penalty_pairs": "penalties with a complaint citation at the same CCN in the 365 days before (rule atlas.linked_pair.cms_complaint_then_penalty; which survey a penalty answers is not established)"
+    "complaint_then_penalty_pairs": "penalties with a complaint citation at the same CCN in the 365 days before (definition atlas.linked_pair.cms_complaint_then_penalty; which survey a penalty answers is not established)"
   },
   "gate": {
     "gate": {
@@ -79,9 +79,9 @@
     "run_hash": "026f4a7fa825f420270ab0b1d1af80cc310615c6546bbb9aaa1e435b250b6da7"
   },
   "pairs": {
-    "rule": {
-      "rule_id": "atlas.linked_pair.cms_complaint_then_penalty",
-      "rule_version": "1.0.0",
+    "definition": {
+      "definition_id": "atlas.linked_pair.cms_complaint_then_penalty",
+      "definition_version": "1.0.0",
       "window_days": 365,
       "window_basis": "atlas_declared_window_not_a_legal_period"
     },
@@ -92,7 +92,7 @@
       "penalties_without_complaint_in_window": 1525,
       "held": 0
     },
-    "output_hash": "49e10e93d9c51ddd34338c79ed3e5f78327b210ef0b90335d3d2a489d1c9feff"
+    "output_hash": "87eda8e171584357e90038fa175616edb463235fc13c48a7bbf648b86d5b262c"
   },
   "facilities": [
     {
@@ -9643,8 +9643,8 @@
       }
     ],
     "open_conflict": {
-      "note": "The key spec's negative-control rule ('most tags at exactly two surveys, none at three or more') selects 505510 (14 tags), not the named answer 505442 (9). Reported, not resolved: Alexander's call.",
-      "spec_rule_top_three": [
+      "note": "The key spec negative-control criteria select 505510 (14 tags), not 505442 (9). On the record the two have the same shape. Awaiting Alexander: a group of homes picked by stated criteria instead of one named home.",
+      "spec_criteria_top_three": [
         {
           "ccn": "505510",
           "name_as_listed": "Avalon Care Center Federal Way, L.L.C.",

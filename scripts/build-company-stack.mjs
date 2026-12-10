@@ -22,7 +22,7 @@ import {
 } from '../src/stack/companyStack.js';
 import { linksFromCmsFile, controllingLinkFilter } from '../src/stack/cmsOwnershipSource.js';
 import { linksFromGleifDocument } from '../src/stack/gleifSource.js';
-import { buildComplaintPenaltyPairs, LINKED_PAIR_RULE } from '../src/stack/linkedPairs.js';
+import { buildComplaintPenaltyPairs, LINKED_PAIR_DEFINITION } from '../src/stack/linkedPairs.js';
 
 export function fileSha256(path) {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -200,7 +200,7 @@ export async function buildReport(args) {
       top: sharedAddresses.slice(0, 25),
     },
     linked_pairs: pairsResult ? {
-      rule: LINKED_PAIR_RULE,
+      definition: LINKED_PAIR_DEFINITION,
       as_of: pairsResult.as_of,
       counts: pairsResult.counts,
       output_hash: pairsResult.output_hash,

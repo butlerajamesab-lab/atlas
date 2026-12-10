@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { readCmsSignals } from '../scripts/build-company-stack.mjs';
-import { buildComplaintPenaltyPairs, parseSourceDate, LINKED_PAIR_RULE } from '../src/stack/linkedPairs.js';
+import { buildComplaintPenaltyPairs, parseSourceDate, LINKED_PAIR_DEFINITION } from '../src/stack/linkedPairs.js';
 
 const path = (name) => fileURLToPath(new URL(`./fixtures/company-stack/cms/${name}`, import.meta.url));
 
@@ -32,7 +32,7 @@ test('a pair states what it does not establish, carries no score and is ordered 
     assert.equal(pair.proof_rung, 3);
     assert.equal(pair.wording, 'following');
     assert.ok(pair.not_established.length > 0);
-    assert.equal(pair.window_basis, LINKED_PAIR_RULE.window_basis);
+    assert.equal(pair.window_basis, LINKED_PAIR_DEFINITION.window_basis);
     assert.ok(pair.complaint_survey.survey_date <= pair.penalty.penalty_date);
     assert.ok(pair.days_between >= 0 && pair.days_between <= 365);
     assert.ok(!('score' in pair) && !('confidence' in pair) && !('severity' in pair));

@@ -1,7 +1,7 @@
 // Linked pairs, proof-ladder rung 3: two different sources, one
 // proven entity, source dates in order.
 //
-// Rule atlas.linked_pair.cms_complaint_then_penalty 1.0.0
+// Linked-pair definition atlas.linked_pair.cms_complaint_then_penalty 1.0.0
 //   For each CMS nursing-home penalty, look at the same facility
 //   (exact canonical_entity_id cms_provider:<CCN>, which both CMS
 //   files carry) for health deficiencies CMS marks as complaint
@@ -21,9 +21,9 @@
 
 import { sha256 } from '../substrate/canonical.js';
 
-export const LINKED_PAIR_RULE = Object.freeze({
-  rule_id: 'atlas.linked_pair.cms_complaint_then_penalty',
-  rule_version: '1.0.0',
+export const LINKED_PAIR_DEFINITION = Object.freeze({
+  definition_id: 'atlas.linked_pair.cms_complaint_then_penalty',
+  definition_version: '1.0.0',
   window_days: 365,
   window_basis: 'atlas_declared_window_not_a_legal_period',
 });
@@ -51,7 +51,7 @@ function ref(event) {
 
 // events: rows shaped like public.signal_events (stream_id, offset,
 // event_identity_hash, signal_type, payload). asOf: 'YYYY-MM-DD'.
-export function buildComplaintPenaltyPairs(events, { asOf, windowDays = LINKED_PAIR_RULE.window_days } = {}) {
+export function buildComplaintPenaltyPairs(events, { asOf, windowDays = LINKED_PAIR_DEFINITION.window_days } = {}) {
   const asOfMs = parseSourceDate(asOf);
   if (asOfMs === null) throw new Error('linked_pairs_as_of_required: YYYY-MM-DD');
   const complaintsByEntity = new Map();
@@ -102,8 +102,8 @@ export function buildComplaintPenaltyPairs(events, { asOf, windowDays = LINKED_P
     const onLatest = inWindow.filter((c) => c.ms === latestMs);
     const p = penalty.event.payload;
     const body = {
-      rule_id: LINKED_PAIR_RULE.rule_id,
-      rule_version: LINKED_PAIR_RULE.rule_version,
+      definition_id: LINKED_PAIR_DEFINITION.definition_id,
+      definition_version: LINKED_PAIR_DEFINITION.definition_version,
       proof_rung: 3,
       entity: penalty.entity,
       penalty: {
@@ -121,7 +121,7 @@ export function buildComplaintPenaltyPairs(events, { asOf, windowDays = LINKED_P
       days_between: Math.round((penalty.ms - latestMs) / DAY_MS),
       complaint_deficiencies_in_window: inWindow.length,
       window_days: windowDays,
-      window_basis: LINKED_PAIR_RULE.window_basis,
+      window_basis: LINKED_PAIR_DEFINITION.window_basis,
       wording: 'following',
       not_established: ['which survey the penalty answers (the CMS penalty file does not name it)'],
     };
@@ -130,5 +130,5 @@ export function buildComplaintPenaltyPairs(events, { asOf, windowDays = LINKED_P
   pairs.sort((a, b) => a.entity.localeCompare(b.entity) || a.penalty.penalty_date.localeCompare(b.penalty.penalty_date) || a.pair_hash.localeCompare(b.pair_hash));
   counts.pairs = pairs.length;
   counts.held = holds.length;
-  return { rule: LINKED_PAIR_RULE, as_of: asOf, counts, pairs, holds, output_hash: sha256(pairs.map((pair) => pair.pair_hash)) };
+  return { definition: LINKED_PAIR_DEFINITION, as_of: asOf, counts, pairs, holds, output_hash: sha256(pairs.map((pair) => pair.pair_hash)) };
 }

@@ -68,7 +68,7 @@ function compareRefs(left, right) {
   return String(left.stream_id).localeCompare(String(right.stream_id)) || compareOffsets(left.offset, right.offset);
 }
 
-// Checks one record against its lane, without the duplicate rule
+// Checks one record against its lane, without the duplicate check
 // (which needs the whole population).
 export function checkRecord(record, asOf, releases = {}) {
   const ref = { stream_id: String(record.stream_id), offset: String(record.offset) };
