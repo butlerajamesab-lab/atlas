@@ -1,0 +1,4959 @@
+{
+  "engine": {
+    "engine_id": "atlas.company_stack",
+    "engine_version": "1.0.0"
+  },
+  "run_kind": "dry_run_local_files_no_database",
+  "inputs": {
+    "enrollments": {
+      "dataset": "cms_snf_enrollments",
+      "dataset_version": "2026-11-12",
+      "source_url": "https://data.cms.gov/sites/default/files/2026-11/f7ae8d2f-bd31-4729-b735-f47190393f15/SNF_Enrollments_2026.11.12.csv",
+      "file_sha256": "21f6b282b07017f2596d9c3cb84dac3eaa100bd2ec637e0d7f03510e0f0acf89"
+    },
+    "owners": {
+      "dataset": "cms_snf_all_owners",
+      "dataset_version": "2026-11-12",
+      "source_url": "https://data.cms.gov/sites/default/files/2026-11/474b2361-b502-4ef9-8817-fff94d642bb3/SNF_All_Owners_2026.11.12.csv",
+      "file_sha256": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657"
+    },
+    "gleif_dir": "test/fixtures/company-stack/gleif"
+  },
+  "stack": {
+    "link_set_hash": "6917375a54eb25334783114b31301f808de0dd945d2695e0bb7cd68556fcf384",
+    "links": 430995,
+    "links_by_type": {
+      "affiliated_with": 10162,
+      "consolidated_by_direct": 2,
+      "consolidated_by_ultimate": 1,
+      "disclosed_party": 297341,
+      "enrollment_organization": 14401,
+      "facility_enrollment": 14401,
+      "listed_at_address": 94687
+    },
+    "links_by_basis": {
+      "declared": 336308,
+      "shared_detail": 94687
+    },
+    "disclosed_party_by_role_group": {
+      "additional_disclosable_party": 97408,
+      "control": 132554,
+      "creditor": 3582,
+      "other": 1134,
+      "ownership": 62663
+    },
+    "holds_by_reason": {
+      "owner_row_names_organization_as_its_own_party": 5377
+    },
+    "gleif_facts": [
+      {
+        "fact_type": "gleif_reporting_exception",
+        "lei": "549300OJ7ENK42CZ8E73",
+        "category": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+        "reason": "NO_KNOWN_PERSON",
+        "reference": null,
+        "source": {
+          "dataset": "gleif_level2",
+          "dataset_version": "2026-12-10T00:00:00Z",
+          "source_url": "https://api.gleif.org/api/v1#549300OJ7ENK42CZ8E73_direct-parent-reporting-exception.json",
+          "record_key": "549300OJ7ENK42CZ8E73|6|1085797dce328af36ccb9614073a150c527a4158a2fd805cdeb03a5a967342a9|DIRECT_ACCOUNTING_CONSOLIDATION_PARENT|"
+        }
+      },
+      {
+        "fact_type": "gleif_reporting_exception",
+        "lei": "549300OJ7ENK42CZ8E73",
+        "category": "ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT",
+        "reason": "NO_KNOWN_PERSON",
+        "reference": null,
+        "source": {
+          "dataset": "gleif_level2",
+          "dataset_version": "2026-12-10T00:00:00Z",
+          "source_url": "https://api.gleif.org/api/v1#549300OJ7ENK42CZ8E73_ultimate-parent-reporting-exception.json",
+          "record_key": "549300OJ7ENK42CZ8E73|6|c6aa0abf272afa3094cca496b2481e6c592e470c6887fbc8bc96d9de01c5fb3a|ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT|"
+        }
+      }
+    ],
+    "rows_read": {
+      "enrollments": 14401,
+      "owners": 302718
+    },
+    "facilities": 14401,
+    "walk": "upstream from each facility through declared links; disclosed parties only in CMS ownership or control roles (Atlas grouping of CMS role codes)"
+  },
+  "parties_over_more_than_one_state": {
+    "count": 5639,
+    "count_by_kind": {
+      "cms_chain": 335,
+      "individual": 3692,
+      "organization": 1612
+    },
+    "top_cms_chain": [
+      {
+        "party": "cms_affiliation:507",
+        "party_kind": "cms_chain",
+        "name_as_listed": "THE ENSIGN GROUP",
+        "facilities": 777,
+        "states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "UT",
+          "WA",
+          "WI"
+        ],
+        "penalized_facilities": 460,
+        "penalized_states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "UT",
+          "WA",
+          "WI"
+        ],
+        "penalties": 947,
+        "fine_total": 25108893
+      },
+      {
+        "party": "cms_affiliation:719",
+        "party_kind": "cms_chain",
+        "name_as_listed": "AVIR HEALTH GROUP",
+        "facilities": 650,
+        "states": [
+          "CA",
+          "CO",
+          "TX"
+        ],
+        "penalized_facilities": 450,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "TX"
+        ],
+        "penalties": 971,
+        "fine_total": 27605801
+      },
+      {
+        "party": "cms_affiliation:169",
+        "party_kind": "cms_chain",
+        "name_as_listed": "CREATIVE SOLUTIONS IN HEALTHCARE",
+        "facilities": 501,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 354,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 790,
+        "fine_total": 24104918
+      },
+      {
+        "party": "cms_affiliation:370",
+        "party_kind": "cms_chain",
+        "name_as_listed": "NEXION HEALTH",
+        "facilities": 420,
+        "states": [
+          "CA",
+          "CO",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "penalized_facilities": 290,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "penalties": 646,
+        "fine_total": 19301475
+      },
+      {
+        "party": "cms_affiliation:231",
+        "party_kind": "cms_chain",
+        "name_as_listed": "FUNDAMENTAL HEALTHCARE",
+        "facilities": 356,
+        "states": [
+          "CA",
+          "CO",
+          "IN",
+          "MD",
+          "NV",
+          "SC",
+          "TX",
+          "WI"
+        ],
+        "penalized_facilities": 236,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "IN",
+          "MD",
+          "NV",
+          "SC",
+          "TX"
+        ],
+        "penalties": 479,
+        "fine_total": 12632327
+      },
+      {
+        "party": "cms_affiliation:690",
+        "party_kind": "cms_chain",
+        "name_as_listed": "PACS GROUP",
+        "facilities": 279,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 149,
+        "penalized_states": [
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 314,
+        "fine_total": 8597157
+      },
+      {
+        "party": "cms_affiliation:670",
+        "party_kind": "cms_chain",
+        "name_as_listed": "WELLSENTIAL HEALTH",
+        "facilities": 270,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 195,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 403,
+        "fine_total": 11010690
+      },
+      {
+        "party": "cms_affiliation:763",
+        "party_kind": "cms_chain",
+        "name_as_listed": "INFINITY HEALTHCARE CONSULTING",
+        "facilities": 256,
+        "states": [
+          "CA",
+          "IL",
+          "IN",
+          "TN"
+        ],
+        "penalized_facilities": 67,
+        "penalized_states": [
+          "IL",
+          "IN",
+          "TN"
+        ],
+        "penalties": 164,
+        "fine_total": 6082334
+      },
+      {
+        "party": "cms_affiliation:243",
+        "party_kind": "cms_chain",
+        "name_as_listed": "GULF COAST LTC PARTNERS",
+        "facilities": 247,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 169,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 404,
+        "fine_total": 12474358
+      },
+      {
+        "party": "cms_affiliation:311",
+        "party_kind": "cms_chain",
+        "name_as_listed": "LIFE CARE CENTERS OF AMERICA",
+        "facilities": 224,
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "VA",
+          "WA",
+          "WY"
+        ],
+        "penalized_facilities": 91,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OR",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WY"
+        ],
+        "penalties": 139,
+        "fine_total": 3423973
+      },
+      {
+        "party": "cms_affiliation:524",
+        "party_kind": "cms_chain",
+        "name_as_listed": "TRILOGY HEALTH SERVICES",
+        "facilities": 223,
+        "states": [
+          "IN",
+          "KY",
+          "MI",
+          "OH",
+          "WI"
+        ],
+        "penalized_facilities": 44,
+        "penalized_states": [
+          "IN",
+          "KY",
+          "MI",
+          "OH",
+          "WI"
+        ],
+        "penalties": 63,
+        "fine_total": 1613594
+      },
+      {
+        "party": "cms_affiliation:360",
+        "party_kind": "cms_chain",
+        "name_as_listed": "MOMENTUM SKILLED SERVICES",
+        "facilities": 205,
+        "states": [
+          "CO",
+          "TX"
+        ],
+        "penalized_facilities": 141,
+        "penalized_states": [
+          "CO",
+          "TX"
+        ],
+        "penalties": 325,
+        "fine_total": 10459086
+      },
+      {
+        "party": "cms_affiliation:773",
+        "party_kind": "cms_chain",
+        "name_as_listed": "OPCO SKILLED MANAGEMENT",
+        "facilities": 191,
+        "states": [
+          "AZ",
+          "CO",
+          "MO",
+          "NM",
+          "TX"
+        ],
+        "penalized_facilities": 131,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "MO",
+          "NM",
+          "TX"
+        ],
+        "penalties": 303,
+        "fine_total": 8317177
+      },
+      {
+        "party": "cms_affiliation:193",
+        "party_kind": "cms_chain",
+        "name_as_listed": "EDURO HEALTHCARE",
+        "facilities": 190,
+        "states": [
+          "MT",
+          "ND",
+          "NM",
+          "SD",
+          "TN",
+          "TX",
+          "UT"
+        ],
+        "penalized_facilities": 129,
+        "penalized_states": [
+          "MT",
+          "ND",
+          "NM",
+          "SD",
+          "TN",
+          "TX",
+          "UT"
+        ],
+        "penalties": 322,
+        "fine_total": 8271169
+      },
+      {
+        "party": "cms_affiliation:237",
+        "party_kind": "cms_chain",
+        "name_as_listed": "GENESIS HEALTHCARE",
+        "facilities": 184,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "NV",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 105,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 228,
+        "fine_total": 7650912
+      },
+      {
+        "party": "cms_affiliation:33",
+        "party_kind": "cms_chain",
+        "name_as_listed": "AMERICAN SENIOR COMMUNITIES",
+        "facilities": 180,
+        "states": [
+          "CA",
+          "IN"
+        ],
+        "penalized_facilities": 36,
+        "penalized_states": [
+          "IN"
+        ],
+        "penalties": 45,
+        "fine_total": 1338252
+      },
+      {
+        "party": "cms_affiliation:153",
+        "party_kind": "cms_chain",
+        "name_as_listed": "COMMUNICARE HEALTH",
+        "facilities": 169,
+        "states": [
+          "IN",
+          "MD",
+          "OH",
+          "VA",
+          "WV"
+        ],
+        "penalized_facilities": 63,
+        "penalized_states": [
+          "IN",
+          "MD",
+          "OH",
+          "VA",
+          "WV"
+        ],
+        "penalties": 113,
+        "fine_total": 4188670
+      },
+      {
+        "party": "cms_affiliation:117",
+        "party_kind": "cms_chain",
+        "name_as_listed": "CASCADES HEALTHCARE",
+        "facilities": 164,
+        "states": [
+          "CA",
+          "ID",
+          "NE",
+          "TN",
+          "TX",
+          "UT",
+          "WA"
+        ],
+        "penalized_facilities": 107,
+        "penalized_states": [
+          "CA",
+          "ID",
+          "NE",
+          "TN",
+          "TX",
+          "UT"
+        ],
+        "penalties": 213,
+        "fine_total": 6352091
+      },
+      {
+        "party": "cms_affiliation:730",
+        "party_kind": "cms_chain",
+        "name_as_listed": "SLP OPERATIONS",
+        "facilities": 155,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 107,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 226,
+        "fine_total": 5902701
+      },
+      {
+        "party": "cms_affiliation:113",
+        "party_kind": "cms_chain",
+        "name_as_listed": "CARING HEALTHCARE GROUP",
+        "facilities": 141,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 108,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 241,
+        "fine_total": 6912949
+      },
+      {
+        "party": "cms_affiliation:495",
+        "party_kind": "cms_chain",
+        "name_as_listed": "STONEGATE SENIOR LIVING",
+        "facilities": 139,
+        "states": [
+          "OK",
+          "TX"
+        ],
+        "penalized_facilities": 98,
+        "penalized_states": [
+          "OK",
+          "TX"
+        ],
+        "penalties": 196,
+        "fine_total": 5835614
+      },
+      {
+        "party": "cms_affiliation:461",
+        "party_kind": "cms_chain",
+        "name_as_listed": "SABER HEALTHCARE GROUP",
+        "facilities": 123,
+        "states": [
+          "DE",
+          "NC",
+          "OH",
+          "PA",
+          "VA"
+        ],
+        "penalized_facilities": 64,
+        "penalized_states": [
+          "DE",
+          "NC",
+          "OH",
+          "PA",
+          "VA"
+        ],
+        "penalties": 113,
+        "fine_total": 2932302
+      },
+      {
+        "party": "cms_affiliation:257",
+        "party_kind": "cms_chain",
+        "name_as_listed": "HEALTH SERVICES MANAGEMENT",
+        "facilities": 119,
+        "states": [
+          "CA",
+          "FL",
+          "TX"
+        ],
+        "penalized_facilities": 84,
+        "penalized_states": [
+          "CA",
+          "FL",
+          "TX"
+        ],
+        "penalties": 161,
+        "fine_total": 4958060
+      },
+      {
+        "party": "cms_affiliation:100",
+        "party_kind": "cms_chain",
+        "name_as_listed": "CANTEX CONTINUING CARE",
+        "facilities": 116,
+        "states": [
+          "CO",
+          "TX"
+        ],
+        "penalized_facilities": 80,
+        "penalized_states": [
+          "CO",
+          "TX"
+        ],
+        "penalties": 164,
+        "fine_total": 4372701
+      },
+      {
+        "party": "cms_affiliation:425",
+        "party_kind": "cms_chain",
+        "name_as_listed": "PRIORITY MANAGEMENT",
+        "facilities": 108,
+        "states": [
+          "LA",
+          "TX"
+        ],
+        "penalized_facilities": 66,
+        "penalized_states": [
+          "LA",
+          "TX"
+        ],
+        "penalties": 147,
+        "fine_total": 4235521
+      }
+    ],
+    "top_organization": [
+      {
+        "party": "cms_associate:7416866603",
+        "party_kind": "organization",
+        "name_as_listed": "BKD, LLP",
+        "facilities": 323,
+        "states": [
+          "AZ",
+          "CA",
+          "FL",
+          "IA",
+          "IN",
+          "KS",
+          "KY",
+          "MO",
+          "MT",
+          "NC",
+          "NM",
+          "NY",
+          "OH",
+          "OK",
+          "PA",
+          "SD",
+          "TX",
+          "WI"
+        ],
+        "penalized_facilities": 124,
+        "penalized_states": [
+          "AZ",
+          "CA",
+          "IA",
+          "IN",
+          "KS",
+          "KY",
+          "MO",
+          "MT",
+          "NC",
+          "NM",
+          "OH",
+          "OK",
+          "TX",
+          "WI"
+        ],
+        "penalties": 250,
+        "fine_total": 7420966
+      },
+      {
+        "party": "cms_associate:3476460494",
+        "party_kind": "organization",
+        "name_as_listed": "THE ENSIGN GROUP INC",
+        "facilities": 280,
+        "states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "UT",
+          "WA",
+          "WI"
+        ],
+        "penalized_facilities": 121,
+        "penalized_states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WI"
+        ],
+        "penalties": 216,
+        "fine_total": 5109817
+      },
+      {
+        "party": "cms_associate:6103289202",
+        "party_kind": "organization",
+        "name_as_listed": "PACS HOLDINGS, LLC",
+        "facilities": 269,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 146,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 299,
+        "fine_total": 8395772
+      },
+      {
+        "party": "cms_associate:7911360011",
+        "party_kind": "organization",
+        "name_as_listed": "PACS GROUP, INC.",
+        "facilities": 266,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 145,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 306,
+        "fine_total": 8335929
+      },
+      {
+        "party": "cms_associate:6507151164",
+        "party_kind": "organization",
+        "name_as_listed": "REGENCY INTEGRATED HEALTH SERVICES LLC",
+        "facilities": 247,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 176,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 357,
+        "fine_total": 8947657
+      },
+      {
+        "party": "cms_associate:3173996279",
+        "party_kind": "organization",
+        "name_as_listed": "JACK AND NANCY DWYER WORKFORCE DEVELOPMENT CENTER INC",
+        "facilities": 241,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 172,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 347,
+        "fine_total": 8778947
+      },
+      {
+        "party": "cms_associate:0244753523",
+        "party_kind": "organization",
+        "name_as_listed": "CSV RHEA MANAGEMENT HOLDCO, LLC",
+        "facilities": 240,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 172,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 347,
+        "fine_total": 8778947
+      },
+      {
+        "party": "cms_associate:2264805365",
+        "party_kind": "organization",
+        "name_as_listed": "REGENCY TEXAS HOLDINGS LLC",
+        "facilities": 240,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 172,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 347,
+        "fine_total": 8778947
+      },
+      {
+        "party": "cms_associate:3173996378",
+        "party_kind": "organization",
+        "name_as_listed": "REG OPERATOR HOLDCO LLC",
+        "facilities": 240,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 172,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 347,
+        "fine_total": 8778947
+      },
+      {
+        "party": "cms_associate:5991163107",
+        "party_kind": "organization",
+        "name_as_listed": "DWD TX HOLDINGS LLC",
+        "facilities": 240,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 172,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 347,
+        "fine_total": 8778947
+      },
+      {
+        "party": "cms_associate:4284096413",
+        "party_kind": "organization",
+        "name_as_listed": "REG HG OPCO LLC",
+        "facilities": 237,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 170,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 345,
+        "fine_total": 8756051
+      },
+      {
+        "party": "cms_associate:6608783543",
+        "party_kind": "organization",
+        "name_as_listed": "LIFE CARE CENTERS OF AMERICA, INC.",
+        "facilities": 224,
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "VA",
+          "WA",
+          "WY"
+        ],
+        "penalized_facilities": 91,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OR",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WY"
+        ],
+        "penalties": 139,
+        "fine_total": 3423973
+      },
+      {
+        "party": "cms_associate:4789985847",
+        "party_kind": "organization",
+        "name_as_listed": "TRILOGY OPCO LLC",
+        "facilities": 209,
+        "states": [
+          "IN",
+          "KY",
+          "MI",
+          "OH",
+          "WI"
+        ],
+        "penalized_facilities": 39,
+        "penalized_states": [
+          "IN",
+          "KY",
+          "MI",
+          "OH",
+          "WI"
+        ],
+        "penalties": 51,
+        "fine_total": 1303390
+      },
+      {
+        "party": "cms_associate:8224339387",
+        "party_kind": "organization",
+        "name_as_listed": "TRILOGY HEALTHCARE HOLDINGS INC",
+        "facilities": 208,
+        "states": [
+          "IN",
+          "KY",
+          "MI",
+          "OH",
+          "WI"
+        ],
+        "penalized_facilities": 39,
+        "penalized_states": [
+          "IN",
+          "KY",
+          "MI",
+          "OH",
+          "WI"
+        ],
+        "penalties": 51,
+        "fine_total": 1303390
+      },
+      {
+        "party": "cms_associate:5294198396",
+        "party_kind": "organization",
+        "name_as_listed": "PROVIDENCE GROUP NH, LLC",
+        "facilities": 197,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 114,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 247,
+        "fine_total": 7023538
+      },
+      {
+        "party": "cms_associate:1759743818",
+        "party_kind": "organization",
+        "name_as_listed": "REG BRIDGE OPCO LLC",
+        "facilities": 196,
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "penalized_facilities": 140,
+        "penalized_states": [
+          "CA",
+          "TX"
+        ],
+        "penalties": 295,
+        "fine_total": 7027158
+      },
+      {
+        "party": "cms_associate:8527977792",
+        "party_kind": "organization",
+        "name_as_listed": "AMERICAN SENIOR COMMUNITIES LLC",
+        "facilities": 180,
+        "states": [
+          "CA",
+          "IN"
+        ],
+        "penalized_facilities": 36,
+        "penalized_states": [
+          "IN"
+        ],
+        "penalties": 45,
+        "fine_total": 1338252
+      },
+      {
+        "party": "cms_associate:9537066659",
+        "party_kind": "organization",
+        "name_as_listed": "STONEGATE SENIOR CARE , LP",
+        "facilities": 172,
+        "states": [
+          "CO",
+          "OK",
+          "TX"
+        ],
+        "penalized_facilities": 120,
+        "penalized_states": [
+          "CO",
+          "OK",
+          "TX"
+        ],
+        "penalties": 243,
+        "fine_total": 6624051
+      },
+      {
+        "party": "cms_associate:7911167341",
+        "party_kind": "organization",
+        "name_as_listed": "ZAC PROPERTIES XI LLC",
+        "facilities": 167,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 98,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 204,
+        "fine_total": 7027053
+      },
+      {
+        "party": "cms_associate:2961587720",
+        "party_kind": "organization",
+        "name_as_listed": "LTC CONSULTING SERVICES LLC",
+        "facilities": 166,
+        "states": [
+          "AR",
+          "CA",
+          "IL",
+          "IN",
+          "KY",
+          "WA"
+        ],
+        "penalized_facilities": 44,
+        "penalized_states": [
+          "AR",
+          "IL",
+          "IN",
+          "KY"
+        ],
+        "penalties": 75,
+        "fine_total": 2321059
+      },
+      {
+        "party": "cms_associate:1456511880",
+        "party_kind": "organization",
+        "name_as_listed": "HCCF MANAGEMENT GROUP XI LLC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:1759570526",
+        "party_kind": "organization",
+        "name_as_listed": "GEN OPERATIONS I LLC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:2769671536",
+        "party_kind": "organization",
+        "name_as_listed": "GEN OPERATIONS II LLC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:6507774304",
+        "party_kind": "organization",
+        "name_as_listed": "SUN HEALTHCARE GROUP INC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:3577752344",
+        "party_kind": "organization",
+        "name_as_listed": "FC-GEN OPERATIONS INVESTMENT LLC",
+        "facilities": 163,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 96,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 192,
+        "fine_total": 6649829
+      }
+    ],
+    "individuals_note": "Individuals (officers, directors, managing employees, owners) are counted, not ranked, in this report."
+  },
+  "parties_with_penalized_facilities_in_more_than_one_state": {
+    "count": 3638,
+    "count_by_kind": {
+      "cms_chain": 228,
+      "individual": 2312,
+      "organization": 1098
+    },
+    "top_cms_chain": [
+      {
+        "party": "cms_affiliation:311",
+        "party_kind": "cms_chain",
+        "name_as_listed": "LIFE CARE CENTERS OF AMERICA",
+        "facilities": 224,
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "VA",
+          "WA",
+          "WY"
+        ],
+        "penalized_facilities": 91,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OR",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WY"
+        ],
+        "penalties": 139,
+        "fine_total": 3423973
+      },
+      {
+        "party": "cms_affiliation:507",
+        "party_kind": "cms_chain",
+        "name_as_listed": "THE ENSIGN GROUP",
+        "facilities": 777,
+        "states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "UT",
+          "WA",
+          "WI"
+        ],
+        "penalized_facilities": 460,
+        "penalized_states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "UT",
+          "WA",
+          "WI"
+        ],
+        "penalties": 947,
+        "fine_total": 25108893
+      },
+      {
+        "party": "cms_affiliation:237",
+        "party_kind": "cms_chain",
+        "name_as_listed": "GENESIS HEALTHCARE",
+        "facilities": 184,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "NV",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 105,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 228,
+        "fine_total": 7650912
+      },
+      {
+        "party": "cms_affiliation:690",
+        "party_kind": "cms_chain",
+        "name_as_listed": "PACS GROUP",
+        "facilities": 279,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 149,
+        "penalized_states": [
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 314,
+        "fine_total": 8597157
+      },
+      {
+        "party": "cms_affiliation:312",
+        "party_kind": "cms_chain",
+        "name_as_listed": "LIFE CARE SERVICES",
+        "facilities": 77,
+        "states": [
+          "AZ",
+          "CA",
+          "CT",
+          "FL",
+          "GA",
+          "IA",
+          "IL",
+          "IN",
+          "MD",
+          "MI",
+          "MN",
+          "NC",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WI"
+        ],
+        "penalized_facilities": 23,
+        "penalized_states": [
+          "CT",
+          "FL",
+          "GA",
+          "IA",
+          "IL",
+          "IN",
+          "MI",
+          "NC",
+          "SC",
+          "TN",
+          "TX",
+          "WI"
+        ],
+        "penalties": 43,
+        "fine_total": 1089372
+      },
+      {
+        "party": "cms_affiliation:157",
+        "party_kind": "cms_chain",
+        "name_as_listed": "COMPLETE CARE",
+        "facilities": 85,
+        "states": [
+          "CT",
+          "DE",
+          "IL",
+          "MD",
+          "NJ",
+          "PA",
+          "WI",
+          "WV"
+        ],
+        "penalized_facilities": 47,
+        "penalized_states": [
+          "CT",
+          "DE",
+          "IL",
+          "MD",
+          "NJ",
+          "PA",
+          "WI",
+          "WV"
+        ],
+        "penalties": 84,
+        "fine_total": 1901392
+      },
+      {
+        "party": "cms_affiliation:364",
+        "party_kind": "cms_chain",
+        "name_as_listed": "NATIONAL HEALTHCARE CORPORATION",
+        "facilities": 72,
+        "states": [
+          "AL",
+          "GA",
+          "KY",
+          "MO",
+          "NC",
+          "SC",
+          "TN",
+          "VA"
+        ],
+        "penalized_facilities": 26,
+        "penalized_states": [
+          "AL",
+          "GA",
+          "KY",
+          "MO",
+          "NC",
+          "SC",
+          "TN",
+          "VA"
+        ],
+        "penalties": 39,
+        "fine_total": 1183234
+      },
+      {
+        "party": "cms_affiliation:231",
+        "party_kind": "cms_chain",
+        "name_as_listed": "FUNDAMENTAL HEALTHCARE",
+        "facilities": 356,
+        "states": [
+          "CA",
+          "CO",
+          "IN",
+          "MD",
+          "NV",
+          "SC",
+          "TX",
+          "WI"
+        ],
+        "penalized_facilities": 236,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "IN",
+          "MD",
+          "NV",
+          "SC",
+          "TX"
+        ],
+        "penalties": 479,
+        "fine_total": 12632327
+      },
+      {
+        "party": "cms_affiliation:193",
+        "party_kind": "cms_chain",
+        "name_as_listed": "EDURO HEALTHCARE",
+        "facilities": 190,
+        "states": [
+          "MT",
+          "ND",
+          "NM",
+          "SD",
+          "TN",
+          "TX",
+          "UT"
+        ],
+        "penalized_facilities": 129,
+        "penalized_states": [
+          "MT",
+          "ND",
+          "NM",
+          "SD",
+          "TN",
+          "TX",
+          "UT"
+        ],
+        "penalties": 322,
+        "fine_total": 8271169
+      },
+      {
+        "party": "cms_affiliation:726",
+        "party_kind": "cms_chain",
+        "name_as_listed": "GOOD SAMARITAN SOCIETY",
+        "facilities": 92,
+        "states": [
+          "CO",
+          "FL",
+          "HI",
+          "IA",
+          "KS",
+          "MN",
+          "ND",
+          "NE",
+          "SD"
+        ],
+        "penalized_facilities": 48,
+        "penalized_states": [
+          "CO",
+          "IA",
+          "KS",
+          "MN",
+          "ND",
+          "NE",
+          "SD"
+        ],
+        "penalties": 94,
+        "fine_total": 2244003
+      },
+      {
+        "party": "cms_affiliation:48",
+        "party_kind": "cms_chain",
+        "name_as_listed": "ASCENSION LIVING",
+        "facilities": 66,
+        "states": [
+          "DC",
+          "IL",
+          "IN",
+          "KS",
+          "NY",
+          "TN",
+          "TX",
+          "WI"
+        ],
+        "penalized_facilities": 18,
+        "penalized_states": [
+          "DC",
+          "IL",
+          "IN",
+          "KS",
+          "TN",
+          "TX",
+          "WI"
+        ],
+        "penalties": 49,
+        "fine_total": 1492891
+      },
+      {
+        "party": "cms_affiliation:205",
+        "party_kind": "cms_chain",
+        "name_as_listed": "EPHRAM LAHASKY",
+        "facilities": 22,
+        "states": [
+          "AL",
+          "GA",
+          "MA",
+          "MD",
+          "MN",
+          "NH",
+          "NY",
+          "OH",
+          "TN"
+        ],
+        "penalized_facilities": 15,
+        "penalized_states": [
+          "AL",
+          "MA",
+          "MD",
+          "MN",
+          "NY",
+          "OH",
+          "TN"
+        ],
+        "penalties": 44,
+        "fine_total": 1912306
+      },
+      {
+        "party": "cms_affiliation:151",
+        "party_kind": "cms_chain",
+        "name_as_listed": "COMMONSPIRIT HEALTH",
+        "facilities": 18,
+        "states": [
+          "CA",
+          "CO",
+          "IA",
+          "KY",
+          "MN",
+          "ND",
+          "OH",
+          "WA",
+          "WI"
+        ],
+        "penalized_facilities": 10,
+        "penalized_states": [
+          "CA",
+          "IA",
+          "KY",
+          "MN",
+          "ND",
+          "OH",
+          "WI"
+        ],
+        "penalties": 25,
+        "fine_total": 1108829
+      },
+      {
+        "party": "cms_affiliation:11",
+        "party_kind": "cms_chain",
+        "name_as_listed": "ADVANCED HEALTH CARE",
+        "facilities": 26,
+        "states": [
+          "AZ",
+          "CO",
+          "ID",
+          "KS",
+          "NM",
+          "NV",
+          "OH",
+          "PA",
+          "TN",
+          "TX",
+          "UT"
+        ],
+        "penalized_facilities": 7,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "KS",
+          "NM",
+          "NV",
+          "PA",
+          "TN"
+        ],
+        "penalties": 10,
+        "fine_total": 195214
+      },
+      {
+        "party": "cms_affiliation:117",
+        "party_kind": "cms_chain",
+        "name_as_listed": "CASCADES HEALTHCARE",
+        "facilities": 164,
+        "states": [
+          "CA",
+          "ID",
+          "NE",
+          "TN",
+          "TX",
+          "UT",
+          "WA"
+        ],
+        "penalized_facilities": 107,
+        "penalized_states": [
+          "CA",
+          "ID",
+          "NE",
+          "TN",
+          "TX",
+          "UT"
+        ],
+        "penalties": 213,
+        "fine_total": 6352091
+      },
+      {
+        "party": "cms_affiliation:846",
+        "party_kind": "cms_chain",
+        "name_as_listed": "EVERGREEN HEALTHCARE GROUP",
+        "facilities": 48,
+        "states": [
+          "MT",
+          "NV",
+          "OR",
+          "SD",
+          "WA",
+          "WY"
+        ],
+        "penalized_facilities": 42,
+        "penalized_states": [
+          "MT",
+          "NV",
+          "OR",
+          "SD",
+          "WA",
+          "WY"
+        ],
+        "penalties": 99,
+        "fine_total": 2425386
+      },
+      {
+        "party": "cms_affiliation:336",
+        "party_kind": "cms_chain",
+        "name_as_listed": "MARQUIS HEALTH SERVICES",
+        "facilities": 91,
+        "states": [
+          "FL",
+          "IL",
+          "MA",
+          "MD",
+          "NH",
+          "NJ",
+          "PA",
+          "RI",
+          "VA"
+        ],
+        "penalized_facilities": 48,
+        "penalized_states": [
+          "MA",
+          "MD",
+          "NJ",
+          "PA",
+          "RI",
+          "VA"
+        ],
+        "penalties": 95,
+        "fine_total": 2789074
+      },
+      {
+        "party": "cms_affiliation:580",
+        "party_kind": "cms_chain",
+        "name_as_listed": "SIMCHA HYMAN & NAFTALI ZANZIPER",
+        "facilities": 73,
+        "states": [
+          "FL",
+          "KY",
+          "NC",
+          "OH",
+          "TN",
+          "VA"
+        ],
+        "penalized_facilities": 28,
+        "penalized_states": [
+          "FL",
+          "KY",
+          "NC",
+          "OH",
+          "TN",
+          "VA"
+        ],
+        "penalties": 57,
+        "fine_total": 1534278
+      },
+      {
+        "party": "cms_affiliation:279",
+        "party_kind": "cms_chain",
+        "name_as_listed": "IGNITE MEDICAL RESORTS",
+        "facilities": 23,
+        "states": [
+          "IL",
+          "IN",
+          "KS",
+          "MO",
+          "OK",
+          "TX"
+        ],
+        "penalized_facilities": 12,
+        "penalized_states": [
+          "IL",
+          "IN",
+          "KS",
+          "MO",
+          "OK",
+          "TX"
+        ],
+        "penalties": 30,
+        "fine_total": 591048
+      },
+      {
+        "party": "cms_affiliation:614",
+        "party_kind": "cms_chain",
+        "name_as_listed": "VENZA CARE MANAGEMENT",
+        "facilities": 29,
+        "states": [
+          "AL",
+          "DE",
+          "KY",
+          "LA",
+          "MD",
+          "NC",
+          "TN"
+        ],
+        "penalized_facilities": 10,
+        "penalized_states": [
+          "AL",
+          "DE",
+          "KY",
+          "LA",
+          "NC",
+          "TN"
+        ],
+        "penalties": 19,
+        "fine_total": 803411
+      },
+      {
+        "party": "cms_affiliation:756",
+        "party_kind": "cms_chain",
+        "name_as_listed": "ERICKSON SENIOR LIVING",
+        "facilities": 17,
+        "states": [
+          "CO",
+          "FL",
+          "KS",
+          "MA",
+          "MD",
+          "MI",
+          "NJ",
+          "PA",
+          "TX",
+          "VA"
+        ],
+        "penalized_facilities": 8,
+        "penalized_states": [
+          "MA",
+          "MD",
+          "NJ",
+          "PA",
+          "TX",
+          "VA"
+        ],
+        "penalties": 12,
+        "fine_total": 423463
+      },
+      {
+        "party": "cms_affiliation:315",
+        "party_kind": "cms_chain",
+        "name_as_listed": "LIFESPACE COMMUNITIES",
+        "facilities": 16,
+        "states": [
+          "FL",
+          "IL",
+          "KS",
+          "MN",
+          "PA",
+          "TX",
+          "WI"
+        ],
+        "penalized_facilities": 9,
+        "penalized_states": [
+          "FL",
+          "IL",
+          "KS",
+          "MN",
+          "TX",
+          "WI"
+        ],
+        "penalties": 11,
+        "fine_total": 278796
+      },
+      {
+        "party": "cms_affiliation:370",
+        "party_kind": "cms_chain",
+        "name_as_listed": "NEXION HEALTH",
+        "facilities": 420,
+        "states": [
+          "CA",
+          "CO",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "penalized_facilities": 290,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "LA",
+          "MS",
+          "TX"
+        ],
+        "penalties": 646,
+        "fine_total": 19301475
+      },
+      {
+        "party": "cms_affiliation:773",
+        "party_kind": "cms_chain",
+        "name_as_listed": "OPCO SKILLED MANAGEMENT",
+        "facilities": 191,
+        "states": [
+          "AZ",
+          "CO",
+          "MO",
+          "NM",
+          "TX"
+        ],
+        "penalized_facilities": 131,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "MO",
+          "NM",
+          "TX"
+        ],
+        "penalties": 303,
+        "fine_total": 8317177
+      },
+      {
+        "party": "cms_affiliation:153",
+        "party_kind": "cms_chain",
+        "name_as_listed": "COMMUNICARE HEALTH",
+        "facilities": 169,
+        "states": [
+          "IN",
+          "MD",
+          "OH",
+          "VA",
+          "WV"
+        ],
+        "penalized_facilities": 63,
+        "penalized_states": [
+          "IN",
+          "MD",
+          "OH",
+          "VA",
+          "WV"
+        ],
+        "penalties": 113,
+        "fine_total": 4188670
+      }
+    ],
+    "top_organization": [
+      {
+        "party": "cms_associate:6608783543",
+        "party_kind": "organization",
+        "name_as_listed": "LIFE CARE CENTERS OF AMERICA, INC.",
+        "facilities": 224,
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "VA",
+          "WA",
+          "WY"
+        ],
+        "penalized_facilities": 91,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OR",
+          "RI",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WY"
+        ],
+        "penalties": 139,
+        "fine_total": 3423973
+      },
+      {
+        "party": "cms_associate:7911167341",
+        "party_kind": "organization",
+        "name_as_listed": "ZAC PROPERTIES XI LLC",
+        "facilities": 167,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 98,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 204,
+        "fine_total": 7027053
+      },
+      {
+        "party": "cms_associate:7517340771",
+        "party_kind": "organization",
+        "name_as_listed": "WELLTOWER OP LLC",
+        "facilities": 155,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 92,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 196,
+        "fine_total": 6836563
+      },
+      {
+        "party": "cms_associate:1456511880",
+        "party_kind": "organization",
+        "name_as_listed": "HCCF MANAGEMENT GROUP XI LLC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:1759570526",
+        "party_kind": "organization",
+        "name_as_listed": "GEN OPERATIONS I LLC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:2769671536",
+        "party_kind": "organization",
+        "name_as_listed": "GEN OPERATIONS II LLC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:5799080073",
+        "party_kind": "organization",
+        "name_as_listed": "SUNDANCE REHABILITATION HOLDCO INC",
+        "facilities": 158,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 91,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6511414
+      },
+      {
+        "party": "cms_associate:6507774304",
+        "party_kind": "organization",
+        "name_as_listed": "SUN HEALTHCARE GROUP INC",
+        "facilities": 165,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 97,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 193,
+        "fine_total": 6658110
+      },
+      {
+        "party": "cms_associate:3577752344",
+        "party_kind": "organization",
+        "name_as_listed": "FC-GEN OPERATIONS INVESTMENT LLC",
+        "facilities": 163,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 96,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 192,
+        "fine_total": 6649829
+      },
+      {
+        "party": "cms_associate:6305035171",
+        "party_kind": "organization",
+        "name_as_listed": "GENESIS HEALTHCARE LLC",
+        "facilities": 163,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 96,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 192,
+        "fine_total": 6635548
+      },
+      {
+        "party": "cms_associate:7810077864",
+        "party_kind": "organization",
+        "name_as_listed": "SKILLED HEALTHCARE GROUP INC",
+        "facilities": 161,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 94,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 190,
+        "fine_total": 6413976
+      },
+      {
+        "party": "cms_associate:9830415306",
+        "party_kind": "organization",
+        "name_as_listed": "GENESIS HOLDINGS LLC",
+        "facilities": 152,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 89,
+        "penalized_states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "TN",
+          "TX",
+          "VA",
+          "VT",
+          "WA",
+          "WV"
+        ],
+        "penalties": 176,
+        "fine_total": 5961181
+      },
+      {
+        "party": "cms_associate:2769485218",
+        "party_kind": "organization",
+        "name_as_listed": "DEVELOPERS INVESTMENT COMPANY INC",
+        "facilities": 121,
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "ID",
+          "IN",
+          "KS",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WY"
+        ],
+        "penalized_facilities": 47,
+        "penalized_states": [
+          "AZ",
+          "CO",
+          "FL",
+          "ID",
+          "IN",
+          "KY",
+          "MA",
+          "MI",
+          "MO",
+          "NC",
+          "NE",
+          "NM",
+          "NV",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 73,
+        "fine_total": 2106061
+      },
+      {
+        "party": "cms_associate:3476460494",
+        "party_kind": "organization",
+        "name_as_listed": "THE ENSIGN GROUP INC",
+        "facilities": 280,
+        "states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "UT",
+          "WA",
+          "WI"
+        ],
+        "penalized_facilities": 121,
+        "penalized_states": [
+          "AK",
+          "AL",
+          "AZ",
+          "CA",
+          "CO",
+          "IA",
+          "ID",
+          "KS",
+          "NE",
+          "NV",
+          "OR",
+          "SC",
+          "TN",
+          "TX",
+          "WA",
+          "WI"
+        ],
+        "penalties": 216,
+        "fine_total": 5109817
+      },
+      {
+        "party": "cms_associate:7911360011",
+        "party_kind": "organization",
+        "name_as_listed": "PACS GROUP, INC.",
+        "facilities": 266,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 145,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 306,
+        "fine_total": 8335929
+      },
+      {
+        "party": "cms_associate:6103289202",
+        "party_kind": "organization",
+        "name_as_listed": "PACS HOLDINGS, LLC",
+        "facilities": 269,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 146,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 299,
+        "fine_total": 8395772
+      },
+      {
+        "party": "cms_associate:7416866603",
+        "party_kind": "organization",
+        "name_as_listed": "BKD, LLP",
+        "facilities": 323,
+        "states": [
+          "AZ",
+          "CA",
+          "FL",
+          "IA",
+          "IN",
+          "KS",
+          "KY",
+          "MO",
+          "MT",
+          "NC",
+          "NM",
+          "NY",
+          "OH",
+          "OK",
+          "PA",
+          "SD",
+          "TX",
+          "WI"
+        ],
+        "penalized_facilities": 124,
+        "penalized_states": [
+          "AZ",
+          "CA",
+          "IA",
+          "IN",
+          "KS",
+          "KY",
+          "MO",
+          "MT",
+          "NC",
+          "NM",
+          "OH",
+          "OK",
+          "TX",
+          "WI"
+        ],
+        "penalties": 250,
+        "fine_total": 7420966
+      },
+      {
+        "party": "cms_associate:5294198396",
+        "party_kind": "organization",
+        "name_as_listed": "PROVIDENCE GROUP NH, LLC",
+        "facilities": 197,
+        "states": [
+          "AK",
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalized_facilities": 114,
+        "penalized_states": [
+          "CA",
+          "CO",
+          "ID",
+          "KS",
+          "KY",
+          "MO",
+          "NV",
+          "OH",
+          "OR",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "WA"
+        ],
+        "penalties": 247,
+        "fine_total": 7023538
+      },
+      {
+        "party": "cms_associate:2668509902",
+        "party_kind": "organization",
+        "name_as_listed": "BLACKROCK INC",
+        "facilities": 94,
+        "states": [
+          "AL",
+          "CO",
+          "FL",
+          "GA",
+          "IL",
+          "KY",
+          "ME",
+          "MO",
+          "NC",
+          "OH",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "VA"
+        ],
+        "penalized_facilities": 35,
+        "penalized_states": [
+          "AL",
+          "CO",
+          "FL",
+          "GA",
+          "IL",
+          "KY",
+          "ME",
+          "MO",
+          "NC",
+          "SC",
+          "TN",
+          "VA"
+        ],
+        "penalties": 63,
+        "fine_total": 1517615
+      },
+      {
+        "party": "cms_associate:4284807678",
+        "party_kind": "organization",
+        "name_as_listed": "THE VANGUARD GROUP INC",
+        "facilities": 93,
+        "states": [
+          "AL",
+          "CO",
+          "FL",
+          "GA",
+          "KY",
+          "ME",
+          "MI",
+          "MO",
+          "NC",
+          "OH",
+          "PA",
+          "SC",
+          "TN",
+          "TX",
+          "VA"
+        ],
+        "penalized_facilities": 33,
+        "penalized_states": [
+          "AL",
+          "CO",
+          "FL",
+          "GA",
+          "KY",
+          "ME",
+          "MO",
+          "NC",
+          "SC",
+          "TN",
+          "TX",
+          "VA"
+        ],
+        "penalties": 55,
+        "fine_total": 1449163
+      },
+      {
+        "party": "cms_associate:8921039223",
+        "party_kind": "organization",
+        "name_as_listed": "HEALTH CARE REIT",
+        "facilities": 50,
+        "states": [
+          "AL",
+          "CA",
+          "FL",
+          "MD",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "TN",
+          "TX",
+          "VA",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 27,
+        "penalized_states": [
+          "AL",
+          "MD",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "TN",
+          "TX",
+          "VA",
+          "WA",
+          "WV"
+        ],
+        "penalties": 55,
+        "fine_total": 2473086
+      },
+      {
+        "party": "cms_associate:9537243274",
+        "party_kind": "organization",
+        "name_as_listed": "GHC HOLDINGS LLC",
+        "facilities": 117,
+        "states": [
+          "AL",
+          "CA",
+          "DE",
+          "MD",
+          "ME",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "VA",
+          "VT",
+          "WV"
+        ],
+        "penalized_facilities": 67,
+        "penalized_states": [
+          "CA",
+          "DE",
+          "ME",
+          "NH",
+          "NJ",
+          "NM",
+          "PA",
+          "RI",
+          "VA",
+          "VT",
+          "WV"
+        ],
+        "penalties": 139,
+        "fine_total": 3999130
+      },
+      {
+        "party": "cms_associate:3577472711",
+        "party_kind": "organization",
+        "name_as_listed": "LIFE CARE SERVICES",
+        "facilities": 98,
+        "states": [
+          "AL",
+          "AZ",
+          "CA",
+          "CT",
+          "FL",
+          "GA",
+          "IA",
+          "IL",
+          "IN",
+          "MD",
+          "MI",
+          "MN",
+          "NC",
+          "OR",
+          "PA",
+          "SC",
+          "TX",
+          "VA",
+          "WA",
+          "WI"
+        ],
+        "penalized_facilities": 27,
+        "penalized_states": [
+          "CT",
+          "FL",
+          "GA",
+          "IL",
+          "IN",
+          "MI",
+          "MN",
+          "NC",
+          "SC",
+          "TX",
+          "WI"
+        ],
+        "penalties": 49,
+        "fine_total": 1103695
+      },
+      {
+        "party": "cms_associate:2961691308",
+        "party_kind": "organization",
+        "name_as_listed": "FC GEN OPERATIONS INVESTMENT LLC",
+        "facilities": 32,
+        "states": [
+          "AL",
+          "CA",
+          "MD",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "TN",
+          "TX",
+          "WA",
+          "WV"
+        ],
+        "penalized_facilities": 19,
+        "penalized_states": [
+          "AL",
+          "MD",
+          "NC",
+          "NH",
+          "NJ",
+          "NM",
+          "TN",
+          "TX",
+          "WA",
+          "WV"
+        ],
+        "penalties": 42,
+        "fine_total": 2039438
+      },
+      {
+        "party": "cms_associate:8426229584",
+        "party_kind": "organization",
+        "name_as_listed": "CIBC BANK USA",
+        "facilities": 154,
+        "states": [
+          "CA",
+          "IL",
+          "KS",
+          "KY",
+          "MA",
+          "MD",
+          "MI",
+          "MN",
+          "OH",
+          "PA",
+          "TX",
+          "VT",
+          "WI"
+        ],
+        "penalized_facilities": 93,
+        "penalized_states": [
+          "CA",
+          "IL",
+          "KS",
+          "MD",
+          "MN",
+          "PA",
+          "TX",
+          "VT",
+          "WI"
+        ],
+        "penalties": 203,
+        "fine_total": 5906053
+      }
+    ],
+    "individuals_note": "Individuals (officers, directors, managing employees, owners) are counted, not ranked, in this report."
+  },
+  "shared_listed_addresses": {
+    "note": "Shared detail, not identity: these organization owners list the same address after normalization atlas.listed_address.v1.",
+    "count": 3275,
+    "top": [
+      {
+        "address": "listed_address:229 ROUTE 70||TOMS RIVER|NJ|08755",
+        "party_count": 658,
+        "parties": [
+          {
+            "party": "cms_associate:0042716383",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042720013",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042722779",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042736217",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042736225",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042736373",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042791519",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143705301",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143732909",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143733543",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:1777 AVENUE OF THE STATES|STE 204|LAKEWOOD|NJ|08701",
+        "party_count": 507,
+        "parties": [
+          {
+            "party": "cms_associate:0042709503",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042764086",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042774549",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042774697",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042781577",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143719609",
+            "name_as_listed": "PALMER AVENUE SNF OPERATIONS HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0143780510",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143783233",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143784082",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143784983",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:101 E STATE ST||KENNETT SQUARE|PA|19348",
+        "party_count": 408,
+        "parties": [
+          {
+            "party": "cms_associate:0042723124",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042728453",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042732216",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042732398",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042738023",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143131342",
+            "name_as_listed": "SUMMIT CARE LLC"
+          },
+          {
+            "party": "cms_associate:0143483354",
+            "name_as_listed": "GENESIS OMG OPERATIONS LLC"
+          },
+          {
+            "party": "cms_associate:0143706960",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143730051",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143740241",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:7080 SW FIR LOOP|STE 100|PORTLAND|OR|97223",
+        "party_count": 373,
+        "parties": [
+          {
+            "party": "cms_associate:0042723678",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042771503",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143706200",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143707810",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143798025",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244727717",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345711289",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345720678",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345733895",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345765376",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:338 WHITESVILLE RD||JACKSON|NJ|08527",
+        "party_count": 323,
+        "parties": [
+          {
+            "party": "cms_associate:0042655045",
+            "name_as_listed": "741 S BENEVA RD OPCO HOLDCO LLC"
+          },
+          {
+            "party": "cms_associate:0042721268",
+            "name_as_listed": "1215 ASHBY PROPERTY OWNER, LLC"
+          },
+          {
+            "party": "cms_associate:0042763781",
+            "name_as_listed": "4200 SHEPHERD LN PROPERTY OWNER LLC"
+          },
+          {
+            "party": "cms_associate:0042785230",
+            "name_as_listed": "5437 EISENHAUSER RD OPCO, LLC"
+          },
+          {
+            "party": "cms_associate:0042790073",
+            "name_as_listed": "1200 7TH ST NW OPCO, LLC"
+          },
+          {
+            "party": "cms_associate:0143672709",
+            "name_as_listed": "13TH ROAD PARENT LLC"
+          },
+          {
+            "party": "cms_associate:0143707778",
+            "name_as_listed": "1637 N KING ST OPCO, LLC"
+          },
+          {
+            "party": "cms_associate:0143775502",
+            "name_as_listed": "6621 DAN DANCIGER RD OPCO LLC"
+          },
+          {
+            "party": "cms_associate:0244673895",
+            "name_as_listed": "15TH STREET EAST SNF PARENT LLC"
+          },
+          {
+            "party": "cms_associate:0244738631",
+            "name_as_listed": "13905 FM 2710 PROPERTY OWNER, LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:1608 ROUTE 88|STE 200|BRICK|NJ|08724",
+        "party_count": 306,
+        "parties": [
+          {
+            "party": "cms_associate:0042615635",
+            "name_as_listed": "TRYKO NEXGEN HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0042725707",
+            "name_as_listed": "PALM SPRINGS PROPERTY LLC"
+          },
+          {
+            "party": "cms_associate:0244734440",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244744621",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345725107",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345733622",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345742581",
+            "name_as_listed": "ROCK GLEN HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0345748463",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446642912",
+            "name_as_listed": "SORA KOHN FAM TR UAD 120120"
+          },
+          {
+            "party": "cms_associate:0446739262",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:3570 KEITH ST NW||CLEVELAND|TN|37312",
+        "party_count": 281,
+        "parties": [
+          {
+            "party": "cms_associate:0042714917",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042733180",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042788861",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143735076",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143741850",
+            "name_as_listed": "FORT MORGAN MEDICAL, INC."
+          },
+          {
+            "party": "cms_associate:0143741983",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143743583",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143747089",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244745313",
+            "name_as_listed": "FAIRLAWN MEDICAL, INC."
+          },
+          {
+            "party": "cms_associate:0345739249",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:1777 AVENUE OF THE STATES|STE 102|LAKEWOOD|NJ|08701",
+        "party_count": 250,
+        "parties": [
+          {
+            "party": "cms_associate:0042717340",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143732511",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143732578",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143735688",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244727915",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244734622",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345743159",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345754529",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446754774",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446765333",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:10123 ALLIANCE RD||BLUE ASH|OH|45242",
+        "party_count": 240,
+        "parties": [
+          {
+            "party": "cms_associate:0042433294",
+            "name_as_listed": "RONALD S WILHEIM 2012 SPOUSAL TRUST"
+          },
+          {
+            "party": "cms_associate:0042678047",
+            "name_as_listed": "WV AMFM OP CO., LLC"
+          },
+          {
+            "party": "cms_associate:0042706400",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042711756",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042724270",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143586602",
+            "name_as_listed": "LAKES MGT CO LLC"
+          },
+          {
+            "party": "cms_associate:0143718270",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143721852",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244723898",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244731073",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:4500 DORR ST||TOLEDO|OH|43615",
+        "party_count": 237,
+        "parties": [
+          {
+            "party": "cms_associate:0042706038",
+            "name_as_listed": "214 JONES RD PROPERTY OWNER LLC"
+          },
+          {
+            "party": "cms_associate:0042797623",
+            "name_as_listed": "814 E LINCOLN AVE PROPCO LLC"
+          },
+          {
+            "party": "cms_associate:0143707422",
+            "name_as_listed": "1001 E ALEX BELL ROAD OH OWNER LLC"
+          },
+          {
+            "party": "cms_associate:0143716092",
+            "name_as_listed": "STROUDSBURG HEALTH INVESTORS"
+          },
+          {
+            "party": "cms_associate:0244784700",
+            "name_as_listed": "6050 HOSPITAL DR PROPERTY OWNER LLC"
+          },
+          {
+            "party": "cms_associate:0244798528",
+            "name_as_listed": "2001 KENNEDY STREET PROPCO LLC"
+          },
+          {
+            "party": "cms_associate:0345742300",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345742334",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345760013",
+            "name_as_listed": "SNF OH HOLDCO LLC"
+          },
+          {
+            "party": "cms_associate:0446726343",
+            "name_as_listed": "1400 N MAIN ST PROPERTY OWNER LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:4525 WILSHIRE BLVD|STE 210|LOS ANGELES|CA|90010",
+        "party_count": 226,
+        "parties": [
+          {
+            "party": "cms_associate:0042716219",
+            "name_as_listed": "2129 SKYLINE DRIVE TX, LLC"
+          },
+          {
+            "party": "cms_associate:0042718413",
+            "name_as_listed": "806 W MAPLE STREET NM, LLC"
+          },
+          {
+            "party": "cms_associate:0042720997",
+            "name_as_listed": "CONTINUUM REHAB GROUP LLC"
+          },
+          {
+            "party": "cms_associate:0042727695",
+            "name_as_listed": "1400 N SILVER STREET NM, LLC"
+          },
+          {
+            "party": "cms_associate:0042727885",
+            "name_as_listed": "3825 VILLAGE CREEK ROAD, LLC"
+          },
+          {
+            "party": "cms_associate:0042740623",
+            "name_as_listed": "WHITE ACRES WELLNESS & REHABILITATION, LLC"
+          },
+          {
+            "party": "cms_associate:0143722330",
+            "name_as_listed": "BRENTWOOD 1-3 NURSING AND REHAB, LLC"
+          },
+          {
+            "party": "cms_associate:0244728038",
+            "name_as_listed": "3505 BUCKNER BRENTWOOD 4, LLC"
+          },
+          {
+            "party": "cms_associate:0345709879",
+            "name_as_listed": "1351 SADLER DRIVE TX LLC"
+          },
+          {
+            "party": "cms_associate:0345758470",
+            "name_as_listed": "OREGON REALTY, LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:29222 RANCHO VIEJO RD|STE 127|SAN JUAN CAPISTRANO|CA|92675",
+        "party_count": 208,
+        "parties": [
+          {
+            "party": "cms_associate:0042575037",
+            "name_as_listed": "ALICE BRANCH HEALTHCARE INC"
+          },
+          {
+            "party": "cms_associate:0042770505",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042789042",
+            "name_as_listed": "BANDERA HWY HEALTH HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0042789687",
+            "name_as_listed": "HILLTOP ROAD HEALTH HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0143799502",
+            "name_as_listed": "WEST MULBERRY HEALTH HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0345744850",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0547767188",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0547785198",
+            "name_as_listed": "STANDARD BEARER HEALTHCARE OP LP"
+          },
+          {
+            "party": "cms_associate:0648275800",
+            "name_as_listed": "KEYSTONE CARE LLC"
+          },
+          {
+            "party": "cms_associate:0648311928",
+            "name_as_listed": "FLAGSTONE HEALTHCARE CENTRAL LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:303 INTERNATIONAL CIR|STE 200|HUNT VALLEY|MD|21030",
+        "party_count": 192,
+        "parties": [
+          {
+            "party": "cms_associate:0042715856",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042718710",
+            "name_as_listed": "FC ENCORE MERIDIAN, LLC"
+          },
+          {
+            "party": "cms_associate:0143719799",
+            "name_as_listed": "OHI ASSET (VA) NORFOLK, LLC"
+          },
+          {
+            "party": "cms_associate:0143733147",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143745455",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244726453",
+            "name_as_listed": "OHI ASSET (NC) MOCKSVILLE -1304 MADISON ROAD, 1.P"
+          },
+          {
+            "party": "cms_associate:0244733251",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244738540",
+            "name_as_listed": "OHI ASSET (MD) FORESTVILLE, LLC"
+          },
+          {
+            "party": "cms_associate:0345240693",
+            "name_as_listed": "AVIV HEALTHCARE PROPERTIES OPERATING PARTNERSHIP I LP"
+          },
+          {
+            "party": "cms_associate:0446764666",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:233 S WACKER DR|STE 8400|CHICAGO|IL|60606",
+        "party_count": 190,
+        "parties": [
+          {
+            "party": "cms_associate:0042707572",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042711566",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143721662",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244727782",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244731768",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345737888",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345737896",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345741864",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446747992",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446751960",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:3450 OAKTON ST||SKOKIE|IL|60076",
+        "party_count": 176,
+        "parties": [
+          {
+            "party": "cms_associate:0042751869",
+            "name_as_listed": "WAUKON IA PROPERTY HOLDINGS, LLC"
+          },
+          {
+            "party": "cms_associate:0042751984",
+            "name_as_listed": "INDIANOLA IA PROPERTY HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0244706562",
+            "name_as_listed": "WILLOWDALE PROPERTY HOLDINGS, LLC"
+          },
+          {
+            "party": "cms_associate:0244723500",
+            "name_as_listed": "LAKEFRONT PROPERTY HOLDINGS, LLC"
+          },
+          {
+            "party": "cms_associate:0244771152",
+            "name_as_listed": "ALLISON IA PROPERTY HOLDINGS, LLC"
+          },
+          {
+            "party": "cms_associate:0345725693",
+            "name_as_listed": "NORTH MOBILE SNF PROPERTY HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0345738928",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345755054",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446725139",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446732622",
+            "name_as_listed": "SHEBOYGAN PROPERTY HOLDINGS, LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:303 N HURSTBOURNE PKWY|STE 200|LOUISVILLE|KY|40222",
+        "party_count": 165,
+        "parties": [
+          {
+            "party": "cms_associate:0143615070",
+            "name_as_listed": "TRILOGY HEALTHCARE OF SEYMOUR, LLC"
+          },
+          {
+            "party": "cms_associate:0143702696",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244757797",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345722005",
+            "name_as_listed": "TRILOGY REAL ESTATE OF LOGANSPORT, LLC"
+          },
+          {
+            "party": "cms_associate:0345740874",
+            "name_as_listed": "TRILOGY HEALTHCARE OF BATESVILLE, LLC"
+          },
+          {
+            "party": "cms_associate:0345743530",
+            "name_as_listed": "TRILOGY REAL ESTATE OF SEYMOUR LLC"
+          },
+          {
+            "party": "cms_associate:0345757142",
+            "name_as_listed": "TRILOGY HEALTHCARE OF GREENCASTLE LLC"
+          },
+          {
+            "party": "cms_associate:0547724197",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0547769408",
+            "name_as_listed": "TRILOGY REAL ESTATE MADISON LLC"
+          },
+          {
+            "party": "cms_associate:0547772634",
+            "name_as_listed": "RHS PROPCO MOORESVILLE LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:905 CALLE AMANECER|STE 300|SAN CLEMENTE|CA|92673",
+        "party_count": 165,
+        "parties": [
+          {
+            "party": "cms_associate:0042725822",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042736415",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042737587",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143744565",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143744904",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244712669",
+            "name_as_listed": "4TH STREET HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0345770871",
+            "name_as_listed": "PA HOLDCO 1 MONROEVILLE LLC"
+          },
+          {
+            "party": "cms_associate:0446732788",
+            "name_as_listed": "ENSIGN BELLFLOWER LLC"
+          },
+          {
+            "party": "cms_associate:0446776900",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0648700088",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:4655 W CHASE AVE||LINCOLNWOOD|IL|60712",
+        "party_count": 156,
+        "parties": [
+          {
+            "party": "cms_associate:0042659112",
+            "name_as_listed": "WEST RIDGE PROPCO LLC"
+          },
+          {
+            "party": "cms_associate:0143707679",
+            "name_as_listed": "1415 W FOSTER AVE LLC"
+          },
+          {
+            "party": "cms_associate:0143758664",
+            "name_as_listed": "ELEVATE CARE CONSULTING LLC"
+          },
+          {
+            "party": "cms_associate:0244670479",
+            "name_as_listed": "APERION CARE LINCOLN, LLC"
+          },
+          {
+            "party": "cms_associate:0244705978",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244757037",
+            "name_as_listed": "ARCADIA BLOOMINGTON PROPCO, LLC"
+          },
+          {
+            "party": "cms_associate:0345757035",
+            "name_as_listed": "6601 W TOUHY, LLC"
+          },
+          {
+            "party": "cms_associate:0446692719",
+            "name_as_listed": "HIGHLAND PARK NRC REALTY LLC"
+          },
+          {
+            "party": "cms_associate:0446746135",
+            "name_as_listed": "300 E MAZON, LLC"
+          },
+          {
+            "party": "cms_associate:0547609679",
+            "name_as_listed": "APERION CARE MONROE, LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:6442 COLDWATER CANYON AVE|STE 100|NORTH HOLLYWOOD|CA|91606",
+        "party_count": 150,
+        "parties": [
+          {
+            "party": "cms_associate:0143703793",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143795682",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244696912",
+            "name_as_listed": "MAPLE UNIVERSITY HOLDINGS, LLC"
+          },
+          {
+            "party": "cms_associate:0244734671",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244752996",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345748406",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345762092",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446772198",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446772651",
+            "name_as_listed": "MGAZ CONSULTING LLC"
+          },
+          {
+            "party": "cms_associate:0446773220",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:1040 CROWN POINTE PKWY|STE 600|ATLANTA|GA|30338",
+        "party_count": 132,
+        "parties": [
+          {
+            "party": "cms_associate:0143489120",
+            "name_as_listed": "LV INVESTMENT LLC"
+          },
+          {
+            "party": "cms_associate:0143725226",
+            "name_as_listed": "EVERETT PARENTCO LLC"
+          },
+          {
+            "party": "cms_associate:0143732370",
+            "name_as_listed": "RUTHERFORDTON PARENTCO LLC"
+          },
+          {
+            "party": "cms_associate:0143735415",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143738583",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345591905",
+            "name_as_listed": "NSPR OPERATIONS II, LLC"
+          },
+          {
+            "party": "cms_associate:0345737912",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345754370",
+            "name_as_listed": "QUEEN METRO HOLDCO LLC"
+          },
+          {
+            "party": "cms_associate:0446764476",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0648778217",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:1700 AVE OF THE STATES|STE 402|LAKEWOOD|NJ|08701",
+        "party_count": 132,
+        "parties": [
+          {
+            "party": "cms_associate:0042783433",
+            "name_as_listed": "TRI CITIES SNF REALTY LLC"
+          },
+          {
+            "party": "cms_associate:0042789430",
+            "name_as_listed": "SMITHFIELD SNF OPERATIONS HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0143701375",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244718914",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345728010",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446738116",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0547748998",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0941778294",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:1052883998",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:1052891017",
+            "name_as_listed": "MS COMMONWEALTH PROPCO HOLDINGS LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:1608 ROUTE 88|STE 301|BRICK|NJ|08724",
+        "party_count": 131,
+        "parties": [
+          {
+            "party": "cms_associate:0042615635",
+            "name_as_listed": "TRYKO NEXGEN HOLDINGS LLC"
+          },
+          {
+            "party": "cms_associate:0143749754",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244719201",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446642912",
+            "name_as_listed": "SORA KOHN FAM TR UAD 120120"
+          },
+          {
+            "party": "cms_associate:0547563603",
+            "name_as_listed": "YR 2013 INVESTMENT TR UA 03252013"
+          },
+          {
+            "party": "cms_associate:0648782854",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0749794410",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0749797538",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0840705877",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0941713093",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:127 W BROAD ST|STE 800|LAKE CHARLES|LA|70601",
+        "party_count": 128,
+        "parties": [
+          {
+            "party": "cms_associate:0042720401",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143710251",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0143739730",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446757330",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446777973",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0547779357",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0547788366",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0648778720",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0648789495",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0840715512",
+            "name_as_listed": null
+          }
+        ]
+      },
+      {
+        "address": "listed_address:2455 HOUSE ST||BALTIMORE|MD|21230",
+        "party_count": 124,
+        "parties": [
+          {
+            "party": "cms_associate:0143515163",
+            "name_as_listed": "REGENCY IHS OF BRENHAM, LLC"
+          },
+          {
+            "party": "cms_associate:0244607026",
+            "name_as_listed": "REGENCY IHS OF LA PALOMA LLC"
+          },
+          {
+            "party": "cms_associate:0244753523",
+            "name_as_listed": "CSV RHEA MANAGEMENT HOLDCO, LLC"
+          },
+          {
+            "party": "cms_associate:0345582052",
+            "name_as_listed": "REGENCY IHS OF LONGVIEW LLC"
+          },
+          {
+            "party": "cms_associate:0345723854",
+            "name_as_listed": "850 12TH AVENUE, LLC"
+          },
+          {
+            "party": "cms_associate:0446545073",
+            "name_as_listed": "REGENCY IHS OF HALLETTSVILLE LLC"
+          },
+          {
+            "party": "cms_associate:0547525594",
+            "name_as_listed": "MISSION VALLEY NURSING AND TRANSITIONAL CARE LLC"
+          },
+          {
+            "party": "cms_associate:0648561043",
+            "name_as_listed": "REGENCY IHS OF EBONY LAKE LLC"
+          },
+          {
+            "party": "cms_associate:0648566067",
+            "name_as_listed": "REGENCY IHS OF EDINBURG LLC"
+          },
+          {
+            "party": "cms_associate:0648566604",
+            "name_as_listed": "REGENCY IHS OF WESLACO LLC"
+          }
+        ]
+      },
+      {
+        "address": "listed_address:1781 FLIGHT WAY||TUSTIN|CA|92782",
+        "party_count": 121,
+        "parties": [
+          {
+            "party": "cms_associate:0042712895",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0042719023",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0244722288",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345741021",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0345756219",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446740732",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0446742456",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0648758854",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0749777951",
+            "name_as_listed": null
+          },
+          {
+            "party": "cms_associate:0941438881",
+            "name_as_listed": "SABRA HEALTH CARE REIT INC"
+          }
+        ]
+      }
+    ]
+  },
+  "linked_pairs": {
+    "rule": {
+      "rule_id": "atlas.linked_pair.cms_complaint_then_penalty",
+      "rule_version": "1.0.0",
+      "window_days": 365,
+      "window_basis": "atlas_declared_window_not_a_legal_period"
+    },
+    "as_of": "2026-12-10",
+    "counts": {
+      "complaint_deficiencies_seen": 129295,
+      "penalties_seen": 14540,
+      "pairs": 13015,
+      "penalties_without_complaint_in_window": 1525,
+      "held": 0
+    },
+    "output_hash": "b628a1312e7fa2316e03d2cccb97011cbfac8d41864c2a057517b04636a98a05",
+    "facilities_with_pair": 6114,
+    "holds_by_reason": {},
+    "sample": [
+      {
+        "rule_id": "atlas.linked_pair.cms_complaint_then_penalty",
+        "rule_version": "1.0.0",
+        "proof_rung": 3,
+        "entity": "cms_provider:505004",
+        "penalty": {
+          "ref": {
+            "stream_id": "file:penalties",
+            "offset": 11915,
+            "event_identity_hash": null
+          },
+          "penalty_date": "2024-02-06",
+          "penalty_type": "Fine",
+          "fine_amount": 48663,
+          "fine_id": "43587"
+        },
+        "complaint_survey": {
+          "survey_date": "2024-02-06",
+          "deficiency_refs": [
+            {
+              "stream_id": "file:health",
+              "offset": 344720,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344739,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344747,
+              "event_identity_hash": null
+            }
+          ],
+          "deficiency_tags": [
+            "F0607",
+            "F0609",
+            "F0689"
+          ]
+        },
+        "days_between": 0,
+        "complaint_deficiencies_in_window": 5,
+        "window_days": 365,
+        "window_basis": "atlas_declared_window_not_a_legal_period",
+        "wording": "following",
+        "not_established": [
+          "which survey the penalty answers (the CMS penalty file does not name it)"
+        ],
+        "pair_hash": "a64a591e5a22ffdcc8e6fa4e2e2d838c76118dcb79e5583592188ff7472c939d",
+        "facility_name_as_listed": "AVAMERE REHABILITATION OF ISSAQUAH"
+      },
+      {
+        "rule_id": "atlas.linked_pair.cms_complaint_then_penalty",
+        "rule_version": "1.0.0",
+        "proof_rung": 3,
+        "entity": "cms_provider:505010",
+        "penalty": {
+          "ref": {
+            "stream_id": "file:penalties",
+            "offset": 11916,
+            "event_identity_hash": null
+          },
+          "penalty_date": "2024-10-29",
+          "penalty_type": "Fine",
+          "fine_amount": 52507,
+          "fine_id": "43648"
+        },
+        "complaint_survey": {
+          "survey_date": "2024-10-29",
+          "deficiency_refs": [
+            {
+              "stream_id": "file:health",
+              "offset": 344869,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344870,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344871,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344872,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344874,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344875,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344882,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344884,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344886,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344890,
+              "event_identity_hash": null
+            }
+          ],
+          "deficiency_tags": [
+            "F0583",
+            "F0610",
+            "F0623",
+            "F0625",
+            "F0637",
+            "F0684",
+            "F0689",
+            "F0692",
+            "F0725",
+            "F0760"
+          ]
+        },
+        "days_between": 0,
+        "complaint_deficiencies_in_window": 14,
+        "window_days": 365,
+        "window_basis": "atlas_declared_window_not_a_legal_period",
+        "wording": "following",
+        "not_established": [
+          "which survey the penalty answers (the CMS penalty file does not name it)"
+        ],
+        "pair_hash": "0a88c1e5a4b27ebd64edb944c1aeccfbecf40e3c814e4c8569ea45a2e2a729fa",
+        "facility_name_as_listed": "GARDEN VILLAGE"
+      },
+      {
+        "rule_id": "atlas.linked_pair.cms_complaint_then_penalty",
+        "rule_version": "1.0.0",
+        "proof_rung": 3,
+        "entity": "cms_provider:505010",
+        "penalty": {
+          "ref": {
+            "stream_id": "file:penalties",
+            "offset": 11917,
+            "event_identity_hash": null
+          },
+          "penalty_date": "2024-10-29",
+          "penalty_type": "Payment Denial",
+          "fine_amount": null,
+          "fine_id": ""
+        },
+        "complaint_survey": {
+          "survey_date": "2024-10-29",
+          "deficiency_refs": [
+            {
+              "stream_id": "file:health",
+              "offset": 344869,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344870,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344871,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344872,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344874,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344875,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344882,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344884,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344886,
+              "event_identity_hash": null
+            },
+            {
+              "stream_id": "file:health",
+              "offset": 344890,
+              "event_identity_hash": null
+            }
+          ],
+          "deficiency_tags": [
+            "F0583",
+            "F0610",
+            "F0623",
+            "F0625",
+            "F0637",
+            "F0684",
+            "F0689",
+            "F0692",
+            "F0725",
+            "F0760"
+          ]
+        },
+        "days_between": 0,
+        "complaint_deficiencies_in_window": 14,
+        "window_days": 365,
+        "window_basis": "atlas_declared_window_not_a_legal_period",
+        "wording": "following",
+        "not_established": [
+          "which survey the penalty answers (the CMS penalty file does not name it)"
+        ],
+        "pair_hash": "6d61a930aa9eb9d5add9094e8e36511636465aaee3fc53c48ec115b978a673cb",
+        "facility_name_as_listed": "GARDEN VILLAGE"
+      },
+      {
+        "rule_id": "atlas.linked_pair.cms_complaint_then_penalty",
+        "rule_version": "1.0.0",
+        "proof_rung": 3,
+        "entity": "cms_provider:505017",
+        "penalty": {
+          "ref": {
+            "stream_id": "file:penalties",
+            "offset": 11920,
+            "event_identity_hash": null
+          },
+          "penalty_date": "2024-05-30",
+          "penalty_type": "Fine",
+          "fine_amount": 29211,
+          "fine_id": "43646"
+        },
+        "complaint_survey": {
+          "survey_date": "2024-05-30",
+          "deficiency_refs": [
+            {
+              "stream_id": "file:health",
+              "offset": 344969,
+              "event_identity_hash": null
+            }
+          ],
+          "deficiency_tags": [
+            "F0600"
+          ]
+        },
+        "days_between": 0,
+        "complaint_deficiencies_in_window": 2,
+        "window_days": 365,
+        "window_basis": "atlas_declared_window_not_a_legal_period",
+        "wording": "following",
+        "not_established": [
+          "which survey the penalty answers (the CMS penalty file does not name it)"
+        ],
+        "pair_hash": "287871f58eb7e61fcaed915bb2e537f9e64acb9dfec3de79a6ed251261bdb5ae",
+        "facility_name_as_listed": "WASHINGTON CARE CENTER"
+      },
+      {
+        "rule_id": "atlas.linked_pair.cms_complaint_then_penalty",
+        "rule_version": "1.0.0",
+        "proof_rung": 3,
+        "entity": "cms_provider:505017",
+        "penalty": {
+          "ref": {
+            "stream_id": "file:penalties",
+            "offset": 11918,
+            "event_identity_hash": null
+          },
+          "penalty_date": "2025-08-07",
+          "penalty_type": "Fine",
+          "fine_amount": 10358,
+          "fine_id": "138394"
+        },
+        "complaint_survey": {
+          "survey_date": "2025-08-07",
+          "deficiency_refs": [
+            {
+              "stream_id": "file:health",
+              "offset": 344951,
+              "event_identity_hash": null
+            }
+          ],
+          "deficiency_tags": [
+            "F0689"
+          ]
+        },
+        "days_between": 0,
+        "complaint_deficiencies_in_window": 2,
+        "window_days": 365,
+        "window_basis": "atlas_declared_window_not_a_legal_period",
+        "wording": "following",
+        "not_established": [
+          "which survey the penalty answers (the CMS penalty file does not name it)"
+        ],
+        "pair_hash": "d74bff861647a20af9e4cfbe4d0ea49fe9b0938d7bb466cb1506319fb5cd3ce0",
+        "facility_name_as_listed": "WASHINGTON CARE CENTER"
+      }
+    ]
+  }
+}

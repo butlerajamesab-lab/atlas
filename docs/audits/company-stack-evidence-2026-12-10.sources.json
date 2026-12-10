@@ -1,0 +1,5 @@
+{
+  "enrollments": {"dataset": "cms_snf_enrollments", "dataset_version": "2026-11-12", "source_url": "https://data.cms.gov/sites/default/files/2026-11/f7ae8d2f-bd31-4729-b735-f47190393f15/SNF_Enrollments_2026.11.12.csv"},
+  "owners": {"dataset": "cms_snf_all_owners", "dataset_version": "2026-11-12", "source_url": "https://data.cms.gov/sites/default/files/2026-11/474b2361-b502-4ef9-8817-fff94d642bb3/SNF_All_Owners_2026.11.12.csv"},
+  "gleif": {"dataset": "gleif_level2", "dataset_version": "2026-12-10", "source_url": "https://api.gleif.org/api/v1"}
+}
