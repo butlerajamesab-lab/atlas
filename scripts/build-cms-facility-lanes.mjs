@@ -39,7 +39,7 @@ const STREAM_FOR_KIND = {
 const KEEP = [
   'canonical_entity_id', 'cms_certification_number_ccn', 'provider_name', 'state', 'processing_date',
   'survey_date', 'deficiency_prefix', 'deficiency_tag_number', 'deficiency_tag', 'scope_severity_code',
-  'complaint_deficiency', 'standard_deficiency',
+  'complaint_deficiency', 'standard_deficiency', 'inspection_cycle', 'deficiency_category', 'deficiency_corrected',
   'fine_id', 'penalty_type', 'penalty_date', 'fine_amount', 'payment_denial_start_date',
 ];
 
