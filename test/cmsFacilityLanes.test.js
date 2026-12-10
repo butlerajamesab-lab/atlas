@@ -15,7 +15,7 @@ const all = () => [
   ...fixture.bremerton_complaint_citations, ...fixture.same_name_penalties.rows,
 ];
 
-test('Kline Galland (505442) reads as the 2567 reports read: 35 citations, none at harm, 9 tags at exactly two surveys', () => {
+test('CCN 505442 reads as the CMS file reads: 35 citations, none at harm, 9 tags at exactly two surveys', () => {
   const result = run(fixture.kg_health);
   const kg = result.facilities.find((f) => f.ccn === '505442');
   assert.equal(kg.health.health_citations, 35);
