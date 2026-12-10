@@ -37,7 +37,11 @@ function countBy(items, key) {
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
 }
 
+// Every event reference carries the sha256 of the file it came from
+// (stream_id "file:<kind>:<sha256>"), so a pair's references point at
+// one exact source artifact and can be re-opened by offset.
 export async function readCmsSignals(kind, path) {
+  const fileHash = fileSha256(path);
   const events = [];
   let headers = null;
   let offset = 0;
@@ -45,7 +49,7 @@ export async function readCmsSignals(kind, path) {
     if (!headers) { headers = values.map((h) => h.replace(/^﻿/, '').trim()); continue; }
     if (values.length === 1 && values[0] === '') continue;
     const signal = BULK_KINDS[kind].normalize(mapBulkRow(kind, headers, values));
-    events.push({ stream_id: `file:${kind}`, offset: offset++, event_identity_hash: null, signal_type: signal.signal_type, payload: signal.payload });
+    events.push({ stream_id: `file:${kind}:${fileHash}`, offset: offset++, event_identity_hash: null, signal_type: signal.signal_type, payload: signal.payload });
   }
   return events;
 }
@@ -118,7 +122,10 @@ export async function buildReport(args) {
 
   let penaltiesByFacility = new Map();
   let pairsResult = null;
+  const pairInputs = {};
   if (args.penalties && args.citations) {
+    pairInputs.penalties = { ...(sources.penalties || {}), file_sha256: fileSha256(args.penalties), stream_id: `file:penalties:${fileSha256(args.penalties)}` };
+    pairInputs.citations = { ...(sources.citations || {}), file_sha256: fileSha256(args.citations), stream_id: `file:health:${fileSha256(args.citations)}` };
     const penaltyEvents = await readCmsSignals('penalties', args.penalties);
     const citationEvents = await readCmsSignals('health', args.citations);
     for (const e of penaltyEvents) {
@@ -172,7 +179,7 @@ export async function buildReport(args) {
   return {
     engine: STACK_ENGINE,
     run_kind: 'dry_run_local_files_no_database',
-    inputs: { enrollments: enrollMeta, owners: ownerMeta, gleif_dir: args.gleif || null },
+    inputs: { enrollments: enrollMeta, owners: ownerMeta, ...pairInputs, gleif_dir: args.gleif || null },
     stack: {
       link_set_hash: linkSetHash(links),
       links: links.length,

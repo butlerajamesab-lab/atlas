@@ -62,3 +62,13 @@ test('same input gives the same output hash', async () => {
   const b = buildComplaintPenaltyPairs([...all].reverse(), { asOf: '2026-12-10' });
   assert.equal(a.output_hash, b.output_hash);
 });
+
+test('every event reference names the exact file it came from', async () => {
+  const { pairs } = buildComplaintPenaltyPairs(await events, { asOf: '2026-12-10' });
+  const penaltyStream = 'file:penalties:281ca74fa1c49c85e7157acbc94e546d2ac48c7325c247f79458c1a113780f0e';
+  const citationStream = 'file:health:0cc5deec379a5fc1365bfdeb44e017718c7a98f7f4122e567ab1b740f4c3d7a9';
+  for (const pair of pairs) {
+    assert.equal(pair.penalty.ref.stream_id, penaltyStream);
+    for (const ref of pair.complaint_survey.deficiency_refs) assert.equal(ref.stream_id, citationStream);
+  }
+});

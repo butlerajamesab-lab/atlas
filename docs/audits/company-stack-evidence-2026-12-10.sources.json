@@ -1,5 +1,27 @@
 {
-  "enrollments": {"dataset": "cms_snf_enrollments", "dataset_version": "2026-11-12", "source_url": "https://data.cms.gov/sites/default/files/2026-11/f7ae8d2f-bd31-4729-b735-f47190393f15/SNF_Enrollments_2026.11.12.csv"},
-  "owners": {"dataset": "cms_snf_all_owners", "dataset_version": "2026-11-12", "source_url": "https://data.cms.gov/sites/default/files/2026-11/474b2361-b502-4ef9-8817-fff94d642bb3/SNF_All_Owners_2026.11.12.csv"},
-  "gleif": {"dataset": "gleif_level2", "dataset_version": "2026-12-10", "source_url": "https://api.gleif.org/api/v1"}
+  "enrollments": {
+    "dataset": "cms_snf_enrollments",
+    "dataset_version": "2026-11-12",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-11/f7ae8d2f-bd31-4729-b735-f47190393f15/SNF_Enrollments_2026.11.12.csv"
+  },
+  "owners": {
+    "dataset": "cms_snf_all_owners",
+    "dataset_version": "2026-11-12",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-11/474b2361-b502-4ef9-8817-fff94d642bb3/SNF_All_Owners_2026.11.12.csv"
+  },
+  "gleif": {
+    "dataset": "gleif_level2",
+    "dataset_version": "2026-12-10",
+    "source_url": "https://api.gleif.org/api/v1"
+  },
+  "penalties": {
+    "dataset": "cms_nh_penalties",
+    "dataset_version": "Nov2026 (modified 2026-11-01)",
+    "source_url": "https://data.cms.gov/provider-data/sites/default/files/resources/e071fabe5c22f8600fadb0e056f998b9_1795025715/NH_Penalties_Nov2026.csv"
+  },
+  "citations": {
+    "dataset": "cms_nh_health_citations",
+    "dataset_version": "Nov2026 (modified 2026-11-01)",
+    "source_url": "https://data.cms.gov/provider-data/sites/default/files/resources/605fbe37c48be0436ffe91deb5749b69_1795025712/NH_HealthCitations_Nov2026.csv"
+  }
 }

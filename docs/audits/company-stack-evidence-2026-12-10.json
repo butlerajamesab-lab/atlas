@@ -17,6 +17,20 @@
       "source_url": "https://data.cms.gov/sites/default/files/2026-11/474b2361-b502-4ef9-8817-fff94d642bb3/SNF_All_Owners_2026.11.12.csv",
       "file_sha256": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657"
     },
+    "penalties": {
+      "dataset": "cms_nh_penalties",
+      "dataset_version": "Nov2026 (modified 2026-11-01)",
+      "source_url": "https://data.cms.gov/provider-data/sites/default/files/resources/e071fabe5c22f8600fadb0e056f998b9_1795025715/NH_Penalties_Nov2026.csv",
+      "file_sha256": "9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20",
+      "stream_id": "file:penalties:9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20"
+    },
+    "citations": {
+      "dataset": "cms_nh_health_citations",
+      "dataset_version": "Nov2026 (modified 2026-11-01)",
+      "source_url": "https://data.cms.gov/provider-data/sites/default/files/resources/605fbe37c48be0436ffe91deb5749b69_1795025712/NH_HealthCitations_Nov2026.csv",
+      "file_sha256": "3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
+      "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35"
+    },
     "gleif_dir": "test/fixtures/company-stack/gleif"
   },
   "stack": {
@@ -4630,7 +4644,7 @@
       "penalties_without_complaint_in_window": 1525,
       "held": 0
     },
-    "output_hash": "b628a1312e7fa2316e03d2cccb97011cbfac8d41864c2a057517b04636a98a05",
+    "output_hash": "168145b81ac620c25494a0045fdbfc929d02e36dbd14944809d7c18d7b65e351",
     "facilities_with_pair": 6114,
     "holds_by_reason": {},
     "sample": [
@@ -4641,7 +4655,7 @@
         "entity": "cms_provider:505004",
         "penalty": {
           "ref": {
-            "stream_id": "file:penalties",
+            "stream_id": "file:penalties:9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20",
             "offset": 11915,
             "event_identity_hash": null
           },
@@ -4654,17 +4668,17 @@
           "survey_date": "2024-02-06",
           "deficiency_refs": [
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344720,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344739,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344747,
               "event_identity_hash": null
             }
@@ -4683,7 +4697,7 @@
         "not_established": [
           "which survey the penalty answers (the CMS penalty file does not name it)"
         ],
-        "pair_hash": "a64a591e5a22ffdcc8e6fa4e2e2d838c76118dcb79e5583592188ff7472c939d",
+        "pair_hash": "e353ce5c655a657527d15d811faf4e71c269f5fa60e97a5083a1927dd5bab757",
         "facility_name_as_listed": "AVAMERE REHABILITATION OF ISSAQUAH"
       },
       {
@@ -4693,7 +4707,7 @@
         "entity": "cms_provider:505010",
         "penalty": {
           "ref": {
-            "stream_id": "file:penalties",
+            "stream_id": "file:penalties:9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20",
             "offset": 11916,
             "event_identity_hash": null
           },
@@ -4706,52 +4720,52 @@
           "survey_date": "2024-10-29",
           "deficiency_refs": [
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344869,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344870,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344871,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344872,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344874,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344875,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344882,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344884,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344886,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344890,
               "event_identity_hash": null
             }
@@ -4777,7 +4791,7 @@
         "not_established": [
           "which survey the penalty answers (the CMS penalty file does not name it)"
         ],
-        "pair_hash": "0a88c1e5a4b27ebd64edb944c1aeccfbecf40e3c814e4c8569ea45a2e2a729fa",
+        "pair_hash": "56dc1f91b9e3afed97e877a76bcfc08ac57dbf6dca532dfb56899098ed35b6cc",
         "facility_name_as_listed": "GARDEN VILLAGE"
       },
       {
@@ -4787,7 +4801,7 @@
         "entity": "cms_provider:505010",
         "penalty": {
           "ref": {
-            "stream_id": "file:penalties",
+            "stream_id": "file:penalties:9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20",
             "offset": 11917,
             "event_identity_hash": null
           },
@@ -4800,52 +4814,52 @@
           "survey_date": "2024-10-29",
           "deficiency_refs": [
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344869,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344870,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344871,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344872,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344874,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344875,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344882,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344884,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344886,
               "event_identity_hash": null
             },
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344890,
               "event_identity_hash": null
             }
@@ -4871,7 +4885,7 @@
         "not_established": [
           "which survey the penalty answers (the CMS penalty file does not name it)"
         ],
-        "pair_hash": "6d61a930aa9eb9d5add9094e8e36511636465aaee3fc53c48ec115b978a673cb",
+        "pair_hash": "c483ad1964f3acd9058dff7d67c2e246d01d3692b4a453819f8a7c5ff9d44f5b",
         "facility_name_as_listed": "GARDEN VILLAGE"
       },
       {
@@ -4881,7 +4895,7 @@
         "entity": "cms_provider:505017",
         "penalty": {
           "ref": {
-            "stream_id": "file:penalties",
+            "stream_id": "file:penalties:9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20",
             "offset": 11920,
             "event_identity_hash": null
           },
@@ -4894,7 +4908,7 @@
           "survey_date": "2024-05-30",
           "deficiency_refs": [
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344969,
               "event_identity_hash": null
             }
@@ -4911,7 +4925,7 @@
         "not_established": [
           "which survey the penalty answers (the CMS penalty file does not name it)"
         ],
-        "pair_hash": "287871f58eb7e61fcaed915bb2e537f9e64acb9dfec3de79a6ed251261bdb5ae",
+        "pair_hash": "8cb10672790d9c4b292ab8a539400cc63160ca66f6bd5633a1c4ee69c057779b",
         "facility_name_as_listed": "WASHINGTON CARE CENTER"
       },
       {
@@ -4921,7 +4935,7 @@
         "entity": "cms_provider:505017",
         "penalty": {
           "ref": {
-            "stream_id": "file:penalties",
+            "stream_id": "file:penalties:9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20",
             "offset": 11918,
             "event_identity_hash": null
           },
@@ -4934,7 +4948,7 @@
           "survey_date": "2025-08-07",
           "deficiency_refs": [
             {
-              "stream_id": "file:health",
+              "stream_id": "file:health:3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
               "offset": 344951,
               "event_identity_hash": null
             }
@@ -4951,7 +4965,7 @@
         "not_established": [
           "which survey the penalty answers (the CMS penalty file does not name it)"
         ],
-        "pair_hash": "d74bff861647a20af9e4cfbe4d0ea49fe9b0938d7bb466cb1506319fb5cd3ce0",
+        "pair_hash": "4de279238b1f79499d4938b47a3cb00eb6e1cd7ccb60f41cf8e6d3d8108fe8c2",
         "facility_name_as_listed": "WASHINGTON CARE CENTER"
       }
     ]
