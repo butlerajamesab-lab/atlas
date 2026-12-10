@@ -1,0 +1,2443 @@
+{
+ "note": "Real rows from the CMS November 2026 release files (processing date 2026-11-01), read 2026-12-10, payloads trimmed to the fields the gate and facility lanes read. offset = data row number in the file.",
+ "files": {
+  "health": "3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
+  "fire": "dc8e315c0c4b967dde5a682696ab31bc65ea6c363578baef242b807cd911fba9",
+  "penalties": "9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20"
+ },
+ "kg_health": [
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352050,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-05-28",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0851",
+    "deficiency_tag": "F0851",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352051,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0565",
+    "deficiency_tag": "F0565",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352052,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0641",
+    "deficiency_tag": "F0641",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352053,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0657",
+    "deficiency_tag": "F0657",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352054,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0658",
+    "deficiency_tag": "F0658",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352055,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0679",
+    "deficiency_tag": "F0679",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352056,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0689",
+    "deficiency_tag": "F0689",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352057,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0803",
+    "deficiency_tag": "F0803",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352058,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0812",
+    "deficiency_tag": "F0812",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352059,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0561",
+    "deficiency_tag": "F0561",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352060,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0610",
+    "deficiency_tag": "F0610",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352061,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0645",
+    "deficiency_tag": "F0645",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352062,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0677",
+    "deficiency_tag": "F0677",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352063,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0684",
+    "deficiency_tag": "F0684",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352064,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0690",
+    "deficiency_tag": "F0690",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352065,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0745",
+    "deficiency_tag": "F0745",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352066,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0791",
+    "deficiency_tag": "F0791",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352067,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352068,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0881",
+    "deficiency_tag": "F0881",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352069,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0623",
+    "deficiency_tag": "F0623",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352070,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0645",
+    "deficiency_tag": "F0645",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352071,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0758",
+    "deficiency_tag": "F0758",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352072,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352073,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0550",
+    "deficiency_tag": "F0550",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352074,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0656",
+    "deficiency_tag": "F0656",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352075,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0657",
+    "deficiency_tag": "F0657",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352076,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0658",
+    "deficiency_tag": "F0658",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352077,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0677",
+    "deficiency_tag": "F0677",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352078,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0679",
+    "deficiency_tag": "F0679",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352079,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0684",
+    "deficiency_tag": "F0684",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352080,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0688",
+    "deficiency_tag": "F0688",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352081,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0883",
+    "deficiency_tag": "F0883",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352082,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0761",
+    "deficiency_tag": "F0761",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352083,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0689",
+    "deficiency_tag": "F0689",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 352084,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0690",
+    "deficiency_tag": "F0690",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  }
+ ],
+ "kg_fire": [
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172590,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "E",
+    "deficiency_tag_number": "0039",
+    "deficiency_tag": "E0039",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172591,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0345",
+    "deficiency_tag": "K0345",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172592,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0712",
+    "deficiency_tag": "K0712",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172593,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0100",
+    "deficiency_tag": "K0100",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172594,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0225",
+    "deficiency_tag": "K0225",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172595,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0351",
+    "deficiency_tag": "K0351",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172596,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0353",
+    "deficiency_tag": "K0353",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172597,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0920",
+    "deficiency_tag": "K0920",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172598,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "E",
+    "deficiency_tag_number": "0020",
+    "deficiency_tag": "E0020",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172599,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0353",
+    "deficiency_tag": "K0353",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172600,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0372",
+    "deficiency_tag": "K0372",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172601,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0511",
+    "deficiency_tag": "K0511",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172602,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-21",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0222",
+    "deficiency_tag": "K0222",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172603,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0324",
+    "deficiency_tag": "K0324",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172604,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0353",
+    "deficiency_tag": "K0353",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172605,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0363",
+    "deficiency_tag": "K0363",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172606,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0531",
+    "deficiency_tag": "K0531",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172607,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0711",
+    "deficiency_tag": "K0711",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172608,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0712",
+    "deficiency_tag": "K0712",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172609,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0918",
+    "deficiency_tag": "K0918",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172610,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0921",
+    "deficiency_tag": "K0921",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172611,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0926",
+    "deficiency_tag": "K0926",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172612,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0225",
+    "deficiency_tag": "K0225",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172613,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0341",
+    "deficiency_tag": "K0341",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172614,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0923",
+    "deficiency_tag": "K0923",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172615,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0222",
+    "deficiency_tag": "K0222",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172616,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0351",
+    "deficiency_tag": "K0351",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172617,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0362",
+    "deficiency_tag": "K0362",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172618,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0511",
+    "deficiency_tag": "K0511",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172619,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0761",
+    "deficiency_tag": "K0761",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_fire_safety_deficiencies_national",
+   "offset": 172620,
+   "signal_type": "cms_nursing_home_fire_safety_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505442",
+    "cms_certification_number_ccn": "505442",
+    "provider_name": "CAROLINE KLINE GALLAND HOME",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-08-04",
+    "deficiency_prefix": "K",
+    "deficiency_tag_number": "0920",
+    "deficiency_tag": "K0920",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "N",
+    "standard_deficiency": "Y"
+   }
+  }
+ ],
+ "bremerton_penalties": [
+  {
+   "stream_id": "cms_nh_penalties_national",
+   "offset": 11943,
+   "signal_type": "cms_nursing_home_penalty",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "fine_id": "144415",
+    "penalty_type": "Fine",
+    "penalty_date": "2026-05-29",
+    "fine_amount": 12763,
+    "payment_denial_start_date": ""
+   }
+  },
+  {
+   "stream_id": "cms_nh_penalties_national",
+   "offset": 11944,
+   "signal_type": "cms_nursing_home_penalty",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "fine_id": "144417",
+    "penalty_type": "Fine",
+    "penalty_date": "2026-05-29",
+    "fine_amount": 16299,
+    "payment_denial_start_date": ""
+   }
+  },
+  {
+   "stream_id": "cms_nh_penalties_national",
+   "offset": 11945,
+   "signal_type": "cms_nursing_home_penalty",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "fine_id": "138489",
+    "penalty_type": "Fine",
+    "penalty_date": "2025-11-18",
+    "fine_amount": 108160,
+    "payment_denial_start_date": ""
+   }
+  }
+ ],
+ "bremerton_complaint_citations": [
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345955,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-09-24",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0677",
+    "deficiency_tag": "F0677",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345956,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-09-24",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0600",
+    "deficiency_tag": "F0600",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345957,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-09-24",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0609",
+    "deficiency_tag": "F0609",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345958,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-09-24",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0921",
+    "deficiency_tag": "F0921",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345959,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-08-27",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0677",
+    "deficiency_tag": "F0677",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345960,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-08-27",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0745",
+    "deficiency_tag": "F0745",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345961,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-08-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0600",
+    "deficiency_tag": "F0600",
+    "scope_severity_code": "G",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345962,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-08-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0609",
+    "deficiency_tag": "F0609",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345963,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-08-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0610",
+    "deficiency_tag": "F0610",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345964,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-07-15",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0686",
+    "deficiency_tag": "F0686",
+    "scope_severity_code": "G",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345965,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-06-23",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345966,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-06-09",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0600",
+    "deficiency_tag": "F0600",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345967,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-05-29",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0919",
+    "deficiency_tag": "F0919",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345968,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-05-29",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0755",
+    "deficiency_tag": "F0755",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345969,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-04-15",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345970,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-31",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0580",
+    "deficiency_tag": "F0580",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345971,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-31",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0585",
+    "deficiency_tag": "F0585",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345972,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-31",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0684",
+    "deficiency_tag": "F0684",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345973,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-31",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0745",
+    "deficiency_tag": "F0745",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345974,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0677",
+    "deficiency_tag": "F0677",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345975,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0610",
+    "deficiency_tag": "F0610",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345976,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2026-03-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0755",
+    "deficiency_tag": "F0755",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345982,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-11-18",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0584",
+    "deficiency_tag": "F0584",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345994,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-11-18",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0825",
+    "deficiency_tag": "F0825",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345995,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-11-18",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0842",
+    "deficiency_tag": "F0842",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 345999,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-11-18",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0609",
+    "deficiency_tag": "F0609",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346001,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-11-18",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0658",
+    "deficiency_tag": "F0658",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346006,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-09-05",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0725",
+    "deficiency_tag": "F0725",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346007,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-05-01",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0760",
+    "deficiency_tag": "F0760",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346008,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-05-01",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346009,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-03-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0660",
+    "deficiency_tag": "F0660",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346010,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2025-02-20",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0558",
+    "deficiency_tag": "F0558",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346011,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-19",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0658",
+    "deficiency_tag": "F0658",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346012,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-11-19",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346015,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-07-13",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0660",
+    "deficiency_tag": "F0660",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "Y"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346033,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-10-01",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346034,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-09-06",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0684",
+    "deficiency_tag": "F0684",
+    "scope_severity_code": "G",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346035,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-09-06",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0925",
+    "deficiency_tag": "F0925",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346036,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-08-20",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0725",
+    "deficiency_tag": "F0725",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346037,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-07-17",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0584",
+    "deficiency_tag": "F0584",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346038,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-07-01",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0677",
+    "deficiency_tag": "F0677",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346039,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-07-01",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0686",
+    "deficiency_tag": "F0686",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346040,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-07-01",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346041,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-05-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0686",
+    "deficiency_tag": "F0686",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346042,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-05-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0684",
+    "deficiency_tag": "F0684",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346043,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-03-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0580",
+    "deficiency_tag": "F0580",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346044,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-03-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0689",
+    "deficiency_tag": "F0689",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346045,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-03-07",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0840",
+    "deficiency_tag": "F0840",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346046,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-01-25",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346047,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2024-01-04",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0678",
+    "deficiency_tag": "F0678",
+    "scope_severity_code": "J",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346048,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-12-14",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0692",
+    "deficiency_tag": "F0692",
+    "scope_severity_code": "G",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346049,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-12-06",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0880",
+    "deficiency_tag": "F0880",
+    "scope_severity_code": "L",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346050,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-12-06",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0883",
+    "deficiency_tag": "F0883",
+    "scope_severity_code": "F",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346051,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-12-06",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0684",
+    "deficiency_tag": "F0684",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346052,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-11-17",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0725",
+    "deficiency_tag": "F0725",
+    "scope_severity_code": "E",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346053,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-11-17",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0604",
+    "deficiency_tag": "F0604",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  },
+  {
+   "stream_id": "cms_nh_health_deficiencies_national",
+   "offset": 346054,
+   "signal_type": "cms_nursing_home_health_deficiency",
+   "payload": {
+    "canonical_entity_id": "cms_provider:505123",
+    "cms_certification_number_ccn": "505123",
+    "provider_name": "Bremerton Trails Post Acute",
+    "state": "WA",
+    "processing_date": "2026-11-01",
+    "survey_date": "2023-11-17",
+    "deficiency_prefix": "F",
+    "deficiency_tag_number": "0686",
+    "deficiency_tag": "F0686",
+    "scope_severity_code": "D",
+    "complaint_deficiency": "Y",
+    "standard_deficiency": "N"
+   }
+  }
+ ],
+ "same_name_penalties": {
+  "name": "AURORA HEALTH AND REHABILITATION",
+  "rows": [
+   {
+    "stream_id": "cms_nh_penalties_national",
+    "offset": 6625,
+    "signal_type": "cms_nursing_home_penalty",
+    "payload": {
+     "canonical_entity_id": "cms_provider:255206",
+     "cms_certification_number_ccn": "255206",
+     "provider_name": "AURORA HEALTH AND REHABILITATION",
+     "state": "MS",
+     "processing_date": "2026-11-01",
+     "fine_id": "141018",
+     "penalty_type": "Fine",
+     "penalty_date": "2025-08-26",
+     "fine_amount": 8788,
+     "payment_denial_start_date": ""
+    }
+   },
+   {
+    "stream_id": "cms_nh_penalties_national",
+    "offset": 7216,
+    "signal_type": "cms_nursing_home_penalty",
+    "payload": {
+     "canonical_entity_id": "cms_provider:265844",
+     "cms_certification_number_ccn": "265844",
+     "provider_name": "AURORA HEALTH AND REHABILITATION",
+     "state": "MO",
+     "processing_date": "2026-11-01",
+     "fine_id": "90605",
+     "penalty_type": "Fine",
+     "penalty_date": "2024-06-28",
+     "fine_amount": 14433,
+     "payment_denial_start_date": ""
+    }
+   }
+  ]
+ }
+}
