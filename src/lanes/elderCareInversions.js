@@ -35,14 +35,13 @@ const LAW = Object.freeze({
     read_by: 'quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent',
   },
   immediate_jeopardy: {
-    cite: '42 CFR 488.408(e)(2)',
+    cite: '42 CFR 488.410(a)',
     quote: [
-      'CMS does and the State must do one or both of the following: impose temporary management, or terminate the provider agreement.',
-      'CMS and the State may impose per-day CMPs, per-instance CMPs, or both, in addition.',
+      'If there is immediate jeopardy to resident health or safety, the State must (and CMS does) either terminate the provider agreement within 23 calendar days of the last date of the survey or appoint a temporary manager to remove the immediate jeopardy.',
     ],
-    source_url: 'https://www.law.cornell.edu/cfr/text/42/488.408',
+    source_url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-F/section-488.410',
     read_on: '2026-12-10',
-    read_by: 'paraphrased from the LII copy (quoted in parts); not yet read by Rosetta; check against eCFR before any notice is sent',
+    read_by: 'eCFR (current to 2026-12-08), read first-hand by Luminar 2026-12-10 (eCFR re-confirmation note); not yet read by Rosetta',
   },
   repeated_deficiency: {
     cite: '42 CFR 488.438(d)(2)-(3)',
@@ -50,9 +49,9 @@ const LAW = Object.freeze({
       'CMS does and the State must increase the per day penalty amount for any repeated deficiencies for which a lower level penalty amount was previously imposed',
       'Repeated deficiencies are deficiencies in the same regulatory grouping of requirements found at the last survey, subsequently corrected, and found again at the next survey.',
     ],
-    source_url: 'https://www.law.cornell.edu/cfr/text/42/488.438',
+    source_url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-F/section-488.438',
     read_on: '2026-12-10',
-    read_by: 'quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent',
+    read_by: 'eCFR (current to 2026-12-08), read first-hand by Luminar 2026-12-10: both quotes match verbatim; not yet read by Rosetta',
   },
 });
 
@@ -82,12 +81,12 @@ export const INVERSION_DEFINITIONS = Object.freeze({
     ],
   },
   immediate_jeopardy_still_certified: {
-    label: 'Immediate jeopardy cited; the home is still certified; the public files have no field for temporary management',
+    label: 'Immediate jeopardy cited; the home is still certified; the public files have no field showing whether a temporary manager was appointed',
     domains: ['law_text', 'cms_record'],
     law: LAW.immediate_jeopardy,
     unproven: [
-      'whether temporary management was imposed (no public CMS file in this run carries it)',
-      'whether a termination was imposed and later lifted after the jeopardy was removed',
+      'whether a temporary manager was appointed (no public CMS file in this run carries it)',
+      'whether the jeopardy was removed within the 23 days, which ends the termination clock',
     ],
   },
   top_rating_with_immediate_jeopardy: {
