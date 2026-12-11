@@ -60,3 +60,18 @@ test('weekly list is deterministic for the same input', () => {
   assert.equal(a, b);
   assert.match(a, /2026-23320/);
 });
+
+test('eCFR rows issued after the report end date are left out', () => {
+  const versions = load('./fixtures/guide-rule-watch/ecfr-title-8-since-2026-11-01.json');
+  const index = indexWatchlist(load('../docs/feeds/guide-cfr-watchlist.json'));
+  assert.equal(matchEcfrVersions(versions, index, { to: '2026-11-10' }).find((m) => m.cite === '8 CFR 1003'), undefined);
+  assert.ok(matchEcfrVersions(versions, index, { to: '2026-11-17' }).find((m) => m.cite === '8 CFR 1003'));
+});
+
+test('hyphenated OFCCP part 41 CFR 60-741 is kept whole and matches', () => {
+  const index = indexWatchlist(load('../docs/feeds/guide-cfr-watchlist.json'));
+  assert.ok(index.has('41 CFR 60-741'));
+  assert.equal(index.has('41 CFR 60'), false);
+  const doc = { document_number: 'shape-only', cfr_references: [{ title: 41, part: '60-741' }] };
+  assert.deepEqual(matchFederalRegisterDocument(doc, index).map((m) => m.cite), ['41 CFR 60-741']);
+});

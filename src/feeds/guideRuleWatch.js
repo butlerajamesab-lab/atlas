@@ -55,10 +55,12 @@ export function flagFromFederalRegister(doc, matches, pulledAt) {
 }
 
 // eCFR versioner rows (one per changed section) -> watch-list matches, grouped by part.
-export function matchEcfrVersions(versionsJson, index) {
+// `to` (YYYY-MM-DD) keeps the report inside its own date range: rows issued after it are left out.
+export function matchEcfrVersions(versionsJson, index, { to } = {}) {
   const byPart = new Map();
   for (const v of versionsJson.content_versions || []) {
     if (v.type && v.type !== 'section') continue;
+    if (to && v.issue_date && v.issue_date > to) continue;
     const key = partKey(v.title, v.part);
     if (!index.has(key)) continue;
     if (!byPart.has(key)) byPart.set(key, { cite: key, sections_changed: [], guides: index.get(key).guides.map((g) => g.file) });
@@ -103,8 +105,9 @@ export async function fetchFederalRegister({ from, to, types = ['RULE', 'PRORULE
   return docs;
 }
 
-export async function fetchEcfrVersions({ title, since, fetchImpl = fetch }) {
-  return getJson(`${ECFR_VERSIONS(title)}?issue_date%5Bgte%5D=${encodeURIComponent(since)}`, fetchImpl);
+export async function fetchEcfrVersions({ title, since, until, fetchImpl = fetch }) {
+  const upper = until ? `&issue_date%5Blte%5D=${encodeURIComponent(until)}` : '';
+  return getJson(`${ECFR_VERSIONS(title)}?issue_date%5Bgte%5D=${encodeURIComponent(since)}${upper}`, fetchImpl);
 }
 
 export function renderWeeklyList({ from, to, frFlags, ecfrMatches, pulledAt }) {

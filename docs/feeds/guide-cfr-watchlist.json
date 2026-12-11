@@ -1582,10 +1582,12 @@
    ]
   },
   {
-   "cite": "41 CFR 60",
+   "cite": "41 CFR 60-741",
    "title": 41,
-   "part": "60",
-   "sections": [],
+   "part": "60-741",
+   "sections": [
+    "60-741.61"
+   ],
    "guides": [
     {
      "file": "luminari-DISABILITY-SERVICES-DEEP-DIVE-2026-CORRECTED-2026-12-09.docx",

@@ -13,7 +13,7 @@ const frFlags = runFederalRegisterMatch(docs, watchlist, pulledAt);
 const index = indexWatchlist(watchlist);
 const titles = [...new Set((watchlist.entries || []).map((e) => e.title))].sort((a, b) => a - b);
 const ecfrMatches = [];
-for (const t of titles) ecfrMatches.push(...matchEcfrVersions(await fetchEcfrVersions({ title: t, since: from }), index));
+for (const t of titles) ecfrMatches.push(...matchEcfrVersions(await fetchEcfrVersions({ title: t, since: from, until: to }), index, { to }));
 const md = renderWeeklyList({ from, to, frFlags, ecfrMatches, pulledAt });
 if (arg('out')) writeFileSync(arg('out'), md); else process.stdout.write(md);
 if (arg('json')) writeFileSync(arg('json'), JSON.stringify({ from, to, pulled_at: pulledAt, fr_documents_read: docs.length, fr_flags: frFlags, ecfr_matches: ecfrMatches }, null, 2));
