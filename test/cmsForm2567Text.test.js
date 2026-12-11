@@ -177,3 +177,32 @@ test('same bytes, same text: two reads are identical', { skip: pdfSkip }, async 
   const b = JSON.stringify(await readForm2567Text(pdf(SET[3])));
   assert.equal(a, b);
 });
+
+test('batch: a report naming another home is held, not posted under this target', { skip: pdfSkip }, async () => {
+  let calls = 0;
+  const summary = await runForm2567Batch({
+    targets: [targetFor(SET[0])], delayMs: 0, log: () => {},
+    httpGetBytes: async () => ({ status: 200, bytes: pdf(SET[3]) }),
+    post: async () => { calls += 1; return {}; },
+  });
+  assert.equal(calls, 0);
+  assert.equal(summary.documents, 0);
+  assert.equal(summary.documents_quarantined, 1);
+  assert.equal(summary.targets_failed, 1);
+  assert.equal(summary.results[0].failure, 'report header did not match the target');
+  assert.equal(summary.results[0].quarantined[0].header.ccn, '505123');
+});
+
+test('batch: an unreadable PDF is a failed target, not a document', async () => {
+  const summary = await runForm2567Batch({
+    targets: [targetFor(SET[0])], delayMs: 0, log: () => {},
+    httpGetBytes: async () => ({ status: 200, bytes: Buffer.from('%PDF-1.7 broken') }),
+    readText: async () => { throw new Error('bad xref'); },
+    post: async () => { throw new Error('must not post'); },
+  });
+  assert.equal(summary.documents, 0);
+  assert.equal(summary.targets_with_document, 0);
+  assert.equal(summary.targets_failed, 1);
+  assert.equal(summary.text_errors, 1);
+  assert.equal(summary.results[0].failure, 'PDF arrived but its text could not be read');
+});

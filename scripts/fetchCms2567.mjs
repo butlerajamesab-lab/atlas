@@ -196,7 +196,7 @@ export async function runForm2567Batch({
   let first = true;
   for (const target of targets) {
     const rows = target.rows.map(([tag, grade]) => ({ ccn: target.ccn, survey_date: target.survey_date, tag, scope_severity: grade }));
-    const entry = { ccn: target.ccn, survey_date: target.survey_date, attempts: [], documents: [] };
+    const entry = { ccn: target.ccn, survey_date: target.survey_date, attempts: [], documents: [], text_errors: [], quarantined: [] };
     const seen = new Set();
     for (const kind of target.kinds) {
       if (!first && delayMs > 0) await sleep(delayMs);
@@ -214,7 +214,9 @@ export async function runForm2567Batch({
         textLayer = await readText(bytes);
         binding = bindForm2567Citations(textLayer, rows);
       } catch (err) {
-        entry.documents.push({ kind, sha256, text_error: String(err?.message ?? err).slice(0, 200) });
+        // An unreadable PDF is a receipt, not a document: it never
+        // counts toward documents read or targets served.
+        entry.text_errors.push({ kind, sha256, error: String(err?.message ?? err).slice(0, 200) });
         continue;
       }
       const doc = {
@@ -229,6 +231,13 @@ export async function runForm2567Batch({
         rows_without_text: binding.rows_without_text.map((r) => r.tag),
         unread: textLayer.unread,
       };
+      // A report whose own header names another home or another date
+      // is never posted under this target's identity: it is held with
+      // its receipt, and the run counts it.
+      if (!doc.header_matches_target) {
+        entry.quarantined.push({ ...doc, reason: 'header_mismatch', header: { ccn: textLayer.header.ccn, survey_date: textLayer.header.survey_date } });
+        continue;
+      }
       if (!dryRun) {
         const signal = normalizeForm2567Document({
           ccn: target.ccn, state, surveyDate: target.survey_date, category: 'health', kind,
@@ -244,7 +253,11 @@ export async function runForm2567Batch({
       }
       entry.documents.push(doc);
     }
-    if (!entry.documents.length) entry.failure = 'no kind answered with a PDF';
+    if (!entry.documents.length) {
+      entry.failure = entry.quarantined.length ? 'report header did not match the target'
+        : entry.text_errors.length ? 'PDF arrived but its text could not be read'
+          : 'no kind answered with a PDF';
+    }
     log(`[cms-2567] ${entry.ccn} ${entry.survey_date}: ${entry.documents.length ? entry.documents.map((d) => `${d.kind} citations=${d.citations} bound=${d.bound}${d.checks_failed?.length ? ` FAILED=${d.checks_failed.join(',')}` : ''}`).join('; ') : entry.failure}`);
     results.push(entry);
   }
@@ -257,6 +270,8 @@ export async function runForm2567Batch({
     citations_read: docs.reduce((n, d) => n + (d.citations ?? 0), 0),
     citations_bound: docs.reduce((n, d) => n + (d.bound ?? 0), 0),
     documents_with_failed_checks: docs.filter((d) => d.checks_failed?.length).length,
+    documents_quarantined: results.reduce((n, r) => n + r.quarantined.length, 0),
+    text_errors: results.reduce((n, r) => n + r.text_errors.length, 0),
     dry_run: dryRun,
     results,
   };
