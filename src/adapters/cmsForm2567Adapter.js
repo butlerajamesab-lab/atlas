@@ -69,6 +69,8 @@ export function normalizeForm2567Document({
   sha256,
   bytes,
   retrievedAt,
+  textLayer = null,
+  binding = null,
 } = {}) {
   const providerId = text(ccn);
   const jurisdiction = jurisdictionIdForState(state);
@@ -89,7 +91,9 @@ export function normalizeForm2567Document({
       source_url: sourceUrl,
     },
     payload: {
-      external_id: `cms_2567_${providerId}_${category}_${text(surveyDate)}`,
+      // kind is part of the key: a standard and a complaint report
+      // can share one survey date (document lane, 2026-12-10).
+      external_id: `cms_2567_${providerId}_${category}_${text(kind)}_${text(surveyDate)}`,
       canonical_entity_id: cmsProviderEntityId(providerId),
       cms_certification_number_ccn: providerId,
       survey_date: text(surveyDate),
@@ -98,6 +102,11 @@ export function normalizeForm2567Document({
       source_url: sourceUrl,
       sha256,
       bytes,
+      // The surveyors' words, kept as plain text, one block per
+      // citation (cmsForm2567Text.js), and how each block binds to
+      // its CMS deficiency row. Absent when only bytes were fetched.
+      ...(textLayer ? { text_layer: textLayer } : {}),
+      ...(binding ? { binding } : {}),
     },
   };
 }
