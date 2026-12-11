@@ -1,4 +1,4 @@
-// Guide rule watch: flags federal rules that touch a CFR part the Luminari guides cite.
+// Guide regulation watch: flags federal regulations that touch a CFR part the Luminari guides cite.
 //
 // Deterministic. No LLM, no scores, no confidence field. It never edits a guide and never
 // writes to a database: it returns flags, and a person opens the source before any guide changes.
@@ -87,6 +87,7 @@ async function getJson(url, fetchImpl) {
 }
 
 // Pulls by publication-date range (the API caps one query at 2,000 results, so keep ranges short).
+// RULE and PRORULE are the Federal Register API's own document-type codes (final and proposed regulations); kept as the API spells them.
 export async function fetchFederalRegister({ from, to, types = ['RULE', 'PRORULE'], fetchImpl = fetch }) {
   const params = new URLSearchParams();
   params.set('per_page', '1000');
@@ -111,9 +112,9 @@ export async function fetchEcfrVersions({ title, since, until, fetchImpl = fetch
 }
 
 export function renderWeeklyList({ from, to, frFlags, ecfrMatches, pulledAt }) {
-  const lines = [`# Guide rule watch: ${from} to ${to}`, '', `Pulled ${pulledAt}. Every line is ${FLAG_STATUS}: open the source before changing any guide.`, ''];
+  const lines = [`# Guide regulation watch: ${from} to ${to}`, '', `Pulled ${pulledAt}. Every line is ${FLAG_STATUS}: open the source before changing any guide.`, ''];
   lines.push('## Federal Register', '');
-  if (!frFlags.length) lines.push('No rule or proposed rule in this range touches a CFR part the guides cite.', '');
+  if (!frFlags.length) lines.push('No final or proposed regulation in this range touches a CFR part the guides cite.', '');
   for (const f of frFlags) {
     lines.push(`- **${f.document_number}** (${f.type}, published ${f.publication_date}${f.effective_on ? `, effective ${f.effective_on}` : ''}): ${f.title}. ${f.source_url}`);
     for (const m of f.matches) lines.push(`  - ${m.cite}: cited in ${m.guides.length} guide(s): ${m.guides.join('; ')}`);

@@ -1,16 +1,16 @@
-// Real documents only: the three fixtures are the Federal Register API's own JSON for rules that
+// Real documents only: the three fixtures are the Federal Register API's own JSON for regulations that
 // already happened, saved 2026-12-10. The feed must flag each on its own or it is not working.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { indexWatchlist, matchFederalRegisterDocument, runFederalRegisterMatch, matchEcfrVersions, renderWeeklyList, FLAG_STATUS } from '../src/feeds/guideRuleWatch.js';
+import { indexWatchlist, matchFederalRegisterDocument, runFederalRegisterMatch, matchEcfrVersions, renderWeeklyList, FLAG_STATUS } from '../src/feeds/guideRegulationWatch.js';
 
 const load = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const watchlist = load('../docs/feeds/guide-cfr-watchlist.json');
 const index = indexWatchlist(watchlist);
-const fr = (n) => load(`./fixtures/guide-rule-watch/fr-${n}.json`);
+const fr = (n) => load(`./fixtures/guide-regulation-watch/fr-${n}.json`);
 
-test('BIA appeal rule 2026-23320 flags 8 CFR 1003 and the immigration guides', () => {
+test('BIA appeal regulation 2026-23320 flags 8 CFR 1003 and the immigration guides', () => {
   const m = matchFederalRegisterDocument(fr('2026-23320'), index);
   const hit = m.find((x) => x.cite === '8 CFR 1003');
   assert.ok(hit, 'must flag 8 CFR 1003');
@@ -18,7 +18,7 @@ test('BIA appeal rule 2026-23320 flags 8 CFR 1003 and the immigration guides', (
   assert.ok(hit.guides.some((g) => g.includes('SAIS-DOC23-IMMIGRATION')));
 });
 
-test('Medicaid community engagement rule 2026-11094 flags the Medicaid appeal parts', () => {
+test('Medicaid community engagement regulation 2026-11094 flags the Medicaid appeal parts', () => {
   const cites = matchFederalRegisterDocument(fr('2026-11094'), index).map((x) => x.cite);
   assert.ok(cites.includes('42 CFR 431'));
   assert.ok(cites.includes('42 CFR 438'));
@@ -47,7 +47,7 @@ test('a document touching no cited part is not flagged', () => {
 });
 
 test('eCFR versions for title 8 since 2026-11-01 map to 8 CFR 1003', () => {
-  const m = matchEcfrVersions(load('./fixtures/guide-rule-watch/ecfr-title-8-since-2026-11-01.json'), index);
+  const m = matchEcfrVersions(load('./fixtures/guide-regulation-watch/ecfr-title-8-since-2026-11-01.json'), index);
   const hit = m.find((x) => x.cite === '8 CFR 1003');
   assert.ok(hit);
   assert.ok(hit.sections_changed.every((s) => s.amendment_date >= '2026-11-01'));
@@ -62,7 +62,7 @@ test('weekly list is deterministic for the same input', () => {
 });
 
 test('eCFR rows issued after the report end date are left out', () => {
-  const versions = load('./fixtures/guide-rule-watch/ecfr-title-8-since-2026-11-01.json');
+  const versions = load('./fixtures/guide-regulation-watch/ecfr-title-8-since-2026-11-01.json');
   const index = indexWatchlist(load('../docs/feeds/guide-cfr-watchlist.json'));
   assert.equal(matchEcfrVersions(versions, index, { to: '2026-11-10' }).find((m) => m.cite === '8 CFR 1003'), undefined);
   assert.ok(matchEcfrVersions(versions, index, { to: '2026-11-17' }).find((m) => m.cite === '8 CFR 1003'));
