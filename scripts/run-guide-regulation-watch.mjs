@@ -1,7 +1,7 @@
-// Usage: node scripts/run-guide-rule-watch.mjs --from 2026-12-03 --to 2026-12-10 [--out report.md] [--json flags.json]
+// Usage: node scripts/run-guide-regulation-watch.mjs --from 2026-12-03 --to 2026-12-10 [--out report.md] [--json flags.json]
 // Reads docs/feeds/guide-cfr-watchlist.json. Writes nothing anywhere except the files you name.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fetchFederalRegister, fetchEcfrVersions, runFederalRegisterMatch, indexWatchlist, matchEcfrVersions, renderWeeklyList } from '../src/feeds/guideRuleWatch.js';
+import { fetchFederalRegister, fetchEcfrVersions, runFederalRegisterMatch, indexWatchlist, matchEcfrVersions, renderWeeklyList } from '../src/feeds/guideRegulationWatch.js';
 
 const arg = (name) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : null; };
 const from = arg('from'); const to = arg('to');
