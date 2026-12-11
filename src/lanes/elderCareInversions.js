@@ -284,7 +284,7 @@ export function findInversions({ providers, citations, penalties, releaseDate })
       definition_version: '1.0.0',
       ...def,
       count: items.length,
-      count_unit: id === 'state_average_interval_over_12_months' ? 'states' : 'homes',
+      count_unit: id === 'state_average_interval_over_12_months' ? 'jurisdictions' : 'homes',
       by_state: Object.fromEntries(Object.entries(byState).sort(([a], [b]) => a.localeCompare(b))),
       items,
     };

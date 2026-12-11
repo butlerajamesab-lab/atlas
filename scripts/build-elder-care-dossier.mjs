@@ -174,6 +174,8 @@ export function buildDossierModel({ providers, health, penalties, enrollments, o
       hcris_reports: [...revenue.values()].reduce((n, r) => n + r.reports, 0),
       hcris_facilities: revenue.size,
       net_patient_revenue: [...revenue.values()].reduce((n, r) => n + r.net_patient_revenue, 0),
+      fines_at_hcris_homes: pen.filter((r) => r['Penalty Type'] === 'Fine' && revenue.has(r['CMS Certification Number (CCN)'])).reduce((n, r) => n + Number(r['Fine Amount'] || 0), 0),
+      homes_without_hcris: homes.filter((h) => !revenue.has(h.ccn)).map((h) => h.ccn).sort(),
       homes_with_tag_at_3_plus: homes.filter((h) => h.tags_at_3_plus_surveys > 0).length,
     },
     inversions: inversionSummary,
@@ -196,8 +198,9 @@ export function renderDossier(model, { sources, asOf }) {
   out.push('');
   out.push('## 1. The record on one page');
   out.push('');
-  const perThousand = t.hcris_state_net_patient_revenue ? (t.fines / 2.8) / (t.hcris_state_net_patient_revenue / 1000) : 0;
-  out.push(`**The numbers.** ${t.homes} homes. Net patient revenue ${money(t.hcris_state_net_patient_revenue)} in the state's FY2024 cost reports (${t.hcris_state_reports} reports, ${t.hcris_state_facilities} facilities); ${money(t.net_patient_revenue)} of it at the ${t.hcris_facilities} homes on today's CMS list (the rest filed by facilities no longer listed). Federal fines on record ${money(t.fines)} at ${t.homes_fined} homes in the penalties file's rolling three-year window, about $${perThousand.toFixed(2)} per $1,000 of revenue per year if spread over 2.8 years. Payment denials: ${t.payment_denials} at ${t.homes_with_denial} homes.`);
+  // Like-for-like: fines and revenue at the same homes (listed by CMS and filing a cost report).
+  const perThousand = t.net_patient_revenue ? (t.fines_at_hcris_homes / 2.8) / (t.net_patient_revenue / 1000) : 0;
+  out.push(`**The numbers.** ${t.homes} homes. Net patient revenue ${money(t.hcris_state_net_patient_revenue)} in the state's FY2024 cost reports (${t.hcris_state_reports} reports, ${t.hcris_state_facilities} facilities); ${money(t.net_patient_revenue)} of it at the ${t.hcris_facilities} homes on today's CMS list (the rest filed by facilities no longer listed). Federal fines on record ${money(t.fines)} at ${t.homes_fined} homes in the penalties file's rolling three-year window (${money(t.fines_at_hcris_homes)} at the ${t.hcris_facilities} homes with cost reports), about $${perThousand.toFixed(2)} per $1,000 of revenue per year at those same homes if spread over 2.8 years. Listed homes with no FY2024 cost report: ${t.homes_without_hcris.join(', ') || 'none'}. Payment denials: ${t.payment_denials} at ${t.homes_with_denial} homes.`);
   out.push('');
   out.push(`**The grades.** ${t.citations} health citations; ${t.harm_or_worse} graded actual harm or worse, at ${t.homes_with_harm} homes; ${t.immediate_jeopardy} immediate jeopardy. Of ${t.abuse_citations} abuse citations (F600), ${t.abuse_no_actual_harm} (${pct(t.abuse_no_actual_harm, t.abuse_citations)}) are graded "no actual harm" (${gradeBand(t.abuse_no_actual_harm_grades)}). ${t.homes_abuse_and_failure_to_report_same_survey} homes were cited for abuse and for failing to report (F609) at the same survey.`);
   out.push('');

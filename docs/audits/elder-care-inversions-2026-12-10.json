@@ -977,7 +977,7 @@
         "CMS lists one date per survey, not the last day of the survey"
       ],
       "count": 51,
-      "count_unit": "states",
+      "count_unit": "jurisdictions",
       "by_state": {
         "AK": 1,
         "AL": 1,
@@ -1031,7 +1031,7 @@
         "WV": 1,
         "WY": 1
       },
-      "finding_hash": "7b34844a5d8ce1fa072a30370d9488ac9e1cc610cd8204c6ed7a32a1e20db167",
+      "finding_hash": "2d9503f51e1741683ca9e616204e1f23703aa2aa1852b7e94f5ffa795ebd66ef",
       "items_wa": [
         {
           "state": "WA",
@@ -2870,6 +2870,6 @@
       ]
     }
   ],
-  "findings_hash": "0f43660ee0b7c7c5e1bf13b88289bfbaff2b5e78c92956def321707c1e8eeb07",
+  "findings_hash": "3dea2f3006ac3e9821382ba525a2ec3bcac7c115eb4ef07c3a24da11891aa536",
   "note": "Repo copy keeps WA items only (refs dropped); the full national report with every home and reference is in project files atlas-elder-care-inversions/."
 }
