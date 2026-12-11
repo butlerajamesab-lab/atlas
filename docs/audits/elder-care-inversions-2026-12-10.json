@@ -322,9 +322,9 @@
           "The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.",
           "The statewide average interval between standard surveys must be 12 months or less."
         ],
-        "source_url": "https://www.law.cornell.edu/cfr/text/42/488.308",
+        "source_url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-E/section-488.308",
         "read_on": "2026-12-10",
-        "read_by": "quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent"
+        "read_by": "eCFR, read first-hand by Luminar 2026-12-10: both quotes match verbatim; not yet read by Rosetta"
       },
       "unproven": [
         "a standard survey done after the newest survey in this release would not show yet",
@@ -381,7 +381,7 @@
         "WV": 2,
         "WY": 15
       },
-      "finding_hash": "2b971f8459abe9ea55e0039594b9b676b2818f253df5d68fa0f4c17863be846a",
+      "finding_hash": "cf56c457d6becaf4442cee9d76a603fb8fa8d92f34b08f29afe7ff9ea53693b6",
       "items_wa": [
         {
           "ccn": "505181",
@@ -479,9 +479,9 @@
           "The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.",
           "The statewide average interval between standard surveys must be 12 months or less."
         ],
-        "source_url": "https://www.law.cornell.edu/cfr/text/42/488.308",
+        "source_url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-E/section-488.308",
         "read_on": "2026-12-10",
-        "read_by": "quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent"
+        "read_by": "eCFR, read first-hand by Luminar 2026-12-10: both quotes match verbatim; not yet read by Rosetta"
       },
       "unproven": [
         "whether CMS granted any extension or waiver for this facility",
@@ -542,7 +542,7 @@
         "WV": 89,
         "WY": 23
       },
-      "finding_hash": "b49dc42f169a003c170f2eedf6b93a9e7941b7d2ab526af9d2e8500d767dc9e6",
+      "finding_hash": "17aded740121ff35b0b345b2d30f03ec6dd986034094c08a651a818d3cd5c58f",
       "items_wa": [
         {
           "ccn": "505004",
@@ -957,7 +957,7 @@
     {
       "definition_id": "atlas.inversion.state_average_interval_over_12_months",
       "definition_version": "1.0.0",
-      "label": "State average gap between the last two standard surveys is over 12 months (pairs on or after 2022-01-01)",
+      "label": "Atlas proxy, not the 42 CFR 488.308(d) computation: state average gap between each home's last two standard surveys in this release is over 12 months (pairs on or after 2022-01-01)",
       "domains": [
         "law_text",
         "cms_record"
@@ -968,12 +968,13 @@
           "The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.",
           "The statewide average interval between standard surveys must be 12 months or less."
         ],
-        "source_url": "https://www.law.cornell.edu/cfr/text/42/488.308",
+        "source_url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-E/section-488.308",
         "read_on": "2026-12-10",
-        "read_by": "quoted from the LII copy; not yet read by Rosetta; check against eCFR before any notice is sent"
+        "read_by": "eCFR, read first-hand by Luminar 2026-12-10: both quotes match verbatim; not yet read by Rosetta"
       },
       "unproven": [
-        "this is an Atlas average of the two most recent standard surveys per home; 42 CFR 488.308(d) defines its own computation, which needs data not in these files"
+        "the figure is a rolling proxy taken at this release; 42 CFR 488.308(d) computes the average at the end of each federal fiscal year, from the last day of each facility's most recent and previous standard surveys, and that computation is not in these files",
+        "CMS lists one date per survey, not the last day of the survey"
       ],
       "count": 51,
       "count_unit": "states",
@@ -1030,7 +1031,7 @@
         "WV": 1,
         "WY": 1
       },
-      "finding_hash": "f7d32773807c1b78fd42bf2550475bc0e10f34e34b44917c724a164087e0eb90",
+      "finding_hash": "7b34844a5d8ce1fa072a30370d9488ac9e1cc610cd8204c6ed7a32a1e20db167",
       "items_wa": [
         {
           "state": "WA",
@@ -2869,6 +2870,6 @@
       ]
     }
   ],
-  "findings_hash": "16cbcb1e454e927f286eeded2ccf8d4a94005f72492c92d41444e659d58b9673",
+  "findings_hash": "0f43660ee0b7c7c5e1bf13b88289bfbaff2b5e78c92956def321707c1e8eeb07",
   "note": "Repo copy keeps WA items only (refs dropped); the full national report with every home and reference is in project files atlas-elder-care-inversions/."
 }

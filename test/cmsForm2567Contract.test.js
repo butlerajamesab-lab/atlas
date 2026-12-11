@@ -70,7 +70,7 @@ test('document normalizer keys the document and joins the provider identity', ()
     retrievedAt: '2026-11-09T16:30:00.000Z',
   });
   assert.equal(signal.signal_type, 'cms_nursing_home_form_2567');
-  assert.equal(signal.payload.external_id, 'cms_2567_505442_health_2026-03-04');
+  assert.equal(signal.payload.external_id, 'cms_2567_505442_health_complaint-inspection_2026-03-04');
   assert.equal(signal.payload.canonical_entity_id, 'cms_provider:505442');
   assert.equal(signal.payload.sha256, PDF_SHA);
   assert.equal(signal.spacetime.jurisdiction, 'us_state_WA');
