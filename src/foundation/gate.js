@@ -11,6 +11,11 @@
 //      optionally followed by a time) on or        source_date_after_as_of
 //      before the run's as_of date
 //   4. its place is in the national registry       no_place | place_not_in_registry
+//      (a lane that declares place_not_declared
+//      has no official place for any row: its
+//      rows are admitted with place null and the
+//      lane's reason, so they serve patterns over
+//      time only, never patterns by place)
 //   5. it is the first record with its key         duplicate
 //      (order: stream_id, then offset)
 // Held records are kept in the result with their reason. Nothing is
@@ -95,6 +100,18 @@ export function checkRecord(record, asOf, releases = {}) {
   const { date, reason: dateReason } = sourceCalendarDate(payload[lane.date_field]);
   if (dateReason) return { ref, lane_id: lane.lane_id, held: dateReason, detail: lane.date_field };
   if (date > asOf) return { ref, lane_id: lane.lane_id, held: 'source_date_after_as_of', detail: date };
+  if (lane.place_not_declared) {
+    return {
+      ref,
+      lane_id: lane.lane_id,
+      held: null,
+      record_key: `${lane.lane_id}|${keyParts.join('|')}`,
+      source_date: date,
+      place: null,
+      place_not_declared: lane.place_not_declared,
+      joinable_ids: Object.fromEntries(lane.joinable_ids.map((field) => [field, fieldText(payload, field) || null])),
+    };
+  }
   const placeResult = lane.place_constant
     ? normalizePlace(lane.place_constant)
     : normalizePlace(payload[lane.place_field]);
@@ -147,13 +164,17 @@ export function runGate(records, { as_of: asOf, releases = {} }) {
   const bump = (laneId, field, sub) => {
     const key = laneId ?? '(no lane)';
     byLane[key] ??= { admitted: 0, held: {} };
-    if (field === 'admitted') byLane[key].admitted += 1;
+    if (field === 'admitted') {
+      byLane[key].admitted += 1;
+      if (sub) byLane[key].admitted_without_place = (byLane[key].admitted_without_place ?? 0) + 1;
+    }
     else byLane[key].held[sub] = (byLane[key].held[sub] ?? 0) + 1;
   };
-  for (const row of admitted) bump(row.lane_id, 'admitted');
+  for (const row of admitted) bump(row.lane_id, 'admitted', row.place_not_declared ? 'no_place' : null);
   for (const row of held) bump(row.lane_id, 'held', row.held);
   const laneSummary = Object.fromEntries(Object.keys(byLane).sort().map((k) => [k, {
     admitted: byLane[k].admitted,
+    ...(byLane[k].admitted_without_place ? { admitted_without_place: byLane[k].admitted_without_place } : {}),
     held: Object.fromEntries(Object.entries(byLane[k].held).sort(([a], [b]) => a.localeCompare(b))),
   }]));
 

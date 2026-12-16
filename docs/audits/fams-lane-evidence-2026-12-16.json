@@ -1,0 +1,1362 @@
+{
+  "engine": {
+    "engine_id": "atlas.lanes.fams_misconduct",
+    "engine_version": "1.0.0"
+  },
+  "as_of": "2026-12-16",
+  "source": {
+    "file": "FAMS Misconduct Database.xlsx",
+    "sha256": "079a297ec1028f1d53bc4ffc562f2717a7c19df54bfe158aeb9a902fa806c265",
+    "sheet": "FAMS Misconduct Data",
+    "issued_by": "Transportation Security Administration (FOIA release)",
+    "published_by": "ProPublica, 2016-02-24",
+    "header_as_written": [
+      "Record #",
+      "Field Office ",
+      "Allegation ",
+      "Date Case Opened",
+      "Year",
+      "Final Disposition"
+    ]
+  },
+  "folding": {
+    "field_office": "trim spaces, upper case (\"WfO \" -> \"WFO\")",
+    "allegation": "trim spaces, upper case for grouping; shown with its most common spelling as written",
+    "final_disposition": "trim spaces, upper case; \"Suspension - N Day(s)\" grouped as SUSPENSION, days kept apart"
+  },
+  "gate": {
+    "status": "ran",
+    "run_hash": "b092db14bebff70bf092d6116fc35c703dd845e07b3d2537d1bd63044589f136",
+    "records_in": 5213,
+    "admitted": 5204,
+    "held": 9,
+    "lanes": {
+      "tsa_fams_misconduct_case": {
+        "admitted": 5204,
+        "admitted_without_place": 5204,
+        "held": {
+          "record_key_incomplete": 9
+        }
+      }
+    },
+    "held_rows": [
+      {
+        "sheet_row": "9",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 9,
+          "record_number": "65",
+          "field_office": null,
+          "allegation": "Sleeping on Duty ",
+          "date_case_opened": "2002-11-01",
+          "year": 2002,
+          "final_disposition": "Resignation"
+        }
+      },
+      {
+        "sheet_row": "22",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 22,
+          "record_number": "79",
+          "field_office": null,
+          "allegation": "Sleeping on Duty ",
+          "date_case_opened": "2002-11-18",
+          "year": 2002,
+          "final_disposition": "Resignation"
+        }
+      },
+      {
+        "sheet_row": "26",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 26,
+          "record_number": "83",
+          "field_office": null,
+          "allegation": "Misuse of Government Travel Card ",
+          "date_case_opened": "2002-11-20",
+          "year": 2002,
+          "final_disposition": "Resignation"
+        }
+      },
+      {
+        "sheet_row": "1301",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 1301,
+          "record_number": "1385",
+          "field_office": null,
+          "allegation": "Management Inquiry ",
+          "date_case_opened": "2005-07-07",
+          "year": 2005,
+          "final_disposition": "No Further Action"
+        }
+      },
+      {
+        "sheet_row": "1768",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 1768,
+          "record_number": "1856",
+          "field_office": null,
+          "allegation": "Unprofessional Conduct ",
+          "date_case_opened": "2006-04-18",
+          "year": 2006,
+          "final_disposition": "No Further Action"
+        }
+      },
+      {
+        "sheet_row": "1874",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 1874,
+          "record_number": "1966",
+          "field_office": null,
+          "allegation": "SSI/Classified Material Violation ",
+          "date_case_opened": "2006-06-20",
+          "year": 2006,
+          "final_disposition": "No Further Action"
+        }
+      },
+      {
+        "sheet_row": "2130",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 2130,
+          "record_number": "2227",
+          "field_office": null,
+          "allegation": "SSI/Classified Material Violation ",
+          "date_case_opened": "2006-11-06",
+          "year": 2006,
+          "final_disposition": "No Further Action"
+        }
+      },
+      {
+        "sheet_row": "3340",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 3340,
+          "record_number": "3462",
+          "field_office": null,
+          "allegation": "SSI/Classified Material Violation ",
+          "date_case_opened": "2008-10-03",
+          "year": 2008,
+          "final_disposition": "No Further Action"
+        }
+      },
+      {
+        "sheet_row": "4486",
+        "held": "record_key_incomplete",
+        "detail": "field_office",
+        "as_written": {
+          "sheet_row": 4486,
+          "record_number": "4709",
+          "field_office": null,
+          "allegation": "Frequent Flyer Mileage Violation ",
+          "date_case_opened": "2010-08-26",
+          "year": 2010,
+          "final_disposition": "No Further Action"
+        }
+      }
+    ]
+  },
+  "totals": {
+    "admitted_rows": 5204,
+    "first_date_opened": "2002-11-01",
+    "last_date_opened": "2012-02-28",
+    "year_column_disagrees_with_date": 0,
+    "not_misconduct_by_own_wording": 27
+  },
+  "cases_by_year": {
+    "2002": 70,
+    "2003": 498,
+    "2004": 441,
+    "2005": 558,
+    "2006": 659,
+    "2007": 639,
+    "2008": 593,
+    "2009": 633,
+    "2010": 631,
+    "2011": 455,
+    "2012": 27
+  },
+  "cases_by_field_office": {
+    "note": "Counts only. Office sizes are classified, so these counts are not rates and must not be compared between offices. No office is placed in a state.",
+    "counts": {
+      "WFO": 530,
+      "NYC": 471,
+      "CHI": 373,
+      "DAL": 373,
+      "LAX": 363,
+      "HOU": 330,
+      "MIA": 269,
+      "DET": 260,
+      "ORL": 248,
+      "ATL": 230,
+      "PHL": 223,
+      "DEN": 220,
+      "LAS": 182,
+      "NWK": 164,
+      "CLT": 139,
+      "SEA": 124,
+      "BOS": 115,
+      "PIT": 109,
+      "CIN": 108,
+      "CLE": 93,
+      "HQ": 85,
+      "MSP": 77,
+      "BAL": 52,
+      "ACY": 25,
+      "SFO": 17,
+      "FC": 14,
+      "ART": 6,
+      "N/A": 4
+    },
+    "spellings_as_written": {
+      "ACY": {
+        "ACY ": 25
+      },
+      "ART": {
+        "ART ": 6
+      },
+      "ATL": {
+        "ATL ": 224,
+        "ATl ": 6
+      },
+      "BAL": {
+        "BAL ": 46,
+        "BAL": 6
+      },
+      "BOS": {
+        "BOS ": 113,
+        "BOS": 2
+      },
+      "CHI": {
+        "CHI ": 373
+      },
+      "CIN": {
+        "CIN ": 99,
+        "CIN": 9
+      },
+      "CLE": {
+        "CLE ": 86,
+        "CLE": 7
+      },
+      "CLT": {
+        "CLT ": 137,
+        "CLT": 2
+      },
+      "DAL": {
+        "DAL ": 322,
+        "DAL": 49,
+        "DAl ": 2
+      },
+      "DEN": {
+        "DEN ": 218,
+        "DEN": 2
+      },
+      "DET": {
+        "DET ": 232,
+        "DET": 28
+      },
+      "FC": {
+        "FC ": 14
+      },
+      "HOU": {
+        "HOU ": 330
+      },
+      "HQ": {
+        "HQ ": 85
+      },
+      "LAS": {
+        "LAS ": 182
+      },
+      "LAX": {
+        "LAX ": 362,
+        "lAX ": 1
+      },
+      "MIA": {
+        "MIA ": 269
+      },
+      "MSP": {
+        "MSP ": 54,
+        "MSP": 23
+      },
+      "N/A": {
+        "N/A ": 4
+      },
+      "NWK": {
+        "NWK ": 164
+      },
+      "NYC": {
+        "NYC ": 471
+      },
+      "ORL": {
+        "ORL ": 243,
+        "ORl ": 4,
+        "ORL": 1
+      },
+      "PHL": {
+        "PHL ": 214,
+        "PHl ": 9
+      },
+      "PIT": {
+        "PIT ": 109
+      },
+      "SEA": {
+        "SEA ": 117,
+        "SEA": 7
+      },
+      "SFO": {
+        "SFO ": 12,
+        "SFO": 5
+      },
+      "WFO": {
+        "WFO ": 518,
+        "WfO ": 12
+      }
+    }
+  },
+  "penalty_table_window": {
+    "table_first_published": "2011-09",
+    "source": {
+      "page": 26,
+      "text": "TSA published a Table of Offenses and Penalties in September 2011, which includes offense descriptions, citations to relevant policies, and recommended penalties for each penalty range."
+    },
+    "before_the_table": {
+      "page": 20,
+      "text": "To ensure that discipline was issued consistently across field offices, OPA provided the proposing official with a range of possible penalties for an infraction."
+    },
+    "cases_opened_before_2011_09_01": 5040,
+    "cases_opened_2011_09_01_or_later": 164,
+    "rule": "No case opened before 2011-09-01 is compared against a penalty table: none had been published. Later cases are not compared either until the table text is obtained."
+  },
+  "allegations": [
+    {
+      "allegation": "Absent Without Leave",
+      "folded": "ABSENT WITHOUT LEAVE",
+      "spellings_as_written": {
+        "Absent Without Leave": 112
+      },
+      "cases": 112,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 32,
+        "SUSPENSION": 28,
+        "LETTER OF REPRIMAND": 19,
+        "RESIGNATION": 17,
+        "REMOVAL": 8,
+        "NO FURTHER ACTION": 4,
+        "VERBAL COUNSEL": 3,
+        "DEMOTION": 1
+      },
+      "suspension_days": {
+        "1": 7,
+        "2": 6,
+        "3": 6,
+        "5": 2,
+        "6": 1,
+        "9": 1,
+        "10": 1,
+        "12": 1,
+        "14": 3
+      }
+    },
+    {
+      "allegation": "Abuse of Position/Authority",
+      "folded": "ABUSE OF POSITION/AUTHORITY",
+      "spellings_as_written": {
+        "Abuse of Position/Authority": 81,
+        "Abuse of POSition/Authority": 1
+      },
+      "cases": 82,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 30,
+        "NO FURTHER ACTION": 18,
+        "LETTER OF COUNSEL": 10,
+        "REMOVAL": 9,
+        "RESIGNATION": 6,
+        "LETTER OF REPRIMAND": 4,
+        "VERBAL COUNSEL": 3,
+        "OTHER (SEALED SETTLEMENT AGREEMENT)": 1,
+        "RETIREMENT": 1
+      },
+      "suspension_days": {
+        "1": 2,
+        "2": 6,
+        "3": 4,
+        "4": 1,
+        "5": 4,
+        "7": 7,
+        "10": 2,
+        "14": 3,
+        "30": 1
+      }
+    },
+    {
+      "allegation": "Administrative Leave Tracking",
+      "folded": "ADMINISTRATIVE LEAVE TRACKING",
+      "spellings_as_written": {
+        "Administrative Leave Tracking": 4
+      },
+      "cases": 4,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "REMOVAL": 3,
+        "NO FURTHER ACTION": 1
+      },
+      "suspension_days": {}
+    },
+    {
+      "allegation": "Alcohol Policy Violation",
+      "folded": "ALCOHOL POLICY VIOLATION",
+      "spellings_as_written": {
+        "Alcohol Policy Violation": 51
+      },
+      "cases": 51,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 14,
+        "LETTER OF COUNSEL": 12,
+        "LETTER OF REPRIMAND": 7,
+        "RESIGNATION": 5,
+        "NO FURTHER ACTION": 3,
+        "REMOVAL": 3,
+        "RETIREMENT": 3,
+        "LAST CHANCE AGREEMENT": 2,
+        "VERBAL COUNSEL": 2
+      },
+      "suspension_days": {
+        "1": 3,
+        "3": 2,
+        "5": 3,
+        "6": 1,
+        "10": 1,
+        "14": 4
+      }
+    },
+    {
+      "allegation": "Criminal Arrest",
+      "folded": "CRIMINAL ARREST",
+      "spellings_as_written": {
+        "Criminal Arrest": 148
+      },
+      "cases": 148,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 37,
+        "RESIGNATION": 32,
+        "REMOVAL": 30,
+        "LETTER OF REPRIMAND": 19,
+        "NO FURTHER ACTION": 16,
+        "LETTER OF COUNSEL": 8,
+        "RETIREMENT": 4,
+        "LAST CHANCE AGREEMENT": 1,
+        "VERBAL COUNSEL": 1
+      },
+      "suspension_days": {
+        "1": 9,
+        "2": 6,
+        "3": 5,
+        "5": 1,
+        "7": 1,
+        "10": 2,
+        "14": 5,
+        "30": 7,
+        "45": 1
+      }
+    },
+    {
+      "allegation": "Criminal Conduct",
+      "folded": "CRIMINAL CONDUCT",
+      "spellings_as_written": {
+        "Criminal Conduct": 58
+      },
+      "cases": 58,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 26,
+        "LETTER OF COUNSEL": 16,
+        "REMOVAL": 4,
+        "RESIGNATION": 4,
+        "SUSPENSION": 3,
+        "VERBAL COUNSEL": 3,
+        "LETTER OF REPRIMAND": 2
+      },
+      "suspension_days": {
+        "1": 2,
+        "14": 1
+      }
+    },
+    {
+      "allegation": "Death",
+      "folded": "DEATH",
+      "spellings_as_written": {
+        "Death": 4
+      },
+      "cases": 4,
+      "not_misconduct_by_own_wording": true,
+      "outcomes": {
+        "NO FURTHER ACTION": 3,
+        "DECEASED": 1
+      },
+      "suspension_days": {}
+    },
+    {
+      "allegation": "Discharge of Firearm",
+      "folded": "DISCHARGE OF FIREARM",
+      "spellings_as_written": {
+        "Discharge of Firearm": 4
+      },
+      "cases": 4,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 3,
+        "LETTER OF COUNSEL": 1
+      },
+      "suspension_days": {}
+    },
+    {
+      "allegation": "Dress Code Violation",
+      "folded": "DRESS CODE VIOLATION",
+      "spellings_as_written": {
+        "Dress Code Violation": 17
+      },
+      "cases": 17,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 6,
+        "LETTER OF COUNSEL": 3,
+        "LETTER OF REPRIMAND": 3,
+        "VERBAL COUNSEL": 3,
+        "RESIGNATION": 2
+      },
+      "suspension_days": {
+        "1": 1,
+        "3": 2,
+        "5": 2,
+        "10": 1
+      }
+    },
+    {
+      "allegation": "Drug Policy Violation",
+      "folded": "DRUG POLICY VIOLATION",
+      "spellings_as_written": {
+        "Drug Policy Violation": 12
+      },
+      "cases": 12,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "REMOVAL": 5,
+        "RESIGNATION": 5,
+        "NO FURTHER ACTION": 2
+      },
+      "suspension_days": {}
+    },
+    {
+      "allegation": "Failure to Follow Instruction",
+      "folded": "FAILURE TO FOLLOW INSTRUCTION",
+      "spellings_as_written": {
+        "Failure to Follow Instruction": 88,
+        "Failure to follow instruction": 1
+      },
+      "cases": 89,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 22,
+        "SUSPENSION": 22,
+        "LETTER OF REPRIMAND": 12,
+        "RESIGNATION": 10,
+        "REMOVAL": 8,
+        "NO FURTHER ACTION": 6,
+        "RETIREMENT": 5,
+        "VERBAL COUNSEL": 4
+      },
+      "suspension_days": {
+        "1": 4,
+        "2": 3,
+        "3": 6,
+        "5": 6,
+        "12": 1,
+        "14": 2
+      }
+    },
+    {
+      "allegation": "Failure to Follow Procedure",
+      "folded": "FAILURE TO FOLLOW PROCEDURE",
+      "spellings_as_written": {
+        "Failure to Follow Procedure": 510,
+        "Failure to follow procedure": 1
+      },
+      "cases": 511,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 170,
+        "NO FURTHER ACTION": 113,
+        "LETTER OF REPRIMAND": 70,
+        "SUSPENSION": 59,
+        "VERBAL COUNSEL": 58,
+        "RESIGNATION": 22,
+        "REMOVAL": 13,
+        "RETIREMENT": 3,
+        "(BLANK)": 2,
+        "DEMOTION": 1
+      },
+      "suspension_days": {
+        "1": 23,
+        "2": 7,
+        "3": 12,
+        "4": 2,
+        "5": 2,
+        "7": 8,
+        "8": 1,
+        "12": 1,
+        "14": 3
+      }
+    },
+    {
+      "allegation": "Failure to Honor Just Debts",
+      "folded": "FAILURE TO HONOR JUST DEBTS",
+      "spellings_as_written": {
+        "Failure to Honor Just Debts": 414,
+        "Failure to honor just debts": 1,
+        "Failure to Honor just debts": 1,
+        "Failure to Honor JUst Debts": 1
+      },
+      "cases": 417,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 114,
+        "LETTER OF COUNSEL": 86,
+        "LETTER OF REPRIMAND": 86,
+        "RESIGNATION": 53,
+        "VERBAL COUNSEL": 41,
+        "REMOVAL": 19,
+        "NO FURTHER ACTION": 17,
+        "LETTER OF GUIDANCE AND DIRECTION": 1
+      },
+      "suspension_days": {
+        "1": 9,
+        "2": 33,
+        "3": 26,
+        "4": 3,
+        "5": 18,
+        "7": 10,
+        "8": 1,
+        "10": 4,
+        "14": 10
+      }
+    },
+    {
+      "allegation": "Falsification of Records",
+      "folded": "FALSIFICATION OF RECORDS",
+      "spellings_as_written": {
+        "Falsification of Records": 77
+      },
+      "cases": 77,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "RESIGNATION": 29,
+        "NO FURTHER ACTION": 13,
+        "REMOVAL": 11,
+        "SUSPENSION": 9,
+        "LETTER OF COUNSEL": 7,
+        "LETTER OF REPRIMAND": 3,
+        "RETIREMENT": 3,
+        "DECEASED": 1,
+        "VERBAL COUNSEL": 1
+      },
+      "suspension_days": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "7": 1,
+        "14": 5
+      }
+    },
+    {
+      "allegation": "Fighting, Threatening, or Intimidating",
+      "folded": "FIGHTING, THREATENING, OR INTIMIDATING",
+      "spellings_as_written": {
+        "Fighting, Threatening, or Intimidating": 49
+      },
+      "cases": 49,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 18,
+        "REMOVAL": 8,
+        "RESIGNATION": 8,
+        "SUSPENSION": 8,
+        "LETTER OF REPRIMAND": 3,
+        "VERBAL COUNSEL": 2,
+        "LAST CHANCE AGREEMENT": 1,
+        "LETTER OF COUNSEL": 1
+      },
+      "suspension_days": {
+        "1": 1,
+        "3": 3,
+        "5": 1,
+        "7": 1,
+        "10": 1,
+        "14": 1
+      }
+    },
+    {
+      "allegation": "Frequent Flyer Mileage Violation",
+      "folded": "FREQUENT FLYER MILEAGE VIOLATION",
+      "spellings_as_written": {
+        "Frequent Flyer Mileage Violation": 11
+      },
+      "cases": 11,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 9,
+        "RESIGNATION": 1,
+        "SUSPENSION": 1
+      },
+      "suspension_days": {
+        "14": 1
+      }
+    },
+    {
+      "allegation": "Hostile Work Environment",
+      "folded": "HOSTILE WORK ENVIRONMENT",
+      "spellings_as_written": {
+        "Hostile Work Environment": 22
+      },
+      "cases": 22,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 17,
+        "LETTER OF REPRIMAND": 3,
+        "RESIGNATION": 1,
+        "RETIREMENT": 1
+      },
+      "suspension_days": {}
+    },
+    {
+      "allegation": "Hotel Compliance",
+      "folded": "HOTEL COMPLIANCE",
+      "spellings_as_written": {
+        "Hotel Compliance": 33
+      },
+      "cases": 33,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 14,
+        "LETTER OF REPRIMAND": 10,
+        "SUSPENSION": 5,
+        "RETIREMENT": 2,
+        "NO FURTHER ACTION": 1,
+        "VERBAL COUNSEL": 1
+      },
+      "suspension_days": {
+        "1": 1,
+        "2": 1,
+        "14": 3
+      }
+    },
+    {
+      "allegation": "International Security Screening",
+      "folded": "INTERNATIONAL SECURITY SCREENING",
+      "spellings_as_written": {
+        "International Security Screening": 69
+      },
+      "cases": 69,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 23,
+        "LETTER OF REPRIMAND": 20,
+        "SUSPENSION": 19,
+        "VERBAL COUNSEL": 5,
+        "REMOVAL": 1,
+        "RETIREMENT": 1
+      },
+      "suspension_days": {
+        "1": 3,
+        "2": 5,
+        "3": 1,
+        "5": 7,
+        "10": 1,
+        "14": 1,
+        "30": 1
+      }
+    },
+    {
+      "allegation": "LEO Action",
+      "folded": "LEO ACTION",
+      "spellings_as_written": {
+        "LEO Action": 12
+      },
+      "cases": 12,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 12
+      },
+      "suspension_days": {}
+    },
+    {
+      "allegation": "Loss of Equipment",
+      "folded": "LOSS OF EQUIPMENT",
+      "spellings_as_written": {
+        "Loss of Equipment": 1226
+      },
+      "cases": 1226,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 675,
+        "SUSPENSION": 175,
+        "LETTER OF REPRIMAND": 169,
+        "VERBAL COUNSEL": 117,
+        "NO FURTHER ACTION": 59,
+        "RESIGNATION": 21,
+        "REMOVAL": 7,
+        "DECEASED": 1,
+        "EXPIRATION OF APPT": 1,
+        "RETIREMENT": 1
+      },
+      "suspension_days": {
+        "1": 51,
+        "2": 31,
+        "3": 40,
+        "4": 2,
+        "5": 24,
+        "7": 12,
+        "10": 3,
+        "12": 1,
+        "14": 10,
+        "30": 1
+      }
+    },
+    {
+      "allegation": "Making Misstatements/False",
+      "folded": "MAKING MISSTATEMENTS/FALSE",
+      "spellings_as_written": {
+        "Making Misstatements/False": 72
+      },
+      "cases": 72,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "REMOVAL": 19,
+        "NO FURTHER ACTION": 14,
+        "RESIGNATION": 14,
+        "SUSPENSION": 11,
+        "LETTER OF COUNSEL": 6,
+        "LETTER OF REPRIMAND": 6,
+        "VERBAL COUNSEL": 2
+      },
+      "suspension_days": {
+        "1": 2,
+        "2": 2,
+        "10": 1,
+        "14": 5,
+        "60": 1
+      }
+    },
+    {
+      "allegation": "Management Inquiry",
+      "folded": "MANAGEMENT INQUIRY",
+      "spellings_as_written": {
+        "Management Inquiry": 30
+      },
+      "cases": 30,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 17,
+        "REMOVAL": 4,
+        "LETTER OF REPRIMAND": 3,
+        "SUSPENSION": 2,
+        "DECEASED": 1,
+        "LETTER OF COUNSEL": 1,
+        "RETIREMENT": 1,
+        "VERBAL COUNSEL": 1
+      },
+      "suspension_days": {
+        "2": 1,
+        "5": 1
+      }
+    },
+    {
+      "allegation": "Miscellaneous",
+      "folded": "MISCELLANEOUS",
+      "spellings_as_written": {
+        "Miscellaneous": 140
+      },
+      "cases": 140,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 77,
+        "LETTER OF COUNSEL": 17,
+        "VERBAL COUNSEL": 16,
+        "RESIGNATION": 10,
+        "REMOVAL": 7,
+        "LETTER OF REPRIMAND": 6,
+        "SUSPENSION": 6,
+        "RETIREMENT": 1
+      },
+      "suspension_days": {
+        "1": 1,
+        "5": 2,
+        "7": 1,
+        "10": 1,
+        "14": 1
+      }
+    },
+    {
+      "allegation": "Misrepresentation of Agency",
+      "folded": "MISREPRESENTATION OF AGENCY",
+      "spellings_as_written": {
+        "Misrepresentation of Agency": 1
+      },
+      "cases": 1,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 1
+      },
+      "suspension_days": {}
+    },
+    {
+      "allegation": "Missed Mission",
+      "folded": "MISSED MISSION",
+      "spellings_as_written": {
+        "Missed Mission": 953
+      },
+      "cases": 953,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 508,
+        "LETTER OF REPRIMAND": 198,
+        "SUSPENSION": 139,
+        "VERBAL COUNSEL": 37,
+        "RESIGNATION": 32,
+        "NO FURTHER ACTION": 20,
+        "REMOVAL": 18,
+        "DECEASED": 1
+      },
+      "suspension_days": {
+        "1": 50,
+        "2": 21,
+        "3": 33,
+        "4": 2,
+        "5": 17,
+        "6": 1,
+        "7": 7,
+        "10": 3,
+        "14": 5
+      }
+    },
+    {
+      "allegation": "Misuse of Government Property",
+      "folded": "MISUSE OF GOVERNMENT PROPERTY",
+      "spellings_as_written": {
+        "Misuse of Government Property": 33
+      },
+      "cases": 33,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 14,
+        "LETTER OF COUNSEL": 7,
+        "LETTER OF REPRIMAND": 4,
+        "VERBAL COUNSEL": 3,
+        "NO FURTHER ACTION": 2,
+        "REMOVAL": 2,
+        "RESIGNATION": 1
+      },
+      "suspension_days": {
+        "1": 4,
+        "2": 2,
+        "3": 6,
+        "14": 2
+      }
+    },
+    {
+      "allegation": "Misuse of Government Travel Card",
+      "folded": "MISUSE OF GOVERNMENT TRAVEL CARD",
+      "spellings_as_written": {
+        "Misuse of Government Travel Card": 145
+      },
+      "cases": 145,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 37,
+        "RESIGNATION": 32,
+        "LETTER OF COUNSEL": 26,
+        "LETTER OF REPRIMAND": 20,
+        "REMOVAL": 19,
+        "NO FURTHER ACTION": 6,
+        "VERBAL COUNSEL": 4,
+        "RETIREMENT": 1
+      },
+      "suspension_days": {
+        "1": 3,
+        "2": 5,
+        "3": 8,
+        "4": 2,
+        "5": 9,
+        "7": 1,
+        "14": 9
+      }
+    },
+    {
+      "allegation": "Misuse of Government Vehicle",
+      "folded": "MISUSE OF GOVERNMENT VEHICLE",
+      "spellings_as_written": {
+        "Misuse of Government Vehicle": 23
+      },
+      "cases": 23,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 12,
+        "SUSPENSION": 6,
+        "LETTER OF COUNSEL": 2,
+        "VERBAL COUNSEL": 2,
+        "RESIGNATION": 1
+      },
+      "suspension_days": {
+        "3": 1,
+        "5": 1,
+        "30": 4
+      }
+    },
+    {
+      "allegation": "Neglect of Duty",
+      "folded": "NEGLECT OF DUTY",
+      "spellings_as_written": {
+        "Neglect of Duty": 27
+      },
+      "cases": 27,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 19,
+        "NO FURTHER ACTION": 3,
+        "SUSPENSION": 3,
+        "REMOVAL": 2
+      },
+      "suspension_days": {
+        "1": 1,
+        "3": 1,
+        "14": 1
+      }
+    },
+    {
+      "allegation": "Security/Safety Violation",
+      "folded": "SECURITY/SAFETY VIOLATION",
+      "spellings_as_written": {
+        "Security/Safety Violation": 12
+      },
+      "cases": 12,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 7,
+        "NO FURTHER ACTION": 2,
+        "LETTER OF COUNSEL": 1,
+        "LETTER OF REPRIMAND": 1,
+        "RESIGNATION": 1
+      },
+      "suspension_days": {
+        "1": 2,
+        "2": 2,
+        "7": 2,
+        "14": 1
+      }
+    },
+    {
+      "allegation": "Sexual Harassment",
+      "folded": "SEXUAL HARASSMENT",
+      "spellings_as_written": {
+        "Sexual Harassment": 31
+      },
+      "cases": 31,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 7,
+        "NO FURTHER ACTION": 7,
+        "SUSPENSION": 6,
+        "RESIGNATION": 5,
+        "REMOVAL": 3,
+        "LETTER OF REPRIMAND": 2,
+        "VERBAL COUNSEL": 1
+      },
+      "suspension_days": {
+        "2": 2,
+        "4": 1,
+        "5": 1,
+        "7": 2
+      }
+    },
+    {
+      "allegation": "Sick Leave Violation",
+      "folded": "SICK LEAVE VIOLATION",
+      "spellings_as_written": {
+        "Sick Leave Violation": 57,
+        "Sick leave Violation": 1
+      },
+      "cases": 58,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 14,
+        "SUSPENSION": 13,
+        "LETTER OF REPRIMAND": 9,
+        "NO FURTHER ACTION": 6,
+        "REMOVAL": 6,
+        "RESIGNATION": 6,
+        "VERBAL COUNSEL": 2,
+        "(BLANK)": 1,
+        "LEAVE RESTRICTION LETTER": 1
+      },
+      "suspension_days": {
+        "1": 2,
+        "2": 3,
+        "3": 6,
+        "5": 2
+      }
+    },
+    {
+      "allegation": "Sleeping on Duty",
+      "folded": "SLEEPING ON DUTY",
+      "spellings_as_written": {
+        "Sleeping on Duty": 74
+      },
+      "cases": 74,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 19,
+        "SUSPENSION": 19,
+        "LETTER OF REPRIMAND": 11,
+        "NO FURTHER ACTION": 9,
+        "VERBAL COUNSEL": 9,
+        "REMOVAL": 4,
+        "RESIGNATION": 3
+      },
+      "suspension_days": {
+        "1": 6,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "7": 1,
+        "9": 1,
+        "10": 1,
+        "12": 1
+      }
+    },
+    {
+      "allegation": "SSI/Classified Material Violation",
+      "folded": "SSI/CLASSIFIED MATERIAL VIOLATION",
+      "spellings_as_written": {
+        "SSI/Classified Material Violation": 59
+      },
+      "cases": 59,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "NO FURTHER ACTION": 15,
+        "SUSPENSION": 13,
+        "LETTER OF COUNSEL": 10,
+        "LETTER OF REPRIMAND": 7,
+        "RESIGNATION": 7,
+        "VERBAL COUNSEL": 4,
+        "REMOVAL": 3
+      },
+      "suspension_days": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "5": 2,
+        "7": 1,
+        "13": 1,
+        "14": 6
+      }
+    },
+    {
+      "allegation": "Unexcused Tardiness",
+      "folded": "UNEXCUSED TARDINESS",
+      "spellings_as_written": {
+        "Unexcused Tardiness": 31
+      },
+      "cases": 31,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "LETTER OF COUNSEL": 19,
+        "SUSPENSION": 6,
+        "LETTER OF REPRIMAND": 4,
+        "NO FURTHER ACTION": 1,
+        "VERBAL COUNSEL": 1
+      },
+      "suspension_days": {
+        "2": 1,
+        "3": 2,
+        "5": 1,
+        "7": 2
+      }
+    },
+    {
+      "allegation": "Unintentional Discharge of Firearm",
+      "folded": "UNINTENTIONAL DISCHARGE OF FIREARM",
+      "spellings_as_written": {
+        "Unintentional Discharge of Firearm": 31
+      },
+      "cases": 31,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 16,
+        "LETTER OF COUNSEL": 4,
+        "RESIGNATION": 4,
+        "LETTER OF REPRIMAND": 2,
+        "NO FURTHER ACTION": 2,
+        "REMOVAL": 2,
+        "VERBAL COUNSEL": 1
+      },
+      "suspension_days": {
+        "1": 3,
+        "2": 3,
+        "3": 4,
+        "5": 2,
+        "7": 2,
+        "14": 2
+      }
+    },
+    {
+      "allegation": "Unprofessional Conduct",
+      "folded": "UNPROFESSIONAL CONDUCT",
+      "spellings_as_written": {
+        "Unprofessional Conduct": 451,
+        "Unprofessional conduct": 2
+      },
+      "cases": 453,
+      "not_misconduct_by_own_wording": false,
+      "outcomes": {
+        "SUSPENSION": 104,
+        "NO FURTHER ACTION": 99,
+        "LETTER OF COUNSEL": 90,
+        "LETTER OF REPRIMAND": 51,
+        "VERBAL COUNSEL": 37,
+        "REMOVAL": 32,
+        "RESIGNATION": 32,
+        "RETIREMENT": 3,
+        "LAST CHANCE AGREEMENT": 2,
+        "LETTER OF GUIDANCE AND DIRECTION": 2,
+        "DEMOTION": 1
+      },
+      "suspension_days": {
+        "1": 13,
+        "2": 19,
+        "3": 30,
+        "4": 3,
+        "5": 16,
+        "6": 1,
+        "7": 5,
+        "10": 2,
+        "14": 14,
+        "30": 1
+      }
+    },
+    {
+      "allegation": "Victim Case",
+      "folded": "VICTIM CASE",
+      "spellings_as_written": {
+        "Victim Case": 23
+      },
+      "cases": 23,
+      "not_misconduct_by_own_wording": true,
+      "outcomes": {
+        "NO FURTHER ACTION": 14,
+        "LETTER OF COUNSEL": 3,
+        "(BLANK)": 2,
+        "RESIGNATION": 2,
+        "LETTER OF REPRIMAND": 1,
+        "SUSPENSION": 1
+      },
+      "suspension_days": {
+        "7": 1
+      }
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "atlas.fams.single_allegation_record",
+      "label": "two domains: oversight finding + released records",
+      "domains": [
+        "oversight_finding",
+        "agency_record"
+      ],
+      "oversight": {
+        "cite": "DHS Office of Inspector General, OIG-12-28, \"Allegations of Misconduct and Illegal Discrimination and Retaliation in the Federal Air Marshal Service\", January 20, 2012",
+        "quote": {
+          "page": "21-22",
+          "text": "We were unable to use OPA’s database to determine whether TSA or FAMS issued comparable penalties for common infractions. The database allows only one allegation to be selected and does not track the allegation upon which the final discipline is based."
+        },
+        "also": {
+          "page": 22,
+          "text": "To generate reliable comparisons in a timely manner, the database should be capable of tracking and searching multiple allegations for each case, as well as the allegation(s) upon which the final disposition was based."
+        }
+      },
+      "record": {
+        "allegation_columns_in_release": [
+          "Allegation "
+        ],
+        "admitted_rows": 5204,
+        "rows_with_exactly_one_allegation": 5204,
+        "statement": "The released file has 1 allegation column, and each of its 5204 admitted rows carries one allegation value. No column records the allegation the final discipline was based on."
+      },
+      "unproven": [
+        "whether any case involved more than one allegation (the record cannot show it, which is the oversight finding)",
+        "which allegation each final disposition was based on",
+        "whether TSA's case tracking after 2012 records more than one allegation (OPR was building a shared database, per the report): only newer records can show it",
+        "that this released file is a full copy of the database the report examined: the report sampled 2,676 records, Sep 2005 to Feb 2011"
+      ],
+      "responsible": [
+        "Transportation Security Administration (TSA), the agency",
+        "Federal Air Marshal Service (FAMS), part of TSA",
+        "FAMS Office of Professional Accountability (OPA), FAMS headquarters: set the penalty range for each case before Sep 2011 and kept the case database the oversight report examined",
+        "TSA Office of Inspection (OOI): investigates misconduct referred to it",
+        "TSA Office of Professional Responsibility (OPR): adjudicates referred cases under the policies described in the oversight report; published the Table of Offenses and Penalties with the Office of Human Capital",
+        "TSA Office of Human Capital (OHC)"
+      ]
+    },
+    {
+      "finding_id": "atlas.fams.criminal_conduct_outcomes",
+      "label": "one domain: record pattern",
+      "domains": [
+        "agency_record"
+      ],
+      "record": {
+        "allegation": "Criminal Conduct",
+        "cases": 58,
+        "outcomes": {
+          "NO FURTHER ACTION": 26,
+          "LETTER OF COUNSEL": 16,
+          "REMOVAL": 4,
+          "RESIGNATION": 4,
+          "SUSPENSION": 3,
+          "VERBAL COUNSEL": 3,
+          "LETTER OF REPRIMAND": 2
+        },
+        "ended_in_no_further_action_or_counsel": 45,
+        "statement": "45 of 58 cases recorded as \"Criminal Conduct\" ended in no further action, a letter of counsel or verbal counsel."
+      },
+      "unproven": [
+        "the facts of any case: the file holds one allegation word per case, not what happened",
+        "whether any outcome departed from a rule: no Table of Offenses and Penalties existed before Sep 2011, and the per-case penalty ranges OPA set are not in the file",
+        "whether criminal charges were handled elsewhere (courts, other agencies): not in this file"
+      ],
+      "responsible": [
+        "Transportation Security Administration (TSA), the agency",
+        "Federal Air Marshal Service (FAMS), part of TSA",
+        "FAMS Office of Professional Accountability (OPA), FAMS headquarters: set the penalty range for each case before Sep 2011 and kept the case database the oversight report examined",
+        "TSA Office of Inspection (OOI): investigates misconduct referred to it",
+        "TSA Office of Professional Responsibility (OPR): adjudicates referred cases under the policies described in the oversight report; published the Table of Offenses and Penalties with the Office of Human Capital",
+        "TSA Office of Human Capital (OHC)"
+      ]
+    }
+  ],
+  "run_hash": "ec89ecd59270d3ef3b055a4138fb7164b81fb07c3cb8484b67c766c0251ceeec"
+}

@@ -117,7 +117,10 @@ test('registry: no stream is both a lane and not admitted, and every lane names 
   for (const stream of laneStreams) assert.equal(NOT_ADMITTED[stream], undefined, stream);
   for (const lane of LANES) {
     assert.ok(lane.date_field && lane.date_meaning, lane.lane_id);
-    assert.ok((lane.place_field || lane.place_constant) && lane.place_meaning, lane.lane_id);
+    // A lane names its place, or states in words why its source has
+    // none (place_not_declared); its rows then serve time patterns only.
+    assert.ok((lane.place_field || lane.place_constant || lane.place_not_declared?.length > 20) && lane.place_meaning, lane.lane_id);
+    assert.ok(!(lane.place_not_declared && (lane.place_field || lane.place_constant)), `${lane.lane_id}: place declared both ways`);
     assert.ok(lane.key_fields.length > 0, lane.lane_id);
   }
 });
