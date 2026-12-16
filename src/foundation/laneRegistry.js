@@ -12,6 +12,9 @@
 //   place_field  where the event is, and what that place means
 //   key_fields   the source's own identity for one event
 //   joinable_ids official IDs other lanes can join on (none = name only)
+//   place_not_declared (instead of place_field) the reason the source
+//                has no official place for any row; its rows are
+//                admitted for patterns over time only
 //   release_field (CMS only) which monthly release a row came from; a
 //                run must pick one release per lane, so every state is
 //                counted from the same file
@@ -22,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.0.0';
+export const LANE_REGISTRY_VERSION = '1.1.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -144,6 +147,20 @@ export const LANES = Object.freeze([
     key_fields: ['request_id'],
     joinable_ids: [],
     coverage_note: 'Atlas holds requests since August 2026 only',
+  },
+  {
+    lane_id: 'tsa_fams_misconduct_case',
+    label: 'TSA Federal Air Marshal Service misconduct cases (FOIA release, Nov 2002 to Feb 2012)',
+    streams: ['tsa_fams_misconduct_release_2016'],
+    date_field: 'date_case_opened',
+    date_meaning: 'date TSA opened the misconduct case (not the date of the conduct)',
+    place_not_declared: 'field-office codes (WFO, NYC, HQ...) only; TSA published no office-to-state list for 2002-2012, so no row is placed in a state (choice recorded 2026-12-11)',
+    place_meaning: 'none: the lane serves patterns over time only',
+    // Record number alone is not unique (5 numbers name two different
+    // cases); with field office and date opened it is (checked 2026-12-11).
+    key_fields: ['record_number', 'field_office', 'date_case_opened'],
+    joinable_ids: [],
+    coverage_note: 'One released file, sha256 079a297e...c265, issued by TSA under FOIA and published by ProPublica 2016-02-24; ends Feb 2012. No names or employee IDs, so no case joins to anything else and repeat cases by one person cannot be seen',
   },
 ].map((lane) => Object.freeze(lane)));
 
