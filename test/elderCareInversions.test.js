@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runGate } from '../src/foundation/gate.js';
-import { findInversions, inversionInputsFromGate, addMonths, INVERSION_DEFINITIONS } from '../src/lanes/elderCareInversions.js';
+import { findInversions, inversionInputsFromGate, addMonths, INVERSION_DEFINITIONS, assertCountUnit, COUNT_UNITS } from '../src/lanes/elderCareInversions.js';
 
 const fx = JSON.parse(readFileSync(new URL('./fixtures/foundation/cms-nov2026-inversion-rows.json', import.meta.url), 'utf8'));
 const RELEASES = { cms_health_deficiency: '2026-11-01', cms_penalty: '2026-11-01' };
@@ -76,4 +76,22 @@ test('same input, any order: same findings hash', () => {
   const a = run();
   const b = run([...fx.health].reverse(), [...fx.penalties].reverse());
   assert.equal(a.findings_hash, b.findings_hash);
+});
+
+test('count is distinct homes; survey pairs are stated as items, never as the count', () => {
+  for (const f of run().findings) {
+    const key = f.count_unit === 'jurisdictions' ? 'state' : 'ccn';
+    assert.equal(f.count, new Set(f.items.map((i) => i[key])).size, f.definition_id);
+    assert.equal(Object.values(f.by_state).reduce((a, b) => a + b, 0), f.count, f.definition_id);
+    assert.equal(f.item_count, f.items.length);
+  }
+  assert.equal(finding(run(), 'repeat_grouping_then_lower_fine').item_unit, 'survey_pairs');
+});
+
+test('the build check fails a finding that counts pairs as homes', () => {
+  const pairs = [{ ccn: '505017', state: 'WA' }, { ccn: '505017', state: 'WA' }];
+  const bad = { definition_id: 'atlas.inversion.x', count: 2, count_unit: 'homes', item_count: 2, item_unit: 'homes', by_state: { WA: 2 }, items: pairs };
+  assert.throws(() => assertCountUnit(bad, COUNT_UNITS.default), /count_unit_mismatch/);
+  const good = { ...bad, count: 1, item_unit: 'survey_pairs', by_state: { WA: 1 } };
+  assert.doesNotThrow(() => assertCountUnit(good, COUNT_UNITS.repeat_grouping_then_lower_fine));
 });
