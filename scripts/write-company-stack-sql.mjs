@@ -11,7 +11,7 @@
 //   <out>/run.json         run record, scope, counts, file hashes
 //   <out>/links.jsonl      every link written, one per line, for the export lane
 //
-// Scope (state S): every link on an upstream walk from each facility whose
+// Scope (state S, or ALL for every facility in the file): every link on an upstream walk from each facility whose
 // CMS enrollment state is S (facility -> enrollment -> organization -> chain,
 // and every party CMS discloses for those organizations, in every role),
 // plus the listed_at_address links from those same filing rows.
@@ -37,10 +37,13 @@ export function sqlText(value) {
   return `'${String(value).replace(/'/g, "''")}'`;
 }
 
+// --state ALL: the same walk from every facility in the file (national run).
+export const NATIONAL = 'ALL';
+
 export function scopeLinks(links, state) {
   const index = buildStackIndex(links);
   const facilities = links
-    .filter((l) => l.link_type === 'facility_enrollment' && l.attributes.enrollment_state === state)
+    .filter((l) => l.link_type === 'facility_enrollment' && (state === NATIONAL || l.attributes.enrollment_state === state))
     .map((l) => l.from);
   const start = [...new Set(facilities)].sort();
   const keep = new Set();
@@ -159,7 +162,7 @@ export async function buildRun(args) {
     inputs: {
       enrollments: enrollMeta,
       owners: ownerMeta,
-      scope: { kind: 'state_upstream_walk', state: args.state, facilities: scoped.facilities.length, writer: 'scripts/write-company-stack-sql.mjs' },
+      scope: { kind: args.state === NATIONAL ? 'national_upstream_walk' : 'state_upstream_walk', state: args.state, facilities: scoped.facilities.length, writer: 'scripts/write-company-stack-sql.mjs' },
       full_link_set: { links: all.length, link_set_hash: linkSetHash(all) },
     },
     holds_by_reason: Object.fromEntries(Object.entries(holds).sort()),
@@ -188,7 +191,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // would leave an older run's higher-numbered parts beside the new ones.
   if (existsSync(args.out) && readdirSync(args.out).length) throw new Error(`company_stack_sql_out_not_empty: ${args.out}`);
   mkdirSync(args.out, { recursive: true });
-  sql.parts.forEach((text, i) => writeFileSync(join(args.out, `part-${String(i + 1).padStart(2, '0')}.sql`), text));
+  // Zero-pad part numbers so the files sort in apply order (at least 2 digits, as the WA run had).
+  const width = Math.max(2, String(sql.parts.length).length);
+  sql.parts.forEach((text, i) => writeFileSync(join(args.out, `part-${String(i + 1).padStart(width, '0')}.sql`), text));
   writeFileSync(join(args.out, 'verify.sql'), sql.verify);
   writeFileSync(join(args.out, 'rollback.sql'), sql.rollback);
   writeFileSync(join(args.out, 'links.jsonl'), links.map((l) => JSON.stringify(l)).join('\n') + '\n');

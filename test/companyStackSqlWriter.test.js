@@ -10,7 +10,7 @@ import { createReadStream } from 'node:fs';
 import { parseCsvRows } from '../scripts/loadCmsNationalBulk.mjs';
 import { canonicalLinkSet, linkSetHash } from '../src/stack/companyStack.js';
 import { linksFromCmsFile } from '../src/stack/cmsOwnershipSource.js';
-import { scopeLinks, buildSql, sqlText } from '../scripts/write-company-stack-sql.mjs';
+import { scopeLinks, buildSql, sqlText, NATIONAL } from '../scripts/write-company-stack-sql.mjs';
 
 const fixture = (name) => new URL(`./fixtures/company-stack/${name}`, import.meta.url);
 const META = {
@@ -54,4 +54,16 @@ test('SQL parts carry every link once, quote safely, and the undo names only thi
   assert.doesNotMatch(sql.rollback, /truncate|drop /i);
   for (const link of links) assert.ok(sql.verify.includes(`('${link.link_hash}')`));
   assert.doesNotMatch(sql.verify, /where first_run_hash = [^)]*\) as links_present/);
+});
+
+test('ALL scope walks every facility in the file and contains the state scope', async () => {
+  const enroll = await linksFromCmsFile('enrollments', parseCsvRows(createReadStream(fixture('cms/wa_snf_enrollments_2026-11-12.csv'))), META.enrollments);
+  const owners = await linksFromCmsFile('owners', parseCsvRows(createReadStream(fixture('cms/wa_snf_all_owners_2026-11-12.csv'))), META.owners);
+  const all = canonicalLinkSet([...enroll.links, ...owners.links]);
+  const national = scopeLinks(all, NATIONAL);
+  const wa = scopeLinks(all, 'WA');
+  const facilityCount = new Set(all.filter((l) => l.link_type === 'facility_enrollment').map((l) => l.from)).size;
+  assert.equal(national.facilities.length, facilityCount);
+  const hashes = new Set(national.links.map((l) => l.link_hash));
+  for (const l of wa.links) assert.ok(hashes.has(l.link_hash));
 });
