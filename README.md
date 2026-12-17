@@ -1,3 +1,6 @@
+> **Not a product. Not for sale.**
+> Luminari is a free, non-commercial civic technology initiative of the Northwest Hope Foundation. This repository is published for transparency and inspection. It is not offered for sale or license, it is not listed on any marketplace, and no commercial or derivative use is permitted. See LICENSE.
+
 # Atlas Unified Streaming Engine
 
 Atlas is implemented here as **one integrated Node.js/Express service** backed by the Atlas Supabase project `bjdjjgnkhxblnpdrjqtw`. The repository represents both the existing Atlas database state and the streaming-engine upgrade in one deployable project. Adapters preserve normalized source observations; separate, declared engines derive civic signals and convergence receipts. See `docs/ATLAS_SIGNAL_ONTOLOGY_CONTRACT.md`.
