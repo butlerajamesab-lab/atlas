@@ -20,19 +20,43 @@ export const INVERSIONS_ENGINE = Object.freeze({
   engine_version: '1.0.0',
 });
 
+// What each finding counts. count is always distinct entities by key;
+// item_unit names what one item in the list is.
+export const COUNT_UNITS = Object.freeze({
+  default: { key: 'ccn', count_unit: 'homes', item_unit: 'homes' },
+  repeat_grouping_then_lower_fine: { key: 'ccn', count_unit: 'homes', item_unit: 'survey_pairs' },
+  state_average_interval_over_12_months: { key: 'state', count_unit: 'jurisdictions', item_unit: 'jurisdictions' },
+});
+
+// Build check (Alexander's package decision, 2026-12-16): a finding's
+// stated count must equal the distinct-entity count of its own record
+// set, and by_state must add up to it, so pairs labeled as homes fail
+// before anything is sealed.
+export function assertCountUnit(finding, unit) {
+  const distinct = new Set(finding.items.map((i) => i[unit.key])).size;
+  const byStateTotal = Object.values(finding.by_state).reduce((a, b) => a + b, 0);
+  if (finding.count !== distinct || byStateTotal !== distinct || finding.item_count !== finding.items.length) {
+    throw new Error(`count_unit_mismatch: ${finding.definition_id} count ${finding.count}, distinct ${unit.count_unit} ${distinct}, by_state ${byStateTotal}, items ${finding.items.length}`);
+  }
+  if (finding.item_unit === finding.count_unit && finding.items.length !== distinct) {
+    throw new Error(`count_unit_mismatch: ${finding.definition_id} lists ${finding.items.length} items as ${finding.item_unit} but holds ${distinct}`);
+  }
+}
+
 const IMMEDIATE_JEOPARDY = new Set(['J', 'K', 'L']);
 const HARM_OR_WORSE = new Set(['G', 'H', 'I', 'J', 'K', 'L']);
 
 const LAW = Object.freeze({
   survey_interval: {
-    cite: '42 CFR 488.308(a)-(b)',
+    cite: '42 CFR 488.308(a), (b)(1), (d)',
     quote: [
       'The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.',
-      'The statewide average interval between standard surveys must be 12 months or less.',
+      'The statewide average interval between standard surveys must be 12 months or less, computed in accordance with paragraph (d) of this section.',
+      "The statewide average interval is computed at the end of each Federal fiscal year by comparing the last day of the most recent standard survey for each participating facility to the last day of each facility's previous standard survey.",
     ],
     source_url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-E/section-488.308',
-    read_on: '2026-12-10',
-    read_by: 'eCFR, read first-hand by Luminar 2026-12-10: both quotes match verbatim; not yet read by Rosetta',
+    read_on: '2026-12-17',
+    read_by: 'eCFR point-in-time 2026-12-09 XML (sha256 b2e2e4acea297424ea549f959b62457beb8908fda7e1524416a959e942cfc47d), read by the Atlas lane 2026-12-17: (a), (b)(1) in full and (d) verbatim. The 2026-12-10 copy cut (b)(1) short before "computed in accordance with paragraph (d)". Not yet read by Rosetta',
   },
   immediate_jeopardy: {
     cite: '42 CFR 488.410(a)',
@@ -277,17 +301,25 @@ export function findInversions({ providers, citations, penalties, releaseDate })
 
   const findings = Object.entries(INVERSION_DEFINITIONS).map(([id, def]) => {
     const items = found[id];
-    const byState = {};
-    for (const item of items) byState[item.state] = (byState[item.state] ?? 0) + 1;
+    const unit = COUNT_UNITS[id] ?? COUNT_UNITS.default;
+    // count = distinct entities in the finding's own record set (homes by
+    // CCN, jurisdictions by state). When one entity has several items
+    // (repeat_grouping_then_lower_fine lists survey pairs), the item count
+    // is stated separately under its own unit, never as the count.
+    const entitiesByState = {};
+    for (const item of items) (entitiesByState[item.state] ??= new Set()).add(item[unit.key]);
     const body = {
       definition_id: `atlas.inversion.${id}`,
-      definition_version: '1.0.0',
+      definition_version: '1.1.0',
       ...def,
-      count: items.length,
-      count_unit: id === 'state_average_interval_over_12_months' ? 'jurisdictions' : 'homes',
-      by_state: Object.fromEntries(Object.entries(byState).sort(([a], [b]) => a.localeCompare(b))),
+      count: new Set(items.map((i) => i[unit.key])).size,
+      count_unit: unit.count_unit,
+      item_count: items.length,
+      item_unit: unit.item_unit,
+      by_state: Object.fromEntries(Object.entries(entitiesByState).sort(([a], [b]) => a.localeCompare(b)).map(([st, set]) => [st, set.size])),
       items,
     };
+    assertCountUnit(body, unit);
     return { ...body, finding_hash: sha256(body) };
   });
   return {
