@@ -52,4 +52,6 @@ test('SQL parts carry every link once, quote safely, and the undo names only thi
   assert.equal(sqlText("O'Neil"), "'O''Neil'");
   assert.match(sql.rollback, new RegExp(`first_run_hash = '${run.run_hash}'`));
   assert.doesNotMatch(sql.rollback, /truncate|drop /i);
+  for (const link of links) assert.ok(sql.verify.includes(`('${link.link_hash}')`));
+  assert.doesNotMatch(sql.verify, /where first_run_hash = [^)]*\) as links_present/);
 });

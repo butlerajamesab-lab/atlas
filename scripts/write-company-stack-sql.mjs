@@ -20,7 +20,7 @@
 // node scripts/write-company-stack-sql.mjs --enrollments SNF_Enrollments.csv \
 //   --owners SNF_All_Owners.csv --sources sources.json --state WA --out dir
 
-import { createReadStream, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseCsvRows } from './loadCmsNationalBulk.mjs';
@@ -106,13 +106,20 @@ ${rows.join(',\n')}
 on conflict (link_hash) do nothing;
 commit;
 `);
-  const verify = `-- Read-only. Expect run_rows 1, links ${run.link_count}, link_set_hash ${run.link_set_hash}.
+  // Checks every link of this run by hash, whichever run first inserted
+  // it (a link an earlier run already stored is kept with that run's
+  // first_run_hash, by on conflict do nothing).
+  const hashes = links.map((l) => `(${sqlText(l.link_hash)})`).join(',\n');
+  const verify = `-- Read-only. Expect run_rows 1, links_present ${run.link_count}, links_missing 0.
+with expected(link_hash) as (values
+${hashes}
+)
 select
   (select count(*) from atlas.company_stack_run where run_hash = ${sqlText(run.run_hash)}) as run_rows,
-  (select count(*) from atlas.company_stack_link where first_run_hash = ${sqlText(run.run_hash)}) as links,
-  (select link_count from atlas.company_stack_run where run_hash = ${sqlText(run.run_hash)}) as declared_link_count,
-  (select json_object_agg(link_type, n) from (select link_type, count(*) n from atlas.company_stack_link
-     where first_run_hash = ${sqlText(run.run_hash)} group by link_type) t) as links_by_type;
+  (select count(*) from expected e join atlas.company_stack_link l using (link_hash)) as links_present,
+  (select count(*) from expected e left join atlas.company_stack_link l using (link_hash) where l.link_hash is null) as links_missing,
+  (select count(*) from atlas.company_stack_link where first_run_hash = ${sqlText(run.run_hash)}) as links_first_written_by_this_run,
+  (select json_object_agg(link_type, n) from (select l.link_type, count(*) n from expected e join atlas.company_stack_link l using (link_hash) group by l.link_type) t) as links_by_type;
 `;
   const rollback = `-- UNDO for run ${run.run_hash}. Run only on Alexander's word.
 -- Removes this run's links and run row, nothing else. The tables block
@@ -177,6 +184,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = parseArgs(process.argv.slice(2));
   const { run, links, facilities } = await buildRun(args);
   const sql = buildSql({ run, links });
+  // Never write into a folder that already holds files: a smaller run
+  // would leave an older run's higher-numbered parts beside the new ones.
+  if (existsSync(args.out) && readdirSync(args.out).length) throw new Error(`company_stack_sql_out_not_empty: ${args.out}`);
   mkdirSync(args.out, { recursive: true });
   sql.parts.forEach((text, i) => writeFileSync(join(args.out, `part-${String(i + 1).padStart(2, '0')}.sql`), text));
   writeFileSync(join(args.out, 'verify.sql'), sql.verify);
