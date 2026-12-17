@@ -1,0 +1,189 @@
+#!/usr/bin/env node
+// Write the company stack for one state's facilities as SQL files for
+// the hosted Atlas database (atlas.company_stack_run + company_stack_link).
+// This script never connects to a database: it reads the two CMS
+// ownership files, builds the same link set build-company-stack.mjs
+// builds, keeps the links in scope, and writes:
+//   <out>/part-NN.sql      inserts, each part one transaction, safe to re-run
+//                          (a link already present is skipped)
+//   <out>/verify.sql       read-only check of what landed against this run
+//   <out>/rollback.sql     undo: removes exactly this run's rows (needs Alexander's word)
+//   <out>/run.json         run record, scope, counts, file hashes
+//   <out>/links.jsonl      every link written, one per line, for the export lane
+//
+// Scope (state S): every link on an upstream walk from each facility whose
+// CMS enrollment state is S (facility -> enrollment -> organization -> chain,
+// and every party CMS discloses for those organizations, in every role),
+// plus the listed_at_address links from those same filing rows.
+// Links are written exactly as the stack engine makes them, hashes included.
+//
+// node scripts/write-company-stack-sql.mjs --enrollments SNF_Enrollments.csv \
+//   --owners SNF_All_Owners.csv --sources sources.json --state WA --out dir
+
+import { createReadStream, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { parseCsvRows } from './loadCmsNationalBulk.mjs';
+import { fileSha256 } from './build-company-stack.mjs';
+import {
+  STACK_ENGINE, buildStackIndex, canonicalLinkSet, linkSetHash, stackFrom, upstreamStep,
+} from '../src/stack/companyStack.js';
+import { linksFromCmsFile } from '../src/stack/cmsOwnershipSource.js';
+import { sha256, canonicalJson } from '../src/substrate/canonical.js';
+
+const PART_BYTES = 1_500_000;
+
+export function sqlText(value) {
+  return `'${String(value).replace(/'/g, "''")}'`;
+}
+
+export function scopeLinks(links, state) {
+  const index = buildStackIndex(links);
+  const facilities = links
+    .filter((l) => l.link_type === 'facility_enrollment' && l.attributes.enrollment_state === state)
+    .map((l) => l.from);
+  const start = [...new Set(facilities)].sort();
+  const keep = new Set();
+  const reached = new Set();
+  for (const facility of start) {
+    for (const { node, path } of stackFrom(index, facility, { linkFilter: upstreamStep() })) {
+      reached.add(node);
+      for (const step of path) keep.add(step.link_hash);
+    }
+  }
+  // A walk records only the first path to each node; add every declared
+  // link whose two ends were both reached by the walk from an in-scope
+  // facility (for example a second disclosed role of the same party).
+  for (const link of links) {
+    if (link.basis === 'declared' && reached.has(link.from) && reached.has(link.to)) keep.add(link.link_hash);
+  }
+  // An address link is kept only from the same filing row as a kept
+  // disclosed-party link (the party's address as listed for an in-scope
+  // organization), not from the party's rows for other states' homes.
+  const rows = new Set(links.filter((l) => keep.has(l.link_hash) && l.link_type === 'disclosed_party').map((l) => l.source.record_key));
+  for (const link of links) {
+    if (link.link_type === 'listed_at_address' && rows.has(link.source.record_key)) keep.add(link.link_hash);
+  }
+  return { facilities: start, links: links.filter((l) => keep.has(l.link_hash)) };
+}
+
+function linkRow(link, runHash) {
+  return `(${[
+    sqlText(link.link_hash), sqlText(runHash), sqlText(link.from), sqlText(link.to),
+    sqlText(link.link_type), sqlText(link.basis),
+    `${sqlText(canonicalJson(link.attributes))}::jsonb`, `${sqlText(canonicalJson(link.source))}::jsonb`,
+    sqlText(link.engine_version),
+  ].join(', ')})`;
+}
+
+export function buildSql({ run, links }) {
+  const runInsert = `insert into atlas.company_stack_run (run_hash, engine_id, engine_version, link_set_hash, link_count, inputs, holds_by_reason)
+values (${[sqlText(run.run_hash), sqlText(run.engine_id), sqlText(run.engine_version), sqlText(run.link_set_hash), run.link_count,
+    `${sqlText(canonicalJson(run.inputs))}::jsonb`, `${sqlText(canonicalJson(run.holds_by_reason))}::jsonb`].join(', ')})
+on conflict (run_hash) do nothing;`;
+  const head = (n, total) => `-- Atlas company stack write, run ${run.run_hash}
+-- Part ${n} of ${total}. One transaction; re-running it is safe (rows already there are skipped).
+begin;
+set local lock_timeout = '5s';
+do $$ begin
+  if to_regclass('atlas.company_stack_link') is null then raise exception 'atlas.company_stack_link missing'; end if;
+end $$;
+`;
+  const parts = [];
+  let current = [];
+  let size = 0;
+  for (const link of links) {
+    const row = linkRow(link, run.run_hash);
+    if (current.length && size + row.length > PART_BYTES) { parts.push(current); current = []; size = 0; }
+    current.push(row); size += row.length + 3;
+  }
+  if (current.length) parts.push(current);
+  const total = parts.length;
+  const files = parts.map((rows, i) => `${head(i + 1, total)}${runInsert}
+insert into atlas.company_stack_link (link_hash, first_run_hash, from_node, to_node, link_type, basis, attributes, source, engine_version)
+values
+${rows.join(',\n')}
+on conflict (link_hash) do nothing;
+commit;
+`);
+  const verify = `-- Read-only. Expect run_rows 1, links ${run.link_count}, link_set_hash ${run.link_set_hash}.
+select
+  (select count(*) from atlas.company_stack_run where run_hash = ${sqlText(run.run_hash)}) as run_rows,
+  (select count(*) from atlas.company_stack_link where first_run_hash = ${sqlText(run.run_hash)}) as links,
+  (select link_count from atlas.company_stack_run where run_hash = ${sqlText(run.run_hash)}) as declared_link_count,
+  (select json_object_agg(link_type, n) from (select link_type, count(*) n from atlas.company_stack_link
+     where first_run_hash = ${sqlText(run.run_hash)} group by link_type) t) as links_by_type;
+`;
+  const rollback = `-- UNDO for run ${run.run_hash}. Run only on Alexander's word.
+-- Removes this run's links and run row, nothing else. The tables block
+-- deletes by design, so the guard triggers are switched off inside this
+-- one transaction and back on before it commits.
+begin;
+alter table atlas.company_stack_link disable trigger company_stack_link_immutable;
+alter table atlas.company_stack_run disable trigger company_stack_run_immutable;
+delete from atlas.company_stack_link where first_run_hash = ${sqlText(run.run_hash)}
+  and link_hash not in (select link_hash from atlas.company_stack_link_retirement);
+delete from atlas.company_stack_run where run_hash = ${sqlText(run.run_hash)}
+  and not exists (select 1 from atlas.company_stack_link where first_run_hash = ${sqlText(run.run_hash)});
+alter table atlas.company_stack_link enable trigger company_stack_link_immutable;
+alter table atlas.company_stack_run enable trigger company_stack_run_immutable;
+commit;
+`;
+  return { parts: files, verify, rollback };
+}
+
+export async function buildRun(args) {
+  const sources = JSON.parse(readFileSync(args.sources, 'utf8'));
+  const meta = (kind, path) => ({ ...sources[kind], file_sha256: fileSha256(path) });
+  const enrollMeta = meta('enrollments', args.enrollments);
+  const ownerMeta = meta('owners', args.owners);
+  const enroll = await linksFromCmsFile('enrollments', parseCsvRows(createReadStream(args.enrollments)), enrollMeta);
+  const owners = await linksFromCmsFile('owners', parseCsvRows(createReadStream(args.owners)), ownerMeta);
+  const all = canonicalLinkSet([...enroll.links, ...owners.links]);
+  const scoped = scopeLinks(all, args.state);
+  const links = canonicalLinkSet(scoped.links);
+  const holds = {};
+  for (const h of [...enroll.holds, ...owners.holds]) holds[h.reason] = (holds[h.reason] || 0) + 1;
+  const body = {
+    engine_id: STACK_ENGINE.engine_id,
+    engine_version: STACK_ENGINE.engine_version,
+    link_set_hash: linkSetHash(links),
+    link_count: links.length,
+    inputs: {
+      enrollments: enrollMeta,
+      owners: ownerMeta,
+      scope: { kind: 'state_upstream_walk', state: args.state, facilities: scoped.facilities.length, writer: 'scripts/write-company-stack-sql.mjs' },
+      full_link_set: { links: all.length, link_set_hash: linkSetHash(all) },
+    },
+    holds_by_reason: Object.fromEntries(Object.entries(holds).sort()),
+  };
+  const run = { ...body, run_hash: sha256(body) };
+  return { run, links, facilities: scoped.facilities };
+}
+
+export function parseArgs(argv) {
+  const map = { '--enrollments': 'enrollments', '--owners': 'owners', '--sources': 'sources', '--state': 'state', '--out': 'out' };
+  const args = {};
+  for (let i = 0; i < argv.length; i += 2) {
+    const key = map[argv[i]];
+    if (!key || argv[i + 1] === undefined) throw new Error(`company_stack_sql_bad_argument: ${argv[i]}`);
+    args[key] = argv[i + 1];
+  }
+  for (const k of Object.values(map)) if (!args[k]) throw new Error(`company_stack_sql_missing_argument: ${k}`);
+  return args;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const args = parseArgs(process.argv.slice(2));
+  const { run, links, facilities } = await buildRun(args);
+  const sql = buildSql({ run, links });
+  mkdirSync(args.out, { recursive: true });
+  sql.parts.forEach((text, i) => writeFileSync(join(args.out, `part-${String(i + 1).padStart(2, '0')}.sql`), text));
+  writeFileSync(join(args.out, 'verify.sql'), sql.verify);
+  writeFileSync(join(args.out, 'rollback.sql'), sql.rollback);
+  writeFileSync(join(args.out, 'links.jsonl'), links.map((l) => JSON.stringify(l)).join('\n') + '\n');
+  const byType = {};
+  for (const l of links) byType[l.link_type] = (byType[l.link_type] || 0) + 1;
+  writeFileSync(join(args.out, 'run.json'), `${JSON.stringify({ run, facilities: facilities.length, links_by_type: byType, parts: sql.parts.length }, null, 2)}\n`);
+  console.log(`run ${run.run_hash}: ${links.length} links, ${facilities.length} facilities, ${sql.parts.length} parts`);
+}
