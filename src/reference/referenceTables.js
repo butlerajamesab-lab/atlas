@@ -27,7 +27,9 @@
 // apart from the engine version). Registers the pharmacy lane's 12
 // published tables, on Alexander's go of 2026-12-18 19:49 UTC (step 5
 // of the lane plan). Prescribers are named (decided 04:49 UTC);
-// patients never appear in any table.
+// patients never appear in any table. Also registers the lane's
+// hospital drug citations (step 7), a CCN table like the others: a new
+// table, no engine change.
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -349,6 +351,18 @@ export const REFERENCE_TABLES = Object.freeze([
     columns: ['Physician_NPI', 'Record_ID', 'Change_Type', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name', 'Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name', 'Total_Amount_Invested_USDollars', 'Value_of_Interest', 'Terms_of_Interest', 'Interest_Held_by_Physician_or_an_Immediate_Family_Member', 'Dispute_Status_for_Publication', 'Program_Year', 'Payment_Publication_Date'],
     labels: { Interest_Held_by_Physician_or_an_Immediate_Family_Member: 'as CMS prints it; the family member is never named' },
     limits: '73 records for 70 prescribers.',
+  }),
+  T({
+    table_id: 'pharmacy_hospital_drug_citations_wa',
+    label: 'WA hospital CMS-2567 citations under the drug provisions (42 CFR 482.23(c), 482.25, 485.618(b)(1), 485.635(a)(3)(iv), (a)(3)(v), (d)(3)), QCOR file 2010 to 2026, with the statement text',
+    project_file: `${PHARMACY}/wa-2026-12-v1/hospitals/wa-hospital-drug-citations.csv`,
+    sha256: 'c49828bd0c3b66327e4f3e26725cad4f3d33ac127308cf7e14beb75b894196d4',
+    format: 'csv',
+    ccn_field: 'ccn',
+    key_fields: ['ccn', 'survey_event_id', 'deficiency_tag'],
+    columns: ['ccn', 'facility_name', 'hospital_subtype', 'city', 'survey_event_id', 'survey_date', 'survey_type', 'deficiency_tag', 'cms_deficiency_description', 'deficiency_tag_type', 'provision', 'statement_text', 'status'],
+    labels: { provision: "the lane's mapping from tag to regulation; each tag's citations quote that provision's text", status: "'published', or 'held: ...' (the nursing-home name screen hit; text left blank, row counted)" },
+    limits: 'HOSPITAL_DRUG_CITATIONS_KEY_v0.1, 17/17. 242 citations at 74 hospitals. QCOR files a citation under the whole hospital\'s CCN, so a psychiatric unit inside a general hospital is not separable. No severity column in the hospital file. Patients appear only by the report\'s own labels.',
   }),
 ]);
 

@@ -19,9 +19,9 @@ const pinned = (id, name) => {
 };
 
 test('every table is pinned by a full sha256 and joins on the CCN or the NPI, or is a declared state-level table', () => {
-  assert.equal(REFERENCE_TABLES.length, 24);
+  assert.equal(REFERENCE_TABLES.length, 25);
   assert.equal(REFERENCE_ENGINE.engine_version, '1.1.0');
-  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 24);
+  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 25);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
     if (t.ccn_field === null && t.npi_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
@@ -200,6 +200,19 @@ test('nursing-home drug citations and SNF drug lines join by CCN; a home that fi
   const h = pinned('pharmacy_snf_hcris_drug_lines_wa', 'pharmacy-hcris.csv');
   const hc = loadReferenceRows(h.table, h.b);
   assert.deepEqual(hc.by_ccn.get('505096').map((r) => r.report_record_number), ['1451469', '1451774']);
+});
+
+test('hospital drug citations join by CCN; the held row keeps its place with blank text', () => {
+  const h = pinned('pharmacy_hospital_drug_citations_wa', 'pharmacy-hospital-citations.csv');
+  const t = loadReferenceRows(h.table, h.b);
+  assert.equal(t.by_ccn.get('504013').length, 8);
+  assert.equal(t.by_npi.size, 0);
+  const held = t.by_ccn.get('501303').filter((r) => r.status.startsWith('held'));
+  assert.equal(held.length, 1);
+  assert.equal(held[0].statement_text, '');
+  assert.ok(t.by_ccn.get('504013').every((r) => r.provision.startsWith('42 CFR 482.') && r.statement_text.includes('CFR(s):')));
+  const out = referencesForCcn('504013', [t]);
+  assert.equal(out.tables.pharmacy_hospital_drug_citations_wa.length, 8);
 });
 
 test('referencesForNpi: asks only NPI tables, and keeps loaded-but-empty apart from not loaded', () => {
