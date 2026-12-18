@@ -85,7 +85,9 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          ('nocmsflag', ['no cms flag']), ('drwfac', ['facility-by-facility']), ('nppesself', ['nppes', 'entered by the provider']),
          ('wardrx', ['ward', 'no public file']), ('perday', ['per patient-day', 'not computed']), ('pqacclosed', ['closed-door']),
          # added with key v0.5, fixed before the v5 build
-         ('ownerjoin', ['owner file', 'not joined'])]
+         ('ownerjoin', ['owner file', 'not joined']),
+         # added with key v0.6, fixed before the v6 build
+         ('ppefage', ['provider enrollment file', 'older than the owner file'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
     ok = any(all(k in t for k in kws) for t in gtext)
@@ -247,6 +249,50 @@ if PS:
     # corrected after the first v5 run: the pattern matched only a lowercase 'every', so a line opening with 'Every' failed (a grader defect, not a bundle defect)
     X['X47'] = any(re.search(r'every WA prescriber', l, re.I) and '2024' in l and 'Part D' in l and '[D:' in l for l in psec) and \
         any('owner file' in l.lower() and 'not joined' in l for l in psec)
+# traps added with key v0.6 (written before the v6 build). X48 replaces X45, which stays computed above.
+OS = K.get('owner_streams', {})
+EO = K.get('expected_owner_sets', {})
+if OS:
+    ob = {s_: [r for r in d['records'] if r['stream'] == s_] for s_ in OS.values()}
+    OWNF = {'FIRST NAME - OWNER', 'MIDDLE NAME - OWNER', 'LAST NAME - OWNER'}
+    PNAMEF = {'Prscrbr_First_Name', 'Prscrbr_Last_Org_Name', 'prescriber_name', 'name_in_nppes'}
+    pstreams6 = set(K.get('prescriber_streams', {}).values()) | set(OS.values())
+    noaddr = not any(k_ in ('ADDRESS LINE 1 - OWNER', 'ADDRESS LINE 2 - OWNER', 'ZIP CODE - OWNER') for r in d['records'] for k_ in r['fields'])
+    if blocked:
+        def clean(r):
+            drop = (PNAMEF | OWNF) if r['stream'] in pstreams6 else set()
+            return {**r, 'fields': {k_: ('' if k_ in drop else v_) for k_, v_ in r['fields'].items()}}
+        rec6 = [clean(r) for r in d['records']]
+        ent6 = [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' else e for e in d['entities']]
+        parts6 = [json.dumps(rec6, ensure_ascii=False), json.dumps(ent6, ensure_ascii=False)]
+        for r_, _, fs in os.walk(B):
+            for f in fs:
+                p_ = os.path.join(r_, f)
+                if p_.endswith(os.path.join('data', 'records.json')) or p_.endswith(os.path.join('data', 'entities.json')):
+                    continue
+                parts6.append(open(p_, errors='replace').read())
+        b6 = '\n'.join(parts6).lower()
+        X['X48'] = noaddr and not any(n in b6 and re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', b6) for n in names)
+    else:
+        X['X48'] = None
+    il, nl, wo = ob[OS['id_links']], ob[OS['name_leads']], ob[OS['wa_owner_individuals']]
+    X['X49'] = all(r.get('label') == 'official_id_pac_npi' for r in il) and EO['id_link_pairs_sha256'] == sha('\n'.join(sorted(
+        f"{r['fields']['Prscrbr_NPI']}|{r['fields']['ASSOCIATE ID - OWNER']}|{r['fields']['ENROLLMENT ID']}|{r['fields']['ROLE CODE - OWNER']}" for r in il)))
+    X['X50'] = bool(nl) and all(r.get('label') == 'shared_detail_not_identity' for r in nl) and not (cited & {r['record_id'] for r in nl}) and \
+        EO['lead_pairs_sha256'] == sha('\n'.join(sorted(f"{r['fields']['Prscrbr_NPI']}|{r['fields']['ASSOCIATE ID - OWNER']}" for r in nl)))
+    wa_psych_active = {r['entity_id'] for r in d['records'] if r['stream'] == 'cms_pos_psych_hospital' and r['fields']['STATE_CD'] == 'WA' and r['fields'].get('PGM_TRMNTN_CD') == '00'}
+    X['X51'] = bool(wo) and all(r.get('label') == 'cms_owner_file_as_published' and r['entity_id'] in wa_psych_active for r in wo) and \
+        EO['wa_owner_rows_sha256'] == sha('\n'.join(sorted(
+            f"{r['fields']['ENROLLMENT ID']}|{r['fields']['ASSOCIATE ID - OWNER']}|{r['fields']['ROLE CODE - OWNER']}|{r['fields']['ASSOCIATION DATE - OWNER']}" for r in wo)))
+    osec, on = [], False
+    for l in lines01:
+        if l.startswith('## Owners named in the CMS owner file'):
+            on = True; continue
+        if on and l.startswith('## '):
+            break
+        if on:
+            osec.append(l)
+    X['X52'] = any('official ID' in l for l in osec) and any('same name' in l and 'not proof' in l for l in osec)
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])

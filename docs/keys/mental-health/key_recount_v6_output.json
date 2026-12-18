@@ -1,0 +1,32 @@
+{
+ "T57": [
+  95,
+  58,
+  9
+ ],
+ "T58": [
+  2015,
+  145,
+  2,
+  2
+ ],
+ "T59": [
+  81,
+  2,
+  10,
+  69,
+  72
+ ],
+ "id_link_pairs_sha256": "66b5da8cc5649d6bacb56e7fba42481d10da7c80dade299c6841344e0a153f6c",
+ "lead_pairs_sha256": "b718e005fedae86eff69fb4bc341a2de2d6f166c438879bbe7c4a32217d3e1d2",
+ "wa_owner_rows_sha256": "141801eb6cf60aef6a468b8aa8f271b7f9fb442761715667c52871d1df58b01a",
+ "wa_owner_roles": {
+  "CORPORATE DIRECTOR": 33,
+  "CORPORATE OFFICER": 31,
+  "W-2 MANAGING EMPLOYEE": 15,
+  "CONTRACTED MANAGING EMPLOYEE": 7,
+  "5% OR GREATER INDIRECT OWNERSHIP INTEREST": 4,
+  "OPERATIONAL/MANAGERIAL CONTROL": 4,
+  "OTHER": 1
+ }
+}
