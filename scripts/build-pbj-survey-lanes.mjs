@@ -91,11 +91,11 @@ async function runSurvey(a) {
 }
 
 const CSV_COLUMNS = [
-  'ccn', 'state', 'quarter', 'name_as_listed', 'first_day', 'last_day', 'days_reported', 'resident_days',
+  'ccn', 'state', 'quarter', 'name_as_listed', 'first_day', 'last_day', 'days_reported', 'days_summed', 'days_with_blank_cells', 'resident_days',
   'rn_hours', 'lpn_hours', 'nurse_aide_hours', 'total_nurse_hours',
   'rn_contract_hours', 'lpn_contract_hours', 'nurse_aide_contract_hours', 'total_contract_hours',
   'rn_hours_per_resident_day', 'nurse_aide_hours_per_resident_day', 'total_nurse_hours_per_resident_day',
-  'days_with_zero_rn_hours', 'days_with_blank_cells', 'incomplete_flag_days',
+  'days_with_zero_rn_hours', 'incomplete_flag_days',
 ];
 const csvCell = (v) => {
   if (v === null || v === undefined) return '';

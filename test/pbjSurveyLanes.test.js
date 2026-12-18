@@ -115,3 +115,36 @@ test('PBJ real file heads: 2017 Q2 carries two RN-DON columns (first wins, other
   const q1 = await gatePbjFile(fx('pbj-2017Q1-head.csv'), { asOf: '2026-12-18', acc: new Map() });
   assert.equal(q1.admitted, 2);
 });
+
+test('the SQC check does not run when the citation release differs: no pattern, never a false "clean"', async () => {
+  const r = await surveyRun({ cms_survey_event: '2026-11-01', cms_health_deficiency: '2026-10-01' });
+  assert.equal(r.sqc_check.ran, false);
+  assert.match(r.sqc_check.reason, /releases differ/);
+  const h = r.homes.find((x) => x.ccn === '145419');
+  assert.equal(h.sqc_each, null);
+  assert.equal(h.sqc_on_all_three, false);
+  assert.equal(r.national.homes_checked, 0);
+  const unpinned = await surveyRun({ cms_survey_event: '2026-11-01' });
+  assert.equal(unpinned.sqc_check.ran, false);
+});
+
+test('a PBJ day with blank cells is left out of every sum, never counted as zero RN hours', async () => {
+  const { readFileSync, writeFileSync, mkdtempSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  // Real 505004 rows; on the first data row the census and RN cells are
+  // emptied to stand for a blank in the file (values removed, nothing added).
+  const lines = readFileSync(fx('pbj-2026Q2-505004.csv'), 'utf8').trim().split('\n');
+  const cells = lines[1].split(',');
+  for (const i of [8, 9, 12, 15]) cells[i] = '';
+  const dir = mkdtempSync(join(tmpdir(), 'pbj-'));
+  const path = join(dir, 'blank.csv');
+  writeFileSync(path, [lines[0], cells.join(','), lines[2]].join('\n'));
+  const acc = new Map();
+  await gatePbjFile(path, { asOf: '2026-12-18', acc });
+  const [row] = finishPbjRows(acc);
+  assert.equal(row.days_reported, 2);
+  assert.equal(row.days_summed, 1);
+  assert.equal(row.days_with_blank_cells, 1);
+  assert.equal(row.days_with_zero_rn_hours, 0);
+});

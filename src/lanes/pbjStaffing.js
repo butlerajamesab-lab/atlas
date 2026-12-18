@@ -47,15 +47,16 @@ const CONTRACT = Object.freeze({
 
 export const PBJ_DEFINITIONS = Object.freeze({
   days_reported: 'days with a PBJ row for this CCN in this quarter, after the gate (a day reported twice counts once)',
-  resident_days: 'sum of the MDS census CMS gives for each reported day',
+  days_summed: 'reported days with census and every summed hour column present; only these days enter the sums and ratios below',
+  resident_days: 'sum of the MDS census CMS gives for each summed day',
   rn_hours: 'sum of hrs_rn + hrs_rndon + hrs_rnadmin (RN, RN director of nursing, RN with administrative duties)',
   lpn_hours: 'sum of hrs_lpn + hrs_lpnadmin',
   nurse_aide_hours: 'sum of hrs_cna + hrs_natrn + hrs_medaide (certified aides, aides in training, medication aides)',
   total_nurse_hours: 'rn_hours + lpn_hours + nurse_aide_hours',
-  contract_hours: 'the _ctr (contract) columns of the same groups; employee hours are the rest',
+  contract_hours: 'the _ctr (contract) columns of the same groups on summed days; a blank or absent contract column is left out (2017 Q2 has no hrs_medaide_ctr), so contract sums can be partial for that quarter',
   hours_per_resident_day: 'each hour sum divided by resident_days, 4 decimals; null when resident_days is 0. A ratio of two file sums (unadjusted; CMS also publishes case-mix-adjusted figures, not used here), not a judgment of enough. Equals CMS reported HPRD for 14,319 of 14,326 homes in 2026 Q2',
-  days_with_zero_rn_hours: 'reported days with census above 0 where rn_hours is 0. Not the 42 CFR 483.35(b) test: that rule counts 8 consecutive RN hours and allows waivers PBJ does not record',
-  days_with_blank_cells: 'reported days where any summed column is blank in the file (blank is kept as unknown, never read as 0)',
+  days_with_zero_rn_hours: 'summed days with census above 0 where rn_hours is 0. Not the 42 CFR 483.35(b) test: that rule counts 8 consecutive RN hours and allows waivers PBJ does not record',
+  days_with_blank_cells: 'reported days where the census or any summed hour column is blank in the file; left out of every sum and ratio (blank is unknown, never read as 0)',
   incomplete_flag_days: "days the file itself flags in its 'incomplete' column (present in some quarters only)",
 });
 
@@ -67,6 +68,7 @@ function blank(ccn, quarter, state) {
     ccn, quarter, state,
     name_as_listed: null,
     days_reported: 0,
+    days_summed: 0,
     resident_days: 0,
     rn_hours: 0, lpn_hours: 0, nurse_aide_hours: 0,
     rn_contract_hours: 0, lpn_contract_hours: 0, nurse_aide_contract_hours: 0,
@@ -92,23 +94,30 @@ export function addPbjBatch(acc, records, { as_of: asOf }) {
     const row = acc.get(key);
     if (!row.name_as_listed && p.provider_name) row.name_as_listed = p.provider_name;
     row.days_reported += 1;
-    const census = Number.isFinite(p.mds_census) ? p.mds_census : 0;
-    row.resident_days += census;
-    let blankCell = false;
-    let rn = 0;
-    for (const [group, cols] of Object.entries(PBJ_GROUPS)) {
-      for (const c of cols) {
-        if (p[c] === null || p[c] === undefined) { blankCell = true; continue; }
-        row[group] += p[c];
-        if (group === 'rn_hours') rn += p[c];
+    // A day enters the sums only when its census and every summed hour
+    // column are present. A day with a blank is counted in
+    // days_with_blank_cells and left out of every sum and ratio, so a
+    // blank is never read as zero hours or zero residents.
+    const census = Number.isFinite(p.mds_census) ? p.mds_census : null;
+    const summed = Object.values(PBJ_GROUPS).flat();
+    if (census === null || summed.some((c) => p[c] === null || p[c] === undefined)) {
+      row.days_with_blank_cells += 1;
+    } else {
+      row.days_summed += 1;
+      row.resident_days += census;
+      let rn = 0;
+      for (const [group, cols] of Object.entries(PBJ_GROUPS)) {
+        for (const c of cols) {
+          row[group] += p[c];
+          if (group === 'rn_hours') rn += p[c];
+        }
+        for (const c of CONTRACT[group]) {
+          if (p[c] === null || p[c] === undefined) continue;
+          row[`${group.replace('_hours', '')}_contract_hours`] += p[c];
+        }
       }
-      for (const c of CONTRACT[group]) {
-        if (p[c] === null || p[c] === undefined) continue;
-        row[`${group.replace('_hours', '')}_contract_hours`] += p[c];
-      }
+      if (census > 0 && rn === 0) row.days_with_zero_rn_hours += 1;
     }
-    if (census > 0 && rn === 0) row.days_with_zero_rn_hours += 1;
-    if (blankCell) row.days_with_blank_cells += 1;
     if (String(p.incomplete_flag ?? '').trim() && !['0', 'N', 'n', 'false'].includes(String(p.incomplete_flag).trim())) row.incomplete_flag_days += 1;
     if (!row.first_day || admitted.source_date < row.first_day) row.first_day = admitted.source_date;
     if (!row.last_day || admitted.source_date > row.last_day) row.last_day = admitted.source_date;

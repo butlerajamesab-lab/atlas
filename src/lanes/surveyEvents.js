@@ -47,7 +47,7 @@ export const SQC_TAG_SOURCE = Object.freeze({
 export const SURVEY_DEFINITIONS = Object.freeze({
   surveys_by_type: 'distinct survey dates per Type of Survey in the CMS Inspection Dates file, after the gate',
   standard_health_surveys: "survey dates with Type of Survey = 'Health Standard'",
-  last_three_standard_surveys: 'the three latest Health Standard survey dates the release holds for the CCN (fewer than three: not checked)',
+  last_three_standard_surveys: 'the three latest Health Standard survey dates the release holds for the CCN (fewer than three: not checked; also not checked when sqc_check.ran is false)',
   sqc_each: "for each of those three dates, Y if a standard citation (Standard Deficiency = 'Y') on that date has an SQC tag at F/H/I/J/K/L, else n",
   sqc_each_patterns: 'count of homes per sqc_each pattern, oldest survey first (YYn = SQC on the two older surveys, the newest clean)',
   sqc_on_all_three: 'sqc_each is YYY. Candidate for the 42 CFR 488.414(a) / 488.417(b)(2) pattern, not a finding',
@@ -64,6 +64,16 @@ const tagOf = (p) => {
 // cms_health_deficiency to the same monthly release.
 export function buildSurveyEvents(records, { as_of: asOf, releases }) {
   const gate = runGate(records, { as_of: asOf, releases });
+  // The SQC check needs both files from the same release; otherwise a
+  // held citation file would read as clean surveys. Not runnable =
+  // no pattern at all, never a negative one.
+  const surveyRelease = releases?.cms_survey_event ?? null;
+  const healthRelease = releases?.cms_health_deficiency ?? null;
+  const healthAdmitted = gate.lanes.cms_health_deficiency?.admitted ?? 0;
+  const sqcNotRun = !healthRelease ? 'health citations release not pinned'
+    : healthRelease !== surveyRelease ? `releases differ (survey events ${surveyRelease ?? 'not pinned'}, health citations ${healthRelease})`
+      : healthAdmitted === 0 ? 'no health citation admitted'
+        : null;
   const byRef = new Map(records.map((r) => [`${r.stream_id}\u0000${r.offset}`, r]));
   const homes = new Map();
   const home = (ccn, state) => {
@@ -96,7 +106,7 @@ export function buildSurveyEvents(records, { as_of: asOf, releases }) {
     const standard = [...(h.by_type.get('Health Standard') ?? [])].sort();
     if (h.by_type.size === 0) continue; // citations with no survey row: counted below, not checked
     const last = standard.slice(-3);
-    const checked = last.length === 3;
+    const checked = last.length === 3 && !sqcNotRun;
     const each = checked ? last.map((d) => (h.sqc_hits.has(d) ? 'Y' : 'n')).join('') : null;
     rows.push({
       ccn: h.ccn,
@@ -124,6 +134,7 @@ export function buildSurveyEvents(records, { as_of: asOf, releases }) {
     engine: SURVEY_EVENTS_ENGINE,
     definitions: SURVEY_DEFINITIONS,
     sqc_tag_source: SQC_TAG_SOURCE,
+    sqc_check: sqcNotRun ? { ran: false, reason: sqcNotRun } : { ran: true, release: healthRelease },
     gate: gateSummary,
     homes: rows,
     homes_with_sqc_citations_but_no_survey_row: citationOnly,
