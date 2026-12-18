@@ -67,3 +67,32 @@ test('ALL scope walks every facility in the file and contains the state scope', 
   const hashes = new Set(national.links.map((l) => l.link_hash));
   for (const l of wa.links) assert.ok(hashes.has(l.link_hash));
 });
+
+// Hospital files (CMS Hospital Enrollments / Hospital All Owners, 2026-11-12) for the
+// 9 active WA psychiatric hospitals: the hospital enrollment file has no affiliation
+// columns, and --ccns narrows the walk to listed facilities. Fixture rows are a filter of
+// the real files (organization owner rows only); the numbers below were counted by a
+// separate Python pass over the same fixture (41 owner rows, 0 naming the organization
+// as its own party, 41 with a complete listed address).
+const HOSP_META = {
+  enrollments: { dataset: 'cms_hospital_enrollments', dataset_version: '2026-11-12', source_url: 'https://data.cms.gov/sites/default/files/2026-11/68a679e0-ec3c-4c6f-98cf-566084547755/Hospital_Enrollments_2026.11.12.csv', file_sha256: 'd7ce302f73195b3ce6018291f3ee82af0ec026e51a3145bb9af41be8fbaa194e' },
+  owners: { dataset: 'cms_hospital_all_owners', dataset_version: '2026-11-12', source_url: 'https://data.cms.gov/sites/default/files/2026-11/937b8468-6c43-423e-bdd0-853e3e969020/Hospital_Owners_2026.11.12.csv', file_sha256: '4886fc907dd67d56d2c45057a13288b5e74a220f11cd6ba32b908a81728038f0' },
+};
+const WA_PSYCH = ['504002', '504004', '504008', '504009', '504012', '504013', '504014', '504015', '504016'];
+
+test('hospital files without affiliation columns parse, and a CCN list narrows the walk', async () => {
+  const enroll = await linksFromCmsFile('enrollments', parseCsvRows(createReadStream(fixture('cms/wa_psych_hospital_enrollments_2026-11-12.csv'))), HOSP_META.enrollments);
+  const owners = await linksFromCmsFile('owners', parseCsvRows(createReadStream(fixture('cms/wa_psych_hospital_owner_orgs_2026-11-12.csv'))), HOSP_META.owners);
+  assert.equal(enroll.row_count, 9);
+  assert.equal(owners.holds.length, 0);
+  const all = canonicalLinkSet([...enroll.links, ...owners.links]);
+  const { facilities, links } = scopeLinks(all, 'WA', WA_PSYCH);
+  assert.deepEqual(facilities, WA_PSYCH.map((c) => `cms_provider:${c}`));
+  const byType = {};
+  for (const l of links) byType[l.link_type] = (byType[l.link_type] || 0) + 1;
+  assert.deepEqual(Object.fromEntries(Object.entries(byType).sort()), { disclosed_party: 41, enrollment_organization: 9, facility_enrollment: 9, listed_at_address: 41 });
+  const narrow = scopeLinks(all, 'WA', ['504009']);
+  assert.deepEqual(narrow.facilities, ['cms_provider:504009']);
+  assert.ok(narrow.links.every((l) => l.link_type !== 'facility_enrollment' || l.from === 'cms_provider:504009'));
+  assert.equal(linkSetHash(scopeLinks(all, 'WA').links), linkSetHash(links));
+});

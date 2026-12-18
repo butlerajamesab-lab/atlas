@@ -1,0 +1,201 @@
+{
+ "psych_ccns_national": 1436,
+ "psych_active_national": 669,
+ "psych_active_jurisdictions": 51,
+ "active_deemed": 589,
+ "active_not_deemed": 80,
+ "active_acrdtn_blank": 0,
+ "deemed_by_ao": {
+  "1": 559,
+  "3": 20,
+  "9": 8,
+  "7": 2
+ },
+ "deemed_expiry_before_20261001": 249,
+ "term_code_counts": {
+  "00": 669,
+  "01": 570,
+  "04": 78,
+  "06": 11,
+  "05": 66,
+  "03": 22,
+  "02": 6,
+  "07": 14
+ },
+ "state_run_active": 148,
+ "state_run_active_deemed": 129,
+ "forprofit_active": 357,
+ "wa_psych_ccns": 12,
+ "wa_active": [
+  "504002",
+  "504004",
+  "504008",
+  "504009",
+  "504012",
+  "504013",
+  "504014",
+  "504015",
+  "504016"
+ ],
+ "wa_active_beds": 1022,
+ "wa_active_control": {
+  "04": 5,
+  "06": 1,
+  "02": 3
+ },
+ "wa_active_ao": {
+  "1": 9
+ },
+ "wa_deemed_expiry_before": [
+  [
+   "504002",
+   "20171212"
+  ]
+ ],
+ "wa_terminated": [
+  [
+   "504003",
+   "WESTERN STATE HOSPITAL",
+   "05",
+   "20180525",
+   "06",
+   "895",
+   "771",
+   "5"
+  ],
+  [
+   "504010",
+   "PUGET SOUND BEHAVIORAL HEALTH",
+   "05",
+   "20060129",
+   "07",
+   "130",
+   "130",
+   "2"
+  ],
+  [
+   "504011",
+   "CASCADE BEHAVIORAL HOSPITAL",
+   "01",
+   "20230801",
+   "04",
+   "135",
+   "135",
+   "2"
+  ]
+ ],
+ "code05_national": 66,
+ "code05_wa": [
+  "504003",
+  "504010"
+ ],
+ "ipf_rows_national": 1411,
+ "ipf_rows_wa": 18,
+ "active_with_ipf": 611,
+ "active_without_ipf": 58,
+ "wa_active_without_ipf": [],
+ "terminated_with_ipf": [
+  "034027",
+  "104078",
+  "194107",
+  "194113",
+  "294010",
+  "294011",
+  "394051",
+  "454060"
+ ],
+ "wa_ipf_ids": [
+  "500008",
+  "500015",
+  "500024",
+  "500027",
+  "500030",
+  "500036",
+  "500051",
+  "500054",
+  "500064",
+  "504002",
+  "504004",
+  "504008",
+  "504009",
+  "504012",
+  "504013",
+  "504014",
+  "504015",
+  "504016"
+ ],
+ "iqies_fields_sample": [
+  "prvdr_type_id",
+  "trmntn_exprtn_dt",
+  "state_cd",
+  "ssa_state_cd",
+  "state_rgn_cd",
+  "fips_state_cd",
+  "acrdtn_type_cd",
+  "crtfctn_actn_type_cd",
+  "hospice_type",
+  "pgm_trmntn_cd",
+  "control_type",
+  "gnrl_fac_type_cd"
+ ],
+ "prtf_rows": 547,
+ "prtf_term_field": [
+  "pgm_trmntn_cd"
+ ],
+ "prtf_active": 390,
+ "prtf_state_field": [
+  "state_cd"
+ ],
+ "prtf_active_states": 37,
+ "prtf_wa_rows": 0,
+ "active_with_enrollment": 650,
+ "max_enrollments_per_ccn": 1,
+ "org_owners_distinct": 537,
+ "org_owners_multistate": 107,
+ "org_top5_by_ccn_count": [
+  [
+   120,
+   38,
+   "UHS OF DELAWARE INC"
+  ],
+  [
+   119,
+   38,
+   "UNIVERSAL HEALTH SERVICES, INC"
+  ],
+  [
+   59,
+   26,
+   "PSYCHIATRIC SOLUTIONS, INC."
+  ],
+  [
+   56,
+   24,
+   "ACADIA HEALTHCARE COMPANY INC"
+  ],
+  [
+   30,
+   15,
+   "ACUTE BH SERVICES LLC"
+  ],
+  [
+   30,
+   15,
+   "ACADIA HEALTHCARE INTERMEDIATE HOLDINGS LLC"
+  ]
+ ],
+ "pe_flag_Y_active": 0,
+ "reit_flag_Y_active": 0,
+ "wa_with_org_rows": [
+  "504002",
+  "504008",
+  "504009",
+  "504012",
+  "504013",
+  "504014",
+  "504015",
+  "504016"
+ ],
+ "wa_distinct_orgs": 30,
+ "wa_individual_owner_rows": 95
+}

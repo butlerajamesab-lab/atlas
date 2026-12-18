@@ -59,7 +59,10 @@ const OWNER_FLAG_HEADERS = [
   'OWNED BY ANOTHER ORG OR IND',
 ];
 
-const ENROLLMENT_REQUIRED = ['ENROLLMENT ID', 'CCN', 'ASSOCIATE ID', 'ORGANIZATION NAME', 'ENROLLMENT STATE', 'AFFILIATION ENTITY ID', 'AFFILIATION ENTITY NAME'];
+// AFFILIATION ENTITY ID / NAME are read when present (SNF files carry them) and are not
+// required: CMS's hospital enrollment file has no affiliation columns. An affiliated_with
+// link is made only when CMS lists an affiliation, so a file without the columns makes none.
+const ENROLLMENT_REQUIRED = ['ENROLLMENT ID', 'CCN', 'ASSOCIATE ID', 'ORGANIZATION NAME', 'ENROLLMENT STATE'];
 const OWNER_REQUIRED = ['ENROLLMENT ID', 'ASSOCIATE ID', 'ORGANIZATION NAME', 'ASSOCIATE ID - OWNER', 'TYPE - OWNER', 'ROLE CODE - OWNER', 'ROLE TEXT - OWNER', 'ASSOCIATION DATE - OWNER', 'PERCENTAGE OWNERSHIP', 'ADDRESS LINE 1 - OWNER', 'CITY - OWNER', 'STATE - OWNER', 'ZIP CODE - OWNER'];
 
 export function headerIndex(headers, required, label) {

@@ -18,7 +18,9 @@
 // Links are written exactly as the stack engine makes them, hashes included.
 //
 // node scripts/write-company-stack-sql.mjs --enrollments SNF_Enrollments.csv \
-//   --owners SNF_All_Owners.csv --sources sources.json --state WA --out dir
+//   --owners SNF_All_Owners.csv --sources sources.json --state WA --out dir [--ccns ccns.txt]
+// The same writer takes CMS's hospital enrollment and owner files; --ccns limits the walk
+// to listed facilities (one CCN per line).
 
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,10 +42,15 @@ export function sqlText(value) {
 // --state ALL: the same walk from every facility in the file (national run).
 export const NATIONAL = 'ALL';
 
-export function scopeLinks(links, state) {
+// ccns (optional): a list of CMS certification numbers. When given, only those
+// facilities start a walk (for example the psychiatric hospitals in a state, out of
+// a hospital file that lists every hospital type). The state filter still applies.
+export function scopeLinks(links, state, ccns = null) {
   const index = buildStackIndex(links);
+  const only = ccns ? new Set(ccns.map((c) => `cms_provider:${String(c).trim()}`)) : null;
   const facilities = links
     .filter((l) => l.link_type === 'facility_enrollment' && (state === NATIONAL || l.attributes.enrollment_state === state))
+    .filter((l) => !only || only.has(l.from))
     .map((l) => l.from);
   const start = [...new Set(facilities)].sort();
   const keep = new Set();
@@ -150,7 +157,8 @@ export async function buildRun(args) {
   const enroll = await linksFromCmsFile('enrollments', parseCsvRows(createReadStream(args.enrollments)), enrollMeta);
   const owners = await linksFromCmsFile('owners', parseCsvRows(createReadStream(args.owners)), ownerMeta);
   const all = canonicalLinkSet([...enroll.links, ...owners.links]);
-  const scoped = scopeLinks(all, args.state);
+  const ccns = args.ccns ? readFileSync(args.ccns, 'utf8').split(/\r?\n/).map((c) => c.trim()).filter(Boolean).sort() : null;
+  const scoped = scopeLinks(all, args.state, ccns);
   const links = canonicalLinkSet(scoped.links);
   const holds = {};
   for (const h of [...enroll.holds, ...owners.holds]) holds[h.reason] = (holds[h.reason] || 0) + 1;
@@ -162,7 +170,9 @@ export async function buildRun(args) {
     inputs: {
       enrollments: enrollMeta,
       owners: ownerMeta,
-      scope: { kind: args.state === NATIONAL ? 'national_upstream_walk' : 'state_upstream_walk', state: args.state, facilities: scoped.facilities.length, writer: 'scripts/write-company-stack-sql.mjs' },
+      scope: ccns
+        ? { kind: 'ccn_list_upstream_walk', state: args.state, ccns, ccns_listed: ccns.length, facilities: scoped.facilities.length, writer: 'scripts/write-company-stack-sql.mjs' }
+        : { kind: args.state === NATIONAL ? 'national_upstream_walk' : 'state_upstream_walk', state: args.state, facilities: scoped.facilities.length, writer: 'scripts/write-company-stack-sql.mjs' },
       full_link_set: { links: all.length, link_set_hash: linkSetHash(all) },
     },
     holds_by_reason: Object.fromEntries(Object.entries(holds).sort()),
@@ -173,9 +183,10 @@ export async function buildRun(args) {
 
 export function parseArgs(argv) {
   const map = { '--enrollments': 'enrollments', '--owners': 'owners', '--sources': 'sources', '--state': 'state', '--out': 'out' };
+  const optional = { '--ccns': 'ccns' };
   const args = {};
   for (let i = 0; i < argv.length; i += 2) {
-    const key = map[argv[i]];
+    const key = map[argv[i]] || optional[argv[i]];
     if (!key || argv[i + 1] === undefined) throw new Error(`company_stack_sql_bad_argument: ${argv[i]}`);
     args[key] = argv[i + 1];
   }
