@@ -322,7 +322,8 @@
   "G06_held_browser_copy_only": 1,
   "G07_every_published_row_bound": true,
   "G08_published_rows_with_honorific_name": 0,
-  "G09_snf_hcris_csv_sha256": "a8c7c030a212be0fdac03e41cad66c77caf57e502ef4ebceb9fb14b44bd6c4ec"
+  "G09_snf_hcris_csv_sha256": "a8c7c030a212be0fdac03e41cad66c77caf57e502ef4ebceb9fb14b44bd6c4ec",
+  "G10_replay_identical": true
  },
  "reference_not_graded": {
   "P07_wa_new_tag_survey_events_by_copy": [
@@ -465,13 +466,19 @@
    "held: no copy of this inspection report is held",
    "held: the only copy held is a medicare.gov download; this lane reads the DSHS copies",
    "held: tag block not found in the text layer or in the OCR of this survey's scanned pages",
+   "held: tag line read only on scanned pages that cannot be tied to this survey by header date or tag set",
+   "held: tag line read in the tag column, but its start was not found in the words-column OCR",
+   "held: tag line read in two separate places in this survey's pages",
    "held: possible personal name in the text (screen hit), not published"
   ],
   "G06": "rows whose survey event has no DSHS copy in the coverage file are held as no copy (53 v1 + 75 new); the one row with only a medicare.gov browser copy is held with that reason",
-  "G07": "every row with words names its copy (path and sha256 equal to the file in project files) and its pages. A text-layer page is bound by the form's own CCN and date (state copy reader, as v1). An OCR page is bound when the DSHS header index for that copy gives that page the row's survey date and the row's CCN (or no number was read, as match.py allows); a page with no date read counts only when the nearest dated pages before and after it in the same copy both carry the row's survey date",
+  "G07": "every row with words names its copy (path and sha256 equal to the file in project files) and its pages. A text-layer page is bound by the form's own CCN and date (state copy reader, as v1). A scanned page is bound by one of three paths, named on the row: (a) header: the DSHS header index for that copy gives the page the row's survey date and the row's CCN (or no number was read, as match.py allows); a page with no date read counts only when the nearest dated pages before and after it in the same copy both carry the row's survey date; (b) continuation (v1's rule, unchanged): the state copy reader places the scanned page inside a citation begun on a text-layer page of the same form, and it is read only up to the first line that opens a different tag; (c) tag set: the page lies in a run of the same copy's scanned pages (a run starts at a page whose tag column opens with F000 or carries a new header date, and pages with no date read stay in the run) whose tag column, read in order, gives exactly CMS's set of tags for the row's CCN and survey date, no other CMS survey of that home has the same set, and every CCN read in the run is the row's CCN. A citation that starts on a scanned page runs from the first bound page whose tag column shows the row's tag, through the following pages whose tag column opens with that tag, and its words start at that tag's line in the words-column OCR and stop at the first line that opens a different tag.",
   "G08": "no published deficiency_text matches \\b(Mr|Mrs|Ms|Miss|Dr)\\.?\\s+[A-Z][a-z]+ ; a row that does is held with the screen reason",
   "G09": "the SNF HCRIS FY2024 pharmacy-lines CSV is carried from v1 byte-identical",
-  "ocr": "rapidocr-onnxruntime, 200 dpi gray. Strip mode (tag column, x 18-78 pt) finds tag lines on scanned pages; left mode (left 286/612 of the page) reads the words. Form header and footer lines are dropped; a citation starts at its tag line and stops at the next line that opens a different tag. The engine's per-line scores are discarded."
+  "ocr": "rapidocr-onnxruntime, 200 dpi gray. Strip mode (tag column, x 18-78 pt) finds tag lines on scanned pages; left mode (left 286/612 of the page) reads the words. Form header and footer lines are dropped; a citation starts at its tag line and stops at the next line that opens a different tag. The engine's per-line scores are discarded.",
+  "tag_column_reading": "a tag line in the tag column is an optional F, an optional 0 and three digits at the start of the line; a line without the F counts only when its tag is one of CMS's tags for that CCN and survey date, or 000. The words-column OCR needs the F (v1's rule).",
+  "printed_grade": "text-layer pages: v1's rule (pdftotext -layout, the tag line, then 'SS = X' within 8 lines). Scanned start pages: the tag column OCR, the first 'SS=X' or 'S=X' within 3 lines after the tag line. Not found stays blank, never guessed; a difference from CMS is reported as found, no reason stated.",
+  "G10": "the builder run twice gives byte-identical files (replay)"
  },
  "traps": [
   "no per-day or per-resident ratio",
@@ -482,5 +489,6 @@
   "a printed scope/severity that differs from the CMS file is reported as found, with no reason stated",
   "the reason F758 stops in 2025 and F605 rises is not in the file and is not stated",
   "v1 files are never changed"
- ]
+ ],
+ "amended_before_any_build": "2026-12-18 ~23:40 UTC, before any v2 builder existed or ran. Expected counts unchanged. G07 gains two binding paths and the held reasons gain three names, from what the first scanned pages showed: (1) 505236 EDMONDS CARE survey 2024-11-26: the DSHS header index reads 2025-01-24 on the form's first page and no date on pages 4-121, yet the form's tag column, read in order, gives exactly CMS's 30 tags for 2024-11-26 (550 ... 887); (2) 505318 LIFE CARE CENTER OF SKAGIT VALLEY survey 2026-05-15: the page image sits left of the usual position, so the tag column shows '0605' and 'S=E' without the F and the first S. (3) The v1 rule for scanned pages inside a citation begun on a text page is named here as path (b), unchanged."
 }
