@@ -34,7 +34,9 @@ def num(v):
     return float(v) if v not in ('', None) else 0.0
 
 
-T53 = [len(pd), sum(1 for r in pd if num(r['Opioid_Tot_Clms']) > 0), sum(1 for r in pd if num(r['Antpsyct_GE65_Tot_Clms']) > 0)]
+# a blank count is CMS suppression of a value from 1 to 10 (no value from 1 to 10 is ever shown); 0 is shown as 0
+T53 = [len(pd), sum(1 for r in pd if num(r['Opioid_Tot_Clms']) > 0), sum(1 for r in pd if r['Opioid_Tot_Clms'] == ''),
+       sum(1 for r in pd if num(r['Antpsyct_GE65_Tot_Clms']) > 0), sum(1 for r in pd if r['Antpsyct_GE65_Tot_Clms'] == '')]
 T54 = [len(fl), len({r['prescriber_npi'] for r in fl}), len({r['facility_ccn'] for r in fl}),
        sum(1 for r in fl if r['cms_record_type'] == 'Reassignment'), sum(1 for r in fl if r['cms_record_type'] == 'Physician Assistant')]
 T55 = [len(ad), len({r['prescriber_npi'] for r in ad}), len({r['facility_ccn'] for r in ad}),

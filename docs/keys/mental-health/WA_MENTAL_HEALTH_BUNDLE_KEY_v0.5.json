@@ -661,11 +661,13 @@
   },
   {
    "id": "T53",
-   "what": "WA prescribers with Medicare Part D claims in 2024, carried as records: prescribers / with opioid claims / with antipsychotic claims for patients 65 and over",
+   "what": "WA prescribers with Medicare Part D claims in 2024, carried as records: prescribers / opioid claim count shown (11 or more) / opioid claim count blank (CMS suppression, 1 to 10) / antipsychotic claim count for patients 65 and over shown (11 or more) / that count blank (CMS suppression)",
    "value": [
     33339,
     11676,
-    4595
+    8271,
+    4595,
+    14238
    ],
    "count_unit": "prescribers (NPI)"
   },
@@ -1200,5 +1202,8 @@
   "A link never means the prescriber works at the facility or treats anyone there.",
   "Owner files are not joined to prescribers, by name or by ID; no prescriber is described as an owner.",
   "Patients never appear in any form."
+ ],
+ "corrections_before_build": [
+  "T53 restated before any v5 build: the first wording said 'with opioid claims' for prescribers with a shown count of 11 or more; a blank count is CMS suppression of 1 to 10, so the blanks are now counted beside the shown counts."
  ]
 }
