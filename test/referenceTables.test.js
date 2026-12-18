@@ -19,7 +19,7 @@ const pinned = (id, name) => {
 };
 
 test('every table is pinned by a full sha256 and joins on the CCN only', () => {
-  assert.equal(REFERENCE_TABLES.length, 8);
+  assert.equal(REFERENCE_TABLES.length, 10);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
     assert.ok(t.columns.includes(t.ccn_field), t.table_id);
