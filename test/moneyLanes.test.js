@@ -59,3 +59,11 @@ test('name-match tables refuse any row not labeled shared_detail_not_identity', 
   const pt = loadReferenceRows({ ...referenceTable('money_name_match_pdc_wa_stack'), sha256: sha(pdc) }, pdc);
   assert.equal(pt.rows.length, 29);
 });
+
+test('v3 variant rows: the report line is read from "line 11AI: ..." so no receipt lands in a blank line', () => {
+  const r = buildMoneyLanes(records(), { as_of: '2026-12-18' });
+  assert.equal(r.lanes.fec_schedule_a_receipt.by_fec_line['(blank)'], undefined);
+  const v3 = parseCsvText(pdc.toString()).filter((x) => x.dataset === 'schedule_a');
+  const line15 = v3.filter((x) => x.recipient_office_or_type.startsWith('line 15:')).length;
+  assert.equal(line15, 1);
+});

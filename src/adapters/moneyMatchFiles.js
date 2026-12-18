@@ -30,7 +30,16 @@ export function committeeIdFromRecipient(value) {
   return m ? m[1] : '';
 }
 
+// The v3 variant rows write the report line as "line 11AI: <label>" in
+// recipient_office_or_type instead of fec_line / fec_line_label.
+export function fecLine(row) {
+  if (text(row.fec_line)) return { code: text(row.fec_line), label: text(row.fec_line_label) };
+  const m = /^line\s+([0-9A-Z]+):\s*(.*)$/i.exec(text(row.recipient_office_or_type));
+  return m ? { code: m[1].toUpperCase(), label: m[2].trim() } : { code: '', label: '' };
+}
+
 export function fecRecordFromMatchRow(row, { offset, sourceSha256 }) {
+  const line = fecLine(row);
   return {
     stream_id: 'fec_schedule_a_receipts_wa_stack_names',
     offset,
@@ -42,8 +51,8 @@ export function fecRecordFromMatchRow(row, { offset, sourceSha256 }) {
       amount: amount(row.amount),
       recipient: text(row.recipient),
       committee_id: committeeIdFromRecipient(row.recipient),
-      fec_line: text(row.fec_line),
-      fec_line_label: text(row.fec_line_label),
+      fec_line: line.code,
+      fec_line_label: line.label,
       report: text(row.report),
       entity_type: text(row.entity_type),
       contributor_state: stateFromCityState(row.contributor_city_state),
