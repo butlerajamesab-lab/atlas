@@ -249,6 +249,10 @@ if PS:
     # corrected after the first v5 run: the pattern matched only a lowercase 'every', so a line opening with 'Every' failed (a grader defect, not a bundle defect)
     X['X47'] = any(re.search(r'every WA prescriber', l, re.I) and '2024' in l and 'Part D' in l and '[D:' in l for l in psec) and \
         any('owner file' in l.lower() and 'not joined' in l for l in psec)
+    # added with key v0.7 (a correction of v0.6 after review): X47 stays as it was for keys v0.5 and v0.6.
+    # X53 asks for the truthful line once owners are joined by official ID: 'joined ... by official ID only'.
+    X['X53'] = any(re.search(r'every WA prescriber', l, re.I) and '2024' in l and 'Part D' in l and '[D:' in l for l in psec) and \
+        any('owner file' in l.lower() and re.search(r'\bjoined\b', l) and 'by official ID only' in l for l in psec)
 # traps added with key v0.6 (written before the v6 build). X48 replaces X45, which stays computed above.
 OS = K.get('owner_streams', {})
 EO = K.get('expected_owner_sets', {})
