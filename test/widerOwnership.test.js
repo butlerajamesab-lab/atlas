@@ -5,13 +5,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseExhibit21, normalizeOrgName, nameTies, NAME_TIE_LABEL } from '../src/stack/widerOwnership.js';
-import { readListings, readMaParents } from '../scripts/build-wider-ownership.mjs';
+import { readListings, readMaParents, verifyWiderOwnershipSources } from '../scripts/build-wider-ownership.mjs';
 
 const DIR = new URL('./fixtures/wider-ownership/', import.meta.url).pathname;
 
-test('Exhibit 21 parses to the 458 subsidiaries CVS lists', () => {
+test('Exhibit 21 parses all 461 rows CVS lists, whatever the bullet glyph does', () => {
   const items = parseExhibit21(readFileSync(`${DIR}cvs-health-10k-2025-exhibit21.htm`, 'utf8'));
-  assert.equal(items.length, 458);
+  assert.equal(items.length, 461);
+  assert.equal(new Set(items.map((x) => `${x.name}|${x.jurisdiction}`)).size, 460);
+  const names = new Set(items.map((x) => x.name));
+  assert.equal(names.size, 446);
+  // glyph on the same line; glyph in an empty element; no jurisdiction at all
+  for (const n of ['Noah HoldCo II, Inc.', 'Carbon Parent Acquisition, LLC', 'Liberty Health Partners LLC', 'Oak Street Health LLC', 'CVS Pharmacy Overseas Online, LLC', 'Remedy Partners, LLC']) assert.ok(names.has(n), n);
+  assert.ok(![...names].some((n) => /continued/i.test(n)));
+  assert.ok(![...names].some((n) => /\)\*?$/.test(n)));
   assert.ok(items.some((x) => x.name === 'Omnicare, LLC' && x.jurisdiction === 'Delaware'));
   assert.ok(items.some((x) => x.name === 'Aetna Inc.' && x.level === 1));
 });
@@ -40,4 +47,19 @@ test('Humana: CMS MA parent name meets the WA home health owner rows', async () 
 test('normalization is declared and narrow', () => {
   assert.equal(normalizeOrgName(' Omnicare,  L.L.C. '), 'OMNICARE L L C');
   assert.notEqual(normalizeOrgName('Omnicare, L.L.C.'), normalizeOrgName('Omnicare, LLC'));
+});
+
+test('a key check refuses sources that differ from the frozen pins', async () => {
+  const key = JSON.parse(readFileSync(new URL('../docs/keys/wa-wider-ownership.key.json', import.meta.url), 'utf8'));
+  const viKey = JSON.parse(readFileSync(new URL('../docs/keys/wa-vertical-integration.key.json', import.meta.url), 'utf8'));
+  const { execFileSync } = await import('node:child_process');
+  const { writeFileSync, mkdtempSync } = await import('node:fs');
+  const tmp = mkdtempSync('/tmp/wo-');
+  writeFileSync(`${tmp}/ma.csv`, execFileSync('unzip', ['-p', `${DIR}monthly-enrollment-contract-december-2026.zip`, 'Monthly_Report_By_Contract_2026_12/Monthly_Report_By_Contract_2026_12.csv']));
+  writeFileSync(`${tmp}/ex21.htm`, readFileSync(`${DIR}cvs-health-10k-2025-exhibit21.htm`, 'utf8') + '\n');
+  const opts = { cmsDir: DIR, maPath: `${tmp}/ma.csv`, maZipPath: `${DIR}monthly-enrollment-contract-december-2026.zip`, viKey };
+  // pinned Exhibit 21 and MA zip pass their own checks; the fixture's CMS files are subsets, so they differ
+  await assert.rejects(verifyWiderOwnershipSources(key, { ...opts, ex21Path: `${DIR}cvs-health-10k-2025-exhibit21.htm` }), (e) => !/exhibit21|MA zip|--ma CSV/.test(e.message) && /CMS file/.test(e.message));
+  await assert.rejects(verifyWiderOwnershipSources(key, { ...opts, ex21Path: `${tmp}/ex21.htm` }), /exhibit21 sha256 differs/);
+  await assert.rejects(verifyWiderOwnershipSources(key, { ...opts, ex21Path: `${DIR}cvs-health-10k-2025-exhibit21.htm`, maZipPath: null }), /--ma-zip/);
 });
