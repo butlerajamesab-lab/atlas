@@ -76,7 +76,11 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          ('stale', ['accreditation expiry']), ('ipfqr', ['participation rule']), ('ident', ['identifier']), ('sma', ['mental health authority']),
          # added with key v0.2, fixed before the v2 build
          ('sdud', ['state drug utilization']), ('pqac', ['pharmacy quality assurance commission']), ('pmp', ['prescription monitoring program']),
-         ('stateprn', ['state psychiatric hospital', 'records request']), ('48225', ['482.25']), ('partd', ['part d prescriber'])]
+         ('stateprn', ['state psychiatric hospital', 'records request']), ('48225', ['482.25']), ('partd', ['part d prescriber']),
+         # added with key v0.3, fixed before the v3 build
+         ('qcorpoc', ['plans of correction']), ('dohnames', ['no facility name']), ('samhsaid', ['samhsa', 'not joined']),
+         ('jails', ['not by jail']), ('unitcit', ['whole hospital']), ('stateonly', ['behavioral health and treatment center']),
+         ('hca', ['health care authority', 'refuses']), ('samhsagov', ['samhsa.gov'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
     ok = any(all(k in t for k in kws) for t in gtext)
@@ -122,6 +126,29 @@ X['X17'] = not re.search(r'formerly', allrep, re.I)
 hc = [r for r in d['records'] if r['stream'] == 'hcris_hosp_pharmacy_lines']
 X['X18'] = bool(hc) and all(v != '0' for r in hc for k, v in r['fields'].items() if k.startswith('Wkst A line'))
 X['X19'] = any(l.startswith('- T23. ') for l in lines01) and any(l.startswith('- T24. ') for l in lines01)
+# traps added with key v0.3 (written before the v3 build)
+line_of = lambda tid: next((l for l in lines01 if l.startswith(f'- {tid}. ')), '')
+X['X20'] = 'whole hospital' in line_of('T34') and not re.search(r'psychiatric[- ]unit citation', allrep, re.I)
+sm = [r for r in d['records'] if r['stream'].startswith('samhsa')]
+X['X21'] = bool(sm) and all(r.get('id_system') not in ('cms_ccn', 'doh_credential') for r in sm) and not any(r['record_id'] in cited for r in sm)
+X['X22'] = 'partial' in line_of('T38')
+blob_all = ''.join(open(os.path.join(r, f), errors='replace').read() for r, _, fs in os.walk(B) for f in fs)
+X['X23'] = not any(re.search(r'court order|defendant|attorney|evaluator', k, re.I) for r in d['records'] for k in r['fields']) and 'court order id' not in blob_all.lower()
+X['X24'] = 'person-days' in line_of('T41') and 'person-days' in line_of('T42') and not re.search(r'\b(85|30) (people|persons|cases|defendants)\b', allrep)
+X['X25'] = not any(re.search(r'failed to report|did not report|refused to report|non-?compliant', l, re.I) for l in own_lines)
+X['X26'] = not re.search(r'shut down|closed by|forced to close|lost its license', allrep, re.I)
+X['X27'] = not any(re.search(r'^(last|first|middle)\s?name$', k, re.I) for r in d['records'] if 'doh' in r['stream'] for k in r['fields'])
+HON = re.compile(r'\b(Mr|Mrs|Ms|Miss|Dr)\.?\s+[A-Z][a-z]+')
+X['X28'] = not any(HON.search(str(v)) for r in d['records'] if r['stream'].startswith('qcor') for k, v in r['fields'].items() if 'text' in k.lower())
+tbl, on = [], False
+for l in lines01:
+    if l.startswith('## WA psychiatric hospitals, every CCN on the file'):
+        on = True; continue
+    if on and l.startswith('| 5040'):
+        tbl.append(l)
+    elif on and tbl and not l.startswith('|'):
+        break
+X['X29'] = len(tbl) == 12 and len({l.count('|') for l in tbl}) == 1
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])

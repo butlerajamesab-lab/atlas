@@ -1,0 +1,302 @@
+{
+ "doh": {
+  "Behavioral Health Agency Branch Site|Active": 45,
+  "Behavioral Health Agency Branch Site|Closed": 10,
+  "Behavioral Health Agency Branch Site|Expired": 2,
+  "Behavioral Health Agency Branch Site|Pending": 30,
+  "Behavioral Health Agency Tribal Attestation|Active": 16,
+  "Behavioral Health Agency Tribal Attestation|Expired": 1,
+  "Behavioral Health Agency Tribal Attestation|Pending": 2,
+  "Behavioral Health Agency|Active": 82,
+  "Behavioral Health Agency|Closed": 11,
+  "Behavioral Health Agency|Expired": 1,
+  "Behavioral Health Agency|Pending": 83,
+  "Construction Review Hospital Psychiatric Project|Approved": 2,
+  "Construction Review Residential Treatment Facility Project|Approved": 6,
+  "Construction Review Residential Treatment Facility Project|Closed": 1,
+  "Construction Review Residential Treatment Facility Project|Pending": 37,
+  "Hospital Acute Care License|Active": 3,
+  "Residential Treatment Facility License|Active": 12,
+  "Residential Treatment Facility License|Expired": 2,
+  "Residential Treatment Facility License|Pending": 11,
+  "Residential Treatment Facility Tribal Attestation|Active": 5,
+  "Residential Treatment Facility Tribal Attestation|Pending": 1
+ },
+ "doh_rows": 363,
+ "doh_rows_with_a_name_other_than_placeholder": 54,
+ "places_with_medicare_psych_beds": [
+  9,
+  24,
+  33
+ ],
+ "psych_active": [
+  "504002",
+  "504004",
+  "504008",
+  "504009",
+  "504012",
+  "504013",
+  "504014",
+  "504015",
+  "504016"
+ ],
+ "qcor_psych": {
+  "ccns_with_citation": 10,
+  "citations": 577,
+  "condition_level": 85,
+  "date_range": [
+   "2010-02-25",
+   "2026-04-14"
+  ],
+  "families": {
+   "drug_administration": [
+    13,
+    7
+   ],
+   "pharmaceutical_services": [
+    14,
+    5
+   ],
+   "restraint_seclusion": [
+    54,
+    8
+   ]
+  },
+  "per_ccn_citations": {
+   "504002": 32,
+   "504003": 206,
+   "504004": 71,
+   "504008": 0,
+   "504009": 6,
+   "504010": 0,
+   "504011": 88,
+   "504012": 102,
+   "504013": 53,
+   "504014": 9,
+   "504015": 5,
+   "504016": 5
+  },
+  "rows": 714,
+  "surveys": 156
+ },
+ "qcor_units": {
+  "ccns_with_citation": 24,
+  "citations": 846,
+  "condition_level": 84,
+  "date_range": [
+   "2010-01-04",
+   "2026-06-22"
+  ],
+  "families": {
+   "drug_administration": [
+    14,
+    9
+   ],
+   "pharmaceutical_services": [
+    45,
+    11
+   ],
+   "restraint_seclusion": [
+    57,
+    15
+   ]
+  },
+  "per_ccn_citations": {
+   "500002": 25,
+   "500003": 23,
+   "500008": 21,
+   "500011": 46,
+   "500015": 28,
+   "500016": 29,
+   "500024": 89,
+   "500026": 72,
+   "500027": 24,
+   "500030": 25,
+   "500036": 17,
+   "500037": 45,
+   "500041": 27,
+   "500044": 25,
+   "500050": 27,
+   "500051": 6,
+   "500054": 25,
+   "500064": 36,
+   "500088": 28,
+   "500108": 36,
+   "500139": 61,
+   "501329": 10,
+   "501334": 54,
+   "501338": 67
+  },
+  "rows": 1130,
+  "surveys": 334
+ },
+ "samhsa": {
+  "facility_type": {
+   "Community mental health center": 60,
+   "Multi-setting mental health facility (e.g., non-hospital residential plus either outpatient and/or partial hospitalization/day treatment)": 12,
+   "Other residential treatment facility": 4,
+   "Outpatient mental health facility": 159,
+   "Partial hospitalization/day treatment": 9,
+   "Psychiatric hospital": 3,
+   "Residential treatment center (RTC) for adults": 26,
+   "Residential treatment center (RTC) for children": 5,
+   "Separate inpatient psychiatric unit of a general hospital": 8,
+   "Veterans Affairs Medical Center or other VA healthcare facility": 5
+  },
+  "no_facility_type": 38,
+  "recordCount": 331,
+  "rows": 331,
+  "setting": {
+   "Hospital inpatient/24-hour hospital inpatient": 22,
+   "Outpatient": 289,
+   "Partial hospitalization/day treatment": 30,
+   "Residential/24-hour residential": 47
+  },
+  "wa_rows": 328
+ },
+ "trueblood_avg_jail_eval_orders": [
+  "450.4",
+  "101.0",
+  "551.5"
+ ],
+ "trueblood_avg_restoration_orders": [
+  "113.9",
+  "32.4",
+  "146.3"
+ ],
+ "trueblood_case_note_says_person_days": true,
+ "trueblood_inpatient_fines_oct2026": {
+  "EASTERN STATE HOSPITAL": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "STATE HOSPITAL TOTAL": [
+   1,
+   500,
+   18,
+   9000,
+   0,
+   0,
+   11,
+   11000,
+   30,
+   20500
+  ],
+  "WESTERN STATE HOSPITAL": [
+   1,
+   500,
+   18,
+   9000,
+   0,
+   0,
+   11,
+   11000,
+   30,
+   20500
+  ]
+ },
+ "trueblood_jail_fines_oct2026": {
+  "EASTERN STATE HOSPITAL": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "STATE HOSPITAL TOTAL": [
+   57,
+   42750,
+   28,
+   42000,
+   85,
+   84750
+  ],
+  "WESTERN STATE HOSPITAL": [
+   57,
+   42750,
+   28,
+   42000,
+   85,
+   84750
+  ]
+ },
+ "units": {
+  "beds": 679,
+  "ccns": [
+   "500002",
+   "500003",
+   "500008",
+   "500011",
+   "500015",
+   "500016",
+   "500024",
+   "500026",
+   "500027",
+   "500030",
+   "500036",
+   "500037",
+   "500041",
+   "500044",
+   "500050",
+   "500051",
+   "500054",
+   "500064",
+   "500088",
+   "500108",
+   "500139",
+   "501329",
+   "501334",
+   "501338"
+  ],
+  "count": 24,
+  "min_max_beds": [
+   10,
+   114
+  ],
+  "subtypes": {
+   "01": 21,
+   "11": 3
+  },
+  "with_ipf": [
+   "500008",
+   "500015",
+   "500024",
+   "500027",
+   "500030",
+   "500036",
+   "500051",
+   "500054",
+   "500064"
+  ],
+  "without_ipf": [
+   "500002",
+   "500003",
+   "500011",
+   "500016",
+   "500026",
+   "500037",
+   "500041",
+   "500044",
+   "500050",
+   "500088",
+   "500108",
+   "500139",
+   "501329",
+   "501334",
+   "501338"
+  ]
+ },
+ "wa_active_short_term_and_cah": [
+  46,
+  38
+ ]
+}
