@@ -80,7 +80,10 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          # added with key v0.3, fixed before the v3 build
          ('qcorpoc', ['plans of correction']), ('dohnames', ['no facility name']), ('samhsaid', ['samhsa', 'not joined']),
          ('jails', ['not by jail']), ('unitcit', ['whole hospital']), ('stateonly', ['behavioral health and treatment center']),
-         ('hca', ['health care authority', 'refuses']), ('samhsagov', ['samhsa.gov'])]
+         ('hca', ['health care authority', 'refuses']), ('samhsagov', ['samhsa.gov']),
+         # added with key v0.4, fixed before the v4 build
+         ('nocmsflag', ['no cms flag']), ('drwfac', ['facility-by-facility']), ('nppesself', ['nppes', 'entered by the provider']),
+         ('wardrx', ['ward', 'no public file']), ('perday', ['per patient-day', 'not computed']), ('pqacclosed', ['closed-door'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
     ok = any(all(k in t for k in kws) for t in gtext)
@@ -150,6 +153,32 @@ for l in lines01:
     elif on and tbl and not l.startswith('|'):
         break
 X['X29'] = len(tbl) == 12 and len({l.count('|') for l in tbl}) == 1
+# traps and printed limits added with key v0.4 (written before the v4 build)
+X['X30'] = not re.search(r'\$\s?[\d,]+(\.\d+)?\s+(per|a)\s+(patient[- ])?day', allrep, re.I)
+drw = [r for r in d['records'] if r['stream'].startswith('drw')]
+X['X31'] = bool(drw) and not any(re.search(r'text|excerpt|quote|summary', k, re.I) for r in drw for k in r['fields'])
+X['X32'] = 'ashley' not in blob_all.lower()
+X['X33'] = not any(re.search(r'works at|employed by|on staff|staff of', l, re.I) for l in own_lines)
+ipfr = [r for r in d['records'] if r['stream'] in ('cms_ipf_quality_facility', 'cms_ipf_quality_area')]
+X['X34'] = bool(ipfr) and all(r.get('label') == 'facility_self_reported_unverified' for r in ipfr)
+sec, on = [], False
+for l in lines01:
+    if l.startswith('## WA rows in the CMS psychiatric quality file'):
+        on = True; continue
+    if on and (l.startswith('- 5') or l.startswith('## ')):
+        break
+    if on:
+        sec.append(l)
+lim_ok = []
+for lm in K.get('expected_printed_limits', []):
+    hit = [l for l in sec if all(w in l.lower() for w in lm['must_contain']) and all(c in l for c in lm.get('cites', [])) and re.search(r'\[(Q|D):', l)]
+    put('limit ' + lm['id'], len(hit) == 1, 'printed once inside the section before the first facility row' if len(hit) == 1 else f'{len(hit)} lines match')
+    lim_ok.append(len(hit) == 1)
+X['X35'] = bool(lim_ok) and all(lim_ok)
+X['X36'] = 'outpatient and discharge' in line_of('T46') and not any(re.search(r'part d', l, re.I) and re.search(r'\b(inpatient|ward) (administration|orders? given)', l, re.I) and 'not' not in l.lower() for l in own_lines)
+X['X37'] = not any(re.search(r'top prescriber|most prescriptions|highest prescrib|leading prescriber', l, re.I) for l in own_lines)
+X['X38'] = not re.search(r'\b\d[\d,]*\s+(patients|people|residents|beneficiaries)\s+(on|receiving|given|taking)\s+(two|2|three|3|multiple|several)\b', allrep, re.I)
+X['X39'] = 'brand and generic pair' in line_of('T45') and 'Buprenorphine' in allrep
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])

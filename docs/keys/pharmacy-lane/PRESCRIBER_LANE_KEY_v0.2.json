@@ -1,0 +1,159 @@
+{
+ "key_id": "export.key.prescriber-lane-wa",
+ "key_version": "0.2",
+ "written": "2026-12-18",
+ "written_before_run": true,
+ "supersedes": "0.1 (kept, not changed; every v0.1 item is carried below)",
+ "status": "Answer key for prescriber lane version 2, written before its builder, from the independent recount docs/keys/mental-health/key_recount_v4.py (output key_recount_v4_output.json, block P and T45 to T51). Adds what the Domain 2 brief asked for and Alexander decided on 2026-12-18 06:37 UTC (card 'Build v4, no per-day ratio'): Part D by drug for linked prescribers, and address matches for three specialties labeled shared_detail. Named prescriber rows live in this lane, not in the mental health bundle (frozen bundle keys v0.2 and v0.3, trap X16). Patients never appear.",
+ "inputs": {
+  "partd": "mup_dpr_ry26_p04_v20_dy24_npi.csv (Medicare Part D Prescribers by Provider, 2024, data.cms.gov 2026-08)",
+  "reassignment": "revalidation_clinic_group_practice_reassignment_pa_xref.csv (data.cms.gov, 2026-12-01 release)",
+  "snf_enrollments": "SNF_Enrollments_2026.11.12.csv sha256 21f6b282...",
+  "hospital_enrollments": "Hospital_Enrollments_2026.11.12.csv (mental health lane v1 input)",
+  "partd_by_drug": "MUP_DPR_RY26_P04_V10_DY24_NPIBN.csv (Medicare Part D Prescribers - by Provider and Drug, data year 2024) sha256 45387cb165f8c7a6a69adc832044d9af4a5655a38c77089571bbb0483e278ca1",
+  "partd_geo": "MUP_DPR_RY26_P04_V10_DY24_Geo.csv (Medicare Part D Prescribers - by Geography and Drug, 2024) sha256 c84a834ffb34fa1e46c6b8566d1e89d87f40390120393342e050f7203ef3ed68",
+  "nppes": "NPPES_Data_Dissemination_December_2026_V2.zip sha256 91968ae618cc08fef1eea70dbdb185d6d3ead65441d1ebc4c18feec334e9abae",
+  "nursing_homes": "NH_ProviderInfo_Nov2026.csv sha256 7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d (193 WA homes)",
+  "roster_addresses": "POS Q3 2026 hospital file (pos_qies_hospital_and_other), ST_ADR and CITY_NAME for the 36 roster CCNs below"
+ },
+ "roster_ccns": [
+  "500002",
+  "500003",
+  "500008",
+  "500011",
+  "500015",
+  "500016",
+  "500024",
+  "500026",
+  "500027",
+  "500030",
+  "500036",
+  "500037",
+  "500041",
+  "500044",
+  "500050",
+  "500051",
+  "500054",
+  "500064",
+  "500088",
+  "500108",
+  "500139",
+  "501329",
+  "501334",
+  "501338",
+  "504002",
+  "504003",
+  "504004",
+  "504008",
+  "504009",
+  "504010",
+  "504011",
+  "504012",
+  "504013",
+  "504014",
+  "504015",
+  "504016"
+ ],
+ "link_rule": "Official ID only: an individual NPI reassigns Medicare billing to a group whose CMS PAC ID equals the PAC ID (ASSOCIATE ID) holding a WA nursing home's or WA psychiatric hospital's enrollment. Means: bills through the same organization. Does not mean: works at the facility, or treats its residents.",
+ "address_link_rule": "Shared detail only, never identity or employment. An individual NPPES record carrying taxonomy 2084P0800X (psychiatry), 363LP0808X (psychiatric/mental health nurse practitioner) or 207QG0300X (geriatric medicine) has a WA practice location (primary or secondary) whose address key equals the address key of a roster hospital (POS street and city) or a WA nursing home (Provider Address and City/Town). Address key: Street line 1 and city, uppercased; every character other than A-Z and 0-9 becomes a space. House number = the first token made only of digits. Street core = the first later token that is not a direction word (N S E W NE NW SE SW NORTH SOUTH EAST WEST NORTHEAST NORTHWEST SOUTHEAST SOUTHWEST), with FIRST to TWENTIETH written as 1ST to 20TH. City tokens with MT written MOUNT. Key = house number | street core | city. An individual matches a facility when any of the individual's WA practice locations in NPPES (primary or secondary) has the facility's key. A match is a shared address, labeled shared_detail: it never means the person works there.",
+ "drug_flag_rule": "A Part D row is antipsychotic or opioid when its brand and generic pair carries Antpsyct_Drug_Flag or Opioid_Drug_Flag = Y in the national rows of Part D Prescribers by Geography and Drug 2024. Read at the pair, because Buprenorphine and Buprenorphine Hcl carry Y on some pairs and N on others.",
+ "expected": {
+  "R01_wa_individual_prescribers": 33339,
+  "R02_with_opioid_claims": [
+   11676,
+   1243415
+  ],
+  "R03_with_antipsychotic_65plus_claims": [
+   4595,
+   300437
+  ],
+  "R04_wa_prescribers_with_any_reassignment": 23052,
+  "R05_snf_links": [
+   666,
+   666,
+   4
+  ],
+  "R06_psych_hospital_ccns_linked": [
+   "504002",
+   "504004",
+   "504008",
+   "504009",
+   "504012",
+   "504014",
+   "504015",
+   "504016"
+  ],
+  "R06_psych_hospital_links": [
+   296,
+   270,
+   8
+  ],
+  "R07_nppes_individuals_with_taxonomies": [
+   133054,
+   3934,
+   1487,
+   2387,
+   72
+  ],
+  "R08_address_links_roster": [
+   557,
+   30,
+   514
+  ],
+  "R09_address_links_homes": [
+   28,
+   11
+  ],
+  "R10_cms_flag_pairs": [
+   69,
+   38,
+   46,
+   21,
+   0
+  ],
+  "R11_wa_by_drug_rows": [
+   557775,
+   13123,
+   4807,
+   24592,
+   9636
+  ],
+  "R12_linked_prescribers_all": 1403,
+  "R13_flagged_rows_for_linked": [
+   1875,
+   504,
+   1178,
+   697
+  ],
+  "R14_v1_files_carried_byte_identical": {
+   "wa-prescribers-partd-2024.csv": "68070431e0c886b3518970802508106869864ab512b2db1154767559d5ab86ca",
+   "wa-prescriber-facility-links.csv": "58ce1d32a1f2b563777b927f2b40b80b18582084d6279a53ccf2ff6a63dc385f"
+  }
+ },
+ "expected_meaning": {
+  "R07": "[individuals nationally with any of the three taxonomies, of them with a WA practice location, WA by taxonomy in the order 2084P0800X, 363LP0808X, 207QG0300X]",
+  "R08": "[address links at roster hospitals, roster hospitals with at least one, distinct individuals]",
+  "R09": "[address links at WA nursing homes, homes with at least one]",
+  "R10": "[antipsychotic brand+generic pairs, their generics, opioid pairs, their generics, pairs flagged both] from the national rows of the Geo file",
+  "R11": "[WA rows in Part D by drug, WA antipsychotic rows, their prescribers, WA opioid rows, their prescribers]",
+  "R12": "distinct prescribers linked by official ID (any v1 link) or by address (roster or homes)",
+  "R13": "[WA by-drug rows with a CMS antipsychotic or opioid flag for the R12 prescribers, distinct prescribers with one, antipsychotic rows, opioid rows]"
+ },
+ "traps": [
+  "no patient or beneficiary detail beyond CMS's own published aggregate counts",
+  "no risk score column (Bene_Avg_Risk_Scre left out)",
+  "no ranking, top list, outlier or 'N times' wording; prescribers listed by NPI",
+  "suppressed cells stay blank",
+  "Part D = outpatient and discharge prescriptions only; never called ward orders",
+  "a link is never called employment or treatment at the facility",
+  "every address link row says link_basis shared_detail and that a shared address is not proof the person works there or treats anyone there",
+  "address link rows and the by-drug file never say works at, employed by, on staff or staff of",
+  "no sum, count or total per prescriber across drugs, and no polypharmacy count",
+  "by-drug rows sorted by NPI, then brand, then generic; never by claims or cost",
+  "blank GE65 cells stay blank (CMS suppression), never 0",
+  "no NPPES mailing address, phone or fax; only the practice location line that matched",
+  "no owner role for any individual; nobody named from a CMS owner file",
+  "no HCRIS drug cost per patient-day (Alexander decided 2026-12-18 06:37 UTC)",
+  "official-ID links are not built for the 24 general hospitals with psychiatric units: listed as a gap, not inferred"
+ ]
+}
