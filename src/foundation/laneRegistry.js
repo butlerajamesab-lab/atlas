@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.2.0';
+export const LANE_REGISTRY_VERSION = '1.3.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -89,6 +89,30 @@ export const LANES = Object.freeze([
     key_fields: ['cms_certification_number_ccn', 'work_date'],
     joinable_ids: ['cms_certification_number_ccn'],
     coverage_note: 'one CMS file per calendar quarter, 2017 Q1 onward; hours are what facilities submitted to CMS (payroll and contract records), not observed staffing; CMS does not publish file hashes, so each file is pinned by the sha256 Atlas computed when it was stored',
+  },
+  {
+    lane_id: 'fec_schedule_a_receipt',
+    label: 'FEC Schedule A receipts whose contributor name matched a WA ownership-stack organization name',
+    streams: ['fec_schedule_a_receipts_wa_stack_names'],
+    date_field: 'event_date',
+    date_meaning: 'contribution receipt date as the committee reported it to the FEC',
+    place_field: 'contributor_state',
+    place_meaning: 'state in the contributor address on the filing (not the committee and not the facility)',
+    key_fields: ['record_id'],
+    joinable_ids: ['committee_id'],
+    coverage_note: 'Only receipts found by querying FEC for the 523 WA-stack organization names (and listed variants), 2022-2026 cycles; not all FEC money. The receipt joins to a CMS owner ONLY through the money name-match reference table, labeled shared_detail_not_identity: never a finding until an official ID ties them',
+  },
+  {
+    lane_id: 'wa_pdc_contribution',
+    label: 'Washington PDC campaign contributions whose contributor name matched a WA ownership-stack organization name',
+    streams: ['wa_pdc_contributions_wa_stack_names'],
+    date_field: 'event_date',
+    date_meaning: 'receipt date as the campaign reported it to the PDC',
+    place_constant: 'WA',
+    place_meaning: 'Washington state and local campaigns (the PDC covers Washington races only)',
+    key_fields: ['record_id'],
+    joinable_ids: [],
+    coverage_note: 'Only contributions found by exact-name and listed-variant queries of data.wa.gov kv7h-kjye; joins to a CMS owner only through the money name-match reference table (shared_detail_not_identity)',
   },
   {
     lane_id: 'dol_whd_case',

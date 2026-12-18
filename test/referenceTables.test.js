@@ -18,11 +18,12 @@ const pinned = (id, name) => {
   return { table: { ...referenceTable(id), sha256: sha(b) }, b };
 };
 
-test('every table is pinned by a full sha256 and joins on the CCN only', () => {
-  assert.equal(REFERENCE_TABLES.length, 8);
+test('every table is pinned by a full sha256 and joins on the CCN, or is a declared state-level table', () => {
+  assert.equal(REFERENCE_TABLES.length, 12);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
-    assert.ok(t.columns.includes(t.ccn_field), t.table_id);
+    if (t.ccn_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
+    else assert.ok(t.columns.includes(t.ccn_field), t.table_id);
     assert.ok(t.key_fields.every((k) => t.columns.includes(k)), t.table_id);
   }
 });
@@ -78,4 +79,20 @@ test('referencesForCcn: loaded-but-empty is kept apart from not loaded', () => {
 
 test('CSV reader handles quoted commas and doubled quotes', () => {
   assert.deepEqual(parseCsvText('a,b\r\n"x, y","say ""hi"""\r\n'), [{ a: 'x, y', b: 'say "hi"' }]);
+});
+
+test('LEIE matches: business names only, all labeled shared detail, no NPI ties a row to a home', () => {
+  const { table, b } = pinned('oig_leie_exact_name_matches', 'leie.csv');
+  const t = loadReferenceRows(table, b);
+  assert.equal(t.rows.length, 6);
+  assert.ok(t.rows.every((r) => r.label === 'shared_detail_not_identity' && r.match_basis === 'exact_business_name'));
+  assert.ok(t.rows.every((r) => /^0+$/.test(r.leie_npi)));
+});
+
+test('NORS table is state-level: keyed by fiscal year, no CCN index, no rate column', () => {
+  const { table, b } = pinned('acl_nors_wa_context_by_ffy', 'nors.csv');
+  const t = loadReferenceRows(table, b);
+  assert.equal(t.by_ccn.size, 0);
+  assert.ok(t.rows.some((r) => r.federal_fiscal_year === '2027'));
+  assert.ok(!Object.keys(t.rows[0]).some((c) => /rate|ratio|per_/i.test(c)));
 });
