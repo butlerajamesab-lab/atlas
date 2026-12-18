@@ -1,0 +1,293 @@
+{
+ "key_id": "export.key.pharmacy-lane-hospital-drug-citations",
+ "key_version": "0.1",
+ "written": "2026-12-18",
+ "written_before_run": true,
+ "status": "Answer key for the pharmacy lane's hospital drug-citations release v1: every WA hospital citation in CMS's QCOR hospital CMS-2567 file (2010 to 2026 YTD) under the drug provisions defined below, with the inspectors' full statement text. Values from hospital_drug_citations_recount_v1.py (separate code: reads the WA extract the mental health lane published), run before the hospital builder existed. The builder reads the full xlsx with its own reader.",
+ "decided": {
+  "plan_go": "Alexander, card 2026-12-18 19:49 UTC: 'Go, hold every raw file' (step 7 of the plan: hospital side from the QCOR file already held).",
+  "names": "Facilities and totals are named; patients never. CMS's statements refer to patients by the report's own labels. A statement that trips the name screen used by the nursing-home release is held (counted, text not published) until Alexander decides otherwise.",
+  "no_scores": "Alexander: no confidence scores, ranks, star ratings or verdict words. Record wording only."
+ },
+ "inputs": {
+  "qcor_xlsx": "Hospital_2567s_2010_to_2026YTD.xlsx sha256 ecb3dbeab25d785e2c9bb631280eaa1601ea37e490cfe6cd64e1145bb604b081 (QCOR /downloadHospital2567, project files atlas-mental-health/qcor-hospital-2567/release-2026-12-16/)",
+  "qcor_wa_extract": "wa-hospital-2567-rows.jsonl sha256 65ef35c3bca9ba702c7ce49167c2e8786a61728b513a1c052ea42581cf0079fc (same folder; rows whose CCN starts 50, made by qcor_extract.py sha256 31a5e5609c67c6e266109c419b12fc2442a43103ed59586b9388796283b98030)",
+  "regulation_text": {
+   "source": "eCFR versioner API, title 42 as of 2026-12-07: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-42.xml?section=<section>",
+   "42 CFR 482.23": "sha256 bd3f0305c08af887ca9af90788d27189d5d695aff6c6031815d1a05796565194",
+   "42 CFR 482.25": "sha256 329466efe4880cf9e5b53ca4bb6e4cfc30c57d9aae4af5dc4a3df8cef17fc5cd",
+   "42 CFR 485.618": "sha256 d86fc519a45609266528652e3f594f8d6fe13dff71f0c8dcf89d2407044727fc",
+   "42 CFR 485.635": "sha256 8f31e77e80f2864bcba80ebbbb50b78766f6239163359945e8631022ba4be10b"
+  }
+ },
+ "definitions": {
+  "population": "QCOR rows whose CCN starts 50 (WA): 5,842 rows",
+  "drug_provisions": {
+   "42 CFR 482.23(c)": {
+    "what": "hospitals: preparation and administration of drugs",
+    "tags": [
+     "A0405",
+     "A0406",
+     "A0407",
+     "A0408",
+     "A0409",
+     "A0410",
+     "A0412"
+    ]
+   },
+   "42 CFR 482.25": {
+    "what": "hospitals: pharmaceutical services, the condition and every standard",
+    "tags": [
+     "A0489",
+     "A0490",
+     "A0491",
+     "A0492",
+     "A0493",
+     "A0494",
+     "A0500",
+     "A0501",
+     "A0502",
+     "A0503",
+     "A0505",
+     "A0506",
+     "A0508",
+     "A0509"
+    ]
+   },
+   "42 CFR 485.618(b)(1)": {
+    "what": "critical access hospitals: drugs and biologicals commonly used in life-saving procedures",
+    "tags": [
+     "C0203",
+     "C0886"
+    ]
+   },
+   "42 CFR 485.635(a)(3)(iv)": {
+    "what": "critical access hospitals: rules for the storage, handling, dispensation and administration of drugs and biologicals",
+    "tags": [
+     "C0276"
+    ]
+   },
+   "42 CFR 485.635(a)(3)(v)": {
+    "what": "critical access hospitals: procedures for reporting adverse drug reactions and errors in the administration of drugs",
+    "tags": [
+     "C0277"
+    ]
+   },
+   "42 CFR 485.635(d)(3)": {
+    "what": "critical access hospitals: all drugs, biologicals and intravenous medications administered by or under the supervision of a registered nurse, doctor or physician assistant",
+    "tags": [
+     "C0297",
+     "C1049"
+    ]
+   }
+  },
+  "tag_rule": "A tag is in the set only because the citations under it in this file quote that provision's regulation text (checked by the recount: 0 of 242 fail). CMS renumbered the CAH tags over time, so one provision can sit under an old and a new tag, and an old tag number can quote a different provision than the current regulation numbering (C0278 citations quote infection control, so C0278 is not in the set).",
+  "context_not_in_set": "42 CFR 485.618(b) standard-level tags C0202 and C0884 cover emergency equipment, supplies and medication together: counted in lane-result.json only, never in the citation file.",
+  "provisional_plan_numbers": "The plan document's provisional count (168 citations at 62 hospitals: A0404-A0413, A0489-A0509, C0202, C0203, C0884, C0886) is replaced by this definition: the four CAH drug provisions under 485.635 were added after reading the regulation text, and C0202 and C0884 moved to context.",
+  "statement_text": "Statement of Deficiency Text Parts 1 to 4 joined with nothing between them, exactly as printed in the CMS file (every one of the 242 uses Part 1 only)",
+  "name_screen": "regex \\b(Mr|Mrs|Ms|Miss|Dr)\\.?\\s+[A-Z][a-z]+ over the statement text, the nursing-home release's screen unchanged; a hit holds the statement text (status 'held: possible personal name in the text (screen hit), not published'); the row stays and is counted"
+ },
+ "outputs": {
+  "wa-hospital-drug-citations.csv": "one row per citation (CCN, survey event ID, tag), sorted by CCN, survey date, survey event ID, tag. Columns: ccn, facility_name, hospital_subtype, city, survey_event_id, survey_date, survey_type, deficiency_tag, cms_deficiency_description, deficiency_tag_type, provision, statement_text, status",
+  "lane-result.json": "every expected value below as the builder measured it, plus context counts and the grading",
+  "README.md": "what the file is and is not, the provision table, limits, how to rebuild",
+  "reference/": "the four eCFR section texts and this key",
+  "tools/": "the builder and the grader as run"
+ },
+ "expected": {
+  "H01_wa_rows_in_file": 5842,
+  "H02_citations_hospitals_survey_events": [
+   242,
+   74,
+   161
+  ],
+  "H03_first_and_last_survey_date": [
+   "2010-01-19",
+   "2026-02-23"
+  ],
+  "H04_duplicate_ccn_event_tag": 0,
+  "H05_by_provision": {
+   "42 CFR 482.23(c)": 59,
+   "42 CFR 482.25": 79,
+   "42 CFR 485.618(b)(1)": 13,
+   "42 CFR 485.635(a)(3)(iv)": 53,
+   "42 CFR 485.635(a)(3)(v)": 2,
+   "42 CFR 485.635(d)(3)": 36
+  },
+  "H06_by_tag": {
+   "A0405": 39,
+   "A0406": 4,
+   "A0407": 1,
+   "A0408": 2,
+   "A0409": 7,
+   "A0410": 5,
+   "A0412": 1,
+   "A0489": 5,
+   "A0490": 6,
+   "A0491": 9,
+   "A0492": 1,
+   "A0493": 2,
+   "A0494": 10,
+   "A0500": 7,
+   "A0501": 10,
+   "A0502": 9,
+   "A0503": 1,
+   "A0505": 14,
+   "A0506": 1,
+   "A0508": 3,
+   "A0509": 1,
+   "C0203": 12,
+   "C0276": 53,
+   "C0277": 2,
+   "C0297": 22,
+   "C0886": 1,
+   "C1049": 14
+  },
+  "H07_by_tag_type": {
+   "Condition": 11,
+   "Standard": 231
+  },
+  "H08_by_subtype": {
+   "Children's Hospitals": 1,
+   "Critical Access Hospitals": 104,
+   "Long Term": 2,
+   "Psychiatric": 27,
+   "Short Term": 108
+  },
+  "H09_by_year": {
+   "2010": 14,
+   "2011": 23,
+   "2012": 16,
+   "2014": 21,
+   "2015": 27,
+   "2016": 38,
+   "2017": 13,
+   "2018": 15,
+   "2019": 25,
+   "2020": 11,
+   "2021": 12,
+   "2022": 6,
+   "2023": 5,
+   "2024": 7,
+   "2025": 8,
+   "2026": 1
+  },
+  "H10_by_survey_type": {
+   "Complaint": 99,
+   "Complaint, Special": 1,
+   "Complaint, Standard": 2,
+   "Standard": 140
+  },
+  "H11_psychiatric_ccns_504": {
+   "citations": 27,
+   "hospitals": 8
+  },
+  "H12_by_ccn": {
+   "500001": 1,
+   "500002": 1,
+   "500003": 1,
+   "500005": 7,
+   "500007": 1,
+   "500008": 6,
+   "500011": 3,
+   "500012": 1,
+   "500015": 2,
+   "500016": 1,
+   "500024": 6,
+   "500025": 2,
+   "500026": 7,
+   "500030": 6,
+   "500031": 9,
+   "500033": 3,
+   "500037": 5,
+   "500039": 1,
+   "500041": 10,
+   "500050": 12,
+   "500058": 1,
+   "500060": 1,
+   "500064": 4,
+   "500072": 2,
+   "500084": 2,
+   "500088": 2,
+   "500119": 1,
+   "500124": 4,
+   "500129": 3,
+   "500148": 1,
+   "500150": 2,
+   "501301": 5,
+   "501302": 2,
+   "501303": 6,
+   "501304": 4,
+   "501305": 4,
+   "501307": 5,
+   "501308": 3,
+   "501310": 3,
+   "501311": 3,
+   "501312": 2,
+   "501313": 3,
+   "501314": 5,
+   "501315": 3,
+   "501316": 2,
+   "501317": 2,
+   "501319": 2,
+   "501320": 3,
+   "501321": 3,
+   "501322": 4,
+   "501323": 2,
+   "501324": 4,
+   "501325": 3,
+   "501327": 3,
+   "501328": 2,
+   "501330": 4,
+   "501332": 2,
+   "501333": 3,
+   "501334": 2,
+   "501335": 3,
+   "501336": 1,
+   "501338": 2,
+   "501339": 6,
+   "501340": 3,
+   "502001": 2,
+   "503300": 1,
+   "504002": 1,
+   "504003": 4,
+   "504004": 1,
+   "504011": 6,
+   "504012": 5,
+   "504013": 8,
+   "504014": 1,
+   "504016": 1
+  },
+  "H13_text_chars_and_empty_rows": [
+   1094362,
+   0
+  ],
+  "H14_spot_rows_text_sha256": {
+   "501304|KWWY12|C0297": "fabe9217d1b2eb4e3cd0a8bb1c5ceac522c784524a83728b7268760b70de751d",
+   "501320|RPQN11|C1049": "5019df2ce98ea444b1eec4ae9d7ec0981197564102c6469e4429a4c93a3a72f5",
+   "504003|8JNO11|A0502": "7c6745a81eb9d58a738bc4073e528ff9b14213905a0659c3fbf0fa1a05c3ffae"
+  },
+  "H15_name_screen_rows_held": [
+   [
+    "501303",
+    "N0KR11",
+    "C0276"
+   ]
+  ],
+  "H16_quote_check_mismatches": [],
+  "H17_context_not_in_set": {
+   "C0202": 10,
+   "C0884": 7
+  }
+ },
+ "traps": [
+  "every row's tag is in the set and its provision column matches the tag's provision",
+  "every CCN starts 50 (WA); no other state",
+  "no C0202, C0884 or C0278 row in the citation file",
+  "statement_text equals the CMS file's Parts 1 to 4 byte for byte, except the held row, whose text is blank",
+  "no patient column; no column beyond the outputs definition",
+  "no rank, score, percentile, order-by-count, ratio column; no flag or verdict word in any column name (outlier, abnormal, excessive, worst, top, bad actor, suspicious, risk)",
+  "rows sorted as defined",
+  "two builds from the same inputs are byte-identical"
+ ]
+}
