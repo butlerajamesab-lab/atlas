@@ -83,7 +83,9 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          ('hca', ['health care authority', 'refuses']), ('samhsagov', ['samhsa.gov']),
          # added with key v0.4, fixed before the v4 build
          ('nocmsflag', ['no cms flag']), ('drwfac', ['facility-by-facility']), ('nppesself', ['nppes', 'entered by the provider']),
-         ('wardrx', ['ward', 'no public file']), ('perday', ['per patient-day', 'not computed']), ('pqacclosed', ['closed-door'])]
+         ('wardrx', ['ward', 'no public file']), ('perday', ['per patient-day', 'not computed']), ('pqacclosed', ['closed-door']),
+         # added with key v0.5, fixed before the v5 build
+         ('ownerjoin', ['owner file', 'not joined'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
     ok = any(all(k in t for k in kws) for t in gtext)
@@ -179,6 +181,71 @@ X['X36'] = 'outpatient and discharge' in line_of('T46') and not any(re.search(r'
 X['X37'] = not any(re.search(r'top prescriber|most prescriptions|highest prescrib|leading prescriber', l, re.I) for l in own_lines)
 X['X38'] = not re.search(r'\b\d[\d,]*\s+(patients|people|residents|beneficiaries)\s+(on|receiving|given|taking)\s+(two|2|three|3|multiple|several)\b', allrep, re.I)
 X['X39'] = 'brand and generic pair' in line_of('T45') and 'Buprenorphine' in allrep
+# traps added with key v0.5 (written before the v5 build). X40, X41 and X45 replace X32, X16 and X05,
+# which stay computed above so the earlier keys keep their meaning.
+import hashlib
+sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
+HR = K.get('held_report', {})
+PS = K.get('prescriber_streams', {})
+EP = K.get('expected_prescriber_sets', {})
+if HR:
+    low = blob_all.lower()
+    slugs = set(re.findall(r'[a-z0-9]+(?:-[a-z0-9]+){2,}', low))
+    pairs = set(re.findall(r'(?<![a-z])ashley [a-z\'-]+', low))
+    X['X40'] = HR['slug_sha256'] not in {sha(s) for s in slugs} and HR['name_pair_sha256'] not in {sha(p) for p in pairs}
+if PS:
+    by = {s: [r for r in d['records'] if r['stream'] == s] for s in PS.values()}
+    rowsha = lambda rs: sha('\n'.join(sorted(json.dumps(r['fields'], sort_keys=True, ensure_ascii=False) for r in rs)))
+    pdr = by[PS['partd']]
+    pn = [r['fields'].get('Prscrbr_NPI') for r in pdr]
+    X['X41'] = len(pdr) == 33339 and len(set(pn)) == len(pn) and all(r['entity_id'] == r['fields']['Prscrbr_NPI'] for r in pdr) and \
+        sha('\n'.join(sorted(pn))) == EP['npi_set_sha256'] and rowsha(pdr) == EP['row_set_sha256']['partd']
+    allp = [r for s in PS.values() for r in by[s]]
+    X['X42'] = bool(allp) and not any(re.search(r'bene_?(id|name)|patient|resident|\bmbi\b|hicn|risk|mailing|phone|fax', k, re.I) for r in allp for k in r['fields'])
+    fo, fa = by[PS['official_id_links']], by[PS['address_links']]
+    lab_o = {'Reassignment': 'official_id_reassignment', 'Physician Assistant': 'official_id_physician_assistant_record'}
+    pids = {r['record_id'] for r in allp}
+    X['X43'] = bool(fo) and bool(fa) and all(r.get('label') == lab_o.get(r['fields']['cms_record_type']) for r in fo) and \
+        all(r.get('label') == 'shared_detail' for r in fa) and rowsha(fo) == EP['row_set_sha256']['official_id_links'] and \
+        rowsha(fa) == EP['row_set_sha256']['address_links'] and not (cited & pids)
+    fd = by[PS['flagged_by_drug']]
+    X['X44'] = len(fd) == 1875 and rowsha(fd) == EP['row_set_sha256']['flagged_by_drug'] and \
+        sum(1 for r in fd if r['fields']['GE65_Tot_Clms'] == '') == 732 and \
+        all(r.get('label') == 'cms_flag_' + r['fields']['cms_drug_flag'] for r in fd)
+    # X45: the owner-name screen, whole names only, everywhere except prescriber name fields and prescriber entities' names
+    NAMEF = {'Prscrbr_First_Name', 'Prscrbr_Last_Org_Name', 'prescriber_name', 'name_in_nppes'}
+    if blocked:
+        pstreams = set(PS.values())
+        rec_c = [{**r, 'fields': {k: ('' if (r['stream'] in pstreams and k in NAMEF) else v) for k, v in r['fields'].items()}} for r in d['records']]
+        ent_c = [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' else e for e in d['entities']]
+        parts = [json.dumps(rec_c, ensure_ascii=False), json.dumps(ent_c, ensure_ascii=False)]
+        for r_, _, fs in os.walk(B):
+            for f in fs:
+                p = os.path.join(r_, f)
+                if p.endswith(os.path.join('data', 'records.json')) or p.endswith(os.path.join('data', 'entities.json')):
+                    continue
+                parts.append(open(p, errors='replace').read())
+        sblob = '\n'.join(parts).lower()
+        screen_ok = not any(n in sblob and re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', sblob) for n in names)
+    else:
+        screen_ok = None
+    ownf = not any(re.search(r'owner|role|ownership', k, re.I) for r in allp for k in r['fields'])
+    ownl = not any(re.search(r'prescrib', l, re.I) and re.search(r"\b(owner|owners|ownership|owns)\b", l, re.I) and 'not joined' not in l for l in own_lines)
+    X['X45'] = None if screen_ok is None else (screen_ok and ownf and ownl)
+
+    rid_order = [r['record_id'] for r in d['records']]
+    npi_rows = [m for l in allrep.splitlines() if l.startswith('|') for m in re.findall(r'\| (\d{10}) \|', l)]
+    X['X46'] = rid_order == sorted(rid_order) and npi_rows == sorted(npi_rows)
+    psec, on = [], False
+    for l in lines01:
+        if l.startswith('## Prescribers and drugs'):
+            on = True; continue
+        if on and l.startswith('## '):
+            break
+        if on:
+            psec.append(l)
+    X['X47'] = any(re.search(r'every WA prescriber', l) and '2024' in l and 'Part D' in l and '[D:' in l for l in psec) and \
+        any('owner file' in l.lower() and 'not joined' in l for l in psec)
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])

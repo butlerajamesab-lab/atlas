@@ -1,0 +1,120 @@
+{
+ "T53": [
+  33339,
+  11676,
+  4595
+ ],
+ "T54": [
+  962,
+  935,
+  12,
+  829,
+  133
+ ],
+ "T55": [
+  585,
+  533,
+  41,
+  585
+ ],
+ "T56": [
+  1875,
+  504,
+  1178,
+  697,
+  732
+ ],
+ "npi_set_sha256": "cb6dfd6e74807473db80211a3faef3cc29ca526ead7175ede8cb767549951a68",
+ "row_set_sha256": {
+  "partd": "cb54ceafa061782b9345dab4fed7cb291037e17edea44a0613ea16d46764ca78",
+  "official_id_links": "f823afc37e8d7f6cdc34053087810eb34615681d7938f160fbb9621f08c2731e",
+  "address_links": "f9767e17370021db38d9cabfc16f3519b1f328ad1f4e6ff7d14e1c00151a5755",
+  "flagged_by_drug": "d5340a5ecdf4c68b43e343fb683df800316f7adfebc78a73ce61e4787351c082"
+ },
+ "lane_file_sha256": {
+  "wa-prescribers-partd-2024.csv": "68070431e0c886b3518970802508106869864ab512b2db1154767559d5ab86ca",
+  "wa-prescriber-facility-links.csv": "58ce1d32a1f2b563777b927f2b40b80b18582084d6279a53ccf2ff6a63dc385f",
+  "wa-prescriber-address-links.csv": "2187d97e0e4708c7c3198b7a034f3600d00c792e182b1eceed564c772dd1b8f1",
+  "wa-linked-prescribers-flagged-drugs-2024.csv": "377c11005ebc4fddab5d92a68cd9093fa1318cb958a0204351122ef9a5a78958"
+ },
+ "owner_screen": {
+  "blocked_names_matched_whole": 66,
+  "prescriber_npis_carrying_them": 88,
+  "of_them_linked_to_a_facility": 5
+ },
+ "columns": {
+  "partd": [
+   "Prscrbr_NPI",
+   "Prscrbr_Last_Org_Name",
+   "Prscrbr_First_Name",
+   "Prscrbr_Crdntls",
+   "Prscrbr_Type",
+   "Prscrbr_City",
+   "Prscrbr_Zip5",
+   "Tot_Clms",
+   "Tot_Benes",
+   "Opioid_Tot_Clms",
+   "Opioid_Tot_Benes",
+   "Opioid_LA_Tot_Clms",
+   "Antpsyct_GE65_Sprsn_Flag",
+   "Antpsyct_GE65_Tot_Clms",
+   "Antpsyct_GE65_Bene_Suprsn_Flag",
+   "Antpsyct_GE65_Tot_Benes"
+  ],
+  "official_id_links": [
+   "prescriber_npi",
+   "prescriber_name",
+   "prescriber_type",
+   "group_pac_id",
+   "group_enrollment_id",
+   "group_legal_business_name",
+   "facility_ccn",
+   "facility_name_as_listed",
+   "facility_kind",
+   "cms_record_type",
+   "link"
+  ],
+  "address_links": [
+   "prescriber_npi",
+   "name_in_nppes",
+   "credential_in_nppes",
+   "taxonomies_matched",
+   "facility_ccn",
+   "facility_name_as_listed",
+   "facility_kind",
+   "facility_street_as_listed",
+   "facility_city_as_listed",
+   "nppes_location_kind",
+   "nppes_location_line_1",
+   "nppes_location_city",
+   "address_key",
+   "link_basis",
+   "link"
+  ],
+  "flagged_by_drug": [
+   "Prscrbr_NPI",
+   "Prscrbr_Last_Org_Name",
+   "Prscrbr_First_Name",
+   "Prscrbr_City",
+   "Prscrbr_Type",
+   "Brnd_Name",
+   "Gnrc_Name",
+   "Tot_Clms",
+   "Tot_30day_Fills",
+   "Tot_Day_Suply",
+   "Tot_Drug_Cst",
+   "Tot_Benes",
+   "GE65_Sprsn_Flag",
+   "GE65_Tot_Clms",
+   "GE65_Tot_30day_Fills",
+   "GE65_Tot_Drug_Cst",
+   "GE65_Tot_Day_Suply",
+   "GE65_Bene_Sprsn_Flag",
+   "GE65_Tot_Benes",
+   "cms_drug_flag",
+   "link_basis",
+   "facility_ccns_by_official_id",
+   "facility_ccns_by_shared_address"
+  ]
+ }
+}
