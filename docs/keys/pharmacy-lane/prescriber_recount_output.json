@@ -1,0 +1,32 @@
+{
+ "R01_wa_individual_prescribers": 33339,
+ "R02_with_opioid_claims": [
+  11676,
+  1243415
+ ],
+ "R03_with_antipsychotic_65plus_claims": [
+  4595,
+  300437
+ ],
+ "R04_wa_prescribers_with_any_reassignment": 23052,
+ "R05_snf_links": [
+  666,
+  666,
+  4
+ ],
+ "R06_psych_hospital_ccns_linked": [
+  "504002",
+  "504004",
+  "504008",
+  "504009",
+  "504012",
+  "504014",
+  "504015",
+  "504016"
+ ],
+ "R06_psych_hospital_links": [
+  296,
+  270,
+  8
+ ]
+}
