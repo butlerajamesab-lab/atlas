@@ -19,9 +19,9 @@ const pinned = (id, name) => {
 };
 
 test('every table is pinned by a full sha256 and joins on the CCN or the NPI, or is a declared state-level table', () => {
-  assert.equal(REFERENCE_TABLES.length, 25);
+  assert.equal(REFERENCE_TABLES.length, 26);
   assert.equal(REFERENCE_ENGINE.engine_version, '1.1.0');
-  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 25);
+  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 26);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
     if (t.ccn_field === null && t.npi_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
@@ -213,6 +213,16 @@ test('hospital drug citations join by CCN; the held row keeps its place with bla
   assert.ok(t.by_ccn.get('504013').every((r) => r.provision.startsWith('42 CFR 482.') && r.statement_text.includes('CFR(s):')));
   const out = referencesForCcn('504013', [t]);
   assert.equal(out.tables.pharmacy_hospital_drug_citations_wa.length, 8);
+});
+
+test('WA Medicaid drug rows: state-level, no CCN or NPI index, suppressed rows stay blank', () => {
+  const m = pinned('pharmacy_medicaid_sdud_wa_2024', 'pharmacy-sdud-wa.csv');
+  const t = loadReferenceRows(m.table, m.b);
+  assert.equal(m.table.join_field, 'state');
+  assert.equal(t.by_ccn.size, 0);
+  assert.equal(t.by_npi.size, 0);
+  assert.ok(t.rows.filter((r) => r['Suppression Used'] === 'true').every((r) => r['Number of Prescriptions'] === '' && r['Total Amount Reimbursed'] === ''));
+  assert.ok(t.rows.some((r) => r.lane_groups === 'fda_epc_opioid_agonist|fda_epc_opioid_antagonist'));
 });
 
 test('referencesForNpi: asks only NPI tables, and keeps loaded-but-empty apart from not loaded', () => {

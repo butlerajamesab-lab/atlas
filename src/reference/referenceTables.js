@@ -28,8 +28,10 @@
 // published tables, on Alexander's go of 2026-12-18 19:49 UTC (step 5
 // of the lane plan). Prescribers are named (decided 04:49 UTC);
 // patients never appear in any table. Also registers the lane's
-// hospital drug citations (step 7), a CCN table like the others: a new
-// table, no engine change.
+// hospital drug citations (step 7), a CCN table like the others, and
+// its WA Medicaid drug rows (step 8), a WA state-level table: new
+// tables, no engine change. The 53-state SDUD totals file is not
+// registered: state-level tables here join by the constant WA.
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -363,6 +365,20 @@ export const REFERENCE_TABLES = Object.freeze([
     columns: ['ccn', 'facility_name', 'hospital_subtype', 'city', 'survey_event_id', 'survey_date', 'survey_type', 'deficiency_tag', 'cms_deficiency_description', 'deficiency_tag_type', 'provision', 'statement_text', 'status'],
     labels: { provision: "the lane's mapping from tag to regulation; each tag's citations quote that provision's text", status: "'published', or 'held: ...' (the nursing-home name screen hit; text left blank, row counted)" },
     limits: 'HOSPITAL_DRUG_CITATIONS_KEY_v0.1, 17/17. 242 citations at 74 hospitals. QCOR files a citation under the whole hospital\'s CCN, so a psychiatric unit inside a general hospital is not separable. No severity column in the hospital file. Patients appear only by the report\'s own labels.',
+  }),
+  T({
+    table_id: 'pharmacy_medicaid_sdud_wa_2024',
+    label: 'CMS State Drug Utilization Data 2024, every WA row (by NDC, quarter, fee-for-service or managed care), with the FDA NDC Directory record and drug group for each NDC (state context only)',
+    project_file: `${PHARMACY}/wa-2026-12-v1/medicaid-sdud/wa-medicaid-sdud-2024-by-ndc.csv`,
+    sha256: '5e7f0d8d4c84906531d2e5be7a798306112b14ad3b8ddfa7cda0bc311c402599',
+    format: 'csv',
+    ccn_field: null,
+    join_field: 'state',
+    join_constant: 'WA',
+    key_fields: ['NDC', 'Utilization Type', 'Quarter'],
+    columns: ['Utilization Type', 'State', 'NDC', 'Labeler Code', 'Product Code', 'Package Size', 'Year', 'Quarter', 'Suppression Used', 'Product Name', 'Units Reimbursed', 'Number of Prescriptions', 'Total Amount Reimbursed', 'Medicaid Amount Reimbursed', 'Non Medicaid Amount Reimbursed', 'fda_record', 'fda_proprietary_name', 'fda_nonproprietary_name', 'fda_substance_name', 'fda_pharm_classes', 'fda_dea_schedule', 'lane_groups'],
+    labels: { lane_groups: "from FDA's Established Pharmacologic Class terms on the NDC's record, never a drug name; an NDC can be in two groups", 'Suppression Used': "'true' rows have prescriptions and dollars blanked by CMS: blank, never zero" },
+    limits: 'MEDICAID_SDUD_KEY_v0.1, 13/13. 105,898 rows, 55,882 suppressed. Amounts before rebates. No prescriber, pharmacy, facility or patient. No per-enrollee figure (no enrollment held).',
   }),
 ]);
 
