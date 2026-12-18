@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.1.0';
+export const LANE_REGISTRY_VERSION = '1.2.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -63,6 +63,32 @@ export const LANES = Object.freeze([
     release_field: 'processing_date',
     release_meaning: 'CMS monthly release the row came from; every state must be read from the same release',
     coverage_note: 'CMS penalties file is a rolling three-year window',
+  },
+  {
+    lane_id: 'cms_survey_event',
+    label: 'CMS nursing-home survey events (Inspection Dates file, every survey including those with no citation)',
+    streams: ['cms_nh_survey_dates_national'],
+    date_field: 'survey_date',
+    date_meaning: 'date of the CMS survey (inspection)',
+    place_field: 'state',
+    place_meaning: 'state of the facility, attached by CCN from the same release\'s Provider Information file (the Inspection Dates file carries no state; state_source on each record says so)',
+    key_fields: ['cms_certification_number_ccn', 'survey_date', 'type_of_survey'],
+    joinable_ids: ['cms_certification_number_ccn'],
+    release_field: 'processing_date',
+    release_meaning: 'CMS monthly release the row came from; every state must be read from the same release',
+    coverage_note: 'CMS keeps the last three survey cycles per facility (Survey Cycle 1-3); older surveys are not in the file',
+  },
+  {
+    lane_id: 'cms_pbj_daily_nurse_staffing',
+    label: 'CMS Payroll Based Journal daily nurse staffing (paid hours and resident census, one row per home per day)',
+    streams: ['cms_pbj_daily_nurse_staffing_national'],
+    date_field: 'work_date',
+    date_meaning: 'the calendar day the hours were paid for (PBJ WorkDate, written YYYYMMDD by CMS, read as YYYY-MM-DD)',
+    place_field: 'state',
+    place_meaning: 'state where the facility is, as the PBJ file writes it',
+    key_fields: ['cms_certification_number_ccn', 'work_date'],
+    joinable_ids: ['cms_certification_number_ccn'],
+    coverage_note: 'one CMS file per calendar quarter, 2017 Q1 onward; hours are what facilities submitted to CMS (payroll and contract records), not observed staffing; CMS does not publish file hashes, so each file is pinned by the sha256 Atlas computed when it was stored',
   },
   {
     lane_id: 'dol_whd_case',

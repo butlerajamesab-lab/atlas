@@ -1,0 +1,27 @@
+ccn,survey_date,kinds,cms_rows,dshs_files,dshs_pages,read_by,ccn_on_page,files,sha256,status,browser_copy,not_found_reason,covered_any
+505004,2023-11-09,complaint-inspection,2,1,11,ocr,True,1663/investigation/2023/R AVAMERE REHABILITATION OF ISSAQUAH Complaint DO5211 11-09-2023 - LL.pdf,4d035be6293a223d,found,505004_2023-11-09_73369ca7.pdf;505004_2023-11-09_complaint-inspection.pdf,,yes
+505004,2024-02-06,standard-inspection;complaint-inspection,31,2,150,ocr,True,1663/inspections/2024/R AVAMERE REHABILITATION OF ISSAQUAH RT2P11-ew.pdf | 1663/inspections/2024/R Avamere Rehabilitation of Issaquah Inspection V4OJ11 02-06-2024 -SW.pdf,1d031948a34ae00e a176e0eff9c472f1,found,,,yes
+505004,2025-03-27,standard-inspection;complaint-inspection,13,1,71,ocr,True,1663/inspections/2025/R AVAMERE REHABILITATION OF ISSAQUAH RENX11 RENX12 - SI.pdf,cbcadbcd3300299c,found,,,yes
+505004,2026-07-02,standard-inspection,16,1,59,ocr,True,1663/inspections/2026/R AVAMERE REHABILITATION OF ISSAQUAH 235AA0-H1 235AA0-H2 - SW.pdf,8ba5a819ce47c9ac,found,,,yes
+505311,2023-06-02,standard-inspection,15,0,0,,False,,,not found in DSHS copies held,,before the earliest DSHS report posted for this home,no
+505311,2023-12-06,complaint-inspection,2,1,7,ocr,True,1678/investigation/2024/R Seattle Medical Post Acute Care Complaint 5WTU11 12-06-2023 - LT.pdf,700fd8289c520b0f,found,,,yes
+505311,2024-02-14,complaint-inspection,1,1,6,text,True,1678/investigation/2024/R SEATTLE MEDICAL POST ACUTE CARE Complaint EY1K11 02-14-2024 - bm.pdf,64a1ea55dfe9de02,found,,,yes
+505311,2024-03-07,complaint-inspection,1,1,6,ocr,True,1678/investigation/2024/R SEATTLE MEDICAL POST ACUTE CARE Complaint DT4C11 03-07-2024 - bm.pdf,35bf179c61d28225,found,,,yes
+505311,2024-04-29,complaint-inspection,1,1,4,ocr,True,1678/investigation/2024/R SEATTLE MEDICAL POST ACUTE CARE Complaint 04-29-2024 - bm.pdf,0cd35c76b55022be,found,,,yes
+505311,2024-07-19,complaint-inspection,1,1,9,text,True,1678/investigations/2024/R SEATTLE MEDICAL POST ACUTE CARE Complaint 6FI511 07-19-2024 - KP.pdf,7091e52db35b9f4f,found,,,yes
+505311,2024-09-18,complaint-inspection,1,1,5,ocr,True,1678/investigations/2024/R SEATTLE MEDICAL POST ACUTE CARE 8KJP11 - SI.pdf,dac5a1a7bcb8c614,found,,,yes
+505311,2024-09-27,standard-inspection;complaint-inspection,20,1,15,text,True,1678/inspections/2024/R Seattle Medical Post Acute Care Inspection LK6N11 09-27-2024 -SW.pdf,963390fe9028151e,found,,,yes
+505311,2024-12-06,complaint-inspection,1,0,0,,False,,,not found in DSHS copies held,,no DSHS report with this date posted for this home,no
+505311,2025-01-06,complaint-inspection,2,1,8,ocr,True,1678/investigations/2025/R SEATTLE MEDICAL POST ACUTE CARE GMPD11 GMPD12 - SI.pdf,ad8e3684b4dc9c49,found,,,yes
+505311,2025-03-03,complaint-inspection,1,1,7,ocr,True,1678/investigations/2025/R SEATTLE MEDICAL POST ACUTE CARE 09B611 09B612 - SI.pdf,c38bb9ecdd0970fd,found,,,yes
+505311,2025-03-27,complaint-inspection,2,1,16,ocr,True,1678/investigations/2025/R SEATTLE MEDICAL POST ACUTE CARE EPZK11 - SI.pdf,e3010dfa55476285,found,,,yes
+505311,2025-05-02,complaint-inspection,3,1,17,ocr,True,1678/investigations/2025/R SEATTLE MEDICAL POST ACUTE CARE LQ7911 LQ7912 - SI.pdf,5accda6caadea1ee,found,,,yes
+505311,2025-05-07,complaint-inspection,1,1,6,ocr,True,1678/investigations/2025/R SEATTLE MEDICAL POST ACUTE CARE HJAZ11 HJAZ12 - SI.pdf,8afb0b9de3c2cae8,found,,,yes
+505311,2025-05-22,complaint-inspection,1,1,4,text,True,1678/investigations/2025/R SEATTLE MEDICAL POST ACUTE CARE RQK711 RQK712-ew.pdf,20f1042f5e039eef,found,,,yes
+505311,2025-07-21,complaint-inspection,4,1,15,text,True,1678/investigations/2025/R SEATTLE MEDICAL POST ACUTE CARE WOBR11 WOBR-H2-ew.pdf,0ce4d1a38ee320e9,found,,,yes
+505311,2025-09-11,standard-inspection,17,1,60,text,True,1678/inspections/2025/R SEATTLE MEDICAL POST ACUTE CARE 1D360A-H1 1D360A-H2-ew.pdf,984e3a10b9eb1f06,found,,,yes
+505311,2026-02-11,complaint-inspection,1,0,0,,False,,,not found in DSHS copies held,,no DSHS report with this date posted for this home,no
+505311,2026-04-03,complaint-inspection,1,0,0,,False,,,not found in DSHS copies held,,no DSHS report with this date posted for this home,no
+505311,2026-04-17,complaint-inspection,1,0,0,,False,,,not found in DSHS copies held,,no DSHS report with this date posted for this home,no
+505311,2026-05-06,complaint-inspection,3,1,6,ocr,True,1678/investigations/2026/R SEATTLE MEDICAL POST ACUTE CARE 22F631-H1 22F631-H2-ew.pdf,162bc60a112fe558,found,,,yes
+505311,2026-07-13,complaint-inspection,1,1,4,ocr,True,1678/investigations/2026/R Seattle Medical Post Acute 284FCD-H1 - CS.pdf,08818c01dd6ac082,found,,,yes
