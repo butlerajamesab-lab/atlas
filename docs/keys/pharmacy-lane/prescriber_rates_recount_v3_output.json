@@ -1,0 +1,920 @@
+{
+ "counts": {
+  "M1_blank": 8271,
+  "M1_shown": 25068,
+  "M2_claims_above_zero": 11676,
+  "M2_patients_blanked": 1918,
+  "M2_value": 9758,
+  "M3_claims_above_zero": 4595,
+  "M3_patients_blanked": 3338,
+  "M3_value": 1257,
+  "population": 33339
+ },
+ "groups": {
+  "M1": {
+   "prescribers_in_those_specialties": 24940,
+   "specialties_with_11_or_more": 70,
+   "specialties_with_a_value": 110
+  },
+  "M2": {
+   "prescribers_in_those_specialties": 9653,
+   "specialties_with_11_or_more": 41,
+   "specialties_with_a_value": 70
+  },
+  "M3": {
+   "prescribers_in_those_specialties": 1198,
+   "specialties_with_11_or_more": 8,
+   "specialties_with_a_value": 29
+  }
+ },
+ "medians": {
+  "M1": {
+   "Acupuncturist": {
+    "median": "0.00",
+    "n": 16
+   },
+   "Addiction Medicine": {
+    "median": "",
+    "n": 6
+   },
+   "Adult Congenital Heart Disease": {
+    "median": "",
+    "n": 7
+   },
+   "Advanced Heart Failure and Transplant Cardiology": {
+    "median": "0.00",
+    "n": 15
+   },
+   "Allergy/ Immunology": {
+    "median": "0.00",
+    "n": 68
+   },
+   "Ambulatory Surgical Center": {
+    "median": "",
+    "n": 1
+   },
+   "Anesthesiology": {
+    "median": "0.00",
+    "n": 67
+   },
+   "Cardiac Surgery": {
+    "median": "0.00",
+    "n": 12
+   },
+   "Cardiology": {
+    "median": "0.00",
+    "n": 257
+   },
+   "Certified Clinical Nurse Specialist": {
+    "median": "",
+    "n": 5
+   },
+   "Certified Nurse Midwife": {
+    "median": "0.00",
+    "n": 85
+   },
+   "Certified Registered Nurse Anesthetist (CRNA)": {
+    "median": "",
+    "n": 5
+   },
+   "Chiropractic": {
+    "median": "",
+    "n": 7
+   },
+   "Clinic/Center": {
+    "median": "",
+    "n": 1
+   },
+   "Clinical Cardiac Electrophysiology": {
+    "median": "0.00",
+    "n": 32
+   },
+   "Colon & Rectal Surgery": {
+    "median": "",
+    "n": 4
+   },
+   "Colorectal Surgery (Proctology)": {
+    "median": "21.67",
+    "n": 23
+   },
+   "Contractor": {
+    "median": "",
+    "n": 2
+   },
+   "Counselor": {
+    "median": "",
+    "n": 1
+   },
+   "Critical Care (Intensivists)": {
+    "median": "0.00",
+    "n": 27
+   },
+   "Dental Hygienist": {
+    "median": "",
+    "n": 1
+   },
+   "Dentist": {
+    "median": "0.00",
+    "n": 1650
+   },
+   "Dermatology": {
+    "median": "0.00",
+    "n": 243
+   },
+   "Diagnostic Radiology": {
+    "median": "0.00",
+    "n": 24
+   },
+   "Emergency Medicine": {
+    "median": "13.77",
+    "n": 722
+   },
+   "Endocrinology": {
+    "median": "0.00",
+    "n": 117
+   },
+   "Family Medicine": {
+    "median": "0.00",
+    "n": 23
+   },
+   "Family Practice": {
+    "median": "2.80",
+    "n": 3039
+   },
+   "Gastroenterology": {
+    "median": "0.00",
+    "n": 292
+   },
+   "General Practice": {
+    "median": "1.31",
+    "n": 99
+   },
+   "General Surgery": {
+    "median": "40.18",
+    "n": 334
+   },
+   "Geriatric Medicine": {
+    "median": "2.21",
+    "n": 37
+   },
+   "Geriatric Psychiatry": {
+    "median": "",
+    "n": 7
+   },
+   "Gynecological Oncology": {
+    "median": "14.88",
+    "n": 20
+   },
+   "Hand Surgery": {
+    "median": "70.65",
+    "n": 46
+   },
+   "Hearing Instrument Specialist": {
+    "median": "",
+    "n": 1
+   },
+   "Hematology": {
+    "median": "3.53",
+    "n": 14
+   },
+   "Hematology-Oncology": {
+    "median": "5.68",
+    "n": 171
+   },
+   "Hospice and Palliative Care": {
+    "median": "36.90",
+    "n": 23
+   },
+   "Hospitalist": {
+    "median": "5.85",
+    "n": 312
+   },
+   "Infectious Disease": {
+    "median": "0.00",
+    "n": 101
+   },
+   "Internal Medicine": {
+    "median": "2.49",
+    "n": 1726
+   },
+   "Interventional Cardiology": {
+    "median": "0.00",
+    "n": 116
+   },
+   "Interventional Pain Management": {
+    "median": "31.28",
+    "n": 19
+   },
+   "Interventional Radiology": {
+    "median": "",
+    "n": 7
+   },
+   "Legal Medicine": {
+    "median": "",
+    "n": 2
+   },
+   "Licensed Clinical Social Worker": {
+    "median": "",
+    "n": 1
+   },
+   "Licensed Practical Nurse": {
+    "median": "",
+    "n": 1
+   },
+   "Licensed Professional Counselor": {
+    "median": "",
+    "n": 1
+   },
+   "Massage Therapist": {
+    "median": "",
+    "n": 2
+   },
+   "Maxillofacial Surgery": {
+    "median": "",
+    "n": 2
+   },
+   "Medical Genetics and Genomics": {
+    "median": "",
+    "n": 1
+   },
+   "Medical Oncology": {
+    "median": "5.78",
+    "n": 70
+   },
+   "Micrographic Dermatologic Surgery": {
+    "median": "",
+    "n": 5
+   },
+   "Midwife": {
+    "median": "",
+    "n": 1
+   },
+   "Military Health Care Provider": {
+    "median": "",
+    "n": 6
+   },
+   "Naturopath": {
+    "median": "0.00",
+    "n": 512
+   },
+   "Nephrology": {
+    "median": "0.00",
+    "n": 130
+   },
+   "Neurological Surgery": {
+    "median": "",
+    "n": 6
+   },
+   "Neurology": {
+    "median": "0.00",
+    "n": 247
+   },
+   "Neuropsychiatry": {
+    "median": "0.00",
+    "n": 38
+   },
+   "Neurosurgery": {
+    "median": "27.97",
+    "n": 48
+   },
+   "Nuclear Medicine": {
+    "median": "",
+    "n": 1
+   },
+   "Nurse Practitioner": {
+    "median": "0.00",
+    "n": 4250
+   },
+   "Obstetrics & Gynecology": {
+    "median": "0.00",
+    "n": 278
+   },
+   "Ophthalmology": {
+    "median": "0.00",
+    "n": 296
+   },
+   "Optometry": {
+    "median": "0.00",
+    "n": 934
+   },
+   "Oral & Maxillofacial Surgery": {
+    "median": "28.83",
+    "n": 28
+   },
+   "Oral Surgery (Dentist only)": {
+    "median": "25.00",
+    "n": 125
+   },
+   "Oral and Maxillofacial Pathology": {
+    "median": "",
+    "n": 1
+   },
+   "Orthopaedic Surgery": {
+    "median": "26.78",
+    "n": 32
+   },
+   "Orthopedic Surgery": {
+    "median": "37.35",
+    "n": 402
+   },
+   "Osteopathic Manipulative Medicine": {
+    "median": "3.24",
+    "n": 20
+   },
+   "Otolaryngology": {
+    "median": "6.13",
+    "n": 175
+   },
+   "Pain Management": {
+    "median": "48.70",
+    "n": 40
+   },
+   "Pathology": {
+    "median": "",
+    "n": 3
+   },
+   "Pediatric Medicine": {
+    "median": "0.00",
+    "n": 86
+   },
+   "Peripheral Vascular Disease": {
+    "median": "",
+    "n": 1
+   },
+   "Pharmacist": {
+    "median": "0.00",
+    "n": 2779
+   },
+   "Pharmacy": {
+    "median": "",
+    "n": 7
+   },
+   "Pharmacy Technician": {
+    "median": "",
+    "n": 2
+   },
+   "Physical Medicine & Rehabilitation": {
+    "median": "",
+    "n": 3
+   },
+   "Physical Medicine and Rehabilitation": {
+    "median": "10.75",
+    "n": 152
+   },
+   "Physician Assistant": {
+    "median": "5.27",
+    "n": 2509
+   },
+   "Plastic Surgery": {
+    "median": "27.62",
+    "n": 12
+   },
+   "Plastic and Reconstructive Surgery": {
+    "median": "32.31",
+    "n": 45
+   },
+   "Podiatry": {
+    "median": "15.52",
+    "n": 204
+   },
+   "Preferred Provider Organization": {
+    "median": "",
+    "n": 1
+   },
+   "Preventive Medicine": {
+    "median": "0.00",
+    "n": 26
+   },
+   "Psychiatry": {
+    "median": "0.00",
+    "n": 361
+   },
+   "Psychiatry & Neurology": {
+    "median": "0.00",
+    "n": 261
+   },
+   "Psychologist": {
+    "median": "",
+    "n": 1
+   },
+   "Psychologist, Clinical": {
+    "median": "",
+    "n": 4
+   },
+   "Pulmonary Disease": {
+    "median": "0.00",
+    "n": 135
+   },
+   "Radiation Oncology": {
+    "median": "11.28",
+    "n": 73
+   },
+   "Registered Nurse": {
+    "median": "0.00",
+    "n": 17
+   },
+   "Rheumatology": {
+    "median": "0.94",
+    "n": 94
+   },
+   "Sleep Medicine": {
+    "median": "0.00",
+    "n": 35
+   },
+   "Specialist": {
+    "median": "0.00",
+    "n": 29
+   },
+   "Specialist/Technologist": {
+    "median": "",
+    "n": 1
+   },
+   "Sports Medicine": {
+    "median": "15.48",
+    "n": 31
+   },
+   "Student in an Organized Health Care Education/Training Program": {
+    "median": "0.00",
+    "n": 480
+   },
+   "Surgery": {
+    "median": "",
+    "n": 5
+   },
+   "Surgical Oncology": {
+    "median": "30.12",
+    "n": 11
+   },
+   "Thoracic Surgery": {
+    "median": "10.69",
+    "n": 20
+   },
+   "Thoracic Surgery (Cardiothoracic Vascular Surgery)": {
+    "median": "",
+    "n": 3
+   },
+   "Undefined Physician type": {
+    "median": "",
+    "n": 9
+   },
+   "Undersea and Hyperbaric Medicine": {
+    "median": "",
+    "n": 3
+   },
+   "Urology": {
+    "median": "4.91",
+    "n": 180
+   },
+   "Vascular Surgery": {
+    "median": "13.43",
+    "n": 45
+   }
+  },
+  "M2": {
+   "Acupuncturist": {
+    "median": "",
+    "n": 1
+   },
+   "Addiction Medicine": {
+    "median": "",
+    "n": 3
+   },
+   "Anesthesiology": {
+    "median": "3.45",
+    "n": 25
+   },
+   "Cardiac Surgery": {
+    "median": "",
+    "n": 2
+   },
+   "Cardiology": {
+    "median": "",
+    "n": 1
+   },
+   "Certified Clinical Nurse Specialist": {
+    "median": "",
+    "n": 1
+   },
+   "Clinical Cardiac Electrophysiology": {
+    "median": "",
+    "n": 1
+   },
+   "Colon & Rectal Surgery": {
+    "median": "",
+    "n": 4
+   },
+   "Colorectal Surgery (Proctology)": {
+    "median": "1.15",
+    "n": 19
+   },
+   "Dentist": {
+    "median": "1.17",
+    "n": 499
+   },
+   "Dermatology": {
+    "median": "1.08",
+    "n": 27
+   },
+   "Diagnostic Radiology": {
+    "median": "",
+    "n": 4
+   },
+   "Emergency Medicine": {
+    "median": "1.00",
+    "n": 650
+   },
+   "Family Medicine": {
+    "median": "",
+    "n": 7
+   },
+   "Family Practice": {
+    "median": "4.00",
+    "n": 1917
+   },
+   "Gastroenterology": {
+    "median": "",
+    "n": 3
+   },
+   "General Practice": {
+    "median": "3.96",
+    "n": 46
+   },
+   "General Surgery": {
+    "median": "1.07",
+    "n": 288
+   },
+   "Geriatric Medicine": {
+    "median": "3.13",
+    "n": 28
+   },
+   "Gynecological Oncology": {
+    "median": "1.26",
+    "n": 15
+   },
+   "Hand Surgery": {
+    "median": "1.15",
+    "n": 46
+   },
+   "Hematology": {
+    "median": "",
+    "n": 6
+   },
+   "Hematology-Oncology": {
+    "median": "2.77",
+    "n": 121
+   },
+   "Hospice and Palliative Care": {
+    "median": "2.98",
+    "n": 20
+   },
+   "Hospitalist": {
+    "median": "1.06",
+    "n": 219
+   },
+   "Infectious Disease": {
+    "median": "",
+    "n": 5
+   },
+   "Internal Medicine": {
+    "median": "3.23",
+    "n": 1004
+   },
+   "Interventional Pain Management": {
+    "median": "2.06",
+    "n": 16
+   },
+   "Interventional Radiology": {
+    "median": "",
+    "n": 3
+   },
+   "Maxillofacial Surgery": {
+    "median": "",
+    "n": 2
+   },
+   "Medical Oncology": {
+    "median": "3.12",
+    "n": 43
+   },
+   "Micrographic Dermatologic Surgery": {
+    "median": "",
+    "n": 3
+   },
+   "Nephrology": {
+    "median": "",
+    "n": 9
+   },
+   "Neurological Surgery": {
+    "median": "",
+    "n": 3
+   },
+   "Neurology": {
+    "median": "5.17",
+    "n": 13
+   },
+   "Neurosurgery": {
+    "median": "1.28",
+    "n": 33
+   },
+   "Nurse Practitioner": {
+    "median": "2.46",
+    "n": 1478
+   },
+   "Obstetrics & Gynecology": {
+    "median": "1.07",
+    "n": 56
+   },
+   "Ophthalmology": {
+    "median": "1.07",
+    "n": 35
+   },
+   "Oral & Maxillofacial Surgery": {
+    "median": "1.09",
+    "n": 27
+   },
+   "Oral Surgery (Dentist only)": {
+    "median": "1.13",
+    "n": 118
+   },
+   "Orthopaedic Surgery": {
+    "median": "1.01",
+    "n": 18
+   },
+   "Orthopedic Surgery": {
+    "median": "1.38",
+    "n": 381
+   },
+   "Osteopathic Manipulative Medicine": {
+    "median": "",
+    "n": 9
+   },
+   "Otolaryngology": {
+    "median": "1.08",
+    "n": 141
+   },
+   "Pain Management": {
+    "median": "4.32",
+    "n": 34
+   },
+   "Pediatric Medicine": {
+    "median": "3.50",
+    "n": 11
+   },
+   "Pharmacist": {
+    "median": "1.80",
+    "n": 63
+   },
+   "Physical Medicine & Rehabilitation": {
+    "median": "",
+    "n": 1
+   },
+   "Physical Medicine and Rehabilitation": {
+    "median": "2.61",
+    "n": 76
+   },
+   "Physician Assistant": {
+    "median": "1.25",
+    "n": 1591
+   },
+   "Plastic Surgery": {
+    "median": "1.07",
+    "n": 11
+   },
+   "Plastic and Reconstructive Surgery": {
+    "median": "1.18",
+    "n": 43
+   },
+   "Podiatry": {
+    "median": "1.29",
+    "n": 153
+   },
+   "Preventive Medicine": {
+    "median": "",
+    "n": 1
+   },
+   "Psychiatry": {
+    "median": "",
+    "n": 1
+   },
+   "Pulmonary Disease": {
+    "median": "",
+    "n": 4
+   },
+   "Radiation Oncology": {
+    "median": "1.84",
+    "n": 34
+   },
+   "Registered Nurse": {
+    "median": "",
+    "n": 2
+   },
+   "Rheumatology": {
+    "median": "5.04",
+    "n": 31
+   },
+   "Sleep Medicine": {
+    "median": "",
+    "n": 1
+   },
+   "Specialist": {
+    "median": "",
+    "n": 2
+   },
+   "Sports Medicine": {
+    "median": "1.33",
+    "n": 19
+   },
+   "Student in an Organized Health Care Education/Training Program": {
+    "median": "1.00",
+    "n": 116
+   },
+   "Surgery": {
+    "median": "",
+    "n": 2
+   },
+   "Surgical Oncology": {
+    "median": "",
+    "n": 10
+   },
+   "Thoracic Surgery": {
+    "median": "",
+    "n": 10
+   },
+   "Undefined Physician type": {
+    "median": "",
+    "n": 4
+   },
+   "Urology": {
+    "median": "1.13",
+    "n": 157
+   },
+   "Vascular Surgery": {
+    "median": "1.19",
+    "n": 31
+   }
+  },
+  "M3": {
+   "Emergency Medicine": {
+    "median": "",
+    "n": 4
+   },
+   "Family Medicine": {
+    "median": "",
+    "n": 2
+   },
+   "Family Practice": {
+    "median": "4.33",
+    "n": 276
+   },
+   "Gastroenterology": {
+    "median": "",
+    "n": 1
+   },
+   "General Practice": {
+    "median": "",
+    "n": 9
+   },
+   "General Surgery": {
+    "median": "",
+    "n": 1
+   },
+   "Geriatric Medicine": {
+    "median": "",
+    "n": 9
+   },
+   "Geriatric Psychiatry": {
+    "median": "",
+    "n": 1
+   },
+   "Gynecological Oncology": {
+    "median": "",
+    "n": 1
+   },
+   "Hematology": {
+    "median": "",
+    "n": 1
+   },
+   "Hematology-Oncology": {
+    "median": "",
+    "n": 8
+   },
+   "Hospice and Palliative Care": {
+    "median": "",
+    "n": 1
+   },
+   "Hospitalist": {
+    "median": "",
+    "n": 9
+   },
+   "Internal Medicine": {
+    "median": "4.50",
+    "n": 178
+   },
+   "Medical Oncology": {
+    "median": "",
+    "n": 4
+   },
+   "Neurology": {
+    "median": "4.52",
+    "n": 52
+   },
+   "Nurse Practitioner": {
+    "median": "5.74",
+    "n": 442
+   },
+   "Orthopedic Surgery": {
+    "median": "",
+    "n": 1
+   },
+   "Osteopathic Manipulative Medicine": {
+    "median": "",
+    "n": 1
+   },
+   "Pharmacist": {
+    "median": "1.95",
+    "n": 22
+   },
+   "Physical Medicine and Rehabilitation": {
+    "median": "",
+    "n": 1
+   },
+   "Physician Assistant": {
+    "median": "5.00",
+    "n": 83
+   },
+   "Preventive Medicine": {
+    "median": "",
+    "n": 1
+   },
+   "Psychiatry": {
+    "median": "5.41",
+    "n": 127
+   },
+   "Psychiatry & Neurology": {
+    "median": "4.96",
+    "n": 18
+   },
+   "Pulmonary Disease": {
+    "median": "",
+    "n": 1
+   },
+   "Registered Nurse": {
+    "median": "",
+    "n": 1
+   },
+   "Rheumatology": {
+    "median": "",
+    "n": 1
+   },
+   "Student in an Organized Health Care Education/Training Program": {
+    "median": "",
+    "n": 1
+   }
+  }
+ },
+ "source": "mup_dpr_ry26_p04_v20_dy24_npi.csv",
+ "specialties": 111,
+ "spot_rows": {
+  "1003003153": {
+   "M1": "",
+   "M2": "",
+   "M3": "",
+   "specialty": "Dermatology"
+  },
+  "1003004573": {
+   "M1": "0.0",
+   "M2": "",
+   "M3": "",
+   "specialty": "Nurse Practitioner"
+  },
+  "1003007030": {
+   "M1": "",
+   "M2": "",
+   "M3": "",
+   "specialty": "Dentist"
+  },
+  "1003020678": {
+   "M1": "26.956521739130434",
+   "M2": "1.00",
+   "M3": "",
+   "specialty": "Dentist"
+  },
+  "1003030396": {
+   "M1": "26.968973747016705",
+   "M2": "1.23",
+   "M3": "",
+   "specialty": "Oral Surgery (Dentist only)"
+  },
+  "1003048737": {
+   "M1": "0.0",
+   "M2": "",
+   "M3": "3.86",
+   "specialty": "Psychiatry"
+  },
+  "1003130030": {
+   "M1": "3.775280898876404",
+   "M2": "1.68",
+   "M3": "4.30",
+   "specialty": "Internal Medicine"
+  }
+ }
+}
