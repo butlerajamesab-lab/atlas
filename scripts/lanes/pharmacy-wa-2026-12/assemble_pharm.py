@@ -3,14 +3,16 @@
 
 Inputs: verbatim rows from run_pharm_tags.mjs, the OCR cache from ocr_run.py (mode left), the CMS
 citations and provider files, and the SNF HCRIS FY2024 files. Written after the key was committed.
-Usage: python3 -I assemble_pharm.py <key.json> <v2raw_dir> <ocr_cache> <out_dir>
+Usage: python3 -I assemble_pharm.py <key.json> <v2raw_dir> <ocr_cache> <out_dir> [<verbatim.jsonl>]
+The last argument is run_pharm_tags.mjs's output; without it, the file of that name beside this script is read.
 """
 import csv, collections, hashlib, json, os, re, sys
 
 KEY, RAW, CACHE, OUT = sys.argv[1:5]
+VERBATIM = sys.argv[5] if len(sys.argv) > 5 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wa-psychotropic-citations-verbatim.jsonl')
 os.makedirs(OUT, exist_ok=True)
 K = json.load(open(KEY))
-rows = [json.loads(l) for l in open(os.path.join(os.path.dirname(__file__), 'wa-psychotropic-citations-verbatim.jsonl'))]
+rows = [json.loads(l) for l in open(VERBATIM)]
 TAGLINE = re.compile(r'^\s*F\s?[O0]?\s?(\d{3,4})\b')
 
 # 1. fill scanned pages inside a citation with OCR. On each OCR page the CMS-2567 form header (through

@@ -37,7 +37,8 @@ for t in K['expected_totals']:
     vals = t['value'] if isinstance(t['value'], list) else [t['value']]
     after = ln[0].split(': ', 1)[-1] if ': ' in ln[0] else ln[0]
     seq = ' / '.join(fmtv(v) for v in vals)
-    ok = (seq + ' ') in after.split('. Rule:')[0] + ' ' or after.startswith(seq + ' ')
+    # the expected sequence must start at a number boundary: "1,022" must not match inside "11,022"
+    ok = re.search(r'(?<![\d.,])' + re.escape(seq) + ' ', after.split('. Rule:')[0] + ' ') is not None
     unit_ok = t['count_unit'].split(' ')[0].split(';')[0] in ln[0]
     if 'ccns' in t:
         ok = ok and all(c in ln[0] for c in t['ccns'])
