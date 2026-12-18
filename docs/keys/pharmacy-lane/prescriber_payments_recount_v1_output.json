@@ -1,0 +1,138 @@
+{
+ "general": {
+  "by_change_type": {
+   "CHANGED": 1353,
+   "NEW": 2842,
+   "UNCHANGED": 127883
+  },
+  "by_nature": {
+   "Acquisitions": {
+    "records": 1,
+    "usd": "23679.99"
+   },
+   "Charitable Contribution": {
+    "records": 2,
+    "usd": "1558.18"
+   },
+   "Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program": {
+    "records": 3312,
+    "usd": "7950003.28"
+   },
+   "Compensation for serving as faculty or as a speaker for a medical education program": {
+    "records": 236,
+    "usd": "465859.64"
+   },
+   "Consulting Fee": {
+    "records": 2204,
+    "usd": "6566397.73"
+   },
+   "Debt forgiveness": {
+    "records": 25,
+    "usd": "73839.08"
+   },
+   "Education": {
+    "records": 1882,
+    "usd": "910809.44"
+   },
+   "Entertainment": {
+    "records": 80,
+    "usd": "13462.98"
+   },
+   "Food and Beverage": {
+    "records": 113803,
+    "usd": "3952422.93"
+   },
+   "Gift": {
+    "records": 520,
+    "usd": "65851.96"
+   },
+   "Grant": {
+    "records": 41,
+    "usd": "327231.00"
+   },
+   "Honoraria": {
+    "records": 176,
+    "usd": "484271.43"
+   },
+   "Long term medical supply or device loan": {
+    "records": 88,
+    "usd": "32579.40"
+   },
+   "Royalty or License": {
+    "records": 176,
+    "usd": "3820807.55"
+   },
+   "Travel and Lodging": {
+    "records": 9532,
+    "usd": "3184018.58"
+   }
+  },
+  "by_recipient_type": {
+   "Covered Recipient Non-Physician Practitioner": 44333,
+   "Covered Recipient Physician": 87745
+  },
+  "by_third_party_indicator": {
+   "Entity": 1660,
+   "Individual": 519,
+   "No Third Party Payment": 129899
+  },
+  "linked_prescribers": 11358,
+  "linked_rows": 132078,
+  "linked_rows_address_outside_wa": 11268,
+  "linked_rows_disputed": 0,
+  "linked_rows_naming_a_drug_or_biological": 85179,
+  "linked_total_usd": "27872793.17",
+  "paying_companies": 800,
+  "prescribers_without_a_record": 21981,
+  "rows_in_file": 15498687,
+  "rows_wrong_width": 0,
+  "spot_prescribers": {
+   "1003003153": {
+    "general_payment_records": 7,
+    "general_payment_total_usd": "161.43"
+   },
+   "1508060583": {
+    "general_payment_records": 8,
+    "general_payment_total_usd": "21586.01"
+   },
+   "1992999825": {
+    "general_payment_records": 2,
+    "general_payment_total_usd": "44.02"
+   }
+  },
+  "wa_address_not_linked_npis": 5536,
+  "wa_address_not_linked_rows": 26318,
+  "wa_address_not_linked_rows_blank_npi": 30
+ },
+ "ownership": {
+  "interest_held_by": {
+   "Immediate family member": 3,
+   "Physician Covered Recipient": 70
+  },
+  "linked_prescribers": 70,
+  "linked_rows": 73,
+  "rows_in_file": 4834,
+  "rows_wrong_width": 0,
+  "total_invested_usd": "608266.35",
+  "value_of_interest_usd": "1811315.12"
+ },
+ "population": 33339,
+ "removed_or_deleted": {
+  "DELETED|General Payments": 159729,
+  "DELETED|Ownership or Investment Interest": 6,
+  "DELETED|Research Payments": 288,
+  "REMOVED|General Payments": 44,
+  "REMOVED|Ownership or Investment Interest": 29,
+  "REMOVED|Research Payments": 87
+ },
+ "research": {
+  "lane_rows_record_prescriber_role": 11261,
+  "prescribers_as_recipient": 69,
+  "prescribers_named_as_investigator": 447,
+  "rows_in_file": 817215,
+  "rows_naming_prescriber_as_investigator": 10965,
+  "rows_with_prescriber_as_recipient": 281,
+  "rows_wrong_width": 0,
+  "total_usd_as_recipient": "662134.90"
+ }
+}

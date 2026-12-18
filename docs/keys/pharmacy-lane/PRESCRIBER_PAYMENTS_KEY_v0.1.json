@@ -1,0 +1,193 @@
+{
+ "key_id": "export.key.pharmacy-lane-prescriber-payments",
+ "key_version": "0.1",
+ "written": "2026-12-18",
+ "written_before_run": true,
+ "status": "Answer key for the pharmacy lane's industry-payments release v1: CMS Open Payments program year 2024 (general payments, research payments, ownership and investment interests) joined by NPI only to the 33,339 named WA Part D prescribers, beside each prescriber's Part D rates from prescriber lane v3. Values from prescriber_payments_recount_v1.py (separate code: columns by position, exact decimals), run before the payments builder existed.",
+ "decided": {
+  "prescribers_named": "Alexander, 2026-12-18 04:49 UTC; restated 19:41 UTC: every prescriber, owner or not.",
+  "open_payments_by_npi": "Alexander, 2026-12-18 19:41 UTC (relayed with his words by the coordinator): a prescriber who is not an owner 'can still be taking big pharma money'; add CMS Open Payments linked by NPI to each prescriber's Part D record; side-by-side official numbers, no rank, no flag word, no verdict.",
+  "plan_go": "Alexander, card 2026-12-18 19:49 UTC: 'Go, hold every raw file' (step 4 of the plan)."
+ },
+ "inputs": {
+  "partd_by_provider": "mup_dpr_ry26_p04_v20_dy24_npi.csv sha256 5fbaf1a24f5c54bfd61719f7910fe6cc31cefc388ba9e3159d611f1810e30166 (project files pharmacy-lane/raw-inputs/2026-12/cms-part-d/)",
+  "open_payments": "PGYR2024_P06302026_06032026.zip sha256 6d73c39493ef70ef5655921526cb9f9888101b7543c0d9d807202a9511a7dbd5, https://download.cms.gov/openpayments/PGYR2024_P06302026_06032026.zip, Last-Modified Thu, 04 Jun 2026 03:08:26 GMT (project files pharmacy-lane/raw-inputs/2026-12/cms-open-payments/, 3 parts)",
+  "v3_release": "project files pharmacy-lane/wa-2026-12-v3/prescribers/wa-prescriber-rates-2024.csv sha256 dbe9a063ea544b95a024c291edd51dd6cc2a6fd5b371a8b911d71ba6bf1a0d31"
+ },
+ "definitions": {
+  "population": "Part D by Provider rows with Prscrbr_Ent_Cd = I and Prscrbr_State_Abrvtn = WA (33,339; the same set as prescriber lane v3)",
+  "join": "NPI only, exact string. General and research: Covered_Recipient_NPI (CMS: the individual's NPI, never a group's). Research also Principal_Investigator_1..5_NPI (named as investigator; the money goes to the record's recipient, which may be an institution). Ownership: Physician_NPI. Names never join. The NPI decides, not the Open Payments address.",
+  "money": "Total_Amount_of_Payment_USDollars (general, research); Total_Amount_Invested_USDollars and Value_of_Interest (ownership); summed exactly as printed, shown to 2 decimals",
+  "drug_rows": "a general record names a drug when any Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_1..5 is Drug or Biological",
+  "no_record": "a prescriber with no published record has a record count of 0 and blank money and company columns: Open Payments leaves out payments under CMS's reporting threshold, and a missing record is not proof that no money changed hands",
+  "not_linked": "general records with Recipient_State WA, a physician or non-physician practitioner recipient, and an NPI outside the population: counted in lane-result.json only, never named"
+ },
+ "outputs": {
+  "wa-prescriber-industry-payments-2024.csv": "one row per population NPI, sorted by NPI: Part D name, credentials, specialty and city; general, research and ownership counts and totals; then prescriber lane v3's nine rate columns copied by NPI",
+  "wa-prescriber-general-payments-2024.csv": "every linked general record, CMS columns as printed (recipient name, address, specialty and license columns, Contextual_Information and the teaching-hospital columns not carried), sorted by NPI then Record_ID",
+  "wa-prescriber-research-payments-2024.csv": "one row per linked research record and prescriber role (covered_recipient or principal_investigator_1..5), sorted by NPI, Record_ID, role; Context_of_Research not carried",
+  "wa-prescriber-ownership-interests-2024.csv": "every linked ownership or investment record, sorted by NPI then Record_ID"
+ },
+ "expected": {
+  "P01_population_rows": 33339,
+  "G01_general_file_rows_and_wrong_width": [
+   15498687,
+   0
+  ],
+  "G02_linked_rows_prescribers_without": [
+   132078,
+   11358,
+   21981
+  ],
+  "G03_linked_total_usd": "27872793.17",
+  "G04_paying_companies": 800,
+  "G05_by_nature": {
+   "Acquisitions": {
+    "records": 1,
+    "usd": "23679.99"
+   },
+   "Charitable Contribution": {
+    "records": 2,
+    "usd": "1558.18"
+   },
+   "Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program": {
+    "records": 3312,
+    "usd": "7950003.28"
+   },
+   "Compensation for serving as faculty or as a speaker for a medical education program": {
+    "records": 236,
+    "usd": "465859.64"
+   },
+   "Consulting Fee": {
+    "records": 2204,
+    "usd": "6566397.73"
+   },
+   "Debt forgiveness": {
+    "records": 25,
+    "usd": "73839.08"
+   },
+   "Education": {
+    "records": 1882,
+    "usd": "910809.44"
+   },
+   "Entertainment": {
+    "records": 80,
+    "usd": "13462.98"
+   },
+   "Food and Beverage": {
+    "records": 113803,
+    "usd": "3952422.93"
+   },
+   "Gift": {
+    "records": 520,
+    "usd": "65851.96"
+   },
+   "Grant": {
+    "records": 41,
+    "usd": "327231.00"
+   },
+   "Honoraria": {
+    "records": 176,
+    "usd": "484271.43"
+   },
+   "Long term medical supply or device loan": {
+    "records": 88,
+    "usd": "32579.40"
+   },
+   "Royalty or License": {
+    "records": 176,
+    "usd": "3820807.55"
+   },
+   "Travel and Lodging": {
+    "records": 9532,
+    "usd": "3184018.58"
+   }
+  },
+  "G06_by_type_change_third_party": {
+   "recipient_type": {
+    "Covered Recipient Non-Physician Practitioner": 44333,
+    "Covered Recipient Physician": 87745
+   },
+   "change_type": {
+    "CHANGED": 1353,
+    "NEW": 2842,
+    "UNCHANGED": 127883
+   },
+   "third_party": {
+    "Entity": 1660,
+    "Individual": 519,
+    "No Third Party Payment": 129899
+   }
+  },
+  "G07_rows_naming_a_drug_or_biological": 85179,
+  "G08_rows_disputed_and_address_outside_wa": [
+   0,
+   11268
+  ],
+  "G09_not_linked_wa_address_rows_npis_blank": [
+   26318,
+   5536,
+   30
+  ],
+  "G10_spot_prescribers": {
+   "1003003153": {
+    "general_payment_records": 7,
+    "general_payment_total_usd": "161.43"
+   },
+   "1508060583": {
+    "general_payment_records": 8,
+    "general_payment_total_usd": "21586.01"
+   },
+   "1992999825": {
+    "general_payment_records": 2,
+    "general_payment_total_usd": "44.02"
+   }
+  },
+  "R01_research": {
+   "lane_rows": 11261,
+   "rows_as_recipient": 281,
+   "prescribers_as_recipient": 69,
+   "usd_as_recipient": "662134.90",
+   "records_naming_investigator": 10965,
+   "prescribers_named_as_investigator": 447,
+   "file_rows_and_wrong_width": [
+    817215,
+    0
+   ]
+  },
+  "O01_ownership": {
+   "rows": 73,
+   "prescribers": 70,
+   "invested_usd": "608266.35",
+   "value_of_interest_usd": "1811315.12",
+   "interest_held_by": {
+    "Immediate family member": 3,
+    "Physician Covered Recipient": 70
+   },
+   "file_rows_and_wrong_width": [
+    4834,
+    0
+   ]
+  },
+  "X01_removed_or_deleted_counted_not_linked": {
+   "DELETED|General Payments": 159729,
+   "DELETED|Ownership or Investment Interest": 6,
+   "DELETED|Research Payments": 288,
+   "REMOVED|General Payments": 44,
+   "REMOVED|Ownership or Investment Interest": 29,
+   "REMOVED|Research Payments": 87
+  },
+  "V01_v3_rate_columns_equal_by_npi": true
+ },
+ "traps": [
+  "no rank, percentile, order-by-amount, median of payments, difference or ratio column",
+  "no flag or verdict word in any column name (outlier, abnormal, excessive, overprescrib, top, high prescriber, suspicious, kickback, conflict)",
+  "no row joined by name: every NPI in the record files is in the population, and names come only from Part D",
+  "no patient or beneficiary column",
+  "no recipient address, Contextual_Information or Context_of_Research column",
+  "a prescriber with no record has 0 records and blank money, never 0.00",
+  "third-party individual names never carried (CMS publishes them blank; the lane checks they stay blank)",
+  "record files sorted as defined; summary one row per NPI",
+  "two builds from the same inputs are byte-identical"
+ ]
+}

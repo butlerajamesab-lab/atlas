@@ -1,0 +1,497 @@
+{
+ "key_id": "export.key.pharmacy-lane-wa-elder-side",
+ "key_version": "0.2",
+ "written": "2026-12-18",
+ "written_before_run": true,
+ "status": "Answer key for the pharmacy lane, nursing-home side v2, written and committed before the v2 builder. Values from nursing_home_drug_citations_recount_v2.py (separate code). Step 6 of the lane plan Alexander gave the go on (card 'Go, hold every raw file', 2026-12-18 19:49 UTC).",
+ "supersedes_nothing": "Key v0.1 and nursing-homes v1 (project files pharmacy-lane/wa-2026-12-v1/nursing-homes/) stay unchanged. v2 is published in a new folder, pharmacy-lane/wa-2026-12-v2/nursing-homes/.",
+ "inputs": {
+  "citations": "NH_HealthCitations_Nov2026.csv sha256 3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
+  "provider": "NH_ProviderInfo_Nov2026.csv sha256 7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d",
+  "coverage": "atlas-2567-wa-all/v1/wa-2567-coverage-all-1710.csv sha256 c8949e28428cac9539891daf7edca7ef52918b8aa10c188651ffc0912d0f0f39",
+  "header_index": "atlas-2567-wa-all/v1/dshs-report-header-index.jsonl sha256 3487730fbd897141a8754a5433e353a65b1713572db7c2d02b76b09d3c23e32d",
+  "v1_verbatim": "pharmacy-lane/wa-2026-12-v1/nursing-homes/wa-f605-f756-f757-f758-citations-verbatim.jsonl sha256 6a236e899ce4805881f07a634e78460519606e074e44d472eee768349024261d",
+  "v1_snf_hcris_csv": "pharmacy-lane/wa-2026-12-v1/nursing-homes/wa-snf-hcris-fy2024-pharmacy-lines.csv sha256 a8c7c030a212be0fdac03e41cad66c77caf57e502ef4ebceb9fb14b44bd6c4ec",
+  "report_copies": "WA DSHS RCS locator copies of the CMS-2567 in project files atlas-dshs-reports/pdfs/ (the coverage file's files column), as v1"
+ },
+ "tags": [
+  "F605",
+  "F755",
+  "F756",
+  "F757",
+  "F758",
+  "F759",
+  "F760",
+  "F761"
+ ],
+ "new_tags_in_v2": [
+  "F755",
+  "F759",
+  "F760",
+  "F761"
+ ],
+ "tag_meaning_source": "each tag's own Deficiency Description in the CMS citations file (P08), quoted, never paraphrased",
+ "expected": {
+  "P01_wa_homes": 193,
+  "P02_wa_all_eight_tags": {
+   "by_tag": {
+    "0605": [
+     77,
+     67
+    ],
+    "0755": [
+     92,
+     69
+    ],
+    "0756": [
+     66,
+     60
+    ],
+    "0757": [
+     108,
+     79
+    ],
+    "0758": [
+     117,
+     97
+    ],
+    "0759": [
+     75,
+     63
+    ],
+    "0760": [
+     123,
+     77
+    ],
+    "0761": [
+     279,
+     151
+    ]
+   },
+   "by_tag_year": {
+    "0605:2025": 34,
+    "0605:2026": 43,
+    "0755:2023": 6,
+    "0755:2024": 18,
+    "0755:2025": 30,
+    "0755:2026": 38,
+    "0756:2023": 9,
+    "0756:2024": 20,
+    "0756:2025": 24,
+    "0756:2026": 13,
+    "0757:2022": 1,
+    "0757:2023": 13,
+    "0757:2024": 33,
+    "0757:2025": 36,
+    "0757:2026": 25,
+    "0758:2023": 27,
+    "0758:2024": 62,
+    "0758:2025": 28,
+    "0759:2022": 1,
+    "0759:2023": 12,
+    "0759:2024": 31,
+    "0759:2025": 14,
+    "0759:2026": 17,
+    "0760:2023": 10,
+    "0760:2024": 38,
+    "0760:2025": 41,
+    "0760:2026": 34,
+    "0761:2023": 38,
+    "0761:2024": 84,
+    "0761:2025": 89,
+    "0761:2026": 68
+   },
+   "citations": 937,
+   "harm_or_worse_G_to_L": 23,
+   "homes": 184
+  },
+  "P03_national_all_eight_tags": {
+   "by_tag": {
+    "0605": [
+     1810,
+     1718
+    ],
+    "0755": [
+     9162,
+     5733
+    ],
+    "0756": [
+     3766,
+     3133
+    ],
+    "0757": [
+     3327,
+     2754
+    ],
+    "0758": [
+     4516,
+     3850
+    ],
+    "0759": [
+     4822,
+     3902
+    ],
+    "0760": [
+     5010,
+     3788
+    ],
+    "0761": [
+     13814,
+     8849
+    ]
+   },
+   "by_tag_year": {
+    "0605:2019": 2,
+    "0605:2021": 1,
+    "0605:2022": 1,
+    "0605:2023": 4,
+    "0605:2024": 25,
+    "0605:2025": 765,
+    "0605:2026": 1012,
+    "0755:2018": 32,
+    "0755:2019": 126,
+    "0755:2020": 41,
+    "0755:2021": 188,
+    "0755:2022": 344,
+    "0755:2023": 1152,
+    "0755:2024": 2584,
+    "0755:2025": 2539,
+    "0755:2026": 2156,
+    "0756:2017": 1,
+    "0756:2018": 12,
+    "0756:2019": 106,
+    "0756:2020": 39,
+    "0756:2021": 153,
+    "0756:2022": 340,
+    "0756:2023": 637,
+    "0756:2024": 982,
+    "0756:2025": 859,
+    "0756:2026": 637,
+    "0757:2018": 13,
+    "0757:2019": 87,
+    "0757:2020": 35,
+    "0757:2021": 100,
+    "0757:2022": 217,
+    "0757:2023": 501,
+    "0757:2024": 841,
+    "0757:2025": 862,
+    "0757:2026": 671,
+    "0758:2017": 1,
+    "0758:2018": 28,
+    "0758:2019": 199,
+    "0758:2020": 83,
+    "0758:2021": 199,
+    "0758:2022": 460,
+    "0758:2023": 1072,
+    "0758:2024": 1797,
+    "0758:2025": 677,
+    "0759:2018": 13,
+    "0759:2019": 88,
+    "0759:2020": 55,
+    "0759:2021": 148,
+    "0759:2022": 324,
+    "0759:2023": 784,
+    "0759:2024": 1301,
+    "0759:2025": 1167,
+    "0759:2026": 942,
+    "0760:2018": 14,
+    "0760:2019": 53,
+    "0760:2020": 38,
+    "0760:2021": 92,
+    "0760:2022": 186,
+    "0760:2023": 596,
+    "0760:2024": 1417,
+    "0760:2025": 1402,
+    "0760:2026": 1212,
+    "0761:2018": 52,
+    "0761:2019": 296,
+    "0761:2020": 140,
+    "0761:2021": 424,
+    "0761:2022": 702,
+    "0761:2023": 1966,
+    "0761:2024": 3704,
+    "0761:2025": 3496,
+    "0761:2026": 3034
+   },
+   "citations": 46227,
+   "harm_or_worse_G_to_L": 1058,
+   "homes": 12551
+  },
+  "P05_wa_v1_tags_unchanged": {
+   "by_tag": {
+    "0605": [
+     77,
+     67
+    ],
+    "0756": [
+     66,
+     60
+    ],
+    "0757": [
+     108,
+     79
+    ],
+    "0758": [
+     117,
+     97
+    ]
+   },
+   "by_tag_year": {
+    "0605:2025": 34,
+    "0605:2026": 43,
+    "0756:2023": 9,
+    "0756:2024": 20,
+    "0756:2025": 24,
+    "0756:2026": 13,
+    "0757:2022": 1,
+    "0757:2023": 13,
+    "0757:2024": 33,
+    "0757:2025": 36,
+    "0757:2026": 25,
+    "0758:2023": 27,
+    "0758:2024": 62,
+    "0758:2025": 28
+   },
+   "citations": 368,
+   "harm_or_worse_G_to_L": 1,
+   "homes": 159
+  },
+  "P06_wa_new_tags": {
+   "by_tag": {
+    "0755": [
+     92,
+     69
+    ],
+    "0759": [
+     75,
+     63
+    ],
+    "0760": [
+     123,
+     77
+    ],
+    "0761": [
+     279,
+     151
+    ]
+   },
+   "by_tag_year": {
+    "0755:2023": 6,
+    "0755:2024": 18,
+    "0755:2025": 30,
+    "0755:2026": 38,
+    "0759:2022": 1,
+    "0759:2023": 12,
+    "0759:2024": 31,
+    "0759:2025": 14,
+    "0759:2026": 17,
+    "0760:2023": 10,
+    "0760:2024": 38,
+    "0760:2025": 41,
+    "0760:2026": 34,
+    "0761:2023": 38,
+    "0761:2024": 84,
+    "0761:2025": 89,
+    "0761:2026": 68
+   },
+   "citations": 569,
+   "harm_or_worse_G_to_L": 22,
+   "homes": 170
+  },
+  "P09_wa_citations_not_in_provider_file": [],
+  "P10_wa_citations_by_copy": {
+   "new_tags": {
+    "DSHS copy held": 493,
+    "no copy held": 75,
+    "only a medicare.gov browser copy held": 1
+   },
+   "v1_tags": {
+    "DSHS copy held": 315,
+    "no copy held": 53
+   }
+  },
+  "G01_rows": 937,
+  "G01_row_keys_equal_cms_wa_set": true,
+  "G03_v1_rows_carried_byte_identical": {
+   "rows": 286,
+   "sha256_of_lines": "98130a1df0e68b56a90bbeec6369838aee72cef29fe8042836e8227d7a36c2aa"
+  },
+  "G04_rows_still_waiting_on_ocr": 0,
+  "G05_every_status_in_allowed_list": true,
+  "G06_held_no_copy": 128,
+  "G06_held_browser_copy_only": 1,
+  "G07_every_published_row_bound": true,
+  "G08_published_rows_with_honorific_name": 0,
+  "G09_snf_hcris_csv_sha256": "a8c7c030a212be0fdac03e41cad66c77caf57e502ef4ebceb9fb14b44bd6c4ec",
+  "G10_replay_identical": true
+ },
+ "reference_not_graded": {
+  "P07_wa_new_tag_survey_events_by_copy": [
+   445,
+   {
+    "in coverage file, copy held": 387,
+    "in coverage file, no copy held": 58
+   }
+  ],
+  "P08_cms_tag_descriptions": {
+   "0605": [
+    "Prevent the use of unnecessary psychotropic medications or use medications that may restrain a resident's ability to function."
+   ],
+   "0755": [
+    "Provide pharmaceutical services to meet the needs of each resident and employ or obtain the services of a licensed pharmacist."
+   ],
+   "0756": [
+    "Ensure a licensed pharmacist perform a monthly drug regimen review, including the medical chart, following irregularity reporting guidelines in developed policies and procedures."
+   ],
+   "0757": [
+    "Ensure each resident’s drug regimen must be free from unnecessary drugs."
+   ],
+   "0758": [
+    "Implement gradual dose reductions(GDR) and non-pharmacological interventions, unless contraindicated, prior to initiating or instead of continuing psychotropic medication; and PRN orders for psychotropic medications are only used when the medication is necessary and PRN use is limited."
+   ],
+   "0759": [
+    "Ensure medication error rates are not 5 percent or greater."
+   ],
+   "0760": [
+    "Ensure that residents are free from significant medication errors."
+   ],
+   "0761": [
+    "Ensure drugs and biologicals used in the facility are labeled in accordance with currently accepted professional principles; and all drugs and biologicals must be stored in locked compartments, separately locked, compartments for controlled drugs."
+   ]
+  },
+  "R01_v1_rows_by_status": {
+   "held: no copy of this inspection report is held": 53,
+   "held: tag block not found in the text layer; the scanned pages of this copy have not been read by OCR yet": 82,
+   "mixed (text layer + OCR)": 143,
+   "text layer": 90
+  },
+  "R02_v1_held_82": {
+   "copies": 62,
+   "keys": [
+    "505033|2024-12-09|F757",
+    "505059|2023-11-13|F758",
+    "505059|2024-10-15|F758",
+    "505085|2024-12-09|F758",
+    "505092|2025-02-28|F758",
+    "505098|2025-05-01|F756",
+    "505098|2025-05-01|F758",
+    "505188|2024-01-10|F758",
+    "505195|2025-04-21|F758",
+    "505236|2024-11-26|F757",
+    "505236|2024-11-26|F758",
+    "505254|2025-02-06|F756",
+    "505254|2025-02-06|F757",
+    "505254|2025-02-06|F758",
+    "505261|2025-05-09|F757",
+    "505263|2025-05-05|F605",
+    "505264|2025-03-27|F756",
+    "505264|2025-03-27|F758",
+    "505269|2025-01-09|F758",
+    "505272|2025-04-09|F756",
+    "505272|2025-04-09|F758",
+    "505275|2024-05-16|F756",
+    "505289|2025-03-14|F757",
+    "505289|2025-03-14|F758",
+    "505294|2025-03-07|F758",
+    "505306|2025-04-11|F757",
+    "505313|2025-05-13|F756",
+    "505313|2025-05-13|F757",
+    "505318|2026-05-15|F605",
+    "505324|2024-01-09|F757",
+    "505324|2026-04-10|F605",
+    "505324|2026-04-10|F756",
+    "505326|2025-02-13|F758",
+    "505327|2024-10-01|F758",
+    "505338|2025-03-31|F758",
+    "505341|2024-10-11|F756",
+    "505341|2024-10-11|F758",
+    "505344|2024-12-12|F758",
+    "505350|2025-05-07|F757",
+    "505351|2025-02-05|F758",
+    "505372|2025-04-10|F758",
+    "505373|2025-04-11|F758",
+    "505383|2025-03-06|F758",
+    "505389|2025-11-21|F757",
+    "505393|2024-03-08|F758",
+    "505393|2025-01-24|F758",
+    "505401|2025-02-07|F758",
+    "505404|2024-06-12|F756",
+    "505404|2025-04-21|F758",
+    "505414|2024-02-22|F757",
+    "505417|2025-04-16|F757",
+    "505431|2025-04-02|F757",
+    "505436|2024-02-28|F756",
+    "505436|2024-02-28|F757",
+    "505436|2024-02-28|F758",
+    "505453|2025-02-26|F756",
+    "505473|2025-04-11|F757",
+    "505476|2024-05-20|F758",
+    "505476|2025-05-05|F605",
+    "505476|2025-05-05|F757",
+    "505478|2025-04-23|F757",
+    "505478|2025-04-23|F758",
+    "505483|2025-03-19|F758",
+    "505485|2024-01-26|F757",
+    "505485|2024-01-26|F758",
+    "505485|2025-01-29|F756",
+    "505485|2025-01-29|F757",
+    "505485|2025-01-29|F758",
+    "505496|2023-11-09|F757",
+    "505496|2025-02-07|F757",
+    "505496|2025-02-07|F758",
+    "505499|2025-01-13|F757",
+    "505507|2024-02-12|F758",
+    "505507|2026-03-27|F757",
+    "505516|2024-07-18|F758",
+    "505519|2025-02-25|F757",
+    "505526|2024-10-31|F757",
+    "505526|2024-10-31|F758",
+    "505527|2024-12-18|F757",
+    "505533|2025-02-14|F756",
+    "505533|2025-02-14|F758",
+    "50A181|2026-04-24|F605"
+   ],
+   "rows": 82
+  }
+ },
+ "definitions": {
+  "row": "one CMS citations-file row: WA, one of the eight tags, keyed ccn|survey_date|tag",
+  "G01": "the published jsonl has 937 rows and its ccn|survey_date|tag set equals the CMS WA set for the eight tags",
+  "G03": "the 286 v1 rows that were not waiting on OCR (90 text layer, 143 mixed, 53 no copy) appear in v2 as the identical bytes of their v1 lines; the sha256 is over those lines joined by a newline, in v1 file order",
+  "G04": "no v2 row says its scanned pages have not been read, or 'with scanned pages not read': each of the 82 v1 rows waiting on OCR, and every new row, ends with the inspectors' words or a held reason from the allowed list",
+  "G05_allowed_statuses": [
+   "text layer",
+   "mixed (text layer + OCR)",
+   "OCR (scanned pages)",
+   "held: no copy of this inspection report is held",
+   "held: the only copy held is a medicare.gov download; this lane reads the DSHS copies",
+   "held: tag block not found in the text layer or in the OCR of this survey's scanned pages",
+   "held: tag line read only on scanned pages that cannot be tied to this survey by header date or tag set",
+   "held: tag line read in the tag column, but its start was not found in the words-column OCR",
+   "held: tag line read in two separate places in this survey's pages",
+   "held: possible personal name in the text (screen hit), not published"
+  ],
+  "G06": "rows whose survey event has no DSHS copy in the coverage file are held as no copy (53 v1 + 75 new); the one row with only a medicare.gov browser copy is held with that reason",
+  "G07": "every row with words names its copy (path and sha256 equal to the file in project files) and its pages. A text-layer page is bound by the form's own CCN and date (state copy reader, as v1). A scanned page is bound by one of three paths, named on the row: (a) header: the DSHS header index for that copy gives the page the row's survey date and the row's CCN (or no number was read, as match.py allows); a page with no date read, or a page the header index does not list at all, counts only when the nearest dated pages before and after it in the same copy are both bound to the row's survey this way; such an unlisted page is read by OCR like a scanned page; (b) continuation (v1's rule, unchanged): the state copy reader places the scanned page inside a citation begun on a text-layer page of the same form, and it is read only up to the first line that opens a different tag; (d) start page: for a row whose text-layer words begin 'Continued from page', the scanned page directly before its first page, bound by (a), read from the row's tag line in the words-column OCR to the first line that opens a different tag, and placed first; (c) tag set: the page lies in a run of the same copy's scanned pages (a run starts at a page whose tag column opens with F000 or carries a new header date, and pages with no date read stay in the run) whose tag column, read in order, gives exactly CMS's set of tags for the row's CCN and survey date, no other CMS survey of that home has the same set, and every CCN read in the run is the row's CCN. A citation that starts on a scanned page runs from the first bound page whose tag column shows the row's tag, through the following pages whose tag column opens with that tag, and its words start at that tag's line in the words-column OCR and stop at the first line that opens a different tag.",
+  "G08": "no published deficiency_text matches \\b(Mr|Mrs|Ms|Miss|Dr)\\.?\\s+[A-Z][a-z]+ ; a row that does is held with the screen reason",
+  "G09": "the SNF HCRIS FY2024 pharmacy-lines CSV is carried from v1 byte-identical",
+  "ocr": "rapidocr-onnxruntime, 200 dpi gray. Strip mode (tag column, x 18-78 pt) finds tag lines on scanned pages; left mode (left 286/612 of the page) reads the words. Form header and footer lines are dropped; a citation starts at its tag line and stops at the next line that opens a different tag. The engine's per-line scores are discarded.",
+  "tag_column_reading": "a tag line in the tag column is an optional F, an optional 0 and three digits at the start of the line; a line without the F counts only when its tag is one of CMS's tags for that CCN and survey date, or 000. The words-column OCR needs the F (v1's rule).",
+  "printed_grade": "text-layer pages: v1's rule (pdftotext -layout, the tag line, then 'SS = X' within 8 lines). Scanned start pages: the tag column OCR, the first 'SS=X' or 'S=X' within 3 lines after the tag line. Not found stays blank, never guessed; a difference from CMS is reported as found, no reason stated.",
+  "G10": "the builder run twice gives byte-identical files (replay)",
+  "begins_mid_citation": "true on a row whose words still begin 'Continued from page' after path (d) (start page not tied by (a), or its tag line not found in the words-column OCR): the words are published, and the field says the first page is missing. The 21 v1 rows with this gap are carried unchanged (G03)."
+ },
+ "traps": [
+  "no per-day or per-resident ratio",
+  "no prescriber or resident names; residents only by the report's own labels",
+  "no 'outlier', 'abnormal', 'N times', rank or score wording; homes listed in CCN order, never by count",
+  "no confidence figure from the OCR engine anywhere in the output",
+  "blank cost lines stay blank",
+  "a printed scope/severity that differs from the CMS file is reported as found, with no reason stated",
+  "the reason F758 stops in 2025 and F605 rises is not in the file and is not stated",
+  "v1 files are never changed"
+ ],
+ "amended_before_any_build": "2026-12-18 ~23:40 UTC, before any v2 builder existed or ran. Expected counts unchanged. G07 gains two binding paths and the held reasons gain three names, from what the first scanned pages showed: (1) 505236 EDMONDS CARE survey 2024-11-26: the DSHS header index reads 2025-01-24 on the form's first page and no date on pages 4-121, yet the form's tag column, read in order, gives exactly CMS's 30 tags for 2024-11-26 (550 ... 887); (2) 505318 LIFE CARE CENTER OF SKAGIT VALLEY survey 2026-05-15: the page image sits left of the usual position, so the tag column shows '0605' and 'S=E' without the F and the first S. (3) The v1 rule for scanned pages inside a citation begun on a text page is named here as path (b), unchanged.",
+ "amended_before_any_build_2": "2026-12-19 ~00:05 UTC, still before any v2 build ran. Expected counts unchanged. Path (a) now also covers a page the header index does not list at all, on the same terms as a page with no date read. Evidence: 505318 survey 2026-05-15 F605 runs over pages 11-18, but pages 14 and 17 carry a text layer whose characters map to the wrong letters, so neither the state copy reader nor the header index lists them; 505311 survey 2024-09-27 (Seattle Medical Post Acute Care, copy LK6N11) has F759 and F761 on pages the header index does not list (DSHS's own OCR layer, 'Free of Medication Error Rts 5 Prent or More'). Across the 209 rows the text pass could not find, 136 such pages sit between bound pages, in 16 copies.",
+ "amended_before_any_build_3": "2026-12-19 ~00:20 UTC, still before any v2 build ran. Expected counts unchanged. Adds path (d) 'start page' and the row field begins_mid_citation. Evidence: of the text-layer pass's 366 new rows with words, 57 begin 'Continued from page N'; in every one the PDF page just before is a scanned page (53 tied to the survey by the header index), where the citation's tag line and first words sit. The state copy reader gives that scanned page to the citation before it. v1 has the same gap in 21 of its 233 rows with words; those rows stay byte-identical in v2 (G03) and are listed in a dated correction note, to be completed in a later version under its own key."
+}

@@ -1,0 +1,3 @@
+Physician_NPI,Record_ID,Change_Type,Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID,Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name,Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name,Total_Amount_Invested_USDollars,Value_of_Interest,Terms_of_Interest,Interest_Held_by_Physician_or_an_Immediate_Family_Member,Dispute_Status_for_Publication,Program_Year,Payment_Publication_Date
+1427232925,1154246655,UNCHANGED,100000136573,"Spinal Simplicity, LLC","Spinal Simplicity, LLC",0.00,149473.67,Investment,Physician Covered Recipient,No,2024,06/30/2026
+1427232925,1154246657,UNCHANGED,100000136573,"Spinal Simplicity, LLC","Spinal Simplicity, LLC",0.00,71000.00,Investment,Immediate family member,No,2024,06/30/2026

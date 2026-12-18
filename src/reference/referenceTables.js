@@ -1,15 +1,16 @@
-// Reference tables (engine atlas.reference_tables 1.0.0).
+// Reference tables (engine atlas.reference_tables 1.1.0).
 //
 // A reference table is a file Atlas holds that describes facilities
-// but is not a stream of dated events, so it does not pass the
-// foundation gate as a lane: inspection-report copies and their
-// coverage, the inspectors' printed words, CMS quality measures, the
-// CMS Special Focus list, cost-report related-party lines. Each one
-// joins to the lanes by an official ID only (the CMS Certification
-// Number), never by name.
+// or prescribers but is not a stream of dated events, so it does not
+// pass the foundation gate as a lane: inspection-report copies and
+// their coverage, the inspectors' printed words, CMS quality measures,
+// the CMS Special Focus list, cost-report related-party lines, and the
+// shared pharmacy lane's tables. Each one joins by an official ID only
+// (the CMS Certification Number for a facility, the NPI for a
+// prescriber), never by name. A state-level table declares its state.
 //
-// Every table is pinned by the full sha256 of the file the Atlas lane
-// filed. loadReferenceTable() refuses a file whose bytes differ, a
+// Every table is pinned by the full sha256 of the file its lane
+// filed. loadReferenceRows() refuses a file whose bytes differ, a
 // file missing a declared column, and a file with two rows under one
 // key, so a table can never change under a sealed result unnoticed.
 // A corrected file is a new table version with a new pin; the old pin
@@ -18,13 +19,28 @@
 // Labels travel with the rows: OCR text is "OCR, not checkable";
 // a CMS label or rating is a claim to be tested against the record,
 // never a description of a home (Alexander's rule, 2026-12-18).
+//
+// 1.1.0 (2026-12-18): adds npi_field, the by_npi index and
+// referencesForNpi(), so the pharmacy lane's prescriber tables join by
+// NPI as facility tables join by CCN. A blank ID is no longer indexed
+// (none of the 1.0.0 tables has one, so their receipts are unchanged
+// apart from the engine version). Registers the pharmacy lane's 12
+// published tables, on Alexander's go of 2026-12-18 19:49 UTC (step 5
+// of the lane plan). Prescribers are named (decided 04:49 UTC);
+// patients never appear in any table. Also registers the lane's
+// hospital drug citations (step 7), a CCN table like the others, and
+// its WA Medicaid drug rows (step 8), a WA state-level table: new
+// tables, no engine change. The 53-state SDUD totals file is not
+// registered: state-level tables here join by the constant WA.
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-export const REFERENCE_ENGINE = Object.freeze({ engine_id: 'atlas.reference_tables', engine_version: '1.0.0' });
+export const REFERENCE_ENGINE = Object.freeze({ engine_id: 'atlas.reference_tables', engine_version: '1.1.0' });
 
-const T = (table) => Object.freeze({ ...table, columns: Object.freeze(table.columns), key_fields: Object.freeze(table.key_fields), required_values: Object.freeze(table.required_values ?? {}) });
+const T = (table) => Object.freeze({ npi_field: null, ...table, columns: Object.freeze(table.columns), key_fields: Object.freeze(table.key_fields), required_values: Object.freeze(table.required_values ?? {}) });
+
+const PHARMACY = 'pharmacy-lane'; // project files folder of the shared pharmacy lane
 
 export const REFERENCE_TABLES = Object.freeze([
   T({
@@ -179,6 +195,191 @@ export const REFERENCE_TABLES = Object.freeze([
     labels: { federal_fiscal_year: 'two counts side by side; no rate, ratio or benchmark is computed (the two sources count different things)' },
     limits: 'State totals only: federal law (45 CFR 1324.11(e)(3)) keeps ombudsman records by facility confidential. v2 corrects v1 by adding FFY2027.',
   }),
+  // Shared pharmacy lane (owner: the thread "Build independent pharmaceutical lane"). Each file sits in the
+  // release where it first appeared; later releases carry the same bytes (pharmacy-lane/README.md).
+  T({
+    table_id: 'pharmacy_nh_drug_citations_wa',
+    label: 'WA nursing-home citations for F605/F756/F757/F758 (CMS Nov 2026 release), with the inspectors\' printed words where held',
+    project_file: `${PHARMACY}/wa-2026-12-v1/nursing-homes/wa-f605-f756-f757-f758-citations-verbatim.jsonl`,
+    sha256: '6a236e899ce4805881f07a634e78460519606e074e44d472eee768349024261d',
+    format: 'jsonl',
+    ccn_field: 'ccn',
+    key_fields: ['ccn', 'survey_date', 'tag'],
+    columns: ['ccn', 'survey_date', 'tag', 'cms_tag', 'cms_scope_severity', 'status', 'source', 'pdf_path', 'pdf_sha256', 'pages', 'scanned_pages_not_read', 'printed_scope_severity', 'printed_grade_matches_cms', 'segments', 'deficiency_text', 'extractor', 'printed_grade_source'],
+    labels: { status: "'text layer' is checkable against the PDF; 'mixed (text layer + OCR)' is OCR, not checkable; 'held: ...' rows have no words yet and give the reason" },
+    limits: 'PHARMACY_LANE_KEY_v0.1, 9/9. 368 citations at 159 of 193 homes; words for 233, 135 held with reasons. Residents appear only by the report\'s own labels. Tag meanings are CMS\'s Deficiency Description.',
+  }),
+  T({
+    table_id: 'pharmacy_snf_hcris_drug_lines_wa',
+    label: 'Cost report Worksheet A column 7, lines 11 (pharmacy) and 49 (drugs charged to patients), WA SNFs, FY2024 file',
+    project_file: `${PHARMACY}/wa-2026-12-v1/nursing-homes/wa-snf-hcris-fy2024-pharmacy-lines.csv`,
+    sha256: 'a8c7c030a212be0fdac03e41cad66c77caf57e502ef4ebceb9fb14b44bd6c4ec',
+    format: 'csv',
+    ccn_field: 'ccn',
+    key_fields: ['report_record_number'],
+    columns: ['ccn', 'provider_name', 'report_record_number', 'fy_begin', 'fy_end', 'report_status_code', 'wkst_A_line11_pharmacy_col7', 'wkst_A_line49_drugs_charged_to_patients_col7'],
+    labels: {},
+    limits: 'Records as filed; a blank line stays blank. 194 reports for 185 homes (some homes filed twice). CMS HCRIS SNF10FY2024.ZIP (sha256 a9937de2...).',
+  }),
+  T({
+    table_id: 'pharmacy_prescribers_partd_wa_2024',
+    label: 'WA Part D prescribers, data year 2024 (CMS Part D Prescribers by Provider), named, with CMS\'s own counts',
+    project_file: `${PHARMACY}/wa-2026-12-v1/prescribers/wa-prescribers-partd-2024.csv`,
+    sha256: '68070431e0c886b3518970802508106869864ab512b2db1154767559d5ab86ca',
+    format: 'csv',
+    ccn_field: null,
+    npi_field: 'Prscrbr_NPI',
+    key_fields: ['Prscrbr_NPI'],
+    columns: ['Prscrbr_NPI', 'Prscrbr_Last_Org_Name', 'Prscrbr_First_Name', 'Prscrbr_Crdntls', 'Prscrbr_Type', 'Prscrbr_City', 'Prscrbr_Zip5', 'Tot_Clms', 'Tot_Benes', 'Opioid_Tot_Clms', 'Opioid_Tot_Benes', 'Opioid_LA_Tot_Clms', 'Antpsyct_GE65_Sprsn_Flag', 'Antpsyct_GE65_Tot_Clms', 'Antpsyct_GE65_Bene_Suprsn_Flag', 'Antpsyct_GE65_Tot_Benes'],
+    labels: { Tot_Benes: 'a blank count is CMS suppression (1 to 10), never zero' },
+    limits: 'PRESCRIBER_LANE_KEY_v0.1, 7/7. 33,339 WA individuals. Part D covers outpatient and discharge prescriptions under Medicare drug plans only. Same bytes carried in v2 and v3.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_facility_links_wa',
+    label: 'WA prescribers linked to WA psychiatric hospitals and nursing homes by official ID (reassignment Group PAC ID = facility enrollment ASSOCIATE ID)',
+    project_file: `${PHARMACY}/wa-2026-12-v1/prescribers/wa-prescriber-facility-links.csv`,
+    sha256: '58ce1d32a1f2b563777b927f2b40b80b18582084d6279a53ccf2ff6a63dc385f',
+    format: 'csv',
+    ccn_field: 'facility_ccn',
+    npi_field: 'prescriber_npi',
+    key_fields: ['prescriber_npi', 'group_enrollment_id', 'facility_ccn'],
+    columns: ['prescriber_npi', 'prescriber_name', 'prescriber_type', 'group_pac_id', 'group_enrollment_id', 'group_legal_business_name', 'facility_ccn', 'facility_name_as_listed', 'facility_kind', 'cms_record_type', 'link'],
+    labels: { link: 'CMS record type as the CMS dictionary defines it (Reassignment = benefits reassigned; Physician Assistant = employment); a link never shows where the prescriber works or which patients they treat' },
+    limits: '962 links; only 4 of 193 homes link at all, so no link proves nothing. Reassignment file 2026-12-01 release. Same bytes carried in v2 and v3.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_address_links_wa',
+    label: 'WA prescribers whose NPPES address key equals a WA psychiatric hospital or nursing home address (shared detail)',
+    project_file: `${PHARMACY}/wa-2026-12-v2/prescribers/wa-prescriber-address-links.csv`,
+    sha256: '2187d97e0e4708c7c3198b7a034f3600d00c792e182b1eceed564c772dd1b8f1',
+    format: 'csv',
+    ccn_field: 'facility_ccn',
+    npi_field: 'prescriber_npi',
+    key_fields: ['prescriber_npi', 'facility_ccn'],
+    columns: ['prescriber_npi', 'name_in_nppes', 'credential_in_nppes', 'taxonomies_matched', 'facility_ccn', 'facility_name_as_listed', 'facility_kind', 'facility_street_as_listed', 'facility_city_as_listed', 'nppes_location_kind', 'nppes_location_line_1', 'nppes_location_city', 'address_key', 'link_basis', 'link'],
+    required_values: { link_basis: 'shared_detail' },
+    labels: { link_basis: 'every row is an address match: shared detail, not identity; never a finding until an official ID ties them' },
+    limits: 'PRESCRIBER_LANE_KEY_v0.2, 15/15. 585 rows (557 at 30 of 36 roster hospitals, 28 at 11 of 193 homes). NPPES December 2026. Same bytes carried in v3.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_flagged_drugs_wa_2024',
+    label: 'CMS-flagged antipsychotic and opioid Part D by-drug rows (2024) for the WA prescribers linked to a facility',
+    project_file: `${PHARMACY}/wa-2026-12-v2/prescribers/wa-linked-prescribers-flagged-drugs-2024.csv`,
+    sha256: '377c11005ebc4fddab5d92a68cd9093fa1318cb958a0204351122ef9a5a78958',
+    format: 'csv',
+    ccn_field: 'facility_ccns_by_official_id',
+    ccn_list_separator: '|',
+    npi_field: 'Prscrbr_NPI',
+    key_fields: ['Prscrbr_NPI', 'Brnd_Name', 'Gnrc_Name'],
+    columns: ['Prscrbr_NPI', 'Prscrbr_Last_Org_Name', 'Prscrbr_First_Name', 'Prscrbr_City', 'Prscrbr_Type', 'Brnd_Name', 'Gnrc_Name', 'Tot_Clms', 'Tot_30day_Fills', 'Tot_Day_Suply', 'Tot_Drug_Cst', 'Tot_Benes', 'GE65_Sprsn_Flag', 'GE65_Tot_Clms', 'GE65_Tot_30day_Fills', 'GE65_Tot_Drug_Cst', 'GE65_Tot_Day_Suply', 'GE65_Bene_Sprsn_Flag', 'GE65_Tot_Benes', 'cms_drug_flag', 'link_basis', 'facility_ccns_by_official_id', 'facility_ccns_by_shared_address'],
+    labels: { cms_drug_flag: 'CMS\'s own drug flag (antipsychotic or opioid) from its Part D drug lists', facility_ccns_by_official_id: 'indexed by CCN; facility_ccns_by_shared_address is shared detail and is not indexed' },
+    limits: '1,875 rows for 1,403 linked prescribers. CMS publishes a by-drug row only with 11 or more claims, so a missing row does not mean never prescribed. Same bytes carried in v3.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_rates_wa_2024',
+    label: 'Each WA prescriber\'s CMS opioid rate, opioid claims per opioid patient and antipsychotic (65+) claims per patient, beside the WA median for the same CMS specialty',
+    project_file: `${PHARMACY}/wa-2026-12-v3/prescribers/wa-prescriber-rates-2024.csv`,
+    sha256: 'dbe9a063ea544b95a024c291edd51dd6cc2a6fd5b371a8b911d71ba6bf1a0d31',
+    format: 'csv',
+    ccn_field: null,
+    npi_field: 'Prscrbr_NPI',
+    key_fields: ['Prscrbr_NPI'],
+    columns: ['Prscrbr_NPI', 'Prscrbr_Last_Org_Name', 'Prscrbr_First_Name', 'Prscrbr_Crdntls', 'Prscrbr_Type', 'Prscrbr_City', 'opioid_prescribing_rate_cms', 'wa_specialty_median_opioid_prescribing_rate_cms', 'wa_specialty_prescribers_with_a_value_opioid_prescribing_rate_cms', 'opioid_claims_per_opioid_patient', 'wa_specialty_median_opioid_claims_per_opioid_patient', 'wa_specialty_prescribers_with_a_value_opioid_claims_per_opioid_patient', 'antipsychotic_ge65_claims_per_patient', 'wa_specialty_median_antipsychotic_ge65_claims_per_patient', 'wa_specialty_prescribers_with_a_value_antipsychotic_ge65_claims_per_patient'],
+    labels: { wa_specialty_median_opioid_prescribing_rate_cms: 'two numbers side by side; no rank, difference or ratio is computed, and a value above the median is not a finding' },
+    limits: 'PRESCRIBER_LANE_KEY_v0.3, 9/9. No median for a specialty with fewer than 11 values. A CMS blank stays blank.',
+  }),
+  T({
+    table_id: 'pharmacy_specialty_medians_wa_2024',
+    label: 'WA medians by CMS specialty for the three prescriber rate measures, data year 2024 (state context only)',
+    project_file: `${PHARMACY}/wa-2026-12-v3/prescribers/wa-specialty-medians-2024.csv`,
+    sha256: '62a801a6f1cc70433ae38fafc0d3dda16857548238513646a70f3ce379f53f8b',
+    format: 'csv',
+    ccn_field: null,
+    join_field: 'state',
+    join_constant: 'WA',
+    key_fields: ['Prscrbr_Type', 'measure'],
+    columns: ['Prscrbr_Type', 'measure', 'prescribers_with_a_value', 'wa_specialty_median'],
+    labels: { wa_specialty_median: 'blank when fewer than 11 prescribers have a value' },
+    limits: 'PRESCRIBER_LANE_KEY_v0.3. 209 rows.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_industry_payments_wa_2024',
+    label: 'Each WA prescriber\'s CMS Open Payments records for 2024 (general, research, ownership), beside their Part D rates',
+    project_file: `${PHARMACY}/wa-2026-12-v1/industry-payments/wa-prescriber-industry-payments-2024.csv`,
+    sha256: 'f42280c40b2634f47c99d9ef2fccd00f059123e2299f5824c4aab462f0540918',
+    format: 'csv',
+    ccn_field: null,
+    npi_field: 'Prscrbr_NPI',
+    key_fields: ['Prscrbr_NPI'],
+    columns: ['Prscrbr_NPI', 'Prscrbr_Last_Org_Name', 'Prscrbr_First_Name', 'Prscrbr_Crdntls', 'Prscrbr_Type', 'Prscrbr_City', 'general_payment_records', 'general_payment_total_usd', 'general_paying_companies', 'general_records_naming_a_drug_or_biological', 'research_records_as_recipient', 'research_total_usd_as_recipient', 'research_records_named_as_investigator', 'ownership_records', 'ownership_total_invested_usd', 'ownership_value_of_interest_usd', 'opioid_prescribing_rate_cms', 'wa_specialty_median_opioid_prescribing_rate_cms', 'wa_specialty_prescribers_with_a_value_opioid_prescribing_rate_cms', 'opioid_claims_per_opioid_patient', 'wa_specialty_median_opioid_claims_per_opioid_patient', 'wa_specialty_prescribers_with_a_value_opioid_claims_per_opioid_patient', 'antipsychotic_ge65_claims_per_patient', 'wa_specialty_median_antipsychotic_ge65_claims_per_patient', 'wa_specialty_prescribers_with_a_value_antipsychotic_ge65_claims_per_patient'],
+    labels: { general_payment_total_usd: 'blank when there is no published record: some payments are excluded from reporting (42 CFR 403.904(i)), so no record is not proof of no money', general_payment_records: 'CMS: a financial tie does not necessarily indicate an improper relationship' },
+    limits: 'PRESCRIBER_PAYMENTS_KEY_v0.1, 15/15. Joined by NPI only. Open Payments program year 2024, publication of 2026-06-30.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_general_payments_wa_2024',
+    label: 'CMS Open Payments 2024 general payment records for WA Part D prescribers (one row per record)',
+    project_file: `${PHARMACY}/wa-2026-12-v1/industry-payments/wa-prescriber-general-payments-2024.csv`,
+    sha256: 'bb65b6c720d7dd85178a015f6a268bf5e212b78d8c0714bed4f2d54d3c47c0ec',
+    format: 'csv',
+    ccn_field: null,
+    npi_field: 'Covered_Recipient_NPI',
+    key_fields: ['Record_ID'],
+    columns: ['Covered_Recipient_NPI', 'Record_ID', 'Change_Type', 'Covered_Recipient_Type', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name', 'Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name', 'Total_Amount_of_Payment_USDollars', 'Date_of_Payment', 'Number_of_Payments_Included_in_Total_Amount', 'Form_of_Payment_or_Transfer_of_Value', 'Nature_of_Payment_or_Transfer_of_Value', 'City_of_Travel', 'State_of_Travel', 'Country_of_Travel', 'Physician_Ownership_Indicator', 'Third_Party_Payment_Recipient_Indicator', 'Name_of_Third_Party_Entity_Receiving_Payment_or_Transfer_of_Value', 'Charity_Indicator', 'Third_Party_Equals_Covered_Recipient_Indicator', 'Dispute_Status_for_Publication', 'Related_Product_Indicator', 'Covered_or_Noncovered_Indicator_1', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_1', 'Product_Category_or_Therapeutic_Area_1', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_1', 'Associated_Drug_or_Biological_NDC_1', 'Associated_Device_or_Medical_Supply_PDI_1', 'Covered_or_Noncovered_Indicator_2', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_2', 'Product_Category_or_Therapeutic_Area_2', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_2', 'Associated_Drug_or_Biological_NDC_2', 'Associated_Device_or_Medical_Supply_PDI_2', 'Covered_or_Noncovered_Indicator_3', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_3', 'Product_Category_or_Therapeutic_Area_3', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_3', 'Associated_Drug_or_Biological_NDC_3', 'Associated_Device_or_Medical_Supply_PDI_3', 'Covered_or_Noncovered_Indicator_4', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_4', 'Product_Category_or_Therapeutic_Area_4', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_4', 'Associated_Drug_or_Biological_NDC_4', 'Associated_Device_or_Medical_Supply_PDI_4', 'Covered_or_Noncovered_Indicator_5', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_5', 'Product_Category_or_Therapeutic_Area_5', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_5', 'Associated_Drug_or_Biological_NDC_5', 'Associated_Device_or_Medical_Supply_PDI_5', 'Program_Year', 'Payment_Publication_Date'],
+    labels: { Nature_of_Payment_or_Transfer_of_Value: 'CMS\'s own category, as printed' },
+    limits: '132,078 records for 11,358 prescribers. CMS columns as printed; no recipient address or Contextual_Information.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_research_payments_wa_2024',
+    label: 'CMS Open Payments 2024 research records naming a WA Part D prescriber as recipient or principal investigator (one row per record and role)',
+    project_file: `${PHARMACY}/wa-2026-12-v1/industry-payments/wa-prescriber-research-payments-2024.csv`,
+    sha256: '3a3bed9c319005832a8c6467b374b9897f58036276c64f8479cab62f2c1e2943',
+    format: 'csv',
+    ccn_field: 'Teaching_Hospital_CCN',
+    npi_field: 'Prscrbr_NPI',
+    key_fields: ['Prscrbr_NPI', 'Record_ID', 'role'],
+    columns: ['Prscrbr_NPI', 'role', 'Record_ID', 'Change_Type', 'Covered_Recipient_Type', 'Covered_Recipient_NPI', 'Noncovered_Recipient_Entity_Name', 'Teaching_Hospital_CCN', 'Teaching_Hospital_Name', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name', 'Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name', 'Total_Amount_of_Payment_USDollars', 'Date_of_Payment', 'Form_of_Payment_or_Transfer_of_Value', 'Expenditure_Category1', 'Expenditure_Category2', 'Expenditure_Category3', 'Expenditure_Category4', 'Expenditure_Category5', 'Expenditure_Category6', 'Preclinical_Research_Indicator', 'Name_of_Study', 'ClinicalTrials_Gov_Identifier', 'Research_Information_Link', 'Dispute_Status_for_Publication', 'Related_Product_Indicator', 'Covered_or_Noncovered_Indicator_1', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_1', 'Product_Category_or_Therapeutic_Area_1', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_1', 'Associated_Drug_or_Biological_NDC_1', 'Associated_Device_or_Medical_Supply_PDI_1', 'Covered_or_Noncovered_Indicator_2', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_2', 'Product_Category_or_Therapeutic_Area_2', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_2', 'Associated_Drug_or_Biological_NDC_2', 'Associated_Device_or_Medical_Supply_PDI_2', 'Covered_or_Noncovered_Indicator_3', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_3', 'Product_Category_or_Therapeutic_Area_3', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_3', 'Associated_Drug_or_Biological_NDC_3', 'Associated_Device_or_Medical_Supply_PDI_3', 'Covered_or_Noncovered_Indicator_4', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_4', 'Product_Category_or_Therapeutic_Area_4', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_4', 'Associated_Drug_or_Biological_NDC_4', 'Associated_Device_or_Medical_Supply_PDI_4', 'Covered_or_Noncovered_Indicator_5', 'Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_5', 'Product_Category_or_Therapeutic_Area_5', 'Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_5', 'Associated_Drug_or_Biological_NDC_5', 'Associated_Device_or_Medical_Supply_PDI_5', 'Program_Year', 'Payment_Publication_Date'],
+    labels: { role: 'principal_investigator_N: the money went to the record\'s recipient (often an institution), not to the prescriber', Teaching_Hospital_CCN: 'the teaching hospital that received the payment, indexed by CCN' },
+    limits: '11,261 rows. Context_of_Research not carried.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_ownership_interests_wa_2024',
+    label: 'CMS Open Payments 2024 ownership and investment interests held by WA Part D prescribers (or an immediate family member) in drug and device companies',
+    project_file: `${PHARMACY}/wa-2026-12-v1/industry-payments/wa-prescriber-ownership-interests-2024.csv`,
+    sha256: 'f7c53de8110aa4a4b0608cb77d90350c05b45fe96c175d7cf3fc2040e10c0fc4',
+    format: 'csv',
+    ccn_field: null,
+    npi_field: 'Physician_NPI',
+    key_fields: ['Record_ID'],
+    columns: ['Physician_NPI', 'Record_ID', 'Change_Type', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID', 'Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name', 'Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name', 'Total_Amount_Invested_USDollars', 'Value_of_Interest', 'Terms_of_Interest', 'Interest_Held_by_Physician_or_an_Immediate_Family_Member', 'Dispute_Status_for_Publication', 'Program_Year', 'Payment_Publication_Date'],
+    labels: { Interest_Held_by_Physician_or_an_Immediate_Family_Member: 'as CMS prints it; the family member is never named' },
+    limits: '73 records for 70 prescribers.',
+  }),
+  T({
+    table_id: 'pharmacy_hospital_drug_citations_wa',
+    label: 'WA hospital CMS-2567 citations under the drug provisions (42 CFR 482.23(c), 482.25, 485.618(b)(1), 485.635(a)(3)(iv), (a)(3)(v), (d)(3)), QCOR file 2010 to 2026, with the statement text',
+    project_file: `${PHARMACY}/wa-2026-12-v1/hospitals/wa-hospital-drug-citations.csv`,
+    sha256: 'c49828bd0c3b66327e4f3e26725cad4f3d33ac127308cf7e14beb75b894196d4',
+    format: 'csv',
+    ccn_field: 'ccn',
+    key_fields: ['ccn', 'survey_event_id', 'deficiency_tag'],
+    columns: ['ccn', 'facility_name', 'hospital_subtype', 'city', 'survey_event_id', 'survey_date', 'survey_type', 'deficiency_tag', 'cms_deficiency_description', 'deficiency_tag_type', 'provision', 'statement_text', 'status'],
+    labels: { provision: "the lane's mapping from tag to regulation; each tag's citations quote that provision's text", status: "'published', or 'held: ...' (the nursing-home name screen hit; text left blank, row counted)" },
+    limits: 'HOSPITAL_DRUG_CITATIONS_KEY_v0.1, 17/17. 242 citations at 74 hospitals. QCOR files a citation under the whole hospital\'s CCN, so a psychiatric unit inside a general hospital is not separable. No severity column in the hospital file. Patients appear only by the report\'s own labels.',
+  }),
+  T({
+    table_id: 'pharmacy_medicaid_sdud_wa_2024',
+    label: 'CMS State Drug Utilization Data 2024, every WA row (by NDC, quarter, fee-for-service or managed care), with the FDA NDC Directory record and drug group for each NDC (state context only)',
+    project_file: `${PHARMACY}/wa-2026-12-v1/medicaid-sdud/wa-medicaid-sdud-2024-by-ndc.csv`,
+    sha256: '5e7f0d8d4c84906531d2e5be7a798306112b14ad3b8ddfa7cda0bc311c402599',
+    format: 'csv',
+    ccn_field: null,
+    join_field: 'state',
+    join_constant: 'WA',
+    key_fields: ['NDC', 'Utilization Type', 'Quarter'],
+    columns: ['Utilization Type', 'State', 'NDC', 'Labeler Code', 'Product Code', 'Package Size', 'Year', 'Quarter', 'Suppression Used', 'Product Name', 'Units Reimbursed', 'Number of Prescriptions', 'Total Amount Reimbursed', 'Medicaid Amount Reimbursed', 'Non Medicaid Amount Reimbursed', 'fda_record', 'fda_proprietary_name', 'fda_nonproprietary_name', 'fda_substance_name', 'fda_pharm_classes', 'fda_dea_schedule', 'lane_groups'],
+    labels: { lane_groups: "from FDA's Established Pharmacologic Class terms on the NDC's record, never a drug name; an NDC can be in two groups", 'Suppression Used': "'true' rows have prescriptions and dollars blanked by CMS: blank, never zero" },
+    limits: 'MEDICAID_SDUD_KEY_v0.1, 13/13. 105,898 rows, 55,882 suppressed. Amounts before rebates. No prescriber, pharmacy, facility or patient. No per-enrollee figure (no enrollment held).',
+  }),
 ]);
 
 export function referenceTable(tableId) {
@@ -212,8 +413,9 @@ export function parseCsvText(textIn) {
 }
 
 // bytes: the file's contents (Buffer). table: a registry entry (tests
-// may pass an entry pinned to a fixture). Returns rows, rows by CCN
-// and a receipt; throws on any mismatch.
+// may pass an entry pinned to a fixture). Returns rows, rows by CCN,
+// rows by NPI and a receipt; throws on any mismatch. A blank ID is
+// not indexed.
 export function loadReferenceRows(table, bytes) {
   const sha = createHash('sha256').update(bytes).digest('hex');
   if (sha !== table.sha256) throw new Error(`reference_table_sha256_mismatch: ${table.table_id} expected ${table.sha256} got ${sha}`);
@@ -226,6 +428,7 @@ export function loadReferenceRows(table, bytes) {
   if (missing.length) throw new Error(`reference_table_column_missing: ${table.table_id} ${missing.join(',')}`);
   const seen = new Map();
   const byCcn = new Map();
+  const byNpi = new Map();
   rows.forEach((row, i) => {
     const key = table.key_fields.map((f) => String(row[f] ?? '').trim()).join('|');
     if (seen.has(key)) throw new Error(`reference_table_duplicate_key: ${table.table_id} ${key} (rows ${seen.get(key)} and ${i})`);
@@ -234,18 +437,21 @@ export function loadReferenceRows(table, bytes) {
       if (String(row[field] ?? '') !== wanted) throw new Error(`reference_table_required_value: ${table.table_id} row ${i} ${field}=${row[field]}`);
     }
     const raw = table.ccn_field ? String(row[table.ccn_field] ?? '').trim() : '';
-    const ccns = table.ccn_list_separator ? raw.split(table.ccn_list_separator).map((c) => c.trim()).filter(Boolean) : [raw];
-    for (const ccn of table.ccn_field ? ccns : []) {
+    const ccns = table.ccn_list_separator ? raw.split(table.ccn_list_separator).map((c) => c.trim()) : [raw];
+    for (const ccn of table.ccn_field ? ccns.filter(Boolean) : []) {
       if (!byCcn.has(ccn)) byCcn.set(ccn, []);
       byCcn.get(ccn).push(row);
     }
+    const npi = table.npi_field ? String(row[table.npi_field] ?? '').trim() : '';
+    if (npi) {
+      if (!byNpi.has(npi)) byNpi.set(npi, []);
+      byNpi.get(npi).push(row);
+    }
   });
-  return {
-    table_id: table.table_id,
-    rows,
-    by_ccn: byCcn,
-    receipt: { table_id: table.table_id, project_file: table.project_file, sha256: sha, rows: rows.length, ccns: byCcn.size, engine: REFERENCE_ENGINE },
-  };
+  const receipt = { table_id: table.table_id, project_file: table.project_file, sha256: sha, rows: rows.length, ccns: byCcn.size };
+  if (table.npi_field) receipt.npis = byNpi.size;
+  receipt.engine = REFERENCE_ENGINE;
+  return { table_id: table.table_id, rows, by_ccn: byCcn, by_npi: byNpi, receipt };
 }
 
 export function loadReferenceTable(tableId, path) {
@@ -263,5 +469,18 @@ export function referencesForCcn(ccn, loaded) {
     ccn: String(ccn),
     tables: out,
     not_loaded: REFERENCE_TABLES.map((t) => t.table_id).filter((id) => !(id in out)),
+  };
+}
+
+// For one NPI, the rows each loaded table holds, kept apart in the same
+// way: an NPI-keyed table that was loaded and has no row gives an empty
+// list; a table without an NPI field is not asked.
+export function referencesForNpi(npi, loaded) {
+  const out = {};
+  for (const t of loaded) if (referenceTable(t.table_id).npi_field) out[t.table_id] = t.by_npi.get(String(npi)) ?? [];
+  return {
+    npi: String(npi),
+    tables: out,
+    not_loaded: REFERENCE_TABLES.filter((t) => t.npi_field).map((t) => t.table_id).filter((id) => !(id in out)),
   };
 }

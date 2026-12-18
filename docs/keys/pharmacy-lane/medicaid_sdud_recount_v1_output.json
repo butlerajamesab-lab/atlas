@@ -1,0 +1,2169 @@
+{
+ "C01_cms_partd_flags_vs_fda_groups_first_word": {
+  "antipsychotic": {
+   "both": [
+    "aripiprazole",
+    "asenapine",
+    "brexpiprazole",
+    "cariprazine",
+    "clozapine",
+    "haloperidol",
+    "iloperidone",
+    "lumateperone",
+    "lurasidone",
+    "molindone",
+    "olanzapine",
+    "paliperidone",
+    "pimavanserin",
+    "pimozide",
+    "quetiapine",
+    "risperidone",
+    "thiothixene",
+    "ziprasidone"
+   ],
+   "cms_only": [
+    "chlorpromazine",
+    "fluphenazine",
+    "loxapine",
+    "perphenazine",
+    "thioridazine",
+    "trifluoperazine",
+    "xanomeline"
+   ],
+   "fda_only": []
+  },
+  "opioid": {
+   "both": [
+    "acetaminophen",
+    "buprenorphine",
+    "codeine",
+    "fentanyl",
+    "hydrocodone",
+    "hydromorphone",
+    "methadone",
+    "morphine",
+    "oxycodone",
+    "oxymorphone",
+    "tapentadol",
+    "tramadol"
+   ],
+   "cms_only": [
+    "butalbit"
+   ],
+   "fda_only": [
+    "butalbital",
+    "butorphanol",
+    "dimethicone",
+    "eluxadoline",
+    "guaifenesin",
+    "levorphanol",
+    "loperamide",
+    "meperidine",
+    "nalbuphine",
+    "pentazocine",
+    "promethazine",
+    "remifentanil",
+    "sufentanil"
+   ]
+  }
+ },
+ "F01_fda_map": {
+  "excluded_ndc_already_mapped": 4372,
+  "excluded_ndc_mapped": 383524,
+  "excluded_package_code_not_10_digit_ndc": 100,
+  "listed_ndc_already_mapped": 4,
+  "listed_ndc_mapped": 220354
+ },
+ "F02_wa_ndcs_and_rx_by_fda_record": {
+  "excluded record, no class": [
+   2906,
+   421092
+  ],
+  "listed record, class printed": [
+   17894,
+   11811933
+  ],
+  "listed record, no class": [
+   1640,
+   981378
+  ],
+  "no FDA record": [
+   974,
+   93084
+  ]
+ },
+ "F03_fda_ndcs_in_more_than_one_group_by_combination": {
+  "fda_epc_opioid_agonist|fda_epc_opioid_antagonist": 168,
+  "fda_epc_opioid_antagonist|fda_epc_antipsychotic": 8
+ },
+ "F04_wa_rx_by_group_combination": {
+  "fda_epc_opioid_agonist|fda_epc_opioid_antagonist": 218113,
+  "fda_epc_opioid_antagonist|fda_epc_antipsychotic": 1464
+ },
+ "G02_wa_by_group_ndcs_rows_suppressed_rx_total": {
+  "fda_epc_antipsychotic": [
+   774,
+   3999,
+   1871,
+   446679,
+   "78993423.82"
+  ],
+  "fda_epc_opioid_agonist": [
+   573,
+   2542,
+   1205,
+   636084,
+   "86636149.41"
+  ],
+  "fda_epc_opioid_antagonist": [
+   103,
+   516,
+   216,
+   260212,
+   "56180806.92"
+  ]
+ },
+ "G03_state_by_group_rows_suppressed_rx_total": {
+  "AK|fda_epc_antipsychotic": [
+   1789,
+   852,
+   45189,
+   "10097832.27"
+  ],
+  "AK|fda_epc_opioid_agonist": [
+   1197,
+   676,
+   64065,
+   "12327919.57"
+  ],
+  "AK|fda_epc_opioid_antagonist": [
+   255,
+   113,
+   29922,
+   "4115406.02"
+  ],
+  "AL|fda_epc_antipsychotic": [
+   2647,
+   814,
+   216002,
+   "77466946.06"
+  ],
+  "AL|fda_epc_opioid_agonist": [
+   1552,
+   726,
+   157673,
+   "21498242.20"
+  ],
+  "AL|fda_epc_opioid_antagonist": [
+   267,
+   128,
+   38382,
+   "21973199.43"
+  ],
+  "AR|fda_epc_antipsychotic": [
+   4131,
+   1819,
+   156915,
+   "29198927.06"
+  ],
+  "AR|fda_epc_opioid_agonist": [
+   1992,
+   1128,
+   166252,
+   "11294310.27"
+  ],
+  "AR|fda_epc_opioid_antagonist": [
+   311,
+   185,
+   27511,
+   "8269720.14"
+  ],
+  "AZ|fda_epc_antipsychotic": [
+   3513,
+   1500,
+   601315,
+   "158482469.80"
+  ],
+  "AZ|fda_epc_opioid_agonist": [
+   2486,
+   1140,
+   769664,
+   "57823652.50"
+  ],
+  "AZ|fda_epc_opioid_antagonist": [
+   464,
+   151,
+   410887,
+   "46209298.10"
+  ],
+  "CA|fda_epc_antipsychotic": [
+   4585,
+   1402,
+   2473582,
+   "732297993.83"
+  ],
+  "CA|fda_epc_opioid_agonist": [
+   3914,
+   1559,
+   2481861,
+   "175203319.48"
+  ],
+  "CA|fda_epc_opioid_antagonist": [
+   632,
+   265,
+   439259,
+   "107736384.65"
+  ],
+  "CO|fda_epc_antipsychotic": [
+   4072,
+   1730,
+   304190,
+   "81768472.93"
+  ],
+  "CO|fda_epc_opioid_agonist": [
+   2667,
+   1289,
+   412072,
+   "42480963.72"
+  ],
+  "CO|fda_epc_opioid_antagonist": [
+   511,
+   174,
+   120934,
+   "15463340.76"
+  ],
+  "CT|fda_epc_antipsychotic": [
+   2599,
+   784,
+   336646,
+   "99721281.14"
+  ],
+  "CT|fda_epc_opioid_agonist": [
+   1740,
+   653,
+   302964,
+   "58123738.14"
+  ],
+  "CT|fda_epc_opioid_antagonist": [
+   302,
+   113,
+   117493,
+   "41713714.33"
+  ],
+  "DC|fda_epc_antipsychotic": [
+   3417,
+   2103,
+   70345,
+   "12992717.33"
+  ],
+  "DC|fda_epc_opioid_agonist": [
+   1939,
+   1324,
+   53933,
+   "4846768.93"
+  ],
+  "DC|fda_epc_opioid_antagonist": [
+   353,
+   231,
+   11724,
+   "4477312.65"
+  ],
+  "DE|fda_epc_antipsychotic": [
+   2327,
+   1224,
+   86650,
+   "14021928.05"
+  ],
+  "DE|fda_epc_opioid_agonist": [
+   1655,
+   962,
+   115360,
+   "10313793.79"
+  ],
+  "DE|fda_epc_opioid_antagonist": [
+   341,
+   154,
+   54867,
+   "6021190.29"
+  ],
+  "FL|fda_epc_antipsychotic": [
+   5048,
+   1885,
+   756252,
+   "151815733.98"
+  ],
+  "FL|fda_epc_opioid_agonist": [
+   2679,
+   1319,
+   524003,
+   "27519239.10"
+  ],
+  "FL|fda_epc_opioid_antagonist": [
+   459,
+   201,
+   61138,
+   "19612787.27"
+  ],
+  "GA|fda_epc_antipsychotic": [
+   4720,
+   1701,
+   412640,
+   "84729656.37"
+  ],
+  "GA|fda_epc_opioid_agonist": [
+   3070,
+   1432,
+   323449,
+   "10011020.59"
+  ],
+  "GA|fda_epc_opioid_antagonist": [
+   479,
+   230,
+   21946,
+   "5383272.36"
+  ],
+  "HI|fda_epc_antipsychotic": [
+   1841,
+   945,
+   57559,
+   "22074233.08"
+  ],
+  "HI|fda_epc_opioid_agonist": [
+   1250,
+   626,
+   95433,
+   "1877203.40"
+  ],
+  "HI|fda_epc_opioid_antagonist": [
+   208,
+   88,
+   12670,
+   "2016431.04"
+  ],
+  "IA|fda_epc_antipsychotic": [
+   3531,
+   1664,
+   319361,
+   "82426434.18"
+  ],
+  "IA|fda_epc_opioid_agonist": [
+   2203,
+   1182,
+   426764,
+   "19641663.03"
+  ],
+  "IA|fda_epc_opioid_antagonist": [
+   425,
+   196,
+   81017,
+   "7307118.07"
+  ],
+  "ID|fda_epc_antipsychotic": [
+   2309,
+   733,
+   155118,
+   "48512656.75"
+  ],
+  "ID|fda_epc_opioid_agonist": [
+   1323,
+   556,
+   180368,
+   "13032500.42"
+  ],
+  "ID|fda_epc_opioid_antagonist": [
+   256,
+   91,
+   38949,
+   "10212347.79"
+  ],
+  "IL|fda_epc_antipsychotic": [
+   4809,
+   1889,
+   855308,
+   "119386110.90"
+  ],
+  "IL|fda_epc_opioid_agonist": [
+   3025,
+   1462,
+   652769,
+   "32135915.90"
+  ],
+  "IL|fda_epc_opioid_antagonist": [
+   558,
+   197,
+   128197,
+   "18073523.30"
+  ],
+  "IN|fda_epc_antipsychotic": [
+   4861,
+   1681,
+   574549,
+   "212144439.58"
+  ],
+  "IN|fda_epc_opioid_agonist": [
+   3189,
+   1359,
+   951158,
+   "56246347.04"
+  ],
+  "IN|fda_epc_opioid_antagonist": [
+   604,
+   210,
+   498565,
+   "37579763.06"
+  ],
+  "KS|fda_epc_antipsychotic": [
+   2672,
+   986,
+   186708,
+   "41471302.53"
+  ],
+  "KS|fda_epc_opioid_agonist": [
+   1521,
+   793,
+   92224,
+   "2557369.58"
+  ],
+  "KS|fda_epc_opioid_antagonist": [
+   271,
+   136,
+   11870,
+   "1677985.50"
+  ],
+  "KY|fda_epc_antipsychotic": [
+   4900,
+   1881,
+   606074,
+   "198619009.05"
+  ],
+  "KY|fda_epc_opioid_agonist": [
+   3157,
+   1476,
+   1064546,
+   "90387709.46"
+  ],
+  "KY|fda_epc_opioid_antagonist": [
+   544,
+   187,
+   683391,
+   "42117732.70"
+  ],
+  "LA|fda_epc_antipsychotic": [
+   4567,
+   1806,
+   557639,
+   "186189927.64"
+  ],
+  "LA|fda_epc_opioid_agonist": [
+   2388,
+   1217,
+   507639,
+   "69099850.08"
+  ],
+  "LA|fda_epc_opioid_antagonist": [
+   431,
+   195,
+   149843,
+   "44021452.46"
+  ],
+  "MA|fda_epc_antipsychotic": [
+   5186,
+   2070,
+   500919,
+   "83975738.84"
+  ],
+  "MA|fda_epc_opioid_agonist": [
+   3051,
+   1450,
+   601956,
+   "133551559.04"
+  ],
+  "MA|fda_epc_opioid_antagonist": [
+   581,
+   261,
+   314692,
+   "91144649.43"
+  ],
+  "MD|fda_epc_antipsychotic": [
+   2968,
+   798,
+   540335,
+   "81018697.79"
+  ],
+  "MD|fda_epc_opioid_agonist": [
+   2948,
+   1432,
+   664550,
+   "140632750.94"
+  ],
+  "MD|fda_epc_opioid_antagonist": [
+   318,
+   114,
+   303197,
+   "105918224.83"
+  ],
+  "ME|fda_epc_antipsychotic": [
+   2145,
+   936,
+   95472,
+   "17620987.45"
+  ],
+  "ME|fda_epc_opioid_agonist": [
+   1489,
+   711,
+   234064,
+   "41304044.29"
+  ],
+  "ME|fda_epc_opioid_antagonist": [
+   305,
+   104,
+   158062,
+   "29559499.19"
+  ],
+  "MI|fda_epc_antipsychotic": [
+   3136,
+   671,
+   974324,
+   "313984179.30"
+  ],
+  "MI|fda_epc_opioid_agonist": [
+   3257,
+   1378,
+   990758,
+   "123731133.58"
+  ],
+  "MI|fda_epc_opioid_antagonist": [
+   339,
+   125,
+   280695,
+   "93254679.47"
+  ],
+  "MN|fda_epc_antipsychotic": [
+   4508,
+   1706,
+   387561,
+   "59457325.82"
+  ],
+  "MN|fda_epc_opioid_agonist": [
+   2714,
+   1367,
+   332879,
+   "38296369.51"
+  ],
+  "MN|fda_epc_opioid_antagonist": [
+   485,
+   186,
+   114236,
+   "32773045.47"
+  ],
+  "MO|fda_epc_antipsychotic": [
+   2932,
+   774,
+   577402,
+   "171785537.77"
+  ],
+  "MO|fda_epc_opioid_agonist": [
+   1908,
+   721,
+   431637,
+   "41343572.91"
+  ],
+  "MO|fda_epc_opioid_antagonist": [
+   345,
+   147,
+   123191,
+   "33407657.14"
+  ],
+  "MS|fda_epc_antipsychotic": [
+   4383,
+   2229,
+   159925,
+   "46337226.11"
+  ],
+  "MS|fda_epc_opioid_agonist": [
+   2511,
+   1492,
+   136913,
+   "7058395.29"
+  ],
+  "MS|fda_epc_opioid_antagonist": [
+   360,
+   214,
+   15897,
+   "5221633.47"
+  ],
+  "MT|fda_epc_antipsychotic": [
+   2100,
+   932,
+   82107,
+   "11389261.89"
+  ],
+  "MT|fda_epc_opioid_agonist": [
+   1466,
+   710,
+   357283,
+   "19954061.03"
+  ],
+  "MT|fda_epc_opioid_antagonist": [
+   220,
+   113,
+   62981,
+   "12120390.21"
+  ],
+  "NC|fda_epc_antipsychotic": [
+   5213,
+   1767,
+   563017,
+   "211325672.29"
+  ],
+  "NC|fda_epc_opioid_agonist": [
+   3655,
+   1552,
+   767571,
+   "109900450.38"
+  ],
+  "NC|fda_epc_opioid_antagonist": [
+   660,
+   286,
+   202301,
+   "59829443.02"
+  ],
+  "ND|fda_epc_antipsychotic": [
+   1775,
+   1007,
+   33657,
+   "7955965.43"
+  ],
+  "ND|fda_epc_opioid_agonist": [
+   1166,
+   759,
+   35386,
+   "2070928.36"
+  ],
+  "ND|fda_epc_opioid_antagonist": [
+   183,
+   92,
+   9642,
+   "484519.12"
+  ],
+  "NE|fda_epc_antipsychotic": [
+   2371,
+   897,
+   144073,
+   "41715178.20"
+  ],
+  "NE|fda_epc_opioid_agonist": [
+   1549,
+   759,
+   106514,
+   "5241704.88"
+  ],
+  "NE|fda_epc_opioid_antagonist": [
+   276,
+   122,
+   15478,
+   "4452497.25"
+  ],
+  "NH|fda_epc_antipsychotic": [
+   2313,
+   1227,
+   77696,
+   "11406865.17"
+  ],
+  "NH|fda_epc_opioid_agonist": [
+   1740,
+   1055,
+   105948,
+   "12443362.36"
+  ],
+  "NH|fda_epc_opioid_antagonist": [
+   368,
+   173,
+   60357,
+   "5043364.68"
+  ],
+  "NJ|fda_epc_antipsychotic": [
+   4669,
+   1962,
+   582120,
+   "101761721.45"
+  ],
+  "NJ|fda_epc_opioid_agonist": [
+   2918,
+   1463,
+   508913,
+   "45197235.82"
+  ],
+  "NJ|fda_epc_opioid_antagonist": [
+   544,
+   244,
+   164679,
+   "25269509.01"
+  ],
+  "NM|fda_epc_antipsychotic": [
+   3071,
+   1685,
+   127984,
+   "26269615.44"
+  ],
+  "NM|fda_epc_opioid_agonist": [
+   2206,
+   1231,
+   230040,
+   "18529420.84"
+  ],
+  "NM|fda_epc_opioid_antagonist": [
+   450,
+   216,
+   68414,
+   "11055688.35"
+  ],
+  "NV|fda_epc_antipsychotic": [
+   4357,
+   1981,
+   195589,
+   "56458345.58"
+  ],
+  "NV|fda_epc_opioid_agonist": [
+   3113,
+   1643,
+   214864,
+   "12088949.98"
+  ],
+  "NV|fda_epc_opioid_antagonist": [
+   532,
+   259,
+   33501,
+   "9153907.73"
+  ],
+  "NY|fda_epc_antipsychotic": [
+   4200,
+   1207,
+   1669669,
+   "370101414.77"
+  ],
+  "NY|fda_epc_opioid_agonist": [
+   3163,
+   1348,
+   1168919,
+   "171258749.45"
+  ],
+  "NY|fda_epc_opioid_antagonist": [
+   548,
+   204,
+   470996,
+   "105435680.67"
+  ],
+  "OH|fda_epc_antipsychotic": [
+   5500,
+   1635,
+   1257948,
+   "360001691.58"
+  ],
+  "OH|fda_epc_opioid_agonist": [
+   3728,
+   1471,
+   1879964,
+   "165381828.60"
+  ],
+  "OH|fda_epc_opioid_antagonist": [
+   656,
+   178,
+   997498,
+   "111622628.30"
+  ],
+  "OK|fda_epc_antipsychotic": [
+   4197,
+   1616,
+   272752,
+   "105885733.17"
+  ],
+  "OK|fda_epc_opioid_agonist": [
+   2517,
+   1121,
+   861851,
+   "21351682.34"
+  ],
+  "OK|fda_epc_opioid_antagonist": [
+   434,
+   171,
+   73543,
+   "4307820.25"
+  ],
+  "OR|fda_epc_antipsychotic": [
+   3221,
+   1485,
+   345359,
+   "69838140.45"
+  ],
+  "OR|fda_epc_opioid_agonist": [
+   2326,
+   1211,
+   391723,
+   "12940092.49"
+  ],
+  "OR|fda_epc_opioid_antagonist": [
+   477,
+   236,
+   93894,
+   "11302267.13"
+  ],
+  "PA|fda_epc_antipsychotic": [
+   4484,
+   1780,
+   1088992,
+   "194288411.35"
+  ],
+  "PA|fda_epc_opioid_agonist": [
+   3152,
+   1493,
+   1117607,
+   "191167791.29"
+  ],
+  "PA|fda_epc_opioid_antagonist": [
+   573,
+   208,
+   637493,
+   "72663899.16"
+  ],
+  "PR|fda_epc_antipsychotic": [
+   1744,
+   762,
+   252419,
+   "6556236.46"
+  ],
+  "PR|fda_epc_opioid_agonist": [
+   438,
+   206,
+   64821,
+   "3364823.37"
+  ],
+  "PR|fda_epc_opioid_antagonist": [
+   113,
+   31,
+   23532,
+   "2949071.39"
+  ],
+  "RI|fda_epc_antipsychotic": [
+   2769,
+   1614,
+   107083,
+   "19141520.77"
+  ],
+  "RI|fda_epc_opioid_agonist": [
+   1561,
+   990,
+   87020,
+   "8472991.25"
+  ],
+  "RI|fda_epc_opioid_antagonist": [
+   356,
+   202,
+   38006,
+   "5366244.57"
+  ],
+  "SC|fda_epc_antipsychotic": [
+   4217,
+   1930,
+   190061,
+   "51590309.87"
+  ],
+  "SC|fda_epc_opioid_agonist": [
+   2513,
+   1323,
+   183751,
+   "7252272.73"
+  ],
+  "SC|fda_epc_opioid_antagonist": [
+   387,
+   176,
+   38354,
+   "4605528.66"
+  ],
+  "SD|fda_epc_antipsychotic": [
+   1831,
+   994,
+   43471,
+   "16434852.85"
+  ],
+  "SD|fda_epc_opioid_agonist": [
+   1302,
+   769,
+   40228,
+   "3836277.73"
+  ],
+  "SD|fda_epc_opioid_antagonist": [
+   233,
+   119,
+   8386,
+   "2031859.71"
+  ],
+  "TN|fda_epc_antipsychotic": [
+   3053,
+   1019,
+   406276,
+   "125274387.05"
+  ],
+  "TN|fda_epc_opioid_agonist": [
+   1988,
+   919,
+   814163,
+   "23263896.62"
+  ],
+  "TN|fda_epc_opioid_antagonist": [
+   352,
+   149,
+   207692,
+   "13297634.45"
+  ],
+  "TX|fda_epc_antipsychotic": [
+   3672,
+   1368,
+   849484,
+   "228079363.78"
+  ],
+  "TX|fda_epc_opioid_agonist": [
+   2246,
+   972,
+   426575,
+   "11232639.30"
+  ],
+  "TX|fda_epc_opioid_antagonist": [
+   403,
+   188,
+   40704,
+   "15462372.04"
+  ],
+  "UT|fda_epc_antipsychotic": [
+   2642,
+   1117,
+   158471,
+   "50301742.08"
+  ],
+  "UT|fda_epc_opioid_agonist": [
+   2677,
+   1335,
+   146480,
+   "18465264.95"
+  ],
+  "UT|fda_epc_opioid_antagonist": [
+   377,
+   188,
+   40617,
+   "10585182.34"
+  ],
+  "VA|fda_epc_antipsychotic": [
+   4535,
+   2040,
+   573191,
+   "160347639.76"
+  ],
+  "VA|fda_epc_opioid_agonist": [
+   3076,
+   1510,
+   3218313,
+   "163635682.74"
+  ],
+  "VA|fda_epc_opioid_antagonist": [
+   534,
+   213,
+   470834,
+   "73208693.87"
+  ],
+  "VT|fda_epc_antipsychotic": [
+   1726,
+   953,
+   36977,
+   "3656551.90"
+  ],
+  "VT|fda_epc_opioid_agonist": [
+   1373,
+   790,
+   130143,
+   "19567475.10"
+  ],
+  "VT|fda_epc_opioid_antagonist": [
+   274,
+   106,
+   92344,
+   "16443088.86"
+  ],
+  "WA|fda_epc_antipsychotic": [
+   3999,
+   1871,
+   446679,
+   "78993423.82"
+  ],
+  "WA|fda_epc_opioid_agonist": [
+   2542,
+   1205,
+   636084,
+   "86636149.41"
+  ],
+  "WA|fda_epc_opioid_antagonist": [
+   516,
+   216,
+   260212,
+   "56180806.92"
+  ],
+  "WI|fda_epc_antipsychotic": [
+   2684,
+   706,
+   429384,
+   "106207419.55"
+  ],
+  "WI|fda_epc_opioid_agonist": [
+   1580,
+   562,
+   514369,
+   "62275279.57"
+  ],
+  "WI|fda_epc_opioid_antagonist": [
+   229,
+   62,
+   152827,
+   "44887192.61"
+  ],
+  "WV|fda_epc_antipsychotic": [
+   2438,
+   856,
+   207695,
+   "34924595.62"
+  ],
+  "WV|fda_epc_opioid_agonist": [
+   1487,
+   609,
+   508399,
+   "86887401.68"
+  ],
+  "WV|fda_epc_opioid_antagonist": [
+   294,
+   143,
+   376883,
+   "59951479.33"
+  ],
+  "WY|fda_epc_antipsychotic": [
+   1580,
+   975,
+   18880,
+   "3396301.65"
+  ],
+  "WY|fda_epc_opioid_agonist": [
+   908,
+   576,
+   15131,
+   "934711.42"
+  ],
+  "WY|fda_epc_opioid_antagonist": [
+   162,
+   112,
+   2216,
+   "591019.96"
+  ],
+  "XX|fda_epc_antipsychotic": [
+   7706,
+   924,
+   22448565,
+   "5687298633.12"
+  ],
+  "XX|fda_epc_opioid_agonist": [
+   6601,
+   1224,
+   27466878,
+   "2560602864.63"
+  ],
+  "XX|fda_epc_opioid_antagonist": [
+   883,
+   93,
+   8923632,
+   "1582526427.64"
+  ]
+ },
+ "G04_wa_rx_by_group_and_fda_substance": {
+  "fda_epc_antipsychotic": {
+   "ARIPIPRAZOLE": 90327,
+   "ARIPIPRAZOLE LAUROXIL": 1483,
+   "ASENAPINE": 442,
+   "ASENAPINE MALEATE": 106,
+   "BREXPIPRAZOLE": 3992,
+   "CARIPRAZINE": 7427,
+   "CLOZAPINE": 15233,
+   "HALOPERIDOL": 14061,
+   "HALOPERIDOL DECANOATE": 2147,
+   "HALOPERIDOL LACTATE": 664,
+   "ILOPERIDONE": 0,
+   "LUMATEPERONE": 2131,
+   "LURASIDONE HYDROCHLORIDE": 26230,
+   "OLANZAPINE": 75669,
+   "OLANZAPINE; FLUOXETINE HYDROCHLORIDE": 0,
+   "OLANZAPINE; SAMIDORPHAN L-MALATE": 1464,
+   "PALIPERIDONE": 5125,
+   "PALIPERIDONE PALMITATE": 13430,
+   "PIMAVANSERIN TARTRATE": 16,
+   "PIMOZIDE": 64,
+   "QUETIAPINE FUMARATE": 111703,
+   "RISPERIDONE": 64277,
+   "THIOTHIXENE": 24,
+   "ZIPRASIDONE HYDROCHLORIDE": 10592,
+   "ZIPRASIDONE MESYLATE": 72
+  },
+  "fda_epc_opioid_agonist": {
+   "ACETAMINOPHEN; CODEINE PHOSPHATE": 8292,
+   "BUPRENORPHINE": 18274,
+   "BUPRENORPHINE HYDROCHLORIDE": 17676,
+   "BUPRENORPHINE HYDROCHLORIDE; NALOXONE": 3238,
+   "BUPRENORPHINE HYDROCHLORIDE; NALOXONE HYDROCHLORIDE": 136919,
+   "BUPRENORPHINE HYDROCHLORIDE; NALOXONE HYDROCHLORIDE DIHYDRATE": 73332,
+   "BUPRENORPHINE; NALOXONE": 4624,
+   "BUTALBITAL; ACETAMINOPHEN; CAFFEINE; CODEINE PHOSPHATE": 394,
+   "BUTALBITAL; ASPIRIN; CAFFEINE; CODEINE PHOSPHATE": 116,
+   "BUTORPHANOL TARTRATE": 11,
+   "CODEINE PHOSPHATE; BUTALBITAL; CAFFEINE; ACETAMINOPHEN": 213,
+   "CODEINE PHOSPHATE; GUAIFENESIN": 0,
+   "CODEINE SULFATE": 66,
+   "ELUXADOLINE": 192,
+   "FENTANYL": 2520,
+   "FENTANYL CITRATE": 3994,
+   "GUAIFENESIN; CODEINE PHOSPHATE": 0,
+   "HYDROCODONE BITARTRATE": 42,
+   "HYDROCODONE BITARTRATE; ACETAMINOPHEN": 124008,
+   "HYDROCODONE BITARTRATE; HOMATROPINE METHYLBROMIDE": 0,
+   "HYDROCODONE BITARTRATE; IBUPROFEN": 113,
+   "HYDROMORPHONE HYDROCHLORIDE": 12876,
+   "LEVORPHANOL TARTRATE": 0,
+   "LOPERAMIDE HYDROCHLORIDE": 5684,
+   "MEPERIDINE HYDROCHLORIDE": 13,
+   "METHADONE HYDROCHLORIDE": 3240,
+   "MORPHINE": 80,
+   "MORPHINE SULFATE": 15414,
+   "NALBUPHINE HYDROCHLORIDE": 0,
+   "OXYCODONE": 335,
+   "OXYCODONE HYDROCHLORIDE": 132901,
+   "OXYCODONE HYDROCHLORIDE; ACETAMINOPHEN": 42079,
+   "OXYCODONE; ACETAMINOPHEN": 605,
+   "OXYMORPHONE HYDROCHLORIDE": 61,
+   "REMIFENTANIL HYDROCHLORIDE": 0,
+   "TAPENTADOL HYDROCHLORIDE": 257,
+   "TRAMADOL HYDROCHLORIDE": 28449,
+   "TRAMADOL HYDROCHLORIDE; ACETAMINOPHEN": 66
+  },
+  "fda_epc_opioid_antagonist": {
+   "BUPRENORPHINE HYDROCHLORIDE; NALOXONE": 3238,
+   "BUPRENORPHINE HYDROCHLORIDE; NALOXONE HYDROCHLORIDE": 136919,
+   "BUPRENORPHINE HYDROCHLORIDE; NALOXONE HYDROCHLORIDE DIHYDRATE": 73332,
+   "BUPRENORPHINE; NALOXONE": 4624,
+   "METHYLNALTREXONE BROMIDE": 0,
+   "NALDEMEDINE TOSYLATE": 45,
+   "NALMEFENE HYDROCHLORIDE": 0,
+   "NALOXEGOL OXALATE": 686,
+   "NALOXONE HYDROCHLORIDE": 19032,
+   "NALTREXONE HYDROCHLORIDE": 20872,
+   "OLANZAPINE; SAMIDORPHAN L-MALATE": 1464
+  }
+ },
+ "L01_rule_edges_wa_rx": {
+  "opioid_agonist_class_includes_eluxadoline_rx": 192,
+  "opioid_agonist_class_includes_loperamide_rx": 5684,
+  "outside_antipsychotic_class_phenothiazine_or_unclassed_rx": {
+   "CHLORPROMAZINE": 3007,
+   "FLUPHENAZINE": 1493,
+   "LOXAPINE": 368,
+   "PERPHENAZINE": 1471,
+   "THIORIDAZINE": 0,
+   "TRIFLUOPERAZINE": 0,
+   "XANOMELINE": 12
+  }
+ },
+ "L02_wa_rx_no_class_but_product_name_prefix_looks_opioid_or_antipsychotic": 23991,
+ "N01_ndcs_in_any_2024_file_and_in_a_group": [
+  50610,
+  2021,
+  {
+   "fda_epc_antipsychotic": 1052,
+   "fda_epc_opioid_agonist": 900,
+   "fda_epc_opioid_antagonist": 123
+  }
+ ],
+ "S01_state_files_and_rows": {
+  "AK": 44304,
+  "AL": 68821,
+  "AR": 90550,
+  "AZ": 96992,
+  "CA": 164211,
+  "CO": 97472,
+  "CT": 71059,
+  "DC": 83641,
+  "DE": 60670,
+  "FL": 124925,
+  "GA": 128051,
+  "HI": 53355,
+  "IA": 91852,
+  "ID": 59487,
+  "IL": 133130,
+  "IN": 133269,
+  "KS": 65158,
+  "KY": 142364,
+  "LA": 113104,
+  "MA": 145816,
+  "MD": 121105,
+  "ME": 56210,
+  "MI": 131366,
+  "MN": 125212,
+  "MO": 83370,
+  "MS": 112936,
+  "MT": 55696,
+  "NC": 147894,
+  "ND": 48480,
+  "NE": 66709,
+  "NH": 65516,
+  "NJ": 129093,
+  "NM": 91693,
+  "NV": 115516,
+  "NY": 154733,
+  "OH": 161477,
+  "OK": 101532,
+  "OR": 99453,
+  "PA": 137028,
+  "PR": 43924,
+  "RI": 63896,
+  "SC": 106733,
+  "SD": 50333,
+  "TN": 93826,
+  "TX": 111904,
+  "UT": 87569,
+  "VA": 136990,
+  "VT": 47139,
+  "WA": 105898,
+  "WI": 70996,
+  "WV": 67121,
+  "WY": 33165,
+  "XX": 320438
+ },
+ "S02_files_agree_with_server": true,
+ "S02_server_by_state_type_rows_suppressed_rx_total_medicaid_nonmedicaid": {
+  "AK|FFSU": [
+   43586,
+   25779,
+   1284862,
+   "215741492.96",
+   "203723221.42",
+   "12018271.54"
+  ],
+  "AK|MCOU": [
+   718,
+   718,
+   0,
+   "0.00",
+   "0.00",
+   "0.00"
+  ],
+  "AL|FFSU": [
+   68821,
+   32555,
+   6992543,
+   "1055067627.91",
+   "996577481.93",
+   "58490145.98"
+  ],
+  "AR|FFSU": [
+   52808,
+   25945,
+   4355322,
+   "389185544.06",
+   "372686329.97",
+   "16499214.09"
+  ],
+  "AR|MCOU": [
+   37742,
+   23704,
+   1026150,
+   "87332804.93",
+   "85201308.21",
+   "2131496.72"
+  ],
+  "AZ|FFSU": [
+   22847,
+   17701,
+   210805,
+   "36413242.38",
+   "36413242.38",
+   "0.00"
+  ],
+  "AZ|MCOU": [
+   74145,
+   33322,
+   15013846,
+   "2019016000.22",
+   "1948675023.69",
+   "70340976.53"
+  ],
+  "CA|FFSU": [
+   112272,
+   35551,
+   84449414,
+   "15280082943.41",
+   "15023546579.63",
+   "256536363.78"
+  ],
+  "CA|MCOU": [
+   51939,
+   28896,
+   5860797,
+   "919512304.88",
+   "483712912.25",
+   "435799392.63"
+  ],
+  "CO|FFSU": [
+   64473,
+   29403,
+   7491034,
+   "1421392887.98",
+   "1405158238.60",
+   "16234649.38"
+  ],
+  "CO|MCOU": [
+   32999,
+   22842,
+   552161,
+   "55559167.63",
+   "54984179.25",
+   "574988.38"
+  ],
+  "CT|FFSU": [
+   71059,
+   33059,
+   9313954,
+   "1969338544.49",
+   "1909541809.80",
+   "59796734.69"
+  ],
+  "DC|FFSU": [
+   26873,
+   21594,
+   254034,
+   "149657693.15",
+   "148214059.48",
+   "1443633.67"
+  ],
+  "DC|MCOU": [
+   56768,
+   36582,
+   1949868,
+   "229976270.14",
+   "137026676.04",
+   "92949594.10"
+  ],
+  "DE|FFSU": [
+   8583,
+   8146,
+   9264,
+   "1510779.24",
+   "1494508.85",
+   "16270.39"
+  ],
+  "DE|MCOU": [
+   52087,
+   30200,
+   2400864,
+   "273904166.15",
+   "261007668.43",
+   "12896497.72"
+  ],
+  "FL|FFSU": [
+   38997,
+   25516,
+   725289,
+   "210222697.74",
+   "209052508.77",
+   "1170188.97"
+  ],
+  "FL|MCOU": [
+   85928,
+   36662,
+   22024267,
+   "3055325172.15",
+   "2957960563.99",
+   "97364608.16"
+  ],
+  "GA|FFSU": [
+   62802,
+   28158,
+   5962669,
+   "815872864.06",
+   "761277702.46",
+   "54595161.60"
+  ],
+  "GA|MCOU": [
+   65249,
+   34460,
+   8465837,
+   "516637099.92",
+   "507180546.29",
+   "9456553.63"
+  ],
+  "HI|FFSU": [
+   2292,
+   1969,
+   26768,
+   "430425.37",
+   "430425.37",
+   "0.00"
+  ],
+  "HI|MCOU": [
+   51063,
+   28960,
+   2779479,
+   "290862631.05",
+   "289417790.66",
+   "1444840.39"
+  ],
+  "IA|FFSU": [
+   19412,
+   17138,
+   56882,
+   "6456151.45",
+   "6221020.27",
+   "235131.18"
+  ],
+  "IA|MCOU": [
+   72440,
+   33972,
+   8226045,
+   "950004274.04",
+   "783427573.16",
+   "166576700.88"
+  ],
+  "ID|FFSU": [
+   59487,
+   30309,
+   3859669,
+   "569998297.04",
+   "553077849.47",
+   "16920447.57"
+  ],
+  "IL|FFSU": [
+   52115,
+   32574,
+   1706535,
+   "236809107.49",
+   "154467059.96",
+   "82342047.53"
+  ],
+  "IL|MCOU": [
+   81015,
+   32287,
+   22092560,
+   "2958888905.92",
+   "2950215825.34",
+   "8673080.58"
+  ],
+  "IN|FFSU": [
+   53991,
+   30281,
+   2558445,
+   "556056586.12",
+   "502603631.39",
+   "53452954.73"
+  ],
+  "IN|MCOU": [
+   79278,
+   35751,
+   16504865,
+   "2278512699.51",
+   "2244552572.39",
+   "33960127.12"
+  ],
+  "KS|FFSU": [
+   4232,
+   3953,
+   7857,
+   "1297381.78",
+   "430159.25",
+   "867222.53"
+  ],
+  "KS|MCOU": [
+   60926,
+   30228,
+   3728775,
+   "391690692.28",
+   "340846864.16",
+   "50843828.12"
+  ],
+  "KY|FFSU": [
+   47634,
+   29663,
+   1439325,
+   "93781985.50",
+   "93780341.03",
+   "1644.47"
+  ],
+  "KY|MCOU": [
+   94730,
+   38816,
+   22558088,
+   "2188683833.82",
+   "2175506080.65",
+   "13177753.17"
+  ],
+  "LA|FFSU": [
+   35691,
+   24080,
+   746337,
+   "106977082.90",
+   "74256114.03",
+   "32720968.87"
+  ],
+  "LA|MCOU": [
+   77413,
+   32761,
+   17639693,
+   "2400138420.41",
+   "2320326585.06",
+   "79811835.35"
+  ],
+  "MA|FFSU": [
+   62606,
+   34283,
+   4709472,
+   "671381119.42",
+   "621204237.11",
+   "50176882.31"
+  ],
+  "MA|MCOU": [
+   83210,
+   42463,
+   10177767,
+   "1715068355.70",
+   "1658798051.58",
+   "56270304.12"
+  ],
+  "MD|FFSU": [
+   55955,
+   31125,
+   5266640,
+   "613025257.33",
+   "605319663.20",
+   "7705594.13"
+  ],
+  "MD|MCOU": [
+   65150,
+   30722,
+   9953340,
+   "1114240683.25",
+   "1096958551.43",
+   "17282131.82"
+  ],
+  "ME|FFSU": [
+   56210,
+   32061,
+   3009583,
+   "528346357.34",
+   "502320861.12",
+   "26025496.22"
+  ],
+  "MI|FFSU": [
+   65115,
+   31190,
+   8953612,
+   "1514861790.27",
+   "1458542259.64",
+   "56319530.63"
+  ],
+  "MI|MCOU": [
+   66251,
+   28356,
+   19604950,
+   "2265498779.24",
+   "2262610278.42",
+   "2888500.82"
+  ],
+  "MN|FFSU": [
+   41704,
+   24837,
+   1434214,
+   "151790872.54",
+   "139336027.72",
+   "12454844.82"
+  ],
+  "MN|MCOU": [
+   83508,
+   40939,
+   9742137,
+   "1197238416.55",
+   "1174352564.77",
+   "22885851.78"
+  ],
+  "MO|FFSU": [
+   83370,
+   35713,
+   15471688,
+   "1794580274.42",
+   "1753403348.33",
+   "41176926.09"
+  ],
+  "MS|FFSU": [
+   45920,
+   30619,
+   955567,
+   "90043928.26",
+   "83690309.12",
+   "6353619.14"
+  ],
+  "MS|MCOU": [
+   67016,
+   37974,
+   4239357,
+   "480141689.09",
+   "471919927.77",
+   "8221761.32"
+  ],
+  "MT|FFSU": [
+   55696,
+   30967,
+   2845168,
+   "381867216.67",
+   "366451367.13",
+   "15415849.54"
+  ],
+  "NC|FFSU": [
+   63732,
+   35133,
+   3436211,
+   "621711391.45",
+   "559768558.24",
+   "61942833.21"
+  ],
+  "NC|MCOU": [
+   84162,
+   36913,
+   16388259,
+   "2914888474.51",
+   "2580752981.17",
+   "334135493.34"
+  ],
+  "ND|FFSU": [
+   40303,
+   26080,
+   826675,
+   "90964736.33",
+   "89428463.06",
+   "1536273.27"
+  ],
+  "ND|MCOU": [
+   8177,
+   6661,
+   65756,
+   "5477355.20",
+   "5176015.51",
+   "301339.69"
+  ],
+  "NE|FFSU": [
+   205,
+   205,
+   0,
+   "0.00",
+   "0.00",
+   "0.00"
+  ],
+  "NE|MCOU": [
+   66504,
+   34603,
+   4095165,
+   "480430539.14",
+   "454469323.38",
+   "25961215.76"
+  ],
+  "NH|FFSU": [
+   7789,
+   7504,
+   6031,
+   "2625541.63",
+   "2429054.61",
+   "196487.02"
+  ],
+  "NH|MCOU": [
+   57727,
+   35256,
+   2025280,
+   "238212129.22",
+   "235105141.01",
+   "3106988.21"
+  ],
+  "NJ|FFSU": [
+   34473,
+   28074,
+   254959,
+   "18590432.08",
+   "18503952.14",
+   "86479.94"
+  ],
+  "NJ|MCOU": [
+   94620,
+   37994,
+   20317011,
+   "2077036380.19",
+   "1928146142.37",
+   "148890237.82"
+  ],
+  "NM|FFSU": [
+   25029,
+   19795,
+   235328,
+   "107232495.52",
+   "107001083.14",
+   "231412.38"
+  ],
+  "NM|MCOU": [
+   66664,
+   35560,
+   5013419,
+   "514510762.30",
+   "510619011.22",
+   "3891751.08"
+  ],
+  "NV|FFSU": [
+   56702,
+   33707,
+   2062259,
+   "318899431.88",
+   "293315828.40",
+   "25583603.48"
+  ],
+  "NV|MCOU": [
+   58814,
+   34327,
+   3620670,
+   "403587345.11",
+   "399473750.00",
+   "4113595.11"
+  ],
+  "NY|FFSU": [
+   108957,
+   32049,
+   70977221,
+   "10139289241.51",
+   "9973681648.65",
+   "165607592.86"
+  ],
+  "NY|MCOU": [
+   45776,
+   30881,
+   2382197,
+   "932393047.55",
+   "546564584.21",
+   "385828463.34"
+  ],
+  "OH|FFSU": [
+   63739,
+   33993,
+   3469266,
+   "342391575.37",
+   "327406578.33",
+   "14984997.04"
+  ],
+  "OH|MCOU": [
+   97738,
+   36316,
+   35408084,
+   "4056188501.37",
+   "3994011568.09",
+   "62176933.28"
+  ],
+  "OK|FFSU": [
+   57049,
+   29217,
+   4465788,
+   "617610335.57",
+   "579953025.43",
+   "37657310.14"
+  ],
+  "OK|MCOU": [
+   44483,
+   23609,
+   3581774,
+   "457709207.03",
+   "374255534.49",
+   "83453672.54"
+  ],
+  "OR|FFSU": [
+   34313,
+   22023,
+   2494748,
+   "134755718.70",
+   "131049396.37",
+   "3706322.33"
+  ],
+  "OR|MCOU": [
+   65140,
+   32195,
+   8588386,
+   "815286607.07",
+   "778300038.51",
+   "36986568.56"
+  ],
+  "PA|FFSU": [
+   34013,
+   25219,
+   454218,
+   "41435655.17",
+   "29319547.79",
+   "12116107.38"
+  ],
+  "PA|MCOU": [
+   103015,
+   39362,
+   34210188,
+   "4830210881.88",
+   "4539571588.99",
+   "290639292.89"
+  ],
+  "PR|MCOU": [
+   43924,
+   18066,
+   13631172,
+   "1206332168.57",
+   "1188971515.32",
+   "17360653.25"
+  ],
+  "RI|FFSU": [
+   18194,
+   15058,
+   118947,
+   "8082006.53",
+   "7673922.70",
+   "408083.83"
+  ],
+  "RI|MCOU": [
+   45702,
+   25232,
+   3347818,
+   "292899414.92",
+   "292899414.92",
+   "0.00"
+  ],
+  "SC|FFSU": [
+   43978,
+   27234,
+   1083604,
+   "172507237.97",
+   "126577402.19",
+   "45929835.78"
+  ],
+  "SC|MCOU": [
+   62755,
+   31977,
+   6363646,
+   "715688062.18",
+   "573029226.00",
+   "142658836.18"
+  ],
+  "SD|FFSU": [
+   50333,
+   31755,
+   1205848,
+   "264359177.48",
+   "260381184.08",
+   "3977993.40"
+  ],
+  "TN|FFSU": [
+   68057,
+   29334,
+   11153925,
+   "1343221742.70",
+   "1318540978.20",
+   "24680764.50"
+  ],
+  "TN|MCOU": [
+   25769,
+   16612,
+   1726862,
+   "149006602.55",
+   "148640873.60",
+   "365728.95"
+  ],
+  "TX|FFSU": [
+   30232,
+   22940,
+   423403,
+   "30186992.71",
+   "29775965.18",
+   "411027.53"
+  ],
+  "TX|MCOU": [
+   81672,
+   30325,
+   26996464,
+   "3532373270.12",
+   "3439408604.52",
+   "92964665.60"
+  ],
+  "UT|FFSU": [
+   47251,
+   29024,
+   1636159,
+   "219219565.46",
+   "214654560.03",
+   "4565005.43"
+  ],
+  "UT|MCOU": [
+   40318,
+   24644,
+   1322191,
+   "209028880.78",
+   "170180384.52",
+   "38848496.26"
+  ],
+  "VA|FFSU": [
+   30873,
+   24834,
+   222334,
+   "26712156.28",
+   "17860241.94",
+   "8851914.34"
+  ],
+  "VA|MCOU": [
+   106117,
+   49101,
+   22156940,
+   "3603501591.19",
+   "3511416636.71",
+   "92084954.48"
+  ],
+  "VT|FFSU": [
+   43838,
+   26971,
+   1406919,
+   "177696562.79",
+   "177039188.68",
+   "657374.11"
+  ],
+  "VT|MCOU": [
+   3301,
+   2728,
+   23301,
+   "51752.55",
+   "49670.31",
+   "2082.24"
+  ],
+  "WA|FFSU": [
+   33193,
+   24056,
+   820480,
+   "159501189.84",
+   "138620514.06",
+   "20880675.78"
+  ],
+  "WA|MCOU": [
+   72705,
+   31826,
+   12487007,
+   "1577046833.33",
+   "1553927330.59",
+   "23119502.74"
+  ],
+  "WI|FFSU": [
+   70996,
+   28935,
+   12687922,
+   "2015028478.53",
+   "1945499787.15",
+   "69528691.38"
+  ],
+  "WV|FFSU": [
+   62227,
+   28635,
+   7671760,
+   "865003558.57",
+   "840775678.32",
+   "24227880.25"
+  ],
+  "WV|MCOU": [
+   4894,
+   3081,
+   189713,
+   "17365235.49",
+   "16883891.37",
+   "481344.12"
+  ],
+  "WY|FFSU": [
+   33165,
+   23383,
+   395325,
+   "42950876.61",
+   "41206045.76",
+   "1744830.85"
+  ],
+  "XX|FFSU": [
+   153996,
+   39272,
+   306086741,
+   "49932837389.50",
+   "48298401497.20",
+   "1634435892.30"
+  ],
+  "XX|MCOU": [
+   166442,
+   42476,
+   432970017,
+   "58499132864.08",
+   "55276754656.82",
+   "3222378207.26"
+  ]
+ },
+ "S03_server_wa_by_quarter_type_rows_rx_total": {
+  "1|FFSU": [
+   8581,
+   218494,
+   "33846986.68"
+  ],
+  "1|MCOU": [
+   18254,
+   3220379,
+   "367524175.26"
+  ],
+  "2|FFSU": [
+   8456,
+   189634,
+   "39239335.45"
+  ],
+  "2|MCOU": [
+   18497,
+   3248462,
+   "391023477.18"
+  ],
+  "3|FFSU": [
+   7975,
+   210796,
+   "41445166.53"
+  ],
+  "3|MCOU": [
+   17996,
+   2973783,
+   "408576755.14"
+  ],
+  "4|FFSU": [
+   8181,
+   201556,
+   "44969701.18"
+  ],
+  "4|MCOU": [
+   17958,
+   3044383,
+   "409922425.75"
+  ]
+ },
+ "S04_wa_distinct_ndcs": 23414,
+ "S05_min_prescriptions_on_unsuppressed_rows_by_state": {
+  "AK": 11,
+  "AL": 11,
+  "AR": 11,
+  "AZ": 11,
+  "CA": 11,
+  "CO": 11,
+  "CT": 11,
+  "DC": 11,
+  "DE": 11,
+  "FL": 11,
+  "GA": 11,
+  "HI": 11,
+  "IA": 11,
+  "ID": 11,
+  "IL": 11,
+  "IN": 11,
+  "KS": 11,
+  "KY": 11,
+  "LA": 11,
+  "MA": 11,
+  "MD": 11,
+  "ME": 11,
+  "MI": 11,
+  "MN": 11,
+  "MO": 11,
+  "MS": 11,
+  "MT": 11,
+  "NC": 11,
+  "ND": 11,
+  "NE": 11,
+  "NH": 11,
+  "NJ": 11,
+  "NM": 11,
+  "NV": 11,
+  "NY": 11,
+  "OH": 11,
+  "OK": 11,
+  "OR": 11,
+  "PA": 11,
+  "PR": 11,
+  "RI": 11,
+  "SC": 11,
+  "SD": 11,
+  "TN": 11,
+  "TX": 11,
+  "UT": 11,
+  "VA": 11,
+  "VT": 11,
+  "WA": 11,
+  "WI": 11,
+  "WV": 11,
+  "WY": 11,
+  "XX": 11
+ },
+ "input_sha256": {
+  "MUP_DPR_RY26_P04_V10_DY24_Geo.csv": "c84a834ffb34fa1e46c6b8566d1e89d87f40390120393342e050f7203ef3ed68",
+  "ndc_excluded.zip": "9eca8bc2d7e0f956c94cefb97142f6d9e7ce043b6da0ca5b2e2629c1db10ae58",
+  "ndctext.zip": "a5e2de6ae618118d0cb6a2a27f5886a99abb48b31d950c5aab5202ff905219f1",
+  "sdud-2024-AK.csv": "25d7fb81c8324af19179a8a3d8bd5cc6522c3007fc1d0375a1e7100c2c5ff66f",
+  "sdud-2024-AL.csv": "2ffe9c33b4a36d8adb0ef82376711d3afd9f831d6eb8ffb14357cef6ab05a57e",
+  "sdud-2024-AR.csv": "ceba4bedbb2cc85b5de9c59f6b6bb93adf45b9ad88f2657d93e893208dca636b",
+  "sdud-2024-AZ.csv": "f801627088b981e8331e99ebb462f3348419d2a2c4047b4859b49211962871dd",
+  "sdud-2024-CA.csv": "325ebf2370b8264b2524cc3b129ea4771609bcebd54f46a3eeb1156451fc9c03",
+  "sdud-2024-CO.csv": "29fdd247a062ceff94e6d9e92e2ba6ca2f0315e9d2788ad6e15a202f3bfc6456",
+  "sdud-2024-CT.csv": "5c96f36446136636605ffda330ad110419d93058ffc1b71265a7ab668b4573be",
+  "sdud-2024-DC.csv": "4b7dc2c9b6139375ff829ab0c60e62a5c01b606fea3e131c204f105943a0aa3f",
+  "sdud-2024-DE.csv": "3b6bfaf2a810384f8e0d8bf5a55f6c015c09b928f589a27326a63845078de51b",
+  "sdud-2024-FL.csv": "90114856f2e08627e78b5ab082f61c92b636ea9a46dfbf09d00c681b44980a79",
+  "sdud-2024-GA.csv": "b939ca12663f69e0b0b102dabc9c2a75e21e6024545b8b0bb65f74083113f17a",
+  "sdud-2024-HI.csv": "20b47522375b6fc29effcc1844147389d5d0ad3e1407bd6cab7a019c5dde40dc",
+  "sdud-2024-IA.csv": "6dc8f3bcd056ac605de351e93b0e185b5b17fa4cf013d1314ff45fbbf7e2d75d",
+  "sdud-2024-ID.csv": "389fc8775cbb2eadea1222615ee860e196e617b5dcd143713fc48a109551f316",
+  "sdud-2024-IL.csv": "99f713c659c0073847108347779114bd301f4f5167d19528ec8aeb6ddbd9d685",
+  "sdud-2024-IN.csv": "9d4b65d56a90f57af81a70f07e54a7f2bef60c1330c980f744587d6bb2c944c0",
+  "sdud-2024-KS.csv": "5ce15f8f0ab4064f808bc2930d6c9b2f45439413c3baded676d95d9dce2ee4bf",
+  "sdud-2024-KY.csv": "8b6289e7e141991c6d4f0804e17af1ee3e0cba8ba72c65f8e859edaa71a1fa3c",
+  "sdud-2024-LA.csv": "ae66ad81dc3d7038f5a14514f9ee01001cb4d81fd902e65b689cec94809179a3",
+  "sdud-2024-MA.csv": "645a80b982b28d8826c39f25c7965e4e93aa2bd33b49b8be90bd71670f303588",
+  "sdud-2024-MD.csv": "5d9d1e09c49441dab96469d4d62c97e98dfaa07d41aa59423dfcd4e6eb12dde8",
+  "sdud-2024-ME.csv": "efe6023431ad5afd5fadb00122973a83126fdf2041edc35d8bd337839cd9f0f5",
+  "sdud-2024-MI.csv": "0ef6c08daf59f97cd3679f45f6130ca703ef732562d72085d5b8e77f2d0e043c",
+  "sdud-2024-MN.csv": "48201ae3af2894927fe0b8f724b6409ad1217332661d64c3bf959f92cf3248be",
+  "sdud-2024-MO.csv": "44e50f2347e4d80fa71af96998a17859ab18440c0b05fbcb0060cab0a87fd4c6",
+  "sdud-2024-MS.csv": "f23bbde8652b5f81c2b76cd0c1d94860ff252c67a1bbc25ba182fa751d235218",
+  "sdud-2024-MT.csv": "a9fddc70890139e9410cbba6c5bbdad6ba413516688641d7ca7d8cc0004daef0",
+  "sdud-2024-NC.csv": "db57e6ddd543ce2705251008c34f6484624690e8f368c20b8c71002185f433cc",
+  "sdud-2024-ND.csv": "b5faba18f655cdd1690bafc906360732500d00ebbeddf581fb91655bf166a5ee",
+  "sdud-2024-NE.csv": "50278d13577e4422aa428a6c7ea23e8d8a78a6adb2f3391625a7d3429c060a93",
+  "sdud-2024-NH.csv": "aa3a44abf5d758c8d9fc15f8bec2da3f6340ee0a148d33d7b56aa728b7655c00",
+  "sdud-2024-NJ.csv": "90f44068624b501c42e8677ff65e35b03ddcfdc8a0e18085283cc45148a52783",
+  "sdud-2024-NM.csv": "5fba133e2fa2dca95b27d39f8d3d4d628c07547c3df029efe4c648b33bcde1b5",
+  "sdud-2024-NV.csv": "6325c4a0c2ada7b3f68d55436538fba4addd791c97386d483638f04a8bcfa256",
+  "sdud-2024-NY.csv": "28488dd11e0c14c6a105188ba1f5bc79217dd650c429f5368f222e2568604860",
+  "sdud-2024-OH.csv": "dddf1c0f540592f5c20495e272ea9e82fb24abd945aa1b51439b5b14c7a961c6",
+  "sdud-2024-OK.csv": "ff816505361b652c33b2f2188640a6df3965a49ff9fb5d1294b98b196d36503b",
+  "sdud-2024-OR.csv": "356833b644a96a77eced308517d0a5963c19dfa24930d8536ef6c6e8c9cec1ba",
+  "sdud-2024-PA.csv": "c7d468c3f021b3642f899442bcf5ea9c28cfb7259cfe9c793761e9f12305c6d5",
+  "sdud-2024-PR.csv": "7cc94cce9a944d034a0db2f74e166c41ec8b41b44a284e1d53c98e8d2c6fb6b9",
+  "sdud-2024-RI.csv": "4c32436de884ef0b146db48445eda7f1cf9e898c8ab77f9f4e88672e95e41dd9",
+  "sdud-2024-SC.csv": "8761d8bd7b0ff93e183eb3833957bae3563310ad697a9f34454614fdeaf491ca",
+  "sdud-2024-SD.csv": "afc080696b070bd3eb3151ca001fccbc77cc83522323e49b507874f3a3da2063",
+  "sdud-2024-TN.csv": "cce5ac5c5a9bb96f2c4f366eeb0786097314c59afdd7773d2e58a1c39eb04d84",
+  "sdud-2024-TX.csv": "470c5c1d58bfd62922430e1c0a145c45b04da7583454dfab4e353f95933f4d08",
+  "sdud-2024-UT.csv": "6be91b058ee13bfb489a125eafd1f2d5050cddda17bb29cdb495ae67a27dbb75",
+  "sdud-2024-VA.csv": "de1df97ccf4de63e8afd85ec056051dfa10cf4a82044713e56519e5b44ae8955",
+  "sdud-2024-VT.csv": "140972cf677dfe5941096ad5f2ad1183db349ea38906e4809f64b49fbd6e0610",
+  "sdud-2024-WA.csv": "25c50b3756ae7575f0913c37947bbab756899f1b326310095b25ec8dad220c8b",
+  "sdud-2024-WI.csv": "46196760d352b5d5c7aa218db171910af7d022de8aec96cbdfaa60568aa3fbb3",
+  "sdud-2024-WV.csv": "0061671a5f0bf30470a0cda30b386ba6d4ba3158876f022b3b04610b7097e0c0",
+  "sdud-2024-WY.csv": "74d5a0760f034e911d2874dabf8812b789182c7165404a6a0074d207c99d37ba",
+  "sdud-2024-XX.csv": "004083b6c3ea94121c6ec13d53fc86986c394a78fdf5fa0c0e71d2abe7b38a33"
+ }
+}
