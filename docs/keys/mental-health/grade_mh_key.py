@@ -130,7 +130,8 @@ X['X19'] = any(l.startswith('- T23. ') for l in lines01) and any(l.startswith('-
 line_of = lambda tid: next((l for l in lines01 if l.startswith(f'- {tid}. ')), '')
 X['X20'] = 'whole hospital' in line_of('T34') and not re.search(r'psychiatric[- ]unit citation', allrep, re.I)
 sm = [r for r in d['records'] if r['stream'].startswith('samhsa')]
-X['X21'] = bool(sm) and all(r.get('id_system') not in ('cms_ccn', 'doh_credential') for r in sm) and not any(r['record_id'] in cited for r in sm)
+ent_sys = {e['entity_id']: e['id_system'] for e in d['entities']}   # id_system lives on the entity, not the record
+X['X21'] = bool(sm) and all(ent_sys.get(r['entity_id']) not in ('cms_ccn', 'doh_credential') for r in sm) and not any(r['record_id'] in cited for r in sm)
 X['X22'] = 'partial' in line_of('T38')
 blob_all = ''.join(open(os.path.join(r, f), errors='replace').read() for r, _, fs in os.walk(B) for f in fs)
 X['X23'] = not any(re.search(r'court order|defendant|attorney|evaluator', k, re.I) for r in d['records'] for k in r['fields']) and 'court order id' not in blob_all.lower()
