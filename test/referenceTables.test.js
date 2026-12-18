@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {
-  REFERENCE_TABLES, referenceTable, loadReferenceRows, referencesForCcn, parseCsvText,
+  REFERENCE_TABLES, REFERENCE_ENGINE, referenceTable, loadReferenceRows, referencesForCcn, referencesForNpi, parseCsvText,
 } from '../src/reference/referenceTables.js';
 
 // Fixtures are rows cut, unchanged, from the filed project files
@@ -18,13 +18,29 @@ const pinned = (id, name) => {
   return { table: { ...referenceTable(id), sha256: sha(b) }, b };
 };
 
-test('every table is pinned by a full sha256 and joins on the CCN, or is a declared state-level table', () => {
-  assert.equal(REFERENCE_TABLES.length, 12);
+test('every table is pinned by a full sha256 and joins on the CCN or the NPI, or is a declared state-level table', () => {
+  assert.equal(REFERENCE_TABLES.length, 24);
+  assert.equal(REFERENCE_ENGINE.engine_version, '1.1.0');
+  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 24);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
-    if (t.ccn_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
-    else assert.ok(t.columns.includes(t.ccn_field), t.table_id);
+    if (t.ccn_field === null && t.npi_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
+    if (t.ccn_field !== null) assert.ok(t.columns.includes(t.ccn_field), t.table_id);
+    if (t.npi_field !== null) assert.ok(t.columns.includes(t.npi_field), t.table_id);
     assert.ok(t.key_fields.every((k) => t.columns.includes(k)), t.table_id);
+  }
+});
+
+test('the 12 tables of engine 1.0.0 keep their entries: same pins, no NPI field', () => {
+  const v1 = {
+    cms_2567_coverage_wa: 'c8949e28', cms_2567_verbatim_wa: '769215ab', cms_qm_mds_wa: '338446a7', cms_qm_claims_wa: 'f0211d8d',
+    cms_sff_nov2026: '30a66cc7', hcris_a81_part_a_wa: 'f48b8d32', hcris_a81_part_b_wa: '16f9656f', hcris_a81_totals_wa: '718193e3',
+    money_name_match_fec_wa_stack: 'ff1c4938', money_name_match_pdc_wa_stack: 'fc7b3719', oig_leie_exact_name_matches: 'fcd0ad2c',
+    acl_nors_wa_context_by_ffy: 'f853a848',
+  };
+  for (const [id, pin] of Object.entries(v1)) {
+    assert.ok(referenceTable(id).sha256.startsWith(pin), id);
+    assert.equal(referenceTable(id).npi_field, null, id);
   }
 });
 
@@ -95,4 +111,106 @@ test('NORS table is state-level: keyed by fiscal year, no CCN index, no rate col
   assert.equal(t.by_ccn.size, 0);
   assert.ok(t.rows.some((r) => r.federal_fiscal_year === '2027'));
   assert.ok(!Object.keys(t.rows[0]).some((c) => /rate|ratio|per_/i.test(c)));
+});
+
+// Shared pharmacy lane tables (engine 1.1.0). Fixtures are rows cut,
+// unchanged, from the filed project files under pharmacy-lane/.
+test('Part D prescribers join by NPI; a CMS blank stays blank and is never indexed as zero', () => {
+  const { table, b } = pinned('pharmacy_prescribers_partd_wa_2024', 'pharmacy-partd.csv');
+  const t = loadReferenceRows(table, b);
+  assert.equal(t.by_ccn.size, 0);
+  assert.deepEqual([...t.by_npi.keys()].sort(), ['1003003153', '1003004573']);
+  assert.equal(t.by_npi.get('1003004573')[0].Tot_Benes, '');
+  assert.equal(t.receipt.npis, 2);
+});
+
+test('facility links index the same row by NPI and by CCN, and keep CMS\'s record type', () => {
+  const { table, b } = pinned('pharmacy_prescriber_facility_links_wa', 'pharmacy-facility-links.csv');
+  const t = loadReferenceRows(table, b);
+  assert.equal(t.by_ccn.get('505412')[0], t.by_npi.get('1639131386')[0]);
+  assert.equal(t.by_ccn.get('505412')[0].cms_record_type, 'Reassignment');
+  assert.match(t.rows[0].link, /does not show where the prescriber works/);
+});
+
+test('address links are all shared detail; a relabeled row is refused', () => {
+  const { table, b } = pinned('pharmacy_prescriber_address_links_wa', 'pharmacy-address-links.csv');
+  const t = loadReferenceRows(table, b);
+  assert.ok(t.rows.every((r) => r.link_basis === 'shared_detail'));
+  const relabeled = Buffer.from(b.toString('utf8').replace(',shared_detail,', ',official_id,'));
+  assert.throws(() => loadReferenceRows({ ...table, sha256: sha(relabeled) }, relabeled), /required_value/);
+});
+
+test('flagged drugs: indexed under each official-ID CCN of the list; shared-address CCNs are not indexed', () => {
+  const { table, b } = pinned('pharmacy_prescriber_flagged_drugs_wa_2024', 'pharmacy-flagged-drugs.csv');
+  const t = loadReferenceRows(table, b);
+  assert.equal(t.by_ccn.get('504002').length, 13);
+  assert.equal(t.by_ccn.get('504009').length, 13);
+  assert.equal(t.by_ccn.size, 2);
+  assert.ok(t.rows.every((r) => r.facility_ccns_by_shared_address === '504009' && r.link_basis === 'official_id | shared_detail'));
+  assert.equal(t.by_npi.get('1194061614').length, 13);
+});
+
+test('rates and medians: side by side only, no median under 11 values, medians are state-level', () => {
+  const r = pinned('pharmacy_prescriber_rates_wa_2024', 'pharmacy-rates.csv');
+  const rates = loadReferenceRows(r.table, r.b);
+  assert.ok(!Object.keys(rates.rows[0]).some((c) => /rank|percentile|ratio|diff|times/i.test(c)));
+  assert.equal(rates.by_npi.get('1003003153')[0].wa_specialty_median_opioid_claims_per_opioid_patient, '1.08');
+  const m = pinned('pharmacy_specialty_medians_wa_2024', 'pharmacy-medians.csv');
+  const med = loadReferenceRows(m.table, m.b);
+  assert.equal(med.by_ccn.size + med.by_npi.size, 0);
+  for (const row of med.rows) assert.equal(row.wa_specialty_median === '', Number(row.prescribers_with_a_value) < 11, row.Prscrbr_Type);
+});
+
+test('Open Payments summary: no record means 0 records and blank dollars; the totals match the record rows', () => {
+  const p = pinned('pharmacy_prescriber_industry_payments_wa_2024', 'pharmacy-payments.csv');
+  const pay = loadReferenceRows(p.table, p.b);
+  const none = pay.by_npi.get('1003004573')[0];
+  assert.deepEqual([none.general_payment_records, none.general_payment_total_usd, none.general_paying_companies], ['0', '', '']);
+  const g = pinned('pharmacy_prescriber_general_payments_wa_2024', 'pharmacy-general.csv');
+  const gen = loadReferenceRows(g.table, g.b);
+  const rows = gen.by_npi.get('1003003153');
+  assert.equal(rows.length, Number(pay.by_npi.get('1003003153')[0].general_payment_records));
+  const cents = rows.reduce((s, x) => s + Math.round(Number(x.Total_Amount_of_Payment_USDollars) * 100), 0);
+  assert.equal((cents / 100).toFixed(2), pay.by_npi.get('1003003153')[0].general_payment_total_usd);
+  assert.equal(new Set(rows.map((x) => x.Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID)).size, 5);
+  assert.ok(!Object.keys(rows[0]).some((c) => /Street_Address|Zip_Code|Contextual_Information/.test(c)));
+});
+
+test('research rows: the teaching hospital is indexed by CCN, a blank CCN is not indexed', () => {
+  const { table, b } = pinned('pharmacy_prescriber_research_payments_wa_2024', 'pharmacy-research.csv');
+  const t = loadReferenceRows(table, b);
+  assert.equal(t.by_npi.get('1033529649').length, 4);
+  assert.deepEqual([...t.by_ccn.keys()], ['500008']);
+  assert.ok(!t.by_ccn.has(''));
+  assert.ok(t.rows.every((r) => r.role === 'principal_investigator_1'));
+});
+
+test('ownership rows keep CMS\'s holder wording and never name the family member', () => {
+  const { table, b } = pinned('pharmacy_prescriber_ownership_interests_wa_2024', 'pharmacy-ownership.csv');
+  const t = loadReferenceRows(table, b);
+  assert.deepEqual(t.by_npi.get('1427232925').map((r) => r.Interest_Held_by_Physician_or_an_Immediate_Family_Member).sort(), ['Immediate family member', 'Physician Covered Recipient']);
+  assert.ok(!Object.keys(t.rows[0]).some((c) => /family_member_name|First_Name|Last_Name/.test(c)));
+});
+
+test('nursing-home drug citations and SNF drug lines join by CCN; a home that filed twice keeps both reports', () => {
+  const c = pinned('pharmacy_nh_drug_citations_wa', 'pharmacy-nh-citations.jsonl');
+  const cit = loadReferenceRows(c.table, c.b);
+  assert.equal(cit.by_ccn.get('505009').length, 3);
+  assert.equal(cit.by_npi.size, 0);
+  const h = pinned('pharmacy_snf_hcris_drug_lines_wa', 'pharmacy-hcris.csv');
+  const hc = loadReferenceRows(h.table, h.b);
+  assert.deepEqual(hc.by_ccn.get('505096').map((r) => r.report_record_number), ['1451469', '1451774']);
+});
+
+test('referencesForNpi: asks only NPI tables, and keeps loaded-but-empty apart from not loaded', () => {
+  const r = pinned('pharmacy_prescriber_rates_wa_2024', 'pharmacy-rates.csv');
+  const g = pinned('pharmacy_prescriber_general_payments_wa_2024', 'pharmacy-general.csv');
+  const s = pinned('cms_sff_nov2026', 'sff.csv');
+  const loaded = [loadReferenceRows(r.table, r.b), loadReferenceRows(g.table, g.b), loadReferenceRows(s.table, s.b)];
+  const out = referencesForNpi('1003004573', loaded);
+  assert.equal(out.tables.pharmacy_prescriber_rates_wa_2024.length, 1);
+  assert.deepEqual(out.tables.pharmacy_prescriber_general_payments_wa_2024, []);
+  assert.ok(!('cms_sff_nov2026' in out.tables));
+  assert.ok(out.not_loaded.includes('pharmacy_prescriber_industry_payments_wa_2024'));
+  assert.ok(!out.not_loaded.includes('cms_sff_nov2026'));
 });

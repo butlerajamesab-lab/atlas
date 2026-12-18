@@ -1,0 +1,5 @@
+Prscrbr_Type,measure,prescribers_with_a_value,wa_specialty_median
+Addiction Medicine,opioid_prescribing_rate_cms,6,
+Dermatology,opioid_prescribing_rate_cms,243,0.00
+Addiction Medicine,opioid_claims_per_opioid_patient,3,
+Dermatology,opioid_claims_per_opioid_patient,27,1.08

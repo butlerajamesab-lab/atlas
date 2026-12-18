@@ -1,0 +1,3 @@
+Prscrbr_NPI,Prscrbr_Last_Org_Name,Prscrbr_First_Name,Prscrbr_Crdntls,Prscrbr_Type,Prscrbr_City,Prscrbr_Zip5,Tot_Clms,Tot_Benes,Opioid_Tot_Clms,Opioid_Tot_Benes,Opioid_LA_Tot_Clms,Antpsyct_GE65_Sprsn_Flag,Antpsyct_GE65_Tot_Clms,Antpsyct_GE65_Bene_Suprsn_Flag,Antpsyct_GE65_Tot_Benes
+1003003153,Morrison,Laura,MD,Dermatology,Seattle,98104,552.0,198.0,,,,,0.0,*,
+1003004573,Osetsky,Joanne,ARNP,Nurse Practitioner,Seattle,98122,13.0,,0.0,,0.0,,0.0,*,

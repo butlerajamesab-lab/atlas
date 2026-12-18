@@ -1,0 +1,2 @@
+prescriber_npi,prescriber_name,prescriber_type,group_pac_id,group_enrollment_id,group_legal_business_name,facility_ccn,facility_name_as_listed,facility_kind,cms_record_type,link
+1639131386,Larry Smith,Family Practice,1254332505,O20220125000740,Confederated Tribes Of The Colville Reservation,505412,COLVILLE TRIBAL CONVALESCENT CENTER,nursing home,Reassignment,reassigns Medicare benefits to the organization that holds this facility enrollment (same CMS PAC ID); does not show where the prescriber works or which patients they treat

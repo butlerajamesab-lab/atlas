@@ -1,0 +1,14 @@
+Prscrbr_NPI,Prscrbr_Last_Org_Name,Prscrbr_First_Name,Prscrbr_City,Prscrbr_Type,Brnd_Name,Gnrc_Name,Tot_Clms,Tot_30day_Fills,Tot_Day_Suply,Tot_Drug_Cst,Tot_Benes,GE65_Sprsn_Flag,GE65_Tot_Clms,GE65_Tot_30day_Fills,GE65_Tot_Drug_Cst,GE65_Tot_Day_Suply,GE65_Bene_Sprsn_Flag,GE65_Tot_Benes,cms_drug_flag,link_basis,facility_ccns_by_official_id,facility_ccns_by_shared_address
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Aripiprazole,Aripiprazole,18,18,201,284.37,,*,,,,,*,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Aripiprazole Odt,Aripiprazole,12,12,147,3958.61,,,0,0,0,0,#,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Chlorpromazine Hcl,Chlorpromazine Hcl,24,24,133,1975.83,15,*,,,,,*,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Clozapine,Clozapine,18,18,155,515.92,,,0,0,0,0,#,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Clozapine Odt,Clozapine,15,15,125,1840.62,,,0,0,0,0,#,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Fluphenazine Hcl,Fluphenazine Hcl,19,19,213,2752.25,,#,,,,,*,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Haloperidol,Haloperidol,30,30,192,516.14,,*,,,,,*,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Olanzapine,Olanzapine,117,117,1087,2518.46,21,*,,,,,*,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Olanzapine Odt,Olanzapine,21,21,233,986.93,,*,,,,,*,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Paliperidone Er,Paliperidone,17,17,181,1117.77,,,0,0,0,0,#,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Perphenazine,Perphenazine,29,29,310,1364.44,,,0,0,0,0,#,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Quetiapine Fumarate,Quetiapine Fumarate,29,29,360,359.21,,*,,,,,*,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
+1194061614,Webb,Catherine,Seattle,Nurse Practitioner,Risperidone,Risperidone,31,31,435,751.73,,,0,0,0,0,#,,antipsychotic,official_id | shared_detail,504002 | 504009,504009
