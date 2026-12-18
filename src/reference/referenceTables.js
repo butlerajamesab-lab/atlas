@@ -151,6 +151,34 @@ export const REFERENCE_TABLES = Object.freeze([
     labels: { label: 'every row is a name match: shared detail, not identity', dataset: 'lobby_* rows are annual totals with no event date, so they stay here and are not a dated lane' },
     limits: 'Exact names and CMS-listed DBA variants only; no fuzzy matching.',
   }),
+  T({
+    table_id: 'oig_leie_exact_name_matches',
+    label: 'OIG exclusion list (LEIE) business names that exactly equal a CMS nursing-home owner or enrolled organization name, national',
+    project_file: 'atlas-oig-leie/v1/leie-exact-name-matches-national.csv',
+    sha256: 'fcd0ad2c025c15dab9f5434e44f32d342d72a2b994974d0b12231d834950f775',
+    format: 'csv',
+    ccn_field: 'cms_ccn',
+    key_fields: ['cms_enrollment_id', 'cms_ccn', 'leie_busname', 'leie_excldate', 'cms_role', 'cms_field', 'leie_city'],
+    columns: ['match_basis', 'label', 'cms_field', 'cms_enrollment_id', 'cms_role', 'cms_ccn', 'cms_state', 'leie_busname', 'leie_npi', 'leie_city', 'leie_state', 'leie_excltype', 'leie_excldate', 'leie_reindate'],
+    required_values: { label: 'shared_detail_not_identity' },
+    labels: { label: 'name equality only: shared detail, not identity. No NPI matched (0 NPI matches nationally), so no row ties an excluded party to a home by an official ID' },
+    limits: 'LEIE file sha256 af5addad..., 84,316 rows; the raw file is not kept because it names individuals. Business names only. WA: 0 matches.',
+  }),
+  T({
+    table_id: 'acl_nors_wa_context_by_ffy',
+    label: 'ACL NORS Washington ombudsman complaint totals beside CMS WA F600/F609 citation counts, by federal fiscal year (state context only)',
+    project_file: 'atlas-ombudsman-nors/context-table-v2/wa-nors-beside-cms-f600-f609-by-ffy.csv',
+    sha256: 'f853a84847a0141fb8301170eb0db615579ea6c5589e36eaec7d9ca79729495e',
+    format: 'csv',
+    ccn_field: null,
+    join_field: 'state',
+    join_constant: 'WA',
+    key_fields: ['federal_fiscal_year'],
+    columns: ['federal_fiscal_year', 'nors_wa_nf_total_complaints', 'nors_wa_nf_abuse_gross_neglect_exploitation_complaints', 'nors_wa_nf_complaints_referred_to_licensing_certification_agency', 'cms_wa_f600_citations', 'cms_wa_f609_citations', 'cms_year_coverage', 'nors_coverage'],
+    required_values: {},
+    labels: { federal_fiscal_year: 'two counts side by side; no rate, ratio or benchmark is computed (the two sources count different things)' },
+    limits: 'State totals only: federal law (45 CFR 1324.11(e)(3)) keeps ombudsman records by facility confidential. v2 corrects v1 by adding FFY2027.',
+  }),
 ]);
 
 export function referenceTable(tableId) {
@@ -205,9 +233,9 @@ export function loadReferenceRows(table, bytes) {
     for (const [field, wanted] of Object.entries(table.required_values ?? {})) {
       if (String(row[field] ?? '') !== wanted) throw new Error(`reference_table_required_value: ${table.table_id} row ${i} ${field}=${row[field]}`);
     }
-    const raw = String(row[table.ccn_field] ?? '').trim();
+    const raw = table.ccn_field ? String(row[table.ccn_field] ?? '').trim() : '';
     const ccns = table.ccn_list_separator ? raw.split(table.ccn_list_separator).map((c) => c.trim()).filter(Boolean) : [raw];
-    for (const ccn of ccns) {
+    for (const ccn of table.ccn_field ? ccns : []) {
       if (!byCcn.has(ccn)) byCcn.set(ccn, []);
       byCcn.get(ccn).push(row);
     }
