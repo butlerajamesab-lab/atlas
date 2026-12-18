@@ -1,0 +1,134 @@
+{
+ "key_id": "export.key.pharmacy-lane-wa-elder-side",
+ "key_version": "0.1",
+ "written": "2026-12-18",
+ "written_before_run": true,
+ "status": "Answer key for the shared pharmacy lane, nursing-home side, written before the lane builder. Values from key_recount_v2.py.",
+ "inputs": {
+  "citations": "NH_HealthCitations_Nov2026.csv sha256 3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
+  "provider": "NH_ProviderInfo_Nov2026.csv sha256 7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d",
+  "snf_hcris": "SNF10FY2024.ZIP sha256 a9937de2e88e083f13f32a1fb92998de3dbbd57d0542761822dc1b55ef5a5336"
+ },
+ "tags": [
+  "F605",
+  "F756",
+  "F757",
+  "F758"
+ ],
+ "tag_meaning_source": "each tag's own Deficiency Description in the CMS citations file",
+ "expected": {
+  "P01_wa_homes": 193,
+  "P02_wa": {
+   "by_tag": {
+    "0605": [
+     77,
+     67
+    ],
+    "0756": [
+     66,
+     60
+    ],
+    "0757": [
+     108,
+     79
+    ],
+    "0758": [
+     117,
+     97
+    ]
+   },
+   "by_tag_year": {
+    "0605:2025": 34,
+    "0605:2026": 43,
+    "0756:2023": 9,
+    "0756:2024": 20,
+    "0756:2025": 24,
+    "0756:2026": 13,
+    "0757:2022": 1,
+    "0757:2023": 13,
+    "0757:2024": 33,
+    "0757:2025": 36,
+    "0757:2026": 25,
+    "0758:2023": 27,
+    "0758:2024": 62,
+    "0758:2025": 28
+   },
+   "citations": 368,
+   "harm_or_worse_G_to_L": 1,
+   "homes": 159
+  },
+  "P03_national": {
+   "by_tag": {
+    "0605": [
+     1810,
+     1718
+    ],
+    "0756": [
+     3766,
+     3133
+    ],
+    "0757": [
+     3327,
+     2754
+    ],
+    "0758": [
+     4516,
+     3850
+    ]
+   },
+   "by_tag_year": {
+    "0605:2019": 2,
+    "0605:2021": 1,
+    "0605:2022": 1,
+    "0605:2023": 4,
+    "0605:2024": 25,
+    "0605:2025": 765,
+    "0605:2026": 1012,
+    "0756:2017": 1,
+    "0756:2018": 12,
+    "0756:2019": 106,
+    "0756:2020": 39,
+    "0756:2021": 153,
+    "0756:2022": 340,
+    "0756:2023": 637,
+    "0756:2024": 982,
+    "0756:2025": 859,
+    "0756:2026": 637,
+    "0757:2018": 13,
+    "0757:2019": 87,
+    "0757:2020": 35,
+    "0757:2021": 100,
+    "0757:2022": 217,
+    "0757:2023": 501,
+    "0757:2024": 841,
+    "0757:2025": 862,
+    "0757:2026": 671,
+    "0758:2017": 1,
+    "0758:2018": 28,
+    "0758:2019": 199,
+    "0758:2020": 83,
+    "0758:2021": 199,
+    "0758:2022": 460,
+    "0758:2023": 1072,
+    "0758:2024": 1797,
+    "0758:2025": 677
+   },
+   "citations": 13419,
+   "harm_or_worse_G_to_L": 103,
+   "homes": 7209
+  },
+  "P04_snf_reports": 194,
+  "P04_snf_ccns_with_report": 185,
+  "P04_snf_line11_reports_with_value": 10,
+  "P04_snf_line11_sum": 2182872.0,
+  "P04_snf_line49_reports_with_value": 189,
+  "P04_snf_line49_sum": 43739123.0
+ },
+ "traps": [
+  "no per-day ratio",
+  "no prescriber names",
+  "no 'outlier'/'abnormal'/'N times' wording",
+  "blank cost lines stay blank",
+  "the reason F758 stops in 2025 and F605 rises is not in the file and is not stated"
+ ]
+}

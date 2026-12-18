@@ -1,0 +1,54 @@
+{
+ "key_id": "export.key.prescriber-lane-wa",
+ "key_version": "0.1",
+ "written": "2026-12-18",
+ "written_before_run": true,
+ "status": "Answer key for the prescriber lane (shared pharmacy spine), written before its builder, from prescriber_recount.py. Prescribers are named per Alexander's decision of 2026-12-18 04:49 UTC; patients never appear.",
+ "inputs": {
+  "partd": "mup_dpr_ry26_p04_v20_dy24_npi.csv (Medicare Part D Prescribers by Provider, 2024, data.cms.gov 2026-08)",
+  "reassignment": "revalidation_clinic_group_practice_reassignment_pa_xref.csv (data.cms.gov, 2026-12-01 release)",
+  "snf_enrollments": "SNF_Enrollments_2026.11.12.csv sha256 21f6b282...",
+  "hospital_enrollments": "Hospital_Enrollments_2026.11.12.csv (mental health lane v1 input)"
+ },
+ "link_rule": "Official ID only: an individual NPI reassigns Medicare billing to a group whose CMS PAC ID equals the PAC ID (ASSOCIATE ID) holding a WA nursing home's or WA psychiatric hospital's enrollment. Means: bills through the same organization. Does not mean: works at the facility, or treats its residents.",
+ "expected": {
+  "R01_wa_individual_prescribers": 33339,
+  "R02_with_opioid_claims": [
+   11676,
+   1243415
+  ],
+  "R03_with_antipsychotic_65plus_claims": [
+   4595,
+   300437
+  ],
+  "R04_wa_prescribers_with_any_reassignment": 23052,
+  "R05_snf_links": [
+   666,
+   666,
+   4
+  ],
+  "R06_psych_hospital_ccns_linked": [
+   "504002",
+   "504004",
+   "504008",
+   "504009",
+   "504012",
+   "504014",
+   "504015",
+   "504016"
+  ],
+  "R06_psych_hospital_links": [
+   296,
+   270,
+   8
+  ]
+ },
+ "traps": [
+  "no patient or beneficiary detail beyond CMS's own published aggregate counts",
+  "no risk score column (Bene_Avg_Risk_Scre left out)",
+  "no ranking, top list, outlier or 'N times' wording; prescribers listed by NPI",
+  "suppressed cells stay blank",
+  "Part D = outpatient and discharge prescriptions only; never called ward orders",
+  "a link is never called employment or treatment at the facility"
+ ]
+}

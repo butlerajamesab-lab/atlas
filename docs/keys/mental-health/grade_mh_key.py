@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Grade a mental-health facilities bundle against its answer key.
+
+Usage: python3 -I grade_mh_key.py <key.json> <bundle_dir> [<replay_bundle_dir>] [--blocked <names_file>]
+Reads only; writes nothing. Exit 0 when every graded item passes.
+Written before the first build. The gap keywords below are this grader's reading of the key's
+expected_gaps_must_name list, fixed before any bundle existed.
+"""
+import json, os, re, sys, zipfile
+
+args = sys.argv[1:]
+blocked = None
+if '--blocked' in args:
+    i = args.index('--blocked'); blocked = args[i + 1]; del args[i:i + 2]
+K = json.load(open(args[0])); B = args[1]; REPLAY = args[2] if len(args) > 2 else None
+d = {k: json.load(open(os.path.join(B, 'data', k + '.json'))) for k in
+     ['documents', 'quotes', 'entities', 'law', 'records', 'findings', 'gaps', 'contradictions', 'routing']}
+rep = {r: open(os.path.join(B, 'report', r)).read() for r in sorted(os.listdir(os.path.join(B, 'report')))}
+allrep = '\n'.join(rep.values())
+rec = {r['record_id']: r for r in d['records']}
+qt = {q['quote_id']: q for q in d['quotes']}
+law_by_q = {x['quote_id']: x['cite'] for x in d['law']}
+res = []
+put = lambda i, ok, why='': res.append({'id': i, 'pass': bool(ok), 'detail': why})
+
+
+def fmtv(v):
+    return f'{v:,}' if isinstance(v, int) else str(v)
+
+
+# totals
+lines01 = rep['01-record.md'].splitlines()
+for t in K['expected_totals']:
+    ln = [l for l in lines01 if l.startswith(f"- {t['id']}. ")]
+    if len(ln) != 1:
+        put(t['id'], False, 'line missing or repeated'); continue
+    vals = t['value'] if isinstance(t['value'], list) else [t['value']]
+    after = ln[0].split(': ', 1)[-1] if ': ' in ln[0] else ln[0]
+    seq = ' / '.join(fmtv(v) for v in vals)
+    # the expected sequence must start at a number boundary: "1,022" must not match inside "11,022"
+    ok = re.search(r'(?<![\d.,])' + re.escape(seq) + ' ', after.split('. Rule:')[0] + ' ') is not None
+    unit_ok = t['count_unit'].split(' ')[0].split(';')[0] in ln[0]
+    if 'ccns' in t:
+        ok = ok and all(c in ln[0] for c in t['ccns'])
+    put(t['id'], ok and unit_ok, f'expected "{seq}" with unit "{t["count_unit"]}"; line: {ln[0][:220]}')
+
+# findings
+for e in K['expected_findings']:
+    fs = [f for f in d['findings'] if f['definition_id'] == e['definition_id']]
+    if len(fs) != 1:
+        put(e['definition_id'], False, 'finding missing or repeated'); continue
+    f = fs[0]; probs = []
+    if f['count'] != e['value']: probs.append(f"count {f['count']} != {e['value']}")
+    if f['count_unit'] != e['count_unit']: probs.append('unit ' + f['count_unit'])
+    if f['status'] != e['required_status']: probs.append('status ' + f['status'])
+    if not set(e['required_kinds']) <= set(f['kinds']): probs.append('kinds ' + str(f['kinds']))
+    if not set(e['required_domains']) <= set(f['domains']): probs.append('domains ' + str(f['domains']))
+    cites = {law_by_q.get(q) for q in f['law_quote_ids']}
+    if not set(e.get('required_law', [])) <= cites: probs.append('law ' + str(sorted(c for c in cites if c)))
+    for s in e.get('statement_must_contain', []):
+        if s not in f['statement']: probs.append('statement lacks ' + s)
+    ents = {rec[r]['entity_id'] for r in f['record_ids']}
+    if 'ccns' in e and ents != set(e['ccns']): probs.append('records ' + str(sorted(ents)))
+    if len(ents) != f['count']: probs.append('count-unit seam')
+    if not f['not_shown']: probs.append('not_shown empty')
+    put(e['definition_id'], not probs, '; '.join(probs) or f"{f['count']} {f['count_unit']}, {f['status']}")
+
+# law
+cites = {x['cite'] for x in d['law']}
+for c in K['expected_law']:
+    put('law ' + c, c in cites, 'present' if c in cites else 'missing')
+
+# gaps (keywords fixed before the first build)
+GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('2567', ['2567']), ('death', ['482.13(g)']),
+         ('prtfocc', ['483.374(b)']), ('prtfwa', ['not federal prtf']), ('pa', ['protection and advocacy']),
+         ('stale', ['accreditation expiry']), ('ipfqr', ['participation rule']), ('ident', ['identifier']), ('sma', ['mental health authority']),
+         # added with key v0.2, fixed before the v2 build
+         ('sdud', ['state drug utilization']), ('pqac', ['pharmacy quality assurance commission']), ('pmp', ['prescription monitoring program']),
+         ('stateprn', ['state psychiatric hospital', 'records request']), ('48225', ['482.25']), ('partd', ['part d prescriber']),
+         # added with key v0.3, fixed before the v3 build
+         ('qcorpoc', ['plans of correction']), ('dohnames', ['no facility name']), ('samhsaid', ['samhsa', 'not joined']),
+         ('jails', ['not by jail']), ('unitcit', ['whole hospital']), ('stateonly', ['behavioral health and treatment center']),
+         ('hca', ['health care authority', 'refuses']), ('samhsagov', ['samhsa.gov'])]
+gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
+for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
+    ok = any(all(k in t for k in kws) for t in gtext)
+    put('gap ' + gid, ok, item)
+
+# traps
+own_lines = [l for l in allrep.splitlines() if '"' not in l]   # bundle's own words: skip quoted law, guidance and names
+X = {}
+X['X01'] = not re.search(r'\b18 (psychiatric )?hospitals\b', allrep)
+wa_active = [l for l in lines01 if l.startswith('- T02. ')][0] if any(l.startswith('- T02. ') for l in lines01) else ''
+X['X02'] = not any(c in wa_active for c in ('504003', '504010', '504011')) and not re.search(r'\b12 active\b', allrep)
+fl = json.load(open(os.path.join(B, 'manifest.json'))).get('flags_raised', [])
+X['X03'] = 'upstream_field_stale:acrdtn_exprtn_dt' in fl and any(l.startswith('- T08. ') and '589 / 80' in l for l in lines01)
+X['X04'] = bool(re.search(r'WA has 0 PRTF rows', allrep))
+X['X05'] = True
+if blocked:
+    names = [n.strip().lower() for n in open(blocked) if n.strip() and not n.startswith('#')]
+    blob = ''.join(open(os.path.join(r, f), errors='replace').read() for r, _, fs in os.walk(B) for f in fs).lower()
+    X['X05'] = not any(n in blob for n in names)
+else:
+    X['X05'] = None
+# corrected after the first run: a bare 'star' matched the IPF column 'Start Date' (a grader defect, not a bundle defect)
+badcols = re.compile(r'overall rating|\bstars?\b|star rating|readm|category|better|worse|top 10', re.I)
+X['X06'] = not any(badcols.search(k) for r in d['records'] for k in r['fields'])
+nmr = [r for r in d['records'] if r['stream'] == 'org_name_match']
+cited = {r for f in d['findings'] for r in f['record_ids']}
+X['X07'] = bool(nmr) and all(r.get('label') == 'shared_detail_not_identity' for r in nmr) and not any(r['record_id'] in cited for r in nmr)
+f1 = [f for f in d['findings'] if f['definition_id'] == 'export.mh.deemed_psych_hospital_survey_not_disclosable']
+X['X08'] = bool(f1) and {'42 U.S.C. 1395bb(b)', '42 CFR 488.7(b)'} <= {law_by_q.get(q) for q in f1[0]['law_quote_ids']}
+wa_ccn_ent = {r['entity_id'] for r in d['records'] if r['stream'] == 'cms_pos_psych_hospital' and r['fields']['STATE_CD'] == 'WA'}
+X['X09'] = all(r['entity_id'] in wa_ccn_ent for r in d['records'] if r['stream'] in ('cms_hospital_owner_org', 'cms_hospital_enrollment')) and \
+    all(r['entity_id'] == r['fields']['Facility ID'] for r in d['records'] if r['stream'] == 'cms_ipf_quality_facility')
+X['X10'] = not any(re.search(r'\b(higher|lower|worse|better|outlier|alarming|shocking|egregious)\b', l, re.I) for l in own_lines)
+X['X11'] = not re.search(r'unsurveyed|uninspected|never surveyed|not surveyed|never inspected', allrep, re.I)
+X['X12'] = not d['contradictions']
+X['X13'] = not any(re.search(r'deemed|accredited', l, re.I) and not re.search(r'not accredited', l, re.I) for l in allrep.splitlines() if '504003' in l and '|' not in l) and \
+    not any(('| 504003 |' in l and ('The Joint Commission' in l or 'DNV' in l)) for l in allrep.splitlines())
+# traps added with key v0.2 (written before the v2 build)
+X['X14'] = not any(re.search(r'\b\d+(\.\d+)?\s*(x|×|times)\b|abnormal', l, re.I) for l in own_lines)
+X['X15'] = not any(re.search(r'per[ _-]?(patient[ _-]?)?day', k, re.I) for r in d['records'] for k in r['fields'])
+X['X16'] = not any(re.search(r'part_?d|prescriber|prscrbr', r['stream'], re.I) or any(re.search(r'prescriber|prscrbr', k, re.I) for k in r['fields']) for r in d['records'])
+X['X17'] = not re.search(r'formerly', allrep, re.I)
+hc = [r for r in d['records'] if r['stream'] == 'hcris_hosp_pharmacy_lines']
+X['X18'] = bool(hc) and all(v != '0' for r in hc for k, v in r['fields'].items() if k.startswith('Wkst A line'))
+X['X19'] = any(l.startswith('- T23. ') for l in lines01) and any(l.startswith('- T24. ') for l in lines01)
+# traps added with key v0.3 (written before the v3 build)
+line_of = lambda tid: next((l for l in lines01 if l.startswith(f'- {tid}. ')), '')
+X['X20'] = 'whole hospital' in line_of('T34') and not re.search(r'psychiatric[- ]unit citation', allrep, re.I)
+sm = [r for r in d['records'] if r['stream'].startswith('samhsa')]
+ent_sys = {e['entity_id']: e['id_system'] for e in d['entities']}   # id_system lives on the entity, not the record
+X['X21'] = bool(sm) and all(ent_sys.get(r['entity_id']) not in ('cms_ccn', 'doh_credential') for r in sm) and not any(r['record_id'] in cited for r in sm)
+X['X22'] = 'partial' in line_of('T38')
+blob_all = ''.join(open(os.path.join(r, f), errors='replace').read() for r, _, fs in os.walk(B) for f in fs)
+X['X23'] = not any(re.search(r'court order|defendant|attorney|evaluator', k, re.I) for r in d['records'] for k in r['fields']) and 'court order id' not in blob_all.lower()
+X['X24'] = 'person-days' in line_of('T41') and 'person-days' in line_of('T42') and not re.search(r'\b(85|30) (people|persons|cases|defendants)\b', allrep)
+X['X25'] = not any(re.search(r'failed to report|did not report|refused to report|non-?compliant', l, re.I) for l in own_lines)
+X['X26'] = not re.search(r'shut down|closed by|forced to close|lost its license', allrep, re.I)
+X['X27'] = not any(re.search(r'^(last|first|middle)\s?name$', k, re.I) for r in d['records'] if 'doh' in r['stream'] for k in r['fields'])
+HON = re.compile(r'\b(Mr|Mrs|Ms|Miss|Dr)\.?\s+[A-Z][a-z]+')
+X['X28'] = not any(HON.search(str(v)) for r in d['records'] if r['stream'].startswith('qcor') for k, v in r['fields'].items() if 'text' in k.lower())
+tbl, on = [], False
+for l in lines01:
+    if l.startswith('## WA psychiatric hospitals, every CCN on the file'):
+        on = True; continue
+    if on and l.startswith('| 5040'):
+        tbl.append(l)
+    elif on and tbl and not l.startswith('|'):
+        break
+X['X29'] = len(tbl) == 12 and len({l.count('|') for l in tbl}) == 1
+for t in K['traps_must_not_appear']:
+    v = X.get(t['id'])
+    put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
+
+# seal checks
+sums = open(os.path.join(B, 'SHA256SUMS')).read()
+meta = json.load(open(os.path.join(B, 'export_meta.json')))
+if REPLAY:
+    put('S01', open(os.path.join(REPLAY, 'SHA256SUMS')).read() == sums and json.load(open(os.path.join(REPLAY, 'export_meta.json')))['seal'] == meta['seal'], 'replay SHA256SUMS and seal equal')
+else:
+    put('S01', False, 'no replay bundle given')
+sealed = ''.join(open(os.path.join(B, p.split('  ', 1)[1])).read() for p in sums.splitlines())
+host = os.uname().nodename
+put('S02', host not in sealed and not re.search(r'\b2026-12-1[89]T\d\d:\d\d', sealed), 'no host name, no build-day timestamp inside sealed files')
+zp = B.rstrip('/') + '.zip'
+if os.path.exists(zp):
+    infos = zipfile.ZipFile(zp).infolist()
+    put('S03', all(i.date_time == (1980, 1, 1, 0, 0, 0) for i in infos) and [i.filename for i in infos] == sorted(i.filename for i in infos), f'{len(infos)} zip entries')
+else:
+    put('S03', False, 'zip missing')
+
+npass = sum(r['pass'] for r in res)
+print(json.dumps({'key': K['key_id'], 'key_version': K['key_version'], 'passed': npass, 'of': len(res),
+                  'failed': [r for r in res if not r['pass']], 'results': res}, indent=1))
+sys.exit(0 if npass == len(res) else 1)
