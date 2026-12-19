@@ -42,7 +42,6 @@ export function normalize527Org(org) {
     provenance: {
       channel: 'irs_527',
       source_system: 'irs_political_org_filings',
-      confidence: 1.0,
       source_url: ein ? `https://projects.propublica.org/527s/orgs/${ein}` : null,
     },
     payload: {
@@ -83,7 +82,6 @@ export function normalize501c4(org) {
     provenance: {
       channel: 'irs_exempt_org',
       source_system: 'irs_exempt_organizations',
-      confidence: 1.0,
       // The record actually served by the ProPublica Nonprofit
       // Explorer (the live source for this leg since 2026-10-31).
       source_url: ein ? `https://projects.propublica.org/nonprofits/organizations/${ein}` : null,

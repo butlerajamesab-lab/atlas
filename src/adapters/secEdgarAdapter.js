@@ -40,7 +40,6 @@ export function normalizeSecFiling(filing) {
     provenance: {
       channel: 'sec_edgar',
       source_system: 'sec_edgar',
-      confidence: 1.0,
       source_url: filing.file_url || `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=${form}`,
     },
     payload: {

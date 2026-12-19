@@ -69,7 +69,6 @@ export function normalizeInspection(inspection) {
     provenance: {
       channel: 'osha',
       source_system: 'osha_enforcement',
-      confidence: 1.0,
       source_url: `https://www.osha.gov/pls/imis/establishment.inspection_detail?id=${id}`,
     },
     payload: {

@@ -205,7 +205,6 @@ export function normalizeViolation(facility) {
     provenance: {
       channel: 'epa_echo',
       source_system: 'epa_echo_enforcement',
-      confidence: 1.0,
       source_url: `https://echo.epa.gov/detailed-facility-report?fid=${registryId}`,
     },
     payload: {

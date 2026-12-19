@@ -120,7 +120,6 @@ function baseProvenance(datasetId) {
   return {
     channel: 'cms_nh',
     source_system: 'cms_provider_data_catalog',
-    confidence: 1.0,
     source_url: `${CMS_PDC_BASE}/datastore/query/${datasetId}/0`,
   };
 }

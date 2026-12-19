@@ -32,7 +32,6 @@ export function normalizeComplaint(complaint) {
     provenance: {
       channel: 'cfpb',
       source_system: 'cfpb_complaints_database',
-      confidence: 1.0,
       source_url: `https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/${id}`,
     },
     payload: {

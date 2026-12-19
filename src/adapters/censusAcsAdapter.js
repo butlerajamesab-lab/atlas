@@ -54,7 +54,6 @@ export function normalizeCensusCounty(row, headers) {
     provenance: {
       channel: 'census_acs',
       source_system: 'us_census_bureau',
-      confidence: 1.0,
       source_url: `https://data.census.gov/table?g=050XX00US${fips}`,
     },
     payload: {

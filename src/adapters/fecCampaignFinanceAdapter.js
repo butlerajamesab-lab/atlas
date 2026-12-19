@@ -41,7 +41,6 @@ export function normalizeCommittee(committee) {
     provenance: {
       channel: 'fec',
       source_system: 'federal_election_commission',
-      confidence: 1.0,
       source_url: `https://www.fec.gov/data/committee/${id}/`,
     },
     payload: {
@@ -108,7 +107,6 @@ export function normalizeDisbursement(disbursement) {
     provenance: {
       channel: 'fec',
       source_system: 'federal_election_commission',
-      confidence: 1.0,
       source_url: `https://www.fec.gov/data/committee/${committeeId}/`,
     },
     payload: {

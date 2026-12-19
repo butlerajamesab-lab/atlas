@@ -88,7 +88,6 @@ export function normalizeOfficialAgencyRecord(record, agency) {
     provenance: {
       channel: agency,
       source_system: agency,
-      confidence: 1.0,
       source_url: sourceUrl,
     },
     payload: {

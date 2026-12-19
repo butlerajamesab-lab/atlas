@@ -48,7 +48,9 @@ test('Prism states remain a distribution and are not collapsed into one conclusi
 test('version event timestamp is snapshot as-of, not an inferred legislative date', () => {
   const bundle = buildLegislativeVersionObservations(snapshot());
   assert.equal(bundle.observations[0].timestamp, '2026-08-06T22:15:00.000Z');
-  assert.equal(bundle.observations[0].provenance.confidence_basis, 'immutable_snapshot_integrity_only');
+  // no confidence value or basis is carried (no-confidence-scores rule)
+  assert.equal('confidence' in bundle.observations[0].provenance, false);
+  assert.equal('confidence_basis' in bundle.observations[0].provenance, false);
 });
 
 test('old snapshot methodology fails closed because chronology is absent', () => {

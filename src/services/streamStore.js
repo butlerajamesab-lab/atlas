@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabaseClient.js';
-import { normalizeConfidence, validateSchema } from '../lib/validators.js';
+import { validateSchema } from '../lib/validators.js';
 
 export function toPublicSignalEvent(row) {
   return {
@@ -234,13 +234,16 @@ export async function buildRowsForIngest(body) {
       region: incomingSpacetime.region ?? incomingSpacetime.jurisdiction ?? stream.jurisdiction_id,
       jurisdiction: incomingSpacetime.jurisdiction ?? stream.jurisdiction_id,
     };
+    // No confidence value is stored (Alexander's no-confidence-scores rule): a record
+    // says where it came from, never how sure anyone is of it. A confidence sent by a
+    // caller is dropped, and none is defaulted.
     const provenance = {
       channel: incoming.provenance?.channel ?? 'external',
-      confidence: normalizeConfidence(incoming.provenance?.confidence ?? incoming.payload?.confidence ?? 0.75),
       source_system: incoming.provenance?.source_system ?? stream.source_id,
       ...incoming.provenance,
     };
-    provenance.confidence = normalizeConfidence(provenance.confidence);
+    delete provenance.confidence;
+    delete provenance.confidence_basis;
 
     // Offset assignment belongs to the database identity function. The zero
     // value is used only for JSON-schema validation and is ignored by the

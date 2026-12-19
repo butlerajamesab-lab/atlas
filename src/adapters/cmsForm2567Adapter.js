@@ -87,7 +87,6 @@ export function normalizeForm2567Document({
     provenance: {
       channel: 'cms_2567',
       source_system: 'cms_care_compare',
-      confidence: 1.0,
       source_url: sourceUrl,
     },
     payload: {

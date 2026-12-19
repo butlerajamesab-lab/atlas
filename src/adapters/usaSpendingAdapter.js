@@ -31,7 +31,6 @@ export function normalizeContract(award) {
     provenance: {
       channel: 'usa_spending',
       source_system: 'usaspending_gov',
-      confidence: 1.0,
       source_url: `https://www.usaspending.gov/award/${awardId}`,
     },
     payload: {
