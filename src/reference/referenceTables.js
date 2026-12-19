@@ -31,7 +31,9 @@
 // hospital drug citations (step 7), a CCN table like the others, and
 // its WA Medicaid drug rows (step 8), a WA state-level table: new
 // tables, no engine change. The 53-state SDUD totals file is not
-// registered: state-level tables here join by the constant WA.
+// registered: state-level tables here join by the constant WA. Step 6
+// adds nursing-homes v2 (eight drug tags, PHARMACY_LANE_KEY_v0.2) as a
+// new table beside v1's, which keeps its pin.
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -208,6 +210,22 @@ export const REFERENCE_TABLES = Object.freeze([
     columns: ['ccn', 'survey_date', 'tag', 'cms_tag', 'cms_scope_severity', 'status', 'source', 'pdf_path', 'pdf_sha256', 'pages', 'scanned_pages_not_read', 'printed_scope_severity', 'printed_grade_matches_cms', 'segments', 'deficiency_text', 'extractor', 'printed_grade_source'],
     labels: { status: "'text layer' is checkable against the PDF; 'mixed (text layer + OCR)' is OCR, not checkable; 'held: ...' rows have no words yet and give the reason" },
     limits: 'PHARMACY_LANE_KEY_v0.1, 9/9. 368 citations at 159 of 193 homes; words for 233, 135 held with reasons. Residents appear only by the report\'s own labels. Tag meanings are CMS\'s Deficiency Description.',
+  }),
+  T({
+    table_id: 'pharmacy_nh_drug_citations_8tags_wa',
+    label: 'WA nursing-home citations for F605/F755/F756/F757/F758/F759/F760/F761 (CMS Nov 2026 release), with the inspectors\' printed words where held (nursing-homes v2)',
+    project_file: `${PHARMACY}/wa-2026-12-v2/nursing-homes/wa-nursing-home-pharmacy-tags-citations-verbatim.jsonl`,
+    sha256: '4a61e81cc94f72badaaf30f075d5bbf77c519b72afaa26ed4266735ea8c71213',
+    format: 'jsonl',
+    ccn_field: 'ccn',
+    key_fields: ['ccn', 'survey_date', 'tag'],
+    columns: ['ccn', 'survey_date', 'tag', 'cms_tag', 'cms_scope_severity', 'status'],
+    labels: {
+      status: "'text layer' is checkable against the PDF; 'mixed (text layer + OCR)' and 'OCR (scanned pages)' are OCR, not checkable; 'held: ...' rows have no words and give the reason",
+      scanned_page_binding: 'on new rows: how each scanned page was tied to the survey (header, continuation, start page, tag set)',
+      begins_mid_citation: 'true when the words start partway into the citation (first page missing)',
+    },
+    limits: 'PHARMACY_LANE_KEY_v0.2, 18/18, replay identical. 937 citations at 184 of 193 homes; words for 804 (318 text layer, 281 mixed, 205 OCR), 133 held with reasons (128 no copy). v1\'s 286 finished rows carried byte for byte. 35 rows with words lack their first page (14 new, 21 v1). OCR can misread or miss a line. Residents appear only by the report\'s own labels. Tag meanings are CMS\'s Deficiency Description.',
   }),
   T({
     table_id: 'pharmacy_snf_hcris_drug_lines_wa',
