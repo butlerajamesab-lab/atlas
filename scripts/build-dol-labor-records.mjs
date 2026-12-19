@@ -102,12 +102,18 @@ async function pull({ state, rawDir, stackLinks, pageSize, reuseWhdPass = false 
   // whd-pass.jsonl holds the kept rows, whd-pass.json the pass's counts.
   const passFile = `${rawDir}/whd-pass.json`;
   const passRowsFile = `${rawDir}/whd-pass.jsonl`;
+  // Which rows the pass keeps depends on the state, the version and the stack
+  // names (keepWhd), so a saved pass is reused only when all three match.
+  const stackNamesSha256 = sha256([...stack].sort().join('\n'));
   let pass;
   if (reuseWhdPass) {
     pass = JSON.parse(readFileSync(passFile, 'utf8'));
     const text = readFileSync(passRowsFile, 'utf8');
     if (pass.version !== DOL_LABOR_RECORDS_VERSION || pass.state !== state) {
       throw new Error(`whd_pass_not_reusable: saved for ${pass.version}/${pass.state}, this run is ${DOL_LABOR_RECORDS_VERSION}/${state}`);
+    }
+    if (pass.stack_names_sha256 !== stackNamesSha256) {
+      throw new Error('whd_pass_not_reusable: the stack names differ from the ones the saved pass selected with; pull the national pass again');
     }
     if (sha256(text) !== pass.rows_kept_sha256) throw new Error('whd_pass_rows_changed_since_saved');
     for (const r of text.split('\n').filter(Boolean).map((l) => JSON.parse(l))) holdWhd(r);
@@ -138,7 +144,7 @@ async function pull({ state, rawDir, stackLinks, pageSize, reuseWhdPass = false 
       version: DOL_LABOR_RECORDS_VERSION, state, finished_at: new Date().toISOString(), pages: whd.pages.length,
       rows_pulled: pulled, distinct_cases_pulled: allCases.size, retried_requests: retries,
       pulled_stream_sha256: streamHash.digest('hex'), boundary: boundaryValues(whd.pages, 'case_id'),
-      rows_kept_sha256: sha256(text),
+      rows_kept_sha256: sha256(text), stack_names_sha256: stackNamesSha256,
     };
     writeFileSync(passRowsFile, text);
     writeFileSync(passFile, `${JSON.stringify(pass, null, 2)}\n`);
