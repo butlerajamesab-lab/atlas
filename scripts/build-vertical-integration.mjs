@@ -9,7 +9,7 @@
 // Hospital_Owners_*, HHA_*, Hospice_*, FQHC_*, RHC_* (the newest of each is used).
 import { createReadStream, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { parseCsvRows } from './loadCmsNationalBulk.mjs';
 import { buildVerticalIntegration, checkVerticalIntegrationKey } from '../src/stack/verticalIntegration.js';
 
@@ -17,6 +17,12 @@ const PREFIX = { SNF: 'SNF', HOSPITAL: 'Hospital', HHA: 'HHA', HOSPICE: 'Hospice
 
 function arg(name) { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : null; }
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+
+// The held CMS file whose name equals a pinned file name. Compares base names, so a
+// --cms-dir of '.' (which yields bare file names) matches the same as a full path.
+export function findPinnedCmsFile(files, name) {
+  return Object.values(files).flatMap((f) => [f.enrollments, f.owners]).find((p) => p && basename(p) === name);
+}
 
 export function findKindFiles(dir) {
   const names = readdirSync(dir).filter((n) => n.endsWith('.csv')).sort();
