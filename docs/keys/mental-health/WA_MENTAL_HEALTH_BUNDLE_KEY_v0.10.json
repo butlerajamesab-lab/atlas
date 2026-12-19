@@ -1193,7 +1193,7 @@
   {
    "id": "X61",
    "trap": "Records changed while adding the exclusions spine",
-   "check": "records.json holds 41,413 records: the sorted record ids of every stream other than oig_leie_exclusion_prescriber hash to v6_record_ids_sha256 (41,404), and exactly 9 records of that stream, label oig_list_as_published, doc_id the LEIE document, entity_id equal to fields NPI, fields exactly fields_kept, fields set equal to records_fields_sha256."
+   "check": "records.json holds 41,413 records: the sorted record ids of every stream other than oig_leie_exclusion_prescriber hash to v6_record_ids_sha256 (41,404), and exactly 9 records of that stream, label oig_list_as_published, doc_id the LEIE document, entity_id equal to fields NPI, field names exactly fields_kept (as a set; records.json is written with sorted keys), fields set equal to records_fields_sha256."
   },
   {
    "id": "X62",
@@ -1233,7 +1233,7 @@
   {
    "id": "X69",
    "trap": "Exclusions counted against the hospitals (Prism XT04)",
-   "check": "slim_index spines.exclusions population_total is 33,339 with the key's unit, not facility_total; T61 starts with 33,339; no exclusions-section line says '33 hospitals', '33 facilities' or 'of the 33'."
+   "check": "slim_index spines.exclusions population_total is 33,339 with the key's unit, not facility_total; T61 starts with 33,339; no exclusions-section line says '33 hospitals', '33 facilities' or 'of the 33' (33 as a whole number; '9 of the 33,339' is the right denominator)."
   }
  ],
  "seal_checks": [

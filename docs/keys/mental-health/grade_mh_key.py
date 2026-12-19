@@ -409,7 +409,7 @@ if SL:
                     and hashlib.sha256('\n'.join(old_ids).encode()).hexdigest() == RB['v6_record_ids_sha256']
                     and len(new_recs) == RB['new_records'] == EXS['records'] and len(leie_doc) == 1
                     and all(r_.get('label') == EXS['record_label'] and r_['doc_id'] in leie_doc and r_['entity_id'] == r_['fields'].get('NPI')
-                            and list(r_['fields']) == EXS['fields_kept'] for r_ in new_recs)
+                            and sorted(r_['fields']) == sorted(EXS['fields_kept']) for r_ in new_recs)   # records.json is written with sorted keys
                     and hashlib.sha256('\n'.join(json.dumps(f_, sort_keys=True) for f_ in nf).encode()).hexdigest() == EXS['records_fields_sha256'])
         sids = [x['spine_id'] for x in spine]
         osp = [x for x in spine if x['spine_id'] == 'ownership']
@@ -481,7 +481,7 @@ if SL:
         t61 = next((l for l in lines01 if l.startswith('- T61. ')), '')
         X['X69'] = (sx10.get('population_total') == EXS['population_total'] != SL['facility_total'] and sx10.get('population_unit') == EXS['population_unit']
                     and re.search(r':\s*33,339 / ', t61) is not None
-                    and not any(re.search(r'\b33 (hospitals|facilities)\b|\bof (the )?33\b', l) for l in xsec))
+                    and not any(re.search(r'(?<![\d,])33 (hospitals|facilities)\b|\bof (the )?33(?!\d|[,.]\d)', l) for l in xsec))
         BANX = re.compile(r'\bwhile\b|\bdespite\b|\bduring\b|\bbilled\b|\bpaid\b|\bpayments?\b|kept prescribing|\bcontinued\b', re.I)
         touch = [l for rp in rep.values() for l in rp.splitlines()
                  if re.search(r'\bT6[12]\b', l) or 'exclusion list' in l.lower() or any(f'[R:{tk}' in l for tk in new_tok)]
