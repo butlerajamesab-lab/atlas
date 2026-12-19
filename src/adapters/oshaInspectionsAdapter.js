@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { readDolV4Response } from './dolV4Paging.js';
 dotenv.config();
 
 // OSHA enforcement data via the DOL Open Data API (v4)
@@ -119,6 +120,18 @@ async function defaultHttpGet(url, { params } = {}) {
     headers: { Accept: 'application/json' },
   });
   return response.data;
+}
+
+// Filtered v4 draws page to an empty page, and DOL's empty page past the last
+// row is an HTTP 204 with no body: readDolV4Response turns only that into an
+// empty page. The scheduled draw above keeps its own getter unchanged.
+async function filteredHttpGet(url, { params } = {}) {
+  const response = await axios.get(url, {
+    params,
+    timeout: 30000,
+    headers: { Accept: 'application/json' },
+  });
+  return readDolV4Response(response);
 }
 
 // Extract the record array from a v4 payload. Returns null when the
@@ -240,7 +253,7 @@ const OSHA_RECORD_KEYS = {
 
 export async function fetchOshaFilteredRecords({
   dataset = 'inspection', filter = null, fields = null, limit = 10000, offset = 0,
-  sortBy = 'activity_nr', sort = 'asc', httpGet = defaultHttpGet,
+  sortBy = 'activity_nr', sort = 'asc', httpGet = filteredHttpGet,
 } = {}) {
   const url = DOL_OSHA_DATASET_URLS[dataset];
   if (!url) throw new Error(`osha_dol_unknown_dataset: ${dataset}`);

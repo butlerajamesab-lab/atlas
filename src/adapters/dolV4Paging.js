@@ -27,6 +27,19 @@ export function isRetryableDolError(error) {
 
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
+// Read one v4 HTTP response into the payload the adapters parse. DOL answers
+// a page past the last row with HTTP 204 No Content and an empty body (seen
+// 2026-12-19: WHD offset 370,964 of 370,964 rows). That is the API's own
+// "no rows here" answer, so it becomes an empty page ({ data: [] }). Any other
+// empty or non-JSON body is passed through unchanged, and the adapters still
+// refuse it as an unrecognised payload; an offset far past the end answers
+// HTTP 500, which axios throws as an error, never an empty page.
+export function readDolV4Response(response) {
+  const body = response?.data;
+  if (response?.status === 204 && (body === '' || body === null || body === undefined)) return { data: [] };
+  return body;
+}
+
 // Run one page request with retries. fetchOnce() must throw on failure.
 export async function withDolRetries(fetchOnce, { retries = 5, baseDelayMs = 2000, sleep = wait } = {}) {
   let attempt = 0;

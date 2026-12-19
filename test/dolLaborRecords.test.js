@@ -8,7 +8,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { boundaryValues, dolFilter, fetchAllDolPages, fetchKeyedSet, fetchKeyWhole, withDolRetries } from '../src/adapters/dolV4Paging.js';
+import {
+  boundaryValues, dolFilter, fetchAllDolPages, fetchKeyedSet, fetchKeyWhole, readDolV4Response, withDolRetries,
+} from '../src/adapters/dolV4Paging.js';
 import { buildWhdQueryParams, fetchWhdFilteredRecords } from '../src/adapters/dolWhdAdapter.js';
 import { buildOshaQueryParams, fetchOshaFilteredRecords } from '../src/adapters/oshaInspectionsAdapter.js';
 import {
@@ -139,6 +141,22 @@ test('one key whose own rows fill more than one page is refused, never kept part
   await assert.rejects(fetchKeyWhole(fetchKeyPage, '7', { field: 'activity_nr' }), /dol_v4_key_spans_pages: activity_nr 7 returned 3 rows over 2 pages/);
   const whole = await fetchKeyWhole(async (value, { offset }) => (offset === 0 ? [{ activity_nr: 8 }] : []), '8', { field: 'activity_nr' });
   assert.equal(whole.length, 1);
+});
+
+test('DOL\'s HTTP 204 past the last row is an empty page; any other empty body is still refused', async () => {
+  // Live answer 2026-12-19: WHD offset 370,964 (of 370,964 rows) -> 204, content-type
+  // application/json, zero-byte body. Offset 500,000 -> 500 (thrown by axios, never a page).
+  assert.deepEqual(readDolV4Response({ status: 204, data: '' }), { data: [] });
+  assert.equal(readDolV4Response({ status: 200, data: '' }), '');
+  assert.equal(readDolV4Response({ status: 204, data: 'There was a server error' }), 'There was a server error');
+  assert.deepEqual(readDolV4Response({ status: 200, data: { data: [{ case_id: 15780481 }, { case_id: 1081028538 }] } }).data.length, 2);
+  await withDolKey(SENTINEL, async () => {
+    const empty = await fetchWhdFilteredRecords({ httpGet: async () => readDolV4Response({ status: 204, data: '' }) });
+    assert.deepEqual(empty, []);
+    const none = await fetchOshaFilteredRecords({ dataset: 'violation', httpGet: async () => readDolV4Response({ status: 204, data: '' }) });
+    assert.deepEqual(none, []);
+    await assert.rejects(fetchWhdFilteredRecords({ httpGet: async () => readDolV4Response({ status: 200, data: '' }) }), /dol_whd_unexpected_payload/);
+  });
 });
 
 test('retries the gateway 502 seen on 2026-12-19, never a 401', async () => {
