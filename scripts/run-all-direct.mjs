@@ -28,7 +28,7 @@ async function ingest(streamId, signals) {
     jurisdiction_id: s.jurisdiction || 'national',
     module_hint: s.module_hint || streamId,
     payload: s.payload || {},
-    provenance: { channel: 'internal', confidence: 0.85, source_system: 'atlas_streaming_engine', adapter: streamId, run_ts: new Date().toISOString() },
+    provenance: { channel: 'internal', source_system: 'atlas_streaming_engine', adapter: streamId, run_ts: new Date().toISOString() },
     ingested_at: new Date().toISOString(),
   }));
   const { data, error } = await supabase.from('signal_events').upsert(rows, { onConflict: 'stream_id,offset' }).select('stream_id,offset');
