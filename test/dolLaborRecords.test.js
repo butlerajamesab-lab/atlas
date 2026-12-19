@@ -99,6 +99,27 @@ test('paging can stream rows without keeping them, and refuses to truncate at ma
   await assert.rejects(fetchAllDolPages(async () => [{ case_id: 1 }], { pageSize: 1, maxPages: 3 }), /dol_v4_max_pages_reached/);
 });
 
+test('a page refused as over DOL\'s size cap (413) is asked again at half the size', async () => {
+  // Live answer 2026-12-19: a 10,000-row OSHA inspection page -> 413 "Your request
+  // exceeds the current maximum payload size of 6 MB". Pages over 4 rows are refused here.
+  const data = Array.from({ length: 9 }, (_, i) => ({ activity_nr: i + 1 }));
+  const calls = [];
+  const shrunk = [];
+  const res = await fetchAllDolPages(async ({ limit, offset }) => {
+    calls.push(`${offset}:${limit}`);
+    if (limit > 4) { const e = new Error('Your request exceeds the current maximum payload size of 6 MB.'); e.status = 413; throw e; }
+    return data.slice(offset, offset + limit);
+  }, { pageSize: 10, onShrink: (s) => shrunk.push(s) });
+  assert.equal(res.total, 9);
+  assert.deepEqual(res.records.map((r) => r.activity_nr), data.map((r) => r.activity_nr));
+  assert.deepEqual(calls, ['0:10', '0:5', '0:3', '3:3', '6:3', '9:3']);
+  assert.deepEqual(shrunk, [{ offset: 0, from: 10, to: 5 }, { offset: 0, from: 5, to: 3 }]);
+  assert.equal(res.page_size_final, 3);
+  // Any other refusal is thrown at once, and a 413 at one row is thrown.
+  await assert.rejects(fetchAllDolPages(async () => { const e = new Error('bad'); e.status = 400; throw e; }), /bad/);
+  await assert.rejects(fetchAllDolPages(async () => { const e = new Error('too big'); e.status = 413; throw e; }, { pageSize: 2 }), /too big/);
+});
+
 test('boundary values name the sort keys on both sides of each page break', () => {
   const pages = [
     { count: 2, first: { case_id: 1 }, last: { case_id: 2 } },

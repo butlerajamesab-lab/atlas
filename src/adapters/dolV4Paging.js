@@ -4,7 +4,9 @@
 //
 // API facts this relies on (DOL API User Guide; verified against the live
 // catalog 2026-11-01 and 2026-12-19):
-//   - limit is at most 10,000 records or 5 MB per request, offset pages;
+//   - limit is at most 10,000 records per request, offset pages; the user guide
+//     names a 5 MB cap, and the live gateway refuses a page over 6 MB with
+//     HTTP 413 (2026-12-19), which the pager answers by halving the page;
 //   - sort ("asc"/"desc") + sort_by (one field) order the rows;
 //   - filter_object is a JSON string of {field, operator, value}
 //     conditions (eq, neq, gt, lt, in, not_in, like), combinable under
@@ -64,28 +66,51 @@ export async function withDolRetries(fetchOnce, { retries = 8, baseDelayMs = 200
 
 // Page through a filtered set. fetchPage({ limit, offset }) resolves to the
 // record array of one page. The next offset is the previous offset plus the
-// rows actually returned, and only an EMPTY page ends the run: the 5 MB cap
-// can return fewer rows than limit mid-set, and treating that short page as
-// the end (or advancing by limit) would silently drop rows.
+// rows actually returned, and only an EMPTY page ends the run: a page may
+// hold fewer rows than limit mid-set, and treating that short page as the end
+// (or advancing by limit) would silently drop rows.
+// DOL refuses a page over its payload cap with HTTP 413 ("exceeds the current
+// maximum payload size of 6 MB", seen 2026-12-19 on a 10,000-row OSHA
+// inspection page). On a 413 the page size is halved and the same offset is
+// asked again; the smaller size is kept for the rest of the set, and each
+// halving is reported to onShrink and listed in shrinks. A 413 at one row is
+// thrown.
 // With onRows(rows, { offset }) the rows are handed over page by page and not
 // kept (a national draw is hundreds of thousands of rows); without it they
 // are collected into records. pages: [{ offset, count, first, last }] keeps
 // each page's first and last row so boundary values can be found either way.
 // maxPages bounds an accidental unfiltered run; reaching it is an error,
 // never a silent truncation.
-export async function fetchAllDolPages(fetchPage, { pageSize = 5000, maxPages = 500, onRows = null, onPage = null } = {}) {
+export async function fetchAllDolPages(fetchPage, {
+  pageSize = 5000, maxPages = 500, onRows = null, onPage = null, onShrink = null,
+} = {}) {
   if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > DOL_V4_MAX_LIMIT) {
     throw new Error(`dol_v4_page_size_invalid: ${pageSize} (1..${DOL_V4_MAX_LIMIT})`);
   }
   const records = onRows ? null : [];
   const pages = [];
+  const shrinks = [];
+  let limit = pageSize;
   let offset = 0;
   let total = 0;
-  for (let page = 0; ; page += 1) {
-    if (page >= maxPages) {
+  for (;;) {
+    if (pages.length >= maxPages) {
       throw new Error(`dol_v4_max_pages_reached: ${maxPages} pages without an empty page; refusing to truncate`);
     }
-    const rows = await fetchPage({ limit: pageSize, offset });
+    let rows;
+    try {
+      rows = await fetchPage({ limit, offset });
+    } catch (error) {
+      const status = Number(error?.status ?? error?.response?.status);
+      if (status === 413 && limit > 1) {
+        const to = Math.ceil(limit / 2);
+        shrinks.push({ offset, from: limit, to });
+        if (onShrink) onShrink({ offset, from: limit, to });
+        limit = to;
+        continue;
+      }
+      throw error;
+    }
     if (!Array.isArray(rows)) throw new Error(`dol_v4_page_not_array at offset ${offset}`);
     if (!rows.length) break;
     pages.push({ offset, count: rows.length, first: rows[0], last: rows[rows.length - 1] });
@@ -95,7 +120,7 @@ export async function fetchAllDolPages(fetchPage, { pageSize = 5000, maxPages = 
     if (onPage) onPage({ offset, count: rows.length, total });
     offset += rows.length;
   }
-  return { records, pages, total };
+  return { records, pages, total, shrinks, page_size_final: limit };
 }
 
 // Values of `field` that sit on either side of a page boundary. When the
@@ -153,7 +178,7 @@ export async function fetchKeysWhole(fetchKeysPage, values, { field = 'key' } = 
 // keep(row) picks the rows held; onRows/onPage pass through to the pager.
 // Returns byKey (key value as a string -> rows), pages, total and boundary.
 export async function fetchKeyedSet(fetchPage, fetchKeysPage, {
-  field, pageSize = 5000, maxPages = 500, keep = () => true, onRows = null, onPage = null,
+  field, pageSize = 5000, maxPages = 500, keep = () => true, onRows = null, onPage = null, onShrink = null,
 } = {}) {
   if (!field) throw new Error('dol_v4_keyed_set_needs_field');
   const byKey = new Map();
@@ -161,6 +186,7 @@ export async function fetchKeyedSet(fetchPage, fetchKeysPage, {
     pageSize,
     maxPages,
     onPage,
+    onShrink,
     onRows: async (rows, ctx) => {
       if (onRows) await onRows(rows, ctx);
       for (const r of rows) {
@@ -173,7 +199,7 @@ export async function fetchKeyedSet(fetchPage, fetchKeysPage, {
   });
   const boundary = boundaryValues(res.pages, field);
   await redrawBoundary(fetchKeysPage, boundary, { field, keep, byKey });
-  return { byKey, pages: res.pages, total: res.total, boundary };
+  return { byKey, pages: res.pages, total: res.total, boundary, shrinks: res.shrinks };
 }
 
 // Draw boundary values again whole, up to batchSize per request, and replace

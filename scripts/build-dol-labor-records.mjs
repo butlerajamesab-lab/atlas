@@ -171,16 +171,21 @@ async function pull({ state, rawDir, stackLinks, pageSize, reuseWhdPass = false 
       pageSize: 10000, maxPages: 500,
       onRows: (rows) => { for (const r of rows) { n += 1; inspections.set(str(r.activity_nr), r); } },
       onPage: ({ offset, count, total }) => log(`osha ${label} offset ${offset} rows ${count} total ${total}`),
+      onShrink: ({ offset, from, to }) => log(`osha ${label} offset ${offset}: DOL size cap (413), page ${from} -> ${to} rows`),
     });
-    manifest.requests.push({ dataset: 'OSHA_inspection', pool: label, filter, pages: res.pages.length, rows_pulled: n });
+    manifest.requests.push({
+      dataset: 'OSHA_inspection', pool: label, filter, pages: res.pages.length, rows_pulled: n,
+      page_size_final: res.page_size_final, size_cap_shrinks: res.shrinks.length,
+    });
   }
   const keepOsha = (r) => inOshaNursingSet(r, state) || stackTies([oshaNameParts(r.estab_name).name], stack).length > 0;
   const oshaRows = [...inspections.values()].filter(keepOsha);
 
   // OSHA citations for every kept inspection, 100 inspections per filter (to
-  // keep the address short). Each batch is paged to an EMPTY page, because the
-  // 5 MB cap can cut a page short of 10,000 rows; an inspection whose citations
-  // straddle a page break is drawn again whole (fetchKeyedSet).
+  // keep the address short). Each batch is paged to an EMPTY page, so a page
+  // that comes back short, or is refused with 413 over DOL's size cap, does not
+  // end the batch; an inspection whose citations straddle a page break is
+  // drawn again whole (fetchKeyedSet).
   const ids = oshaRows.map((r) => str(r.activity_nr)).sort((a, b) => Number(a) - Number(b));
   const violations = [];
   let violationPages = 0;
@@ -194,7 +199,10 @@ async function pull({ state, rawDir, stackLinks, pageSize, reuseWhdPass = false 
     const res = await fetchKeyedSet(
       violationPage({ field: 'activity_nr', operator: 'in', value: batch.map(numericOr) }),
       inspectionsPage,
-      { field: 'activity_nr', pageSize: 10000, maxPages: 500 },
+      {
+        field: 'activity_nr', pageSize: 10000, maxPages: 500,
+        onShrink: ({ offset, from, to }) => log(`osha violations offset ${offset}: DOL size cap (413), page ${from} -> ${to} rows`),
+      },
     );
     const rows = [...res.byKey.values()].flat();
     violations.push(...rows);
