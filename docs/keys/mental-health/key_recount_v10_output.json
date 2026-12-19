@@ -1,0 +1,136 @@
+{
+ "leie": {
+  "file_sha256": "af5addad6153c81b10233b3b29bf7b4c9890a4a9010898a60a97e3aab17c8992",
+  "rows": 84316,
+  "rows_with_npi": 9116,
+  "distinct_npis": 8936,
+  "columns": [
+   "LASTNAME",
+   "FIRSTNAME",
+   "MIDNAME",
+   "BUSNAME",
+   "GENERAL",
+   "SPECIALTY",
+   "UPIN",
+   "NPI",
+   "DOB",
+   "ADDRESS",
+   "CITY",
+   "STATE",
+   "ZIP",
+   "EXCLTYPE",
+   "EXCLDATE",
+   "REINDATE",
+   "WAIVERDATE",
+   "WVRSTATE"
+  ],
+  "kept_columns": [
+   "NPI",
+   "GENERAL",
+   "SPECIALTY",
+   "EXCLTYPE",
+   "EXCLDATE",
+   "REINDATE",
+   "WAIVERDATE",
+   "WVRSTATE",
+   "STATE"
+  ],
+  "left_out_columns": [
+   "LASTNAME",
+   "FIRSTNAME",
+   "MIDNAME",
+   "BUSNAME",
+   "UPIN",
+   "DOB",
+   "ADDRESS",
+   "CITY",
+   "ZIP"
+  ]
+ },
+ "partd_raw": {
+  "file_sha256": "5fbaf1a24f5c54bfd61719f7910fe6cc31cefc388ba9e3159d611f1810e30166",
+  "wa_prescribers": 33339
+ },
+ "matches": {
+  "npis": [
+   "1043292956",
+   "1154418580",
+   "1346444296",
+   "1366404592",
+   "1366448359",
+   "1427427178",
+   "1487719597",
+   "1780768861",
+   "1962896415"
+  ],
+  "npi_set_sha256": "66eab6b00e5f998556f4dfe817a7387b01a12d5ef9b84092e8bd2b6e62b812a7",
+  "rows": 9,
+  "rows_per_npi": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "records_fields_sha256": "4527725308b3adfa9088ddca805644b107cfa280d32f2f2f85c936404714f1ea",
+  "pairs": [
+   "1043292956|1128b4|20261020",
+   "1154418580|1128b4|20250820",
+   "1346444296|1128b4|20261020",
+   "1366404592|1128a1|20260820",
+   "1366448359|1128b4|20240320",
+   "1427427178|1128a1|20251020",
+   "1487719597|1128b4|20251218",
+   "1780768861|1128a3|20260520",
+   "1962896415|1128b4|20250120"
+  ],
+  "pairs_sha256": "adc5b69a70ca4c21e571dd293848ee9ad20004c3f1ad977c485b85fa8297ebdd",
+  "excldate_first": "2024-03-20",
+  "excldate_last": "2026-10-20",
+  "excltype_counts": {
+   "1128b4": 6,
+   "1128a1": 2,
+   "1128a3": 1
+  },
+  "leie_state_counts": {
+   "WA": 4,
+   "CA": 1,
+   "NV": 1,
+   "OR": 1,
+   "SD": 1,
+   "WY": 1
+  },
+  "leie_state_wa": 4,
+  "reinstated_or_waived": 0,
+  "partd_entity_code": {
+   "I": 9
+  },
+  "surname_agrees_count": 9
+ },
+ "mh_v8": {
+  "records_json_sha256": "5113fbab932d9aa72e8bf6fd3deeaa1ab4dae37e1d2df735d316df1f867e0142",
+  "records": 41404,
+  "record_ids_sha256": "fd3a4b0b6b287c46b904274938f3e852172f00d468c39cfbf88fb0c9ce7bb83f",
+  "npis_held": 33633,
+  "on_list_by_npi": [
+   "1043292956",
+   "1154418580",
+   "1346444296",
+   "1366404592",
+   "1366448359",
+   "1427427178",
+   "1487719597",
+   "1780768861",
+   "1962896415"
+  ],
+  "on_list_all_partd_prescribers": true,
+  "owner_enrollment_npis": 9,
+  "owner_enrollment_on_list": 0,
+  "same_as_raw_partd_join": true,
+  "partd_stream_prescribers": 33339
+ }
+}
