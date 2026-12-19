@@ -227,7 +227,7 @@ async function pull({ state, rawDir, stackLinks, pageSize, reuseWhdPass = false 
   }
   manifest.finished_at = new Date().toISOString();
   writeFileSync(`${rawDir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
-  log(JSON.stringify({ pulled_whd_rows: pulled, kept_whd_rows: whdRows.length, kept_osha_inspections: oshaRows.length, osha_violations: violations.length }));
+  log(JSON.stringify({ pulled_whd_rows: pass.rows_pulled, kept_whd_rows: whdRows.length, kept_osha_inspections: oshaRows.length, osha_violations: violations.length }));
 }
 
 // --- build -------------------------------------------------------------------
