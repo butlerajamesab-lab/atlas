@@ -19,9 +19,9 @@ const pinned = (id, name) => {
 };
 
 test('every table is pinned by a full sha256 and joins on the CCN or the NPI, or is a declared state-level table', () => {
-  assert.equal(REFERENCE_TABLES.length, 26);
+  assert.equal(REFERENCE_TABLES.length, 27);
   assert.equal(REFERENCE_ENGINE.engine_version, '1.1.0');
-  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 26);
+  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 27);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
     if (t.ccn_field === null && t.npi_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
@@ -200,6 +200,20 @@ test('nursing-home drug citations and SNF drug lines join by CCN; a home that fi
   const h = pinned('pharmacy_snf_hcris_drug_lines_wa', 'pharmacy-hcris.csv');
   const hc = loadReferenceRows(h.table, h.b);
   assert.deepEqual(hc.by_ccn.get('505096').map((r) => r.report_record_number), ['1451469', '1451774']);
+});
+
+test('nursing-home v2: eight tags by CCN; OCR rows name how each scanned page was tied; held rows carry no words', () => {
+  const c = pinned('pharmacy_nh_drug_citations_8tags_wa', 'pharmacy-nh-citations-v2.jsonl');
+  const t = loadReferenceRows(c.table, c.b);
+  assert.equal(t.by_ccn.get('505236').length, 8);
+  assert.equal(t.by_npi.size, 0);
+  const ocr = t.rows.filter((r) => r.status === 'OCR (scanned pages)');
+  assert.equal(ocr.length, 4);
+  assert.ok(ocr.every((r) => r.deficiency_text && Object.keys(r.scanned_page_binding).length === r.pages.length));
+  const tagSet = t.rows.filter((r) => r.survey_date === '2024-11-26').map((r) => [r.tag, [...new Set(Object.values(r.scanned_page_binding))]]);
+  assert.deepEqual(tagSet, [['F757', ['tag set']], ['F758', ['tag set']], ['F761', ['tag set']]]);
+  assert.ok(t.rows.filter((r) => r.status.startsWith('held')).every((r) => !r.deficiency_text));
+  assert.ok(!t.rows.some((r) => /score|confidence/i.test(Object.keys(r).join(' '))));
 });
 
 test('hospital drug citations join by CCN; the held row keeps its place with blank text', () => {
