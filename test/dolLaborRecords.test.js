@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { boundaryValues, dolFilter, fetchAllDolPages, withDolRetries } from '../src/adapters/dolV4Paging.js';
+import { boundaryValues, dolFilter, fetchAllDolPages, fetchKeyedSet, fetchKeyWhole, withDolRetries } from '../src/adapters/dolV4Paging.js';
 import { buildWhdQueryParams, fetchWhdFilteredRecords } from '../src/adapters/dolWhdAdapter.js';
 import { buildOshaQueryParams, fetchOshaFilteredRecords } from '../src/adapters/oshaInspectionsAdapter.js';
 import {
@@ -104,6 +104,41 @@ test('boundary values name the sort keys on both sides of each page break', () =
     { count: 1, first: { case_id: 4 }, last: { case_id: 4 } },
   ];
   assert.deepEqual(boundaryValues(pages, 'case_id'), ['2', '3', '4']);
+});
+
+test('keyed set pages past a short page and draws a boundary key again whole', async () => {
+  // Citation rows sorted by activity_nr (three rows share inspection 2). The
+  // server orders rows WITHIN one inspection differently from request to
+  // request and caps the second page short, as the 5 MB cap can. The paged
+  // pass alone would hold row 0 of inspection 2 twice and miss row 2.
+  const rows = (order) => [[1, 0], [1, 1], ...order.map((n) => [2, n]), [3, 0], [3, 1]]
+    .map(([activity_nr, n]) => ({ activity_nr, n }));
+  let setCalls = 0;
+  const fetchPage = async ({ limit, offset }) => {
+    setCalls += 1;
+    const all = rows(setCalls === 1 ? [0, 1, 2] : [2, 0, 1]);
+    return all.slice(offset, offset + (offset === 3 ? 2 : limit));
+  };
+  const keyCalls = [];
+  const fetchKeyPage = async (value, { offset }) => {
+    keyCalls.push({ value, offset });
+    return offset === 0 ? rows([0, 1, 2]).filter((r) => String(r.activity_nr) === value) : [];
+  };
+  const res = await fetchKeyedSet(fetchPage, fetchKeyPage, { field: 'activity_nr', pageSize: 3 });
+  assert.deepEqual(res.pages.map((p) => p.count), [3, 2, 2]);
+  assert.deepEqual(res.boundary, ['2', '3']);
+  assert.deepEqual(res.byKey.get('2').map((r) => r.n), [0, 1, 2]);
+  assert.deepEqual(res.byKey.get('1').map((r) => r.n), [0, 1]);
+  assert.deepEqual(res.byKey.get('3').map((r) => r.n), [0, 1]);
+  // Each boundary key is paged to an empty page too.
+  assert.deepEqual(keyCalls, [{ value: '2', offset: 0 }, { value: '2', offset: 3 }, { value: '3', offset: 0 }, { value: '3', offset: 2 }]);
+});
+
+test('one key whose own rows fill more than one page is refused, never kept partial', async () => {
+  const fetchKeyPage = async (value, { offset }) => [[{ activity_nr: 7 }, { activity_nr: 7 }], [{ activity_nr: 7 }], []][offset === 0 ? 0 : offset === 2 ? 1 : 2];
+  await assert.rejects(fetchKeyWhole(fetchKeyPage, '7', { field: 'activity_nr' }), /dol_v4_key_spans_pages: activity_nr 7 returned 3 rows over 2 pages/);
+  const whole = await fetchKeyWhole(async (value, { offset }) => (offset === 0 ? [{ activity_nr: 8 }] : []), '8', { field: 'activity_nr' });
+  assert.equal(whole.length, 1);
 });
 
 test('retries the gateway 502 seen on 2026-12-19, never a 401', async () => {

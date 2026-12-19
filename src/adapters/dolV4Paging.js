@@ -90,6 +90,52 @@ export function boundaryValues(pages, field) {
   return [...values].sort();
 }
 
+// Every row for ONE value of a non-unique sort key, drawn on its own
+// (fetchKeyPage(value, { limit, offset }) filters on that value). Paged to an
+// empty page like any set. If that one value's rows fill more than one page,
+// their order across pages is not promised either, so this throws rather
+// than keep a set that may be partial.
+export async function fetchKeyWhole(fetchKeyPage, value, { field = 'key' } = {}) {
+  const one = await fetchAllDolPages((p) => fetchKeyPage(value, p), { pageSize: DOL_V4_MAX_LIMIT, maxPages: 50 });
+  if (one.pages.length > 1) {
+    throw new Error(`dol_v4_key_spans_pages: ${field} ${value} returned ${one.total} rows over ${one.pages.length} pages`);
+  }
+  return one.records;
+}
+
+// Every row of a filtered set sorted by a key that is not unique per row
+// (WHD case_id, OSHA citation activity_nr). The set is paged to an empty page
+// (fetchAllDolPages); then each key value on a page boundary is drawn again
+// whole (fetchKeyWhole) and its rows replace what the paged pass held for it.
+// keep(row) picks the rows held; onRows/onPage pass through to the pager.
+// Returns byKey (key value as a string -> rows), pages, total and boundary.
+export async function fetchKeyedSet(fetchPage, fetchKeyPage, {
+  field, pageSize = 5000, maxPages = 500, keep = () => true, onRows = null, onPage = null,
+} = {}) {
+  if (!field) throw new Error('dol_v4_keyed_set_needs_field');
+  const byKey = new Map();
+  const hold = (k, rows) => { if (rows.length) byKey.set(k, rows); else byKey.delete(k); };
+  const res = await fetchAllDolPages(fetchPage, {
+    pageSize,
+    maxPages,
+    onPage,
+    onRows: async (rows, ctx) => {
+      if (onRows) await onRows(rows, ctx);
+      for (const r of rows) {
+        if (!keep(r)) continue;
+        const k = String(r[field]);
+        if (!byKey.has(k)) byKey.set(k, []);
+        byKey.get(k).push(r);
+      }
+    },
+  });
+  const boundary = boundaryValues(res.pages, field);
+  for (const value of boundary) {
+    hold(value, (await fetchKeyWhole(fetchKeyPage, value, { field })).filter(keep));
+  }
+  return { byKey, pages: res.pages, total: res.total, boundary };
+}
+
 // Build a filter_object value. conditions: array of {field, operator, value};
 // one condition is sent bare, several are wrapped in {join: [...]}.
 export function dolFilter(conditions, join = 'and') {

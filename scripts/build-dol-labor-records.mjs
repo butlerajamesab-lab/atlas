@@ -18,7 +18,7 @@ import { pathToFileURL } from 'node:url';
 import { parseCsvRows } from './loadCmsNationalBulk.mjs';
 import { fetchWhdFilteredRecords } from '../src/adapters/dolWhdAdapter.js';
 import { fetchOshaFilteredRecords } from '../src/adapters/oshaInspectionsAdapter.js';
-import { fetchAllDolPages, boundaryValues, withDolRetries } from '../src/adapters/dolV4Paging.js';
+import { fetchAllDolPages, boundaryValues, fetchKeyedSet, fetchKeyWhole, withDolRetries } from '../src/adapters/dolV4Paging.js';
 import {
   WHD_FIELDS, OSHA_INSPECTION_FIELDS, OSHA_VIOLATION_FIELDS, inWhdNursingSet, isWhdNearScope, inOshaNursingSet,
   oshaNursingFilter, oshaStateCareFilter, oshaNameParts, stackOrgNames, stackTies, buildCmsIndex, dedupeRows,
@@ -110,10 +110,11 @@ async function pull({ state, rawDir, stackLinks, pageSize }) {
   });
   // Rows of a case_id that straddles a page boundary are fetched again whole.
   const boundary = boundaryValues(whd.pages, 'case_id');
+  const whdCasePage = (cid, { limit, offset }) => withDolRetries(() => fetchWhdFilteredRecords({
+    fields: [...WHD_FIELDS], limit, offset, filter: { field: 'case_id', operator: 'eq', value: numericOr(cid) },
+  }));
   for (const cid of boundary) {
-    const rows = await withDolRetries(() => fetchWhdFilteredRecords({
-      fields: [...WHD_FIELDS], limit: 10000, filter: { field: 'case_id', operator: 'eq', value: numericOr(cid) },
-    }));
+    const rows = await fetchKeyWhole(whdCasePage, cid, { field: 'case_id' });
     const kept = rows.filter(keepWhd);
     if (kept.length) selected.set(cid, kept); else selected.delete(cid);
   }
@@ -140,27 +141,35 @@ async function pull({ state, rawDir, stackLinks, pageSize }) {
   const keepOsha = (r) => inOshaNursingSet(r, state) || stackTies([oshaNameParts(r.estab_name).name], stack).length > 0;
   const oshaRows = [...inspections.values()].filter(keepOsha);
 
-  // OSHA citations for every kept inspection, in batches small enough to fit one page.
+  // OSHA citations for every kept inspection, 100 inspections per filter (to
+  // keep the address short). Each batch is paged to an EMPTY page, because the
+  // 5 MB cap can cut a page short of 10,000 rows; an inspection whose citations
+  // straddle a page break is drawn again whole (fetchKeyedSet).
   const ids = oshaRows.map((r) => str(r.activity_nr)).sort((a, b) => Number(a) - Number(b));
   const violations = [];
-  const fetchBatch = async (batch) => {
-    const rows = await withDolRetries(() => fetchOshaFilteredRecords({
-      dataset: 'violation', fields: [...OSHA_VIOLATION_FIELDS], limit: 10000,
-      filter: { field: 'activity_nr', operator: 'in', value: batch.map(numericOr) },
-    }));
-    if (rows.length >= 10000) {
-      if (batch.length === 1) throw new Error(`osha_violation_batch_full for one inspection ${batch[0]}`);
-      const half = Math.ceil(batch.length / 2);
-      return [...await fetchBatch(batch.slice(0, half)), ...await fetchBatch(batch.slice(half))];
-    }
-    return rows;
-  };
+  let violationPages = 0;
+  let violationBoundary = 0;
+  const violationPage = (filter) => ({ limit, offset }) => withDolRetries(() => fetchOshaFilteredRecords({
+    dataset: 'violation', fields: [...OSHA_VIOLATION_FIELDS], limit, offset, filter,
+  }));
+  const oneInspectionPage = (id, page) => violationPage({ field: 'activity_nr', operator: 'eq', value: numericOr(id) })(page);
   for (let i = 0; i < ids.length; i += 100) {
-    const rows = await fetchBatch(ids.slice(i, i + 100));
+    const batch = ids.slice(i, i + 100);
+    const res = await fetchKeyedSet(
+      violationPage({ field: 'activity_nr', operator: 'in', value: batch.map(numericOr) }),
+      oneInspectionPage,
+      { field: 'activity_nr', pageSize: 10000, maxPages: 500 },
+    );
+    const rows = [...res.byKey.values()].flat();
     violations.push(...rows);
-    log(`osha violations batch ${i / 100 + 1} inspections ${Math.min(100, ids.length - i)} rows ${rows.length}`);
+    violationPages += res.pages.length;
+    violationBoundary += res.boundary.length;
+    log(`osha violations batch ${i / 100 + 1} inspections ${batch.length} pages ${res.pages.length} rows ${rows.length}`);
   }
-  manifest.requests.push({ dataset: 'OSHA_violation', inspections: ids.length, rows_pulled: violations.length });
+  manifest.requests.push({
+    dataset: 'OSHA_violation', inspections: ids.length, batch_size: 100, pages: violationPages,
+    boundary_inspections_refetched: violationBoundary, rows_pulled: violations.length,
+  });
 
   const files = {
     'whd-selected.jsonl': toJsonl(whdRows),
@@ -297,6 +306,9 @@ async function main() {
     }
     log(JSON.stringify({ key_pass: a.keyResult.pass, passed: a.keyResult.passed, total: a.keyResult.total }));
     for (const i of a.keyResult.items.filter((x) => !x.pass)) log(`FAIL ${i.id}: ${i.detail}`);
+    // The files stay written so a failure can be read, but a run that misses
+    // the answer key must not look like a success to whatever started it.
+    if (!a.keyResult.pass) process.exitCode = 1;
     return null;
   }
   throw new Error('usage: build-dol-labor-records.mjs probe|pull|build (see the header)');
