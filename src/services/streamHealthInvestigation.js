@@ -6,28 +6,8 @@ export const luminariStreamHealthManifest = {
   function_id: 'luminari_stream_health_v1',
   input_types: ['signal_event'],
   output_types: ['stream_health_alert', 'prime_pattern'],
-  description: 'Evaluates Atlas stream staleness, signal frequency, and confidence-score distribution.',
+  description: 'Evaluates Atlas stream staleness and signal frequency. Records carry no confidence value, so none is read.',
 };
-
-function confidenceStats(events) {
-  const values = events
-    .map((event) => Number(event.provenance?.confidence))
-    .filter((value) => !Number.isNaN(value));
-
-  if (!values.length) {
-    return { count: 0, min: null, max: null, avg: null, low_confidence_count: 0, high_confidence_count: 0 };
-  }
-
-  const sum = values.reduce((acc, value) => acc + value, 0);
-  return {
-    count: values.length,
-    min: Math.min(...values),
-    max: Math.max(...values),
-    avg: sum / values.length,
-    low_confidence_count: values.filter((value) => value < 0.5).length,
-    high_confidence_count: values.filter((value) => value >= 0.85).length,
-  };
-}
 
 function frequencyStats(events) {
   if (events.length < 2) {
@@ -66,20 +46,20 @@ function stalenessStats(events) {
   };
 }
 
-function severityFor({ stale, confidence, frequency }) {
-  if (stale.stale || confidence.avg === null || confidence.avg < 0.35) return 'high';
-  if (confidence.low_confidence_count / Math.max(1, confidence.count) > 0.4) return 'medium';
+// Health is judged on staleness and frequency only. Records carry no confidence
+// value (Alexander's no-confidence-scores rule), so its absence is never a fault.
+function severityFor({ stale, frequency }) {
+  if (stale.stale) return 'high';
   if (frequency.event_count === 0) return 'medium';
   return 'info';
 }
 
 export function evaluateStreamHealth({ stream, events, fromOffset, toOffset }) {
-  const confidence = confidenceStats(events);
   const frequency = frequencyStats(events);
   const stale = stalenessStats(events);
-  const severity = severityFor({ stale, confidence, frequency });
+  const severity = severityFor({ stale, frequency });
   const detectedAt = new Date().toISOString();
-  const hasAlert = severity !== 'info' || stale.stale || confidence.low_confidence_count > 0;
+  const hasAlert = severity !== 'info' || stale.stale;
 
   const alert = {
     type: 'stream_health_alert',
@@ -90,9 +70,9 @@ export function evaluateStreamHealth({ stream, events, fromOffset, toOffset }) {
     severity,
     detected_at: detectedAt,
     summary: hasAlert
-      ? `Atlas stream ${stream.stream_id} health requires review: ${events.length} event(s), average confidence ${confidence.avg === null ? 'n/a' : confidence.avg.toFixed(3)}, stale=${stale.stale}.`
+      ? `Atlas stream ${stream.stream_id} health requires review: ${events.length} event(s), stale=${stale.stale}.`
       : `Atlas stream ${stream.stream_id} is healthy across ${events.length} event(s).`,
-    evidence: { from_offset: fromOffset, to_offset: toOffset, confidence, frequency, staleness: stale },
+    evidence: { from_offset: fromOffset, to_offset: toOffset, frequency, staleness: stale },
   };
 
   const patterns = [];
@@ -103,7 +83,6 @@ export function evaluateStreamHealth({ stream, events, fromOffset, toOffset }) {
       module: stream.module_hint,
       jurisdiction: stream.jurisdiction_id,
       stream_id: stream.stream_id,
-      confidence: confidence.avg === null ? 0.5 : Math.max(0.1, Math.min(1, 1 - confidence.low_confidence_count / Math.max(1, confidence.count))),
       severity,
       detected_at: detectedAt,
       summary: alert.summary,
