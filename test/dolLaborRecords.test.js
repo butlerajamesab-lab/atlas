@@ -159,7 +159,7 @@ test('DOL\'s HTTP 204 past the last row is an empty page; any other empty body i
   });
 });
 
-test('retries the gateway 502 seen on 2026-12-19, never a 401', async () => {
+test('retries the gateway 502 and the one-off 500 seen on 2026-12-19, never a 401', async () => {
   let n = 0;
   const sleeps = [];
   const ok = await withDolRetries(async () => {
@@ -172,6 +172,18 @@ test('retries the gateway 502 seen on 2026-12-19, never a 401', async () => {
   let m = 0;
   await assert.rejects(withDolRetries(async () => { m += 1; const e = new Error('key missing'); e.status = 401; throw e; }, { sleep: async () => {} }), /key missing/);
   assert.equal(m, 1);
+  // The one-off 500 at WHD offset 320,000 (2026-12-19) is retried; a 500 that
+  // never clears is still thrown after the last retry.
+  let k = 0;
+  const after500 = await withDolRetries(async () => {
+    k += 1;
+    if (k < 2) { const e = new Error('There was a server error querying the dataset.'); e.status = 500; throw e; }
+    return ['row'];
+  }, { sleep: async () => {} });
+  assert.deepEqual(after500, ['row']);
+  let j = 0;
+  await assert.rejects(withDolRetries(async () => { j += 1; const e = new Error('server error'); e.status = 500; throw e; }, { retries: 3, sleep: async () => {} }), /server error/);
+  assert.equal(j, 4);
 });
 
 test('filtered draws put the key in the query only and never in an error', async () => {

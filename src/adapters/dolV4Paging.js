@@ -13,11 +13,17 @@
 // The gateway answers some requests with a bare 502 {"message": "Internal
 // server error"} and the same request a few seconds later succeeds (seen
 // 2026-12-19), so a 502/503/504 or a network error is retried with backoff.
-// Any other failure is thrown, never mapped to an empty page.
+// It also answers 429 in bursts, and once answered a WHD page that had
+// succeeded with identical parameters an hour earlier (offset 320,000) with
+// a 500 "There was a server error querying the dataset" (2026-12-19). The
+// same 500 text comes back for a query DOL cannot run, such as an offset far
+// past the end, so a 500 is retried too: a request that keeps failing is
+// still thrown once the retries run out, never mapped to an empty page.
+// Any other failure is thrown at once.
 
 export const DOL_V4_MAX_LIMIT = 10000;
 
-const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
 export function isRetryableDolError(error) {
   const status = error?.status ?? error?.response?.status ?? null;
