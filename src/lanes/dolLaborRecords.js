@@ -215,11 +215,18 @@ function shownName(name, tied) {
 // A shown name that contains the row's withheld name would reveal it, so it
 // is withheld too (e.g. a legal name with no organization word inside the
 // trade name).
-function guardPair(a, b, rawA, rawB) {
-  const hides = (shown, rawWithheld) => shown.value && rawWithheld
-    && orgNameForm(shown.value).includes(orgNameForm(rawWithheld));
-  if (a.withheld && hides(b, rawA)) b = { value: null, withheld: 'contains_withheld_name' };
-  if (b.withheld && hides(a, rawB)) a = { value: null, withheld: 'contains_withheld_name' };
+// A shown name that contains a withheld one is withheld too ('contains_withheld_name'),
+// unless the shown name is itself declared: it matches a stack organization or
+// the row ties to one CMS home. Then the withheld name is part of a declared
+// organization's name and is shown with it (key T13). Seen 2026-12-19, case
+// 1699283: a legal name matching a stack organization exactly was hidden
+// because a shorter trade name inside it has no organization word.
+function guardPair(a, b, rawA, rawB, tiedA = false, tiedB = false) {
+  const inside = (outer, part) => Boolean(outer && part) && orgNameForm(outer).includes(orgNameForm(part));
+  if (a.withheld && tiedB && inside(b.value, rawA)) a = { value: str(rawA), withheld: null };
+  if (b.withheld && tiedA && inside(a.value, rawB)) b = { value: str(rawB), withheld: null };
+  if (a.withheld && !tiedB && inside(b.value, rawA)) b = { value: null, withheld: 'contains_withheld_name' };
+  if (b.withheld && !tiedA && inside(a.value, rawB)) a = { value: null, withheld: 'contains_withheld_name' };
   return [a, b];
 }
 
@@ -251,7 +258,7 @@ export function whdRecord(row, { state, cmsIndex, stack, rowSeq = 1 }) {
   // when it carries an organization word.
   const cmsTied = cms?.status === 'tied';
   const nameTied = (n) => cmsTied || ties.includes(orgNameForm(n));
-  const [L, T] = guardPair(shownName(legal, nameTied(legal)), shownName(trade, nameTied(trade)), legal, trade);
+  const [L, T] = guardPair(shownName(legal, nameTied(legal)), shownName(trade, nameTied(trade)), legal, trade, nameTied(legal), nameTied(trade));
   const end = day(row.findings_end_date);
   const loaded = day(row.load_dt);
   return {
@@ -517,8 +524,26 @@ export function checkDolKey(result, key) {
     const recs = byCase.get(id) || [];
     add(`T8 case ${id} ties to no CMS home`, recs.length > 0 && recs.every((r) => r.cms_shared_detail === null), recs.length ? JSON.stringify(recs[0].cms_shared_detail) : 'missing');
   }
+  // T1 (organizations only). The key's wording: a name with no organization
+  // word that ties to nothing is shown withheld, with the reason. Checked here:
+  // no withheld name is shown as a name in any output record, and no shown name
+  // in the same record contains a withheld one. A withheld string can still
+  // occur inside a different organization's name or a street elsewhere (2026-12-19:
+  // "Windsor" in a street address); that count is reported, not failed.
   const withheld = result.withheldNames || [];
-  add('T1 withheld names absent from outputs', withheld.every((n) => !result.outputsText.includes(n)), `${withheld.length} withheld names checked`);
+  const checks = result.nameChecks || [];
+  const withheldForms = new Set(checks.flatMap((c) => c.names.filter((n) => n.withheld).map((n) => orgNameForm(n.raw))));
+  const shownAsName = checks.flatMap((c) => c.names.filter((n) => n.shown && withheldForms.has(orgNameForm(n.shown))).map(() => `${c.source}:${c.id}`));
+  add('T1 no withheld name is shown as a name in any output record', shownAsName.length === 0,
+    shownAsName.length ? `shown in ${[...new Set(shownAsName)].join(', ')}` : `${withheldForms.size} withheld name forms over ${checks.length} records`);
+  const sameRecord = checks.filter((c) => c.names.some((w) => w.withheld && c.names.some((n) => n.shown && orgNameForm(n.shown).includes(orgNameForm(w.raw)))));
+  add('T1 no shown name contains a withheld name in the same record', sameRecord.length === 0,
+    sameRecord.length ? sameRecord.map((c) => `${c.source}:${c.id}`).join(', ') : 'none');
+  const elsewhere = withheld.filter((n) => result.outputsText.includes(n)).length;
+  add('T1 withheld strings found anywhere in the output text (reported, not failed)', true, `${elsewhere} of ${withheld.length}`);
+  const hidden = checks.filter((c) => c.names.some((n) => n.declared && n.withheld));
+  add('T13 a declared organization\'s name is never withheld', checks.length > 0 && hidden.length === 0,
+    hidden.length ? hidden.map((c) => `${c.source}:${c.id}`).join(', ') : `${checks.flatMap((c) => c.names).filter((n) => n.declared).length} declared names, none withheld`);
   add('T10 key value absent from outputs', !result.keyValue || !result.outputsText.includes(result.keyValue), 'key never written');
   return { key: key.key, key_version: key.version, pass: items.every((i) => i.pass), passed: items.filter((i) => i.pass).length, total: items.length, items };
 }

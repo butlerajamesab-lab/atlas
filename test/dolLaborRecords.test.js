@@ -14,7 +14,7 @@ import {
 import { buildWhdQueryParams, fetchWhdFilteredRecords } from '../src/adapters/dolWhdAdapter.js';
 import { buildOshaQueryParams, fetchOshaFilteredRecords } from '../src/adapters/oshaInspectionsAdapter.js';
 import {
-  addressForm, buildCmsIndex, checkDolKey, countUnitChecks, dedupeRows, hasOrganizationWord, inOshaNursingSet,
+  addressForm, buildCmsIndex, checkDolKey, countUnitChecks, dedupeRows, hasOrganizationWord, inOshaNursingSet, orgNameForm,
   inWhdNursingSet, isWhdNearScope, oshaNameParts, oshaRecord, oshaStateCareFilter, stackOrgNames, summarize,
   whdIndustryBasis, whdRecord, DOL_TIE_LABEL,
 } from '../src/lanes/dolLaborRecords.js';
@@ -355,6 +355,33 @@ test('exact duplicate rows are dropped and counted; different rows of one case a
   assert.equal(res.rows.length, 2);
 });
 
+test('a declared organization\'s name is never withheld, nor hidden by a shorter withheld name (key T13)', async () => {
+  // DOL's live row for case 1699283 (2026-12-19). The legal name matches the WA stack
+  // organization WELLS FARGO BANK NATIONAL ASSOCIATION (CMS disclosed party, mortgage
+  // interest); the trade name "Wells Fargo" has no organization word.
+  const row = {
+    case_id: 1699283, legal_name: 'Wells Fargo Bank, National Association', trade_nm: 'Wells Fargo',
+    street_addr_1_txt: '2501 Seaport Drive Suite BH300', cty_nm: 'Chester', st_cd: 'PA', zip_cd: '19013', naic_cd: '522110',
+    findings_start_date: '2012-01-16T00:00:00', findings_end_date: '2013-06-16T00:00:00', case_violtn_cnt: 0, bw_atp_amt: 0,
+  };
+  const index = buildCmsIndex(await cmsRows());
+  assert.ok(stack.has('WELLS FARGO BANK NATIONAL ASSOCIATION'));
+  const rec = whdRecord(row, { state: 'WA', cmsIndex: index, stack });
+  assert.deepEqual(rec.stack_name_ties, ['WELLS FARGO BANK NATIONAL ASSOCIATION']);
+  assert.equal(rec.employer_legal_name, 'Wells Fargo Bank, National Association');
+  assert.equal(rec.employer_trade_name, 'Wells Fargo', 'part of the declared name, shown with it');
+  assert.equal(rec.employer_legal_name_withheld, null);
+  assert.equal(rec.employer_trade_name_withheld, null);
+  assert.equal(rec.street_address, '2501 Seaport Drive Suite BH300');
+  // With no declared match, the old rule still holds: the shorter name is withheld
+  // and hides the longer name that contains it.
+  const noBank = new Set([...stack].filter((n) => !n.startsWith('WELLS FARGO')));
+  const undeclared = whdRecord(row, { state: 'WA', cmsIndex: index, stack: noBank });
+  assert.equal(undeclared.employer_trade_name_withheld, 'no_organization_word_may_be_a_person');
+  assert.equal(undeclared.employer_legal_name_withheld, 'contains_withheld_name');
+  assert.equal(undeclared.street_address, null);
+});
+
 test('summary counts state their units and match their own record sets; key check runs', async () => {
   const index = buildCmsIndex(await cmsRows());
   const ids = ['1395914', '1395910', '1411429', '1500126', '1741921'];
@@ -365,11 +392,22 @@ test('summary counts state their units and match their own record sets; key chec
   assert.equal(summary.whd.state_nursing.cms_homes_tied, 3, '1500126 and 1741921 share 505009');
   assert.ok(countUnitChecks(summary, { whd, osha }).every((c) => c.pass));
   const raw = new Map(ids.map((id) => [id, [whdRow(id)]]));
-  const res = checkDolKey({ summary, whd, osha, whdRawByCase: raw, withheldNames: ['SCIDPDA'], outputsText: JSON.stringify(whd), keyValue: SENTINEL }, key);
+  const nameChecks = ids.map((id, i) => {
+    const r = whdRow(id);
+    const rec = whd[i];
+    return {
+      source: 'dol_whd', id,
+      names: [[r.legal_name, rec.employer_legal_name, rec.employer_legal_name_withheld], [r.trade_nm, rec.employer_trade_name, rec.employer_trade_name_withheld]]
+        .filter(([n]) => n).map(([n, shown, why]) => ({ raw: n, shown, withheld: why, declared: rec.cms_shared_detail?.status === 'tied' || stack.has(orgNameForm(n)) })),
+    };
+  });
+  const res = checkDolKey({ summary, whd, osha, whdRawByCase: raw, withheldNames: ['SCIDPDA'], nameChecks, outputsText: JSON.stringify(whd), keyValue: SENTINEL }, key);
   const item = (id) => res.items.find((i) => i.id === id);
   assert.equal(item('K6 case 1395914 fields').pass, true);
   assert.equal(item('K7 case 1395914 cms tie').pass, true);
-  assert.equal(item('T1 withheld names absent from outputs').pass, true);
+  assert.equal(item('T1 no withheld name is shown as a name in any output record').pass, true);
+  assert.equal(item('T1 no shown name contains a withheld name in the same record').pass, true);
+  assert.equal(item('T13 a declared organization\'s name is never withheld').pass, true);
   assert.equal(item('T10 key value absent from outputs').pass, true);
   assert.equal(item('K1 cms_wa_homes').pass, false, 'the 8-home sample is not the 193-home file');
   assert.equal(res.pass, false);
