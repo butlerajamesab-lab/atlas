@@ -34,7 +34,7 @@ async function substrateDetail() {
       .limit(100),
     supabase
       .from('prime_patterns')
-      .select('pattern_id,pattern_type,module,jurisdiction,stream_id,job_id,confidence,severity,detected_at,summary,created_at')
+      .select('pattern_id,pattern_type,module,jurisdiction,stream_id,job_id,severity,detected_at,summary,created_at')
       .order('detected_at', { ascending: false })
       .limit(100),
     supabase

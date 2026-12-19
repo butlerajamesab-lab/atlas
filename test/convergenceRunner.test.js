@@ -53,17 +53,19 @@ test('source population loader paginates canonical identity rows without truncat
   assert.deepEqual(loaded.rows.map((row) => `${row.stream_id}:${row.offset}`), ['a:1', 'a:2', 'b:1']);
 });
 
-test('signal transformation resolves the postal alias mechanically and rejects invalid confidence', () => {
+test('signal transformation resolves the postal alias mechanically and ignores any confidence value', () => {
   const geography = loadWashingtonGeography();
   const valid = transformSignalEventDetailed(canonicalRow('a', 1, 'WA'), geography.records, 'state');
   assert.equal(valid.reason, null);
   assert.equal(valid.signal.spatial_coordinate, 'US_WA');
 
-  const invalid = canonicalRow('a', 2, 'WA');
-  invalid.payload.confidence = 4;
-  const rejected = transformSignalEventDetailed(invalid, geography.records, 'state');
-  assert.equal(rejected.signal, null);
-  assert.equal(rejected.reason, 'invalid_confidence');
+  assert.equal('confidence' in valid.signal, false);
+
+  const declared = canonicalRow('a', 2, 'WA');
+  declared.payload.confidence = 4;
+  const kept = transformSignalEventDetailed(declared, geography.records, 'state');
+  assert.equal(kept.reason, null);
+  assert.equal('confidence' in kept.signal, false);
 });
 
 test('complete registry evaluation emits zero-outcome receipts', () => {
@@ -130,4 +132,25 @@ test('executeConvergenceRun performs one atomic persistence RPC', async () => {
   assert.equal(persistenceBundle.snapshots.length, 3);
   assert.equal(persistenceBundle.receipts[0].receipt_identity, result.receipts[0].receipt_identity);
   assert.equal(persistenceBundle.manifest.source_population_hash, sha256(sourceRows));
+});
+
+test('a run stored under an earlier equation set is reported as such, not as a failed replay', async () => {
+  const { replayConvergenceRun } = await import('../src/services/convergenceRunner.js');
+  const { ENGINE_VERSION } = await import('../src/substrate/convergence.js');
+  const client = {
+    rpc: async () => ({
+      data: {
+        manifest: { engine_version: ENGINE_VERSION, rule_manifest_hash: 'a'.repeat(64) },
+        registry: {},
+        snapshots: [],
+        receipts: [],
+        result: {},
+      },
+      error: null,
+    }),
+  };
+  const replay = await replayConvergenceRun(client, 'run-under-earlier-equations');
+  assert.equal(replay.status, 'earlier_equation_set');
+  assert.equal(replay.consistent, null);
+  assert.equal(replay.stored_rule_manifest_hash, 'a'.repeat(64));
 });

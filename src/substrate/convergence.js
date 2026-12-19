@@ -13,7 +13,6 @@ export const NULL_MODEL_ASSUMPTIONS = Object.freeze([
 export const ENGINE_EQUATIONS = Object.freeze({
   signal_fingerprint: 'h(s)=SHA256(τ||G||⌊t/Δt⌋||χ)',
   recency_factor: 'r=1-(as_of-t_max)/Δt_window',
-  multiplicative_convergence: 'C2=|T|*mean(c)*ln(n+1)*(0.5+0.5r)',
   poisson_z_score: 'E[n]=(N_total/A_total)*A_geography; Z=(n_observed-E[n])/√E[n]',
   haversine_distance: 'd=R*2*atan2(√a,√(1-a)); R=6371km',
   network_adjacency_kernel: 's_g=exp(-d²/(2σ²))',
@@ -54,7 +53,6 @@ function validateSignal(signal, requireId = true) {
   if (typeof signal.signal_type !== 'string' || signal.signal_type.length === 0) throw new Error(`signal ${signal.id} signal_type is required`);
   if (typeof signal.spatial_coordinate !== 'string' || signal.spatial_coordinate.length === 0) throw new Error(`signal ${signal.id} spatial_coordinate is required`);
   assertFinite(signal.temporal_coordinate, `signal ${signal.id} temporal_coordinate`);
-  if (signal.confidence !== null && signal.confidence !== undefined) assertUnit(signal.confidence, `signal ${signal.id} confidence`);
 }
 
 export function signalFingerprint(signal, temporal_bucket_ms = 86_400_000) {
@@ -75,16 +73,11 @@ export function deduplicateSignals(signals, temporal_bucket_ms = 86_400_000) {
   for (const signal of ordered) {
     const fingerprint = signalFingerprint(signal, temporal_bucket_ms);
     const existing = seen.get(fingerprint);
-    if (!existing || compareSignalPreference(signal, existing) < 0) seen.set(fingerprint, signal);
+    // Signals arrive ordered by id, so the first one kept for a fingerprint is the
+    // lowest id. No confidence value takes part (no-confidence-scores rule).
+    if (!existing) seen.set(fingerprint, signal);
   }
   return [...seen.values()].sort((left, right) => left.id.localeCompare(right.id));
-}
-
-function compareSignalPreference(left, right) {
-  const leftConfidence = left.confidence ?? -1;
-  const rightConfidence = right.confidence ?? -1;
-  if (leftConfidence !== rightConfidence) return rightConfidence - leftConfidence;
-  return left.id.localeCompare(right.id);
 }
 
 export function detectConvergence(input) {
@@ -109,17 +102,8 @@ export function detectConvergence(input) {
   for (const signal of raw) typeCounts.set(signal.signal_type, (typeCounts.get(signal.signal_type) ?? 0) + 1);
   const dominantType = [...typeCounts.entries()]
     .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))[0]?.[0] ?? 'none';
-  const confidences = signals
-    .filter((signal) => signal.confidence !== null && signal.confidence !== undefined)
-    .map((signal) => signal.confidence);
-  const meanConfidence = confidences.length
-    ? confidences.reduce((sum, value) => sum + value, 0) / confidences.length
-    : null;
   const latest = signals.length ? Math.max(...signals.map((signal) => signal.temporal_coordinate)) : input.as_of;
   const recency = signals.length ? clamp(1 - (input.as_of - latest) / input.time_window_ms, 0, 1) : 0;
-  const multiplicative = meanConfidence === null
-    ? null
-    : typeCounts.size * meanConfidence * Math.log(signals.length + 1) * (0.5 + 0.5 * recency);
 
   const geography = input.geography_registry.entries.find((entry) => entry.id === input.geography);
   const totalArea = input.geography_registry.entries.reduce((sum, entry) => sum + entry.area_sq_km, 0);
@@ -155,9 +139,7 @@ export function detectConvergence(input) {
     raw_signal_count: raw.length,
     signal_count: signals.length,
     distinct_types: typeCounts.size,
-    mean_confidence: meanConfidence === null ? null : round12(meanConfidence),
     recency_factor: round12(recency),
-    multiplicative_score: multiplicative === null ? null : round12(multiplicative),
     dominant_type: dominantType,
     poisson,
     source_signal_ids: raw.map((signal) => signal.id),

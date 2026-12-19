@@ -28,20 +28,6 @@ function requirePositive(value, name) {
   if (!Number.isFinite(value) || value <= 0) throw new Error(`${name} must be positive`);
 }
 
-function readConfidence(row) {
-  const candidates = [
-    row?.payload?.confidence_score,
-    row?.payload?.confidence,
-    row?.provenance?.confidence,
-  ];
-  const value = candidates.find((candidate) => candidate !== null && candidate !== undefined);
-  if (value === undefined) return null;
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1) {
-    throw new Error('declared confidence must be a finite number in [0,1]');
-  }
-  return value;
-}
-
 export function transformSignalEventDetailed(row, geographyRecords, analysisLevel) {
   if (!row || typeof row !== 'object') return { signal: null, reason: 'invalid_source_row' };
   for (const field of ['stream_id', 'offset', 'signal_type', 'timestamp', 'event_identity_hash']) {
@@ -66,20 +52,12 @@ export function transformSignalEventDetailed(row, geographyRecords, analysisLeve
     return { signal: null, reason: 'geography_level_mismatch' };
   }
 
-  let confidence;
-  try {
-    confidence = readConfidence(row);
-  } catch {
-    return { signal: null, reason: 'invalid_confidence' };
-  }
-
   return {
     signal: {
       id: String(row.event_identity_hash),
       signal_type: String(row.signal_type),
       spatial_coordinate: resolvedGeography,
       temporal_coordinate: temporalCoordinate,
-      confidence,
       characteristics: {
         source_id: row.source_id ?? null,
         module_hint: row.module_hint ?? null,
@@ -560,6 +538,19 @@ export async function replayConvergenceRun(supabase, runKey) {
   }
   if (bundle.manifest.engine_version !== ENGINE_VERSION) {
     throw new Error(`Replay engine version mismatch: stored ${bundle.manifest.engine_version}, runtime ${ENGINE_VERSION}`);
+  }
+  // A run made under an earlier equation set (for example, before the confidence
+  // average and the multiplicative score were removed) is reported as such, not as
+  // a failed replay.
+  if (bundle.manifest.rule_manifest_hash && bundle.manifest.rule_manifest_hash !== sha256(ENGINE_EQUATIONS)) {
+    return {
+      status: 'earlier_equation_set',
+      consistent: null,
+      run_key: runKey,
+      stored_rule_manifest_hash: bundle.manifest.rule_manifest_hash,
+      runtime_rule_manifest_hash: sha256(ENGINE_EQUATIONS),
+      reason: 'run was made under an earlier equation set; it cannot be replayed by this engine',
+    };
   }
   const sourceSnapshot = bundle.snapshots.find((snapshot) => snapshot.snapshot_type === 'source');
   if (!sourceSnapshot) throw new Error('Replay bundle is missing source snapshot');
