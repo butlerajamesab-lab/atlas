@@ -8,7 +8,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { boundaryValues, dolFilter, fetchAllDolPages, fetchKeyedSet, fetchKeyWhole, withDolRetries } from '../src/adapters/dolV4Paging.js';
+import {
+  boundaryValues, dolFilter, fetchAllDolPages, fetchKeyedSet, fetchKeyWhole, readDolV4Response, withDolRetries,
+} from '../src/adapters/dolV4Paging.js';
 import { buildWhdQueryParams, fetchWhdFilteredRecords } from '../src/adapters/dolWhdAdapter.js';
 import { buildOshaQueryParams, fetchOshaFilteredRecords } from '../src/adapters/oshaInspectionsAdapter.js';
 import {
@@ -141,7 +143,23 @@ test('one key whose own rows fill more than one page is refused, never kept part
   assert.equal(whole.length, 1);
 });
 
-test('retries the gateway 502 seen on 2026-12-19, never a 401', async () => {
+test('DOL\'s HTTP 204 past the last row is an empty page; any other empty body is still refused', async () => {
+  // Live answer 2026-12-19: WHD offset 370,964 (of 370,964 rows) -> 204, content-type
+  // application/json, zero-byte body. Offset 500,000 -> 500 (thrown by axios, never a page).
+  assert.deepEqual(readDolV4Response({ status: 204, data: '' }), { data: [] });
+  assert.equal(readDolV4Response({ status: 200, data: '' }), '');
+  assert.equal(readDolV4Response({ status: 204, data: 'There was a server error' }), 'There was a server error');
+  assert.deepEqual(readDolV4Response({ status: 200, data: { data: [{ case_id: 15780481 }, { case_id: 1081028538 }] } }).data.length, 2);
+  await withDolKey(SENTINEL, async () => {
+    const empty = await fetchWhdFilteredRecords({ httpGet: async () => readDolV4Response({ status: 204, data: '' }) });
+    assert.deepEqual(empty, []);
+    const none = await fetchOshaFilteredRecords({ dataset: 'violation', httpGet: async () => readDolV4Response({ status: 204, data: '' }) });
+    assert.deepEqual(none, []);
+    await assert.rejects(fetchWhdFilteredRecords({ httpGet: async () => readDolV4Response({ status: 200, data: '' }) }), /dol_whd_unexpected_payload/);
+  });
+});
+
+test('retries the gateway 502 and the one-off 500 seen on 2026-12-19, never a 401', async () => {
   let n = 0;
   const sleeps = [];
   const ok = await withDolRetries(async () => {
@@ -154,6 +172,18 @@ test('retries the gateway 502 seen on 2026-12-19, never a 401', async () => {
   let m = 0;
   await assert.rejects(withDolRetries(async () => { m += 1; const e = new Error('key missing'); e.status = 401; throw e; }, { sleep: async () => {} }), /key missing/);
   assert.equal(m, 1);
+  // The one-off 500 at WHD offset 320,000 (2026-12-19) is retried; a 500 that
+  // never clears is still thrown after the last retry.
+  let k = 0;
+  const after500 = await withDolRetries(async () => {
+    k += 1;
+    if (k < 2) { const e = new Error('There was a server error querying the dataset.'); e.status = 500; throw e; }
+    return ['row'];
+  }, { sleep: async () => {} });
+  assert.deepEqual(after500, ['row']);
+  let j = 0;
+  await assert.rejects(withDolRetries(async () => { j += 1; const e = new Error('server error'); e.status = 500; throw e; }, { retries: 3, sleep: async () => {} }), /server error/);
+  assert.equal(j, 4);
 });
 
 test('filtered draws put the key in the query only and never in an error', async () => {

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { readDolV4Response } from './dolV4Paging.js';
 dotenv.config();
 
 // WHD enforcement data via the DOL Open Data API v4.
@@ -150,6 +151,18 @@ async function defaultHttpGet(url, { params } = {}) {
   return response.data;
 }
 
+// Filtered v4 draws page to an empty page, and DOL's empty page past the last
+// row is an HTTP 204 with no body: readDolV4Response turns only that into an
+// empty page. The scheduled draw above keeps its own getter unchanged.
+async function filteredHttpGet(url, { params } = {}) {
+  const response = await axios.get(url, {
+    params,
+    timeout: 30000,
+    headers: { Accept: 'application/json' },
+  });
+  return readDolV4Response(response);
+}
+
 // Extract the record array from a v4 payload. Returns null when the
 // payload is not case data at all, so an unexpected response is a
 // failure instead of a silent zero. The recognised envelopes mirror
@@ -245,7 +258,7 @@ export function buildWhdQueryParams({
 
 export async function fetchWhdFilteredRecords({
   filter = null, fields = null, limit = 5000, offset = 0, sortBy = 'case_id', sort = 'asc',
-  httpGet = defaultHttpGet,
+  httpGet = filteredHttpGet,
 } = {}) {
   const apiKey = process.env.DOL_API_KEY;
   if (!apiKey) {

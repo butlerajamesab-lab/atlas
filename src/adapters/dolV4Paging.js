@@ -13,11 +13,17 @@
 // The gateway answers some requests with a bare 502 {"message": "Internal
 // server error"} and the same request a few seconds later succeeds (seen
 // 2026-12-19), so a 502/503/504 or a network error is retried with backoff.
-// Any other failure is thrown, never mapped to an empty page.
+// It also answers 429 in bursts, and once answered a WHD page that had
+// succeeded with identical parameters an hour earlier (offset 320,000) with
+// a 500 "There was a server error querying the dataset" (2026-12-19). The
+// same 500 text comes back for a query DOL cannot run, such as an offset far
+// past the end, so a 500 is retried too: a request that keeps failing is
+// still thrown once the retries run out, never mapped to an empty page.
+// Any other failure is thrown at once.
 
 export const DOL_V4_MAX_LIMIT = 10000;
 
-const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
 export function isRetryableDolError(error) {
   const status = error?.status ?? error?.response?.status ?? null;
@@ -26,6 +32,19 @@ export function isRetryableDolError(error) {
 }
 
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+// Read one v4 HTTP response into the payload the adapters parse. DOL answers
+// a page past the last row with HTTP 204 No Content and an empty body (seen
+// 2026-12-19: WHD offset 370,964 of 370,964 rows). That is the API's own
+// "no rows here" answer, so it becomes an empty page ({ data: [] }). Any other
+// empty or non-JSON body is passed through unchanged, and the adapters still
+// refuse it as an unrecognised payload; an offset far past the end answers
+// HTTP 500, which axios throws as an error, never an empty page.
+export function readDolV4Response(response) {
+  const body = response?.data;
+  if (response?.status === 204 && (body === '' || body === null || body === undefined)) return { data: [] };
+  return body;
+}
 
 // Run one page request with retries. fetchOnce() must throw on failure.
 export async function withDolRetries(fetchOnce, { retries = 5, baseDelayMs = 2000, sleep = wait } = {}) {
