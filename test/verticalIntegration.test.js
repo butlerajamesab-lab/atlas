@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createReadStream, readFileSync } from 'node:fs';
 import { parseCsvRows } from '../scripts/loadCmsNationalBulk.mjs';
-import { findKindFiles } from '../scripts/build-vertical-integration.mjs';
+import { findKindFiles, findPinnedCmsFile } from '../scripts/build-vertical-integration.mjs';
 import { buildVerticalIntegration, checkVerticalIntegrationKey } from '../src/stack/verticalIntegration.js';
 
 const DIR = new URL('./fixtures/vertical-integration/', import.meta.url).pathname;
@@ -57,4 +57,17 @@ test('nursing homes alone give no rows; a missing anchor or state is refused', a
 test('another state gives none of the WA owners from these rows', async () => {
   const r = await buildVerticalIntegration(inputs(), { state: 'OR' });
   assert.equal(r.owner_count, 0);
+});
+
+test('pinned CMS file names match with a bare --cms-dir (".") as well as a full path', () => {
+  const name = Object.keys(KEY.source_files)[0];
+  const process_cwd = process.cwd();
+  try {
+    process.chdir(DIR);
+    const bare = findKindFiles('.');
+    const held = findPinnedCmsFile(bare, name);
+    assert.equal(held, name);
+  } finally { process.chdir(process_cwd); }
+  assert.ok(findPinnedCmsFile(findKindFiles(DIR), name).endsWith(`/${name}`));
+  assert.equal(findPinnedCmsFile({ SNF: { enrollments: `x/pre${name}`, owners: 'y.csv' } }, name), undefined);
 });

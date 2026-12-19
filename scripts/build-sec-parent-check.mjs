@@ -6,7 +6,7 @@
 import { createReadStream, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseCsvRows } from './loadCmsNationalBulk.mjs';
-import { findKindFiles } from './build-vertical-integration.mjs';
+import { findKindFiles, findPinnedCmsFile } from './build-vertical-integration.mjs';
 import { headerIndex } from '../src/stack/cmsOwnershipSource.js';
 import { exhibit21Lines, secParentCheck, checkSecParentKey } from '../src/stack/widerOwnership.js';
 
@@ -48,7 +48,7 @@ async function main() {
   const viKey = JSON.parse(readFileSync(arg('vi-key') || 'docs/keys/wa-vertical-integration.key.json', 'utf8'));
   const files = findKindFiles(arg('cms-dir'));
   for (const [name, pin] of Object.entries(viKey.source_files)) {
-    const held = Object.values(files).flatMap((f) => [f.enrollments, f.owners]).find((p) => p.endsWith(`/${name}`));
+    const held = findPinnedCmsFile(files, name);
     if (!held || sha256(held) !== pin.sha256) throw new Error(`cms_source_mismatch ${name}`);
   }
   const filers = filersFromKey(key, arg('sec-dir'));

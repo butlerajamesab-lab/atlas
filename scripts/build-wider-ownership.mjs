@@ -7,7 +7,7 @@
 import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseCsvRows } from './loadCmsNationalBulk.mjs';
-import { findKindFiles } from './build-vertical-integration.mjs';
+import { findKindFiles, findPinnedCmsFile } from './build-vertical-integration.mjs';
 import { headerIndex } from '../src/stack/cmsOwnershipSource.js';
 import { parseExhibit21, nameTies, checkWiderOwnershipKey, WIDER_OWNERSHIP_VERSION } from '../src/stack/widerOwnership.js';
 
@@ -82,7 +82,7 @@ export async function verifyWiderOwnershipSources(key, { cmsDir, ex21Path, maPat
   }
   const files = findKindFiles(cmsDir);
   for (const [name, pin] of Object.entries(viKey.source_files)) {
-    const held = Object.values(files).flatMap((f) => [f.enrollments, f.owners]).find((p) => p.endsWith(`/${name}`));
+    const held = findPinnedCmsFile(files, name);
     if (!held || sha256(held) !== pin.sha256) bad.push(`CMS file ${name} differs from the pin`);
   }
   if (bad.length) throw new Error(`wider_ownership_source_mismatch: ${bad.join('; ')}`);
