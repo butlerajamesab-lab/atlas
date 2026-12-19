@@ -23,7 +23,6 @@ export function normalizeOpenStatesBill(bill) {
     provenance: {
       channel: 'open_states',
       source_system: 'open_states',
-      confidence: 1.0,
       source_url: bill.openstates_url || bill.sources?.[0]?.url || null,
     },
     payload: {

@@ -55,7 +55,6 @@ export function normalizeLobbyingFiling(filing) {
     provenance: {
       channel: 'senate_lda',
       source_system: 'senate_lobbying_disclosure',
-      confidence: 1.0,
       source_url: `https://lda.senate.gov/filings/public/filing/${filingId}/`,
     },
     payload: {
@@ -109,7 +108,6 @@ export function normalizeTopDonor(donor, cycle = '2024') {
     provenance: {
       channel: 'opensecrets',
       source_system: 'center_responsive_politics',
-      confidence: 0.95,
       source_url: `https://www.opensecrets.org/orgs/summary?cycle=${cycle}`,
     },
     payload: {

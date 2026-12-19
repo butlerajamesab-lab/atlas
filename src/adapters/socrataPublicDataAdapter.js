@@ -72,7 +72,7 @@ export function observationEnvelope({ signalType, timestamp, jurisdiction, regio
     signal_type: signalType,
     timestamp: toIsoTimestamp(timestamp),
     spacetime: { region, jurisdiction, ...geography },
-    provenance: { channel, source_system: sourceSystem, confidence: 1.0, source_url: sourceUrl },
+    provenance: { channel, source_system: sourceSystem, source_url: sourceUrl },
     payload,
   };
 }

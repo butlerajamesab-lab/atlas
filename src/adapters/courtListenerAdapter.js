@@ -80,7 +80,6 @@ export function normalizeCourtListenerOpinion(opinion, { jurisdiction = 'us_fede
     provenance: {
       channel: 'court_listener',
       source_system: 'court_listener',
-      confidence: 1.0,
       source_url: sourceUrl,
     },
     payload: {

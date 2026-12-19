@@ -36,7 +36,6 @@ export function normalizeSnapRetailer(feature, { retrievedAt } = {}) {
     provenance: {
       channel: 'usda_fns',
       source_system: 'usda_snap_retailer_locator',
-      confidence: 1.0,
       source_url: 'https://www.fns.usda.gov/snap/retailer-locator',
     },
     payload: {

@@ -39,7 +39,6 @@ export function normalizeProPublicaOrganization(org, { jurisdiction = 'us_federa
     provenance: {
       channel: 'pro_publica',
       source_system: 'pro_publica_nonprofit_explorer',
-      confidence: 1.0,
       source_url: sourceUrl,
     },
     payload: {
@@ -79,7 +78,6 @@ export function normalizeProPublicaFiling(filing, { organization = {}, jurisdict
     provenance: {
       channel: 'pro_publica',
       source_system: 'pro_publica_nonprofit_explorer',
-      confidence: 1.0,
       source_url: sourceUrl,
     },
     payload: {

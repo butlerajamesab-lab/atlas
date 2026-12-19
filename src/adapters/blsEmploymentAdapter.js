@@ -38,7 +38,6 @@ export function normalizeBlsSeries(seriesId, seriesName, dataPoints) {
       provenance: {
         channel: 'bls_laus',
         source_system: 'bureau_of_labor_statistics',
-        confidence: 1.0,
         source_url: `https://data.bls.gov/timeseries/${seriesId}`,
       },
       payload: {

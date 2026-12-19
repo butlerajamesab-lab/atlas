@@ -26,14 +26,14 @@
     },
     "provenance": {
       "type": "object",
-      "required": ["channel", "confidence"],
+      "required": ["channel"],
+      "not": { "anyOf": [{ "required": ["confidence"] }, { "required": ["confidence_basis"] }] },
       "properties": {
         "channel": {
           "type": "string",
           "minLength": 1,
           "description": "Source-native provenance channel. Canonical source/stream identity is governed by the registered stream contract rather than a closed transport enum."
         },
-        "confidence": { "type": "number" },
         "source_system": { "type": ["string", "null"] },
         "source_url": { "type": ["string", "null"] }
       }

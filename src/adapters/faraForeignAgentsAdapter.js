@@ -29,7 +29,6 @@ export function normalizeFaraRegistrant(registrant) {
     provenance: {
       channel: 'doj_fara',
       source_system: 'fara_efile',
-      confidence: 1.0,
       source_url: `https://efile.fara.gov/docs/${id}`,
     },
     payload: {
@@ -76,7 +75,6 @@ export function normalizeFaraActivity(activity) {
     provenance: {
       channel: 'doj_fara',
       source_system: 'fara_efile',
-      confidence: 1.0,
       source_url: 'https://efile.fara.gov/ords/fara/production/apex_util.get_blob',
     },
     payload: {

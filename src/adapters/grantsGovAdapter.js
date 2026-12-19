@@ -40,7 +40,6 @@ export function normalizeGrantsGovOpportunity(opportunity, { jurisdiction = 'us_
     provenance: {
       channel: 'grants_gov',
       source_system: 'grants_gov',
-      confidence: 1.0,
       source_url: sourceUrl,
     },
     payload: {

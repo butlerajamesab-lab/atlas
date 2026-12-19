@@ -33,7 +33,6 @@ export function normalizeOpenStatesBill(bill, { jurisdiction = 'us_states' } = {
     provenance: {
       channel: 'open_states',
       source_system: 'open_states',
-      confidence: 1.0,
       source_url: sourceUrl,
     },
     payload: {

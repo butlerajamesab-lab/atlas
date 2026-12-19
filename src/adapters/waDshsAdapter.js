@@ -194,7 +194,6 @@ export function normalizeWaDshsDirectoryRow(licenseClass, record, { retrievedAt 
     provenance: {
       channel: 'wa_dshs_rcs',
       source_system: 'wa_dshs_fortress_lookup',
-      confidence: 1.0,
       source_url: `${FORTRESS_BASE}/${spec.formPage}`,
     },
     payload: {

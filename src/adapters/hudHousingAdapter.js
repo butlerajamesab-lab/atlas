@@ -27,7 +27,6 @@ export function normalizeHudFmr(record, year = '2024') {
     provenance: {
       channel: 'hud_fmr',
       source_system: 'hud_user_api',
-      confidence: 1.0,
       source_url: `https://www.huduser.gov/portal/datasets/fmr.html`,
     },
     payload: {

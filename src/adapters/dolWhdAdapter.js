@@ -93,7 +93,6 @@ export function normalizeWhdCase(record) {
     provenance: {
       channel: 'dol_whd',
       source_system: 'whd_enforcement',
-      confidence: 1.0,
       source_url: null,
     },
     payload: {
@@ -355,7 +354,6 @@ export function buildWhdFindingsDeclaration(record) {
     provenance: {
       channel: 'atlas_integrity_declaration',
       source_system: 'whd_enforcement',
-      confidence: 1.0,
       source_url: null,
       declared_by: 'dol_whd_adapter',
       declaration_rule: WHD_FINDINGS_RANGE_RULE,

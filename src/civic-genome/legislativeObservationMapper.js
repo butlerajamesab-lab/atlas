@@ -189,8 +189,6 @@ export function buildLegislativeVersionObservations(snapshot) {
       }),
       provenance: Object.freeze({
         channel: 'civic_genome_external_snapshot',
-        confidence: 1,
-        confidence_basis: 'immutable_snapshot_integrity_only',
         source_system: 'lighthouse/civic_genome',
         source_snapshot_id: snapshot.snapshot_id,
         source_snapshot_hash: snapshot.snapshot_hash,

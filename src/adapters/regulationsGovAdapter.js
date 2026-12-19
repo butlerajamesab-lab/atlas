@@ -33,7 +33,6 @@ export function normalizeDocument(doc) {
     provenance: {
       channel: 'regulations_gov',
       source_system: 'regulations_gov_api',
-      confidence: 1.0,
       source_url: `https://www.regulations.gov/document/${id}`,
     },
     payload: {
