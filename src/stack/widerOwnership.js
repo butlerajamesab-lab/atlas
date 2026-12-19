@@ -104,3 +104,62 @@ export function checkWiderOwnershipKey(run, key) {
   if ([...run.ex21_ties, ...run.ma_ties].some((t) => t.label !== NAME_TIE_LABEL)) f.push('a name tie lacks the shared_detail label');
   return { pass: f.length === 0, failures: f };
 }
+
+// Any company's Exhibit 21, table or list: every text line, a trailing "(Jurisdiction)"
+// and "*" removed. Broad on purpose: a line only counts when a CMS organization carries
+// exactly that name, so stray lines (headings, states) tie to nothing.
+export function exhibit21Lines(html) {
+  const out = new Set();
+  for (const raw of decode(String(html).replace(/<[^>]+>/g, '\n')).split('\n')) {
+    const line = raw.trim().replace(/^[•◦▪§]\s*/, '').replace(/\s*\([^()]*\)\s*\*?$/, '').replace(/\*$/, '').trim();
+    if (line.length > 3 && line.length < 160) out.add(line);
+  }
+  return [...out];
+}
+
+// filers: [{ ticker, lines, cms_parent_ids }]
+// enrollments: [{ kind, enrollment_id, state, ccn, organization }]
+// ownerIds: Map(`${kind}|${enrollment_id}` -> Set of owner associate IDs, any role)
+export function secParentCheck(filers, enrollments, ownerIds, { state }) {
+  const inState = enrollments.filter((e) => e.state === state);
+  return filers.map((f) => {
+    const names = new Set(f.lines.map(normalizeOrgName));
+    const parents = new Set(f.cms_parent_ids || []);
+    const secRows = inState.filter((e) => names.has(normalizeOrgName(e.organization)));
+    const cmsRows = inState.filter((e) => [...(ownerIds.get(`${e.kind}|${e.enrollment_id}`) || [])].some((id) => parents.has(id)));
+    const ccns = (rows) => [...new Set(rows.map((r) => r.ccn))].sort();
+    const sec = ccns(secRows); const cms = ccns(cmsRows);
+    return {
+      ticker: f.ticker,
+      label: NAME_TIE_LABEL,
+      sec_name_ties: secRows.map((r) => ({ kind: r.kind, ccn: r.ccn, enrollment_id: r.enrollment_id, enrolled_organization: r.organization })),
+      sec_name_ccns: sec,
+      cms_parent_ids: [...parents].sort(),
+      ccns_with_cms_parent: cms,
+      sec_only: sec.filter((c) => !cms.includes(c)),
+      cms_only: cms.filter((c) => !sec.includes(c)),
+    };
+  });
+}
+
+export function checkSecParentKey(results, key) {
+  const f = [];
+  const by = new Map(results.map((r) => [r.ticker, r]));
+  for (const [tic, want] of Object.entries(key.expected_wa)) {
+    if (tic === 'no_wa_sec_name_ties') continue;
+    const r = by.get(tic);
+    if (!r) { f.push(`missing ${tic}`); continue; }
+    if (r.sec_name_ccns.join(',') !== want.sec_name_ccns.join(',')) f.push(`${tic} sec ccns ${r.sec_name_ccns}`);
+    const wantCms = want.ccns_with_cms_parent || want.ccns_with_cms_parent_3476460494;
+    if (r.ccns_with_cms_parent.join(',') !== wantCms.join(',')) f.push(`${tic} cms ccns ${r.ccns_with_cms_parent}`);
+    if (want.discrepancy && r.sec_only.join(',') !== want.discrepancy.ccn) f.push(`${tic} sec-only ${r.sec_only}`);
+    if (!want.discrepancy && r.sec_only.length) f.push(`${tic} unexpected sec-only ${r.sec_only}`);
+    if (r.cms_only.join(',') !== (want.cms_only?.ccns || []).join(',')) f.push(`${tic} cms-only ${r.cms_only}`);
+    if (r.label !== NAME_TIE_LABEL) f.push(`${tic} label`);
+  }
+  for (const tic of key.expected_wa.no_wa_sec_name_ties) {
+    const r = by.get(tic);
+    if (!r) f.push(`missing ${tic}`); else if (r.sec_name_ccns.length) f.push(`${tic} has WA sec ties ${r.sec_name_ccns}`);
+  }
+  return { pass: f.length === 0, failures: f };
+}
