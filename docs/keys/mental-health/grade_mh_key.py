@@ -403,7 +403,9 @@ if SL:
         RB, OW, EXS = SL['records'], SP['ownership'], SP['exclusions']
         new_recs = [r_ for r_ in d['records'] if r_['stream'] == RB['new_stream']]
         old_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != RB['new_stream'])
-        leie_doc = {x_['doc_id'] for x_ in d['documents'] if x_.get('url') == EXS['source']['document_url']}
+        # corrected after the first v9 run: this line read a document field 'url'; documents.json names it 'source_url'.
+        # That was a grader defect, not a bundle defect: the 9 records point to the LEIE document already held for T19.
+        leie_doc = {x_['doc_id'] for x_ in d['documents'] if x_.get('source_url') == EXS['source']['document_url']}
         nf = sorted((r_['fields'] for r_ in new_recs), key=lambda f_: (f_.get('NPI', ''), f_.get('EXCLTYPE', ''), f_.get('EXCLDATE', '')))
         X['X61'] = (len(d['records']) == RB['record_count'] and len(old_ids) == RB['v6_record_count']
                     and hashlib.sha256('\n'.join(old_ids).encode()).hexdigest() == RB['v6_record_ids_sha256']
