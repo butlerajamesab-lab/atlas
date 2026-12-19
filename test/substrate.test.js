@@ -233,16 +233,16 @@ test('signalFingerprint throws on zero bucket', () => {
   assert.throws(() => signalFingerprint(signal, 0), /must be positive/);
 });
 
-test('deduplicateSignals is deterministic: keeps highest confidence, then smallest id', () => {
+test('deduplicateSignals is deterministic: keeps the smallest id, whatever confidence a signal declares', () => {
   const signals = [
     { id: 'b', signal_type: 'x', spatial_coordinate: 'WA', temporal_coordinate: 1000, confidence: 0.9, characteristics: {} },
     { id: 'a', signal_type: 'x', spatial_coordinate: 'WA', temporal_coordinate: 1000, confidence: 0.8, characteristics: {} },
     { id: 'c', signal_type: 'x', spatial_coordinate: 'WA', temporal_coordinate: 1000, confidence: 0.9, characteristics: {} },
   ];
   const deduped = deduplicateSignals(signals, 86_400_000);
-  // All same bucket+type+spatial+characteristics → one survivor: highest confidence (0.9), then smallest id ('b')
+  // All same bucket+type+spatial+characteristics → one survivor: the smallest id ('a'); confidence plays no part
   assert.equal(deduped.length, 1);
-  assert.equal(deduped[0].id, 'b');
+  assert.equal(deduped[0].id, 'a');
 });
 
 test('deduplicateSignals preserves signals in different buckets', () => {
@@ -296,7 +296,8 @@ test('detectConvergence computes Poisson Z-score correctly', () => {
   assert.equal(result.raw_signal_count, 3);
   assert.equal(result.signal_count, 3); // all different fingerprints
   assert.equal(result.distinct_types, 2);
-  assert.ok(result.mean_confidence > 0);
+  assert.equal('mean_confidence' in result, false);
+  assert.equal('multiplicative_score' in result, false);
   assert.ok(result.recency_factor >= 0 && result.recency_factor <= 1);
   assert.equal(result.poisson.status, 'resolved');
   // E[n] = (10 / (254799 + 184827)) * 184827 ≈ 4.2
@@ -320,7 +321,7 @@ test('detectConvergence rejects signals after as_of', () => {
   }), /after as_of/);
 });
 
-test('detectConvergence handles null confidence (propagates null)', () => {
+test('detectConvergence carries no confidence average or score, with or without a confidence on the signal', () => {
   const signals = [
     { id: 's1', signal_type: 'x', spatial_coordinate: 'WA', temporal_coordinate: 1_700_000_000_000, confidence: null, characteristics: {} },
     { id: 's2', signal_type: 'y', spatial_coordinate: 'WA', temporal_coordinate: 1_700_050_000_000, confidence: null, characteristics: {} },
@@ -334,8 +335,8 @@ test('detectConvergence handles null confidence (propagates null)', () => {
     total_signals_all_geographies: 10,
     geography_registry: TEST_REGISTRY,
   });
-  assert.equal(result.mean_confidence, null);
-  assert.equal(result.multiplicative_score, null);
+  assert.equal('mean_confidence' in result, false);
+  assert.equal('multiplicative_score' in result, false);
 });
 
 test('detectConvergence marks geography absent from registry as unresolved', () => {
