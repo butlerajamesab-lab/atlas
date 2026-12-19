@@ -1349,7 +1349,7 @@
  },
  "slice": {
   "module": "export-format/tools/slice_parts.py",
-  "module_sha256_prefix": "fddbf4bc",
+  "module_sha256_prefix": "9fd206fb",
   "checker": "export-format/tools/check_bundle.py",
   "checker_sha256_prefix": "fc1e26a0",
   "files_in_sha256sums": [
@@ -1414,6 +1414,7 @@
     "7719899897",
     "9931492931"
    ]
-  }
+  },
+  "module_note": "Restated 2026-12-19 before the published v7 build: the shared module changed from fddbf4bc to 9fd206fb (its visibility rule text no longer carries a date, so sealed files carry none). Nothing graded here changed. Two local v7 builds made on fddbf4bc were discarded without grading."
  }
 }
