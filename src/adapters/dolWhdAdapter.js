@@ -226,6 +226,54 @@ export async function fetchWhdRecords({ limit = 100, offset = 0, httpGet = defau
   return results;
 }
 
+// --- Filtered full draws ----------------------------------------------
+// For runs that need every row of a set (e.g. one state's nursing homes,
+// or every case nationwide for exact-name ties), not the scheduled
+// newest-100 draw. Same URL, same key placement, same loud failures;
+// adds the guide's filter_object and fields parameters. sort_by defaults
+// to case_id so offset pages follow a fixed order (case_id is not unique
+// per row: callers re-fetch boundary case ids whole, see dolV4Paging.js).
+export function buildWhdQueryParams({
+  filter = null, fields = null, limit = 5000, offset = 0, sortBy = 'case_id', sort = 'asc', apiKey,
+} = {}) {
+  const params = { limit, offset, sort, sort_by: sortBy };
+  if (filter) params.filter_object = JSON.stringify(filter);
+  if (fields && fields.length) params.fields = fields.join(',');
+  params['X-API-KEY'] = apiKey;
+  return params;
+}
+
+export async function fetchWhdFilteredRecords({
+  filter = null, fields = null, limit = 5000, offset = 0, sortBy = 'case_id', sort = 'asc',
+  httpGet = defaultHttpGet,
+} = {}) {
+  const apiKey = process.env.DOL_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      'dol_whd_request_failed: DOL_API_KEY is not set. The DOL Open Data API requires a ' +
+      'registered API key as the X-API-KEY query parameter; refusing to issue a request ' +
+      'that would fail with HTTP 401.'
+    );
+  }
+  let payload;
+  try {
+    payload = await httpGet(DOL_WHD_ENFORCEMENT_URL, {
+      params: buildWhdQueryParams({ filter, fields, limit, offset, sortBy, sort, apiKey }),
+    });
+  } catch (e) {
+    throw whdRequestError(e);
+  }
+  const results = extractWhdRecords(payload);
+  if (results === null) {
+    throw new Error(
+      `dol_whd_unexpected_payload: response from ${DOL_WHD_ENFORCEMENT_URL} was not ` +
+      `case data (payload shape: ${payloadShape(payload)}). Refusing to map an ` +
+      'unrecognised payload to zero records.'
+    );
+  }
+  return results;
+}
+
 export async function fetchWhdCases(args = {}) {
   const records = await fetchWhdRecords(args);
   return records.map(normalizeWhdCase);
