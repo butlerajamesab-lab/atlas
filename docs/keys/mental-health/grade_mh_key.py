@@ -300,7 +300,10 @@ if OS:
             parts6.append(json.dumps([_spine_clean(s_) for s_ in spn6], ensure_ascii=False))
         sli6 = _load(os.path.join('data', 'slim_index.json'))
         if sli6 is not None:
-            sli6 = {**sli6, 'entities': [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' else e for e in sli6.get('entities', [])]}
+            # review on PR 143: blank a slim index entity's name only when the same entity, id system and name are in entities.json
+            ent_src6 = {(e.get('entity_id'), e.get('id_system'), e.get('name_as_listed')) for e in d['entities']}
+            sli6 = {**sli6, 'entities': [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' and (e.get('entity_id'), e.get('id_system'), e.get('name_as_listed')) in ent_src6 else e
+                                         for e in sli6.get('entities', [])]}
             parts6.append(json.dumps(sli6, ensure_ascii=False))
         for r_, _, fs in os.walk(B):
             for f in fs:
@@ -359,7 +362,14 @@ if SL:
         rs_ok = all(r_['record_id'] in rec and all(r_[k_] == rec[r_['record_id']][k_] for k_ in ('doc_id', 'entity_id', 'stream', 'fields')) for r_ in rs)
         vc = lambda rows: {'public': sum(1 for x in rows if x['visibility'] == 'public'), 'admin': sum(1 for x in rows if x['visibility'] == 'admin')}
         VE = SL['visibility_expected']
+        # review on PR 143: each record's visibility and reason must equal its own spine row's, not only the totals
+        sp_by_rec = {}
+        for x in spine:
+            sp_by_rec.setdefault(x['record_id'], []).append(x)
+        rs_vis_ok = all(len(sp_by_rec.get(r_['record_id'], [])) == 1 and r_.get('visibility') == sp_by_rec[r_['record_id']][0].get('visibility')
+                        and r_.get('visibility_reason') == sp_by_rec[r_['record_id']][0].get('visibility_reason') for r_ in rs)
         X['X57'] = (len(rs) == SL['records_spine_rows'] and rs_ok and {x['record_id'] for x in rs} == {x['record_id'] for x in spine}
+                    and len({x['record_id'] for x in rs}) == len(rs) and rs_vis_ok
                     and vc(rs) == VE['records_spine'] and all(x['visibility_reason'] == 'name_only' for x in rs if x['visibility'] == 'admin'))
         reasons_ok = all(x.get('visibility_reason') in ('single_record', 'name_only', 'ocr_only') for rows in (spine, rs, d['findings'], d['quotes']) for x in rows if x.get('visibility') == 'admin')
         X['X58'] = (vc(d['findings']) == VE['findings'] and vc(d['quotes']) == VE['quotes'] and vc(spine) == VE['spine'] and reasons_ok
