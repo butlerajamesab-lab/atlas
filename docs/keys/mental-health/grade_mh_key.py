@@ -87,7 +87,9 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          # added with key v0.5, fixed before the v5 build
          ('ownerjoin', ['owner file', 'not joined']),
          # added with key v0.6, fixed before the v6 build
-         ('ppefage', ['provider enrollment file', 'older than the owner file'])]
+         ('ppefage', ['provider enrollment file', 'older than the owner file']),
+         # added with key v0.8, fixed before the v7 build
+         ('unitowners', ['24 general hospitals', 'not in this source'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
     ok = any(all(k in t for k in kws) for t in gtext)
@@ -269,10 +271,46 @@ if OS:
         rec6 = [clean(r) for r in d['records']]
         ent6 = [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' else e for e in d['entities']]
         parts6 = [json.dumps(rec6, ensure_ascii=False), json.dumps(ent6, ensure_ascii=False)]
+        # corrected after the first v7 run (key v0.8): the raw scan read the three explorer files, which copy
+        # name fields this check already allows in records.json and entities.json. That was a grader defect,
+        # not a bundle defect. Each copy is now cleaned the way its source is cleaned, and only when it is an
+        # exact copy: records_spine rows by stream, like records; a spine row's name_as_listed only when it equals
+        # the name in its own record's fields and that record's stream is cleaned; slim index entities like
+        # entities.json. Every other file is still scanned raw, and anything not an exact copy stays in the scan.
+        recid6 = {r['record_id']: r for r in d['records']}
+        def _rec_names(r):
+            f_ = r['fields']
+            a_ = ' '.join(x_ for x_ in (f_.get('FIRST NAME - OWNER', ''), f_.get('MIDDLE NAME - OWNER', ''), f_.get('LAST NAME - OWNER', '')) if x_)
+            b_ = ' '.join(x_ for x_ in (f_.get('Prscrbr_First_Name', ''), f_.get('Prscrbr_Last_Org_Name', '')) if x_)
+            return {a_, b_} - {''}
+        EXPLORER = {os.path.join('data', 'records_spine.json'), os.path.join('data', 'spine.json'), os.path.join('data', 'slim_index.json')}
+        def _load(rel):
+            p_ = os.path.join(B, rel)
+            return json.load(open(p_)) if os.path.exists(p_) else None
+        rsp6 = _load(os.path.join('data', 'records_spine.json'))
+        if rsp6 is not None:
+            parts6.append(json.dumps([clean(r) for r in rsp6], ensure_ascii=False))
+        spn6 = _load(os.path.join('data', 'spine.json'))
+        if spn6 is not None:
+            def _spine_clean(s_):
+                r_ = recid6.get(s_.get('record_id'))
+                if r_ is not None and r_['stream'] in pstreams6 and s_.get('name_as_listed') in _rec_names(r_):
+                    return {**s_, 'name_as_listed': ''}
+                return s_
+            parts6.append(json.dumps([_spine_clean(s_) for s_ in spn6], ensure_ascii=False))
+        sli6 = _load(os.path.join('data', 'slim_index.json'))
+        if sli6 is not None:
+            # review on PR 143: blank a slim index entity's name only when the same entity, id system and name are in entities.json
+            ent_src6 = {(e.get('entity_id'), e.get('id_system'), e.get('name_as_listed')) for e in d['entities']}
+            sli6 = {**sli6, 'entities': [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' and (e.get('entity_id'), e.get('id_system'), e.get('name_as_listed')) in ent_src6 else e
+                                         for e in sli6.get('entities', [])]}
+            parts6.append(json.dumps(sli6, ensure_ascii=False))
         for r_, _, fs in os.walk(B):
             for f in fs:
                 p_ = os.path.join(r_, f)
                 if p_.endswith(os.path.join('data', 'records.json')) or p_.endswith(os.path.join('data', 'entities.json')):
+                    continue
+                if any(p_.endswith(x_) for x_ in EXPLORER):
                     continue
                 parts6.append(open(p_, errors='replace').read())
         b6 = '\n'.join(parts6).lower()
@@ -297,6 +335,63 @@ if OS:
         if on:
             osec.append(l)
     X['X52'] = any('official ID' in l for l in osec) and any('same name' in l and 'not proof' in l for l in osec)
+# traps added with key v0.8 (written before the v7 build): the explorer files from export-format/tools/slice_parts.py
+SL = K.get('slice')
+if SL:
+    def _load(rel):
+        fp = os.path.join(B, rel)
+        return json.load(open(fp)) if os.path.exists(fp) else None
+    listed = dict(reversed(l.split('  ', 1)) for l in open(os.path.join(B, 'SHA256SUMS')).read().splitlines())
+    sha_file = lambda rel: hashlib.sha256(open(os.path.join(B, rel), 'rb').read()).hexdigest()
+    X['X54'] = listed.get('data/records.json') == SL['records_json_sha256_must_equal_v6'] == sha_file('data/records.json') and len(d['records']) == SL['record_count']
+    X['X55'] = all(f in listed and os.path.exists(os.path.join(B, f)) and sha_file(f) == listed[f] for f in SL['files_in_sha256sums'])
+    spine, rs, idx = _load('data/spine.json'), _load('data/records_spine.json'), _load('data/slim_index.json')
+    if spine is not None and rs is not None and idx is not None:
+        own_rows = [x for x in spine if x['key_system'] == SL['owner_key_system']]
+        nm_rows = [x for x in spine if x['key_system'] == SL['name_only_key_system']]
+        pairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in own_rows)
+        leads = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in nm_rows)
+        own_rec_ok = all(rec[x['record_id']]['stream'] in SL['owner_streams'] and rec[x['record_id']]['fields']['ASSOCIATE ID - OWNER'] == x['key_value'] for x in own_rows)
+        nm_rec_ok = all(rec[x['record_id']]['stream'] == SL['name_only_stream'] and rec[x['record_id']]['fields']['Prscrbr_NPI'] == x['key_value'] for x in nm_rows)
+        X['X56'] = (len(own_rows) == SL['owner_rows'] and hashlib.sha256('\n'.join(pairs).encode()).hexdigest() == SL['owner_spine_pairs_sha256']
+                    and all(x['label'] == 'official_id' and x['visibility'] == 'public' for x in own_rows) and own_rec_ok
+                    and len(nm_rows) == SL['name_only_rows'] and hashlib.sha256('\n'.join(leads).encode()).hexdigest() == SL['name_only_rows_sha256']
+                    and all(x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' and x['visibility_reason'] == 'name_only' for x in nm_rows) and nm_rec_ok
+                    and len(own_rows) + len(nm_rows) == len(spine)
+                    and not ({x['key_value'] for x in nm_rows} & {x['key_value'] for x in own_rows}))
+        rs_ok = all(r_['record_id'] in rec and all(r_[k_] == rec[r_['record_id']][k_] for k_ in ('doc_id', 'entity_id', 'stream', 'fields')) for r_ in rs)
+        vc = lambda rows: {'public': sum(1 for x in rows if x['visibility'] == 'public'), 'admin': sum(1 for x in rows if x['visibility'] == 'admin')}
+        VE = SL['visibility_expected']
+        # review on PR 143: each record's visibility and reason must equal its own spine row's, not only the totals
+        sp_by_rec = {}
+        for x in spine:
+            sp_by_rec.setdefault(x['record_id'], []).append(x)
+        rs_vis_ok = all(len(sp_by_rec.get(r_['record_id'], [])) == 1 and r_.get('visibility') == sp_by_rec[r_['record_id']][0].get('visibility')
+                        and r_.get('visibility_reason') == sp_by_rec[r_['record_id']][0].get('visibility_reason') for r_ in rs)
+        X['X57'] = (len(rs) == SL['records_spine_rows'] and rs_ok and {x['record_id'] for x in rs} == {x['record_id'] for x in spine}
+                    and len({x['record_id'] for x in rs}) == len(rs) and rs_vis_ok
+                    and vc(rs) == VE['records_spine'] and all(x['visibility_reason'] == 'name_only' for x in rs if x['visibility'] == 'admin'))
+        reasons_ok = all(x.get('visibility_reason') in ('single_record', 'name_only', 'ocr_only') for rows in (spine, rs, d['findings'], d['quotes']) for x in rows if x.get('visibility') == 'admin')
+        X['X58'] = (vc(d['findings']) == VE['findings'] and vc(d['quotes']) == VE['quotes'] and vc(spine) == VE['spine'] and reasons_ok
+                    and not any('visibility' in r_ for r_ in d['records']))
+        so = idx.get('spines', {}).get('ownership', {})
+        X['X59'] = (idx.get('facility_total') == SL['facility_total'] and idx.get('facility_unit') == SL['facility_unit']
+                    and so.get('rows') == SL['records_spine_rows'] and so.get('owner_ids') == SL['owner_ids']
+                    and so.get('entities_with_owner_rows') == len(SL['owner_entities']) and so.get('name_only_rows') == SL['name_only_rows']
+                    and idx.get('records_spine', {}).get('rows') == SL['records_spine_rows']
+                    and sorted(f['finding_id'] for f in idx.get('findings', [])) == sorted(f['finding_id'] for f in d['findings'])
+                    and all(i_ in {x['key_value'] for x in own_rows} for i_ in SL['prism_first_view']['E03_ids_present_here']))
+        # added with key v0.9 (written before the v8 build): the slim index declares the hospitals facility_total counts
+        if SL.get('facility_entity_ids'):
+            fe = idx.get('facility_entity_ids')
+            ccn_ents = {e['entity_id'] for e in d['entities'] if e.get('id_system') == 'cms_ccn'}
+            ccn_idx = {e['entity_id'] for e in idx.get('entities', []) if e.get('id_system') == 'cms_ccn'}
+            X['X60'] = (isinstance(fe, list) and fe == sorted(fe) and len(set(fe)) == len(fe) == idx.get('facility_total') == SL['facility_total']
+                        and fe == SL['facility_entity_ids'] and hashlib.sha256('\n'.join(fe).encode()).hexdigest() == SL['facility_entity_ids_sha256']
+                        and all(c in ccn_ents and c in ccn_idx for c in fe))
+    else:
+        for i_ in ('X56', 'X57', 'X58', 'X59', 'X60'):
+            X[i_] = False
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])

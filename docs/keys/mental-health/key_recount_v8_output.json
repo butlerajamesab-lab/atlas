@@ -1,0 +1,40 @@
+{
+ "both_present_in_mh_owner_ids": true,
+ "findings_record_counts": {
+  "export.mh.active_psych_no_ipf_quality_row": 58,
+  "export.mh.deemed_psych_hospital_survey_not_disclosable": 9,
+  "export.mh.psych_hospital_terminated_health_safety": 2,
+  "export.mh.psych_unit_no_ipf_quality_row": 15
+ },
+ "name_only_npis": 69,
+ "name_only_rows": 72,
+ "name_only_rows_sha256": "e18c6a67863d9712229b68ae617cf0d3a8559968a4cbe0ebd6f735e90a8509da",
+ "npi_equal_to_an_owner_id": [],
+ "ocr_quotes": 0,
+ "owner_entities": [
+  "504002",
+  "504004",
+  "504008",
+  "504009",
+  "504012",
+  "504013",
+  "504014",
+  "504015",
+  "504016"
+ ],
+ "owner_ids": 88,
+ "owner_rows": 136,
+ "owner_rows_by_stream": {
+  "cms_hospital_owner_individual": 95,
+  "cms_hospital_owner_org": 41
+ },
+ "owner_spine_pairs_sha256": "0cfacc1e3613043e1d8df6dd8d7414c8e8d9e7c198e776e7d94641c7ef7062cf",
+ "quotes": 50,
+ "records_spine_rows": 208,
+ "shared_with_elder_care_v18_by_prism_key": [
+  "7719899897",
+  "9931492931"
+ ],
+ "v6_record_count": 41404,
+ "v6_records_json_sha256": "5113fbab932d9aa72e8bf6fd3deeaa1ab4dae37e1d2df735d316df1f867e0142"
+}
