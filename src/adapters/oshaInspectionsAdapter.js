@@ -207,6 +207,83 @@ export async function fetchInspections({ state = 'WA', limit = 100, offset = 0, 
   return results.map(normalizeInspection);
 }
 
+// --- Filtered full draws (inspection and violation datasets) ----------
+// For runs that need every row of a set rather than the scheduled
+// newest-100 draw. Same key placement and loud failures as above.
+// Catalog facts (apiprod.dol.gov/v4/datasets, read 2026-12-19):
+//   OSHA_inspection  id 10334  api_url "inspection"  daily
+//   OSHA_violation   id 10338  api_url "violation"   daily
+// The inspection dataset has NO penalty or violation-type field (its 36
+// fields end at close_case_date and load_dt), so normalizeInspection's
+// total_penalty is always 0 on v4 data. Penalties and violation types
+// live in OSHA_violation (current_penalty, initial_penalty, viol_type,
+// gravity), keyed by activity_nr.
+export const DOL_OSHA_DATASET_URLS = Object.freeze({
+  inspection: DOL_OSHA_INSPECTION_URL,
+  violation: 'https://apiprod.dol.gov/v4/get/OSHA/violation/json',
+});
+
+export function buildOshaQueryParams({
+  filter = null, fields = null, limit = 10000, offset = 0, sortBy = 'activity_nr', sort = 'asc', apiKey,
+} = {}) {
+  const params = { limit, offset, sort, sort_by: sortBy };
+  if (filter) params.filter_object = JSON.stringify(filter);
+  if (fields && fields.length) params.fields = fields.join(',');
+  params['X-API-KEY'] = apiKey;
+  return params;
+}
+
+const OSHA_RECORD_KEYS = {
+  inspection: RECORD_ARRAY_KEYS,
+  violation: ['OSHA_violation', 'data', 'records', 'results', 'violation'],
+};
+
+export async function fetchOshaFilteredRecords({
+  dataset = 'inspection', filter = null, fields = null, limit = 10000, offset = 0,
+  sortBy = 'activity_nr', sort = 'asc', httpGet = defaultHttpGet,
+} = {}) {
+  const url = DOL_OSHA_DATASET_URLS[dataset];
+  if (!url) throw new Error(`osha_dol_unknown_dataset: ${dataset}`);
+  const apiKey = process.env.DOL_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      'osha_dol_request_failed: DOL_API_KEY is not set. The DOL Open Data API requires a ' +
+      'registered API key as the X-API-KEY query parameter; refusing to issue a request ' +
+      'that would fail with HTTP 401.'
+    );
+  }
+  let payload;
+  try {
+    payload = await httpGet(url, { params: buildOshaQueryParams({ filter, fields, limit, offset, sortBy, sort, apiKey }) });
+  } catch (error) {
+    const status = error?.response?.status ?? null;
+    const body = error?.response?.data;
+    const detail = typeof body === 'string'
+      ? body
+      : body?.error || body?.detail || body?.message || error?.message || String(error);
+    const wrapped = new Error(
+      `osha_dol_request_failed url=${url}${status ? ` status=${status}` : ''} detail=${String(detail).slice(0, 300)}`
+    );
+    wrapped.status = status;
+    wrapped.cause = error;
+    throw wrapped;
+  }
+  let results = null;
+  if (Array.isArray(payload)) results = payload;
+  else if (payload && typeof payload === 'object') {
+    for (const key of OSHA_RECORD_KEYS[dataset]) {
+      if (Array.isArray(payload[key])) { results = payload[key]; break; }
+    }
+  }
+  if (results === null) {
+    throw new Error(
+      `osha_dol_unexpected_payload: response from ${url} was not ${dataset} data ` +
+      `(payload shape: ${payloadShape(payload)}). Refusing to map an unrecognised payload to zero records.`
+    );
+  }
+  return results;
+}
+
 export async function ingestOshaSignals({ state = 'WA', apiBaseUrl, httpGet } = {}) {
   const signals = await fetchInspections({ state, httpGet });
   if (!signals.length) {
