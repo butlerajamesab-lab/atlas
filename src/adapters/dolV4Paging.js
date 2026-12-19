@@ -47,7 +47,9 @@ export function readDolV4Response(response) {
 }
 
 // Run one page request with retries. fetchOnce() must throw on failure.
-export async function withDolRetries(fetchOnce, { retries = 5, baseDelayMs = 2000, sleep = wait } = {}) {
+// Eight retries back off 2 s, 4 s, ... 256 s (about 8.5 minutes in all): the
+// gateway's 429 throttle on 2026-12-19 outlasted five retries (62 s).
+export async function withDolRetries(fetchOnce, { retries = 8, baseDelayMs = 2000, sleep = wait } = {}) {
   let attempt = 0;
   for (;;) {
     try {
@@ -109,31 +111,52 @@ export function boundaryValues(pages, field) {
   return [...values].sort();
 }
 
-// Every row for ONE value of a non-unique sort key, drawn on its own
-// (fetchKeyPage(value, { limit, offset }) filters on that value). Paged to an
-// empty page like any set. If that one value's rows fill more than one page,
-// their order across pages is not promised either, so this throws rather
-// than keep a set that may be partial.
-export async function fetchKeyWhole(fetchKeyPage, value, { field = 'key' } = {}) {
-  const one = await fetchAllDolPages((p) => fetchKeyPage(value, p), { pageSize: DOL_V4_MAX_LIMIT, maxPages: 50 });
-  if (one.pages.length > 1) {
-    throw new Error(`dol_v4_key_spans_pages: ${field} ${value} returned ${one.total} rows over ${one.pages.length} pages`);
+// Every row for a list of values of a non-unique sort key, drawn in one
+// filtered set (fetchKeysPage(values, { limit, offset }) filters on those
+// values with `in`). One request per list instead of one per value: on
+// 2026-12-19 a run that drew 74 boundary cases one by one was throttled (HTTP
+// 429) until its retries ran out. Paged to an empty page like any set. If the
+// rows fill more than one page, their order across pages is not promised, so
+// the list is split in half and each half drawn again; a single value whose
+// own rows fill more than one page throws rather than keep a partial set.
+// Returns a Map of key value (as a string) -> rows, for the requested values
+// only; a value with no rows is absent.
+export async function fetchKeysWhole(fetchKeysPage, values, { field = 'key' } = {}) {
+  const wanted = values.map((v) => String(v));
+  if (!wanted.length) return new Map();
+  const res = await fetchAllDolPages((p) => fetchKeysPage(wanted, p), { pageSize: DOL_V4_MAX_LIMIT, maxPages: 50 });
+  if (res.pages.length > 1) {
+    if (wanted.length === 1) {
+      throw new Error(`dol_v4_key_spans_pages: ${field} ${wanted[0]} returned ${res.total} rows over ${res.pages.length} pages`);
+    }
+    const half = Math.ceil(wanted.length / 2);
+    const a = await fetchKeysWhole(fetchKeysPage, wanted.slice(0, half), { field });
+    const b = await fetchKeysWhole(fetchKeysPage, wanted.slice(half), { field });
+    return new Map([...a, ...b]);
   }
-  return one.records;
+  const keep = new Set(wanted);
+  const byKey = new Map();
+  for (const r of res.records) {
+    const k = String(r[field]);
+    if (!keep.has(k)) continue;
+    if (!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push(r);
+  }
+  return byKey;
 }
 
 // Every row of a filtered set sorted by a key that is not unique per row
 // (WHD case_id, OSHA citation activity_nr). The set is paged to an empty page
-// (fetchAllDolPages); then each key value on a page boundary is drawn again
-// whole (fetchKeyWhole) and its rows replace what the paged pass held for it.
+// (fetchAllDolPages); then the key values on page boundaries are drawn again
+// whole, up to 100 per request (fetchKeysWhole), and their rows replace what
+// the paged pass held for them.
 // keep(row) picks the rows held; onRows/onPage pass through to the pager.
 // Returns byKey (key value as a string -> rows), pages, total and boundary.
-export async function fetchKeyedSet(fetchPage, fetchKeyPage, {
+export async function fetchKeyedSet(fetchPage, fetchKeysPage, {
   field, pageSize = 5000, maxPages = 500, keep = () => true, onRows = null, onPage = null,
 } = {}) {
   if (!field) throw new Error('dol_v4_keyed_set_needs_field');
   const byKey = new Map();
-  const hold = (k, rows) => { if (rows.length) byKey.set(k, rows); else byKey.delete(k); };
   const res = await fetchAllDolPages(fetchPage, {
     pageSize,
     maxPages,
@@ -149,10 +172,25 @@ export async function fetchKeyedSet(fetchPage, fetchKeyPage, {
     },
   });
   const boundary = boundaryValues(res.pages, field);
-  for (const value of boundary) {
-    hold(value, (await fetchKeyWhole(fetchKeyPage, value, { field })).filter(keep));
-  }
+  await redrawBoundary(fetchKeysPage, boundary, { field, keep, byKey });
   return { byKey, pages: res.pages, total: res.total, boundary };
+}
+
+// Draw boundary values again whole, up to batchSize per request, and replace
+// their rows in byKey (a value with no kept rows is removed). onBatch, if
+// given, hears { done, total, rows } after each request list.
+export async function redrawBoundary(fetchKeysPage, boundary, { field, keep = () => true, byKey, batchSize = 100, onBatch = null }) {
+  for (let i = 0; i < boundary.length; i += batchSize) {
+    const values = boundary.slice(i, i + batchSize);
+    const drawn = await fetchKeysWhole(fetchKeysPage, values, { field });
+    let rows = 0;
+    for (const v of values) {
+      const kept = (drawn.get(String(v)) || []).filter(keep);
+      rows += kept.length;
+      if (kept.length) byKey.set(String(v), kept); else byKey.delete(String(v));
+    }
+    if (onBatch) onBatch({ done: i + values.length, total: boundary.length, rows });
+  }
 }
 
 // Build a filter_object value. conditions: array of {field, operator, value};

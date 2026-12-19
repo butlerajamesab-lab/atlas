@@ -6,6 +6,8 @@
 //             the filters this run uses. Prints shapes and counts, never the key.
 //   pull   -> pages DOL (needs DOL_API_KEY in the environment) and saves the selected raw rows:
 //             node scripts/build-dol-labor-records.mjs pull --raw-dir DIR --stack-links links.jsonl [--state WA]
+//               [--reuse-whd-pass]  (reuse the national WHD pass saved in DIR by an earlier run that
+//               stopped later; its rows are checked against the saved sha256 first)
 //   build  -> builds every output from the saved raw rows only (no network):
 //             node scripts/build-dol-labor-records.mjs build --raw-dir DIR --cms-provider NH_ProviderInfo.csv
 //               --stack-links links.jsonl --key docs/keys/wa-dol-labor-records.key.json --out DIR [--twice]
@@ -18,7 +20,7 @@ import { pathToFileURL } from 'node:url';
 import { parseCsvRows } from './loadCmsNationalBulk.mjs';
 import { fetchWhdFilteredRecords } from '../src/adapters/dolWhdAdapter.js';
 import { fetchOshaFilteredRecords } from '../src/adapters/oshaInspectionsAdapter.js';
-import { fetchAllDolPages, boundaryValues, fetchKeyedSet, fetchKeyWhole, withDolRetries } from '../src/adapters/dolV4Paging.js';
+import { fetchAllDolPages, boundaryValues, fetchKeyedSet, redrawBoundary, withDolRetries } from '../src/adapters/dolV4Paging.js';
 import {
   WHD_FIELDS, OSHA_INSPECTION_FIELDS, OSHA_VIOLATION_FIELDS, inWhdNursingSet, isWhdNearScope, inOshaNursingSet,
   oshaNursingFilter, oshaStateCareFilter, oshaNameParts, stackOrgNames, stackTies, buildCmsIndex, dedupeRows,
@@ -63,6 +65,12 @@ async function probe({ state }) {
   log(JSON.stringify({ probe: 'env', DOL_API_KEY_present: Boolean(process.env.DOL_API_KEY) }));
   const whd = await withDolRetries(() => fetchWhdFilteredRecords({ fields: [...WHD_FIELDS], limit: 2 }));
   show('whd_fields', whd, WHD_FIELDS);
+  if (whd.length) {
+    const w = await withDolRetries(() => fetchWhdFilteredRecords({
+      fields: [...WHD_FIELDS], limit: 50, filter: { field: 'case_id', operator: 'in', value: whd.map((r) => numericOr(r.case_id)) },
+    }));
+    show('whd_in_filter', w, WHD_FIELDS);
+  }
   const o1 = await withDolRetries(() => fetchOshaFilteredRecords({ filter: oshaNursingFilter({ state }), fields: [...OSHA_INSPECTION_FIELDS], limit: 2 }));
   show('osha_nursing_filter', o1, OSHA_INSPECTION_FIELDS);
   const o2 = await withDolRetries(() => fetchOshaFilteredRecords({ filter: oshaStateCareFilter(state), fields: [...OSHA_INSPECTION_FIELDS], limit: 2 }));
@@ -78,7 +86,7 @@ async function probe({ state }) {
 }
 
 // --- pull --------------------------------------------------------------------
-async function pull({ state, rawDir, stackLinks, pageSize }) {
+async function pull({ state, rawDir, stackLinks, pageSize, reuseWhdPass = false }) {
   if (!process.env.DOL_API_KEY) throw new Error('DOL_API_KEY is not set in this session; nothing was requested.');
   mkdirSync(rawDir, { recursive: true });
   const stack = stackOrgNames(readJsonl(stackLinks));
@@ -88,41 +96,69 @@ async function pull({ state, rawDir, stackLinks, pageSize }) {
   const keepWhd = (r) => inWhdNursingSet(r, state) || isWhdNearScope(r, state) || str(r.naic_cd) === '623110'
     || stackTies([r.legal_name, r.trade_nm].filter(Boolean), stack).length > 0;
   const selected = new Map(); // case_id -> rows
-  const allCases = new Set();
-  const streamHash = createHash('sha256');
-  let pulled = 0;
-  let retries = 0;
-  const whdPage = ({ limit, offset }) => withDolRetries(() => fetchWhdFilteredRecords({ fields: [...WHD_FIELDS], limit, offset }), {
-    sleep: (ms) => { retries += 1; return new Promise((r) => setTimeout(r, ms)); },
-  });
-  const whd = await fetchAllDolPages(whdPage, {
-    pageSize,
-    maxPages: 2000,
-    onRows: (rows) => {
-      for (const r of rows) {
-        pulled += 1;
-        allCases.add(str(r.case_id));
-        streamHash.update(`${JSON.stringify(r)}\n`);
-        if (keepWhd(r)) { const k = str(r.case_id); if (!selected.has(k)) selected.set(k, []); selected.get(k).push(r); }
-      }
-    },
-    onPage: ({ offset, count, total }) => log(`whd offset ${offset} rows ${count} total ${total}`),
-  });
-  // Rows of a case_id that straddles a page boundary are fetched again whole.
-  const boundary = boundaryValues(whd.pages, 'case_id');
-  const whdCasePage = (cid, { limit, offset }) => withDolRetries(() => fetchWhdFilteredRecords({
-    fields: [...WHD_FIELDS], limit, offset, filter: { field: 'case_id', operator: 'eq', value: numericOr(cid) },
-  }));
-  for (const cid of boundary) {
-    const rows = await fetchKeyWhole(whdCasePage, cid, { field: 'case_id' });
-    const kept = rows.filter(keepWhd);
-    if (kept.length) selected.set(cid, kept); else selected.delete(cid);
+  const holdWhd = (r) => { const k = str(r.case_id); if (!selected.has(k)) selected.set(k, []); selected.get(k).push(r); };
+  // The national pass (about 75 pages, ~9 minutes) is saved before anything
+  // else is asked of DOL, so a later stop does not throw it away:
+  // whd-pass.jsonl holds the kept rows, whd-pass.json the pass's counts.
+  const passFile = `${rawDir}/whd-pass.json`;
+  const passRowsFile = `${rawDir}/whd-pass.jsonl`;
+  let pass;
+  if (reuseWhdPass) {
+    pass = JSON.parse(readFileSync(passFile, 'utf8'));
+    const text = readFileSync(passRowsFile, 'utf8');
+    if (pass.version !== DOL_LABOR_RECORDS_VERSION || pass.state !== state) {
+      throw new Error(`whd_pass_not_reusable: saved for ${pass.version}/${pass.state}, this run is ${DOL_LABOR_RECORDS_VERSION}/${state}`);
+    }
+    if (sha256(text) !== pass.rows_kept_sha256) throw new Error('whd_pass_rows_changed_since_saved');
+    for (const r of text.split('\n').filter(Boolean).map((l) => JSON.parse(l))) holdWhd(r);
+    log(`whd pass reused (saved ${pass.finished_at}): ${pass.rows_pulled} rows pulled, ${pass.boundary.length} boundary cases`);
+  } else {
+    const allCases = new Set();
+    const streamHash = createHash('sha256');
+    let pulled = 0;
+    let retries = 0;
+    const whdPage = ({ limit, offset }) => withDolRetries(() => fetchWhdFilteredRecords({ fields: [...WHD_FIELDS], limit, offset }), {
+      sleep: (ms) => { retries += 1; return new Promise((r) => setTimeout(r, ms)); },
+    });
+    const whd = await fetchAllDolPages(whdPage, {
+      pageSize,
+      maxPages: 2000,
+      onRows: (rows) => {
+        for (const r of rows) {
+          pulled += 1;
+          allCases.add(str(r.case_id));
+          streamHash.update(`${JSON.stringify(r)}\n`);
+          if (keepWhd(r)) holdWhd(r);
+        }
+      },
+      onPage: ({ offset, count, total }) => log(`whd offset ${offset} rows ${count} total ${total}`),
+    });
+    const text = toJsonl([...selected.values()].flat());
+    pass = {
+      version: DOL_LABOR_RECORDS_VERSION, state, finished_at: new Date().toISOString(), pages: whd.pages.length,
+      rows_pulled: pulled, distinct_cases_pulled: allCases.size, retried_requests: retries,
+      pulled_stream_sha256: streamHash.digest('hex'), boundary: boundaryValues(whd.pages, 'case_id'),
+      rows_kept_sha256: sha256(text),
+    };
+    writeFileSync(passRowsFile, text);
+    writeFileSync(passFile, `${JSON.stringify(pass, null, 2)}\n`);
+    log(`whd pass saved: ${pulled} rows, ${pass.boundary.length} boundary cases`);
   }
+  // Rows of a case_id that straddles a page boundary are drawn again whole,
+  // up to 100 cases per request.
+  const whdCasesPage = (ids, { limit, offset }) => withDolRetries(() => fetchWhdFilteredRecords({
+    fields: [...WHD_FIELDS], limit, offset, filter: { field: 'case_id', operator: 'in', value: ids.map(numericOr) },
+  }));
+  await redrawBoundary(whdCasesPage, pass.boundary, {
+    field: 'case_id', keep: keepWhd, byKey: selected,
+    onBatch: ({ done, total, rows }) => log(`whd boundary cases ${done}/${total} kept rows ${rows}`),
+  });
   const whdRows = [...selected.values()].flat();
   manifest.requests.push({
-    dataset: 'WHD_enforcement', filter: null, fields: WHD_FIELDS.length, sort_by: 'case_id', pages: whd.pages.length,
-    rows_pulled: pulled, distinct_cases_pulled: allCases.size, boundary_cases_refetched: boundary.length,
-    retried_requests: retries, pulled_stream_sha256: streamHash.digest('hex'), rows_kept: whdRows.length,
+    dataset: 'WHD_enforcement', filter: null, fields: WHD_FIELDS.length, sort_by: 'case_id', pages: pass.pages,
+    rows_pulled: pass.rows_pulled, distinct_cases_pulled: pass.distinct_cases_pulled, boundary_cases_refetched: pass.boundary.length,
+    retried_requests: pass.retried_requests, pulled_stream_sha256: pass.pulled_stream_sha256, rows_kept: whdRows.length,
+    national_pass_finished_at: pass.finished_at, national_pass_reused: reuseWhdPass,
   });
 
   // OSHA inspections: national nursing pool + the state's care pool, by activity_nr.
@@ -152,12 +188,12 @@ async function pull({ state, rawDir, stackLinks, pageSize }) {
   const violationPage = (filter) => ({ limit, offset }) => withDolRetries(() => fetchOshaFilteredRecords({
     dataset: 'violation', fields: [...OSHA_VIOLATION_FIELDS], limit, offset, filter,
   }));
-  const oneInspectionPage = (id, page) => violationPage({ field: 'activity_nr', operator: 'eq', value: numericOr(id) })(page);
+  const inspectionsPage = (list, page) => violationPage({ field: 'activity_nr', operator: 'in', value: list.map(numericOr) })(page);
   for (let i = 0; i < ids.length; i += 100) {
     const batch = ids.slice(i, i + 100);
     const res = await fetchKeyedSet(
       violationPage({ field: 'activity_nr', operator: 'in', value: batch.map(numericOr) }),
-      oneInspectionPage,
+      inspectionsPage,
       { field: 'activity_nr', pageSize: 10000, maxPages: 500 },
     );
     const rows = [...res.byKey.values()].flat();
@@ -291,7 +327,10 @@ async function main() {
   const state = arg('state', 'WA');
   if (cmd === 'probe') return probe({ state });
   if (cmd === 'pull') {
-    return pull({ state, rawDir: arg('raw-dir'), stackLinks: arg('stack-links'), pageSize: Number(arg('page-size', '5000')) });
+    return pull({
+      state, rawDir: arg('raw-dir'), stackLinks: arg('stack-links'), pageSize: Number(arg('page-size', '5000')),
+      reuseWhdPass: flag('reuse-whd-pass'),
+    });
   }
   if (cmd === 'build') {
     const key = JSON.parse(readFileSync(arg('key', 'docs/keys/wa-dol-labor-records.key.json'), 'utf8'));

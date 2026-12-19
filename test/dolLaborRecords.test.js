@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import {
-  boundaryValues, dolFilter, fetchAllDolPages, fetchKeyedSet, fetchKeyWhole, readDolV4Response, withDolRetries,
+  boundaryValues, dolFilter, fetchAllDolPages, fetchKeyedSet, fetchKeysWhole, readDolV4Response, withDolRetries,
 } from '../src/adapters/dolV4Paging.js';
 import { buildWhdQueryParams, fetchWhdFilteredRecords } from '../src/adapters/dolWhdAdapter.js';
 import { buildOshaQueryParams, fetchOshaFilteredRecords } from '../src/adapters/oshaInspectionsAdapter.js';
@@ -122,25 +122,39 @@ test('keyed set pages past a short page and draws a boundary key again whole', a
     return all.slice(offset, offset + (offset === 3 ? 2 : limit));
   };
   const keyCalls = [];
-  const fetchKeyPage = async (value, { offset }) => {
-    keyCalls.push({ value, offset });
-    return offset === 0 ? rows([0, 1, 2]).filter((r) => String(r.activity_nr) === value) : [];
+  const fetchKeysPage = async (values, { offset }) => {
+    keyCalls.push({ values, offset });
+    return offset === 0 ? rows([0, 1, 2]).filter((r) => values.includes(String(r.activity_nr))) : [];
   };
-  const res = await fetchKeyedSet(fetchPage, fetchKeyPage, { field: 'activity_nr', pageSize: 3 });
+  const res = await fetchKeyedSet(fetchPage, fetchKeysPage, { field: 'activity_nr', pageSize: 3 });
   assert.deepEqual(res.pages.map((p) => p.count), [3, 2, 2]);
   assert.deepEqual(res.boundary, ['2', '3']);
   assert.deepEqual(res.byKey.get('2').map((r) => r.n), [0, 1, 2]);
   assert.deepEqual(res.byKey.get('1').map((r) => r.n), [0, 1]);
   assert.deepEqual(res.byKey.get('3').map((r) => r.n), [0, 1]);
-  // Each boundary key is paged to an empty page too.
-  assert.deepEqual(keyCalls, [{ value: '2', offset: 0 }, { value: '2', offset: 3 }, { value: '3', offset: 0 }, { value: '3', offset: 2 }]);
+  // The boundary keys are drawn again in ONE request list, paged to an empty page.
+  assert.deepEqual(keyCalls, [{ values: ['2', '3'], offset: 0 }, { values: ['2', '3'], offset: 5 }]);
 });
 
-test('one key whose own rows fill more than one page is refused, never kept partial', async () => {
-  const fetchKeyPage = async (value, { offset }) => [[{ activity_nr: 7 }, { activity_nr: 7 }], [{ activity_nr: 7 }], []][offset === 0 ? 0 : offset === 2 ? 1 : 2];
-  await assert.rejects(fetchKeyWhole(fetchKeyPage, '7', { field: 'activity_nr' }), /dol_v4_key_spans_pages: activity_nr 7 returned 3 rows over 2 pages/);
-  const whole = await fetchKeyWhole(async (value, { offset }) => (offset === 0 ? [{ activity_nr: 8 }] : []), '8', { field: 'activity_nr' });
-  assert.equal(whole.length, 1);
+test('a boundary list that fills more than one page is split; one key that does is refused', async () => {
+  // Two keys whose rows come back over two pages (as the 5 MB cap can):
+  // the list is halved and each key drawn on its own.
+  const data = { 7: [{ activity_nr: 7 }, { activity_nr: 7 }], 8: [{ activity_nr: 8 }] };
+  const calls = [];
+  const page = async (values, { offset }) => {
+    calls.push(values.join(','));
+    const all = values.flatMap((v) => data[v] || []);
+    if (values.length > 1) return offset === 0 ? all.slice(0, 2) : offset === 2 ? all.slice(2) : [];
+    return offset === 0 ? all : [];
+  };
+  const byKey = await fetchKeysWhole(page, ['7', '8'], { field: 'activity_nr' });
+  assert.equal(byKey.get('7').length, 2);
+  assert.equal(byKey.get('8').length, 1);
+  assert.deepEqual(calls, ['7,8', '7,8', '7,8', '7', '7', '8', '8']);
+  // One key over two pages cannot be made whole: refused.
+  const one = async (values, { offset }) => [[{ activity_nr: 7 }, { activity_nr: 7 }], [{ activity_nr: 7 }], []][offset === 0 ? 0 : offset === 2 ? 1 : 2];
+  await assert.rejects(fetchKeysWhole(one, ['7'], { field: 'activity_nr' }), /dol_v4_key_spans_pages: activity_nr 7 returned 3 rows over 2 pages/);
+  assert.equal((await fetchKeysWhole(async () => [], [], { field: 'activity_nr' })).size, 0);
 });
 
 test('DOL\'s HTTP 204 past the last row is an empty page; any other empty body is still refused', async () => {
