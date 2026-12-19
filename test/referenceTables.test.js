@@ -19,9 +19,9 @@ const pinned = (id, name) => {
 };
 
 test('every table is pinned by a full sha256 and joins on the CCN or the NPI, or is a declared state-level table', () => {
-  assert.equal(REFERENCE_TABLES.length, 27);
+  assert.equal(REFERENCE_TABLES.length, 29);
   assert.equal(REFERENCE_ENGINE.engine_version, '1.1.0');
-  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 27);
+  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 29);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
     if (t.ccn_field === null && t.npi_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
@@ -237,6 +237,22 @@ test('WA Medicaid drug rows: state-level, no CCN or NPI index, suppressed rows s
   assert.equal(t.by_npi.size, 0);
   assert.ok(t.rows.filter((r) => r['Suppression Used'] === 'true').every((r) => r['Number of Prescriptions'] === '' && r['Total Amount Reimbursed'] === ''));
   assert.ok(t.rows.some((r) => r.lane_groups === 'fda_epc_opioid_agonist|fda_epc_opioid_antagonist'));
+});
+
+test('owner ID bridge: roles join by NPI and facility CCN, every row is an official-ID link, a relabeled row is refused', () => {
+  const r = pinned('pharmacy_prescriber_owner_roles_official_id_wa', 'pharmacy-owner-roles.csv');
+  const t = loadReferenceRows(r.table, r.b);
+  assert.equal(t.by_npi.get('1003130030').length, 10);
+  assert.deepEqual([...t.by_ccn.keys()].sort(), ['505455', '505517', '505519', '505520', '505534']);
+  assert.ok(t.rows.every((x) => x.link === 'official_id_pac_npi' && x.owner_pac_id === '6305082405'));
+  assert.deepEqual([...new Set(t.rows.map((x) => x.role_code))].sort(), ['43', '72']);
+  const relabeled = Buffer.from(r.b.toString('utf8').replace(',official_id_pac_npi,', ',shared_detail_not_identity,'));
+  assert.throws(() => loadReferenceRows({ ...r.table, sha256: sha(relabeled) }, relabeled), /required_value/);
+  const n = pinned('pharmacy_owner_pac_npi_bridge_national', 'pharmacy-owner-pac-npi-bridge.csv');
+  const b = loadReferenceRows(n.table, n.b);
+  assert.equal(b.by_npi.get('1003130030')[0].owner_pac_id, '6305082405');
+  assert.equal(b.by_ccn.size, 0);
+  assert.ok(!n.table.columns.some((c) => /name|address|zip/i.test(c)));
 });
 
 test('referencesForNpi: asks only NPI tables, and keeps loaded-but-empty apart from not loaded', () => {

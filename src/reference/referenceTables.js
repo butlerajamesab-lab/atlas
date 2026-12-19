@@ -33,7 +33,12 @@
 // tables, no engine change. The 53-state SDUD totals file is not
 // registered: state-level tables here join by the constant WA. Step 6
 // adds nursing-homes v2 (eight drug tags, PHARMACY_LANE_KEY_v0.2) as a
-// new table beside v1's, which keeps its pin.
+// new table beside v1's, which keeps its pin. The owner-to-prescriber
+// ID bridge (OWNER_PRESCRIBER_ID_BRIDGE_KEY_v0.1), moved to the lane on
+// Alexander's card "Clean slice first" (2026-12-19 09:24 UTC), adds two
+// tables: the national owner PAC ID to NPI bridge (NPI index) and the
+// WA prescribers' owner-file roles (NPI and facility CCN index, every
+// row labeled official_id_pac_npi). No engine change.
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -397,6 +402,33 @@ export const REFERENCE_TABLES = Object.freeze([
     columns: ['Utilization Type', 'State', 'NDC', 'Labeler Code', 'Product Code', 'Package Size', 'Year', 'Quarter', 'Suppression Used', 'Product Name', 'Units Reimbursed', 'Number of Prescriptions', 'Total Amount Reimbursed', 'Medicaid Amount Reimbursed', 'Non Medicaid Amount Reimbursed', 'fda_record', 'fda_proprietary_name', 'fda_nonproprietary_name', 'fda_substance_name', 'fda_pharm_classes', 'fda_dea_schedule', 'lane_groups'],
     labels: { lane_groups: "from FDA's Established Pharmacologic Class terms on the NDC's record, never a drug name; an NDC can be in two groups", 'Suppression Used': "'true' rows have prescriptions and dollars blanked by CMS: blank, never zero" },
     limits: 'MEDICAID_SDUD_KEY_v0.1, 13/13. 105,898 rows, 55,882 suppressed. Amounts before rebates. No prescriber, pharmacy, facility or patient. No per-enrollee figure (no enrollment held).',
+  }),
+  T({
+    table_id: 'pharmacy_owner_pac_npi_bridge_national',
+    label: 'Every individual in the six CMS All Owners files (hospital, SNF, home health, hospice, FQHC, rural health clinic) whose owner PAC ID is the PECOS associate control ID of an NPI in the Medicare enrollment extract, nationwide (IDs only, no names)',
+    project_file: `${PHARMACY}/wa-2026-12-v1/owner-id-bridge/owner-individual-pac-npi-bridge-national.csv`,
+    sha256: 'f3e67f150bde9a55f20239f3f4857951c0ee41b92db9edbd511db9cbf4fbab69',
+    format: 'csv',
+    ccn_field: null,
+    npi_field: 'npi',
+    key_fields: ['owner_pac_id', 'npi'],
+    columns: ['owner_pac_id', 'npi', 'ppef_provider_types', 'ppef_states', 'owner_files', 'owner_role_rows', 'wa_partd_prescriber_2024'],
+    labels: { owner_pac_id: 'joins to ASSOCIATE ID - OWNER in any CMS owner file; an owner with no row here is not an enrolled provider in the 2026-09-29 extract, so no NPI can be given' },
+    limits: 'OWNER_PRESCRIBER_ID_BRIDGE_KEY_v0.1, 9/9, replay identical. 18,009 of 152,035 owner-file individuals. Owner files 2026-11-12 (hospital, SNF) and 2026-09-29 (others); enrollment extract 2026-09-29.',
+  }),
+  T({
+    table_id: 'pharmacy_prescriber_owner_roles_official_id_wa',
+    label: 'Owner-file roles held by WA Part D 2024 prescribers at facilities in any state, matched by official ID (owner PAC ID = PECOS associate control ID of the NPI)',
+    project_file: `${PHARMACY}/wa-2026-12-v1/owner-id-bridge/wa-prescriber-owner-roles-official-id.csv`,
+    sha256: '776e984b0f6165050991816f97420219f742528979d7cd92067fde8dda36c210',
+    format: 'csv',
+    ccn_field: 'facility_ccn',
+    npi_field: 'prescriber_npi',
+    key_fields: ['prescriber_npi', 'owner_file', 'enrollment_id', 'role_code'],
+    columns: ['prescriber_npi', 'prescriber_name', 'prescriber_type', 'owner_pac_id', 'owner_name_as_published', 'names_agree', 'owner_file', 'owner_file_release', 'enrollment_id', 'facility_ccn', 'facility_name_as_published', 'facility_city', 'facility_enrollment_state', 'role_code', 'role_text', 'title_as_published', 'association_date', 'percentage_ownership', 'link', 'visibility'],
+    required_values: { link: 'official_id_pac_npi' },
+    labels: { role_text: 'what CMS records, not a finding about the person; SNF role 72 ADP = Additional Disclosable Party (CMS SNF ADP data dictionary)', names_agree: 'only whether the two files spell the name the same way; the ID decides identity', association_date: 'the role is in the 2026 owner file; Part D is 2024, so a row does not say the role was held in 2024' },
+    limits: '543 rows, 139 prescribers, 277 facility enrollments (468 rows at WA facilities). Name-only matches are counted in lane-result.json and never written. No owner address, ZIP or phone.',
   }),
 ]);
 
