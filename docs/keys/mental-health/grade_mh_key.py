@@ -471,6 +471,20 @@ if SL:
                 xsec.append(l)
         new_tok = {r_['record_id'][:12] for r_ in new_recs}
         trows = [l for l in xsec if l.startswith('| ') and any(f'[R:{tk}' in l for tk in new_tok)]
+        # review on PR 150: each row must cite its own LEIE record. The row's one LEIE token resolves to a record whose NPI,
+        # exclusion type and date are the ones the row prints, and the row cites that NPI's Part D record.
+        tok_rec = {r_['record_id'][:12]: r_ for r_ in new_recs}
+        pd_tok = {r_['entity_id']: r_['record_id'][:12] for r_ in d['records'] if r_['stream'] == 'partd_prescriber_2024'}
+        def _row_rec(l):
+            c_ = [x_.strip() for x_ in l.strip().strip('|').split('|')]
+            hit = [tk for tk in tok_rec if f'[R:{tk}' in l]
+            if len(c_) < 6 or len(hit) != 1:
+                return None
+            f_ = tok_rec[hit[0]]['fields']; dt = f_['EXCLDATE']
+            ok = (c_[0] == f_['NPI'] and c_[2] == '2024' and c_[3] == f_['EXCLTYPE'] and c_[4] == f'{dt[0:4]}-{dt[4:6]}-{dt[6:8]}'
+                  and f"[R:{pd_tok.get(f_['NPI'], '-')}" in c_[5])
+            return hit[0] if ok else None
+        row_recs = [_row_rec(l) for l in trows]
         X['X68'] = (len(xsp) == EXS['rows'] and all(
                         x['key_system'] == 'npi' and x['key_value'] == x['entity_id'] == rec[x['record_id']]['fields'].get('NPI')
                         and rec[x['record_id']]['stream'] == RB['new_stream'] and x['label'] == 'official_id' and x['visibility'] == 'public'
@@ -479,7 +493,8 @@ if SL:
                     and sorted(x['key_value'] for x in xsp) == EXS['npis']
                     and any('NPI only' in l and 'never by name' in l for l in xsec)
                     and len(trows) == EXS['records'] and all(any(n_ in l for n_ in EXS['npis']) and '2024' in l for l in trows)
-                    and {n_ for n_ in EXS['npis'] if any(n_ in l for l in trows)} == set(EXS['npis']))
+                    and {n_ for n_ in EXS['npis'] if any(n_ in l for l in trows)} == set(EXS['npis'])
+                    and None not in row_recs and sorted(row_recs) == sorted(tok_rec))
         t61 = next((l for l in lines01 if l.startswith('- T61. ')), '')
         X['X69'] = (sx10.get('population_total') == EXS['population_total'] != SL['facility_total'] and sx10.get('population_unit') == EXS['population_unit']
                     and re.search(r':\s*33,339 / ', t61) is not None
