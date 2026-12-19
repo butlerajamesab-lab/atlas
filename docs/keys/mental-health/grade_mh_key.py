@@ -381,8 +381,16 @@ if SL:
                     and idx.get('records_spine', {}).get('rows') == SL['records_spine_rows']
                     and sorted(f['finding_id'] for f in idx.get('findings', [])) == sorted(f['finding_id'] for f in d['findings'])
                     and all(i_ in {x['key_value'] for x in own_rows} for i_ in SL['prism_first_view']['E03_ids_present_here']))
+        # added with key v0.9 (written before the v8 build): the slim index declares the hospitals facility_total counts
+        if SL.get('facility_entity_ids'):
+            fe = idx.get('facility_entity_ids')
+            ccn_ents = {e['entity_id'] for e in d['entities'] if e.get('id_system') == 'cms_ccn'}
+            ccn_idx = {e['entity_id'] for e in idx.get('entities', []) if e.get('id_system') == 'cms_ccn'}
+            X['X60'] = (isinstance(fe, list) and fe == sorted(fe) and len(set(fe)) == len(fe) == idx.get('facility_total') == SL['facility_total']
+                        and fe == SL['facility_entity_ids'] and hashlib.sha256('\n'.join(fe).encode()).hexdigest() == SL['facility_entity_ids_sha256']
+                        and all(c in ccn_ents and c in ccn_idx for c in fe))
     else:
-        for i_ in ('X56', 'X57', 'X58', 'X59'):
+        for i_ in ('X56', 'X57', 'X58', 'X59', 'X60'):
             X[i_] = False
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
