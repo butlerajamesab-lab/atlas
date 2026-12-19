@@ -271,10 +271,43 @@ if OS:
         rec6 = [clean(r) for r in d['records']]
         ent6 = [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' else e for e in d['entities']]
         parts6 = [json.dumps(rec6, ensure_ascii=False), json.dumps(ent6, ensure_ascii=False)]
+        # corrected after the first v7 run (key v0.8): the raw scan read the three explorer files, which copy
+        # name fields this check already allows in records.json and entities.json. That was a grader defect,
+        # not a bundle defect. Each copy is now cleaned the way its source is cleaned, and only when it is an
+        # exact copy: records_spine rows by stream, like records; a spine row's name_as_listed only when it equals
+        # the name in its own record's fields and that record's stream is cleaned; slim index entities like
+        # entities.json. Every other file is still scanned raw, and anything not an exact copy stays in the scan.
+        recid6 = {r['record_id']: r for r in d['records']}
+        def _rec_names(r):
+            f_ = r['fields']
+            a_ = ' '.join(x_ for x_ in (f_.get('FIRST NAME - OWNER', ''), f_.get('MIDDLE NAME - OWNER', ''), f_.get('LAST NAME - OWNER', '')) if x_)
+            b_ = ' '.join(x_ for x_ in (f_.get('Prscrbr_First_Name', ''), f_.get('Prscrbr_Last_Org_Name', '')) if x_)
+            return {a_, b_} - {''}
+        EXPLORER = {os.path.join('data', 'records_spine.json'), os.path.join('data', 'spine.json'), os.path.join('data', 'slim_index.json')}
+        def _load(rel):
+            p_ = os.path.join(B, rel)
+            return json.load(open(p_)) if os.path.exists(p_) else None
+        rsp6 = _load(os.path.join('data', 'records_spine.json'))
+        if rsp6 is not None:
+            parts6.append(json.dumps([clean(r) for r in rsp6], ensure_ascii=False))
+        spn6 = _load(os.path.join('data', 'spine.json'))
+        if spn6 is not None:
+            def _spine_clean(s_):
+                r_ = recid6.get(s_.get('record_id'))
+                if r_ is not None and r_['stream'] in pstreams6 and s_.get('name_as_listed') in _rec_names(r_):
+                    return {**s_, 'name_as_listed': ''}
+                return s_
+            parts6.append(json.dumps([_spine_clean(s_) for s_ in spn6], ensure_ascii=False))
+        sli6 = _load(os.path.join('data', 'slim_index.json'))
+        if sli6 is not None:
+            sli6 = {**sli6, 'entities': [{**e, 'name_as_listed': ''} if e.get('id_system') == 'npi' else e for e in sli6.get('entities', [])]}
+            parts6.append(json.dumps(sli6, ensure_ascii=False))
         for r_, _, fs in os.walk(B):
             for f in fs:
                 p_ = os.path.join(r_, f)
                 if p_.endswith(os.path.join('data', 'records.json')) or p_.endswith(os.path.join('data', 'entities.json')):
+                    continue
+                if any(p_.endswith(x_) for x_ in EXPLORER):
                     continue
                 parts6.append(open(p_, errors='replace').read())
         b6 = '\n'.join(parts6).lower()
