@@ -1,0 +1,379 @@
+{
+ "key_id": "export.key.pharmacy-lane-owner-prescriber-id-bridge",
+ "key_version": "0.1",
+ "written": "2026-12-19",
+ "written_before_run": true,
+ "status": "Answer key for the pharmacy lane's owner-to-prescriber ID bridge v1: every individual in every CMS All Owners file (hospital, skilled nursing facility, home health agency, hospice, federally qualified health center, rural health clinic) joined to an NPI by official ID only, and every WA Part D 2024 prescriber who holds an owner-file role anywhere in the country. Values from owner_prescriber_id_bridge_recount_v1.py (separate code). Written before the builder existed.",
+ "decided": {
+  "moved_here": "Alexander, mental health card 'Clean slice first' (2026-12-19 09:24 UTC): 'The owner-to-doctor ID bridge moves to the pharmacy lane, so elder care can use it too.' Until then the bridge lived inside the mental health bundle builder 0.6.0 and covered the hospital owner file only.",
+  "linkage_bar": "Alexander, 2026-12-18 19:39 UTC: 'I want to know for sure that there is linkage.' Same person only when official IDs match (owner PAC ID = PECOS associate control ID of the NPI's enrollment). 19:40 UTC: owners are named as CMS publishes them.",
+  "prescribers_named": "Alexander, 2026-12-18 04:49 UTC and 19:41 UTC: every prescriber is named, owner or not.",
+  "every_owner_file": "Set here (Alexander's call to change): all six CMS All Owners files, so one bridge serves elder care (SNF), mental health (hospital) and any later vector (home health, hospice, clinics).",
+  "name_matches_counted_not_written": "Set here (Alexander's call to change): a shared name is never written as a row in this release. Across all six files, of the WA prescribers whose exact first and last name equal an owner-file individual's and whose owner PAC ID can be compared, 257 are shown by ID to be different people and 136 are the same person (E05), so most same-name pairs that can be checked are different people. The 1,941 prescribers with no ID bridge are counted, not listed. Mental health v6's 72 psychiatric-hospital leads stay in its own sealed bundle, and R01 reproduces their fingerprint here.",
+  "no_scores": "No rank, score, ratio or verdict word. A role is what CMS records; it is not a finding about the person."
+ },
+ "inputs": {
+  "owner_files": {
+   "hospital": {
+    "file": "Hospital_Owners_2026.11.12.csv",
+    "release": "2026-11-12",
+    "url": "https://data.cms.gov/sites/default/files/2026-11/937b8468-6c43-423e-bdd0-853e3e969020/Hospital_Owners_2026.11.12.csv",
+    "last_modified": "Mon, 16 Nov 2026 15:25:25 GMT"
+   },
+   "snf": {
+    "file": "SNF_All_Owners_2026.11.12.csv",
+    "release": "2026-11-12",
+    "url": "https://data.cms.gov/sites/default/files/2026-11/474b2361-b502-4ef9-8817-fff94d642bb3/SNF_All_Owners_2026.11.12.csv",
+    "last_modified": "Tue, 17 Nov 2026 14:27:45 GMT"
+   },
+   "hha": {
+    "file": "HHA_All_Owners_2026.09.29.csv",
+    "release": "2026-09-29",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/6d2a7d24-bae8-4b7a-a963-c2780958ae87/HHA_All_Owners_2026.09.29.csv",
+    "last_modified": "Fri, 02 Oct 2026 18:24:03 GMT"
+   },
+   "hospice": {
+    "file": "Hospice_All_Owners_2026.09.29.csv",
+    "release": "2026-09-29",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/6dd81674-c8fa-4314-9023-eb24163e9353/Hospice_All_Owners_2026.09.29.csv",
+    "last_modified": "Mon, 05 Oct 2026 13:48:26 GMT"
+   },
+   "fqhc": {
+    "file": "FQHC_All_Owners_2026.09.29.csv",
+    "release": "2026-09-29",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/9cbc7db8-1bef-492f-a72f-ca13d9f76cfb/FQHC_All_Owners_2026.09.29.csv",
+    "last_modified": "Wed, 07 Oct 2026 14:18:27 GMT"
+   },
+   "rhc": {
+    "file": "RHC_All_Owners_2026.09.29.csv",
+    "release": "2026-09-29",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/810cb456-60a6-40dc-900c-25cf7d1caac4/RHC_All_Owners_2026.09.29.csv",
+    "last_modified": "Tue, 06 Oct 2026 16:06:13 GMT"
+   }
+  },
+  "enrollment_files": {
+   "hospital": "hospital_enrollments_2026.11.12.csv (held, atlas-mental-health/wa-2026-q3-v1/inputs/cms/)",
+   "snf": "SNF_Enrollments_2026.11.12.csv (held, pharmacy-lane/raw-inputs/2026-12/cms-enrollment/)",
+   "hha": {
+    "file": "HHA_Enrollments_2026.09.29.csv",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/0089fc1e-f43a-4c6d-b50c-8f1a208c1c7c/HHA_Enrollments_2026.09.29.csv",
+    "last_modified": "Fri, 02 Oct 2026 18:10:42 GMT"
+   },
+   "hospice": {
+    "file": "Hospice_Enrollments_2026.09.29.csv",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/e9ba26c4-dca7-4c06-8ab8-06521b46bd4f/Hospice_Enrollments_2026.09.29.csv",
+    "last_modified": "Mon, 05 Oct 2026 13:23:29 GMT"
+   },
+   "fqhc": {
+    "file": "FQHC_Enrollments_2026.09.29.csv",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/4d4824fe-c740-4136-9163-f86ca8fa6d01/FQHC_Enrollments_2026.09.29.csv",
+    "last_modified": "Tue, 06 Oct 2026 20:42:35 GMT"
+   },
+   "rhc": {
+    "file": "RHC_Enrollments_2026.09.29.csv",
+    "url": "https://data.cms.gov/sites/default/files/2026-10/4ec65b51-2bb3-452b-8979-d96741c570ea/RHC_Enrollments_2026.09.29.csv",
+    "last_modified": "Tue, 06 Oct 2026 16:19:08 GMT"
+   }
+  },
+  "ppef": {
+   "file": "PPEF_Enrollment_Extract_2026.09.29.csv",
+   "what": "Medicare Fee-For-Service Public Provider Enrollment, extract 2026-09-29 (dataset release 2026-10-01), the newest in the data.cms.gov catalog on 2026-12-19; the same file mental health v6 used (sha c80bda03...)",
+   "url": "https://data.cms.gov/sites/default/files/2026-09/b840a66b-6781-4630-9238-d056ecd633ce/PPEF_Enrollment_Extract_2026.09.29.csv",
+   "last_modified": "Wed, 30 Sep 2026 18:14:27 GMT"
+  },
+  "pos_hospital": "pos_qies_hospital_and_other_Q3_2026.csv (held, atlas-mental-health/wa-2026-q3-v1/inputs/cms/), used only for R01",
+  "nh_provider_info": "NH_ProviderInfo_Nov2026.csv (held, pharmacy-lane/raw-inputs/2026-12/cms-nursing-homes/), used only for R02",
+  "wa_partd_2024_prescribers": "wa-prescribers-partd-2024.csv from pharmacy-lane/wa-2026-12-v1/prescribers/ (carried byte for byte into v2 and v3): 33,339 WA Part D 2024 prescribers",
+  "role_code_reference": {
+   "SNF_All_Owners_Data_Dictionary.pdf": "sha256 6fbedfb92400d654ab2585a73c498cef41d22b2f6123906a78c62913ca5e4ff0, https://data.cms.gov/sites/default/files/2026-07/SNF_All_Owners_Data_Dictionary.pdf (role 72 'ADP OF THE SNF')",
+   "SNF_ADP_Supplemental_Data_Dictionary.pdf": "sha256 41e64d4e3b640730326392519db10b36648addd3864cb02c5b99c43c44eb8a0f, https://data.cms.gov/sites/default/files/2026-07/SNF_ADP_Supplemental_Data_Dictionary.pdf (title: 'Skilled Nursing Facility (SNF) Additional Disclosable Party (ADP) Services Data Dictionary')"
+  },
+  "input_sha256": {
+   "FQHC_All_Owners_2026.09.29.csv": "fe2571d924b64f0f3627bb6c1b4bf874672fdd25ddb7fddc653c38f15167a0e7",
+   "FQHC_Enrollments_2026.09.29.csv": "da97d68bb0e64e9b66315ae4df857c07f363bdbc10a96d38f5777a5d5b5f18e0",
+   "HHA_All_Owners_2026.09.29.csv": "75f6de0bde699b85de15f8b206b3c287afc05388400b78e7ee42284f15ebbf02",
+   "HHA_Enrollments_2026.09.29.csv": "d76ecbb2b50a7047cf913ba819cd9187bc344aaa357ee2c3ea584e663303cbb4",
+   "Hospice_All_Owners_2026.09.29.csv": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f",
+   "Hospice_Enrollments_2026.09.29.csv": "cedea131bb00cc14ccc77440176574796bce5222817a301fe1c7cc00d121850b",
+   "Hospital_Owners_2026.11.12.csv": "4886fc907dd67d56d2c45057a13288b5e74a220f11cd6ba32b908a81728038f0",
+   "NH_ProviderInfo_Nov2026.csv": "7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d",
+   "PPEF_Enrollment_Extract_2026.09.29.csv": "c80bda03a8328b838d001aa696d0a26d9113de305fad236fb9eaa182d756ee30",
+   "RHC_All_Owners_2026.09.29.csv": "7af5f28cd5d1ff6cd19d15d62f50c82cc7ee6c2836b3c6ef35116815e9e76207",
+   "RHC_Enrollments_2026.09.29.csv": "3be94abd6a429112dffb16108bdff29c8156d56aa14abc8d789a8a0dd513fbf9",
+   "SNF_All_Owners_2026.11.12.csv": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657",
+   "SNF_Enrollments_2026.11.12.csv": "21f6b282b07017f2596d9c3cb84dac3eaa100bd2ec637e0d7f03510e0f0acf89",
+   "hospital_enrollments_2026.11.12.csv": "d7ce302f73195b3ce6018291f3ee82af0ec026e51a3145bb9af41be8fbaa194e",
+   "pos_qies_hospital_and_other_Q3_2026.csv": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c",
+   "wa-prescribers-partd-2024.csv": "68070431e0c886b3518970802508106869864ab512b2db1154767559d5ab86ca"
+  }
+ },
+ "definitions": {
+  "encoding": "Hospital and SNF owner and enrollment files (2026-11-12) are UTF-8; the September 2026 files, the enrollment extract and the POS file are Windows-1252 (0x96 dash, 0xA0 no-break space, 0xBF where CMS itself lost a character). Each is read strictly in its own encoding; a byte that does not decode stops the run. Output is UTF-8.",
+  "owner_file_individual": "a row with TYPE - OWNER = I; the person is ASSOCIATE ID - OWNER (a CMS PAC ID). Organization rows (TYPE - OWNER = O) are never written.",
+  "official_id_link": "the owner's PAC ID equals PECOS_ASCT_CNTL_ID on an enrollment-extract row with an NPI. Label official_id_pac_npi.",
+  "wa_prescriber_role": "an owner-file individual row whose PAC ID links to an NPI that is a WA Part D 2024 prescriber (Prscrbr_NPI). The facility can be in any state.",
+  "facility": "the owner row's ENROLLMENT ID looked up in the same type's enrollment file: CCN, CITY, ENROLLMENT STATE; ORGANIZATION NAME as the owner file prints it.",
+  "names_agree": "yes when the owner's FIRST NAME + LAST NAME equals the prescriber's Prscrbr_First_Name + Prscrbr_Last_Org_Name, uppercased and whitespace collapsed; else no. The ID decides identity; this column only shows whether the two files spell the name the same way.",
+  "name_check": "the same rule as mental health v6 (key_recount_v6.py): exact first + last name, counted once per prescriber in the order ID-confirmed, no ID bridge, ruled out by ID. Counted only.",
+  "file_order": [
+   "hospital",
+   "snf",
+   "hha",
+   "hospice",
+   "fqhc",
+   "rhc"
+  ],
+  "canonical_sha256": "sha256 of the file's data rows (header excluded), each row's fields joined by a tab, rows sorted as strings and joined by a newline"
+ },
+ "outputs": {
+  "owner-individual-pac-npi-bridge-national.csv": "owner_pac_id, npi, ppef_provider_types ('; ' between sorted distinct PROVIDER_TYPE_DESC), ppef_states (';' between sorted distinct STATE_CD), owner_files (';' in file_order), owner_role_rows (individual owner rows with this PAC ID in all six files), wa_partd_prescriber_2024 (yes/no); one row per PAC ID and NPI; sorted by owner_pac_id, npi. No names, no addresses.",
+  "wa-prescriber-owner-roles-official-id.csv": "prescriber_npi, prescriber_name (Part D first and last as printed), prescriber_type, owner_pac_id, owner_name_as_published (first, middle, last as the owner file prints them), names_agree, owner_file, owner_file_release, enrollment_id, facility_ccn, facility_name_as_published, facility_city, facility_enrollment_state, role_code, role_text, title_as_published, association_date, percentage_ownership, link (official_id_pac_npi), visibility (public); one row per owner-file row; sorted by prescriber_npi, owner_file in file_order, enrollment_id, role_code. No owner address or ZIP.",
+  "lane-result.json": "every expected value below as the builder recounts it from what it wrote, with pass/fail, plus the replay comparison",
+  "README.md": "what the files are, how to read a row, limits",
+  "SHA256SUMS": "every file in the release"
+ },
+ "expected": {
+  "P01_owner_files": {
+   "fqhc": {
+    "duplicate_enrollment_owner_role_keys": 0,
+    "individual_pac_ids": 21879,
+    "individual_pac_ids_with_npi": 1151,
+    "individual_rows": 146773,
+    "organization_rows": 2813,
+    "release": "2026-09-29",
+    "rows": 149586,
+    "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+   },
+   "hha": {
+    "duplicate_enrollment_owner_role_keys": 0,
+    "individual_pac_ids": 27898,
+    "individual_pac_ids_with_npi": 1774,
+    "individual_rows": 81208,
+    "organization_rows": 21734,
+    "release": "2026-09-29",
+    "rows": 102942,
+    "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+   },
+   "hospice": {
+    "duplicate_enrollment_owner_role_keys": 0,
+    "individual_pac_ids": 22840,
+    "individual_pac_ids_with_npi": 4595,
+    "individual_rows": 51954,
+    "organization_rows": 18763,
+    "release": "2026-09-29",
+    "rows": 70717,
+    "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+   },
+   "hospital": {
+    "duplicate_enrollment_owner_role_keys": 0,
+    "individual_pac_ids": 35701,
+    "individual_pac_ids_with_npi": 5232,
+    "individual_rows": 124294,
+    "organization_rows": 22735,
+    "release": "2026-11-12",
+    "rows": 147029,
+    "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+   },
+   "rhc": {
+    "duplicate_enrollment_owner_role_keys": 0,
+    "individual_pac_ids": 15151,
+    "individual_pac_ids_with_npi": 3182,
+    "individual_rows": 60842,
+    "organization_rows": 6353,
+    "release": "2026-09-29",
+    "rows": 67195,
+    "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+   },
+   "snf": {
+    "duplicate_enrollment_owner_role_keys": 0,
+    "individual_pac_ids": 61629,
+    "individual_pac_ids_with_npi": 6327,
+    "individual_rows": 202487,
+    "organization_rows": 100231,
+    "release": "2026-11-12",
+    "rows": 302718,
+    "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+   }
+  },
+  "P02_bridge_national": {
+   "canonical_sha256": "ada4ced71e0e3c6f01d2a492254e8cd02a5d5e5300f1a4ccde25ad65fece4b84",
+   "individual_pac_ids_all_files": 152035,
+   "npis_reached_from_more_than_one_pac_id": 0,
+   "pac_ids": 18009,
+   "pac_ids_in_more_than_one_owner_file": 3092,
+   "pac_ids_with_more_than_one_npi": 0,
+   "rows": 18009,
+   "rows_whose_npi_is_a_wa_partd_2024_prescriber": 139
+  },
+  "P03_wa_prescriber_roles": {
+   "rows": 543,
+   "prescribers": 139,
+   "owner_pac_ids": 139,
+   "facilities_by_enrollment": 277,
+   "facility_states": {
+    "AK": 4,
+    "CA": 7,
+    "CO": 1,
+    "ID": 4,
+    "IL": 15,
+    "MD": 1,
+    "MI": 1,
+    "NC": 2,
+    "OR": 29,
+    "TX": 9,
+    "WA": 468,
+    "WI": 2
+   },
+   "by_file_rows_prescribers": {
+    "fqhc": [
+     19,
+     6
+    ],
+    "hha": [
+     15,
+     12
+    ],
+    "hospice": [
+     53,
+     37
+    ],
+    "hospital": [
+     54,
+     16
+    ],
+    "rhc": [
+     101,
+     28
+    ],
+    "snf": [
+     301,
+     69
+    ]
+   },
+   "wa_facility_rows_prescribers": [
+    468,
+    122
+   ],
+   "rows_names_agree_no": 7,
+   "prescribers_with_a_row_whose_names_do_not_agree": 3,
+   "roles": {
+    "5% OR GREATER DIRECT OWNERSHIP INTEREST": 7,
+    "ADP OF THE SNF": 135,
+    "CONTRACTED MANAGING EMPLOYEE": 23,
+    "CORPORATE DIRECTOR": 136,
+    "CORPORATE OFFICER": 20,
+    "DIRECT OWNERSHIP INTEREST": 1,
+    "GENERAL PARTNERSHIP INTEREST": 8,
+    "INDIRECT OWNERSHIP INTEREST": 2,
+    "MANAGING CONTROL - GOVERNING BODY": 17,
+    "OPERATIONAL/MANAGERIAL CONTROL": 142,
+    "W-2 MANAGING EMPLOYEE": 52
+   },
+   "canonical_sha256": "e15ac7f4d5976728a6692d1030cdd18626934117100753f0041187ea4f790b29",
+   "order_sha256": "23c64cd2147ad10442e6c7b2f50879d5e0ea385f735929bbd0708060fc78cdf4"
+  },
+  "P04_wa_enrolled_facility_people": {
+   "fqhc": {
+    "enrollments": 275,
+    "people": 430,
+    "people_who_are_wa_partd_2024_prescribers": 5,
+    "people_with_npi": 12,
+    "rows": 3598
+   },
+   "hha": {
+    "enrollments": 70,
+    "people": 317,
+    "people_who_are_wa_partd_2024_prescribers": 10,
+    "people_with_npi": 11,
+    "rows": 607
+   },
+   "hospice": {
+    "enrollments": 52,
+    "people": 351,
+    "people_who_are_wa_partd_2024_prescribers": 31,
+    "people_with_npi": 42,
+    "rows": 548
+   },
+   "hospital": {
+    "enrollments": 151,
+    "people": 592,
+    "people_who_are_wa_partd_2024_prescribers": 13,
+    "people_with_npi": 32,
+    "rows": 1901
+   },
+   "rhc": {
+    "enrollments": 112,
+    "people": 278,
+    "people_who_are_wa_partd_2024_prescribers": 26,
+    "people_with_npi": 32,
+    "rows": 1069
+   },
+   "snf": {
+    "enrollments": 190,
+    "people": 982,
+    "people_who_are_wa_partd_2024_prescribers": 62,
+    "people_with_npi": 79,
+    "rows": 3094
+   }
+  },
+  "P05_name_check_counted_only": {
+   "wa_prescribers_sharing_a_name / id_confirmed / ruled_out_by_id / no_id_bridge / no_id_pairs": [
+    2334,
+    136,
+    257,
+    1941,
+    3532
+   ]
+  },
+  "R01_psych_hospitals_equal_mental_health_v6": {
+   "T58": [
+    2015,
+    145,
+    2,
+    2
+   ],
+   "T59": [
+    81,
+    2,
+    10,
+    69,
+    72
+   ],
+   "id_link_pairs_sha256": "66b5da8cc5649d6bacb56e7fba42481d10da7c80dade299c6841344e0a153f6c",
+   "lead_pairs_sha256": "b718e005fedae86eff69fb4bc341a2de2d6f166c438879bbe7c4a32217d3e1d2",
+   "reference": "atlas docs/keys/mental-health/key_recount_v6_output.json (committed with key v0.6, dbb408a); the recount here agrees exactly"
+  },
+  "R02_wa_homes_equal_elder_care_T65": {
+   "T65": [
+    2997,
+    922,
+    184,
+    321,
+    109,
+    129,
+    172
+   ],
+   "wa_homes_in_provider_file": 193,
+   "people_with_npi": 72,
+   "people_who_are_wa_partd_2024_prescribers": 58,
+   "reference": "T65 in export-format/WA_ELDER_CARE_BUNDLE_KEY_v0.22.json = [2997, 922, 184, 321, 109, 129, 172]; the recount here agrees exactly"
+  },
+  "G01_input_sha256": "every input's sha256 equals inputs.input_sha256",
+  "G02_replay": "two builds from the same inputs are byte-identical"
+ },
+ "traps": [
+  "every row of the roles file re-verifies against the enrollment extract: its owner_pac_id is PECOS_ASCT_CNTL_ID on a row with its prescriber_npi",
+  "every (owner_pac_id, npi) in the roles file is a row of the national bridge file",
+  "no organization owner (TYPE - OWNER = O) in either file",
+  "no row joined by name: the name-check counts appear only in lane-result.json",
+  "no column name containing address, zip, street, phone, rank, score, risk, flag, verdict or suspicious",
+  "no names in the national bridge file",
+  "files sorted as defined",
+  "two builds from the same inputs are byte-identical"
+ ],
+ "reference_measures_not_graded": {
+  "role_72": "SNF role code 72 'ADP OF THE SNF': ADP = Additional Disclosable Party, per CMS's own SNF ADP Supplemental Data Dictionary title. 135 of the 543 rows.",
+  "data_years": "Part D is data year 2024; the owner files and the enrollment extract are 2026 releases. A row says the person holds the role in the 2026 file, not that they held it in 2024.",
+  "extract_older_than_owner_files": "the enrollment extract (2026-09-29) is older than the hospital and SNF owner files (2026-11-12); a PAC ID enrolled after 2026-09-29 has no NPI here."
+ }
+}

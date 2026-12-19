@@ -1,0 +1,245 @@
+{
+ "E01_owner_files": {
+  "fqhc": {
+   "duplicate_enrollment_owner_role_keys": 0,
+   "individual_pac_ids": 21879,
+   "individual_pac_ids_with_npi": 1151,
+   "individual_rows": 146773,
+   "organization_rows": 2813,
+   "release": "2026-09-29",
+   "rows": 149586,
+   "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+  },
+  "hha": {
+   "duplicate_enrollment_owner_role_keys": 0,
+   "individual_pac_ids": 27898,
+   "individual_pac_ids_with_npi": 1774,
+   "individual_rows": 81208,
+   "organization_rows": 21734,
+   "release": "2026-09-29",
+   "rows": 102942,
+   "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+  },
+  "hospice": {
+   "duplicate_enrollment_owner_role_keys": 0,
+   "individual_pac_ids": 22840,
+   "individual_pac_ids_with_npi": 4595,
+   "individual_rows": 51954,
+   "organization_rows": 18763,
+   "release": "2026-09-29",
+   "rows": 70717,
+   "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+  },
+  "hospital": {
+   "duplicate_enrollment_owner_role_keys": 0,
+   "individual_pac_ids": 35701,
+   "individual_pac_ids_with_npi": 5232,
+   "individual_rows": 124294,
+   "organization_rows": 22735,
+   "release": "2026-11-12",
+   "rows": 147029,
+   "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+  },
+  "rhc": {
+   "duplicate_enrollment_owner_role_keys": 0,
+   "individual_pac_ids": 15151,
+   "individual_pac_ids_with_npi": 3182,
+   "individual_rows": 60842,
+   "organization_rows": 6353,
+   "release": "2026-09-29",
+   "rows": 67195,
+   "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+  },
+  "snf": {
+   "duplicate_enrollment_owner_role_keys": 0,
+   "individual_pac_ids": 61629,
+   "individual_pac_ids_with_npi": 6327,
+   "individual_rows": 202487,
+   "organization_rows": 100231,
+   "release": "2026-11-12",
+   "rows": 302718,
+   "rows_whose_enrollment_is_missing_from_the_enrollment_file": 0
+  }
+ },
+ "E02_bridge_national": {
+  "canonical_sha256": "ada4ced71e0e3c6f01d2a492254e8cd02a5d5e5300f1a4ccde25ad65fece4b84",
+  "individual_pac_ids_all_files": 152035,
+  "npis_reached_from_more_than_one_pac_id": 0,
+  "pac_ids": 18009,
+  "pac_ids_in_more_than_one_owner_file": 3092,
+  "pac_ids_with_more_than_one_npi": 0,
+  "rows": 18009,
+  "rows_whose_npi_is_a_wa_partd_2024_prescriber": 139
+ },
+ "E03_wa_prescriber_roles": {
+  "by_file_rows_prescribers": {
+   "fqhc": [
+    19,
+    6
+   ],
+   "hha": [
+    15,
+    12
+   ],
+   "hospice": [
+    53,
+    37
+   ],
+   "hospital": [
+    54,
+    16
+   ],
+   "rhc": [
+    101,
+    28
+   ],
+   "snf": [
+    301,
+    69
+   ]
+  },
+  "canonical_sha256": "e15ac7f4d5976728a6692d1030cdd18626934117100753f0041187ea4f790b29",
+  "facilities_by_enrollment": 277,
+  "facility_states": {
+   "AK": 4,
+   "CA": 7,
+   "CO": 1,
+   "ID": 4,
+   "IL": 15,
+   "MD": 1,
+   "MI": 1,
+   "NC": 2,
+   "OR": 29,
+   "TX": 9,
+   "WA": 468,
+   "WI": 2
+  },
+  "order_sha256": "23c64cd2147ad10442e6c7b2f50879d5e0ea385f735929bbd0708060fc78cdf4",
+  "owner_pac_ids": 139,
+  "prescribers": 139,
+  "prescribers_with_a_row_whose_names_do_not_agree": 3,
+  "roles": {
+   "5% OR GREATER DIRECT OWNERSHIP INTEREST": 7,
+   "ADP OF THE SNF": 135,
+   "CONTRACTED MANAGING EMPLOYEE": 23,
+   "CORPORATE DIRECTOR": 136,
+   "CORPORATE OFFICER": 20,
+   "DIRECT OWNERSHIP INTEREST": 1,
+   "GENERAL PARTNERSHIP INTEREST": 8,
+   "INDIRECT OWNERSHIP INTEREST": 2,
+   "MANAGING CONTROL - GOVERNING BODY": 17,
+   "OPERATIONAL/MANAGERIAL CONTROL": 142,
+   "W-2 MANAGING EMPLOYEE": 52
+  },
+  "rows": 543,
+  "rows_names_agree_no": 7,
+  "wa_facility_rows_prescribers": [
+   468,
+   122
+  ]
+ },
+ "E04_wa_enrolled_facility_people": {
+  "fqhc": {
+   "enrollments": 275,
+   "people": 430,
+   "people_who_are_wa_partd_2024_prescribers": 5,
+   "people_with_npi": 12,
+   "rows": 3598
+  },
+  "hha": {
+   "enrollments": 70,
+   "people": 317,
+   "people_who_are_wa_partd_2024_prescribers": 10,
+   "people_with_npi": 11,
+   "rows": 607
+  },
+  "hospice": {
+   "enrollments": 52,
+   "people": 351,
+   "people_who_are_wa_partd_2024_prescribers": 31,
+   "people_with_npi": 42,
+   "rows": 548
+  },
+  "hospital": {
+   "enrollments": 151,
+   "people": 592,
+   "people_who_are_wa_partd_2024_prescribers": 13,
+   "people_with_npi": 32,
+   "rows": 1901
+  },
+  "rhc": {
+   "enrollments": 112,
+   "people": 278,
+   "people_who_are_wa_partd_2024_prescribers": 26,
+   "people_with_npi": 32,
+   "rows": 1069
+  },
+  "snf": {
+   "enrollments": 190,
+   "people": 982,
+   "people_who_are_wa_partd_2024_prescribers": 62,
+   "people_with_npi": 79,
+   "rows": 3094
+  }
+ },
+ "E05_name_check_counted_only": {
+  "wa_prescribers_sharing_a_name / id_confirmed / ruled_out_by_id / no_id_bridge / no_id_pairs": [
+   2334,
+   136,
+   257,
+   1941,
+   3532
+  ]
+ },
+ "R01_psych_hospitals": {
+  "T58": [
+   2015,
+   145,
+   2,
+   2
+  ],
+  "T59": [
+   81,
+   2,
+   10,
+   69,
+   72
+  ],
+  "id_link_pairs_sha256": "66b5da8cc5649d6bacb56e7fba42481d10da7c80dade299c6841344e0a153f6c",
+  "lead_pairs_sha256": "b718e005fedae86eff69fb4bc341a2de2d6f166c438879bbe7c4a32217d3e1d2"
+ },
+ "R02_wa_homes": {
+  "T65": [
+   2997,
+   922,
+   184,
+   321,
+   109,
+   129,
+   172
+  ],
+  "people_who_are_wa_partd_2024_prescribers": 58,
+  "people_with_npi": 72,
+  "wa_homes_in_provider_file": 193
+ },
+ "input_sha256": {
+  "FQHC_All_Owners_2026.09.29.csv": "fe2571d924b64f0f3627bb6c1b4bf874672fdd25ddb7fddc653c38f15167a0e7",
+  "FQHC_Enrollments_2026.09.29.csv": "da97d68bb0e64e9b66315ae4df857c07f363bdbc10a96d38f5777a5d5b5f18e0",
+  "HHA_All_Owners_2026.09.29.csv": "75f6de0bde699b85de15f8b206b3c287afc05388400b78e7ee42284f15ebbf02",
+  "HHA_Enrollments_2026.09.29.csv": "d76ecbb2b50a7047cf913ba819cd9187bc344aaa357ee2c3ea584e663303cbb4",
+  "Hospice_All_Owners_2026.09.29.csv": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f",
+  "Hospice_Enrollments_2026.09.29.csv": "cedea131bb00cc14ccc77440176574796bce5222817a301fe1c7cc00d121850b",
+  "Hospital_Owners_2026.11.12.csv": "4886fc907dd67d56d2c45057a13288b5e74a220f11cd6ba32b908a81728038f0",
+  "NH_ProviderInfo_Nov2026.csv": "7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d",
+  "PPEF_Enrollment_Extract_2026.09.29.csv": "c80bda03a8328b838d001aa696d0a26d9113de305fad236fb9eaa182d756ee30",
+  "RHC_All_Owners_2026.09.29.csv": "7af5f28cd5d1ff6cd19d15d62f50c82cc7ee6c2836b3c6ef35116815e9e76207",
+  "RHC_Enrollments_2026.09.29.csv": "3be94abd6a429112dffb16108bdff29c8156d56aa14abc8d789a8a0dd513fbf9",
+  "SNF_All_Owners_2026.11.12.csv": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657",
+  "SNF_Enrollments_2026.11.12.csv": "21f6b282b07017f2596d9c3cb84dac3eaa100bd2ec637e0d7f03510e0f0acf89",
+  "hospital_enrollments_2026.11.12.csv": "d7ce302f73195b3ce6018291f3ee82af0ec026e51a3145bb9af41be8fbaa194e",
+  "pos_qies_hospital_and_other_Q3_2026.csv": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c",
+  "wa-prescribers-partd-2024.csv": "68070431e0c886b3518970802508106869864ab512b2db1154767559d5ab86ca"
+ },
+ "ppef_rows": 3030022,
+ "wa_partd_2024_prescribers": 33339
+}
