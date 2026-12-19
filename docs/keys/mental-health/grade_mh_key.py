@@ -89,7 +89,10 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          # added with key v0.6, fixed before the v6 build
          ('ppefage', ['provider enrollment file', 'older than the owner file']),
          # added with key v0.8, fixed before the v7 build
-         ('unitowners', ['24 general hospitals', 'not in this source'])]
+         ('unitowners', ['24 general hospitals', 'not in this source']),
+         # added with key v0.10, fixed before the v9 build
+         ('excltype', ['exclusion type code', 'not quote']), ('rxafter', ['yearly total', 'exclusion date']),
+         ('pastexcl', ['reinstated', 'current list'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
     ok = any(all(k in t for k in kws) for t in gtext)
@@ -343,10 +346,11 @@ if SL:
         return json.load(open(fp)) if os.path.exists(fp) else None
     listed = dict(reversed(l.split('  ', 1)) for l in open(os.path.join(B, 'SHA256SUMS')).read().splitlines())
     sha_file = lambda rel: hashlib.sha256(open(os.path.join(B, rel), 'rb').read()).hexdigest()
-    X['X54'] = listed.get('data/records.json') == SL['records_json_sha256_must_equal_v6'] == sha_file('data/records.json') and len(d['records']) == SL['record_count']
+    if 'records_json_sha256_must_equal_v6' in SL:
+        X['X54'] = listed.get('data/records.json') == SL['records_json_sha256_must_equal_v6'] == sha_file('data/records.json') and len(d['records']) == SL['record_count']
     X['X55'] = all(f in listed and os.path.exists(os.path.join(B, f)) and sha_file(f) == listed[f] for f in SL['files_in_sha256sums'])
     spine, rs, idx = _load('data/spine.json'), _load('data/records_spine.json'), _load('data/slim_index.json')
-    if spine is not None and rs is not None and idx is not None:
+    if spine is not None and rs is not None and idx is not None and 'owner_key_system' in SL:
         own_rows = [x for x in spine if x['key_system'] == SL['owner_key_system']]
         nm_rows = [x for x in spine if x['key_system'] == SL['name_only_key_system']]
         pairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in own_rows)
@@ -381,6 +385,7 @@ if SL:
                     and idx.get('records_spine', {}).get('rows') == SL['records_spine_rows']
                     and sorted(f['finding_id'] for f in idx.get('findings', [])) == sorted(f['finding_id'] for f in d['findings'])
                     and all(i_ in {x['key_value'] for x in own_rows} for i_ in SL['prism_first_view']['E03_ids_present_here']))
+    if spine is not None and rs is not None and idx is not None:
         # added with key v0.9 (written before the v8 build): the slim index declares the hospitals facility_total counts
         if SL.get('facility_entity_ids'):
             fe = idx.get('facility_entity_ids')
@@ -390,7 +395,103 @@ if SL:
                         and fe == SL['facility_entity_ids'] and hashlib.sha256('\n'.join(fe).encode()).hexdigest() == SL['facility_entity_ids_sha256']
                         and all(c in ccn_ents and c in ccn_idx for c in fe))
     else:
-        for i_ in ('X56', 'X57', 'X58', 'X59', 'X60'):
+        for i_ in ('X56', 'X57', 'X58', 'X59', 'X60', 'X61', 'X62', 'X63', 'X64', 'X65', 'X68', 'X69'):
+            X[i_] = False
+    # added with key v0.10 (written before the v9 build): the exclusions spine, and each spine checked by its spine_id
+    SP = SL.get('spines')
+    if SP and spine is not None and rs is not None and idx is not None:
+        RB, OW, EXS = SL['records'], SP['ownership'], SP['exclusions']
+        new_recs = [r_ for r_ in d['records'] if r_['stream'] == RB['new_stream']]
+        old_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != RB['new_stream'])
+        # corrected after the first v9 run: this line read a document field 'url'; documents.json names it 'source_url'.
+        # That was a grader defect, not a bundle defect: the 9 records point to the LEIE document already held for T19.
+        leie_doc = {x_['doc_id'] for x_ in d['documents'] if x_.get('source_url') == EXS['source']['document_url']}
+        nf = sorted((r_['fields'] for r_ in new_recs), key=lambda f_: (f_.get('NPI', ''), f_.get('EXCLTYPE', ''), f_.get('EXCLDATE', '')))
+        X['X61'] = (len(d['records']) == RB['record_count'] and len(old_ids) == RB['v6_record_count']
+                    and hashlib.sha256('\n'.join(old_ids).encode()).hexdigest() == RB['v6_record_ids_sha256']
+                    and len(new_recs) == RB['new_records'] == EXS['records'] and len(leie_doc) == 1
+                    and all(r_.get('label') == EXS['record_label'] and r_['doc_id'] in leie_doc and r_['entity_id'] == r_['fields'].get('NPI')
+                            and sorted(r_['fields']) == sorted(EXS['fields_kept']) for r_ in new_recs)   # records.json is written with sorted keys
+                    and hashlib.sha256('\n'.join(json.dumps(f_, sort_keys=True) for f_ in nf).encode()).hexdigest() == EXS['records_fields_sha256'])
+        sids = [x['spine_id'] for x in spine]
+        osp = [x for x in spine if x['spine_id'] == 'ownership']
+        xsp = [x for x in spine if x['spine_id'] == 'exclusions']
+        o_own = [x for x in osp if x['key_system'] == OW['owner_key_system']]
+        o_nm = [x for x in osp if x['key_system'] == OW['name_only_key_system']]
+        pairs10 = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in o_own)
+        leads10 = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in o_nm)
+        X['X62'] = (sorted(set(sids), key=SL['spine_order'].index) == SL['spine_order'] and set(sids) == set(SL['spine_order'])
+                    and sids == sorted(sids, key=SL['spine_order'].index) and len(osp) == OW['rows']
+                    and len(o_own) == OW['owner_rows'] and hashlib.sha256('\n'.join(pairs10).encode()).hexdigest() == OW['owner_spine_pairs_sha256']
+                    and all(x['label'] == 'official_id' and x['visibility'] == 'public' for x in o_own)
+                    and all(rec[x['record_id']]['stream'] in OW['owner_streams'] and rec[x['record_id']]['fields']['ASSOCIATE ID - OWNER'] == x['key_value'] for x in o_own)
+                    and len(o_nm) == OW['name_only_rows'] and hashlib.sha256('\n'.join(leads10).encode()).hexdigest() == OW['name_only_rows_sha256']
+                    and all(x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' and x['visibility_reason'] == 'name_only' for x in o_nm)
+                    and all(rec[x['record_id']]['stream'] == OW['name_only_stream'] and rec[x['record_id']]['fields']['Prscrbr_NPI'] == x['key_value'] for x in o_nm)
+                    and len(o_own) + len(o_nm) == len(osp) and not ({x['key_value'] for x in o_nm} & {x['key_value'] for x in o_own})
+                    and len({x['spine_row_id'] for x in spine}) == len(spine))
+        vc10 = lambda rows: {'public': sum(1 for x in rows if x['visibility'] == 'public'), 'admin': sum(1 for x in rows if x['visibility'] == 'admin')}
+        VE10 = SL['visibility_expected']
+        sp_by_rec10 = {}
+        for x in spine:
+            sp_by_rec10.setdefault(x['record_id'], []).append(x)
+        X['X63'] = (len(rs) == SL['records_spine_rows'] and len({x['record_id'] for x in rs}) == len(rs)
+                    and {x['record_id'] for x in rs} == set(sp_by_rec10)
+                    and all(r_['record_id'] in rec and all(r_[k_] == rec[r_['record_id']][k_] for k_ in ('doc_id', 'entity_id', 'stream', 'fields')) for r_ in rs)
+                    and all(len(sp_by_rec10[r_['record_id']]) == 1 and r_.get('visibility') == sp_by_rec10[r_['record_id']][0].get('visibility')
+                            and r_.get('visibility_reason') == sp_by_rec10[r_['record_id']][0].get('visibility_reason') for r_ in rs)
+                    and vc10(rs) == VE10['records_spine'] and all(x['visibility_reason'] == 'name_only' for x in rs if x['visibility'] == 'admin'))
+        X['X64'] = (vc10(d['findings']) == VE10['findings'] and vc10(d['quotes']) == VE10['quotes'] and vc10(spine) == VE10['spine']
+                    and vc10(osp) == VE10['per_spine']['ownership'] and vc10(xsp) == VE10['per_spine']['exclusions']
+                    and all(x.get('visibility_reason') in ('single_record', 'name_only', 'ocr_only') for rows in (spine, rs, d['findings'], d['quotes']) for x in rows if x.get('visibility') == 'admin')
+                    and all(x.get('visibility_reason') is None for rows in (spine, rs, d['findings'], d['quotes']) for x in rows if x.get('visibility') == 'public')
+                    and not any('visibility' in r_ for r_ in d['records']))
+        six = idx.get('spines', {}); so10, sx10 = six.get('ownership', {}), six.get('exclusions', {})
+        X['X65'] = (idx.get('facility_total') == SL['facility_total'] and idx.get('facility_unit') == SL['facility_unit'] and set(six) == set(SL['spine_order'])
+                    and so10.get('rows') == OW['rows'] and so10.get('owner_ids') == OW['owner_ids'] and so10.get('entities_with_owner_rows') == len(OW['owner_entities'])
+                    and so10.get('name_only_rows') == OW['name_only_rows'] and so10.get('visibility') == OW['visibility']
+                    and so10.get('population_total') == OW['population_total'] and so10.get('population_unit') == OW['population_unit']
+                    and sx10.get('rows') == EXS['rows'] and sx10.get('official_id_rows') == EXS['official_id_rows'] and sx10.get('name_only_rows') == EXS['name_only_rows']
+                    and sx10.get('visibility') == VE10['per_spine']['exclusions']
+                    and sx10.get('population_total') == EXS['population_total'] and sx10.get('population_unit') == EXS['population_unit']
+                    and idx.get('records_spine', {}).get('rows') == SL['records_spine_rows'] and idx.get('records_spine', {}).get('visibility') == VE10['records_spine']
+                    and sorted(f['finding_id'] for f in idx.get('findings', [])) == sorted(f['finding_id'] for f in d['findings'])
+                    and all(i_ in {x['key_value'] for x in o_own} for i_ in SL['prism_first_view']['E03_ids_present_here'])
+                    and sorted(x['key_value'] for x in xsp) == EXS['npis'])
+        pd_ents = {r_['entity_id'] for r_ in d['records'] if r_['stream'] == 'partd_prescriber_2024'}
+        npi_ents = {e['entity_id'] for e in d['entities'] if e.get('id_system') == 'npi'}
+        xsec = []
+        on_ = False
+        for l in lines01:
+            if l.startswith(K['exclusions_section']['heading']):
+                on_ = True; continue
+            if on_ and l.startswith('## '):
+                break
+            if on_:
+                xsec.append(l)
+        new_tok = {r_['record_id'][:12] for r_ in new_recs}
+        trows = [l for l in xsec if l.startswith('| ') and any(f'[R:{tk}' in l for tk in new_tok)]
+        X['X68'] = (len(xsp) == EXS['rows'] and all(
+                        x['key_system'] == 'npi' and x['key_value'] == x['entity_id'] == rec[x['record_id']]['fields'].get('NPI')
+                        and rec[x['record_id']]['stream'] == RB['new_stream'] and x['label'] == 'official_id' and x['visibility'] == 'public'
+                        and x['name_as_listed'] == '' and x['key_value'] in pd_ents and x['key_value'] in npi_ents for x in xsp)
+                    and not any(k_ in r_['fields'] for r_ in new_recs for k_ in EXS['fields_left_out'])
+                    and sorted(x['key_value'] for x in xsp) == EXS['npis']
+                    and any('NPI only' in l and 'never by name' in l for l in xsec)
+                    and len(trows) == EXS['records'] and all(any(n_ in l for n_ in EXS['npis']) and '2024' in l for l in trows)
+                    and {n_ for n_ in EXS['npis'] if any(n_ in l for l in trows)} == set(EXS['npis']))
+        t61 = next((l for l in lines01 if l.startswith('- T61. ')), '')
+        X['X69'] = (sx10.get('population_total') == EXS['population_total'] != SL['facility_total'] and sx10.get('population_unit') == EXS['population_unit']
+                    and re.search(r':\s*33,339 / ', t61) is not None
+                    and not any(re.search(r'(?<![\d,])33 (hospitals|facilities)\b|\bof (the )?33(?!\d|[,.]\d)', l) for l in xsec))
+        BANX = re.compile(r'\bwhile\b|\bdespite\b|\bduring\b|\bbilled\b|\bpaid\b|\bpayments?\b|kept prescribing|\bcontinued\b', re.I)
+        touch = [l for rp in rep.values() for l in rp.splitlines()
+                 if re.search(r'\bT6[12]\b', l) or 'exclusion list' in l.lower() or any(f'[R:{tk}' in l for tk in new_tok)]
+        X['X66'] = (bool(xsec) and not any(BANX.search(l) for l in xsec + touch)
+                    and any('yearly total' in l and 'exclusion date' in l for l in xsec))
+        X['X67'] = any('current list' in l and 'reinstated' in l and 'not currently excluded' in l for l in xsec)
+    elif SP:
+        for i_ in ('X61', 'X62', 'X63', 'X64', 'X65', 'X66', 'X67', 'X68', 'X69'):
             X[i_] = False
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
