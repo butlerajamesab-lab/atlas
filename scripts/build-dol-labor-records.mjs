@@ -24,7 +24,7 @@ import { fetchAllDolPages, boundaryValues, fetchKeyedSet, redrawBoundary, withDo
 import {
   WHD_FIELDS, OSHA_INSPECTION_FIELDS, OSHA_VIOLATION_FIELDS, inWhdNursingSet, isWhdNearScope, inOshaNursingSet,
   oshaNursingFilter, oshaStateCareFilter, oshaNameParts, stackOrgNames, stackTies, buildCmsIndex, dedupeRows,
-  whdRecord, oshaRecord, summarize, checkDolKey, DOL_LABOR_RECORDS_VERSION,
+  whdRecord, oshaRecord, summarize, checkDolKey, orgNameForm, DOL_LABOR_RECORDS_VERSION,
 } from '../src/lanes/dolLaborRecords.js';
 
 const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
@@ -256,6 +256,11 @@ export async function buildOutputs({ state, rawDir, cmsProvider, stackLinks, key
   const whdRawByCase = new Map();
   const nearScope = [];
   const withheld = new Set();
+  // Every name of every output record, raw and as shown, for the key's name
+  // checks (T1, T13). declared = matches a stack organization exactly, or the
+  // row ties to one CMS home. Read from the raw names and the stack, not from
+  // the name rule being checked.
+  const nameChecks = [];
   let national623110Rows = 0;
   const national623110Cases = new Set();
   for (const r of rawWhd.rows) {
@@ -268,6 +273,14 @@ export async function buildOutputs({ state, rawDir, cmsProvider, stackLinks, key
     whd.push(rec);
     if (rec.employer_legal_name_withheld) withheld.add(str(r.legal_name));
     if (rec.employer_trade_name_withheld) withheld.add(str(r.trade_nm));
+    const cmsTied = rec.cms_shared_detail?.status === 'tied';
+    nameChecks.push({
+      source: 'dol_whd',
+      id: cid,
+      names: [[r.legal_name, rec.employer_legal_name, rec.employer_legal_name_withheld], [r.trade_nm, rec.employer_trade_name, rec.employer_trade_name_withheld]]
+        .filter(([raw]) => str(raw))
+        .map(([raw, shown, why]) => ({ raw: str(raw), shown, withheld: why, declared: cmsTied || stack.has(orgNameForm(raw)) })),
+    });
     if (rec.in_state_nursing_set) { if (!whdRawByCase.has(cid)) whdRawByCase.set(cid, []); whdRawByCase.get(cid).push(r); }
   }
   const vByAct = new Map();
@@ -280,7 +293,18 @@ export async function buildOutputs({ state, rawDir, cmsProvider, stackLinks, key
     .sort((a, b) => Number(a.activity_nr) - Number(b.activity_nr))
     .map((r) => {
       const rec = oshaRecord(r, vByAct.get(str(r.activity_nr)) || [], { state, cmsIndex, stack });
-      if (rec.establishment_name_withheld) withheld.add(oshaNameParts(r.estab_name).name);
+      const name = oshaNameParts(r.estab_name).name;
+      if (rec.establishment_name_withheld) withheld.add(name);
+      if (str(name)) {
+        nameChecks.push({
+          source: 'dol_osha',
+          id: str(r.activity_nr),
+          names: [{
+            raw: str(name), shown: rec.establishment_name ? oshaNameParts(rec.establishment_name).name : null,
+            withheld: rec.establishment_name_withheld, declared: rec.cms_shared_detail?.status === 'tied' || stack.has(orgNameForm(name)),
+          }],
+        });
+      }
       return rec;
     });
   const withheldNames = [...withheld].filter(Boolean).sort();
@@ -320,7 +344,7 @@ export async function buildOutputs({ state, rawDir, cmsProvider, stackLinks, key
     'summary.json': `${JSON.stringify(summary, null, 2)}\n`,
   };
   const outputsText = Object.values(files).join('\n');
-  const keyResult = checkDolKey({ summary, whd, osha, whdRawByCase, withheldNames, outputsText, keyValue: process.env.DOL_API_KEY || '' }, key);
+  const keyResult = checkDolKey({ summary, whd, osha, whdRawByCase, withheldNames, nameChecks, outputsText, keyValue: process.env.DOL_API_KEY || '' }, key);
   files['key-result.json'] = `${JSON.stringify(keyResult, null, 2)}\n`;
   return { files, summary, keyResult };
 }
