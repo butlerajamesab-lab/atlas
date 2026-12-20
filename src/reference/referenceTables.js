@@ -39,6 +39,14 @@
 // tables: the national owner PAC ID to NPI bridge (NPI index) and the
 // WA prescribers' owner-file roles (NPI and facility CCN index, every
 // row labeled official_id_pac_npi). No engine change.
+//
+// 2026-12-20: loadReferenceTableFromStorage() reads a table's file from
+// a Supabase Storage bucket by the same relative path, with the same
+// checks, so the platform (not project files) can be the source.
+// Alexander decided 2026-12-20 09:02 UTC: a new private bucket in Atlas's
+// own Supabase (atlas-reference) holds the files at their project_file
+// paths. The operator route /reference-api/storage-receipts reads every
+// table back from it and reports fingerprints only, never rows.
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -534,6 +542,56 @@ export function loadReferenceRows(table, bytes) {
 
 export function loadReferenceTable(tableId, path) {
   return loadReferenceRows(referenceTable(tableId), readFileSync(path));
+}
+
+// The object URL of a table's file in a Supabase Storage bucket: the
+// same relative path the registry pins (project_file), under an
+// optional prefix, each path segment URL-encoded. Private buckets are
+// read through the authenticated object route.
+export function referenceStorageUrl(table, { supabaseUrl, bucket, prefix = '' }) {
+  if (!supabaseUrl || !bucket) throw new Error('reference_storage_config_missing: supabaseUrl and bucket are required');
+  const object = `${prefix}${table.project_file}`.split('/').filter(Boolean).map(encodeURIComponent).join('/');
+  return `${supabaseUrl.replace(/\/+$/, '')}/storage/v1/object/authenticated/${encodeURIComponent(bucket)}/${object}`;
+}
+
+// Reads a table's file from Supabase Storage instead of a local folder
+// (Alexander, 2026-12-20: the platform is the home for this data, not
+// project files). Read-only (one GET). The bytes go through
+// loadReferenceRows() unchanged, so the sha256 pin, column and key
+// checks are the same as for a file on disk, and a file that differs
+// by one byte is refused. No engine change: only where the bytes come
+// from. The receipt adds where they were read.
+export async function loadReferenceTableFromStorage(tableOrId, { supabaseUrl, key, bucket, prefix = '', fetchImpl = globalThis.fetch }) {
+  const table = typeof tableOrId === 'string' ? referenceTable(tableOrId) : tableOrId;
+  if (!key) throw new Error('reference_storage_config_missing: key is required');
+  const url = referenceStorageUrl(table, { supabaseUrl, bucket, prefix });
+  const res = await fetchImpl(url, { headers: { Authorization: `Bearer ${key}`, apikey: key } });
+  if (!res.ok) throw new Error(`reference_storage_read_failed: ${table.table_id} HTTP ${res.status}`);
+  const loaded = loadReferenceRows(table, Buffer.from(await res.arrayBuffer()));
+  loaded.receipt.read_from = { kind: 'supabase_storage', bucket, object: `${prefix}${table.project_file}` };
+  return loaded;
+}
+
+// Checks a table's file in Supabase Storage against its pin without
+// parsing it: the bytes are hashed as they stream in, so a 44 MB file
+// costs no more memory than one chunk. The same pinned bytes passed the
+// column and key checks when the lane filed them, so a match here means
+// the platform holds exactly what was graded. Read-only (one GET).
+export async function verifyReferenceTableInStorage(tableOrId, { supabaseUrl, key, bucket, prefix = '', fetchImpl = globalThis.fetch }) {
+  const table = typeof tableOrId === 'string' ? referenceTable(tableOrId) : tableOrId;
+  if (!key) throw new Error('reference_storage_config_missing: key is required');
+  const res = await fetchImpl(referenceStorageUrl(table, { supabaseUrl, bucket, prefix }), { headers: { Authorization: `Bearer ${key}`, apikey: key } });
+  if (!res.ok) return { table_id: table.table_id, object: `${prefix}${table.project_file}`, matches: false, error: `HTTP ${res.status}` };
+  const hash = createHash('sha256');
+  let bytes = 0;
+  if (res.body && typeof res.body[Symbol.asyncIterator] === 'function') {
+    for await (const chunk of res.body) { hash.update(chunk); bytes += chunk.length; }
+  } else {
+    const b = Buffer.from(await res.arrayBuffer());
+    hash.update(b); bytes = b.length;
+  }
+  const sha = hash.digest('hex');
+  return { table_id: table.table_id, object: `${prefix}${table.project_file}`, bytes, sha256: sha, pinned_sha256: table.sha256, matches: sha === table.sha256 };
 }
 
 // For one CCN, the rows each loaded table holds (an empty list means

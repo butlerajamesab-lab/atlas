@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {
   REFERENCE_TABLES, REFERENCE_ENGINE, referenceTable, loadReferenceRows, referencesForCcn, referencesForNpi, parseCsvText,
+  referenceStorageUrl, loadReferenceTableFromStorage, verifyReferenceTableInStorage,
 } from '../src/reference/referenceTables.js';
 
 // Fixtures are rows cut, unchanged, from the filed project files
@@ -291,4 +292,42 @@ test('referencesForNpi: asks only NPI tables, and keeps loaded-but-empty apart f
   assert.ok(!('cms_sff_nov2026' in out.tables));
   assert.ok(out.not_loaded.includes('pharmacy_prescriber_industry_payments_wa_2024'));
   assert.ok(!out.not_loaded.includes('cms_sff_nov2026'));
+});
+
+test('storage read: same path under a prefix, same pin; a changed byte or a missing object is refused', async () => {
+  const p = pinned('pharmacy_wa_pmp_dispensing_by_class_quarter', 'pharmacy-wa-pmp-class.csv');
+  const cfg = { supabaseUrl: 'https://example.supabase.co/', key: 'test-key', bucket: 'atlas-reference', prefix: 'files/' };
+  assert.equal(referenceStorageUrl(p.table, cfg),
+    'https://example.supabase.co/storage/v1/object/authenticated/atlas-reference/files/pharmacy-lane/wa-2026-12-v1/wa-pmp/wa-pmp-dispensations-by-class-quarter.csv');
+  const asked = [];
+  const serve = (body, status = 200) => async (url, init) => {
+    asked.push([url, init.headers.Authorization]);
+    return { ok: status === 200, status, arrayBuffer: async () => body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength) };
+  };
+  const t = await loadReferenceTableFromStorage(p.table, { ...cfg, fetchImpl: serve(p.b) });
+  const disk = loadReferenceRows(p.table, p.b);
+  assert.deepEqual(t.rows, disk.rows);
+  assert.equal(t.receipt.sha256, disk.receipt.sha256);
+  assert.deepEqual(t.receipt.read_from, { kind: 'supabase_storage', bucket: 'atlas-reference', object: 'files/pharmacy-lane/wa-2026-12-v1/wa-pmp/wa-pmp-dispensations-by-class-quarter.csv' });
+  assert.equal(asked[0][1], 'Bearer test-key');
+  const changed = Buffer.from(p.b); changed[changed.length - 2] ^= 1;
+  await assert.rejects(loadReferenceTableFromStorage(p.table, { ...cfg, fetchImpl: serve(changed) }), /reference_table_sha256_mismatch/);
+  await assert.rejects(loadReferenceTableFromStorage(p.table, { ...cfg, fetchImpl: serve(Buffer.alloc(0), 404) }), /reference_storage_read_failed: .* HTTP 404/);
+  await assert.rejects(loadReferenceTableFromStorage(p.table, { ...cfg, key: '' }), /reference_storage_config_missing/);
+});
+
+test('storage read-back: hashes the streamed bytes against the pin, never parses, reports a missing object', async () => {
+  const { readBackReferenceTables, referenceStorageConfig } = await import('../src/routes/referenceTables.js');
+  const p = pinned('pharmacy_wa_pmp_dispensing_by_ndc_quarter', 'pharmacy-wa-pmp-ndc.csv');
+  const cfg = { supabaseUrl: 'https://example.supabase.co', key: 'test-key', bucket: 'atlas-reference', prefix: '' };
+  const chunks = [p.b.subarray(0, 100), p.b.subarray(100)];
+  const streamed = async () => ({ ok: true, status: 200, body: { async *[Symbol.asyncIterator]() { yield* chunks; } } });
+  const ok = await verifyReferenceTableInStorage(p.table, { ...cfg, fetchImpl: streamed });
+  assert.equal(ok.matches, true);
+  assert.equal(ok.bytes, p.b.length);
+  const missing = async () => ({ ok: false, status: 404 });
+  const out = await readBackReferenceTables({ ...cfg, fetchImpl: missing }, [p.table]);
+  assert.equal(out.matched, 0);
+  assert.equal(out.receipts[0].error, 'HTTP 404');
+  assert.deepEqual(referenceStorageConfig({ SUPABASE_URL: 'u', SUPABASE_SERVICE_ROLE_KEY: 'k' }), { supabaseUrl: 'u', key: 'k', bucket: 'atlas-reference', prefix: '' });
 });
