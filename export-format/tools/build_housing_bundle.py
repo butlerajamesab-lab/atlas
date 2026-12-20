@@ -33,7 +33,26 @@ appear only as counts. Left out on purpose here: owner and agent phone, fax, ema
 Each state profile states what it leaves out (Washington: Seattle property contact names and code complaint
 descriptions, the AG category for complaints against tenants, AG business street lines, ZIP and geocode).
 
-Usage: python3 -I build_housing_bundle.py <inputs_dir> <manifest_inputs.json> <out_dir> --state <two-letter code>
+Usage: python3 -I build_housing_bundle.py <inputs_dir> <manifest_inputs.json> <out_dir> --state <two-letter code> [--answer-key <key id>]
+
+0.4.0 (2026-12-20, for the national slices; written after US_HOUSING_FEDERAL_SLICE_KEY v0.1 was committed): T03 lists any
+contract status other than Active / Expired / Pending; T13 and f1 name every contract of a property scored 30 or less
+(contracts in contract-number order); the USAspending award file may come from the national program pull (its source
+line says which); wording follows the count (one development, no 30-or-less property); --answer-key names the key a
+state without a profile is graded against. A bundle with a single-contract 30-or-less property, every contract in
+the three usual statuses and the keyword pull (Washington) is built exactly as 0.3.1 built it, apart from the
+builder's own fingerprint.
+
+0.4.1 (2026-12-20, found by the first national run, Colorado): HUD publishes 42 owner names and 58 management agent names
+with a line break inside them. Printed as is, such a name split a table row in two, leaving a fact line without its
+citation (shared check 7) and a table one row short. Every report line is now printed on one line (a break inside a
+published value becomes a space; record fields keep the value exactly as published), and the build stops if any report
+table row has a different number of cells from its header. HMDA's action counts and filer list differ by a few records in
+11 jurisdictions for 2025: both are carried and the difference is stated in T23's rule, where 0.4.0 stopped the build.
+A finding resting on a single record is admin-only, so the synopsis (public in both editions) leaves its line out (the
+59-score line in 5 jurisdictions). Transactions after an inspection are listed in the key's stated order (action date, award ID,
+obligation), not in the order the API listed same-day ties (Texas and West Virginia have such ties). Washington has none
+of these and builds exactly as before.
 """
 import collections, csv, datetime, hashlib, html, importlib, json, os, re, subprocess, sys, types
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,9 +61,13 @@ from slice_parts import slice_parts
 from python_calamine import CalamineWorkbook
 
 csv.field_size_limit(1 << 30)
-if len(sys.argv) != 6 or sys.argv[4] != '--state' or not re.fullmatch(r'[A-Z]{2}', sys.argv[5]):
+_argv = sys.argv[1:]
+ANSWER_KEY_ARG = None
+if '--answer-key' in _argv:
+    _i = _argv.index('--answer-key'); ANSWER_KEY_ARG = _argv[_i + 1]; del _argv[_i:_i + 2]
+if len(_argv) != 5 or _argv[3] != '--state' or not re.fullmatch(r'[A-Z]{2}', _argv[4]):
     raise SystemExit(__doc__)
-IN, MANI, OUT, ST = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[5]
+IN, MANI, OUT, ST = _argv[0], _argv[1], _argv[2], _argv[4]
 st = ST.lower()
 P = lambda *a: os.path.join(IN, *a)
 M = json.load(open(MANI, encoding='utf-8'))['files']
@@ -122,6 +145,11 @@ class GenericProfile:
 
 _pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'housing_state_{st}.py')
 PROFILE = importlib.import_module(f'housing_state_{st}') if os.path.exists(_pf) else GenericProfile
+if ANSWER_KEY_ARG:
+    if PROFILE is not GenericProfile:
+        raise SystemExit('--answer-key is for a state without a profile; a profile names its own key')
+    GenericProfile.ANSWER_KEY = ANSWER_KEY_ARG
+plural = lambda n, one, many: one if n == 1 else many
 
 # Optional national pieces: each needs a per-state pull; one not pulled yet becomes a gap, never a 0
 HAS_USA = f'usa_{st}_contract_awards.jsonl' in M
@@ -129,7 +157,7 @@ HAS_CFPB = f'cfpb_{st}_mortgage.csv' in M
 HAS_HMDA = all(f'hmda_{k}_{st}_{y}.json' in M for k in ('filers', 'agg') for y in ('2025', '2024'))
 HIST = sorted(f for f in M if re.fullmatch(r'usa_([A-Z0-9]+)_all_years\.json', f))
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.3.1',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.4.1',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -156,8 +184,10 @@ DOCS = [  # key, file, doc_type, party
     ('lihtc', 'LIHTCPUB.xlsx', 'hud_release_file', 'huduser'),
     ('lihtczip', 'lihtcpub.zip', 'hud_release_zip', 'huduser'),
     ('lihtcdict', 'LIHTC Data Dictionary 2024.pdf', 'hud_data_dictionary', 'huduser')]
+USA_NATIONAL = 'pull_usa_programs.py' in M   # the national program pull (0.4.0), or the keyword pull Washington used
 if HAS_USA:
-    DOCS += [('usa', f'usa_{st}_contract_awards.jsonl', 'api_read', 'usa'), ('usapull', 'usa_contracts_pull.py', 'lane_pull_script', 'lane')]
+    DOCS += [('usa', f'usa_{st}_contract_awards.jsonl', 'api_read', 'usa'),
+             ('usapull', 'pull_usa_programs.py' if USA_NATIONAL else 'usa_contracts_pull.py', 'lane_pull_script', 'lane')]
 # all-years award histories for contracts at properties scored 30 or less (one file per contract, named by the contract number)
 DOCS += [('usahist' if len(HIST) == 1 else 'usahist:' + f[4:-15], f, 'api_read', 'usa') for f in HIST]
 DOCS += PROFILE.DOCS_A
@@ -311,7 +341,9 @@ b.columns_kept['lihtc_project'] = f'every column of the LIHTC database for {ST} 
 # ── USAspending: award records joined by HUD contract number only ─────────
 aw_by_id, aw_fuzzy = {}, 0
 if HAS_USA:
-    REL_USA = f'USAspending spending_by_award, keyword = each {ST} contract number, award records active 2024-10-01 to 2025-09-30 (read 2026-12-20)'
+    REL_USA = (f'USAspending spending_by_award, FY2025 direct payments (award types 06, 10) for HUD programs 14.195, 14.157, 14.181 and 14.856 nationwide, '
+               f'award records active 2024-10-01 to 2025-09-30, kept where the Award ID begins with a {ST} contract number (read 2026-12-20)' if USA_NATIONAL else
+               f'USAspending spending_by_award, keyword = each {ST} contract number, award records active 2024-10-01 to 2025-09-30 (read 2026-12-20)')
     raw_aw = [json.loads(l) for l in open(P(f'usa_{st}_contract_awards.jsonl'), encoding='utf-8')]
     for a in raw_aw:
         if 'error' in a:
@@ -372,8 +404,9 @@ if HAS_HMDA:
                                                             {'year': yr, 'actions_taken': a['actions_taken'], 'count': a['count'], 'sum': a['sum']}, 'hmdaa' + yr[2:]))
         hm[yr] = {'lenders': len({x['lei'] for x in fl}), 'filer_sum': sum(x['count'] for x in fl), 'by_action': {k: v[0] for k, v in act.items()},
                   'recs': {k: v[1] for k, v in act.items()}}
-        if sum(hm[yr]['by_action'].values()) != hm[yr]['filer_sum']:
-            raise BuildError(f'HMDA {yr}: action counts do not sum to the filer list')
+        # 0.4.1: HMDA's aggregation view and its filer list can differ by a few records (11 jurisdictions in 2025); both are
+        # carried as published and the difference is stated beside T23, instead of stopping the build
+        hm[yr]['differs'] = sum(hm[yr]['by_action'].values()) - hm[yr]['filer_sum']
     b.columns_kept['hmda_filer'] = f'lei, name, count (loan application records the lender filed for {STNAME}), period. Lists only; no applicant rows.'
     b.columns_kept['hmda_action_count'] = f'year, actions_taken, count, sum (loan amounts) for all {STNAME} records. No rates are computed.'
 
@@ -448,7 +481,9 @@ stat = collections.Counter(c['tracs_status_name'] for c in st_cons)
 total('T03', f'Contracts at {ST} properties, by status Active / Expired / Pending', len(con_rec), 'contracts (contract_number)',
       f'contracts whose property_id is a {ST} property (never by the contract number prefix); assisted units = sum of assisted_units_count', ['mfcons', 'mfprops'],
       split=[stat['Active'], stat['Expired'], stat['Pending']], assisted_units=sum(int(c['assisted_units_count'] or 0) for c in st_cons),
-      **{f'non_{ST}_prefix_contracts': sorted(c for c in con_rec if not c.startswith(ST))})
+      **{f'non_{ST}_prefix_contracts': sorted(c for c in con_rec if not c.startswith(ST))},
+      **({'other_statuses': {k: v for k, v in sorted(stat.items()) if k not in ('Active', 'Expired', 'Pending')}}
+         if set(stat) - {'Active', 'Expired', 'Pending'} else {}))
 own_props = collections.defaultdict(set)
 for pid, rid in owner_rec.items():
     own_props[b.rec_by_id[rid]['fields']['owner_participant_id']].add(pid)
@@ -509,16 +544,26 @@ L30 = [p for p in low30 if p in st_pids]
 if any(len(mf_insp[p]) != 1 for p in L30):
     raise BuildError('a property scored 30 or less has more than one inspection row; T13 is written for one')
 HISTC = {f[4:-15] for f in HIST}
+TXKEY = lambda r: (b.rec_by_id[r]['fields']['action_date'], b.rec_by_id[r]['fields']['award_id'], float(b.rec_by_id[r]['fields']['federal_action_obligation']))
+
+
+def cons_of(P30):   # every contract of the property, in contract-number order (0.4.0)
+    return sorted((c for c in st_cons if c['property_id'] == P30), key=lambda c: c['contract_number'])
+def cinfo(c):
+    return {'contract_number': c['contract_number'], 'program': c['program_type_name'], 'assisted_units': int(c['assisted_units_count']),
+            'contract_status': c['tracs_status_name'], 'current_term': [c['tracs_effective_date'], c['tracs_current_expiration_date']]}
 def t13_detail(P30):
     i30 = mf_insp[P30][0][0]
-    c30 = [c for c in st_cons if c['property_id'] == P30]
-    after = [r for r in tx_rec if b.rec_by_id[r]['fields']['property_id'] == P30 and b.rec_by_id[r]['fields']['action_date'] > i30['INSPECTION_DATE']]
+    c30 = cons_of(P30)
+    after = sorted((r for r in tx_rec if b.rec_by_id[r]['fields']['property_id'] == P30 and b.rec_by_id[r]['fields']['action_date'] > i30['INSPECTION_DATE']),
+                   key=TXKEY)   # 0.4.1: in the key's stated order (action date, award ID, obligation), not the order the API listed ties in
     return {'property_id': P30, 'hud_published_points': int(pts(i30)) if pts(i30).is_integer() else pts(i30), 'inspection_id': i30['INSPECTION_ID'],
             'inspection_date': i30['INSPECTION_DATE'], 'protocol': i30['INSPECTION_PROTOCOL'], 'contract_number': c30[0]['contract_number'],
             'program': c30[0]['program_type_name'], 'assisted_units': int(c30[0]['assisted_units_count']), 'contract_status': c30[0]['tracs_status_name'],
             'current_term': [c30[0]['tracs_effective_date'], c30[0]['tracs_current_expiration_date']],
             'obligations_dated_after_inspection': [{'award_id': b.rec_by_id[r]['fields']['award_id'], 'action_date': b.rec_by_id[r]['fields']['action_date'],
-                                                   'obligation': b.rec_by_id[r]['fields']['federal_action_obligation']} for r in after]}
+                                                   'obligation': b.rec_by_id[r]['fields']['federal_action_obligation']} for r in after],
+            **({'other_contracts': [cinfo(c) for c in c30[1:]]} if len(c30) > 1 else {})}
 T13_RULE = ('the property in T08 that is on the Section 8 file, its contract rows, and the USAspending transactions on award IDs beginning with its contract number dated after the inspection'
             if len(L30) == 1 else 'each property in T08 that is on the Section 8 file, its contract rows, and the USAspending transactions on award IDs beginning with its contract number dated after the inspection')
 _t13x = {'detail': t13_detail(L30[0])} if len(L30) == 1 else {'details': [t13_detail(p) for p in L30]}
@@ -542,7 +587,11 @@ if HAS_CFPB:
 if HAS_HMDA:
     h = hm['2025']
     total('T23', f'HMDA {STNAME} 2025: loan application records; lenders; originated (action 1); denied (action 3)', sum(h['by_action'].values()), 'loan application records',
-          'sum of the action counts, checked against the sum of the filer list; lenders = distinct LEI', ['hmdaa25', 'hmdaf25'],
+          ('sum of the action counts, checked against the sum of the filer list; lenders = distinct LEI' if not any(hm[y]['differs'] for y in hm) else
+           'sum of the action counts; lenders = distinct LEI. HMDA publishes two views that should agree and here do not: '
+           + '; '.join(f"for {y} the action counts sum to {sum(hm[y]['by_action'].values()):,} and the filer list to {hm[y]['filer_sum']:,}, "
+                       f"{abs(hm[y]['differs']):,} {'fewer' if hm[y]['differs'] > 0 else 'more'} in the filer list" for y in sorted(hm) if hm[y]['differs'])
+           + '. Both are carried as published; no reason is given in either'), ['hmdaa25', 'hmdaf25'],
           split={'lenders': h['lenders'], 'originated': h['by_action']['1'], 'denied': h['by_action']['3']})
 
 # ── findings ─────────────────────────────────────────────────────────────
@@ -551,8 +600,9 @@ if len(L30) == 1:
     P30 = L30[0]
     pname30 = st_props[[p['property_id'] for p in st_props].index(P30)]['property_name_text']
     i30, i30rec = mf_insp[P30][0]
-    c30 = [c for c in st_cons if c['property_id'] == P30]
-    after = [r for r in tx_rec if b.rec_by_id[r]['fields']['property_id'] == P30 and b.rec_by_id[r]['fields']['action_date'] > i30['INSPECTION_DATE']]
+    c30 = cons_of(P30)
+    after = sorted((r for r in tx_rec if b.rec_by_id[r]['fields']['property_id'] == P30 and b.rec_by_id[r]['fields']['action_date'] > i30['INSPECTION_DATE']),
+                   key=TXKEY)   # 0.4.1: in the key's stated order (action date, award ID, obligation), not the order the API listed ties in
     tx_after = b.rec_by_id[after[0]]['fields'] if after else None
     F['f1'] = b.finding(
         'export.housing.score_30_or_less_contract_and_money_after', '1', 'found', ['documented_anomaly'], ['law', 'record'],
@@ -562,8 +612,11 @@ if len(L30) == 1:
         f"with a current term from {c30[0]['tracs_effective_date']} to {c30[0]['tracs_current_expiration_date']}, and "
         + (f"USAspending lists a federal obligation of ${tx_after['federal_action_obligation']:,.0f} on award {tx_after['award_id']} with action date {tx_after['action_date']}."
            if tx_after else ("USAspending lists no transaction on its contract dated after the inspection." if c30[0]['contract_number'] in HISTC
-                             else "its USAspending transaction history has not been pulled yet.")),
-        [LQ['24 CFR 5.711(i)'], LQ['24 CFR 5.711(i)(3)']], [i30rec, con_rec[c30[0]['contract_number']]] + after, 1, 'properties (HUD property_id)',
+                             else "its USAspending transaction history has not been pulled yet."))
+        + (f" The property also has {plural(len(c30) - 1, 'contract', 'contracts')} " + ', '.join(
+            f"{c['contract_number']} ({c['program_type_name']}, {c['assisted_units_count']} assisted units, {c['tracs_status_name']})" for c in c30[1:])
+           + '; every contract is listed in T13.' if len(c30) > 1 else ''),
+        [LQ['24 CFR 5.711(i)'], LQ['24 CFR 5.711(i)(3)']], [i30rec] + [con_rec[c['contract_number']] for c in c30] + after, 1, 'properties (HUD property_id)',
         ['Whether HUD referred the property to the Departmental Enforcement Center, and what the evaluation concluded, is not in any public file',
          "24 CFR 5.711(i)(3) keeps HUD's program offices on routine business, oversight and monitoring during the evaluation, so the later obligation and the contract term are record, not a finding of breach",
          PROFILE.HUD_REQUEST['not_shown']])
@@ -609,7 +662,7 @@ if HAS_USA:
 r59 = [rid for p in at59 for _, rid in mf_insp[p]] + [rid for d_ in ph59 for _, rid in ph_insp[d_]]
 F['f5'] = b.finding(
     'export.housing.scores_at_59_unit_rule_not_public', '1', 'candidate', ['documented_anomaly'], ['law', 'record'],
-    f"{len(at59)} {ST} multifamily properties and {len(ph59)} {ST} public housing development carry HUD's published score of exactly 59. HUD's Inspector General found that "
+    f"{len(at59)} {ST} multifamily {plural(len(at59), 'property', 'properties')} and {len(ph59)} {ST} public housing {plural(len(ph59), 'development', 'developments')} carry HUD's published score of exactly 59. HUD's Inspector General found that "
     "HUD lowers a score to 59 when unit deductions exceed 30 points, and that most scores of exactly 59 in its national review were set that way (93.0 percent in public housing, "
     f"89.5 percent in Multifamily Housing). Which {STNAME} scores were lowered can't be shown: unit deductions are not published.",
     [LQ['HUD OIG 2026-OE-0802']], r59, len(at59) + len(ph59), 'properties and developments (HUD property_id, DEVELOPMENT_ID)',
@@ -642,8 +695,10 @@ gap('phroster', 'source_not_reached', 'HUD public housing development roster (ma
     'public housing developments without an inspection row are not counted', ['area: Overlay 1 public housing'], 'HUD open data map server, or a hand download')
 gap('defic', 'records_request_not_sent', f"HUD inspection deficiency details behind each score ({PROFILE.HUD_REQUEST['gap_item']})",
     'what the inspectors found behind each published score', [F1, F['f5']], PROFILE.HUD_REQUEST['gap_where'])
-gap('dec', 'not_published', 'Whether HUD referred the 30-or-less property to the Departmental Enforcement Center, and the result',
-    '24 CFR 5.711(i) makes the referral automatic; the file does not show it', [F1], PROFILE.HUD_REQUEST['dec_where'])
+if L30:   # 0.4.0: no referral to ask about where no property on the Section 8 file is at 30 or less
+    gap('dec', 'not_published', 'Whether HUD referred the 30-or-less property to the Departmental Enforcement Center, and the result' if len(L30) == 1 else
+        f'Whether HUD referred each of the {len(L30)} properties scored 30 or less to the Departmental Enforcement Center, and the result',
+        '24 CFR 5.711(i) makes the referral automatic; the file does not show it', [F1], PROFILE.HUD_REQUEST['dec_where'])
 gap('twosucc', 'source_limit', 'Two successive scores under 60 can\'t be tested: the published file holds one inspection per property',
     '24 CFR 5.711(i) names two successive scores under 60 as a review trigger', [F1], 'HUD inspection history (not published as a file)')
 gap('unitded', 'not_published', 'Unit deductions behind scores of exactly 59 are not published', f'which {STNAME} 59s were lowered by the unit-deduction rule',
@@ -880,9 +935,12 @@ def r00():
     elif L30:
         out.append(f"- {n(len(L30))} properties with a rent assistance contract carry HUD's published score at 30 or less; each one's contract and the federal money obligated after "
                    f"its inspection are set side by side in report 01. HUD's rule keeps routine business going during its review: a fact on the record, not proof that a rule was broken. {FI('f1')}")
-    out += [f"- {n(len(at59))} multifamily {'property' if len(at59) == 1 else 'properties'} and {n(len(ph59))} public housing {'development' if len(ph59) == 1 else 'developments'} "
-            f"carry HUD's published score of exactly 59. HUD's Inspector General found that most scores of exactly 59 nationally were lowered to 59 by a rule on unit deductions. "
-            f"Which {STNAME} scores were lowered can't be told: unit deductions are not published. {FI('f5')}",
+    # 0.4.1: a finding resting on a single record is admin-only (Alexander's rule), and the synopsis is public, so its line is left out here
+    _single = lambda k: len(next(f_ for f_ in b.findings if f_['finding_id'] == F[k])['record_ids']) == 1
+    out += ([] if _single('f5') else
+            [f"- {n(len(at59))} multifamily {'property' if len(at59) == 1 else 'properties'} and {n(len(ph59))} public housing {'development' if len(ph59) == 1 else 'developments'} "
+             f"carry HUD's published score of exactly 59. HUD's Inspector General found that most scores of exactly 59 nationally were lowered to 59 by a rule on unit deductions. "
+             f"Which {STNAME} scores were lowered can't be told: unit deductions are not published. {FI('f5')}"]) + [
             f"- HUD's published files hold one inspection per property, the latest: {n(TV['T07']['value'])} {STNAME} multifamily inspections and {n(TV['T10']['value'])} public housing "
             f"inspections. What the inspectors found behind each score is not published. {DI('mfinsp')} {DI('phinsp')} {GI('defic')}", '',
             f"### Properties named in these inspection findings, in ID order", '',
@@ -920,7 +978,7 @@ def r00():
                 f"- USAspending lists award records for {n(t11['value'])} of the {n(t11['of'])} contracts, found by contract number, active from 2024-10-01 to 2025-09-30: "
                 f"{n(t11['split']['award_records'])} award records obligating ${t11['split']['award_amount_sum']:,.0f}. An obligation is money committed, not money handed over. {DI('usa')}",
                 f"- {n(len(off))} of those award records list another state as the place of performance. The awards are tied to {STNAME} properties by contract number, "
-                f"so that field can't be used to place federal housing money. {FI('f4')}"]
+                f"so that field can't be used to place federal housing money. {FI('f4')}"][:None if not _single('f4') else -1]
     k = 4 if HAS_USA else 3
     if SY['section']:
         out += ['', f"## {k}. {SY['section'][0]}", ''] + SY['section'][1]
@@ -931,7 +989,7 @@ def r00():
                 f"- Counts only: {n(mv['cfpb_complaints'])} CFPB mortgage complaints about {STNAME}" + (f" and {MX['phrase']}" if MX else '')
                 + f"; HMDA lists {n(mv['hmda_2025_records'])} home loan applications for 2025, {n(mv['hmda_2025_denied'])} of them denied. No rate is computed and no lender is listed by count. {FI('f8')}"]
     out += ['', '## What public files cannot show', '']
-    for gk in ['defic', 'dec', 'unitded'] + SY['gaps'] + [x for x in ('pull_usa', 'pull_cfpb', 'pull_hmda') if x in G]:
+    for gk in [g_ for g_ in ('defic', 'dec', 'unitded') if g_ in G] + SY['gaps'] + [x for x in ('pull_usa', 'pull_cfpb', 'pull_hmda') if x in G]:
         if gk in G:
             g = [x for x in b.gaps if x['gap_id'] == G[gk]][0]
             out.append(f"- {g['required_item']}. {GI(gk)}")
@@ -940,6 +998,19 @@ def r00():
 
 
 reports = {'report/00-synopsis.md': r00(), 'report/01-record.md': r01(), 'report/02-findings.md': r02(), 'report/03-gaps-and-conflicts.md': r03(), 'report/04-findings-packet.md': r04()}
+# 0.4.1: one printed line per list element; a line break inside a published value (some HUD owner and agent names) becomes a space
+reports = {k: [re.sub(r'[ \t]*[\r\n]+[ \t]*', ' ', l) for l in v] for k, v in reports.items()}
+for _k, _v in reports.items():   # 0.4.1: every table row has as many cells as its header, or the build stops
+    _head = None
+    for _l in _v:
+        if _l.startswith('|'):
+            _n = len(re.findall(r'(?<!\\)\|', _l))
+            if _head is None:
+                _head = _n
+            elif _n != _head:
+                raise BuildError(f'{_k}: a table row has {_n - 1} cells where its header has {_head - 1}: {_l[:80]}')
+        else:
+            _head = None
 
 # ── explorer pieces (shared module) ──────────────────────────────────────
 OWNER_REC_IDS = set(owner_rec.values())

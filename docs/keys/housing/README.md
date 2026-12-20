@@ -57,3 +57,99 @@ sealed first edition it gives v0.3 70/72 (no synopsis, and its documents list ho
 Correction before the second edition was graded (2026-12-20): SYN_FRONT looked for the text "01. Record", but report 01's
 heading is "01. The record"; it now finds report 01 by its heading tag. The second edition (seal 2d122d7c...) grades
 v0.3 75/75, v0.2 72/72 and v0.1 70/72 (T18 only), and a replay built from another folder gives the same SHA256SUMS.
+
+## Every other state: national key v0.1 (2026-12-20), written before any national slice is built
+
+Alexander's rule (2026-12-20 03:23 UTC): "If it's done in one state, it has to be done in all the states." Washington is
+the proof set. `national/` holds the key for the 51 other jurisdictions (49 states, DC, Puerto Rico), each a sealed
+bundle built from the national files only; Washington keeps its own deep line (wa-housing-2026-12-v2, key v0.3).
+
+- `national/pulls/`: the scripts that fetched the national inputs on 2026-12-20: CFPB mortgage complaints per state
+  (curl; each of the 52 files equals CFPB's own state count), HMDA lender lists and action counts for 2024 and 2025,
+  one USAspending pull of FY2025 direct payments for programs 14.195, 14.157, 14.181 and 14.856 (27,085 rows,
+  27,079 Award IDs), and all award years and transactions for every contract of the 110 properties on the Section 8
+  file whose published score is 30 or less.
+- `national/housing_key_recount_us_v1.py` and its output: the independent recount, per jurisdiction, of T01 to T16,
+  T22 and T23 in the Washington key's shape. On Washington it agrees with key v0.3 on all 18 totals (the national
+  program pull gives the same 489 award records, field for field, as Washington's per-contract search).
+- `national/housing_key_recount_us_v1_rollup.py` and its output: what no slice holds, from the same files. The 52
+  members hold 23,573 of HUD's 23,621 Section 8 properties; the rest are 23 with a blank state_code and 25 in Guam,
+  the Northern Mariana Islands and the U.S. Virgin Islands (American Samoa has tax-credit projects only). Of the
+  27,079 award IDs, 26,524 sit on contracts at member properties; 28 on territory contracts; 26 equal a contract
+  number with no suffix and stay out under the contract-number-plus-hyphen rule, as in Washington; 212 have no hyphen
+  and 289 have a prefix that is no HUD contract number.
+- `national/make_us_housing_key_v0_1.py`: writes the key from the two recount outputs and checks the Washington
+  regression; nothing is read from a builder or a bundle.
+- `national/US_HOUSING_FEDERAL_SLICE_KEY_v0.1.json`: the key. Per jurisdiction: 18 totals and 5 or 6 findings (the
+  30-or-less finding only where T13 is above 0). Shared: 6 law rows, 10 gaps (the referral gap only where T13 is above 0;
+  no "not yet pulled" gap anywhere), privacy rules, traps NX01 to NX18, the cover and synopsis rules, seal checks S01 to S04,
+  and the roll-up's expectations. Not frozen (freezing is Alexander's call).
+- `national/grade_housing_national.py`: the grader for one slice (`--state XX`), adapted from the Washington grader before
+  any build. It also fails a slice that carries a total, finding or law row the key does not state, so no Washington piece
+  can ride into another state.
+
+### National key v0.2 (2026-12-20), written before the slices are rebuilt
+
+The first national run found one defect in key v0.1: recount v1 wrote UPCS inspection IDs, which HUD's files store as
+numbers, with a trailing ".0" (709104.0) in T13's inspection_id. HUD's ID is 709104. `national/housing_key_recount_us_v2.py`
+reads every inspection ID the way it reads property IDs; its output differs from v1 in exactly 9 values (T13 inspection_id in
+AL, DC, FL, IL, MO, ND, NY, OH, PA) and nowhere else. `national/US_HOUSING_FEDERAL_SLICE_KEY_v0.2.json` (written by
+`national/make_us_housing_key_v0_2.py`) carries every item of v0.1 and lists the 9 restated values under `restated_from_v0_1`.
+v0.1 stays as written and is still graded. The same run also found three builder defects (fixed in builder 0.4.1, not in the
+key): HUD owner and agent names with a line break split report tables; HMDA's two published counts differ by a few records in
+11 jurisdictions and stopped those builds; a finding resting on one record (admin-only) was cited in the public synopsis.
+Same-day transactions after an inspection are now listed in the key's stated order.
+
+### The 51 slices and the roll-up, built 2026-12-20
+
+- Builder `export-format/tools/build_housing_bundle.py` 0.4.1 (sha256 5a7e877059ba...). Kept beside it: 0.3.1 as
+  `build_housing_bundle_a3eedf95.py` (built nothing national; its Washington output is wa-housing-2026-12-v2 except the builder
+  block) and 0.4.0 as `build_housing_bundle_daa505b7.py` (the first national run, whose failures found the defects listed above;
+  nothing it built was kept).
+- Washington regression (`national/proof/wa-regression-builder-0.4.1.json`): Washington built with 0.4.1 from the same pinned
+  inputs gives all 17 data and report files byte for byte the same as the sealed wa-housing-2026-12-v2; only the manifest's
+  builder block differs.
+- Every slice (`national/proof/national-slices-results.json`): 12 of 12 shared checks; every graded item against key v0.2
+  (67 to 69 items per slice); a second build from another folder, with the input list renamed, gives the same SHA256SUMS.
+  Against key v0.1 each slice fails only NX12 (its manifest names v0.2), plus T13 in the 9 jurisdictions whose inspection
+  IDs v0.2 restated. Nothing else differs.
+- The roll-up: `export-format/tools/build_housing_rollup.py` 0.1.1 (seal e0770bb492e8...; 0.1.0 kept as `build_housing_rollup_3884cd57.py`, whose roll-up was never placed) pins all 52 members by seal (the 51 slices and
+  wa-housing-2026-12-v2), reads a member's totals only after its manifest matches its own SHA256SUMS line, and stops if any
+  sum over the members differs from the same count on the national file (properties, contracts, both inspection files,
+  tax-credit projects, award records, CFPB complaints; all agree). It carries no rows and no findings, and opens with a
+  plain-language synopsis. 12 of 12 checks; `national/grade_housing_rollup.py` (written for the key's rollup block):
+  39 of 39 against v0.2, 38 of 39 against v0.1 (R_KEY_NAMED only). Replay identical. Six altered copies (a total, a gap,
+  a pin seal, an award class, a carried row, Washington pinned by its first edition's seal) each fail the grader. `export-format/tools/render_housing_rollup_readable.py`
+  prints its one readable edition (the slice renderer is unchanged; its helpers are copied).
+- `national/scripts/`: the session's staging, run and placement scripts (they name the session's scratch paths).
+
+### Code review on PR 162 (Codex, 2026-12-20), each finding checked
+
+- **Washington counts in two national definition texts (real; text only).** In keys v0.1 and v0.2, `totals_defined` describes
+  T04 as owners of "the 431 <ST> properties" and T12 as codes on "the 489 award records": Washington's counts, carried over
+  because the generator's text replacement missed them. No value is affected: every jurisdiction's expected values come from
+  its own recount, the grader compares values, and each slice's own total text names its own counts (CT: "the 409 CT
+  properties"). Keys are not edited after a build, so the two texts are corrected in the next key version, not in place.
+- **HMDA's two counts differ in 11 jurisdictions (real; handled by builder 0.4.1).** The filer list and the action
+  aggregation, both published by the FFIEC, differ by a few hundred records in 2025 for CA, FL, IN, LA, MI, MN, MS, SC, TN, UT
+  and VA (MI: 418,530 by action, 417,940 by filer). The difference is the source's own, so it cannot be reconciled here; the
+  key records both under `hmda_check`, and builder 0.4.1 (in this PR) states both numbers in T23's rule instead of stopping.
+  Those 11 slices pass T23.
+- **The award pull could stop quietly on an empty page (real; the pull made was complete).** `pulls/pull_usa_programs.py`
+  ends a program's loop on an empty page without checking the count. The pull these slices use read every row:
+  `pulls/usa_fy25_pbra_programs.jsonl.meta.json` records rows read equal to USAspending's starting count for all four programs
+  (19,546; 3,362; 3,990; 187). The script stays as run, because every slice pins its bytes; `scripts/stage_state.py` and
+  `scripts/stage_rollup.py` now refuse to stage a pull whose rows read differ from that count for any program (tested with a
+  short count), and staging the real pull gives the same input lists as before.
+- **The roll-up accepted any Washington edition with the same totals (real; fixed in roll-up builder 0.1.1).** Builder 0.1.0
+  checked a member's manifest against its own SHA256SUMS but not Washington's seal against the edition the key pins
+  (`scope.washington.seal`, wa-housing-2026-12-v2); WA v1 has the same totals. 0.1.1 stops unless the seal matches (tested with
+  WA v1), and the roll-up grader adds R_WA_EDITION. The 0.1.0 roll-up had pinned the right edition, and was never placed; the
+  0.1.1 roll-up is the one placed.
+
+### Placed 2026-12-20
+
+The compact set is in project files under export-format/bundles/<folder>/: each slice's bundle.zip (every sealed file byte for
+byte), export_meta.json, both PDFs, check and grade results, and a README; the roll-up folder whole. 431 files, 188,695,835
+bytes, each read back right after copying and again ten seconds later (0 failures); per-file record in project files
+housing-lane/national-2026-12-v1/placement-record.json. The copy-out thread sweeps it into the archive bucket.

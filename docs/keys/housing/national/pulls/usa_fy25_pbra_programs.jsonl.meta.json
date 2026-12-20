@@ -1,0 +1,43 @@
+{
+ "programs": {
+  "14.195": {
+   "count_at_start": 19546,
+   "rows_read": 19546
+  },
+  "14.157": {
+   "count_at_start": 3362,
+   "rows_read": 3362
+  },
+  "14.181": {
+   "count_at_start": 3990,
+   "rows_read": 3990
+  },
+  "14.856": {
+   "count_at_start": 187,
+   "rows_read": 187
+  }
+ },
+ "filters": {
+  "award_type_codes": [
+   "06",
+   "10"
+  ],
+  "time_period": [
+   {
+    "start_date": "2024-10-01",
+    "end_date": "2025-09-30"
+   }
+  ]
+ },
+ "fields": [
+  "Award ID",
+  "Recipient Name",
+  "Recipient UEI",
+  "Award Amount",
+  "Total Outlays",
+  "Place of Performance State Code",
+  "Awarding Agency",
+  "generated_internal_id"
+ ],
+ "retrieved": "2026-12-20T08:37:03Z"
+}

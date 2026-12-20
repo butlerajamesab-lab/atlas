@@ -1,0 +1,62 @@
+{
+ "cfpb_mortgage_complaints_national": {
+  "all_states_and_blank": 470925,
+  "index_last_updated": "2026-12-19T12:00:00-05:00"
+ },
+ "hud_mf_contracts": {
+  "national": 24326,
+  "outside_members_by_property_state": {
+   "(blank)": 23,
+   "GU": 1,
+   "MP": 4,
+   "VI": 20
+  }
+ },
+ "hud_mf_inspections": {
+  "national": 28787,
+  "outside_members_by_state": {
+   "GU": 1,
+   "MP": 4,
+   "VI": 18
+  }
+ },
+ "hud_mf_properties": {
+  "in_members": 23573,
+  "national": 23621,
+  "outside_members_by_state_code": {
+   "(blank)": 23,
+   "GU": 1,
+   "MP": 4,
+   "VI": 20
+  }
+ },
+ "hud_ph_inspections": {
+  "national": 6135,
+  "outside_members_by_state": {
+   "GU": 4,
+   "VI": 12
+  }
+ },
+ "lihtc_projects": {
+  "national": 55345,
+  "outside_members_by_proj_st": {
+   "AS": 119,
+   "GU": 15,
+   "MP": 5,
+   "VI": 33
+  }
+ },
+ "usaspending_fy2025_program_pull": {
+  "distinct_award_ids": 27079,
+  "no_hyphen_equal_to_a_hud_contract_number": 26,
+  "no_hyphen_not_a_hud_contract_number": 212,
+  "on_contracts_at_member_properties": 26524,
+  "on_contracts_at_properties_outside_members": {
+   "GU": 2,
+   "MP": 4,
+   "VI": 22
+  },
+  "prefix_is_no_hud_contract_number": 289,
+  "rule": "an award belongs to a slice only when its Award ID begins with a contract number followed by '-'"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "what": "Washington built with builder 0.4.1 from the same pinned inputs, compared file by file with the sealed wa-housing-2026-12-v2",
+ "builder_0_4_1_sha256": "5a7e877059ba9544e6caf46eafed95e2b03884a94c6ccde6e37b1c0408f4090a",
+ "v2_builder_sha256": "c1c31691b8db71a966716615277ee0cec50c9495120fdbd66fdd4811c8d3211c",
+ "files_identical": [
+  "data/contradictions.json",
+  "data/documents.json",
+  "data/entities.json",
+  "data/findings.json",
+  "data/gaps.json",
+  "data/law.json",
+  "data/quotes.json",
+  "data/records.json",
+  "data/records_spine.json",
+  "data/routing.json",
+  "data/slim_index.json",
+  "data/spine.json",
+  "report/00-synopsis.md",
+  "report/01-record.md",
+  "report/02-findings.md",
+  "report/03-gaps-and-conflicts.md",
+  "report/04-findings-packet.md"
+ ],
+ "files_differing": [
+  "manifest.json"
+ ],
+ "manifest_keys_differing": [
+  "builder"
+ ],
+ "manifest_builder_block": {
+  "0.4.1": {
+   "builder_id": "export.bundle_builder.housing",
+   "builder_sha256": "5a7e877059ba9544e6caf46eafed95e2b03884a94c6ccde6e37b1c0408f4090a",
+   "builder_version": "0.4.1",
+   "core_sha256": "88ff591db4a2cbfce6dbb1633689cd36386f811e8b6f301c724d255958a05b2d"
+  },
+  "v2": {
+   "builder_id": "export.bundle_builder.housing",
+   "builder_sha256": "c1c31691b8db71a966716615277ee0cec50c9495120fdbd66fdd4811c8d3211c",
+   "builder_version": "0.3.0",
+   "core_sha256": "88ff591db4a2cbfce6dbb1633689cd36386f811e8b6f301c724d255958a05b2d"
+  }
+ }
+}
