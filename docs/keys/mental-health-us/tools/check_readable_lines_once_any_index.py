@@ -27,6 +27,9 @@ for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-find
 exp = collections.Counter(s for _, _, s in lines)
 missing = [(r, n, s) for r, n, s in lines if txt.count(s) == 0]
 more = sorted({(s, txt.count(s), exp[s]) for _, _, s in lines if txt.count(s) > exp[s]}, key=lambda x: -x[1])
-print('sealed lines checked', len(lines), 'missing', len(missing), 'printed more often than sealed', len(more))
+# A line sealed more than once must also print at least that often (Codex review on atlas PR 169).
+fewer = sorted({(s, txt.count(s), exp[s]) for _, _, s in lines if 0 < txt.count(s) < exp[s]}, key=lambda x: x[1] - x[2])
+print('sealed lines checked', len(lines), 'missing', len(missing), 'printed less often than sealed', len(fewer), 'printed more often than sealed', len(more))
 for m in missing[:15]: print('MISSING', m[0], m[1], m[2][:160])
+for m in fewer[:15]: print('FEWER', m[1], 'vs', m[2], m[0][:160])
 for m in more[:15]: print('MORE', m[1], 'vs', m[2], m[0][:160])
