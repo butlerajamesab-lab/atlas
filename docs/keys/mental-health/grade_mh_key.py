@@ -94,7 +94,10 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          ('excltype', ['exclusion type code', 'not quote']), ('rxafter', ['yearly total', 'exclusion date']),
          ('pastexcl', ['reinstated', 'current list'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
+RETIRED_GAPS = {x['id'] for x in K.get('retired_gaps', [])}   # added with key v0.13: a gap closed by its own version
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
+    if gid in RETIRED_GAPS:
+        continue
     ok = any(all(k in t for k in kws) for t in gtext)
     put('gap ' + gid, ok, item)
 
@@ -597,6 +600,40 @@ if SL:
     elif SP:
         for i_ in ('X61', 'X62', 'X63', 'X64', 'X65', 'X66', 'X67', 'X68', 'X69', 'X70', 'X71', 'X72', 'X73', 'X74', 'X75', 'X76', 'X77', 'X78', 'X79'):
             X[i_] = False
+# added with key v0.13: the operator of the state psychiatric hospitals, quoted from law (v12)
+LV = K.get('law_v13')
+if LV:
+    docs_by_id = {x['doc_id']: x for x in d['documents']}
+    ok80 = True
+    for c, e in LV.items():
+        rows = [x for x in d['law'] if x['cite'] == c]
+        q = qt.get(rows[0]['quote_id']) if len(rows) == 1 else None
+        doc = docs_by_id.get(q['doc_id']) if q else None
+        ok80 = ok80 and bool(q) and q['quote_text'] == e['quote'] and bool(doc) and doc['doc_id'] == e['doc_id'] \
+            and doc['file_name'] == e['file'] and doc['source_url'] == e['source_url'] and rows[0]['read_on'] == e['read_on']
+    X['X80'] = ok80
+    U = K['unchanged_v13']
+    X['X81'] = (not any('which agency operates' in (g['required_item'] + ' ' + g['why_required']) for g in d['gaps'])
+                and U['closed_gap_id'] not in {g['gap_id'] for g in d['gaps']}
+                and sorted(g['gap_id'] for g in d['gaps']) == sorted(U['gap_ids_kept']))
+    OP = K['operator_v13']
+    sec, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == OP['section_heading'])
+        elif on_:
+            sec.append(l)
+    both = [l for l in sec if '[L:RCW 72.01.050(1)]' in l and '[L:RCW 72.23.020]' in l]
+    allboth = [l for l in allrep.splitlines() if '[L:RCW 72.01.050(1)]' in l and '[L:RCW 72.23.020]' in l]
+    OPW = re.compile(r'\b(operates?|operated|owns?|owned)\b', re.I)
+    X['X82'] = (len(both) == 1 and len(allboth) == 1 and all(s in both[0] for s in OP['line_must_contain'])
+                and not any(re.search(r'DSHS|social and health services', l, re.I) and OPW.search(l) for l in own_lines))
+    import hashlib as _h
+    man = json.load(open(os.path.join(B, 'manifest.json')))
+    X['X83'] = (all(_h.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U['data_file_sha256'].items())
+                and _h.sha256(json.dumps(man['totals'], sort_keys=True).encode()).hexdigest() == U['totals_sha256']
+                and (len(d['documents']), len(d['quotes']), len(d['law']), len(d['gaps'])) ==
+                    (U['counts']['documents'], U['counts']['quotes'], U['counts']['law_rows'], U['counts']['gaps']))
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
@@ -610,7 +647,7 @@ else:
     put('S01', False, 'no replay bundle given')
 sealed = ''.join(open(os.path.join(B, p.split('  ', 1)[1])).read() for p in sums.splitlines())
 host = os.uname().nodename
-put('S02', host not in sealed and not re.search(r'\b2026-12-1[89]T\d\d:\d\d', sealed), 'no host name, no build-day timestamp inside sealed files')
+put('S02', host not in sealed and not re.search(r'\b2026-12-(1[89]|2\d)T\d\d:\d\d', sealed), 'no host name, no build-day timestamp inside sealed files')   # 20 to 29 added with key v0.13
 zp = B.rstrip('/') + '.zip'
 if os.path.exists(zp):
     infos = zipfile.ZipFile(zp).infolist()
