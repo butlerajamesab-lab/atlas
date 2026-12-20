@@ -8,7 +8,8 @@ import {
 
 // Fixtures are rows cut, unchanged, from the filed project files
 // (coverage: CCNs 505004 and 505311; SFF: 145419, 505093, 505254;
-// A-8-1 Part B: 505463; verbatim: all 9 rows of 505386). Each test
+// A-8-1 Part B: 505463; verbatim: all 9 rows of 505386; WA PMP: five
+// 2024Q1/2026Q2 NDC rows and every 2025Q2 and 2025Q4 class row). Each test
 // entry is the real registry entry re-pinned to the fixture's sha256,
 // so the loader's checks run exactly as on the full file.
 const bytes = (name) => readFileSync(new URL(`./fixtures/reference/${name}`, import.meta.url));
@@ -19,9 +20,9 @@ const pinned = (id, name) => {
 };
 
 test('every table is pinned by a full sha256 and joins on the CCN or the NPI, or is a declared state-level table', () => {
-  assert.equal(REFERENCE_TABLES.length, 29);
+  assert.equal(REFERENCE_TABLES.length, 31);
   assert.equal(REFERENCE_ENGINE.engine_version, '1.1.0');
-  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 29);
+  assert.equal(new Set(REFERENCE_TABLES.map((t) => t.table_id)).size, 31);
   for (const t of REFERENCE_TABLES) {
     assert.match(t.sha256, /^[0-9a-f]{64}$/, t.table_id);
     if (t.ccn_field === null && t.npi_field === null) assert.equal(t.join_field, 'state', t.table_id); // state-level context only
@@ -253,6 +254,30 @@ test('owner ID bridge: roles join by NPI and facility CCN, every row is an offic
   assert.equal(b.by_npi.get('1003130030')[0].owner_pac_id, '6305082405');
   assert.equal(b.by_ccn.size, 0);
   assert.ok(!n.table.columns.some((c) => /name|address|zip/i.test(c)));
+});
+
+test('WA PMP dispensing: state-level, groups follow FDA classes, blank MME stays blank, no person or place column, 2025Q3 absent', () => {
+  const n = pinned('pharmacy_wa_pmp_dispensing_by_ndc_quarter', 'pharmacy-wa-pmp-ndc.csv');
+  const t = loadReferenceRows(n.table, n.b);
+  assert.equal(n.table.join_field, 'state');
+  assert.equal(t.by_ccn.size, 0);
+  assert.equal(t.by_npi.size, 0);
+  assert.ok(!n.table.columns.some((c) => /patient|prescriber|dispenser|pharmacy|npi|zip|county|city|address|recordnumber/i.test(c)));
+  const groups = { fda_epc_opioid_agonist: ['Opioid Agonist [EPC]', 'Partial Opioid Agonist [EPC]', 'Opioid Agonist/Antagonist [EPC]', 'Partial Opioid Agonist/Antagonist [EPC]', 'mu-Opioid Receptor Agonist [EPC]'],
+    fda_epc_opioid_antagonist: ['Opioid Antagonist [EPC]'], fda_epc_antipsychotic: ['Atypical Antipsychotic [EPC]', 'Typical Antipsychotic [EPC]'] };
+  for (const r of t.rows) {
+    const terms = new Set(r.fda_pharm_classes.split(',').map((x) => x.trim()));
+    assert.equal(r.lane_groups, Object.keys(groups).filter((g) => groups[g].some((x) => terms.has(x))).join('|'), r.ndc);
+  }
+  const clonazepam = t.rows.find((r) => r.ndc === '00004005801');
+  assert.equal(clonazepam.totalmme, '');
+  assert.equal(clonazepam.records_with_totalmme, '0');
+  assert.equal(t.rows.find((r) => r.ndc === '00054018813').lane_groups, 'fda_epc_opioid_agonist|fda_epc_opioid_antagonist');
+  const c = pinned('pharmacy_wa_pmp_dispensing_by_class_quarter', 'pharmacy-wa-pmp-class.csv');
+  const k = loadReferenceRows(c.table, c.b);
+  assert.equal(k.rows.filter((r) => r.yearqtr === '2025Q2').reduce((a, r) => a + Number(r.records), 0), 2523358);
+  assert.ok(k.rows.some((r) => r.yearqtr === '2025Q4'));
+  assert.ok(!k.rows.some((r) => r.yearqtr === '2025Q3'));
 });
 
 test('referencesForNpi: asks only NPI tables, and keeps loaded-but-empty apart from not loaded', () => {

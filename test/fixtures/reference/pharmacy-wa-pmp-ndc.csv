@@ -1,0 +1,6 @@
+yearqtr,ndc,drug,genericdrugname,drugclass,schedule,longshortacting,records,records_with_totalmme,quantity,dayssupply,totalmme,fda_record,fda_pharm_classes,lane_groups
+2024Q1,00004005801,Clonazepam,CLONAZEPAM,Benzodiazepine,4,SA,2,0,16,32,,excluded,,
+2024Q1,00054018813,Buprenorphine,BUPRENORPHINE HYDROCHLORIDE AND NALOXONE HYDROCHLORIDE DIHYDRATE,Opioid,3,SA,833,0,32844,13367,,listed,"Opioid Antagonist [EPC], Opioid Antagonists [MoA], Partial Opioid Agonist [EPC], Partial Opioid Agonists [MoA]",fda_epc_opioid_agonist|fda_epc_opioid_antagonist
+2024Q1,00054023524,Morphine,MORPHINE SULFATE,Opioid,2,SA,27,27,411,160,6165,listed,"Full Opioid Agonists [MoA], Opioid Agonist [EPC]",fda_epc_opioid_agonist
+2024Q1,00054039041,Oxycodone,OXYCODONE HYDROCHLORIDE,Opioid,2,LA,4,4,259,9,388.5,excluded,,
+2026Q2,00009041701,Testosterone,TESTOSTERONE CYPIONATE,Anabolic Stimulant,3,LA,582,0,1820,16040,,listed,"Androgen Receptor Agonists [MoA], Androgen [EPC], Androstanes [CS]",
