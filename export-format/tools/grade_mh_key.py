@@ -116,9 +116,11 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          # added with key v0.16, fixed before the v14 build
          ('unitwhole', ['whole hospital', 'not split out']),
          # added with key v0.19, fixed before the v17 build
-         ('nppescode', ['nppes', 'licens'])]
-for _gk in [K.get('gap_keywords_v19')] if K.get('gap_keywords_v19') else []:
-    assert (_gk['id'], _gk['keywords']) in GAPKW, 'grader GAPKW lacks the key v0.19 gap keywords'
+         ('nppescode', ['nppes', 'licens']),
+         # added with key v0.23, fixed before the v18 build
+         ('dshsuse', ['dshs lists', 'residents'])]
+for _gk in [K.get(k_) for k_ in ('gap_keywords_v19', 'gap_keywords_v23') if K.get(k_)]:
+    assert (_gk['id'], _gk['keywords']) in GAPKW, 'grader GAPKW lacks the gap keywords of ' + _gk['id']
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 RETIRED_GAPS = {x['id'] for x in K.get('retired_gaps', [])}   # added with key v0.13: a gap closed by its own version
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
@@ -466,8 +468,10 @@ if SL:
         leads10 = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in o_nm)
         # the set test comes first so that a spine_id the key does not name fails here instead of stopping the grader
         # (found when key v0.11 graded v11, which adds the prescriber spine)
-        X['X62'] = (set(sids) == set(SL['spine_order']) and sorted(set(sids), key=SL['spine_order'].index) == SL['spine_order']
-                    and sids == sorted(sids, key=SL['spine_order'].index) and len(osp) == OW['rows']
+        # key v0.23: a spine that holds a population and no link rows (spines_without_rows_v23) has no row in spine.json
+        SO62 = [s_ for s_ in SL['spine_order'] if s_ not in set(K.get('spines_without_rows_v23') or [])]
+        X['X62'] = (set(sids) == set(SO62) and sorted(set(sids), key=SO62.index) == SO62
+                    and sids == sorted(sids, key=SO62.index) and len(osp) == OW['rows']
                     and len(o_own) == OW['owner_rows'] and hashlib.sha256('\n'.join(pairs10).encode()).hexdigest() == OW['owner_spine_pairs_sha256']
                     and all(x['label'] == 'official_id' and x['visibility'] == 'public' for x in o_own)
                     and all(rec[x['record_id']]['stream'] in OW['owner_streams'] and rec[x['record_id']]['fields']['ASSOCIATE ID - OWNER'] == x['key_value'] for x in o_own)
@@ -745,7 +749,8 @@ if MS and U16:
                 and any('not zero' in l for l in msec))
     t65v = [t_ for t_ in json.load(open(os.path.join(B, 'manifest.json')))['totals'] if t_['id'] in ('T64', 'T65')]
     _gk = K.get('gap_keywords_v19') if K.get('x92_rule_v21') else None   # key v0.21: leave out v17's new gap
-    _g92 = [g for g in d['gaps'] if not (_gk and all(k_ in (g['required_item'] + ' ' + g['why_required']).lower() for k_ in _gk['keywords']))]
+    _gk23 = K.get('gap_keywords_v23') if K.get('x92_rule_v23') else None   # key v0.23: and v18's
+    _g92 = [g for g in d['gaps'] if not any(gk_ and all(k_ in (g['required_item'] + ' ' + g['why_required']).lower() for k_ in gk_['keywords']) for gk_ in (_gk, _gk23))]
     gid16 = sorted(g['gap_id'] for g in _g92)
     new16 = [g for g in _g92 if g['gap_id'] not in set(U16['gap_ids_kept'])]
     X['X92'] = (len(t65v) == 2 and [t_ for t_ in t65v if t_['id'] == 'T64'][0]['value'] == [MS['rows'], MS['distinct_key_values'], MS['population_total']]
@@ -1020,6 +1025,173 @@ if PN and U19:
                               'ents': SJ(old_ents) == U19['entities_sha256'], 'spine': LJ([x for x in spine19 if x['spine_id'] != 'provider_number']) == U19['spine_rows_sha256'],
                               'rs': LJ([x for x in rs19 if x['record_id'] not in prids]) == U19['records_spine_rows_sha256'],
                               'totals': LJ([t_ for t_ in man19['totals'] if t_['id'] not in ('T68', 'T69', 'T70', 'T71')]) == U19['totals_sha256']}, file=sys.stderr)
+# added with key v0.23 (written before the v18 build): the DSHS residential settings with a behavior support contract or an
+# enhanced services facility listing, their own population in the 'residential_support' spine, with no link rows.
+RS23 = (K.get('slice') or {}).get('spines', {}).get('residential_support')
+U23 = K.get('unchanged_v23')
+if RS23 and U23:
+    import hashlib as _h23
+    hs23 = lambda s: _h23.sha256(s.encode('utf-8')).hexdigest()
+    SJ23 = lambda items: hs23('\n'.join(sorted(json.dumps(x, sort_keys=True, ensure_ascii=False) for x in items)))
+    LJ23 = lambda v: hs23(json.dumps(v, sort_keys=True, ensure_ascii=False))
+    TOK23 = re.compile(r'\[(?:Q|R|L|F|D|G|C):[^\]]+\]')
+    idx23 = json.load(open(os.path.join(B, 'data', 'slim_index.json')))
+    spine23 = json.load(open(os.path.join(B, 'data', 'spine.json')))
+    rs23 = json.load(open(os.path.join(B, 'data', 'records_spine.json')))
+    man23 = json.load(open(os.path.join(B, 'manifest.json')))
+    tot23 = {t_['id']: t_ for t_ in man23['totals']}
+    exp23 = {t_['id']: t_ for t_ in K['expected_totals']}
+    si23 = idx23.get('spines', {}).get('residential_support', {})
+    ST23 = RS23['streams']
+    by_type = {k_: [r_ for r_ in d['records'] if r_['stream'] == s_] for k_, s_ in ST23.items()}
+    srecs = [r_ for k_ in ST23 for r_ in by_type[k_]]
+    pid = lambda k_, r_: f"dshs:{k_}:{r_['fields'].get('LicenseNumber')}" if r_['fields'].get('LicenseNumber') else None
+    UNN = {u_['id']: u_ for u_ in RS23['unnumbered']}
+    ids23 = sorted(r_['entity_id'] for r_ in srecs)
+    fe23 = idx23.get('facility_entity_ids') or []
+    sec23, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == RS23['section_heading'])
+        elif on_:
+            sec23.append(l)
+    syn23 = rep.get('00-synopsis.md', '').splitlines()
+    tl23 = [l for rp in rep.values() for l in rp.splitlines() if re.search(r'\bT7[2-7]\b', l)]
+    bans23 = list(RS23['section_ban_numbers']) + list((K.get('synopsis') or {}).get('ban_numbers') or [])
+    banned23 = lambda ls: [(l[:70], n_) for l in ls for n_ in bans23 if re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?!\d|[,.]\d)', TOK23.sub(' ', l))]
+    bad114 = banned23(lines01) + banned23(syn23) + banned23(tl23)
+    X['X114'] = (idx23.get('facility_total') == K['slice']['facility_total'] == 33 and fe23 == K['slice']['facility_entity_ids']
+                 and not any(str(c).startswith('dshs:') for c in fe23) and not (set(fe23) & set(ids23))
+                 and si23.get('population_total') == RS23['population_total'] == len(srecs) and si23.get('population_unit') == RS23['population_unit']
+                 and si23.get('population_by_type') == RS23['population_by_type'] and si23.get('population_id_basis') == RS23['population_id_basis']
+                 and (si23.get('population_ids') or []) == ids23 and hs23('\n'.join(ids23)) == RS23['population_ids_sha256']
+                 and si23.get('population_total') != idx23.get('facility_total') and not bad114)
+    if bad114: print('X114 banned numbers:', bad114[:6], file=sys.stderr)
+    RK = RS23['records']
+    ents23 = {e_['entity_id']: e_ for e_ in d['entities']}
+    rows115 = sorted(json.dumps({'id': r_['entity_id'], 'fields': r_['fields']}, sort_keys=True, ensure_ascii=False) for r_ in srecs)
+    X['X115'] = (all(len(by_type[k_]) == RS23['population_by_type'][k_] for k_ in ST23) and len(set(ids23)) == len(srecs)
+                 and all((r_['entity_id'] == pid(k_, r_)) if pid(k_, r_) else (k_ == 'esf' and r_['entity_id'] in UNN and r_['fields'].get('Reports Location') is None
+                                                                             and r_['fields'].get('FacilityName') == UNN[r_['entity_id']]['FacilityName']
+                                                                             and r_['fields'].get('LocationCity') == UNN[r_['entity_id']]['LocationCity'])
+                         for k_ in ST23 for r_ in by_type[k_])
+                 and sum(1 for r_ in srecs if r_['entity_id'] in UNN) == len(UNN)
+                 and all(r_.get('label') == RS23['record_label'] and r_['doc_id'] == RK['doc_ids'][k_] and r_.get('release') == RK['release'][k_]
+                         and set(r_['fields']) == set(RK['fields_kept'][k_]) and len(r_['fields']) == len(RK['fields_kept'][k_])
+                         and not (set(r_['fields']) & set(RK['fields_not_kept'])) for k_ in ST23 for r_ in by_type[k_])
+                 and hs23('\n'.join(rows115)) == RK['fields_sha256']
+                 and all(r_['entity_id'] in ents23 and ents23[r_['entity_id']].get('id_system') == 'dshs_setting'
+                         and ents23[r_['entity_id']].get('name_as_listed') == r_['fields'].get('FacilityName') for r_ in srecs))
+    labs = lambda r_: [x_.strip() for x_ in (r_['fields'].get('contract') or '').split(',')]
+    bedsum = lambda rows_: sum(int(r_['fields']['LicensedBedCount']) for r_ in rows_)
+    afh_sbs = [r_ for r_ in by_type['afh'] if 'Specialized Behavior Support' in labs(r_)]
+    alf_css = [r_ for r_ in by_type['alf'] if any(x_.startswith('Community Stability Supports') or x_ == 'EARC Community Stability Supports' for x_ in labs(r_))]
+    own23 = [l for l in rep['01-record.md'].splitlines() + syn23 if '"' not in l]
+    t74 = [l for l in lines01 if l.startswith('- T74. ')]
+    X['X116'] = (all('Expanded Community Services' in labs(r_) for r_ in by_type['afh']) and all('Assisted Living Services ECS' in labs(r_) for r_ in by_type['alf'])
+                 and [len(afh_sbs), len(alf_css)] == exp23['T73']['value']
+                 and [bedsum(by_type['afh']), bedsum(afh_sbs), bedsum(by_type['alf'])] == exp23['T74']['value']
+                 and all(tot23.get(i_, {}).get('value') == exp23[i_]['value'] for i_ in ('T72', 'T73', 'T74', 'T75', 'T76'))
+                 and len(t74) == 1 and 'every licensed bed' in t74[0] and 'not beds set aside' in t74[0]
+                 and not any(re.search(r'\b(serves?|served|houses?|housed|holds?|held)\s+[\d,]+\s+(residents|people|clients|persons)\b', l, re.I) for l in own23))
+    srids = {r_['record_id'] for r_ in srecs}
+    X['X117'] = (not any(x_['spine_id'] == 'residential_support' for x_ in spine23)
+                 and si23.get('rows') == 0 and si23.get('official_id_rows') == 0 and si23.get('name_only_rows') == 0
+                 and si23.get('visibility') == K['slice']['visibility_expected']['per_spine']['residential_support'] == {'public': 0, 'admin': 0}
+                 and not (srids & {r_['record_id'] for r_ in rs23}) and tot23.get('T77', {}).get('value') == [0, 0, 0] == exp23['T77']['value'])
+    docs23 = {x_['doc_id']: x_ for x_ in d['documents']}
+    ok118 = True
+    for c, e in K['law_v23'].items():
+        rows_ = [x_ for x_ in d['law'] if x_['cite'] == c]
+        q_ = qt.get(rows_[0]['quote_id']) if len(rows_) == 1 else None
+        doc_ = docs23.get(q_['doc_id']) if q_ else None
+        ok118 = ok118 and bool(q_) and q_['quote_text'] == e['quote'] and q_.get('quote_kind') == 'law_text' and bool(doc_) and doc_['doc_id'] == e['doc_id'] \
+            and doc_['file_name'] == e['file'] and doc_['source_url'] == e['source_url'] and rows_[0]['read_on'] == e['read_on']
+    QV = K['quote_v23']
+    qv = [q_ for q_ in d['quotes'] if q_['quote_text'] == QV['quote']]
+    ok118 = ok118 and len(qv) == 1 and qv[0]['doc_id'] == QV['doc_id'] and qv[0].get('quote_kind') == QV['quote_kind'] and qv[0].get('visibility') == 'public'
+    for k_, e in RS23['documents'].items():
+        x_ = docs23.get(e['doc_id'])
+        ok118 = ok118 and bool(x_) and all(x_.get(a_) == e[b_] for a_, b_ in (('file_name', 'file'), ('doc_type', 'doc_type'), ('source_party', 'source_party'),
+                                                                                 ('source_url', 'source_url'), ('release', 'release'), ('read_at_date', 'read_at_date')))
+    X['X118'] = ok118
+    gk23 = K.get('gap_keywords_v23')
+    newg23 = [g for g in d['gaps'] if all(k_ in (g['required_item'] + ' ' + g['why_required']).lower() for k_ in gk23['keywords'])]
+    gp23 = newg23[0]['gap_id'][:12] if len(newg23) == 1 else None
+    cs23, on_ = [], False
+    for l in syn23:
+        if l.startswith('## '):
+            on_ = (l.strip() == (K.get('synopsis') or {}).get('cannot_show_section'))
+        elif on_:
+            cs23.append(l)
+    esf_rows = [l for l in sec23 if l.startswith('| ') and not re.fullmatch(r'\|[\s\-|]+\|', l) and any(f'[R:{r_["record_id"][:12]}' in l for r_ in by_type['esf'])]
+    X['X119'] = (bool(sec23) and all(any(all(s_ in l for s_ in grp) for l in sec23) for grp in RS23['section_must'])
+                 and all(any(f'[L:{c}]' in l for l in sec23) for c in RS23['section_must_cite_law'])
+                 and len(esf_rows) == RS23['esf_table_rows'] and all(sum(1 for l in esf_rows if f'[R:{r_["record_id"][:12]}' in l) == 1 for r_ in by_type['esf'])
+                 and gp23 is not None and any(f'[G:{gp23}' in l for l in sec23) and any(f'[G:{gp23}' in l for l in cs23)
+                 and not banned23(sec23))
+    # X120: v18 against v17
+    new_rec = srids
+    lawc = set(K['law_v23'])
+    new_q = {x_['quote_id'] for x_ in d['law'] if x_['cite'] in lawc} | {q_['quote_id'] for q_ in qv}
+    new_docs = {e['doc_id'] for e in RS23['documents'].values()}
+    old_recs = [r_ for r_ in d['records'] if r_['record_id'] not in new_rec]
+    old_q = [q_ for q_ in d['quotes'] if q_['quote_id'] not in new_q]
+    old_law = [x_ for x_ in d['law'] if x_['cite'] not in lawc]
+    old_docs = [x_ for x_ in d['documents'] if x_['doc_id'] not in new_docs]
+    old_gaps = [g for g in d['gaps'] if not newg23 or g['gap_id'] != newg23[0]['gap_id']]
+    old_ents = [e_ for e_ in d['entities'] if e_['entity_id'] not in set(ids23)]
+    new_ents = [e_ for e_ in d['entities'] if e_['entity_id'] in set(ids23)]
+    def drop_sec23(lines, heading):
+        out_, on_ = [], False
+        for l in lines:
+            if l.startswith('## '):
+                on_ = (l == heading)
+            if not on_:
+                out_.append(l)
+        return out_
+    NP = U23['new_doc_prefixes']
+    r01 = [l for l in drop_sec23(rep['01-record.md'].split('\n'), RS23['section_heading']) if not re.match(r'- T7[2-7]\. ', l)]
+    r03 = [l for l in rep['03-gaps-and-conflicts.md'].split('\n') if not (gp23 and l.startswith('- ') and f'[G:{gp23}' in l)]
+    r04, under_ = [], None
+    for l in rep['04-findings-packet.md'].split('\n'):
+        if l.startswith('## '): under_ = l
+        if l.startswith('- ') and (any(f'[L:{c}]' in l for c in lawc) or any(f'[D:{p_}' in l for p_ in NP) or any(e in l for e in new_docs)):
+            continue
+        if under_ == '## 4. Gaps' and l.startswith('- ') and ' gaps and 0 contradictions are listed in report 03.' in l:
+            continue
+        r04.append(l)
+    r00, under_ = [], None
+    for l in rep.get('00-synopsis.md', '').split('\n'):
+        if l.startswith('## '): under_ = l.strip()
+        if l.startswith('- ') and (under_ == '## Sources' or any(f'[D:{p_}' in l for p_ in NP) or (gp23 and f'[G:{gp23}' in l)):
+            continue
+        r00.append(l)
+    RS_ = U23['report_sha256']
+    kept_ix = {k_: v_ for k_, v_ in idx23.items() if k_ not in ('supersedes', 'spines', 'entities', 'totals', 'gaps', 'visibility')}
+    parts120 = {
+        'data': all(_h23.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U23['data_file_sha256'].items()),
+        'records': len(old_recs) == U23['records_count'] and SJ23(old_recs) == U23['records_sha256'] and len(d['records']) == U23['records_count'] + len(srecs) == K['slice']['records']['record_count'],
+        'quotes': len(old_q) == U23['quotes_count'] and SJ23(old_q) == U23['quotes_sha256'] and len(d['quotes']) == U23['quotes_count'] + len(lawc) + 1,
+        'law': len(old_law) == U23['law_count'] and SJ23(old_law) == U23['law_sha256'] and len(d['law']) == U23['law_count'] + len(lawc),
+        'docs': len(old_docs) == U23['documents_count'] and SJ23(old_docs) == U23['documents_sha256'] and len(d['documents']) == U23['documents_count'] + len(new_docs),
+        'gaps': len(old_gaps) == U23['gaps_count'] and SJ23(old_gaps) == U23['gaps_sha256'] and len(d['gaps']) == U23['gaps_count'] + 1,
+        'ents': len(old_ents) == U23['entities_count'] and SJ23(old_ents) == U23['entities_sha256'] and len(new_ents) == len(srecs),
+        'totals': LJ23([t_ for t_ in man23['totals'] if not re.fullmatch(r'T7[2-7]', t_['id'])]) == U23['totals_sha256'],
+        'slim': (LJ23(kept_ix) == U23['slim_index_kept_sha256'] and LJ23({k_: v_ for k_, v_ in idx23.get('spines', {}).items() if k_ != 'residential_support'}) == U23['slim_index_spines_sha256']
+                 and LJ23([e_ for e_ in idx23.get('entities', []) if e_.get('entity_id') not in set(ids23)]) == U23['slim_index_entities_sha256']
+                 and LJ23([g for g in idx23.get('gaps', []) if not gp23 or not g['gap_id'].startswith(gp23)]) == U23['slim_index_gaps_sha256']
+                 and idx23.get('visibility', {}).get('findings') == U23['slim_index_findings_visibility']
+                 and idx23.get('visibility', {}).get('quotes') == K['slice']['visibility_expected']['quotes']
+                 and hs23(idx23.get('visibility', {}).get('rule', '')) == U23['slim_index_visibility_rule_sha256']),
+        'r02': hs23(rep['02-findings.md']) == RS_['02-findings.md'],
+        'r01': hs23('\n'.join(r01)) == RS_['01-record.md'],
+        'r03': hs23('\n'.join(r03)) == RS_['03-gaps-and-conflicts.md'],
+        'r04': hs23('\n'.join(r04)) == U23['report04_without_gap_count_line_sha256'],
+        'r00': hs23('\n'.join(r00)) == U23['synopsis_without_scope_list_and_sources_sha256']}
+    X['X120'] = all(parts120.values())
+    if not X['X120']:
+        print('X120 parts:', parts120, file=sys.stderr)
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
