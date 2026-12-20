@@ -307,5 +307,7 @@ js = """const { chromium } = require('playwright');
   await p.pdf({ path: out, format: 'Letter', printBackground: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer,
                 margin: { top: '0.6in', bottom: '0.6in', left: '0.55in', right: '0.55in' } });
   await b.close(); })();"""
-subprocess.run(['node', '-e', js, os.path.abspath(hp), os.path.abspath(OUT), footer], check=True, cwd='/tmp')
+# Node resolves playwright from the caller's working directory (its node_modules, then global installs), so the
+# caller's folder is kept. Run this from a folder you trust, not from inside downloaded inputs.
+subprocess.run(['node', '-e', js, os.path.abspath(hp), os.path.abspath(OUT), footer], check=True)
 print(OUT)
