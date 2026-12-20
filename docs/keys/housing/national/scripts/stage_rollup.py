@@ -40,6 +40,9 @@ for n in ['MF-Properties-with-Assistance-Sec8-Contracts1.xlsx', 'MF-Assistance-S
     assert files[n]['sha256'] == m['sha256'], n
 USA = os.path.join(RAW, 'usa_fy25_pbra_programs.jsonl')
 meta = json.load(open(USA + '.meta.json', encoding='utf-8'))
+_short = {p: v for p, v in meta['programs'].items() if v['rows_read'] != v['count_at_start']}
+if _short:   # pull_usa_programs.py stops quietly on an empty page (code review on atlas PR 162)
+    raise SystemExit(f'incomplete USAspending pull, not staged: {_short}')
 link(USA, 'usa_fy25_pbra_programs.jsonl', 'https://api.usaspending.gov/api/v2/search/spending_by_award/',
      'USAspending direct-payment award records (award types 06 and 10) for HUD programs 14.195, 14.157, 14.181 and 14.856, action dates 2024-10-01 to 2025-09-30, '
      'every page of each program (rows read equal the count USAspending reported at the start); made by pull_usa_programs.py', meta.get('retrieved', '2026-12-20')[:10])

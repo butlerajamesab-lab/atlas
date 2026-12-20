@@ -16,7 +16,12 @@ WA_IN = '/tmp/housing/inputs'
 WA_MAN = json.load(open('/mnt/project-files/housing-lane/wa-2026-12-v1/manifest-inputs.json', encoding='utf-8'))['files']
 RAW = '/tmp/hnat/raw'
 USA = os.path.join(RAW, 'usa_fy25_pbra_programs.jsonl')
-USA_META = json.load(open(USA + '.meta.json', encoding='utf-8')) if os.path.exists(USA + '.meta.json') else {}
+USA_META = json.load(open(USA + '.meta.json', encoding='utf-8'))
+# A pull is staged only when every program's rows read equal the count USAspending gave at the start (code review on atlas PR 162:
+# pull_usa_programs.py stops quietly on an empty page, so a partial pull would otherwise pass to the slices and the recounts alike).
+_short = {p: v for p, v in USA_META['programs'].items() if v['rows_read'] != v['count_at_start']}
+if _short:
+    raise SystemExit(f'incomplete USAspending pull, not staged: {_short}')
 K = json.load(open(KEY, encoding='utf-8'))['per_jurisdiction'][ST]
 os.makedirs(os.path.join(OUT, 'law'), exist_ok=True)
 

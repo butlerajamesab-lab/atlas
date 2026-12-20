@@ -122,3 +122,22 @@ Same-day transactions after an inspection are now listed in the key's stated ord
   a pin seal, an award class, a carried row) each fail the grader. `export-format/tools/render_housing_rollup_readable.py`
   prints its one readable edition (the slice renderer is unchanged; its helpers are copied).
 - `national/scripts/`: the session's staging, run and placement scripts (they name the session's scratch paths).
+
+### Code review on PR 162 (Codex, 2026-12-20), each finding checked
+
+- **Washington counts in two national definition texts (real; text only).** In keys v0.1 and v0.2, `totals_defined` describes
+  T04 as owners of "the 431 <ST> properties" and T12 as codes on "the 489 award records": Washington's counts, carried over
+  because the generator's text replacement missed them. No value is affected: every jurisdiction's expected values come from
+  its own recount, the grader compares values, and each slice's own total text names its own counts (CT: "the 409 CT
+  properties"). Keys are not edited after a build, so the two texts are corrected in the next key version, not in place.
+- **HMDA's two counts differ in 11 jurisdictions (real; handled by builder 0.4.1).** The filer list and the action
+  aggregation, both published by the FFIEC, differ by a few hundred records in 2025 for CA, FL, IN, LA, MI, MN, MS, SC, TN, UT
+  and VA (MI: 418,530 by action, 417,940 by filer). The difference is the source's own, so it cannot be reconciled here; the
+  key records both under `hmda_check`, and builder 0.4.1 (in this PR) states both numbers in T23's rule instead of stopping.
+  Those 11 slices pass T23.
+- **The award pull could stop quietly on an empty page (real; the pull made was complete).** `pulls/pull_usa_programs.py`
+  ends a program's loop on an empty page without checking the count. The pull these slices use read every row:
+  `pulls/usa_fy25_pbra_programs.jsonl.meta.json` records rows read equal to USAspending's starting count for all four programs
+  (19,546; 3,362; 3,990; 187). The script stays as run, because every slice pins its bytes; `scripts/stage_state.py` and
+  `scripts/stage_rollup.py` now refuse to stage a pull whose rows read differ from that count for any program (tested with a
+  short count), and staging the real pull gives the same input lists as before.
