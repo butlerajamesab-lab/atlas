@@ -1,7 +1,8 @@
 {
  "expected_money_spine": {
   "distinct_ccns": 9,
-  "pairs_sha256": "a402023477eafa0d4891fb16d4888bd9302585b83c8520396b94e5de0725a651",
+  "pairs_rule": "sha256 of the sorted lines 'key_value|entity_id|record_id', joined by newline (the key's rule; the first version of this recount hashed JSON [ccn, record_id] pairs, found by review on PR 156)",
+  "pairs_sha256": "5d23a43b21c8de118736f61dc0e61c9ea9693fee70ea03d300113f039dd4d9c7",
   "population_total": 33,
   "records_spine_rows_v12": 522,
   "records_spine_rows_v13": 532,

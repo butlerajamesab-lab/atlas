@@ -57,7 +57,8 @@ res = {
                     'match_rpt_file': sorted((a, b) for a, b, _ in hc) == sorted((x[0], x[1]) for x in psych_reports)},
     'expected_money_spine': {
         'rows': len(hc), 'distinct_ccns': len({a for a, _, _ in hc}), 'population_total': len(roster),
-        'pairs_sha256': hashlib.sha256(json.dumps(sorted([a, c] for a, _, c in hc)).encode()).hexdigest(),
+        'pairs_sha256': hashlib.sha256('\n'.join(sorted(f'{a}|{a}|{c}' for a, _, c in hc)).encode()).hexdigest(),
+        'pairs_rule': "sha256 of the sorted lines 'key_value|entity_id|record_id', joined by newline (the key's rule; the first version of this recount hashed JSON [ccn, record_id] pairs, found by review on PR 156)",
         'records_spine_rows_v12': len(rs), 'records_spine_rows_v13': len(rs) + len(hc),
         'visibility_v13': {'public': sum(1 for x in rs if x.get('visibility') == 'public') + len(hc),
                            'admin': sum(1 for x in rs if x.get('visibility') == 'admin')},
