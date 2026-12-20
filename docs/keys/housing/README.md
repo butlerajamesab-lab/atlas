@@ -10,6 +10,23 @@ code records, state subsidies and tax breaks; evictions and the mortgage and for
 - `housing_key_recount_v1.py`: the independent recount over the pinned raw files.
   Run: `python3 -I housing_key_recount_v1.py <inputs_dir> out.json`.
 - `housing_key_recount_v1_output.json`: its output on the pinned inputs (all 44 key values match).
+- `WA_HOUSING_BUNDLE_KEY_v0.2.json` (2026-12-20): restates two items of v0.1 and changes nothing else; v0.1 stays
+  as written and is still graded. T18: v0.1 gave 23,845 with unit "code records (recordnum)", but that is the row
+  count; record 1046769-VI sits on two rows that differ only in street line and ZIP, so the distinct recordnum count
+  is 23,844 (Requests 23,246, Cases 598), and "of" is 253,825 recordnum on 253,828 rows. T13: the score value is
+  named `hud_published_points`, because bundle field names never hold score-like words. Found by the first build;
+  confirmed by the second recount below, not copied from the bundle.
+- `housing_key_recount_v2.py` and `housing_key_recount_v2_output.json`: the second independent recount. It counts
+  T18 by recordnum with the row counts beside it; every other section matches recount v1 exactly.
+- `grade_housing_key.py`: the grader, now reading every expected value from the key given (its first version typed
+  v0.1's numbers into the record recounts, so a restated key could not pass them). Grading the first Washington
+  bundle (seal c3f552589161...): v0.1 70/72, failing only T18 and its recount; v0.2 72/72. Its record recounts and
+  checks read the key; its traps (X01 to X16) are the Washington key's own, and each state's key will carry its own.
+
+Alexander's standing rule (2026-12-20 03:23 UTC): Washington is the proof set, and the same lane goes to every
+state. The builder (project files `export-format/tools/build_housing_bundle.py --state XX`) runs the national files
+for any state; a state's own pieces live in `housing_state_<st>.py`. A second state gets its own key, written and
+committed before its bundle is built.
 
 The raw inputs and their manifest (source, retrieval date, size, sha256) are in the project files folder
 `housing-lane/wa-2026-12-v1/`. Two large CSVs are stored gzipped there; gunzip them before running.

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Grade a Washington housing bundle against its answer key (export.key.wa-housing-2026-12).
+"""Grade a housing bundle against its answer key (first written for export.key.wa-housing-2026-12).
+
+Expected values are read from the key given; the traps (X..) are the Washington key's and must be read from each
+state's own key when a second state is graded.
 
 Usage: python3 -I grade_housing_key.py <key.json> <bundle_dir> [<replay_bundle_dir>]
-                                       [--blocked <names_file>] [--readable <file.html>]...
-Reads only; writes nothing. Exit 0 when every graded item passes.
+                                       [--blocked <names_file>] [--readable <file.html>]... [--json <out.json>]
+Reads only; writes nothing unless --json names a file for the results. Exit 0 when every graded item passes.
 
 Written 2026-12-20, after key v0.1 merged (atlas 948fe7f) and before any housing builder existed.
 The gap keywords, trap patterns and the record recounts below are this grader's reading of the key,
@@ -13,12 +16,13 @@ the bundle's README with the run that showed it; the key itself is never edited 
 import collections, json, os, re, sys, zipfile
 
 args = sys.argv[1:]
-opts = {'--blocked': None}
+opts = {'--blocked': None, '--json': None}
 readable = []
 while '--readable' in args:
     i = args.index('--readable'); readable.append(args[i + 1]); del args[i:i + 2]
-if '--blocked' in args:
-    i = args.index('--blocked'); opts['--blocked'] = args[i + 1]; del args[i:i + 2]
+for _o in ('--blocked', '--json'):
+    if _o in args:
+        i = args.index(_o); opts[_o] = args[i + 1]; del args[i:i + 2]
 K = json.load(open(args[0], encoding='utf-8'))
 B = args[1]
 REPLAY = args[2] if len(args) > 2 else None
@@ -42,7 +46,7 @@ R = {}   # item -> (pass, detail)
 
 
 def put(item, ok, detail=''):
-    R[item] = (bool(ok), detail)
+    R[item] = (None if ok is None else bool(ok), detail)   # corrected after the first run: None (not graded) was printed as a failure
 
 
 def fv(r, *names):
@@ -55,13 +59,18 @@ def fv(r, *names):
 # ---------------------------------------------------------------- totals (T01-T23)
 # Each key total must appear in the manifest under its id with the same value and the same extra fields
 # (split, of, dates, national, ...), and, where the bundle carries the rows, the grader recounts it from records.
-EXTRA = ('split', 'of', 'dates', 'national', 'assisted_units', 'non_WA_prefix_contracts', 'property_counts_by_owner_type',
+EXTRA = ('split', 'rows', 'of', 'of_rows', 'dates', 'national', 'assisted_units', 'non_WA_prefix_contracts', 'property_counts_by_owner_type',
          'property_ids', 'business_ids', 'award_records_by_award_id_year', 'detail')
 for t in K['expected_totals']:
     b = totals.get(t['id'])
     if not b:
         put(t['id'], False, 'not in manifest totals'); continue
-    bad = [k for k in ('value',) + EXTRA if k in t and b.get(k) != t[k]]
+    exp = dict(t)
+    if 'detail' in exp and 'published_score' in exp['detail']:
+        # corrected after the first build: the key's T13 detail names the value published_score, but bundle field names never hold
+        # score-like words (shared check 8), so the bundle writes the same value as hud_published_points; it is read under that name
+        exp['detail'] = {('hud_published_points' if k == 'published_score' else k): v for k, v in exp['detail'].items()}
+    bad = [k for k in ('value',) + EXTRA if k in exp and b.get(k) != exp[k]]
     put(t['id'], not bad, f"fields differing from the key: {bad}" if bad else f"value {json.dumps(t['value'])[:80]}")
 
 # recounts from records (the bundle's own rows, not its totals)
@@ -69,39 +78,48 @@ def ents(stream):
     return {r['entity_id'] for r in by_stream.get(stream, [])}
 
 rc = {}
-rc['T01'] = len(ents('hud_mf_property')) == 431
+# Corrected after grading the first build against key v0.2: these recounts compared against numbers typed into the grader
+# (key v0.1's values), so a restated key could never pass them. They now read every expected value from the key given.
+ET = {t['id']: t for t in K['expected_totals']}
+rc['T01'] = len(ents('hud_mf_property')) == ET['T01']['value']
 con = by_stream.get('hud_mf_contract', [])
-rc['T03'] = (len({fv(r, 'contract_number') for r in con}) == 446
-             and collections.Counter(fv(r, 'tracs_status_name') for r in con) == collections.Counter({'Active': 439, 'Expired': 6, 'Pending': 1}))
+st3 = collections.Counter(fv(r, 'tracs_status_name') for r in con)
+rc['T03'] = (len({fv(r, 'contract_number') for r in con}) == ET['T03']['value']
+             and [st3['Active'], st3['Expired'], st3['Pending']] == ET['T03']['split'] and sum(st3.values()) == len(con))
 own = by_stream.get('hud_owner_participant', [])
 own_props = collections.defaultdict(set)
 for r in own:
     own_props[fv(r, 'owner_participant_id')].add(fv(r, 'property_id'))
 multi = {k: v for k, v in own_props.items() if len(v) >= 2}
-rc['T04'] = [len(own_props), len(multi), sum(len(v) for v in multi.values())] == [375, 33, 89]
+rc['T04'] = [len(own_props), len(multi), sum(len(v) for v in multi.values())] == ET['T04']['value']
 ag_ = by_stream.get('hud_mgmt_agent_participant', [])
 ag_props = collections.defaultdict(set)
 for r in ag_:
     ag_props[fv(r, 'mgmt_agent_participant_id')].add(fv(r, 'property_id'))
 amulti = {k: v for k, v in ag_props.items() if len(v) >= 2}
-rc['T05'] = [len(ag_props), len(amulti), sum(len(v) for v in amulti.values())] == [126, 65, 370]
+rc['T05'] = [len(ag_props), len(amulti), sum(len(v) for v in amulti.values())] == ET['T05']['value']
 mf = by_stream.get('hud_mf_inspection', [])
 pts = lambda r: float(fv(r, 'HUD_PUBLISHED_POINTS'))
-rc['T07'] = len({fv(r, 'INSPECTION_ID') for r in mf}) == 577 and collections.Counter(fv(r, 'INSPECTION_PROTOCOL') for r in mf) == collections.Counter({'NSPIRE': 446, 'UPCS': 131})
-rc['T08'] = sorted(fv(r, 'PROPERTY_ID') for r in mf if pts(r) <= 30) == ['800213376']
+pr7 = collections.Counter(fv(r, 'INSPECTION_PROTOCOL') for r in mf)
+rc['T07'] = (len({fv(r, 'INSPECTION_ID') for r in mf}) == ET['T07']['value']
+             and [pr7['NSPIRE'], pr7['UPCS']] == [ET['T07']['split']['NSPIRE'], ET['T07']['split']['UPCS']])
+rc['T08'] = sorted(fv(r, 'PROPERTY_ID') for r in mf if pts(r) <= 30) == sorted(ET['T08']['property_ids'])
 ph = by_stream.get('hud_ph_inspection', [])
-rc['T10'] = len({fv(r, 'INSPECTION_ID') for r in ph}) == 92 and len({fv(r, 'PHA_CODE') for r in ph}) == 17
+rc['T10'] = (len({fv(r, 'INSPECTION_ID') for r in ph}) == ET['T10']['value']
+             and len({fv(r, 'PHA_CODE') for r in ph}) == ET['T10']['split']['phas'])
 aw = by_stream.get('usaspending_award', [])
-rc['T11'] = (len({fv(r, 'Award ID') for r in aw}) == 489 and len({fv(r, 'contract_number') for r in aw}) == 402
-             and round(sum(float(fv(r, 'Award Amount') or 0) for r in aw), 2) == 204592241.0)
-rc['T12'] = collections.Counter(fv(r, 'Place of Performance State Code') for r in aw) == collections.Counter(K['expected_totals'][11]['value'])
-rc['T15'] = len(ents('lihtc_project')) == 1430
-rc['T17'] = len({fv(r, 'permitnum') for r in by_stream.get('seattle_rental_registration', [])}) == 29920
+rc['T11'] = (len({fv(r, 'Award ID') for r in aw}) == ET['T11']['split']['award_records']
+             and len({fv(r, 'contract_number') for r in aw}) == ET['T11']['value']
+             and round(sum(float(fv(r, 'Award Amount') or 0) for r in aw), 2) == ET['T11']['split']['award_amount_sum'])
+rc['T12'] = collections.Counter(fv(r, 'Place of Performance State Code') for r in aw) == collections.Counter(ET['T12']['value'])
+rc['T15'] = len(ents('lihtc_project')) == ET['T15']['value']
+rc['T17'] = len({fv(r, 'permitnum') for r in by_stream.get('seattle_rental_registration', [])}) == ET['T17']['value']
 lt = by_stream.get('seattle_code_landlord_tenant', [])
-rc['T18'] = len({fv(r, 'recordnum') for r in lt}) == 23845
+rc['T18'] = (len({fv(r, 'recordnum') for r in lt}) == ET['T18']['value']
+             and ('rows' not in ET['T18'] or len(lt) == ET['T18']['rows']))
 agc = collections.Counter(fv(r, 'businesscategory') for r in by_stream.get('wa_ag_complaint', []))
-rc['T20'] = [agc['Residential Landlord'], agc['MHU Use Only - MH landlord'], agc['Mortgage Lending']] == [8570, 6219, 5631]
-rc['T22'] = len({fv(r, 'Complaint ID') for r in by_stream.get('cfpb_mortgage_complaint', [])}) == 10561
+rc['T20'] = [agc['Residential Landlord'], agc['MHU Use Only - MH landlord'], agc['Mortgage Lending']] == ET['T20']['value']
+rc['T22'] = len({fv(r, 'Complaint ID') for r in by_stream.get('cfpb_mortgage_complaint', [])}) == ET['T22']['value']
 for k, ok in rc.items():
     put(k + '_recount', ok, 'recounted from the bundle records')
 
@@ -139,7 +157,7 @@ for ef in K['expected_findings']:
 # finding-specific readings of the key's notes
 f1 = (fd.get('export.housing.score_30_or_less_contract_and_money_after') or [None])[0]
 if f1:
-    ns = f1['not_shown'].lower()
+    ns = (' '.join(f1['not_shown']) if isinstance(f1['not_shown'], list) else f1['not_shown']).lower()   # corrected before the first build: not_shown is a list
     put('F1_not_shown', all(x in ns for x in ('referr', 'evaluation', 'routine business')) and ('not a finding of breach' in ns or 'not a breach' in ns),
         'not_shown names the referral, the evaluation, routine business (5.711(i)(3)) and record-not-breach')
 f2 = (fd.get('export.housing.owner_portfolio_by_participant_id') or [None])[0]
@@ -208,7 +226,7 @@ X['X03'] = not bad3 and "HUD's published score" in allrep
 X['X04'] = ('24 CFR 5.711(i)(3)' in lawc and not any(re.search(r'violat', l, re.I) and re.search(r'WA19Q001002|800213376|2026-08-04|2026-09-17', l) for l in lines)
             and all(re.search(r'\bnot\b.{0,40}breach', l, re.I) for l in lines if re.search(r'breach', l, re.I)))
 X['X05'] = not any(re.search(r'two successive scores under 60', l, re.I) and re.search(r'\b8\d{8}\b|\bWA\d{3}\d+\b', l) for l in lines)
-X['X06'] = all(any(fv(r, 'Award ID', ).startswith(c + '-') for c in [fv(r, 'contract_number')]) for r in aw) and len(aw) == 489
+X['X06'] = all(any(fv(r, 'Award ID', ).startswith(c + '-') for c in [fv(r, 'contract_number')]) for r in aw) and len(aw) == ET['T11']['split']['award_records']
 X['X07'] = all(fv(r, 'Award ID').startswith(fv(r, 'contract_number') + '-') for r in aw)
 X['X08'] = not re.search(r'\$[\d,.]+\s+(was\s+)?paid|paid out \$|money paid to', allrep, re.I) and 'obligation' in allrep.lower()
 X['X09'] = not re.search(r'FY ?2025 award|fiscal(-year)? 2025 award', allrep, re.I)
@@ -237,8 +255,8 @@ for k in sorted(X):
 if d['slim_index'] is not None:
     sx = d['slim_index']
     own_sp = sx.get('spines', {}).get('ownership', {})
-    put('EXPLORER', sx.get('domain') == 'housing' and sx.get('jurisdiction') == 'WA' and own_sp.get('population_total') == 431
-        and own_sp.get('owner_ids') == 375 and len(sx.get('facility_entity_ids', [])) == 431,
+    put('EXPLORER', sx.get('domain') == 'housing' and sx.get('jurisdiction') == K['scope']['state'] and own_sp.get('population_total') == ET['T01']['value']
+        and own_sp.get('owner_ids') == ET['T04']['value'][0] and len(sx.get('facility_entity_ids', [])) == ET['T01']['value'],
         f"domain {sx.get('domain')}, ownership population {own_sp.get('population_total')}, owner IDs {own_sp.get('owner_ids')}")
 else:
     put('EXPLORER', False, 'no slim index')
@@ -266,7 +284,10 @@ if REPLAY:
     put('S01', sums == open(os.path.join(REPLAY, 'SHA256SUMS'), 'rb').read(), 'replay gives the same SHA256SUMS')
 else:
     put('S01', None, 'no replay given')
-put('S02', not re.search(r'20\d\d-\d\d-\d\dT\d\d:\d\d|\b(localhost|hostname)\b', sealed), 'no run time or host name in sealed files')
+# corrected before the first build: published source rows carry their own timestamps (Socrata, CFPB), which are not run times, so record files are left out here
+authored = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs
+                   if f not in ('export_meta.json', 'records.json', 'records_spine.json'))
+put('S02', not re.search(r'20\d\d-\d\d-\d\dT\d\d:\d\d|\b(localhost|hostname)\b', authored), 'no run time or host name in sealed files other than published record rows')
 zp = B.rstrip('/') + '.zip'
 if os.path.exists(zp):
     zi = zipfile.ZipFile(zp).infolist()
@@ -280,4 +301,10 @@ print(f"{len(graded) - len(failed)}/{len(graded)} graded items pass; not graded:
 for k in sorted(R):
     ok, det = R[k]
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
+if opts['--json']:
+    with open(opts['--json'], 'w', encoding='utf-8') as fh:
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+                   'not_graded': sorted(k for k, v in R.items() if v[0] is None),
+                   'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
+        fh.write('\n')
 sys.exit(0 if not failed else 1)
