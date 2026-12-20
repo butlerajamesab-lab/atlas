@@ -120,7 +120,7 @@ th { background: #eef2f6; }
 .tag { display: inline-block; border: 1px solid #2b4a6f; color: #2b4a6f; border-radius: 3px; padding: 1pt 5pt; margin: 0 5pt 3pt 0; font-size: 8.5pt; }
 .lead { font-size: 10.2pt; line-height: 1.45; }
 .law { border-left: 3px solid #2b4a6f; background: #f6f8fa; padding: 4pt 8pt; margin: 3pt 0 6pt; font-size: 9pt; }
-table.src td, table.src th { font-size: 6.8pt; } table.src td.mono { font-size: 6.4pt; }
+table.src td, table.src th { font-size: 6.8pt; } table.src td.mono { font-size: 6.4pt; } table.src td.url { font-size: 6.2pt; word-break: break-all; }
 .words { white-space: pre-wrap; font-size: 8pt; border-left: 2px solid #9fb3c8; padding: 2pt 0 2pt 7pt; margin: 2pt 0 8pt; }
 """
 parts = ['@@COVER@@']
@@ -481,14 +481,14 @@ _cover = ("<div class='cover'>"
           + _ed + "</div>")
 parts.append('<h1>Sources</h1><p class="note">Every document the bundle carries, as listed in its document index, in file-name order. The fingerprint is the '
              'sha256 of the file; the record and the reports cite each document by the first twelve characters of it.</p>'
-             '<table class="src"><tr><th>File</th><th>From</th><th>Release</th><th>Fingerprint (sha256)</th></tr>'
-             + ''.join(f"<tr><td>{html.escape(d['file_name'])}</td><td>{html.escape(d.get('source_party') or '')}</td><td>{html.escape(str(d.get('release') or ''))}</td>"
+             '<table class="src"><tr><th>File</th><th>From</th><th>Where to get it</th><th>Release</th><th>Fingerprint (sha256)</th></tr>'
+             + ''.join(f"<tr><td>{html.escape(d['file_name'])}</td><td>{html.escape(d.get('source_party') or '')}</td><td class='url'>{html.escape(d.get('source_url') or '')}</td><td>{html.escape(str(d.get('release') or ''))}</td>"
                        f"<td class='mono'>{d['doc_id']}</td></tr>" for d in sorted(_DOCS, key=lambda d: (d['file_name'], d['doc_id'])))
              + '</table>')
 _man = json.load(open(os.path.join(B, 'manifest.json'), encoding='utf-8'))
 _bld = _man.get('builder') or {}
 parts.append('<h2>How to check this yourself</h2><ol>'
-             f'<li>Get the {len(_DOCS)} source files listed above, each from the address in the document index, and check that each matches its fingerprint.</li>'
+             f'<li>Get the {len(_DOCS)} source files listed above, each from the address in its Where to get it column (the address the document index gives), and check that each matches its fingerprint.</li>'
              f"<li>Run the bundle builder ({html.escape(str(_bld.get('builder_id', '')))}, version {html.escape(str(_bld.get('builder_version', '')))}, sha256 "
              f"{html.escape(str(_bld.get('builder_sha256', ''))[:16])}…) on them. It must produce the same seal, byte for byte.</li>"
              '<li>Run the shared checker on the bundle. All twelve end checks must pass. The answer-key grades for this bundle sit in the files beside it; '
