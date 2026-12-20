@@ -22,6 +22,13 @@ code records, state subsidies and tax breaks; evictions and the mortgage and for
   v0.1's numbers into the record recounts, so a restated key could not pass them). Grading the first Washington
   bundle (seal c3f552589161...): v0.1 70/72, failing only T18 and its recount; v0.2 72/72. Its record recounts and
   checks read the key; its traps (X01 to X16) are the Washington key's own, and each state's key will carry its own.
+  Two checks tightened after the code review on this pull request (2026-12-20): the privacy check now reads every
+  field name in every sealed data file and the manifest, not only the records (X16 says "any sealed file"); and X10
+  now requires each name or address match record itself, its spine rows and its records_spine rows to be labeled
+  shared_detail_not_identity and admin-only, with every match record covered, so an empty spine can no longer pass.
+  Proof: five altered copies of the bundle (a banned field on an entity, a banned field in records_spine, one match
+  record made public, every match spine row removed, one records_spine match row made public) each pass the earlier
+  grader and fail the fixed one on the right check. The sealed bundle still grades v0.1 70/72 and v0.2 72/72.
 
 Alexander's standing rule (2026-12-20 03:23 UTC): Washington is the proof set, and the same lane goes to every
 state. The builder (project files `export-format/tools/build_housing_bundle.py --state XX`) runs the national files

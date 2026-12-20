@@ -182,15 +182,28 @@ gmiss = [K['expected_gaps_must_name'][i][:60] for i, kws in enumerate(GAPKW) if 
 put('GAPS', not gmiss and len(GAPKW) == len(K['expected_gaps_must_name']), f'not named: {gmiss}')
 
 # ---------------------------------------------------------------- privacy (never_carried) and blocked names
-fields = {k for r in d['records'] for k in r['fields']}
+# every key in every sealed data file and the manifest, at any depth (X16: "any sealed file"; Codex review on PR 157)
+def _keys(o, out):
+    if isinstance(o, dict):
+        for k_, v_ in o.items():
+            out.add(k_); _keys(v_, out)
+    elif isinstance(o, list):
+        for v_ in o:
+            _keys(v_, out)
+fields = set()
+for _f in sorted(os.listdir(os.path.join(B, 'data'))):
+    if _f.endswith('.json'):
+        _keys(json.load(open(os.path.join(B, 'data', _f), encoding='utf-8')), fields)
+_keys(man, fields)
 BANF = {'owner_main_phone_number_text', 'owner_main_fax_number_text', 'owner_contact_email_text', 'mgmt_agent_main_phone_number',
         'mgmt_agent_main_fax_number', 'mgmt_contact_email_text', 'owner_address_line1', 'owner_address_line2', 'owner_zip_code',
         'owner_zip4_code', 'mgmt_agent_address_line1', 'mgmt_agent_address_line2', 'propertycontactname', 'businessstreetline1',
         'businessstreetline2', 'businesszip', 'geocode', 'ZIP code', 'description'}
 pf = sorted(fields & BANF)
-mht = [r for r in d['records'] if 'MH Tenant' in json.dumps(r['fields'])]
+mht = [r for r in d['records'] + (d['records_spine'] or []) if 'MH Tenant' in json.dumps(r['fields'])]
 sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
-put('PRIVACY', not pf and not mht and 'MHU Use Only - MH Tenant' not in sealed, f'banned fields {pf}; MH tenant rows {len(mht)}')
+put('PRIVACY', not pf and not mht and 'MHU Use Only - MH Tenant' not in sealed,
+    f'banned fields {pf} ({len(fields)} field names read across every data file and the manifest); MH tenant rows {len(mht)}')
 if opts['--blocked']:
     names = [n.strip().lower() for n in open(opts['--blocked'], encoding='utf-8') if n.strip() and not n.startswith('#')]
     low = sealed.lower()
@@ -230,9 +243,19 @@ X['X06'] = all(any(fv(r, 'Award ID', ).startswith(c + '-') for c in [fv(r, 'cont
 X['X07'] = all(fv(r, 'Award ID').startswith(fv(r, 'contract_number') + '-') for r in aw)
 X['X08'] = not re.search(r'\$[\d,.]+\s+(was\s+)?paid|paid out \$|money paid to', allrep, re.I) and 'obligation' in allrep.lower()
 X['X09'] = not re.search(r'FY ?2025 award|fiscal(-year)? 2025 award', allrep, re.I)
-lab = {r['stream'] for r in d['records'] if r.get('label') == 'shared_detail_not_identity'}
-sp_admin = d['spine'] is not None and all(x['visibility'] == 'admin' for x in d['spine'] if x['label'] == 'shared_detail_not_identity')
-X['X10'] = ({'owner_recipient_name_match', 'lihtc_hud_address_match', 'seattle_lt_hud_address_match'} <= lab and sp_admin
+# X10 checks the shared-detail records themselves, their spine and records_spine rows, and requires coverage, not an empty set (Codex review on PR 157)
+SDS = {'owner_recipient_name_match', 'lihtc_hud_address_match', 'seattle_lt_hud_address_match'}
+sd_recs = [r for r in d['records'] if r['stream'] in SDS or r.get('label') == 'shared_detail_not_identity']
+sd_ids = {r['record_id'] for r in sd_recs}
+lab = {r['stream'] for r in sd_recs if r.get('label') == 'shared_detail_not_identity'}
+rec_admin = bool(sd_recs) and all(r.get('label') == 'shared_detail_not_identity' and r.get('visibility') == 'admin' and r.get('visibility_reason')
+                                  for r in sd_recs)
+sp_sd = [x for x in (d['spine'] or []) if x['label'] == 'shared_detail_not_identity' or x['record_id'] in sd_ids]
+sp_admin = (bool(sp_sd) and all(x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' for x in sp_sd)
+            and {x['record_id'] for x in sp_sd} == sd_ids)
+rs_sd = [x for x in (d['records_spine'] or []) if x['record_id'] in sd_ids or x['stream'] in SDS]
+rs_admin = bool(rs_sd) and all(x['visibility'] == 'admin' for x in rs_sd) and {x['record_id'] for x in rs_sd} == sd_ids
+X['X10'] = (SDS <= lab and rec_admin and sp_admin and rs_admin
             and all(re.search(r'\bnot\b', l, re.I) for l in lines if re.search(r'same (property|owner|building)', l, re.I)))
 X['X11'] = (not any('atlas' in (x.get('source_party') or '').lower() for x in d['documents'])
             and not re.search(r'37,910 complaints|17,942 complaints', allrep))
