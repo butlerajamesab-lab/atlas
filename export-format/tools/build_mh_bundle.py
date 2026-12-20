@@ -89,6 +89,14 @@ v16 (0.16.0): written after key v0.18 was pushed, on Alexander's words of 2026-1
 should have a human readable easily readable synopsis attached to the front of the packet bundle"). One change: a plain-language
 synopsis, report/00-synopsis.md, inside the seal. Every line cites what it rests on (shared check 7) and every number in it is read
 from the sealed totals, findings and documents of this same build. Every v15 data file, total and report 01 to 04 is unchanged.
+v17 (0.17.0): written after key v0.19 was pushed (atlas 42d319e), on Alexander's wider-roster direction (2026-12-20 03:17 UTC) and
+his rule that WA is the proof set (03:23 UTC). One change: the NPPES organization provider numbers (entity type 2, active) whose
+primary business practice location is in Washington and that hold a NUCC mental health code in any taxonomy slot become their own
+population in a new explorer spine, 'provider_number', beside the CCN roster and never added to it. Each code's meaning is read from
+NUCC's code set 26.1 (a new document). A link row joins a provider number to a roster hospital only through the CMS hospital
+enrollment row (2026-11-12) that carries both the NPI and the CCN; the unit hospitals' rows that a link points to are carried in their
+own stream, cms_unit_hospital_enrollment. Totals T68 to T71, one gap, one report 01 section and the synopsis lines that name them.
+Every v16 record, quote, finding, law row and total T01 to T67 stays as sealed.
 
 Usage: python3 -I build_mh_bundle.py <inputs_dir> <private_dir> <out_dir>
   inputs_dir  : lane inputs (cms/, pdc/, law/, guidance/, api/)
@@ -123,7 +131,7 @@ K4 = {'drug_flag_rule': ('A Part D row is antipsychotic or opioid when its brand
                       'with FIRST to TWENTIETH written as 1ST to 20TH. City tokens with MT written MOUNT. Key = house number | street core | city. A match is a shared address, '
                       'labeled shared_detail, and is not proof that the person works there.')}
 b = Bundle('Mental health facilities, WA with national counts, CMS Q3 2026, with every reachable WA list', os.path.abspath(__file__),
-           'export.bundle_builder.mental_health_facilities', '0.16.0',
+           'export.bundle_builder.mental_health_facilities', '0.17.0',
            {'state': 'WA', 'national_beside': True, 'facility_kinds': ['psychiatric hospital (POS subtypes 04, 24, 25)', 'psychiatric residential treatment facility (iQIES provider type 4)'],
             'facility_kinds_v3': ['general and critical access hospitals with psychiatric unit beds (POS PSYCH_UNIT_BED_CNT above 0)', 'QCOR hospital CMS-2567 citations',
                                   'SAMHSA FindTreatment.gov records (self-reported)', 'WA DOH open-data facility credential rows (counts only)',
@@ -134,7 +142,7 @@ b = Bundle('Mental health facilities, WA with national counts, CMS Q3 2026, with
                                   'official-ID link records, address link records (shared_detail) and CMS-flagged Part D by-drug records for linked prescribers'],
             'facility_kinds_v6': ['individuals in the CMS owner file for the active WA psychiatric hospitals, named as CMS lists them (Alexander, 2026-12-18 19:40 UTC)',
                                   'owner-to-prescriber links by official ID (owner PAC ID to NPI through the Medicare provider enrollment file); same-name leads labeled shared_detail_not_identity'],
-            'answer_key': 'export.key.wa-mental-health-facilities-cms-2026q3 v0.6 (written and committed before this builder version; v0.1 and v0.2 stay frozen)'})
+            'answer_key': 'export.key.wa-mental-health-facilities-cms-2026q3 v0.21 (v0.19 written and pushed before this builder version, atlas 42d319e; corrections v0.20 09f5c98 and v0.21 4a86901; older keys stay frozen; until v17 this field still named v0.6)'})
 V4LABEL = {'label': 'facility_self_reported_unverified'}
 
 # ── documents ────────────────────────────────────────────────────────────
@@ -251,6 +259,8 @@ D('partdmeth', P('partd', 'MUP_DPR_RY26_20260421_Methodology_508.pdf'), 'cms_met
   'Medicare Part D Prescribers datasets, methodological overview, April 2026', '2026-12-18')
 D('nppes', P('nppes', 'NPPES_Data_Dissemination_December_2026_V2.zip'), 'cms_release_file', CMS, 'https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2026_V2.zip',
   'NPPES full replacement monthly file, December 2026 (members dated 2026-12-13)', '2026-12-18')
+D('nucc', P('nucc', 'nucc_taxonomy_261.csv'), 'code_set_csv', 'National Uniform Claim Committee', 'https://www.nucc.org/images/stories/CSV/nucc_taxonomy_261.csv',
+  'Health Care Provider Taxonomy code set, version 26.1', '2026-12-20', expect_sha='0615cce1dac2fae75e8a0497657fd3ad81f9505c829fb6129a6551583f4fe0fb')
 D('nh', P('nh', 'NH_ProviderInfo_Nov2026.csv'), 'cms_release_file', CMS, 'https://data.cms.gov/provider-data/dataset/4pq5-n9py',
   'Nursing home provider information, November 2026 release', '2026-12-18')
 PHL = 'Derived in the pharmacy lane (prescriber lane v2, key PRESCRIBER_LANE_KEY_v0.2, atlas a7c1783)'
@@ -742,9 +752,21 @@ zz = _zf.ZipFile(b.doc_paths['nppes'])
 mem = [n for n in zz.namelist() if re.fullmatch(r'npidata_pfile_\d+-\d+\.csv', n)][0]
 plm = [n for n in zz.namelist() if re.fullmatch(r'pl_pfile_\d+-\d+\.csv', n)][0]
 npp, npp_wa = {}, set()
+# v17: NPPES organization provider numbers with a NUCC mental health code, read in the same pass (key v0.19 provider_number spine)
+ORG_IN = ['261QM0801X', '261QM0850X', '261QM0855X', '273R00000X', '283Q00000X', '320800000X', '322D00000X', '323P00000X']
+ORG_LEFT = ['320600000X', '320700000X', '320900000X', '324500000X', '3245S0500X']
+ORG_KEEP = (['NPI', 'Entity Type Code', 'Provider Organization Name (Legal Business Name)', 'Provider Other Organization Name',
+             'Provider Other Organization Name Type Code', 'Provider Business Practice Location Address City Name',
+             'Provider Business Practice Location Address State Name', 'Provider Business Practice Location Address Postal Code',
+             'Provider Enumeration Date', 'Last Update Date', 'NPI Deactivation Date', 'NPI Reactivation Date']
+            + [f'Healthcare Provider Taxonomy Code_{i}' for i in range(1, 16)] + [f'Healthcare Provider Primary Taxonomy Switch_{i}' for i in range(1, 16)]
+            + ['Is Organization Subpart', 'Parent Organization LBN', 'Certification Date'])
+_mdy = lambda s: (s[6:10] + s[0:2] + s[3:5]) if len(s) == 10 else ''
+org_wa, org_left, org_inactive = {}, collections.Counter(), 0
 with zz.open(mem) as fh:
     rd = csv.reader(_io.TextIOWrapper(fh, encoding='utf-8', newline='')); hdr = next(rd); ix = {k: i for i, k in enumerate(hdr)}
     tc = [ix[f'Healthcare Provider Taxonomy Code_{i}'] for i in range(1, 16)]
+    tsw = [ix[f'Healthcare Provider Primary Taxonomy Switch_{i}'] for i in range(1, 16)]
     for r in rd:
         if r[ix['Entity Type Code']] == '1':
             hit = [t for t in TAX3 if t in {r[c] for c in tc}]
@@ -752,6 +774,20 @@ with zz.open(mem) as fh:
                 npp[r[ix['NPI']]] = hit
                 if r[ix['Provider Business Practice Location Address State Name']] == 'WA':
                     npp_wa.add(r[ix['NPI']])
+        elif r[ix['Entity Type Code']] == '2' and r[ix['Provider Business Practice Location Address State Name']] == 'WA':
+            held_ = {r[c] for c in tc if r[c]}
+            if not (held_ & set(ORG_IN + ORG_LEFT)):
+                continue
+            d_, a_ = _mdy(r[ix['NPI Deactivation Date']]), _mdy(r[ix['NPI Reactivation Date']])
+            if d_ and not (a_ and a_ >= d_):
+                org_inactive += 1
+                continue
+            if held_ & set(ORG_IN):
+                if r[ix['NPI']] in org_wa:
+                    raise core.BuildError('NPI repeated in the NPPES file: ' + r[ix['NPI']])
+                org_wa[r[ix['NPI']]] = ({k: r[ix[k]] for k in ORG_KEEP}, any(r[c] in ORG_IN and r[s] == 'Y' for c, s in zip(tc, tsw)))
+            else:
+                org_left.update(held_ & set(ORG_LEFT))
 with zz.open(plm) as fh:
     rd = csv.reader(_io.TextIOWrapper(fh, encoding='utf-8', newline='')); hdr = next(rd); ix = {k: i for i, k in enumerate(hdr)}
     for r in rd:
@@ -1117,6 +1153,57 @@ b.total('T67', 'Explorer files (directory spine): address matches between a list
         [len(_dir_pairs), len(_dir_pairs), len({c for c, _ in _dir_pairs.values()})], 'rows; listings; hospitals (CCN)',
         "the address key (Street line 1 and city) of a listing equals a roster hospital's POS ST_ADR and CITY_NAME key; a shared detail, never a join", ['samhsa', 'pos'])
 
+# v17 (key v0.19): NPPES organization provider numbers holding a NUCC mental health code, their own population (the 'provider_number' spine)
+if org_inactive:
+    raise core.BuildError('a deactivated organization row carried details; key v0.19 expects none')
+NUCC = {r['Code']: r for r in rows(b.doc_paths['nucc'])}
+if any(c not in NUCC for c in ORG_IN + ORG_LEFT):
+    raise core.BuildError('a code of key v0.19 is not in the NUCC code set')
+nucc_name = lambda c: ' '.join(x for x in (NUCC[c]['Classification'].strip(), NUCC[c]['Specialization'].strip()) if x)   # as key v0.19 writes T71
+nucc_read = lambda c: NUCC[c]['Classification'].strip() + (f" ({NUCC[c]['Specialization'].strip()})" if NUCC[c]['Specialization'].strip() else '')
+ORG_STREAM, ORG_LABEL, ENR_UNIT = 'nppes_org_wa_mh', 'provider_entered_in_nppes', 'cms_unit_hospital_enrollment'
+b.columns_kept[ORG_STREAM] = ORG_KEEP + ['(no street lines, mailing address, telephone or fax, authorized official, license number slots, EIN or parent TIN)']
+b.columns_kept[ENR_UNIT] = ENR_KEEP + ['(the enrollment rows of general hospitals with psychiatric unit beds that a provider_number link row points to)']
+org_rec = {}
+for n_ in sorted(org_wa):
+    f_, _prim = org_wa[n_]
+    org_rec[n_] = b.record(ORG_STREAM, 'NPPES full replacement monthly file, December 2026 (members dated 2026-12-13)', n_, 'npi',
+                           f_['Provider Organization Name (Legal Business Name)'], f_, 'nppes', extra={'label': ORG_LABEL})
+_roster33 = set(wa) | set(unit)
+_pn_pairs = {}   # record id of the enrollment row -> (NPI, CCN, organization name on that row)
+for r in rows(b.doc_paths['enr']):
+    if r['NPI'] in org_wa and r['CCN'] in _roster33:
+        f_ = {k: r[k] for k in ENR_KEEP}
+        if r['CCN'] in wa:
+            held_ = [x for x in wa_enr.get(r['CCN'], []) if b.rec_by_id[x]['fields'] == f_]
+            if len(held_) != 1:
+                raise core.BuildError('a provider-number link at a psychiatric hospital has no single held enrollment record: ' + r['NPI'] + ' ' + r['CCN'])
+            rid_ = held_[0]
+        else:
+            rid_ = b.record(ENR_UNIT, '2026-11-12', r['CCN'], 'cms_ccn', unit[r['CCN']][0]['FAC_NAME'], f_, 'enr')
+        if rid_ in _pn_pairs:
+            raise core.BuildError('one enrollment record would carry two provider-number links')
+        _pn_pairs[rid_] = (r['NPI'], r['CCN'], r['ORGANIZATION NAME'])
+_pn_ids = sorted('npi:' + n_ for n_ in org_wa)
+_t68 = [len(org_wa), sum(1 for _, p_ in org_wa.values() if p_), sum(1 for _, p_ in org_wa.values() if not p_)]
+b.total('T68', 'NPPES organization provider numbers (entity type 2, active, December 2026 file) whose primary business practice location is in Washington and that hold '
+        f"a NUCC mental health code ({', '.join(ORG_IN)}) in any of the 15 taxonomy slots, their own population (never added to the roster): provider numbers / "
+        'with a mental health code as the primary taxonomy / with one only in another slot',
+        _t68, 'organization provider numbers (NPI)',
+        'Entity Type Code 2; Provider Business Practice Location Address State Name WA; no deactivation date, or a reactivation on or after it; a code counts in '
+        'any taxonomy slot; primary = such a code with Healthcare Provider Primary Taxonomy Switch Y; secondary practice locations are not used', ['nppes', 'nucc'])
+b.total('T69', 'Explorer files (provider_number spine): official-ID links from a T68 provider number to a roster hospital through a CMS hospital enrollment row '
+        '(2026-11-12) that carries both the NPI and the CCN: rows / provider numbers / hospitals (CCN)',
+        [len(_pn_pairs), len({v[0] for v in _pn_pairs.values()}), len({v[1] for v in _pn_pairs.values()})], 'rows; provider numbers (NPI); hospitals (CCN)',
+        'an enrollment row whose NPI is a T68 provider number and whose CCN is one of the 33 roster hospitals (T29); never by name or address', ['nppes', 'enr'])
+b.total('T70', f"T68 provider numbers by NUCC mental health code, in the order {', '.join(ORG_IN)} (a provider number that holds several codes is counted under each)",
+        [sum(1 for f_, _ in org_wa.values() if c in {f_[f'Healthcare Provider Taxonomy Code_{i}'] for i in range(1, 16)}) for c in ORG_IN],
+        'organization provider numbers (NPI) per code', 'codes as NUCC names them in code set 26.1', ['nppes', 'nucc'])
+b.total('T71', f"Washington organization provider numbers left out of T68 because they hold only codes outside it, by code, in the order {', '.join(ORG_LEFT)} "
+        f"(NUCC: {'; '.join(nucc_name(c) for c in ORG_LEFT)}); counted under each such code they hold; in no other total",
+        [org_left[c] for c in ORG_LEFT], 'organization provider numbers (NPI) per code',
+        'residential treatment for developmental or physical disability and substance use rehabilitation are not mental health codes in NUCC\'s own names', ['nppes', 'nucc'])
+
 # ── findings ─────────────────────────────────────────────────────────────
 F = {}
 F['deemed'] = b.finding(
@@ -1249,6 +1336,10 @@ GP['drwfac'] = b.gap('not_published', 'Disability Rights Washington publishes re
                      ['investigation findings for each facility'], 'Disability Rights Washington, by request')
 GP['nppesself'] = b.gap('not_in_file', 'NPPES practice addresses are entered by the provider and not checked against where the person works',
                         'The address matches (T48, T49) are shared details only', ['where each prescriber practices'], 'none public')
+GP['nppescode'] = b.gap('not_in_file', "Whether the state licensed each organization for the mental health care its NPPES code names: the NPPES file carries the codes the "
+                        'organization entered, not a state license check',
+                        'T68 counts organizations by the codes they entered in NPPES', ['whether an organization holding a mental health code is licensed by the state for that care'],
+                        "the state's licensing lists (in Washington, the Department of Health's behavioral health agency licenses)")
 GP['wardrx'] = b.gap('not_published', 'Drugs given on the ward at a psychiatric hospital: no public file shows them',
                      'Medicare pays one daily rate that includes drugs (42 CFR 412.402 and 409.10(a)(5)); Part D (T46) covers outpatient and discharge prescriptions only',
                      ['which drugs are given on the ward, how often'], 'hospital records, by records request (Request 3 draft for the state hospitals)')
@@ -1372,6 +1463,23 @@ def r01():
         if any(t in f['Service Setting'] for t in ('Hospital inpatient', 'Residential')):
             nm_ = f['name1'] + (' / ' + f['name2'] if f['name2'] else '')
             out.append(f"| {nm_} | {f['city']} | {f['Facility Type'] or 'not listed'} | {f['Service Setting']} | {f['License/Certification/Accreditation'] or 'not listed'} | {RI(rid)} |")
+    # v17 (key v0.19): the provider-number population, its link rows and its plain limits
+    _t = {t_['id']: t_['value'] for t_ in b.totals}
+    _fac = lambda c_: (wa.get(c_) or unit.get(c_))[0]['FAC_NAME']
+    out += ['', '## Organization provider numbers (NPPES), their own population (T68 to T71)', '',
+            f"- {_t['T68'][0]:,} organization provider numbers in the national provider registry (NPPES) have their primary practice location in Washington and hold a mental health code from the National Uniform Claim Committee's code set. They are their own population: they and the 33 hospitals, the prescribers and the SAMHSA listings are never added together. {DI('nppes')} {DI('nucc')}",
+            f"- A code counts in any taxonomy slot: {_t['T68'][1]:,} hold one as their primary taxonomy and {_t['T68'][2]:,} hold one only in another slot. {DI('nppes')} {DI('nucc')}",
+            f"- A provider number is tied to a hospital only by a CMS enrollment row that carries both the NPI and the CCN, never by name or address: {_t['T69'][1]} provider numbers reach {_t['T69'][2]} of the 33 hospitals this way, one row each. {DI('enr')} {DI('nppes')}",
+            f"- The codes are entered by the organization itself when it registers in NPPES. A code is not a state license, and no file here says what care the state licensed each organization to give. {DI('nppes')} [G:{S(GP['nppescode'])}]",
+            f"- NPPES's secondary practice locations are not used: an organization is placed only by its primary business practice location. {DI('nppes')}",
+            f"- A provider number with no link row may still work with a hospital; a missing link row proves nothing either way. {DI('enr')} [G:{S(GP['nppescode'])}]", '',
+            f'| NUCC code | Classification (NUCC) | Specialization (NUCC) | Provider numbers | Documents ({DI("nppes")} {DI("nucc")}) |', '|---|---|---|---|---|']
+    for c_, v_ in zip(ORG_IN, _t['T70']):
+        out.append(f"| {c_} | {NUCC[c_]['Classification'].strip()} | {NUCC[c_]['Specialization'].strip() or 'none'} | {v_:,} | {DI('nppes')} {DI('nucc')} |")
+    out += ['', f"- Left out because they hold only codes that NUCC names for developmental or physical disability or for substance use, counted under each such code: " + '; '.join(f"{c_} {nucc_read(c_)}, {v_:,}" for c_, v_ in zip(ORG_LEFT, _t['T71'])) + f". {DI('nppes')} {DI('nucc')}", '',
+            f'| NPI | Organization name (NPPES) | CCN | Hospital (CMS) | Enrollment ID | Records ({DI("nppes")} {DI("enr")}) |', '|---|---|---|---|---|---|']
+    for rid_, (npi_, ccn_, onm_) in sorted(_pn_pairs.items(), key=lambda x: (x[1][0], x[1][1])):   # NPI, then CCN (key v0.19 spine_row order; X46)
+        out.append(f"| {npi_} | {b.rec_by_id[org_rec[npi_]]['fields']['Provider Organization Name (Legal Business Name)']} | {ccn_} | {_fac(ccn_)} | {b.rec_by_id[rid_]['fields']['ENROLLMENT ID']} | {RI(org_rec[npi_])} {RI(rid_)} |")
     out += ['', '## WA DOH open data: facility credential rows (T38, T39; partial)', '',
             "- The file holds only credentials entered in DOH's newer system, and each row names a placeholder or an applicant, never the facility. Applicants' names are never carried; only counts are." + f" {DI('dohmeta')} [G:{S(GP['dohnames'])}]", '',
             f'| Credential type | Status | Credential rows | Records ({DI("doh")}) |', '|---|---|---|---|']
@@ -1566,10 +1674,10 @@ def r00():
          '_A plain-language summary of this bundle. Every line ends with the code of the document, finding or gap it rests on; the readable editions print it without the codes._',
          '', '## Scope', '',
          f"- The {V('T29')[2]} Washington hospitals with Medicare-certified psychiatric beds: {V('T29')[0]} psychiatric hospitals with {n(V('T03'))} beds, and {V('T29')[1]} general and critical access hospitals with {n(V('T28')[1])} psychiatric unit beds. {D('T29', 'T03', 'T28')}",
-         f"- Beside them, each counted on its own and never added together: {n(V('T53')[0])} Washington prescribers with Medicare Part D claims in 2024, and {n(V('T66')[0])} listings that providers reported themselves to SAMHSA's national treatment directory. {D('T53', 'T66')}",
+         f"- Beside them, each counted on its own and never added together: {n(V('T53')[0])} Washington prescribers with Medicare Part D claims in 2024, {n(V('T66')[0])} listings that providers reported themselves to SAMHSA's national treatment directory, and {n(V('T68')[0])} organization provider numbers that hold a mental health code in the national provider registry (NPPES). {D('T53', 'T66', 'T68')}",
          f"- Past the hospitals: the state's court-ordered reports on people held in jail while they wait for competency services, and the published reports of Disability Rights Washington. {D('T40', 'T44')}",
          '', '## Sources', '',
-         f"- {len(b.documents)} source documents from federal agencies (CMS, the HHS Inspector General, SAMHSA) and Washington state offices (DSHS, the Department of Health), read between {rd[0]} and {rd[-1]}, with {len(b.law)} law and rule texts quoted word for word. Each document is listed with its fingerprint in report 04. [D:{S(pos_doc)}] {LQ('42 CFR 412.433(d)')}",
+         f"- {len(b.documents)} source documents from federal agencies (CMS, the HHS Inspector General, SAMHSA), Washington state offices (DSHS, the Department of Health) and the National Uniform Claim Committee's provider code set, read between {rd[0]} and {rd[-1]}, with {len(b.law)} law and rule texts quoted word for word. Each document is listed with its fingerprint in report 04. [D:{S(pos_doc)}] {LQ('42 CFR 412.433(d)')}",
          '', '## Method', '',
          f"- Records are set side by side only on official IDs: CMS's hospital number (CCN), the national provider number (NPI), and CMS's owner and enrollment IDs. {D('T50', 'T57')}",
          f"- Numbers are counts and values copied as each agency published them. This bundle adds no marks of its own and puts no hospital ahead of another. {D('T14')}",
@@ -1615,6 +1723,7 @@ def r00():
          f"- DSHS's contempt fines for October 2026 came to ${n(V('T41')[5])}, for people waiting in jail for competency evaluations. {D('T41')}",
          f"- Disability Rights Washington, the state's protection and advocacy system, has {V('T44')[0]} report pages; {V('T44')[2]} of its reports name {V('T44')[3]} Washington hospitals with psychiatric beds, by the name CMS lists. {D('T44')} {G('drwfac')}",
          f"- CMS lists {V('T15')[3]} psychiatric residential treatment facilities in Washington; youth residential settings here sit under state law. {D('T15')} {G('prtfwa')}",
+         f"- {n(V('T68')[0])} organization provider numbers in Washington hold a mental health code they entered in the national provider registry. {V('T69')[2]} of the {V('T29')[2]} hospitals are tied to one of them by a CMS enrollment row that carries both numbers. {D('T68', 'T69')} {G('nppescode')}",
          '', '## What public files cannot show', '',
          f"- Which inspection citations involve a drug used as chemical restraint: the citation codes don't say. {G('48225')}",
          f"- Which drugs are given on the ward, and how often. {G('wardrx')}",
@@ -1627,6 +1736,7 @@ def r00():
          f"- State licensing and complaint records: the Department of Health's site refuses scripted reads. {G('doh')}",
          f"- Jail-by-jail mental health records: DSHS publishes totals by state hospital and county. {G('jails')}",
          f"- Which SAMHSA listing is which hospital or state license. {G('samhsaid')}",
+         f"- Whether the state licensed each organization for the mental health care its provider code names. {G('nppescode')}",
          f"- An empty field or a missing row never means nothing happened. {G('ipfqr')}"]
     return o
 
@@ -1669,9 +1779,15 @@ def _dir_links(r):
         c_, nm_ = _dir_pairs[r['record_id']]
         return [('ccn', c_, c_, nm_, 'shared_detail_not_identity', 'name_only')]
     return []
+def _pn_links(r):
+    # v17: one public row per enrollment record that carries both a T68 NPI and a roster CCN; keyed by the NPI, entity = the CCN, named as the enrollment row names the organization
+    if r['record_id'] in _pn_pairs:
+        npi_, ccn_, onm_ = _pn_pairs[r['record_id']]
+        return [('npi', npi_, ccn_, onm_, 'official_id', None)]
+    return []
 _parts = slice_parts(b.name, _t29, 'hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)', b.records, b.findings, b.quotes,
                      list(b.entities.values()), OWNER_STREAMS, name_only=_name_only,
-                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl_links}, {'spine_id': 'prescriber', 'links': _presc_links}, {'spine_id': 'money', 'links': _money_links}, {'spine_id': 'directory', 'links': _dir_links}],
+                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl_links}, {'spine_id': 'prescriber', 'links': _presc_links}, {'spine_id': 'money', 'links': _money_links}, {'spine_id': 'directory', 'links': _dir_links}, {'spine_id': 'provider_number', 'links': _pn_links}],
                      populations={'exclusions': {'population_total': len(pd_lane), 'population_unit': 'WA prescribers with Medicare Part D claims in 2024 (NPI) (T53)'},
                                   'prescriber': {'population_total': _t29, 'population_unit': 'hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)'},
                                   'money': {'population_total': _t29, 'population_unit': 'hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)'},
@@ -1679,12 +1795,17 @@ _parts = slice_parts(b.name, _t29, 'hospitals (CCN) with Medicare-certified inpa
                                                 'population_ids': sorted('samhsa:' + r_ for r_ in _dir_ids),
                                                 'population_id_basis': "this bundle's record id; SAMHSA publishes no facility ID",
                                                 'population_entities': len(_dir_ents),
-                                                'population_entities_unit': 'distinct name+address entities (listed name, second name, street and city)'}},
-                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v15, seal 558655f9470b67348dbbabf0bcd02426bc6685f1f786f656bc4fb05a7bec0077',
+                                                'population_entities_unit': 'distinct name+address entities (listed name, second name, street and city)'},
+                                  'provider_number': {'population_total': len(_pn_ids), 'population_unit': 'organization provider numbers (NPPES) holding a NUCC mental health code in any taxonomy slot',
+                                                      'population_ids': _pn_ids,
+                                                      'population_id_basis': 'the NPI (NPPES organization provider number)',
+                                                      'primary_figure': _t68[1],
+                                                      'primary_figure_unit': 'of them with a mental health code as the primary taxonomy (a figure, not a population)'}},
+                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v16, seal 3a91b6748337ef00516d9fdc0c9076644a6894b9336fe8dca99a333706d5ab67',
                                   'facility_entity_ids': sorted(set(wa) | set(unit)),
                                   'totals': b.totals, 'gaps': [{k_: g_[k_] for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g_ in sorted(b.gaps, key=lambda x: x['gap_id'])]})
-res = b.write(OUT, reports, {'supersedes': 'wa-mental-health-facilities-cms-2026q3-v15, seal 558655f9470b67348dbbabf0bcd02426bc6685f1f786f656bc4fb05a7bec0077',
-                             'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json, data/spine.json, data/records_spine.json. Records are the v6 records unchanged plus the LEIE rows of the exclusions spine. The slim index declares facility_entity_ids, the hospitals facility_total counts, and the population of each spine (ownership: the hospitals; exclusions: the WA Part D prescribers). The exclusions spine holds the LEIE record and the Part D record of each excluded prescriber; records_spine carries the release of each record. The prescriber spine holds one row per official-ID link record at a roster hospital (T50, T63), keyed by NPI; its population is the roster. The money spine holds one row per FY2024 hospital cost report record (T26, T65, T64), keyed by CCN; the reports of the general hospitals cover the whole hospital, not the psychiatric unit alone; its population is the roster.', 'record_columns_note': 'No star rating, overall rating, readmission category or comparison column is carried: exports carry facts, not scores.',
+res = b.write(OUT, reports, {'supersedes': 'wa-mental-health-facilities-cms-2026q3-v16, seal 3a91b6748337ef00516d9fdc0c9076644a6894b9336fe8dca99a333706d5ab67',
+                             'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json, data/spine.json, data/records_spine.json. Records are the v6 records unchanged plus the LEIE rows of the exclusions spine. The slim index declares facility_entity_ids, the hospitals facility_total counts, and the population of each spine (ownership: the hospitals; exclusions: the WA Part D prescribers). The exclusions spine holds the LEIE record and the Part D record of each excluded prescriber; records_spine carries the release of each record. The prescriber spine holds one row per official-ID link record at a roster hospital (T50, T63), keyed by NPI; its population is the roster. The money spine holds one row per FY2024 hospital cost report record (T26, T65, T64), keyed by CCN; the reports of the general hospitals cover the whole hospital, not the psychiatric unit alone; its population is the roster. The provider_number spine (v17) holds one row per CMS enrollment record that carries both an NPI of the T68 provider numbers and a roster CCN (T69), keyed by NPI; its population is the T68 provider numbers, never added to the roster.', 'record_columns_note': 'No star rating, overall rating, readmission category or comparison column is carried: exports carry facts, not scores.',
                              'individuals_note': 'Individual owners of the active WA psychiatric hospitals are carried as CMS lists them, without street address or ZIP. Other owner-file individuals appear only when linked to a WA prescriber by official ID or kept as a labeled same-name lead. The owner-name screen runs outside the bundle.',
                              'prescribers_note': 'Every WA prescriber with Part D claims in 2024 is carried, named as CMS publishes the row; a prescriber is linked to an owner-file individual only by official ID. Prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'}, extra_files=_parts)
 print(json.dumps(res, indent=1))
