@@ -70,3 +70,38 @@ test('people surfaces are the UI pages, public files and /ui-api only', () => {
   assert.equal(is_atlas_people_surface('POST', '/scheduler/bridge-drain'), false);
   assert.equal(is_atlas_people_surface('GET', '/operator-api/status'), false);
 });
+
+// Login plan step 5: the admin's own Lighthouse sign-in opens the control routes.
+import { create_lighthouse_admin_check, require_control_or_lighthouse_admin } from '../src/atlas-signin-gate.js';
+
+async function serve_control(env) {
+  const app = express();
+  const token_check = (req, res, next) => (req.get('authorization') === 'Bearer machine-key' ? next() : res.status(401).json({ error: 'Unauthorized' }));
+  app.use(require_control_or_lighthouse_admin(token_check, create_lighthouse_admin_check(env, fake_supabase)));
+  app.get('/reservoir-api/streams', (_req, res) => res.json({ streams: [] }));
+  const server = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
+  return { base: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((r) => server.close(r)) };
+}
+
+test('control routes: the admin session opens them, other accounts and no session do not, machines keep the key', async () => {
+  const { base, close } = await serve_control({ ...ENV_ON, LIGHTHOUSE_ADMIN_USER_IDS: 'user-1' });
+  try {
+    const url = `${base}/reservoir-api/streams`;
+    assert.equal((await fetch(url, { headers: { cookie: session_cookie('good-token') } })).status, 200);
+    assert.equal((await fetch(url)).status, 401);
+    assert.equal((await fetch(url, { headers: { cookie: session_cookie('expired') } })).status, 401);
+    assert.equal((await fetch(url, { headers: { authorization: 'Bearer machine-key' } })).status, 200);
+    assert.equal((await fetch(url, { headers: { authorization: 'Bearer wrong', cookie: session_cookie('good-token') } })).status, 401);
+  } finally { await close(); }
+});
+
+test('control routes: a signed-in account that is not on the admin list is refused; unset list = key only', async () => {
+  let served = await serve_control({ ...ENV_ON, LIGHTHOUSE_ADMIN_USER_IDS: 'someone-else' });
+  try {
+    assert.equal((await fetch(`${served.base}/reservoir-api/streams`, { headers: { cookie: session_cookie('good-token') } })).status, 401);
+  } finally { await served.close(); }
+  served = await serve_control(ENV_ON);
+  try {
+    assert.equal((await fetch(`${served.base}/reservoir-api/streams`, { headers: { cookie: session_cookie('good-token') } })).status, 401);
+  } finally { await served.close(); }
+});

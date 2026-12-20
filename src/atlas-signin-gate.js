@@ -1,6 +1,7 @@
 // Atlas's use of the shared Lighthouse sign-in gate (login plan step 4).
 // Off unless ATLAS_REQUIRE_LIGHTHOUSE_SIGNIN is exactly "true".
 import {
+  access_token_from_cookies,
   create_lighthouse_signin_gate,
   create_session_verifier,
   lighthouse_signin_gate_config,
@@ -37,4 +38,41 @@ export function atlas_signin_middleware(env = process.env, fetch_impl = globalTh
     verify: config.enabled ? create_session_verifier(config, fetch_impl) : async () => null
   });
   return lighthouse_signin_middleware(gate);
+}
+
+// Login plan step 5: the admin areas (everything behind ATLAS_CONTROL_TOKEN)
+// also open for Alexander's own Lighthouse sign-in, so he no longer pastes the
+// key. Off unless the sign-in switch is on AND LIGHTHOUSE_ADMIN_USER_IDS names
+// at least one Lighthouse account id. Machines keep using the bearer token.
+export function lighthouse_admin_user_ids(env = process.env) {
+  return new Set(String(env.LIGHTHOUSE_ADMIN_USER_IDS ?? '')
+    .split(',').map((id) => id.trim()).filter(Boolean));
+}
+
+export function create_lighthouse_admin_check(env = process.env, fetch_impl = globalThis.fetch) {
+  const config = lighthouse_signin_gate_config(ATLAS_SIGNIN_SITE, env);
+  const admins = lighthouse_admin_user_ids(env);
+  if (!config.enabled || !config.configured || admins.size === 0) return async () => false;
+  const verify = create_session_verifier(config, fetch_impl);
+  return async function is_lighthouse_admin(req) {
+    const token = access_token_from_cookies(req.headers?.cookie, config.cookie_name);
+    if (!token) return false;
+    const user = await verify(token);
+    return Boolean(user && admins.has(user.id));
+  };
+}
+
+/** Bearer token for machines, or Alexander's Lighthouse sign-in, else the token check's own answer. */
+export function require_control_or_lighthouse_admin(require_token, is_lighthouse_admin) {
+  return async function control_or_admin(req, res, next) {
+    const authorization = req.get?.('authorization') ?? req.headers?.authorization;
+    if (!authorization) {
+      try {
+        if (await is_lighthouse_admin(req)) return next();
+      } catch {
+        // Fall through to the token check, which refuses.
+      }
+    }
+    return require_token(req, res, next);
+  };
 }

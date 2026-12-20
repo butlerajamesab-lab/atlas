@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import { atlas_signin_middleware } from './atlas-signin-gate.js';
+import { atlas_signin_middleware, create_lighthouse_admin_check, require_control_or_lighthouse_admin } from './atlas-signin-gate.js';
 import { ingestRouter } from './routes/ingest.js';
 import { streamsRouter } from './routes/streams.js';
 import { investigationsRouter } from './routes/investigations.js';
@@ -80,7 +80,12 @@ app.get('/health', (_req, res) => {
 
 app.get('/favicon.ico', (_req, res) => res.status(204).end());
 
-const requireControl = requireBearerToken('ATLAS_CONTROL_TOKEN');
+// Login plan step 5: Alexander's Lighthouse sign-in also opens the control
+// routes when LIGHTHOUSE_ADMIN_USER_IDS is set; machines keep the bearer token.
+const requireControl = require_control_or_lighthouse_admin(
+  requireBearerToken('ATLAS_CONTROL_TOKEN'),
+  create_lighthouse_admin_check(),
+);
 const requireIngest = requireBearerToken('ATLAS_INGEST_TOKEN');
 
 app.use('/v1/ingest', requireIngest);

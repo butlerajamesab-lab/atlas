@@ -4,6 +4,7 @@
 // writes, promotes, or attaches; those doors stay governed.
 
 let rvToken = '';
+let rvUnlocked = false;
 let rvCurrentStream = null;
 let rvBeforeStack = [];
 let rvCurrentBefore = null;
@@ -20,8 +21,10 @@ function esc(value) {
 }
 
 async function rvFetch(path) {
+  // With no pasted key the browser's Lighthouse sign-in is used instead
+  // (login plan step 5); the server decides whether it is the admin's.
   const response = await fetch(path, {
-    headers: { authorization: `Bearer ${rvToken}` },
+    headers: rvToken ? { authorization: `Bearer ${rvToken}` } : {},
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -178,6 +181,7 @@ $('rvUnlock').addEventListener('click', async () => {
   $('rvError').textContent = '';
   try {
     await loadCensus();
+    rvUnlocked = true;
     $('rvLock').hidden = true;
     $('rvMain').hidden = false;
   } catch (error) {
@@ -189,7 +193,7 @@ $('rvUnlock').addEventListener('click', async () => {
 });
 
 $('rvRefresh').addEventListener('click', async () => {
-  if (!rvToken) return;
+  if (!rvUnlocked) return;
   try {
     if (rvCurrentStream) await loadRecords(rvCurrentStream, rvCurrentBefore);
     else await loadCensus();
@@ -197,3 +201,15 @@ $('rvRefresh').addEventListener('click', async () => {
     $('rvError').textContent = error.message;
   }
 });
+
+// Login plan step 5: if Alexander is signed in to Lighthouse, open without the key.
+(async () => {
+  try {
+    await loadCensus();
+    rvUnlocked = true;
+    $('rvLock').hidden = true;
+    $('rvMain').hidden = false;
+  } catch {
+    setState('LOCKED', false);
+  }
+})();
