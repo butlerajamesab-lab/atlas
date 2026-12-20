@@ -78,6 +78,13 @@ Prism lane). One change: the FY2024 cost reports of the 24 general hospitals wit
 money spine covers 33 of the 33 roster hospitals. They carry Worksheet A column 7 of lines 15, 73 and 40 (the form's
 Subprovider - IPF, quoted). T64 restated, T65, the money section restated; the not-carried gap closes and one gap
 says the amounts cover the whole hospital. Every v13 record is kept.
+v15 (0.15.0): written after key v0.17 was committed (atlas dc014da), on Alexander's wider-roster direction (2026-12-20
+03:17 UTC) and the Prism lane's key explorer-directory-listings 0.1 (prism 5186521). One change: the 328 SAMHSA
+FindTreatment listings sealed since v3 become their own population in a new explorer spine, 'directory', beside the
+33-hospital CCN roster and never added to it. SAMHSA publishes no facility ID, so a listing's population id is this
+bundle's record id ('samhsa:' + record_id) and no listing is joined to a hospital. The only directory spine rows are
+address matches (the address key above) to roster hospitals: admin, shared_detail_not_identity, counted in no total.
+Totals T66 and T67 and one report section. Records, quotes, gaps and totals T01 to T65 are v14's.
 
 Usage: python3 -I build_mh_bundle.py <inputs_dir> <private_dir> <out_dir>
   inputs_dir  : lane inputs (cms/, pdc/, law/, guidance/, api/)
@@ -112,7 +119,7 @@ K4 = {'drug_flag_rule': ('A Part D row is antipsychotic or opioid when its brand
                       'with FIRST to TWENTIETH written as 1ST to 20TH. City tokens with MT written MOUNT. Key = house number | street core | city. A match is a shared address, '
                       'labeled shared_detail, and is not proof that the person works there.')}
 b = Bundle('Mental health facilities, WA with national counts, CMS Q3 2026, with every reachable WA list', os.path.abspath(__file__),
-           'export.bundle_builder.mental_health_facilities', '0.14.0',
+           'export.bundle_builder.mental_health_facilities', '0.15.0',
            {'state': 'WA', 'national_beside': True, 'facility_kinds': ['psychiatric hospital (POS subtypes 04, 24, 25)', 'psychiatric residential treatment facility (iQIES provider type 4)'],
             'facility_kinds_v3': ['general and critical access hospitals with psychiatric unit beds (POS PSYCH_UNIT_BED_CNT above 0)', 'QCOR hospital CMS-2567 citations',
                                   'SAMHSA FindTreatment.gov records (self-reported)', 'WA DOH open-data facility credential rows (counts only)',
@@ -1068,6 +1075,44 @@ b.total('T65', 'FY2024 hospital cost reports (form 2552-10) of WA general hospit
         'reports', 'PRVDR_NUM in the RPT file equal to a T28 CCN; NMRC rows A000000, lines 01500, 07300 and 04000, column 00700; the amounts cover the whole hospital', ['hcris', 'pos', 'form2552'])
 _no40 = {f['CCN'] for f in _uv if not f[U40]}
 
+# v15 (key v0.17): the SAMHSA listings as their own population, the 'directory' spine (prism explorer-directory-listings 0.1)
+_DIRS = set('N S E W NE NW SE SW NORTH SOUTH EAST WEST NORTHEAST NORTHWEST SOUTHEAST SOUTHWEST'.split())
+_ORDW = ('FIRST SECOND THIRD FOURTH FIFTH SIXTH SEVENTH EIGHTH NINTH TENTH ELEVENTH TWELFTH THIRTEENTH FOURTEENTH '
+         'FIFTEENTH SIXTEENTH SEVENTEENTH EIGHTEENTH NINETEENTH TWENTIETH').split()
+_ORD = {w: f'{i}{"TH" if 11 <= i % 100 <= 13 else {1: "ST", 2: "ND", 3: "RD"}.get(i % 10, "TH")}' for i, w in enumerate(_ORDW, 1)}
+def _awords(s):
+    return re.sub(r'[^A-Z0-9]+', ' ', (s or '').upper()).split()
+def _addr_key(line, city):
+    # the address key K4['address_key'] describes, as the pharmacy lane computes it (build_prescriber_lane_v2.py)
+    t_ = _awords(line)
+    h_ = next((i for i, w in enumerate(t_) if w.isdigit()), None)
+    if h_ is None:
+        return None
+    c_ = next((_ORD.get(w, w) for w in t_[h_ + 1:] if w not in _DIRS), None)
+    if c_ is None:
+        return None
+    return '|'.join((t_[h_], c_, ' '.join('MOUNT' if w == 'MT' else w for w in _awords(city))))
+_dir_rkey = {c: _addr_key((wa[c][0] if c in wa else unit[c][0])['ST_ADR'], (wa[c][0] if c in wa else unit[c][0])['CITY_NAME']) for c in sorted(set(wa) | set(unit))}
+_dir_ids = sorted(rid for (f, rid) in sm_rec.values())
+_dir_ents = {b.rec_by_id[rid]['entity_id'] for rid in _dir_ids}
+_dir_pairs, _dir_nokey = {}, 0
+for _irow, (f, rid) in sorted(sm_rec.items()):
+    _k = _addr_key(f['street1'], f['city'])
+    if _k is None:
+        _dir_nokey += 1
+        continue
+    _hits = [c for c, kk in _dir_rkey.items() if kk == _k]
+    if len(_hits) > 1:
+        raise core.BuildError('a listing shares its address key with more than one roster hospital')
+    if _hits:
+        _dir_pairs[rid] = (_hits[0], f['name1'])
+b.total('T66', 'SAMHSA FindTreatment WA listings, their own population (never added to the roster): listings, counted by record / distinct name+address entities (listed name, second name, street and city)',
+        [len(_dir_ids), len(_dir_ents)], 'listings; entities',
+        "every WA listing of the 2026-12-18 read (T35), counted by record; the entity count reads the listed name, second name, street and city; SAMHSA publishes no facility ID", ['samhsa'])
+b.total('T67', 'Explorer files (directory spine): address matches between a listing and a roster hospital (street address key; shared detail, not identity; admin; counted in no other total): rows / listings / hospitals (CCN)',
+        [len(_dir_pairs), len(_dir_pairs), len({c for c, _ in _dir_pairs.values()})], 'rows; listings; hospitals (CCN)',
+        "the address key (Street line 1 and city) of a listing equals a roster hospital's POS ST_ADR and CITY_NAME key; a shared detail, never a join", ['samhsa', 'pos'])
+
 # ── findings ─────────────────────────────────────────────────────────────
 F = {}
 F['deemed'] = b.finding(
@@ -1411,6 +1456,14 @@ def r01():
             f"- Beside the psychiatric quality file: {len(_no40 & _noipf)} of the {len(_noipf)} hospitals with psychiatric unit beds that have no row there (T30) show no amount on line 40, and {len(_no40 - _noipf)} with a row there shows none. Neither file says why. {DI('hcris')} {DI('ipf')}",
             "- A hospital's money that is not on these lines is not in this source, which is not the same as none. The spine file lists the rows by CCN, then record. No amount is summed, divided or compared across hospitals."
             + f" {DI('hcris')}"]
+    _t66 = [t_ for t_ in b.totals if t_['id'] == 'T66'][0]['value']
+    _t67 = [t_ for t_ in b.totals if t_['id'] == 'T67'][0]['value']
+    _r29 = [t_ for t_ in b.totals if t_['id'] == 'T29'][0]['value'][2]
+    out += ['', '## Treatment directory listings (SAMHSA), their own population (T66, T67)', '',
+            f"- {_t66[0]} listings self-reported to SAMHSA's FindTreatment.gov directory (T66) are their own population in the explorer files, counted by listing, beside the {_r29} roster hospitals counted by CCN (T29); the two are never added together. {DI('samhsa')}",
+            f"- SAMHSA publishes no facility ID, so no listing is joined to a hospital. A listing's population id is this bundle's own record id, written samhsa: and then the record id; the row a listing had in SAMHSA's answer is not an id. {DI('samhsa')} [G:{S(GP['samhsaid'])}]",
+            f"- Counted by listing, never merged: {_t66[0]} listings and {_t66[1]} distinct name and address entities (listed name, second name, street and city). {DI('samhsa')}",
+            f"- {_t67[1]} listings share the street address key used in the prescriber section with {_t67[2]} roster hospitals (T67). That is a shared detail, not identity: those rows are shown only in the admin edition and count toward no total. {_dir_nokey} listings have no street number to key on. {DI('samhsa')} {DI('pos')}"]
     return out
 
 
@@ -1515,16 +1568,27 @@ def _money_links(r):
     if r['record_id'] in _money_ids:
         return [('ccn', r['entity_id'], r['entity_id'], '', 'official_id', None)]
     return []
+def _dir_links(r):
+    # v15: one admin row per listing whose address key equals a roster hospital's; keyed by that CCN, named as SAMHSA lists the listing
+    if r['record_id'] in _dir_pairs:
+        c_, nm_ = _dir_pairs[r['record_id']]
+        return [('ccn', c_, c_, nm_, 'shared_detail_not_identity', 'name_only')]
+    return []
 _parts = slice_parts(b.name, _t29, 'hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)', b.records, b.findings, b.quotes,
                      list(b.entities.values()), OWNER_STREAMS, name_only=_name_only,
-                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl_links}, {'spine_id': 'prescriber', 'links': _presc_links}, {'spine_id': 'money', 'links': _money_links}],
+                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl_links}, {'spine_id': 'prescriber', 'links': _presc_links}, {'spine_id': 'money', 'links': _money_links}, {'spine_id': 'directory', 'links': _dir_links}],
                      populations={'exclusions': {'population_total': len(pd_lane), 'population_unit': 'WA prescribers with Medicare Part D claims in 2024 (NPI) (T53)'},
                                   'prescriber': {'population_total': _t29, 'population_unit': 'hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)'},
-                                  'money': {'population_total': _t29, 'population_unit': 'hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)'}},
-                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v13, seal bb2ad00dbb85d5befaa6d9900d203eb249f7b58cdf4a15757710e660b18b1278',
+                                  'money': {'population_total': _t29, 'population_unit': 'hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)'},
+                                  'directory': {'population_total': len(_dir_ids), 'population_unit': 'listings (self-reported to SAMHSA)',
+                                                'population_ids': sorted('samhsa:' + r_ for r_ in _dir_ids),
+                                                'population_id_basis': "this bundle's record id; SAMHSA publishes no facility ID",
+                                                'population_entities': len(_dir_ents),
+                                                'population_entities_unit': 'distinct name+address entities (listed name, second name, street and city)'}},
+                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v14, seal b87e82431044ee520e9d15b208effa30945468d4677e0a3ea3cb774aaeb05cd5',
                                   'facility_entity_ids': sorted(set(wa) | set(unit)),
                                   'totals': b.totals, 'gaps': [{k_: g_[k_] for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g_ in sorted(b.gaps, key=lambda x: x['gap_id'])]})
-res = b.write(OUT, reports, {'supersedes': 'wa-mental-health-facilities-cms-2026q3-v13, seal bb2ad00dbb85d5befaa6d9900d203eb249f7b58cdf4a15757710e660b18b1278',
+res = b.write(OUT, reports, {'supersedes': 'wa-mental-health-facilities-cms-2026q3-v14, seal b87e82431044ee520e9d15b208effa30945468d4677e0a3ea3cb774aaeb05cd5',
                              'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json, data/spine.json, data/records_spine.json. Records are the v6 records unchanged plus the LEIE rows of the exclusions spine. The slim index declares facility_entity_ids, the hospitals facility_total counts, and the population of each spine (ownership: the hospitals; exclusions: the WA Part D prescribers). The exclusions spine holds the LEIE record and the Part D record of each excluded prescriber; records_spine carries the release of each record. The prescriber spine holds one row per official-ID link record at a roster hospital (T50, T63), keyed by NPI; its population is the roster. The money spine holds one row per FY2024 hospital cost report record (T26, T65, T64), keyed by CCN; the reports of the general hospitals cover the whole hospital, not the psychiatric unit alone; its population is the roster.', 'record_columns_note': 'No star rating, overall rating, readmission category or comparison column is carried: exports carry facts, not scores.',
                              'individuals_note': 'Individual owners of the active WA psychiatric hospitals are carried as CMS lists them, without street address or ZIP. Other owner-file individuals appear only when linked to a WA prescriber by official ID or kept as a labeled same-name lead. The owner-name screen runs outside the bundle.',
                              'prescribers_note': 'Every WA prescriber with Part D claims in 2024 is carried, named as CMS publishes the row; a prescriber is linked to an owner-file individual only by official ID. Prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'}, extra_files=_parts)

@@ -724,6 +724,62 @@ if MS and U16:
                 and len(d['quotes']) == U16['v13_quotes'] + 1
                 and hashlib.sha256('\n'.join(sorted(q['quote_id'] for q in d['quotes'] if q['quote_id'] not in q40_ids)).encode()).hexdigest() == U16['v13_quote_ids_sha256']
                 and hashlib.sha256(json.dumps([t_ for t_ in man16['totals'] if t_['id'] not in ('T64', 'T65')], sort_keys=True).encode()).hexdigest() == U16['totals_T01_T63_sha256'])
+# added with key v0.17 (written before the v15 build): the SAMHSA listings as their own population, the 'directory' spine
+# (prism explorer-directory-listings 0.1, 5186521). The roster stays CCN-only; address matches are admin shared-detail rows.
+DS = (K.get('slice') or {}).get('spines', {}).get('directory')
+U17 = K.get('unchanged_v17')
+if DS and U17:
+    spine_d = json.load(open(os.path.join(B, 'data', 'spine.json')))
+    rs_d = json.load(open(os.path.join(B, 'data', 'records_spine.json')))
+    idx_d = json.load(open(os.path.join(B, 'data', 'slim_index.json')))
+    man17 = json.load(open(os.path.join(B, 'manifest.json')))
+    sd = idx_d.get('spines', {}).get('directory', {})
+    lrec = [r_ for r_ in d['records'] if r_['stream'] == DS['stream']]
+    lids = {r_['record_id'] for r_ in lrec}
+    pids = sd.get('population_ids') or []
+    fe17 = idx_d.get('facility_entity_ids') or []
+    tot17 = {t_['id']: t_ for t_ in man17['totals']}
+    dsec, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == DS['section_heading'])
+        elif on_:
+            dsec.append(l)
+    tl = [l for rp in rep.values() for l in rp.splitlines() if re.search(r'\bT6[67]\b', l)]
+    banl = lambda ls: any(re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?![\d,]\d)', l) for l in ls for n_ in DS['section_ban_numbers'])
+    X['X94'] = (idx_d.get('facility_total') == K['slice']['facility_total'] == 33 and fe17 == K['slice']['facility_entity_ids']
+                and not any(str(c).startswith('samhsa') for c in fe17) and not (set(fe17) & set(pids)) and not (set(fe17) & {r_['entity_id'] for r_ in lrec})
+                and sd.get('population_total') == DS['population_total'] and sd.get('population_unit') == DS['population_unit']
+                and sd.get('population_total') != idx_d.get('facility_total')
+                and tot17.get('T29', {}).get('value') == [t_ for t_ in K['expected_totals'] if t_['id'] == 'T29'][0]['value']
+                and not banl(tl))
+    X['X95'] = (pids == sorted('samhsa:' + r_['record_id'] for r_ in lrec) and len(pids) == DS['population_total'] == len(lrec)
+                and hashlib.sha256('\n'.join(pids).encode()).hexdigest() == DS['population_ids_sha256']
+                and sd.get('population_id_basis') == DS['population_id_basis']
+                and all(re.fullmatch(r'samhsa:[0-9a-f]{64}', p_) for p_ in pids))
+    X['X96'] = (sd.get('population_total') == len(lrec) and sd.get('population_entities') == DS['population_entities'] == len({r_['entity_id'] for r_ in lrec})
+                and sd.get('population_entities_unit') == DS['population_entities_unit']
+                and tot17.get('T66', {}).get('value') == [DS['population_total'], DS['population_entities']]
+                and any(f"{DS['population_total']} listings" in l for l in dsec) and any('distinct name and address' in l and str(DS['population_entities']) in l for l in dsec))
+    dsp = [x for x in spine_d if x['spine_id'] == 'directory']
+    drec = [rec.get(x['record_id']) for x in dsp]
+    dpairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in dsp)
+    roster17 = set(K['slice']['facility_entity_ids'])
+    rs_dir = [r_ for r_ in rs_d if r_['record_id'] in {x['record_id'] for x in dsp}]
+    X['X97'] = (len(dsp) == DS['rows'] and None not in drec and all(r_['stream'] == DS['stream'] for r_ in drec)
+                and hashlib.sha256('\n'.join(dpairs).encode()).hexdigest() == DS['pairs_sha256']
+                and all(x['key_system'] == 'ccn' and x['key_value'] == x['entity_id'] and x['entity_id'] in roster17 and x['name_as_listed'] == r_['fields']['name1']
+                        and x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' and x['visibility_reason'] == 'name_only' for x, r_ in zip(dsp, drec))
+                and sorted({x['entity_id'] for x in dsp}) == DS['ccns_matched'] and len({x['record_id'] for x in dsp}) == DS['listings_matched']
+                and sd.get('rows') == DS['rows'] and sd.get('official_id_rows') == 0 and sd.get('name_only_rows') == DS['name_only_rows']
+                and sd.get('visibility') == K['slice']['visibility_expected']['per_spine']['directory']
+                and len(rs_dir) == DS['listings_matched'] and all(r_['visibility'] == 'admin' and r_['visibility_reason'] == 'name_only' for r_ in rs_dir)
+                and tot17.get('T67', {}).get('value') == [t_ for t_ in K['expected_totals'] if t_['id'] == 'T67'][0]['value']
+                and all(r_.get('label') == DS['record_label'] for r_ in lrec))
+    X['X98'] = (bool(dsec) and all(any(all(s_ in l for s_ in grp) for l in dsec) for grp in DS['section_must']) and not banl(dsec))
+    X['X99'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U17['data_file_sha256'].items())
+                and hashlib.sha256(json.dumps([t_ for t_ in man17['totals'] if t_['id'] not in ('T66', 'T67')], sort_keys=True).encode()).hexdigest() == U17['totals_T01_T65_sha256']
+                and hashlib.sha256(json.dumps([x for x in spine_d if x['spine_id'] != 'directory'], sort_keys=True).encode()).hexdigest() == U17['other_spines_rows_sha256'])
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
