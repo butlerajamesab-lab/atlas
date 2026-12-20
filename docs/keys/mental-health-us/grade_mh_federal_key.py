@@ -251,7 +251,7 @@ def _sha_json(v):
     return hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
 PIN_LINE_ = re.compile(r'^_([A-Z]{2}) ([^:]+): [a-z]{2}-mental-health-federal-cms-2026q3-v\d+, seal [0-9a-f]{64} ', re.M)
 
-def grade_synopsis(g, K, SY, b, U, headings, recs=None, pins=None):
+def grade_synopsis(g, K, SY, b, U, headings, recs=None, pins=None, F4=None):
     """Key v0.5 traps X34 to X40: the plain-language synopsis, report/00-synopsis.md, and nothing else moving."""
     T = K['template']['synopsis']
     fp = os.path.join(b, 'report', '00-synopsis.md')
@@ -345,6 +345,41 @@ def grade_synopsis(g, K, SY, b, U, headings, recs=None, pins=None):
         got = {m.group(1): m for m in re.finditer(r'^_([A-Z]{2}) [^:]+: ([a-z]{2}-mental-health-federal-cms-2026q3-v\d+), seal ([0-9a-f]{64}) ', r01, re.M)}
         c40['report 01 slice lines = pins'] = bool(want) and set(got) == set(want) and all((got[j].group(2), got[j].group(3)) == want[j] for j in want)
     g.ok('X40 nothing else moved', all(c40.values()), c40)
+    # key v0.6: the unit-hospital money line says H of the U hospitals filed R reports (X41), and nothing else in the synopsis moved since v4 (X42)
+    if 'unit_money_gap' in SY:
+        ug = SY['unit_money_gap']
+        um_idx = []
+        on_ = False
+        for i_, l_ in enumerate(lines):
+            if l_.startswith('## '):
+                on_ = (l_ == '## 4. Money'); continue
+            if on_ and l_.startswith('- ') and any(m.group(1) == 'G' and ug.startswith(m.group(2)) for m in TOK_.finditer(l_)):
+                um_idx.append(i_)
+        old_re = re.compile(T['unit_money_old_form_regex'], re.M)
+        c41 = {'one line': len(um_idx) == 1, 'no old form': not old_re.search(txt)}
+        if SY.get('unit_money_line_must'):
+            n35 = {t_['id']: t_['value'] for t_ in man['totals']}['N35']
+            fmt = lambda v: f'{v:,}'
+            want = [f'{fmt(n35[1])} of the {fmt(n35[2])}', f'{fmt(n35[0])} fiscal year 2024 cost report'] + (['between them'] if n35[1] > 1 else []) + ['whole hospital']
+            c41['H of the U, R reports'] = len(um_idx) == 1 and all(item_in(w, lines[um_idx[0]]) for w in want)
+        g.ok('X41 unit-hospital money line: H of the U hospitals filed R reports', all(c41.values()), c41)
+    if F4:
+        sh_ = lambda s_: hashlib.sha256(s_.encode('utf-8')).hexdigest()
+        if 'without_unit_money_line_sha256' in F4:
+            ug = SY.get('unit_money_gap', '')
+            um2, on_ = [], False
+            for i_, l_ in enumerate(lines):
+                if l_.startswith('## '):
+                    on_ = (l_ == '## 4. Money'); continue
+                if on_ and l_.startswith('- ') and any(m.group(1) == 'G' and ug.startswith(m.group(2)) for m in TOK_.finditer(l_)):
+                    um2.append(i_)
+            rest = '\n'.join(l_ for i_, l_ in enumerate(lines) if i_ not in set(um2))
+            c42 = {'one unit-money line': len(um2) == 1, 'rest as v4': sh_(rest) == F4['without_unit_money_line_sha256']}
+            if not SY.get('unit_money_line_must'):
+                c42['byte-identical (no unit hospitals)'] = hashlib.sha256(txt.encode('utf-8')).hexdigest() == F4['synopsis_sha256']
+        else:
+            c42 = {'byte-identical': hashlib.sha256(txt.encode('utf-8')).hexdigest() == F4['synopsis_sha256']}
+        g.ok('X42 nothing else in the synopsis moved since v4', all(c42.values()), c42)
 
 def grade_slice(K, b, st, replay=None):
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
@@ -459,7 +494,7 @@ def grade_slice(K, b, st, replay=None):
         grade_directory(g, K, E, b, st, by, recs, spine, rsp, si, roster, gaps, man)
     # key v0.5 and later: the plain-language synopsis, X34 to X40
     if 'synopsis' in E:
-        grade_synopsis(g, K, E['synopsis'], b, E['unchanged_from_v3'], T['synopsis']['headings_in_order_slice'], recs=recs)
+        grade_synopsis(g, K, E['synopsis'], b, E['unchanged_from_v3'], T['synopsis']['headings_in_order_slice'], recs=recs, F4=E.get('synopsis_from_v4'))
     # totals N01..N19 in the manifest equal the key
     tv = {t['id']: t['value'] for t in man.get('totals', [])}
     need = {k.split('_')[0]: v for k, v in E.items() if re.match(r'N\d\d_', k)}
@@ -529,7 +564,7 @@ def grade_rollup(K, b, parent, replay=None):
         ok33 = ok33 and not ({r['record_id'] for r in orr} & slice_sam) and not miss and 'directory' not in (si_r.get('spines') or {})
         g.ok('X33 other-state rows in the roll-up only', ok33, {'rows': len(orr), 'missing gaps': miss})
     if 'synopsis' in RU:   # key v0.5: the plain-language synopsis, X34 to X40
-        grade_synopsis(g, K, RU['synopsis'], b, RU['unchanged_from_v3'], K['template']['synopsis']['headings_in_order_rollup'], recs=recs, pins=pins)
+        grade_synopsis(g, K, RU['synopsis'], b, RU['unchanged_from_v3'], K['template']['synopsis']['headings_in_order_rollup'], recs=recs, pins=pins, F4=RU.get('synopsis_from_v4'))
     txt = report_text(b)
     h1 = builder_hits(RANK, txt, recs)
     g.ok('X01 no ranking words', not h1, h1[:3])

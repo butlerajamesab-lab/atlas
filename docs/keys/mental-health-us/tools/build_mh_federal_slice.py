@@ -56,8 +56,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.5.1'  # 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.5 (atlas def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.5.2'  # 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.6 (atlas d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -527,7 +527,9 @@ def synopsis_slice(b, st, key_rec, GP, tvals, read):
     else:
         L.append(f"- {nm}'s psychiatric hospital numbers have no fiscal year 2024 cost report in the CMS file. {TD('N33')}")
     if N03[0]:
-        L.append(f"- The {N35[2]} general {hosp(N35[2])} with psychiatric units filed {nf(N35[0])} {pl(N35[0], 'report', 'reports')}; their amounts cover the "
+        # 0.5.2 (key v0.6): H of the U hospitals filed R reports; 0.5.1 put the roster N35[2] where the hospitals with a report N35[1] belong
+        L.append(f"- {nf(N35[1])} of the {nf(N35[2])} general {hosp(N35[2])} with psychiatric units filed {nf(N35[0])} fiscal year 2024 cost "
+                 f"{pl(N35[0], 'report', 'reports')}{' between them' if N35[1] > 1 else ''}; their amounts cover the "
                  f"whole hospital, not the psychiatric unit alone. {TD('N35')} {GI('unitmoney')}")
     else:
         L.append(f"- No general hospital with psychiatric unit beds is on the roster, so no whole-hospital report is carried. {TD('N35')} {GI('unitmoney')}")
@@ -1026,11 +1028,13 @@ def build_state(st, QC, PDB, key_rec):
     if sum(1 for x in sp_rows if x['spine_id'] == 'directory') != (tv['N42'][0] if srcs else 0):
         raise core.BuildError('directory spine rows differ from N42')
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    prev = key_rec['bundle_name'].replace('-v4', '-v3')
+    # 0.5.2 (key v0.6): a -v5 slice supersedes the -v4 slice the key pins in synopsis_from_v4; under key v0.5 a -v4 slice superseded -v3
+    PV = key_rec.get('synopsis_from_v4') or key_rec['unchanged_from_v3']
+    prev = PV['bundle']
     import hashlib
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
-    if (prev, prev_seal) != (key_rec['unchanged_from_v3']['bundle'], key_rec['unchanged_from_v3']['seal']):
-        raise core.BuildError(f'{st}: the v3 slice found is not the one the key pins')
+    if prev_seal != PV['seal']:
+        raise core.BuildError(f'{st}: the previous slice found is not the one the key pins')
     sup = f"{prev} (seal {prev_seal})"
     res = b.write(out, reports, {'answer_key': KEY_NOTE, 'jurisdiction': st, 'supersedes': sup,
                                  'slice_note': f"One slice of the US mental health federal slices (one per jurisdiction, same template); the national roll-up {KEY['rollup']['bundle_name']} pins every slice seal. "
@@ -1168,10 +1172,11 @@ def build_rollup(slices_parent, PDB, KEY):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
-    prev = RU['bundle_name'].replace('-v4', '-v3')
+    PV = RU.get('synopsis_from_v4') or RU['unchanged_from_v3']   # 0.5.2: -v5 supersedes the pinned -v4 roll-up
+    prev = PV['bundle']
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
-    if (prev, prev_seal) != (RU['unchanged_from_v3']['bundle'], RU['unchanged_from_v3']['seal']):
-        raise core.BuildError('the v3 roll-up found is not the one the key pins')
+    if prev_seal != PV['seal']:
+        raise core.BuildError('the previous roll-up found is not the one the key pins')
     r00 = synopsis_rollup(b, KEY, GP, tvr={t_['id']: t_ for t_ in b.totals})
     return b.write(out, {'report/00-synopsis.md': r00, 'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
                    {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': f'{prev} (seal {prev_seal})',
@@ -1180,8 +1185,8 @@ def build_rollup(slices_parent, PDB, KEY):
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.5':
-        raise core.BuildError('builder 0.5.0 runs against key v0.5 only')
+    if KEY['version'] != '0.6':
+        raise core.BuildError('builder 0.5.2 runs against key v0.6 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)
