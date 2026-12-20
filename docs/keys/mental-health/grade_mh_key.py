@@ -94,7 +94,9 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          ('excltype', ['exclusion type code', 'not quote']), ('rxafter', ['yearly total', 'exclusion date']),
          ('pastexcl', ['reinstated', 'current list']),
          # added with key v0.15, fixed before the v13 build
-         ('unithcris', ['cost reports of the 24 general hospitals', 'not carried'])]
+         ('unithcris', ['cost reports of the 24 general hospitals', 'not carried']),
+         # added with key v0.16, fixed before the v14 build
+         ('unitwhole', ['whole hospital', 'not split out'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 RETIRED_GAPS = {x['id'] for x in K.get('retired_gaps', [])}   # added with key v0.13: a gap closed by its own version
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
@@ -407,7 +409,9 @@ if SL:
     if SP and spine is not None and rs is not None and idx is not None:
         RB, OW, EXS = SL['records'], SP['ownership'], SP['exclusions']
         new_recs = [r_ for r_ in d['records'] if r_['stream'] == RB['new_stream']]
-        old_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != RB['new_stream'])
+        # key v0.16: streams added after v6 by later versions (v14's unit hospital cost reports) are not v6 records either
+        later_ = set(RB.get('added_after_v6', []))
+        old_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != RB['new_stream'] and r_['stream'] not in later_)
         # corrected after the first v9 run: this line read a document field 'url'; documents.json names it 'source_url'.
         # That was a grader defect, not a bundle defect: the 9 records point to the LEIE document already held for T19.
         leie_doc = {x_['doc_id'] for x_ in d['documents'] if x_.get('source_url') == EXS['source']['document_url']}
@@ -644,7 +648,7 @@ if MS:
     idx_m = json.load(open(os.path.join(B, 'data', 'slim_index.json')))
     msp = [x for x in spine_m if x['spine_id'] == 'money']
     mrec = [rec.get(x['record_id']) for x in msp]
-    hrec = [r_ for r_ in d['records'] if r_['stream'] == MS['stream']]
+    hrec = [r_ for r_ in d['records'] if r_['stream'] in (MS.get('streams') or [MS['stream']])]   # key v0.16: two money streams
     roster_m = set(K['slice']['facility_entity_ids'])
     mpairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in msp)
     X['X84'] = (len(msp) == MS['rows'] and None not in mrec
@@ -683,6 +687,43 @@ if MS:
     man15 = json.load(open(os.path.join(B, 'manifest.json')))
     X['X88'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U15['data_file_sha256'].items())
                 and hashlib.sha256(json.dumps([t_ for t_ in man15['totals'] if t_['id'] != 'T64'], sort_keys=True).encode()).hexdigest() == U15['totals_T01_T63_sha256'])
+# added with key v0.16 (written before the v14 build): the 24 unit hospitals' whole-hospital cost reports
+U16 = K.get('unchanged_v16')
+if MS and U16:
+    UH = MS['unit_hospital_records']
+    urec = [r_ for r_ in d['records'] if r_['stream'] == UH['stream']]
+    hc_doc = {x_['doc_id'] for x_ in d['documents'] if 'HOSP10FY2024' in (x_.get('source_url') or '')}
+    q40 = [q for q in d['quotes'] if q['quote_text'] == UH['line40_quote']['quote_text']]
+    q40_ids = {q['quote_id'] for q in q40}
+    X['X89'] = (len(urec) == UH['records'] and hashlib.sha256('\n'.join(sorted(r_['record_id'] for r_ in urec)).encode()).hexdigest() == UH['record_ids_sha256']
+                and hashlib.sha256('\n'.join(json.dumps(r_['fields'], sort_keys=True) for r_ in sorted(urec, key=lambda r_: r_['record_id'])).encode()).hexdigest() == UH['fields_sha256']
+                and all(r_.get('label') == UH['label'] and r_.get('release') == UH['release'] and r_['doc_id'] in hc_doc and len(hc_doc) == 1
+                        and r_['entity_id'] == r_['fields'].get('CCN') and r_['entity_id'] in UH['ccns'] and sorted(r_['fields']) == sorted(UH['fields'])
+                        and q40_ids & set(r_.get('code_quote_ids', [])) for r_ in urec))
+    gen_lines = [l for l in msec if 'general hospital' in l]
+    X['X90'] = (bool(gen_lines) and all('whole hospital' in l and 'not the psychiatric unit alone' in l for l in gen_lines)
+                and not any(re.search(r"(unit's|ward's|psychiatric) (pharmacy|drug)", l, re.I) for l in msec))
+    form_doc = {x_['doc_id'] for x_ in d['documents'] if 'R25P240f' in (x_.get('source_url') or '')}
+    X['X91'] = (len(q40) == 1 and q40[0].get('doc_id') in form_doc and q40[0].get('kind', q40[0].get('quote_kind')) in (None, 'code_meaning')
+                and q40[0].get('visibility', 'public') == 'public'
+                and any(f"{UH['with_line15_line73_line40'][2]} of the {UH['records']}" in l and 'line 40' in l for l in msec)
+                and any('not zero' in l for l in msec))
+    t65v = [t_ for t_ in json.load(open(os.path.join(B, 'manifest.json')))['totals'] if t_['id'] in ('T64', 'T65')]
+    gid16 = sorted(g['gap_id'] for g in d['gaps'])
+    new16 = [g for g in d['gaps'] if g['gap_id'] not in set(U16['gap_ids_kept'])]
+    X['X92'] = (len(t65v) == 2 and [t_ for t_ in t65v if t_['id'] == 'T64'][0]['value'] == [MS['rows'], MS['distinct_key_values'], MS['population_total']]
+                and not any('cost reports of the 24 general hospitals' in g['required_item'] and 'not carried' in g['required_item'] for g in d['gaps'])
+                and set(U16['gap_ids_kept']) <= set(gid16) and len(gid16) == U16['gaps_expected'] and len(new16) == 1
+                and 'whole hospital' in (new16[0]['required_item'] + ' ' + new16[0]['why_required']).lower()
+                and 'not split out' in (new16[0]['required_item'] + ' ' + new16[0]['why_required']).lower())
+    man16 = json.load(open(os.path.join(B, 'manifest.json')))
+    ids_now = {r_['record_id'] for r_ in d['records']}
+    v13_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != UH['stream'])
+    X['X93'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U16['data_file_sha256'].items())
+                and len(v13_ids) == U16['v13_records'] and hashlib.sha256('\n'.join(v13_ids).encode()).hexdigest() == U16['v13_record_ids_sha256']
+                and len(d['quotes']) == U16['v13_quotes'] + 1
+                and hashlib.sha256('\n'.join(sorted(q['quote_id'] for q in d['quotes'] if q['quote_id'] not in q40_ids)).encode()).hexdigest() == U16['v13_quote_ids_sha256']
+                and hashlib.sha256(json.dumps([t_ for t_ in man16['totals'] if t_['id'] not in ('T64', 'T65')], sort_keys=True).encode()).hexdigest() == U16['totals_T01_T63_sha256'])
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
