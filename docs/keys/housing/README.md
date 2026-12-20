@@ -57,3 +57,33 @@ sealed first edition it gives v0.3 70/72 (no synopsis, and its documents list ho
 Correction before the second edition was graded (2026-12-20): SYN_FRONT looked for the text "01. Record", but report 01's
 heading is "01. The record"; it now finds report 01 by its heading tag. The second edition (seal 2d122d7c...) grades
 v0.3 75/75, v0.2 72/72 and v0.1 70/72 (T18 only), and a replay built from another folder gives the same SHA256SUMS.
+
+## Every other state: national key v0.1 (2026-12-20), written before any national slice is built
+
+Alexander's rule (2026-12-20 03:23 UTC): "If it's done in one state, it has to be done in all the states." Washington is
+the proof set. `national/` holds the key for the 51 other jurisdictions (49 states, DC, Puerto Rico), each a sealed
+bundle built from the national files only; Washington keeps its own deep line (wa-housing-2026-12-v2, key v0.3).
+
+- `national/pulls/`: the scripts that fetched the national inputs on 2026-12-20: CFPB mortgage complaints per state
+  (curl; each of the 52 files equals CFPB's own state count), HMDA lender lists and action counts for 2024 and 2025,
+  one USAspending pull of FY2025 direct payments for programs 14.195, 14.157, 14.181 and 14.856 (27,085 rows,
+  27,079 Award IDs), and all award years and transactions for every contract of the 110 properties on the Section 8
+  file whose published score is 30 or less.
+- `national/housing_key_recount_us_v1.py` and its output: the independent recount, per jurisdiction, of T01 to T16,
+  T22 and T23 in the Washington key's shape. On Washington it agrees with key v0.3 on all 18 totals (the national
+  program pull gives the same 489 award records, field for field, as Washington's per-contract search).
+- `national/housing_key_recount_us_v1_rollup.py` and its output: what no slice holds, from the same files. The 52
+  members hold 23,573 of HUD's 23,621 Section 8 properties; the rest are 23 with a blank state_code and 25 in Guam,
+  the Northern Mariana Islands and the U.S. Virgin Islands (American Samoa has tax-credit projects only). Of the
+  27,079 award IDs, 26,524 sit on contracts at member properties; 28 on territory contracts; 26 equal a contract
+  number with no suffix and stay out under the contract-number-plus-hyphen rule, as in Washington; 212 have no hyphen
+  and 289 have a prefix that is no HUD contract number.
+- `national/make_us_housing_key_v0_1.py`: writes the key from the two recount outputs and checks the Washington
+  regression; nothing is read from a builder or a bundle.
+- `national/US_HOUSING_FEDERAL_SLICE_KEY_v0.1.json`: the key. Per jurisdiction: 18 totals and 5 or 6 findings (the
+  30-or-less finding only where T13 is above 0). Shared: 6 law rows, 10 gaps (the referral gap only where T13 is above 0;
+  no "not yet pulled" gap anywhere), privacy rules, traps NX01 to NX18, the cover and synopsis rules, seal checks S01 to S04,
+  and the roll-up's expectations. Not frozen (freezing is Alexander's call).
+- `national/grade_housing_national.py`: the grader for one slice (`--state XX`), adapted from the Washington grader before
+  any build. It also fails a slice that carries a total, finding or law row the key does not state, so no Washington piece
+  can ride into another state.
