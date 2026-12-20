@@ -92,7 +92,9 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          ('unitowners', ['24 general hospitals', 'not in this source']),
          # added with key v0.10, fixed before the v9 build
          ('excltype', ['exclusion type code', 'not quote']), ('rxafter', ['yearly total', 'exclusion date']),
-         ('pastexcl', ['reinstated', 'current list'])]
+         ('pastexcl', ['reinstated', 'current list']),
+         # added with key v0.15, fixed before the v13 build
+         ('unithcris', ['cost reports of the 24 general hospitals', 'not carried'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
 RETIRED_GAPS = {x['id'] for x in K.get('retired_gaps', [])}   # added with key v0.13: a gap closed by its own version
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
@@ -634,6 +636,53 @@ if LV:
                 and _h.sha256(json.dumps(man['totals'], sort_keys=True).encode()).hexdigest() == U['totals_sha256']
                 and (len(d['documents']), len(d['quotes']), len(d['law']), len(d['gaps'])) ==
                     (U['counts']['documents'], U['counts']['quotes'], U['counts']['law_rows'], U['counts']['gaps']))
+# added with key v0.15: the public money spine (Prism explorer-public-money-spine 45e711f), v13
+MS = (K.get('slice') or {}).get('spines', {}).get('money')
+if MS:
+    spine_m = json.load(open(os.path.join(B, 'data', 'spine.json')))
+    rs_m = json.load(open(os.path.join(B, 'data', 'records_spine.json')))
+    idx_m = json.load(open(os.path.join(B, 'data', 'slim_index.json')))
+    msp = [x for x in spine_m if x['spine_id'] == 'money']
+    mrec = [rec.get(x['record_id']) for x in msp]
+    hrec = [r_ for r_ in d['records'] if r_['stream'] == MS['stream']]
+    roster_m = set(K['slice']['facility_entity_ids'])
+    mpairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in msp)
+    X['X84'] = (len(msp) == MS['rows'] and None not in mrec
+                and {x['record_id'] for x in msp} == {r_['record_id'] for r_ in hrec} and len({x['record_id'] for x in msp}) == len(msp)
+                and hashlib.sha256('\n'.join(mpairs).encode()).hexdigest() == MS['pairs_sha256']
+                and all(x['key_system'] == MS['key_system'] and x['key_value'] == x['entity_id'] == r_['entity_id'] == r_['fields'].get('CCN')
+                        and x['label'] == 'official_id' and x['visibility'] == 'public' and x.get('visibility_reason') is None
+                        and x['name_as_listed'] == '' and x['entity_id'] in roster_m for x, r_ in zip(msp, mrec))
+                and sorted({x['key_value'] for x in msp}) == MS['entities'] and len({x['key_value'] for x in msp}) == MS['distinct_key_values']
+                and [(x['key_value'], x['record_id']) for x in msp] == sorted((x['key_value'], x['record_id']) for x in msp))
+    sm = idx_m.get('spines', {}).get('money', {})
+    rs_mon = [r_ for r_ in rs_m if r_['record_id'] in {x['record_id'] for x in msp}]
+    X['X85'] = (sm.get('rows') == MS['rows'] and sm.get('official_id_rows') == MS['official_id_rows'] and sm.get('name_only_rows') == MS['name_only_rows']
+                and sm.get('visibility') == K['slice']['visibility_expected']['per_spine']['money']
+                and sm.get('population_total') == MS['population_total'] and sm.get('population_unit') == MS['population_unit']
+                and len(rs_mon) == MS['rows'] and all(r_.get('release') == MS['record_release'] for r_ in rs_mon))
+    msec, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == MS['section_heading'])
+        elif on_:
+            msec.append(l)
+    t64 = [l for rp in rep.values() for l in rp.splitlines() if re.search(r'\bT64\b', l)]
+    BANM = re.compile(r'\bpaid\b|\bpays\b|\breceived\b|\bearned\b|\brevenue\b|\bincome\b|\$|per day|per bed|\brank|\btop\b|\bhighest\b|\bmost\b', re.I)
+    X['X86'] = (bool(msec) and not any(BANM.search(l) for l in msec + t64)
+                and not any(re.search(r'\bpayments?\b', l.replace('not a payment record', ''), re.I) for l in msec + t64)
+                and any('reported to CMS' in l for l in msec) and any('not a payment record' in l for l in msec)
+                and any('not in this source' in l for l in msec))
+    U15 = K['unchanged_v15']
+    gid_now = sorted(g['gap_id'] for g in d['gaps'])
+    newg = [g for g in d['gaps'] if g['gap_id'] not in set(U15['gap_ids_v12'])]
+    t64v = [t_ for t_ in json.load(open(os.path.join(B, 'manifest.json')))['totals'] if t_['id'] == 'T64']
+    X['X87'] = (len(t64v) == 1 and t64v[0]['value'] == [MS['rows'], MS['distinct_key_values'], MS['population_total']]
+                and set(U15['gap_ids_v12']) <= set(gid_now) and len(gid_now) == U15['gaps_expected'] and len(newg) == 1
+                and 'cost reports of the 24 general hospitals' in newg[0]['required_item'] and 'not carried' in newg[0]['required_item'])
+    man15 = json.load(open(os.path.join(B, 'manifest.json')))
+    X['X88'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U15['data_file_sha256'].items())
+                and hashlib.sha256(json.dumps([t_ for t_ in man15['totals'] if t_['id'] != 'T64'], sort_keys=True).encode()).hexdigest() == U15['totals_T01_T63_sha256'])
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])

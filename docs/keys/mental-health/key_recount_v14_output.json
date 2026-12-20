@@ -1,0 +1,196 @@
+{
+ "expected_money_spine": {
+  "distinct_ccns": 9,
+  "pairs_sha256": "a402023477eafa0d4891fb16d4888bd9302585b83c8520396b94e5de0725a651",
+  "population_total": 33,
+  "records_spine_rows_v12": 522,
+  "records_spine_rows_v13": 532,
+  "rows": 10,
+  "visibility_v13": {
+   "admin": 72,
+   "public": 460
+  }
+ },
+ "hcris_fy2024": {
+  "T26_in_v12": [
+   10,
+   9
+  ],
+  "ccns_with_report": [
+   "504002",
+   "504004",
+   "504008",
+   "504009",
+   "504012",
+   "504013",
+   "504014",
+   "504015",
+   "504016"
+  ],
+  "reports": [
+   {
+    "ccn": "504002",
+    "fy_begin": "09/01/2024",
+    "fy_end": "08/31/2025",
+    "rpt_rec_num": "829042",
+    "status": "1"
+   },
+   {
+    "ccn": "504004",
+    "fy_begin": "07/01/2024",
+    "fy_end": "06/30/2025",
+    "rpt_rec_num": "825471",
+    "status": "1"
+   },
+   {
+    "ccn": "504008",
+    "fy_begin": "07/01/2024",
+    "fy_end": "06/30/2025",
+    "rpt_rec_num": "829146",
+    "status": "2"
+   },
+   {
+    "ccn": "504009",
+    "fy_begin": "01/01/2024",
+    "fy_end": "12/31/2024",
+    "rpt_rec_num": "815134",
+    "status": "2"
+   },
+   {
+    "ccn": "504012",
+    "fy_begin": "01/01/2024",
+    "fy_end": "12/31/2024",
+    "rpt_rec_num": "841315",
+    "status": "2"
+   },
+   {
+    "ccn": "504013",
+    "fy_begin": "07/01/2024",
+    "fy_end": "06/30/2025",
+    "rpt_rec_num": "826417",
+    "status": "1"
+   },
+   {
+    "ccn": "504013",
+    "fy_begin": "01/01/2024",
+    "fy_end": "06/30/2024",
+    "rpt_rec_num": "842385",
+    "status": "2"
+   },
+   {
+    "ccn": "504014",
+    "fy_begin": "04/01/2024",
+    "fy_end": "03/31/2025",
+    "rpt_rec_num": "816459",
+    "status": "1"
+   },
+   {
+    "ccn": "504015",
+    "fy_begin": "01/01/2024",
+    "fy_end": "12/31/2024",
+    "rpt_rec_num": "841054",
+    "status": "2"
+   },
+   {
+    "ccn": "504016",
+    "fy_begin": "01/01/2024",
+    "fy_end": "12/31/2024",
+    "rpt_rec_num": "828758",
+    "status": "2"
+   }
+  ],
+  "reports_at_wa_psych_ccns_all_statuses": 10,
+  "roster_ccns_with_report_carried": [
+   "504002",
+   "504004",
+   "504008",
+   "504009",
+   "504012",
+   "504013",
+   "504014",
+   "504015",
+   "504016"
+  ],
+  "unit_hospital_ccns_with_report_in_file_not_carried": 24,
+  "unit_hospital_reports_in_file_not_carried": 24
+ },
+ "recount": "key_recount_v14.py",
+ "roster": {
+  "T29_in_v12": [
+   9,
+   24,
+   33
+  ],
+  "psychiatric_active": 9,
+  "together": 33,
+  "unit_hospitals": 24
+ },
+ "v12": {
+  "seal": "13be708a983d908eabf42bd19b4e52d803d32bcf05c96b53af19f08fa63a6307",
+  "unchanged_file_sha256": {
+   "contradictions": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "documents": "10c2afa0959326f0f7e07c2a118e320434c9a9a8d561a48d450645017c173791",
+   "entities": "5ac908b3981aeff47187f711add27aa19a305f026a858cfd08895b48c1cc5ee8",
+   "findings": "3465072fd3e66930a018058711875283b1b2a23bafccab9292e13eeddfcab132",
+   "law": "415fb9ab8eb4afd74956cb92cfadc3449343650caa49239bbe1f057443221bc2",
+   "quotes": "ff6d325c477e2c10cc30004547fc1b947ce259e15431dfba7ea165cc165a1ec5",
+   "records": "5817d5b3b18b2d4e007dcfedc13a87eddfd93713e496606f0092aa53327103aa",
+   "routing": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+ },
+ "v12_records": {
+  "hcris_records": [
+   {
+    "ccn": "504002",
+    "record_id": "1f855dc13f971e7f5593df7ce4ef0de5c7e61f12720d49f52766e2259fc31523",
+    "rpt_rec_num": "829042"
+   },
+   {
+    "ccn": "504004",
+    "record_id": "190d40550084bb56009b0ee8bd44c5958b7c8af3b9a25f259fb77c4e95cc6527",
+    "rpt_rec_num": "825471"
+   },
+   {
+    "ccn": "504008",
+    "record_id": "dbf9c0532f559420417aafc6bdcb38ae727be367addb6c38eebce7a1c0b1366e",
+    "rpt_rec_num": "829146"
+   },
+   {
+    "ccn": "504009",
+    "record_id": "fe29e8358ae1696f8760424e88acfd20842d3f45f35757cb4fe2e426e89a9b46",
+    "rpt_rec_num": "815134"
+   },
+   {
+    "ccn": "504012",
+    "record_id": "fa027caa4d75295e0f902c4eb3d5db9f54b8a645d1a21b1c6bf350c0d10f8147",
+    "rpt_rec_num": "841315"
+   },
+   {
+    "ccn": "504013",
+    "record_id": "68aee0caff16fdcf34f14dbc23a0b72916079dafdf0c2319a79b2ce6afa6f822",
+    "rpt_rec_num": "826417"
+   },
+   {
+    "ccn": "504013",
+    "record_id": "537e01198aa0b4a5501643500a614edde02288677c7bc3894292124c63577874",
+    "rpt_rec_num": "842385"
+   },
+   {
+    "ccn": "504014",
+    "record_id": "af544cc6f72eb3ecb0ed490803ac6ddf5a6949afdf360e7c58ff82f200d4160c",
+    "rpt_rec_num": "816459"
+   },
+   {
+    "ccn": "504015",
+    "record_id": "350d4b99f805fb26d523385ef0a23a422292f07c5fa2fd3fe2a8c231e492337d",
+    "rpt_rec_num": "841054"
+   },
+   {
+    "ccn": "504016",
+    "record_id": "856b14d61c40ff883871faa50cc77681c7190e4d50349f841b141a8d544b315a",
+    "rpt_rec_num": "828758"
+   }
+  ],
+  "match_rpt_file": true
+ }
+}
