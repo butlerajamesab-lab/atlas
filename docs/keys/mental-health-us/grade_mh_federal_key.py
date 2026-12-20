@@ -44,6 +44,39 @@ def report_text(b):
         out.append(open(os.path.join(rd, n), encoding='utf-8').read())
     return '\n'.join(out)
 
+def builder_hits(rx, txt, recs):
+    """Words the builder wrote that match rx. Key X01 and X02 are about the builder's own words ("words ... added by the builder").
+    Text copied verbatim from a source record, such as a hospital's name as CMS publishes it (NORTH STAR HOSPITAL), is not the
+    builder's word. A match is set aside only when it lies inside such a copied value that is longer than the matched word,
+    so a bare word in the builder's own text always counts."""
+    vals = set()
+    for r in recs:
+        f = r.get('fields', {})
+        cands = [v for v in f.values() if isinstance(v, str)]
+        if 'Prscrbr_First_Name' in f:
+            cands.append(f"{f.get('Prscrbr_First_Name', '')} {f.get('Prscrbr_Last_Org_Name', '')}")
+        if 'LAST NAME - OWNER' in f:
+            fi, mi, la = f.get('FIRST NAME - OWNER', ''), f.get('MIDDLE NAME - OWNER', ''), f.get('LAST NAME - OWNER', '')
+            cands += [' '.join((fi + ' ' + la).split()), ' '.join((fi + ' ' + mi + ' ' + la).split())]
+        for v in cands:
+            v = v.strip()
+            if v and rx.search(v):
+                vals.add(v.lower())
+    hits = []
+    for line in txt.splitlines():
+        ms = list(rx.finditer(line))
+        if not ms:
+            continue
+        low, cover = line.lower(), []
+        for v in vals:
+            i = low.find(v)
+            while i >= 0:
+                cover.append((i, i + len(v))); i = low.find(v, i + 1)
+        for m in ms:
+            if not any(a <= m.start() and m.end() <= b and (b - a) > len(m.group(0)) for a, b in cover):
+                hits.append(m.group(0))
+    return hits
+
 def grade_slice(K, b, st, replay=None):
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
     recs = load(b, 'data/records.json'); spine = load(b, 'data/spine.json'); rsp = load(b, 'data/records_spine.json')
@@ -72,6 +105,12 @@ def grade_slice(K, b, st, replay=None):
     g.ok('X08b slim facility_entity_ids', sha_list(si.get('facility_entity_ids') or []) == E['roster_ccns_sha256'] and si.get('facility_total') == E['N04_roster_psych_unit_together'][2],
          (si.get('facility_total'), len(si.get('facility_entity_ids') or [])))
     g.ok('X07 domain and jurisdiction', si.get('domain') == 'mental_health' and si.get('jurisdiction') == st, (si.get('domain'), si.get('jurisdiction')))
+    if 'slim_entities' in E:   # key v0.2 and later: slim index lists only roster CCNs and spine-pointed entities
+        en = {e['entity_id']: e.get('name_as_listed') for e in load(b, 'data/entities.json')}
+        se = si.get('entities', []); sids = [e['entity_id'] for e in se]
+        expect = set(si.get('facility_entity_ids') or []) | {r['entity_id'] for r in spine}
+        g.ok('X19 slim entities', len(sids) == len(set(sids)) == E['slim_entities'] and sha_list(sids) == E['slim_entities_sha256'] and set(sids) == expect
+             and all(e.get('name_as_listed') == en.get(e['entity_id']) for e in se), (len(sids), E['slim_entities']))
     # PRTF, IPF
     pr = by['cms_iqies_prtf']
     g.ok('N05', [len(pr), sum(1 for r in pr if r['fields']['pgm_trmntn_cd'].strip() == '00')] == E['N05_prtf_rows_active'] and all(r['fields']['state_cd'] == st for r in pr), len(pr))
@@ -149,8 +188,9 @@ def grade_slice(K, b, st, replay=None):
     g.ok('Totals N01-N19 as keyed', not diff, diff)
     # words
     txt = report_text(b) + '\n' + '\n'.join(str(f.get('statement', '')) for f in finds)
-    g.ok('X01 no ranking words', not RANK.search(txt), (RANK.search(txt) or [''])[0])
-    g.ok('X02 no score words', not SCORE.search(txt), (SCORE.search(txt) or [''])[0])
+    h1, h2 = builder_hits(RANK, txt, recs), builder_hits(SCORE, txt, recs)
+    g.ok('X01 no ranking words', not h1, h1[:3])
+    g.ok('X02 no score words', not h2, h2[:3])
     g.ok('X03 no while-excluded wording', not WHILE_EXCL.search(txt), (WHILE_EXCL.search(txt) or [''])[0])
     g.ok('X13 no WA-only sources', not any(WA_ONLY.search(json.dumps(d)) for d in docs), [d.get('file_name') for d in docs if WA_ONLY.search(json.dumps(d))][:3])
     gt = [json.dumps({k: x.get(k) for k in ('required_item', 'blocks')}, ensure_ascii=False).lower() for x in gaps]
@@ -193,7 +233,8 @@ def grade_rollup(K, b, parent, replay=None):
     diff = {k: (tv.get(k), v) for k, v in need.items() if tv.get(k) != v}
     g.ok('Roll-up totals as keyed', not diff, diff)
     txt = report_text(b)
-    g.ok('X01 no ranking words', not RANK.search(txt), (RANK.search(txt) or [''])[0])
+    h1 = builder_hits(RANK, txt, recs)
+    g.ok('X01 no ranking words', not h1, h1[:3])
     g.ok('X03 no while-excluded wording', not WHILE_EXCL.search(txt), (WHILE_EXCL.search(txt) or [''])[0])
     meta = load(b, 'export_meta.json')
     g.ok('Seal', meta.get('seal') == seal_of(b), 'seal')
