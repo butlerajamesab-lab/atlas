@@ -308,7 +308,8 @@ if OS:
     pstreams6 = set(K.get('prescriber_streams', {}).values()) | set(OS.values())
     noaddr = not any(k_ in ('ADDRESS LINE 1 - OWNER', 'ADDRESS LINE 2 - OWNER', 'ZIP CODE - OWNER') for r in d['records'] for k_ in r['fields'])
     if blocked:
-        _onf = K.get('org_name_fields_v21') or {}   # key v0.21: NPPES organization names are names carried on purpose
+        # key v0.21: NPPES organization names are names carried on purpose; key v0.22 adds the parent organization's legal business name
+        _onf = K.get('org_name_fields_v22') or K.get('org_name_fields_v21') or {}
         def clean(r):
             drop = (PNAMEF | OWNF) if r['stream'] in pstreams6 else (set(_onf.get('fields', [])) if r['stream'] == _onf.get('stream') else set())
             return {**r, 'fields': {k_: ('' if k_ in drop else v_) for k_, v_ in r['fields'].items()}}
