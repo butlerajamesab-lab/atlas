@@ -32,6 +32,17 @@ the bundles themselves are untouched).
   `UNDO-03-mental-health-national-v4-rows.sql`, `04-insert-mental-health-national-v4-rest-rows.sql`, `dryrun-04.sql`,
   `UNDO-04-mental-health-national-v4-rest-rows.sql`.
 
+- 2026-12-20 10:28 UTC, housing: 54 rows in one write, after the backup thread read every folder back in the bucket
+  (Washington v1 and v2 at 09:00 UTC, the 52 national folders at 10:20 UTC) and a recheck at 10:25 UTC found all 54
+  folders equal to project files on file count and bytes. 53 current: wa-housing-2026-12-v2, the 51 slices
+  <st>-housing-federal-2026-12-v1 (49 states, DC, PR) and the US roll-up us-housing-federal-2026-12-v1. 1 superseded:
+  wa-housing-2026-12-v1, which v2 supersedes. 494 files, 412,161,735 bytes. Each slice folder is the compact set
+  (bundle.zip holds every sealed file); its seal was recomputed from the zip before the write. The dry run's
+  fingerprint (md5 c0e31bbc6071a814106c116f67f3e925) matched the intended rows, it rolled back to 0 housing rows, and
+  the live write checked the same fingerprint before it committed. Mental health rows were untouched (228). Files:
+  `05-insert-housing-rows.sql`, `dryrun-05.sql`, `UNDO-05-housing-rows.sql`, `bucket-recheck-05.sql` (the read-only
+  recheck, run on the Lighthouse project), `intended-rows-05.json`.
+
 ## For other lanes
 
 Insert one row per sealed bundle folder: `bundle_name` (folder name), `lane`, `jurisdiction` (two capital
@@ -40,3 +51,19 @@ letters, US for a national roll-up), `version_label` (v1, v2...), `seal_sha256`,
 `storage_bucket`, `storage_prefix` (files/export-format/bundles/<folder>/), `file_count`, `total_bytes`, and
 `read_back_at` / `read_back_note` once the backup thread confirms the bucket copy. When a new version lands, set the
 old row's `status` to superseded. Never delete a row.
+- 2026-12-20 11:24 UTC, mental health national v5: 53 rows in one write, after the backup thread read all 53 v5
+  folders back in the bucket at 11:16 UTC (1,375 files, 1,663,071,514 bytes, every file matching on size and
+  checksum). The 53 `<st>-mental-health-federal-cms-2026q3-v5` rows are current; the 53 v4 rows they supersede are
+  now marked superseded (never deleted). v5 corrects the synopsis money line in 10 slices (AL, AR, CA, DC, GA, ME,
+  MS, NY, PA, TN). The dry run (53 values, 53 matched v4 rows, 53 of them current, 0 already there) gave md5
+  67c61da6b7a4976475fa01e1b4161287, and the live write checked the same fingerprint before and after its update
+  and insert, inside one transaction. Files: `dryrun-06.sql`, `06-insert-mental-health-national-v5-rows.sql`,
+  `UNDO-06-mental-health-national-v5-rows.sql`.
+
+## 2026-12-20 12:1x UTC, mental health WA v17
+
+- `dryrun-07.sql` returned 1 row, v16 matched and current, 0 already there, fingerprint `2364555b3c195a093213d3c44e0216b7`
+  (equal to the local one), after the backup thread's read-back at 12:10:35 UTC (46 files, every file matching).
+- `07-insert-mental-health-wa-v17-rows.sql` ran in one transaction with its guard: WA v17 `current` (seal 4cf59a5c...),
+  v16 `superseded`. Checked after: 1 current WA facilities row, v17.
+- Undo: `UNDO-07-mental-health-wa-v17-rows.sql` (saved before the write) removes the v17 row and sets v16 back to current.
