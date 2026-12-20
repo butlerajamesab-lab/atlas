@@ -87,3 +87,15 @@ bundle built from the national files only; Washington keeps its own deep line (w
 - `national/grade_housing_national.py`: the grader for one slice (`--state XX`), adapted from the Washington grader before
   any build. It also fails a slice that carries a total, finding or law row the key does not state, so no Washington piece
   can ride into another state.
+
+### National key v0.2 (2026-12-20), written before the slices are rebuilt
+
+The first national run found one defect in key v0.1: recount v1 wrote UPCS inspection IDs, which HUD's files store as
+numbers, with a trailing ".0" (709104.0) in T13's inspection_id. HUD's ID is 709104. `national/housing_key_recount_us_v2.py`
+reads every inspection ID the way it reads property IDs; its output differs from v1 in exactly 9 values (T13 inspection_id in
+AL, DC, FL, IL, MO, ND, NY, OH, PA) and nowhere else. `national/US_HOUSING_FEDERAL_SLICE_KEY_v0.2.json` (written by
+`national/make_us_housing_key_v0_2.py`) carries every item of v0.1 and lists the 9 restated values under `restated_from_v0_1`.
+v0.1 stays as written and is still graded. The same run also found three builder defects (fixed in builder 0.4.1, not in the
+key): HUD owner and agent names with a line break split report tables; HMDA's two published counts differ by a few records in
+11 jurisdictions and stopped those builds; a finding resting on one record (admin-only) was cited in the public synopsis.
+Same-day transactions after an inspection are now listed in the key's stated order.
