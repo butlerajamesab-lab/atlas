@@ -105,3 +105,30 @@ test('control routes: a signed-in account that is not on the admin list is refus
     assert.equal((await fetch(`${served.base}/reservoir-api/streams`, { headers: { cookie: session_cookie('good-token') } })).status, 401);
   } finally { await served.close(); }
 });
+
+test('on: other spellings of a people surface are still behind the sign-in', async () => {
+  const app = express();
+  app.use(atlas_signin_middleware(ENV_ON, fake_supabase));
+  app.get('/ui-api/contracts', (_req, res) => res.json({ contracts: true }));
+  app.use(express.static('public'));
+  const server = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    for (const path of ['/UI-API/contracts', '/Ui-Api/contracts', '/%75i-api/contracts', '/%69ndex.html', '/INDEX.HTML', '/%E0%A4%A']) {
+      const res = await fetch(`${base}${path}`, { headers: { accept: 'application/json' } });
+      assert.equal(res.status, 401, `${path} should need the sign-in`);
+    }
+    assert.equal((await fetch(`${base}/%69ndex.html`, { headers: { cookie: session_cookie('good-token') } })).status, 200);
+  } finally { await new Promise((r) => server.close(r)); }
+});
+
+test('people-surface check covers case, escapes and dot segments', () => {
+  assert.equal(is_atlas_people_surface('GET', '/UI-API/contracts'), true);
+  assert.equal(is_atlas_people_surface('POST', '/Ui-Api/x'), true);
+  assert.equal(is_atlas_people_surface('GET', '/%69ndex.html'), true);
+  assert.equal(is_atlas_people_surface('GET', '//reservoir.html'), true);
+  assert.equal(is_atlas_people_surface('GET', '/%zz'), true);
+  assert.equal(is_atlas_people_surface('GET', '/health'), false);
+  assert.equal(is_atlas_people_surface('POST', '/v1/ingest/signals'), false);
+  assert.equal(is_atlas_people_surface('GET', '/reservoir-api/streams'), false);
+});

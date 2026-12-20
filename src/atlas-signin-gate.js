@@ -7,6 +7,7 @@ import {
   lighthouse_signin_gate_config,
   lighthouse_signin_middleware
 } from './lighthouse-signin-gate.js';
+import { posix } from 'node:path';
 
 export const ATLAS_SIGNIN_SITE = {
   switch_env: 'ATLAS_REQUIRE_LIGHTHOUSE_SIGNIN',
@@ -23,11 +24,36 @@ export const ATLAS_SIGNIN_SITE = {
 // Lighthouse sign-in.
 const PUBLIC_FILE = /^\/[A-Za-z0-9._-]+\.(html|js|css|map|svg|png|ico|json|txt|woff2?)$/;
 
-export function is_atlas_people_surface(method, pathname) {
+function is_people_surface_spelling(method, pathname) {
   if (pathname.startsWith('/ui-api/') || pathname === '/ui-api') return true;
   if (method !== 'GET' && method !== 'HEAD') return false;
   if (pathname === '/health' || pathname === '/favicon.ico') return false;
   return pathname === '/' || PUBLIC_FILE.test(pathname);
+}
+
+// The handlers behind this gate read a path more loosely than a plain string
+// match: Express routes ignore letter case ("/UI-API/contracts" reaches the
+// /ui-api handler), and express.static decodes percent escapes and resolves
+// "." and ".." before it looks for a file ("/%69ndex.html" serves index.html).
+// So every spelling those handlers could accept is checked, and a path that
+// cannot be decoded is treated as a people surface (closed, not open).
+function path_spellings(pathname) {
+  const spellings = [pathname, pathname.toLowerCase()];
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+  const resolved = posix.normalize(decoded.replace(/\\/g, '/')).replace(/\/{2,}/g, '/');
+  spellings.push(decoded, decoded.toLowerCase(), resolved, resolved.toLowerCase());
+  return spellings;
+}
+
+export function is_atlas_people_surface(method, pathname) {
+  const spellings = path_spellings(String(pathname ?? ''));
+  if (spellings === null) return true;
+  return spellings.some((spelling) => is_people_surface_spelling(method, spelling));
 }
 
 export function atlas_signin_middleware(env = process.env, fetch_impl = globalThis.fetch) {
