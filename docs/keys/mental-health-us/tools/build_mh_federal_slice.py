@@ -954,7 +954,7 @@ def build_rollup(slices_parent, PDB, KEY):
             '', '## FindTreatment rows that list another state (N45)', '',
             f"- {len(R_os)} rows of the state reads name another state than the state searched. They are carried here only, labeled listed_state_differs_from_state_searched: in no slice and in no population. {GI(GP['samhsa_other'])}",
             f"- Puerto Rico has no state ID in SAMHSA's API guide, so it was not read; its listings are unknown, not zero. {GI(GP['samhsa_pr'])}", '',
-            "| State searched | Listed state | Name as listed | City | Also returned by the listed state's own search | Record |", '|---|---|---|---|---|---|']
+            f"| State searched | Listed state | Name as listed | City | Also returned by the listed state's own search | Record and read file ({GI(GP['samhsa_other'])}) |", '|---|---|---|---|---|---|']
     for st, x, also, rid in sorted(R_os, key=lambda t: (t[0], t[1]['_irow'])):
         r01.append(f"| {st} | {x['state']} | {x['name1'] + (' / ' + x['name2'] if x['name2'] else '')} | {x['city']} | {'yes' if also else 'no'} | {RI(rid)} {DI(f'samhsa_{st}')} |")
     r01 += ['', '## Document index', '']

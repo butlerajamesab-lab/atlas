@@ -68,6 +68,8 @@ def builder_hits(rx, txt, recs):
         if 'LAST NAME - OWNER' in f:
             fi, mi, la = f.get('FIRST NAME - OWNER', ''), f.get('MIDDLE NAME - OWNER', ''), f.get('LAST NAME - OWNER', '')
             cands += [' '.join((fi + ' ' + la).split()), ' '.join((fi + ' ' + mi + ' ' + la).split())]
+        if f.get('name1') and f.get('name2'):   # key v0.4: a SAMHSA listing is printed as its listed name, ' / ', its second name
+            cands.append(f"{f['name1']} / {f['name2']}")
         for v in cands:
             v = v.strip()
             if v and rx.search(v):
