@@ -1,0 +1,5119 @@
+{
+ "jurisdictions": [
+  "AK",
+  "AL",
+  "AR",
+  "AZ",
+  "CA",
+  "CO",
+  "CT",
+  "DC",
+  "DE",
+  "FL",
+  "GA",
+  "HI",
+  "IA",
+  "ID",
+  "IL",
+  "IN",
+  "KS",
+  "KY",
+  "LA",
+  "MA",
+  "MD",
+  "ME",
+  "MI",
+  "MN",
+  "MO",
+  "MS",
+  "MT",
+  "NC",
+  "ND",
+  "NE",
+  "NH",
+  "NJ",
+  "NM",
+  "NV",
+  "NY",
+  "OH",
+  "OK",
+  "OR",
+  "PA",
+  "PR",
+  "RI",
+  "SC",
+  "SD",
+  "TN",
+  "TX",
+  "UT",
+  "VA",
+  "VT",
+  "WA",
+  "WI",
+  "WV",
+  "WY"
+ ],
+ "national": {
+  "N20_psych_ccns_all_active_jurisdictions_active": [
+   1436,
+   669,
+   51
+  ],
+  "N21_unit_hospitals_beds_jurisdictions": [
+   1595,
+   48424,
+   52
+  ],
+  "N22_roster_ccns_jurisdictions": [
+   2264,
+   52
+  ],
+  "N23_prtf_rows_active_states_active": [
+   547,
+   390,
+   37
+  ],
+  "N24_ipf_facility_rows": 1411,
+  "N25_qcor_rows_at_roster_or_any_psych_ccn": 130089,
+  "N26_partd_rows_distinct_npis_jurisdictions_repeated_npis": [
+   1416883,
+   1416883,
+   62,
+   0
+  ],
+  "N27_partd_prescribers_in_jurisdictions_without_a_slice": {
+   "AA": 36,
+   "AE": 125,
+   "AP": 112,
+   "AS": 2,
+   "FM": 1,
+   "GU": 178,
+   "MP": 37,
+   "VI": 180,
+   "XX": 33,
+   "ZZ": 155
+  },
+  "N28_psych_ccns_all_statuses_in_jurisdictions_without_a_slice": {},
+  "N29_leie_rows_with_npi_partd_npis_on_list": [
+   9116,
+   332
+  ],
+  "N30_sum_of_slice_partd_prescribers": 1416024,
+  "N32_leie_npis_in_slices_plus_outside": 332,
+  "ipf_state_rows": [
+   "AK",
+   "AL",
+   "AR",
+   "AZ",
+   "CA",
+   "CO",
+   "CT",
+   "DC",
+   "DE",
+   "FL",
+   "GA",
+   "HI",
+   "IA",
+   "ID",
+   "IL",
+   "IN",
+   "KS",
+   "KY",
+   "LA",
+   "MA",
+   "MD",
+   "ME",
+   "MI",
+   "MN",
+   "MO",
+   "MS",
+   "MT",
+   "NC",
+   "ND",
+   "NE",
+   "NH",
+   "NJ",
+   "NM",
+   "NV",
+   "NY",
+   "OH",
+   "OK",
+   "OR",
+   "PA",
+   "PR",
+   "RI",
+   "SC",
+   "SD",
+   "TN",
+   "TX",
+   "UT",
+   "VA",
+   "VT",
+   "WA",
+   "WI",
+   "WV",
+   "WY"
+  ],
+  "roster_ccns_sha256": "6dfa4091d790735adf4e07c02533523e9b4b1dd8cfb0c39b5d448f64973260bf"
+ },
+ "notes": [],
+ "outside_slices": {
+  "N31_partd_prescribers_leie_npis_leie_rows": [
+   859,
+   0,
+   0
+  ],
+  "jurisdictions": [
+   "AA",
+   "AE",
+   "AP",
+   "AS",
+   "FM",
+   "GU",
+   "MP",
+   "VI",
+   "XX",
+   "ZZ"
+  ],
+  "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "leie_types": {},
+  "partd_npis_sha256": "b7b57b594246d2e0a5512a7825babf38b4fff23f304ce8ad390fc0993f3a6505"
+ },
+ "per_jurisdiction": {
+  "AK": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    4,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 235,
+   "N03_unit_hospitals_beds_fewest_most": [
+    1,
+    12,
+    12,
+    12
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    1,
+    3
+   ],
+   "N05_prtf_rows_active": [
+    1,
+    1
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    3,
+    2,
+    1
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    1,
+    0
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    241,
+    46,
+    195,
+    2,
+    27,
+    47
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    46,
+    2,
+    0,
+    0,
+    1,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    1,
+    13
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    2,
+    4,
+    30
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    30,
+    18,
+    2
+   ],
+   "N14_owner_org_rows": 8,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    38,
+    22,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    3139,
+    933,
+    991,
+    372,
+    1370
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    3139,
+    2,
+    "2025-06-19",
+    "2026-07-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "d5213788d2ca07738cd77a62ac6b20b3941c5ef773551a2d18ddcb18116943c7",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128a3": 1
+   },
+   "partd_npis_sha256": "b010c4b1f740cb4010e195478e07124c9960f8f04dcc7dcc519352d05632d663",
+   "roster_ccns_sha256": "5bab057256dd3570b51ea0f64ccdc1f4b5a502b56a5764e94cecbb6001ed3223",
+   "slim_entities": 5,
+   "slim_entities_sha256": "bd4f041d1bd16eea3a7fe09d6c795a454d226bf43683fa7286c7238400c05f40"
+  },
+  "AL": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    20,
+    11
+   ],
+   "N02_beds_at_active_psych_hospitals": 815,
+   "N03_unit_hospitals_beds_fewest_most": [
+    42,
+    1122,
+    9,
+    140
+   ],
+   "N04_roster_psych_unit_together": [
+    11,
+    42,
+    53
+   ],
+   "N05_prtf_rows_active": [
+    19,
+    13
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    40,
+    9,
+    29
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    29,
+    13
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    666,
+    81,
+    585,
+    12,
+    56,
+    100
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    35,
+    9,
+    24,
+    6,
+    4,
+    4
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    42,
+    1496
+   ],
+   "N11_enrollment_rows_active_psych": 11,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    8,
+    11,
+    35,
+    83
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    83,
+    36,
+    11
+   ],
+   "N14_owner_org_rows": 49,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    132,
+    73,
+    11
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    18322,
+    6485,
+    3301,
+    2694,
+    5755
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    18322,
+    6,
+    "2025-11-20",
+    "2026-12-20"
+   ],
+   "N18_leie_rows": 6,
+   "N19_exclusions_spine_rows_official_id": 12,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "6fb73ac99974ba4ad2a2eae5534b26ab75f540307a44274f61ba08cb37df8177",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 6
+   },
+   "partd_npis_sha256": "560fc58448e108aa072001f49931ca1dfdbb4c406a4be418cd7625fc2ea6cd01",
+   "roster_ccns_sha256": "084745f56ae6cfb50f594ff73c98d465b78883144753093080bf81f0c0ba8143",
+   "slim_entities": 59,
+   "slim_entities_sha256": "fbdf8c726692c3e15c293979e1d1abca195e572c870be9c819d11fff18cd1c94"
+  },
+  "AR": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    22,
+    13
+   ],
+   "N02_beds_at_active_psych_hospitals": 1289,
+   "N03_unit_hospitals_beds_fewest_most": [
+    33,
+    531,
+    7,
+    36
+   ],
+   "N04_roster_psych_unit_together": [
+    13,
+    33,
+    46
+   ],
+   "N05_prtf_rows_active": [
+    14,
+    12
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    28,
+    10,
+    17
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    17,
+    16
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    355,
+    139,
+    216,
+    11,
+    22,
+    150
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    12,
+    5,
+    4,
+    3,
+    2,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    33,
+    886
+   ],
+   "N11_enrollment_rows_active_psych": 13,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    12,
+    13,
+    27,
+    123
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    123,
+    48,
+    13
+   ],
+   "N14_owner_org_rows": 45,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    168,
+    75,
+    13
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    12160,
+    4800,
+    2719,
+    1852,
+    3872
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    12160,
+    3,
+    "2025-04-20",
+    "2026-05-20"
+   ],
+   "N18_leie_rows": 3,
+   "N19_exclusions_spine_rows_official_id": 6,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "0a17c4b63faee707c7a1a2fde9f0fbdd321b21bd3967f91164b56b12de2dacd1",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128a2": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "2d0bb90cb4a0e3dfa19ae101a0a0615f1e4174ae58062a45e3292c4fc99ebe96",
+   "roster_ccns_sha256": "c6993fa4be665a1732052c7685a554d2b41d00d1ec4f991f60ef66d556930d9b",
+   "slim_entities": 49,
+   "slim_entities_sha256": "d350e583602cf073b71ad10d9fcb7466adf85d8af6c0b60060c31aae7c69b691"
+  },
+  "AZ": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    42,
+    20
+   ],
+   "N02_beds_at_active_psych_hospitals": 2228,
+   "N03_unit_hospitals_beds_fewest_most": [
+    22,
+    690,
+    8,
+    189
+   ],
+   "N04_roster_psych_unit_together": [
+    20,
+    22,
+    42
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    32,
+    21,
+    11
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    11,
+    11
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    1433,
+    165,
+    1268,
+    24,
+    177,
+    197
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    128,
+    18,
+    13,
+    7,
+    14,
+    10
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    22,
+    802
+   ],
+   "N11_enrollment_rows_active_psych": 20,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    19,
+    20,
+    50,
+    202
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    202,
+    102,
+    20
+   ],
+   "N14_owner_org_rows": 81,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    283,
+    153,
+    20
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    30663,
+    9453,
+    7656,
+    3253,
+    12626
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    30663,
+    5,
+    "2025-04-20",
+    "2026-11-19"
+   ],
+   "N18_leie_rows": 5,
+   "N19_exclusions_spine_rows_official_id": 10,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "72b353fd1bdea6eb501d3a875823d21df67ca01953480145362336075e0baac9",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128b4": 4
+   },
+   "partd_npis_sha256": "d0320e64b9ebfbc17e576b667de484604c8f25d14626da05740cfabe2d202895",
+   "roster_ccns_sha256": "9b3dfb5aa0ecd5ba936ff938a08bdb995c338d0ec0f4078de5de43fb7200b7e1",
+   "slim_entities": 47,
+   "slim_entities_sha256": "20ed44860e4441820f38212771d90e45732213b9df3649c61b37fcb0e3c1979c"
+  },
+  "CA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    118,
+    43
+   ],
+   "N02_beds_at_active_psych_hospitals": 5932,
+   "N03_unit_hospitals_beds_fewest_most": [
+    111,
+    3905,
+    8,
+    149
+   ],
+   "N04_roster_psych_unit_together": [
+    43,
+    111,
+    154
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    90,
+    40,
+    47
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    47,
+    64
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    2430,
+    352,
+    2078,
+    39,
+    264,
+    397
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    126,
+    22,
+    99,
+    23,
+    33,
+    23
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    111,
+    8329
+   ],
+   "N11_enrollment_rows_active_psych": 41,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    37,
+    43,
+    36,
+    485
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    485,
+    266,
+    41
+   ],
+   "N14_owner_org_rows": 74,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    559,
+    303,
+    41
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    143204,
+    44432,
+    35573,
+    16624,
+    60440
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    143204,
+    57,
+    "2024-01-19",
+    "2026-11-19"
+   ],
+   "N18_leie_rows": 58,
+   "N19_exclusions_spine_rows_official_id": 115,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "5f180e581b03cef99dbea09cd49fc9ae7bf681317818ba36b7f48c53b031e366",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 14,
+    "1128a3": 4,
+    "1128a4": 2,
+    "1128b1": 3,
+    "1128b3": 1,
+    "1128b4": 32,
+    "1128b6": 1,
+    "1128b7": 1
+   },
+   "partd_npis_sha256": "f9de4906ca394555d467b1e80abce35322a59d39f68bcbf9509ed514d78077eb",
+   "roster_ccns_sha256": "15efb7b19f27f6c3674d7448ccac05780351aae68bb90126a4b698291b156e17",
+   "slim_entities": 211,
+   "slim_entities_sha256": "74352a42e6c03785b576d9a7fe75075ee75abd6e8c029ce1f1fd6012222a1bce"
+  },
+  "CO": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    27,
+    8
+   ],
+   "N02_beds_at_active_psych_hospitals": 1332,
+   "N03_unit_hospitals_beds_fewest_most": [
+    21,
+    597,
+    7,
+    78
+   ],
+   "N04_roster_psych_unit_together": [
+    8,
+    21,
+    29
+   ],
+   "N05_prtf_rows_active": [
+    7,
+    4
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    15,
+    8,
+    6
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    6,
+    15
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    827,
+    191,
+    636,
+    11,
+    150,
+    226
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    30,
+    8,
+    18,
+    6,
+    10,
+    5
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    21,
+    961
+   ],
+   "N11_enrollment_rows_active_psych": 8,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    8,
+    8,
+    27,
+    76
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    76,
+    34,
+    8
+   ],
+   "N14_owner_org_rows": 33,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    109,
+    61,
+    8
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    24613,
+    9102,
+    6676,
+    2778,
+    10433
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    24613,
+    2,
+    "2025-07-20",
+    "2026-04-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "6158f899081f3db03bc79cfe27d1985d6ba09fe95119c0f3dd46e5d740cf3fed",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 2
+   },
+   "partd_npis_sha256": "f5b5872a9975305dbb9a5aea484562b1361762e878494a55c52ec4cf5aea7415",
+   "roster_ccns_sha256": "8fe613755e077d559b6498db5be946a530d13c370d27f9cdf10dc67efe9c8063",
+   "slim_entities": 31,
+   "slim_entities_sha256": "f92c5b03fece3923e5260455300f8a5c8f318d18106c27eb91561105e829c34b"
+  },
+  "CT": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    17,
+    8
+   ],
+   "N02_beds_at_active_psych_hospitals": 838,
+   "N03_unit_hospitals_beds_fewest_most": [
+    23,
+    826,
+    6,
+    118
+   ],
+   "N04_roster_psych_unit_together": [
+    8,
+    23,
+    31
+   ],
+   "N05_prtf_rows_active": [
+    5,
+    4
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    23,
+    8,
+    15
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    15,
+    8
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    407,
+    56,
+    351,
+    9,
+    52,
+    74
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    20,
+    7,
+    2,
+    2,
+    7,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    23,
+    1546
+   ],
+   "N11_enrollment_rows_active_psych": 8,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    6,
+    8,
+    3,
+    73
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    73,
+    60,
+    8
+   ],
+   "N14_owner_org_rows": 6,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    79,
+    63,
+    8
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    20119,
+    5535,
+    5171,
+    2385,
+    7852
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    20119,
+    4,
+    "2024-01-18",
+    "2026-12-20"
+   ],
+   "N18_leie_rows": 4,
+   "N19_exclusions_spine_rows_official_id": 8,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "07e641bb960ca0928d2ff0a42df17b3bfd7e14568cf881408695079bb116ba4f",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128a4": 1,
+    "1128b4": 1,
+    "1128b7": 1
+   },
+   "partd_npis_sha256": "f7e0949a8ab4a131ebcdccbdc436924ecab7e9b0b224fdbb0efa6fe5d1919cf4",
+   "roster_ccns_sha256": "c4a458925ac4f734bb03fd8ee6b692b64c1a3326dcf23b28533852aae51296aa",
+   "slim_entities": 35,
+   "slim_entities_sha256": "d95aa9117e4814b62265b52f2d0a724f722beacd812d4f4d3026366190bbf877"
+  },
+  "DC": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    3,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 396,
+   "N03_unit_hospitals_beds_fewest_most": [
+    5,
+    135,
+    14,
+    57
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    5,
+    7
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    5,
+    2,
+    3
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    3,
+    2
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    209,
+    28,
+    181,
+    2,
+    16,
+    28
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    5,
+    2,
+    13,
+    2,
+    5,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    5,
+    146
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    2,
+    3,
+    26
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    26,
+    18,
+    2
+   ],
+   "N14_owner_org_rows": 4,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    30,
+    21,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    5295,
+    989,
+    1809,
+    359,
+    2313
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    5295,
+    1,
+    "2026-12-20",
+    "2026-12-20"
+   ],
+   "N18_leie_rows": 1,
+   "N19_exclusions_spine_rows_official_id": 2,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "3a19c55cdfb75a2b3f9b6f91de3aa5af8e6a3eef864b730c5706c3af5d803f36",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1
+   },
+   "partd_npis_sha256": "9462b65e3d4e92a1f3f4c637e6b39d36854d8bb5e6895c4277c7ebeea9c0160d",
+   "roster_ccns_sha256": "75f2cc5a46d0c7bcbc4ede12e721215af27f533e0c7b85e6fd3b4fb1aeb68629",
+   "slim_entities": 8,
+   "slim_entities_sha256": "1731ff25f6b221a6bff600c0d517cf74f6e551e0853477657e3aa7492065b2eb"
+  },
+  "DE": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    5,
+    5
+   ],
+   "N02_beds_at_active_psych_hospitals": 656,
+   "N03_unit_hospitals_beds_fewest_most": [
+    4,
+    79,
+    15,
+    24
+   ],
+   "N04_roster_psych_unit_together": [
+    5,
+    4,
+    9
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    6,
+    5,
+    1
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    1,
+    3
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    381,
+    77,
+    304,
+    5,
+    35,
+    85
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    25,
+    4,
+    1,
+    1,
+    7,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    4,
+    227
+   ],
+   "N11_enrollment_rows_active_psych": 4,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    4,
+    5,
+    6,
+    48
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    48,
+    24,
+    4
+   ],
+   "N14_owner_org_rows": 8,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    56,
+    30,
+    4
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    4475,
+    1354,
+    1199,
+    574,
+    1707
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    4475,
+    1,
+    "2026-12-20",
+    "2026-12-20"
+   ],
+   "N18_leie_rows": 1,
+   "N19_exclusions_spine_rows_official_id": 2,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "c6916da3c48f57a4ccd8d8720f6bd04d6221e8dd9bbceadd5c8bd1fea529a9c7",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "ab5f9fc401ab05e888810ad1253ab64e6a29d21e898e8a224062a9523bddfd48",
+   "roster_ccns_sha256": "cce335545e47c784fb00c61ee7624343649d2b3d9187a26886d64237b4440412",
+   "slim_entities": 10,
+   "slim_entities_sha256": "2a5cdf200c60405e63aaf3a68889417eb9229dc1769cee0f2776eb2db37aad1b"
+  },
+  "FL": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    76,
+    31
+   ],
+   "N02_beds_at_active_psych_hospitals": 4716,
+   "N03_unit_hospitals_beds_fewest_most": [
+    60,
+    2564,
+    10,
+    208
+   ],
+   "N04_roster_psych_unit_together": [
+    31,
+    60,
+    91
+   ],
+   "N05_prtf_rows_active": [
+    13,
+    9
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    59,
+    28,
+    30
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    30,
+    30
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    1367,
+    377,
+    990,
+    30,
+    89,
+    432
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    24,
+    7,
+    29,
+    9,
+    15,
+    11
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    60,
+    1695
+   ],
+   "N11_enrollment_rows_active_psych": 30,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    26,
+    31,
+    29,
+    290
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    290,
+    84,
+    30
+   ],
+   "N14_owner_org_rows": 75,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    365,
+    113,
+    30
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    97257,
+    28710,
+    21129,
+    12117,
+    37952
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    97257,
+    27,
+    "2024-03-20",
+    "2026-11-19"
+   ],
+   "N18_leie_rows": 27,
+   "N19_exclusions_spine_rows_official_id": 54,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "66fbdea1fb4b981422da589aa2f25e563b05f84431aa23c781198020b88c2beb",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 2,
+    "1128a4": 3,
+    "1128b4": 21,
+    "1128b7": 1
+   },
+   "partd_npis_sha256": "2438afa9a9b0be3c94c72d8beab0382f70cc6eab30319de9162889f77b1dc424",
+   "roster_ccns_sha256": "35707c6a9654b1ea122d529b4964b65a345f3800183bd314bcffad5498f8bbc4",
+   "slim_entities": 118,
+   "slim_entities_sha256": "c49001fceaadb60f9b6f3fec024da58903377abcc242dab6b7fe9ca37bd129b9"
+  },
+  "GA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    35,
+    13
+   ],
+   "N02_beds_at_active_psych_hospitals": 1967,
+   "N03_unit_hospitals_beds_fewest_most": [
+    45,
+    1100,
+    6,
+    76
+   ],
+   "N04_roster_psych_unit_together": [
+    13,
+    45,
+    58
+   ],
+   "N05_prtf_rows_active": [
+    7,
+    6
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    41,
+    13,
+    26
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    26,
+    19
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    651,
+    333,
+    318,
+    14,
+    68,
+    345
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    4,
+    4,
+    1,
+    1,
+    8,
+    5
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    45,
+    784
+   ],
+   "N11_enrollment_rows_active_psych": 13,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    13,
+    13,
+    20,
+    131
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    131,
+    38,
+    13
+   ],
+   "N14_owner_org_rows": 51,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    182,
+    58,
+    13
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    37951,
+    13078,
+    9543,
+    4710,
+    13613
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    37951,
+    9,
+    "2024-02-20",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 9,
+   "N19_exclusions_spine_rows_official_id": 18,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e4e9632d4081c8c7055a1434048e99b617e16ee593c568e669e3d602ae0a21d8",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 6,
+    "1128b4": 3
+   },
+   "partd_npis_sha256": "0daedbe0750c87ab457a1f979efb701164bb238fc8f19a773533dd1165ce822c",
+   "roster_ccns_sha256": "7fac199de87d2e9d09054c003c2b15b68e32802a70d602e6ea674d6caa89c6df",
+   "slim_entities": 67,
+   "slim_entities_sha256": "73d32774a5fd630fb019d31d223c5035985f10abfb98ba2af98ed4a77b7a5feb"
+  },
+  "HI": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    2,
+    0
+   ],
+   "N02_beds_at_active_psych_hospitals": 0,
+   "N03_unit_hospitals_beds_fewest_most": [
+    2,
+    20,
+    9,
+    11
+   ],
+   "N04_roster_psych_unit_together": [
+    0,
+    2,
+    2
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    2,
+    0,
+    2
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    2,
+    0
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    23,
+    5,
+    18,
+    1,
+    2,
+    5
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    2,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    2,
+    26
+   ],
+   "N11_enrollment_rows_active_psych": 0,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    0,
+    0,
+    0
+   ],
+   "N14_owner_org_rows": 0,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    0,
+    0,
+    0
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    5044,
+    1584,
+    1350,
+    497,
+    2173
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    5044,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "dc513777eede84af12fdbf42e511b2e657b1263b7ca69a4708cebb8627c92f69",
+   "roster_ccns_sha256": "52d47da7a9f29b866d2bc59dc3996ce0799d4d072188aa6dcfccdab3d370ab0e",
+   "slim_entities": 2,
+   "slim_entities_sha256": "52d47da7a9f29b866d2bc59dc3996ce0799d4d072188aa6dcfccdab3d370ab0e"
+  },
+  "IA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    6,
+    4
+   ],
+   "N02_beds_at_active_psych_hospitals": 399,
+   "N03_unit_hospitals_beds_fewest_most": [
+    22,
+    413,
+    4,
+    73
+   ],
+   "N04_roster_psych_unit_together": [
+    4,
+    22,
+    26
+   ],
+   "N05_prtf_rows_active": [
+    22,
+    22
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    12,
+    4,
+    7
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    7,
+    15
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    181,
+    50,
+    131,
+    6,
+    27,
+    56
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    22,
+    792
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    4,
+    11,
+    14
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    14,
+    10,
+    2
+   ],
+   "N14_owner_org_rows": 12,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    26,
+    21,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    13437,
+    5028,
+    2739,
+    1988,
+    5086
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    13437,
+    5,
+    "2025-09-18",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 5,
+   "N19_exclusions_spine_rows_official_id": 10,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "800841032a3e19a5db4bd4f3a62f62970dc404b47118e08b8e01d134ba4aa9cf",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a2": 1,
+    "1128a4": 2,
+    "1128b4": 2
+   },
+   "partd_npis_sha256": "7072e8e3cf173f6b808d0a232c26391a0b32f681388d623247be947f4166ea5c",
+   "roster_ccns_sha256": "8464e98bb2c1acaf8b3dcbc1c6402dfcf419af79fc623cee7f02cbcdb0a6861b",
+   "slim_entities": 31,
+   "slim_entities_sha256": "93012db915c53651dd612cc9d32df17ac22fa8e1c3062ddb99324f0d08b42fe2"
+  },
+  "ID": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    18,
+    6
+   ],
+   "N02_beds_at_active_psych_hospitals": 459,
+   "N03_unit_hospitals_beds_fewest_most": [
+    8,
+    170,
+    10,
+    32
+   ],
+   "N04_roster_psych_unit_together": [
+    6,
+    8,
+    14
+   ],
+   "N05_prtf_rows_active": [
+    3,
+    2
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    9,
+    4,
+    5
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    5,
+    3
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    395,
+    43,
+    352,
+    6,
+    47,
+    62
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    52,
+    4,
+    5,
+    3,
+    5,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    8,
+    491
+   ],
+   "N11_enrollment_rows_active_psych": 6,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    6,
+    17,
+    32
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    32,
+    23,
+    6
+   ],
+   "N14_owner_org_rows": 20,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    52,
+    41,
+    6
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    7714,
+    3101,
+    1837,
+    1147,
+    3115
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    7714,
+    2,
+    "2025-06-19",
+    "2026-06-18"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "9879a1f0ea0640752ae988a3b72240b05b08f93922f64b4f9a2fad149ed11514",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a4": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "f2d16b51e21e67c3d6ed139bfd12d14f8e9c0a4113b4dfaeadc97cb68f20ee9e",
+   "roster_ccns_sha256": "e560737d292848020688023df2eaf8b30d2f2ed01a00c9d0635d66eece4b9e5b",
+   "slim_entities": 16,
+   "slim_entities_sha256": "606f313454f6f2b7708cc44020e5002248870200c40dd753db62ae297384faa5"
+  },
+  "IL": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    30,
+    17
+   ],
+   "N02_beds_at_active_psych_hospitals": 2887,
+   "N03_unit_hospitals_beds_fewest_most": [
+    72,
+    2299,
+    6,
+    83
+   ],
+   "N04_roster_psych_unit_together": [
+    17,
+    72,
+    89
+   ],
+   "N05_prtf_rows_active": [
+    11,
+    3
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    48,
+    16,
+    28
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    28,
+    44
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    1039,
+    276,
+    763,
+    19,
+    90,
+    292
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    32,
+    14,
+    5,
+    4,
+    3,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    72,
+    4038
+   ],
+   "N11_enrollment_rows_active_psych": 16,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    15,
+    17,
+    21,
+    159
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    159,
+    61,
+    16
+   ],
+   "N14_owner_org_rows": 41,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    200,
+    83,
+    16
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    53816,
+    17247,
+    13900,
+    5622,
+    20463
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    53816,
+    3,
+    "2025-01-20",
+    "2026-01-20"
+   ],
+   "N18_leie_rows": 3,
+   "N19_exclusions_spine_rows_official_id": 6,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "775779424b64659873e25a494d6031f2d12c9f131f904bae366d5c75e5c1cd6d",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128a2": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "2baa9b158e2da16bed55f6b68eff7fe60ebfa668fec99090559f666fc8b02ada",
+   "roster_ccns_sha256": "f04c70ca224b3aa69d3733d0950a4a86b8cc9807115be1e3d435c89b47b94569",
+   "slim_entities": 92,
+   "slim_entities_sha256": "7c02c2caa4fc868ae6c5bdfb6c2e852d596cc3793ee8b3d76835ab223aaf791e"
+  },
+  "IN": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    65,
+    33
+   ],
+   "N02_beds_at_active_psych_hospitals": 2129,
+   "N03_unit_hospitals_beds_fewest_most": [
+    43,
+    983,
+    8,
+    95
+   ],
+   "N04_roster_psych_unit_together": [
+    33,
+    43,
+    76
+   ],
+   "N05_prtf_rows_active": [
+    17,
+    11
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    41,
+    29,
+    11
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    11,
+    32
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    3054,
+    726,
+    2328,
+    39,
+    175,
+    755
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    111,
+    25,
+    11,
+    8,
+    22,
+    13
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    43,
+    949
+   ],
+   "N11_enrollment_rows_active_psych": 31,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    26,
+    33,
+    48,
+    247
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    247,
+    130,
+    31
+   ],
+   "N14_owner_org_rows": 94,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    341,
+    178,
+    31
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    26776,
+    10635,
+    5870,
+    3643,
+    8575
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    26776,
+    3,
+    "2025-05-20",
+    "2026-07-20"
+   ],
+   "N18_leie_rows": 3,
+   "N19_exclusions_spine_rows_official_id": 6,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "917a86510d8e3f7b0e3414632e40bba83ed6c2be474d00eaa189132ca64dfb3e",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 2,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "cc77cb2e7109cf32c5192594cfef31677cb34d572fbe9922d593b1208926da21",
+   "roster_ccns_sha256": "14d5aa38dbe6611a1335d385ad590e41a6b1785d417b03f1c59dcb221ab81281",
+   "slim_entities": 79,
+   "slim_entities_sha256": "b9ac7b2ab1355aa986dbe346b255e22a6a4ccf0d151aa7e3337f039adeb47c46"
+  },
+  "KS": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    24,
+    7
+   ],
+   "N02_beds_at_active_psych_hospitals": 746,
+   "N03_unit_hospitals_beds_fewest_most": [
+    28,
+    418,
+    9,
+    32
+   ],
+   "N04_roster_psych_unit_together": [
+    7,
+    28,
+    35
+   ],
+   "N05_prtf_rows_active": [
+    14,
+    9
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    13,
+    6,
+    7
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    7,
+    21
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    288,
+    47,
+    241,
+    9,
+    46,
+    53
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    4,
+    3,
+    8,
+    2,
+    5,
+    4
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    28,
+    755
+   ],
+   "N11_enrollment_rows_active_psych": 6,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    6,
+    7,
+    23,
+    50
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    50,
+    35,
+    6
+   ],
+   "N14_owner_org_rows": 28,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    78,
+    58,
+    6
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    11827,
+    4943,
+    2703,
+    1739,
+    4077
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    11827,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "92131a68939483ce61def9939fc4d2c472a6a6e468bde49e88852ca0fd9b4b54",
+   "roster_ccns_sha256": "152b7d3a0459c38b63e3d5c114d5364a9b560d7531a996ef26516ffe041f55db",
+   "slim_entities": 35,
+   "slim_entities_sha256": "152b7d3a0459c38b63e3d5c114d5364a9b560d7531a996ef26516ffe041f55db"
+  },
+  "KY": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    16,
+    12
+   ],
+   "N02_beds_at_active_psych_hospitals": 1946,
+   "N03_unit_hospitals_beds_fewest_most": [
+    34,
+    728,
+    8,
+    100
+   ],
+   "N04_roster_psych_unit_together": [
+    12,
+    34,
+    46
+   ],
+   "N05_prtf_rows_active": [
+    32,
+    21
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    28,
+    10,
+    18
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    18,
+    16
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    734,
+    449,
+    285,
+    12,
+    53,
+    445
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    12,
+    6,
+    3,
+    2,
+    8,
+    4
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    34,
+    697
+   ],
+   "N11_enrollment_rows_active_psych": 12,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    10,
+    12,
+    12,
+    146
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    146,
+    58,
+    12
+   ],
+   "N14_owner_org_rows": 28,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    174,
+    71,
+    12
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    19568,
+    7041,
+    3496,
+    3370,
+    5806
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    19568,
+    9,
+    "2025-03-20",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 9,
+   "N19_exclusions_spine_rows_official_id": 18,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "5f54072953cb55d5cb76be01c7615506693b8607ef62f67fe1485e641bc282b6",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 2,
+    "1128a3": 1,
+    "1128a4": 4,
+    "1128b4": 2
+   },
+   "partd_npis_sha256": "fdccadff8bf8856b9fb12a5611a3ace84f0cc7e02ec51fa10b856c22d0548bf1",
+   "roster_ccns_sha256": "f59b58d7a4260620561600bbcf131d5222aecf615cad741a8d4881ea300f050e",
+   "slim_entities": 55,
+   "slim_entities_sha256": "19ceb06694efe58bdef77e18bc2ed111ad50d47f6b982b127ae904060dbce5d8"
+  },
+  "LA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    115,
+    44
+   ],
+   "N02_beds_at_active_psych_hospitals": 2814,
+   "N03_unit_hospitals_beds_fewest_most": [
+    54,
+    1107,
+    1,
+    73
+   ],
+   "N04_roster_psych_unit_together": [
+    44,
+    54,
+    98
+   ],
+   "N05_prtf_rows_active": [
+    11,
+    10
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    76,
+    44,
+    32
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    32,
+    22
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    4837,
+    728,
+    4109,
+    55,
+    320,
+    815
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    168,
+    34,
+    121,
+    36,
+    77,
+    36
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    54,
+    2345
+   ],
+   "N11_enrollment_rows_active_psych": 44,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    35,
+    44,
+    43,
+    259
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    259,
+    92,
+    44
+   ],
+   "N14_owner_org_rows": 151,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    410,
+    138,
+    44
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    20790,
+    7368,
+    5526,
+    2908,
+    6882
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    20790,
+    8,
+    "2024-08-20",
+    "2026-07-20"
+   ],
+   "N18_leie_rows": 8,
+   "N19_exclusions_spine_rows_official_id": 16,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "41ef0621b1fe7ab4cd0eba74131dd392c05fe8e2a12053bebac94c05ce9aa5e8",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 4,
+    "1128b1": 1,
+    "1128b4": 3
+   },
+   "partd_npis_sha256": "8fedf3cba3e8fb19f6d338f3e1caacfb07cc282c89e575ebb9ebc0bec4c285c3",
+   "roster_ccns_sha256": "0f216824a7375b131fbac5aabeda92564021e4ddd2903ae3d0a1de72458caa60",
+   "slim_entities": 106,
+   "slim_entities_sha256": "62b733ed1ace414ddab6c2b16a7769774d764b4a98f3063a5058a0d77014d900"
+  },
+  "MA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    35,
+    20
+   ],
+   "N02_beds_at_active_psych_hospitals": 2025,
+   "N03_unit_hospitals_beds_fewest_most": [
+    39,
+    1185,
+    10,
+    80
+   ],
+   "N04_roster_psych_unit_together": [
+    20,
+    39,
+    59
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    47,
+    19,
+    28
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    28,
+    11
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    693,
+    72,
+    621,
+    20,
+    56,
+    87
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    19,
+    5,
+    15,
+    4,
+    10,
+    8
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    39,
+    1869
+   ],
+   "N11_enrollment_rows_active_psych": 20,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    20,
+    20,
+    49,
+    189
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    189,
+    93,
+    20
+   ],
+   "N14_owner_org_rows": 72,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    261,
+    144,
+    20
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    40651,
+    11549,
+    10924,
+    4824,
+    16212
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    40651,
+    2,
+    "2025-06-19",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "94fd02dcf24dd00e91b4584341c5152b163a2c1681f163de3f4ae5150bfc137f",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "aef55870b7beeba43c2891395749c63fb1ede4d4bde82c3f1cbf38b552558561",
+   "roster_ccns_sha256": "adc648de366521d766f31f3ef51a79c015a50f355ba5f359935a8388e3f577d0",
+   "slim_entities": 61,
+   "slim_entities_sha256": "521cce9d0265126a19a55fafe93bd3a1bb8524a78dd18dbe536e0cc8fb056667"
+  },
+  "MD": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    17,
+    8
+   ],
+   "N02_beds_at_active_psych_hospitals": 1578,
+   "N03_unit_hospitals_beds_fewest_most": [
+    10,
+    374,
+    12,
+    114
+   ],
+   "N04_roster_psych_unit_together": [
+    8,
+    10,
+    18
+   ],
+   "N05_prtf_rows_active": [
+    11,
+    7
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    8,
+    8,
+    0
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    0,
+    10
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    238,
+    46,
+    192,
+    7,
+    12,
+    57
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    59,
+    7,
+    1,
+    1,
+    2,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    10,
+    355
+   ],
+   "N11_enrollment_rows_active_psych": 8,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    4,
+    8,
+    2,
+    76
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    76,
+    52,
+    8
+   ],
+   "N14_owner_org_rows": 4,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    80,
+    54,
+    8
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    27112,
+    7666,
+    7489,
+    3129,
+    10972
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    27112,
+    6,
+    "2025-10-20",
+    "2026-09-20"
+   ],
+   "N18_leie_rows": 6,
+   "N19_exclusions_spine_rows_official_id": 12,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "658d2153960a972c8cfe864ce85a40a4d87416385d886e29d4565cf8da1946b6",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a4": 2,
+    "1128b4": 4
+   },
+   "partd_npis_sha256": "0262b2507ef5ca92c3d68eb88a75900d208a81c9120b948718ac7e0c4d176caf",
+   "roster_ccns_sha256": "3362fa0280c58c3d18b2fd54d1223470dc4bb58a4eb40fe9fda7438bb089f22e",
+   "slim_entities": 24,
+   "slim_entities_sha256": "630a377c6861c0ec0e19eadb328c4187df31b62518403fb4a990b4669ac6eb96"
+  },
+  "ME": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    6,
+    4
+   ],
+   "N02_beds_at_active_psych_hospitals": 392,
+   "N03_unit_hospitals_beds_fewest_most": [
+    7,
+    145,
+    6,
+    40
+   ],
+   "N04_roster_psych_unit_together": [
+    4,
+    7,
+    11
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    7,
+    4,
+    3
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    3,
+    4
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    183,
+    79,
+    104,
+    5,
+    23,
+    84
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    9,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    7,
+    535
+   ],
+   "N11_enrollment_rows_active_psych": 3,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    3,
+    4,
+    2,
+    21
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    21,
+    16,
+    3
+   ],
+   "N14_owner_org_rows": 5,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    26,
+    18,
+    3
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    7378,
+    2735,
+    1678,
+    1178,
+    2861
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    7378,
+    2,
+    "2025-03-20",
+    "2025-08-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "c2bdcabc9ed862568a4318772208e8ea18ce90387821f35c4e5765a4f967de96",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a4": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "4b140c99919102b13a4bd23a684fafaec0551f47b89534288b4341b0bdb0e46f",
+   "roster_ccns_sha256": "58c81816be523495fca0f19498def8c2ce78b2ba904c6a4c91bad3fefeb37098",
+   "slim_entities": 13,
+   "slim_entities_sha256": "f9da793a010140dc6a1d8e7a882072c063003e2b738aa4f2f2afea7afaf5c4c2"
+  },
+  "MI": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    35,
+    20
+   ],
+   "N02_beds_at_active_psych_hospitals": 2186,
+   "N03_unit_hospitals_beds_fewest_most": [
+    59,
+    2047,
+    7,
+    119
+   ],
+   "N04_roster_psych_unit_together": [
+    20,
+    59,
+    79
+   ],
+   "N05_prtf_rows_active": [
+    5,
+    5
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    48,
+    16,
+    30
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    30,
+    29
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    1462,
+    446,
+    1016,
+    18,
+    145,
+    493
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    62,
+    15,
+    18,
+    7,
+    9,
+    6
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    59,
+    1866
+   ],
+   "N11_enrollment_rows_active_psych": 20,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    19,
+    20,
+    26,
+    171
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    171,
+    65,
+    20
+   ],
+   "N14_owner_org_rows": 70,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    241,
+    93,
+    20
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    47240,
+    17572,
+    12872,
+    6535,
+    17536
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    47240,
+    12,
+    "2024-10-20",
+    "2026-11-19"
+   ],
+   "N18_leie_rows": 12,
+   "N19_exclusions_spine_rows_official_id": 24,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e7b3d6a3373bb0cf52f4375c49389e58afa95b0ec9511e1be36dd2d4d3c0dc19",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 8,
+    "1128a3": 2,
+    "1128b4": 2
+   },
+   "partd_npis_sha256": "ac0a28d7ceef34b97e8b23c065dc355ec66bca23746e73bb7e0f08102238430e",
+   "roster_ccns_sha256": "0b5919fdf54ca562159c5a29bd3df50409ad9196d8a2403818e9adf8a8b2184f",
+   "slim_entities": 91,
+   "slim_entities_sha256": "8675ac13a986d0c5029dbc2edac6b6810d63b4401b99f45884820dbab5e55ba2"
+  },
+  "MN": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    17,
+    11
+   ],
+   "N02_beds_at_active_psych_hospitals": 467,
+   "N03_unit_hospitals_beds_fewest_most": [
+    31,
+    931,
+    1,
+    145
+   ],
+   "N04_roster_psych_unit_together": [
+    11,
+    31,
+    42
+   ],
+   "N05_prtf_rows_active": [
+    3,
+    2
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    21,
+    9,
+    12
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    12,
+    19
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    438,
+    225,
+    213,
+    10,
+    40,
+    224
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    11,
+    5,
+    4,
+    4,
+    1,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    31,
+    1182
+   ],
+   "N11_enrollment_rows_active_psych": 11,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    11,
+    11,
+    16,
+    72
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    72,
+    37,
+    11
+   ],
+   "N14_owner_org_rows": 22,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    94,
+    53,
+    11
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    26278,
+    9362,
+    6980,
+    3423,
+    10515
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    26278,
+    2,
+    "2025-11-20",
+    "2025-11-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "968a799c7d1577e6f0a718a7bf6fca42d9143bc7d3bb21cab5e4b90a1632a96d",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 2
+   },
+   "partd_npis_sha256": "c22c4c164ec9719a63d8b9177f4914c09573df8caf3b7910e51fd310ae687a3e",
+   "roster_ccns_sha256": "b0da25659c4f6dcd489ab71a3ead8c446172f2ea1716629c1f8677c03ce8751e",
+   "slim_entities": 44,
+   "slim_entities_sha256": "66962d05162c1dfc32c532f4deb2ac0bb374789b68db3493b462f76b5d7a8085"
+  },
+  "MO": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    32,
+    14
+   ],
+   "N02_beds_at_active_psych_hospitals": 1893,
+   "N03_unit_hospitals_beds_fewest_most": [
+    42,
+    1203,
+    9,
+    119
+   ],
+   "N04_roster_psych_unit_together": [
+    14,
+    42,
+    56
+   ],
+   "N05_prtf_rows_active": [
+    8,
+    6
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    30,
+    13,
+    17
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    17,
+    25
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    514,
+    112,
+    402,
+    16,
+    65,
+    141
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    39,
+    11,
+    5,
+    5,
+    10,
+    5
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    42,
+    1714
+   ],
+   "N11_enrollment_rows_active_psych": 14,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    13,
+    14,
+    25,
+    113
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    113,
+    63,
+    14
+   ],
+   "N14_owner_org_rows": 40,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    153,
+    88,
+    14
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    26154,
+    8673,
+    5412,
+    3453,
+    9024
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    26154,
+    11,
+    "2024-05-20",
+    "2026-10-20"
+   ],
+   "N18_leie_rows": 11,
+   "N19_exclusions_spine_rows_official_id": 22,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "89898db1c04e2931d0e516c4eccd3710724d962035c53cad6830c096f1c06cc6",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 8,
+    "1128a3": 1,
+    "1128b4": 2
+   },
+   "partd_npis_sha256": "1b10d2d2b54ec827ddd41ca7d791fdb3e101353f69166da072d15389e2389ccc",
+   "roster_ccns_sha256": "7115991babd12e23093774029bfaf678b3832a2a5fadf8d4b91876c7a1952fdd",
+   "slim_entities": 67,
+   "slim_entities_sha256": "d612b6fe7b81badeb93449728e85c5c8849ca6c8406db5aaf8c8d7802e1add56"
+  },
+  "MS": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    14,
+    9
+   ],
+   "N02_beds_at_active_psych_hospitals": 2022,
+   "N03_unit_hospitals_beds_fewest_most": [
+    44,
+    746,
+    8,
+    63
+   ],
+   "N04_roster_psych_unit_together": [
+    9,
+    44,
+    53
+   ],
+   "N05_prtf_rows_active": [
+    8,
+    8
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    29,
+    9,
+    17
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    17,
+    27
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    114,
+    74,
+    40,
+    5,
+    6,
+    78
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    44,
+    766
+   ],
+   "N11_enrollment_rows_active_psych": 9,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    7,
+    9,
+    15,
+    74
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    74,
+    24,
+    9
+   ],
+   "N14_owner_org_rows": 38,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    112,
+    39,
+    9
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    10881,
+    4480,
+    2815,
+    1725,
+    3197
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    10881,
+    2,
+    "2024-02-20",
+    "2025-11-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "0c6e6f4b813788ac02d67a421beb7405ca5e9be5b787edc861b3cadcf261f589",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "67942360e035cda4717edbcc0a0f8e617ede76f1ebddb93c9046f415265ae7ff",
+   "roster_ccns_sha256": "9fdfc2a36fbcb5904fb29a8a3b534b6dfbeaaa4b8786b209844952454b2db9da",
+   "slim_entities": 55,
+   "slim_entities_sha256": "5a524e320a5f3943e89dc2303864b8b3a48a456f083d496fc729e151acc4e966"
+  },
+  "MT": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    5,
+    1
+   ],
+   "N02_beds_at_active_psych_hospitals": 20,
+   "N03_unit_hospitals_beds_fewest_most": [
+    6,
+    145,
+    6,
+    40
+   ],
+   "N04_roster_psych_unit_together": [
+    1,
+    6,
+    7
+   ],
+   "N05_prtf_rows_active": [
+    3,
+    2
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    2,
+    1,
+    0
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    0,
+    6
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    164,
+    25,
+    139,
+    2,
+    19,
+    31
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    24,
+    2,
+    5,
+    1,
+    1,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    6,
+    369
+   ],
+   "N11_enrollment_rows_active_psych": 1,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    0,
+    1,
+    0,
+    7
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    7,
+    4,
+    1
+   ],
+   "N14_owner_org_rows": 0,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    7,
+    4,
+    1
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    5025,
+    2059,
+    1201,
+    749,
+    1945
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    5025,
+    2,
+    "2025-07-20",
+    "2026-04-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "650cccd671ae877d1aba705d45d1ef4adf3897bafe273f65f4db4c9d0cac78a1",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "ebe6cee768c1c4fb0c5685b0d4bc0728d8477fe7870ee9a2c68a6dad927069d7",
+   "roster_ccns_sha256": "46f6b1d86e61e090fc129794694500f16dba4f49ac3ce498f24be1818716d42a",
+   "slim_entities": 9,
+   "slim_entities_sha256": "a51a3daa60f46e1eae8f40143a13fc84c132efd66c0f2d3f842b6b4999e7e2bc"
+  },
+  "NC": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    35,
+    15
+   ],
+   "N02_beds_at_active_psych_hospitals": 2396,
+   "N03_unit_hospitals_beds_fewest_most": [
+    43,
+    1451,
+    6,
+    132
+   ],
+   "N04_roster_psych_unit_together": [
+    15,
+    43,
+    58
+   ],
+   "N05_prtf_rows_active": [
+    14,
+    11
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    37,
+    14,
+    22
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    22,
+    21
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    788,
+    169,
+    619,
+    18,
+    99,
+    272
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    42,
+    10,
+    4,
+    2,
+    10,
+    5
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    43,
+    2086
+   ],
+   "N11_enrollment_rows_active_psych": 15,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    12,
+    15,
+    34,
+    97
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    97,
+    53,
+    15
+   ],
+   "N14_owner_org_rows": 46,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    143,
+    87,
+    15
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    45303,
+    16800,
+    11868,
+    6124,
+    16414
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    45303,
+    10,
+    "2025-11-20",
+    "2026-12-20"
+   ],
+   "N18_leie_rows": 10,
+   "N19_exclusions_spine_rows_official_id": 20,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "a261d16319de37ff3e62d31cabad47b34dc7230af4cce60d1f9bf8d2cff1a0c1",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a3": 1,
+    "1128b4": 9
+   },
+   "partd_npis_sha256": "dbbc4f50aee7a8c644efc0fb4d98403593702e61292edd0c7591aa50a8638971",
+   "roster_ccns_sha256": "ada72beea1242812f5feb2c313d490f78feae2a58038d5d0b158d0f57e64ef31",
+   "slim_entities": 68,
+   "slim_entities_sha256": "6f511a01ce977f3305203a36e38961249ce44aca453d29ecc445dadd85ccc7ac"
+  },
+  "ND": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    4,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 235,
+   "N03_unit_hospitals_beds_fewest_most": [
+    7,
+    145,
+    9,
+    32
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    7,
+    9
+   ],
+   "N05_prtf_rows_active": [
+    7,
+    6
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    5,
+    2,
+    3
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    3,
+    4
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    164,
+    22,
+    142,
+    3,
+    12,
+    28
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    20,
+    3,
+    4,
+    1,
+    4,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    7,
+    205
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    2,
+    5,
+    19
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    19,
+    12,
+    2
+   ],
+   "N14_owner_org_rows": 6,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    25,
+    17,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    3599,
+    1427,
+    874,
+    517,
+    1377
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    3599,
+    1,
+    "2026-07-20",
+    "2026-07-20"
+   ],
+   "N18_leie_rows": 1,
+   "N19_exclusions_spine_rows_official_id": 2,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "17bafe4a7676b087b622dfd04e572eb57d976fd8f5977298ef3aa28fbc80044e",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "645ae0259cc4672f732c3be0aeafda267f6e387dcb4f9a8367aa878ccb603496",
+   "roster_ccns_sha256": "51497d636833138fe06ba11abedb41b8571e97de74a524155a81e8fe1b572775",
+   "slim_entities": 10,
+   "slim_entities_sha256": "2a9971482a9a206f9235fa3d3671965806317d4dbed57282aa9d0666e6f011cf"
+  },
+  "NE": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    8,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 270,
+   "N03_unit_hospitals_beds_fewest_most": [
+    10,
+    202,
+    10,
+    39
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    10,
+    12
+   ],
+   "N05_prtf_rows_active": [
+    7,
+    5
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    7,
+    2,
+    5
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    5,
+    5
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    5,
+    5,
+    0,
+    0,
+    0,
+    5
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    10,
+    429
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    1,
+    2,
+    1,
+    12
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    12,
+    10,
+    2
+   ],
+   "N14_owner_org_rows": 2,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    14,
+    12,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    8489,
+    3163,
+    2283,
+    1227,
+    3096
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    8489,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "99cd5c7c1de6a59bd76092529538d4083b46c5847741ca49e077742ede1690c7",
+   "roster_ccns_sha256": "4899f8d8a5b84dc0460d4009db2eed49fb2211f91160620717d7b36db1220396",
+   "slim_entities": 12,
+   "slim_entities_sha256": "4899f8d8a5b84dc0460d4009db2eed49fb2211f91160620717d7b36db1220396"
+  },
+  "NH": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    4,
+    1
+   ],
+   "N02_beds_at_active_psych_hospitals": 230,
+   "N03_unit_hospitals_beds_fewest_most": [
+    16,
+    280,
+    10,
+    45
+   ],
+   "N04_roster_psych_unit_together": [
+    1,
+    16,
+    17
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    10,
+    1,
+    9
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    9,
+    7
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    39,
+    11,
+    28,
+    2,
+    4,
+    12
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    16,
+    363
+   ],
+   "N11_enrollment_rows_active_psych": 1,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    0,
+    1,
+    0,
+    10
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    10,
+    7,
+    1
+   ],
+   "N14_owner_org_rows": 1,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    11,
+    8,
+    1
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    7251,
+    2293,
+    1853,
+    913,
+    2765
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    7251,
+    2,
+    "2026-04-20",
+    "2026-05-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "4ea276f4dabdf8212fd50cc67a349e0c0bf06d837566b49b8e9173778291b928",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a4": 2
+   },
+   "partd_npis_sha256": "17c4f0d10334da27a7843c43041d06bb625a15823d7578b5f2fe94f574ab6ad2",
+   "roster_ccns_sha256": "eb0324e27ead3fdfb9da68e55b9315c9a64a83d894662fb6a159b68f751efad7",
+   "slim_entities": 19,
+   "slim_entities_sha256": "bd609990a5f0075e2e4f19c42cbdb33255e8e5649621ee233de47389bf666426"
+  },
+  "NJ": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    21,
+    14
+   ],
+   "N02_beds_at_active_psych_hospitals": 2802,
+   "N03_unit_hospitals_beds_fewest_most": [
+    41,
+    1762,
+    14,
+    323
+   ],
+   "N04_roster_psych_unit_together": [
+    14,
+    41,
+    55
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    40,
+    14,
+    26
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    26,
+    15
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    776,
+    123,
+    653,
+    15,
+    112,
+    132
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    12,
+    5,
+    38,
+    10,
+    8,
+    6
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    41,
+    1214
+   ],
+   "N11_enrollment_rows_active_psych": 13,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    5,
+    14,
+    9,
+    118
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    118,
+    91,
+    13
+   ],
+   "N14_owner_org_rows": 11,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    129,
+    101,
+    13
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    37320,
+    9828,
+    9876,
+    4263,
+    13907
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    37320,
+    5,
+    "2025-12-18",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 5,
+   "N19_exclusions_spine_rows_official_id": 10,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3f0bf7ff3d855af3f24491ab4191880bffd8c2f5b5d241135b9b41f282cd761",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a4": 2,
+    "1128b4": 3
+   },
+   "partd_npis_sha256": "5ac46a00b7bf15198c88ddb1697a67289cc7f70f650a606268b3048127da9eac",
+   "roster_ccns_sha256": "687cbfe12839366b009f548032cf00da3fc4890e7b2fadc214978c8c44ed8073",
+   "slim_entities": 60,
+   "slim_entities_sha256": "d44aa0915c670e5d95308dd6cab2d8ed0781876ad1d539ccbdc51de22f89d04f"
+  },
+  "NM": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    14,
+    5
+   ],
+   "N02_beds_at_active_psych_hospitals": 332,
+   "N03_unit_hospitals_beds_fewest_most": [
+    9,
+    688,
+    12,
+    268
+   ],
+   "N04_roster_psych_unit_together": [
+    5,
+    9,
+    14
+   ],
+   "N05_prtf_rows_active": [
+    3,
+    1
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    8,
+    4,
+    3
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    3,
+    6
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    229,
+    68,
+    161,
+    5,
+    26,
+    69
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    7,
+    2,
+    2,
+    1,
+    6,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    9,
+    433
+   ],
+   "N11_enrollment_rows_active_psych": 5,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    4,
+    5,
+    26,
+    26
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    26,
+    18,
+    5
+   ],
+   "N14_owner_org_rows": 29,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    55,
+    47,
+    5
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    8416,
+    2756,
+    2084,
+    949,
+    3308
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    8416,
+    3,
+    "2026-05-20",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 3,
+   "N19_exclusions_spine_rows_official_id": 6,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "179036d7baff974ca87512f1dea730709b3e58dca7cdb6f7bd94aea4a1e0e440",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 3
+   },
+   "partd_npis_sha256": "98c988999006902253934b5e7320738a28cd0c876e6da8ec250371e5401d5c52",
+   "roster_ccns_sha256": "f2c43ef1656b652ebb867b214a7a9fe165b951223e407c609b93dd9b21b2cd10",
+   "slim_entities": 17,
+   "slim_entities_sha256": "637384c67432bda274a2801a364279f6b47482ad7268489aab05b1eb2accd5b7"
+  },
+  "NV": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    15,
+    7
+   ],
+   "N02_beds_at_active_psych_hospitals": 901,
+   "N03_unit_hospitals_beds_fewest_most": [
+    9,
+    296,
+    14,
+    74
+   ],
+   "N04_roster_psych_unit_together": [
+    7,
+    9,
+    16
+   ],
+   "N05_prtf_rows_active": [
+    38,
+    37
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    15,
+    8,
+    6
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    6,
+    3
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    344,
+    23,
+    321,
+    7,
+    31,
+    40
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    6,
+    4,
+    3,
+    2,
+    3,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    9,
+    149
+   ],
+   "N11_enrollment_rows_active_psych": 6,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    4,
+    7,
+    8,
+    39
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    39,
+    23,
+    6
+   ],
+   "N14_owner_org_rows": 10,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    49,
+    31,
+    6
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    10732,
+    3405,
+    2467,
+    1302,
+    4279
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    10732,
+    6,
+    "2024-09-19",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 6,
+   "N19_exclusions_spine_rows_official_id": 12,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "f5995854246cd96f03cb6231b6fd0e5eaa6eac33009e5ca138fc78b28a8bb5d3",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 2,
+    "1128b4": 4
+   },
+   "partd_npis_sha256": "1eee01988cb10662fd8052fdfa09ba4657c658e821155fa95c5b2ec7874d75a0",
+   "roster_ccns_sha256": "9577e32a09414ac7e75db2774ab4a22f80688e6e24dcf395f8804b80d6fc3496",
+   "slim_entities": 22,
+   "slim_entities_sha256": "704e5d4cefab32e2cf6a2da46233dec3f0cd70080d5884aaeb8b5702be1bc1c3"
+  },
+  "NY": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    55,
+    29
+   ],
+   "N02_beds_at_active_psych_hospitals": 5882,
+   "N03_unit_hospitals_beds_fewest_most": [
+    89,
+    4897,
+    1,
+    325
+   ],
+   "N04_roster_psych_unit_together": [
+    29,
+    89,
+    118
+   ],
+   "N05_prtf_rows_active": [
+    20,
+    11
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    95,
+    29,
+    65
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    65,
+    24
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    350,
+    41,
+    309,
+    17,
+    13,
+    56
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    12,
+    4,
+    1,
+    1,
+    3,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    89,
+    3863
+   ],
+   "N11_enrollment_rows_active_psych": 29,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    21,
+    29,
+    3,
+    141
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    141,
+    66,
+    29
+   ],
+   "N14_owner_org_rows": 21,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    162,
+    69,
+    29
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    106124,
+    23271,
+    26961,
+    12035,
+    41714
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    106124,
+    21,
+    "2024-08-20",
+    "2026-12-20"
+   ],
+   "N18_leie_rows": 21,
+   "N19_exclusions_spine_rows_official_id": 42,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e9ff333a88e696a9664ae3145d165a72fb5e1875683e4526381719e279da3455",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 10,
+    "1128a3": 5,
+    "1128a4": 1,
+    "1128b4": 5
+   },
+   "partd_npis_sha256": "3304082f9971e6148998f2420f7ef59164729fa68294f8ccf80d231564c644a8",
+   "roster_ccns_sha256": "84e3235b2e4789f340fe20aa9bcdab3ed7f2c741159bc1a13373b4b326dd45a1",
+   "slim_entities": 139,
+   "slim_entities_sha256": "2a6033500e671e51f897370f436554ec5c5ad8e3c104f9075913d40897ab7d01"
+  },
+  "OH": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    59,
+    33
+   ],
+   "N02_beds_at_active_psych_hospitals": 2554,
+   "N03_unit_hospitals_beds_fewest_most": [
+    75,
+    2144,
+    1,
+    112
+   ],
+   "N04_roster_psych_unit_together": [
+    33,
+    75,
+    108
+   ],
+   "N05_prtf_rows_active": [
+    6,
+    6
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    58,
+    29,
+    27
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    27,
+    48
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    1104,
+    335,
+    769,
+    33,
+    113,
+    345
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    16,
+    10,
+    9,
+    5,
+    12,
+    9
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    75,
+    1981
+   ],
+   "N11_enrollment_rows_active_psych": 33,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    31,
+    33,
+    78,
+    238
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    238,
+    122,
+    33
+   ],
+   "N14_owner_org_rows": 148,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    386,
+    200,
+    33
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    54590,
+    18865,
+    14064,
+    6758,
+    19039
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    54590,
+    11,
+    "2024-04-18",
+    "2026-11-19"
+   ],
+   "N18_leie_rows": 11,
+   "N19_exclusions_spine_rows_official_id": 22,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "86a1f7cddc991965f63494b04221dd2b32106cd16012798234a81bebcba47352",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 5,
+    "1128b1": 1,
+    "1128b4": 5
+   },
+   "partd_npis_sha256": "91de4c1b517d720413aa97f745ffe6bd2b7ac661adc7342bdfacd9b72619baff",
+   "roster_ccns_sha256": "d393d1b3347a7e09f2770e88c30cb394359351fd965605040a6ce2d6c1da6f93",
+   "slim_entities": 119,
+   "slim_entities_sha256": "43590bcb759ec6747caf80ce821a09a59fafcec003ab69765a590724bdd96e48"
+  },
+  "OK": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    26,
+    13
+   ],
+   "N02_beds_at_active_psych_hospitals": 1033,
+   "N03_unit_hospitals_beds_fewest_most": [
+    29,
+    616,
+    2,
+    92
+   ],
+   "N04_roster_psych_unit_together": [
+    13,
+    29,
+    42
+   ],
+   "N05_prtf_rows_active": [
+    9,
+    5
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    26,
+    12,
+    13
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    13,
+    16
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    846,
+    115,
+    731,
+    12,
+    81,
+    131
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    40,
+    7,
+    6,
+    4,
+    7,
+    7
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    29,
+    869
+   ],
+   "N11_enrollment_rows_active_psych": 13,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    11,
+    13,
+    30,
+    91
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    91,
+    63,
+    13
+   ],
+   "N14_owner_org_rows": 35,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    126,
+    93,
+    13
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    14439,
+    5036,
+    3464,
+    1935,
+    4814
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    14439,
+    2,
+    "2025-08-20",
+    "2026-06-18"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "c19c9578bd32b0a6ceb165caeffefffc4a91365c3187404fe8362bfafef8fdb9",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a2": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "0d27016de0f0c3513ffca6467a37e91c12c96d7d8b27b57db8641790e40591ab",
+   "roster_ccns_sha256": "836df525eda252de5d88d791ed0e3a92f737fc24cc8f25d7a3462c4898c13940",
+   "slim_entities": 44,
+   "slim_entities_sha256": "d7e19b3e0ec451fbca989e0531d9d9ace2e789bed60cc1fce1437c448fb95c9e"
+  },
+  "OR": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    11,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 702,
+   "N03_unit_hospitals_beds_fewest_most": [
+    16,
+    466,
+    10,
+    107
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    16,
+    18
+   ],
+   "N05_prtf_rows_active": [
+    16,
+    14
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    12,
+    2,
+    10
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    10,
+    6
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    213,
+    23,
+    190,
+    3,
+    41,
+    34
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    19,
+    2,
+    0,
+    0,
+    3,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    16,
+    651
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    2,
+    4,
+    20
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    20,
+    13,
+    2
+   ],
+   "N14_owner_org_rows": 5,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    25,
+    17,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    19553,
+    7961,
+    4779,
+    3041,
+    8351
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    19553,
+    4,
+    "2024-09-19",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 4,
+   "N19_exclusions_spine_rows_official_id": 8,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "131f11621602db0bb3def1a41523d71e1f7a3d99cb72c51652d925974ccf8f45",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 4
+   },
+   "partd_npis_sha256": "e755abbadc7bb45570409f74f1865ee3725598a357d749c0308f20f5f90071f9",
+   "roster_ccns_sha256": "9aaeaffb5bced577b176c7b079b6cb44a7337dc35b1356aa7e7ad3750dcfa38f",
+   "slim_entities": 22,
+   "slim_entities_sha256": "7f43791ca8c285d07bdfcc2f9ace6eba9e448e5f60b0403b95dd26fcf345ea37"
+  },
+  "PA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    54,
+    30
+   ],
+   "N02_beds_at_active_psych_hospitals": 3659,
+   "N03_unit_hospitals_beds_fewest_most": [
+    88,
+    2634,
+    8,
+    255
+   ],
+   "N04_roster_psych_unit_together": [
+    30,
+    88,
+    118
+   ],
+   "N05_prtf_rows_active": [
+    122,
+    69
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    62,
+    25,
+    35
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    35,
+    53
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    1565,
+    242,
+    1323,
+    28,
+    92,
+    257
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    42,
+    16,
+    17,
+    9,
+    8,
+    6
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    88,
+    2874
+   ],
+   "N11_enrollment_rows_active_psych": 30,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    28,
+    30,
+    56,
+    333
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    333,
+    141,
+    30
+   ],
+   "N14_owner_org_rows": 123,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    456,
+    198,
+    30
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    65806,
+    20521,
+    15422,
+    8084,
+    23357
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    65806,
+    16,
+    "2024-08-20",
+    "2026-11-19"
+   ],
+   "N18_leie_rows": 16,
+   "N19_exclusions_spine_rows_official_id": 32,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "31eb5355708d282d2b30b97292361bc2bfa3b1b374f461aac8f2b1d38a5c3d6c",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 5,
+    "1128a2": 1,
+    "1128a4": 3,
+    "1128b3": 1,
+    "1128b4": 6
+   },
+   "partd_npis_sha256": "ad9f7d7eaa892bc03eb9316afcf63c0d2c91a5f9a323d058607211861613bc17",
+   "roster_ccns_sha256": "c28d8fe271a1932e29363b621dc46a38ef77a4646a4d69605db5d089d6f2835a",
+   "slim_entities": 134,
+   "slim_entities_sha256": "99b02d412c1a1cd32a508078fcf5853f6475ebddfa9d2410498b1f7a918f7985"
+  },
+  "PR": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    8,
+    5
+   ],
+   "N02_beds_at_active_psych_hospitals": 478,
+   "N03_unit_hospitals_beds_fewest_most": [
+    4,
+    102,
+    20,
+    30
+   ],
+   "N04_roster_psych_unit_together": [
+    5,
+    4,
+    9
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    8,
+    4,
+    3
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    3,
+    1
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    121,
+    8,
+    113,
+    4,
+    8,
+    12
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    4,
+    2,
+    3,
+    1,
+    0,
+    0
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    4,
+    21
+   ],
+   "N11_enrollment_rows_active_psych": 5,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    4,
+    5,
+    9,
+    49
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    49,
+    33,
+    5
+   ],
+   "N14_owner_org_rows": 10,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    59,
+    42,
+    5
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    11228,
+    2395,
+    2750,
+    1829,
+    3547
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    11228,
+    2,
+    "2024-11-20",
+    "2025-03-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "71a7cfefaa4aee66ecd2fb561c14484d83f27e407d711e455aecfe98cca3fd1b",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 2
+   },
+   "partd_npis_sha256": "de80c308769f17581c1401d52d9e3769cbf2e00b842717c4054843b7934d5b8d",
+   "roster_ccns_sha256": "c7a7311ffa101aa83b7c0ceece816277eef06c47e5c146bbc11b678928f82afe",
+   "slim_entities": 11,
+   "slim_entities_sha256": "d363249f54b11085ac91986ed5821afb60936d994391bb169025336e492bfc34"
+  },
+  "RI": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    4,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 203,
+   "N03_unit_hospitals_beds_fewest_most": [
+    6,
+    218,
+    15,
+    72
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    6,
+    8
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    8,
+    2,
+    6
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    6,
+    0
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    87,
+    39,
+    48,
+    2,
+    9,
+    40
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    5,
+    2,
+    0,
+    0,
+    1,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    6,
+    305
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    2,
+    2,
+    49
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    49,
+    42,
+    2
+   ],
+   "N14_owner_org_rows": 2,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    51,
+    44,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    5928,
+    1839,
+    1566,
+    778,
+    2169
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    5928,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "5b8d8eb26d08104f2faf14e068ecc0097c042840b64c7c9ebc992bd3c947342b",
+   "roster_ccns_sha256": "3506e650e09bf9cd22f8f3d6edc123d37b201c0a65061edd85aff2ebbb75f8c5",
+   "slim_entities": 8,
+   "slim_entities_sha256": "3506e650e09bf9cd22f8f3d6edc123d37b201c0a65061edd85aff2ebbb75f8c5"
+  },
+  "SC": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    15,
+    10
+   ],
+   "N02_beds_at_active_psych_hospitals": 1367,
+   "N03_unit_hospitals_beds_fewest_most": [
+    17,
+    518,
+    12,
+    105
+   ],
+   "N04_roster_psych_unit_together": [
+    10,
+    17,
+    27
+   ],
+   "N05_prtf_rows_active": [
+    13,
+    8
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    23,
+    8,
+    14
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    14,
+    3
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    172,
+    24,
+    148,
+    7,
+    23,
+    26
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    4,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    17,
+    321
+   ],
+   "N11_enrollment_rows_active_psych": 8,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    7,
+    10,
+    14,
+    89
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    89,
+    31,
+    8
+   ],
+   "N14_owner_org_rows": 23,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    112,
+    45,
+    8
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    22190,
+    8366,
+    5134,
+    3060,
+    8180
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    22190,
+    2,
+    "2024-03-20",
+    "2025-11-20"
+   ],
+   "N18_leie_rows": 2,
+   "N19_exclusions_spine_rows_official_id": 4,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "2962dfdced1ce9100b108e39f62f19cb0ddb3cdb96f8523d1190c0060c01bb1f",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a4": 2
+   },
+   "partd_npis_sha256": "4d2b4f2ec8f3ff6d144ee66282a26e8922c92748a0350ac48d417028a66b25f7",
+   "roster_ccns_sha256": "8201fa768a27eab4e70d13f73dda77c07b690ed4cd21db9afb6efcf38b516368",
+   "slim_entities": 29,
+   "slim_entities_sha256": "2d45f0c2d0092288c84d74ec3e8a0d2b8063f5dcfc1ae284859f31d626fba33a"
+  },
+  "SD": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    3,
+    1
+   ],
+   "N02_beds_at_active_psych_hospitals": 133,
+   "N03_unit_hospitals_beds_fewest_most": [
+    3,
+    84,
+    10,
+    60
+   ],
+   "N04_roster_psych_unit_together": [
+    1,
+    3,
+    4
+   ],
+   "N05_prtf_rows_active": [
+    11,
+    10
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    3,
+    1,
+    2
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    2,
+    1
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    44,
+    12,
+    32,
+    1,
+    9,
+    15
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    1,
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    3,
+    157
+   ],
+   "N11_enrollment_rows_active_psych": 1,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    1,
+    1,
+    1
+   ],
+   "N14_owner_org_rows": 1,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    2,
+    2,
+    1
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    4109,
+    1588,
+    1041,
+    601,
+    1495
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    4109,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "814739acf30b8b37639211220c01cf96081ef613fcb91fdcc087084cda7d33cf",
+   "roster_ccns_sha256": "3d21d14d6116a888e0b2de8bf8ca4ea8af562b461be3bb2db548c6809293ec77",
+   "slim_entities": 4,
+   "slim_entities_sha256": "3d21d14d6116a888e0b2de8bf8ca4ea8af562b461be3bb2db548c6809293ec77"
+  },
+  "TN": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    34,
+    21
+   ],
+   "N02_beds_at_active_psych_hospitals": 1705,
+   "N03_unit_hospitals_beds_fewest_most": [
+    46,
+    1316,
+    7,
+    175
+   ],
+   "N04_roster_psych_unit_together": [
+    21,
+    46,
+    67
+   ],
+   "N05_prtf_rows_active": [
+    24,
+    18
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    40,
+    20,
+    19
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    19,
+    27
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    737,
+    391,
+    346,
+    20,
+    68,
+    397
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    13,
+    5,
+    3,
+    3,
+    2,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    46,
+    1214
+   ],
+   "N11_enrollment_rows_active_psych": 21,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    18,
+    21,
+    61,
+    157
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    157,
+    66,
+    21
+   ],
+   "N14_owner_org_rows": 112,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    269,
+    128,
+    21
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    29866,
+    11428,
+    6889,
+    4366,
+    10122
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    29866,
+    14,
+    "2024-04-18",
+    "2026-12-20"
+   ],
+   "N18_leie_rows": 14,
+   "N19_exclusions_spine_rows_official_id": 28,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "14404e89bdedec2d9c770020c1718dbaef600f5d44369f1abde99e077fd3d7c4",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a3": 1,
+    "1128a4": 1,
+    "1128b4": 12
+   },
+   "partd_npis_sha256": "5275b2b9a29ce909d3747f0991c19a103a4fc27229722a7ccdf46604f1578491",
+   "roster_ccns_sha256": "c13981b6aa0b5b1b4c6530cfdb079495d1e7ad4c3a1d7e9b2ba81acb2de0f58b",
+   "slim_entities": 81,
+   "slim_entities_sha256": "4be5a3ed14862a57b9b7107aae884c0daf5b45493e5698d347d72dacca216c03"
+  },
+  "TX": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    151,
+    62
+   ],
+   "N02_beds_at_active_psych_hospitals": 6869,
+   "N03_unit_hospitals_beds_fewest_most": [
+    92,
+    2776,
+    8,
+    140
+   ],
+   "N04_roster_psych_unit_together": [
+    62,
+    92,
+    154
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    89,
+    60,
+    27
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    27,
+    65
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    7266,
+    3570,
+    3696,
+    78,
+    550,
+    2944
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    212,
+    51,
+    52,
+    25,
+    47,
+    31
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    92,
+    3500
+   ],
+   "N11_enrollment_rows_active_psych": 60,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    56,
+    62,
+    91,
+    452
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    452,
+    119,
+    60
+   ],
+   "N14_owner_org_rows": 342,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    794,
+    212,
+    60
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    95720,
+    30005,
+    23973,
+    10907,
+    37210
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    95720,
+    29,
+    "2015-06-18",
+    "2026-11-19"
+   ],
+   "N18_leie_rows": 31,
+   "N19_exclusions_spine_rows_official_id": 60,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "1029b00e4aba916a247bbe49cc3c9a0236ae88ef1da6f5a105678b994493838b",
+   "leie_reinstated_or_waived_rows": 1,
+   "leie_types": {
+    "1128a1": 12,
+    "1128a2": 1,
+    "1128a3": 1,
+    "1128a4": 5,
+    "1128b4": 10,
+    "BRCH SA": 2
+   },
+   "partd_npis_sha256": "d30994532d28186831ce77fee95fa0180cbd3814f5f72c6a791ae2c03e55763b",
+   "roster_ccns_sha256": "2b31d32fea6654a9ad08495c80c05f80c93c0eb502dc12d62aba3cc6d7579e1b",
+   "slim_entities": 183,
+   "slim_entities_sha256": "994d6776a000de2bdd13979801271301c145ab41bd6153d0e61bd13a824a1dd6"
+  },
+  "UT": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    15,
+    5
+   ],
+   "N02_beds_at_active_psych_hospitals": 646,
+   "N03_unit_hospitals_beds_fewest_most": [
+    15,
+    483,
+    1,
+    192
+   ],
+   "N04_roster_psych_unit_together": [
+    5,
+    15,
+    20
+   ],
+   "N05_prtf_rows_active": [
+    11,
+    9
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    7,
+    4,
+    3
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    3,
+    12
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    262,
+    94,
+    168,
+    5,
+    46,
+    103
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    22,
+    3,
+    1,
+    1,
+    3,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    15,
+    156
+   ],
+   "N11_enrollment_rows_active_psych": 5,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    4,
+    5,
+    9,
+    45
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    45,
+    22,
+    5
+   ],
+   "N14_owner_org_rows": 16,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    61,
+    32,
+    5
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    11663,
+    4168,
+    3481,
+    1437,
+    4685
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    11663,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "f1fb0ee76e70b580471e78d700605eefab5c5ef73b541cb99c2c5f06cf8c7f2b",
+   "roster_ccns_sha256": "1800ff1d7242a505e178ac21092f353f09fd6b22752ad4c3ccd63e58d80942f0",
+   "slim_entities": 20,
+   "slim_entities_sha256": "1800ff1d7242a505e178ac21092f353f09fd6b22752ad4c3ccd63e58d80942f0"
+  },
+  "VA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    28,
+    10
+   ],
+   "N02_beds_at_active_psych_hospitals": 1139,
+   "N03_unit_hospitals_beds_fewest_most": [
+    47,
+    1385,
+    8,
+    137
+   ],
+   "N04_roster_psych_unit_together": [
+    10,
+    47,
+    57
+   ],
+   "N05_prtf_rows_active": [
+    23,
+    18
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    36,
+    9,
+    27
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    27,
+    20
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    155,
+    44,
+    111,
+    7,
+    6,
+    46
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    11,
+    4,
+    0,
+    0,
+    2,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    47,
+    1424
+   ],
+   "N11_enrollment_rows_active_psych": 9,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    8,
+    10,
+    22,
+    87
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    87,
+    57,
+    9
+   ],
+   "N14_owner_org_rows": 28,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    115,
+    80,
+    9
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    33533,
+    11017,
+    8808,
+    4221,
+    13035
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    33533,
+    5,
+    "2025-01-20",
+    "2026-08-20"
+   ],
+   "N18_leie_rows": 5,
+   "N19_exclusions_spine_rows_official_id": 10,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "364255764dba7d676451e74219ef66e689e9cf945fa2dccdabd41f86f6fb631f",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a3": 1,
+    "1128b4": 4
+   },
+   "partd_npis_sha256": "dac84380083e4556b838e90ec10489d30458a8bd47084b21e811ab891523023d",
+   "roster_ccns_sha256": "818411afcff2272fb69acbb5a8c38dcc13d7686be4c3a4e9a89471e66e16b9af",
+   "slim_entities": 62,
+   "slim_entities_sha256": "1caaffc8d356f75819a3517019bce6ca969bf998d504a4d089cd29378c36582a"
+  },
+  "VT": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    5,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 174,
+   "N03_unit_hospitals_beds_fewest_most": [
+    4,
+    81,
+    10,
+    30
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    4,
+    6
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    3,
+    2,
+    1
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    1,
+    3
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    178,
+    54,
+    124,
+    2,
+    17,
+    59
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    21,
+    2,
+    5,
+    1,
+    3,
+    1
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    4,
+    388
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    1,
+    2,
+    1,
+    16
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    16,
+    13,
+    2
+   ],
+   "N14_owner_org_rows": 1,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    17,
+    14,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    3021,
+    983,
+    767,
+    506,
+    1194
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    3021,
+    1,
+    "2025-05-20",
+    "2025-05-20"
+   ],
+   "N18_leie_rows": 1,
+   "N19_exclusions_spine_rows_official_id": 2,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "8d02f0a474fbed220d9d6a68891e8bae1f04eb5c6e8ee1d425761a611d02b06f",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "4bcb6c1aded19452073eb2d5b6b8f8ac070dcc1deaa966b0d1ee15c69bb21e3e",
+   "roster_ccns_sha256": "58fbcd9091779df4d788848dfb7bc0c5c0ad9a00d2040d92e6388c9a6b3c2681",
+   "slim_entities": 7,
+   "slim_entities_sha256": "d2702b0b6e6a1520a74d07dc79c1ef6f3b090acaaeaf9b56f1942e7c8d72b8df"
+  },
+  "WA": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    12,
+    9
+   ],
+   "N02_beds_at_active_psych_hospitals": 1022,
+   "N03_unit_hospitals_beds_fewest_most": [
+    24,
+    679,
+    10,
+    114
+   ],
+   "N04_roster_psych_unit_together": [
+    9,
+    24,
+    33
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    18,
+    9,
+    9
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    9,
+    15
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    714,
+    137,
+    577,
+    10,
+    85,
+    156
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    54,
+    8,
+    14,
+    5,
+    13,
+    7
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    24,
+    846
+   ],
+   "N11_enrollment_rows_active_psych": 9,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    8,
+    9,
+    30,
+    95
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    95,
+    58,
+    9
+   ],
+   "N14_owner_org_rows": 41,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    136,
+    88,
+    9
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    33339,
+    11676,
+    8271,
+    4595,
+    14238
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    33339,
+    9,
+    "2024-03-20",
+    "2026-10-20"
+   ],
+   "N18_leie_rows": 9,
+   "N19_exclusions_spine_rows_official_id": 18,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "66eab6b00e5f998556f4dfe817a7387b01a12d5ef9b84092e8bd2b6e62b812a7",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 2,
+    "1128a3": 1,
+    "1128b4": 6
+   },
+   "partd_npis_sha256": "cb6dfd6e74807473db80211a3faef3cc29ca526ead7175ede8cb767549951a68",
+   "roster_ccns_sha256": "9bddf5d04487dda363b87a44fa46e3bc955024d9ab03d95ed6796afa3746cca1",
+   "slim_entities": 42,
+   "slim_entities_sha256": "36dbb85e48faee81a3ba1f8775b2ddac9a915792a093e37413d60c400fd8e86d"
+  },
+  "WI": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    37,
+    16
+   ],
+   "N02_beds_at_active_psych_hospitals": 1324,
+   "N03_unit_hospitals_beds_fewest_most": [
+    20,
+    327,
+    8,
+    28
+   ],
+   "N04_roster_psych_unit_together": [
+    16,
+    20,
+    36
+   ],
+   "N05_prtf_rows_active": [
+    0,
+    0
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    21,
+    14,
+    7
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    7,
+    13
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    1290,
+    252,
+    1038,
+    15,
+    109,
+    274
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    46,
+    9,
+    25,
+    8,
+    8,
+    6
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    20,
+    879
+   ],
+   "N11_enrollment_rows_active_psych": 16,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    14,
+    16,
+    24,
+    137
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    137,
+    70,
+    16
+   ],
+   "N14_owner_org_rows": 41,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    178,
+    95,
+    16
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    26027,
+    9789,
+    6396,
+    3544,
+    9585
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    26027,
+    3,
+    "2025-08-20",
+    "2026-06-18"
+   ],
+   "N18_leie_rows": 3,
+   "N19_exclusions_spine_rows_official_id": 6,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "bc7d7e70902afd8da631fd7adf9c67c69b5d9837085655cab4ea37bd826166b9",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {
+    "1128a1": 1,
+    "1128a4": 1,
+    "1128b4": 1
+   },
+   "partd_npis_sha256": "c9a8353f4dfbac107db83f0a812a781fd062cde7421b1d0b7b8b3672b257ced9",
+   "roster_ccns_sha256": "18826ebf2df62e9c6ee3ad91bad20d7c9a0ee37291e8e8a9399bef15a20b448f",
+   "slim_entities": 39,
+   "slim_entities_sha256": "04a7df636cf12f0e11d0e4f3c5b48da84cff9bffb0ed2fd9e27ef4419a4e7e28"
+  },
+  "WV": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    8,
+    5
+   ],
+   "N02_beds_at_active_psych_hospitals": 705,
+   "N03_unit_hospitals_beds_fewest_most": [
+    13,
+    352,
+    10,
+    64
+   ],
+   "N04_roster_psych_unit_together": [
+    5,
+    13,
+    18
+   ],
+   "N05_prtf_rows_active": [
+    6,
+    3
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    13,
+    5,
+    8
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    8,
+    5
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    933,
+    308,
+    625,
+    6,
+    102,
+    324
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    37,
+    6,
+    2,
+    2,
+    3,
+    3
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    13,
+    640
+   ],
+   "N11_enrollment_rows_active_psych": 4,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    4,
+    5,
+    13,
+    38
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    38,
+    20,
+    4
+   ],
+   "N14_owner_org_rows": 13,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    51,
+    33,
+    4
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    8677,
+    2941,
+    1995,
+    1203,
+    3025
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    8677,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "bc85ff2a40f8e88347a0ac77d2f439d6d8eb00dfa1118f5047de9e1936867055",
+   "roster_ccns_sha256": "d9ac15c3b372a600623a8eb5cd97307d52763b767b0b8c4f3441eb7272bcca4d",
+   "slim_entities": 18,
+   "slim_entities_sha256": "d9ac15c3b372a600623a8eb5cd97307d52763b767b0b8c4f3441eb7272bcca4d"
+  },
+  "WY": {
+   "N01_psych_hospital_ccns_all_statuses_active": [
+    4,
+    2
+   ],
+   "N02_beds_at_active_psych_hospitals": 268,
+   "N03_unit_hospitals_beds_fewest_most": [
+    4,
+    47,
+    8,
+    16
+   ],
+   "N04_roster_psych_unit_together": [
+    2,
+    4,
+    6
+   ],
+   "N05_prtf_rows_active": [
+    3,
+    2
+   ],
+   "N06_ipf_rows_psych_unit_other": [
+    4,
+    1,
+    3
+   ],
+   "N07_unit_hospitals_with_ipf_row_without": [
+    3,
+    1
+   ],
+   "N08_qcor_psych_rows_memo_citations_ccns_condition_events": [
+    177,
+    38,
+    139,
+    2,
+    14,
+    48
+   ],
+   "N09_qcor_psych_families_citations_hospitals": [
+    8,
+    2,
+    1,
+    1,
+    2,
+    2
+   ],
+   "N10_qcor_unit_hospitals_citations_whole_hospital": [
+    4,
+    186
+   ],
+   "N11_enrollment_rows_active_psych": 2,
+   "N12_owner_hospitals_orgs_individual_rows": [
+    2,
+    2,
+    3,
+    22
+   ],
+   "N13_owner_individual_rows_people_hospitals": [
+    22,
+    15,
+    2
+   ],
+   "N14_owner_org_rows": 3,
+   "N15_ownership_spine_rows_owner_ids_hospitals": [
+    25,
+    18,
+    2
+   ],
+   "N16_partd_prescribers_opioid_shown_blank_antipsych65_shown_blank": [
+    2212,
+    838,
+    559,
+    306,
+    948
+   ],
+   "N17_leie_prescribers_checked_on_list_earliest_latest": [
+    2212,
+    0,
+    "",
+    ""
+   ],
+   "N18_leie_rows": 0,
+   "N19_exclusions_spine_rows_official_id": 0,
+   "ipf_state_row_present": true,
+   "leie_npis_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "leie_reinstated_or_waived_rows": 0,
+   "leie_types": {},
+   "partd_npis_sha256": "20f6f84ea6ed6469dcd8b2f9bd15f5e67d7bbb3aa1c63a3e771ba4101fb03e67",
+   "roster_ccns_sha256": "8525a508eb4a262116ebced7b4f297800ae93a8345f7ba154db2aa7e8f4355c7",
+   "slim_entities": 6,
+   "slim_entities_sha256": "8525a508eb4a262116ebced7b4f297800ae93a8345f7ba154db2aa7e8f4355c7"
+  }
+ }
+}

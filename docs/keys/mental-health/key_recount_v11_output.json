@@ -1,0 +1,32 @@
+{
+ "v9_records_json_sha256": "5817d5b3b18b2d4e007dcfedc13a87eddfd93713e496606f0092aa53327103aa",
+ "v9_records": 41413,
+ "partd_rows": 9,
+ "partd_pairs": [
+  "1043292956|43000fe334b778acb361f6906d8d49f3d8d0c8975c398efb4c38a4b3f7edeca7",
+  "1154418580|bc819ab1d4966c4b4e89eb11a0a7ed1818f5a5063446d538d958bd3b1a2f08bb",
+  "1346444296|abc4fc0b8cec0c90fd5037e297f10b8aebc8126a660b6faafa9d70d66a0dfa2f",
+  "1366404592|e12ff33727445039a01dac2debd168441b17860fd24bfbdcf1b1298496879804",
+  "1366448359|ba6618c483a700561d9a7e133ce127b5e4f98289dcecd4956f6d0703df4f61fd",
+  "1427427178|5fa2a10f65b28c0b97b0c12b754fe23242586cecca7a37b26184ad379fa5bba9",
+  "1487719597|734a349021e88d6c77335a4edb1703b8cd35f97d2130d2e564a15f7d25872fdd",
+  "1780768861|37863d531eed054000176e1b2371542697e7f3458d62f5bf746dd69c68a46798",
+  "1962896415|722d6bc00df79b1c0d393e82b4d29709aa07414ce26e79bea01c52ebf194b1b6"
+ ],
+ "partd_pairs_sha256": "ec0ff2309a34ed56e89ccaac80149474339cdd07f290d6b27c4e3c034fe7515b",
+ "partd_doc_ids": [
+  "68070431e0c886b3518970802508106869864ab512b2db1154767559d5ab86ca"
+ ],
+ "partd_release": [
+  "Part D Prescribers by Provider, data year 2024 (release 2026)"
+ ],
+ "v9_exclusions_rows": 9,
+ "v9_exclusions_pairs_sha256": "81b1d03698d5748c3be95e5f2fe0583630218eeae32b0f076b0d3a0ac2ab51e4",
+ "expected_v10": {
+  "exclusions_rows": 18,
+  "distinct_key_values": 9,
+  "records_spine_rows": 226,
+  "records_spine_public": 154,
+  "records_spine_admin": 72
+ }
+}
