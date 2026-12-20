@@ -99,3 +99,26 @@ v0.1 stays as written and is still graded. The same run also found three builder
 key): HUD owner and agent names with a line break split report tables; HMDA's two published counts differ by a few records in
 11 jurisdictions and stopped those builds; a finding resting on one record (admin-only) was cited in the public synopsis.
 Same-day transactions after an inspection are now listed in the key's stated order.
+
+### The 51 slices and the roll-up, built 2026-12-20
+
+- Builder `export-format/tools/build_housing_bundle.py` 0.4.1 (sha256 5a7e877059ba...). Kept beside it: 0.3.1 as
+  `build_housing_bundle_a3eedf95.py` (built nothing national; its Washington output is wa-housing-2026-12-v2 except the builder
+  block) and 0.4.0 as `build_housing_bundle_daa505b7.py` (the first national run, whose failures found the defects listed above;
+  nothing it built was kept).
+- Washington regression (`national/proof/wa-regression-builder-0.4.1.json`): Washington built with 0.4.1 from the same pinned
+  inputs gives all 17 data and report files byte for byte the same as the sealed wa-housing-2026-12-v2; only the manifest's
+  builder block differs.
+- Every slice (`national/proof/national-slices-results.json`): 12 of 12 shared checks; every graded item against key v0.2
+  (67 to 69 items per slice); a second build from another folder, with the input list renamed, gives the same SHA256SUMS.
+  Against key v0.1 each slice fails only NX12 (its manifest names v0.2), plus T13 in the 9 jurisdictions whose inspection
+  IDs v0.2 restated. Nothing else differs.
+- The roll-up: `export-format/tools/build_housing_rollup.py` 0.1.0 pins all 52 members by seal (the 51 slices and
+  wa-housing-2026-12-v2), reads a member's totals only after its manifest matches its own SHA256SUMS line, and stops if any
+  sum over the members differs from the same count on the national file (properties, contracts, both inspection files,
+  tax-credit projects, award records, CFPB complaints; all agree). It carries no rows and no findings, and opens with a
+  plain-language synopsis. 12 of 12 checks; `national/grade_housing_rollup.py` (written for the key's rollup block):
+  38 of 38 against v0.2, 37 of 38 against v0.1 (R_KEY_NAMED only). Replay identical. Five altered copies (a total, a gap,
+  a pin seal, an award class, a carried row) each fail the grader. `export-format/tools/render_housing_rollup_readable.py`
+  prints its one readable edition (the slice renderer is unchanged; its helpers are copied).
+- `national/scripts/`: the session's staging, run and placement scripts (they name the session's scratch paths).
