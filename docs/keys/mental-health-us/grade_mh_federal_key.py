@@ -9,6 +9,24 @@ Usage:
 """
 import collections, hashlib, json, os, re, sys
 
+def public_held_records(bdir):
+    """Record ids the public edition holds back, by the renderer's own rule: rows marked admin in
+    data/records_spine.json (the explorer rows, such as same-name leads), except a record that is a member
+    of a spine's own population (slim_index spines.*.population_ids), which stays public. data/records.json
+    carries no visibility field, so it cannot answer this."""
+    rsp = os.path.join(bdir, 'data', 'records_spine.json')
+    rows = json.load(open(rsp, encoding='utf-8')) if os.path.exists(rsp) else []
+    pop = set()
+    si = os.path.join(bdir, 'data', 'slim_index.json')
+    if os.path.exists(si):
+        for sp in (json.load(open(si, encoding='utf-8')).get('spines') or {}).values():
+            for pid in (sp.get('population_ids') or []):
+                tail = str(pid).rsplit(':', 1)[-1]
+                if re.fullmatch(r'[0-9a-f]{64}', tail):
+                    pop.add(tail)
+    return {r['record_id'] for r in rows if r.get('visibility') == 'admin' and r['record_id'] not in pop}
+
+
 def sha_list(xs):
     return hashlib.sha256('\n'.join(sorted(xs)).encode()).hexdigest()
 def load(b, rel):
@@ -257,7 +275,7 @@ def grade_synopsis(g, K, SY, b, U, headings, recs=None, pins=None):
     recs = recs if recs is not None else load(b, 'data/records.json')
     quotes = load(b, 'data/quotes.json'); finds = load(b, 'data/findings.json'); docs = load(b, 'data/documents.json')
     gaps = load(b, 'data/gaps.json'); cons = load(b, 'data/contradictions.json'); law = load(b, 'data/law.json')
-    adm = ({q['quote_id'] for q in quotes if q.get('visibility') == 'admin'} | {r['record_id'] for r in recs if r.get('visibility') == 'admin'}
+    adm = ({q['quote_id'] for q in quotes if q.get('visibility') == 'admin'} | {r['record_id'] for r in recs if r.get('visibility') == 'admin'} | public_held_records(b)
            | {f['finding_id'] for f in finds if f.get('visibility') == 'admin'})
     pool = {'Q': [q['quote_id'] for q in quotes], 'R': [r['record_id'] for r in recs], 'F': [f['finding_id'] for f in finds],
             'D': [d['doc_id'] for d in docs], 'G': [x['gap_id'] for x in gaps], 'C': [c['contradiction_id'] for c in cons]}

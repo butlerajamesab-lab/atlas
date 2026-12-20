@@ -24,6 +24,24 @@ res = []
 put = lambda i, ok, why='': res.append({'id': i, 'pass': bool(ok), 'detail': why})
 
 
+def public_held_records(bdir):
+    """Record ids the public edition holds back, by the renderer's own rule: rows marked admin in
+    data/records_spine.json (the explorer rows, such as same-name leads), except a record that is a member
+    of a spine's own population (slim_index spines.*.population_ids), which stays public. data/records.json
+    carries no visibility field, so it cannot answer this."""
+    rsp = os.path.join(bdir, 'data', 'records_spine.json')
+    rows = json.load(open(rsp, encoding='utf-8')) if os.path.exists(rsp) else []
+    pop = set()
+    si = os.path.join(bdir, 'data', 'slim_index.json')
+    if os.path.exists(si):
+        for sp in (json.load(open(si, encoding='utf-8')).get('spines') or {}).values():
+            for pid in (sp.get('population_ids') or []):
+                tail = str(pid).rsplit(':', 1)[-1]
+                if re.fullmatch(r'[0-9a-f]{64}', tail):
+                    pop.add(tail)
+    return {r['record_id'] for r in rows if r.get('visibility') == 'admin' and r['record_id'] not in pop}
+
+
 def fmtv(v):
     return f'{v:,}' if isinstance(v, int) else str(v)
 
@@ -803,7 +821,7 @@ if SY and U18:
                  and heads == SY['headings_in_order'] and all(sec.get(h_) for h_ in heads))
     man18 = json.load(open(os.path.join(B, 'manifest.json')))
     spine18 = json.load(open(os.path.join(B, 'data', 'spine.json')))
-    adm_ids = ({q['quote_id'] for q in d['quotes'] if q.get('visibility') == 'admin'} | {r_['record_id'] for r_ in d['records'] if r_.get('visibility') == 'admin'}
+    adm_ids = ({q['quote_id'] for q in d['quotes'] if q.get('visibility') == 'admin'} | {r_['record_id'] for r_ in d['records'] if r_.get('visibility') == 'admin'} | public_held_records(B)
                | {f_['finding_id'] for f_ in d['findings'] if f_.get('visibility') == 'admin'})
     pool = {'Q': list(qt), 'R': list(rec), 'F': [f_['finding_id'] for f_ in d['findings']], 'D': [x['doc_id'] for x in d['documents']],
             'G': [g['gap_id'] for g in d['gaps']], 'C': [c['contradiction_id'] for c in d['contradictions']]}

@@ -23,6 +23,15 @@ the bundles themselves are untouched).
   rows (md5 4d192a93f9339d4ad96dbd6920aadbd8) matched the intended rows, and the live write checked the same
   fingerprint before it committed. Files: `02-insert-mental-health-rows.sql`, `UNDO-02-mental-health-rows.sql`.
 
+- 2026-12-20 09:58 and 10:0x UTC, mental health national v4: 53 rows in two writes, each only after the backup
+  thread read the folders back in the bucket. 36 states first (ak through oh; dry run fingerprint
+  a75064e8d53c243dfce8b4836261247d), then the other 16 states and the US roll-up (122df4dec11f7d14aed413fa3ea4606e),
+  which had been lost when project files filled and were placed again. Each write marked the matching v3 rows
+  superseded and checked its fingerprint before committing. Now 228 mental health rows: 54 current (WA v16 and the 53
+  national v4 folders), 174 superseded. Files: `03-insert-mental-health-national-v4-rows.sql`, `dryrun-03.sql`,
+  `UNDO-03-mental-health-national-v4-rows.sql`, `04-insert-mental-health-national-v4-rest-rows.sql`, `dryrun-04.sql`,
+  `UNDO-04-mental-health-national-v4-rest-rows.sql`.
+
 ## For other lanes
 
 Insert one row per sealed bundle folder: `bundle_name` (folder name), `lane`, `jurisdiction` (two capital
