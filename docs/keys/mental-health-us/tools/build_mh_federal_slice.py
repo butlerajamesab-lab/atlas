@@ -13,6 +13,14 @@ owners (organizations and individuals, named as CMS lists them, no street addres
 with Medicare Part D claims in 2024 (the 16 columns the pharmacy lane published for WA, read from the CMS file
 as published), and the current federal exclusion list rows joined to those prescribers by NPI only.
 
+Version 0.3.0 (written after key v0.3, atlas 27188f0, on Alexander's standing rule of 2026-12-20 03:23 UTC: what WA
+carries, every state carries, with WA as the proof set) adds the public money spine the way WA bundle v14 carries it:
+every FY2024 hospital cost report (CMS HCRIS, form 2552-10) of the jurisdiction's psychiatric hospital CCNs of any status
+(Worksheet A column 7 of lines 15 and 73; a blank stays blank) and of its general hospitals with psychiatric unit beds
+(the same lines plus line 40, Subprovider - IPF, labeled whole_hospital_not_psych_unit because the amounts cover the
+whole hospital), with one public official_id money spine row per record at a roster hospital, keyed by the CCN.
+No per-day or per-bed figure is computed (Alexander decided on 2026-12-18).
+
 The national roll-up (--rollup) pins every slice seal and carries the prescribers whose Part D state is not a
 slice jurisdiction, so every prescriber sits in exactly one bundle. State-only sources are named as gaps.
 
@@ -20,7 +28,7 @@ Usage:
   python3 -I build_mh_federal_slice.py <inputs.json> <private_dir> <out_parent> [ST,ST,...|ALL]
   python3 -I build_mh_federal_slice.py <inputs.json> <private_dir> <out_parent> --rollup <slices_parent>
 """
-import collections, csv, functools, json, os, re, subprocess, sys, zipfile
+import collections, csv, functools, io, json, os, re, subprocess, sys, zipfile
 from xml.etree.ElementTree import iterparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -30,8 +38,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.2.0'  # 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.2 (atlas ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.3.0'  # 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.3 (atlas 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -60,6 +68,7 @@ def rows(path, enc):
         yield from csv.DictReader(fh)
 
 
+@functools.lru_cache(maxsize=None)
 @functools.lru_cache(maxsize=None)
 def pdf_pages(path):
     out = subprocess.run(['pdftotext', '-layout', path, '-'], capture_output=True, check=True).stdout.decode('utf-8', 'replace')
@@ -96,6 +105,12 @@ LEIE_KEEP = ['NPI', 'GENERAL', 'SPECIALTY', 'EXCLTYPE', 'EXCLDATE', 'REINDATE', 
 OWNER_STREAMS = ('cms_hospital_owner_individual', 'cms_hospital_owner_org')
 PD_RELEASE = 'Part D Prescribers by Provider, data year 2024 (release 2026)'
 LEIE_RELEASE = 'LEIE UPDATED.csv (file modified 2026-12-10)'
+HC_RELEASE = 'HCRIS FY2024 (2552-10)'
+L15 = 'Wkst A line 15 Pharmacy, col 7 net expenses for allocation'
+L73 = 'Wkst A line 73 Drugs Charged to Patients, col 7 net expenses for allocation'
+L40 = 'Wkst A line 40 Subprovider - IPF, col 7 net expenses for allocation'
+HC_HEAD = ['CCN', 'Report record number', 'Fiscal year begin', 'Fiscal year end', 'Report status code']
+UNIT_LABEL = 'whole_hospital_not_psych_unit'
 
 POS, UNIT = {}, {}
 for r in rows(INP['pos'], 'latin-1'):           # the POS file is not UTF-8 (read as the WA line reads it)
@@ -126,6 +141,21 @@ LEIE = collections.defaultdict(list)
 for r in rows(INP['leie'], 'utf-8'):
     if r['NPI'].strip('0'):
         LEIE[r['NPI']].append({k: r[k] for k in LEIE_KEEP})
+# HCRIS FY2024 (form 2552-10): reports of psychiatric hospital CCNs (any status) and of active unit hospitals, read as the WA line reads them
+HC_PS, HC_UN, HC_VAL = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(dict)
+with zipfile.ZipFile(INP['hcris']) as _z:
+    _nm = {n.split('_')[-1].split('.')[0]: n for n in _z.namelist()}
+    for row in csv.reader(io.TextIOWrapper(_z.open(_nm['rpt']), encoding='latin-1')):
+        if row[2] in POS:
+            HC_PS[row[2]].append((row[0], row))
+        elif row[2] in UNIT:
+            HC_UN[row[2]].append((row[0], row))
+    _want = {rn for v in list(HC_PS.values()) + list(HC_UN.values()) for rn, _ in v}
+    for row in csv.reader(io.TextIOWrapper(_z.open(_nm['nmrc']), encoding='latin-1')):
+        if row[0] in _want and row[1] == 'A000000' and row[3] == '00700' and row[2] in ('01500', '07300', '04000'):
+            HC_VAL[row[0]][row[2]] = row[4]
+for _v in list(HC_PS.values()) + list(HC_UN.values()):
+    _v.sort(key=lambda x: x[0])
 BLOCKED = [n.strip().lower() for n in open(os.path.join(PRIV, 'blocked_names.txt'), encoding='utf-8') if n.strip() and not n.startswith('#')]
 HON = re.compile(r'\b(Mr|Mrs|Ms|Miss|Dr)\.?\s+[A-Z][a-z]+')
 qn = lambda t: int(t[1:]) if (t or '')[:1] == 'A' and t[1:].isdigit() else -1
@@ -186,7 +216,7 @@ def read_partd(path, juris):
     return by
 
 
-def docs(b):
+def docs(b, forms=True):
     D = b.doc
     D('pos', INP['pos'], 'cms_release_file', CMS,
       'https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv', 'POS Q3 2026 (file modified 2026-10-14)', '2026-12-18')
@@ -211,9 +241,16 @@ def docs(b):
     D('partdmeth', INP['partdmeth'], 'cms_methodology_pdf', CMS, 'https://data.cms.gov/resources/medicare-part-d-prescribers-methodology',
       'Medicare Part D Prescribers datasets, methodological overview, April 2026', '2026-12-18')
     D('leie', INP['leie'], 'oig_release_file', 'HHS Office of Inspector General', 'https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv', LEIE_RELEASE, '2026-12-18')
+    D('hcris', INP['hcris'], 'cms_release_file', CMS, 'https://downloads.cms.gov/FILES/HCRIS/HOSP10FY2024.ZIP',
+      'HCRIS hospital cost reports, form 2552-10, fiscal year 2024 file (members dated 2026-10-02)', '2026-12-18')
+    if forms:
+        D('form2552', INP['form2552'], 'cms_manual_pdf', CMS, 'https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/p152_40.zip (member R25P240f.pdf)',
+          'Provider Reimbursement Manual Part 2, chapter 40, Rev. 25: form CMS-2552-10 (02-2026)', '2026-12-18')
+        D('instr2552', INP['instr2552'], 'cms_manual_pdf', CMS, 'https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/p152_40.zip (member R25P240i.pdf)',
+          'Provider Reimbursement Manual Part 2, chapter 40, Rev. 25: instructions', '2026-12-18')
 
 
-def quotes(b):
+def quotes(b, forms=True):
     lay = pdf_pages(b.doc_paths['layout'])
     C = {}
     C['sub'] = b.quote('layout', 'PDF page 1 (hospital category 01, PRVDR_CTGRY_SBTYP_CD)', "04=Psychiatric 05=Rehabilitation", 'code_meaning', lay[0], PRULE)
@@ -230,10 +267,16 @@ def quotes(b):
         return b.quote('partdmeth', f'Part D Prescribers methodological overview, PDF page {pg[0] + 1}', text, 'cms_guidance', mth[pg[0]], PRULE)
     C['pdpde'] = mquote('with information on prescription drug events (PDEs) incurred by Medicare beneficiaries with a Part D prescription drug plan.')
     C['pdsup'] = mquote('are suppressed if the value is between 1 and 10')
+    if forms:   # the same four quotes WA bundle v14 carries (key v0.3 template.quotes_must_carry)
+        frm = ' '.join(pdf_pages(b.doc_paths['form2552'])); ins = ' '.join(pdf_pages(b.doc_paths['instr2552']))
+        C['hc15'] = b.quote('form2552', 'Worksheet A (form CMS-2552-10, section 4090), line 15', '15 01500 Pharmacy', 'code_meaning', frm, PRULE)
+        C['hc73'] = b.quote('form2552', 'Worksheet A (form CMS-2552-10, section 4090), line 73', '73 07300 Drugs Charged to Patients', 'code_meaning', frm, PRULE)
+        C['hccol7'] = b.quote('instr2552', 'section 4013, Worksheet A, column 7', 'Column 7--Adjust the amounts in column 5 by the amounts in column 6 (increase or decrease), and extend the net balances to column 7.', 'code_meaning', ins, PRULE)
+        C['hc40'] = b.quote('form2552', 'Worksheet A (form CMS-2552-10, section 4090), line 40', '40 04000 Subprovider - IPF', 'code_meaning', frm, PRULE)
     return C
 
 
-def gaps(b, st, types):
+def gaps(b, st, types, missing=()):
     nm = NAMES[st]; G = {}
     G['state_licensing'] = b.gap('source_not_federal', f'Psychiatric places in {nm} licensed only by the state (evaluation and treatment centers, crisis stabilization units, residential treatment and other state-licensed settings) are not in the federal files',
                                  'the federal files list only Medicare-certified hospitals and federally listed residential treatment facilities', ['a full count of psychiatric places in ' + nm],
@@ -250,8 +293,12 @@ def gaps(b, st, types):
                              'the owner rows of a general hospital describe the whole hospital, not its psychiatric unit', ['owners beside the unit hospitals'], 'CMS hospital owners file')
     G['bridge'] = b.gap('scope_limit', 'Links between owner-file individuals and prescribers by official ID (owner PAC ID to NPI through the Medicare provider enrollment file): the pharmacy lane owns that bridge, and it is not in this slice',
                         'a shared name is not a shared person; only an official ID links the two', ['owner-to-prescriber links'], 'pharmacy lane owner-id-bridge release')
-    G['hcris'] = b.gap('scope_limit', 'Hospital cost report (HCRIS) pharmacy lines for these hospitals are not in this version',
-                       'the cost report lines are filed by the hospital; a blank line is not zero', ['drug expense lines beside the hospitals'], 'CMS HCRIS hospital cost reports')
+    G['unitmoney'] = b.gap('scope_limit', f"Amounts in the {nm} general hospitals' cost reports cover the whole hospital, not the psychiatric unit alone: the unit's share is not split out on lines 15 and 73",
+                           'form CMS-2552-10 reports lines 15 and 73 for the whole hospital; only line 40 (Subprovider - IPF) is the psychiatric unit\'s own cost center, and not every hospital fills it',
+                           ['drug spending of a psychiatric unit alone'], 'not published by unit')
+    if missing:
+        G['moneymiss'] = b.gap('not_in_file', f"Roster hospitals in {nm} with no FY2024 hospital cost report in the CMS file: {', '.join(missing)}; their amounts are unknown, not zero",
+                               'the HCRIS FY2024 file holds no report under these CCNs', ['money spine rows for these hospitals'], 'a later HCRIS release or the hospital')
     G['partd'] = b.gap('scope_limit', 'Medicare Part D prescriber records cover Part D claims only: prescriptions paid by Medicaid, private plans or cash, and prescribers with no 2024 Part D claims, are not in them',
                        'the CMS file is built from Part D prescription drug events', ['all prescribing by these prescribers'], 'Medicaid and commercial claims are not public by prescriber')
     G['unitwhole'] = b.gap('scope_limit', 'QCOR citations at general hospitals with psychiatric unit beds are counted over the whole hospital: the file does not say which ward a citation concerns',
@@ -362,6 +409,26 @@ def build_state(st, QC, PDB, key_rec):
     types = sorted({f['EXCLTYPE'] for f in lx})
     reinw = [f for f in lx if f['REINDATE'].strip('0') or f['WAIVERDATE'].strip('0')]
 
+    # HCRIS FY2024 cost reports (key v0.3): psychiatric hospital CCNs of any status, and the unit hospitals (whole hospital)
+    def hcf(c, rn, row, unit_):
+        f = {'CCN': c, 'Report record number': rn, 'Fiscal year begin': row[5], 'Fiscal year end': row[6], 'Report status code': row[4],
+             L15: HC_VAL[rn].get('01500', ''), L73: HC_VAL[rn].get('07300', '')}
+        if unit_:
+            f[L40] = HC_VAL[rn].get('04000', '')
+        return f
+    R_hc = [(f, b.record('hcris_hosp_pharmacy_lines', HC_RELEASE, c, 'cms_ccn', POS[c]['FAC_NAME'], f, 'hcris', extra={'code_quote_ids': [C['hc15'], C['hc73'], C['hccol7']]}))
+            for c in ps_all for rn, row in HC_PS.get(c, []) for f in (hcf(c, rn, row, False),)]
+    R_uh = [(f, b.record('hcris_unit_hospital_cost_report_lines', HC_RELEASE, c, 'cms_ccn', UNIT[c]['FAC_NAME'], f, 'hcris',
+                         extra={'label': UNIT_LABEL, 'code_quote_ids': [C['hc15'], C['hc73'], C['hc40'], C['hccol7']]}))
+            for c in un for rn, row in HC_UN.get(c, []) for f in (hcf(c, rn, row, True),)]
+    rset = set(roster)
+    money_ids = {rid for f, rid in R_hc if f['CCN'] in rset} | {rid for f, rid in R_uh}
+    money_ccns = {f['CCN'] for f, rid in R_hc if f['CCN'] in rset} | {f['CCN'] for f, rid in R_uh}
+    missing = [c for c in roster if c not in money_ccns]
+    b.columns_kept['hcris_hosp_pharmacy_lines'] = 'report header fields and Worksheet A column 7 of lines 15 and 73 only; blank means no amount on that line, not zero'
+    b.columns_kept['hcris_unit_hospital_cost_report_lines'] = ('report header fields and Worksheet A column 7 of lines 15, 73 and 40 (Subprovider - IPF); the amounts cover the whole hospital, '
+                                                               'not the psychiatric unit alone; blank means no amount on that line, not zero')
+
     # totals N01 to N19 (ids and order as in the key)
     pdf_ = [dict(zip(PD_KEEP, t)) for t in pdr]
     ub = [num(UNIT[c]['PSYCH_UNIT_BED_CNT']) for c in un]
@@ -413,6 +480,17 @@ def build_state(st, QC, PDB, key_rec):
       'rows of N17; types as printed: ' + (', '.join(f'{t_} {sum(1 for f in lx if f["EXCLTYPE"] == t_)}' for t_ in types) or 'none') + f'; rows printing a reinstatement or waiver date: {len(reinw)}', ['leie'])
     T('N19', 'Exclusions spine rows (official ID, public): one per LEIE record and one per Part D record of the same NPIs', len(lx) + len({f['NPI'] for f in lx}), 'spine rows',
       'keyed by the NPI', ['leie', 'partd'])
+    hp = [f for f, _ in R_hc]; hu = [f for f, _ in R_uh]
+    T('N33', f'FY2024 hospital cost reports (CMS HCRIS, form 2552-10) for the {nm} psychiatric hospital CCNs of every status: reports / CCNs with a report', [len(hp), len({f['CCN'] for f in hp})],
+      'reports / hospitals (CCN)', 'PRVDR_NUM in the RPT file equal to a CCN of N01', ['hcris', 'pos'])
+    T('N34', 'Of those reports, ones with a value on Worksheet A column 7: line 15 Pharmacy / line 73 Drugs Charged to Patients', [sum(1 for f in hp if f[L15]), sum(1 for f in hp if f[L73])],
+      'reports', 'NMRC rows A000000, lines 01500 and 07300, column 00700; a blank stays blank; a hospital may carry drug costs on other lines', ['hcris', 'form2552', 'instr2552'])
+    T('N35', f'FY2024 hospital cost reports of the {nm} general hospitals with psychiatric unit beds, which cover the whole hospital, not the psychiatric unit alone: reports / hospitals with a report / '
+      'unit hospitals (N03) / reports with a value on Worksheet A column 7 line 15 / line 73 / line 40 Subprovider - IPF',
+      [len(hu), len({f['CCN'] for f in hu}), len(un), sum(1 for f in hu if f[L15]), sum(1 for f in hu if f[L73]), sum(1 for f in hu if f[L40])], 'reports; hospitals (CCN)',
+      'PRVDR_NUM equal to a CCN of N03; NMRC rows A000000, lines 01500, 07300 and 04000, column 00700; a blank stays blank', ['hcris', 'pos', 'form2552'])
+    T('N36', 'Money spine (public, official ID): rows / hospitals (CCN) with rows / roster hospitals (N04)', [len(money_ids), len(money_ccns), len(roster)],
+      'spine rows; hospitals (CCN)', 'one public row per FY2024 cost report record (N33, N35) at a roster hospital, keyed by its CCN', ['hcris', 'pos'])
     # sanity against the key's recount (the build stops rather than seal a slice the key disagrees with)
     tv = {t_['id']: t_['value'] for t_ in b.totals}
     want = {k.split('_')[0]: v for k, v in key_rec.items() if re.match(r'N\d\d_', k)}
@@ -420,7 +498,7 @@ def build_state(st, QC, PDB, key_rec):
     if diff:
         raise core.BuildError(f'{st}: totals differ from the key recount: {diff}')
 
-    GP = gaps(b, st, types)
+    GP = gaps(b, st, types, missing)
 
     # ── reports ──
     tvals = {t_['id']: t_ for t_ in b.totals}
@@ -429,7 +507,8 @@ def build_state(st, QC, PDB, key_rec):
     owner_rows_at = collections.Counter(EID2CCN[r['ENROLLMENT ID']] for r in own)
     q_at = collections.Counter(r['CCN'] for r in q_cit)
     r01 = ['# 01. The record', '', f'_Mental health facilities, {nm} ({st}), federal files only: CMS Provider of Services Q3 2026 (hospital and iQIES files), CMS psychiatric quality files 2026-10-19, '
-           'CMS QCOR hospital CMS-2567 file 2010 to 2026, CMS hospital enrollment and owner files 2026-11-12, CMS Part D Prescribers by Provider (data year 2024), HHS OIG exclusion list. '
+           'CMS QCOR hospital CMS-2567 file 2010 to 2026, CMS hospital enrollment and owner files 2026-11-12, CMS Part D Prescribers by Provider (data year 2024), HHS OIG exclusion list, '
+           'CMS HCRIS hospital cost reports for fiscal year 2024 (form 2552-10). '
            'Each count names its rule. Nothing here is graded, and nothing is put in order by its count._', '', '## Totals', '']
     r01 += [tline(t_) for t_ in b.totals]
     r01 += ['', '## Psychiatric hospitals (every status on the POS file)', '',
@@ -503,6 +582,34 @@ def build_state(st, QC, PDB, key_rec):
             pf = b.rec_by_id[R_pd[f['NPI']]]['fields']
             rw = ', '.join(x for x in ((iso(f['REINDATE']) if f['REINDATE'].strip('0') else ''), (iso(f['WAIVERDATE']) + ' waiver' if f['WAIVERDATE'].strip('0') else '')) if x) or 'none'
             r01.append(f"| {f['NPI']} | {pname(pf['Prscrbr_First_Name'], pf['Prscrbr_Last_Org_Name'])} | 2024 | {f['EXCLTYPE']} | {iso(f['EXCLDATE'])} | {rw} | {RI(R_pd[f['NPI']])} {RI(rid)} |")
+    qtext = {q['quote_id']: q['quote_text'] for q in b.quotes}
+    n35 = tv['N35']; n36 = tv['N36']
+    rows_ps = sum(1 for f, rid in R_hc if rid in money_ids)
+    r01 += ['', f'## Hospital cost reports, fiscal year 2024 (public money spine)', '',
+            f"- {n36[0]} public money spine rows join {n36[1]} of the {n36[2]} roster hospitals (N04) to their FY2024 hospital cost reports (CMS HCRIS, form 2552-10) by CCN: {rows_ps} for psychiatric hospitals "
+            f"and {len(R_uh)} for general hospitals with psychiatric unit beds, whose cost reports cover the whole hospital, not the psychiatric unit alone. {DI('hcris')}",
+            f"- Line meanings from the CMS form and instructions: \"{qtext[C['hc15']]}\", \"{qtext[C['hc73']]}\", \"{qtext[C['hccol7']]}\" {QI(C['hc15'])} {QI(C['hc73'])} {QI(C['hccol7'])}",
+            '- Amounts are what each hospital reported, unaudited unless the status says so. A blank line means no amount was entered on that line, not zero; a hospital can carry drug costs on other lines. '
+            f"No per-day or per-bed figure is computed. {DI('hcris')}"]
+    if R_uh:
+        no40 = {f['CCN'] for f, _ in R_uh if not f[L40]}; noipf = {c for c in un if c not in ipf_ids}; withipf = set(un) - noipf
+        r01 += [f"- Each general hospital record covers the whole hospital, not the psychiatric unit alone, and is labeled {UNIT_LABEL}. It also carries line 40, the cost center the form names "
+                f"\"{qtext[C['hc40']]}\" {QI(C['hc40'])}; line 40 holds a value in {n35[5]} of the {n35[0]} reports, and a blank line means no amount on that line, not zero. {DI('hcris')} {GI(GP['unitmoney'])}",
+                f"- Beside the psychiatric quality file: of the {len(noipf)} general hospitals with psychiatric unit beds that have no row there (N07), {len(no40 & noipf)} show no amount on line 40; "
+                f"of the {len(withipf)} that have a row there, {len(no40 & withipf)} show none. Neither file says why. {DI('hcris')} {DI('ipf')}"]
+    else:
+        r01.append(f"- No general hospital with psychiatric unit beds in {nm} on the POS file, so no whole-hospital cost report is carried. {DI('pos')} {GI(GP['unitmoney'])}")
+    if missing:
+        r01.append(f"- Roster hospitals with no FY2024 hospital cost report in the CMS file: {', '.join(missing)}. Their amounts are unknown, not zero. {DI('hcris')} {GI(GP['moneymiss'])}")
+    off = [(f, rid) for f, rid in R_hc if rid not in money_ids]
+    if off:
+        r01.append(f"- {len(off)} report(s) at psychiatric hospital CCNs that are not active are carried as records but get no spine row (the roster holds active hospitals only). {DI('hcris')}")
+    hv = lambda v: v if v else 'blank'
+    r01 += ['', '| CCN | Name as listed | Kind | Report record number | Fiscal year | Status code | Line 15 | Line 73 | Line 40 | Spine row | Record |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    for f, rid in sorted(R_hc + R_uh, key=lambda x: (x[0]['CCN'], x[0]['Report record number'])):
+        u_ = L40 in f
+        r01.append(f"| {f['CCN']} | {(UNIT if u_ else POS)[f['CCN']]['FAC_NAME']} | {'general hospital (amounts for the whole hospital)' if u_ else 'psychiatric hospital'} | {f['Report record number']} | "
+                   f"{f['Fiscal year begin']} to {f['Fiscal year end']} | {f['Report status code']} | {hv(f[L15])} | {hv(f[L73])} | {hv(f[L40]) if u_ else 'not read'} | {'yes' if rid in money_ids else 'no (not active)'} | {RI(rid)} |")
     r01 += ['', '## Document index', '']
     for d in sorted(b.documents, key=lambda x: x['doc_id']):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
@@ -521,13 +628,18 @@ def build_state(st, QC, PDB, key_rec):
         if r['stream'] == 'partd_prescriber_2024' and r['entity_id'] in excl_npis:
             return [('npi', r['fields']['Prscrbr_NPI'], r['entity_id'], pname(r['fields']['Prscrbr_First_Name'], r['fields']['Prscrbr_Last_Org_Name']), 'official_id', None)]
         return []
+    def money_links(r):
+        if r['record_id'] in money_ids:
+            return [('ccn', r['fields']['CCN'], r['entity_id'], '', 'official_id', None)]
+        return []
     unit_txt = f'hospitals (CCN) with Medicare-certified inpatient psychiatric beds in {nm} (N04)'
     # slim index: only the roster CCNs and the entities a spine row points to (key v0.2 X19); entities.json keeps every entity
     slim_ids = set(roster) | {r['entity_id'] for r in b.records if r['stream'] in OWNER_STREAMS or r['record_id'] in lx_ids
                               or (r['stream'] == 'partd_prescriber_2024' and r['entity_id'] in excl_npis)}
     parts = slice_parts(b.name, len(roster), unit_txt, b.records, b.findings, b.quotes, [e for e in b.entities.values() if e['entity_id'] in slim_ids], OWNER_STREAMS,
-                        extra_spines=[{'spine_id': 'exclusions', 'links': excl_links}],
-                        populations={'exclusions': {'population_total': len(pdf_), 'population_unit': f'{nm} prescribers with Medicare Part D claims in 2024 (NPI) (N16)'}},
+                        extra_spines=[{'spine_id': 'exclusions', 'links': excl_links}, {'spine_id': 'money', 'links': money_links}],
+                        populations={'exclusions': {'population_total': len(pdf_), 'population_unit': f'{nm} prescribers with Medicare Part D claims in 2024 (NPI) (N16)'},
+                                     'money': {'population_total': len(roster), 'population_unit': unit_txt}},
                         domain='mental_health', jurisdiction=st,
                         extra_index={'format_version': core.FORMAT_VERSION, 'facility_entity_ids': roster, 'totals': b.totals,
                                      'gaps': [{k_: g_[k_] for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g_ in sorted(b.gaps, key=lambda x: x['gap_id'])]})
@@ -536,10 +648,17 @@ def build_state(st, QC, PDB, key_rec):
         raise core.BuildError('slim index entities are not the roster plus the spine-pointed entities')
     if sum(1 for x in sp_rows if x['spine_id'] == 'exclusions') != tv['N19']:
         raise core.BuildError('exclusions spine rows differ from N19')
+    if sum(1 for x in sp_rows if x['spine_id'] == 'money') != tv['N36'][0]:
+        raise core.BuildError('money spine rows differ from N36')
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    res = b.write(out, reports, {'answer_key': KEY_NOTE, 'jurisdiction': st, 'supersedes': None,
-                                 'slice_note': 'One slice of the US mental health federal slices (one per jurisdiction, same template); the national roll-up us-mental-health-federal-cms-2026q3-v1 pins every slice seal. '
-                                               'Explorer files from export-format/tools/slice_parts.py: data/slim_index.json (domain mental_health, jurisdiction), data/spine.json (ownership by owner associate ID; exclusions by NPI), data/records_spine.json.',
+    prev = key_rec['bundle_name'].replace('-v2', '-v1')
+    prev_sums = os.path.join(INP['v1_parent'], prev, 'bundle', 'SHA256SUMS')
+    import hashlib
+    sup = f"{prev} (seal {hashlib.sha256(open(prev_sums, 'rb').read()).hexdigest()})" if os.path.exists(prev_sums) else prev
+    res = b.write(out, reports, {'answer_key': KEY_NOTE, 'jurisdiction': st, 'supersedes': sup,
+                                 'slice_note': f"One slice of the US mental health federal slices (one per jurisdiction, same template); the national roll-up {KEY['rollup']['bundle_name']} pins every slice seal. "
+                                               'Explorer files from export-format/tools/slice_parts.py: data/slim_index.json (domain mental_health, jurisdiction), data/spine.json (ownership by owner associate ID; exclusions by NPI; '
+                                               'money by CCN: FY2024 hospital cost reports, those of general hospitals labeled whole_hospital_not_psych_unit), data/records_spine.json.',
                                  'individuals_note': 'Individual owners of the active psychiatric hospitals are carried as CMS lists them, without street address or ZIP.',
                                  'prescribers_note': 'Every prescriber with Part D claims in 2024 whose Part D state is this jurisdiction is carried, named as CMS publishes the row; prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'},
                   extra_files=parts)
@@ -551,7 +670,7 @@ def build_rollup(slices_parent, PDB, KEY):
     b = Bundle('Mental health facilities, United States roll-up of the federal slices, CMS Q3 2026', os.path.abspath(__file__),
                'export.bundle_builder.mental_health_federal_rollup', VERSION,
                {'domain': 'mental_health', 'files': 'federal files only', 'pins': 'one sealed slice per jurisdiction', 'answer_key': KEY_NOTE})
-    docs(b); C = quotes(b)
+    docs(b, forms=False); C = quotes(b, forms=False)
     DI = lambda k: f"[D:{S(b.doc_by_key[k])}]"; RI = lambda r: f"[R:{S(r)}]"; GI = lambda g: f"[G:{S(g)}]"; QI = lambda q: f"[Q:{S(q)}]"
     b.columns_kept['partd_prescriber_2024'] = PD_KEEP + ['(prescribers whose Part D state is not a slice jurisdiction)']
     b.columns_kept['oig_leie_exclusion_prescriber'] = LEIE_KEEP
@@ -594,6 +713,20 @@ def build_rollup(slices_parent, PDB, KEY):
     T('N31', 'Prescribers carried here (Part D state not a slice jurisdiction) / of them on the LEIE / LEIE rows carried here', [len(R_pd), len({f['NPI'] for f in lx}), len(lx)], 'prescribers (NPI); LEIE rows',
       'exact NPI equality', ['partd', 'leie'])
     T('N32', 'Part D NPIs on the LEIE, slices plus this roll-up', len({n for n in all_npi if n in LEIE}), 'prescribers (NPI)', 'each NPI counted once', ['leie', 'partd'])
+    hps = [(c, rn) for c, v in HC_PS.items() for rn, _ in v]; hus = [(c, rn) for c, v in HC_UN.items() for rn, _ in v]
+    sp = [x for x in hps if x[0] in ACTIVE] + hus
+    T('N37', 'FY2024 hospital cost reports (CMS HCRIS, form 2552-10) at psychiatric hospital CCNs of any status, nationally: reports / CCNs', [len(hps), len({c for c, _ in hps})],
+      'reports / hospitals (CCN)', 'PRVDR_NUM in the RPT file equal to a CCN of N20 (any status)', ['hcris', 'pos'])
+    T('N38', 'FY2024 cost reports of the active general hospitals with psychiatric unit beds, nationally, which cover the whole hospital, not the psychiatric unit alone: reports / hospitals with a report / unit hospitals (N21)',
+      [len(hus), len({c for c, _ in hus}), len(UNIT)], 'reports; hospitals (CCN)', 'PRVDR_NUM equal to a CCN of N21', ['hcris', 'pos'])
+    T('N39', 'Money spine across the slices: rows / hospitals (CCN) with rows / roster hospitals (N22)', [len(sp), len({c for c, _ in sp}), len(roster)], 'spine rows; hospitals (CCN)',
+      'one row per report at an active psychiatric hospital or a unit hospital; carried in the slices, not here', ['hcris', 'pos'])
+    T('N40', 'FY2024 cost reports at psychiatric hospital CCNs in a jurisdiction without a slice', sum(1 for c, _ in hps if POS[c]['STATE_CD'] not in J), 'reports',
+      'STATE_CD outside N22; such reports would be carried here', ['hcris', 'pos'])
+    _rw = {k.split('_')[0]: v for k, v in RU['national'].items() if re.match(r'N\d\d_', k)}
+    _rd = {t_['id']: (t_['value'], _rw.get(t_['id'])) for t_ in b.totals if t_['id'] in ('N37', 'N38', 'N39', 'N40') and t_['value'] != _rw.get(t_['id'])}
+    if _rd:
+        raise core.BuildError(f'roll-up money totals differ from the key: {_rd}')
     GP = {}
     GP['outside'] = b.gap('scope_limit', 'Prescribers whose Part D state is a territory without a slice, a military address (AA, AE, AP) or not given (XX, ZZ) are carried in this roll-up, not in a state slice',
                           'they have no psychiatric hospital roster to sit beside', ['state-level views of these prescribers'], 'CMS Part D Prescribers by Provider')
@@ -619,12 +752,14 @@ def build_rollup(slices_parent, PDB, KEY):
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
     return b.write(out, {'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
-                   {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': None,
+                   {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': RU['bundle_name'].replace('-v2', '-v1'),
                     'rollup_note': 'Pins one sealed slice per jurisdiction (seal = sha256 of the slice SHA256SUMS), listed under pins in this manifest. Carries national totals and the prescribers whose Part D state is not a slice jurisdiction; no facility rows.'})
 
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
+    if KEY['version'] != '0.3':
+        raise core.BuildError('builder 0.3.0 runs against key v0.3 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)

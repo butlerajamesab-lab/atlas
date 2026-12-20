@@ -242,6 +242,14 @@ if 'N16' in _T:
                   + (f" {_n(_T['N17'][1])} of them {'is' if _T['N17'][1] == 1 else 'are'} on the current federal exclusion list, joined by NPI only (N17)." if 'N17' in _T else ''))
 if 'N13' in _T:
     _short.append(f"CMS's owner file names {_p(_T['N13'][1], 'person', 'people')} (owners, directors, officers and managing employees) at {_n(_T['N13'][2])} active {PLACE} {'psychiatric hospital' if _T['N13'][2] == 1 else 'psychiatric hospitals'}, as CMS lists them (N13).")
+if not ROLLUP and 'N36' in _T:
+    _m = _T['N36']
+    _short.append(f"{_n(_m[1])} of the {_p(_m[2], PLACE + ' hospital', PLACE + ' hospitals')} {'has' if _m[1] == 1 else 'have'} a fiscal year 2024 cost report in CMS's file, joined by CCN ({_p(_m[0], 'report', 'reports')}); "
+                  "a general hospital's report covers the whole hospital, not the psychiatric unit alone, and a blank line is not zero"
+                  + (f"; the other {_n(_m[2] - _m[1])} {'has' if _m[2] - _m[1] == 1 else 'have'} none in the file, so {'its amounts are' if _m[2] - _m[1] == 1 else 'their amounts are'} unknown" if _m[1] < _m[2] else '')
+                  + " (N36, N35).")
+if ROLLUP and 'N39' in _T:
+    _short.append(f"{_n(_T['N39'][1])} of the {_n(_T['N39'][2])} places have a fiscal year 2024 cost report in CMS's file ({_n(_T['N39'][0])} reports, carried in the slices) (N39).")
 if ROLLUP and 'N22' in _T and 'N20' in _T and 'N21' in _T:
     _short.append(f"{_n(_T['N22'][0])} places nationally have Medicare-certified inpatient psychiatric beds, in {_n(_T['N22'][1])} jurisdictions, one slice each: "
                   f"{_n(_T['N20'][1])} active psychiatric hospitals and {_n(_T['N21'][0])} general hospitals with {_n(_T['N21'][1])} psychiatric unit beds (N22, N20, N21).")
@@ -257,7 +265,7 @@ _scope = 'National totals and one pinned seal per jurisdiction for the US mental
 _l01 = open(os.path.join(B, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
 _src = next((l.strip('_ ') for l in _l01 if l.startswith('_')), '')
 _src = _src.split('federal files only: ', 1)[-1].split(' Each count', 1)[0] if _src else ''
-if ROLLUP: _src = 'The same federal files as the slices (CMS Provider of Services Q3 2026, CMS psychiatric quality files 2026-10-19, CMS QCOR, CMS enrollment and owner files 2026-11-12, CMS Part D 2024, HHS OIG exclusion list).'
+if ROLLUP: _src = 'The same federal files as the slices (CMS Provider of Services Q3 2026, CMS psychiatric quality files 2026-10-19, CMS QCOR, CMS enrollment and owner files 2026-11-12, CMS Part D 2024, HHS OIG exclusion list, CMS HCRIS hospital cost reports for fiscal year 2024).'
 _edname = 'Public edition' if EDITION == 'public' else 'Admin and agency edition'
 
 # Plain-words synopsis on the cover (Alexander, 2026-12-20), in the shared pattern of every slice: what the record is, the system it
@@ -273,6 +281,7 @@ else:
             "psychiatric hospitals, and general hospitals with a psychiatric unit. "
             "The federal government (CMS) sets the rules these hospitals must follow, sends inspectors to check them, and publishes who owns them. "
             f"This record lays those government files side by side: beds, what the inspectors cited, who owns and runs each hospital, the quality figures hospitals report about themselves, "
+            "the yearly cost report each hospital files with CMS (a general hospital's covers the whole hospital, not the psychiatric unit alone), "
             f"and every {PLACE} prescriber paid by Medicare's drug program in 2024, checked against the federal list of people barred from federal health programs. "
             "Every fact comes from a government file and points back to it. Nothing here is an opinion, a score or a ranking. "
             "What the public files don't hold, such as places licensed only by the state, is listed as a gap, and what is missing is said.")
