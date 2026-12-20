@@ -1,7 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
-import { readDolV4Response } from './dolV4Paging.js';
+import { readDolV4Response, fetchAllDolPages, withDolRetries } from './dolV4Paging.js';
 dotenv.config();
 
 // OSHA enforcement data via the DOL Open Data API (v4)
@@ -183,7 +183,12 @@ function dolRequestError(error) {
   return wrapped;
 }
 
-export async function fetchInspections({ state = 'WA', limit = 100, offset = 0, httpGet = defaultHttpGet } = {}) {
+export async function fetchInspections(options = {}) {
+  const rows = await fetchInspectionRows(options);
+  return splitOshaInspections(rows).postable.map(normalizeInspection);
+}
+
+export async function fetchInspectionRows({ state = 'WA', limit = 100, offset = 0, httpGet = defaultHttpGet } = {}) {
   // Fail before any request when the key is absent: the API answers
   // unauthenticated calls with a guaranteed 401, and a credential
   // block must read as a failure in the run receipts (the scheduler
@@ -216,7 +221,7 @@ export async function fetchInspections({ state = 'WA', limit = 100, offset = 0, 
       'unrecognised payload to zero records.'
     );
   }
-  return results.map(normalizeInspection);
+  return results;
 }
 
 // --- Filtered full draws (inspection and violation datasets) ----------
@@ -296,23 +301,121 @@ export async function fetchOshaFilteredRecords({
   return results;
 }
 
-export async function ingestOshaSignals({ state = 'WA', apiBaseUrl, httpGet } = {}) {
-  const signals = await fetchInspections({ state, httpGet });
-  if (!signals.length) {
-    return { accepted: true, ingested_count: 0, note: 'No OSHA inspections returned' };
+// Hold, don't post, an inspection whose open date can't stand as its
+// event time: no open_date, one that isn't a date, or one after DOL's own
+// load_dt for the row (the same holds as the WHD adapter). The check is
+// against the source's load date, never the clock. A held inspection is
+// listed back by activity number and reason; a good inspection normalizes
+// exactly as before, so records already stored keep their identity.
+export function oshaSourceDateHold(inspection) {
+  const used = inspection?.open_date || inspection?.inspection_date || '';
+  if (!used) return 'source_date_missing';
+  const eventMs = new Date(used).getTime();
+  if (Number.isNaN(eventMs)) return 'source_date_invalid';
+  const loadMs = inspection?.load_dt ? new Date(inspection.load_dt).getTime() : NaN;
+  if (Number.isFinite(loadMs) && eventMs > loadMs) return 'source_date_after_load';
+  return null;
+}
+
+export function splitOshaInspections(rows) {
+  const postable = [];
+  const held = [];
+  for (const row of rows || []) {
+    const reason = oshaSourceDateHold(row);
+    if (reason) {
+      held.push({
+        activity_nr: row?.activity_nr ?? null,
+        reason,
+        open_date: row?.open_date ?? null,
+        load_dt: row?.load_dt ?? null,
+      });
+    } else {
+      postable.push(row);
+    }
   }
-  return postSignalsToAtlas({
+  return { postable, held };
+}
+
+// Every inspection DOL holds for one state, not the newest 100: pages the
+// whole site_state set in activity_nr order until DOL answers an empty
+// page (fetchAllDolPages refuses to truncate). activity_nr is unique per
+// inspection, so the order is stable across pages.
+export async function fetchAllStateInspections({ state = 'WA', fetchPage = fetchOshaFilteredRecords, retry = {}, onPage = null } = {}) {
+  const filter = { field: 'site_state', operator: 'eq', value: state };
+  const result = await fetchAllDolPages(
+    ({ limit, offset }) => withDolRetries(
+      () => fetchPage({ dataset: 'inspection', filter, limit, offset, sortBy: 'activity_nr', sort: 'asc' }),
+      retry,
+    ),
+    { pageSize: 10000, maxPages: 500, onPage },
+  );
+  return { ...result, filter };
+}
+
+// The full state draw posted in batches. Scheduled runs keep the
+// newest-100 draw (ingestOshaSignals); this is the history fill.
+export async function ingestOshaStateHistory({
+  state = 'WA', apiBaseUrl, fetchPage, post = postSignalsToAtlas, batchSize = 500, dryRun = false, onPage = null,
+} = {}) {
+  const drawn = await fetchAllStateInspections({ state, fetchPage, onPage });
+  const { postable, held } = splitOshaInspections(drawn.records);
+  const signals = postable.map(normalizeInspection);
+  let posted = 0;
+  if (!dryRun) {
+    for (let i = 0; i < signals.length; i += batchSize) {
+      await post({
+        sourceId: 'osha_inspections',
+        jurisdictionId: `us_state_${state}`,
+        moduleHint: 'workplace_safety',
+        signals: signals.slice(i, i + batchSize),
+        apiBaseUrl,
+      });
+      posted += Math.min(batchSize, signals.length - i);
+    }
+  }
+  return {
+    state,
+    filter: drawn.filter,
+    pages: drawn.pages.length,
+    rows_drawn: drawn.total,
+    held_count: held.length,
+    held,
+    signals_built: signals.length,
+    signals_posted: posted,
+    dry_run: dryRun,
+  };
+}
+
+export async function ingestOshaSignals({ state = 'WA', apiBaseUrl, httpGet } = {}) {
+  const rows = await fetchInspectionRows({ state, httpGet });
+  const { postable, held } = splitOshaInspections(rows);
+  const signals = postable.map(normalizeInspection);
+  if (!signals.length) {
+    return {
+      accepted: true,
+      ingested_count: 0,
+      held_count: held.length,
+      held,
+      note: rows.length ? 'Every OSHA inspection returned was held for its source dates' : 'No OSHA inspections returned',
+    };
+  }
+  const result = await postSignalsToAtlas({
     sourceId: 'osha_inspections',
     jurisdictionId: `us_state_${state}`,
     moduleHint: 'workplace_safety',
     signals,
     apiBaseUrl,
   });
+  return { ...result, held_count: held.length, held };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const state = process.argv[2] || 'WA';
-  console.log(`Fetching OSHA inspections for ${state}...`);
-  const result = await ingestOshaSignals({ state });
+  const history = process.argv.includes('--all');
+  const dryRun = process.argv.includes('--dry-run');
+  console.log(`Fetching ${history ? 'every' : 'the newest'} OSHA inspection${history ? '' : 's'} for ${state}${dryRun ? ' (dry run, nothing posted)' : ''}...`);
+  const result = history
+    ? await ingestOshaStateHistory({ state, dryRun, onPage: ({ offset, count, total }) => console.log(`  offset ${offset} rows ${count} total ${total}`) })
+    : await ingestOshaSignals({ state });
   console.log(JSON.stringify({ ok: true, source: 'osha', state, result }, null, 2));
 }
