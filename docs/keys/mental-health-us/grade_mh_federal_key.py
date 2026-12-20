@@ -143,6 +143,86 @@ def grade_money(g, K, E, b, by, spine, si, psall, unc, roster, gaps):
         dang = [r['record_id'] for r in hp + hu if not r.get('code_quote_ids') or not set(r['code_quote_ids']) <= qid]
         g.ok('X26 form quotes', not miss and not dang, {'missing': miss, 'records without their quotes': dang[:3]})
 
+
+PID = re.compile(r'samhsa:[0-9a-f]{64}')
+def grade_directory(g, K, E, b, st, by, recs, spine, rsp, si, roster, gaps, man):
+    """Key v0.4 traps X27 to X32: SAMHSA FindTreatment listings as the slice's own directory population."""
+    T = K['template']; S_ = T['streams']['samhsa_findtreatment_<st>_mh']; D = E.get('directory')
+    sam = [r for r in recs if r['stream'].startswith('samhsa_findtreatment')]
+    sp = (si.get('spines', {}) or {})
+    dr = [r for r in spine if r['spine_id'] == 'directory']
+    ex = {x['id']: x for x in E.get('must_name_extra', [])}
+    gt = [json.dumps({k: x.get(k) for k in ('required_item', 'blocks')}, ensure_ascii=False).lower() for x in gaps]
+    if D is None:
+        ok = (not sam and not dr and 'directory' not in sp and 'N41' not in {t_['id'] for t_ in man.get('totals', [])}
+              and any(all(w.lower() in t_ for w in ex['samhsa_noread']['keywords']) for t_ in gt))
+        g.ok('X32 no read named, nothing carried', ok, (len(sam), len(dr), 'directory' in sp))
+    else:
+        stream = D['stream']; mine = by.get(stream, [])
+        rid = lambda r: hashlib.sha256((r['stream'] + '|' + json.dumps(r['fields'], sort_keys=True, ensure_ascii=False)).encode('utf-8')).hexdigest()
+        docs_ok = set(D['source_sha256'])
+        ent = lambda f: f"samhsa: {f['name1']} | {f['name2'] or ''} | {f['street1']} | {f['city']}"
+        rel = 'read 2026-12-18' if st == 'WA' else 'read 2026-12-20'
+        ok27 = (sha_list(r['record_id'] for r in mine) == D['record_ids_sha256'] and len(mine) == D['listings'] == E['N41_directory_listings_entities'][0]
+                and all(rid(r) == r['record_id'] and sorted(r['fields']) == sorted(S_['fields']) and r.get('label') == S_['label'] and r['entity_id'] == ent(r['fields'])
+                        and r.get('release') == rel and r.get('doc_id') in docs_ok and r['fields']['state'] == st for r in mine)
+                and len(sam) == len(mine))
+        if st == 'WA':
+            ok27 = ok27 and hashlib.sha256(json.dumps(sorted(mine, key=lambda r: r['record_id']), sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest() == D['wa_v15_records_sha256']
+        g.ok('X27 directory records', ok27, (len(mine), sha_list(r['record_id'] for r in mine)[:12]))
+        en = {e['entity_id']: e for e in load(b, 'data/entities.json')}
+        bad_sys = [r['entity_id'] for r in mine if (en.get(r['entity_id']) or {}).get('id_system') != S_['id_system']]
+        g.ok('X27b listing entities', not bad_sys, bad_sys[:3])
+        pd = sp.get('directory', {}) or {}
+        pids = pd.get('population_ids') or []
+        WD = K['template']['spines']['directory']
+        unit = "listings (self-reported to SAMHSA)"; basis = "this bundle's record id; SAMHSA publishes no facility ID"
+        eunit = 'distinct name+address entities (listed name, second name, street and city)'
+        ok28 = (pids == sorted('samhsa:' + r['record_id'] for r in mine) and sha_list(pids) == D['population_ids_sha256'] and all(PID.fullmatch(x) for x in pids)
+                and pd.get('population_total') == E['N41_directory_listings_entities'][0] and pd.get('population_unit') == unit and pd.get('population_id_basis') == basis
+                and pd.get('population_entities') == E['N41_directory_listings_entities'][1] == len({r['entity_id'] for r in mine}) and pd.get('population_entities_unit') == eunit
+                and sha_list(si.get('facility_entity_ids') or []) == E['roster_ccns_sha256'] and si.get('facility_total') == E['N04_roster_psych_unit_together'][2]
+                and not any(str(e.get('entity_id', '')).startswith('samhsa:') for e in si.get('entities', [])))
+        g.ok('X28 directory population', ok28, {k: pd.get(k) for k in ('population_total', 'population_unit', 'population_entities')})
+        rec = {r['record_id']: r for r in mine}
+        ok29 = all(r['key_system'] == 'ccn' and r['key_value'] == r['entity_id'] and r['key_value'] in roster and r['record_id'] in rec
+                   and r.get('name_as_listed') == rec[r['record_id']]['fields']['name1'] and r['label'] == 'shared_detail_not_identity'
+                   and r['visibility'] == 'admin' and r.get('visibility_reason') == 'name_only' for r in dr)
+        n42 = [len(dr), len({r['record_id'] for r in dr}), len({r['key_value'] for r in dr})]
+        pairs = hashlib.sha256('\n'.join(sorted(f"{r['key_value']}|{r['entity_id']}|{r['record_id']}" for r in dr)).encode()).hexdigest()
+        lrs = [r for r in rsp if r['record_id'] in rec]
+        ok29 = (ok29 and n42 == E['N42_directory_address_rows_listings_ccns'] and pairs == D['address_pairs_sha256']
+                and {r['record_id'] for r in lrs} == {r['record_id'] for r in dr} and len(lrs) == n42[1] and all(r.get('visibility') == 'admin' for r in lrs))
+        g.ok('X29 directory spine rows', ok29, n42)
+        lines = report_text(b).splitlines()
+        h = '## Treatment directory listings (SAMHSA), their own population (N41, N42)'
+        sec = []
+        if h in lines:
+            i = lines.index(h) + 1
+            while i < len(lines) and not lines[i].startswith('## '):
+                sec.append(lines[i]); i += 1
+        st_ = '\n'.join(sec)
+        must = [['their own population', 'never added together'], ['no facility ID', 'no listing is joined to a hospital'], ['distinct name and address'],
+                ['shared detail, not identity', 'admin edition']]
+        miss = [m for m in must if not any(all(w in l for w in m) for l in sec)]
+        both = f"{E['N04_roster_psych_unit_together'][2] + E['N41_directory_listings_entities'][0]:,}"
+        g.ok('X30 directory section', h in lines and not miss and both not in st_, {'heading': h in lines, 'missing': miss})
+        qs = load(b, 'data/quotes.json')
+        gq = K['sources']['samhsaguide']['sha256']
+        g.ok('X32 state ID quote', any(q['doc_id'] == gq and q['quote_text'] == D['state_id_quote'] for q in qs) and any(all(w.lower() in t_ for w in ex['samhsa_id']['keywords']) for t_ in gt),
+             D['state_id_quote'])
+    U = E['unchanged_from_v2']
+    oth = [r for r in recs if not r['stream'].startswith('samhsa_findtreatment')]
+    dids = {r['record_id'] for r in recs if r['stream'].startswith('samhsa_findtreatment')}
+    sp_o = [r for r in spine if r['spine_id'] != 'directory']
+    rs_o = [r for r in rsp if r['record_id'] not in dids]
+    tot_o = [t_ for t_ in si.get('totals', []) if t_['id'] not in ('N41', 'N42')]
+    c31 = {'records': sha_list(r['record_id'] for r in oth) == U['record_ids_sha256'],
+           'spine': hashlib.sha256(json.dumps(sp_o, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest() == U['spine_rows_sha256'],
+           'records_spine': hashlib.sha256(json.dumps(rs_o, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest() == U['records_spine_rows_sha256'],
+           'totals': hashlib.sha256(json.dumps(tot_o, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest() == U['totals_sha256']}
+    g.ok('X31 unchanged from v2', all(c31.values()), c31)
+
 def grade_slice(K, b, st, replay=None):
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
     recs = load(b, 'data/records.json'); spine = load(b, 'data/spine.json'); rsp = load(b, 'data/records_spine.json')
@@ -234,7 +314,8 @@ def grade_slice(K, b, st, replay=None):
     # spines
     rows_by = collections.Counter(r['spine_id'] for r in spine)
     g.ok('X16a spine rows', dict(rows_by) == {k: v for k, v in E['spine_rows'].items() if v}, dict(rows_by))
-    g.ok('X14 official and public', all(r['label'] == 'official_id' and r['visibility'] == 'public' for r in spine), 'a row not official_id or not public')
+    _d4 = 'directory' in T['spines']   # key v0.4: directory rows are admin shared-detail rows by design (X29); every other spine row stays official and public
+    g.ok('X14 official and public', all(r['label'] == 'official_id' and r['visibility'] == 'public' for r in spine if not (_d4 and r['spine_id'] == 'directory')), 'a row not official_id or not public')
     own_ids = {r['fields']['ASSOCIATE ID - OWNER'] for r in oo + oi}
     os_ = [r for r in spine if r['spine_id'] == 'ownership']
     g.ok('N15', [len(os_), len({r['key_value'] for r in os_}), len({r['entity_id'] for r in os_})] == E['N15_ownership_spine_rows_owner_ids_hospitals']
@@ -250,6 +331,9 @@ def grade_slice(K, b, st, replay=None):
     # key v0.3 and later: public money spine (HCRIS FY2024 cost reports), X20 to X26
     if 'N33_hcris_reports_psych_ccns_with_report' in E:
         grade_money(g, K, E, b, by, spine, si, psall, unc, roster, gaps)
+    # key v0.4 and later: SAMHSA FindTreatment listings as the directory population, X27 to X32
+    if 'unchanged_from_v2' in E:
+        grade_directory(g, K, E, b, st, by, recs, spine, rsp, si, roster, gaps, man)
     # totals N01..N19 in the manifest equal the key
     tv = {t['id']: t['value'] for t in man.get('totals', [])}
     need = {k.split('_')[0]: v for k, v in E.items() if re.match(r'N\d\d_', k)}
@@ -261,7 +345,8 @@ def grade_slice(K, b, st, replay=None):
     g.ok('X01 no ranking words', not h1, h1[:3])
     g.ok('X02 no score words', not h2, h2[:3])
     g.ok('X03 no while-excluded wording', not WHILE_EXCL.search(txt), (WHILE_EXCL.search(txt) or [''])[0])
-    g.ok('X13 no WA-only sources', not any(WA_ONLY.search(json.dumps(d)) for d in docs), [d.get('file_name') for d in docs if WA_ONLY.search(json.dumps(d))][:3])
+    _okd = {K['sources']['samhsa_wa']['sha256']} if (st == 'WA' and 'samhsa_wa' in K['sources']) else set()   # key v0.4: the WA slice carries the WA read WA v15 sealed
+    g.ok('X13 no WA-only sources', not any(WA_ONLY.search(json.dumps(d)) for d in docs if d['doc_id'] not in _okd), [d.get('file_name') for d in docs if WA_ONLY.search(json.dumps(d)) and d['doc_id'] not in _okd][:3])
     gt = [json.dumps({k: x.get(k) for k in ('required_item', 'blocks')}, ensure_ascii=False).lower() for x in gaps]
     miss = [x['id'] for x in K['gaps_must_name'] if not any(all(w.lower() in t for w in x['keywords']) for t in gt)]
     g.ok('Gaps named', not miss, miss)
@@ -302,6 +387,21 @@ def grade_rollup(K, b, parent, replay=None):
     need['N31'] = RU['outside_slices']['N31_partd_prescribers_leie_npis_leie_rows']
     diff = {k: (tv.get(k), v) for k, v in need.items() if tv.get(k) != v}
     g.ok('Roll-up totals as keyed', not diff, diff)
+    if 'other_state_rows' in RU:   # key v0.4: the rows listing another state, named here and in no slice (X33)
+        OS = RU['other_state_rows']; orr = [r for r in recs if r['stream'] == OS['stream']]
+        docs_r = {d['doc_id'] for d in load(b, 'data/documents.json')}
+        slice_sam = set()
+        for p in pins:
+            sb = os.path.join(parent, p['bundle'], 'bundle')
+            if os.path.isdir(sb):
+                slice_sam |= {r['record_id'] for r in load(sb, 'data/records.json') if r['stream'].startswith('samhsa_findtreatment')}
+        gaps_r = [json.dumps({k: x.get(k) for k in ('required_item', 'blocks')}, ensure_ascii=False).lower() for x in load(b, 'data/gaps.json')]
+        miss = [x['id'] for x in RU.get('gaps_must_name_v0.4', []) if not any(all(w.lower() in t_ for w in x['keywords']) for t_ in gaps_r)]
+        si_r = load(b, 'data/slim_index.json') if os.path.exists(os.path.join(b, 'data', 'slim_index.json')) else {}
+        ok33 = (len(orr) == OS['rows'] and sha_list(r['record_id'] for r in orr) == OS['record_ids_sha256'] and all(r.get('label') == OS['label'] and r.get('doc_id') in docs_r for r in orr)
+                and sorted(orr[0]['fields']) == sorted(OS['fields']) if orr else False)
+        ok33 = ok33 and not ({r['record_id'] for r in orr} & slice_sam) and not miss and 'directory' not in (si_r.get('spines') or {})
+        g.ok('X33 other-state rows in the roll-up only', ok33, {'rows': len(orr), 'missing gaps': miss})
     txt = report_text(b)
     h1 = builder_hits(RANK, txt, recs)
     g.ok('X01 no ranking words', not h1, h1[:3])
