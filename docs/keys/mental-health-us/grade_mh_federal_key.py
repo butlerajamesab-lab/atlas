@@ -533,7 +533,8 @@ def grade_provider_numbers(g, K, E, b, st, by, recs, spine, rsp, si, roster, gap
     S5 = E['synopsis_from_v5']
     cs = K['template']['synopsis']['headings_in_order_slice'][-1]
     cs_sec = _section(syn.split('\n'), cs) or []
-    c49 = {'rest as v5': _synopsis_rest(syn, [g12]) == S5['without_changed_lines_sha256'], 'nppescode under cannot show': any(f'[G:{g12}' in l_ for l_ in cs_sec)}
+    g10 = (E.get('residential_support_v0.10') or {}).get('gap_id')   # key v0.10 (set_aside_v0.10): the v0.10 gap and the lines citing it are set aside
+    c49 = {'rest as v5': _synopsis_rest(syn, [g12] + ([g10[:12]] if g10 else [])) == S5['without_changed_lines_sha256'], 'nppescode under cannot show': any(f'[G:{g12}' in l_ for l_ in cs_sec)}
     g.ok('X49 synopsis lines for provider numbers, nothing else moved since v5', all(c49.values()), c49)
     U = E['unchanged_from_v5']
     fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
@@ -549,7 +550,7 @@ def grade_provider_numbers(g, K, E, b, st, by, recs, spine, rsp, si, roster, gap
     c50 = {'data files': all(fsha(os.path.join(b, 'data', k_ + '.json')) == v_ for k_, v_ in U['data_file_sha256'].items()),
            'records': _items_sha([r for r in recs if r['stream'] not in new_streams]) == U['records_sha256'] and len(recs) - len(pr) - len(ue) == U['records_count'],
            'documents': _items_sha([d for d in docs if d['doc_id'] not in (dn, dc)]) == U['documents_sha256'] and len(docs) == U['documents_count'] + 2,
-           'gaps': _items_sha([x for x in gaps if x['gap_id'] != GP['gap_id']]) == U['gaps_sha256'] and len(gaps) == U['gaps_count'] + 1,
+           'gaps': _items_sha([x for x in gaps if x['gap_id'] not in (GP['gap_id'], g10)]) == U['gaps_sha256'] and len(gaps) == U['gaps_count'] + 1 + (1 if g10 else 0),
            'entities': _items_sha([e for e in allents if e['entity_id'] not in new_ent]) == U['entities_sha256'] and len(allents) == E['entities_count_v6'],
            'spine rows': _rows_sha([r for r in spine if r['spine_id'] != 'provider_number']) == U['spine_rows_sha256'],
            'records_spine rows': _rows_sha([r for r in rsp if r['record_id'] not in rs_pn]) == U['records_spine_rows_sha256'],
@@ -561,7 +562,7 @@ def grade_provider_numbers(g, K, E, b, st, by, recs, spine, rsp, si, roster, gap
            'totals': _sha(json.dumps([t_ for t_ in man['totals'] if t_['id'] not in ('N46', 'N47', 'N48', 'N49')], sort_keys=True, ensure_ascii=False)) == U['totals_sha256'],
            'reports 02 and 04': all(fsha(os.path.join(b, 'report', f_)) == U['report_sha256'][f_] for f_ in ('02-findings.md', '04-findings-packet.md')),
            'report 01 rest': _sha('\n'.join(r01k)) == U['report_sha256']['01-record.md'],
-           'report 03 rest': _sha('\n'.join(l_ for l_ in r03 if not (l_.startswith('- ') and f'[G:{g12}' in l_))) == U['report_sha256']['03-gaps-and-conflicts.md']}
+           'report 03 rest': _sha('\n'.join(l_ for l_ in r03 if not (l_.startswith('- ') and (f'[G:{g12}' in l_ or (g10 and f'[G:{g10[:12]}' in l_))))) == U['report_sha256']['03-gaps-and-conflicts.md']}
     g.ok('X50 unchanged from v5', all(c50.values()), {k_: v_ for k_, v_ in c50.items() if not v_})
 
 def grade_rollup_provider_numbers(g, K, b, parent, pins, recs, man):
@@ -609,12 +610,14 @@ def grade_rollup_provider_numbers(g, K, b, parent, pins, recs, man):
     norm = PIN_LINE_.sub(lambda m: f'_{m.group(1)} {m.group(2)}: PIN ', '\n'.join(r01k))
     r03 = open(os.path.join(b, 'report', '03-gaps-and-conflicts.md'), encoding='utf-8').read().split('\n')
     new_g = (f"[G:{GA['gap_id'][:12]}", f"[G:{GB['gap_id'][:12]}")
-    r03k = [l_ for l_ in r03 if not (l_.startswith('- ') and any(t_ in l_ for t_ in new_g))]
+    g10 = (RU.get('residential_support_v0.10') or {}).get('gap_id')   # key v0.10 (set_aside_v0.10)
+    new_g10 = new_g + ((f'[G:{g10[:12]}',) if g10 else ())
+    r03k = [l_ for l_ in r03 if not (l_.startswith('- ') and any(t_ in l_ for t_ in new_g10))]
     first03 = [l_ for l_ in r03 if l_.startswith('- ')][:1]
     c53 = {'data files': all(fsha(os.path.join(b, 'data', k_ + '.json')) == v_ for k_, v_ in U['data_file_sha256'].items()),
            'records': _items_sha([r for r in recs if r['stream'] != PO['stream']]) == U['records_sha256'] and len(recs) - len(po) == U['records_count'],
            'documents': _items_sha([d for d in docs if d['doc_id'] not in (dn, dc)]) == U['documents_sha256'] and len(docs) == U['documents_count'] + 2 == RU['documents_count_v6'],
-           'gaps': _items_sha([x for x in gaps if x['gap_id'] not in (GA['gap_id'], GB['gap_id'])]) == U['gaps_sha256'] and len(gaps) == U['gaps_count'] + 2 == RU['gaps_count_v6'],
+           'gaps': _items_sha([x for x in gaps if x['gap_id'] not in (GA['gap_id'], GB['gap_id'], g10)]) == U['gaps_sha256'] and len(gaps) == U['gaps_count'] + 2 + (1 if g10 else 0) == RU['gaps_count_v6'] + (1 if g10 else 0),
            'entities': _items_sha([e for e in allents if e['entity_id'] not in new_ent]) == U['entities_sha256'] and len(allents) == RU['entities_count_v6'],
            'totals': _sha(json.dumps([t_ for t_ in man['totals'] if t_['id'] not in ('N50', 'N51', 'N52')], sort_keys=True, ensure_ascii=False)) == U['totals_sha256'],
            'reports 02 and 04': all(fsha(os.path.join(b, 'report', f_)) == v_ for f_, v_ in U['report_sha256'].items()),
@@ -626,7 +629,7 @@ def grade_rollup_provider_numbers(g, K, b, parent, pins, recs, man):
     S5 = RU['synopsis_from_v5']; SY = RU['synopsis']
     facts = [l_ for l_ in syn.split('\n') if l_.startswith('- ')]
     bn = [(l_[:50], n_) for l_ in facts for n_ in SY.get('ban_numbers_added_v0.8', []) if re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?![\d]|,\d)', TOK_.sub(' ', l_))]
-    c54 = {'rest as v5': _synopsis_rest(syn, [GA['gap_id'][:12], GB['gap_id'][:12]]) == S5['without_changed_lines_sha256'], 'no banned sum': not bn}
+    c54 = {'rest as v5': _synopsis_rest(syn, [GA['gap_id'][:12], GB['gap_id'][:12]] + ([g10[:12]] if g10 else [])) == S5['without_changed_lines_sha256'], 'no banned sum': not bn}
     g.ok('X54 roll-up synopsis, nothing else moved since v5', all(c54.values()), {'checks': c54, 'banned': bn[:3]})
     sec = _section(r01, S['heading']) or []
     miss = [m for m in S['must'] if not any(all(w in l_ for w in m) for l_ in sec)]
@@ -637,6 +640,42 @@ def grade_rollup_provider_numbers(g, K, b, parent, pins, recs, man):
     c55 = {'heading': S['heading'] in r01, 'must': not miss, 'N50 in one line': any(all(_has_num(l_, v) for v in n50) for l_ in sec), 'table': ok_t,
            'gaps cited': all(t_ in '\n'.join(sec) for t_ in new_g)}
     g.ok('X55 roll-up report 01 section', all(c55.values()), {'failed': [k_ for k_, v_ in c55.items() if not v_], 'missing': miss})
+
+def _cites(lines, gid):
+    return [l_ for l_ in lines if l_.startswith('- ') and f'[G:{gid[:12]}' in l_]
+def _without(text, gid):
+    return '\n'.join(l_ for l_ in text.split('\n') if not (l_.startswith('- ') and f'[G:{gid[:12]}' in l_))
+def grade_v010(g, K, b, G10, U, slice_):
+    """Key v0.10: X56 and X57 (a slice) or X58 and X59 (the roll-up): the residential-settings gap, and nothing else moved since v6."""
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    gaps = load(b, 'data/gaps.json'); man = load(b, 'manifest.json')
+    rep = {f: open(os.path.join(b, 'report', f), encoding='utf-8').read() for f in ('00-synopsis.md', '01-record.md', '03-gaps-and-conflicts.md')}
+    syn = rep['00-synopsis.md'].split('\n'); r03 = rep['03-gaps-and-conflicts.md'].split('\n')
+    gid = G10['gap_id']
+    mine = [x for x in gaps if x['gap_id'] == gid]
+    cs = K['template']['synopsis']['headings_in_order_slice'][-1]
+    c1 = {'gap as keyed': len(mine) == 1 and all(mine[0].get(k_) == v_ for k_, v_ in G10.items()),
+          'report 03 line': len(_cites(r03, gid)) == 1,
+          'cannot show line': len(_cites(_section(syn, cs) or [], gid)) == 1}
+    if slice_:
+        s5 = _cites(_section(syn, '## 5. Beyond the hospitals') or [], gid)
+        c1['section 5 line'] = len(s5) == 1 and all(w in s5[0] for w in K['template']['synopsis']['synopsis_section_5_must_v0.10'])
+    g.ok('X56 residential-settings gap (slice)' if slice_ else 'X58 residential-settings gap (roll-up)', all(c1.values()), {k_: v_ for k_, v_ in c1.items() if not v_})
+    first03 = [l_ for l_ in r03 if l_.startswith('- ')][:1]
+    c2 = {'sealed files': all(fsha(os.path.join(b, p_)) == h_ for p_, h_ in U['file_sha256'].items()),
+          'gaps': _items_sha([x for x in gaps if x['gap_id'] != gid]) == U['gaps_sha256'] and len(gaps) == U['gaps_count'] + 1,
+          'report 03 rest': _sha(_without(rep['03-gaps-and-conflicts.md'], gid)) == U['report_03_sha256'],
+          'report 03 first line': first03 == [U['report_03_first_line']],
+          'synopsis rest': _sha(_without(rep['00-synopsis.md'], gid)) == U['synopsis_sha256'],
+          'totals': _sha(json.dumps(man.get('totals'), sort_keys=True, ensure_ascii=False)) == U['totals_sha256'],
+          'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
+    if slice_:
+        si = load(b, 'data/slim_index.json')
+        c2['slim index rest'] = _sha(json.dumps({k_: v_ for k_, v_ in si.items() if k_ not in ('gaps', 'supersedes')}, sort_keys=True, ensure_ascii=False)) == U['slim_index_rest_sha256']
+        c2['slim index gaps'] = si.get('gaps') == sorted(({k_: x.get(k_) for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for x in gaps), key=lambda x: x['gap_id'])
+    else:
+        c2['report 01 rest (pins aside)'] = _sha(PIN_LINE_.sub(lambda m: f'_{m.group(1)} {m.group(2)}: PIN ', rep['01-record.md'])) == U['report_01_pin_normal_sha256']
+    g.ok('X57 slice unchanged from v6' if slice_ else 'X59 roll-up unchanged from v6', all(c2.values()), {k_: v_ for k_, v_ in c2.items() if not v_})
 
 def grade_slice(K, b, st, replay=None):
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
@@ -771,6 +810,8 @@ def grade_slice(K, b, st, replay=None):
     gt = [json.dumps({k: x.get(k) for k in ('required_item', 'blocks')}, ensure_ascii=False).lower() for x in gaps]
     miss = [x['id'] for x in K['gaps_must_name'] if not any(all(w.lower() in t for w in x['keywords']) for t in gt)]
     g.ok('Gaps named', not miss, miss)
+    if 'residential_support_v0.10' in E:   # key v0.10: X56, X57
+        grade_v010(g, K, b, E['residential_support_v0.10'], E['unchanged_from_v6'], True)
     # seal and replay
     meta = load(b, 'export_meta.json')
     fb = files_match(b)
@@ -827,6 +868,8 @@ def grade_rollup(K, b, parent, replay=None):
         grade_synopsis(g, K, RU['synopsis'], b, RU['unchanged_from_v3'], K['template']['synopsis']['headings_in_order_rollup'], recs=recs, pins=pins, F4=RU.get('synopsis_from_v4'))
     if 'provider_numbers_outside' in RU:   # key v0.7 and later: X51, X53 to X55
         grade_rollup_provider_numbers(g, K, b, parent, pins, recs, man)
+    if 'residential_support_v0.10' in RU:   # key v0.10: X58, X59
+        grade_v010(g, K, b, RU['residential_support_v0.10'], RU['unchanged_from_v6'], False)
     txt = report_text(b)
     h1 = builder_hits(RANK, txt, recs)
     g.ok('X01 no ranking words', not h1, h1[:3])
