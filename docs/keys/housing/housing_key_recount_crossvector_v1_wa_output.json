@@ -969,6 +969,7 @@
     }
    ],
    "sec8_property_ids_in_order": 431,
+   "sec8_property_ids_sha256": "079225661a4672b1dfecdb02b94a02ef887dd6d1f82ee80c4f7f02ce2b9dc0a1",
    "spot_rows": {
     "lowest_property_id_held_by_a_multi_property_owner": {
      "agent_participant_id": "6954",

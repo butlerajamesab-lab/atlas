@@ -21,7 +21,9 @@ Usage:
 A finding sits in the grid when at least one of its records points to a property or a public housing development, so a
 finding with a count of 0 (no records) is not in it. Corrected 2026-12-20 before the national run: the first version put the
 misplaced-award finding in the grid whenever award records were pulled, even with none misplaced; Washington has 34 misplaced
-awards, so its output is unchanged (checked byte for byte), and the Washington key v0.4 values stand.
+awards, so its output is unchanged (checked byte for byte), and the Washington key v0.4 values stand. Added the same day for
+the national key v0.3: sec8_property_ids_sha256, the sha256 of the property IDs in number order joined by a newline, so a key
+can pin the order of a property table without listing every ID; no other value changes.
 
 Nothing here scores, ranks or orders by count. Property IDs are listed in number order. A count of findings per
 property is never made: a property's findings are listed by name.
@@ -273,7 +275,8 @@ def state(ST):
             spot[label] = row(byint(pool)[0])
     return {'T24': T24, 'finding_property_sets': {n: {'properties': len(sets[n]), 'property_ids': byint(sets[n])} for n in names},
             'overlap': overlap, 'entity_tables': ent, 'spot_rows': spot,
-            'sec8_property_ids_in_order': len(ids), 'findings_touching_no_property': (
+            'sec8_property_ids_in_order': len(ids), 'sec8_property_ids_sha256': hashlib.sha256('\n'.join(byint(ids)).encode()).hexdigest(),
+            'findings_touching_no_property': (
                 ['export.housing.mh_landlord_complaints_without_community_registry'] if MODE == 'wa' else []) + ['export.housing.mortgage_complaints_and_lending_counts']}
 
 
