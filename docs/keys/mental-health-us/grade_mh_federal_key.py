@@ -15,6 +15,16 @@ def load(b, rel):
     return json.load(open(os.path.join(b, rel), encoding='utf-8'))
 def seal_of(b):
     return hashlib.sha256(open(os.path.join(b, 'SHA256SUMS'), 'rb').read()).hexdigest()
+def files_match(b):
+    """Every file SHA256SUMS lists still has the hash it lists. Without this the Seal item only showed that export_meta agrees with
+    SHA256SUMS, so an edited report or record file still passed it (shared check 11 caught it; now this grader does too)."""
+    bad = []
+    for line in open(os.path.join(b, 'SHA256SUMS'), encoding='utf-8').read().splitlines():
+        h, rel = line.split('  ', 1)
+        fp = os.path.join(b, rel)
+        if not os.path.exists(fp) or hashlib.sha256(open(fp, 'rb').read()).hexdigest() != h:
+            bad.append(rel)
+    return bad
 def fnum(x):
     try:
         return float(x)
@@ -198,7 +208,8 @@ def grade_slice(K, b, st, replay=None):
     g.ok('Gaps named', not miss, miss)
     # seal and replay
     meta = load(b, 'export_meta.json')
-    g.ok('Seal', meta.get('seal') == seal_of(b), (meta.get('seal'), seal_of(b)))
+    fb = files_match(b)
+    g.ok('Seal', meta.get('seal') == seal_of(b) and not fb, (meta.get('seal'), seal_of(b), fb[:3]))
     if replay:
         g.ok('Replay identical', open(os.path.join(b, 'SHA256SUMS'), 'rb').read() == open(os.path.join(replay, 'SHA256SUMS'), 'rb').read(), 'SHA256SUMS differ')
     return g
@@ -237,7 +248,8 @@ def grade_rollup(K, b, parent, replay=None):
     g.ok('X01 no ranking words', not h1, h1[:3])
     g.ok('X03 no while-excluded wording', not WHILE_EXCL.search(txt), (WHILE_EXCL.search(txt) or [''])[0])
     meta = load(b, 'export_meta.json')
-    g.ok('Seal', meta.get('seal') == seal_of(b), 'seal')
+    fb = files_match(b)
+    g.ok('Seal', meta.get('seal') == seal_of(b) and not fb, ('seal', fb[:3]))
     if replay:
         g.ok('Replay identical', open(os.path.join(b, 'SHA256SUMS'), 'rb').read() == open(os.path.join(replay, 'SHA256SUMS'), 'rb').read(), 'SHA256SUMS differ')
     return g

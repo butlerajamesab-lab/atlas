@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Readable PDF of one federal mental health slice (any jurisdiction) in format v0.1. Made from the Washington renderer
+(render_bundle_readable.py c68c59db); the only changes are that place names and the cover come from the slice itself.
+The four reports, in order, with the four reports, in order, with
+citation tokens kept (shown small) so every line can be traced. Works for any domain.
+
+Needs node with the playwright package (the PDF is printed by headless Chromium).
+Usage: python3 -I render_mh_federal_readable.py <bundle_dir> <out.pdf> [title] [public|admin]
+Edition (Alexander's call, the same rule as the elder-care renderer): 'public' leaves out everything the bundle marks
+visibility=admin (quotes, and records whose explorer row is admin, such as same-name leads) and prints, in each place,
+how many were left out and why; 'admin' (the admin and agency edition, the default) keeps them. A banner says which.
+Writes only the PDF (and an .html beside it). The bundle itself is not changed; its seal is printed on page 1.
+"""
+import html, json, os, re, sys
+
+B, OUT = sys.argv[1], sys.argv[2]
+TITLE = sys.argv[3] if len(sys.argv) > 3 else json.load(open(os.path.join(B, 'manifest.json')))['bundle']
+EDITION = sys.argv[4] if len(sys.argv) > 4 else 'admin'
+assert EDITION in ('public', 'admin'), EDITION
+_q = json.load(open(os.path.join(B, 'data', 'quotes.json'), encoding='utf-8'))
+ADMIN_Q = {q['quote_id'] for q in _q if q.get('visibility') == 'admin'}
+_rsp = os.path.join(B, 'data', 'records_spine.json')
+_rs = json.load(open(_rsp, encoding='utf-8')) if os.path.exists(_rsp) else []
+ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in _rs if r.get('visibility') == 'admin'}
+HELD_LINES = []
+seal = json.load(open(os.path.join(B, 'export_meta.json')))['seal']
+_bn = json.load(open(os.path.join(B, 'manifest.json')))['bundle']
+_pm = re.search(r'Mental health facilities, (.+?) \([A-Z]{2}\)', _bn)
+ROLLUP = _pm is None and 'roll-up' in _bn
+PLACE = _pm.group(1) if _pm else 'United States'
+TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\]|\[user-entered\])')
+
+
+def inline(s):
+    out = []
+    for part in TOK.split(s):
+        if TOK.fullmatch(part or ''):
+            out.append(f'<span class="tok">{html.escape(part)}</span>')
+        else:
+            t = html.escape(part)
+            t = re.sub(r'&quot;(.+?)&quot;', r'<q>\1</q>', t)
+            out.append(t)
+    return ''.join(out)
+
+
+def md(text):
+    h, in_list, in_table = [], False, False
+    for line in text.splitlines():
+        s = line.rstrip()
+        if s.startswith('|') and re.fullmatch(r'\|[\s\-|]+\|', s):
+            continue
+        if s.startswith('|'):
+            cells = [c.strip() for c in s.strip('|').split('|')]
+            if not in_table:
+                h.append('<table><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in cells) + '</tr>'); in_table = True
+            else:
+                h.append('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in cells) + '</tr>')
+            continue
+        if in_table:
+            h.append('</table>'); in_table = False
+        if s.startswith('- '):
+            if not in_list:
+                h.append('<ul>'); in_list = True
+            h.append(f'<li>{inline(s[2:])}</li>'); continue
+        if in_list:
+            h.append('</ul>'); in_list = False
+        if s.startswith('## '):
+            h.append(f'<h2>{inline(s[3:])}</h2>')
+        elif s.startswith('# '):
+            h.append(f'<h1>{inline(s[2:])}</h1>')
+        elif s.startswith('_') and s.endswith('_'):
+            h.append(f'<p class="note">{inline(s[1:-1])}</p>')
+        elif s:
+            h.append(f'<p>{inline(s)}</p>')
+    if in_list: h.append('</ul>')
+    if in_table: h.append('</table>')
+    return '\n'.join(h)
+
+
+css = """.edition { border: 1px solid #9a6b1f; background: #fbf8f2; padding: 6pt 8pt; font-size: 9.5pt; }
+
+@page { size: Letter; margin: 0.6in 0.55in; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1b1f24; }
+h1 { font-size: 15pt; margin: 18pt 0 6pt; border-bottom: 1.5px solid #2b4a6f; padding-bottom: 3pt; page-break-before: always; }
+h1:first-of-type { page-break-before: avoid; }
+h2 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #2b4a6f; }
+ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 0 0 3pt; }
+.tok { font-size: 7pt; color: #7a8591; white-space: nowrap; }
+q { font-style: italic; color: #333; }
+p.note { color: #555; font-style: italic; }
+table { border-collapse: collapse; width: 100%; font-size: 7.6pt; margin: 4pt 0 8pt; }
+th, td { border: 1px solid #c9d1da; padding: 2pt 3pt; vertical-align: top; text-align: left; }
+th { background: #eef2f6; }
+.cover { page-break-after: always; padding-top: 40pt; } .ctitle { font-size: 24pt; font-weight: 700; color: #2b4a6f; margin: 6pt 0; line-height: 1.2; }
+.kicker { color: #5b6773; font-size: 10pt; letter-spacing: .5pt; text-transform: uppercase; margin: 0; }
+.sub { font-size: 13pt; color: #9a6b1f; margin: 0 0 16pt; font-weight: 600; } .covermeta th { width: 22%; background: #f6f8fa; text-align: left; }
+.covermeta td, .covermeta th { font-size: 10pt; padding: 5pt 7pt; } .mono { font-family: monospace; font-size: 9pt; word-break: break-all; }
+.cover b { color: #2b4a6f; }
+.syn { font-size: 9.4pt; line-height: 1.38; margin: 0 0 4pt; }
+.cover { padding-top: 14pt !important; } .cover .covermeta td, .cover .covermeta th { padding: 3pt 6pt; font-size: 9.4pt; } .cover h2 { margin: 8pt 0 3pt; } .cover .ctitle { font-size: 20pt; }
+.words { white-space: pre-wrap; font-size: 8pt; border-left: 2px solid #9fb3c8; padding: 2pt 0 2pt 7pt; margin: 2pt 0 8pt; }
+"""
+parts = ['@@COVER@@', '<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>']
+for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
+    _txt = open(os.path.join(B, 'report', r), encoding='utf-8').read()
+    if EDITION == 'public' and (ADMIN_Q or ADMIN_R):
+        _keep = []
+        for _l in _txt.split('\n'):
+            _qs = [x for x in re.findall(r'\[Q:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_Q)]
+            _rs_ = [x for x in re.findall(r'\[R:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_R)]
+            if _qs or _rs_:
+                HELD_LINES.append(r)
+                _keep.append('One line is left out of this public edition here, because it rests on an item the bundle marks admin '
+                             '(a passage read only by OCR, or a same-name lead). It is kept in the admin and agency edition.')
+            else:
+                _keep.append(_l)
+        _txt = '\n'.join(_keep)
+    parts.append(md(_txt))
+# Inspectors' words carried in records (any field named 'Statement of Deficiency Text ...'); printed as carried, after the reports
+recs = json.load(open(os.path.join(B, 'data', 'records.json'), encoding='utf-8'))
+wr = [r for r in recs if any(k.startswith('Statement of Deficiency Text') for k in r['fields'])]
+if wr:
+    wr.sort(key=lambda r: (r['fields'].get('CCN', ''), r['fields'].get('Survey Date', ''), r['fields'].get('Deficiency Tag', ''), r['record_id']))
+    w = ["<h1>Appendix. The inspectors' own words</h1>",
+         f"<p class=\"note\">Printed exactly as carried in the bundle's records ({len(wr)} citations), in hospital and date order. Patients appear only as the report's own labels. "
+         "Each block names its record; the record names its source row.</p>"]
+    for r in wr:
+        f = r['fields']; txt = next(v for k, v in f.items() if k.startswith('Statement of Deficiency Text'))
+        w.append(f"<h2>{html.escape(f.get('CCN', ''))} {html.escape(f.get('Facility Name', ''))}, {html.escape(f.get('Survey Date', ''))} ({html.escape(f.get('Survey Type', ''))}): "
+                 f"{html.escape(f.get('Deficiency Tag', ''))} {html.escape(f.get('Deficiency Description', ''))} <span class=\"tok\">[R:{r['record_id'][:12]}]</span></h2>"
+                 f"<div class=\"words\">{html.escape(txt)}</div>")
+    parts.append('\n'.join(w))
+# Prescribers tied to a facility by a link record (official ID or shared address); printed as carried, in NPI order
+lk = [r for r in recs if r['stream'] in ('prescriber_official_id_link', 'prescriber_address_link')]
+if lk:
+    npr = sum(1 for r in recs if r['stream'] == 'partd_prescriber_2024')
+    lk.sort(key=lambda r: (r['entity_id'], r['fields'].get('facility_ccn', ''), r['stream'], r['record_id']))
+    w = ["<h1>Appendix. Prescribers tied to a facility by a link record</h1>",
+         f"<p class=\"note\">{len(lk)} link records for {len({r['entity_id'] for r in lk})} prescribers, in NPI order, printed as carried. "
+         "Official ID: the prescriber's CMS reassignment record names the organization that holds the facility's enrollment (label official_id_reassignment or "
+         "official_id_physician_assistant_record). Shared address: the prescriber's NPPES practice location has the facility's address key (label shared_detail). "
+         "Neither shows where the prescriber practices or whom they treat. "
+         f"All {npr:,} {PLACE} prescribers with 2024 Part D claims are records in the bundle's data (stream partd_prescriber_2024).</p>",
+         '<table><tr><th>NPI</th><th>Name as listed</th><th>Facility (CCN)</th><th>Basis</th><th>Record</th></tr>']
+    for r in lk:
+        f = r['fields']
+        nm = f.get('prescriber_name') or f.get('name_in_nppes', '')
+        w.append(f"<tr><td>{html.escape(r['entity_id'])}</td><td>{html.escape(nm)}</td><td>{html.escape(f.get('facility_name_as_listed', ''))} ({html.escape(f.get('facility_ccn', ''))})</td>"
+                 f"<td>{html.escape(r.get('label', ''))}</td><td><span class=\"tok\">[R:{r['record_id'][:12]}]</span></td></tr>")
+    w.append('</table>')
+    parts.append('\n'.join(w))
+# Owners named in the CMS owner file, then owner-to-prescriber links; printed as carried
+ow = [r for r in recs if r['stream'] == 'cms_hospital_owner_individual']
+if ow:
+    fac = {r['entity_id']: r['fields']['FAC_NAME'] for r in recs if r['stream'] == 'cms_pos_psych_hospital'}
+    ow.sort(key=lambda r: (r['entity_id'], r['fields']['LAST NAME - OWNER'], r['fields']['FIRST NAME - OWNER'], r['fields']['ROLE CODE - OWNER'], r['record_id']))
+    w = ["<h1>Appendix. Owners named in the CMS owner file</h1>",
+         f"<p class=\"note\">{len(ow)} rows for {len({r['fields']['ASSOCIATE ID - OWNER'] for r in ow})} people at {len({r['entity_id'] for r in ow})} active {PLACE} psychiatric hospitals, "
+         "printed as CMS lists them in its hospital owner file (2026-11-12): name, title, role, the date the role began, and the ownership percentage where CMS gives one. "
+         "No street address or ZIP is carried. A role is what CMS records; it is not a finding about the person.</p>",
+         '<table><tr><th>Hospital (CCN)</th><th>Name as listed</th><th>Title</th><th>Role</th><th>Since</th><th>%</th><th>Record</th></tr>']
+    for r in ow:
+        f = r['fields']
+        nm = ' '.join(x for x in (f['FIRST NAME - OWNER'], f['MIDDLE NAME - OWNER'], f['LAST NAME - OWNER']) if x)
+        w.append(f"<tr><td>{html.escape(fac.get(r['entity_id'], ''))} ({html.escape(r['entity_id'])})</td><td>{html.escape(nm)}</td><td>{html.escape(f['TITLE - OWNER'])}</td>"
+                 f"<td>{html.escape(f['ROLE TEXT - OWNER'])}</td><td>{html.escape(f['ASSOCIATION DATE - OWNER'])}</td><td>{html.escape(f['PERCENTAGE OWNERSHIP'])}</td>"
+                 f"<td><span class=\"tok\">[R:{r['record_id'][:12]}]</span></td></tr>")
+    w.append('</table>')
+    il = sorted((r for r in recs if r['stream'] == 'prescriber_owner_official_id_link'), key=lambda r: (r['entity_id'], r['fields']['CCN']))
+    w += ["<h2>Prescribers who are owner-file individuals by official ID</h2>",
+          "<p class=\"note\">The owner's PAC ID in the CMS owner file is the PECOS associate control ID of the prescriber's NPI in the Medicare provider enrollment file.</p>",
+          '<table><tr><th>NPI</th><th>Prescriber (Part D)</th><th>Owner-file name</th><th>Role</th><th>Hospital (CCN, state)</th><th>Record</th></tr>']
+    for r in il:
+        f = r['fields']
+        w.append(f"<tr><td>{html.escape(f['Prscrbr_NPI'])}</td><td>{html.escape(f['Prscrbr_First_Name'] + ' ' + f['Prscrbr_Last_Org_Name'])}</td>"
+                 f"<td>{html.escape(' '.join(x for x in (f['FIRST NAME - OWNER'], f['MIDDLE NAME - OWNER'], f['LAST NAME - OWNER']) if x))}</td><td>{html.escape(f['ROLE TEXT - OWNER'])}</td>"
+                 f"<td>{html.escape(f['Hospital name (POS)'])} ({html.escape(f['CCN'])}, {html.escape(f['Hospital state (POS)'])})</td><td><span class=\"tok\">[R:{r['record_id'][:12]}]</span></td></tr>")
+    w.append('</table>')
+    nl = sorted((r for r in recs if r['stream'] == 'prescriber_owner_name_match'), key=lambda r: (r['entity_id'], r['fields']['ASSOCIATE ID - OWNER']))
+    nl_held = [r for r in nl if EDITION == 'public' and r['record_id'] in ADMIN_R]
+    nl = [r for r in nl if r not in nl_held]
+    if nl_held:
+        w += ["<h2>Same-name leads: not shown to be the same person</h2>",
+              f"<p class=\"note\">{len(nl_held)} same-name pairs are left out of this public edition. In each, a {PLACE} prescriber's first and last name equal an owner-file "
+              "individual's, but no official ID ties the two records, so a same name is the only piece of evidence. They are kept, labeled shared_detail_not_identity, "
+              "in the admin and agency edition. A pair moves here only if an official ID ties the two records; no finding uses them.</p>"]
+    if nl:
+      w += ["<h2>Same-name leads: not shown to be the same person</h2>",
+          f"<p class=\"note\">{len(nl)} pairs where a {PLACE} prescriber's first and last name equal an owner-file individual's and the owner's PAC ID has no row in the Medicare provider enrollment file, "
+          "so no NPI can be compared. A same name is not proof of the same person. These are leads to check, labeled shared_detail_not_identity; no finding uses them.</p>",
+          '<table><tr><th>NPI</th><th>Prescriber (Part D)</th><th>Owner-file hospitals and roles</th><th>Record</th></tr>']
+      for r in nl:
+        f = r['fields']
+        w.append(f"<tr><td>{html.escape(f['Prscrbr_NPI'])}</td><td>{html.escape(f['Prscrbr_First_Name'] + ' ' + f['Prscrbr_Last_Org_Name'])}</td>"
+                 f"<td>{html.escape(f['Hospitals and roles in the owner file'])}</td><td><span class=\"tok\">[R:{r['record_id'][:12]}]</span></td></tr>")
+      w.append('</table>')
+    parts.append('\n'.join(w))
+_nl_all = sum(1 for r in recs if r['stream'] == 'prescriber_owner_name_match' and r['record_id'] in ADMIN_R)
+_nq = len(_q)
+if not ADMIN_Q and not ADMIN_R:
+    _ed = (f"<p class='edition'><b>{'Public edition' if EDITION == 'public' else 'Admin and agency edition'}.</b> This {'roll-up' if ROLLUP else 'slice'} carries no item marked admin: "
+           "no same-name lead and no passage read only by OCR. Every row is an official record as published, so the public and admin editions print the same record; "
+           "only this banner differs.</p>")
+elif EDITION == 'public':
+    _ed = (f"<p class='edition'><b>Public edition.</b> Items the bundle marks admin are left out, because each rests on a single piece of evidence: "
+           f"{_nl_all:,} same-name leads (a {PLACE} prescriber and an owner-file individual who share a first and last name, with no official ID tying them), "
+           f"and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages (passages read only by OCR from a scanned image, which can't be checked word for word). "
+           f"Each place is marked with a count{(' (' + str(len(HELD_LINES)) + ' report lines)') if HELD_LINES else ''}. They are kept, labeled, in the admin and agency edition, and an item moves into this edition "
+           "once it rests on more than one piece of evidence: an official ID, or a checkable copy. Everything else in the record is the same in both editions.</p>")
+else:
+    _ed = (f"<p class='edition'><b>Admin and agency edition.</b> This edition keeps the items the bundle marks admin: {_nl_all:,} same-name leads, labeled "
+           f"shared_detail_not_identity, and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages read only by OCR, labeled \"OCR, not checkable\". "
+           "The public edition leaves them out and marks their places. Everything else in the record is the same in both editions.</p>")
+import datetime as _dt
+_idx_p = os.path.join(B, 'data', 'slim_index.json')
+_idx = json.load(open(_idx_p, encoding='utf-8')) if os.path.exists(_idx_p) else {}
+_T = {x['id']: x['value'] for x in (_idx.get('totals') or json.load(open(os.path.join(B, 'manifest.json'))).get('totals', []))}
+def _n(v): return f'{v:,}' if isinstance(v, int) else str(v)
+def _p(v, one, many): return f'{_n(v)} {one if v == 1 else many}'
+_short = []
+if 'N04' in _T and 'N02' in _T and 'N03' in _T:
+    _short.append(f"{_n(_T['N04'][2])} {PLACE} {'hospital has' if _T['N04'][2] == 1 else 'hospitals have'} Medicare-certified inpatient psychiatric beds: {_p(_T['N04'][0], 'active psychiatric hospital', 'active psychiatric hospitals')} with {_p(_T['N02'], 'bed', 'beds')}, "
+                  f"and {_p(_T['N04'][1], 'general hospital', 'general hospitals')} with {_p(_T['N03'][1], 'psychiatric unit bed', 'psychiatric unit beds')} (N04, N02, N03).")
+if 'N08' in _T and 'N09' in _T:
+    _short.append(f"CMS's hospital inspection file (QCOR) holds {_p(_T['N08'][2], 'citation', 'citations')} at {_n(_T['N08'][3])} {PLACE} {'psychiatric hospital' if _T['N08'][3] == 1 else 'psychiatric hospitals'} of any status; "
+                  f"{_n(_T['N09'][0])} of them {'is a restraint or seclusion citation' if _T['N09'][0] == 1 else 'are restraint or seclusion citations'}, at {_p(_T['N09'][1], 'hospital', 'hospitals')} (N08, N09).")
+if 'N16' in _T:
+    _short.append(f"All {_n(_T['N16'][0])} {PLACE} prescribers with 2024 Medicare Part D claims are named as CMS publishes them (N16)."
+                  + (f" {_n(_T['N17'][1])} of them {'is' if _T['N17'][1] == 1 else 'are'} on the current federal exclusion list, joined by NPI only (N17)." if 'N17' in _T else ''))
+if 'N13' in _T:
+    _short.append(f"CMS's owner file names {_p(_T['N13'][1], 'person', 'people')} (owners, directors, officers and managing employees) at {_n(_T['N13'][2])} active {PLACE} {'psychiatric hospital' if _T['N13'][2] == 1 else 'psychiatric hospitals'}, as CMS lists them (N13).")
+if ROLLUP and 'N22' in _T and 'N20' in _T and 'N21' in _T:
+    _short.append(f"{_n(_T['N22'][0])} places nationally have Medicare-certified inpatient psychiatric beds, in {_n(_T['N22'][1])} jurisdictions, one slice each: "
+                  f"{_n(_T['N20'][1])} active psychiatric hospitals and {_n(_T['N21'][0])} general hospitals with {_n(_T['N21'][1])} psychiatric unit beds (N22, N20, N21).")
+if ROLLUP and 'N26' in _T and 'N30' in _T and 'N31' in _T:
+    _short.append(f"{_n(_T['N26'][1])} prescribers had 2024 Medicare Part D claims: {_n(_T['N30'])} are carried in the slices and {_n(_T['N31'][0])} here, "
+                  f"because their Part D state has no slice (N26, N30, N31).")
+if ROLLUP and 'N32' in _T:
+    _short.append(f"{_n(_T['N32'])} of those prescribers are on the current federal exclusion list, joined by NPI only (N32).")
+if ROLLUP:
+    _short.append('This roll-up pins one sealed slice per jurisdiction and carries no facility rows, so nothing is counted twice beside the slices.')
+_scope = 'National totals and one pinned seal per jurisdiction for the US mental health federal slices; facility rows are in the slices' if ROLLUP else (f"The {_n(_idx['facility_total'])} {PLACE} {'hospital' if _idx['facility_total'] == 1 else 'hospitals'} with Medicare-certified inpatient psychiatric beds (CMS certification numbers), "
+          f"and every {PLACE} prescriber with 2024 Medicare Part D claims (NPI). Federal files only; state-only sources are listed as gaps") if _idx.get('facility_total') else html.escape(TITLE)
+_l01 = open(os.path.join(B, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
+_src = next((l.strip('_ ') for l in _l01 if l.startswith('_')), '')
+_src = _src.split('federal files only: ', 1)[-1].split(' Each count', 1)[0] if _src else ''
+if ROLLUP: _src = 'The same federal files as the slices (CMS Provider of Services Q3 2026, CMS psychiatric quality files 2026-10-19, CMS QCOR, CMS enrollment and owner files 2026-11-12, CMS Part D 2024, HHS OIG exclusion list).'
+_edname = 'Public edition' if EDITION == 'public' else 'Admin and agency edition'
+
+# Plain-words synopsis on the cover (Alexander, 2026-12-20): what the record is, what system it looks at, where the facts come from, how to read it
+if ROLLUP:
+    _syn = ["This is the national summary of the mental health records, one record for each state, the District of Columbia and Puerto Rico. "
+            "It holds the national totals and the exact fingerprint (the seal) of each state record, so a reader can be sure which state records it sums up. "
+            "It has no hospital rows of its own; those are in the state records.",
+            "The facts come from public files of the Centers for Medicare &amp; Medicaid Services (CMS), the federal agency that runs Medicare, "
+            "and from the federal list of people barred from federal health programs.",
+            "How to read it: each number says what was counted and from which file. A count is not a judgment, and nothing here is scored or ranked."]
+else:
+    _syn = [f"This is a record of the places in {PLACE} where Medicare pays for inpatient mental health care: psychiatric hospitals, "
+            "and general hospitals with a psychiatric unit. It puts side by side what the federal government publishes about them: how many beds they have, "
+            "what inspectors checking Medicare's rules cited them for, who is listed as their owners, officers and managers, and the quality measures the hospitals report about themselves.",
+            f"It also lists every {PLACE} doctor, nurse practitioner and other prescriber who wrote prescriptions paid by Medicare's drug program in 2024, "
+            "and checks each one, by their federal provider number only, against the federal list of people barred from federal health programs.",
+            "The facts come from public files of the Centers for Medicare &amp; Medicaid Services (CMS), the federal agency that runs Medicare, and the inspector general of the "
+            "Department of Health and Human Services. Each file is kept with a fingerprint so anyone can check it.",
+            "How to read it: each number says what was counted and from which file. A count is not a finding of wrongdoing, and nothing here is scored or ranked. "
+            "What the federal files don't cover, such as places licensed only by the state, and waits in jail for court-ordered mental health evaluations, is listed as a gap rather than left out quietly."]
+_synh = "<h2>What this is</h2>" + ''.join(f"<p class='syn'>{x}</p>" for x in _syn)
+_cover = ("<div class='cover'>"
+          "<p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
+          f"<div class='ctitle'>{html.escape(TITLE)}</div>"
+          f"<p class='sub'>{_edname}</p>"
+          "<table class='covermeta'>"
+          f"<tr><th>Scope</th><td>{_scope}</td></tr>"
+          f"<tr><th>Data as of</th><td>{html.escape(_src)} Each source is listed in the record with its fingerprint.</td></tr>"
+          f"<tr><th>This view made</th><td>{_dt.datetime.now(_dt.timezone.utc).date().isoformat()}</td></tr>"
+          f"<tr><th>Edition</th><td>{_edname}</td></tr>"
+          f"<tr><th>Seal</th><td class='mono'>{seal}</td></tr>"
+          "<tr><th>Status</th><td>Draft. Not a notice. Nothing has been sent.</td></tr>"
+          "</table>"
+          + _synh
+          + (("<h2>In short</h2><ul>" + ''.join(f"<li>{html.escape(x)}</li>" for x in _short) + "</ul>") if _short else '')
+          + "<p class='note'>Facts side by side, from public records. No scores, star ratings or rankings. Patients, families, witnesses and people who reported are never named. "
+          "The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the bundle's own files.</p>"
+          + _ed + "</div>")
+parts = [x.replace('@@COVER@@', _cover) for x in parts]
+doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(TITLE)}</title><style>{css}</style></head><body>' + '\n'.join(parts) + '</body></html>'
+hp = OUT[:-4] + '.html'
+open(hp, 'w', encoding='utf-8').write(doc)
+import subprocess
+footer = f'<div style="font-size:7px;width:100%;text-align:center;color:#777">{html.escape(TITLE)} · seal {seal[:16]} · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>'
+js = """const { chromium } = require('playwright');
+(async () => { const [hp, out, footer] = process.argv.slice(1);
+  const b = await chromium.launch(); const p = await b.newPage();
+  await p.goto('file://' + hp);
+  await p.pdf({ path: out, format: 'Letter', printBackground: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer,
+                margin: { top: '0.6in', bottom: '0.6in', left: '0.55in', right: '0.55in' } });
+  await b.close(); })();"""
+subprocess.run(['node', '-e', js, os.path.abspath(hp), os.path.abspath(OUT), footer], check=True, cwd='/tmp')
+print(OUT)
