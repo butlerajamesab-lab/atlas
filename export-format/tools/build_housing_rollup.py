@@ -25,7 +25,7 @@ import bundle_core as core
 from bundle_core import Bundle, BuildError, S
 from python_calamine import CalamineWorkbook
 
-VERSION = '0.1.0'
+VERSION = '0.1.1'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
 _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
@@ -70,7 +70,7 @@ def sheet(f):
 pins, MT = [], {}
 for st in MEMBERS:
     d = WA_DIR if st == 'WA' else PATTERN.replace('{st}', st.lower())
-    folder = 'wa-housing-2026-12-v2' if st == 'WA' else PJ[st]['folder']
+    folder = KEY['scope']['washington']['folder'] if st == 'WA' else PJ[st]['folder']
     sums = open(os.path.join(d, 'SHA256SUMS'), 'rb').read()
     listed = dict(reversed(l.split('  ', 1)) for l in sums.decode().splitlines())
     man_b = open(os.path.join(d, 'manifest.json'), 'rb').read()
@@ -81,6 +81,8 @@ for st in MEMBERS:
     if not tot['T01']['what'].startswith(st + ' '):
         raise BuildError(f'{st}: the pinned bundle is not this jurisdiction ({tot["T01"]["what"][:40]})')
     MT[st] = tot
+    if st == 'WA' and sha_b(sums) != KEY['scope']['washington']['seal']:
+        raise BuildError(f"WA: the bundle given has seal {sha_b(sums)}, not the edition the key pins ({KEY['scope']['washington']['seal']})")
     pins.append({'jurisdiction': st, 'bundle': folder, 'seal': sha_b(sums)})
 summ = lambda tid, f=lambda x: x['value']: sum(f(MT[s][tid]) for s in MEMBERS)
 
@@ -286,7 +288,7 @@ r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up; each slice c
 res = b.write(OUT, {'report/00-synopsis.md': r00, 'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
               {'answer_key': ANSWER_KEY_ARG, 'pins': pins, 'supersedes': None, 'members': MEMBERS,
                'rollup_note': "Pins one sealed bundle per member (seal = sha256 of the member's SHA256SUMS), listed under pins in this manifest. Washington is pinned by its own bundle "
-                              "(wa-housing-2026-12-v2). Carries national totals and what no slice holds; no property, owner or complaint rows; no findings."})
+                              "(wa-housing-2026-12-v2, the seal the key pins). Carries national totals and what no slice holds; no property, owner or complaint rows; no findings."})
 meta_p = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(meta_p))
 meta['built_by'] = 'Claude (housing lane)'

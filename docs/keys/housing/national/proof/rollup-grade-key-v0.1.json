@@ -1,6 +1,6 @@
 {
  "key": "export.key.us-housing-federal-slices-2026-12 v0.1",
- "passed": 37,
+ "passed": 38,
  "items": [
   {
    "id": "R_SUM_T01",
@@ -156,6 +156,11 @@
    "id": "R_PINS_SEALS",
    "pass": true,
    "detail": "every pinned seal equals the member folder seal; differ: []"
+  },
+  {
+   "id": "R_WA_EDITION",
+   "pass": true,
+   "detail": "Washington pinned 2d122d7cc98e742ced63d1290e8621f1ce0e0d492c230659ee93e51db8d8e898; the key pins 2d122d7cc98e742ced63d1290e8621f1ce0e0d492c230659ee93e51db8d8e898 (wa-housing-2026-12-v2)"
   },
   {
    "id": "R_KEY_NAMED",

@@ -626,12 +626,19 @@
  ],
  "rollup": {
   "folder": "us-housing-federal-2026-12-v1",
-  "seal": "881fef3105d2e62ec28bd9664f90343f8b076ea48fc4d555e157e9fb49346582",
-  "builder": "build_housing_rollup.py 0.1.0",
+  "seal": "e0770bb492e81b9e87ec6d4ebf960162cc1b035a488b2a5599165c30ad9384ce",
+  "builder": "build_housing_rollup.py 0.1.1",
   "checks_passed": 12,
-  "key_v0_2": "38/38",
-  "key_v0_1": "37/38",
+  "key_v0_2": "39/39",
+  "key_v0_1": "38/39",
   "replay_seal_equal": true,
-  "altered_copies_failing_grader": 5
+  "altered_copies_failing_grader": 6
+ },
+ "placed": {
+  "where": "project files export-format/bundles/<folder>/ (compact set: bundle.zip, export_meta.json, both PDFs, check and grade results, README; roll-up whole)",
+  "at": "2026-12-20T10:1xZ",
+  "files": 431,
+  "bytes": 188695835,
+  "second_read_back_failures": 0
  }
 }

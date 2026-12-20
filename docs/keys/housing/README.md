@@ -113,13 +113,13 @@ Same-day transactions after an inspection are now listed in the key's stated ord
   (67 to 69 items per slice); a second build from another folder, with the input list renamed, gives the same SHA256SUMS.
   Against key v0.1 each slice fails only NX12 (its manifest names v0.2), plus T13 in the 9 jurisdictions whose inspection
   IDs v0.2 restated. Nothing else differs.
-- The roll-up: `export-format/tools/build_housing_rollup.py` 0.1.0 pins all 52 members by seal (the 51 slices and
+- The roll-up: `export-format/tools/build_housing_rollup.py` 0.1.1 (seal e0770bb492e8...; 0.1.0 kept as `build_housing_rollup_3884cd57.py`, whose roll-up was never placed) pins all 52 members by seal (the 51 slices and
   wa-housing-2026-12-v2), reads a member's totals only after its manifest matches its own SHA256SUMS line, and stops if any
   sum over the members differs from the same count on the national file (properties, contracts, both inspection files,
   tax-credit projects, award records, CFPB complaints; all agree). It carries no rows and no findings, and opens with a
   plain-language synopsis. 12 of 12 checks; `national/grade_housing_rollup.py` (written for the key's rollup block):
-  38 of 38 against v0.2, 37 of 38 against v0.1 (R_KEY_NAMED only). Replay identical. Five altered copies (a total, a gap,
-  a pin seal, an award class, a carried row) each fail the grader. `export-format/tools/render_housing_rollup_readable.py`
+  39 of 39 against v0.2, 38 of 39 against v0.1 (R_KEY_NAMED only). Replay identical. Six altered copies (a total, a gap,
+  a pin seal, an award class, a carried row, Washington pinned by its first edition's seal) each fail the grader. `export-format/tools/render_housing_rollup_readable.py`
   prints its one readable edition (the slice renderer is unchanged; its helpers are copied).
 - `national/scripts/`: the session's staging, run and placement scripts (they name the session's scratch paths).
 
@@ -141,3 +141,15 @@ Same-day transactions after an inspection are now listed in the key's stated ord
   (19,546; 3,362; 3,990; 187). The script stays as run, because every slice pins its bytes; `scripts/stage_state.py` and
   `scripts/stage_rollup.py` now refuse to stage a pull whose rows read differ from that count for any program (tested with a
   short count), and staging the real pull gives the same input lists as before.
+- **The roll-up accepted any Washington edition with the same totals (real; fixed in roll-up builder 0.1.1).** Builder 0.1.0
+  checked a member's manifest against its own SHA256SUMS but not Washington's seal against the edition the key pins
+  (`scope.washington.seal`, wa-housing-2026-12-v2); WA v1 has the same totals. 0.1.1 stops unless the seal matches (tested with
+  WA v1), and the roll-up grader adds R_WA_EDITION. The 0.1.0 roll-up had pinned the right edition, and was never placed; the
+  0.1.1 roll-up is the one placed.
+
+### Placed 2026-12-20
+
+The compact set is in project files under export-format/bundles/<folder>/: each slice's bundle.zip (every sealed file byte for
+byte), export_meta.json, both PDFs, check and grade results, and a README; the roll-up folder whole. 431 files, 188,695,835
+bytes, each read back right after copying and again ten seconds later (0 failures); per-file record in project files
+housing-lane/national-2026-12-v1/placement-record.json. The copy-out thread sweeps it into the archive bucket.

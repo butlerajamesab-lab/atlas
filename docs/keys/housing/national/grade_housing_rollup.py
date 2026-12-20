@@ -73,12 +73,14 @@ item('R_PINS_COUNT', len(pins) == RB['members'] and sorted(x['jurisdiction'] for
 bad = []
 for x in pins:
     st = x['jurisdiction']
-    folder = 'wa-housing-2026-12-v2' if st == 'WA' else K['per_jurisdiction'].get(st, {}).get('folder')
+    folder = K['scope']['washington']['folder'] if st == 'WA' else K['per_jurisdiction'].get(st, {}).get('folder')
     d = WA if st == 'WA' else PATTERN.replace('{st}', st.lower())
     seal = hashlib.sha256(open(os.path.join(d, 'SHA256SUMS'), 'rb').read()).hexdigest()
     if x['seal'] != seal or x['bundle'] != folder:
         bad.append(st)
 item('R_PINS_SEALS', pins and not bad, f'every pinned seal equals the member folder seal; differ: {bad}')
+wa_pin = next((x['seal'] for x in pins if x['jurisdiction'] == 'WA'), None)
+item('R_WA_EDITION', wa_pin == K['scope']['washington']['seal'], f"Washington pinned {wa_pin}; the key pins {K['scope']['washington']['seal']} ({K['scope']['washington']['folder']})")
 item('R_KEY_NAMED', man.get('answer_key') == f"{K['key_id']} v{K['key_version']}", f"manifest answer_key {man.get('answer_key')!r}")
 item('R_NO_ROWS', not data.get('records') and not data.get('findings'), f"{len(data.get('records', []))} records, {len(data.get('findings', []))} findings (the roll-up carries none)")
 syn = rep.get('00-synopsis.md', '')
