@@ -45,6 +45,7 @@ import {
   buildWhdDeclarations,
   fetchWhdRecords,
   normalizeWhdCase,
+  splitWhdRecords,
 } from '../src/adapters/dolWhdAdapter.js';
 import { postSignalsToAtlas } from '../src/adapters/ingestClient.js';
 
@@ -141,6 +142,8 @@ export async function runBackfill({
     records_fetched: 0,
     case_signals_posted: 0,
     declaration_signals_posted: 0,
+    held_count: 0,
+    held: [],
     next_offset: fromOffset,
     exhausted: false,
     stopped_reason: null,
@@ -170,8 +173,13 @@ export async function runBackfill({
       break;
     }
 
-    const caseSignals = records.map(normalizeWhdCase);
-    const declarations = buildWhdDeclarations(records);
+    // Cases whose source dates can't stand as event time are held and
+    // listed, never stamped with the fetch day (see whdSourceDateHold).
+    const { postable, held } = splitWhdRecords(records);
+    summary.held_count += held.length;
+    summary.held.push(...held);
+    const caseSignals = postable.map(normalizeWhdCase);
+    const declarations = buildWhdDeclarations(postable);
     try {
       await withRetries(
         () => postCases(caseSignals),
