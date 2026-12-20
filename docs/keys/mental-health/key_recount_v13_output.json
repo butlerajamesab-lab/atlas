@@ -1,0 +1,138 @@
+{
+ "expected_v12": {
+  "documents": 136,
+  "gaps": 36,
+  "law_rows": 26,
+  "quotes": 52
+ },
+ "law": {
+  "RCW 72.01.050(1)": {
+   "file": "rcw_72.01.050.html",
+   "heading_in_page": true,
+   "in_page_text": true,
+   "quote": "(1) The secretary of social and health services shall have full power to manage and govern the following public institutions: The western state hospital, the eastern state hospital, the northern state hospital, Lakeland Village, the Rainier school, and such other institutions as authorized by law, subject only to the limitations contained in laws relating to the management of such institutions.",
+   "sha256": "1344d4febb5673f7b18c9a3ead92cda5e17a093c5650e2762b338735677336b6"
+  },
+  "RCW 72.23.020": {
+   "file": "rcw_72.23.020.html",
+   "heading_in_page": true,
+   "in_page_text": true,
+   "quote": "There are hereby permanently located and established the following state hospitals: Western state hospital at Fort Steilacoom, Pierce county; eastern state hospital at Medical Lake, Spokane county; and the child study and treatment center at Fort Steilacoom, Pierce county.",
+   "sha256": "a0cefac5efa4c73e67931242af9e5ebe23fa0fa54fda490e29a387063a401cf9"
+  }
+ },
+ "pos_rows": {
+  "504003": {
+   "CITY_NAME": "TACOMA",
+   "FAC_NAME": "WESTERN STATE HOSPITAL",
+   "FIPS_CNTY_CD": "053",
+   "GNRL_CNTL_TYPE_CD": "06",
+   "PGM_TRMNTN_CD": "05",
+   "PRVDR_CTGRY_SBTYP_CD": "04",
+   "PRVDR_NUM": "504003",
+   "SSA_CNTY_CD": "260",
+   "STATE_CD": "WA",
+   "TRMNTN_EXPRTN_DT": "20180525"
+  },
+  "504004": {
+   "CITY_NAME": "MEDICAL LAKE",
+   "FAC_NAME": "EASTERN STATE HOSPITAL",
+   "FIPS_CNTY_CD": "063",
+   "GNRL_CNTL_TYPE_CD": "06",
+   "PGM_TRMNTN_CD": "00",
+   "PRVDR_CTGRY_SBTYP_CD": "04",
+   "PRVDR_NUM": "504004",
+   "SSA_CNTY_CD": "310",
+   "STATE_CD": "WA",
+   "TRMNTN_EXPRTN_DT": ""
+  }
+ },
+ "recount": "key_recount_v13.py",
+ "v11": {
+  "documents": 134,
+  "gap_ids_kept": [
+   "078cc9ac90ab79d0b78974381172e285510bb558cf0ccda8704b91f37b3f32e1",
+   "0b02e43997f505f26d93f75c9a282b3be97b9923da90c65a21682d346a03196a",
+   "138a3eece8eae4c5b60700fb7e101cec0363d1327273e1ae34ec2ae58fbef3f4",
+   "27d9d004c6ff1c82bde94390177e54537e75ab6ea82eab3d8ada01bc458e9e13",
+   "29d643973543314df96c179a0edffcd9cd96e6bab57ab03d16823a776745a492",
+   "2d47d418f94482ff64f3cf8e2b6b362bea43df23614f40a79d918f3e54b327f7",
+   "2df31e24785043ce5f1a8de02644d5887950af214c5485f81165dc987a7cd3c8",
+   "32f6d8941b5da8b1dd371ce34cb895646d7b22b1ff0d3611e069ecc3b568d7a2",
+   "33fd9fb2d307d06eab660e8d6268cefeb026a947482763a5580ad2754b6bfd06",
+   "40928df6a39413dfb0f26daf1a09bd60863cf029e26baf50064d5ebdf8fc1e9d",
+   "41aa7549c63fc9c7cf7af38ce4d06714856c17594302afc998c9d62e76a41c0a",
+   "446ae8d4bae5de7e96683378431b904c55e1077fe5e85b113d0268e7ad5acc74",
+   "4a1142a6db758e6c0d2aca96a894dfc7cf8d959ac9c593a3ccad13b0ea42c1f6",
+   "59b240d3485f9aec5702712f339709ea56c6f8b90ee03a5beed5f47c3c4cc4cf",
+   "6a8aabaf5cdbda40c59aa64e850fd0acd6800e51094747a7aa2739e2a3325fd8",
+   "6d8da52d27d45e845471ed143aaadf2d03e3a8fac1721e4b4760f1757e49f235",
+   "7838581880986885b616b9fdfdeee6572da10687bffa803c2092677f0d7e9d73",
+   "7b767081a07e3fe23dff52b7481081a511a6c8f7a19d2a78999822cfc3321d2f",
+   "7c00b1eab9587f26054fba429e9592486a021f019b53bdf87bec6d76847e219e",
+   "87328019540031c5a95ce65c8f3634d53cee763e0c10d501431919c6062507e6",
+   "882edf19f5503aba70849249c9e320f11f2182a96770268412105c86922df35b",
+   "895b4e5be7fd552ca9bda354bb4b4d7d578fbc7375eab87fe5090bd53c77425c",
+   "9472a1226ed435c6c51845c1632ede7ecb167febedb60b7e7a2e52e19e463c21",
+   "99bd609e269e607203ea5c2e7ef930b2f7fe76598c2971ba0e9bef535b0041c0",
+   "9bf85c52f87e7d36b5ed9ff57c0ec5fb656955ba599d37abbc80ee84dac71f6d",
+   "a9a1908e0e08e996ac55dafb4fa933b74595259eef4468de7f66f6ca0e3ebf25",
+   "aa408484049e5eba426e6cbe39be7b3bbc5bff3f918aae7bd9baf959df1419d0",
+   "b0ff354ca2ed14a9f5b68564555bea1f6e7d082f3f0ac8d9588aec67d159ab98",
+   "bb53e77ba206897004dae38dc06e543558875b36c08cf07fc09e4123d184d3f9",
+   "cf12b616d64fc482b61e3a2fa70f3e8fc6c59ea939800fde9268b4aaf7af084e",
+   "cfa20948c289478f3bc8672cf1c770a846e1623e3d8c110515a2f16ed101e692",
+   "da7a5115c8280d1807c1c61a9f16022e0071733264b63f1d7ee8b29ea5f525c8",
+   "e23fd1c63c00ed659a9aee81a55cfae7dd4fc742bdcf47d663d479dfb7e80939",
+   "f7a23302366c36db288115b086c3bf65cb100b6516b3cd94bd3576f840aa3a19",
+   "f984a4e59780f60f268c38068a11c9ddfd4eec84be2ca2ee1834324a25b597cb",
+   "fde4fcc675e4ad86d626109f8eabe9d615ea259883e2a05f5e1fa42b25cd5c25"
+  ],
+  "gap_ids_naming_mental_health_authority": [
+   "b594fcb63431ef71b139d237c7bec9e0e93f687b387712ffe9f8fd0fa2ebb009"
+  ],
+  "gaps": 37,
+  "law_cites": [
+   "42 CFR 409.10(a)(5)",
+   "42 CFR 412.402 (Federal per diem base rate)",
+   "42 CFR 412.404(d)(1)",
+   "42 CFR 412.433(a)",
+   "42 CFR 412.433(b)",
+   "42 CFR 412.433(d)",
+   "42 CFR 412.433(g)",
+   "42 CFR 441.151(a)",
+   "42 CFR 482.13(e)",
+   "42 CFR 482.13(e)(1)(i)(B)",
+   "42 CFR 482.13(g)(1)",
+   "42 CFR 482.60",
+   "42 CFR 483.374(b)",
+   "42 CFR 483.374(c)",
+   "42 CFR 488.7(b)",
+   "42 CFR 489.53(a)",
+   "42 CFR 489.53(a)(3)",
+   "42 U.S.C. 10805(a)(1)",
+   "42 U.S.C. 1395bb(b)",
+   "42 U.S.C. 1396d(i)",
+   "RCW 10.77.605(1)(b)",
+   "RCW 10.77.605(2)(b)",
+   "RCW 71.24.025(6)",
+   "RCW 71.24.035(1)"
+  ],
+  "law_rows": 24,
+  "operator_gap_ids": [
+   "b594fcb63431ef71b139d237c7bec9e0e93f687b387712ffe9f8fd0fa2ebb009"
+  ],
+  "quotes": 50,
+  "seal": "5af6af5d25c2b8560dc19e8c6f1de3a6b379e9f552fc1164ab0b8bbff4033776",
+  "totals_sha256": "9e02429e11af330d73df3d23f34062d4900bed301b084024553eb70c0122223f",
+  "unchanged_file_sha256": {
+   "contradictions": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "entities": "5ac908b3981aeff47187f711add27aa19a305f026a858cfd08895b48c1cc5ee8",
+   "findings": "3465072fd3e66930a018058711875283b1b2a23bafccab9292e13eeddfcab132",
+   "records": "5817d5b3b18b2d4e007dcfedc13a87eddfd93713e496606f0092aa53327103aa",
+   "records_spine": "807b50563d91515ef9186f66e9c5f3da4defcbf6de0ee98f6029750290aa5203",
+   "routing": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "spine": "bfa95ea6d4f9abfadcedad74d03925da637b2908f49814a8d5a393d9be1cd1a7"
+  }
+ }
+}

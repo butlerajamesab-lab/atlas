@@ -1,0 +1,29 @@
+{
+ "stream": "samhsa_findtreatment_wa_mh",
+ "samhsa_file_sha256": "807351fc8e41485414eb7c0b88030c6c010d2c0de2cdbf8534a67d1741d0346c",
+ "rows_in_file": 331,
+ "rows_listing_another_state": 3,
+ "listings": 328,
+ "distinct_name_address_entities": 328,
+ "population_ids_sha256": "b4d90b449c077f90a1f4a53ccc56b077ee76313dd0832e827d8962b545f5ab3d",
+ "population_ids_rule": "'samhsa:' + sealed record_id per listing; sha256 of the sorted ids joined by newline",
+ "record_ids_sha256": "981566c50e58c9b839244635501da4d31b24812f80623704a7144b7fc57fd4c2",
+ "v14_records_equal": true,
+ "roster": 33,
+ "roster_with_address_key": 33,
+ "listings_with_address_key": 304,
+ "address_match_rows": 6,
+ "listings_matched": 6,
+ "roster_ccns_matched": 6,
+ "max_matches_per_listing": 1,
+ "matched_ccns": [
+  "500015",
+  "500024",
+  "500026",
+  "500041",
+  "500054",
+  "504002"
+ ],
+ "address_pairs_sha256": "319781b68caab64cc81719935d6c745ebe9f46147a62b7b557ae01e43737972a",
+ "address_pairs_rule": "sorted lines key_value|entity_id|record_id (key_value = entity_id = the roster CCN) joined by newline"
+}

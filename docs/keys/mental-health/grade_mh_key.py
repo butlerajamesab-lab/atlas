@@ -92,9 +92,16 @@ GAPKW = [('doh', ['licensing']), ('ao', ['accrediting organization survey']), ('
          ('unitowners', ['24 general hospitals', 'not in this source']),
          # added with key v0.10, fixed before the v9 build
          ('excltype', ['exclusion type code', 'not quote']), ('rxafter', ['yearly total', 'exclusion date']),
-         ('pastexcl', ['reinstated', 'current list'])]
+         ('pastexcl', ['reinstated', 'current list']),
+         # added with key v0.15, fixed before the v13 build
+         ('unithcris', ['cost reports of the 24 general hospitals', 'not carried']),
+         # added with key v0.16, fixed before the v14 build
+         ('unitwhole', ['whole hospital', 'not split out'])]
 gtext = [(g['required_item'] + ' ' + g['why_required']).lower() for g in d['gaps']]
+RETIRED_GAPS = {x['id'] for x in K.get('retired_gaps', [])}   # added with key v0.13: a gap closed by its own version
 for (gid, kws), item in zip(GAPKW, K['expected_gaps_must_name']):
+    if gid in RETIRED_GAPS:
+        continue
     ok = any(all(k in t for k in kws) for t in gtext)
     put('gap ' + gid, ok, item)
 
@@ -402,7 +409,9 @@ if SL:
     if SP and spine is not None and rs is not None and idx is not None:
         RB, OW, EXS = SL['records'], SP['ownership'], SP['exclusions']
         new_recs = [r_ for r_ in d['records'] if r_['stream'] == RB['new_stream']]
-        old_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != RB['new_stream'])
+        # key v0.16: streams added after v6 by later versions (v14's unit hospital cost reports) are not v6 records either
+        later_ = set(RB.get('added_after_v6', []))
+        old_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != RB['new_stream'] and r_['stream'] not in later_)
         # corrected after the first v9 run: this line read a document field 'url'; documents.json names it 'source_url'.
         # That was a grader defect, not a bundle defect: the 9 records point to the LEIE document already held for T19.
         leie_doc = {x_['doc_id'] for x_ in d['documents'] if x_.get('source_url') == EXS['source']['document_url']}
@@ -597,6 +606,180 @@ if SL:
     elif SP:
         for i_ in ('X61', 'X62', 'X63', 'X64', 'X65', 'X66', 'X67', 'X68', 'X69', 'X70', 'X71', 'X72', 'X73', 'X74', 'X75', 'X76', 'X77', 'X78', 'X79'):
             X[i_] = False
+# added with key v0.13: the operator of the state psychiatric hospitals, quoted from law (v12)
+LV = K.get('law_v13')
+if LV:
+    docs_by_id = {x['doc_id']: x for x in d['documents']}
+    ok80 = True
+    for c, e in LV.items():
+        rows = [x for x in d['law'] if x['cite'] == c]
+        q = qt.get(rows[0]['quote_id']) if len(rows) == 1 else None
+        doc = docs_by_id.get(q['doc_id']) if q else None
+        ok80 = ok80 and bool(q) and q['quote_text'] == e['quote'] and bool(doc) and doc['doc_id'] == e['doc_id'] \
+            and doc['file_name'] == e['file'] and doc['source_url'] == e['source_url'] and rows[0]['read_on'] == e['read_on']
+    X['X80'] = ok80
+    U = K['unchanged_v13']
+    X['X81'] = (not any('which agency operates' in (g['required_item'] + ' ' + g['why_required']) for g in d['gaps'])
+                and U['closed_gap_id'] not in {g['gap_id'] for g in d['gaps']}
+                and sorted(g['gap_id'] for g in d['gaps']) == sorted(U['gap_ids_kept']))
+    OP = K['operator_v13']
+    sec, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == OP['section_heading'])
+        elif on_:
+            sec.append(l)
+    both = [l for l in sec if '[L:RCW 72.01.050(1)]' in l and '[L:RCW 72.23.020]' in l]
+    allboth = [l for l in allrep.splitlines() if '[L:RCW 72.01.050(1)]' in l and '[L:RCW 72.23.020]' in l]
+    OPW = re.compile(r'\b(operates?|operated|owns?|owned)\b', re.I)
+    X['X82'] = (len(both) == 1 and len(allboth) == 1 and all(s in both[0] for s in OP['line_must_contain'])
+                and not any(re.search(r'DSHS|social and health services', l, re.I) and OPW.search(l) for l in own_lines))
+    import hashlib as _h
+    man = json.load(open(os.path.join(B, 'manifest.json')))
+    X['X83'] = (all(_h.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U['data_file_sha256'].items())
+                and _h.sha256(json.dumps(man['totals'], sort_keys=True).encode()).hexdigest() == U['totals_sha256']
+                and (len(d['documents']), len(d['quotes']), len(d['law']), len(d['gaps'])) ==
+                    (U['counts']['documents'], U['counts']['quotes'], U['counts']['law_rows'], U['counts']['gaps']))
+# added with key v0.15: the public money spine (Prism explorer-public-money-spine 45e711f), v13
+MS = (K.get('slice') or {}).get('spines', {}).get('money')
+if MS:
+    spine_m = json.load(open(os.path.join(B, 'data', 'spine.json')))
+    rs_m = json.load(open(os.path.join(B, 'data', 'records_spine.json')))
+    idx_m = json.load(open(os.path.join(B, 'data', 'slim_index.json')))
+    msp = [x for x in spine_m if x['spine_id'] == 'money']
+    mrec = [rec.get(x['record_id']) for x in msp]
+    hrec = [r_ for r_ in d['records'] if r_['stream'] in (MS.get('streams') or [MS['stream']])]   # key v0.16: two money streams
+    roster_m = set(K['slice']['facility_entity_ids'])
+    mpairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in msp)
+    X['X84'] = (len(msp) == MS['rows'] and None not in mrec
+                and {x['record_id'] for x in msp} == {r_['record_id'] for r_ in hrec} and len({x['record_id'] for x in msp}) == len(msp)
+                and hashlib.sha256('\n'.join(mpairs).encode()).hexdigest() == MS['pairs_sha256']
+                and all(x['key_system'] == MS['key_system'] and x['key_value'] == x['entity_id'] == r_['entity_id'] == r_['fields'].get('CCN')
+                        and x['label'] == 'official_id' and x['visibility'] == 'public' and x.get('visibility_reason') is None
+                        and x['name_as_listed'] == '' and x['entity_id'] in roster_m for x, r_ in zip(msp, mrec))
+                and sorted({x['key_value'] for x in msp}) == MS['entities'] and len({x['key_value'] for x in msp}) == MS['distinct_key_values']
+                and [(x['key_value'], x['record_id']) for x in msp] == sorted((x['key_value'], x['record_id']) for x in msp))
+    sm = idx_m.get('spines', {}).get('money', {})
+    rs_mon = [r_ for r_ in rs_m if r_['record_id'] in {x['record_id'] for x in msp}]
+    X['X85'] = (sm.get('rows') == MS['rows'] and sm.get('official_id_rows') == MS['official_id_rows'] and sm.get('name_only_rows') == MS['name_only_rows']
+                and sm.get('visibility') == K['slice']['visibility_expected']['per_spine']['money']
+                and sm.get('population_total') == MS['population_total'] and sm.get('population_unit') == MS['population_unit']
+                and len(rs_mon) == MS['rows'] and all(r_.get('release') == MS['record_release'] for r_ in rs_mon))
+    msec, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == MS['section_heading'])
+        elif on_:
+            msec.append(l)
+    t64 = [l for rp in rep.values() for l in rp.splitlines() if re.search(r'\bT64\b', l)]
+    BANM = re.compile(r'\bpaid\b|\bpays\b|\breceived\b|\bearned\b|\brevenue\b|\bincome\b|\$|per day|per bed|\brank|\btop\b|\bhighest\b|\bmost\b', re.I)
+    X['X86'] = (bool(msec) and not any(BANM.search(l) for l in msec + t64)
+                and not any(re.search(r'\bpayments?\b', l.replace('not a payment record', ''), re.I) for l in msec + t64)
+                and any('reported to CMS' in l for l in msec) and any('not a payment record' in l for l in msec)
+                and any('not in this source' in l for l in msec))
+    U15 = K['unchanged_v15']
+    gid_now = sorted(g['gap_id'] for g in d['gaps'])
+    newg = [g for g in d['gaps'] if g['gap_id'] not in set(U15['gap_ids_v12'])]
+    t64v = [t_ for t_ in json.load(open(os.path.join(B, 'manifest.json')))['totals'] if t_['id'] == 'T64']
+    X['X87'] = (len(t64v) == 1 and t64v[0]['value'] == [MS['rows'], MS['distinct_key_values'], MS['population_total']]
+                and set(U15['gap_ids_v12']) <= set(gid_now) and len(gid_now) == U15['gaps_expected'] and len(newg) == 1
+                and 'cost reports of the 24 general hospitals' in newg[0]['required_item'] and 'not carried' in newg[0]['required_item'])
+    man15 = json.load(open(os.path.join(B, 'manifest.json')))
+    X['X88'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U15['data_file_sha256'].items())
+                and hashlib.sha256(json.dumps([t_ for t_ in man15['totals'] if t_['id'] != 'T64'], sort_keys=True).encode()).hexdigest() == U15['totals_T01_T63_sha256'])
+# added with key v0.16 (written before the v14 build): the 24 unit hospitals' whole-hospital cost reports
+U16 = K.get('unchanged_v16')
+if MS and U16:
+    UH = MS['unit_hospital_records']
+    urec = [r_ for r_ in d['records'] if r_['stream'] == UH['stream']]
+    hc_doc = {x_['doc_id'] for x_ in d['documents'] if 'HOSP10FY2024' in (x_.get('source_url') or '')}
+    q40 = [q for q in d['quotes'] if q['quote_text'] == UH['line40_quote']['quote_text']]
+    q40_ids = {q['quote_id'] for q in q40}
+    X['X89'] = (len(urec) == UH['records'] and hashlib.sha256('\n'.join(sorted(r_['record_id'] for r_ in urec)).encode()).hexdigest() == UH['record_ids_sha256']
+                and hashlib.sha256('\n'.join(json.dumps(r_['fields'], sort_keys=True) for r_ in sorted(urec, key=lambda r_: r_['record_id'])).encode()).hexdigest() == UH['fields_sha256']
+                and all(r_.get('label') == UH['label'] and r_.get('release') == UH['release'] and r_['doc_id'] in hc_doc and len(hc_doc) == 1
+                        and r_['entity_id'] == r_['fields'].get('CCN') and r_['entity_id'] in UH['ccns'] and sorted(r_['fields']) == sorted(UH['fields'])
+                        and q40_ids & set(r_.get('code_quote_ids', [])) for r_ in urec))
+    gen_lines = [l for l in msec if 'general hospital' in l]
+    X['X90'] = (bool(gen_lines) and all('whole hospital' in l and 'not the psychiatric unit alone' in l for l in gen_lines)
+                and not any(re.search(r"(unit's|ward's|psychiatric) (pharmacy|drug)", l, re.I) for l in msec))
+    form_doc = {x_['doc_id'] for x_ in d['documents'] if 'R25P240f' in (x_.get('source_url') or '')}
+    X['X91'] = (len(q40) == 1 and q40[0].get('doc_id') in form_doc and q40[0].get('kind', q40[0].get('quote_kind')) in (None, 'code_meaning')
+                and q40[0].get('visibility', 'public') == 'public'
+                and any(f"{UH['with_line15_line73_line40'][2]} of the {UH['records']}" in l and 'line 40' in l for l in msec)
+                and any('not zero' in l for l in msec))
+    t65v = [t_ for t_ in json.load(open(os.path.join(B, 'manifest.json')))['totals'] if t_['id'] in ('T64', 'T65')]
+    gid16 = sorted(g['gap_id'] for g in d['gaps'])
+    new16 = [g for g in d['gaps'] if g['gap_id'] not in set(U16['gap_ids_kept'])]
+    X['X92'] = (len(t65v) == 2 and [t_ for t_ in t65v if t_['id'] == 'T64'][0]['value'] == [MS['rows'], MS['distinct_key_values'], MS['population_total']]
+                and not any('cost reports of the 24 general hospitals' in g['required_item'] and 'not carried' in g['required_item'] for g in d['gaps'])
+                and set(U16['gap_ids_kept']) <= set(gid16) and len(gid16) == U16['gaps_expected'] and len(new16) == 1
+                and 'whole hospital' in (new16[0]['required_item'] + ' ' + new16[0]['why_required']).lower()
+                and 'not split out' in (new16[0]['required_item'] + ' ' + new16[0]['why_required']).lower())
+    man16 = json.load(open(os.path.join(B, 'manifest.json')))
+    ids_now = {r_['record_id'] for r_ in d['records']}
+    v13_ids = sorted(r_['record_id'] for r_ in d['records'] if r_['stream'] != UH['stream'])
+    X['X93'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U16['data_file_sha256'].items())
+                and len(v13_ids) == U16['v13_records'] and hashlib.sha256('\n'.join(v13_ids).encode()).hexdigest() == U16['v13_record_ids_sha256']
+                and len(d['quotes']) == U16['v13_quotes'] + 1
+                and hashlib.sha256('\n'.join(sorted(q['quote_id'] for q in d['quotes'] if q['quote_id'] not in q40_ids)).encode()).hexdigest() == U16['v13_quote_ids_sha256']
+                and hashlib.sha256(json.dumps([t_ for t_ in man16['totals'] if t_['id'] not in ('T64', 'T65')], sort_keys=True).encode()).hexdigest() == U16['totals_T01_T63_sha256'])
+# added with key v0.17 (written before the v15 build): the SAMHSA listings as their own population, the 'directory' spine
+# (prism explorer-directory-listings 0.1, 5186521). The roster stays CCN-only; address matches are admin shared-detail rows.
+DS = (K.get('slice') or {}).get('spines', {}).get('directory')
+U17 = K.get('unchanged_v17')
+if DS and U17:
+    spine_d = json.load(open(os.path.join(B, 'data', 'spine.json')))
+    rs_d = json.load(open(os.path.join(B, 'data', 'records_spine.json')))
+    idx_d = json.load(open(os.path.join(B, 'data', 'slim_index.json')))
+    man17 = json.load(open(os.path.join(B, 'manifest.json')))
+    sd = idx_d.get('spines', {}).get('directory', {})
+    lrec = [r_ for r_ in d['records'] if r_['stream'] == DS['stream']]
+    lids = {r_['record_id'] for r_ in lrec}
+    pids = sd.get('population_ids') or []
+    fe17 = idx_d.get('facility_entity_ids') or []
+    tot17 = {t_['id']: t_ for t_ in man17['totals']}
+    dsec, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == DS['section_heading'])
+        elif on_:
+            dsec.append(l)
+    tl = [l for rp in rep.values() for l in rp.splitlines() if re.search(r'\bT6[67]\b', l)]
+    banl = lambda ls: any(re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?![\d,]\d)', l) for l in ls for n_ in DS['section_ban_numbers'])
+    X['X94'] = (idx_d.get('facility_total') == K['slice']['facility_total'] == 33 and fe17 == K['slice']['facility_entity_ids']
+                and not any(str(c).startswith('samhsa') for c in fe17) and not (set(fe17) & set(pids)) and not (set(fe17) & {r_['entity_id'] for r_ in lrec})
+                and sd.get('population_total') == DS['population_total'] and sd.get('population_unit') == DS['population_unit']
+                and sd.get('population_total') != idx_d.get('facility_total')
+                and tot17.get('T29', {}).get('value') == [t_ for t_ in K['expected_totals'] if t_['id'] == 'T29'][0]['value']
+                and not banl(tl))
+    X['X95'] = (pids == sorted('samhsa:' + r_['record_id'] for r_ in lrec) and len(pids) == DS['population_total'] == len(lrec)
+                and hashlib.sha256('\n'.join(pids).encode()).hexdigest() == DS['population_ids_sha256']
+                and sd.get('population_id_basis') == DS['population_id_basis']
+                and all(re.fullmatch(r'samhsa:[0-9a-f]{64}', p_) for p_ in pids))
+    X['X96'] = (sd.get('population_total') == len(lrec) and sd.get('population_entities') == DS['population_entities'] == len({r_['entity_id'] for r_ in lrec})
+                and sd.get('population_entities_unit') == DS['population_entities_unit']
+                and tot17.get('T66', {}).get('value') == [DS['population_total'], DS['population_entities']]
+                and any(f"{DS['population_total']} listings" in l for l in dsec) and any('distinct name and address' in l and str(DS['population_entities']) in l for l in dsec))
+    dsp = [x for x in spine_d if x['spine_id'] == 'directory']
+    drec = [rec.get(x['record_id']) for x in dsp]
+    dpairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in dsp)
+    roster17 = set(K['slice']['facility_entity_ids'])
+    rs_dir = [r_ for r_ in rs_d if r_['record_id'] in {x['record_id'] for x in dsp}]
+    X['X97'] = (len(dsp) == DS['rows'] and None not in drec and all(r_['stream'] == DS['stream'] for r_ in drec)
+                and hashlib.sha256('\n'.join(dpairs).encode()).hexdigest() == DS['pairs_sha256']
+                and all(x['key_system'] == 'ccn' and x['key_value'] == x['entity_id'] and x['entity_id'] in roster17 and x['name_as_listed'] == r_['fields']['name1']
+                        and x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' and x['visibility_reason'] == 'name_only' for x, r_ in zip(dsp, drec))
+                and sorted({x['entity_id'] for x in dsp}) == DS['ccns_matched'] and len({x['record_id'] for x in dsp}) == DS['listings_matched']
+                and sd.get('rows') == DS['rows'] and sd.get('official_id_rows') == 0 and sd.get('name_only_rows') == DS['name_only_rows']
+                and sd.get('visibility') == K['slice']['visibility_expected']['per_spine']['directory']
+                and len(rs_dir) == DS['listings_matched'] and all(r_['visibility'] == 'admin' and r_['visibility_reason'] == 'name_only' for r_ in rs_dir)
+                and tot17.get('T67', {}).get('value') == [t_ for t_ in K['expected_totals'] if t_['id'] == 'T67'][0]['value']
+                and all(r_.get('label') == DS['record_label'] for r_ in lrec))
+    X['X98'] = (bool(dsec) and all(any(all(s_ in l for s_ in grp) for l in dsec) for grp in DS['section_must']) and not banl(dsec))
+    X['X99'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U17['data_file_sha256'].items())
+                and hashlib.sha256(json.dumps([t_ for t_ in man17['totals'] if t_['id'] not in ('T66', 'T67')], sort_keys=True).encode()).hexdigest() == U17['totals_T01_T65_sha256']
+                and hashlib.sha256(json.dumps([x for x in spine_d if x['spine_id'] != 'directory'], sort_keys=True).encode()).hexdigest() == U17['other_spines_rows_sha256'])
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
@@ -610,7 +793,7 @@ else:
     put('S01', False, 'no replay bundle given')
 sealed = ''.join(open(os.path.join(B, p.split('  ', 1)[1])).read() for p in sums.splitlines())
 host = os.uname().nodename
-put('S02', host not in sealed and not re.search(r'\b2026-12-1[89]T\d\d:\d\d', sealed), 'no host name, no build-day timestamp inside sealed files')
+put('S02', host not in sealed and not re.search(r'\b2026-12-(1[89]|2\d)T\d\d:\d\d', sealed), 'no host name, no build-day timestamp inside sealed files')   # 20 to 29 added with key v0.13
 zp = B.rstrip('/') + '.zip'
 if os.path.exists(zp):
     infos = zipfile.ZipFile(zp).infolist()

@@ -1,0 +1,1987 @@
+{
+ "per_jurisdiction": {
+  "AK": {
+   "roster": 3,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ak_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_AK_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "fea9f99d7ddbf8b1d621a5896da6be922e3fba1b3a83dc6b0216aec51b54548d"
+   ],
+   "rows_returned": 93,
+   "rows_listing_another_state": 0,
+   "listings": 93,
+   "distinct_name_address_entities": 93,
+   "population_ids_sha256": "6c11d054f914aa5e997c8b3249fd9650c7d2e18de36dc356f10b56150cc453b9",
+   "record_ids_sha256": "dd3a7330ccecd4e6d0913ea76ec27f448aa07d8b9555ab0872fd399e84f9b4c0",
+   "listings_without_address_key": 12,
+   "address_match_rows": 2,
+   "listings_matched": 2,
+   "ccns_matched": [
+    "020008",
+    "024002"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "725bdb1ec1359685ffb4b1aee218551f05a5d25921558c749579902c0ca3bd0a"
+  },
+  "AL": {
+   "roster": 53,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_al_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_AL_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "59456e015dea1442b420a599a3bf6f67c4200b7354f1aad6d142e8a20fa31958"
+   ],
+   "rows_returned": 128,
+   "rows_listing_another_state": 0,
+   "listings": 128,
+   "distinct_name_address_entities": 128,
+   "population_ids_sha256": "04d94bd44c825fdd6fb9257e2a683abce53e683c202f9dacb146b78521dcc039",
+   "record_ids_sha256": "43c6616d49b6b7e590039f4f8b708bc9eeb425c6657a61e24690e121244d136a",
+   "listings_without_address_key": 1,
+   "address_match_rows": 17,
+   "listings_matched": 17,
+   "ccns_matched": [
+    "010001",
+    "010007",
+    "010021",
+    "010029",
+    "010046",
+    "010078",
+    "010103",
+    "010108",
+    "010114",
+    "010164",
+    "011308",
+    "014000",
+    "014013",
+    "014014",
+    "014015",
+    "014017"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "3eb222dfd93ccd7323745a540cbe4a14b1bbfe612ab8afb6fd0be5e3ff79d9b3"
+  },
+  "AR": {
+   "roster": 46,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ar_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_AR_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "ed9768764cf5d7659d5b85d1e633f887aefcb7c48b150c79d3a666392b3cf722"
+   ],
+   "rows_returned": 197,
+   "rows_listing_another_state": 0,
+   "listings": 197,
+   "distinct_name_address_entities": 197,
+   "population_ids_sha256": "3d1b3532d2502ab44290f23df2a2665425d8068257c356932fe303715be866cd",
+   "record_ids_sha256": "0d12877df64fb073f6f75c7ba887f32313f168b1f4e54f880e8502d0729dda43",
+   "listings_without_address_key": 8,
+   "address_match_rows": 18,
+   "listings_matched": 18,
+   "ccns_matched": [
+    "040029",
+    "040055",
+    "040076",
+    "040114",
+    "040119",
+    "041332",
+    "041334",
+    "044004",
+    "044006",
+    "044007",
+    "044011",
+    "044013",
+    "044017",
+    "044020",
+    "044021",
+    "044022"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "dd1e0304c50cdb81763e309a7d0388e4b56642f18020f60cda2e3e8ce3c49a6f"
+  },
+  "AZ": {
+   "roster": 42,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_az_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_AZ_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "72e8119f4fb649c0a462657bd555f477379bd717f196c3c1fcd35ec8d070aadc"
+   ],
+   "rows_returned": 476,
+   "rows_listing_another_state": 0,
+   "listings": 476,
+   "distinct_name_address_entities": 473,
+   "population_ids_sha256": "051f90c340b6ce9ce5d30ed54426524e676b2e121160445e7f3ff2aa611423ef",
+   "record_ids_sha256": "8c01f55ee1303a1996b053335c776244c3f344a076febd25150419c516a1dd8f",
+   "listings_without_address_key": 19,
+   "address_match_rows": 20,
+   "listings_matched": 20,
+   "ccns_matched": [
+    "030023",
+    "030089",
+    "030093",
+    "034004",
+    "034020",
+    "034022",
+    "034023",
+    "034024",
+    "034025",
+    "034026",
+    "034028",
+    "034029",
+    "034030",
+    "034031",
+    "034032",
+    "034034",
+    "034040",
+    "034041"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "19be286404f23d4e4cd0b73159a6da8010a882d9ca552c85ecba566622d4ac58"
+  },
+  "CA": {
+   "roster": 154,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ca_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_CA_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "44e7536c588a794b701e9e85aec3fe0acd6c09c11b1329aafd147f803738f75a"
+   ],
+   "rows_returned": 1066,
+   "rows_listing_another_state": 0,
+   "listings": 1066,
+   "distinct_name_address_entities": 1046,
+   "population_ids_sha256": "e1acc32687224421cbb3d74d9d5366a9ec474fcf57774989374aa37853fb15dc",
+   "record_ids_sha256": "5334cb1d9addb148d7805dbb4c1d75fe572795f5359b93175e3578b757b6c04e",
+   "listings_without_address_key": 82,
+   "address_match_rows": 42,
+   "listings_matched": 42,
+   "ccns_matched": [
+    "050026",
+    "050038",
+    "050152",
+    "050158",
+    "050245",
+    "050272",
+    "050276",
+    "050315",
+    "050382",
+    "050396",
+    "050438",
+    "050543",
+    "050744",
+    "050745",
+    "050747",
+    "050755",
+    "050764",
+    "054069",
+    "054075",
+    "054078",
+    "054083",
+    "054087",
+    "054089",
+    "054104",
+    "054110",
+    "054111",
+    "054123",
+    "054125",
+    "054131",
+    "054144",
+    "054145",
+    "054147",
+    "054148",
+    "054154",
+    "054161"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "8ef344cd6cc3fa4215dc18559076feb7b1fe6f98b67280e32d9892bdadd6955a"
+  },
+  "CO": {
+   "roster": 29,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_co_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_CO_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "48358ce50b16633274fe9a3bec6b9b12c1899cb82a89755a9881dc58656201f9"
+   ],
+   "rows_returned": 235,
+   "rows_listing_another_state": 1,
+   "listings": 234,
+   "distinct_name_address_entities": 233,
+   "population_ids_sha256": "ef4d434888c01884c81a983047bef2036d339bae5824c86d04407ca0aee08640",
+   "record_ids_sha256": "ee43658d60b206bc24e3b04faa815a00c1d2e5bb7ecc2e188ae460bd09fc387f",
+   "listings_without_address_key": 20,
+   "address_match_rows": 3,
+   "listings_matched": 3,
+   "ccns_matched": [
+    "064007",
+    "064026",
+    "064028"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "f3ac5bbd8aadb5a0008be4f3319dccd735899f5a163d9b3034aaf0ed2f694f35"
+  },
+  "CT": {
+   "roster": 31,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ct_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_CT_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "f994487085b9b424bfc99cc74ad8b59f6e1487ccb1311f35c52e90e94b05fa4b"
+   ],
+   "rows_returned": 220,
+   "rows_listing_another_state": 2,
+   "listings": 218,
+   "distinct_name_address_entities": 218,
+   "population_ids_sha256": "23dafb1c4a3f776ee5750ebc09c1195d4f0a876dff1f98864b28aedafa5fb3b6",
+   "record_ids_sha256": "4c3298da9d2fa15d3c1f0026df75cfd953235fdf6889ad39f0ab4a83f476741a",
+   "listings_without_address_key": 3,
+   "address_match_rows": 9,
+   "listings_matched": 9,
+   "ccns_matched": [
+    "070010",
+    "070022",
+    "074003",
+    "074008",
+    "074011",
+    "074012",
+    "074014",
+    "074016"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "44063bcb898583981941b7bcab379ce9900b8676a43970b88416658cb955de85"
+  },
+  "DC": {
+   "roster": 7,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_dc_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_DC_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "38d223e9924fb67b6c2516b704f6ba779af2037588b8e256cb6c13271066af34"
+   ],
+   "rows_returned": 28,
+   "rows_listing_another_state": 0,
+   "listings": 28,
+   "distinct_name_address_entities": 28,
+   "population_ids_sha256": "c7ff62ee2dfdcb84bc9b4b07e5eafa8503ca4f6b8562b91bfe815e1c3b1b6240",
+   "record_ids_sha256": "8497b8728077c7c5558b039f6c2e84ad7587baf77dad83ef294d7957b8a9cc9e",
+   "listings_without_address_key": 0,
+   "address_match_rows": 0,
+   "listings_matched": 0,
+   "ccns_matched": [],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "DE": {
+   "roster": 9,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_de_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_DE_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "1a2997cff39f58d28c48bf1856ddc6ffb1f4a4a0eb5a4d114a5c247399c0d2b0"
+   ],
+   "rows_returned": 45,
+   "rows_listing_another_state": 0,
+   "listings": 45,
+   "distinct_name_address_entities": 45,
+   "population_ids_sha256": "a13279c11cdc000ef6f021d0879488ce1c474092205a84f7c613a1623e490b00",
+   "record_ids_sha256": "c54f6401154779f19cc071dd0bfde91e2c6de66164086af2b5414bf638a45e90",
+   "listings_without_address_key": 1,
+   "address_match_rows": 3,
+   "listings_matched": 3,
+   "ccns_matched": [
+    "080001",
+    "084002",
+    "084003"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "fdd8a67208fd2a53b5f5e15987dd68818537030c558c194932666423487d0fac"
+  },
+  "FL": {
+   "roster": 91,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_fl_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_FL_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "d0aad269230fdd1c05413924818219ac478566e6698a259fc26f90eb897636f4"
+   ],
+   "rows_returned": 607,
+   "rows_listing_another_state": 0,
+   "listings": 607,
+   "distinct_name_address_entities": 604,
+   "population_ids_sha256": "6603208e808957334ddfd2fe7d30507e6ff4b2b1502b87376a63f692b600963d",
+   "record_ids_sha256": "e6d4e0875c737d3eceb57f9d233c6a59c778e5c6419e37323a7198f45475667c",
+   "listings_without_address_key": 32,
+   "address_match_rows": 22,
+   "listings_matched": 22,
+   "ccns_matched": [
+    "100034",
+    "100038",
+    "100043",
+    "100045",
+    "100067",
+    "100090",
+    "100127",
+    "100157",
+    "100204",
+    "100284",
+    "104041",
+    "104049",
+    "104067",
+    "104069",
+    "104070",
+    "104071",
+    "104074",
+    "104076",
+    "104080",
+    "104081",
+    "104087"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "abc436b061d65903db4f494d09310fa4fcdee2debad01c094f13d306df507d61"
+  },
+  "GA": {
+   "roster": 58,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ga_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_GA_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "fdffed81a40956217e003c1e094afb35737191216ae4aac72366f13198b24eaf"
+   ],
+   "rows_returned": 232,
+   "rows_listing_another_state": 0,
+   "listings": 232,
+   "distinct_name_address_entities": 231,
+   "population_ids_sha256": "663c0e4061510a9b6f6363eba0f013ea1cfa07707490a07324a7eb9aca87d704",
+   "record_ids_sha256": "b7e3464faaca8a2481acc891658bb4a821561c36ecff6a81f3cd6d8239923bc9",
+   "listings_without_address_key": 9,
+   "address_match_rows": 10,
+   "listings_matched": 10,
+   "ccns_matched": [
+    "110002",
+    "110036",
+    "110069",
+    "110105",
+    "110107",
+    "110190",
+    "114016",
+    "114019",
+    "114028",
+    "114036"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "d6fc2fc621af7cd5a3b15fcf82237f1d847612b09446aaf5c4c0f061cbbd4407"
+  },
+  "HI": {
+   "roster": 2,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_hi_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_HI_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "45b92db8d0562661f7815864862875fcaf2310c86ddf19996974848e69159ae4"
+   ],
+   "rows_returned": 22,
+   "rows_listing_another_state": 0,
+   "listings": 22,
+   "distinct_name_address_entities": 22,
+   "population_ids_sha256": "c3d8c7fab9be78f7fbdf8dc37f232a3c26bec3377c16e7009e11f761b10f4fe1",
+   "record_ids_sha256": "ee487fb34b88af46fd47231877e2217c9056a820501d056c16103a37b656bab1",
+   "listings_without_address_key": 0,
+   "address_match_rows": 1,
+   "listings_matched": 1,
+   "ccns_matched": [
+    "120019"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "083e225e474c833cfefea1e2d8dcb89b3573ff2d35fab067740a7ec935e01f0b"
+  },
+  "IA": {
+   "roster": 26,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ia_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_IA_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "d9edaac8899ff2bcc0d0de604575ec5bede429f62633979df95227ff97669be3"
+   ],
+   "rows_returned": 176,
+   "rows_listing_another_state": 0,
+   "listings": 176,
+   "distinct_name_address_entities": 176,
+   "population_ids_sha256": "b83c958e2d7f2210ae3d1f8a43fe019e7a003bd9db7ed817006d3b207387c9da",
+   "record_ids_sha256": "422017c0311322d0d7b0fb78326bc237471226c299d09f95195d87eb75348b3d",
+   "listings_without_address_key": 6,
+   "address_match_rows": 11,
+   "listings_matched": 11,
+   "ccns_matched": [
+    "160045",
+    "160058",
+    "160079",
+    "160112",
+    "160117",
+    "161382",
+    "164002",
+    "164003",
+    "164007"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "0f09ed3fb6bdff215c7ff7fc32eebfd524f4089137ae66194692c89edb9eb40e"
+  },
+  "ID": {
+   "roster": 14,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_id_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_ID_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "2f5ccad6a5e9e73f75d0958be74b280f76fadb07231227b8f99a87112f268e3e"
+   ],
+   "rows_returned": 228,
+   "rows_listing_another_state": 0,
+   "listings": 228,
+   "distinct_name_address_entities": 228,
+   "population_ids_sha256": "c3d3e62fc6fcb22ca34c8b5b872f2eb9aec76a9fbfe0a914331fa1c60ea7e044",
+   "record_ids_sha256": "8dc12cc487fb62478137bfa0975c075ceed885ee490a258717948eb07a8a7f67",
+   "listings_without_address_key": 13,
+   "address_match_rows": 6,
+   "listings_matched": 6,
+   "ccns_matched": [
+    "130003",
+    "130025",
+    "130028",
+    "134002",
+    "134009",
+    "134017"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "b1e747ba203d965343d50ff246700ba2c2624e2cdc7b29d490e081fe45b07c9b"
+  },
+  "IL": {
+   "roster": 89,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_il_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_IL_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "276f32e3fcc91bb89020853f0eea2fc71b160772f91c809b47ab0a2238acf883"
+   ],
+   "rows_returned": 495,
+   "rows_listing_another_state": 1,
+   "listings": 494,
+   "distinct_name_address_entities": 493,
+   "population_ids_sha256": "091773bb38ebfaa7be4f1a265455b87908b41fcc0728cb561701cac7e5f17223",
+   "record_ids_sha256": "2bde1263b2793fed7a4a9bfeecdc411937f2aa004af5f6e1873e6a7d860edf8d",
+   "listings_without_address_key": 19,
+   "address_match_rows": 23,
+   "listings_matched": 23,
+   "ccns_matched": [
+    "140007",
+    "140010",
+    "140012",
+    "140015",
+    "140034",
+    "140052",
+    "140054",
+    "140062",
+    "140083",
+    "140089",
+    "140122",
+    "140148",
+    "140223",
+    "140228",
+    "140292",
+    "144009",
+    "144028",
+    "144029",
+    "144031",
+    "144034",
+    "144035",
+    "144042",
+    "144043"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "dd109f23222b1c09ea8ee523ec6f7e7fa8f5b20587ddbb39dccb225b088dd33a"
+  },
+  "IN": {
+   "roster": 76,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_in_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_IN_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "e0d3537a924faf94b3ae9cd65221327b7bf95efd8d4c32dd7db30cb182bd71c9"
+   ],
+   "rows_returned": 358,
+   "rows_listing_another_state": 1,
+   "listings": 357,
+   "distinct_name_address_entities": 355,
+   "population_ids_sha256": "c4158fb18f26f88931e3287492fc968f9ca015daee53b52d52e314ee86354523",
+   "record_ids_sha256": "b0d985600f64e4adf4f0040ceb3d15b90734c137881e529e24a5d2564c77fa43",
+   "listings_without_address_key": 11,
+   "address_match_rows": 34,
+   "listings_matched": 34,
+   "ccns_matched": [
+    "150007",
+    "150008",
+    "150022",
+    "150024",
+    "150042",
+    "150048",
+    "150056",
+    "150100",
+    "150112",
+    "150115",
+    "151325",
+    "154009",
+    "154011",
+    "154014",
+    "154018",
+    "154019",
+    "154020",
+    "154021",
+    "154024",
+    "154031",
+    "154050",
+    "154051",
+    "154052",
+    "154059",
+    "154060",
+    "154066",
+    "154070",
+    "15J200"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "1fa81e1b315de8fb89907ece46da8790b09b9f81b8eca07702e4a5c122cbd2d1"
+  },
+  "KS": {
+   "roster": 35,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ks_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_KS_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "abd057657735719dd16298022b8d3da7b5b1d2f699ed10de91a84b513d776abd"
+   ],
+   "rows_returned": 116,
+   "rows_listing_another_state": 1,
+   "listings": 115,
+   "distinct_name_address_entities": 115,
+   "population_ids_sha256": "d00773ed3143441de086e2d66f354b225d3c725d25eb1ad3950fa200b09b0f10",
+   "record_ids_sha256": "cb207f574296095c5a9283c795d7dbb39e6b420b209891a2b2b16b22ba80cdd0",
+   "listings_without_address_key": 1,
+   "address_match_rows": 7,
+   "listings_matched": 7,
+   "ccns_matched": [
+    "170012",
+    "170103",
+    "171376",
+    "174016",
+    "174020",
+    "174022"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "ba3fd99af0b6fd8715668e4d3b01fdffd0cfc282ddeb89dbf64607ca3fc9536f"
+  },
+  "KY": {
+   "roster": 46,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ky_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_KY_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "52ecc66b6b39b1136a7cd872dceee379c3c5d1c3a745ba0ab69eaa6389f296b7"
+   ],
+   "rows_returned": 392,
+   "rows_listing_another_state": 0,
+   "listings": 392,
+   "distinct_name_address_entities": 384,
+   "population_ids_sha256": "6bc77f40182b842a4e4f7dbf522667c07ec5cd459be3f6a8d5e9b448767f336d",
+   "record_ids_sha256": "329bcea157bbf83aab27d508a43dfbf6d919705cc981fb22f363f84c97dd349b",
+   "listings_without_address_key": 13,
+   "address_match_rows": 18,
+   "listings_matched": 18,
+   "ccns_matched": [
+    "180012",
+    "180024",
+    "180046",
+    "180048",
+    "180088",
+    "180102",
+    "180116",
+    "180128",
+    "180130",
+    "180132",
+    "184002",
+    "184004",
+    "184007",
+    "184012",
+    "184013",
+    "184014",
+    "184017"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "f156b396a11e3a09062d3a25accd54a619d184268bd71254dac98f0ae2188f1f"
+  },
+  "LA": {
+   "roster": 98,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_la_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_LA_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "d20772f003e26446d90e1b2794d8bc24717f3883911f123ff19ec24acda26b89"
+   ],
+   "rows_returned": 168,
+   "rows_listing_another_state": 0,
+   "listings": 168,
+   "distinct_name_address_entities": 168,
+   "population_ids_sha256": "2fbf3d411dc839ca15d0a68febb01663906f73776d3a28db6754a4082c7c9fc1",
+   "record_ids_sha256": "e97ab6fe73ac72a97a903dfb69aed299e9372b51aa828a061899ffa728c078fa",
+   "listings_without_address_key": 3,
+   "address_match_rows": 20,
+   "listings_matched": 20,
+   "ccns_matched": [
+    "190014",
+    "190088",
+    "190183",
+    "190312",
+    "191324",
+    "192010",
+    "194020",
+    "194069",
+    "194081",
+    "194082",
+    "194086",
+    "194087",
+    "194090",
+    "194094",
+    "194098",
+    "194102",
+    "194103",
+    "194106",
+    "194112"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "fa6e33cdfda65eb92154d76baef6da635cf0631e6c88b97dad3098dd6cf4b83a"
+  },
+  "MA": {
+   "roster": 59,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ma_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_MA_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "e4f8c70746e938767be3393f32f418ffbbce36e7d378e618ee567d9397952726"
+   ],
+   "rows_returned": 296,
+   "rows_listing_another_state": 0,
+   "listings": 296,
+   "distinct_name_address_entities": 296,
+   "population_ids_sha256": "ec264ae4a839d8d8c11db9c578b856336ce3207879950710acc5f1077f389467",
+   "record_ids_sha256": "3c70084afdd299c54cfa7160ee50e71f29a41215255106502cd5780eb94c074a",
+   "listings_without_address_key": 26,
+   "address_match_rows": 16,
+   "listings_matched": 16,
+   "ccns_matched": [
+    "220015",
+    "220024",
+    "220080",
+    "220086",
+    "220095",
+    "220163",
+    "224007",
+    "224018",
+    "224028",
+    "224031",
+    "224038",
+    "224039",
+    "224040",
+    "224047"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "acd3d5ad3d5a6d403e739a97bad31a66992ca0a79df4ec024bd8d9475979aef0"
+  },
+  "MD": {
+   "roster": 18,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_md_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_MD_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "f667674c66717a4d6122726bc41a85a6f71065edbb7a11af0d6480338a3a5a6a"
+   ],
+   "rows_returned": 434,
+   "rows_listing_another_state": 0,
+   "listings": 434,
+   "distinct_name_address_entities": 433,
+   "population_ids_sha256": "3f6808117652e7f29e0de01816985030c42d5973ef9ab1816420117c39c4db9b",
+   "record_ids_sha256": "d0da0b731a5dcbf3e9e2d7fb84c881e6cb41c19e5dd483afeb667fe90429c8f9",
+   "listings_without_address_key": 14,
+   "address_match_rows": 3,
+   "listings_matched": 3,
+   "ccns_matched": [
+    "210018",
+    "210022",
+    "210038"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "11ba2557c41f378517c160ce2224fabb28d4aa2d1caffe6ed975a4ddcef47396"
+  },
+  "ME": {
+   "roster": 11,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_me_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_ME_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "261f593b9406336421328ddb0efdbfe2e9fac9e49bc00e294bfb6bbf2348216e"
+   ],
+   "rows_returned": 109,
+   "rows_listing_another_state": 0,
+   "listings": 109,
+   "distinct_name_address_entities": 103,
+   "population_ids_sha256": "6e6ccf14805e1f02a8e618047b6e2d1d1b0441c835255e4b8a40439bca2cdca7",
+   "record_ids_sha256": "5e5def7176928f064a870a4d0af495f211ab3419853fa9fc6764fea46293fbc3",
+   "listings_without_address_key": 14,
+   "address_match_rows": 4,
+   "listings_matched": 4,
+   "ccns_matched": [
+    "200034",
+    "200063",
+    "201317",
+    "204006"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "4e458d0474ebe82390628de8341549e9728f4dd76bd2b332da1372168f37238e"
+  },
+  "MI": {
+   "roster": 79,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_mi_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_MI_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "a6bd6a77c627cd05284461a644eb5e94316f0de46683d391b00965de97dc5339"
+   ],
+   "rows_returned": 396,
+   "rows_listing_another_state": 0,
+   "listings": 396,
+   "distinct_name_address_entities": 392,
+   "population_ids_sha256": "62bf0cbebe214442ea1cd1350714f0ff2ce6f3aa1d2a05076a8ee94c2c1bff6d",
+   "record_ids_sha256": "71dfa867244f9812b453811ffbcae17eb2c945e6b48749dcf05d1f802f9a60fc",
+   "listings_without_address_key": 10,
+   "address_match_rows": 15,
+   "listings_matched": 15,
+   "ccns_matched": [
+    "230022",
+    "230036",
+    "230037",
+    "230099",
+    "230216",
+    "230217",
+    "230222",
+    "234006",
+    "234011",
+    "234030",
+    "234035",
+    "234038",
+    "234040",
+    "234042",
+    "234046"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "c51fa563e04eafcc5785cd0490ac93d37cf758e26e5bad59a8144f25c7220de0"
+  },
+  "MN": {
+   "roster": 42,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_mn_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_MN_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "a892dba12ffb52bd59fca2f615d7e56351761fe3728d569c90942cfa00b4fdd4"
+   ],
+   "rows_returned": 405,
+   "rows_listing_another_state": 0,
+   "listings": 405,
+   "distinct_name_address_entities": 399,
+   "population_ids_sha256": "d288fe6b1166600d253328aeb128d99709cc2330c96a829ec0321054a06d8815",
+   "record_ids_sha256": "f1b85bae0d30c2dbcd8def7dd99aad355583b93171c59851f9eb98e7320522e6",
+   "listings_without_address_key": 10,
+   "address_match_rows": 7,
+   "listings_matched": 7,
+   "ccns_matched": [
+    "240010",
+    "240019",
+    "240040",
+    "240069",
+    "241359",
+    "244005",
+    "244018"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "34d95fbaa4e816c0ff479edc205c76b47729b9c5b6f32d7babed88085727fa85"
+  },
+  "MO": {
+   "roster": 56,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_mo_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_MO_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "9c5efdd1c96e8710defbd9e8b1e9d74446989fbf8580d91926617ccb32f3a99a"
+   ],
+   "rows_returned": 266,
+   "rows_listing_another_state": 0,
+   "listings": 266,
+   "distinct_name_address_entities": 261,
+   "population_ids_sha256": "9d5f00bd21d73f71b74d9d6d31cc1e98901524fca8698e3b32aae3764d63fe0c",
+   "record_ids_sha256": "3710ba8a114d41f1ef61acbe7c27c062ec103a35575a3692592b738ca87e502c",
+   "listings_without_address_key": 15,
+   "address_match_rows": 14,
+   "listings_matched": 14,
+   "ccns_matched": [
+    "260006",
+    "260017",
+    "260020",
+    "260061",
+    "260077",
+    "260094",
+    "260105",
+    "260195",
+    "261324",
+    "261340",
+    "264020",
+    "264028",
+    "264031",
+    "264032"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "b08a17584c454037ce558e5ce8c9dec12aca0cccacb022fdb75a0d0beb6eb580"
+  },
+  "MS": {
+   "roster": 53,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ms_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_MS_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "9e3ba28762c5e40d5f0d4e0eaed4fa251e9e685afd8db4c63975bd5ebcdc7d80"
+   ],
+   "rows_returned": 130,
+   "rows_listing_another_state": 0,
+   "listings": 130,
+   "distinct_name_address_entities": 130,
+   "population_ids_sha256": "003275bd4dbb30e697db67ae21c6df4531881d6857fc73f341120bab9d78f536",
+   "record_ids_sha256": "b90e5bbf649a60eec8473c6e3002b7af7848b7c9ba8a984094fa0f459c0c8a54",
+   "listings_without_address_key": 9,
+   "address_match_rows": 5,
+   "listings_matched": 5,
+   "ccns_matched": [
+    "250009",
+    "250093",
+    "250100",
+    "254010",
+    "254013"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "72c1a898abe7e5c6ab73c1cbd0f5ae5439a5fc0a2b3f607b31137265d34e5cde"
+  },
+  "MT": {
+   "roster": 7,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_mt_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_MT_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "943b9a889f16caeb32ba8a9a67ce3185b31d883d917dfc2f75f98321ababa9fc"
+   ],
+   "rows_returned": 70,
+   "rows_listing_another_state": 0,
+   "listings": 70,
+   "distinct_name_address_entities": 70,
+   "population_ids_sha256": "0c88bf0003c8ce655478b4eeaa8864cc0245f92017ece48cc156f1e58c49bc3c",
+   "record_ids_sha256": "529ffb3dfe3ac422b294c7f682d4b963ca9cea8b482342ee38b87ca34904a3cd",
+   "listings_without_address_key": 20,
+   "address_match_rows": 0,
+   "listings_matched": 0,
+   "ccns_matched": [],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "NC": {
+   "roster": 58,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_nc_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_NC_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "ace95844b582a2a42a5b6e2ed34554dd4843775ded3ded573dbcba4b9c911782"
+   ],
+   "rows_returned": 364,
+   "rows_listing_another_state": 1,
+   "listings": 363,
+   "distinct_name_address_entities": 361,
+   "population_ids_sha256": "1f996418958b9f58f70fb26e9834f9b5cbf3f1a0394022430164f73f6de12928",
+   "record_ids_sha256": "6622571559cf85376784f813c2cf1e971ead3105be5ac71276f40ac17db9020a",
+   "listings_without_address_key": 23,
+   "address_match_rows": 18,
+   "listings_matched": 18,
+   "ccns_matched": [
+    "340013",
+    "340014",
+    "340015",
+    "340017",
+    "340023",
+    "340032",
+    "340040",
+    "340053",
+    "340085",
+    "340131",
+    "340141",
+    "340184",
+    "344007",
+    "344023",
+    "344030",
+    "344032",
+    "344034",
+    "344035"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "f40819f026bc6396791ea0d6a253cb0b1becd7566ec9f23dd29fc78ed6e5d7fc"
+  },
+  "ND": {
+   "roster": 9,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_nd_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_ND_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "f14d7049f1580f483ba11a66e930f047d98f3f62dada7c87e340847cae20a3c5"
+   ],
+   "rows_returned": 50,
+   "rows_listing_another_state": 0,
+   "listings": 50,
+   "distinct_name_address_entities": 50,
+   "population_ids_sha256": "fb619b056c382caa708c76d6444d85c728a9b9c87fe0e3f700a43f0bf6bfe1e7",
+   "record_ids_sha256": "1c297e7d6a0cd9b9c3347900985217395ac1f75405ef5c4bd06af9913893978b",
+   "listings_without_address_key": 5,
+   "address_match_rows": 1,
+   "listings_matched": 1,
+   "ccns_matched": [
+    "350002"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "fa9c57d2aadc71c30e0b956c0cdefdb0a20bfc0b488c6806fb4368f714c6c5d8"
+  },
+  "NE": {
+   "roster": 12,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ne_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_NE_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "3d16a7b6ce439c58d37bedf1a41f1d5b592a6219489d4e134dba2a14c30298cb"
+   ],
+   "rows_returned": 130,
+   "rows_listing_another_state": 0,
+   "listings": 130,
+   "distinct_name_address_entities": 130,
+   "population_ids_sha256": "02d07fbe3f6fb00d9d8516802dcc9cac515aceae27d0ace66c9a2f86d7b8ae48",
+   "record_ids_sha256": "69244743a66fab1272461f326a49b0ae3a41282138d8db59f74916f086fa50ee",
+   "listings_without_address_key": 8,
+   "address_match_rows": 3,
+   "listings_matched": 3,
+   "ccns_matched": [
+    "280077",
+    "280081",
+    "284009"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "e80d17eac0cba3b8dcc5069b65b5f3b88592a29ae8ee9fb5876d710c9646280c"
+  },
+  "NH": {
+   "roster": 17,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_nh_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_NH_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "fbd6e59c672d668531af3f02a3b6e7846103db6a095a3427326bf0e1e5c52d63"
+   ],
+   "rows_returned": 66,
+   "rows_listing_another_state": 0,
+   "listings": 66,
+   "distinct_name_address_entities": 66,
+   "population_ids_sha256": "0e0e4fe4b0c9c70fce163a768c1ff80b2f6cb06793c37fff6b5788cea32e2da0",
+   "record_ids_sha256": "ddab03951c8b907c44c2df6c48a1abc4a6733db32d42ad1e17abb8d1f9d6e7b4",
+   "listings_without_address_key": 3,
+   "address_match_rows": 3,
+   "listings_matched": 3,
+   "ccns_matched": [
+    "300014",
+    "301306",
+    "304000"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "0fa035653cb1e95e44e1f2eabdd0fb08865e170fa48f09ee93aedb7982533fe9"
+  },
+  "NJ": {
+   "roster": 55,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_nj_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_NJ_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "c7a26599c111beb4f9e89f99491df4c243a41c906e278e46d25609ded6137078"
+   ],
+   "rows_returned": 355,
+   "rows_listing_another_state": 0,
+   "listings": 355,
+   "distinct_name_address_entities": 353,
+   "population_ids_sha256": "9b766e1a2d74d5b8c9df749cc0a8b990a3d1cec0a7312be6aaa9eaaa65684655",
+   "record_ids_sha256": "d85771cd419a38474c1cb5a79e47012e787b8e9c3d6bb9a10b57062f45c6c690",
+   "listings_without_address_key": 9,
+   "address_match_rows": 10,
+   "listings_matched": 10,
+   "ccns_matched": [
+    "310002",
+    "310005",
+    "310008",
+    "310057",
+    "310083",
+    "310096",
+    "310111",
+    "314001",
+    "314023"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "5934fa9c28e505bb23c1dd066cd1887bd48b90ed02b4d742f4e7c08de2e3e2ee"
+  },
+  "NM": {
+   "roster": 14,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_nm_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_NM_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "0543fbb9db0014c9e153f1e825603c8ed9d86b14af48328ea9aafe16a9f7aeb5"
+   ],
+   "rows_returned": 107,
+   "rows_listing_another_state": 0,
+   "listings": 107,
+   "distinct_name_address_entities": 107,
+   "population_ids_sha256": "8cfb982a883b0f4fc24cca8760c40b699590de3d4a840889335c453b870d1699",
+   "record_ids_sha256": "eb9b74c082c131fd2869509cf745086f6cab91e7d17db5f54e9eeff9b6287bab",
+   "listings_without_address_key": 5,
+   "address_match_rows": 1,
+   "listings_matched": 1,
+   "ccns_matched": [
+    "324010"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "5385f0eb2e7420c69dab5ab58a643b249df86bee28e44c9d32e58dbb1b9ce64f"
+  },
+  "NV": {
+   "roster": 16,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_nv_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_NV_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "07dcde5086c87c515ca1dba0c88055be1417e6e11bbe0887c4b1c0b9559f4190"
+   ],
+   "rows_returned": 151,
+   "rows_listing_another_state": 0,
+   "listings": 151,
+   "distinct_name_address_entities": 151,
+   "population_ids_sha256": "b48fbe232c6fab5efe8a4d36c4c2ea6f77254c72e1dcb55807ddc58529a163c9",
+   "record_ids_sha256": "9fff543eeda67478612bc456a571512b026a224f43b58bc360e053fba2b166a2",
+   "listings_without_address_key": 5,
+   "address_match_rows": 8,
+   "listings_matched": 6,
+   "ccns_matched": [
+    "290012",
+    "294004",
+    "294012",
+    "294013",
+    "294015",
+    "294016"
+   ],
+   "listings_matching_more_than_one_ccn": 2,
+   "address_pairs_sha256": "93de7ee0520c317050d740ee4ecfccb7d08bc5aceaf07ee0029588903bd923a7"
+  },
+  "NY": {
+   "roster": 118,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ny_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_NY_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "1b19b8816f4d56ab583ac9f2e4ae38ac76eb18ed70aa60b0b6b625e9764baa3c"
+   ],
+   "rows_returned": 846,
+   "rows_listing_another_state": 0,
+   "listings": 846,
+   "distinct_name_address_entities": 845,
+   "population_ids_sha256": "4c982886f3369e041270113d6eb182e60c897507e9f12c506c9c77d059496891",
+   "record_ids_sha256": "92a2dbc56370ad1fe33a234eae388dcf31685802915aa8d748a1f9c5f409aa9e",
+   "listings_without_address_key": 38,
+   "address_match_rows": 87,
+   "listings_matched": 87,
+   "ccns_matched": [
+    "330009",
+    "330013",
+    "330027",
+    "330045",
+    "330047",
+    "330059",
+    "330065",
+    "330080",
+    "330086",
+    "330094",
+    "330103",
+    "330127",
+    "330128",
+    "330140",
+    "330157",
+    "330158",
+    "330162",
+    "330175",
+    "330196",
+    "330202",
+    "330204",
+    "330214",
+    "330219",
+    "330231",
+    "330233",
+    "330234",
+    "330235",
+    "330250",
+    "330259",
+    "330265",
+    "330307",
+    "330396",
+    "330399",
+    "331314",
+    "331323",
+    "334002",
+    "334004",
+    "334012",
+    "334015",
+    "334021",
+    "334022",
+    "334027",
+    "334043",
+    "334046",
+    "334049",
+    "334052",
+    "334053",
+    "334054",
+    "334063",
+    "334066",
+    "334067",
+    "334068"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "175436373efaa060088deb7ecc1c4e74598722abfc5639f95511cbcac2568128"
+  },
+  "OH": {
+   "roster": 108,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_oh_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_OH_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "8193c4d5882aef40670eee2eec104a8c31f2972c70120ed2f42be788b8ffff7e"
+   ],
+   "rows_returned": 724,
+   "rows_listing_another_state": 0,
+   "listings": 724,
+   "distinct_name_address_entities": 722,
+   "population_ids_sha256": "da58815d860b832e9bc3740075bf5aa9310bc171c68fbf58bf5892f6c2d675cb",
+   "record_ids_sha256": "76aa9aade17ad6f824218e9cd68d77ae26adef247fbefdc6741aadf7d92bc42b",
+   "listings_without_address_key": 20,
+   "address_match_rows": 26,
+   "listings_matched": 26,
+   "ccns_matched": [
+    "360025",
+    "360039",
+    "360040",
+    "360059",
+    "360066",
+    "360068",
+    "360095",
+    "360096",
+    "360125",
+    "360163",
+    "360174",
+    "360236",
+    "361328",
+    "361333",
+    "364007",
+    "364011",
+    "364036",
+    "364038",
+    "364044",
+    "364049",
+    "364051",
+    "364057",
+    "364058",
+    "364065",
+    "364070"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "3b7133e1ac263340a7fd0a1aab183c1688ec136f814dbbb22cb16ef681a0d225"
+  },
+  "OK": {
+   "roster": 42,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ok_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_OK_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "9fc818311e20f4273a885a49c24ad037538a8dcb525263fa4647c4a4887dcde4"
+   ],
+   "rows_returned": 133,
+   "rows_listing_another_state": 1,
+   "listings": 132,
+   "distinct_name_address_entities": 132,
+   "population_ids_sha256": "c4421305cd0f74f3b67590a3108164c874debc2047a995e4fd21d15f15dc180e",
+   "record_ids_sha256": "07267faade28a1d0819cd1685db4676e2440f9e0234ad9827d82374e6192b0f4",
+   "listings_without_address_key": 0,
+   "address_match_rows": 8,
+   "listings_matched": 8,
+   "ccns_matched": [
+    "370019",
+    "370020",
+    "370056",
+    "370057",
+    "374000",
+    "374017",
+    "374025"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "fe5a47c29d80b62c9ad5d85e0393c0ea1888288973e2b7d3520372d0c58c6225"
+  },
+  "OR": {
+   "roster": 18,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_or_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_OR_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "00c75051992b6e4e5d0c5f79184637eddcf58fda8bece6c12b24a32193c3d140"
+   ],
+   "rows_returned": 183,
+   "rows_listing_another_state": 1,
+   "listings": 182,
+   "distinct_name_address_entities": 182,
+   "population_ids_sha256": "952df3662ae87ac12e7c73d745f3b4e324a94f650faac32436d8af78300665af",
+   "record_ids_sha256": "22b5abd38a9fb93fe5c28323c4a96a369c2e4b29ba8d3b2403d1d5cc5740b2c2",
+   "listings_without_address_key": 5,
+   "address_match_rows": 2,
+   "listings_matched": 2,
+   "ccns_matched": [
+    "380018",
+    "384012"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "ee1f90baa04d4622cfa0ab6cbaeb9e1b7dda4a998556fe8a913ce9bb6a7baef5"
+  },
+  "PA": {
+   "roster": 118,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_pa_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_PA_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "c5136f2a7e7569253ec775ff1afafc17e0d9e5c7d6a26779275c6c9d318d5fa5"
+   ],
+   "rows_returned": 487,
+   "rows_listing_another_state": 0,
+   "listings": 487,
+   "distinct_name_address_entities": 485,
+   "population_ids_sha256": "c3f5916bfd20df1fa44879a946a82ea09c9abeb4f4c2be9e2da411ddc566223a",
+   "record_ids_sha256": "5d799c9b3164060248a28504fb7ca8628ee89d5f1cdb8dcfaf53d89a2f728bb4",
+   "listings_without_address_key": 17,
+   "address_match_rows": 22,
+   "listings_matched": 22,
+   "ccns_matched": [
+    "390004",
+    "390009",
+    "390036",
+    "390039",
+    "390046",
+    "390091",
+    "390110",
+    "390142",
+    "390151",
+    "390162",
+    "390225",
+    "390304",
+    "394008",
+    "394016",
+    "394033",
+    "394034",
+    "394047",
+    "394049",
+    "394052",
+    "394056",
+    "394057",
+    "394059"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "d12f1af79c691161d756add9b9c5e255c3073e7d16b902fa525204cee596a845"
+  },
+  "PR": {
+   "roster": 9,
+   "read": null,
+   "listings": 0,
+   "gap": "no SAMHSA state ID for Puerto Rico in the FindTreatment guide table; not read"
+  },
+  "RI": {
+   "roster": 8,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ri_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_RI_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "11ef230b63c66ebecafa69e143b3f5469f24af514ab74e6e4cf9e60226a88557"
+   ],
+   "rows_returned": 47,
+   "rows_listing_another_state": 0,
+   "listings": 47,
+   "distinct_name_address_entities": 46,
+   "population_ids_sha256": "a20ff000d85cd817149a4eb17211189fa01f92c93ce409a9f33d5d17ff108207",
+   "record_ids_sha256": "31cfeb731db4aa263f66712ec0127f0366345aaf7e95f1fb422774611795a97e",
+   "listings_without_address_key": 4,
+   "address_match_rows": 2,
+   "listings_matched": 2,
+   "ccns_matched": [
+    "410004",
+    "414000"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "cda13ceaa6948cbe91ce214f0fb1f25690eba3214f138f9abf02d51416a17bdc"
+  },
+  "SC": {
+   "roster": 27,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_sc_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_SC_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "91384e7400232909e943be7b8b97c048c41f9101bfc832aec0f27149eba63d8e"
+   ],
+   "rows_returned": 102,
+   "rows_listing_another_state": 0,
+   "listings": 102,
+   "distinct_name_address_entities": 102,
+   "population_ids_sha256": "368d8b312cadbde7209b1a6382601e0205f21b3f9ae5eb5ded839eb1a36c08dc",
+   "record_ids_sha256": "2969a80467a08d65b718549bcd9cc63a44375b084bed6284c05a0a6c090be6db",
+   "listings_without_address_key": 3,
+   "address_match_rows": 9,
+   "listings_matched": 9,
+   "ccns_matched": [
+    "420030",
+    "420067",
+    "420078",
+    "424005",
+    "424010",
+    "424013",
+    "424014",
+    "424015"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "6968593528fad7a1c1a696bdbbfb7b398730844ce00bf1565575a0c6237054a2"
+  },
+  "SD": {
+   "roster": 4,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_sd_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_SD_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "b5475c6f839b8ea2bb57eeabf563c045dd7972d40ace18f448ca9c1cae203f7b"
+   ],
+   "rows_returned": 40,
+   "rows_listing_another_state": 0,
+   "listings": 40,
+   "distinct_name_address_entities": 40,
+   "population_ids_sha256": "939198606435d83623a063d31f6e373e1ccaf381d1eb987e88bbcd84637dae58",
+   "record_ids_sha256": "7f85f50d01146203d0b6fc7781a662294ada9271d399c304107aa1defdc60055",
+   "listings_without_address_key": 1,
+   "address_match_rows": 1,
+   "listings_matched": 1,
+   "ccns_matched": [
+    "430014"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "fbfe14ce6d447e8252d432873c6ce489f19e98637b09f16b06aae7f140318901"
+  },
+  "TN": {
+   "roster": 67,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_tn_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_TN_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "a8c49765f1ed1d51666d1c3a77acd21aa2bc10c3e7352e87468a08c67d819a4c"
+   ],
+   "rows_returned": 302,
+   "rows_listing_another_state": 0,
+   "listings": 302,
+   "distinct_name_address_entities": 302,
+   "population_ids_sha256": "25d887e9880c5b151220d94e79254d763707eee125a7d2f120b5c5f7804a27ff",
+   "record_ids_sha256": "7415004e55f4604856ca561de4c96dc2348ff888dd852a5427b59b22f69517fd",
+   "listings_without_address_key": 15,
+   "address_match_rows": 18,
+   "listings_matched": 18,
+   "ccns_matched": [
+    "440016",
+    "440018",
+    "440033",
+    "440060",
+    "440187",
+    "440192",
+    "440200",
+    "444002",
+    "444003",
+    "444005",
+    "444007",
+    "444010",
+    "444019",
+    "444024",
+    "444025",
+    "444026",
+    "444029",
+    "444032"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "c17dc3071197c1b6e758439b2ef6532cff9dbeee5dd54438c5561c2daa8197cf"
+  },
+  "TX": {
+   "roster": 154,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_tx_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_TX_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "69caa33d5d28a661685cc89e1c12fdd1ae971d3e360106a0e3445111c37fe0b6"
+   ],
+   "rows_returned": 455,
+   "rows_listing_another_state": 4,
+   "listings": 451,
+   "distinct_name_address_entities": 449,
+   "population_ids_sha256": "a66f23f06d9f0bc809c6030fd45c67d9f836632a0a5c8a725e6b059c09330bbe",
+   "record_ids_sha256": "021a140c7c55a6e90462c6d86b380ca93fe772dcc38abf0ac67766fb1dec5605",
+   "listings_without_address_key": 16,
+   "address_match_rows": 34,
+   "listings_matched": 33,
+   "ccns_matched": [
+    "450018",
+    "450080",
+    "450358",
+    "450518",
+    "450539",
+    "450677",
+    "454006",
+    "454012",
+    "454018",
+    "454026",
+    "454050",
+    "454076",
+    "454084",
+    "454093",
+    "454094",
+    "454100",
+    "454101",
+    "454109",
+    "454118",
+    "454119",
+    "454121",
+    "454124",
+    "454127",
+    "454131",
+    "454132",
+    "454133",
+    "454135",
+    "454141",
+    "454144",
+    "454146",
+    "454154",
+    "454157",
+    "670093"
+   ],
+   "listings_matching_more_than_one_ccn": 1,
+   "address_pairs_sha256": "49ce4caa66e525aee18dc6525e9e41178f9e934296bb0209d788016e4c043923"
+  },
+  "UT": {
+   "roster": 20,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_ut_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_UT_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "6568003c1174e5d335b2bcc4230a1f98f409a8f1abe2e9f6bfce0d231d1c9d14"
+   ],
+   "rows_returned": 367,
+   "rows_listing_another_state": 0,
+   "listings": 367,
+   "distinct_name_address_entities": 367,
+   "population_ids_sha256": "b66453b18a7a03a9ba5f602748d7ab4674e1c4b7d1985b82c9a5ac1c30ee1e29",
+   "record_ids_sha256": "0683706142cb9968dab0eb5617da81aeabdf91df79834c3bd943029b5569245b",
+   "listings_without_address_key": 28,
+   "address_match_rows": 8,
+   "listings_matched": 8,
+   "ccns_matched": [
+    "460005",
+    "460009",
+    "460013",
+    "460015",
+    "460042",
+    "464012",
+    "464013",
+    "464014"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "aa55e51ad0b43767111fe4cbc0ee7a06873c7afe644b99ba44616e816a6c670a"
+  },
+  "VA": {
+   "roster": 57,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_va_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_VA_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "1c4e4fc0a00982bc7b36ebbd210e4601679f63aa58bc4a95274e3ea8b380491c"
+   ],
+   "rows_returned": 298,
+   "rows_listing_another_state": 2,
+   "listings": 296,
+   "distinct_name_address_entities": 295,
+   "population_ids_sha256": "5f463ecc9e43703e08f9293a39a6be9652eef524f97795f1456701bc9a9bc0f6",
+   "record_ids_sha256": "768c0cf35d0df6a950a3bc3487969bfcd58ef342486036e7e37f26f8a0dbce9a",
+   "listings_without_address_key": 7,
+   "address_match_rows": 9,
+   "listings_matched": 9,
+   "ccns_matched": [
+    "490004",
+    "490005",
+    "490042",
+    "490075",
+    "490116",
+    "490141",
+    "491303",
+    "494022",
+    "494025"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "f998766c995e69190abfe21ac3ed9841b8bbc78aca6a4fd5f0c24e8d91768a80"
+  },
+  "VT": {
+   "roster": 6,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_vt_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_VT_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "ba88b5af06455109a3955e60fe4b5d97aa04479f06a6330a295272ca682e3f3f"
+   ],
+   "rows_returned": 62,
+   "rows_listing_another_state": 0,
+   "listings": 62,
+   "distinct_name_address_entities": 61,
+   "population_ids_sha256": "5373ce1f148584474cec518144c04d5688dd539fc07a12373ddb4492284b6ad3",
+   "record_ids_sha256": "df107a0ea65f04005eb68afef28784e3ab7536b0ecb87667b6cd83f91a583fde",
+   "listings_without_address_key": 9,
+   "address_match_rows": 1,
+   "listings_matched": 1,
+   "ccns_matched": [
+    "470003"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "95d8c3938da6d03743a754b8e463d4e573d4a9261393c296c4c07d8b227bec80"
+  },
+  "WA": {
+   "roster": 33,
+   "read": "read 2026-12-18",
+   "stream": "samhsa_findtreatment_wa_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_WA_mh_2026-12-18.json"
+   ],
+   "source_sha256": [
+    "807351fc8e41485414eb7c0b88030c6c010d2c0de2cdbf8534a67d1741d0346c"
+   ],
+   "rows_returned": 331,
+   "rows_listing_another_state": 3,
+   "listings": 328,
+   "distinct_name_address_entities": 328,
+   "population_ids_sha256": "b4d90b449c077f90a1f4a53ccc56b077ee76313dd0832e827d8962b545f5ab3d",
+   "record_ids_sha256": "981566c50e58c9b839244635501da4d31b24812f80623704a7144b7fc57fd4c2",
+   "listings_without_address_key": 24,
+   "address_match_rows": 6,
+   "listings_matched": 6,
+   "ccns_matched": [
+    "500015",
+    "500024",
+    "500026",
+    "500041",
+    "500054",
+    "504002"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "319781b68caab64cc81719935d6c745ebe9f46147a62b7b557ae01e43737972a"
+  },
+  "WI": {
+   "roster": 36,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_wi_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_WI_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "0db4c27d6c9be26d5455c58317f2d361471eb7f597c0ae7d475bf1aaccb31b0d"
+   ],
+   "rows_returned": 311,
+   "rows_listing_another_state": 0,
+   "listings": 311,
+   "distinct_name_address_entities": 304,
+   "population_ids_sha256": "338241578fe1885ab8973529a0199c56811379a1602e609b518815d4e43e2a94",
+   "record_ids_sha256": "95c3b247d6ee7cf0c952df1cc3d8d794767ad728c56bf65eb52a48ddfea7c432",
+   "listings_without_address_key": 20,
+   "address_match_rows": 13,
+   "listings_matched": 13,
+   "ccns_matched": [
+    "520008",
+    "520051",
+    "520083",
+    "520089",
+    "520098",
+    "521343",
+    "521359",
+    "524014",
+    "524018",
+    "524019",
+    "524041",
+    "524045"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "4e3e148a42907492d2ebad65cb93ff6f8cd5989fde77a7b261fe8a2d81442018"
+  },
+  "WV": {
+   "roster": 18,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_wv_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_WV_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "1b8a41c237a238a50279f21392b469d15e923254f05ffefaee53a16453d95f47"
+   ],
+   "rows_returned": 123,
+   "rows_listing_another_state": 0,
+   "listings": 123,
+   "distinct_name_address_entities": 123,
+   "population_ids_sha256": "2f9dd042529b5e11e1e8462974c26b8a1ef3e9f7d2f220b6e2a076a9b343dc4d",
+   "record_ids_sha256": "ec7c177cce587be1c239b4de590020f32fbcfa867c5983710503d5fcf6098920",
+   "listings_without_address_key": 0,
+   "address_match_rows": 4,
+   "listings_matched": 4,
+   "ccns_matched": [
+    "510008",
+    "510022",
+    "510058",
+    "514011"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "5a299bae794554e39a3f313fa4970eba3ebb666ef3f19352b28318e2cd6a7e59"
+  },
+  "WY": {
+   "roster": 6,
+   "read": "read 2026-12-20",
+   "stream": "samhsa_findtreatment_wy_mh",
+   "source_files": [
+    "findtreatment_exportsAsJson_v2_WY_mh_p1_2026-12-20.json"
+   ],
+   "source_sha256": [
+    "cc0028d7e3694e61605d8f198a8ba195c148f0121aa09b7193e4052f080bf0c7"
+   ],
+   "rows_returned": 43,
+   "rows_listing_another_state": 0,
+   "listings": 43,
+   "distinct_name_address_entities": 43,
+   "population_ids_sha256": "4f765eadc73923a8a5373e1bc0c1d0b17f6305972761f3f071f511b57c7d40ed",
+   "record_ids_sha256": "65248b48b4e04e226874843375b685fcd13a992a3e526c9345627b30055f8704",
+   "listings_without_address_key": 1,
+   "address_match_rows": 2,
+   "listings_matched": 2,
+   "ccns_matched": [
+    "530002",
+    "534004"
+   ],
+   "listings_matching_more_than_one_ccn": 0,
+   "address_pairs_sha256": "5e4e4625910863c738d7cba49e5f41227da7cfd0102e1242057eea4714983b52"
+  }
+ },
+ "rollup": {
+  "stream": "samhsa_findtreatment_listing_another_state",
+  "rows": 18,
+  "also_returned_by_listed_state_search": 4,
+  "record_ids_sha256": "3fa5ae6d373a97c915563ffcc8487d8a2d0e6028d46c1b2a1af0073dc0f5edd6",
+  "detail": [
+   {
+    "record_id": "bfc982904cb4bfc927337ea6963c06c1385c0fdfdb2683655966336a48c7af56",
+    "state_searched": "CO",
+    "listed_state": "AZ",
+    "name1": "Solari Inc",
+    "city": "Tempe",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_CO_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": true
+   },
+   {
+    "record_id": "297bc4daf04fa3750af9bb0524e36101f29da2ecd3cd51f16ee4b7329e70a9c0",
+    "state_searched": "CT",
+    "listed_state": "VT",
+    "name1": "Healthcare and Rehabilitation Services",
+    "city": "Hartford",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_CT_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "c87dfb0fb979e75f9aae9667a052240120c3a9d63e9700c788fcaccc6016309a",
+    "state_searched": "CT",
+    "listed_state": "AR",
+    "name1": "Bridge Family Center",
+    "city": "West Hartford",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_CT_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "29699f803475ef493316b939ad011fb1d255548536ce5a1dbd8bb2ac0bf43d4e",
+    "state_searched": "IL",
+    "listed_state": "VA",
+    "name1": "Affect Therapeutics",
+    "city": "Mc Lean",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_IL_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "af8edb2ada10c2796e2b5e73205c8d82ffc2c6ab708319a1de7e6e6ced67191b",
+    "state_searched": "IN",
+    "listed_state": "FL",
+    "name1": "Boca Recovery Center",
+    "city": "Boca Raton",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_IN_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": true
+   },
+   {
+    "record_id": "9f704e4604433116b131e017b268f31566e7f85d47c3f3e9f21e25d9638bd40a",
+    "state_searched": "KS",
+    "listed_state": "MN",
+    "name1": "Hutchinson Health",
+    "city": "Hutchinson",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_KS_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "2b594dbcac5ad4569066353ca373074d2f071bf6f840560221a44f7001099b39",
+    "state_searched": "NC",
+    "listed_state": "KY",
+    "name1": "Mountain Comprehensive Care Center",
+    "city": "Whitesburg",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_NC_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "e4c74edcdc75ea890040f4060c7aa1399af75ed9f6b603aee5711db7f5f2681d",
+    "state_searched": "OK",
+    "listed_state": "AZ",
+    "name1": "Solari Inc",
+    "city": "Tempe",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_OK_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": true
+   },
+   {
+    "record_id": "b8dd68a9d057d7faea81a321513c9d3434a946b866eb949abac4f8576a98060b",
+    "state_searched": "OR",
+    "listed_state": "VA",
+    "name1": "Affect Therapeutics",
+    "city": "Mc Lean",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_OR_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "76891be3c7f007273182360dfd6815c26b4b1fa25ef62f7872d2f7008dbce8c8",
+    "state_searched": "TX",
+    "listed_state": "OR",
+    "name1": "Community Counseling Solutions",
+    "city": "Arlington",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_TX_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "b2bb24cb306f794b257e4d3109ed8764367faefb5fe4c98458b28a2a7d94516d",
+    "state_searched": "TX",
+    "listed_state": "CA",
+    "name1": "Dallas Mental Health",
+    "city": "Costa Mesa",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_TX_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "840704cd06c97146ec71fd43ab2e8adcadcd4c9a0ed20c6aeada008ba9d0a932",
+    "state_searched": "TX",
+    "listed_state": "CA",
+    "name1": "Lonestar Mental Health",
+    "city": "Costa Mesa",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_TX_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "4fdedc073b934861b4bb8819f9cb08885203695f214e3f1db85c91852e3d177d",
+    "state_searched": "TX",
+    "listed_state": "CA",
+    "name1": "Anew Era TMS and Psychiatry",
+    "city": "Irvine",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_TX_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "fa9a4077c3f3d3be9b171a546893982413ddde0ee1c41c3724a8dcd0ff5f5039",
+    "state_searched": "VA",
+    "listed_state": "CA",
+    "name1": "Mission Connection",
+    "city": "San Juan Capistrano",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_VA_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "ee912ef53dc29465a563fd975b9affa129507b9930b6ab45082e881256756216",
+    "state_searched": "VA",
+    "listed_state": "CA",
+    "name1": "Mission Prep Teen Treatment",
+    "city": "San Juan Capistrano",
+    "release": "read 2026-12-20",
+    "source_file": "findtreatment_exportsAsJson_v2_VA_mh_p1_2026-12-20.json",
+    "also_returned_by_listed_state_search": true
+   },
+   {
+    "record_id": "39dbf0ccbdba1ad66a5f0a1ddd2093a2c2be9d60f2bce3a028382ab3bbe56989",
+    "state_searched": "WA",
+    "listed_state": "VA",
+    "name1": "Affect Therapeutics",
+    "city": "Mc Lean",
+    "release": "read 2026-12-18",
+    "source_file": "findtreatment_exportsAsJson_v2_WA_mh_2026-12-18.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "453efcaf01ed58554f3d0d4f411a9e806f21e20aefba8c0a5a011ebd980b9b38",
+    "state_searched": "WA",
+    "listed_state": "CA",
+    "name1": "Mission Connection Healthcare",
+    "city": "San Juan Capistrano",
+    "release": "read 2026-12-18",
+    "source_file": "findtreatment_exportsAsJson_v2_WA_mh_2026-12-18.json",
+    "also_returned_by_listed_state_search": false
+   },
+   {
+    "record_id": "d9a8ce5bdd49660b2eaa0c1bdee62f7677d5c19ee52dd5c24531e640480bb089",
+    "state_searched": "WA",
+    "listed_state": "VA",
+    "name1": "Mission Connection",
+    "city": "Arlington",
+    "release": "read 2026-12-18",
+    "source_file": "findtreatment_exportsAsJson_v2_WA_mh_2026-12-18.json",
+    "also_returned_by_listed_state_search": false
+   }
+  ]
+ },
+ "national": {
+  "jurisdictions_read": 51,
+  "listings": 13447,
+  "distinct_name_address_entities_summed": 13365,
+  "address_match_rows": 626,
+  "listings_matched": 623,
+  "ccns_matched": 556,
+  "listings_matching_more_than_one_ccn": 3,
+  "rows_listing_another_state": 18,
+  "read_2026_12_20_manifest_sha256": "84f17c676c7d5839cca7c5975c3fe81adf22fc6906611a229b6a24a54613627f"
+ }
+}
