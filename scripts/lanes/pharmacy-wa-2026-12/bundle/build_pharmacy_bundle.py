@@ -4,7 +4,9 @@
 Alexander, 2026-12-20 18:31 UTC, with the elder-care v24 public PDF: "All lanes should be like this."
 The bundle reads only the published, pinned lane release files (each built and graded on its own key)
 plus the CMS provider list for facility names and eCFR text for the law. Key:
-WA_PHARMACY_BUNDLE_KEY_v0.1.json, written before this file.
+WA_PHARMACY_BUNDLE_KEY_v0.2.json, written before this version (v0.1 before v1).
+v2 (0.2.0): count words agree with their number; each prescriber's roles grouped by facility, start dates in
+Appendix C of the readable view; every input pin enforced, the eCFR sections included. Same records as v1.
 
 Usage: python3 -I build_pharmacy_bundle.py <pharmacy-lane dir> <export-format tools dir> <out_dir>
 """
@@ -15,8 +17,9 @@ L, TOOLS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, TOOLS)
 import bundle_core as bc  # noqa: E402
 
-BUILDER_VERSION = '0.1.0'
-NAME = 'wa-pharmacy-lane-2026-12-v1'
+BUILDER_VERSION = '0.2.0'
+NAME = 'wa-pharmacy-lane-2026-12-v2'
+SUPERSEDES = 'e0472b183690bdcb398b7e98c515b818fec81905d1cd9c632532885c4a405498'  # v1 seal
 P = lambda *a: os.path.join(L, *a)
 b = bc.Bundle(NAME, os.path.abspath(__file__), 'pharmacy.wa_lane_bundle', BUILDER_VERSION,
               {'state': 'WA', 'domain': 'pharmacy', 'what': 'drug records: prescribers, drug-company payments, prescriber owner roles, nursing-home and hospital drug citations, Medicaid drug spending, state controlled-substance dispensing'})
@@ -25,6 +28,7 @@ n = lambda v: int(v) if v not in ('', None) else 0
 dec = lambda v: Decimal(v) if v not in ('', None) else Decimal(0)
 f0 = lambda v: f'{v:,}'
 money = lambda v: f'${Decimal(v):,.2f}'
+pl = lambda v, one, many: f'{f0(v)} {one if v == 1 else many}'
 
 # documents ------------------------------------------------------------------
 DOCS = [
@@ -58,11 +62,14 @@ for d_ in ('industry-payments', 'owner-id-bridge', 'medicaid-sdud', 'wa-pmp', 'h
 b.doc('readme_nursing-homes', P('wa-2026-12-v2', 'nursing-homes', 'README.md'), 'pharmacy lane release README (method, limits, key and grade)', 'Luminari pharmacy lane', 'pharmacy-lane/wa-2026-12-v2/nursing-homes/', '2026-12', '2026-12-20')
 ECFR = {'483.45': ('raw-inputs/2026-12/ecfr/ecfr-title-42-2026-12-07-483.45.xml', 'e24254de6db6c6aec75f9d19203a075a335f075621cccf72062b16dc515aca43'),
         '483.10': ('raw-inputs/2026-12/ecfr/ecfr-title-42-2026-12-07-483.10.xml', 'ae696e16c7d807363526d496288a766b1e88883121a8b9e4b363c51c71a9487e'),
-        '482.25': ('wa-2026-12-v1/hospitals/reference/ecfr-title-42-2026-12-07-482.25.xml', '329466efe48875b5bcd9e80fda1ef9e90fdc6e48a7a2c34bb0c2b7a6cc8a8b2b')}
+        '482.25': ('wa-2026-12-v1/hospitals/reference/ecfr-title-42-2026-12-07-482.25.xml', '329466efe4880cf9e5b53ca4bb6e4cfc30c57d9aae4af5dc4a3df8cef17fc5cd'),
+        # v2: the other two hospital drug provisions the key pins (482.23(c) nursing drug administration, 485.635 critical access hospitals); sources for finding F03
+        '482.23': ('wa-2026-12-v1/hospitals/reference/ecfr-title-42-2026-12-07-482.23.xml', 'bd3f0305c08af887ca9af90788d27189d5d695aff6c6031815d1a05796565194'),
+        '485.635': ('wa-2026-12-v1/hospitals/reference/ecfr-title-42-2026-12-07-485.635.xml', '8f31e77e80f2864bcba80ebbbb50b78766f6239163359945e8631022ba4be10b')}
 TXT = {}
 for sec, (rel, pin) in ECFR.items():
     b.doc('ecfr_' + sec, P(rel), 'eCFR title 42 section, versioner API point-in-time 2026-12-07', 'Office of the Federal Register (eCFR)',
-          f'https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-42.xml?section={sec}', '2026-12-07', '2026-12-20', expect_sha=None)
+          f'https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-42.xml?section={sec}', '2026-12-07', '2026-12-20', expect_sha=pin)
     TXT[sec] = bc.markup_text(P(rel))
 D = lambda k: f'[D:{S(b.doc_by_key[k])}]'
 RULE = 'whitespace-collapsed text of the eCFR XML with tags removed must contain the quote exactly'
@@ -273,9 +280,25 @@ def pres_line(k):
         v, med = r[m], r['wa_specialty_median_' + m]
         if v != '' or med != '':
             vals.append(f"{label} {v if v != '' else 'blank (count under 11 or none)'} beside the WA {r['Prscrbr_Type']} median {med if med != '' else 'blank'}")
-    pay_ = (f"{f0(n(r['general_payment_records']))} general payment records, {money(dec(r['general_payment_total_usd']))} from {r['general_paying_companies']} companies"
+    pay_ = (f"{pl(n(r['general_payment_records']), 'general payment record', 'general payment records')}, {money(dec(r['general_payment_total_usd']))} from {pl(n(r['general_paying_companies']), 'company', 'companies')}"
             if n(r['general_payment_records']) else 'no general payment record')
     return name, pay_, vals
+def roles_by_facility(rows, with_state):
+    """Each facility once, in CCN order, with every role CMS lists there (role code order). Start dates are in Appendix C."""
+    by = collections.defaultdict(list)
+    for r in rows:
+        by[r['facility_ccn']].append(r)
+    grp = {}   # facilities with the same published name, state and roles share one phrase, CCNs listed in order
+    for c in sorted(by):
+        rr = sorted(by[c], key=lambda r: (r['role_code'], r['role_text']))
+        roles = tuple(dict.fromkeys(r['role_text'] for r in rr))
+        grp.setdefault((rr[0]['facility_name_as_published'], rr[0]['facility_enrollment_state'], roles), []).append(c)
+    out = []
+    for (fn, stt, roles), ccns in sorted(grp.items(), key=lambda x: x[1][0]):
+        rt = roles[0] if len(roles) == 1 else ', '.join(roles[:-1]) + ' and ' + roles[-1]
+        cc = ('CCN ' if len(ccns) == 1 else 'CCNs ') + ', '.join(ccns)
+        out.append(f"{rt} at {fn} ({stt + ', ' if with_state else ''}{cc})")
+    return '; '.join(out)
 synopsis = [
     '# Washington pharmacy lane, what public records show', '',
     f"Scope: Washington's drug records: who prescribes, what drug companies pay prescribers, which prescribers also own or run care facilities, the drug citations at nursing homes and hospitals, what Medicaid pays for, and what pharmacies dispense. {D('payments')} {D('nh')} {D('hosp')}",
@@ -301,8 +324,7 @@ both = sorted(set(f04_n) & set(f05_n))
 synopsis.append(f"- {len(both)} prescribers are in both: an owner or control role at a facility with a drug citation, and drug-company payments. Their names follow as CMS lists them, in NPI order; being in both is a fact about the record, not a judgment of the person. {F('F04')} {F('F05')}")
 for k in both:
     name, pay_, vals = pres_line(k)
-    roles = sorted({(r['facility_name_as_published'], r['facility_ccn'], r['role_text']) for _, r in OWN[k] if r['facility_ccn'] in cited})
-    rs = '; '.join(f"{rt} at {fn} (CCN {c})" for fn, c, rt in roles)
+    rs = roles_by_facility([r for _, r in OWN[k] if r['facility_ccn'] in cited], with_state=False)
     synopsis.append(f"- {name} ({P_ROW[k]['Prscrbr_Type']}, {P_ROW[k]['Prscrbr_City']}, NPI {k}): {rs}; {pay_}. [R:{S(PRES[k])}] {F('F04')} {F('F05')}")
 synopsis += ['', '## 3. Medicaid and state dispensing', '',
     f"- DOH's \"Anabolic Stimulant\" class jumps to {f0(anq['2026Q2'])} records in 2026Q2, beside {f0(min(pre.values()))} to {f0(max(pre.values()))} a year before 2026; DOH's file gives no reason. {F('F07')}",
@@ -376,11 +398,12 @@ for c, xs in sorted(HO.items()):
     fin.append(f"| {c} | {fl['Facility Name']} | {fl['Hospital Subtype']} | {fl['City']} | {len(xs)} | {sum(1 for _, x in xs if x['Hospital Subtype'] == 'Psychiatric')} | {rtok([r for r, _ in xs], 2)} |")
 for k, ids in (('F04', f04_n), ('F05', f05_n)):
     fin += finding_head(k, FT[3 if k == 'F04' else 4][1])
-    fin += ['', '### The prescribers, in NPI order, with their own numbers beside the WA median for their specialty', '']
+    fin += ['', '### The prescribers, in NPI order, with their own numbers beside the WA median for their specialty', '',
+            f"_Roles are grouped by facility, each facility once. The date each role began, and every role in full, are in the readable view's Appendix C and in the owner-role records. {D('owners')}_", '']
     for npi in ids:
         name, pay_, vals = pres_line(npi)
         xs = OWN[npi] if k == 'F04' else [(rid, r) for rid, r in OWN[npi] if r['facility_ccn'] in cited]
-        rs = '; '.join(f"{r['role_text']} at {r['facility_name_as_published']} ({r['facility_enrollment_state']}, CCN {r['facility_ccn']}, since {r['association_date'] or 'date not given'})" for _, r in sorted(xs, key=lambda x: (x[1]['facility_ccn'], x[1]['role_code'])))
+        rs = roles_by_facility([r for _, r in xs], with_state=True)
         cit = ''
         if k == 'F05':
             ccns = sorted({r['facility_ccn'] for _, r in xs})
@@ -418,7 +441,7 @@ for k, title in FT:
 
 reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec, 'report/02-findings.md': fin,
            'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
-res = b.write(OUT, reports, {'supersedes': None, 'key': 'WA_PHARMACY_BUNDLE_KEY_v0.1.json',
+res = b.write(OUT, reports, {'supersedes': SUPERSEDES, 'key': 'WA_PHARMACY_BUNDLE_KEY_v0.2.json',
                              'visibility_rule': "public by default; admin where an item rests on a single piece of evidence (here: nursing-home passages read wholly or partly by OCR, reason ocr_only). Alexander, 2026-12-19 09:21 UTC."},
               extra_files={'data/records_spine.json': sorted(spine, key=lambda x: x['record_id'])})
 meta_p = os.path.join(OUT, 'export_meta.json')

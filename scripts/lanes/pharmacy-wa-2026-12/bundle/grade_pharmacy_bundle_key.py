@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grade a built WA pharmacy-lane bundle against WA_PHARMACY_BUNDLE_KEY_v0.1.json.
+"""Grade a built WA pharmacy-lane bundle against WA_PHARMACY_BUNDLE_KEY_v0.1.json or v0.2.json (v0.2 adds X16-X19).
 
 Usage: python3 -I grade_pharmacy_bundle_key.py <key.json> <bundle_dir> [--public <public.html>] [--admin <admin.html>]
 Reads only; prints one line per check and a total. Exit 0 when every check passes.
@@ -150,6 +150,39 @@ if '--public' in opt:
 chk('X14', not hits, hits[:5])
 cu = all(f['count'] == len({R[r]['entity_id'] for r in f['record_ids']}) for f in finds)
 chk('X15', cu and all(c for c_, c, _ in res if c_ in MAP), 'count-unit and exact entity lists')
+
+# v0.2 traps (key v0.2 and later)
+if 'X16' in k['traps']:
+    allrep = '\n'.join(rep.values())
+    UNITS = r'(companies|records|general payment records|homes|hospitals|prescribers|roles|facilities|citations|quarters|passages|statements|NDC-quarters)'
+    bad16 = re.findall(r'(?<![\d,.$])\b1 ' + UNITS + r'\b', allrep)
+    for nm in ('--public', '--admin'):
+        if nm in opt:
+            # the readable view's own words only: the appendices print inspectors' words verbatim ("1 of 1 records reviewed")
+            bad16 += re.findall(r'(?<![\d,.$])\b1 ' + UNITS + r'\b', plain(opt[nm]).split("Appendix A. The inspectors' own words")[0])
+    chk('X16', not bad16, bad16[:5])
+if 'X17' in k['traps']:
+    lines = [l for l in rep['00-synopsis.md'].splitlines() if re.search(r'NPI \d{10}\)', l)]
+    for sct in re.split(r'\n## ', rep['02-findings.md']):
+        if sct.startswith('Prescribers with'):
+            lines += [l for l in sct.splitlines() if l.startswith('- ') and re.search(r'NPI \d{10}\)', l)]
+    ccn_of = lambda l: [c for m in re.findall(r'CCNs? ([\w, ]+?)\)', l.split(' Drug citations there:')[0]) for c in m.split(', ')]
+    dup = [l[:60] for l in lines if len(ccn_of(l)) != len(set(ccn_of(l)))]
+    dated = [l[:60] for l in lines if re.search(r'\bsince \d', l)]
+    rows = {}
+    for nm in ('--public', '--admin'):
+        if nm in opt:
+            t = open(opt[nm], encoding='utf-8').read()
+            ap = t.split('Appendix C.', 1)[1] if 'Appendix C.' in t else ''
+            rows[nm] = len(set(re.findall(r'\[R:([0-9a-f]{12})\]', ap)))
+    ok17 = lines and not dup and not dated and rows and all(v == len(own) for v in rows.values())
+    chk('X17', ok17, f'{len(lines)} prescriber lines; repeated facility {len(dup)}; dated {len(dated)}; Appendix C roles {rows}')
+if 'X18' in k['traps']:
+    chk('X18', man.get('supersedes') == k['supersedes']['seal'], man.get('supersedes'))
+if 'X19' in k['traps']:
+    dsha = {d['doc_id']: d['file_name'] for d in J('data/documents.json')}
+    miss19 = [n_ for n_, v in k['inputs'].items() if isinstance(v, dict) and v.get('sha256') and dsha.get(v['sha256']) != os.path.basename(v['path'])]
+    chk('X19', not miss19, f'{len(k["inputs"])} pinned inputs; not registered as pinned: {miss19}')
 
 for cid, ok, det in res:
     print(f"{cid:>4} {'PASS' if ok else 'FAIL'}  {det}")
