@@ -1,0 +1,279 @@
+{
+ "fingerprint": "c0e31bbc6071a814106c116f67f3e925",
+ "rows": 54,
+ "current": 53,
+ "files": 494,
+ "bytes": 412161735,
+ "per_folder": {
+  "ak-housing-federal-2026-12-v1": [
+   8,
+   865654,
+   "e1351342d16a1831f10fc3b7452fba015df33c7adb51d7a47b146aaeaef2675c"
+  ],
+  "al-housing-federal-2026-12-v1": [
+   8,
+   3205243,
+   "020d1c12be239db288ce75c2863214f89ad00941369d6240e83087ce23e4b5fb"
+  ],
+  "ar-housing-federal-2026-12-v1": [
+   8,
+   2252541,
+   "a58e1e538c54894176618cfa25d935dc64bb40f2458fb1c034df2b7e3f50bedb"
+  ],
+  "az-housing-federal-2026-12-v1": [
+   8,
+   3181446,
+   "c20208e20ba87bda9f8898a685f2e0a305189582544a3f623de8871107138181"
+  ],
+  "ca-housing-federal-2026-12-v1": [
+   8,
+   18597980,
+   "18417c9e2590be35c3d90be89f1cb8b7b4aeae538faab5ec7c0fa5eea2ce220f"
+  ],
+  "co-housing-federal-2026-12-v1": [
+   8,
+   3358184,
+   "946bcc1ef17d3f108615921255fde2634d287b4b623b0ea788bc8493affa7d5e"
+  ],
+  "ct-housing-federal-2026-12-v1": [
+   8,
+   2744760,
+   "2c5bdf4e49a1f11889a02f4cf10bc54b8fab394ce03f2410ac29068219da82c1"
+  ],
+  "dc-housing-federal-2026-12-v1": [
+   8,
+   1649453,
+   "a4b478fbadec0fa90d536ba6541ac158631e2646ae7c085dfd94d0370988f46a"
+  ],
+  "de-housing-federal-2026-12-v1": [
+   8,
+   1323649,
+   "d9efe4538bb7dd0b72a56cd8ac5105bfbf349a6d28984fa1e00d4905e833ee72"
+  ],
+  "fl-housing-federal-2026-12-v1": [
+   8,
+   11325682,
+   "b6ee4a3bba3da68f0cde4d038a0bc557429b81a030ed4c0232b3799bffdd7437"
+  ],
+  "ga-housing-federal-2026-12-v1": [
+   8,
+   7511551,
+   "aac05f95a3daa3f783076f5607f0e31daa7e488bbf52126b4a0e459b7818b4fa"
+  ],
+  "hi-housing-federal-2026-12-v1": [
+   8,
+   1139501,
+   "0b11e2d245340d42065745ce3012ad2458ab6499f3cca3012b74f0209c46c59d"
+  ],
+  "ia-housing-federal-2026-12-v1": [
+   8,
+   1801154,
+   "3a2559873afea6dc6ad0f9cd1639481d43464288b7ba4b8645f26499fa868c9d"
+  ],
+  "id-housing-federal-2026-12-v1": [
+   8,
+   1229019,
+   "8f1854fd877e674af844ddd93943517752df0a8b74a2da168892b90e53552776"
+  ],
+  "il-housing-federal-2026-12-v1": [
+   8,
+   6702777,
+   "6ae03d32d747b428b4e3886ab5569b9c968a6de5ec8232b19cd29ca6aa2778f4"
+  ],
+  "in-housing-federal-2026-12-v1": [
+   8,
+   3221698,
+   "0dc9f626661febde8fa36c86eef3c74fabe5aeb84ca3af99ac2fecf5e8217a06"
+  ],
+  "ks-housing-federal-2026-12-v1": [
+   8,
+   2161778,
+   "8e8ae03c13808fb8b876c7206da488cf0a9f10ace7a5077ee82ae19f7deb2c05"
+  ],
+  "ky-housing-federal-2026-12-v1": [
+   8,
+   2775184,
+   "c55957a3bf546fb3b5c49d9cf0fc36d9c950352333061d8517add3defd093b37"
+  ],
+  "la-housing-federal-2026-12-v1": [
+   8,
+   2941734,
+   "1d1ef3ddb29e6713d01c885106ac4c90454a1f058ed851a1fc531b25fa4645f0"
+  ],
+  "ma-housing-federal-2026-12-v1": [
+   8,
+   4555600,
+   "02f502577e0c5126998a4f861cf11ec7bb383ee36b8e717f536cb2280a6f0fd4"
+  ],
+  "md-housing-federal-2026-12-v1": [
+   8,
+   5482451,
+   "f20f3f4f8bb14addc4a2570946d64aee586ca1a69e2cb6f71d82a5873ace0974"
+  ],
+  "me-housing-federal-2026-12-v1": [
+   8,
+   1672953,
+   "46135d11a3c4921311771b1a8fb817e35c7162d6f59105e77fcf6680106ef2a8"
+  ],
+  "mi-housing-federal-2026-12-v1": [
+   8,
+   4789870,
+   "ea24a3978676dcac1d48da920e3d3538f86ad3333ff3f5d188c6d3932af26e75"
+  ],
+  "mn-housing-federal-2026-12-v1": [
+   8,
+   3534148,
+   "f9fb16348d9f5837cde6f749082d8cf8a0556518a4ab78ac0f8b002b579aaa33"
+  ],
+  "mo-housing-federal-2026-12-v1": [
+   8,
+   3979164,
+   "937c74de3187ff700c9a964a7136c71eb79d91661fd28a0a502f94eb68b26188"
+  ],
+  "ms-housing-federal-2026-12-v1": [
+   8,
+   2435815,
+   "869f99daecc62a99f03603a3cd487fc7b669f9ffec3471630d615bbbcf3b0e34"
+  ],
+  "mt-housing-federal-2026-12-v1": [
+   8,
+   1099631,
+   "6bfdd7c811f9f2b3636a14167f2041ee37895a1f872be3ee2b61158e9a2bcaf6"
+  ],
+  "nc-housing-federal-2026-12-v1": [
+   8,
+   6138175,
+   "fba80244c25cbebd05faf7195393d7f116747a160e9aabba1f81935fbe420776"
+  ],
+  "nd-housing-federal-2026-12-v1": [
+   8,
+   1119199,
+   "dc92a1421dcd01065a4d25126d25917adc05791a55711950e37d523309dafd07"
+  ],
+  "ne-housing-federal-2026-12-v1": [
+   8,
+   1593621,
+   "38b640bf82403870158be37c74b9587721239719b77f51d55aa011f7b035396f"
+  ],
+  "nh-housing-federal-2026-12-v1": [
+   8,
+   1610305,
+   "a38e745e4637e20303180efa6814b50604be10dfd35622821581b16ffe4b52ac"
+  ],
+  "nj-housing-federal-2026-12-v1": [
+   8,
+   6291184,
+   "c5d49fe075a9506eef2a047bdb95f6d6d2b0015ee7de6a0581752a045b55aa24"
+  ],
+  "nm-housing-federal-2026-12-v1": [
+   8,
+   1471870,
+   "585431041cb715238d8285114db564d45450d02aaa2e14006ad652294c95d121"
+  ],
+  "nv-housing-federal-2026-12-v1": [
+   8,
+   1778454,
+   "cbc6c75fcec06b2956ebb1e7d64c9f281d1a30ad18ae717f36c1fdf45a11608c"
+  ],
+  "ny-housing-federal-2026-12-v1": [
+   8,
+   10036187,
+   "d0443343f0d4cb5ab566da227fece885adf80bf4f76634df16b9681e6bb823d4"
+  ],
+  "oh-housing-federal-2026-12-v1": [
+   8,
+   6725681,
+   "ee5c9987199f58615d8f2020e98b67adf763b0cb614ecdc778a41f169a6bd1f2"
+  ],
+  "ok-housing-federal-2026-12-v1": [
+   8,
+   2199847,
+   "7507d7753464be8b3a92338c392d3bec44791d6a803c0aff1a6dc88a626f52ca"
+  ],
+  "or-housing-federal-2026-12-v1": [
+   8,
+   2579796,
+   "159034c419ca2be468e0b800e262699a4fdff56bd5e23b984946ceba555ad566"
+  ],
+  "pa-housing-federal-2026-12-v1": [
+   8,
+   7093314,
+   "0e649fdc756cef99bcb24bc272433a3bd4aa45889a8179a0830f40a9824bf0af"
+  ],
+  "pr-housing-federal-2026-12-v1": [
+   8,
+   1225692,
+   "289bfc8e43a2c2a517496922b1a1660045c9c1750fa5679443f977bfcae0cb02"
+  ],
+  "ri-housing-federal-2026-12-v1": [
+   8,
+   1473109,
+   "69b0f2245f05e8968e06ca8d2899b40af39ce00ba64df27e741c4a6b5fb7b08d"
+  ],
+  "sc-housing-federal-2026-12-v1": [
+   8,
+   3206899,
+   "2bdbf26c0d10d7ab70f4bfc89d10c8e96c14c4464cebc8caae522b48aad41331"
+  ],
+  "sd-housing-federal-2026-12-v1": [
+   8,
+   1280597,
+   "6777e7e2083f36d507388c8e4c458834da5bc75b9be91aca189eb201b7b8024b"
+  ],
+  "tn-housing-federal-2026-12-v1": [
+   8,
+   4084090,
+   "dc1a96235deb7efbd04b9d77bdcf99144293def350fc13e608c18116cb8d0ca9"
+  ],
+  "tx-housing-federal-2026-12-v1": [
+   8,
+   9548971,
+   "10e0ba02bcebfbcd5095e098cc99c46ba005681913d77cb3a43fc248e3f18dd9"
+  ],
+  "us-housing-federal-2026-12-v1": [
+   23,
+   224606,
+   "e0770bb492e81b9e87ec6d4ebf960162cc1b035a488b2a5599165c30ad9384ce"
+  ],
+  "ut-housing-federal-2026-12-v1": [
+   8,
+   1516522,
+   "da7e33c58a5522ab2218e0b1ba0e99f9feba55a0603f7fe46b7f3de6c9bf85ae"
+  ],
+  "va-housing-federal-2026-12-v1": [
+   8,
+   5009885,
+   "2a5e1dd28b7a0368804bd00d7ffaedee26b9df48861b6eed5518b1fccb91ad37"
+  ],
+  "vt-housing-federal-2026-12-v1": [
+   8,
+   1094526,
+   "2a2b847c676b72c646fbc2825e656fe0f23b352489780273ab445f456d31039c"
+  ],
+  "wa-housing-2026-12-v1": [
+   31,
+   111693985,
+   "c3f552589161bc2cfa1b9441f8bd5d5a86b34972e813e791763b79932d4804b0"
+  ],
+  "wa-housing-2026-12-v2": [
+   32,
+   111771915,
+   "2d122d7cc98e742ced63d1290e8621f1ce0e0d492c230659ee93e51db8d8e898"
+  ],
+  "wi-housing-federal-2026-12-v1": [
+   8,
+   3500892,
+   "ff210afcb88e71da381c72fb95eb22e09bb92d01c292edbb953eb152e077a8f2"
+  ],
+  "wv-housing-federal-2026-12-v1": [
+   8,
+   1511447,
+   "7ab19039b7152c91586f6d15a76c354475598167a308eda7c9059dab5b873a8f"
+  ],
+  "wy-housing-federal-2026-12-v1": [
+   8,
+   842346,
+   "9a9def05db69adae18e93a347e434b9c80ee9c2cf866ed12d5aa77b755a80790"
+  ]
+ }
+}

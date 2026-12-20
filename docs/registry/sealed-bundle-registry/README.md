@@ -43,6 +43,27 @@ the bundles themselves are untouched).
   `05-insert-housing-rows.sql`, `dryrun-05.sql`, `UNDO-05-housing-rows.sql`, `bucket-recheck-05.sql` (the read-only
   recheck, run on the Lighthouse project), `intended-rows-05.json`.
 
+- 2026-12-20 20:4x UTC, housing in the v24 packet format (file 12): 53 new current rows and 53 earlier rows marked
+  superseded (never deleted), after the backup thread read all 53 folders back in the bucket (20:33 UTC note: 409
+  files, 319,230,067 bytes, 409 of 409 hashed against housing-lane/national-2026-12-v2/placement-record.json) and my
+  own storage.objects recheck at 20:35 UTC (fingerprint 39a7c7d551efa54c85cff4f7f9fd615c, equal to the placement
+  record). Current: wa-housing-2026-12-v3 (supersedes v2), the 51 <st>-housing-federal-2026-12-v2 (each supersedes
+  its v1) and us-housing-federal-2026-12-v2 (supersedes v1, pins the 52 member seals). Before: 54 housing rows,
+  fingerprint c0e31bbc6071a814106c116f67f3e925 (checked live). The dry run returned 107 rows with md5
+  073df2cfdc5375099f5063353066b127 and rolled back; the live write checked the same values inside its transaction.
+  Checked after: 107 housing rows (53 current, 54 superseded), the same fingerprint; the answer-key, builder, notes
+  and read-back text of the 53 new rows matched the file's own text by md5; mental health rows untouched (390, 54
+  current). Files: `12-housing-v24-rows.sql`, `dryrun-12-housing-v24.sql`, `UNDO-12-housing-v24-rows.sql` (removes the
+  53 new rows and sets the 53 earlier rows back to current), `intended-rows-12-housing.json`,
+  `housing-rows-before-12.json`, `make_registry_sql_12_housing.py` (generator).
+  Correction: I first saved these as number 06, which mental health had already used, and my `dryrun-06.sql`
+  overwrote theirs at 20:34 UTC. Their file was put back at 20:4x UTC from Atlas main (commit e6d2469); its md5
+  a2efbf0b0a41f955b801b84eb40e95f4 equals the bucket copy swept at 15:54 UTC, so it is byte for byte the original.
+  The copies still named `06-housing-v24-rows.sql`, `UNDO-06-housing-v24-rows.sql`, `intended-rows-06.json`,
+  `housing-rows-before-06.json` and `make_registry_sql_06.py` are the same bytes as the 12 files; the 12 names are
+  the record. Housing file names carry the word housing from now on, so a shared number can't overwrite another
+  lane's file.
+
 ## For other lanes
 
 Insert one row per sealed bundle folder: `bundle_name` (folder name), `lane`, `jurisdiction` (two capital
