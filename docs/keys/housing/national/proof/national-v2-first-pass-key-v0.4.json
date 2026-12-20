@@ -1,0 +1,264 @@
+{
+ "what": "The first v2 pass of the 51 slices (named key v0.4), graded against key v0.4 with the grader and renderer of that time. Kept as the record of what that pass found; those bundles were rebuilt naming key v0.5 and were never placed.",
+ "grades": {
+  "AK": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "AL": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "AR": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "AZ": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "CA": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "CO": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "CT": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "DC": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "DE": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "FL": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "GA": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "HI": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "IA": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "ID": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "IL": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "IN": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "KS": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "KY": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "LA": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "MA": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "MD": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "ME": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "MI": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "MN": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "MO": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "MS": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "MT": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "NC": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "ND": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "NE": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "NH": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "NJ": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "NM": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "NV": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "NY": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "OH": {
+   "passed": 96,
+   "of": 97,
+   "failed": [
+    "XV_SPOT"
+   ]
+  },
+  "OK": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "OR": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "PA": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "PR": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "RI": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "SC": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "SD": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "TN": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "TX": {
+   "passed": 96,
+   "of": 97,
+   "failed": [
+    "ENT"
+   ]
+  },
+  "UT": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "VA": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "VT": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  },
+  "WI": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "WV": {
+   "passed": 97,
+   "of": 97,
+   "failed": []
+  },
+  "WY": {
+   "passed": 95,
+   "of": 95,
+   "failed": []
+  }
+ }
+}

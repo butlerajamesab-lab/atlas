@@ -34,6 +34,7 @@ Each state profile states what it leaves out (Washington: Seattle property conta
 descriptions, the AG category for complaints against tenants, AG business street lines, ZIP and geocode).
 
 Usage: python3 -I build_housing_bundle.py <inputs_dir> <manifest_inputs.json> <out_dir> --state <two-letter code> [--answer-key <key id>]
+                                          [--supersedes "<folder> (seal <sha256>)"]
 
 0.4.0 (2026-12-20, for the national slices; written after US_HOUSING_FEDERAL_SLICE_KEY v0.1 was committed): T03 lists any
 contract status other than Active / Expired / Pending; T13 and f1 name every contract of a property scored 30 or less
@@ -53,6 +54,16 @@ A finding resting on a single record is admin-only, so the synopsis (public in b
 59-score line in 5 jurisdictions). Transactions after an inspection are listed in the key's stated order (action date, award ID,
 obligation), not in the order the API listed same-day ties (Texas and West Virginia have such ties). Washington has none
 of these and builds exactly as before.
+
+0.5.0 (2026-12-20, after Alexander asked every lane to match the elder-care v24 readable edition, 18:31 UTC; written after
+WA_HOUSING_BUNDLE_KEY_v0.4.json was committed, atlas 6396342): adds T24 (how many HUD Section 8 properties carry each kind of
+linked record) and a sealed data/cross_vector.json, the vectors side by side: one row per property in property_id order with
+its contracts, HUD's published score, owner and agent as HUD lists them, award records found by contract number and the
+address-only matches (admin, shared detail, not identity); the property set of every finding whose records point to a
+property; and the overlap of every pair of those findings, zeros included. Nothing is added up into a rating, and a
+property's findings are listed by name, never counted. --supersedes names the edition a state without a profile replaces.
+Every other data file and report is built as 0.4.1 built it, apart from report 01, which lists T24 with the other totals, and the
+synopsis's opening line, which now says the readable editions print its codes small and grey (they used to leave them out).
 """
 import collections, csv, datetime, hashlib, html, importlib, json, os, re, subprocess, sys, types
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -65,6 +76,9 @@ _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
     _i = _argv.index('--answer-key'); ANSWER_KEY_ARG = _argv[_i + 1]; del _argv[_i:_i + 2]
+SUPERSEDES_ARG = None
+if '--supersedes' in _argv:
+    _i = _argv.index('--supersedes'); SUPERSEDES_ARG = _argv[_i + 1]; del _argv[_i:_i + 2]
 if len(_argv) != 5 or _argv[3] != '--state' or not re.fullmatch(r'[A-Z]{2}', _argv[4]):
     raise SystemExit(__doc__)
 IN, MANI, OUT, ST = _argv[0], _argv[1], _argv[2], _argv[4]
@@ -149,6 +163,20 @@ if ANSWER_KEY_ARG:
     if PROFILE is not GenericProfile:
         raise SystemExit('--answer-key is for a state without a profile; a profile names its own key')
     GenericProfile.ANSWER_KEY = ANSWER_KEY_ARG
+if SUPERSEDES_ARG:
+    if PROFILE is not GenericProfile:
+        raise SystemExit('--supersedes is for a state without a profile; a profile names the edition it supersedes')
+    if not re.fullmatch(r'[a-z0-9-]+ \(seal [0-9a-f]{64}\)', SUPERSEDES_ARG):
+        raise SystemExit('--supersedes takes "<folder> (seal <sha256>)"')
+    GenericProfile.SUPERSEDES = SUPERSEDES_ARG
+    # the title names the edition, as Washington's does: superseding a -v1 folder makes this the second version
+    _vn = re.search(r'-v(\d+) \(seal', SUPERSEDES_ARG)
+    _ord = {1: 'second', 2: 'third', 3: 'fourth', 4: 'fifth'}.get(int(_vn.group(1))) if _vn else None
+    if not _ord:
+        raise SystemExit('--supersedes: the folder must end in -v1 to -v4')
+    GenericProfile.TITLE = GenericProfile.TITLE.replace(' (state and city', f', {_ord} version (state and city', 1)
+    assert f'{_ord} version' in GenericProfile.TITLE
+    GenericProfile.EDITION += f', {_ord} version'
 plural = lambda n, one, many: one if n == 1 else many
 
 # Optional national pieces: each needs a per-state pull; one not pulled yet becomes a gap, never a 0
@@ -157,7 +185,7 @@ HAS_CFPB = f'cfpb_{st}_mortgage.csv' in M
 HAS_HMDA = all(f'hmda_{k}_{st}_{y}.json' in M for k in ('filers', 'agg') for y in ('2025', '2024'))
 HIST = sorted(f for f in M if re.fullmatch(r'usa_([A-Z0-9]+)_all_years\.json', f))
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.4.1',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.5.0',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -594,6 +622,45 @@ if HAS_HMDA:
            + '. Both are carried as published; no reason is given in either'), ['hmdaa25', 'hmdaf25'],
           split={'lenders': h['lenders'], 'originated': h['by_action']['1'], 'denied': h['by_action']['3']})
 
+# ── T24 (0.5.0): how many Section 8 properties carry each kind of linked record ─────
+# the state profile's address-only streams, each with its T24 name and the document its other side comes from
+ADDR_T24 = {'seattle_lt_hud_address_match': ('with_seattle_landlord_tenant_address_match_shared_detail', 'code',
+                                             'a Seattle LandLord/Tenant code record at the same address text (shared detail, not identity)')}
+p_con = collections.defaultdict(list)
+for c in st_cons:
+    p_con[c['property_id']].append(c['contract_number'])
+p_aw = collections.defaultdict(list)
+for a, rid in aw_by_id.items():
+    p_aw[b.rec_by_id[rid]['fields']['property_id']].append(a)
+p_li = collections.defaultdict(list)
+for k, rid in la_rec.items():
+    for p in b.rec_by_id[rid]['fields']['hud_property_ids']:
+        p_li[p].append(rid)
+p_sd = {s: collections.defaultdict(list) for s in PROFILE.ADDRESS_STREAMS}
+for r in b.records:
+    if r['stream'] in p_sd:
+        for p in r['fields']['hud_property_ids']:
+            p_sd[r['stream']][p].append(r['record_id'])
+for s in p_sd:
+    if s not in ADDR_T24:
+        raise BuildError('no T24 name for the address stream ' + s)
+t24 = {'properties': len(st_pids), 'with_contract_rows': len([p for p in st_pids if p_con.get(p)]),
+       'with_inspection_row': len([p for p in st_pids if p in mf_insp]), 'with_owner_participant_id': len([p for p in st_pids if p in owner_rec]),
+       'with_agent_participant_id': len([p for p in st_pids if p in agent_rec])}
+if HAS_USA:
+    t24['with_award_record_by_contract_number'] = len([p for p in st_pids if p_aw.get(p)])
+t24['with_tax_credit_address_match_shared_detail'] = len([p for p in st_pids if p_li.get(p)])
+for s in p_sd:
+    t24[ADDR_T24[s][0]] = len([p for p in st_pids if p_sd[s].get(p)])
+total('T24', f"{ST} properties on HUD's Section 8 property file, and how many carry each linked record: contract rows; an inspection row; an owner participant ID; "
+      'a management agent participant ID; ' + ('an award record found by contract number; ' if HAS_USA else '')
+      + 'a tax-credit project at the same address text (shared detail, not identity)' + ''.join('; ' + ADDR_T24[s][2] for s in p_sd),
+      t24, 'properties (HUD property_id)',
+      "each property on HUD's Section 8 property file counted once per kind of linked record; contract rows and inspection rows by property_id; owner and agent by "
+      "participant ID on the property row; " + ("award records whose Award ID begins with one of the property's contract numbers followed by '-'; " if HAS_USA else
+      f'award records not pulled for {ST}, so that kind is left out, never counted as 0; ') + 'address matches by the exact-address rule. A property with none of a kind is counted out of that kind.',
+      ['mfprops', 'mfcons', 'mfinsp'] + (['usa'] if HAS_USA else []) + ['lihtc'] + [ADDR_T24[s][1] for s in p_sd])
+
 # ── findings ─────────────────────────────────────────────────────────────
 F = {}
 if len(L30) == 1:
@@ -897,7 +964,7 @@ def r00():
     andj = lambda xs: xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
     held = ["HUD's published inspection scores"] + (['the federal awards tied to their contracts'] if HAS_USA else []) + [f"{STNAME}'s federal tax-credit housing projects"] + SY['scope']
     out = [f'# {STNAME} housing: what public records show', '',
-           '_A plain-language summary of this bundle. Every line ends with the code of the record, document, finding or gap it rests on; the readable editions print it without the codes._', '',
+           '_A plain-language summary of this bundle. Every line ends with the code of the record, document, finding or gap it rests on; the readable editions print the codes small and grey._', '',
            '## Scope', '',
            f"- The {n(t01)} {STNAME} rental properties that hold a HUD rent assistance contract ({n(t02)} homes), and who owns and manages each one as HUD lists them. "
            f"Beside them: {andj(held)}" + ('; and federal mortgage complaint and home loan counts' if HAS_CFPB and HAS_HMDA else '') + f". {DI('mfprops')} {DI('lihtc')}", '',
@@ -942,12 +1009,13 @@ def r00():
              f"carry HUD's published score of exactly 59. HUD's Inspector General found that most scores of exactly 59 nationally were lowered to 59 by a rule on unit deductions. "
              f"Which {STNAME} scores were lowered can't be told: unit deductions are not published. {FI('f5')}"]) + [
             f"- HUD's published files hold one inspection per property, the latest: {n(TV['T07']['value'])} {STNAME} multifamily inspections and {n(TV['T10']['value'])} public housing "
-            f"inspections. What the inspectors found behind each score is not published. {DI('mfinsp')} {DI('phinsp')} {GI('defic')}", '',
-            f"### Properties named in these inspection findings, in ID order", '',
-            f"| Property or development ID | Name as listed | City | HUD's published score | Inspection date | Owner by HUD owner ID ({ST} properties it holds) | "
-            f"Management agent by HUD agent ID ({ST} properties it runs) | Records ({DI('mfinsp')} {DI('mfprops')}) |", '|---|---|---|---|---|---|---|---|']
+            f"inspections. What the inspectors found behind each score is not published. {DI('mfinsp')} {DI('phinsp')} {GI('defic')}"]
+    # 0.5.0: the table follows the same rule as the lines above. When the score-59 finding rests on a single record it is admin-only, so its
+    # property or development is not listed here either (the v1 slices listed it: found by the national v2 grading, 2026-12-20); a table with
+    # no rows is not printed
+    _f5_admin = _single('f5')
     rows = {}
-    for pid in sorted(set(L30) | set(at59), key=str):
+    for pid in sorted(set(L30) | (set() if _f5_admin else set(at59)), key=str):
         r, rid = mf_insp[pid][0]
         if pid in owner_rec:
             fo, fa = b.rec_by_id[owner_rec[pid]]['fields'], b.rec_by_id[agent_rec[pid]]['fields']
@@ -959,11 +1027,15 @@ def r00():
         else:
             own, agt, cites = 'not on the rent assistance property file, so HUD lists no owner here', 'not listed', RI(rid)
         rows[str(pid)] = f"| {pid} | {r['PROPERTY_NAME']} | {r['CITY']} | {r['INSPECTION_SCORE']} | {r['INSPECTION_DATE']} | {own} | {agt} | {cites} |"
-    for d_ in ph59:
+    for d_ in ([] if _f5_admin else ph59):
         r, rid = [x for x in ph_insp[d_] if pts(x[0]) == 59][0]
         rows[str(d_)] = (f"| {d_} | {r['DEVELOPMENT_NAME']} | {r.get('CITY', '')} | {r['INSPECTION_SCORE']} | {r['INSPECTION_DATE']} | public housing agency {r['PHA_NAME']} ({r['PHA_CODE']}) | "
                          f"not listed for public housing | {RI(rid)} |")
-    out += [rows[k] for k in sorted(rows)]
+    if rows:
+        out += ['', "### Properties named in these inspection findings, in ID order", '',
+                f"| Property or development ID | Name as listed | City | HUD's published score | Inspection date | Owner by HUD owner ID ({ST} properties it holds) | "
+                f"Management agent by HUD agent ID ({ST} properties it runs) | Records ({DI('mfinsp')} {DI('mfprops')}) |", '|---|---|---|---|---|---|---|---|']
+        out += [rows[k] for k in sorted(rows)]
     ct = TV['T04']['property_counts_by_owner_type']
     out += ['', '## 2. Who owns and manages them', '',
             f"- By HUD's owner type, the {n(t01)} properties are held by: " + '; '.join(f"{('type left blank' if k == '(blank)' else k.lower() + ' owners')} {n(v)}" for k, v in sorted(ct.items(), key=lambda x: (x[0] == '(blank)', x[0])))
@@ -1067,6 +1139,108 @@ parts['data/slim_index.json']['visibility']['findings'] = _c(b.findings)
 for r in b.records:
     if r.get('label') == NAMEONLY:
         r['visibility'], r['visibility_reason'] = 'admin', 'name_only'
+
+# ── the vectors side by side (0.5.0): sealed data/cross_vector.json ───────
+PROP_STREAMS = {'hud_mf_inspection', 'hud_mf_contract', 'usaspending_transaction', 'hud_owner_participant', 'hud_mgmt_agent_participant', 'usaspending_award',
+                'lihtc_hud_address_match'} | set(PROFILE.ADDRESS_STREAMS)
+fdef = {f['finding_id']: f for f in b.findings}
+
+
+def fprops(fid):
+    """The HUD property IDs a finding's records point to; public housing developments have no property_id and stay out."""
+    out = set()
+    for rid in fdef[fid]['record_ids']:
+        r = b.rec_by_id[rid]
+        if r['stream'] not in PROP_STREAMS:
+            continue
+        fl = r['fields']
+        if 'hud_property_ids' in fl:
+            out |= set(fl['hud_property_ids'])
+        else:
+            out.add(fl.get('property_id') or fl['PROPERTY_ID'])
+    return out
+
+
+# a finding sits in the grid when at least one of its records points to a property or a public housing development
+GRID = [fid for fid in F.values() if any(b.rec_by_id[r]['stream'] in PROP_STREAMS | {'hud_ph_inspection'} for r in fdef[fid]['record_ids'])]
+OUTSIDE = [fid for fid in F.values() if fid not in GRID and fdef[fid]['record_ids']]
+FSET = {fid: fprops(fid) for fid in GRID}
+NOPROP = {'export.housing.mh_landlord_complaints_without_community_registry': 'the manufactured-home complaints',
+          'export.housing.mortgage_complaints_and_lending_counts': 'the mortgage counts'}
+if any(fdef[f]['definition_id'] not in NOPROP for f in OUTSIDE):
+    raise BuildError('a finding with no property in its records has no phrase for the not-shown list: ' + str([fdef[f]['definition_id'] for f in OUTSIDE]))
+_np = [NOPROP[fdef[f]['definition_id']] for f in OUTSIDE]
+CV_NOT_SHOWN = ['cause: two records side by side do not show that one led to the other',
+                'overlap: findings share properties, so the boxes of the grid are not independent of each other',
+                'shared detail: an address or name match is not proof that two records are the same property or the same owner',
+                'outside HUD: properties outside HUD programs, and parcels, are not in this view']
+if _np:
+    # both phrases are plural nouns ("the mortgage counts"), so the verb is plural whether one or two are named (corrected before
+    # the national v2 run; Washington names both, so its text is unchanged)
+    CV_NOT_SHOWN.append('no property: ' + ' and '.join(_np) + ' carry no HUD property ID, so they sit outside the grid')
+_vid = lambda s_: hashlib.sha256(s_.encode('utf-8')).hexdigest()
+cross = [{'view_id': _vid('view|not_shown'), 'view': 'not_shown', 'not_shown': CV_NOT_SHOWN,
+          'vectors': ['contracts', 'inspection', 'ownership', 'management', 'money'] + ['shared detail (address, not identity)'],
+          'findings_touching_no_property': [fdef[f]['definition_id'] for f in OUTSIDE], 'layer': 'L4'}]
+
+
+def cv_cell(vector, field, value, rids, blank, admin=False):
+    rids = sorted(set(rids))
+    return {'vector': vector, 'field': field, 'value': value if rids else None, 'record_ids': rids, 'blank_reason': '' if rids else blank,
+            'visibility': 'admin' if admin else 'public'}
+
+
+_awblank = (f"no award record whose Award ID begins with one of its contract numbers in the FY2025 search window" if HAS_USA else
+            f'not pulled for {ST}: the USAspending award lookup has not been run for this state')
+for pid in sorted(st_pids, key=int):
+    cons = sorted(p_con.get(pid, []))
+    crs = [con_rec[c] for c in cons]
+    ins = mf_insp.get(pid, [])
+    aws = sorted(p_aw.get(pid, []))
+    fo = b.rec_by_id[owner_rec[pid]]['fields'] if pid in owner_rec else None
+    fa = b.rec_by_id[agent_rec[pid]]['fields'] if pid in agent_rec else None
+    cells = [
+        cv_cell('contracts', "Section 8 contracts on HUD's contract file (contract numbers)", cons, crs, 'no contract row for this property on the contract file'),
+        cv_cell('contracts', 'assisted units, summed over its contracts', sum(int(b.rec_by_id[r]['fields']['assisted_units_count'] or 0) for r in crs), crs,
+                'no contract row for this property on the contract file'),
+        cv_cell('inspection', "HUD's published score, with its protocol and inspection date (HUD's figure, never used to order)",
+                '; '.join(f"{cell(pts(r))} ({r['INSPECTION_PROTOCOL']}, {r['INSPECTION_DATE']})" for r, _ in ins), [rid for _, rid in ins],
+                "no row for this property on HUD's multifamily inspection file dated 04/08/2026"),
+        cv_cell('ownership', 'owner participant ID and name, as HUD lists them',
+                (fo['owner_participant_id'] + ' ' + (fo['owner_organization_name'] or fo['owner_individual_full_name'])) if fo else None,
+                [owner_rec[pid]] if fo else [], 'no owner participant ID on the property row'),
+        cv_cell('management', 'management agent participant ID and name, as HUD lists them',
+                (fa['mgmt_agent_participant_id'] + ' ' + (fa['mgmt_agent_org_name'] or fa['mgmt_agent_full_name'])) if fa else None,
+                [agent_rec[pid]] if fa else [], 'no management agent participant ID on the property row'),
+        cv_cell('money', 'USAspending award records found by its contract numbers, FY2025 search window (Award IDs)', aws, [aw_by_id[a] for a in aws], _awblank),
+        cv_cell('money', 'award amounts as USAspending lists them (the obligation on each award ID, not money paid out), summed over those award records, dollars',
+                round(sum(float(b.rec_by_id[aw_by_id[a]]['fields']['Award Amount'] or 0) for a in aws), 2), [aw_by_id[a] for a in aws], _awblank),
+        cv_cell('shared detail (address, not identity)', 'tax-credit projects at the same address text (LIHTC hud_id)',
+                sorted({h for r in p_li.get(pid, []) for h in b.rec_by_id[r]['fields']['lihtc_hud_ids']}), p_li.get(pid, []),
+                'no tax-credit project at the same address text', admin=True)]
+    for s_ in p_sd:
+        _city = pcity[pid].strip().upper()
+        cells.append(cv_cell('shared detail (address, not identity)', 'Seattle LandLord/Tenant code records at the same address text (count of recordnum)',
+                             len({n for r in p_sd[s_].get(pid, []) for n in b.rec_by_id[r]['fields']['seattle_code_recordnums']}), p_sd[s_].get(pid, []),
+                             'no Seattle LandLord/Tenant code record at the same address text' if _city == 'SEATTLE' else
+                             "not a Seattle address: Seattle's code file covers the city only", admin=True))
+    inf = [f for f in GRID if pid in FSET[f]]
+    cross.append({'view_id': _vid('property|' + pid), 'view': 'property', 'entity_id': PE(pid), 'property_id': pid, 'name_as_listed': pname[pid],
+                  'city': pcity[pid], 'cells': cells, 'in_findings': [fdef[f]['definition_id'] for f in inf], 'finding_ids': inf, 'layer': 'L2'})
+_SET_RULE = ("the HUD property IDs the finding's records point to (property_id on each record, or each property at a matched address); public housing "
+             "developments have no property_id and stay out")
+for f in GRID:
+    cross.append({'view_id': _vid('property_set|' + f), 'view': 'finding_property_set', 'finding_id': f, 'finding': fdef[f]['definition_id'],
+                  'properties': len(FSET[f]), 'property_ids': sorted(FSET[f], key=int), 'rule': _SET_RULE,
+                  'visibility': fdef[f].get('visibility', 'public'), 'layer': 'L2'})
+for i, a in enumerate(GRID):
+    for b2 in GRID[i + 1:]:
+        both = sorted(FSET[a] & FSET[b2], key=int)
+        adm = 'admin' in (fdef[a].get('visibility'), fdef[b2].get('visibility'))
+        cross.append({'view_id': _vid('overlap|' + a + '|' + b2), 'view': 'finding_overlap', 'finding_ids': [a, b2],
+                      'findings': sorted([fdef[a]['definition_id'], fdef[b2]['definition_id']]), 'properties_in_both': len(both), 'property_ids': both,
+                      'rule': "distinct HUD property_id in both findings' property sets", 'visibility': 'admin' if adm else 'public', 'layer': 'L2'})
+parts['data/cross_vector.json'] = cross
 
 _prof = {'file': os.path.basename(PROFILE.__file__), 'sha256': hashlib.sha256(open(PROFILE.__file__, 'rb').read()).hexdigest()} if PROFILE is not GenericProfile else \
         {'file': None, 'note': f'no profile for {ST}: national files only; state and city pieces are gaps'}

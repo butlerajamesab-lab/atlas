@@ -17,9 +17,9 @@ import collections, csv, re
 from bundle_core import BuildError, S, markup_text
 
 NAME = 'Washington'
-TITLE = 'Housing, Washington: HUD overlay, Seattle records, Attorney General complaints and the mortgage sub-lane (second version)'
-EDITION = 'second version'
-SUPERSEDES = 'wa-housing-2026-12-v1 (seal c3f552589161bc2cfa1b9441f8bd5d5a86b34972e813e791763b79932d4804b0)'
+TITLE = 'Housing, Washington: HUD overlay, Seattle records, Attorney General complaints and the mortgage sub-lane (third version)'
+EDITION = 'third version'
+SUPERSEDES = 'wa-housing-2026-12-v2 (seal 2d122d7cc98e742ced63d1290e8621f1ce0e0d492c230659ee93e51db8d8e898)'
 HELD = ['Seattle rental registrations and the landlord/tenant code records', 'WA Attorney General complaints in three landlord and lending categories']
 SOURCES = ['Seattle rental registrations and code records', "the Attorney General's complaint file"]
 PARTY = {'sea': 'City of Seattle open data (data.seattle.gov)', 'ag': 'Washington State Office of the Attorney General, via data.wa.gov',
@@ -34,7 +34,7 @@ for _c in ('59.18.060', '59.18.070', '59.18.115', '59.18.367', '59.18.640', '59.
 SLIM_EXCLUDE = ('wa_ag_complaint:', 'seattle_registration:', 'seattle_code_record:')
 ADDRESS_STREAMS = ('seattle_lt_hud_address_match',)
 # Where HUD's inspection details stand for this state: the HUD FOIA for the Washington reports is drafted, not sent
-ANSWER_KEY = 'export.key.wa-housing-2026-12 v0.1 (atlas docs/keys/housing, merged 948fe7f before this builder was written); v0.2 restates T18 by recordnum and names T13\'s score field hud_published_points; v0.3 (written before the second version) adds the plain-language synopsis and seal check S04'
+ANSWER_KEY = 'export.key.wa-housing-2026-12 v0.1 (atlas docs/keys/housing, merged 948fe7f before this builder was written); v0.2 restates T18 by recordnum and names T13\'s score field hud_published_points; v0.3 (written before the second version) adds the plain-language synopsis and seal check S04; v0.4 (atlas 6396342, written before the third version) adds the v24 packet format, T24 and the cross-vector values'
 HUD_REQUEST = {'gap_item': 'records request drafted, not sent', 'gap_where': "HUD FOIA request (drafted, needs Alexander's word)", 'dec_where': 'HUD FOIA request (drafted)',
                'unit_where': 'HUD inspection reports (records request drafted)',
                'not_shown': 'The deficiencies behind the score are not published (a records request is drafted, not sent)'}

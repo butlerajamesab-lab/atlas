@@ -272,7 +272,7 @@ X['X14'] = X['X14'] and all([l.strip('|').split('|')[0].strip() for l in tb[2:]]
 X['X15'] = not any(re.search(r'sos\.wa\.gov|Data Extract|AllData', (x.get('source_url') or '') + ' ' + x['file_name'], re.I) for x in d['documents'])
 X['X16'] = R['PRIVACY'][0]
 for k in sorted(X):
-    put(k, X[k], K['traps_must_not_appear'][int(k[1:]) - 1]['trap'])
+    put(k, X[k], next(x['trap'] for x in K['traps_must_not_appear'] if x['id'] == k))
 
 # ---------------------------------------------------------------- explorer pieces
 if d['slim_index'] is not None:
@@ -333,8 +333,36 @@ if 'synopsis' in K:
         adm = [c for c in re.findall(r'\[(R|F):([0-9a-f]+)\]', stx) if c[1][:12] in (adm_r if c[0] == 'R' else adm_f)]
         if adm:
             probs.append(f'{len(adm)} citations of admin-only items')
+        # added by the national v2 grading (2026-12-20): a line (table rows included) must not rest on a record that only an admin-only finding holds;
+        # the v1 slices listed the single property of an admin-only score-59 finding in the synopsis table
+        _pubrec = {r for f in d['findings'] if f.get('visibility') != 'admin' for r in f['record_ids']}
+        _only_adm = {r[:12] for f in d['findings'] if f.get('visibility') == 'admin' for r in f['record_ids'] if r not in _pubrec}
+        _hit = [l[:50] for l in stx.splitlines() if any(c in _only_adm for c in re.findall(r'\[R:([0-9a-f]{12})\]', l))]
+        if _hit:
+            probs.append(f'{len(_hit)} lines rest on a record only an admin-only finding holds: {_hit[:2]}')
     put('SYN', not probs, '; '.join(probs) or f'{sy["file"]} first, {len(sy["must_contain_headings"])} headings, {found} total values found, no rate or ranking word, no admin citation')
-    if readable:
+    syn_v04 = any(x.get('id') == 'SYN_FRONT' for x in K.get('restated_from_v0_3', []))
+    if readable and syn_v04:
+        # key v0.4 restated SYN_FRONT: the sealed synopsis sits between the edition box and 'Summary: what this record shows',
+        # printed with its citation codes as small grey codes (elder-care v24 layout)
+        fp = []
+        for h in readable:
+            t = open(h, encoding='utf-8').read()
+            i_ed, i_syn, i_sum = t.find("class='edition'"), t.find("<h2 class='syn'>"), t.find('Summary: what this record shows')
+            if not (0 <= i_ed < i_syn < i_sum):
+                fp.append(os.path.basename(h) + " synopsis not between the edition box and 'Summary'")
+            else:
+                # corrected by the national v2 grading (2026-12-20): every code of every printed line must be printed, tables included; the first
+                # reading asked for half, which let a dropped table pass. A public edition leaves out lines citing admin-only items, as the renderer does.
+                _pub = '<b>Public edition.</b>' in t
+                _adm = {('R', r['record_id'][:12]) for r in d['records'] if r.get('visibility') == 'admin'} | {('F', f['finding_id'][:12]) for f in d['findings'] if f.get('visibility') == 'admin'}
+                _want = sum(len(re.findall(r'\[(?:Q|R|L|F|D|G|C):[0-9a-f]{12}\]', l)) for l in (stx or '').splitlines()
+                            if not (_pub and any((k_, v_[:12]) in _adm for k_, v_ in re.findall(r'\[(R|F):([0-9a-f]+)\]', l))))
+                _got = t[i_syn:i_sum].count("<span class='cite'>")
+                if _got != _want:
+                    fp.append(os.path.basename(h) + f' {_got} codes printed in the synopsis, {_want} in its printed lines')
+        put('SYN_FRONT', not fp and len(readable) >= 2, '; '.join(fp) or f'{len(readable)} editions print the cited synopsis after the cover, before Summary (v0.4)')
+    elif readable:
         fp = []
         for h in readable:
             t = open(h, encoding='utf-8').read()
@@ -348,6 +376,20 @@ if 'synopsis' in K:
         put('SYN_FRONT', not fp and len(readable) >= 2, '; '.join(fp) or f'{len(readable)} editions open with the synopsis after the cover')
     else:
         put('SYN_FRONT', None, 'no readable editions given')
+
+# ---------------------------------------------------------------- key v0.4: cross-vector view, entity tables, packet format, traps X17-X20
+# Written 2026-12-20 after key v0.4 was committed (atlas 6396342). The checks live in housing_packet_checks.py beside this file
+# (moved there unchanged from this grader's sha deb990ce), so the national grader reads the packet the same way.
+HPC_SHA = None
+if 'expected_cross_vector' in K:
+    import hashlib, importlib.util
+    _hp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_packet_checks.py')
+    HPC_SHA = hashlib.sha256(open(_hp, 'rb').read()).hexdigest()
+    _spec = importlib.util.spec_from_file_location('housing_packet_checks', _hp)
+    HPC = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(HPC)
+    HPC.run(B, d, rep, man, totals, rec, readable, put, K['expected_cross_vector'], K['expected_entity_tables']['tables'], K['packet_format']['items'],
+            K['synopsis']['file'], {x['id']: x['trap'] for x in K['traps_must_not_appear']}, {'X17': 'X17', 'X18': 'X18', 'X19': 'X19', 'X20': 'X20'})
 
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
@@ -378,7 +420,7 @@ for k in sorted(R):
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
 if opts['--json']:
     with open(opts['--json'], 'w', encoding='utf-8') as fh:
-        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
                    'not_graded': sorted(k for k, v in R.items() if v[0] is None),
                    'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
         fh.write('\n')

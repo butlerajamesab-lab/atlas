@@ -81,6 +81,11 @@ for x in pins:
 item('R_PINS_SEALS', pins and not bad, f'every pinned seal equals the member folder seal; differ: {bad}')
 wa_pin = next((x['seal'] for x in pins if x['jurisdiction'] == 'WA'), None)
 item('R_WA_EDITION', wa_pin == K['scope']['washington']['seal'], f"Washington pinned {wa_pin}; the key pins {K['scope']['washington']['seal']} ({K['scope']['washington']['folder']})")
+if 'supersedes' in RB:   # key v0.3 on: the roll-up names the roll-up it replaces, by folder and seal
+    item('R_SUPERSEDES', man.get('supersedes') == RB['supersedes'], f"manifest supersedes {man.get('supersedes')!r}; key {RB['supersedes']!r}")
+    _pf = {x['jurisdiction']: x['bundle'] for x in man.get('pins', [])}
+    _wf = {st: (K['scope']['washington']['folder'] if st == 'WA' else K['per_jurisdiction'][st]['folder']) for st in _pf}
+    item('R_PINS_FOLDERS', _pf == _wf, f"pinned folders equal the key's (v2 slices, Washington {K['scope']['washington']['folder']}); differ: {sorted(k for k in _pf if _pf[k] != _wf.get(k))[:5]}")
 item('R_KEY_NAMED', man.get('answer_key') == f"{K['key_id']} v{K['key_version']}", f"manifest answer_key {man.get('answer_key')!r}")
 item('R_NO_ROWS', not data.get('records') and not data.get('findings'), f"{len(data.get('records', []))} records, {len(data.get('findings', []))} findings (the roll-up carries none)")
 syn = rep.get('00-synopsis.md', '')

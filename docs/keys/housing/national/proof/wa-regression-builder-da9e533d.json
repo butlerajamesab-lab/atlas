@@ -1,0 +1,13 @@
+{
+ "what": "Washington housing built from the same inputs by builder 76132873 (never placed) and by the final builder da9e533d (wa-housing-2026-12-v3, placed)",
+ "seal_76132873": "3953939186f6ac79f8d72a6a1fa1517bbc2e2de7fe710f3347a8695a0258f0a7",
+ "seal_da9e533d": "13e080e8912ec9801cb28473d59f62fb8e0e26d6d3688bd38ad67b3e3177df94",
+ "sealed_files": 19,
+ "files_differing": [
+  "manifest.json"
+ ],
+ "manifest_keys_differing": [
+  "builder"
+ ],
+ "builder_change": "0.5.0: the synopsis table of properties named in inspection findings leaves out a property that only an admin-only (single-record) finding holds; the no-property note is always plural; a superseding edition names its ordinal in the title. Washington has no single-record finding."
+}
