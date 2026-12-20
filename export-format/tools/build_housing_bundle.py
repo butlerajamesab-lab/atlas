@@ -129,7 +129,7 @@ HAS_CFPB = f'cfpb_{st}_mortgage.csv' in M
 HAS_HMDA = all(f'hmda_{k}_{st}_{y}.json' in M for k in ('filers', 'agg') for y in ('2025', '2024'))
 HIST = sorted(f for f in M if re.fullmatch(r'usa_([A-Z0-9]+)_all_years\.json', f))
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.3.0',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.3.1',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -854,7 +854,8 @@ def r00():
            '## Method', '',
            f"- Records are set side by side only on official IDs: HUD's property ID, HUD's owner and management agent IDs, and HUD contract numbers. {DI('mfprops')} {DI('mfcons')}",
            f"- Nothing here is a score or ranking of our own. HUD's inspection number appears only as \"HUD's published score\", as HUD prints it, and never orders a list. {DI('mfinsp')}",
-           f"- Two records that share only a name or an address are not treated as the same owner or property: they stay out of the public totals and are shown, labeled, in the admin edition. {GI('uei')}",
+           f"- Two records that share only a name or an address are not treated as the same owner or property: they stay out of the public totals and are shown, labeled, in the admin edition. "
+           + (GI('uei') if 'uei' in G else f"{DI('mfprops')} {DI('lihtc')}"),   # the UEI gap exists only with a USAspending pull (code review on PR 161)
            f"- A source that could not be reached is listed as missing, never counted as zero. Tenants, applicants and people who complained are never named. {GI('parcels')}", '',
            '## At a glance: the core numbers', '',
            f"- {n(t01)} properties with {n(t02)} homes hold a HUD rent assistance contract in {STNAME}, under {n(t03)} contracts. {DI('mfprops')} {DI('mfcons')}",
