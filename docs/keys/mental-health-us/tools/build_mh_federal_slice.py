@@ -39,6 +39,17 @@ seal, every line cited so shared check 7 verifies it, every number taken from th
 together, and the gaps restated under "What public files cannot show". The readable editions print it right after the cover.
 Everything v3 sealed stays exactly as it was.
 
+Version 0.6.0 (written after keys v0.7 and v0.8, atlas 4dadbf9 and af2817c, and run against v0.9, 08d7413, which restates X31 only, on Alexander's direction of 2026-12-20 03:17 UTC to widen the
+roster one layer at a time and his standing rule of 03:23 UTC; WA bundle v17 carried it first, WA keys v0.19 to v0.22) adds the NPPES
+organization provider numbers: every active organization provider number (Entity Type Code 2) whose practice location state field is exactly
+the jurisdiction's code and that holds one of eight NUCC mental health codes in any taxonomy slot, carried as records (labeled
+provider_entered_in_nppes) and as their own population in a new explorer spine, 'provider_number', beside the CCN roster and never added to it.
+A provider number is tied to a roster hospital only by a CMS hospital enrollment row that carries both the NPI and the CCN (the enrollment rows
+of general hospitals with psychiatric unit beds that a link points to are carried as records of cms_unit_hospital_enrollment). Each code's
+meaning is NUCC's own (code set 26.1). Provider numbers whose state field is not one of the 52 codes are carried in the roll-up only, as written.
+The NPPES file is read once per run through a line filter on the codes; a filtered line that is not one whole record stops the build.
+Everything v5 sealed stays exactly as it was.
+
 The national roll-up (--rollup) pins every slice seal and carries the prescribers whose Part D state is not a
 slice jurisdiction, so every prescriber sits in exactly one bundle. State-only sources are named as gaps.
 
@@ -56,8 +67,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.5.2'  # 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.6 (atlas d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.6.0'  # 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.9 (atlas 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -129,6 +140,18 @@ L73 = 'Wkst A line 73 Drugs Charged to Patients, col 7 net expenses for allocati
 L40 = 'Wkst A line 40 Subprovider - IPF, col 7 net expenses for allocation'
 HC_HEAD = ['CCN', 'Report record number', 'Fiscal year begin', 'Fiscal year end', 'Report status code']
 UNIT_LABEL = 'whole_hospital_not_psych_unit'
+# key v0.7: NPPES organization provider numbers (the WA v17 rule, every jurisdiction)
+ORG_IN = ['261QM0801X', '261QM0850X', '261QM0855X', '273R00000X', '283Q00000X', '320800000X', '322D00000X', '323P00000X']
+ORG_LEFT = ['320600000X', '320700000X', '320900000X', '324500000X', '3245S0500X']
+ORG_KEEP = (['NPI', 'Entity Type Code', 'Provider Organization Name (Legal Business Name)', 'Provider Other Organization Name',
+             'Provider Other Organization Name Type Code', 'Provider Business Practice Location Address City Name',
+             'Provider Business Practice Location Address State Name', 'Provider Business Practice Location Address Postal Code',
+             'Provider Enumeration Date', 'Last Update Date', 'NPI Deactivation Date', 'NPI Reactivation Date']
+            + [f'Healthcare Provider Taxonomy Code_{i}' for i in range(1, 16)] + [f'Healthcare Provider Primary Taxonomy Switch_{i}' for i in range(1, 16)]
+            + ['Is Organization Subpart', 'Parent Organization LBN', 'Certification Date'])
+ORG_LEFT_NOTE = '(no street lines, mailing address, telephone or fax, authorized official, license number slots, EIN or parent TIN)'
+NPPES_RELEASE = 'NPPES full replacement monthly file, December 2026 (members dated 2026-12-13)'
+ORG_LABEL, ENR_UNIT, ORG_OUT_STREAM = 'provider_entered_in_nppes', 'cms_unit_hospital_enrollment', 'nppes_org_not_in_a_slice'
 
 POS, UNIT = {}, {}
 for r in rows(INP['pos'], 'latin-1'):           # the POS file is not UTF-8 (read as the WA line reads it)
@@ -154,6 +177,7 @@ IPFS = {r['State']: {k: r[k] for k in r if k == 'State' or 'HBIPS-2' in k or 'HB
 IPFN = [{k: r[k] for k in r if 'HBIPS-2' in k or 'HBIPS-3' in k} for r in rows(INP['ipfn'], 'utf-8-sig')][0]
 ENR = [r for r in rows(INP['enr'], 'utf-8-sig') if r['CCN'] in POS]
 EID2CCN = {r['ENROLLMENT ID']: r['CCN'] for r in ENR}
+ENR_U = [r for r in rows(INP['enr'], 'utf-8-sig') if r['CCN'] in UNIT]   # key v0.7: enrollment rows of the unit hospitals, carried only where a provider-number link points to one
 OWN = [r for r in rows(INP['own'], 'utf-8-sig') if r['ENROLLMENT ID'] in EID2CCN and EID2CCN[r['ENROLLMENT ID']] in ACTIVE]
 LEIE = collections.defaultdict(list)
 for r in rows(INP['leie'], 'utf-8'):
@@ -200,6 +224,66 @@ _DIRS = set('N S E W NE NW SE SW NORTH SOUTH EAST WEST NORTHEAST NORTHWEST SOUTH
 _ORDW = ('FIRST SECOND THIRD FOURTH FIFTH SIXTH SEVENTH EIGHTH NINTH TENTH ELEVENTH TWELFTH THIRTEENTH FOURTEENTH '
          'FIFTEENTH SIXTEENTH SEVENTEENTH EIGHTEENTH NINETEENTH TWENTIETH').split()
 _ORD = {w: f'{i}{"TH" if 11 <= i % 100 <= 13 else {1: "ST", 2: "ND", 3: "RD"}.get(i % 10, "TH")}' for i, w in enumerate(_ORDW, 1)}
+
+ORG, ORG_LEFT_N, ORG_OUT, ORG_SKIPPED = {}, {}, {}, {}
+NUCC = {r['Code']: r for r in rows(INP['nucc'], 'utf-8-sig')}
+if any(c not in NUCC for c in ORG_IN + ORG_LEFT):
+    raise core.BuildError('a code of key v0.7 is not in the NUCC code set')
+nucc_read = lambda c: NUCC[c]['Classification'].strip() + (f" ({NUCC[c]['Specialization'].strip()})" if NUCC[c]['Specialization'].strip() else '')
+
+
+def read_nppes(juris):
+    """One pass over the NPPES main file (key v0.7). A line filter keeps the lines holding the first seven characters of a
+    key code, so a record holding such a code in any slot is kept; csv then reads the kept lines. A kept line that is not one
+    whole record (an embedded line break, a stray quote) would give a row of the wrong width, and the build stops on it rather
+    than drop a record. Fills ORG {jurisdiction: {npi: (fields, primary)}}, ORG_LEFT_N {jurisdiction: Counter of left-out codes
+    over providers holding only such codes}, ORG_OUT {npi: (fields, primary)} for a state field that is not a jurisdiction code."""
+    z = zipfile.ZipFile(INP['nppes'])
+    main = [n for n in z.namelist() if re.fullmatch(r'npidata_pfile_\d+-\d+\.csv', n)]
+    if len(main) != 1:
+        raise core.BuildError('the NPPES zip holds no single npidata_pfile member')
+    main = main[0]
+    with z.open(main) as fh:
+        header = next(csv.reader(io.TextIOWrapper(fh, encoding='utf-8', newline='')))
+    ix = {k: i for i, k in enumerate(header)}
+    tc = [ix[f'Healthcare Provider Taxonomy Code_{i}'] for i in range(1, 16)]
+    tsw = [ix[f'Healthcare Provider Primary Taxonomy Switch_{i}'] for i in range(1, 16)]
+    want, keep_in, keep_left = '|'.join(sorted({c[:7] for c in ORG_IN + ORG_LEFT})), set(ORG_IN), set(ORG_LEFT)
+    p1 = subprocess.Popen(['unzip', '-p', INP['nppes'], main], stdout=subprocess.PIPE)
+    p2 = subprocess.Popen(['grep', '-E', want], stdin=p1.stdout, stdout=subprocess.PIPE)
+    p1.stdout.close()
+    js = set(juris); org = collections.defaultdict(dict); left = collections.defaultdict(collections.Counter); out = {}
+    inactive = 0; seen = 0
+    for r in csv.reader(io.TextIOWrapper(p2.stdout, encoding='utf-8', newline='')):
+        if len(r) != len(header):
+            raise core.BuildError(f'NPPES: a filtered line is not one whole record ({len(r)} fields, {len(header)} expected)')
+        seen += 1
+        if r[ix['Entity Type Code']] != '2':
+            continue
+        held = {r[c] for c in tc if r[c]}
+        if not held & (keep_in | keep_left):
+            continue
+        d_ = (r[ix['NPI Deactivation Date']][6:10] + r[ix['NPI Deactivation Date']][0:2] + r[ix['NPI Deactivation Date']][3:5]) if len(r[ix['NPI Deactivation Date']]) == 10 else ''
+        a_ = (r[ix['NPI Reactivation Date']][6:10] + r[ix['NPI Reactivation Date']][0:2] + r[ix['NPI Reactivation Date']][3:5]) if len(r[ix['NPI Reactivation Date']]) == 10 else ''
+        if d_ and not (a_ and a_ >= d_):
+            inactive += 1
+            continue
+        st_ = r[ix['Provider Business Practice Location Address State Name']]
+        if held & keep_in:
+            npi = r[ix['NPI']]
+            if npi in out or any(npi in v for v in org.values()):
+                raise core.BuildError('NPI repeated in the NPPES file: ' + npi)
+            rec = ({k: r[ix[k]] for k in ORG_KEEP}, any(r[c] in keep_in and r[w] == 'Y' for c, w in zip(tc, tsw)))
+            if st_ in js:
+                org[st_][npi] = rec
+            else:
+                out[npi] = rec
+        elif st_ in js:
+            left[st_].update(held & keep_left)
+    if p2.wait() != 0 or p1.wait() != 0:
+        raise core.BuildError('NPPES: the unzip or line filter step failed')
+    ORG.update({st_: dict(org.get(st_, {})) for st_ in juris}); ORG_LEFT_N.update({st_: left.get(st_, collections.Counter()) for st_ in juris}); ORG_OUT.update(out)
+    ORG_SKIPPED.update({'filtered_lines': seen, 'inactive_in_scope_or_left_out': inactive})
 
 
 def _awords(s):
@@ -350,6 +434,9 @@ def docs(b, forms=True):
           'Provider Reimbursement Manual Part 2, chapter 40, Rev. 25: form CMS-2552-10 (02-2026)', '2026-12-18')
         D('instr2552', INP['instr2552'], 'cms_manual_pdf', CMS, 'https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/p152_40.zip (member R25P240i.pdf)',
           'Provider Reimbursement Manual Part 2, chapter 40, Rev. 25: instructions', '2026-12-18')
+    D('nppes', INP['nppes'], 'cms_release_file', CMS, 'https://download.cms.gov/nppes/NPPES_Data_Dissemination_December_2026_V2.zip', NPPES_RELEASE, '2026-12-18')
+    D('nucc', INP['nucc'], 'code_set_csv', 'National Uniform Claim Committee', 'https://www.nucc.org/images/stories/CSV/nucc_taxonomy_261.csv',
+      'Health Care Provider Taxonomy code set, version 26.1', '2026-12-20', expect_sha='0615cce1dac2fae75e8a0497657fd3ad81f9505c829fb6129a6551583f4fe0fb')
 
 
 def quotes(b, forms=True):
@@ -418,6 +505,10 @@ def gaps(b, st, types, missing=()):
                          'the CMS file carries no claim dates', ['any statement about prescribing and exclusion dates'], 'claim-level Part D data (not public)')
     G['pastexcl'] = b.gap('scope_limit', 'Past exclusions that were later reinstated are not shown: this slice reads the current list only',
                           'the LEIE current file drops people once reinstated', ['earlier exclusions of these prescribers'], 'HHS OIG reinstatement lists')
+    G['nppescode'] = b.gap('not_in_file', "Whether the state licensed each organization for the mental health care its NPPES code names: the NPPES file carries the codes the "
+                           'organization entered, not a state license check',
+                           'N46 counts organizations by the codes they entered in NPPES', ['whether an organization holding a mental health code is licensed by the state for that care'],
+                           f"{nm}'s licensing lists (in Washington, the Department of Health's behavioral health agency licenses)")
     G['findings'] = b.gap('scope_limit', 'Finding definitions of the WA line (hospitals terminated for health and safety, hospitals without a psychiatric quality row, deemed hospitals whose surveys are not disclosable) are not run in this version of the federal slices',
                           'each definition will be keyed before it runs here', ['findings for this jurisdiction'], 'the next version of this template, key first')
     return G
@@ -462,20 +553,23 @@ def synopsis_slice(b, st, key_rec, GP, tvals, read):
     N12, N13, N15, N16, N17, N33, N34, N35, N36 = (V(k) for k in ('N12', 'N13', 'N15', 'N16', 'N17', 'N33', 'N34', 'N35', 'N36'))
     N41 = V('N41') if read else None
     N42 = V('N42') if read else None
+    N46, N47 = V('N46'), V('N47')   # key v0.7
     hosp = lambda k: pl(k, 'hospital', 'hospitals')
     nd = len(b.documents)
     L = [f'# {nm} mental health facilities: what public records show', '', SYN_INTRO, '', '## Scope', '',
          f"- This record covers the {N04[2]} {nm} {hosp(N04[2])} with Medicare-certified psychiatric beds: {N04[0]} psychiatric {hosp(N04[0])} and "
          f"{N04[1]} general or critical access {hosp(N04[1])} with a psychiatric unit. {TD('N04')}",
-         f"- Beside them it carries {nf(N16[0])} {nm} {pl(N16[0], 'prescriber', 'prescribers')} with Medicare Part D claims in 2024 and "
-         + (f"{nf(N41[0])} self-reported {pl(N41[0], 'listing', 'listings')} from SAMHSA's treatment directory. "
-            if read else "no SAMHSA treatment directory listings, because the directory was not read here: their count is unknown, not zero. ")
-         + f"Hospitals, prescribers and listings are separate populations, never added together. {TD('N16')} "
-         + (TD('N41') if read else f"[G:{S(GP['samhsanoread'])}]"),
+         f"- Beside them it carries {nf(N16[0])} {nm} {pl(N16[0], 'prescriber', 'prescribers')} with Medicare Part D claims in 2024, "
+         + (f"{nf(N41[0])} self-reported {pl(N41[0], 'listing', 'listings')} from SAMHSA's treatment directory "
+            if read else "no SAMHSA treatment directory listings (the directory was not read here, so their count is unknown, not zero) ")
+         + f"and {nf(N46[0])} organization provider {pl(N46[0], 'number', 'numbers')} that {pl(N46[0], 'holds', 'hold')} a mental health code in the national provider registry (NPPES). "
+         + f"Hospitals, prescribers, listings and provider numbers are separate populations, never added together. {TD('N16')} "
+         + (TD('N41') if read else f"[G:{S(GP['samhsanoread'])}]") + f" {TD('N46')}",
          '', '## Sources', '',
          f"- {nd} source {pl(nd, 'document', 'documents')}, each held with its fingerprint: CMS's provider of services files, its psychiatric quality files, the QCOR inspection "
-         "file, hospital enrollment and owner files, Medicare Part D prescriber records for 2024, the federal exclusion list (HHS OIG) and the fiscal year 2024 hospital "
-         "cost reports" + (", with SAMHSA's FindTreatment directory" if read else '') + f". {DI('pos')} {DI('qcor')} {DI('partd')} {DI('leie')} {DI('hcris')}",
+         "file, hospital enrollment and owner files, Medicare Part D prescriber records for 2024, the federal exclusion list (HHS OIG), the fiscal year 2024 hospital "
+         "cost reports and the national provider registry (NPPES) with the provider code set it uses (NUCC)" + (", with SAMHSA's FindTreatment directory" if read else '')
+         + f". {DI('pos')} {DI('qcor')} {DI('partd')} {DI('leie')} {DI('hcris')} {DI('nppes')} {DI('nucc')}",
          '', '## Method', '',
          f"- Records are joined only by official IDs: the CMS hospital number (CCN), the prescriber number (NPI) and the owner ID CMS assigns. {DI('pos')} {DI('partd')} {DI('own')}",
          f"- Quality figures" + (" and directory listings are" if read else " are") + f" self-reported by each facility, and nothing in these files verifies them. {GI('ipf')}"
@@ -542,6 +636,9 @@ def synopsis_slice(b, st, key_rec, GP, tvals, read):
     else:
         L.append(f"- SAMHSA's treatment directory was not read for {nm}: its API guide gives no state ID for {nm}, so the count of listings is unknown, not zero. "
                  f"{GI('samhsanoread')}")
+    L.append(f"- {nf(N46[0])} organization provider {pl(N46[0], 'number', 'numbers')} in {nm} {pl(N46[0], 'holds', 'hold')} a mental health code "
+             f"{pl(N46[0], 'it', 'they')} entered in the national provider registry. {N47[2]} of the {N04[2]} {hosp(N04[2])} {pl(N47[2], 'is', 'are')} tied to one of them "
+             f"by a CMS enrollment row that carries both numbers. {TD('N46', 'N47')} {GI('nppescode')}")
     L += [f"- Places in {nm} licensed only by the state, such as evaluation and treatment centers and crisis stabilization units, are not in the federal files. "
           f"{GI('state_licensing')}",
           f"- Waits for court-ordered competency services for people held in jail are not in any federal file. {GI('court_competency')}",
@@ -556,6 +653,7 @@ def synopsis_slice(b, st, key_rec, GP, tvals, read):
           f"- Whether any 2024 Part D claim came after a prescriber's exclusion date: the file gives one yearly total per prescriber. {GI('rxafter')}",
           f"- Past exclusions that were later reinstated: only the current list is read. {GI('pastexcl')}",
           f"- What each exclusion type code means in law: the code is printed as the list gives it. {GI('excltype')}",
+          f"- Whether the state licensed each organization for the mental health care its provider code names: the code is what the organization entered. {GI('nppescode')}",
           f"- The Washington line's finding definitions are not run in these federal slices yet. {GI('findings')}",
           f"- State licensing lists, court competency waits and protection and advocacy reports: state sources, named for {nm} above. "
           f"{GI('state_licensing')} {GI('court_competency')} {GI('pa_reports')}"]
@@ -573,15 +671,17 @@ def synopsis_rollup(b, KEY, GP, tvr):
     DI = lambda k: f"[D:{S(b.doc_by_key[k])}]"
     N20, N21, N22, N23, N25, N26, N29, N30, N31 = (V(k) for k in ('N20', 'N21', 'N22', 'N23', 'N25', 'N26', 'N29', 'N30', 'N31'))
     N37, N38, N39, N43, N44, N45 = (V(k) for k in ('N37', 'N38', 'N39', 'N43', 'N44', 'N45'))
+    N50, N51 = V('N50'), V('N51')   # key v0.7
     nd = len(b.documents)
     L = ['# United States mental health facilities: what public records show', '', SYN_INTRO, '', '## Scope', '',
          f"- This roll-up covers {nf(N22[0])} hospitals with Medicare-certified psychiatric beds in {N22[1]} jurisdictions (every state, the District of Columbia "
          f"and Puerto Rico), one sealed slice each. {TD('N22')}",
-         f"- Beside them the slices carry {nf(N30)} prescribers with Medicare Part D claims in 2024 and {nf(N43[0])} self-reported SAMHSA directory listings. "
-         f"Hospitals, prescribers and listings are separate populations, never added together. {TD('N30', 'N43')}",
+         f"- Beside them the slices carry {nf(N30)} prescribers with Medicare Part D claims in 2024, {nf(N43[0])} self-reported SAMHSA directory listings and {nf(N50[1])} "
+         f"organization provider numbers that hold a mental health code in the national provider registry (NPPES). Hospitals, prescribers, listings and provider numbers are "
+         f"separate populations, never added together. {TD('N30', 'N43')} {TD('N50')}",
          '', '## Sources', '',
-         f"- {nd} source documents, each held with its fingerprint, and the {N22[1]} slices this roll-up pins by their seals; each slice lists its own sources. "
-         f"{DI('pos')} {DI('partd')}",
+         f"- {nd} source documents, each held with its fingerprint, among them the national provider registry (NPPES) and the provider code set it uses (NUCC), and the "
+         f"{N22[1]} slices this roll-up pins by their seals; each slice lists its own sources. {DI('pos')} {DI('partd')} {DI('nppes')} {DI('nucc')}",
          '', '## Method', '',
          f"- Records are joined only by official IDs: the CMS hospital number (CCN) and the prescriber number (NPI). {DI('pos')} {DI('partd')}",
          f"- Quality figures and directory listings are self-reported by each facility, and nothing in these files verifies them. {TD('N24', 'N43')}",
@@ -610,12 +710,16 @@ def synopsis_rollup(b, KEY, GP, tvr):
          f"- {nf(N44[0])} address matches between a listing and a hospital are a shared detail, not identity: admin only, counted nowhere else. {TD('N44')}",
          f"- {N45[0]} directory rows list another state than the state searched; they are carried here only. {TD('N45')} {GI('samhsa_other')}",
          f"- Puerto Rico was not read: SAMHSA's guide gives it no state ID, so its listings are unknown, not zero. {GI('samhsa_pr')}",
+         f"- {nf(N50[0])} organization provider numbers hold a mental health code they entered in the national provider registry: {nf(N50[1])} sit in the slices, and the {N50[2]} "
+         f"whose practice location state field is not one of the 52 jurisdiction codes are carried here, so each sits in exactly one bundle. {TD('N50')} {GI('nppes_not_placed')} {GI('nppescode')}",
+         f"- Across the slices, {nf(N51[2])} hospitals are tied to a provider number by a CMS enrollment row that carries both numbers ({nf(N51[0])} rows). {TD('N51')} {GI('nppescode')}",
          '', '## What public files cannot show', '',
          f"- Places licensed only by a state, protection and advocacy reports and court-ordered competency waits: state sources, named in each slice. {GI('state')}",
          f"- Prescriptions paid by Medicaid, private plans or cash. {GI('partd')}",
          f"- State-level views of the prescribers whose Part D state has no slice. {GI('outside')}",
          f"- Puerto Rico's directory listings: unknown, not zero. {GI('samhsa_pr')}",
-         f"- The {N45[0]} rows that list another state, in that state's slice: they sit here only. {GI('samhsa_other')}"]
+         f"- The {N45[0]} rows that list another state, in that state's slice: they sit here only. {GI('samhsa_other')}",
+         f"- Whether a state licensed each organization for the mental health care its provider code names: the code is what the organization entered. {GI('nppescode')}"]
     return _syn_check(L, KEY['rollup']['synopsis']['ban_numbers'], 'roll-up')
 
 
@@ -753,6 +857,34 @@ def build_state(st, QC, PDB, key_rec):
     for c, rid, nm1 in dir_pairs:
         dir_rid[rid].append((c, nm1))
 
+    # key v0.7: NPPES organization provider numbers, their own population ('provider_number' spine). Created after every other
+    # record, so a population NPI that is already an entity here (a Part D row filed under an organization NPI) keeps that entity.
+    org_st = ORG[st]
+    org_stream = f'nppes_org_{st.lower()}_mh'
+    b.columns_kept[org_stream] = ORG_KEEP + [ORG_LEFT_NOTE]
+    R_org = {}
+    for n_ in sorted(org_st):
+        f_ = org_st[n_][0]
+        R_org[n_] = b.record(org_stream, NPPES_RELEASE, n_, 'npi', f_['Provider Organization Name (Legal Business Name)'], f_, 'nppes', extra={'label': ORG_LABEL})
+    pn_pairs = {}   # record id of the enrollment row -> (NPI, CCN, organization name on that row)
+    pn_rows = sorted((r for r in ENR + ENR_U if r['NPI'] in org_st and r['CCN'] in rset), key=lambda r: (r['NPI'], r['CCN'], r['ENROLLMENT ID']))
+    if len({(r['NPI'], r['CCN']) for r in pn_rows}) != len(pn_rows):
+        raise core.BuildError(f'{st}: a provider-number and hospital pair has more than one enrollment row; key v0.7 expects one')
+    if pn_rows:
+        b.columns_kept[ENR_UNIT] = ENR_KEEP + ['(the enrollment rows of general hospitals with psychiatric unit beds that a provider_number link row points to)']
+    for r in pn_rows:
+        f_ = {k: r[k] for k in ENR_KEEP}
+        if r['CCN'] in act:
+            held_ = [x for x in R_enr.get(r['CCN'], []) if b.rec_by_id[x]['fields'] == f_]
+            if len(held_) != 1:
+                raise core.BuildError(f"{st}: a provider-number link at a psychiatric hospital has no single held enrollment record: {r['NPI']} {r['CCN']}")
+            rid_ = held_[0]
+        else:
+            rid_ = b.record(ENR_UNIT, '2026-11-12', r['CCN'], 'cms_ccn', UNIT[r['CCN']]['FAC_NAME'], f_, 'enr')
+        if rid_ in pn_pairs:
+            raise core.BuildError(f'{st}: one enrollment record would carry two provider-number links')
+        pn_pairs[rid_] = (r['NPI'], r['CCN'], r['ORGANIZATION NAME'])
+
     # totals N01 to N19 (ids and order as in the key)
     pdf_ = [dict(zip(PD_KEEP, t)) for t in pdr]
     ub = [num(UNIT[c]['PSYCH_UNIT_BED_CNT']) for c in un]
@@ -823,6 +955,24 @@ def build_state(st, QC, PDB, key_rec):
         T('N42', 'Explorer files (directory spine): address matches between a listing and a roster hospital (street address key; shared detail, not identity; admin; counted in no other total): rows / listings / hospitals (CCN)',
           [len(dir_pairs), len(dir_rid), len({c for c, _, _ in dir_pairs})], 'rows; listings; hospitals (CCN)',
           "the address key (street line 1 and city) of a listing equals a roster hospital's POS ST_ADR and CITY_NAME key; a shared detail, never a join", [s_[0] for s_ in srcs] + ['pos'])
+    n46 = [len(org_st), sum(1 for _, p_ in org_st.values() if p_), sum(1 for _, p_ in org_st.values() if not p_)]
+    T('N46', f'NPPES organization provider numbers (entity type 2, active, December 2026 file) whose practice location state field is {st} and that hold '
+      f"a NUCC mental health code ({', '.join(ORG_IN)}) in any of the 15 taxonomy slots, their own population (never added to the roster): provider numbers / "
+      'with a mental health code as the primary taxonomy / with one only in another slot',
+      n46, 'organization provider numbers (NPI)',
+      f'Entity Type Code 2; Provider Business Practice Location Address State Name exactly {st}; no deactivation date, or a reactivation on or after it; a code counts in '
+      'any taxonomy slot; primary = such a code with Healthcare Provider Primary Taxonomy Switch Y; secondary practice locations are not used', ['nppes', 'nucc'])
+    T('N47', 'Explorer files (provider_number spine): official-ID links from an N46 provider number to a roster hospital through a CMS hospital enrollment row '
+      '(2026-11-12) that carries both the NPI and the CCN: rows / provider numbers / hospitals (CCN)',
+      [len(pn_pairs), len({v[0] for v in pn_pairs.values()}), len({v[1] for v in pn_pairs.values()})], 'rows; provider numbers (NPI); hospitals (CCN)',
+      f'an enrollment row whose NPI is an N46 provider number and whose CCN is one of the {len(roster)} roster hospitals (N04); never by name or address', ['nppes', 'enr'])
+    T('N48', f"N46 provider numbers by NUCC mental health code, in the order {', '.join(ORG_IN)} (a provider number that holds several codes is counted under each)",
+      [sum(1 for f_, _ in org_st.values() if c in {f_[f'Healthcare Provider Taxonomy Code_{i}'] for i in range(1, 16)}) for c in ORG_IN],
+      'organization provider numbers (NPI) per code', 'codes as NUCC names them in code set 26.1', ['nppes', 'nucc'])
+    T('N49', f"{nm} organization provider numbers left out of N46 because they hold only codes outside it, by code, in the order {', '.join(ORG_LEFT)} "
+      f"(NUCC: {'; '.join(' '.join(x for x in (NUCC[c]['Classification'].strip(), NUCC[c]['Specialization'].strip()) if x) for c in ORG_LEFT)}); counted under each such code they hold; in no other total",
+      [ORG_LEFT_N[st].get(c, 0) for c in ORG_LEFT], 'organization provider numbers (NPI) per code',
+      "residential treatment for developmental or physical disability and substance use rehabilitation are not mental health codes in NUCC's own names", ['nppes', 'nucc'])
     # sanity against the key's recount (the build stops rather than seal a slice the key disagrees with)
     tv = {t_['id']: t_['value'] for t_ in b.totals}
     want = {k.split('_')[0]: v for k, v in key_rec.items() if re.match(r'N\d\d_', k)}
@@ -973,11 +1123,40 @@ def build_state(st, QC, PDB, key_rec):
     else:
         r01 += ['', '## Treatment directory listings (SAMHSA)', '',
                 f"- No FindTreatment read for {nm}: SAMHSA's API guide gives no state ID for it, so its listings are unknown, not zero. {GI(GP['samhsanoread'])}"]
+    # key v0.7: the provider-number population, its link rows and its plain limits (the WA v17 section, every jurisdiction)
+    n47 = tv['N47']
+    hs_ = lambda k: pl(k, 'hospital', 'hospitals')
+    fac_ = lambda c_: (POS[c_] if c_ in POS else UNIT[c_])['FAC_NAME']
+    others_ = 'the prescribers and the SAMHSA listings' if srcs else 'the prescribers'
+    r01 += ['', '## Organization provider numbers (NPPES), their own population (N46 to N49)', '',
+            f"- {n46[0]:,} organization provider {pl(n46[0], 'number', 'numbers')} in the national provider registry (NPPES) {pl(n46[0], 'has its', 'have their')} practice location in {nm} "
+            f"and {pl(n46[0], 'holds', 'hold')} a mental health code from the National Uniform Claim Committee's code set. They are their own population: they and the {len(roster)} {hs_(len(roster))}, "
+            f"{others_} are never added together. {DI('nppes')} {DI('nucc')}",
+            f"- A code counts in any taxonomy slot: {n46[1]:,} hold one as their primary taxonomy and {n46[2]:,} hold one only in another slot. {DI('nppes')} {DI('nucc')}",
+            f"- A provider number is tied to a hospital only by a CMS enrollment row that carries both the NPI and the CCN, never by name or address: {n47[1]:,} provider "
+            f"{pl(n47[1], 'number reaches', 'numbers reach')} {n47[2]} of the {len(roster)} {hs_(len(roster))} this way, in {n47[0]} {pl(n47[0], 'row', 'rows')}, one for each pair. {DI('enr')} {DI('nppes')}",
+            f"- The codes are entered by the organization itself when it registers in NPPES. A code is not a state license, and no file here says what care the state licensed each "
+            f"organization to give. {DI('nppes')} {GI(GP['nppescode'])}",
+            f"- NPPES's secondary practice locations are not used: an organization is placed only by the state field of its primary business practice location, read exactly as written. {DI('nppes')}",
+            f"- A provider number with no link row may still work with a hospital; a missing link row proves nothing either way. {DI('enr')} {GI(GP['nppescode'])}", '',
+            f'| NUCC code | Classification (NUCC) | Specialization (NUCC) | Provider numbers | Documents ({DI("nppes")} {DI("nucc")}) |', '|---|---|---|---|---|']
+    for c_, v_ in zip(ORG_IN, tv['N48']):
+        r01.append(f"| {c_} | {NUCC[c_]['Classification'].strip()} | {NUCC[c_]['Specialization'].strip() or 'none'} | {v_:,} | {DI('nppes')} {DI('nucc')} |")
+    r01 += ['', "- Left out because they hold only codes that NUCC names for developmental or physical disability or for substance use, counted under each such code: "
+            + '; '.join(f"{c_} {nucc_read(c_)}, {v_:,}" for c_, v_ in zip(ORG_LEFT, tv['N49'])) + f". {DI('nppes')} {DI('nucc')}", '']
+    if pn_pairs:
+        r01 += [f'| NPI | Organization name (NPPES) | CCN | Hospital (CMS) | Enrollment ID | Records ({DI("nppes")} {DI("enr")}) |', '|---|---|---|---|---|---|']
+        for rid_, (npi_, ccn_, onm_) in sorted(pn_pairs.items(), key=lambda x: (x[1][0], x[1][1])):   # NPI, then CCN (the spine row order)
+            r01.append(f"| {npi_} | {b.rec_by_id[R_org[npi_]]['fields']['Provider Organization Name (Legal Business Name)']} | {ccn_} | {fac_(ccn_)} | "
+                       f"{b.rec_by_id[rid_]['fields']['ENROLLMENT ID']} | {RI(R_org[npi_])} {RI(rid_)} |")
+    else:
+        r01.append(f"- No CMS hospital enrollment row in these files carries both an N46 NPI and a roster CCN in {nm}, so the provider_number spine has no rows here. {DI('enr')} {DI('nppes')}")
     r01 += ['', '## Document index', '']
     for d in sorted(b.documents, key=lambda x: x['doc_id']):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     r02 = ['# 02. Findings', '', f"- No finding definition is run in this version of the federal slice. {GI(GP['findings'])}"]
-    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions are listed in this slice. ' + GI(sorted(b.gaps, key=lambda g: g['gap_id'])[0]['gap_id']), '']
+    # key v0.7: the first line keeps citing the smallest gap v5 carried (report 03 without the new gap line equals v5's)
+    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions are listed in this slice. ' + GI(min(g['gap_id'] for g in b.gaps if g['gap_id'] != GP['nppescode'])), '']
     for g in sorted(b.gaps, key=lambda g: g['gap_id']):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in this version, so the packet is empty. {GI(GP['findings'])}"]
@@ -1010,6 +1189,19 @@ def build_state(st, QC, PDB, key_rec):
                              'population_id_basis': "this bundle's record id; SAMHSA publishes no facility ID",
                              'population_entities': tv['N41'][1],
                              'population_entities_unit': 'distinct name+address entities (listed name, second name, street and city)'}
+    # key v0.7: one public official_id row per enrollment record that carries both an N46 NPI and a roster CCN; keyed by the NPI, entity = the CCN,
+    # named as the enrollment row names the organization; the provider numbers are their own population, never added to the roster
+    def pn_links(r):
+        if r['record_id'] in pn_pairs:
+            npi_, ccn_, onm_ = pn_pairs[r['record_id']]
+            return [('npi', npi_, ccn_, onm_, 'official_id', None)]
+        return []
+    xsp.append({'spine_id': 'provider_number', 'links': pn_links})
+    pops['provider_number'] = {'population_total': n46[0], 'population_unit': 'organization provider numbers (NPPES) holding a NUCC mental health code in any taxonomy slot',
+                               'population_ids': sorted('npi:' + n_ for n_ in org_st),
+                               'population_id_basis': 'the NPI (NPPES organization provider number)',
+                               'primary_figure': n46[1],
+                               'primary_figure_unit': 'of them with a mental health code as the primary taxonomy (a figure, not a population)'}
     # slim index: only the roster CCNs and the entities a spine row points to (key v0.2 X19); entities.json keeps every entity
     slim_ids = set(roster) | {r['entity_id'] for r in b.records if r['stream'] in OWNER_STREAMS or r['record_id'] in lx_ids
                               or (r['stream'] == 'partd_prescriber_2024' and r['entity_id'] in excl_npis)}
@@ -1027,9 +1219,11 @@ def build_state(st, QC, PDB, key_rec):
         raise core.BuildError('money spine rows differ from N36')
     if sum(1 for x in sp_rows if x['spine_id'] == 'directory') != (tv['N42'][0] if srcs else 0):
         raise core.BuildError('directory spine rows differ from N42')
+    if sum(1 for x in sp_rows if x['spine_id'] == 'provider_number') != tv['N47'][0]:
+        raise core.BuildError('provider_number spine rows differ from N47')
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    # 0.5.2 (key v0.6): a -v5 slice supersedes the -v4 slice the key pins in synopsis_from_v4; under key v0.5 a -v4 slice superseded -v3
-    PV = key_rec.get('synopsis_from_v4') or key_rec['unchanged_from_v3']
+    # 0.6.0 (keys v0.7, v0.8): a -v6 slice supersedes the -v5 slice the key pins in unchanged_from_v5
+    PV = key_rec['unchanged_from_v5']
     prev = PV['bundle']
     import hashlib
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
@@ -1040,7 +1234,8 @@ def build_state(st, QC, PDB, key_rec):
                                  'slice_note': f"One slice of the US mental health federal slices (one per jurisdiction, same template); the national roll-up {KEY['rollup']['bundle_name']} pins every slice seal. "
                                                'Explorer files from export-format/tools/slice_parts.py: data/slim_index.json (domain mental_health, jurisdiction), data/spine.json (ownership by owner associate ID; exclusions by NPI; '
                                                'money by CCN: FY2024 hospital cost reports, those of general hospitals labeled whole_hospital_not_psych_unit; directory by CCN: admin address matches between a SAMHSA listing '
-                                               'and a roster hospital, shared detail, not identity, with the listings as their own population), data/records_spine.json.',
+                                               'and a roster hospital, shared detail, not identity, with the listings as their own population; provider_number by NPI: an NPPES organization provider number tied to a roster '
+                                               'hospital by a CMS enrollment row that carries both numbers, with the provider numbers as their own population), data/records_spine.json.',
                                  'individuals_note': 'Individual owners of the active psychiatric hospitals are carried as CMS lists them, without street address or ZIP.',
                                  'prescribers_note': 'Every prescriber with Part D claims in 2024 whose Part D state is this jurisdiction is carried, named as CMS publishes the row; prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'},
                   extra_files=parts)
@@ -1126,6 +1321,15 @@ def build_rollup(slices_parent, PDB, KEY):
             R_os.append((st, x, also, b.record(RU_STREAM, s_[5], sam_entity(x), 'samhsa_name_and_address_as_listed', x['name1'], sam_fields(x, st), dk,
                                                 extra={'label': 'listed_state_differs_from_state_searched'})))
     n44[2] = len(n44[2])
+    # key v0.7: provider numbers whose practice location state field is not one of the 52 codes, as written; in no slice and in no population
+    b.columns_kept[ORG_OUT_STREAM] = ORG_KEEP + [ORG_LEFT_NOTE]
+    R_po = {n_: b.record(ORG_OUT_STREAM, NPPES_RELEASE, n_, 'npi', ORG_OUT[n_][0]['Provider Organization Name (Legal Business Name)'], ORG_OUT[n_][0], 'nppes',
+                         extra={'label': ORG_LABEL}) for n_ in sorted(ORG_OUT)}
+    n51 = [0, 0, 0]
+    for st in J:
+        ros_ = {c for c in ACTIVE if POS[c]['STATE_CD'] == st} | {c for c, f in UNIT.items() if f['STATE_CD'] == st}
+        prs_ = [(r['NPI'], r['CCN']) for r in ENR + ENR_U if r['NPI'] in ORG[st] and r['CCN'] in ros_]
+        n51[0] += len(prs_); n51[1] += len({n_ for n_, _ in prs_}); n51[2] += len({c for _, c in prs_})
     rdocs = sorted({k_ for k_ in b.doc_by_key if k_.startswith('samhsa')})
     T('N43', 'SAMHSA FindTreatment listings carried in the slices, each its own population there: listings / distinct name+address entities, summed over the slices / jurisdictions read',
       n43, 'listings; entities; jurisdictions', "every row of a jurisdiction's own read whose own state field is that jurisdiction; Puerto Rico has no state ID in SAMHSA's guide and is not read; never added to the roster",
@@ -1134,8 +1338,17 @@ def build_rollup(slices_parent, PDB, KEY):
       'rows; listings; hospitals (CCN)', "a listing's street address key equals a roster hospital's POS ST_ADR and CITY_NAME key; carried in the slices, not here", rdocs + ['pos'])
     T('N45', "FindTreatment rows listing another state than the state searched: carried here / also returned by the listed state's own search", [len(R_os), sum(1 for _, _, a, _ in R_os if a)],
       'rows', "own state field differs from the state searched; also returned = the same name, second name, street, city and ZIP among the listed state's own rows", rdocs)
+    n_in = sum(len(ORG[st]) for st in J)
+    T('N50', 'NPPES organization provider numbers (entity type 2, active, December 2026 file) holding a NUCC mental health code in any taxonomy slot, nationally: '
+      'provider numbers / carried in the slices (state field exactly a jurisdiction code) / carried here (state field not one of the 52 codes)',
+      [n_in + len(ORG_OUT), n_in, len(ORG_OUT)], 'organization provider numbers (NPI)',
+      'the slice rule of N46 over every state field; each provider number sits in exactly one bundle', ['nppes', 'nucc'])
+    T('N51', 'Provider_number spine rows across the slices (official ID, an enrollment row carrying both the NPI and a roster CCN): rows / provider numbers / hospitals (CCN), summed over the slices',
+      n51, 'rows; provider numbers (NPI); hospitals (CCN)', 'carried in the slices, not here', ['nppes', 'enr'])
+    T('N52', 'Provider numbers carried here, by practice location state field as written', dict(sorted(collections.Counter(f_['Provider Business Practice Location Address State Name'] for f_, _ in ORG_OUT.values()).items())),
+      'organization provider numbers (NPI)', 'Provider Business Practice Location Address State Name not one of the 52 jurisdiction codes; read as written', ['nppes'])
     _rw = {k.split('_')[0]: v for k, v in RU['national'].items() if re.match(r'N\d\d_', k)}
-    _rd = {t_['id']: (t_['value'], _rw.get(t_['id'])) for t_ in b.totals if t_['id'] in ('N37', 'N38', 'N39', 'N40', 'N43', 'N44', 'N45') and t_['value'] != _rw.get(t_['id'])}
+    _rd = {t_['id']: (t_['value'], _rw.get(t_['id'])) for t_ in b.totals if t_['id'] in ('N37', 'N38', 'N39', 'N40', 'N43', 'N44', 'N45', 'N50', 'N51', 'N52') and t_['value'] != _rw.get(t_['id'])}
     if _rd:
         raise core.BuildError(f'roll-up money and directory totals differ from the key: {_rd}')
     GP = {}
@@ -1148,6 +1361,14 @@ def build_rollup(slices_parent, PDB, KEY):
                             'the reads of this template search by the state ID of that table', ['self-reported places in Puerto Rico'], 'findtreatment.gov (a search by place, not by state ID)')
     GP['samhsa_other'] = b.gap('scope_limit', f'{len(R_os)} FindTreatment rows list another state than the state searched: they are carried in this roll-up only, in no slice and in no population',
                                "each slice keeps the listings whose own state is the slice's jurisdiction", ["these rows in their listed state's slice"], "the listed state's own search")
+    GP['nppescode'] = b.gap('not_in_file', "Whether the state licensed each organization for the mental health care its NPPES code names: the NPPES file carries the codes the "
+                            'organization entered, not a state license check',
+                            'N50 counts organizations by the codes they entered in NPPES', ['whether an organization holding a mental health code is licensed by the state for that care'],
+                            "each state's licensing lists")
+    GP['nppes_not_placed'] = b.gap('scope_limit', 'Organization provider numbers holding a NUCC mental health code whose NPPES practice location state is not one of the 52 jurisdiction codes '
+                                   '(a territory outside them, a spelled-out name or a foreign region): carried in the roll-up only, as written, in no slice',
+                                   'the slices place a provider number only by a state field equal to their jurisdiction code', ['these provider numbers in a state slice'],
+                                   'the NPPES record itself (the organization enters its address)')
     tline = lambda t_: f"- {t_['id']}. {t_['what']}: {fmtv(t_['value']) if not isinstance(t_['value'], dict) else ', '.join(f'{k} {v}' for k, v in t_['value'].items()) or 'none'} {t_['count_unit']}. Rule: {t_['rule']}. " + ' '.join(f'[D:{S(d)}]' for d in t_['doc_ids'])
     r01 = ['# 01. The record', '', '_United States roll-up of the mental health federal slices: national totals, one pinned seal per jurisdiction, and the prescribers whose Part D state has no slice. '
            'No facility rows are carried here, so nothing is counted twice beside the slices. Nothing here is graded, and nothing is put in order by its count._', '', '## Totals', '']
@@ -1163,16 +1384,34 @@ def build_rollup(slices_parent, PDB, KEY):
             f"| State searched | Listed state | Name as listed | City | Also returned by the listed state's own search | Record and read file ({GI(GP['samhsa_other'])}) |", '|---|---|---|---|---|---|']
     for st, x, also, rid in sorted(R_os, key=lambda t: (t[0], t[1]['_irow'])):
         r01.append(f"| {st} | {x['state']} | {x['name1'] + (' / ' + x['name2'] if x['name2'] else '')} | {x['city']} | {'yes' if also else 'no'} | {RI(rid)} {DI(f'samhsa_{st}')} |")
+    n50 = [t_['value'] for t_ in b.totals if t_['id'] == 'N50'][0]
+    r01 += ['', '## Organization provider numbers placed in no slice (N50 to N52)', '',
+            f"- {n50[0]:,} active organization provider numbers in the national provider registry (NPPES) hold a mental health code from the National Uniform Claim Committee's code set: "
+            f"{n50[1]:,} sit in the slices and {n50[2]} are carried here, so each sits in exactly one bundle. {DI('nppes')} {DI('nucc')}",
+            f"- The {n50[2]} carried here have a practice location state field that is not one of the 52 jurisdiction codes (a territory outside them, a spelled-out name or a foreign "
+            f"region). The field is read as written: a spelled-out PUERTO RICO is not placed in Puerto Rico's slice. {DI('nppes')} {GI(GP['nppes_not_placed'])}",
+            f"- The codes are entered by the organization itself when it registers in NPPES. A code is not a state license. {DI('nppes')} {GI(GP['nppescode'])}",
+            f"- Across the slices, {n51[0]} link rows tie {n51[1]} provider numbers to {n51[2]} hospitals through a CMS enrollment row that carries both numbers; they sit in the slices, "
+            f"not here. {DI('enr')} {DI('nppes')}", '',
+            f'| NPI | Organization name (NPPES) | Practice location state field, as written | City | Record and document ({DI("nppes")}) |', '|---|---|---|---|---|']
+    for n_ in sorted(R_po):
+        f_ = ORG_OUT[n_][0]
+        r01.append(f"| {n_} | {f_['Provider Organization Name (Legal Business Name)']} | {f_['Provider Business Practice Location Address State Name']} | "
+                   f"{f_['Provider Business Practice Location Address City Name']} | {RI(R_po[n_])} {DI('nppes')} |")
     r01 += ['', '## Document index', '']
     for d in sorted(b.documents, key=lambda x: x['doc_id']):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     r02 = ['# 02. Findings', '', f"- No finding definition is run in the roll-up. {GI(GP['state'])}"]
-    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions. ' + GI(sorted(b.gaps, key=lambda g: g['gap_id'])[0]['gap_id']), '']
+    # key v0.8: the first line keeps citing the state-sources gap, the smallest gap v5 carried
+    first_ = min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['nppes_not_placed']))
+    if first_ != GP['state']:
+        raise core.BuildError('roll-up report 03: the smallest v5 gap is not the state-sources gap')
+    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions. ' + GI(GP['state']), '']
     for g in sorted(b.gaps, key=lambda g: g['gap_id']):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
-    PV = RU.get('synopsis_from_v4') or RU['unchanged_from_v3']   # 0.5.2: -v5 supersedes the pinned -v4 roll-up
+    PV = RU['unchanged_from_v5']   # 0.6.0: -v6 supersedes the pinned -v5 roll-up
     prev = PV['bundle']
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
     if prev_seal != PV['seal']:
@@ -1180,16 +1419,18 @@ def build_rollup(slices_parent, PDB, KEY):
     r00 = synopsis_rollup(b, KEY, GP, tvr={t_['id']: t_ for t_ in b.totals})
     return b.write(out, {'report/00-synopsis.md': r00, 'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
                    {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': f'{prev} (seal {prev_seal})',
-                    'rollup_note': 'Pins one sealed slice per jurisdiction (seal = sha256 of the slice SHA256SUMS), listed under pins in this manifest. Carries national totals and the prescribers whose Part D state is not a slice jurisdiction; no facility rows.'})
+                    'rollup_note': 'Pins one sealed slice per jurisdiction (seal = sha256 of the slice SHA256SUMS), listed under pins in this manifest. Carries national totals, the prescribers whose Part D state is not a slice jurisdiction and the NPPES organization provider numbers whose practice location state field is not a jurisdiction code; no facility rows.'})
 
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.6':
-        raise core.BuildError('builder 0.5.2 runs against key v0.6 only')
+    if KEY['version'] != '0.9':
+        raise core.BuildError('builder 0.6.0 runs against key v0.9 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)
+    read_nppes(JURIS)
+    print('NPPES read: ' + json.dumps(ORG_SKIPPED), file=sys.stderr, flush=True)
     if ROLLUP:
         QC_ALL = read_qcor(INP['qcorx'], set(POS) | set(UNIT))
         print(json.dumps(build_rollup(sys.argv[sys.argv.index('--rollup') + 1], PDB, KEY), indent=1))
