@@ -153,3 +153,24 @@ The compact set is in project files under export-format/bundles/<folder>/: each 
 byte), export_meta.json, both PDFs, check and grade results, and a README; the roll-up folder whole. 431 files, 188,695,835
 bytes, each read back right after copying and again ten seconds later (0 failures); per-file record in project files
 housing-lane/national-2026-12-v1/placement-record.json. The copy-out thread sweeps it into the archive bucket.
+
+## Key v0.4: the elder-care v24 packet format (2026-12-20)
+
+Alexander, 18:31 UTC, about the WA elder-care v24 readable edition: "All lanes should be like this. Look this output this is
+amazing." Key `WA_HOUSING_BUNDLE_KEY_v0.4.json` is written and committed before builder 0.5.0 or any renderer change. It
+carries every v0.3 item unchanged except one restated rule (the readable synopsis now prints its citation codes as small grey
+codes, as v24 does), and adds:
+
+- **T24**, how many of the 431 HUD Section 8 properties carry each kind of linked record;
+- **expected_cross_vector**: a sealed `data/cross_vector.json` with a property-by-property view (431 rows, in property_id
+  order), the overlap of every pair of property-touching findings (15 pairs, zeros included; pairs with the admin-only Seattle
+  address finding are admin-only), and the view's not_shown list;
+- **expected_entity_tables**: the rows each finding's page must name (33 owners, 65 agents, 30 properties with 34 misplaced
+  awards, 7 properties and developments at 59, 1 property at 30 or less, 46 addresses admin-only);
+- **packet_format** P01-P12 (cover, cited synopsis, how to read, record in numbers, findings at a glance and label rules, one
+  page per finding with its law and entities, the vectors side by side, named as HUD lists them, gaps, sources with full
+  sha256, how to check, two editions) and traps X17-X20.
+
+Every value comes from `housing_key_recount_crossvector_v1.py` (mode `wa`) over the same pinned raw files; output in
+`housing_key_recount_crossvector_v1_wa_output.json`; key written by `make_wa_housing_key_v0_4.py`. The same recount runs in mode
+`us` for the national key v0.3, which is written after WA v3 is built so it can pin WA v3's seal.

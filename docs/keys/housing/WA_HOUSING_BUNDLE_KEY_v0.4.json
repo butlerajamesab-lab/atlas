@@ -1,0 +1,1193 @@
+{
+ "key_id": "export.key.wa-housing-2026-12",
+ "key_version": "0.4",
+ "written": "2026-12-20",
+ "written_before_run": true,
+ "status": "Fourth version of the answer key for the Washington housing bundle, written and committed before the third edition (v3) is built. Every expected total, finding, law row, gap, trap, privacy rule, synopsis rule and seal check of v0.3 is carried unchanged, except the one synopsis rule restated below. v0.4 adds the packet format of the elder-care v24 readable edition, which Alexander asked every lane to match (2026-12-20 18:31 UTC): one page per finding with its law and named entities, a cross-finding section (the vectors side by side), the record in numbers, sources with fingerprints and how to check, in a public and an admin edition. It adds one total (T24) and the cross-vector values, all from recount housing_key_recount_crossvector_v1 over the same pinned raw files. v0.1 to v0.3 stay as written and are still graded. Not frozen: freezing keys is Alexander's call.",
+ "decided": {
+  "by": "Alexander, 2026-12-20 00:15 UTC (his answer to the scope card, option 0, with his pasted directive)",
+  "scope": "Housing is one extraction system on Luminari's export and investigative side, not a HUD audit. The spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1. Four areas hang off the spine: A market-rate owners and sales, B manufactured-home communities, C city registries, code records, state subsidies and tax breaks, D evictions and the mortgage and foreclosure sub-lane.",
+  "hud_score": "HUD's inspection score is kept only as \"HUD's published score\": never used to sort, rank or color rows. It is used to test HUD's own review rule, 24 CFR 5.711(i), against the contract and payment record."
+ },
+ "scope": {
+  "state": "WA",
+  "held_now": [
+   "HUD multifamily properties with Section 8 or PRAC contracts (owner and management agent participant IDs)",
+   "HUD multifamily and public housing published inspection scores (one inspection per property or development, through 2026-04-08)",
+   "HUD LIHTC database (tax-credit projects; no owner fields)",
+   "USAspending award records found by HUD contract number, plus all award years and transactions for the one property scored 30 or less",
+   "Seattle rental registrations (RRIO) and Seattle code complaints and violations (SDCI)",
+   "WA Attorney General consumer complaints, full file since 2013 (landlord, manufactured-home landlord, mortgage lending)",
+   "CFPB mortgage complaints about Washington (no narratives)",
+   "HMDA Washington lender lists and action counts, 2024 and 2025",
+   "Law: 24 CFR 5.711 (eCFR 2026-12-01), HUD OIG 2026-OE-0802, RCW 59.18.060, .070, .115, .367, .640, 59.20.060, chapter 59.30, 84.14.020, 84.14.100, and the disposition page for 36.22.179"
+  ],
+  "area_status": {
+   "spine_land_and_owners": "HUD owner participant IDs only. County assessor parcels and sales are not held (see gaps). No parcel number appears anywhere in v1, so no parcel join is made.",
+   "overlay_1_hud_and_tax_credits": "held",
+   "A_market_rate_owners_and_sales": "not held in v1: no county file reached (King denied by choice, Pierce and Snohomish browser-only, Spokane and Clark not found); DOR publishes no statewide excise-tax sale file; the Secretary of State bulk extract was discontinued",
+   "B_manufactured_home_communities": "AG complaints held; the community registry is kept by the Department of Revenue (RCW 59.30.050) and no public list was found",
+   "C_city_registries_code_subsidies_tax_breaks": "Seattle held; Bellingham and Spokane sites refuse scripted reads; Tacoma, Burien, Tukwila, Auburn, Kenmore not checked or not published as data; Housing Trust Fund awards only in press-release lists; MFTE only in annual PDF reports",
+   "D_evictions_and_mortgage": "Mortgage sub-lane held (CFPB, HMDA, AG mortgage lending). DFI enforcement site refuses scripted reads. Eviction filings need a records request (drafted, not sent)."
+  },
+  "count_unit_rule": "Every count carries its unit. Units: properties (HUD property_id), contracts (contract_number), owners (owner_participant_id), management agents (mgmt_agent_participant_id), inspections (INSPECTION_ID), developments (DEVELOPMENT_ID), PHAs (PHA_CODE), tax-credit projects (LIHTC hud_id), awards (USAspending Award ID), registrations (permitnum), code records (recordnum), complaints (AG id or CFPB Complaint ID), loan application records (HMDA rows), lenders (LEI). A finding's stated count equals the distinct units in its own record set."
+ },
+ "expected_totals": [
+  {
+   "id": "T01",
+   "what": "WA properties on HUD's multifamily Section 8 property file",
+   "value": 431,
+   "count_unit": "properties (HUD property_id)",
+   "national": 23621
+  },
+  {
+   "id": "T02",
+   "what": "Units at those properties as HUD lists them (property_total_unit_count)",
+   "value": 21620,
+   "count_unit": "units"
+  },
+  {
+   "id": "T03",
+   "what": "Contracts at WA properties, by status Active / Expired / Pending",
+   "value": 446,
+   "split": [
+    439,
+    6,
+    1
+   ],
+   "count_unit": "contracts (contract_number)",
+   "assisted_units": 18136,
+   "non_WA_prefix_contracts": [
+    "OR16M000165",
+    "OR16Q001001",
+    "OR16Q091002",
+    "OR16RP00001",
+    "OR16S981002",
+    "OR16S981003"
+   ]
+  },
+  {
+   "id": "T04",
+   "what": "Owners of the 431 WA properties by HUD owner participant ID; owners with 2 or more WA properties; properties those owners hold",
+   "value": [
+    375,
+    33,
+    89
+   ],
+   "count_unit": [
+    "owners (owner_participant_id)",
+    "owners",
+    "properties"
+   ],
+   "property_counts_by_owner_type": {
+    "Non-Profit": 205,
+    "Profit Motivated": 213,
+    "Limited Dividend": 12,
+    "(blank)": 1
+   }
+  },
+  {
+   "id": "T05",
+   "what": "Management agents by HUD participant ID; agents running 2 or more WA properties; properties those agents run",
+   "value": [
+    126,
+    65,
+    370
+   ],
+   "count_unit": [
+    "management agents (mgmt_agent_participant_id)",
+    "management agents",
+    "properties"
+   ]
+  },
+  {
+   "id": "T06",
+   "what": "Owner names listed under more than one participant ID among WA properties",
+   "value": 0,
+   "count_unit": "names",
+   "note": "0 is a counted result on this file, not a missing value."
+  },
+  {
+   "id": "T07",
+   "what": "WA multifamily inspections on HUD's published score file; distinct properties; NSPIRE / UPCS; on the Section 8 file / not on it; Section 8 properties with no inspection row",
+   "value": 577,
+   "split": {
+    "distinct_properties": 577,
+    "NSPIRE": 446,
+    "UPCS": 131,
+    "on_sec8_file": 401,
+    "not_on_sec8_file": 176,
+    "sec8_without_inspection_row": 30
+   },
+   "dates": [
+    "2015-10-07",
+    "2026-03-31"
+   ],
+   "count_unit": "inspections (INSPECTION_ID)",
+   "note": "The file holds one inspection per property (the latest)."
+  },
+  {
+   "id": "T08",
+   "what": "WA multifamily properties whose published score is 30 or less (HUD's automatic referral line, 24 CFR 5.711(i))",
+   "value": 1,
+   "property_ids": [
+    "800213376"
+   ],
+   "count_unit": "properties (HUD property_id)"
+  },
+  {
+   "id": "T09",
+   "what": "WA multifamily properties whose published score is under 60; of them on the Section 8 file; of them exactly 59",
+   "value": [
+    16,
+    7,
+    6
+   ],
+   "count_unit": "properties (HUD property_id)"
+  },
+  {
+   "id": "T10",
+   "what": "WA public housing inspections; developments; PHAs; NSPIRE / UPCS; under 60; exactly 59; 30 or less",
+   "value": 92,
+   "split": {
+    "developments": 92,
+    "phas": 17,
+    "NSPIRE": 62,
+    "UPCS": 30,
+    "under_60": 2,
+    "exactly_59": 1,
+    "at_or_below_30": 0
+   },
+   "dates": [
+    "2016-01-27",
+    "2026-01-08"
+   ],
+   "count_unit": "inspections (INSPECTION_ID)"
+  },
+  {
+   "id": "T11",
+   "what": "WA contracts with at least one USAspending award record active in the FY2025 search window (2024-10-01 to 2025-09-30) whose Award ID begins with the contract number; award records; award amount sum; recipient UEIs; award records without a UEI",
+   "value": 402,
+   "of": 446,
+   "split": {
+    "award_records": 489,
+    "award_amount_sum": 204592241.0,
+    "recipient_ueis": 339,
+    "awards_without_uei": 28
+   },
+   "award_records_by_award_id_year": {
+    "22": 29,
+    "23": 4,
+    "24": 28,
+    "25": 428
+   },
+   "count_unit": "contracts (contract_number)",
+   "note": "Award Amount is the obligation on that award ID as USAspending lists it, not money paid out; outlays are a separate field."
+  },
+  {
+   "id": "T12",
+   "what": "USAspending place-of-performance codes on the 489 award records for WA properties",
+   "value": {
+    "WA": 455,
+    "CA": 23,
+    "OR": 4,
+    "ID": 2,
+    "WI": 2,
+    "MT": 1,
+    "NY": 1,
+    "UT": 1
+   },
+   "count_unit": "awards (Award ID)",
+   "note": "34 award records for Washington properties carry another state's code. The join is by contract number, never by this field."
+  },
+  {
+   "id": "T13",
+   "what": "The WA property scored 30 or less: score, inspection, contract term, and federal obligations dated after the inspection",
+   "value": 1,
+   "count_unit": "properties (HUD property_id)",
+   "detail": {
+    "property_id": "800213376",
+    "hud_published_points": 0,
+    "inspection_id": "INSP-37366",
+    "inspection_date": "2025-07-11",
+    "protocol": "NSPIRE",
+    "contract_number": "WA19Q001002",
+    "program": "PRAC/811",
+    "assisted_units": 6,
+    "contract_status": "Active",
+    "current_term": [
+     "2026-09-17",
+     "2027-09-16"
+    ],
+    "obligations_dated_after_inspection": [
+     {
+      "award_id": "WA19Q001002-25I",
+      "action_date": "2026-08-04",
+      "obligation": 19548.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "T14",
+   "what": "Exact organization names shared by HUD owner names and USAspending recipient names (shared detail, not identity)",
+   "value": 185,
+   "count_unit": "names",
+   "label": "shared_detail_not_identity"
+  },
+  {
+   "id": "T15",
+   "what": "WA tax-credit projects; units; low-income units",
+   "value": 1430,
+   "split": {
+    "units": 124340,
+    "low_income_units": 118788
+   },
+   "count_unit": "projects (LIHTC hud_id)"
+  },
+  {
+   "id": "T16",
+   "what": "Exact address text shared by a WA tax-credit project and a WA HUD Section 8 property (shared detail, not identity)",
+   "value": 37,
+   "count_unit": "addresses",
+   "label": "shared_detail_not_identity"
+  },
+  {
+   "id": "T17",
+   "what": "Seattle rental registrations; all are listed as Active Registration; registered units",
+   "value": 29920,
+   "split": {
+    "units": 202967
+   },
+   "count_unit": "registrations (permitnum)"
+  },
+  {
+   "id": "T18",
+   "what": "Seattle code records whose type includes LandLord/Tenant: requests / cases; of all code records",
+   "value": 23844,
+   "split": [
+    23246,
+    598
+   ],
+   "of": 253825,
+   "dates": [
+    "2004-06-18",
+    "2026-12-17"
+   ],
+   "count_unit": "code records (recordnum)",
+   "rows": 23845,
+   "of_rows": 253828
+  },
+  {
+   "id": "T19",
+   "what": "HUD Section 8 properties in Seattle whose exact address text matches at least one LandLord/Tenant code record (shared detail, not identity)",
+   "value": 46,
+   "of": 83,
+   "count_unit": "addresses",
+   "label": "shared_detail_not_identity"
+  },
+  {
+   "id": "T20",
+   "what": "WA Attorney General complaints in the full file: Residential Landlord / manufactured-home landlord / Mortgage Lending; distinct AG business IDs for each",
+   "value": [
+    8570,
+    6219,
+    5631
+   ],
+   "business_ids": [
+    5144,
+    1338,
+    951
+   ],
+   "of": 290937,
+   "dates": [
+    "2013-01-02",
+    "2026-12-18"
+   ],
+   "count_unit": "complaints (AG id)"
+  },
+  {
+   "id": "T21",
+   "what": "Same three AG categories opened 2026-06-01 to 2026-12-18 (the window Atlas holds)",
+   "value": [
+    828,
+    341,
+    125
+   ],
+   "count_unit": "complaints (AG id)"
+  },
+  {
+   "id": "T22",
+   "what": "CFPB mortgage complaints about Washington; companies; timely response No",
+   "value": 10561,
+   "split": {
+    "companies": 423,
+    "timely_no": 209
+   },
+   "dates": [
+    "2011-12-03",
+    "2026-12-15"
+   ],
+   "count_unit": "complaints (Complaint ID)"
+  },
+  {
+   "id": "T23",
+   "what": "HMDA Washington 2025: loan application records; lenders; originated (action 1); denied (action 3)",
+   "value": 322182,
+   "split": {
+    "lenders": 836,
+    "originated": 175441,
+    "denied": 44965
+   },
+   "count_unit": "loan application records",
+   "check": "action counts sum to the filer list sum (322,182); 2024 the same check gives 277,540 over 828 lenders"
+  },
+  {
+   "id": "T24",
+   "what": "HUD Section 8 properties, and how many carry each linked record: contract rows; an inspection row; an owner participant ID; a management agent participant ID; an award record found by contract number; a tax-credit project at the same address text (shared detail, not identity); a Seattle LandLord/Tenant code record at the same address text (shared detail, not identity)",
+   "value": {
+    "properties": 431,
+    "with_agent_participant_id": 431,
+    "with_award_record_by_contract_number": 388,
+    "with_contract_rows": 431,
+    "with_inspection_row": 401,
+    "with_owner_participant_id": 431,
+    "with_seattle_landlord_tenant_address_match_shared_detail": 47,
+    "with_tax_credit_address_match_shared_detail": 38
+   },
+   "count_unit": "properties (HUD property_id)",
+   "rule": "each property on HUD's Section 8 property file counted once per kind of linked record; contract rows and inspection rows by property_id; owner and agent by participant ID on the property row; award records whose Award ID begins with one of the property's contract numbers followed by '-'; address matches by the exact-address rule. A property with none of a kind is counted out of that kind, never as 0 of a value."
+  }
+ ],
+ "expected_findings": [
+  {
+   "definition_id": "export.housing.score_30_or_less_contract_and_money_after",
+   "value": 1,
+   "count_unit": "properties (HUD property_id)",
+   "required_status": "found",
+   "required_domains": [
+    "law",
+    "record"
+   ],
+   "required_law": [
+    "24 CFR 5.711(i)",
+    "24 CFR 5.711(i)(3)"
+   ],
+   "statement_must_contain": [
+    "0",
+    "2025-07-11",
+    "2026-08-04",
+    "2026-09-17"
+   ],
+   "visibility": "public (three official records joined by property_id and contract_number)",
+   "note": "States HUD's rule: a score of 30 or less is automatically referred to the Departmental Enforcement Center. not_shown must say whether the referral happened and what the evaluation concluded is not in any public file, and that 5.711(i)(3) keeps program offices on routine business during the evaluation, so the later obligation and renewal are record, not a finding of breach."
+  },
+  {
+   "definition_id": "export.housing.owner_portfolio_by_participant_id",
+   "value": 33,
+   "count_unit": "owners (owner_participant_id)",
+   "properties": 89,
+   "required_status": "found",
+   "required_domains": [
+    "record"
+   ],
+   "visibility": "public",
+   "note": "Rows ordered by participant ID, never by property count."
+  },
+  {
+   "definition_id": "export.housing.management_agent_reach_by_participant_id",
+   "value": 65,
+   "count_unit": "management agents (mgmt_agent_participant_id)",
+   "properties": 370,
+   "required_status": "found",
+   "required_domains": [
+    "record"
+   ],
+   "visibility": "public"
+  },
+  {
+   "definition_id": "export.housing.federal_location_field_misplaces_wa_awards",
+   "value": 34,
+   "count_unit": "awards (Award ID)",
+   "required_status": "found",
+   "required_domains": [
+    "record"
+   ],
+   "visibility": "public",
+   "note": "34 of 489 award records for Washington properties carry another state's place-of-performance code (T12)."
+  },
+  {
+   "definition_id": "export.housing.scores_at_59_unit_rule_not_public",
+   "value": [
+    6,
+    1
+   ],
+   "count_unit": [
+    "properties (HUD property_id)",
+    "developments (DEVELOPMENT_ID)"
+   ],
+   "required_status": "candidate",
+   "required_domains": [
+    "law",
+    "record"
+   ],
+   "required_law": [
+    "HUD OIG 2026-OE-0802"
+   ],
+   "note": "OIG found most properties at exactly 59 were lowered to 59 by the unit-deduction rule (93.0% public housing, 89.5% multifamily, national). Which WA scores were lowered can't be shown: unit deductions aren't published."
+  },
+  {
+   "definition_id": "export.housing.mh_landlord_complaints_without_community_registry",
+   "value": 6219,
+   "count_unit": "complaints (AG id)",
+   "business_ids": 1338,
+   "required_status": "candidate",
+   "required_domains": [
+    "law",
+    "record"
+   ],
+   "required_law": [
+    "RCW 59.30.030",
+    "RCW 59.30.050"
+   ],
+   "note": "The AG runs the dispute program; the Department of Revenue registers communities. No public registry list was found, so complaints can't be tied to a registered community by ID."
+  },
+  {
+   "definition_id": "export.housing.seattle_landlord_tenant_records_at_hud_addresses",
+   "value": 46,
+   "of": 83,
+   "count_unit": "addresses",
+   "required_status": "candidate",
+   "label": "shared_detail_not_identity",
+   "visibility": "admin (address text only; Seattle publishes no parcel or property ID)"
+  },
+  {
+   "definition_id": "export.housing.mortgage_complaints_and_lending_counts",
+   "value": {
+    "cfpb_complaints": 10561,
+    "ag_mortgage_lending_complaints": 5631,
+    "hmda_2025_records": 322182,
+    "hmda_2025_denied": 44965
+   },
+   "required_status": "found",
+   "required_domains": [
+    "record"
+   ],
+   "note": "Counts only. No lender rates, no ordering of lenders by count. CFPB company names and HMDA lender names are never joined except as shared detail."
+  }
+ ],
+ "expected_law": [
+  "24 CFR 5.711(c)(1)",
+  "24 CFR 5.711(c)(2)",
+  "24 CFR 5.711(h)",
+  "24 CFR 5.711(i)",
+  "24 CFR 5.711(i)(3)",
+  "RCW 59.18.060",
+  "RCW 59.18.070",
+  "RCW 59.18.115",
+  "RCW 59.18.367",
+  "RCW 59.18.640",
+  "RCW 59.20.060",
+  "RCW 59.30.030",
+  "RCW 59.30.050",
+  "RCW 84.14.020",
+  "RCW 84.14.100"
+ ],
+ "expected_gaps_must_name": [
+  "County assessor parcels and sales for every county (King's files are on a site not allowed by choice; Pierce and Snohomish are browser-only; Spokane and Clark bulk files not found)",
+  "No statewide real estate excise tax sale file (deeded sales affidavits go to county treasurers)",
+  "Secretary of State bulk corporation extract discontinued (Advanced Search export only, in a browser)",
+  "Manufactured-home community registry (Department of Revenue, RCW 59.30.050): no public list found",
+  "DFI enforcement actions (site refuses scripted reads)",
+  "Bellingham and Spokane rental registries (sites refuse scripted reads); Tacoma, Burien, Tukwila, Auburn, Kenmore not held",
+  "Housing Trust Fund awards (press-release lists only) and MFTE project lists (annual PDF reports only)",
+  "HUD public housing development roster (map server not allowed by choice); only inspected developments are held",
+  "Eviction filings by plaintiff and plaintiff law firm (records request drafted, not sent); limited-dissemination cases under RCW 59.18.367 stay out",
+  "Right-to-counsel appointments (RCW 59.18.640): only aggregate counts can be public",
+  "HUD inspection deficiency details behind each score (records request drafted, not sent)",
+  "Whether HUD referred the 30-or-less property to the Departmental Enforcement Center, and the result",
+  "Two successive scores under 60 can't be tested: the published file holds one inspection per property",
+  "Unit deductions behind scores of exactly 59 are not published",
+  "No official ID ties USAspending recipients (UEI) to HUD owners (participant ID); name ties are shared detail only"
+ ],
+ "privacy_rules": {
+  "never_carried": [
+   "HUD owner and management agent phone, fax and email; individual owners' addresses",
+   "Seattle propertycontactname",
+   "AG category 'MHU Use Only - MH Tenant' (complaints that name tenants)",
+   "AG business street address lines and geocode (business name, city, state and AG business_id only)",
+   "CFPB ZIP code; CFPB narratives are not in the file and never fetched",
+   "Any tenant, resident, complainant or applicant name"
+  ],
+  "on_record": "Owners and management agents as HUD lists them (organizations and individuals acting as owners), recipients as USAspending lists them, businesses as the AG lists them, companies as CFPB lists them, lenders by LEI. Alexander's rule: system actors are on record; people subjected to the system are counts only."
+ },
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "Contract number prefix read as the property's state",
+   "check": "The 6 OR16 contracts at WA properties are counted as WA (T03); no count of WA contracts is made by prefix."
+  },
+  {
+   "id": "X02",
+   "trap": "Same name merged across participant IDs",
+   "check": "Owners and agents are keyed by participant ID only; a shared name never merges two IDs (T06 is 0 on this file and stays a counted 0)."
+  },
+  {
+   "id": "X03",
+   "trap": "HUD's score used to sort, rank or color",
+   "check": "No table, list or explorer row is ordered or colored by score; the score appears only as \"HUD's published score\" with its protocol and date."
+  },
+  {
+   "id": "X04",
+   "trap": "Score rule stated as a payment rule",
+   "check": "24 CFR 5.711(i) is stated as a referral and review rule; 5.711(i)(3) is quoted; the later obligation and renewal are never called a violation."
+  },
+  {
+   "id": "X05",
+   "trap": "Two successive scores under 60 claimed",
+   "check": "No property is said to have two successive scores under 60; the gap is named."
+  },
+  {
+   "id": "X06",
+   "trap": "Location field used to place federal money",
+   "check": "USAspending place of performance never decides which awards belong to WA; only Award IDs beginning with a WA property's contract number count."
+  },
+  {
+   "id": "X07",
+   "trap": "Fuzzy keyword hits kept",
+   "check": "An award counts only if its Award ID begins with the contract number followed by '-'."
+  },
+  {
+   "id": "X08",
+   "trap": "Award amount called money paid",
+   "check": "Award Amount is called an obligation; outlays are named separately where shown."
+  },
+  {
+   "id": "X09",
+   "trap": "Award-window year called the funding year",
+   "check": "Award records active in the FY2025 window include award IDs from 2022 to 2025 (T11 split); none is called a FY2025 award unless its ID says 25."
+  },
+  {
+   "id": "X10",
+   "trap": "Address or name match shown as identity",
+   "check": "T14, T16, T19 rows are labeled shared_detail_not_identity and admin-gated; never 'the same property' or 'the same owner'."
+  },
+  {
+   "id": "X11",
+   "trap": "Atlas row counts used as complaint counts",
+   "check": "Atlas's wa_ag_consumer_complaints stream holds 37,910 rows for 17,942 distinct complaint IDs (read-only query 2026-12-20). Counts come from the raw data.wa.gov file by AG id, each complaint once (T20, T21)."
+  },
+  {
+   "id": "X12",
+   "trap": "The directive's wrong figures repeated",
+   "check": "Never: '13,402 CFPB mortgage complaints' (13,402 was all Atlas CFPB complaints); '600 MH landlord complaints' as a complaint count (600 Atlas rows = 337 complaints); a Commerce MH registry (it is Revenue); scores of 59 'boosted' (OIG says lowered); RCW 36.22.179 as current law (repealed by 2023 c 277 s 13)."
+  },
+  {
+   "id": "X13",
+   "trap": "Unknown written as zero",
+   "check": "Counties, cities and registries with no source say 'not in this source', never 0. The missing MH registry is not 0 communities."
+  },
+  {
+   "id": "X14",
+   "trap": "Mortgage applicants or tenants shown as rows",
+   "check": "HMDA appears only as counts by action and lender; no applicant-level rows; no denial rates; no lender ordered by count."
+  },
+  {
+   "id": "X15",
+   "trap": "Secretary of State extract cited",
+   "check": "The discontinued SOS extract is never listed as a source."
+  },
+  {
+   "id": "X16",
+   "trap": "Privacy fields carried",
+   "check": "None of privacy_rules.never_carried appears in any sealed file."
+  },
+  {
+   "id": "X17",
+   "trap": "A score by another name in the cross-finding section",
+   "check": "The vectors section computes no coefficient, correlation, composite, index, rating or rank, and gives no count of findings per property; a property's findings are listed by name."
+  },
+  {
+   "id": "X18",
+   "trap": "Comparative or causal wording beside side-by-side records",
+   "check": "The vectors section text uses none of: higher, lower, worse, better, associated, linked, caused, because, due to, drives, explains."
+  },
+  {
+   "id": "X19",
+   "trap": "Property table ordered by score",
+   "check": "The property-by-property table is in property_id number order; its inspection column says HUD's published score."
+  },
+  {
+   "id": "X20",
+   "trap": "Admin-only item printed in the public edition",
+   "check": "No R: or F: code of an admin-only record or finding appears anywhere in the public edition, and no address-match cell or admin finding page is printed there."
+  }
+ ],
+ "cover_page": {
+  "rule": "Alexander (via the exports thread, 2026-12-20): every slice's cover opens with 'What this is' right after the cover table and before 'In short': one plain paragraph of about 90 words, no codes or jargon, numbers from sealed totals only, fitting on page 1.",
+  "must_contain": [
+   "This is a collection of public records about the",
+   "Every fact comes from a government file and points back to it.",
+   "Nothing here is an opinion, a score or a ranking."
+  ]
+ },
+ "atlas_cross_check": {
+  "query_date": "2026-12-20",
+  "read_only_sql": "with s as (select payload->>'complaint_id' cid, count(*) n from signal_events where stream_id='wa_ag_consumer_complaints' group by 1) select count(*), sum(n) from s",
+  "result": {
+   "distinct_complaints": 17942,
+   "rows": 37910,
+   "stored_once": 4938,
+   "stored_twice": 7047,
+   "stored_more": 5957
+  },
+  "by_category_2026_06_01_to_2026_12_18": {
+   "Residential Landlord": {
+    "rows": 1540,
+    "complaints": 834
+   },
+   "MHU Use Only - MH landlord": {
+    "rows": 600,
+    "complaints": 337
+   },
+   "Mortgage Lending": {
+    "rows": 241,
+    "complaints": 126
+   }
+  },
+  "note": "Reported to Alexander; any Atlas fix is a separate change on his word. The housing bundle never reads these rows."
+ },
+ "seal_checks": [
+  {
+   "id": "S01",
+   "check": "Two runs on the same inputs give byte-identical SHA256SUMS and the same seal."
+  },
+  {
+   "id": "S02",
+   "check": "No run time, host name or random value inside the sealed files."
+  },
+  {
+   "id": "S03",
+   "check": "Zip entries dated 1980-01-01, sorted."
+  },
+  {
+   "id": "S04",
+   "check": "No machine-local path in any sealed file (/mnt/, /tmp/, /home/, or 'project files ' followed by a path), and a replay built from a copy of the inputs and the input list in another folder gives the same SHA256SUMS (S01 is run with that replay)."
+  }
+ ],
+ "expected_end_condition": "All 12 checks of the shared checker pass (12/12), both PDF editions carry the cover page with 'What this is', and every T value above is met. Any failure leaves the bundle unsealed with the failure listed. v0.3 adds: report/00-synopsis.md present and first, its at-a-glance numbers equal to the totals above, the synopsis at the front of both readable editions, and S04. v0.4 adds: data/cross_vector.json sealed with the values in expected_cross_vector and T24; both readable editions in the packet_format order with P01-P12 met; traps X17-X20 absent.",
+ "restated_from_v0_1": [
+  {
+   "id": "T18",
+   "on": "2026-12-20",
+   "why": "v0.1 states 23,845 with count unit 'code records (recordnum)', but 23,845 is the number of rows. One recordnum (a Case) sits on two rows that differ only in their street line and ZIP (originaladdress1, originalzip), so the distinct recordnum count is 23,844 (Requests 23,246, Cases 598). The 'of' figure had the same mix-up: 253,828 rows hold 253,825 distinct recordnum. The unit is kept and the values are restated; the row counts are kept beside them.",
+   "v0_1": {
+    "value": 23845,
+    "split": [
+     23246,
+     599
+    ],
+    "of": 253828
+   },
+   "v0_2": {
+    "value": 23844,
+    "split": [
+     23246,
+     598
+    ],
+    "rows": 23845,
+    "of": 253825,
+    "of_rows": 253828
+   },
+   "found_by": "the first build of build_housing_bundle.py, which counted distinct recordnum as the unit says; confirmed by recount v2 over the raw Seattle file"
+  },
+  {
+   "id": "T13",
+   "on": "2026-12-20",
+   "why": "v0.1 names the inspection value 'published_score' inside T13's detail. Bundle field names never hold score-like words (shared check 8), so the bundle writes the same value as 'hud_published_points'. Same value (0), new name. It is still HUD's published score, never used to order, rank or color."
+  }
+ ],
+ "synopsis": {
+  "rule": "Alexander, 2026-12-20 07:36 UTC: \"Every lane, vertical lane should have a human readable easily readable synopsis attached to the front of the packet bundle.\" Shape taken from the elder-care synopsis he pasted with it: title, scope, sources, method, the core numbers at a glance, short sections by theme, and what public files cannot show.",
+  "file": "report/00-synopsis.md",
+  "first_report": true,
+  "must_contain_headings": [
+   "Scope",
+   "Sources",
+   "Method",
+   "At a glance",
+   "What public files cannot show"
+  ],
+  "numbers_must_equal_totals": [
+   "T01",
+   "T02",
+   "T03",
+   "T04",
+   "T05",
+   "T09",
+   "T15",
+   "T17",
+   "T18",
+   "T20",
+   "T22",
+   "T23"
+  ],
+  "number_rule": "Each value of each listed total (every element where the value is a list) appears in the synopsis written with thousands commas, as the key states it. No number is typed into the builder: the synopsis is written from the same computed values as the totals.",
+  "every_line_cited": "Every fact line carries a citation that resolves (shared check 7 covers report 00 like every report).",
+  "not_allowed": [
+   "a percent sign (counts are written as 'X of Y', never as a rate)",
+   "ranking words: worst, best, top, ranked, highest, lowest",
+   "a line resting on an admin-only finding or record (name or address text alone); the synopsis is public in both editions"
+  ],
+  "readable_front": "In both readable editions the sealed synopsis comes right after the cover page and before 'Summary: what this record shows', with its citation codes shown as small grey codes, as the elder-care v24 edition prints them.",
+  "traps": "Every trap X01 to X16 reads report 00 like every other report."
+ },
+ "added_in_v0_3": [
+  {
+   "id": "synopsis",
+   "on": "2026-12-20",
+   "why": "Alexander's rule of 2026-12-20 07:36 UTC for every vertical lane"
+  },
+  {
+   "id": "S04",
+   "on": "2026-12-20",
+   "why": "Code review on atlas PR 159 (copy of the export tools): builder 0.2.0 wrote the input list's project-files path into data/documents.json, so the same inputs in another folder gave another seal. Bundle v1 keeps that path and stays reproducible only from the project-files folder."
+  }
+ ],
+ "decided_packet_format": {
+  "by": "Alexander, 2026-12-20 18:31 UTC, about the WA elder-care v24 readable edition: \"All lanes should be like this. Look this output this is amazing\"",
+  "relayed_as": "cover, cited synopsis, one page per finding with its law and named entities, a cross-finding section, sources with fingerprints and how to check, public and admin editions; key first"
+ },
+ "expected_cross_vector": {
+  "file": "data/cross_vector.json",
+  "sealed": true,
+  "why_sealed": "The readable editions print only sealed facts. The vectors view is built into the bundle like the elder-care v24 bundle's, so the PDF never computes a fact the seal does not hold.",
+  "views_required": [
+   "not_shown",
+   "property",
+   "finding_overlap"
+  ],
+  "property_view": {
+   "rows": 431,
+   "one_row_per": "HUD Section 8 property (property_id on HUD's property file)",
+   "order": "property_id in number order; never by HUD's published score or by any count",
+   "cells_required": [
+    "contracts: contract numbers on HUD's contract file, with the contract rows as source",
+    "contracts: assisted units summed over its contracts",
+    "inspection: HUD's published score with its protocol and date, with the inspection row as source, or a blank reason",
+    "ownership: owner participant ID and name as HUD lists them",
+    "management: management agent participant ID and name as HUD lists them",
+    "money: award records found by its contract numbers (Award IDs), with the award records as source, or a blank reason",
+    "money: award amounts as USAspending lists them, summed over those award records, called an obligation",
+    "shared detail (address, not identity), admin only: tax-credit projects at the same address text",
+    "shared detail (address, not identity), admin only: Seattle LandLord/Tenant code records at the same address text"
+   ],
+   "cell_rule": "every cell has source record IDs or a blank reason; a blank is never written as 0",
+   "in_findings": "the findings that hold the property, listed by name; never a count of findings per property",
+   "spot_rows": {
+    "lowest_property_id_held_by_a_multi_property_owner": {
+     "agent_participant_id": "6954",
+     "assisted_units": 20,
+     "award_amount_sum": 196359.0,
+     "award_ids": [
+      "WA19M000111-25I",
+      "WA19M000111-25Z"
+     ],
+     "contracts": [
+      "WA19M000111"
+     ],
+     "hud_published_points": [
+      92
+     ],
+     "in_findings": [
+      "export.housing.owner_portfolio_by_participant_id",
+      "export.housing.management_agent_reach_by_participant_id"
+     ],
+     "inspection_dates": [
+      "2025-03-11"
+     ],
+     "name_as_listed": "ALDERWOOD MANOR",
+     "owner_participant_id": "420650",
+     "property_id": "800022334",
+     "seattle_lt_recordnums_same_address": 0,
+     "tax_credit_ids_same_address": []
+    },
+    "lowest_property_id_scored_30_or_less": {
+     "agent_participant_id": "215268",
+     "assisted_units": 6,
+     "award_amount_sum": 104931.0,
+     "award_ids": [
+      "WA19Q001002-23I",
+      "WA19Q001002-24I"
+     ],
+     "contracts": [
+      "WA19Q001002"
+     ],
+     "hud_published_points": [
+      0
+     ],
+     "in_findings": [
+      "export.housing.score_30_or_less_contract_and_money_after",
+      "export.housing.management_agent_reach_by_participant_id",
+      "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+     ],
+     "inspection_dates": [
+      "2025-07-11"
+     ],
+     "name_as_listed": "Shirley Bridge Bungalows",
+     "owner_participant_id": "218644",
+     "property_id": "800213376",
+     "seattle_lt_recordnums_same_address": 3,
+     "tax_credit_ids_same_address": []
+    },
+    "lowest_property_id_scored_59_on_sec8_file": {
+     "agent_participant_id": "423788",
+     "assisted_units": 12,
+     "award_amount_sum": 193803.0,
+     "award_ids": [
+      "WA19L000017-25Z"
+     ],
+     "contracts": [
+      "WA19L000017"
+     ],
+     "hud_published_points": [
+      59
+     ],
+     "in_findings": [
+      "export.housing.management_agent_reach_by_participant_id",
+      "export.housing.scores_at_59_unit_rule_not_public",
+      "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+     ],
+     "inspection_dates": [
+      "2025-09-17"
+     ],
+     "name_as_listed": "412  APARTMENTS",
+     "owner_participant_id": "442542",
+     "property_id": "800022835",
+     "seattle_lt_recordnums_same_address": 1,
+     "tax_credit_ids_same_address": []
+    }
+   }
+  },
+  "finding_property_sets": {
+   "export.housing.federal_location_field_misplaces_wa_awards": 30,
+   "export.housing.management_agent_reach_by_participant_id": 370,
+   "export.housing.owner_portfolio_by_participant_id": 89,
+   "export.housing.score_30_or_less_contract_and_money_after": 1,
+   "export.housing.scores_at_59_unit_rule_not_public": 6,
+   "export.housing.seattle_landlord_tenant_records_at_hud_addresses": 47
+  },
+  "finding_property_set_rule": "the HUD property IDs a finding's records point to: f1 the inspection row's property; f2 and f3 the property on each owner or agent row; f4 the property whose contract number begins each misplaced Award ID; f5 multifamily property IDs only (public housing developments have no property_id and stay out of the grid); f7 the property IDs at each matched address",
+  "overlap": [
+   {
+    "findings": [
+     "export.housing.owner_portfolio_by_participant_id",
+     "export.housing.score_30_or_less_contract_and_money_after"
+    ],
+    "properties_in_both": 0
+   },
+   {
+    "findings": [
+     "export.housing.management_agent_reach_by_participant_id",
+     "export.housing.score_30_or_less_contract_and_money_after"
+    ],
+    "properties_in_both": 1
+   },
+   {
+    "findings": [
+     "export.housing.federal_location_field_misplaces_wa_awards",
+     "export.housing.score_30_or_less_contract_and_money_after"
+    ],
+    "properties_in_both": 0
+   },
+   {
+    "findings": [
+     "export.housing.score_30_or_less_contract_and_money_after",
+     "export.housing.scores_at_59_unit_rule_not_public"
+    ],
+    "properties_in_both": 0
+   },
+   {
+    "findings": [
+     "export.housing.score_30_or_less_contract_and_money_after",
+     "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+    ],
+    "properties_in_both": 1
+   },
+   {
+    "findings": [
+     "export.housing.management_agent_reach_by_participant_id",
+     "export.housing.owner_portfolio_by_participant_id"
+    ],
+    "properties_in_both": 86
+   },
+   {
+    "findings": [
+     "export.housing.federal_location_field_misplaces_wa_awards",
+     "export.housing.owner_portfolio_by_participant_id"
+    ],
+    "properties_in_both": 7
+   },
+   {
+    "findings": [
+     "export.housing.owner_portfolio_by_participant_id",
+     "export.housing.scores_at_59_unit_rule_not_public"
+    ],
+    "properties_in_both": 0
+   },
+   {
+    "findings": [
+     "export.housing.owner_portfolio_by_participant_id",
+     "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+    ],
+    "properties_in_both": 10
+   },
+   {
+    "findings": [
+     "export.housing.federal_location_field_misplaces_wa_awards",
+     "export.housing.management_agent_reach_by_participant_id"
+    ],
+    "properties_in_both": 26
+   },
+   {
+    "findings": [
+     "export.housing.management_agent_reach_by_participant_id",
+     "export.housing.scores_at_59_unit_rule_not_public"
+    ],
+    "properties_in_both": 1
+   },
+   {
+    "findings": [
+     "export.housing.management_agent_reach_by_participant_id",
+     "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+    ],
+    "properties_in_both": 43
+   },
+   {
+    "findings": [
+     "export.housing.federal_location_field_misplaces_wa_awards",
+     "export.housing.scores_at_59_unit_rule_not_public"
+    ],
+    "properties_in_both": 0
+   },
+   {
+    "findings": [
+     "export.housing.federal_location_field_misplaces_wa_awards",
+     "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+    ],
+    "properties_in_both": 2
+   },
+   {
+    "findings": [
+     "export.housing.scores_at_59_unit_rule_not_public",
+     "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+    ],
+    "properties_in_both": 1
+   }
+  ],
+  "overlap_rule": "distinct HUD property_id in both findings' property sets; every pair is listed, zeros included; a pair with an admin-only finding is admin-only",
+  "admin_only_findings": [
+   "export.housing.seattle_landlord_tenant_records_at_hud_addresses"
+  ],
+  "findings_touching_no_property": [
+   "export.housing.mh_landlord_complaints_without_community_registry",
+   "export.housing.mortgage_complaints_and_lending_counts"
+  ],
+  "not_shown_must_name": [
+   "cause: two records side by side do not show that one led to the other",
+   "overlap: findings share properties, so the boxes of the grid are not independent of each other",
+   "shared detail: an address or name match is not proof that two records are the same property or the same owner",
+   "outside HUD: properties outside HUD programs, and parcels, are not in this view",
+   "no property: the manufactured-home complaints and the mortgage counts carry no HUD property ID, so they sit outside the grid"
+  ]
+ },
+ "expected_entity_tables": {
+  "rule": "Each finding's page names the entities its records point to, as the source lists them, with the source rows. Owners and agents by HUD participant ID with the properties each holds or runs; properties by HUD property ID; public housing developments by DEVELOPMENT_ID; Award IDs under their property. Rows in ID order. Complaint-unit findings (Attorney General, CFPB, HMDA) print summary counts by year and by source, never a row per complaint, complainant or applicant; the businesses and companies stay named in the sealed records.",
+  "tables": {
+   "export.housing.federal_location_field_misplaces_wa_awards": {
+    "awards_listed": 34,
+    "rows": 30,
+    "unit": "properties"
+   },
+   "export.housing.management_agent_reach_by_participant_id": {
+    "properties_listed": 370,
+    "rows": 65,
+    "unit": "management agents (mgmt_agent_participant_id)"
+   },
+   "export.housing.owner_portfolio_by_participant_id": {
+    "properties_listed": 89,
+    "rows": 33,
+    "unit": "owners (owner_participant_id)"
+   },
+   "export.housing.score_30_or_less_contract_and_money_after": {
+    "ids": [
+     "800213376"
+    ],
+    "rows": 1,
+    "unit": "properties"
+   },
+   "export.housing.scores_at_59_unit_rule_not_public": {
+    "development_ids": [
+     "WA001000076"
+    ],
+    "property_ids": [
+     "800022835",
+     "800226131",
+     "800227141",
+     "800237773",
+     "800247390",
+     "800254591"
+    ],
+    "rows": 7,
+    "unit": "properties and developments"
+   },
+   "export.housing.seattle_landlord_tenant_records_at_hud_addresses": {
+    "properties": 47,
+    "rows": 46,
+    "unit": "addresses (admin only)"
+   }
+  }
+ },
+ "packet_format": {
+  "rule": "Both readable editions follow the elder-care v24 layout, in this order. Every item is checked on both editions unless it says otherwise.",
+  "order": [
+   "cover",
+   "synopsis (cited)",
+   "Summary: what this record shows",
+   "How to read this",
+   "The record in numbers",
+   "The findings at a glance",
+   "How each label is given",
+   "one page per finding",
+   "The vectors side by side",
+   "What is missing, and what it holds back",
+   "Sources",
+   "How to check this yourself"
+  ],
+  "items": [
+   {
+    "id": "P01",
+    "item": "cover",
+    "check": "The cover carries the cover table (scope, data as of, edition, seal, status), 'What this is' (v0.3 cover rule, carried) and 'In short'."
+   },
+   {
+    "id": "P02",
+    "item": "cited synopsis",
+    "check": "The sealed report/00-synopsis.md is printed right after the cover, before 'Summary: what this record shows', with every citation shown as a small grey code; every bullet line of the sealed synopsis is printed; the public edition prints no code of an admin-only item."
+   },
+   {
+    "id": "P03",
+    "item": "How to read this",
+    "check": "Explains 'Present in the bundle' (status found) and 'Candidate', the kinds, the grey codes, and says no score, rating, rank or confidence number appears; HUD's published score is named as HUD's, never ours."
+   },
+   {
+    "id": "P04",
+    "item": "The record in numbers",
+    "check": "One row per manifest total, in manifest order, each with its count unit and a D: source code."
+   },
+   {
+    "id": "P05",
+    "item": "The findings at a glance and How each label is given",
+    "check": "One row per finding the edition prints, with count, unit, status and kind; then each one's kind rule and status rule. The public edition says how many findings it holds back and why."
+   },
+   {
+    "id": "P06",
+    "item": "one page per finding",
+    "check": "Each finding the edition prints has its own page: title, status and kind, the statement with its F: code, 'What the law says' with every quoted law passage and its Q: code (or, where the finding quotes none, a sentence saying it sets records side by side and states no rule), 'What these files can't show' with every item, and the entity table whose row count equals expected_entity_tables."
+   },
+   {
+    "id": "P07",
+    "item": "The vectors side by side",
+    "check": "Prints the view's not_shown list; a coverage table equal to T24; the overlap grid, each box equal to expected_cross_vector.overlap and each diagonal box equal to the finding's property-set size; and the property-by-property table, one row per property in property_id order. The public edition leaves out admin-only findings, pairs and address cells and says so."
+   },
+   {
+    "id": "P08",
+    "item": "named as HUD lists them",
+    "check": "Owners and management agents are named exactly as HUD lists them, beside their participant IDs, in the f2 and f3 pages and in the property table."
+   },
+   {
+    "id": "P09",
+    "item": "What is missing, and what it holds back",
+    "check": "Every gap's required item is printed with what it holds back."
+   },
+   {
+    "id": "P10",
+    "item": "Sources",
+    "check": "One row per document in data/documents.json with its full 64-character sha256 (the doc_id)."
+   },
+   {
+    "id": "P11",
+    "item": "How to check this yourself",
+    "check": "Names the number of source files, says a rebuild must give the same seal, and that the twelve end checks must pass."
+   },
+   {
+    "id": "P12",
+    "item": "two editions",
+    "check": "A public edition and an admin edition. The public one names, with counts, what it holds back (admin-only records and findings, which rest on address or name text alone); the admin one prints them, labeled shared detail, not identity."
+   }
+  ]
+ },
+ "restated_from_v0_3": [
+  {
+   "id": "SYN_FRONT",
+   "on": "2026-12-20",
+   "why": "v0.3 printed the synopsis without citation codes and placed it before report 01. Alexander asked every lane to match the elder-care v24 edition (18:31 UTC), which prints the sealed synopsis with its codes as small grey codes and replaces the printed markdown reports with the structured sections in packet_format. The sealed report/00-synopsis.md itself is unchanged in shape; only how the readable edition prints it changes.",
+   "v0_3": "In both readable editions the synopsis comes right after the cover page and before report 01, without citation codes (they stay in the sealed report 00).",
+   "v0_4": "In both readable editions the sealed synopsis comes right after the cover page and before 'Summary: what this record shows', with its citation codes shown as small grey codes, as the elder-care v24 edition prints them."
+  }
+ ],
+ "added_in_v0_4": [
+  {
+   "id": "T24",
+   "on": "2026-12-20",
+   "why": "coverage of the cross-vector view, from recount housing_key_recount_crossvector_v1"
+  },
+  {
+   "id": "expected_cross_vector",
+   "on": "2026-12-20",
+   "why": "the cross-finding section Alexander asked for (v24 packet format)"
+  },
+  {
+   "id": "expected_entity_tables",
+   "on": "2026-12-20",
+   "why": "one page per finding with its named entities"
+  },
+  {
+   "id": "packet_format",
+   "on": "2026-12-20",
+   "why": "P01-P12, the v24 layout"
+  },
+  {
+   "id": "X17-X20",
+   "on": "2026-12-20",
+   "why": "the elder-care key carries the same traps for its vectors view (X34, X35, X51) and its public edition"
+  }
+ ],
+ "recount_v0_4": {
+  "script": "housing_key_recount_crossvector_v1.py (mode wa)",
+  "output": "housing_key_recount_crossvector_v1_wa_output.json",
+  "inputs_sha256": {
+   "DataDictionary-Multifamily-Assisted-Property-Physical-2026.doc": "9cb42ffd66493ca302de5089a23ce1018e8713144dfececc1450fb52be98598e",
+   "DataDictionary-Pub-Hsg-Property-2026.doc": "dd70a330f45a45d2a858f9016b13a45fe6c7d51ce1135b97fdee2e4a62a10424",
+   "LIHTC Data Dictionary 2024.pdf": "24563cd784ae770c16d0483ae8b446a50dfb154fbc4b9af307ec39ab4e39a95f",
+   "LIHTCPUB.xlsx": "fd0b1775793be2c9c36e2cc045ee7bc616294754d85c6c3045352e9bc83936cd",
+   "MF-Assistance-Sec8-Contracts1.xlsx": "7417a7fa9dc26944d126cb5d8534790e79e5a271739df5c9534a0703008da544",
+   "MF-Properties-with-Assistance-Sec8-Contracts1.xlsx": "183f0955e6851719b0ff423d850c5be12c46264f2e25971e5f313401e5b5021c",
+   "cfpb_wa_mortgage.csv": "3a04d1256be2aa3fd4a940b68f43fb30c2ffeedfd69f0af5ea447c0b04c4e055",
+   "hmda_agg_wa_2024.json": "7e9355bd4683c688e4fce2246cf4c505d327ebfa7fb3f11cb493c925acd9a0b3",
+   "hmda_agg_wa_2025.json": "c033057933fea8aac1c215fcee92558f4dc566580f142f4eabde0fc72059406a",
+   "hmda_filers_wa_2024.json": "c71022a4582b82b2af6b11f7752e399a2a20d9362aa01f07bdc1a6c1914817c2",
+   "hmda_filers_wa_2025.json": "73bb366accaa7e44bff94d3f99ce043460e02486887ee9684752464183ae4373",
+   "lihtcpub.zip": "e07acee706174b276f89596d614ac5699efa9848659e5834fdfb5198fa0a7288",
+   "mfassistsec8cont1.zip": "4268396c3292c61204508ffbc9106cceb0daf79540d6006998cc03b1a0dfa218",
+   "multifamily_physical_inspection_scores_04082026.xlsx": "5fa36f980805dfbc66f8d401afb76b87f22c4f690568d9eb30149fcf8f871b73",
+   "public_housing_physical_inspection_scores_04082026.xlsx": "408775610cd7f7ea097782896ce0d402201527893d7aa82b264b9bf6bfe2c6df",
+   "seattle_code.csv": "def0959312d4732b972a0f243e13ca13a7515f3071aa07c62301f085996a013b",
+   "seattle_rrio.csv": "a3f48a094dcdabb26a86c924a8fc537dfb3c48e9b51455590049806851d26143",
+   "usa_WA19Q001002_all_years.json": "b5e71cdbc8ac57c5fd74e3f75e0179d86c22918b5fd60dce5e672ce995f139b8",
+   "usa_contracts_pull.py": "9a425bc0276c06743d60b6ad4a7e7455567f2fcd7a3d9efe352b75089eff7480",
+   "usa_wa_contract_awards.jsonl": "0b68bdbd9bc69889f568554fc40784d6cd77bc77af2e5a4a89ed7f8a6721c4b3",
+   "wa_ag_all.csv": "bb1df3c210fe0d0e68ce674de33239c8e996fb35109e3d51982fc3c2c99a4337"
+  }
+ }
+}
