@@ -67,8 +67,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.6.0'  # 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.9 (atlas 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.7.0'  # 0.7.0: one gap per slice and one in the roll-up naming the residential care settings a state contracts with for behavior support (WA bundle v18's layer; no federal file lists them), key v0.10; 0.6.0 kept beside this file. Before: 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.10 (atlas 66dae34; v0.9 at 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -511,6 +511,20 @@ def gaps(b, st, types, missing=()):
                            f"{nm}'s licensing lists (in Washington, the Department of Health's behavioral health agency licenses)")
     G['findings'] = b.gap('scope_limit', 'Finding definitions of the WA line (hospitals terminated for health and safety, hospitals without a psychiatric quality row, deemed hospitals whose surveys are not disclosable) are not run in this version of the federal slices',
                           'each definition will be keyed before it runs here', ['findings for this jurisdiction'], 'the next version of this template, key first')
+    # 0.7.0 (key v0.10): the residential care settings a state contracts with for behavior support (WA bundle v18's layer) are a state source
+    if st == 'WA':
+        G['residential_support'] = b.gap('source_not_federal', 'Residential care settings in Washington that DSHS lists with a behavior support contract or as an enhanced services '
+                                         'facility are not in the federal files and are not carried in this slice; the Washington mental health bundle carries them',
+                                         'no federal file lists the residential care settings a state contracts with for behavior support',
+                                         ['those settings beside the hospitals in this slice'],
+                                         'DSHS adult family home, assisted living and enhanced services facility lookups (carried in the Washington mental health bundle)')
+    else:
+        G['residential_support'] = b.gap('source_not_federal', f'Residential care settings in {nm} that the state contracts with for behavior support, or lists as enhanced services '
+                                         'settings, are not in the federal files and are not read for this slice',
+                                         'no federal file lists the residential care settings a state contracts with for behavior support; in Washington, DSHS lists adult family homes '
+                                         'and assisted living facilities with an expanded community services contract, and enhanced services facilities',
+                                         [f'a count of residential care settings under behavior support contracts in {nm}'],
+                                         f'{nm} Medicaid long-term care or behavioral health agency')
     return G
 
 
@@ -643,6 +657,9 @@ def synopsis_slice(b, st, key_rec, GP, tvals, read):
           f"{GI('state_licensing')}",
           f"- Waits for court-ordered competency services for people held in jail are not in any federal file. {GI('court_competency')}",
           f"- Reports of {nm}'s protection and advocacy system are not read for this slice. {GI('pa_reports')}",
+          (f"- Residential care settings that DSHS lists with a behavior support contract or as an enhanced services facility are not in the federal files; the Washington "
+           f"mental health bundle carries them. {GI('residential_support')}") if st == 'WA' else
+          f"- Residential care settings that {nm} contracts with for behavior support are not in the federal files and are not read for this slice. {GI('residential_support')}",
           '', '## What public files cannot show', '',
           f"- Whether the self-reported quality figures are right: nothing in these files verifies them, and chemical restraint and the number of psychiatric drugs "
           f"per patient are not measured. {GI('ipf')}",
@@ -656,7 +673,10 @@ def synopsis_slice(b, st, key_rec, GP, tvals, read):
           f"- Whether the state licensed each organization for the mental health care its provider code names: the code is what the organization entered. {GI('nppescode')}",
           f"- The Washington line's finding definitions are not run in these federal slices yet. {GI('findings')}",
           f"- State licensing lists, court competency waits and protection and advocacy reports: state sources, named for {nm} above. "
-          f"{GI('state_licensing')} {GI('court_competency')} {GI('pa_reports')}"]
+          f"{GI('state_licensing')} {GI('court_competency')} {GI('pa_reports')}",
+          (f"- Residential care settings under Washington's behavior support contracts: a state source, carried in the Washington mental health bundle, not in this slice. "
+           f"{GI('residential_support')}") if st == 'WA' else
+          f"- Residential care settings under {nm}'s behavior support contracts: a state source, not read for this slice. {GI('residential_support')}"]
     L.append(f"- Whether a directory listing and a hospital are the same place: SAMHSA publishes no facility ID. {GI('samhsaid')}" if read
              else f"- {nm}'s treatment directory listings: not read, because SAMHSA's guide gives no state ID for it. {GI('samhsanoread')}")
     if 'moneymiss' in GP:
@@ -719,7 +739,8 @@ def synopsis_rollup(b, KEY, GP, tvr):
          f"- State-level views of the prescribers whose Part D state has no slice. {GI('outside')}",
          f"- Puerto Rico's directory listings: unknown, not zero. {GI('samhsa_pr')}",
          f"- The {N45[0]} rows that list another state, in that state's slice: they sit here only. {GI('samhsa_other')}",
-         f"- Whether a state licensed each organization for the mental health care its provider code names: the code is what the organization entered. {GI('nppescode')}"]
+         f"- Whether a state licensed each organization for the mental health care its provider code names: the code is what the organization entered. {GI('nppescode')}",
+         f"- Residential care settings under state behavior support contracts: state sources, named in each slice. {GI('residential_support')}"]
     return _syn_check(L, KEY['rollup']['synopsis']['ban_numbers'], 'roll-up')
 
 
@@ -1156,7 +1177,10 @@ def build_state(st, QC, PDB, key_rec):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     r02 = ['# 02. Findings', '', f"- No finding definition is run in this version of the federal slice. {GI(GP['findings'])}"]
     # key v0.7: the first line keeps citing the smallest gap v5 carried (report 03 without the new gap line equals v5's)
-    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions are listed in this slice. ' + GI(min(g['gap_id'] for g in b.gaps if g['gap_id'] != GP['nppescode'])), '']
+    # key v0.10: and not the residential_support gap either (report 03's first line is v6's)
+    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions are listed in this slice. ' + GI(min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['residential_support']))), '']
+    if GP['residential_support'] != key_rec['residential_support_v0.10']['gap_id']:
+        raise core.BuildError(f'{st}: the residential_support gap is not the one key v0.10 pins')
     for g in sorted(b.gaps, key=lambda g: g['gap_id']):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in this version, so the packet is empty. {GI(GP['findings'])}"]
@@ -1222,8 +1246,8 @@ def build_state(st, QC, PDB, key_rec):
     if sum(1 for x in sp_rows if x['spine_id'] == 'provider_number') != tv['N47'][0]:
         raise core.BuildError('provider_number spine rows differ from N47')
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    # 0.6.0 (keys v0.7, v0.8): a -v6 slice supersedes the -v5 slice the key pins in unchanged_from_v5
-    PV = key_rec['unchanged_from_v5']
+    # 0.7.0 (key v0.10): a -v7 slice supersedes the -v6 slice the key pins in unchanged_from_v6
+    PV = key_rec['unchanged_from_v6']
     prev = PV['bundle']
     import hashlib
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
@@ -1369,6 +1393,13 @@ def build_rollup(slices_parent, PDB, KEY):
                                    '(a territory outside them, a spelled-out name or a foreign region): carried in the roll-up only, as written, in no slice',
                                    'the slices place a provider number only by a state field equal to their jurisdiction code', ['these provider numbers in a state slice'],
                                    'the NPPES record itself (the organization enters its address)')
+    GP['residential_support'] = b.gap('source_not_federal', "Residential care settings that a state contracts with for behavior support are not in the federal files; each slice names "
+                                      "them for its jurisdiction, and the Washington mental health bundle carries Washington's",
+                                      'no federal file lists the residential care settings a state contracts with for behavior support',
+                                      ['a national count of residential care settings under state behavior support contracts'],
+                                      "each state's Medicaid long-term care or behavioral health agency")
+    if GP['residential_support'] != RU['residential_support_v0.10']['gap_id']:
+        raise core.BuildError('roll-up: the residential_support gap is not the one key v0.10 pins')
     tline = lambda t_: f"- {t_['id']}. {t_['what']}: {fmtv(t_['value']) if not isinstance(t_['value'], dict) else ', '.join(f'{k} {v}' for k, v in t_['value'].items()) or 'none'} {t_['count_unit']}. Rule: {t_['rule']}. " + ' '.join(f'[D:{S(d)}]' for d in t_['doc_ids'])
     r01 = ['# 01. The record', '', '_United States roll-up of the mental health federal slices: national totals, one pinned seal per jurisdiction, and the prescribers whose Part D state has no slice. '
            'No facility rows are carried here, so nothing is counted twice beside the slices. Nothing here is graded, and nothing is put in order by its count._', '', '## Totals', '']
@@ -1403,7 +1434,7 @@ def build_rollup(slices_parent, PDB, KEY):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     r02 = ['# 02. Findings', '', f"- No finding definition is run in the roll-up. {GI(GP['state'])}"]
     # key v0.8: the first line keeps citing the state-sources gap, the smallest gap v5 carried
-    first_ = min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['nppes_not_placed']))
+    first_ = min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['nppes_not_placed'], GP['residential_support']))
     if first_ != GP['state']:
         raise core.BuildError('roll-up report 03: the smallest v5 gap is not the state-sources gap')
     r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions. ' + GI(GP['state']), '']
@@ -1411,7 +1442,7 @@ def build_rollup(slices_parent, PDB, KEY):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
-    PV = RU['unchanged_from_v5']   # 0.6.0: -v6 supersedes the pinned -v5 roll-up
+    PV = RU['unchanged_from_v6']   # 0.7.0 (key v0.10): -v7 supersedes the pinned -v6 roll-up
     prev = PV['bundle']
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
     if prev_seal != PV['seal']:
@@ -1424,8 +1455,8 @@ def build_rollup(slices_parent, PDB, KEY):
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.9':
-        raise core.BuildError('builder 0.6.0 runs against key v0.9 only')
+    if KEY['version'] != '0.10':
+        raise core.BuildError('builder 0.7.0 runs against key v0.10 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)
