@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Registry file 06: the housing set in the v24 format. Inserts 53 rows (wa-housing-2026-12-v3, the 51 <st>-housing-federal-2026-12-v2,
+"""Registry file 12 (housing): the housing set in the v24 format. Inserts 53 rows (wa-housing-2026-12-v3, the 51 <st>-housing-federal-2026-12-v2,
 us-housing-federal-2026-12-v2), each current and naming the edition it supersedes by name and seal, and marks those 53 earlier editions
 superseded. No row is deleted. The live file is guarded: it raises (and so rolls back) unless the housing rows afterward match the
-intended fingerprint. Usage: python3 -I make_registry_sql_06.py <out_dir> <read_back_at ISO> <read_back_note>"""
+intended fingerprint. Usage: python3 -I make_registry_sql_12_housing.py <out_dir> <read_back_at ISO> <read_back_note>"""
 import collections, hashlib, json, sys
 OUT, AT, NOTE = sys.argv[1:4]
 H = '/tmp/hnat'
@@ -49,7 +49,7 @@ upd = (f"update atlas.sealed_bundle_registry o set status='superseded'\n  from (
 ins = f"insert into atlas.sealed_bundle_registry ({cols})\nwith {vcte},\n{kcte}\n{sel};\n"
 fpq = ("select md5(string_agg(bundle_name||'|'||seal_sha256||'|'||coalesce(supersedes_seal,'')||'|'||coalesce(file_count,0)||'|'||coalesce(total_bytes,0)||'|'||status, ',' order by bundle_name)) "
        "from atlas.sealed_bundle_registry where lane='housing'")
-OLD = json.load(open(OUT + '/housing-rows-before-06.json'))   # read from the table just before, with the same fingerprint query
+OLD = json.load(open(OUT + '/housing-rows-before-12.json'))   # read from the table just before, with the same fingerprint query
 after = {o['bundle_name']: dict(o) for o in OLD}
 for r in rows:
     after[r['sup']]['status'] = 'superseded'
@@ -60,13 +60,13 @@ nh, nc = len(after), sum(a['status'] == 'current' for a in after.values())
 check = (f"do $$ begin\n  if (select count(*) from atlas.sealed_bundle_registry where lane='housing') <> {nh}\n"
          f"     or (select count(*) from atlas.sealed_bundle_registry where lane='housing' and status='current') <> {nc}\n"
          f"     or ({fpq}) <> '{fp}'\n  then raise exception 'housing registry rows do not match the intended rows'; end if;\nend $$;")
-open(f'{OUT}/06-housing-v24-rows.sql', 'w').write("begin;\n" + upd + ins + check + "\ncommit;\n")
-open(f'{OUT}/dryrun-06.sql', 'w').write("begin;\n" + upd + ins + check + f"\nselect count(*) n, ({fpq}) fp from atlas.sealed_bundle_registry where lane='housing';\nrollback;\n")
+open(f'{OUT}/12-housing-v24-rows.sql', 'w').write("begin;\n" + upd + ins + check + "\ncommit;\n")
+open(f'{OUT}/dryrun-12-housing-v24.sql', 'w').write("begin;\n" + upd + ins + check + f"\nselect count(*) n, ({fpq}) fp from atlas.sealed_bundle_registry where lane='housing';\nrollback;\n")
 names = ','.join(q(r['name']) for r in rows)
-open(f'{OUT}/UNDO-06-housing-v24-rows.sql', 'w').write(
+open(f'{OUT}/UNDO-12-housing-v24-rows.sql', 'w').write(
     f"begin;\ndelete from atlas.sealed_bundle_registry where bundle_name in ({names});\n"
     f"update atlas.sealed_bundle_registry o set status='current' from (values {old}) as x(n,s) where o.bundle_name=x.n and o.seal_sha256=x.s and o.status='superseded';\n"
     "commit;\n")
 json.dump(dict(fingerprint_after=fp, housing_rows_after=nh, current_after=nc, new_rows=len(rows), files=sum(r['files'] for r in rows), bytes=sum(r['bytes'] for r in rows),
-               rows=rows), open(f'{OUT}/intended-rows-06.json', 'w'), indent=1)
+               rows=rows), open(f'{OUT}/intended-rows-12-housing.json', 'w'), indent=1)
 print(fp, nh, nc, len(rows), sum(r['files'] for r in rows), sum(r['bytes'] for r in rows))
