@@ -107,6 +107,13 @@ DSHS list carries a CCN or NPI and no listed address equals a roster hospital's 
 each contract covers and who may be served are quoted from WAC 388-106-0336 and 0338 and RCW 70.97.010. Seven documents, seven law
 rows, one DSHS statement, totals T72 to T77, one gap, one report 01 section and the synopsis lines that name the settings. Every v17
 record, quote, finding, law row and total T01 to T71 stays as sealed.
+v19 (0.19.0): written after key v0.24 was pushed (atlas fc0c3a8), on Alexander's word about the WA elder-care v24 packet
+(2026-12-20 18:31 UTC: "All lanes should be like this."). One change: the hospital-by-hospital cross-vector view of that packet.
+data/cross_vector.json lays 11 record types side by side for each of the 33 roster hospitals, every cell citing the records it
+rests on (a blank says why: a known zero, or a source not carried for the general hospitals), and counts the hospitals that each
+pair of findings shares. Psychiatric hospitals and general hospitals with psychiatric unit beds are counted apart. Totals T78 to
+T80, one report 01 section and synopsis section 6. Every v18 record, quote, finding, gap, law row, document, spine row and total
+T01 to T77 stays as sealed.
 
 Usage: python3 -I build_mh_bundle.py <inputs_dir> <private_dir> <out_dir>
   inputs_dir  : lane inputs (cms/, pdc/, law/, guidance/, api/)
@@ -141,7 +148,7 @@ K4 = {'drug_flag_rule': ('A Part D row is antipsychotic or opioid when its brand
                       'with FIRST to TWENTIETH written as 1ST to 20TH. City tokens with MT written MOUNT. Key = house number | street core | city. A match is a shared address, '
                       'labeled shared_detail, and is not proof that the person works there.')}
 b = Bundle('Mental health facilities, WA with national counts, CMS Q3 2026, with every reachable WA list', os.path.abspath(__file__),
-           'export.bundle_builder.mental_health_facilities', '0.18.0',
+           'export.bundle_builder.mental_health_facilities', '0.19.0',
            {'state': 'WA', 'national_beside': True, 'facility_kinds': ['psychiatric hospital (POS subtypes 04, 24, 25)', 'psychiatric residential treatment facility (iQIES provider type 4)'],
             'facility_kinds_v3': ['general and critical access hospitals with psychiatric unit beds (POS PSYCH_UNIT_BED_CNT above 0)', 'QCOR hospital CMS-2567 citations',
                                   'SAMHSA FindTreatment.gov records (self-reported)', 'WA DOH open-data facility credential rows (counts only)',
@@ -1531,6 +1538,175 @@ law_by = {x['cite']: x for x in b.law}
 qtext = {q['quote_id']: q for q in b.quotes}
 
 
+# ── v19 (key v0.24): the hospital-by-hospital cross-vector view, as in the WA elder-care packet ──
+# One row per roster hospital (T29), 11 cells each; every cell lists the records it rests on. A cell that cites no record is a known
+# zero (the file was read and holds nothing for the CCN) and says so; a cell whose source this bundle does not carry for the general
+# hospitals (owner rows, official-ID prescriber links) is null with its gap, never 0. Then each pair of findings and the CCNs both share.
+_cv_sha = lambda s: _hashlib.sha256(s.encode('utf-8')).hexdigest()
+_roster19 = sorted(set(wa) | set(unit))
+_by19 = {}
+for r_ in b.records:
+    _by19.setdefault((r_['stream'], r_['entity_id']), []).append(r_)
+_one19 = lambda st_, c_: sorted(_by19.get((st_, c_), []), key=lambda x: x['record_id'])
+CV_CELLS = [
+    ('beds', 'psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)'),
+    ('citations', 'QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)'),
+    ('citations', 'QCOR restraint or seclusion citations (tags A0154 to A0214)'),
+    ('quality', 'rows in the CMS psychiatric quality file (IPFQR)'),
+    ('ownership', 'organization owners in the CMS owner file (distinct owner PAC IDs)'),
+    ('ownership', 'individual owners in the CMS owner file (distinct owner PAC IDs)'),
+    ('prescribers', 'prescribers linked by official ID (distinct NPIs)'),
+    ('exclusions', 'linked prescribers on the federal exclusion list (distinct NPIs)'),
+    ('money', 'FY2024 Medicare cost reports held (HCRIS)'),
+    ('oversight reports', 'Disability Rights Washington reports that name the hospital by its exact CMS name'),
+    ('provider numbers', 'NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row')]
+CV_ZERO = {
+    2: 'no citation row for this CCN in the WA QCOR extract',
+    3: 'no restraint or seclusion citation (A0154 to A0214) for this CCN in the WA QCOR extract',
+    4: 'no row for this CCN in the CMS psychiatric quality file',
+    5: 'no organization owner row for this CCN in the CMS owner file',
+    6: 'no individual owner row for this CCN in the CMS owner file',
+    7: 'no official-ID link record lands on this CCN',
+    8: 'no prescriber linked to this hospital is on the exclusion list (checked by NPI)',
+    9: 'no FY2024 cost report for this CCN in the HCRIS file',
+    10: 'no Disability Rights Washington report in the index names this hospital by its exact CMS name',
+    11: 'no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)'}
+_NC_OWN = 'not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle'
+_NC_LNK = 'not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds'
+CV_NC = {5: ('unitowners', _NC_OWN), 6: ('unitowners', _NC_OWN), 7: ('offgen', _NC_LNK), 8: ('offgen', _NC_LNK)}
+CV_DOCS = {1: ['pos'], 2: ['qcorwa'], 3: ['qcorwa'], 4: ['ipf'], 5: ['own'], 6: ['own'], 7: ['plinks'], 8: ['leie', 'plinks'], 9: ['hcris'],
+           10: ['drwidx'], 11: ['nppes', 'enr']}
+CV_NAMES = ['psychiatric beds', 'QCOR citations', 'restraint or seclusion citations', 'rows in the CMS psychiatric quality file', 'organization owners',
+            'individual owners', 'prescribers linked by official ID', 'linked prescribers on the exclusion list', 'FY2024 cost reports',
+            'Disability Rights Washington reports naming it', 'NPPES organization provider numbers tied through an enrollment row']
+CV_COLS = ['Beds', 'Citations', 'Restraint or seclusion', 'Quality rows', 'Owner organizations', 'Owner people', 'Linked prescribers',
+           'Linked prescribers excluded', 'Cost reports', 'DRW reports', 'Provider numbers']
+CV_WHOLE = (2, 3, 9)
+CV_NOT_SHOWN = [
+    ('cause: two facts sitting side by side do not show that one led to the other', [('D', 'pos')]),
+    ('whole hospital: at a general hospital, citations and cost reports are filed for the whole hospital, not the psychiatric unit alone',
+     [('G', 'unitcit'), ('G', 'unitwhole')]),
+    ('self-reported: rows in the CMS psychiatric quality file are what each hospital reports to CMS, unverified', [('D', 'ipf')]),
+    ("links: a prescriber linked by official ID reassigns Medicare billing to the organization that holds the hospital's enrollment; the link does not "
+     'show where the prescriber practices or whom they see', [('D', 'plinks')]),
+    ('not carried: owner rows and official-ID prescriber links are not carried for the 24 general hospitals, so those cells are blank, never zero',
+     [('G', 'unitowners'), ('G', 'offgen')]),
+    ('names: a Disability Rights Washington report is counted only where it names the hospital by its exact CMS name; a report that uses another name '
+     'for it is not counted', [('D', 'drwidx')]),
+    ('counts: every cell is a count or a value as published; nothing is added up across cells and no hospital is put ahead of another', [('D', 'pos')])]
+_cv_tok = lambda k_, v_: f"[D:{S(b.doc_by_key[v_])}]" if k_ == 'D' else f"[G:{S(GP[v_])}]"
+_leie19 = {}
+for r_ in b.records:
+    if r_['stream'] == 'oig_leie_exclusion_prescriber':
+        _leie19.setdefault(r_['fields']['NPI'], []).append(r_['record_id'])
+_lnk19 = {}
+for r_ in b.records:
+    if r_['stream'] == 'prescriber_official_id_link':
+        _lnk19.setdefault(r_['fields']['facility_ccn'], []).append(r_)
+_drw19 = {}
+for r_ in b.records:
+    if r_['stream'] == 'drw_report':
+        for c_ in re.findall(r'\b\d{6}\b', r_['fields'].get('WA roster hospitals named by exact CMS POS name') or ''):
+            _drw19.setdefault(c_, []).append(r_['record_id'])
+_fdef19 = sorted(b.findings, key=lambda x: x['definition_id'])
+_fccn19 = {f_['definition_id']: sorted({b.rec_by_id[x]['entity_id'] for x in f_['record_ids']}) for f_ in _fdef19}
+_fid19 = {f_['definition_id']: f_['finding_id'] for f_ in _fdef19}
+
+
+def _cv_cell(n_, value, rids):
+    vec_, field_ = CV_CELLS[n_ - 1]
+    rids = sorted(set(rids))
+    if not rids and value != 0:
+        raise core.BuildError(f'cross-vector cell {n_} has a value without records')
+    return {'vector': vec_, 'field': field_, 'value': value, 'record_ids': rids, 'blank_reason': None if rids else CV_ZERO[n_]}
+
+
+def _cv_nc(n_):
+    vec_, field_ = CV_CELLS[n_ - 1]
+    g_, why_ = CV_NC[n_]
+    return {'vector': vec_, 'field': field_, 'value': None, 'record_ids': [], 'blank_reason': why_, 'gap_id': GP[g_]}
+
+
+_cross = []
+for c_ in _roster19:
+    psy_ = c_ in wa
+    pos_ = _one19('cms_pos_psych_hospital' if psy_ else 'cms_pos_psych_unit_hospital', c_)
+    if len(pos_) != 1:
+        raise core.BuildError('a roster hospital has no single POS record: ' + c_)
+    pos_ = pos_[0]
+    cells_ = [_cv_cell(1, int(pos_['fields']['BED_CNT' if psy_ else 'PSYCH_UNIT_BED_CNT']), [pos_['record_id']])]
+    if psy_:
+        q_ = _one19('qcor_psych_citation', c_)
+        cells_.append(_cv_cell(2, len(q_), [r_['record_id'] for r_ in q_]))
+        rs_ = [r_ for r_ in q_ if 154 <= qn(r_['fields']['Deficiency Tag']) <= 214]
+        cells_.append(_cv_cell(3, len(rs_), [r_['record_id'] for r_ in rs_]))
+    else:
+        q_ = _one19('qcor_unit_hospital_counts', c_)
+        if len(q_) != 1:
+            raise core.BuildError('a unit hospital has no single QCOR counts record: ' + c_)
+        cells_.append(_cv_cell(2, int(q_[0]['fields']['Citations, whole hospital']), [q_[0]['record_id']]))
+        cells_.append(_cv_cell(3, int(q_[0]['fields']['Restraint or seclusion citations (A0154 to A0214)']), [q_[0]['record_id']]))
+    ipf_ = _one19('cms_ipf_quality_facility', c_)
+    cells_.append(_cv_cell(4, len(ipf_), [r_['record_id'] for r_ in ipf_]))
+    if psy_:
+        for n_, st_ in ((5, 'cms_hospital_owner_org'), (6, 'cms_hospital_owner_individual')):
+            o_ = _one19(st_, c_)
+            cells_.append(_cv_cell(n_, len({r_['fields']['ASSOCIATE ID - OWNER'] for r_ in o_}), [r_['record_id'] for r_ in o_]))
+        lk_ = _lnk19.get(c_, [])
+        np_ = {r_['fields']['prescriber_npi'] for r_ in lk_}
+        cells_.append(_cv_cell(7, len(np_), [r_['record_id'] for r_ in lk_]))
+        ex_ = sorted(np_ & set(_leie19))
+        cells_.append(_cv_cell(8, len(ex_), [x_ for n2_ in ex_ for x_ in _leie19[n2_]]))
+    else:
+        if _one19('cms_hospital_owner_org', c_) or _one19('cms_hospital_owner_individual', c_) or c_ in _lnk19:
+            raise core.BuildError('a general hospital carries owner rows or links that key v0.24 says are not carried: ' + c_)
+        cells_ += [_cv_nc(n_) for n_ in (5, 6, 7, 8)]
+    hc_ = _one19('hcris_hosp_pharmacy_lines' if psy_ else 'hcris_unit_hospital_cost_report_lines', c_)
+    cells_.append(_cv_cell(9, len(hc_), [r_['record_id'] for r_ in hc_]))
+    cells_.append(_cv_cell(10, len(_drw19.get(c_, [])), _drw19.get(c_, [])))
+    en_ = [r_ for r_ in _one19('cms_hospital_enrollment' if psy_ else 'cms_unit_hospital_enrollment', c_) if r_['fields']['NPI'] in org_rec]
+    tn_ = sorted({r_['fields']['NPI'] for r_ in en_})
+    cells_.append(_cv_cell(11, len(tn_), [r_['record_id'] for r_ in en_] + [org_rec[x_] for x_ in tn_]))
+    inf_ = [k_ for k_ in sorted(_fccn19) if c_ in _fccn19[k_]]
+    _cross.append({'view': 'hospital', 'view_id': _cv_sha('hospital|' + c_), 'layer': 'L2', 'entity_id': c_,
+                   'kind': 'psychiatric hospital' if psy_ else 'general hospital with psychiatric unit beds',
+                   'name_as_listed': pos_['fields']['FAC_NAME'], 'in_findings': inf_, 'finding_ids': [_fid19[k_] for k_ in inf_], 'cells': cells_})
+_defs19 = sorted(_fccn19)
+for i_, a_ in enumerate(_defs19):
+    for b_ in _defs19[i_ + 1:]:
+        both_ = sorted(set(_fccn19[a_]) & set(_fccn19[b_]))
+        _cross.append({'view': 'finding_overlap', 'view_id': _cv_sha('overlap|' + _fid19[a_] + '|' + _fid19[b_]), 'layer': 'L2',
+                       'findings': [a_, b_], 'finding_ids': [_fid19[a_], _fid19[b_]], 'ccns': both_, 'hospitals_in_both': len(both_),
+                       'rule': "distinct CCN in both findings' record sets"})
+_cross.append({'view': 'not_shown', 'view_id': _cv_sha('view|not_shown'), 'layer': 'L4', 'not_shown': [t_ for t_, _ in CV_NOT_SHOWN],
+               'vectors': sorted({v_ for v_, _ in CV_CELLS})})
+_hosp19 = [x for x in _cross if x['view'] == 'hospital']
+_P19 = [x for x in _hosp19 if x['kind'] == 'psychiatric hospital']
+_G19 = [x for x in _hosp19 if x['kind'] != 'psychiatric hospital']
+_GC19 = [n_ for n_ in range(1, 12) if n_ not in CV_NC]
+_t78 = [sum(1 for x in _P19 if x['cells'][n_ - 1]['value']) for n_ in range(1, 12)]
+_t79 = [sum(1 for x in _G19 if x['cells'][n_ - 1]['value']) for n_ in _GC19]
+_ovl19 = [x for x in _cross if x['view'] == 'finding_overlap']
+_t80 = [len(_hosp19), sum(len(x['cells']) for x in _hosp19), sum(1 for x in _hosp19 for c2_ in x['cells'] if c2_['value'] is None), len(_ovl19),
+        sum(1 for x in _ovl19 if x['hospitals_in_both']), sum(1 for x in _hosp19 if len(x['in_findings']) > 1)]
+_gnames19 = [CV_NAMES[n_ - 1] + (' (whole hospital)' if n_ in CV_WHOLE else '') for n_ in _GC19]
+b.total('T78', ('Cross-vector view (data/cross_vector.json), hospital by hospital: of the 9 active psychiatric hospitals (T02), those with a value '
+                f"above zero in each of the 11 cells, in cell order: {' / '.join(CV_NAMES)}"),
+        _t78, 'psychiatric hospitals (CCN) per cell',
+        'a cell counts when its value is above zero; the values and the records behind them are in data/cross_vector.json',
+        ['pos', 'qcorwa', 'ipf', 'own', 'plinks', 'leie', 'hcris', 'drwidx', 'nppes', 'enr'])
+b.total('T79', ('Cross-vector view: of the 24 general hospitals with psychiatric unit beds (T28), those with a value above zero in each of the 7 '
+                f"cells carried for them, in cell order: {' / '.join(_gnames19)}; the other 4 cells (owners and linked prescribers) are not "
+                'carried for them and stay blank, never zero'),
+        _t79, 'general hospitals with psychiatric unit beds (CCN) per cell',
+        'a cell counts when its value is above zero; at a general hospital the citation and cost-report cells cover the whole hospital',
+        ['pos', 'qcorwa', 'ipf', 'hcris', 'drwidx', 'nppes', 'enr'])
+b.total('T80', ('Cross-vector view: hospital rows / cells / cells blank because their source is not carried / pairs of findings / pairs that '
+                "share a hospital / roster hospitals in more than one finding (distinct CCN in both findings' record sets)"),
+        _t80, 'rows; cells; cells; pairs; pairs; hospitals (CCN)',
+        "counted from data/cross_vector.json; a pair shares a hospital when a CCN is in both findings' record sets", ['pos'])
+
+
 def r01():
     out = ['# 01. The record', '', '_Mental health facilities: WA with national counts beside it. CMS Provider of Services Q3 2026, CMS enrollment and owner files 2026-11-12, CMS psychiatric quality files 2026-10-19, CMS QCOR hospital CMS-2567 file, SAMHSA FindTreatment.gov, WA DOH open data, DSHS Trueblood report. Each count names its rule and its source; values stand side by side and carry no comparison._', '']
     for t in b.totals:
@@ -1780,6 +1956,37 @@ def r01():
             continue
         f_ = b.rec_by_id[rid_]['fields']
         out.append(f"| {i_} | {f_['FacilityName']} | {f_['LocationCity']} | {f_['LocationCounty'] or 'blank'} | {f_['AcceptsMedicaid'] or 'blank'} | {RI(rid_)} |")
+    # v19 (key v0.24): the hospital-by-hospital cross-vector view
+    _short = lambda k_: k_.split('.', 2)[-1] if k_.startswith('export.mh.') else k_
+    _ftoks = ' '.join(f"[F:{S(_fid19[k_])}]" for k_ in _defs19)
+    out += ['', '## Cross-vector view: hospital by hospital (T78 to T80)', '',
+            '_Facts set beside each other, hospital by hospital. Nothing is added up across record types and no hospital is put ahead of another. '
+            'Every cell in data/cross_vector.json lists the records it comes from, and every blank says why._', '',
+            f"- data/cross_vector.json holds one row per roster hospital (T29): {_t80[0]} rows of {len(CV_CELLS)} cells, each cell with its value and the "
+            f"records it rests on, or the reason it is blank (T80). Records are matched by official IDs only: CCN, NPI and CMS enrollment and owner IDs. {DI('pos')}"]
+    for n_ in range(1, 12):
+        field_ = CV_CELLS[n_ - 1][1]
+        cites_ = ' '.join(DI(k_) for k_ in CV_DOCS[n_])
+        if n_ in CV_NC:
+            out.append(f"- {field_}: {_t78[n_ - 1]} of 9 psychiatric hospitals; general hospitals with psychiatric unit beds: not carried. "
+                       f"{cites_} [G:{S(GP[CV_NC[n_][0]])}]")
+        else:
+            wh_ = ' (whole hospital, not the psychiatric unit alone)' if n_ in CV_WHOLE else ''
+            out.append(f"- {field_}: {_t78[n_ - 1]} of 9 psychiatric hospitals; {_t79[_GC19.index(n_)]} of 24 general hospitals with psychiatric unit beds{wh_}. {cites_}")
+    out.append(f"- No roster hospital is in more than one finding (T80); the table below names each hospital's finding. {_ftoks}")
+    for t_, cs_ in CV_NOT_SHOWN:
+        out.append(f'- Not shown by this view: {t_}. ' + ' '.join(_cv_tok(k_, v_) for k_, v_ in cs_))
+    out += ['', '### Hospitals in both of two findings', '']
+    for x in _ovl19:
+        a_, b2_ = x['findings']
+        out.append(f"- {_short(a_)} and {_short(b2_)}: {x['hospitals_in_both']} hospitals in both. [F:{S(x['finding_ids'][0])}] [F:{S(x['finding_ids'][1])}]")
+    out += ['', '### Each hospital, cell by cell', '',
+            '| CCN | Hospital as CMS lists it | Kind | ' + ' | '.join(CV_COLS) + ' | Findings | Record |',
+            '|' + '---|' * (len(CV_COLS) + 5)]
+    for x in _hosp19:
+        vals_ = ['not carried' if c2_['value'] is None else f"{c2_['value']:,}" for c2_ in x['cells']]
+        fs_ = '; '.join(_short(k_) for k_ in x['in_findings']) or 'none'
+        out.append('| ' + ' | '.join([x['entity_id'], x['name_as_listed'], x['kind']] + vals_ + [fs_]) + f" | {RI(x['cells'][0]['record_ids'][0])} |")
     return out
 
 
@@ -1930,6 +2137,10 @@ def r00():
          f"- {n(V('T68')[0])} organization provider numbers in Washington hold a mental health code they entered in the national provider registry. {V('T69')[2]} of the {V('T29')[2]} hospitals are tied to one of them by a CMS enrollment row that carries both numbers. {D('T68', 'T69')} {G('nppescode')}",
          f"- {n(V('T72')[0])} residential settings that DSHS lists with a behavior support contract or as an enhanced services facility: {V('T72')[1]} enhanced services facilities, {n(V('T72')[2])} adult family homes and {V('T72')[3]} assisted living facilities. A contract means a setting may serve people under it, not how many do. {D('T72')} {G('dshsuse')}",
          f"- DSHS states: \"{qtext[Q_ESF]['quote_text']}\" [Q:{S(Q_ESF)}] {DI('dshs_contracts')}",
+         '', '## 6. Hospital by hospital', '',
+         f"- A hospital-by-hospital table sets {len(CV_CELLS)} kinds of public record side by side for each of the {V('T29')[2]} hospitals, from beds and inspection citations to owners, linked prescribers and cost reports, matched only by official IDs. {D('T78')}",
+         f"- No Washington hospital is in more than one of the bundle's findings: each of the {V('T80')[3]} pairs of findings shares {V('T80')[4]} hospitals. " + ' '.join(f"[F:{S(_fid19[k_])}]" for k_ in _defs19),
+         f"- For the {V('T29')[1]} general hospitals with psychiatric units, owner rows and prescriber links are not carried, so those cells are blank, never zero. {G('unitowners')} {G('offgen')}",
          '', '## What public files cannot show', '',
          f"- Which inspection citations involve a drug used as chemical restraint: the citation codes don't say. {G('48225')}",
          f"- Which drugs are given on the ward, and how often. {G('wardrx')}",
@@ -2013,10 +2224,12 @@ _parts = slice_parts(b.name, _t29, 'hospitals (CCN) with Medicare-certified inpa
                                                           'population_ids': _rs_ids,
                                                           'population_id_basis': 'the DSHS license number as listed, dshs:<esf|afh|alf>:<license>; one enhanced services facility shows no license number, so its id is dshs:esf:unnumbered: and the first 12 hex of the sha256 of its name, street and city as listed',
                                                           'population_by_type': _rs_by}},
-                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v17, seal 4cf59a5cbda1fccd3c87c511798ea5820620c9ff33060c62bae51d524f722f28',
+                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v18, seal 5c176382e1b382f8387c3ecd9b4e257d5427d92055e2c17b5174e7fe5a9f5370',
                                   'facility_entity_ids': sorted(set(wa) | set(unit)),
                                   'totals': b.totals, 'gaps': [{k_: g_[k_] for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g_ in sorted(b.gaps, key=lambda x: x['gap_id'])]})
-res = b.write(OUT, reports, {'supersedes': 'wa-mental-health-facilities-cms-2026q3-v17, seal 4cf59a5cbda1fccd3c87c511798ea5820620c9ff33060c62bae51d524f722f28',
+_parts['data/cross_vector.json'] = _cross
+res = b.write(OUT, reports, {'cross_vector_note': 'data/cross_vector.json (v19, key v0.24): one row per roster hospital with 11 cells side by side, each citing its records; the hospitals each pair of findings shares; what the view cannot show. Psychiatric hospitals and general hospitals are counted apart (T78, T79).',
+                             'supersedes': 'wa-mental-health-facilities-cms-2026q3-v18, seal 5c176382e1b382f8387c3ecd9b4e257d5427d92055e2c17b5174e7fe5a9f5370',
                              'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json, data/spine.json, data/records_spine.json. Records are the v6 records unchanged plus the LEIE rows of the exclusions spine. The slim index declares facility_entity_ids, the hospitals facility_total counts, and the population of each spine (ownership: the hospitals; exclusions: the WA Part D prescribers). The exclusions spine holds the LEIE record and the Part D record of each excluded prescriber; records_spine carries the release of each record. The prescriber spine holds one row per official-ID link record at a roster hospital (T50, T63), keyed by NPI; its population is the roster. The money spine holds one row per FY2024 hospital cost report record (T26, T65, T64), keyed by CCN; the reports of the general hospitals cover the whole hospital, not the psychiatric unit alone; its population is the roster. The provider_number spine (v17) holds one row per CMS enrollment record that carries both an NPI of the T68 provider numbers and a roster CCN (T69), keyed by NPI; its population is the T68 provider numbers, never added to the roster. The residential_support spine (v18) is its own population, the settings that DSHS lists with a behavior support contract or as an enhanced services facility (T72), one record per license; it has no link rows (T77).', 'record_columns_note': 'No star rating, overall rating, readmission category or comparison column is carried: exports carry facts, not scores.',
                              'individuals_note': 'Individual owners of the active WA psychiatric hospitals are carried as CMS lists them, without street address or ZIP. Other owner-file individuals appear only when linked to a WA prescriber by official ID or kept as a labeled same-name lead. The owner-name screen runs outside the bundle.',
                              'prescribers_note': 'Every WA prescriber with Part D claims in 2024 is carried, named as CMS publishes the row; a prescriber is linked to an owner-file individual only by official ID. Prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'}, extra_files=_parts)

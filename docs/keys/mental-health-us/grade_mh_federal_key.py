@@ -5,6 +5,8 @@ Counts are recomputed from the bundle's records, spine and slim index, never tak
 bundle's own totals; the bundle's totals N01 to N19 are then compared with the key as well.
 Key v0.7/v0.8 add X43 to X55 (NPPES organization provider numbers as their own population, every slice and the roll-up);
 under v0.8 and later X40 and X42 (pinned to v3 and v4) are not run (the key's not_run_from_v0.8). X40's report 01 pin-line comparison still runs for the roll-up, as X17d. Key v0.9 restates X31.
+Key v0.11 adds X60 to X70 (the hospital-by-hospital view in every slice, its sums in the roll-up); under v0.11 and later X31, X49, X50, X53, X54,
+X57 and X59 (pinned to v2, v5 and v6) are not run (the key's not_run_from_v0.11): each passed on v7, and X68 and X70 pin v8 to v7.
 Usage:
   python3 -I grade_mh_federal_key.py slice <key.json> <bundle_dir> <JURISDICTION> [<replay_bundle_dir>] [--json out.json]
   python3 -I grade_mh_federal_key.py rollup <key.json> <rollup_bundle_dir> <bundles_parent_dir> [<replay_bundle_dir>] [--json out.json]
@@ -65,6 +67,8 @@ class G:
     def __init__(self):
         self.items = []
     def ok(self, iid, cond, detail=''):
+        if iid.split()[0] in NOT_RUN:   # key v0.11 and later: not_run_from_v0.11 (each passed on v7; X68 and X70 pin v8 to v7)
+            return
         self.items.append({'id': iid, 'pass': bool(cond), 'detail': '' if cond else str(detail)[:600]})
 
 def report_text(b):
@@ -677,7 +681,212 @@ def grade_v010(g, K, b, G10, U, slice_):
         c2['report 01 rest (pins aside)'] = _sha(PIN_LINE_.sub(lambda m: f'_{m.group(1)} {m.group(2)}: PIN ', rep['01-record.md'])) == U['report_01_pin_normal_sha256']
     g.ok('X57 slice unchanged from v6' if slice_ else 'X59 roll-up unchanged from v6', all(c2.values()), {k_: v_ for k_, v_ in c2.items() if not v_})
 
+NOT_RUN = set()   # key v0.11 and later: checks of not_run_from_v0.11 are not recorded (each passed on v7; X68 and X70 pin v8 to v7)
+_NREF = re.compile(r'\bN\d\d\b')
+def _clean(l_):
+    return _NREF.sub(' ', TOK_.sub(' ', l_))
+def _with_cites(line, cites):
+    return line + (' ' + ' '.join(f'[{c_}]' for c_ in cites) if cites else '')
+def _sums_of(b):
+    out = {}
+    for l_ in open(os.path.join(b, 'SHA256SUMS'), encoding='utf-8').read().splitlines():
+        h_, p_ = l_.split(None, 1)
+        out[p_.strip().lstrip('*')] = h_
+    return out
+def _bans(lines, rx, bans):
+    bad = []
+    for l_ in lines:
+        c_ = _clean(l_)
+        m_ = rx.search(c_)
+        if m_:
+            bad.append((l_[:60], m_.group(0)))
+        bad += [(l_[:60], n_) for n_ in bans if re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?![\d]|,\d)', c_)]
+    return bad
+def _cv_counts(cv, psych_cells, unit_cells, ncells):
+    hosp = [x for x in cv if x.get('view') == 'hospital']
+    P = [x for x in hosp if x.get('kind') == 'psychiatric hospital']; U = [x for x in hosp if x.get('kind') != 'psychiatric hospital']
+    pos = lambda cl: isinstance(cl.get('value'), int) and cl['value'] > 0
+    n53 = [sum(1 for x in P if pos(x['cells'][c_ - 1])) for c_ in psych_cells]
+    n54 = [sum(1 for x in U if pos(x['cells'][c_ - 1])) for c_ in unit_cells]
+    bl_nc = sum(1 for x in hosp for cl in x['cells'] if cl.get('value') is None and not cl.get('record_ids'))
+    bl_rec = sum(1 for x in hosp for cl in x['cells'] if cl.get('value') is None and cl.get('record_ids'))
+    return n53, n54, [len(hosp), len(P), len(U), len(hosp) * ncells, bl_nc, bl_rec]
+def _totals_tail(lines, ids):
+    tot = [l_ for l_ in (_section(lines, '## Totals') or []) if l_.startswith('- ')]
+    return len(tot) >= len(ids) and all(l_.startswith(f'- {i_}. ') for l_, i_ in zip(tot[-len(ids):], ids)) \
+        and sum(1 for l_ in tot for i_ in ids if l_.startswith(f'- {i_}. ')) == len(ids)
+def _last_before_index(lines, heading):
+    if heading not in lines:
+        return False
+    i = lines.index(heading) + 1
+    while i < len(lines) and not lines[i].startswith('## '):
+        i += 1
+    return i < len(lines) and lines[i] == '## Document index'
+def _drop_block(lines, heading):
+    """drop the lines from heading up to the line before the next '## ' heading"""
+    return _drop_section(lines, heading)
+
+def grade_v011_slice(g, K, b, st, recs, si, man, gaps):
+    """Key v0.11: X60 to X68 for a slice (the hospital-by-hospital view; nothing else moved since v7)."""
+    T = K['template']['cross_vector_v0.11']; E = K['per_jurisdiction'][st]; C = E['cross_vector_v0.11']; LG = E['prescriber_links_v0.11']
+    U = E['unchanged_from_v7']; SY = E['synopsis']
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    sums = _sums_of(b)
+    cvp = os.path.join(b, 'data', 'cross_vector.json')
+    cv = json.load(open(cvp, encoding='utf-8')) if os.path.exists(cvp) else None
+    rec = {r['record_id']: r for r in recs}
+    roster = C['roster']
+    hosp = [x for x in (cv or []) if x.get('view') == 'hospital']
+    nsh = [x for x in (cv or []) if x.get('view') == 'not_shown']
+    pos_name = {c_: rec.get(C['pos_record_ids'][c_], {}).get('fields', {}).get('FAC_NAME') for c_ in roster}
+    c60 = {'file sealed': cv is not None and sums.get('data/cross_vector.json') == fsha(cvp),
+           'rows in order': cv is not None and [x.get('view') for x in cv] == ['hospital'] * len(roster) + ['not_shown']
+           and [x.get('view_id') for x in cv] == [_sha('hospital|' + c_) for c_ in roster] + [_sha('view|not_shown')],
+           'roster': [x.get('entity_id') for x in hosp] == roster == sorted(si.get('facility_entity_ids') or []),
+           'row keys and layers': cv is not None and all(sorted(x) == T['row_keys'].get(x.get('view'), []) and x.get('layer') == T['layers'].get(x.get('view')) for x in cv),
+           'kind and name': bool(hosp) and all(x.get('kind') == C['kinds'][x['entity_id']] and x.get('name_as_listed') == C['names_as_listed'][x['entity_id']] == pos_name[x['entity_id']] for x in hosp)}
+    g.ok('X60 cross-vector file', all(c60.values()), {k_: v_ for k_, v_ in c60.items() if not v_})
+    NCR = T['not_carried_reasons']; GPS = C['gaps']
+    def nc_for(n_, kind):
+        if n_ in (7, 8):
+            return NCR['prescriber_links'], GPS['links']
+        if n_ == 10:
+            return NCR['protection_and_advocacy'], GPS['pa']
+        if n_ in (5, 6) and kind != 'psychiatric hospital':
+            return NCR['owners_at_general_hospitals'], GPS['owners']
+        return None
+    bad61 = []; rid_lines = []
+    for x in hosp:
+        c_ = x['entity_id']; cs = x.get('cells') or []
+        if len(cs) != len(T['cells']):
+            bad61.append((c_, 'cell count')); continue
+        for n_, (cl, kc) in enumerate(zip(cs, T['cells']), 1):
+            v_ = cl.get('value'); rids = cl.get('record_ids') or []
+            ok_ = (cl.get('vector') == kc['vector'] and cl.get('field') == kc['field'] and v_ == C['cell_values_by_ccn'][c_][n_ - 1]
+                   and (v_ is None or (isinstance(v_, int) and not isinstance(v_, bool)))
+                   and len(rids) == C['cell_record_counts_by_ccn'][c_][n_ - 1] and rids == sorted(set(rids)) and all(r_ in rec for r_ in rids))
+            nc = nc_for(n_, x.get('kind'))
+            if nc:
+                ok_ = ok_ and v_ is None and not rids and sorted(cl) == T['cell_keys_not_carried'] and cl.get('blank_reason') == nc[0] and cl.get('gap_id') == nc[1]
+            elif v_ is None:
+                ok_ = ok_ and n_ == 1 and rids == [C['pos_record_ids'][c_]] and sorted(cl) == T['cell_keys'] and cl.get('blank_reason') == T['blank_on_record_reason']
+            elif not rids:
+                ok_ = ok_ and v_ == 0 and sorted(cl) == T['cell_keys'] and cl.get('blank_reason') == T['zero_reasons'].get(str(n_))
+            else:
+                ok_ = ok_ and sorted(cl) == T['cell_keys'] and cl.get('blank_reason') is None
+            if not ok_:
+                bad61.append((c_, n_))
+            rid_lines.append(f"{c_}|{n_}|{','.join(rids)}")
+    gids = {x_['gap_id'] for x_ in gaps}
+    g.ok('X61 cells as keyed', bool(hosp) and not bad61 and _sha('\n'.join(sorted(rid_lines))) == C['cell_record_ids_sha256'] and all(v_ in gids for v_ in GPS.values()),
+         {'cells': bad61[:5], 'ids sha': _sha('\n'.join(sorted(rid_lines)))[:12]})
+    g.ok('X62 no findings shown, not-shown row', bool(hosp) and all(x.get('in_findings') == [] and x.get('finding_ids') == [] for x in hosp) and len(nsh) == 1
+         and nsh[0].get('not_shown') == T['not_shown'] and nsh[0].get('vectors') == T['vectors'], 'in_findings, finding_ids or the not_shown row')
+    want = {'N53': E['N53_cross_vector_psych_hospitals_cell_above_zero'], 'N54': E['N54_cross_vector_unit_hospitals_cell_above_zero'],
+            'N55': E['N55_cross_vector_rows_psych_unit_cells_blank_not_carried_blank_on_record']}
+    tv = {t_['id']: t_.get('value') for t_ in man.get('totals', [])}; sv = {t_['id']: t_.get('value') for t_ in si.get('totals') or []}
+    rc = dict(zip(('N53', 'N54', 'N55'), _cv_counts(cv or [], T['psych_carried_cells'], T['unit_carried_cells'], len(T['cells']))))
+    c63 = {'manifest': all(tv.get(k_) == v_ for k_, v_ in want.items()), 'slim index': all(sv.get(k_) == v_ for k_, v_ in want.items()),
+           'recount': rc == want, 'last': [t_['id'] for t_ in man.get('totals', [])][-3:] == ['N53', 'N54', 'N55']}
+    g.ok('X63 totals N53 to N55', all(c63.values()), {k_: v_ for k_, v_ in c63.items() if not v_} | {'recount': rc})
+    r01 = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
+    sec = _section(r01, T['section_heading'])
+    exp = ([T['section_intro_italic'], _with_cites(C['first_line'], C['first_line_cites'])]
+           + [_with_cites(x['line'], x['cites']) for x in C['cell_lines']]
+           + [_with_cites(T['findings_line'], C['findings_line_cites'])]
+           + [_with_cites(x['line'], x['cites']) for x in C['not_shown_lines']]
+           + [T['table_heading'], T['table_header'], '|' + '---|' * (T['table_header'].count('|') - 1)] + C['table_rows'])
+    got = [l_ for l_ in (sec or []) if l_.strip()]
+    c64 = {'heading': sec is not None, 'last before the index': _last_before_index(r01, T['section_heading']), 'lines as keyed': got == exp,
+           'totals end with N53 to N55': _totals_tail(r01, ['N53', 'N54', 'N55'])}
+    g.ok('X64 report 01 section', all(c64.values()), {k_: v_ for k_, v_ in c64.items() if not v_} | {'first difference': next(((i_, a_[:90], e_[:90]) for i_, (a_, e_) in enumerate(zip(got, exp)) if a_ != e_), (len(got), len(exp)))})
+    syn = open(os.path.join(b, 'report', '00-synopsis.md'), encoding='utf-8').read().split('\n')
+    hs = K['template']['synopsis']['headings_in_order_slice']
+    s6 = [l_ for l_ in (_section(syn, hs[-2]) or []) if l_.strip()]
+    cs = [l_ for l_ in (_section(syn, hs[-1]) or []) if l_.startswith('- ')]
+    rx = re.compile(T['section_ban_regex'], re.I)
+    b65 = _bans([l_ for l_ in (sec or []) if l_.startswith('- ')] + s6, rx, SY['ban_numbers'])
+    c65 = {'section 6 as keyed': s6 == SY['section_6_lines'], 'cannot-show line last': bool(cs) and cs[-1] == SY['cannot_show_line_v0.11'], 'no ban words or numbers': not b65}
+    g.ok('X65 synopsis section 6, no ranking, cause or summed populations', all(c65.values()), {k_: v_ for k_, v_ in c65.items() if not v_} | {'banned': b65[:3]})
+    allowed_r = set(T['zero_reasons'].values()) | set(NCR.values()) | {T['blank_on_record_reason'], None}
+    c66 = (cv is not None and all(sorted(x) == T['row_keys'].get(x.get('view'), []) for x in cv)
+           and all(sorted(cl) in (T['cell_keys'], T['cell_keys_not_carried']) and cl.get('blank_reason') in allowed_r for x in hosp for cl in x.get('cells', []))
+           and all(x.get('name_as_listed') == pos_name[x['entity_id']] for x in hosp))
+    g.ok('X66 no person named in the view', c66, 'a key, reason or name beyond the keyed ones')
+    r03 = open(os.path.join(b, 'report', '03-gaps-and-conflicts.md'), encoding='utf-8').read()
+    mine = [x_ for x_ in gaps if x_['gap_id'] == LG['gap_id']]
+    c67 = {'gap as keyed': len(mine) == 1 and all(mine[0].get(k_) == v_ for k_, v_ in LG.items()), 'report 03 line': len(_cites(r03.split('\n'), LG['gap_id'])) == 1,
+           'section 6': any(f"[G:{LG['gap_id'][:12]}]" in l_ for l_ in s6), 'cannot show': bool(cs) and f"[G:{LG['gap_id'][:12]}]" in cs[-1]}
+    g.ok('X67 prescriber-links gap', all(c67.values()), {k_: v_ for k_, v_ in c67.items() if not v_})
+    move = {'manifest.json', 'data/gaps.json', 'data/slim_index.json', 'report/00-synopsis.md', 'report/01-record.md', 'report/03-gaps-and-conflicts.md'}
+    r01k = [l_ for l_ in _drop_block(r01, T['section_heading']) if not re.match(r'^- N5[345]\. ', l_)]
+    synk = [l_ for l_ in _drop_block(syn, hs[-2]) if l_ != SY['cannot_show_line_v0.11']]
+    gaps_si = sorted(({k_: x_.get(k_) for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for x_ in gaps), key=lambda x_: x_['gap_id'])
+    c68 = {'files listed': set(sums) == set(U['file_sha256']) | move | {'data/cross_vector.json'},
+           'sealed files': all(fsha(os.path.join(b, p_)) == h_ for p_, h_ in U['file_sha256'].items()),
+           'gaps': _items_sha([x_ for x_ in gaps if x_['gap_id'] != LG['gap_id']]) == U['gaps_sha256'] and len(gaps) == U['gaps_count'] + 1,
+           'report 03 rest': _sha(_without(r03, LG['gap_id'])) == U['report_03_sha256'],
+           'report 03 first line': [l_ for l_ in r03.split('\n') if l_.startswith('- ')][:1] == [U['report_03_first_line']],
+           'report 01 rest': _sha('\n'.join(r01k)) == U['report_01_sha256'],
+           'synopsis rest': _sha('\n'.join(synk)) == U['synopsis_sha256'],
+           'totals rest': _sha(json.dumps([t_ for t_ in man.get('totals', []) if t_['id'] not in ('N53', 'N54', 'N55')], sort_keys=True, ensure_ascii=False)) == U['totals_sha256'],
+           'slim index rest': _sha(json.dumps({k_: v_ for k_, v_ in si.items() if k_ not in ('gaps', 'supersedes', 'totals')}, sort_keys=True, ensure_ascii=False)) == U['slim_index_rest_sha256'],
+           'slim index totals': si.get('totals') == man.get('totals'), 'slim index gaps': si.get('gaps') == gaps_si,
+           'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
+    g.ok('X68 slice unchanged from v7', all(c68.values()), {k_: v_ for k_, v_ in c68.items() if not v_})
+
+def grade_v011_rollup(g, K, b, parent, pins, man):
+    """Key v0.11: X69 and X70 for the roll-up (the sums of the slices' views; nothing else moved since v7)."""
+    T = K['template']['cross_vector_v0.11']; RU = K['rollup']; C = RU['cross_vector_v0.11']; RG = RU['prescriber_links_v0.11']; U = RU['unchanged_from_v7']
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    gaps = load(b, 'data/gaps.json'); sums = _sums_of(b)
+    nat = RU['national']
+    want = {'N56': nat['N56_cross_vector_psych_hospitals_cell_above_zero_all_slices'], 'N57': nat['N57_cross_vector_unit_hospitals_cell_above_zero_all_slices'],
+            'N58': nat['N58_cross_vector_rows_psych_unit_cells_blank_not_carried_blank_on_record_all_slices']}
+    tot = [[0] * len(want['N56']), [0] * len(want['N57']), [0] * len(want['N58'])]; miss = []
+    for p in pins:
+        sb = os.path.join(parent, p['bundle'], 'bundle'); cvp = os.path.join(sb, 'data', 'cross_vector.json')
+        if p['bundle'] != K['per_jurisdiction'].get(p['jurisdiction'], {}).get('bundle_name') or not os.path.exists(cvp) or seal_of(sb) != p['seal']:
+            miss.append(p['jurisdiction']); continue
+        for i_, v_ in enumerate(_cv_counts(json.load(open(cvp, encoding='utf-8')), T['psych_carried_cells'], T['unit_carried_cells'], len(T['cells']))):
+            tot[i_] = [a_ + b_ for a_, b_ in zip(tot[i_], v_)]
+    tv = {t_['id']: t_.get('value') for t_ in man.get('totals', [])}
+    r01 = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
+    sec = _section(r01, T['rollup_section_heading'])
+    exp = ([T['rollup_section_intro_italic'], _with_cites(C['first_line'], C['first_line_cites'])] + [_with_cites(x['line'], x['cites']) for x in C['cell_lines']]
+           + [_with_cites(C['tables_line'], C['tables_line_cites'])] + [_with_cites(x['line'], x['cites']) for x in C['not_shown_lines']])
+    got = [l_ for l_ in (sec or []) if l_.strip()]
+    syn = open(os.path.join(b, 'report', '00-synopsis.md'), encoding='utf-8').read().split('\n')
+    hr = K['template']['synopsis']['headings_in_order_rollup']
+    s5 = [l_ for l_ in (_section(syn, hr[-2]) or []) if l_.strip()]
+    cs = [l_ for l_ in (_section(syn, hr[-1]) or []) if l_.startswith('- ')]
+    r03 = open(os.path.join(b, 'report', '03-gaps-and-conflicts.md'), encoding='utf-8').read()
+    mine = [x_ for x_ in gaps if x_['gap_id'] == RG['gap_id']]
+    b69 = _bans([l_ for l_ in (sec or []) if l_.startswith('- ')] + s5, re.compile(T['section_ban_regex'], re.I), RU['synopsis']['ban_numbers'])
+    c69 = {'pins name the v8 slices': not miss and len(pins) == 52, 'sums from the slices': tot == [want['N56'], want['N57'], want['N58']],
+           'manifest totals': all(tv.get(k_) == v_ for k_, v_ in want.items()) and [t_['id'] for t_ in man.get('totals', [])][-3:] == ['N56', 'N57', 'N58'],
+           'section': sec is not None and _last_before_index(r01, T['rollup_section_heading']) and got == exp, 'totals end with N56 to N58': _totals_tail(r01, ['N56', 'N57', 'N58']),
+           'section 5 as keyed': s5 == RU['synopsis']['section_5_lines'], 'cannot-show line last': bool(cs) and cs[-1] == RU['synopsis']['cannot_show_line_v0.11'],
+           'gap as keyed': len(mine) == 1 and all(mine[0].get(k_) == v_ for k_, v_ in RG.items()), 'report 03 line': len(_cites(r03.split('\n'), RG['gap_id'])) == 1,
+           'no ban words or numbers': not b69}
+    g.ok('X69 roll-up sums, section and synopsis', all(c69.values()), {k_: v_ for k_, v_ in c69.items() if not v_} | {'missing slices': miss[:5], 'sums': tot, 'banned': b69[:3],
+         'first difference': next(((i_, a_[:90], e_[:90]) for i_, (a_, e_) in enumerate(zip(got, exp)) if a_ != e_), (len(got), len(exp)))})
+    move = {'manifest.json', 'data/gaps.json', 'data/slim_index.json', 'report/00-synopsis.md', 'report/01-record.md', 'report/03-gaps-and-conflicts.md'}
+    r01k = [l_ for l_ in _drop_block(r01, T['rollup_section_heading']) if not re.match(r'^- N5[678]\. ', l_)]
+    synk = [l_ for l_ in _drop_block(syn, hr[-2]) if l_ != RU['synopsis']['cannot_show_line_v0.11']]
+    c70 = {'files listed': set(sums) - move == set(U['file_sha256']),
+           'sealed files': all(fsha(os.path.join(b, p_)) == h_ for p_, h_ in U['file_sha256'].items()),
+           'gaps': _items_sha([x_ for x_ in gaps if x_['gap_id'] != RG['gap_id']]) == U['gaps_sha256'] and len(gaps) == U['gaps_count'] + 1,
+           'report 03 rest': _sha(_without(r03, RG['gap_id'])) == U['report_03_sha256'],
+           'report 03 first line': [l_ for l_ in r03.split('\n') if l_.startswith('- ')][:1] == [U['report_03_first_line']],
+           'synopsis rest': _sha('\n'.join(synk)) == U['synopsis_sha256'],
+           'report 01 rest (pins aside)': _sha(PIN_LINE_.sub(lambda m: f'_{m.group(1)} {m.group(2)}: PIN ', '\n'.join(r01k))) == U['report_01_pin_normal_sha256'],
+           'totals rest': _sha(json.dumps([t_ for t_ in man.get('totals', []) if t_['id'] not in ('N56', 'N57', 'N58')], sort_keys=True, ensure_ascii=False)) == U['totals_sha256'],
+           'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
+    g.ok('X70 roll-up unchanged from v7', all(c70.values()), {k_: v_ for k_, v_ in c70.items() if not v_})
+
 def grade_slice(K, b, st, replay=None):
+    NOT_RUN.clear(); NOT_RUN.update(k_ for k_ in (K.get('not_run_from_v0.11') or {}) if k_.startswith('X'))
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
     recs = load(b, 'data/records.json'); spine = load(b, 'data/spine.json'); rsp = load(b, 'data/records_spine.json')
     si = load(b, 'data/slim_index.json'); man = load(b, 'manifest.json'); docs = load(b, 'data/documents.json'); gaps = load(b, 'data/gaps.json')
@@ -812,6 +1021,8 @@ def grade_slice(K, b, st, replay=None):
     g.ok('Gaps named', not miss, miss)
     if 'residential_support_v0.10' in E:   # key v0.10: X56, X57
         grade_v010(g, K, b, E['residential_support_v0.10'], E['unchanged_from_v6'], True)
+    if 'cross_vector_v0.11' in E:   # key v0.11: X60 to X68
+        grade_v011_slice(g, K, b, st, recs, si, man, gaps)
     # seal and replay
     meta = load(b, 'export_meta.json')
     fb = files_match(b)
@@ -821,6 +1032,7 @@ def grade_slice(K, b, st, replay=None):
     return g
 
 def grade_rollup(K, b, parent, replay=None):
+    NOT_RUN.clear(); NOT_RUN.update(k_ for k_ in (K.get('not_run_from_v0.11') or {}) if k_.startswith('X'))
     g = G(); RU = K['rollup']; J = K['template']['jurisdictions']
     man = load(b, 'manifest.json'); recs = load(b, 'data/records.json')
     pins = man.get('pins') or load(b, 'data/pins.json')
@@ -883,6 +1095,8 @@ def grade_rollup(K, b, parent, replay=None):
         grade_rollup_provider_numbers(g, K, b, parent, pins, recs, man)
     if 'residential_support_v0.10' in RU:   # key v0.10: X58, X59
         grade_v010(g, K, b, RU['residential_support_v0.10'], RU['unchanged_from_v6'], False)
+    if 'cross_vector_v0.11' in RU:   # key v0.11: X69, X70
+        grade_v011_rollup(g, K, b, parent, pins, man)
     txt = report_text(b)
     h1 = builder_hits(RANK, txt, recs)
     g.ok('X01 no ranking words', not h1, h1[:3])

@@ -8,6 +8,13 @@ Edition (Alexander's call, the same rule as the elder-care renderer): 'public' l
 visibility=admin (quotes, and records whose explorer row is admin, such as same-name leads) and prints, in each place,
 how many were left out and why; 'admin' (the admin and agency edition, the default) keeps them. A banner says which.
 Writes only the PDF (and an .html beside it). The bundle itself is not changed; its seal is printed on page 1.
+
+v19 view (Alexander 2026-12-20, "All lanes should be like this", the elder-care v24 packet): after the cover, the sealed
+synopsis is printed with its citation codes; then how to read this, the findings at a glance with the rule for each label,
+one page per finding (its statement, the law and code meanings it quotes, what the files can't show, and the hospitals
+with their source rows), and the hospital-by-hospital view (the sealed cross-vector section of report 01, moved here and
+printed once); then the sealed reports; then the appendices; then the sources with their fingerprints (report 04's
+document index, printed once, as a table) and how to check this yourself. Every sealed report line is printed exactly once.
 """
 import html, json, os, re, sys
 
@@ -73,7 +80,9 @@ def md(text):
             h.append(f'<li>{inline(s[2:])}</li>'); continue
         if in_list:
             h.append('</ul>'); in_list = False
-        if s.startswith('## '):
+        if s.startswith('### '):
+            h.append(f'<h3>{inline(s[4:])}</h3>')
+        elif s.startswith('## '):
             h.append(f'<h2>{inline(s[3:])}</h2>')
         elif s.startswith('# '):
             h.append(f'<h1>{inline(s[2:])}</h1>')
@@ -108,6 +117,10 @@ th { background: #eef2f6; }
 .synopsis { font-size: 10.5pt; line-height: 1.45; margin: 0 0 4pt; }
 .cover { padding-top: 4pt !important; } .cover .ctitle { font-size: 22pt; } .cover .edition, .cover .note { font-size: 8.5pt; } .cover h2 { margin: 8pt 0 3pt; } .cover .covermeta td, .cover .covermeta th { padding: 3pt 6pt; font-size: 9.4pt; }
 .synopsispage li { font-size: 9.8pt; line-height: 1.4; }
+.tag { display: inline-block; border: 1px solid #2b4a6f; color: #2b4a6f; border-radius: 3px; padding: 1pt 5pt; margin: 0 5pt 3pt 0; font-size: 8.5pt; }
+.lead { font-size: 10.2pt; line-height: 1.45; }
+.law { border-left: 3px solid #2b4a6f; background: #f6f8fa; padding: 4pt 8pt; margin: 3pt 0 6pt; font-size: 9pt; }
+table.src td, table.src th { font-size: 6.8pt; } table.src td.mono { font-size: 6.4pt; } table.src td.url { font-size: 6.2pt; word-break: break-all; }
 .words { white-space: pre-wrap; font-size: 8pt; border-left: 2px solid #9fb3c8; padding: 2pt 0 2pt 7pt; margin: 2pt 0 8pt; }
 """
 parts = ['@@COVER@@']
@@ -122,12 +135,11 @@ if os.path.exists(_sp):
         if EDITION == 'public' and any(any(a.startswith(x) for a in A) for k_, A in (('Q', ADMIN_Q), ('R', ADMIN_R), ('F', ADMIN_F))
                                        for x in re.findall(r'\[' + k_ + r':([0-9a-f]+)\]', _l)):
             HELD_LINES.append('00-synopsis.md'); _sk.append('One line is left out of this public edition here, because it rests on an item the bundle marks admin.'); continue
-        _sk.append(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', _l).rstrip())
-    parts.append('<div class="synopsispage">' + md('\n'.join(_sk)) + '<p class="note">This synopsis prints without its codes; each line\'s source is in report 00 '
-                 'of the sealed bundle, and every number in it comes from the reports that follow.</p></div>')
-parts.append('<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>')
-for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
-    _txt = open(os.path.join(B, 'report', r), encoding='utf-8').read()
+        _sk.append(_l.rstrip())
+    parts.append('<div class="synopsispage">' + md('\n'.join(_sk)) + '<p class="note">This synopsis is sealed in the bundle as report 00. The small grey code after each line '
+                 'names its source, and every number in it comes from the sealed reports printed later in this view.</p></div>')
+def _hold(_txt, r):
+    """Public edition: a report line that cites an admin quote, record or finding is replaced by a marked note (counted)."""
     if EDITION == 'public' and (ADMIN_Q or ADMIN_R or ADMIN_F):
         _keep = []
         for _l in _txt.split('\n'):
@@ -141,7 +153,138 @@ for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-find
             else:
                 _keep.append(_l)
         _txt = '\n'.join(_keep)
-    parts.append(md(_txt))
+    return _txt
+
+
+# ---- v19 packet sections (view only). Built from the sealed data files; every number is a sealed count. ----
+_RID = {r['record_id']: r for r in json.load(open(os.path.join(B, 'data', 'records.json'), encoding='utf-8'))}
+_QID = {q['quote_id']: q for q in _q}
+_LAW = {l['quote_id']: l for l in json.load(open(os.path.join(B, 'data', 'law.json'), encoding='utf-8'))}
+_ENT = {x['entity_id']: x.get('name_as_listed', '') for x in json.load(open(os.path.join(B, 'data', 'entities.json'), encoding='utf-8'))}
+_DOCS = json.load(open(os.path.join(B, 'data', 'documents.json'), encoding='utf-8'))
+_KIND = {'documented_contradiction': 'Record contradicts a stated rule', 'accountability_gap': 'Accountability gap',
+         'legislative_gap': 'Gap in the law', 'documented_anomaly': 'Documented anomaly'}
+_STAT = {'found': 'Present in the bundle: computed from the files and checked',
+         'candidate': 'Candidate: computed, but a stand-in or a missing field is involved'}
+_TITLE = {'export.mh.psych_hospital_terminated_health_safety': 'Psychiatric hospitals terminated from Medicare for failing health and safety requirements',
+          'export.mh.deemed_psych_hospital_survey_not_disclosable': 'Psychiatric hospitals deemed by an accreditor, whose survey reports the law keeps closed',
+          'export.mh.psych_unit_no_ipf_quality_row': 'Psychiatric units with no row in the CMS psychiatric quality file',
+          'export.mh.active_psych_no_ipf_quality_row': 'Active psychiatric hospitals nationwide with no row in the CMS psychiatric quality file'}
+_ORDER = ['export.mh.psych_hospital_terminated_health_safety', 'export.mh.deemed_psych_hospital_survey_not_disclosable',
+          'export.mh.psych_unit_no_ipf_quality_row', 'export.mh.active_psych_no_ipf_quality_row']
+_FS = sorted(_fj, key=lambda f: (_ORDER.index(f['definition_id']) if f['definition_id'] in _ORDER else 99, f['definition_id']))
+def _ttl(f): return _TITLE.get(f['definition_id'], f['definition_id'])
+def _iso(v): return f'{v[:4]}-{v[4:6]}-{v[6:]}' if re.fullmatch(r'\d{8}', v or '') else (v or '')
+# What the record shows, per hospital row: field names as CMS writes them in the Provider of Services file, values as carried
+# (8-digit dates printed as year-month-day). Code meanings are quoted on the same page from CMS's own record layout.
+_SHOW = {'export.mh.psych_hospital_terminated_health_safety': [('CITY_NAME', 'city'), ('GNRL_CNTL_TYPE_CD', 'control type code'), ('BED_CNT', 'beds listed'),
+                                                              ('CRTFD_BED_CNT', 'beds certified'), ('PGM_TRMNTN_CD', 'termination code'), ('TRMNTN_EXPRTN_DT', 'termination date')],
+         'export.mh.deemed_psych_hospital_survey_not_disclosable': [('CITY_NAME', 'city'), ('BED_CNT', 'beds listed'), ('ACRDTN_TYPE_CD', 'accreditation code'),
+                                                                   ('ACRDTN_EFCTV_DT', 'accreditation effective'), ('ACRDTN_EXPRTN_DT', 'accreditation expires')],
+         'export.mh.psych_unit_no_ipf_quality_row': [('CITY_NAME', 'city'), ('PSYCH_UNIT_BED_CNT', 'psychiatric unit beds'), ('BED_CNT', 'beds listed, whole hospital')],
+         'export.mh.active_psych_no_ipf_quality_row': [('STATE_CD', 'state'), ('CITY_NAME', 'city'), ('BED_CNT', 'beds listed')]}
+def _shows(f, r):
+    fd = r['fields']
+    out = []
+    for k, lab in _SHOW.get(f['definition_id'], []):
+        v = fd.get(k, '')
+        if v not in ('', None):
+            out.append(f"{lab} {_iso(v) if k.endswith('_DT') else v}")
+    return '; '.join(out) or 'provider record only'
+def _qblock(qid):
+    q = _QID[qid]
+    if EDITION == 'public' and qid in ADMIN_Q:
+        return None
+    lw = _LAW.get(qid, {})
+    where = (lw.get('cite') or q.get('location', '')) + ((', ' + lw['read_on']) if lw.get('read_on') else '')
+    return (f"<div class='law'>\u201c{html.escape(q['quote_text'])}\u201d<br><span class='note'>{html.escape(where)}</span> "
+            f"<span class='tok'>[Q:{qid[:12]}]</span></div>")
+
+P = []
+P.append('<h1>How to read this</h1><ul>'
+         '<li><b>Present in the bundle</b> (status "found") means every field the definition needs is in the files and the count was recomputed from the records. '
+         'It does not mean anything was proven about a hospital. <b>Candidate</b> means computed, but a stand-in or a missing field is involved, so it is a lead, '
+         'not a finding to send. The rule that gave each finding its label is printed in "How each label is given".</li>'
+         '<li>Each finding also carries a <b>kind</b>: a documented anomaly, a gap in the law, an accountability gap, or a record that contradicts a stated rule. '
+         'The kind sits beside the status; it never replaces it.</li>'
+         '<li><b>What these files can\'t show</b> is listed under every finding. Nothing here says why something happened, or that anyone broke the law.</li>'
+         '<li>Psychiatric hospitals and general hospitals with a psychiatric unit are counted apart. For a general hospital, inspection citations and cost reports '
+         'cover the whole hospital, not the psychiatric unit alone.</li>'
+         '<li>Records are joined only by official IDs: CMS certification numbers (CCN), provider numbers (NPI), and CMS enrollment and owner IDs. A shared name or '
+         'street address is a shared detail, not identity; it is labeled that way wherever it appears, and no finding rests on one.</li>'
+         '<li>The small grey codes are the source links: D document, R record, Q quote, L law cite, F finding, G gap, C contradiction. Each one points to an exact '
+         'file, row or passage inside the sealed bundle.</li>'
+         '<li>No score, rating, rank or confidence number appears anywhere.</li>'
+         '<li>Report 01, printed after the findings, opens with every total in the bundle, each with its source.</li></ul>')
+P.append('<h2>The findings at a glance</h2><table><tr><th>Finding</th><th>How many</th><th>Status</th><th>Kind</th></tr>')
+for f in _FS:
+    if EDITION == 'public' and f['finding_id'] in ADMIN_F:
+        P.append(f"<tr><td colspan='4'>One finding is left out of this public edition, because it rests on a single record. It is kept in the admin and agency edition.</td></tr>")
+        continue
+    P.append(f"<tr><td>{html.escape(_ttl(f))} <span class='tok'>[F:{f['finding_id'][:12]}]</span></td><td>{f['count']:,} {html.escape(f['count_unit'])}</td>"
+             f"<td>{html.escape(f['status'])}</td><td>{html.escape(', '.join(_KIND.get(k, k) for k in f['kinds']))}</td></tr>")
+P.append('</table><h2>How each label is given</h2><table><tr><th>Finding</th><th>Kind, and the rule for it</th><th>Status, and the rule for it</th></tr>')
+for f in _FS:
+    if (EDITION == 'public' and f['finding_id'] in ADMIN_F) or not f.get('label_rule'):
+        continue
+    P.append(f"<tr><td>{html.escape(_ttl(f))}</td><td><b>{html.escape(', '.join(_KIND.get(k, k) for k in f['kinds']))}</b>: {html.escape(f['label_rule']['kind'])}</td>"
+             f"<td><b>{html.escape(f['status'])}</b>: {html.escape(f['label_rule']['status'])}</td></tr>")
+P.append('</table>')
+_PKT_HELD = 0
+for i, f in enumerate(_FS, 1):
+    if EDITION == 'public' and f['finding_id'] in ADMIN_F:
+        P.append(f"<h1>Finding {i} of {len(_FS)}</h1><p class='note'>This finding is left out of this public edition, because it rests on a single record. "
+                 "It is kept in the admin and agency edition.</p>")
+        continue
+    P.append(f"<h1>Finding {i} of {len(_FS)}: {html.escape(_ttl(f))}</h1>")
+    P.append(f"<p><span class='tag'>{html.escape(_STAT.get(f['status'], f['status']))}</span>"
+             f"<span class='tag'>{html.escape(', '.join(_KIND.get(k, k) for k in f['kinds']))}</span></p>")
+    P.append(f"<p class='lead'>{html.escape(f['statement'])} <span class='tok'>[F:{f['finding_id'][:12]}]</span></p>")
+    for key, head in (('law_quote_ids', 'What the law says'), ('code_quote_ids', "What CMS's own file layout says the codes mean"),
+                      ('guidance_quote_ids', "What CMS's guidance says")):
+        ids = f.get(key) or []
+        if not ids:
+            if key == 'law_quote_ids':
+                P.append("<h2>What the law says</h2><p class='note'>This finding sets records side by side. It quotes no rule; what the law does and does not say "
+                         "about it is in the list below.</p>")
+            continue
+        blocks = [b for b in (_qblock(q) for q in ids) if b]
+        _PKT_HELD += len(ids) - len(blocks)
+        P.append(f"<h2>{head}</h2>" + ''.join(blocks)
+                 + (f"<p class='note'>{len(ids) - len(blocks)} quoted passage(s) left out of this public edition here, because each was read only by OCR.</p>" if len(blocks) < len(ids) else ''))
+    P.append("<h2>What these files can't show</h2><ul>" + ''.join(f'<li>{html.escape(n)}</li>' for n in f['not_shown']) + '</ul>')
+    rows = [_RID[x] for x in f['record_ids']]
+    held = [r for r in rows if EDITION == 'public' and r['record_id'] in ADMIN_R]
+    rows = sorted((r for r in rows if r not in held), key=lambda r: (r['fields'].get('STATE_CD', ''), _ENT.get(r['entity_id'], r['fields'].get('FAC_NAME', '')).lower(), r['entity_id']))
+    P.append(f"<h2>Hospitals ({len({r['entity_id'] for r in rows})})</h2>"
+             + (f"<p class='note'>{len(held)} record(s) left out of this public edition here, because each rests on a single piece of evidence.</p>" if held else '')
+             + "<table><tr><th>CCN</th><th>Hospital, as CMS lists it</th><th>What the record shows</th><th>Source row</th></tr>")
+    for r in rows:
+        P.append(f"<tr><td>{html.escape(r['entity_id'])}</td><td>{html.escape(_ENT.get(r['entity_id']) or r['fields'].get('FAC_NAME', ''))}</td>"
+                 f"<td>{html.escape(_shows(f, r))}</td><td><span class='tok'>[R:{r['record_id'][:12]}]</span></td></tr>")
+    P.append('</table>')
+# The hospital-by-hospital view: the sealed cross-vector section of report 01, printed here once (and not again inside report 01)
+_r01 = open(os.path.join(B, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
+_cv_at = next((i for i, l in enumerate(_r01) if l.startswith('## Cross-vector view')), None)
+_cv_end = len(_r01) if _cv_at is None else next((i for i in range(_cv_at + 1, len(_r01)) if _r01[i].startswith('## ')), len(_r01))
+if _cv_at is not None:
+    P.append("<h1>Across the findings: hospital by hospital</h1>"
+             "<p class='note'>This is the last section of the sealed report 01, printed here so it sits beside the findings. It is not printed again inside report 01.</p>"
+             + md(_hold('\n'.join(_r01[_cv_at:_cv_end]), '01-record.md')))
+parts.extend(P)
+parts.append('<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>')
+for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
+    _txt = open(os.path.join(B, 'report', r), encoding='utf-8').read()
+    if r == '01-record.md' and _cv_at is not None:
+        _ls = _txt.split('\n')
+        _txt = '\n'.join(_ls[:_cv_at] + ['_The cross-vector view, the last section of this report, is printed above, after the findings._'] + _ls[_cv_end:])
+    if r == '04-findings-packet.md':
+        _ls = _txt.split('\n')
+        _di = next((i for i, l in enumerate(_ls) if l.startswith('## 5. Document index')), None)
+        if _di is not None:
+            _de = next((i for i in range(_di + 1, len(_ls)) if _ls[i].startswith('## ')), len(_ls))
+            _txt = '\n'.join(_ls[:_di + 1] + [f'_The document index ({len(_DOCS)} documents) is printed at the end of this view as the Sources table, with each fingerprint in full._'] + _ls[_de:])
+    parts.append(md(_hold(_txt, r)))
 # Inspectors' words carried in records (any field named 'Statement of Deficiency Text ...'); printed as carried, after the reports
 recs = json.load(open(os.path.join(B, 'data', 'records.json'), encoding='utf-8'))
 wr = [r for r in recs if any(k.startswith('Statement of Deficiency Text') for k in r['fields'])]
@@ -336,6 +479,21 @@ _cover = ("<div class='cover'>"
           + "<p class='note'>Facts side by side, from public records. No scores, star ratings or rankings. Patients, families, witnesses and people who reported are never named. "
           "The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the bundle's own files.</p>"
           + _ed + "</div>")
+parts.append('<h1>Sources</h1><p class="note">Every document the bundle carries, as listed in its document index, in file-name order. The fingerprint is the '
+             'sha256 of the file; the record and the reports cite each document by the first twelve characters of it.</p>'
+             '<table class="src"><tr><th>File</th><th>From</th><th>Where to get it</th><th>Release</th><th>Fingerprint (sha256)</th></tr>'
+             + ''.join(f"<tr><td>{html.escape(d['file_name'])}</td><td>{html.escape(d.get('source_party') or '')}</td><td class='url'>{html.escape(d.get('source_url') or '')}</td><td>{html.escape(str(d.get('release') or ''))}</td>"
+                       f"<td class='mono'>{d['doc_id']}</td></tr>" for d in sorted(_DOCS, key=lambda d: (d['file_name'], d['doc_id'])))
+             + '</table>')
+_man = json.load(open(os.path.join(B, 'manifest.json'), encoding='utf-8'))
+_bld = _man.get('builder') or {}
+parts.append('<h2>How to check this yourself</h2><ol>'
+             f'<li>Get the {len(_DOCS)} source files listed above, each from the address in its Where to get it column (the address the document index gives), and check that each matches its fingerprint.</li>'
+             f"<li>Run the bundle builder ({html.escape(str(_bld.get('builder_id', '')))}, version {html.escape(str(_bld.get('builder_version', '')))}, sha256 "
+             f"{html.escape(str(_bld.get('builder_sha256', ''))[:16])}…) on them. It must produce the same seal, byte for byte.</li>"
+             '<li>Run the shared checker on the bundle. All twelve end checks must pass. The answer-key grades for this bundle sit in the files beside it; '
+             'this view does not restate them, so they cannot go stale.</li></ol>'
+             f'<p class="note">Made from sealed bundle {seal}. This readable view is not part of the seal.</p>')
 parts = [x.replace('@@COVER@@', _cover) for x in parts]
 doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(TITLE)}</title><style>{css}</style></head><body>' + '\n'.join(parts) + '</body></html>'
 hp = OUT[:-4] + '.html'

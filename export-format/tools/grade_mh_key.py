@@ -1192,6 +1192,173 @@ if RS23 and U23:
     X['X120'] = all(parts120.values())
     if not X['X120']:
         print('X120 parts:', parts120, file=sys.stderr)
+# added with key v0.24 (written before the v19 build): the hospital-by-hospital cross-vector view of the elder-care packet
+# (data/cross_vector.json), its report 01 section, synopsis section 6 and totals T78 to T80; X128 checks v19 against v18.
+CV24 = K.get('cross_vector_v24')
+U24 = K.get('unchanged_v24')
+if CV24 and U24:
+    import hashlib as _h24
+    hs24 = lambda s: _h24.sha256(s.encode('utf-8')).hexdigest()
+    hf24 = lambda p: _h24.sha256(open(p, 'rb').read()).hexdigest()
+    LJ24 = lambda v: hs24(json.dumps(v, sort_keys=True, ensure_ascii=False))
+    TOK24 = re.compile(r'\[(?:Q|R|L|F|D|G|C):[^\]]+\]')
+    cvp = os.path.join(B, 'data', 'cross_vector.json')
+    cv = json.load(open(cvp, encoding='utf-8')) if os.path.exists(cvp) else None
+    sums24 = {ln.split('  ', 1)[1]: ln.split('  ', 1)[0] for ln in open(os.path.join(B, 'SHA256SUMS')).read().splitlines()}
+    idx24 = json.load(open(os.path.join(B, 'data', 'slim_index.json')))
+    man24 = json.load(open(os.path.join(B, 'manifest.json')))
+    tot24 = {t_['id']: t_ for t_ in man24['totals']}
+    exp24 = {t_['id']: t_ for t_ in K['expected_totals']}
+    ccns24 = sorted(CV24['kinds'])
+    fid24 = CV24['finding_ids']
+    pairs24 = CV24['pairs']
+    cells24 = CV24['cells']
+    hosp = [x for x in (cv or []) if x.get('view') == 'hospital']
+    ovl = [x for x in (cv or []) if x.get('view') == 'finding_overlap']
+    nsh = [x for x in (cv or []) if x.get('view') == 'not_shown']
+    vid = lambda s: hs24(s)
+    exp_vid = ([vid('hospital|' + c) for c in ccns24] + [vid('overlap|' + p['finding_ids'][0] + '|' + p['finding_ids'][1]) for p in pairs24]
+               + [vid('view|not_shown')])
+    pos_name = {c: rec.get(CV24['pos_record_ids'][c], {}).get('fields', {}).get('FAC_NAME') for c in ccns24}
+    ok121 = (cv is not None and sums24.get('data/cross_vector.json') == hf24(cvp) and len(cv) == len(ccns24) + len(pairs24) + 1
+             and [x.get('view') for x in cv] == ['hospital'] * len(ccns24) + ['finding_overlap'] * len(pairs24) + ['not_shown']
+             and [x.get('view_id') for x in cv] == exp_vid
+             and [x.get('entity_id') for x in hosp] == ccns24 == (idx24.get('facility_entity_ids') or [])
+             and all(sorted(x) == CV24['row_keys'][x['view']] and x.get('layer') == CV24['layers'][x['view']] for x in cv)
+             and all(x['kind'] == CV24['kinds'][x['entity_id']] and x['name_as_listed'] == CV24['names_as_listed'][x['entity_id']] == pos_name[x['entity_id']]
+                     for x in hosp))
+    X['X121'] = bool(ok121)
+    ok122 = bool(hosp) and len(hosp) == len(ccns24)
+    lines_rid = []
+    for x in hosp:
+        cs = x.get('cells') or []
+        c_ = x['entity_id']
+        if len(cs) != len(cells24):
+            ok122 = False; continue
+        for n, (cl, kc) in enumerate(zip(cs, cells24), 1):
+            nc_ = cl.get('value') is None
+            keys_ok = sorted(cl) == (CV24['cell_keys_not_carried'] if nc_ else CV24['cell_keys'])
+            v_ok = (cl.get('vector') == kc['vector'] and cl.get('field') == kc['field'] and cl.get('value') == CV24['cell_values_by_ccn'][c_][n - 1]
+                    and (cl.get('value') is None or (isinstance(cl['value'], int) and not isinstance(cl['value'], bool)))
+                    and len(cl.get('record_ids') or []) == CV24['cell_record_counts_by_ccn'][c_][n - 1]
+                    and all(r_ in rec for r_ in cl.get('record_ids') or []) and cl.get('record_ids') == sorted(set(cl.get('record_ids') or [])))
+            if nc_:
+                nk = CV24['not_carried'].get(str(n))
+                r_ok = (CV24['kinds'][c_] == 'general hospital with psychiatric unit beds' and nk is not None and not cl.get('record_ids')
+                        and cl.get('blank_reason') == nk['reason'] and cl.get('gap_id') == nk['gap_id'] and any(g['gap_id'] == nk['gap_id'] for g in d['gaps']))
+            elif not cl.get('record_ids'):
+                r_ok = cl.get('value') == 0 and cl.get('blank_reason') == CV24['zero_reasons'].get(str(n))
+            else:
+                r_ok = cl.get('blank_reason') is None
+            ok122 = ok122 and keys_ok and v_ok and r_ok
+            lines_rid.append(f"{c_}|{n}|{','.join(cl.get('record_ids') or [])}")
+    X['X122'] = bool(ok122 and hs24('\n'.join(sorted(lines_rid))) == CV24['cell_record_ids_sha256'])
+    fdef = {f_['finding_id']: f_['definition_id'] for f_ in d['findings']}
+    ok123 = (bool(hosp) and all(x.get('in_findings') == CV24['in_findings_by_ccn'][x['entity_id']]
+                                and x.get('finding_ids') == [fid24[k_] for k_ in CV24['in_findings_by_ccn'][x['entity_id']]] for x in hosp)
+             and len(ovl) == len(pairs24)
+             and all(o.get('findings') == p['findings'] and o.get('finding_ids') == p['finding_ids'] and o.get('ccns') == p['ccns']
+                     and o.get('hospitals_in_both') == p['hospitals_in_both'] == len(p['ccns']) and o.get('rule') == CV24['pair_rule']
+                     and all(fdef.get(i_) == k_ for i_, k_ in zip(p['finding_ids'], p['findings'])) for o, p in zip(ovl, pairs24))
+             and len(nsh) == 1 and nsh[0].get('not_shown') == CV24['not_shown'] and nsh[0].get('vectors') == CV24['vectors'])
+    X['X123'] = bool(ok123)
+    six = {t_['id']: t_ for t_ in idx24.get('totals') or []}
+    NC24 = [int(k_) - 1 for k_ in CV24['not_carried']]
+    GC24 = [i_ for i_ in range(len(cells24)) if i_ not in NC24]
+    P24 = [x for x in hosp if x['kind'] == 'psychiatric hospital']
+    G24 = [x for x in hosp if x['kind'] == 'general hospital with psychiatric unit beds']
+    re78 = [sum(1 for x in P24 if x['cells'][i_]['value']) for i_ in range(len(cells24))] if ok122 else None
+    re79 = [sum(1 for x in G24 if x['cells'][i_]['value']) for i_ in GC24] if ok122 else None
+    re80 = ([len(hosp), sum(len(x['cells']) for x in hosp), sum(1 for x in hosp for c_ in x['cells'] if c_['value'] is None), len(ovl),
+             sum(1 for o in ovl if o['hospitals_in_both']), sum(1 for x in hosp if len(x['in_findings']) > 1)] if ok122 else None)
+    X['X124'] = bool(ok122 and len(P24) == 9 and len(G24) == 24
+                     and all(tot24.get(i_, {}).get('value') == six.get(i_, {}).get('value') == exp24[i_]['value'] for i_ in ('T78', 'T79', 'T80'))
+                     and re78 == exp24['T78']['value'] and re79 == exp24['T79']['value'] and re80 == exp24['T80']['value'])
+    sec24, on_ = [], False
+    for l in lines01:
+        if l.startswith('## '):
+            on_ = (l == CV24['section_heading'])
+        elif on_:
+            sec24.append(l)
+    nonblank = [l for l in sec24 if l.strip()]
+    dash = [l for l in sec24 if l.startswith('- ')]
+    ok125 = bool(nonblank) and nonblank[0].startswith('_') and nonblank[0].endswith('_') and bool(dash) \
+        and all(s_ in dash[0] for s_ in CV24['section_first_line_must'])
+    for cl in CV24['cell_lines']:
+        m_ = [l for l in dash if l.startswith(cl['starts'])]
+        ok125 = ok125 and len(m_) == 1 and all(s_ in m_[0] for s_ in cl['must']) and all(f'[D:{p_}' in m_[0] for p_ in cl['doc_prefixes']) \
+            and (cl['gap_prefix'] is None or f"[G:{cl['gap_prefix']}" in m_[0])
+    short24 = lambda k_: k_.split('.', 2)[-1] if k_.startswith('export.mh.') else k_
+    pi = sec24.index(CV24['pair_heading']) if CV24['pair_heading'] in sec24 else -1
+    under_pair = []
+    if pi >= 0:
+        for l in sec24[pi + 1:]:
+            if l.startswith('#'):
+                break
+            under_pair.append(l)
+    for p in pairs24:
+        want = f"- {short24(p['findings'][0])} and {short24(p['findings'][1])}: {p['hospitals_in_both']} hospitals in both. [F:{p['finding_ids'][0][:12]}] [F:{p['finding_ids'][1][:12]}]"
+        ok125 = ok125 and sum(1 for l in under_pair if l == want) == 1
+    ok125 = ok125 and sum(1 for l in dash if all(s_ in l for s_ in CV24['none_in_two_line_must'])) == 1
+    for t_ in CV24['not_shown']:
+        cs_ = CV24['not_shown_cites'][t_]
+        want = f'- Not shown by this view: {t_}. ' + ' '.join(f'[{c_}]' for c_ in cs_)
+        ok125 = ok125 and sum(1 for l in dash if l == want) == 1
+    th = [i_ for i_, l in enumerate(sec24) if l.startswith(CV24['table_header_starts'])]
+    trows = []
+    if len(th) == 1:
+        for l in sec24[th[0] + 1:]:
+            if not l.startswith('|'):
+                break
+            if not re.fullmatch(r'\|[\s\-|]+\|', l):
+                trows.append(l)
+    want_rows = ['| ' + ' | '.join(CV24['table_rows'][c_]) + f" | [R:{CV24['pos_record_ids'][c_][:12]}] |" for c_ in ccns24]
+    ok125 = ok125 and len(th) == 1 and trows == want_rows and len({l.count('|') for l in trows + [sec24[th[0]]]}) == 1
+    X['X125'] = bool(ok125)
+    syn24 = rep.get('00-synopsis.md', '').splitlines()
+    s6, on_ = [], False
+    for l in syn24:
+        if l.startswith('## '):
+            on_ = (l.strip() == '## 6. Hospital by hospital')
+        elif on_:
+            s6.append(l)
+    BAN24 = re.compile(CV24['section_ban_regex'], re.I)
+    bn24 = list((K.get('synopsis') or {}).get('ban_numbers') or [])
+    hit24 = [l for l in sec24 + s6 if BAN24.search(TOK24.sub(' ', l))
+             or any(re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?!\d|[,.]\d)', TOK24.sub(' ', l)) for n_ in bn24)]
+    X['X126'] = (bool(sec24) and bool(s6) and not hit24
+                 and any(all(f'[F:{fid24[k_][:12]}' in l for k_ in fid24) and 'more than one' in l for l in s6)
+                 and any('[G:32f6d8941b5d' in l and '[G:b0ff354ca2ed' in l and 'not carried' in l for l in s6))
+    if hit24: print('X126 lines:', [l[:80] for l in hit24[:4]], file=sys.stderr)
+    X['X127'] = bool(cv is not None and ok121 and all(sorted(c_) in (CV24['cell_keys'], CV24['cell_keys_not_carried']) for x in hosp for c_ in x['cells'])
+                     and not any('name' in k_ for x in cv for k_ in x if k_ != 'name_as_listed')
+                     and not any('name' in k_ for x in hosp for c_ in x['cells'] for k_ in c_))
+    # X128: v19 against v18
+    def drop_from(lines, heading):
+        out_, on_ = [], False
+        for l in lines:
+            if l.startswith('## '):
+                on_ = (l.strip() == heading)
+            if not on_:
+                out_.append(l)
+        return out_
+    r01 = [l for l in drop_from(rep['01-record.md'].split('\n'), CV24['section_heading']) if not re.match(r'- T(78|79|80)\. ', l)]
+    r00 = drop_from(rep.get('00-synopsis.md', '').split('\n'), '## 6. Hospital by hospital')
+    RS24 = U24['report_sha256']
+    parts128 = {
+        'data': all(hf24(os.path.join(B, 'data', n + '.json')) == s for n, s in U24['data_file_sha256'].items()),
+        'totals': LJ24([t_ for t_ in man24['totals'] if t_['id'] not in ('T78', 'T79', 'T80')]) == U24['totals_sha256'],
+        'slim_totals': LJ24([t_ for t_ in idx24.get('totals') or [] if t_['id'] not in ('T78', 'T79', 'T80')]) == U24['slim_index_totals_sha256'],
+        'slim': (LJ24({k_: v_ for k_, v_ in idx24.items() if k_ not in ('supersedes', 'totals')}) == U24['slim_index_without_totals_and_supersedes_sha256']
+                 and idx24.get('supersedes') == U24['supersedes']),
+        'r02': hs24(rep['02-findings.md']) == RS24['02-findings.md'],
+        'r03': hs24(rep['03-gaps-and-conflicts.md']) == RS24['03-gaps-and-conflicts.md'],
+        'r04': hs24(rep['04-findings-packet.md']) == RS24['04-findings-packet.md'],
+        'r01': hs24('\n'.join(r01).rstrip('\n')) == U24['report_sha256_rstripped']['01-record.md'],
+        'r00': hs24('\n'.join(r00).rstrip('\n')) == U24['report_sha256_rstripped']['00-synopsis.md']}
+    X['X128'] = all(parts128.values())
+    if not X['X128']:
+        print('X128 parts:', parts128, file=sys.stderr)
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
