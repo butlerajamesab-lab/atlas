@@ -6,7 +6,7 @@ Reads only; writes nothing. Exit 0 when every graded item passes.
 Written before the first build. The gap keywords below are this grader's reading of the key's
 expected_gaps_must_name list, fixed before any bundle existed.
 """
-import json, os, re, sys, zipfile
+import collections, json, os, re, sys, zipfile
 
 args = sys.argv[1:]
 blocked = None
@@ -420,7 +420,9 @@ if SL:
         o_nm = [x for x in osp if x['key_system'] == OW['name_only_key_system']]
         pairs10 = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in o_own)
         leads10 = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in o_nm)
-        X['X62'] = (sorted(set(sids), key=SL['spine_order'].index) == SL['spine_order'] and set(sids) == set(SL['spine_order'])
+        # the set test comes first so that a spine_id the key does not name fails here instead of stopping the grader
+        # (found when key v0.11 graded v11, which adds the prescriber spine)
+        X['X62'] = (set(sids) == set(SL['spine_order']) and sorted(set(sids), key=SL['spine_order'].index) == SL['spine_order']
                     and sids == sorted(sids, key=SL['spine_order'].index) and len(osp) == OW['rows']
                     and len(o_own) == OW['owner_rows'] and hashlib.sha256('\n'.join(pairs10).encode()).hexdigest() == OW['owner_spine_pairs_sha256']
                     and all(x['label'] == 'official_id' and x['visibility'] == 'public' for x in o_own)
@@ -541,8 +543,59 @@ if SL:
             X['X74'] = (bool(rs) and all('release' in r_ and r_['release'] == rec[r_['record_id']].get('release') for r_ in rs)
                         and all(r_['release'] == RSR.get('partd_release') for r_ in rs if r_['stream'] == EXS['partd_stream'])
                         and sum(1 for r_ in rs if r_['stream'] == EXS['partd_stream']) == EXS['partd_rows'])
+        # added with key v0.12 (written before the v11 build): the prescriber spine (Prism explorer-prescriber-spine 8ba46a5).
+        # One public official_id row per official-ID link record at a roster hospital, keyed by NPI, pointing at the CCN.
+        PS = SP.get('prescriber')
+        if PS:
+            roster = set(SL['facility_entity_ids'])
+            psp = [x for x in spine if x['spine_id'] == 'prescriber']
+            prec = [rec.get(x['record_id']) for x in psp]
+            ppairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in psp)
+            roster_links = [r_ for r_ in d['records'] if r_['stream'] == PS['stream'] and r_['fields'].get('facility_ccn') in roster]
+            X['X75'] = (len(psp) == PS['rows'] and None not in prec
+                        and hashlib.sha256('\n'.join(ppairs).encode()).hexdigest() == PS['pairs_sha256']
+                        and all(r_['stream'] == PS['stream'] and r_['fields'].get('facility_ccn') in roster for r_ in prec)
+                        and {x['record_id'] for x in psp} == {r_['record_id'] for r_ in roster_links} and len({x['record_id'] for x in psp}) == len(psp)
+                        and not any(rec[x['record_id']]['stream'] == 'prescriber_address_link' for x in spine)
+                        and not any(x['entity_id'] not in roster for x in psp))
+            ptypes = collections.Counter(r_['fields'].get('cms_record_type') for r_ in prec if r_)
+            plabels = collections.Counter(r_.get('label') for r_ in prec if r_)
+            X['X76'] = (bool(psp) and None not in prec and all(
+                            x['key_system'] == 'npi' and x['key_value'] == r_['fields'].get('prescriber_npi') and x['entity_id'] == r_['fields'].get('facility_ccn')
+                            and x['name_as_listed'] == r_['fields'].get('prescriber_name') and x['label'] == 'official_id' and x['visibility'] == 'public'
+                            and x.get('visibility_reason') is None and r_.get('label') in ('official_id_reassignment', 'official_id_physician_assistant_record')
+                            and bool(r_['fields'].get('cms_record_type')) and bool(r_['fields'].get('link')) for x, r_ in zip(psp, prec))
+                        and dict(ptypes) == PS['record_types'] and dict(plabels) == PS['record_labels']
+                        and len({x['key_value'] for x in psp}) == PS['distinct_key_values'])
+            sp_ = idx.get('spines', {}).get('prescriber', {})
+            ents_with = sorted({x['entity_id'] for x in psp})
+            rs_p = [r_ for r_ in rs if r_['record_id'] in {x['record_id'] for x in psp}]
+            X['X77'] = (sp_.get('rows') == PS['rows'] and sp_.get('official_id_rows') == PS['official_id_rows'] and sp_.get('name_only_rows') == PS['name_only_rows'] == 0
+                        and sp_.get('visibility') == VE10['per_spine']['prescriber'] and vc10(psp) == VE10['per_spine']['prescriber']
+                        and sp_.get('population_total') == PS['population_total'] == SL['facility_total'] and sp_.get('population_unit') == PS['population_unit'] == SL['facility_unit']
+                        and ents_with == PS['entities'] and set(ents_with) <= roster and sorted(roster - set(ents_with)) == PS['roster_entities_without_rows']
+                        and {c: len({x['key_value'] for x in psp if x['entity_id'] == c}) for c in ents_with} == PS['npis_per_entity']
+                        and len(rs_p) == PS['rows'] and all(r_['visibility'] == 'public' and r_.get('release') == PS['release'] for r_ in rs_p))
+            psec, on_ = [], False
+            for l in lines01:
+                if l.startswith(PS['section_heading']):
+                    on_ = True; continue
+                if on_ and l.startswith('## '):
+                    break
+                if on_:
+                    psec.append(l)
+            t63 = [l for rp in rep.values() for l in rp.splitlines() if re.search(r'\bT63\b', l)]
+            BANP = re.compile(r'\bwork(s|ed)? at\b|\btreat(s|ed|ing)?\b|\bprescribes? at\b|\bpractices? at\b|\bon staff\b|\bstaff physician', re.I)
+            X['X78'] = (bool(psec) and not any(BANP.search(l) for l in psec + t63)
+                        and any('billing or employment tie' in l and 'enrollment' in l for l in psec)
+                        and any('no link row' in l and 'proves nothing' in l for l in psec))
+            SPF = {'spine_id', 'key_system', 'key_value', 'entity_id', 'doc_id', 'record_id', 'name_as_listed', 'label', 'visibility', 'visibility_reason', 'spine_row_id'}
+            BANV = re.compile(r'\brates?\b|\bmedians?\b|\baverages?\b|\bvolumes?\b|\bmost\b|\btop\b|\bhighest\b|\bclaims?\b|\branks?(ed|ing)?\b', re.I)
+            X['X79'] = (bool(psp) and all(set(x) == SPF for x in psp)
+                        and [(x['key_value'], x['entity_id']) for x in psp] == sorted((x['key_value'], x['entity_id']) for x in psp)
+                        and bool(psec) and not any(BANV.search(l) for l in psec))
     elif SP:
-        for i_ in ('X61', 'X62', 'X63', 'X64', 'X65', 'X66', 'X67', 'X68', 'X69', 'X70', 'X71', 'X72', 'X73', 'X74'):
+        for i_ in ('X61', 'X62', 'X63', 'X64', 'X65', 'X66', 'X67', 'X68', 'X69', 'X70', 'X71', 'X72', 'X73', 'X74', 'X75', 'X76', 'X77', 'X78', 'X79'):
             X[i_] = False
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
