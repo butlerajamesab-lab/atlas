@@ -1,0 +1,281 @@
+{
+ "files_sha256": {
+  "afh_all_counties_2026-12-20.csv": "73e7a6a86a7dfcc84724e1f5e83c0801bf4dc200d2944d6d6cceba1eb5cee0ac",
+  "alf_all_counties_2026-12-20.csv": "551292b9d92a5ec99be34b284d5a691c10d72d42d447c31b66b4e111bc54d5e0",
+  "esf_locator_2026-12-20.html": "bceba2bcc17cdd7b21efde09579c6bf3ff39fd1e93820043b90352968e3ca671"
+ },
+ "afh_rows": 6335,
+ "afh_licenses": 6335,
+ "afh_ecs": 3095,
+ "afh_sbs": 1699,
+ "afh_sbs_without_ecs": [],
+ "afh_ecs_beds": 18175,
+ "afh_sbs_beds": 10069,
+ "afh_with_mental_health_specialty": 6189,
+ "afh_contract_codes_of_ecs_homes": {
+  "1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 706,
+  "1080XS-12 , 1080XS-12 , 1080XS-12": 860,
+  "1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 653,
+  "1080XS-12 , 1080XS-12": 636,
+  "1403XS-12 , 1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 23,
+  "1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 9,
+  "1403XS-12 , 1403XS-12 , 1080XS-12 , 1080XS-12": 26,
+  "1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 38,
+  "1403XS-12 , 1080XS-12 , 1080XS-12": 40,
+  "1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 29,
+  "1403XS-12 , 1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 28,
+  "1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 25,
+  "1403XS-12 , 1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 2,
+  "1403XS-12 , 1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 19,
+  "1403XS-12 , 1403XS-12 , 1403XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12 , 1080XS-12": 1
+ },
+ "alf_rows": 559,
+ "alf_licenses": 558,
+ "alf_duplicate_license_rows": [
+  "2160"
+ ],
+ "alf_ecs": 94,
+ "alf_css": 10,
+ "alf_css_without_ecs": [],
+ "alf_ecs_beds": 4720,
+ "alf_ecs_label_variants": [
+  "Assisted Living Services ECS"
+ ],
+ "esf_listed": 17,
+ "esf_with_license_number_shown": 16,
+ "esf_without_license_number": [
+  {
+   "id": "dshs:esf:unnumbered:da0cd5693e59",
+   "FacilityName": "Appleway Residential Care LLC",
+   "LocationCity": "Spokane Valley"
+  }
+ ],
+ "esf_accepts_medicaid": {
+  "Yes": 17
+ },
+ "esf_license_numbers": [
+  "1000001",
+  "1000002",
+  "1000003",
+  "1000004",
+  "1000005",
+  "1000006",
+  "1000007",
+  "1000008",
+  "1000010",
+  "1000011",
+  "1000012",
+  "1000013",
+  "1000014",
+  "1000015",
+  "1000016",
+  "1000017"
+ ],
+ "population_total": 3206,
+ "population_by_type": {
+  "esf": 17,
+  "afh": 3095,
+  "alf": 94
+ },
+ "population_ids_sha256": "4d3abe77597a3b58694cf32d2d355fc169e24b4bf7a8e3fe4ba7a980d98a1444",
+ "population_ids_rule": "sha256 of the population ids in ascending string order, one per line, no trailing newline",
+ "population_counties": 30,
+ "population_by_county": {
+  "Adams": 4,
+  "Asotin": 8,
+  "Benton": 52,
+  "Chelan": 9,
+  "Clallam": 3,
+  "Clark": 241,
+  "Columbia": 1,
+  "Cowlitz": 12,
+  "Douglas": 5,
+  "Franklin": 22,
+  "Grant": 19,
+  "Grays Harbor": 4,
+  "Island": 4,
+  "Jefferson": 1,
+  "King": 706,
+  "Kitsap": 41,
+  "Klickitat": 4,
+  "Lewis": 29,
+  "Lincoln": 2,
+  "Mason": 3,
+  "Pierce": 622,
+  "Skagit": 10,
+  "Snohomish": 584,
+  "Spokane": 528,
+  "Stevens": 3,
+  "Thurston": 182,
+  "Walla Walla": 1,
+  "Whatcom": 24,
+  "Whitman": 45,
+  "Yakima": 37
+ },
+ "address_matches_to_roster_hospitals": [],
+ "population_without_address_key": [
+  "dshs:afh:753777",
+  "dshs:afh:755058"
+ ],
+ "shared_address_groups_within_population": [
+  [
+   "dshs:afh:438300",
+   "dshs:afh:444300"
+  ],
+  [
+   "dshs:afh:444400",
+   "dshs:afh:444500"
+  ],
+  [
+   "dshs:afh:643600",
+   "dshs:afh:570100",
+   "dshs:afh:602700",
+   "dshs:afh:707300"
+  ],
+  [
+   "dshs:afh:752659",
+   "dshs:afh:752662"
+  ],
+  [
+   "dshs:afh:753645",
+   "dshs:afh:758013"
+  ],
+  [
+   "dshs:afh:753739",
+   "dshs:afh:753687"
+  ],
+  [
+   "dshs:afh:754258",
+   "dshs:afh:754651"
+  ],
+  [
+   "dshs:afh:754935",
+   "dshs:afh:757047"
+  ],
+  [
+   "dshs:afh:756607",
+   "dshs:afh:756696"
+  ],
+  [
+   "dshs:afh:757888",
+   "dshs:afh:753912"
+  ],
+  [
+   "dshs:esf:1000001",
+   "dshs:alf:1552"
+  ]
+ ],
+ "population_ids_already_entities_in_v17": [],
+ "fields_kept": {
+  "esf": [
+   "LicenseNumber",
+   "FacilityName",
+   "LocationAddress",
+   "LocationCity",
+   "LocationState",
+   "LocationZipCode",
+   "LocationCounty",
+   "AcceptsMedicaid",
+   "Reports Location"
+  ],
+  "afh": [
+   "Speciality",
+   "contract",
+   "LicenseNumber",
+   "LocationNumber",
+   "FacInstanceId",
+   "FacilityType",
+   "FacilityName",
+   "FacilityStatus",
+   "LocationAddress",
+   "LocationCity",
+   "LocationState",
+   "LocationZipCode",
+   "LocationCounty",
+   "RCSRegionUnit",
+   "SpecialityCode",
+   "ContractCode",
+   "LicensedBedCount",
+   "LicenseExpirationDate",
+   "CheckCompleteDate",
+   "CheckType",
+   "MemoryCertFlag",
+   "Disclosure of Services",
+   "Has Reports?",
+   "Reports Location"
+  ],
+  "alf": [
+   "Speciality",
+   "contract",
+   "Check_Type",
+   "LicenseNumber",
+   "LocationNumber",
+   "FacInstanceId",
+   "FacilityType",
+   "FacilityName",
+   "FacilityStatus",
+   "LocationAddress",
+   "LocationCity",
+   "LocationState",
+   "LocationZipCode",
+   "LocationCounty",
+   "RCSRegionUnit",
+   "SpecialityCode",
+   "ContractCode",
+   "LicensedBedCount",
+   "LicenseExpirationDate",
+   "CheckCompleteDate",
+   "CheckType",
+   "MemoryCertFlag",
+   "Has Reports?",
+   "Reports Location"
+  ]
+ },
+ "fields_not_kept": [
+  "FacilityPOC",
+  "POCId",
+  "TelephoneNmbr",
+  "FaxNmbr",
+  "ConfidentialFaxNmbr",
+  "MailAddress",
+  "MailCity",
+  "MailState",
+  "MailZipCode"
+ ],
+ "columns_empty_in_every_row": {
+  "afh": [
+   "LicenseExpirationDate",
+   "CheckCompleteDate",
+   "CheckType",
+   ""
+  ],
+  "alf": [
+   "SpecialityCode",
+   ""
+  ]
+ },
+ "records_fields_sha256": "92b14c9e2391c621c23532380bb7df1921e4e60cfa0d50686a15d2d2ea2aea99",
+ "records_fields_rule": "sha256 of json {'id': population id, 'fields': kept fields as listed} with sorted keys, one per record, sorted, one per line",
+ "atlas_crosscheck": {
+  "afh": {
+   "atlas_2026_11_09_rows": 6278,
+   "atlas_ecs": 3039,
+   "atlas_sbs": 1678,
+   "fresh_rows": 6335,
+   "fresh_ecs": 3095,
+   "fresh_sbs": 1699,
+   "ecs_lists_identical": false
+  },
+  "alf": {
+   "atlas_2026_11_09_rows": 558,
+   "atlas_ecs": 94,
+   "atlas_css": 10,
+   "fresh_rows": 559,
+   "fresh_licenses": 558,
+   "fresh_ecs": 94,
+   "fresh_css": 10,
+   "ecs_lists_identical": true
+  }
+ },
+ "v17_seal": "4cf59a5cbda1fccd3c87c511798ea5820620c9ff33060c62bae51d524f722f28"
+}
