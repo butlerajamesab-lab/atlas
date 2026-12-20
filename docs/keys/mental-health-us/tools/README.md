@@ -10,7 +10,7 @@ after the key version it answers to: key v0.1 (0f49d16) and key v0.2 (ff4730a, m
 | build_mh_federal_slice_0.1.1.py | 434b3b8e | 0.1.1 changed only the roll-up: its pins moved into manifest.json, because shared check 11 has no pins file in its layout. |
 | render_mh_federal_readable.py | 1fe71814 | Readable PDF of a slice or the roll-up, in public and admin editions. Made from the WA renderer (c68c59db). Place names, the plain-words synopsis and the In short lines come from each slice's own sealed totals. The public edition also leaves admin-marked records out of the appendices and says how many, where they would be (Codex review on PR 153). The first version in this PR (fc6046f1) is in git history; no published PDF was made with it. |
 | copy_shared_modules.sh | 3f85e840 | Copies bundle_core.py and slice_parts.py beside the builder from the export lane's tools folder, and stops if either is not the exact version the slices were built with. |
-| check9_lists_federal.py | 8521ddf2 | Builds each slice's private owner-name screen for shared check 9: the screen minus the names found inside names the slice carries on purpose (Part D prescribers, CMS owner individuals). The lists stay private. Only their counts are published. |
+| check9_lists_federal.py | cdfa8834 | Builds each slice's private owner-name screen for shared check 9: the screen given as its second argument, minus the names found inside names the slice carries on purpose (Part D prescribers, CMS owner individuals). The lists stay private. Only their counts are published. The published slices used blocked_names_v3.txt (2,060 names), a superset of the builder's blocked_names.txt (2,011), so check 9 screened at least every name the builder screens. The first version (8521ddf2) read that file from a fixed path; given the same file as an argument, this one makes all 52 lists byte for byte the same (Codex review on PR 153). |
 | qcor_us_extract.py | 8e743c04 | Streams the national QCOR hospital CMS-2567 xlsx and keeps the header plus every row at a roster CCN. The key's recount reads this extract. The builder reads the xlsx itself. |
 
 The builder imports two shared modules that belong to the export lane and live in export-format/tools in project files:
@@ -27,6 +27,7 @@ Run (inputs.json maps key, pos, iqies, layout, ipf, ipfs, ipfn, enr, own, qcorx,
 
     python3 -I build_mh_federal_slice.py inputs.json <private_dir> <out_parent> ALL
     python3 -I build_mh_federal_slice.py inputs.json <private_dir> <out_parent> --rollup <slices_parent>
+    python3 -I check9_lists_federal.py <slice_bundle> <private_dir>/blocked_names_v3.txt <private_out>/<ST>.txt
     python3 -I ../grade_mh_federal_key.py slice ../US_MENTAL_HEALTH_FEDERAL_SLICE_KEY_v0.2.json <slice_bundle> <ST> <replay_bundle>
     python3 -I ../grade_mh_federal_key.py rollup ../US_MENTAL_HEALTH_FEDERAL_SLICE_KEY_v0.2.json <rollup_bundle> <slices_parent> <replay_bundle>
 
