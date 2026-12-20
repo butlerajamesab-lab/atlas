@@ -338,7 +338,9 @@ if 'synopsis' in K:
         fp = []
         for h in readable:
             t = open(h, encoding='utf-8').read()
-            i_ed, i_syn, i_01 = t.find("class='edition'"), t.find('At a glance'), t.find('01. Record')
+            i_ed, i_syn = t.find("class='edition'"), t.find('At a glance')
+            _m01 = re.search(r'<h1>01\. ', t)
+            i_01 = _m01.start() if _m01 else -1
             if not (0 <= i_ed < i_syn < i_01):
                 fp.append(os.path.basename(h) + ' synopsis not between the cover and report 01')
             elif re.search(r'\[(Q|R|L|F|D|G|C):[0-9a-f]', re.sub(r'<[^>]+>', '', t[i_syn:i_01])):

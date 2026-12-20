@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Readable PDF of a sealed housing bundle (any state): a cover page with 'What this is', then the four reports in
-order, with citation tokens kept (shown small) so every line can be traced back to its document, record or law.
+"""Readable PDF of a sealed housing bundle (any state): a cover page with 'What this is', then the plain-language
+synopsis (report 00, printed without codes, when the bundle has one), then the four reports in order, with citation tokens kept (shown small) so every line can be traced back to its document, record or law.
 
 Written 2026-12-20 for the first housing bundle, on the pattern of render_bundle_readable.py (mental health) and
 render_readable.py (elder care): same layout, same two editions, same cover rule. Nothing domain-specific from those
@@ -72,7 +72,9 @@ def md(text):
             h.append(f'<li>{inline(s[2:])}</li>'); continue
         if in_list:
             h.append('</ul>'); in_list = False
-        if s.startswith('## '):
+        if s.startswith('### '):
+            h.append(f'<h3>{inline(s[4:])}</h3>')
+        elif s.startswith('## '):
             h.append(f'<h2>{inline(s[3:])}</h2>')
         elif s.startswith('# '):
             h.append(f'<h1>{inline(s[2:])}</h1>')
@@ -154,12 +156,40 @@ th { background: #eef2f6; }
 .mono { font-family: monospace; font-size: 9pt; word-break: break-all; }
 .cover h2 { margin: 6pt 0 2pt; } .cover .note { font-size: 8.5pt; }
 .synopsis { font-size: 9.8pt; line-height: 1.38; margin: 0 0 4pt; }
+.synopsispage { page-break-after: always; } .synopsispage li { font-size: 9.8pt; line-height: 1.4; }
 .cover li { font-size: 8.8pt; margin: 0 0 1.5pt; } .sub { margin-bottom: 8pt !important; }
 """
 
 # ── the four reports ──────────────────────────────────────────────────────
-parts = ['@@COVER@@', '<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, '
-         'G = gap. The sealed files are the evidence; this view only prints them.</p>']
+def plain(txt):
+    """Report 00 for reading: citation codes taken out (they stay in the sealed report), and a table column left empty by that dropped."""
+    out, drop = [], False
+    for line in txt.splitlines():
+        if line.startswith('_') and line.endswith('_'):
+            continue
+        if line.startswith('|'):
+            cells = line.strip().strip('|').split('|')
+            if not re.fullmatch(r'\|[\s\-|]+\|', line.strip()) and cells[-1].strip().startswith('Records ('):
+                drop = True
+            if drop:
+                cells = cells[:-1]
+            line = '|' + '|'.join(cells) + '|'
+        else:
+            drop = False
+        out.append(re.sub(r'\s+(?=[.;,]?$)', '', TOK.sub('', line)).rstrip())
+    return '\n'.join(out)
+
+
+parts = ['@@COVER@@']
+# Plain-language synopsis right after the cover (Alexander, 2026-12-20 07:36 UTC), printed without codes; key v0.3 checks it sits here.
+if os.path.exists(os.path.join(B, 'report', '00-synopsis.md')):
+    _s = open(os.path.join(B, 'report', '00-synopsis.md'), encoding='utf-8').read()
+    if EDITION == 'public' and (ADMIN_Q or ADMIN_R or ADMIN_F):
+        _s = public_filter(_s)
+    parts.append('<div class="synopsispage">' + md(plain(_s)) + '<p class="note">This synopsis prints without its codes; each line\'s source is in report 00 of '
+                 'the sealed bundle, and every number in it comes from the reports that follow.</p></div>')
+parts.append('<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, '
+             'G = gap. The sealed files are the evidence; this view only prints them.</p>')
 for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
     txt = open(os.path.join(B, 'report', r), encoding='utf-8').read()
     if EDITION == 'public' and (ADMIN_Q or ADMIN_R or ADMIN_F):

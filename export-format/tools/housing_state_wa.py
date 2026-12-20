@@ -17,8 +17,9 @@ import collections, csv, re
 from bundle_core import BuildError, S, markup_text
 
 NAME = 'Washington'
-TITLE = 'Housing, Washington: HUD overlay, Seattle records, Attorney General complaints and the mortgage sub-lane (first version)'
-EDITION = 'first version'
+TITLE = 'Housing, Washington: HUD overlay, Seattle records, Attorney General complaints and the mortgage sub-lane (second version)'
+EDITION = 'second version'
+SUPERSEDES = 'wa-housing-2026-12-v1 (seal c3f552589161bc2cfa1b9441f8bd5d5a86b34972e813e791763b79932d4804b0)'
 HELD = ['Seattle rental registrations and the landlord/tenant code records', 'WA Attorney General complaints in three landlord and lending categories']
 SOURCES = ['Seattle rental registrations and code records', "the Attorney General's complaint file"]
 PARTY = {'sea': 'City of Seattle open data (data.seattle.gov)', 'ag': 'Washington State Office of the Attorney General, via data.wa.gov',
@@ -33,7 +34,7 @@ for _c in ('59.18.060', '59.18.070', '59.18.115', '59.18.367', '59.18.640', '59.
 SLIM_EXCLUDE = ('wa_ag_complaint:', 'seattle_registration:', 'seattle_code_record:')
 ADDRESS_STREAMS = ('seattle_lt_hud_address_match',)
 # Where HUD's inspection details stand for this state: the HUD FOIA for the Washington reports is drafted, not sent
-ANSWER_KEY = 'export.key.wa-housing-2026-12 v0.1 (atlas docs/keys/housing, merged 948fe7f before this builder was written); v0.2 restates T18 by recordnum and names T13\'s score field hud_published_points'
+ANSWER_KEY = 'export.key.wa-housing-2026-12 v0.1 (atlas docs/keys/housing, merged 948fe7f before this builder was written); v0.2 restates T18 by recordnum and names T13\'s score field hud_published_points; v0.3 (written before the second version) adds the plain-language synopsis and seal check S04'
 HUD_REQUEST = {'gap_item': 'records request drafted, not sent', 'gap_where': "HUD FOIA request (drafted, needs Alexander's word)", 'dec_where': 'HUD FOIA request (drafted)',
                'unit_where': 'HUD inspection reports (records request drafted)',
                'not_shown': 'The deficiencies behind the score are not published (a records request is drafted, not sent)'}
@@ -252,3 +253,22 @@ def r04_shared_rows(C, RI):
         f = b.rec_by_id[W.sl_rec[k]]['fields']
         out.append(f"- Address \"{k[0]}, SEATTLE\": HUD properties {', '.join(f['hud_property_ids'])}; {len(f['seattle_code_recordnums'])} LandLord/Tenant code records. Label: {C.NAMEONLY}. {RI(W.sl_rec[k])}")
     return out
+
+
+def synopsis(C, TV, DI, FI, GI):
+    """Washington's lines in report 00 (the plain-language synopsis): Seattle's records, the Attorney General's complaints, the gaps to name."""
+    t17, t18, t20 = TV['T17'], TV['T18'], TV['T20']
+    return {
+        'scope': ["Seattle's rental registrations and landlord and tenant code records", "the Attorney General's complaints against landlords and mortgage lenders"],
+        'glance': [f"- {t17['value']:,} Seattle rental registrations and {t18['value']:,} Seattle housing code records about landlord and tenant matters. {DI('rrio')} {DI('code')}",
+                   f"- {t20['value'][0]:,} Attorney General complaints against residential landlords, {t20['value'][1]:,} against manufactured-home community landlords "
+                   f"and {t20['value'][2]:,} about mortgage lending. {DI('ag')}"],
+        'section': ('Complaints and city records', [
+            f"- Seattle's {t17['value']:,} rental registrations cover {t17['split']['units']:,} homes. Its {t18['value']:,} landlord and tenant code records are "
+            f"{t18['split'][0]:,} requests and {t18['split'][1]:,} cases, opened {t18['dates'][0]} to {t18['dates'][1]}. {DI('rrio')} {DI('code')}",
+            f"- The Attorney General's complaints in these three groups were opened {t20['dates'][0]} to {t20['dates'][1]}; each is counted once. {DI('ag')}",
+            f"- Washington's Department of Revenue must register every manufactured-home community, but no public list of those communities was found, so none of "
+            f"the {t20['value'][1]:,} complaints against community landlords can be tied to a registered community by an official ID. {FI('f6')}",
+            f"- Seattle code records that share only an address with a HUD property are kept to the admin edition: Seattle publishes no property ID with them. {DI('code')}"]),
+        'missing': [],
+        'gaps': ['parcels', 'reet', 'sos', 'mhreg', 'evict', 'cities', 'dfi']}

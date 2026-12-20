@@ -109,6 +109,13 @@ class GenericProfile:
                 f"- Eviction filings: not in this source. [G:{S(G['evict'])}]"]
 
     r03_corrections = staticmethod(lambda C, qtext, GQ, LQ: ([], []))
+
+    @staticmethod
+    def synopsis(C, TV, DI, FI, GI):
+        return {'scope': [], 'glance': [], 'section': None,
+                'missing': [f"- {STNAME}'s own records (attorney general complaints, city rental registries and code records, state housing law) are not yet sourced, "
+                            f"so their counts are unknown here, not zero. {GI('state')}"],
+                'gaps': ['parcels', 'registry', 'evict']}
     r04_shared_summary = staticmethod(lambda C, DI: [])
     r04_shared_rows = staticmethod(lambda C, RI: [])
 
@@ -122,7 +129,7 @@ HAS_CFPB = f'cfpb_{st}_mortgage.csv' in M
 HAS_HMDA = all(f'hmda_{k}_{st}_{y}.json' in M for k in ('filers', 'agg') for y in ('2025', '2024'))
 HIST = sorted(f for f in M if re.fullmatch(r'usa_([A-Z0-9]+)_all_years\.json', f))
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.2.0',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.3.0',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -166,9 +173,11 @@ if sorted(f for _, f, _, _ in DOCS) != sorted(M):
 for key, f, dt, party in DOCS:
     m = M[f]
     b.doc(key, P(f), dt, PARTY[party], m['source'], m['what'], m['retrieved'], expect_sha=m['sha256'])
-_mrel = os.path.relpath(os.path.abspath(MANI), '/mnt/project-files')
-b.doc('manifest', MANI, 'lane_input_manifest', PARTY['lane'], 'project files ' + _mrel if not _mrel.startswith('..') else os.path.abspath(MANI),
+# The input list is named by its file name and sha256 (doc_id), never by the folder it sat in, so the same inputs give the same seal
+# from any folder (code review on atlas PR 159; builders before 0.3.0 wrote the project-files path here).
+b.doc('manifest', MANI, 'lane_input_manifest', PARTY['lane'], 'housing lane input list; named by its sha256 (doc_id), not by a URL or a folder',
       f'list of the {len(M)} pinned inputs with source, retrieval date, size and sha256', '2026-12-20')
+b.documents[-1]['file_name'] = 'manifest-inputs.json'   # the lane's name for the list, whatever the local copy is called
 DI = lambda k: f'[D:{S(b.doc_by_key[k])}]'
 RI = lambda r: f'[R:{S(r)}]'
 
@@ -808,7 +817,128 @@ def r04():
     return out
 
 
-reports = {'report/01-record.md': r01(), 'report/02-findings.md': r02(), 'report/03-gaps-and-conflicts.md': r03(), 'report/04-findings-packet.md': r04()}
+
+# ── report 00: plain-language synopsis at the front (Alexander, 2026-12-20 07:36 UTC: "Every lane, vertical lane should have a human
+#    readable easily readable synopsis attached to the front of the packet bundle"). Shape from the elder-care synopsis he pasted with it:
+#    scope, sources, method, the core numbers, short sections by theme, what public files cannot show. Every number comes from the same
+#    computed values as the totals; no rate, no ranking word, nothing resting on an admin-only item.
+NATIONAL_PARTIES = {'hud', 'huduser', 'usa', 'cfpb', 'ffiec'}
+DATA_TYPES = ('hud_release_file', 'api_read', 'socrata_export')
+
+
+def r00():
+    TV = {t['id']: t for t in b.totals}
+    FI = lambda k: f"[F:{S(F[k])}]"
+    GI = lambda k: f"[G:{S(G[k])}]"
+    n = lambda v: f'{v:,}'
+    fed = [k for k, f, dt, party in DOCS if dt in DATA_TYPES and party in NATIONAL_PARTIES]
+    stn = [k for k, f, dt, party in DOCS if dt in DATA_TYPES and party not in NATIONAL_PARTIES]
+    lawd = [k for k, f, dt, party in DOCS if dt not in DATA_TYPES and party != 'lane' and 'dictionary' not in dt and not dt.endswith('_zip')]
+    reads = sorted(M[f]['retrieved'] for k, f, dt, party in DOCS if dt in DATA_TYPES)
+    SY = PROFILE.synopsis(C, TV, DI, FI, GI)
+    t01, t02, t03 = TV['T01']['value'], TV['T02']['value'], TV['T03']['value']
+    o, a, t09 = TV['T04']['value'], TV['T05']['value'], TV['T09']['value']
+    agencies = ['HUD'] + (['USAspending'] if HAS_USA else []) + (['the CFPB'] if HAS_CFPB else []) + (['the FFIEC for home loan data'] if HAS_HMDA else [])
+    andj = lambda xs: xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+    held = ["HUD's published inspection scores"] + (['the federal awards tied to their contracts'] if HAS_USA else []) + [f"{STNAME}'s federal tax-credit housing projects"] + SY['scope']
+    out = [f'# {STNAME} housing: what public records show', '',
+           '_A plain-language summary of this bundle. Every line ends with the code of the record, document, finding or gap it rests on; the readable editions print it without the codes._', '',
+           '## Scope', '',
+           f"- The {n(t01)} {STNAME} rental properties that hold a HUD rent assistance contract ({n(t02)} homes), and who owns and manages each one as HUD lists them. "
+           f"Beside them: {andj(held)}" + ('; and federal mortgage complaint and home loan counts' if HAS_CFPB and HAS_HMDA else '') + f". {DI('mfprops')} {DI('lihtc')}", '',
+           '## Sources', '',
+           f"- {len(fed)} public data files from federal agencies ({andj(agencies)})"
+           + (f" and {len(stn)} from {STNAME} state and city offices" if stn else '') + (f", read on {reads[0]}" if reads[0] == reads[-1] else f", read from {reads[0]} to {reads[-1]}")
+           + f", with {len(lawd)} law and oversight texts. "
+           f"Each is listed with its fingerprint in report 04. {DI('manifest')}", '',
+           '## Method', '',
+           f"- Records are set side by side only on official IDs: HUD's property ID, HUD's owner and management agent IDs, and HUD contract numbers. {DI('mfprops')} {DI('mfcons')}",
+           f"- Nothing here is a score or ranking of our own. HUD's inspection number appears only as \"HUD's published score\", as HUD prints it, and never orders a list. {DI('mfinsp')}",
+           f"- Two records that share only a name or an address are not treated as the same owner or property: they stay out of the public totals and are shown, labeled, in the admin edition. {GI('uei')}",
+           f"- A source that could not be reached is listed as missing, never counted as zero. Tenants, applicants and people who complained are never named. {GI('parcels')}", '',
+           '## At a glance: the core numbers', '',
+           f"- {n(t01)} properties with {n(t02)} homes hold a HUD rent assistance contract in {STNAME}, under {n(t03)} contracts. {DI('mfprops')} {DI('mfcons')}",
+           f"- HUD names {n(o[0])} owners for them by its own owner ID. {n(o[1])} of those owners hold two or more of the properties, {n(o[2])} properties in all. {FI('f2')}",
+           f"- HUD names {n(a[0])} management agents. {n(a[1])} of them run two or more of the properties, {n(a[2])} properties in all. {FI('f3')}",
+           f"- {n(t09[0])} {STNAME} multifamily properties carry HUD's published score under 60, {n(t09[1])} of them with a rent assistance contract; {n(t09[2])} carry exactly 59. {DI('mfinsp')}",
+           (f"- {n(len(L30))} {'property' if len(L30) == 1 else 'properties'} with a rent assistance contract {'has' if len(L30) == 1 else 'have'} HUD's published score at 30 or less, "
+            f"the line where HUD's rule sends a property to its enforcement center. {FI('f1')}") if L30 else
+           f"- No property with a rent assistance contract has HUD's published score at 30 or less, the line where HUD's rule sends a property to its enforcement center. {DI('mfinsp')}",
+           f"- {n(TV['T15']['value'])} federal tax-credit projects with {n(TV['T15']['split']['units'])} homes, {n(TV['T15']['split']['low_income_units'])} of them set aside as low-income. {DI('lihtc')}"]
+    out += SY['glance']
+    if HAS_CFPB and HAS_HMDA:
+        out.append(f"- {n(TV['T22']['value'])} CFPB mortgage complaints about {STNAME}, and {n(TV['T23']['value'])} home loan applications reported for 2025 by "
+                   f"{n(TV['T23']['split']['lenders'])} lenders, {n(TV['T23']['split']['denied'])} of them denied. {DI('cfpb')} {DI('hmdaa25')}")
+    out += ['', '## 1. HUD-assisted buildings and their inspections', '']
+    if len(L30) == 1:
+        out.append(f"- One property's published score is {cell(float(i30['INSPECTION_SCORE']))}: {pname30} ({P30}) in {pcity[P30]}, {c30[0]['assisted_units_count']} assisted homes, "
+                   f"inspected {i30['INSPECTION_DATE']}. HUD's rule sends a property at 30 or less automatically to its enforcement center for review. Its contract "
+                   f"{c30[0]['contract_number']} is listed {c30[0]['tracs_status_name']}, with its current term running {c30[0]['tracs_effective_date']} to {c30[0]['tracs_current_expiration_date']}"
+                   + (f", and USAspending lists ${tx_after['federal_action_obligation']:,.0f} obligated on {tx_after['action_date']}, after the inspection" if tx_after else '')
+                   + f". HUD's rule keeps routine business going during that review, so this is a fact on the record, not proof that a rule was broken. {FI('f1')}")
+    elif L30:
+        out.append(f"- {n(len(L30))} properties with a rent assistance contract carry HUD's published score at 30 or less; each one's contract and the federal money obligated after "
+                   f"its inspection are set side by side in report 01. HUD's rule keeps routine business going during its review: a fact on the record, not proof that a rule was broken. {FI('f1')}")
+    out += [f"- {n(len(at59))} multifamily {'property' if len(at59) == 1 else 'properties'} and {n(len(ph59))} public housing {'development' if len(ph59) == 1 else 'developments'} "
+            f"carry HUD's published score of exactly 59. HUD's Inspector General found that most scores of exactly 59 nationally were lowered to 59 by a rule on unit deductions. "
+            f"Which {STNAME} scores were lowered can't be told: unit deductions are not published. {FI('f5')}",
+            f"- HUD's published files hold one inspection per property, the latest: {n(TV['T07']['value'])} {STNAME} multifamily inspections and {n(TV['T10']['value'])} public housing "
+            f"inspections. What the inspectors found behind each score is not published. {DI('mfinsp')} {DI('phinsp')} {GI('defic')}", '',
+            f"### Properties named in these inspection findings, in ID order", '',
+            f"| Property or development ID | Name as listed | City | HUD's published score | Inspection date | Owner by HUD owner ID ({ST} properties it holds) | "
+            f"Management agent by HUD agent ID ({ST} properties it runs) | Records ({DI('mfinsp')} {DI('mfprops')}) |", '|---|---|---|---|---|---|---|---|']
+    rows = {}
+    for pid in sorted(set(L30) | set(at59), key=str):
+        r, rid = mf_insp[pid][0]
+        if pid in owner_rec:
+            fo, fa = b.rec_by_id[owner_rec[pid]]['fields'], b.rec_by_id[agent_rec[pid]]['fields']
+            on = fo['owner_organization_name'] or fo['owner_individual_full_name']
+            an = fa['mgmt_agent_org_name'] or fa['mgmt_agent_full_name']
+            own = f"{on} ({fo['owner_participant_id']}; {n(len(own_props[fo['owner_participant_id']]))})"
+            agt = f"{an} ({fa['mgmt_agent_participant_id']}; {n(len(agt_props[fa['mgmt_agent_participant_id']]))})"
+            cites = f"{RI(rid)} {RI(owner_rec[pid])} {RI(agent_rec[pid])}"
+        else:
+            own, agt, cites = 'not on the rent assistance property file, so HUD lists no owner here', 'not listed', RI(rid)
+        rows[str(pid)] = f"| {pid} | {r['PROPERTY_NAME']} | {r['CITY']} | {r['INSPECTION_SCORE']} | {r['INSPECTION_DATE']} | {own} | {agt} | {cites} |"
+    for d_ in ph59:
+        r, rid = [x for x in ph_insp[d_] if pts(x[0]) == 59][0]
+        rows[str(d_)] = (f"| {d_} | {r['DEVELOPMENT_NAME']} | {r.get('CITY', '')} | {r['INSPECTION_SCORE']} | {r['INSPECTION_DATE']} | public housing agency {r['PHA_NAME']} ({r['PHA_CODE']}) | "
+                         f"not listed for public housing | {RI(rid)} |")
+    out += [rows[k] for k in sorted(rows)]
+    ct = TV['T04']['property_counts_by_owner_type']
+    out += ['', '## 2. Who owns and manages them', '',
+            f"- By HUD's owner type, the {n(t01)} properties are held by: " + '; '.join(f"{('type left blank' if k == '(blank)' else k.lower() + ' owners')} {n(v)}" for k, v in sorted(ct.items(), key=lambda x: (x[0] == '(blank)', x[0])))
+            + f". {DI('mfprops')}",
+            (f"- No owner name appears under more than one HUD owner ID: a counted zero from the file. {DI('mfprops')}" if TV['T06']['value'] == 0 else
+             f"- {n(TV['T06']['value'])} owner names appear under more than one HUD owner ID; the IDs are kept apart, never merged by name. {DI('mfprops')}"),
+            f"- What HUD does not list: who stands behind each owner company, and what the same owners hold outside HUD programs. County land records would show that; "
+            f"they were not reached. {GI('parcels')}"]
+    if HAS_USA:
+        t11 = TV['T11']
+        out += ['', '## 3. Federal money', '',
+                f"- USAspending lists award records for {n(t11['value'])} of the {n(t11['of'])} contracts, found by contract number, active from 2024-10-01 to 2025-09-30: "
+                f"{n(t11['split']['award_records'])} award records obligating ${t11['split']['award_amount_sum']:,.0f}. An obligation is money committed, not money handed over. {DI('usa')}",
+                f"- {n(len(off))} of those award records list another state as the place of performance. The awards are tied to {STNAME} properties by contract number, "
+                f"so that field can't be used to place federal housing money. {FI('f4')}"]
+    k = 4 if HAS_USA else 3
+    if SY['section']:
+        out += ['', f"## {k}. {SY['section'][0]}", ''] + SY['section'][1]
+        k += 1
+    if 'f8' in F:
+        mv = [f for f in b.findings if f['finding_id'] == F['f8']][0]['values']
+        out += ['', f'## {k}. Mortgages and home loans', '',
+                f"- Counts only: {n(mv['cfpb_complaints'])} CFPB mortgage complaints about {STNAME}" + (f" and {MX['phrase']}" if MX else '')
+                + f"; HMDA lists {n(mv['hmda_2025_records'])} home loan applications for 2025, {n(mv['hmda_2025_denied'])} of them denied. No rate is computed and no lender is listed by count. {FI('f8')}"]
+    out += ['', '## What public files cannot show', '']
+    for gk in ['defic', 'dec', 'unitded'] + SY['gaps'] + [x for x in ('pull_usa', 'pull_cfpb', 'pull_hmda') if x in G]:
+        if gk in G:
+            g = [x for x in b.gaps if x['gap_id'] == G[gk]][0]
+            out.append(f"- {g['required_item']}. {GI(gk)}")
+    out += SY.get('missing', []) + [f"- All {len(b.gaps)} gaps are listed in report 03, each with what it blocks and where the record usually comes from. [G:{S(sorted(G.values())[0])}]"]
+    return out
+
+
+reports = {'report/00-synopsis.md': r00(), 'report/01-record.md': r01(), 'report/02-findings.md': r02(), 'report/03-gaps-and-conflicts.md': r03(), 'report/04-findings-packet.md': r04()}
 
 # ── explorer pieces (shared module) ──────────────────────────────────────
 OWNER_REC_IDS = set(owner_rec.values())
@@ -868,7 +998,7 @@ for r in b.records:
 
 _prof = {'file': os.path.basename(PROFILE.__file__), 'sha256': hashlib.sha256(open(PROFILE.__file__, 'rb').read()).hexdigest()} if PROFILE is not GenericProfile else \
         {'file': None, 'note': f'no profile for {ST}: national files only; state and city pieces are gaps'}
-res = b.write(OUT, reports, {'state_profile': _prof,
+res = b.write(OUT, reports, {'state_profile': _prof, **({'supersedes': PROFILE.SUPERSEDES} if getattr(PROFILE, 'SUPERSEDES', None) else {}),
                              'record_streams': dict(sorted(collections.Counter(r['stream'] for r in b.records).items())),
                              'fuzzy_award_rows_dropped': aw_fuzzy,
                              'exact_name_rule': NAME_RULE, 'exact_address_rule': ADDR_RULE,

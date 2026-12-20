@@ -53,3 +53,7 @@ is held yet, so v1 makes no parcel join.
 
 The grader grades SYN, SYN_FRONT and S04 only when the key asks for them, so v0.1 and v0.2 grade as before. On the
 sealed first edition it gives v0.3 70/72 (no synopsis, and its documents list holds the project-files path), as expected.
+
+Correction before the second edition was graded (2026-12-20): SYN_FRONT looked for the text "01. Record", but report 01's
+heading is "01. The record"; it now finds report 01 by its heading tag. The second edition (seal 2d122d7c...) grades
+v0.3 75/75, v0.2 72/72 and v0.1 70/72 (T18 only), and a replay built from another folder gives the same SHA256SUMS.

@@ -21,6 +21,9 @@ sha_b = lambda b: hashlib.sha256(b).hexdigest()
 DATA = ['documents', 'quotes', 'entities', 'law', 'records', 'findings', 'gaps', 'contradictions', 'routing']
 OPTIONAL = ['cross_vector', 'slim_index', 'spine', 'records_spine']   # derived views (cross_vector 2026-12-17; explorer pieces from slice_parts.py 2026-12-19): checked when present
 REPORTS = ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']
+# plain-language synopsis at the front of a bundle (Alexander, 2026-12-20 07:36 UTC: every vertical lane's bundle opens with one); optional,
+# and when present it is listed in SHA256SUMS and every fact line in it is checked by 7 like every other report
+OPTIONAL_REPORTS = ['00-synopsis.md']
 results = {}
 
 def put(n, ok, detail=''):
@@ -45,6 +48,9 @@ for r in REPORTS:
     p = os.path.join(B, 'report', r)
     if not os.path.exists(p): layout_problems.append('missing report/' + r); rep[r] = ''; continue
     rep[r] = open(p, encoding='utf-8').read()
+for r in OPTIONAL_REPORTS:
+    p = os.path.join(B, 'report', r)
+    if os.path.exists(p): rep[r] = open(p, encoding='utf-8').read()
 manifest = json.load(open(os.path.join(B, 'manifest.json'), encoding='utf-8'))
 docs = {x['doc_id']: x for x in d['documents']}
 
@@ -216,7 +222,7 @@ for line in sums.decode().splitlines():
     h, p = line.split('  ', 1); listed[p] = h
     fp = os.path.join(B, p)
     if not os.path.exists(fp) or sha_b(open(fp, 'rb').read()) != h: p11.append('mismatch ' + p)
-expect = {'manifest.json'} | {f'data/{k}.json' for k in DATA + [k for k in OPTIONAL if k in d]} | {f'report/{r}' for r in REPORTS}
+expect = {'manifest.json'} | {f'data/{k}.json' for k in DATA + [k for k in OPTIONAL if k in d]} | {f'report/{r}' for r in REPORTS} | {f'report/{r}' for r in OPTIONAL_REPORTS if r in rep}
 # optional compressed explorer copies (format 0.1 addition): allowed only when their source file is listed, and each must decompress to valid JSON
 for gz, base in (('data/explorer_index.json.gz', 'data/slim_index.json'), ('data/records_spine.json.gz', 'data/records_spine.json')):
     if gz in listed and base in listed:
