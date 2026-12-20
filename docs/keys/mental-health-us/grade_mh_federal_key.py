@@ -4,7 +4,7 @@
 Counts are recomputed from the bundle's records, spine and slim index, never taken from the
 bundle's own totals; the bundle's totals N01 to N19 are then compared with the key as well.
 Key v0.7/v0.8 add X43 to X55 (NPPES organization provider numbers as their own population, every slice and the roll-up);
-under v0.8 and later X40 and X42 (pinned to v3 and v4) are not run (the key's not_run_from_v0.8). Key v0.9 restates X31.
+under v0.8 and later X40 and X42 (pinned to v3 and v4) are not run (the key's not_run_from_v0.8). X40's report 01 pin-line comparison still runs for the roll-up, as X17d. Key v0.9 restates X31.
 Usage:
   python3 -I grade_mh_federal_key.py slice <key.json> <bundle_dir> <JURISDICTION> [<replay_bundle_dir>] [--json out.json]
   python3 -I grade_mh_federal_key.py rollup <key.json> <rollup_bundle_dir> <bundles_parent_dir> [<replay_bundle_dir>] [--json out.json]
@@ -836,6 +836,19 @@ def grade_rollup(K, b, parent, replay=None):
             if r['stream'] == 'partd_prescriber_2024':
                 allnpi[r['entity_id']] += 1; slice_pd += 1
     g.ok('X17b pins match the slices as built', not bad, bad)
+    if 'X40' in (K.get('not_run_from_v0.8') or {}):
+        # Keys v0.8 and later retire X40, which held the report 01 pin-line comparison; X53 and X59 set the pin lines aside, so the
+        # comparison runs here on its own: every pin line in report 01 names exactly the bundle and seal its manifest pin carries.
+        r01 = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read()
+        want = {p['jurisdiction']: (p['bundle'], p['seal']) for p in pins}
+        lines17 = [(m.group(1), m.group(2), m.group(3)) for m in re.finditer(r'^_([A-Z]{2}) [^:]+: ([a-z]{2}-mental-health-federal-cms-2026q3-v\d+), seal ([0-9a-f]{64}) ', r01, re.M)]
+        got = collections.defaultdict(list)
+        for j_, bn_, s_ in lines17:
+            got[j_].append((bn_, s_))
+        wrong = sorted(j_ for j_ in want if got.get(j_) != [want[j_]])
+        extra = sorted(set(got) - set(want))
+        c17d = {'one line per pin': len(lines17) == len(PIN_LINE_.findall(r01)) == len(want), 'bundle and seal as pinned': not wrong, 'no unpinned line': not extra}
+        g.ok('X17d report 01 pin lines = manifest pins', bool(want) and all(c17d.values()), {'wrong': wrong[:5], 'extra': extra[:5], **{k_: v_ for k_, v_ in c17d.items() if not v_}})
     own = [r for r in recs if r['stream'] == 'partd_prescriber_2024']
     for r in own:
         allnpi[r['entity_id']] += 1
