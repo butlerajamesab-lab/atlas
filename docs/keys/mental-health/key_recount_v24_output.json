@@ -1,0 +1,5214 @@
+{
+ "from_bundle": "wa-mental-health-facilities-cms-2026q3-v18",
+ "from_seal": "5c176382e1b382f8387c3ecd9b4e257d5427d92055e2c17b5174e7fe5a9f5370",
+ "data_sha256": {
+  "records": "672ab7084402369260391bfc94c79be12ca45eca9f349d6ac4464fbe24ed1483",
+  "findings": "3465072fd3e66930a018058711875283b1b2a23bafccab9292e13eeddfcab132",
+  "slim_index": "80ccd08c28b95239c97a155b253a892c2712e0b989518d204c8cb54fef253e09",
+  "gaps": "ad668c6e091689be5f9aea43f02cad2661d9785a1aaedb3ef0ca56d55dae659e"
+ },
+ "cells": [
+  {
+   "n": 1,
+   "vector": "beds",
+   "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)"
+  },
+  {
+   "n": 2,
+   "vector": "citations",
+   "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)"
+  },
+  {
+   "n": 3,
+   "vector": "citations",
+   "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)"
+  },
+  {
+   "n": 4,
+   "vector": "quality",
+   "field": "rows in the CMS psychiatric quality file (IPFQR)"
+  },
+  {
+   "n": 5,
+   "vector": "ownership",
+   "field": "organization owners in the CMS owner file (distinct owner PAC IDs)"
+  },
+  {
+   "n": 6,
+   "vector": "ownership",
+   "field": "individual owners in the CMS owner file (distinct owner PAC IDs)"
+  },
+  {
+   "n": 7,
+   "vector": "prescribers",
+   "field": "prescribers linked by official ID (distinct NPIs)"
+  },
+  {
+   "n": 8,
+   "vector": "exclusions",
+   "field": "linked prescribers on the federal exclusion list (distinct NPIs)"
+  },
+  {
+   "n": 9,
+   "vector": "money",
+   "field": "FY2024 Medicare cost reports held (HCRIS)"
+  },
+  {
+   "n": 10,
+   "vector": "oversight reports",
+   "field": "Disability Rights Washington reports that name the hospital by its exact CMS name"
+  },
+  {
+   "n": 11,
+   "vector": "provider numbers",
+   "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row"
+  }
+ ],
+ "zero_reasons": {
+  "2": "no citation row for this CCN in the WA QCOR extract",
+  "3": "no restraint or seclusion citation (A0154 to A0214) for this CCN in the WA QCOR extract",
+  "4": "no row for this CCN in the CMS psychiatric quality file",
+  "5": "no organization owner row for this CCN in the CMS owner file",
+  "6": "no individual owner row for this CCN in the CMS owner file",
+  "7": "no official-ID link record lands on this CCN",
+  "8": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)",
+  "9": "no FY2024 cost report for this CCN in the HCRIS file",
+  "10": "no Disability Rights Washington report in the index names this hospital by its exact CMS name",
+  "11": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+ },
+ "not_carried": {
+  "5": {
+   "gap_id_prefix": "32f6d8941b5d",
+   "reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle"
+  },
+  "6": {
+   "gap_id_prefix": "32f6d8941b5d",
+   "reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle"
+  },
+  "7": {
+   "gap_id_prefix": "b0ff354ca2ed",
+   "reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds"
+  },
+  "8": {
+   "gap_id_prefix": "b0ff354ca2ed",
+   "reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds"
+  }
+ },
+ "rows": [
+  {
+   "entity_id": "500002",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "PROVIDENCE ST MARY MEDICAL CENTER",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 16,
+     "record_ids": [
+      "3e02e1e3af40e3229f6a9b6c4481051c547a5a4f3c59d1056d4062b2d4c562c9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 25,
+     "record_ids": [
+      "8fcd08e38e8753af56c9531033a17e5811b79b840ec7743db4eca75d8d0771eb"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 4,
+     "record_ids": [
+      "8fcd08e38e8753af56c9531033a17e5811b79b840ec7743db4eca75d8d0771eb"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "84b4b67adf5fc8957e6902734c7943786db6150c64504be3948cabe4018bf242"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500003",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "SKAGIT VALLEY HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 15,
+     "record_ids": [
+      "97418fa0126069f574b3acd4c0de67ffb9204c0321a613386d7e21e5696b13ce"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 23,
+     "record_ids": [
+      "e5e43ceb27db6bce9456be1c2d5a321d7858cc2c321bb223ac4be81b041ae0e9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "e5e43ceb27db6bce9456be1c2d5a321d7858cc2c321bb223ac4be81b041ae0e9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "a3a74fe9bb28c42c9ab38995aaacdc30539d4739da36732bbf56ae73ae89385b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500008",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "UNIVERSITY OF WASHINGTON MEDICAL CTR",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 114,
+     "record_ids": [
+      "a880b1883e09827992e416291ffcaa143d39f96cc642f75a48f3f0d69a4728be"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 21,
+     "record_ids": [
+      "cd00c398cf1ccb9794dde551293c6d128b851f3d2321d24ecb149ee445d586d6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "cd00c398cf1ccb9794dde551293c6d128b851f3d2321d24ecb149ee445d586d6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "7c7f80732f4af52c5c2a6f62ac4aee70659d9920aa07b8a742e44a1833ef99b3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "4ec3400a5c749525291e71a8d626834082c5da75ad2d0863007e54959ac9b715"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "1223944cce047f276fbda786a66251b401361abdaaa6700863a62caf4d0f70ca",
+      "b38c2caefa658d503907310bbfe964bb9544e0b7702cceb84398490345e0f8b8"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "500011",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "ST ANNE HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 21,
+     "record_ids": [
+      "4250ad079aeb4a6cd0e795f0c8b8f89274d0676391496c2b93887529d4421e58"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 46,
+     "record_ids": [
+      "719a599cfefa37e095fa8857dc75a93b8c4895f4a99f89d73efde68cb64ef72f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 6,
+     "record_ids": [
+      "719a599cfefa37e095fa8857dc75a93b8c4895f4a99f89d73efde68cb64ef72f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "1c9151e93628a64235002ff4e5253c0d742e2ee566aaa2495de5d569f654fbe9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500015",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "MULTICARE AUBURN MEDICAL CENTER",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 58,
+     "record_ids": [
+      "7ac69c9720fbb35f14ef018cfc62d45f64c5b5251e13cf2e89597fd4880a7ad3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 28,
+     "record_ids": [
+      "999acfcfc7004a8bd94b0014ac5e3b127e553e342164092261b368d4b139d5e3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 3,
+     "record_ids": [
+      "999acfcfc7004a8bd94b0014ac5e3b127e553e342164092261b368d4b139d5e3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "4f92f545a3b1e2e730b02f152480bb11245523cef1f33485c8deee7be5fb72b2"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "334ce493abe20aea22460b33943b4abbdd1868b3e858c95d5abd81c0edf07411"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500016",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "CONFLUENCE HEALTH HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 21,
+     "record_ids": [
+      "97a3685200b37d080c1bd7f8ea396a407444bdc0070a182912892cc5aedc3ce3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 29,
+     "record_ids": [
+      "a9483d517c10c38e68f142b1136513dbf24558eb3f1105fb1e4c19154a8941e8"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 3,
+     "record_ids": [
+      "a9483d517c10c38e68f142b1136513dbf24558eb3f1105fb1e4c19154a8941e8"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "d55d2d670d1219e31572753f29dec395c131ab2b3e6ff9c181bb6750abb238fe"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500024",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "PROVIDENCE ST PETER HOSPITAL",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 18,
+     "record_ids": [
+      "db57bae2f669d6fb71b7b68fe230bfc5f7cd4d069d82d3f828cfbcb9208c1913"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 89,
+     "record_ids": [
+      "970f1702a9197b4d4fea826c91a33f734a9948eff2f351b502770d8b0636f32d"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 3,
+     "record_ids": [
+      "970f1702a9197b4d4fea826c91a33f734a9948eff2f351b502770d8b0636f32d"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "03140b9a5cc41f7761951b9c22de9580b76becc822594ad065bcd1859be8ce46"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "0f09844bd7fc29c8d9e379d2a9813a72b0604aa409d39f119458e52062f68ba6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500026",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "SWEDISH EDMONDS HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 25,
+     "record_ids": [
+      "661980e53514479009ac11c5d1daef668f9148432074f890b1671c91f4255714"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 72,
+     "record_ids": [
+      "bd3054cc64ce080cab31635b2972a022c455b9d4b813f79114b046e8219bfa10"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 1,
+     "record_ids": [
+      "bd3054cc64ce080cab31635b2972a022c455b9d4b813f79114b046e8219bfa10"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "30c4c581cc1c41c4712f50b43685a2c9ce767e11dfe3ae20a3ea6cd25adb6417"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "40e8a208683399f36ded5de875b53bb2f765af33a3b26658c9331a61734fef85",
+      "731a1cda52c60fa001e3ec47f5cdfb9ca6d4968ddeaac85d69a0f7e86806edb0"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "500027",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "SWEDISH MEDICAL CENTER",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 22,
+     "record_ids": [
+      "640e3abdbe11f61115bb2b39479e0bccbaec44e19241d58462cdd777e9289ba4"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 24,
+     "record_ids": [
+      "c5aa00ca9965343db907ba50d29adc03793181a947c1a4f94bb1b60e92e91856"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 6,
+     "record_ids": [
+      "c5aa00ca9965343db907ba50d29adc03793181a947c1a4f94bb1b60e92e91856"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "d8756b6160d98cb3a601071f5c8a1985a3b351a88a373a5d4d966bb068a83cb6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "143db41c772d88df56091490d2863333d61887fc212b28265761faeaff065f65"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500030",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "PEACEHEALTH ST JOSEPH MEDICAL CENTER",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 20,
+     "record_ids": [
+      "b8eea8227096f738f61f480f1d98e95a52e891136f6a17d4ab7251988a6ff21e"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 25,
+     "record_ids": [
+      "509124ab8dff6e73255f1d8888aa50296fdf78110e13c0bac1683011ded185ee"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 3,
+     "record_ids": [
+      "509124ab8dff6e73255f1d8888aa50296fdf78110e13c0bac1683011ded185ee"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "86682568143c697ce0951928749675df5e1fb7e68967666d1a4b16d94406c5ab"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "fabd1fd2499a6f8ef0190cc386e6428bf41010dffe25c9cdaef416b7cb8b8a46"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500036",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "YAKIMA VALLEY MEMORIAL",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 30,
+     "record_ids": [
+      "bb5680058f52e3d503dc18dbdc64c0d3029a262c69c617375917ea90b0724696"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 17,
+     "record_ids": [
+      "32d371886d801099ef5a30d2f3384ae97d774d910d06203d922487b409f577e3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 4,
+     "record_ids": [
+      "32d371886d801099ef5a30d2f3384ae97d774d910d06203d922487b409f577e3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "8b88091337e8a32909f1533ea961b11dfd4a7c94eb6b75f893406c3d377c0d35"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "87eb6e405bd3a4d9c4ea3348b35a6fc58b5ec5d34f8c0f386a923aa503f61772"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "3cc2716607fd2756217a1b73c6222767b150e4bcc8b36e9dbb3c6f5ccfa4d936",
+      "529e438cf733c12a13ae0c07fa415399767872dc0521e0fc97c3624ddfbbb427"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "500037",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "ASTRIA TOPPENISH HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 15,
+     "record_ids": [
+      "e46445de54b72dcdae04bca3e39ad30753e69f3e8342e6d74f02a5c88eefe8d3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 45,
+     "record_ids": [
+      "def1533c5c299ba6679da1b7f926f7705f8133efc591bf77a8f9f2e1a7f2f716"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 2,
+     "record_ids": [
+      "def1533c5c299ba6679da1b7f926f7705f8133efc591bf77a8f9f2e1a7f2f716"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "a368b49ad2b9697b5bf81b1832d59a5434c0e63f7009fc24d5a06ed7108b09ea"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "14231eb31e661e821f2634c2842fa890cecfd6b1f6312b80d1a032cbd5bf4e84",
+      "e298d7c9d24b63a765d44d64b5ca87bad18b728cfcb7d1bc3ffad10845061f2f"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "500041",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "PEACEHEALTH ST JOHN MEDICAL CENTER",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 20,
+     "record_ids": [
+      "8d1fdd822f1072d61b88c34f73fe07b07ae2e3d63c998ed00ef9213b8b7809e5"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 27,
+     "record_ids": [
+      "0ea056c6151d29b44524117272fa928bc25a7481d5d81b0a9990cf0e6d279747"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "0ea056c6151d29b44524117272fa928bc25a7481d5d81b0a9990cf0e6d279747"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "ced37c25d69b7c8ee861d4e41a5ca025ba77f9743a884327d855f4e98ca61468"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500044",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "MULTICARE DEACONESS HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 38,
+     "record_ids": [
+      "53883d3d99545d4fd2ae4b20d57a5b70e895e74e082c91403a40033c3f3761ab"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 25,
+     "record_ids": [
+      "34b4de4159593d1a7282e642a6a1d540842765fa986c6e103dd61ddb0e099c5f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "34b4de4159593d1a7282e642a6a1d540842765fa986c6e103dd61ddb0e099c5f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "783c2b7b6404b0fdafb31c0a66d8da821b3fa78a47e0fd8a9c61c35aaeea2001"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 1,
+     "record_ids": [
+      "057bf5770177212e5d2a49ba2275d9faf51b9834f95e2f21cd6602aa17de105a"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500050",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "PEACEHEALTH SOUTHWEST MEDICAL CENTE",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 14,
+     "record_ids": [
+      "7f49e5231c89fc49935ad5507fd54775e27842fbb82136bcae8abee62b1f0390"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 27,
+     "record_ids": [
+      "7cc14a39cc0f387b6511988ad8a48798dd091a3149ff480f222b510c5655b121"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 4,
+     "record_ids": [
+      "7cc14a39cc0f387b6511988ad8a48798dd091a3149ff480f222b510c5655b121"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "019e635bede5e379bd8e19a0f2e0186dd62be9a69b15143dec9ace29759040ef"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "a6d5910d3716587cd7d6286a841c04dc7aa4edadf7287692e783b5f7d539155a",
+      "e841e73a612e4278d9d4668aa7ae5b7d5ae38554a2ca17e80d0aeecf51004b94"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "500051",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "OVERLAKE HOSPITAL MEDICAL CENTER & CLINICS",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 37,
+     "record_ids": [
+      "33bfb2539b63abd14def4427bf96fd94a3de0fc153d8e814f0a83d0d3ea347fd"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 6,
+     "record_ids": [
+      "75235b455857374a6ba1a35225e94de33249104ef1ace24e7a93b7f947f50de1"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 2,
+     "record_ids": [
+      "75235b455857374a6ba1a35225e94de33249104ef1ace24e7a93b7f947f50de1"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "85182234f4aeae2f6c8786dffdd28625b9480347cb97c1f28cbb838300fee6a8"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "ad1fec1199e6787a805231f30c3cc0fa2bacf2119dd293a9e7b2a6926133ae25"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500054",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "PROV SACRED HRT MED CTR & CHILDS HOSP.",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 48,
+     "record_ids": [
+      "c2c5e223f332d3eeccdd33827075241f3966834c4bd4cd1760ec47c0b8a19fb5"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 25,
+     "record_ids": [
+      "7bc5877c3dab90c2cd842326bc0cf5c306c3340e6357c3a6bbada04ecf989fa2"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 6,
+     "record_ids": [
+      "7bc5877c3dab90c2cd842326bc0cf5c306c3340e6357c3a6bbada04ecf989fa2"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "83d3fac67df3d9fc8d46cdd3efbf4c6f3f6ac7922b8311046ecef4bc6fecee5c"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "296e8b8e07b3f70a31117bd8d95e30e0ab5865138ef1df4e24efcde69381ae91"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "12b13e4668bb3dd9ffebbee7bf20ae042fe245ab557e88d36c68b1e64f7ff76f",
+      "9e12df9f9a2caa908fdc154a50b4fd876c3c7485f960c6dbf385eb742a0112c9"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "500064",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "HARBORVIEW MEDICAL CENTER",
+   "in_findings": [],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 68,
+     "record_ids": [
+      "514da52f79650262f809e6cdbdf85d20d2584dce9ea8a795124099087a44310d"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 36,
+     "record_ids": [
+      "32c01d22f272ef4d02591f87a1c71467e640b299fe2fa8d140bbfef1c1530bcd"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 5,
+     "record_ids": [
+      "32c01d22f272ef4d02591f87a1c71467e640b299fe2fa8d140bbfef1c1530bcd"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "0340605e4d344723847341de430b492f43e3aa5a880b6b3a11b6d22c558e474b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "1e77112676db089fe47fde46cc7ae3d2a1e5844ff0ee9dfbfd96d1fd05588802"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 1,
+     "record_ids": [
+      "ef0be70e87a918d80fec4bc6d94b8f897a3d01fea3509bf6ee07a86671101c30"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "9ffd5a6fb5c79128bd81deabd01584fce60c030226d61e5a58b5c493f2084da3",
+      "fb716f0b5e9c1955fc0170010c2b63c1145331ee0db983984e44ae9524a8dd2f"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "500088",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "VALLEY MEDICAL CENTER",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 19,
+     "record_ids": [
+      "ecad142a4ad231e3078c12637cc1aab4ca2d8cf9f295ff9038bf7c7558097c0e"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 28,
+     "record_ids": [
+      "3e5a474fc289645797a183b29a31c24da6b392f136e196743b47105b0957fc3d"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 5,
+     "record_ids": [
+      "3e5a474fc289645797a183b29a31c24da6b392f136e196743b47105b0957fc3d"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "00230a41efed543f8d4024392a43dbdc813d398249e4df031567ddda20ded694"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500108",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "ST JOSEPH MEDICAL CENTER",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 20,
+     "record_ids": [
+      "0038dd4901fd5c967a4c4cc163e732e325bc70d588985b6bc921e44f5104bb1c"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 36,
+     "record_ids": [
+      "7efab7a5e2d93a027227163ceda600b758e1f129a5084b8f4ae8ef80c291ea22"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "7efab7a5e2d93a027227163ceda600b758e1f129a5084b8f4ae8ef80c291ea22"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "de7c1532483ae740daf437ba309e5b1bf7716b434748f59f791ca5ed06196bc6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "500139",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "MULTICARE CAPITAL MEDICAL CENTER",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 10,
+     "record_ids": [
+      "123ec88974d3f2ddaedf21b900203514d53ac63d4332eeaacb4cee0844977e6b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 61,
+     "record_ids": [
+      "c632bb3c6807f843c93181bef2cc926fa554a936d58ec6a09b9c0074c8e0ce4f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "c632bb3c6807f843c93181bef2cc926fa554a936d58ec6a09b9c0074c8e0ce4f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "966c1725529e54d15769d5352b5500b7727edd4f975369dc3577b56e6c2f634e"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "501329",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "PEACEHEALTH UNITED GENERAL MEDICAL CENTER",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 10,
+     "record_ids": [
+      "64ee4e241c41905cf4cec60260c59b4d910f4089b4c526d5b0613377a2d63d34"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 10,
+     "record_ids": [
+      "a46271ab122a128d3104c2e60d8152706f62a242e31530a65f44953a30345930"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "a46271ab122a128d3104c2e60d8152706f62a242e31530a65f44953a30345930"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "a6f155fbd251d3f0327f796ea4ae46bff036e2262745b3a49dacc8cb659a5c0f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "501334",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "LAKE CHELAN COMMUNITY HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 10,
+     "record_ids": [
+      "c26b67a7ced1cd6f65bb9e5819a122e2235584016fb19c627a930fc38fe0439c"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 54,
+     "record_ids": [
+      "489bb616cf049d0c25fa347456afbc01786a353711a6ccbea12670483a1cb9df"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "489bb616cf049d0c25fa347456afbc01786a353711a6ccbea12670483a1cb9df"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "9b3cdb34665a2aa28444743297fc5c6de692311ed71a443f3c0c656c8d70e4b3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "501338",
+   "kind": "general hospital with psychiatric unit beds",
+   "name_as_listed": "SNOQUALMIE VALLEY HOSPITAL",
+   "in_findings": [
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 10,
+     "record_ids": [
+      "66e0a39eb9808b3380c2b3ec91443967c07ce08837919bbc6cfb42ede4458d83"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 67,
+     "record_ids": [
+      "2c963d963f3aacfe2b5b04b0ce5fb58d090de5e225f7a9f4d45efe072aa873c0"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [
+      "2c963d963f3aacfe2b5b04b0ce5fb58d090de5e225f7a9f4d45efe072aa873c0"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no row for this CCN in the CMS psychiatric quality file"
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not carried: owner rows for the 24 general hospitals with psychiatric unit beds are not in this bundle",
+     "gap_id_prefix": "32f6d8941b5d"
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": null,
+     "record_ids": [],
+     "blank_reason": "not built: official-ID prescriber links for the 24 general hospitals with psychiatric unit beds",
+     "gap_id_prefix": "b0ff354ca2ed"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "603e3b4ae0535062283cc3ff1a7fd3d46e680ca5ca223984dcc93c1d12b98288"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no CMS enrollment row for this CCN carries an NPI that is in the NPPES mental health population (T68)"
+    }
+   ]
+  },
+  {
+   "entity_id": "504002",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "BHC FAIRFAX HOSPITAL",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 133,
+     "record_ids": [
+      "ba7ac46f20f8a953929d8c7b80662439fae499d02a7cc308f12b617e2e71ac2f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 32,
+     "record_ids": [
+      "031c3b455b55355df9bb0f6e8e24967f685b8cc2e140b2cac7f0127b203cad9d",
+      "149b41f118a43d162b7b6f4e1d13830b4ee92422b26b54cd4319413cdf6a9104",
+      "237bfc845ff5f95705ec48686619098632f814a09e9fcaf9fa3b7383dd849ada",
+      "24ecef93bd9f3da7d87e328cb847093f3e9594a8cac94183e89e43578c45aeaf",
+      "25016636f9835c893344101c1f38aaa8c52bb8b39d59a80d1e10e69cc5428c51",
+      "3b48c359bd44293cde9d8710c5c5e4b35b93e978abd650ddbc78755b0a08879a",
+      "3d3d8a9ab909c244158775027b57332291d9bd107bf7f66536d76a94789868f2",
+      "3de5789ac024b032e0e065e27f7cf65fed829ba062950590971e9f38dddea3a8",
+      "40aad80ffed3733e428d0c9787cc49fd134f0262b77306f2b8f9be48f5fda69e",
+      "69e41da6bfdbed1e40f89d7fcb531d62e4657ac9d7b251f58c3ec4a8acb2ad57",
+      "783d094408d3b29d3ae699b33912266596d7e97768fa8b4696daab25d8445fe5",
+      "8956b671c16dac8a6f96c9a3bc4d8e6dcaf386c866108308f845cc18b453d3cd",
+      "89ab39452870aee0c7d9a4bb087634ba68f11bfb9bd7fb53af1c2d46916a8fd1",
+      "8d734780cd54cfd30f73cb86f1a3b2f3599cb0ed1b8e1c80af4c2a20aba65648",
+      "94ca2ff92d1b1449a7c614df99e90b73dc525ea3e1ff52690792df93dfa02d1b",
+      "965a6fe68d8b2b5d3cdc0150f76766d49af9fca980ee11732073b93675b6ae49",
+      "9777116380ec19cac99ee20d8eca1db322f461041483dff6e571c694bd8f30df",
+      "97e02980a76fe5a1c4b18e1664cb49263edbb52e4b7fbee1b2728c6b2c0fdff2",
+      "ab52d4d44867dd9b7a82b0dba8fd735c973a9dd721756b76458218184181a8c4",
+      "ab5d2baca6bf8ab2cdc09872e7d2c38ca7cfef371e5862a2464cf0e4e69c55e7",
+      "b024454557cba6a0fb512851792294ab256569b05e0e7f99711820070c79ef42",
+      "b334ed4d766ad23f0db85f21f58b2aa8c8c1eb7bce89a7208cf158f35fa3ebc0",
+      "b9e1d9ce60824306484f3554ecc221178223e69ceb579369a38182418edc4665",
+      "bb86fb7a2a75a5b7aa1df48776621755e4509fef16359e76c23e67059bdb2aad",
+      "ca77b8bdccccea0520f3e8fe6e20b6add27af4e699135d72a434218cc6b8d0c5",
+      "cce911e77142b6643d4c1223c15d89357e4a10a88abd409e088899ec11f8cecb",
+      "d4f61997219afc876b15db928f944936fa590da02b995c4442c41f523f7ba1a3",
+      "daf311f8359c907591b0952ec839505a2366689257113daf7561986102a7615e",
+      "db43d12f06b1ec60aaa4d4ab817b150a15feb99b4f1dda461982811ff8f152dc",
+      "e5c7293391cb9fb03fa4de8ea32096924823241c9922413411f9e182ecdcccff",
+      "f6610a82ec9c0c9e7a9f980c10d280b089f48a02b60aaeab267de972c013ab4b",
+      "fbb5470d2465444f00e8e4de83162fd39fee93ad14000339b78f05c257712b24"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 4,
+     "record_ids": [
+      "40aad80ffed3733e428d0c9787cc49fd134f0262b77306f2b8f9be48f5fda69e",
+      "8956b671c16dac8a6f96c9a3bc4d8e6dcaf386c866108308f845cc18b453d3cd",
+      "9777116380ec19cac99ee20d8eca1db322f461041483dff6e571c694bd8f30df",
+      "b9e1d9ce60824306484f3554ecc221178223e69ceb579369a38182418edc4665"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "14cace48a1dfcc8ae2c61214afec2df55926746e14447d996b333ec21219de74"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 5,
+     "record_ids": [
+      "1b7eff16bd3a8cf574affa92625d63ae50ace8098df5ac982f9327d66a622376",
+      "83ffb24ef06550d5bdd59a41d80efee0eee5a690f8107b097941c2b220c95845",
+      "9ff86777b6b623e96bdb3c178460a20279df9411e9b268c48e4999d3a57f0900",
+      "c6f8a17f7b82729276c8eaec077db807996b0bd25c420ee0a850c47f286a9ac0",
+      "e7dbfc60615247014b149862d9178376083d2248209a8f6ca61d7869d1473f6f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 10,
+     "record_ids": [
+      "10c0ca8c00761f44b1ac647c77ae9cec39bf1b3e985d6b3b063e96dbb8cb230d",
+      "111a14dfd065529e9ed0f207cf76e02d4a0453a6131bff73a81428c73b6da0a4",
+      "263034e741eaac3d095e359ed45efd670d3a4963e2efcbb628569a2cb0cff1cf",
+      "42a3203a09c838824e3faac6ed4f33241cade90b9dd9c3bc761476184daea62f",
+      "58cb8803474397529ae2469627429bd6946b3d50a8b6cd6573c345bd52a0e554",
+      "6bc66ba81127db4566f2e12db99a632f48e31e2acbe49f0391824ae1c94146bf",
+      "711bf833379b2fc0f1a954de720888968ef0faab9377c2280c092668d369b893",
+      "7d56536ebfaef6c34718a6fc85fac7a94aa577c1284bf78ccd9cb8000ac21ec5",
+      "80e90f1f7d163270550929b29d500b19192bbf1506b6a9822bc5b1eb12b6c18a",
+      "a50f36f64a44f023ea79d73f3ae0f9a7ba1bdee347ab694b2e0bb08eb201ba9c",
+      "b172ba4897e2d71b4401df1c4ab5664b2788c71137be75a25958ee5264a90b9c",
+      "bbb80ce6ce6346fa7ff98c73a17f1d0eb6e171622cea2fb0609938dd262d7bc0",
+      "c526cfcb48fbc86bda09f536725e2e2bb666d4e1caf55b25c5aa36b95fbcde6f",
+      "d3078e60004dd9c9e59a7f18086a1aa616beea3e1892a6299306ecf25edabda6",
+      "d77e3da4b5ca47979de1b0b8ce044045b3de77ad8b9e3750431e48fe31c235a4",
+      "fd37df85456e50266bb9e3a1e88f2f01666318f2f78bce9a06be8a0d0fa1f2c1"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 43,
+     "record_ids": [
+      "025a5928a019d80fb06d54a3a3e278abf0f821ba2bc502712c909a8a27a6f2fb",
+      "0e1131e55371b97941a869a369f4b9ce18db618a7a409b87bf8b468a70ea97fe",
+      "0eb5fac1e00b4cb2f10c7d4e17f1d8f415113f96cdc8db8612516025831c681c",
+      "136a4c1516b193c89ff232ea9f4fe3c495e36bc604f8b7190d316f68b04b4406",
+      "14720bdaf3c1ae7598cc03489d0174ff45975a10b84eda2b5800fb8b68efbf5e",
+      "18e5b13a6e132506613a71c35dd1519468bc72fced7a2dcb040fa90a928c4f7e",
+      "22075ea7c2237094e2faf72da0592ca53c650cdd2f82a580cafe8c067c05fef0",
+      "2586e53fc07665517bf96cd6002efa0945a7533694cfad1e5ec8f44ab33bec6f",
+      "265d3480e54646d8143bf3a02b8a080762718f8f91ee7762f444f651c3e03daf",
+      "2cb73c62bdf90d5cab7bace9a4a3f385d0140569bb218861e2ff80d08a7e16a4",
+      "35f4c5a5b723895b390693697ae1370dbbbb46a55b792de7e6cb7ac870f897cd",
+      "394e65a78e2ed4f93a3343a48f1b4a2f8d1b2620ebd3007abc9998f6f0570bfc",
+      "45483968d33bd1074f3256092d5b6b799b08c75851c1274e70b532d97d3fd739",
+      "47c699cec9711b80bc490108032081068da630b43dbdfee94fec024bb36be322",
+      "4e341e5a1df4343a8d8b9e308b2d3c2ddfcf5d5e3e194add4130af90296719df",
+      "5f24df692ce07829d61f115fc62c4cdddc136a4b50d419265bfefceec98d5704",
+      "64c0e50eaa41fd4571367da6b647335290e70621dbabfc1b456a182578da5226",
+      "72a53afdc3471831be2558503750a524c68f1a6090233cbef33c3050543cf619",
+      "8810052b13f11d495220a00128f5ecd1a8829aa33a2b2dc7c4ff173d8d6efd86",
+      "8f93a6411db46e543ddd20d3f1bc833fd0ed694235c1b6520fe578097076d7ee",
+      "91805628261cc3e3763867fe69775ecd39ce5406a6a73a6a110b35a1867300a7",
+      "9b0bf6843f0763bb2b6089b752b3ce637fbde7457f8184a41004b3970f08c1ac",
+      "a1c12008d0cb9b29c35ad9316b1c47388885cf4b44c2c111bb3fdc1725bb0064",
+      "a2e29684b5f52968811a932fe22fe0b6d1e076d322acbd2cc73fcad5cda1de16",
+      "a520061debc46d24e16b8d3f8f271ce4f4b9d1ed3ca88f9f5bdaed232ddbdcd3",
+      "a7862e4cb797f5cb3fae2644877ed45d5d250081f17162dbd18308b6396eace4",
+      "a957624e8b52c0e73f1f7cf9182a83959247776e3b344956a0e85d18202a6e1e",
+      "a9b5ea04f56d1705f8dfdfa6c87bbacd37aa3f2364c497ad20e7dfc1e3f58054",
+      "aad7225a0a4047e7669bb363a1062cf40686cee42d79560263b3f6a58bf71230",
+      "acab5b99b080b19f6b4f592997270ee83371f748af95bdaeae2ce379feb01e7a",
+      "acdc3b80bb1eb5c9abff206ed9fdddfd88bde22bd4c8f4816fed5d5569998d66",
+      "afc804033b5f8a911c80a9ae8764321c7ef20076c7293f5a3f39a673f0e6a352",
+      "b71aefacee92b632121b5ea8e73546654db6cb2220b87a2f5f8bbe0d8103280b",
+      "bf64822636600481a30911ebd585bde033d885c110cde0fed6ffd70ecd6a25e7",
+      "c03a81bd5227378dda407db2cae16ca8b4f00b33938835ebe74fb250154cb986",
+      "d5e09e6823636a41899421bfc7604a2505800b798da680e26803d35c6d968dc6",
+      "db6469afffbcca8c43d919e3cb7eab4b75769a4a6099f53410711d47a6b4a095",
+      "e043f66d30da4d881b78dcba80bfb62ff8df318162b68797cbd01b995a37d110",
+      "e56dc5137e3c3143cf13cec7ed2fed52d708a98ef65f51eec8ee8ff94971a2a1",
+      "f607bc1b544e26b7cab914f908c486d03933784106c8f03d940af796d5fbbbcf",
+      "f6644bb203ff66b36031c1be56bed42cb1890b3fbc29cb36f0f3a41cc28c3da3",
+      "fb8b4ef04b7877b507e6bc7268e774961a1debf0fc2d60234b00b71a4ed1362f",
+      "feaca1c94259b1308ff7c915e2cda4e352154cf86d839d8d73da8880e81bb9e5"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "1f855dc13f971e7f5593df7ce4ef0de5c7e61f12720d49f52766e2259fc31523"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "738315e8f154205611d5b652ca3291cb7ed171b87db363ebc938fded5a3636e1",
+      "a8aaddf786e1eed5ed9ed1b491d4a751f147df9f38265cf88abdfa16f58527e5"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504004",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "EASTERN STATE HOSPITAL",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 287,
+     "record_ids": [
+      "dd3e2942f2048ed8cf2e8887cfcc6c7657c4ba25fbbf8bc6ac6437d3259d39b6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 71,
+     "record_ids": [
+      "0462db041a038afd0bc247e15a4c69127aec4c560836fcc988f45f919db05756",
+      "0d7454669c3d5252e4e33ee5a2ac1bd0586b34781f3961c7ff9bc4c37cbd5867",
+      "15df0003af662ad5f292eb415ec92f9abf2998cfbf04b86e6dcb8733c4795089",
+      "16e6aaceed4486214605bd16a90f27864538d6923f3e107a08679a43f2ecefd9",
+      "16ff570cf613858f9d5398dc128c65df0cd33d929e5cee1ecae2dbb2bcc6b5c9",
+      "1824971f8cc0d6bbc3bfb7c984a4a5e8c6127ca55753ba184a1ab4ac404b8a22",
+      "1a9c900eb1d2ae5a59d18ea4588d94a1789fa08d2e6996b314adb2125a1535b5",
+      "1cb9721a8f2c727de0d95421306f28bc5d38f358b05f5cefdaee126842268421",
+      "242db66c287c645c2fbc59bdb447e51ec34b10c2a77b8d81199d384d703e563e",
+      "2809081bfee298804fa9fdf5a1472ef38ab05b8ef3fa3f4a941fc5a5c10bf0d3",
+      "29f346d181bceac0fee20dd3e985ca2f9025f7315284bfed37c066b599fb9aa9",
+      "2a6b476208f60321f045f221ff2d4f630d1bb175be13f1515b21e905f8a47438",
+      "2ac9cec98fc00599a1291d76f35d265aa8e78741181e26b9cdc63b527884d275",
+      "30b24c895769c90583de5e276b06d85d80307708ffa30ad4827bf38dad30984b",
+      "34b1d44310bbc73b9c64dca0fcacb3ec028fac05bef4a61880275c50f749d521",
+      "35c46a617f13eb9671808ca8ea14d0d50525c6fa54f18a4898a007227ef47c5a",
+      "3748494b73320f6ffcfe054fe6e34ede2ec88e4bfe896ced947e0c7619448922",
+      "391979b50bdcf53be2793f8821121dbe01392233187cbe10b5ff2bc8bdbdd3ea",
+      "399f45b9a0da7c1c9efded0aeaf020a04ef10625f86a3cf33fd2a7f04e4c9e16",
+      "403cc64c193541d54d9f6a4ebbd9b2fe15b36070f8d8b796d91d826248e13dcb",
+      "48774178379d7a300477976adc443662b24b9156bacc787f6770452444daa786",
+      "48f13decda3e9ae674500c232b07285a2b208ea06b5841465bb04f3e130c6c41",
+      "4ff5c036ba6397e781b28f425efc02077fcc9e2ab8a690399c0e8e7e55a19461",
+      "503845a7355784b9c0c4769974a39c8858aababf5e3d497b21498307903b9c9a",
+      "54db658a88ac126e0d2df8520a70788bf5e29b2a4b7cf5c26084ddd9d6b92945",
+      "572e00d6311bcf906fe3f13e269461c694d348461ee2fff7008fa02e3e278df6",
+      "5787bd8b61f05b010ed0e96bea98a597252128a987bb9ed777ff8b05ebc885ba",
+      "58685a6c2d42c1f093b8c50a355386c90e7f8778e59d1da53873c2c715a55027",
+      "5b88f47eb0c30dccd28feb87f06b02a5d97c5c36ccf6a770da0d87dd57a743f1",
+      "5c13d28ef4f084069812d951098bc676860c97e55bf259d3f84ef47cd2ac9c64",
+      "6308e3cbf9441712090c6ea8d5f9e7ef336611a94c954f591f7cd8ad912f8498",
+      "6aff90c7b3aa1fa7f3f2094d53b46516a372bf4be96b700b29c4989c932e026b",
+      "6b7aca662a5c2484cc1d1b3723e2a3f9d13e381f7e4a74886f7f43f2bf3fe414",
+      "6c936d1365bcff3079a13e81ff3adbca94717ce1a1b44b5deda74fb9e1840993",
+      "74e2345b04995f8f7d214d4fd7ea60575b466ec345ff0f498452853ebf51e769",
+      "75ded5d3567ac349c56f38d026ce7f7aec9378285aef6dd2ef46c784ab19b59a",
+      "7bf7457016de35015fc63650fa4ecdbace800ac8c19d44ec0061331f55e26c61",
+      "7c39cffb94099681d021b7ce00b377a5be679207c53ba7df248801d9d890bf1a",
+      "7f97d74dc1bcd8ceb1860c41e6f38b54bd1d2e9a39a27e5f663a6a7078f20469",
+      "8232c0e9369efcf28e17c40737a9be31cbbce704bb8d5371c76d83ef92b04930",
+      "82dc0e656041644b4f807b9f95d7fffec71e8c43e8fdc573d8973a267d7cbf7c",
+      "8594aa2369d20fe9de8d5eb04f454db0ff25ab60af2bce2dd0086df50a10218f",
+      "923d1f65c410a1334255a1272876180d0db98c6ebc5d6a9e92fa5214fd870541",
+      "946b30290cf59682abfe1554ce5bddb796703e9e9530e13484cbbbd904f1a1f8",
+      "9ef3bab341cd6d83bae964abdbe79ca7c0d554980c655e6dae2363d3a0538502",
+      "a2c99bfb173c1c256de34c72902ba17964cfca47250dfc6bbeaf64f84bb45008",
+      "a4236abe576efc837000f39a52104f08c6b5259dacb6a687bbb9b645f50b653e",
+      "a8741d1d932e700a3dda5bcf410696f5be4bd58879c27521e201efee10f69001",
+      "ae8804802e8cbf0bf361aca73b42ea527029bf268327a95f183153dff4f3bdc7",
+      "b19e8b1bfd7923af8b5b5b5afaa66be85e3decd133cf963f4315c1a975c0baf3",
+      "b4b21f719423f670a08cc322df441ae1a8f6b647e4afcc2e4d51978736a59106",
+      "b62f5871db2b599bae9ff12a7a90d5d25e6732250a4b2b76b277b4adbf85543b",
+      "b6ccbf18bde748e4a5bb1af8f715cac99b44e27ee4be4902f74d5acbfc54bb49",
+      "bb947f4385d5cda469a476339098c51a43ae61b8c162be4874824213bf0bf99f",
+      "be66d34d0b712a0f8096220f11b23e24db9c2ad3aea1b224acfcfc4e1e7c8075",
+      "c08a448851af2bac5e6b3cae51b7073a2c66d7de55824b001f3d877eac81c3b1",
+      "c48ce973920082bf0dc82a818f5e1fa2b0ac45f1a44a990c37350a370fa3178a",
+      "c58a13e5aa872e18dc18d111a557965d1c9f1f6989cac4fa232d2ec4292aae49",
+      "c5cff7629a5b55456a37513ded784df1713888956e8291b0fbc18d8043606eba",
+      "caf4495c724ee13bfc1d33ef394a19620bf9a5d45d928f3e1c763d5f1a782987",
+      "ce75aa423c1e4c2d9a6c1ccb86d2caf8a68b30ae954baf8196c904e16af11aa5",
+      "d050b58fe66ec8e32c08642e27dec832ee76eec61e31e62eeff1465e5ca14b8c",
+      "d40627e01682333bb541013c15fe18fb2a3f7b9063a14f9f9b9935c63d9c2d97",
+      "d5e90d3737824b38176084f952d281a91b3b8a3961c71abe4ba8cb91901dbd3f",
+      "d6385f16eba1526f39adbabbd0438e3b09b17340a54eac1f58b99525b3017f88",
+      "d72c431c1ba3335844513f8b2bdfa9b5ca5301ee5100b5459fddda2c95f932e8",
+      "d83fbffdb73843af9e0035040d84dd0b00b8e8cd75c30d8bd0d00bbad0fa765f",
+      "da46d9a1bbad91f1566a30f74af8c6f477bb8e0c85a5c2cc227383b0c9a850b2",
+      "da66197972cc685b19bd2f10bd46a061f240acacb15a06b6d6a0ad7d74a0e02f",
+      "e1ab46edab4b3b21e3d17ac5d59d03f76bbea88d2256d792d75f7f3f9613276a",
+      "f5c590657a0b1183da426e743616f0cb4bc28b2ee6191b5ca035b3124ceb4024"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 15,
+     "record_ids": [
+      "16ff570cf613858f9d5398dc128c65df0cd33d929e5cee1ecae2dbb2bcc6b5c9",
+      "34b1d44310bbc73b9c64dca0fcacb3ec028fac05bef4a61880275c50f749d521",
+      "3748494b73320f6ffcfe054fe6e34ede2ec88e4bfe896ced947e0c7619448922",
+      "399f45b9a0da7c1c9efded0aeaf020a04ef10625f86a3cf33fd2a7f04e4c9e16",
+      "48f13decda3e9ae674500c232b07285a2b208ea06b5841465bb04f3e130c6c41",
+      "6c936d1365bcff3079a13e81ff3adbca94717ce1a1b44b5deda74fb9e1840993",
+      "74e2345b04995f8f7d214d4fd7ea60575b466ec345ff0f498452853ebf51e769",
+      "8232c0e9369efcf28e17c40737a9be31cbbce704bb8d5371c76d83ef92b04930",
+      "8594aa2369d20fe9de8d5eb04f454db0ff25ab60af2bce2dd0086df50a10218f",
+      "a8741d1d932e700a3dda5bcf410696f5be4bd58879c27521e201efee10f69001",
+      "b6ccbf18bde748e4a5bb1af8f715cac99b44e27ee4be4902f74d5acbfc54bb49",
+      "bb947f4385d5cda469a476339098c51a43ae61b8c162be4874824213bf0bf99f",
+      "d83fbffdb73843af9e0035040d84dd0b00b8e8cd75c30d8bd0d00bbad0fa765f",
+      "e1ab46edab4b3b21e3d17ac5d59d03f76bbea88d2256d792d75f7f3f9613276a",
+      "f5c590657a0b1183da426e743616f0cb4bc28b2ee6191b5ca035b3124ceb4024"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "37cb4c6ff006e3c2247c10c5b1789ba30de1069cc75a2f48f1fa1887f35e41e6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no organization owner row for this CCN in the CMS owner file"
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 3,
+     "record_ids": [
+      "095c739651d3ba58ff83281c07762178dd1dcaf1c4f43e6c6a8e9e3ac441ace6",
+      "28be716f5eac3aa10df2e5c2a28f73be34a44893e3db072f663a2a7a904b1a47",
+      "31a6cd114aa1c2b436bb83f4dbefb469ca476fe32a1833c875da429ee7d8a7ba",
+      "54d836f183777393725f4f9d81e83e0f31dd4c482ab652e9d274cd731fdea3af",
+      "60b154a62b634891d724165fb1cd06570a256aa6bccbafc2cbbdc37fe3c5fec5",
+      "a9fb95172c87f54ca3421fdcc515db8aef8aabe1a7b15c3689c7a12921cebf82",
+      "b7d6a3a5e31f6e23d7ec26a3521e5940c8d801fe55944c85ad3fcac789ff5952",
+      "ece40c743115e73c713acc5cad1319073cb5dffb9ab2742b41651ba782963cc9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 41,
+     "record_ids": [
+      "0a23b76f114e59ebf9472613c04c084af037b063834217d5435f059d2b077284",
+      "11f15436dff05942a1fe74784c14f269742bf3012cb61f5bf8cc83fe39c10b01",
+      "12f4f0c2ec4106b0760502ee615ba6d8100aa0711c88c8e68fa1377251b0fad4",
+      "1780fc51761646d2570593d33143ffd4d2d5e37d52f81413109ebe30a6b3b019",
+      "1ba9e529caf258e44ddaadb175bd0c369242414ef88f6294db7e2dad845014ef",
+      "26121207fe96f44157a5795dd60e6b7aa3325d360aabb07e60c74448a5145728",
+      "29506ce9457b5a4589d73c1c458eefc0d3d7d5a1f26dd7c2b0c52e03d23e0f9f",
+      "30819910b554c0731e14a3dbbb0235faaf9ba02152e5f2324e9a2e37b63954ab",
+      "318ccc860e72944399bf685e28300cc0d14a48740d3b6afea813152327228740",
+      "4546a56408cb357f47bb5650a15a56b280a3b0b3fe4c3508588e59ba7baab89f",
+      "554422b61376a70d930d02906545407cdb9454b6e6d8ccba83806a1791cd09df",
+      "5d7431106705529004dbc8df31203f96bf0b565211a4aec66e3e4b8641f9c1d2",
+      "5f6bbb3df11eef820625b31eb3444540e16d760832cd6517d100ad808abf78cf",
+      "62a09eb3a4770c4a72433d9bebcc768617e3a1dd4c50a55a7d4b4b3b3f675403",
+      "632fee98994783e09825ac001aec1c633ba25b507e8a9e5de0f16144a66500a1",
+      "65f5ffdb9a4785289181c35c77f9af218398c4d14bd768c7654073a22d7eec69",
+      "668ba0356be1c2589c4af3cafd079e1784e07ff6b91ed1287d09e93ea46ab269",
+      "6d2762feee6546d9aff7b7b0644fb93e7d92fe178edeb074270a16e02559002a",
+      "6da80afb977b861b3b08ef11f3037735bf12114bd53148475ff3a795327ff2aa",
+      "719ec8c0a706d67d7f5246026bbbf6951a85cc52f0feb69416b46fe2e9b4e701",
+      "7f1c579bfd982e9773dfc8e21b67905a5934476a07abc893607b5ca2b5505dd3",
+      "98a664d53d05970a7371ee96db9fd60420f54b65fdd410bf7498d99703a67a4c",
+      "9d0d2ef746fa3238267e5053d241ad3634a17ce3141bdecfa598d5ec6adfe4ef",
+      "9d3cbf4cdb7208dc1301c773e6e8aac1a022a44bb389c193d715877b43b5abbf",
+      "9e69d161adc1462bd9b90b8b11a0795a154e7b8d51e379c2e17e58726c62ca2c",
+      "ac40fb6793e374a1c6870615f633b3491ded2228eba2bb90bae1bcfed737bfcb",
+      "ac4c2a2014840f71690e9ed845cd3b2b9f28057105668dd126b1b1702293c45a",
+      "bbcab6fff2c0a519f095feda8cff4c3d7d579d92acb98f1d53fd6ade0699fb75",
+      "bce51424ed5911202d08510fb82915574e8db0f8c2688c5e8f4a0bca1391d974",
+      "bd6066febd084fcb953670aa8978badc01c4b62aec8199aede19c9cb042cbbea",
+      "bf301af2c7aef4c88f056fb1cc75129a44ca8c9d20f1631afb41097ab8ce492f",
+      "c413616778f5b5a6998fb2bf7f30dd5b00e75b71d8bd12e559001f6eeb363f18",
+      "cfa27e1d529cd427b9139fa59f3579b43511c3f480ec704043dfc55505130951",
+      "d191c2655302bfe3038ed0080013a6930f3d09b483ab65c7ff35352ac9f54eb2",
+      "d9b61abeb6b3d93ef829fd7d0a1069182fc82d8599654c2cbceafb6a96a5ea31",
+      "e0a2a0ae4fd89057db92619890e0bb619e0dcdb5a074e9f94e35e01860e787f6",
+      "e4dcdaee9130795fafd6180227f8a3d41750b0bfa72c5a8008449533714cbfc2",
+      "e9005363f1986e396a33574df90a592c3d31f99836d7b590e8360baf407791be",
+      "f5ee0f5ba2ec1e90e85688e1fc8c66f979cbb20bf21190511d8fd8a12d5b56a3",
+      "f8409c0656ac71283ab56994cad55e7e6dcb5c2515860f9d61e1b66dc8abc415",
+      "fb6d5871487961506f35dfd9a9c360831bbf88e355368c0289be703aba6c3ad3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "190d40550084bb56009b0ee8bd44c5958b7c8af3b9a25f259fb77c4e95cc6527"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 1,
+     "record_ids": [
+      "0bc7c654cc1ef2e67a99159678c035515e28771ceea2fae08ff4d41aaf98fc3e"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "a5c260f19db347ee63eff47db27c0d5e3b2b469043799657cab7d2b3f5dc100f",
+      "ff065a92de2f6d06ac61f8a2051e14f3715e9c3802c63861ec41f11c99463cbf"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504008",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "LOURDES COUNSELING CENTER",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 32,
+     "record_ids": [
+      "46613c85c0f0f94eba80dc5fef32eac359a4839dc5fa2f8aa60fe6a0db5d4860"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no citation row for this CCN in the WA QCOR extract"
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no restraint or seclusion citation (A0154 to A0214) for this CCN in the WA QCOR extract"
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "7ea1508e299457d476dea70f160df6b9b801c42197446e00797a1d024284387b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 7,
+     "record_ids": [
+      "0782541e02bf212cdaff14e805df6d7a0958f494cc276344a00838bb0dd8621d",
+      "14bc25b28abf0db9443a46e59a1240818b142a40dbb8b1dcf04d2e4f28b20584",
+      "28b7329db3d619cbc84aad1c3e5c40b07b2fbc20ecf310214a3558f297fef230",
+      "4b454a72643d053321df7577975709a030f3cf7e4c2172ea716d72a2ddce6c3a",
+      "7e965676c72847df685a1b8eff4a8d339b3c43014bf0ed8a7f44eaa97560560f",
+      "9378437236f93fcac65fca9267f6c317fde2cb86d254b0358e8278486f9e3752",
+      "98763b1cf0c3070f0d428465e217f028c9401521207bcde3686b0155f3511c97"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 7,
+     "record_ids": [
+      "5247bf67b6e7e71b12b7c7394b19ba24bb46f22a0163841985f992ea4e607aa1",
+      "5c17bdb590ff55031a61d0ca325901a0e00c3265a99c6f606d46881603d439d3",
+      "621a9ce4bce6acee0fb8079ca0946c99f2ca6e8b5a843b6d0200ac484d1ae0d2",
+      "65514e67effaa0c85dffb597a610c06442b51790d035eb15ae16d4ed68c3ae36",
+      "6804809bbe85a7e421ec448a16771541d7f854289486e6ee10121707cd198d83",
+      "7e0105902c22c094dc9f6ab23c7f461e0afbdc2342e943dd9959d9bb90717d8d",
+      "ad3a800a4a3e10d4b269cd5ef21ab72d5eef067a1531d80b1da2774e36976e9b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 62,
+     "record_ids": [
+      "005b15232f2dd95e258502680edf7a22c886ec4eedc155479f3d1876baab0b30",
+      "00e4d77f117f0b7a3fe18112f19d94da5da92af38c5f5a6e879715d0e7db717e",
+      "03495d5794411eeb3b355b3e739ed63cecf1791c7c1d650fde684a28ae9a2b2e",
+      "03a83d4559e9f1cadd96ff86ffe0e86af06ef61c87eef5c2ff553bf3fb8465da",
+      "065361564582d41d0d3b6f29ec209d226441cc27bfd8f625f8adf2dfab25ed2f",
+      "06a6ef91a694e409dae7b203ebbea00b406cc0d61cbff92d7d7a68ffea6b0536",
+      "0b8fe5026b96bf2aa71146e9c71332d6ec99436cd77426c39625ad9fb6348426",
+      "0d06373fdd8366386b11807f33270f7164f4ce0e777d4d7eea11cb67d11e13ec",
+      "102ed7ea17a4bf592c44292894636923cb237113734c7a499f11e6eac386687b",
+      "12607b86880349c326f43ac09642e692fa91aec5d795b8d030fa0160626fceb8",
+      "12a8629ba91e90eee11fcff78dd8e29d0ae7d0585cd976dd9414c88c748c886b",
+      "1909c095ce2b906d4b6bfd139b0782e9b688b369e44f5c0a335c25c8a1181312",
+      "1eb56af20e545de632c16f5d4b9a918eb6050e9107486deca947330cd84a840a",
+      "1fc228fc53fef71a639af768be658cd45be6309ec3b3c7ee2b7c7b9c4886e4c5",
+      "2b7885694145ea99d9b9f383ffc164dcab7284a0420f77571f45639a49df6378",
+      "2f9dc85664f6978b1fb3d0c770e00fe37663c247dc56ad1dc6f0d28e3f837f50",
+      "3345df3e163948660c4bf857532800284e8c9c994cfd7860934146b3d771f593",
+      "3416d7eea09a1bb879c3a73c0fdc832c55755ea47faefc1ae0e322fe6cfa9d6f",
+      "346c498c179f1b755573c99c3cb60cf726262629f0cf2e3a915519f10dc2a0d3",
+      "36decc215ad681ebf759b90342e9440eeb15a30463145a19ba0113fbdacbb44a",
+      "39025f7da4e6fbe536c4234c2162e78a9e4132937345d261ea2576d8ab60d276",
+      "39cc678ab53619ef2eb8e61adf140892102e40ad8f4f60156428fd37c01285fa",
+      "415247a51fed4063fea4c298cd59800e6afdc84c5f0ee1a8b502f8750b22286b",
+      "505845d5b0dbc1f8fe0517921f5fff99735b2d29c050a788a558f7c0993b8b0b",
+      "57503e1abc8ea086f367cf4a490b7e9d5a88a818eb4c15325fb398aa98235651",
+      "57891bf4e67e302dc846ae4d8d7fc67516a559db449550dec3415f671010e82e",
+      "611cf2bac8eb6fc2a91734d557e7b7b484432a5f783e788e100b5c614dbe92cc",
+      "632c58301545c5f7f2b2f41d0266ba347fd936a5b444f90b8962b1b9fe03298c",
+      "6483cfd675a8c8f95d3cfde5ee62ef0004c641685a4975cbc91edddf8f57258f",
+      "6750d533cc20c472555149b0ac98444eb254852c476c7a3117e10539cb09eb45",
+      "6ae6aa090f40f19ae0eeebb27ac2c84d6b2173269f99009f28f2c10550ad4c1d",
+      "6d89eeded4b802058a7f20d1e5ed44262c0ca1fbe02e88441b72ecd797d9be0f",
+      "733c7943d7f52ab59a38a9ec4e80c320edd030512b2cdf65cb38576c0de0280a",
+      "7799b140139ec4a05ca9d3e5983661f0e588e5e182576f502e7ace796cd84e70",
+      "78e4460ac58943f056a350ea90b52c946670e8435ffb9bc98d1f754b41c22f4e",
+      "794ab1aacff4acf3c19407632b1df7aafb012c254fbc77379226552783e0b8f4",
+      "7f34799d807a2dea432ad58d4ba72d482e4fd50de58c359d14bb39b1ee27900c",
+      "820685b64e7e1d951b4bc8ef2142dc7c3cd904d87b502c127aa06463dcec8ef6",
+      "8345e409a73e063f17015c320869cd5a513353bb9ac5c66c9e87d8f62114c16a",
+      "8a05be3efb50018ca6ccc1c1d1cd6704ef335cf0d81b0e1069dc0f4654e2e89c",
+      "8a9d04770afd9ac51e7ca56e258973e32926322cca01a7981a9505765443118d",
+      "8d35ce0bbb3bfab71dd7ae8b046ab155fca4d918d85326a51ca694bb9660666d",
+      "8e3c8fdcdca6bb6598dc5a99ed195e584fa3fd6fd8d7d648697d8a2f39dfba55",
+      "9667fff1c0926c2421a463a860240728ad9c52dc592cbb00b7c325d3f4e30451",
+      "9b2d1756f9076c07bc43bb9bc8697de56bfc810910ed881049aacd14e4d4c914",
+      "a288f2a9d5af99d1cac163c67a5d2239971acbb7257e5c8d6871a561da8484bf",
+      "b5b90b0045e89bfbff9bfca8dad34cbe4ffccd980474e8e754161ab903fdeb0d",
+      "b6709b6a6a8ce5a47e3eb1d5bee190b7ea034f66480581388faf379120d6a4ab",
+      "baf2f4b31baa50c734b840b8ea0e8b07b1fcdfb4ed72d93a377b05335eff4f05",
+      "bc7e884288bb424868b785076922fd996d67b4bc843c3042887399549c5280f8",
+      "c0f060caad8c6b7c836de2f3ce2847ab7b13d620dd3bb1fc92650f694953e92e",
+      "c6ce5579f616c081f967f76ac54f1c1d785cca4cc2747ce0a165c0cce1330de6",
+      "c7be82192f857a1ad92ee24618b000e8c50b8ab9598bac25e7f50ed534dfc929",
+      "c87b15a65095955a4d01c1e048e8d427367904d4abf02fb2b0ba2e38321a2491",
+      "ca5b123e5b4b6c22e8f79eb2958ac6f0ddb6f7630ff611ad9ab0483744bb07aa",
+      "d0dd4546bd3c5134c2f8e29c9eaa9e13786df3082a4f30ca6ba70159a814d491",
+      "d1de358e7f4aca465e62b9a51e4dad2970c392e03c65ac70e3b056f5da3c5bd7",
+      "d79690aad9240db71d7ac5320d14174eadbb32e73ca627e0c3c6673770c0964d",
+      "dd01f4c6d094f4a72e9e10fb10c78af2b903efbdeed03e4f9e8fbd5b5f999d92",
+      "e9ec0798493273c546c69f268e3285e6d0d104e30ea2b231d805000e2d08e7d9",
+      "eeef84ba29a617803a047688acd6695b07bb02f5a7067aad8c7821e41b09b545",
+      "fa368ecf5d059db9e68f1d581aefd19d4d01fcc756ff1bf2b5dc2d3d71587b0a"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "dbf9c0532f559420417aafc6bdcb38ae727be367addb6c38eebce7a1c0b1366e"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 1,
+     "record_ids": [
+      "57ce4d60c86de3699f007008ffddf26df6069331799872cfc86f82cf1dd3df6e"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "0af7c4efc04ffe81625e979acdd16340e0251965965fa165fb1734bf2e07e240",
+      "45158b94c802adec85f291394c4daa8aa46be424d23a363220e5b9ff0f2841ee"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504009",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "NAVOS",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 68,
+     "record_ids": [
+      "cec4f3fab64fae42e27bfff4ae140a15bbc254fe4e22329cb0d04d72fe55a428"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 6,
+     "record_ids": [
+      "15efa1591cfebe162bd650aee9e52e02c5517db5b2d460b5e7a7dd7f8452fbec",
+      "2b110184bfcc181d9ce7097f36e114e42fc74cb437aa50d8d725ea26f18bd473",
+      "830c3818f1a2bb77a5d18c2e8e50621fc757edbdee3837fe91f105773f8eed87",
+      "98f1b6e3a259832f8a7331bd4fada6314f52d317812b0c41eddf2f0beea740aa",
+      "d1ab9067311b2ffd3568db61b3c28003cb7cd35450807f2a3fa2f4f3e180d91b",
+      "fd6dfc26b9c77955ec4b5c2c395f2800598ea66db05b89ec732f1bfbeeb0445a"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no restraint or seclusion citation (A0154 to A0214) for this CCN in the WA QCOR extract"
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "a52477369ee6383e81559ef487c03203459a2ff201466303a0b16dc4085cc0d9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 1,
+     "record_ids": [
+      "842ea028004f823f0ccd3fb29ede444a7af62f4fd41d3718e65ce64ab9cb7685"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 25,
+     "record_ids": [
+      "03317e3410bc1822a5a2de1142e08402a021d8e220e7d1069d36c0a55ef787ef",
+      "08ddfb2dd0c7ede6fe72f566a0492464367991a241702d31fea7ebbd6822e08a",
+      "0aee7dbd58b386177beb9221f9b6774bc767498893d2619bffc995366a0da311",
+      "0bb101721aebefb6f2fe7a378f300fa16e395abce68308bab986741e249f5a98",
+      "159c1028063eb59c50476828bcfa35de2f8430c09837c11ea19654955749903b",
+      "4c038a5f14cbd3e9eb454f1cad9a44eb45fe8ac93d8c73a2425b48af7d137a90",
+      "4f5d0c27b51e7f5508cbc30cf2f6ad5e260f840aa811461a35248264b1de59ef",
+      "54b448c33347ce503a2da3ebeab4584f6cd6ea340c8b073ca23c9cb10eeabdb5",
+      "6289fe90407dfa78b9c10dcaaf4c8a820fb91269217f8d4cd271ccc52ddd18f8",
+      "6617559be60da7851a34cdc80195a12bf991199ef3c28b092a003b006e7d6ea3",
+      "673e10de8daa460962273649ae61483106cc9274f57a2a6b70ce8b6bd6edb14d",
+      "6a69a19c02d2d34abf5925c7ca0f6cf8635b3b589249b0365b172249db9686f1",
+      "6d51b3fad5c2e744fc8c7fcd87348d1a2f929de7a76e8d045c23e08b26867c90",
+      "6e79e5a518ab6eae5cf637882c5aaf76883664e1c3251490b26b2f9c29468da9",
+      "761cb912925973d416e03dff1c328410149e175100c9f8cef6481f69459d5fa3",
+      "792270e93698334ee0de3f0ab6c804a83aa9e7e6e76208e05e0c768ffc599ad3",
+      "8773a17a90e669b5a8ba9c713e3649413fd1e6cba898966552469a58a1656149",
+      "91a323fbcdc3af05326f45846bb054e6b8d528edea271ae08baa21fed6736299",
+      "9eb80050c152f0217b0dccf617fd31716830a82d595100c7e2ed79d9c753a34e",
+      "a4aa008f957cc8a5e9b09c0143647d1f23af08716f6cec08c4cc5fe855a390d9",
+      "a4cd7e89e0a81d245b73837295af84176071840ba2a48e5e1f01f13f3d5ed326",
+      "c63e575b5df0590858cf0690af0019a70c108ed7141796c27da5a7eeaf8d1426",
+      "c6b3e2e23bea121e32bd1fc5f9ebc9880f46985081c62136b1c6b1b384d06e0f",
+      "cbd6643e22185ac59d04162146cce0f3c8de5c7f5e1930de2e1d6efacd80e42d",
+      "d05bd36fc8fa729a70d150c3b5d69216e2594fcdf94b999644050cd0088d4811",
+      "d068a980c0de7d17cb83b0b133d5d3efcf6eef13b16bd1323075dd636b1c3d08",
+      "ddfd735683d376785a15ccf17ba2c0d6f472352efeabd7f496832418cccdfaa6",
+      "ede406a76aa5c1e47ba0d5d74796e59b754615a298486e7d9c544bdd4773a176"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 36,
+     "record_ids": [
+      "01c5f5ddac04fd08985f2b64fec00923d6a49f50fb71b7a10820a82fb6febc9d",
+      "0328c8c2883b87aac6d8b38529bbe35490fb73ed34c2e28bfe0ed520de635d37",
+      "04286a0f8c5ed3368d022e0d2d28edcee35d15bf361d9bb0130f957aabe87e3c",
+      "050d5a489cf823c91060a563d2e091d925ea7f887663bc635f8b09b55b4b5c8a",
+      "0fa4921af1cfbbcb28762ab911fd89f8b5451cc561cb456a929477475f941c14",
+      "0fab3ddcd2b866e75cd3d88ad1e194c6fe1cd68543a6ebae4585e3b89e4988de",
+      "1040792901f0236bd39ede5d76796041c9dba52d550d489d2e16c84a6e52c35f",
+      "12731ed25fb58ec29671716c80f858ecfb9ccc7671f0cd308abb4490f47c76f7",
+      "18c163391d287a1bbedc79c20d8141fc5f7b478d5bba69f3383bea02dc7443c1",
+      "1d52885739b689fd681a35ac11197dab05bcf1d327cb29e9d5ebfbbe33e295b7",
+      "1de11b6d8a81d52aa8ed4b5b3f9b585c8570b62307211e5129dfc8c877c7ed00",
+      "2897c0a21b771d150e5c5cf24c905f9455b3306a0ac74493788cf9b4b2055fe9",
+      "33638527eb1a710e08c9a064ee9144c7e1acb82ffd960182b2c1bc6d9ed2242f",
+      "359fcfd825e97a99ee1b7af85e5bf99e24dc247d7384555e7aa68601840adf3e",
+      "381b769913744a691e0589ec1c6e3ccae2246307773fb86c7beb6e47b0df4715",
+      "382d161de55c7eb61a0ec2edb63c1438cca2221295feee5497d577802c2c9cb1",
+      "49779744eed49c8a220a707fc285fb02fe4f7b805c7cc2faa7dddcbe7e558415",
+      "4bda96e716cbad21df248e575c8128853d5246e5388f27e6460bad58956004e8",
+      "4fbf1082d0c988d099c050be511702859dcb007601f4594db55fe9381ad5e69c",
+      "52cac0e051e97929e36917c34b1ae895a444b1df4e01dd565a5679e579e1a167",
+      "5a2f65a670aa233b6b83787300571363d896cc0bfa1901e1247add71c81ba956",
+      "60edc75200297c266449d6b2c7cfd346421d0282f7d67bf037078312cfb0b383",
+      "6d8829d814af1a3be3c8fdfd1ec566929b92c96295168d04819e5c8afe6b50c8",
+      "72e37ca749bccb120db7daad0b1876aa7d2f08c30971f7cf3968c1ec608f79e1",
+      "8ac1de5f109867dea7810a3dd23f752772e5ccba08db64267221b83b468fedcd",
+      "8e28778a60f4da2b13fb60c21140354b3b2d22f9b1886b6b472c9f6e99187e2d",
+      "8e74d509f90a8ef5a1b5db17035be242fd185a66d03833841c95ceb3afad9163",
+      "a4db37b09322cd2132026cd896c46e26bd03f4c924c9517990f5678b17634848",
+      "b505a60b2ef3d5ce6c0ba139b8f4f937b4ee94333e3405041d39efa5780976a3",
+      "b6f651f422730291408823c695a9b760ffdba7df0f3606cf0014ad38f8de4a04",
+      "bd16baa1022342b3a24f6fbbbc7aa57e751fd33b28d326d18c39bf40191fabf0",
+      "c631890ba1cc0356306754d4c1d20fe364c4954cb96f035d13f65f2158264c5b",
+      "c72bd8e26577eaf8ed5f8263474a36fe1961353499a603506cde2736a4e1aacf",
+      "d469d5e51668b1e92448d30047aaa46455d292fe660004424f6d6e457ccf56eb",
+      "d8aca0115d0324c221a9792248ad7240e696c6bcc6152cd4bb58552bc98ba168",
+      "e3fa37a7593657560b88e25c6a13a3e41bdeef3b66b59c471dc930b82a5d247b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "fe29e8358ae1696f8760424e88acfd20842d3f45f35757cb4fe2e426e89a9b46"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 1,
+     "record_ids": [
+      "ef0be70e87a918d80fec4bc6d94b8f897a3d01fea3509bf6ee07a86671101c30"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "e97d46333ca4b30df372365ea65f6c2063a78bf588f21910860dc08b3dd880b2",
+      "eef42c1d9101178f073f406f90270d521a24d8db473fe0d2ee2c0b0de2cb7fc2"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504012",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "SMOKEY POINT BEHAVIORAL HOSPITAL",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 115,
+     "record_ids": [
+      "b63c6040467a3f76ad3daba92ce98408bba32f73da0af5afdf75bf40617150a6"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 102,
+     "record_ids": [
+      "018d60a6a35cfb134b53dabc0f249199154a4334314452df7073455551e87a15",
+      "0264e928234012706469f1d210779f5d447f2dbc5e9a2dc3c1a171d357937ae3",
+      "049c189ddc9f2b667340dad6ef36efe61c1692d725b06bd0e68007b1560f5f49",
+      "07a513a873ef75b2df6306acb9ca772092ba9d696b6e29c5c04c729a99ad2aa4",
+      "085b870c0768f8f492911fb153084c9933279060e5b3cc8edd432c3f6444ea5b",
+      "0b4a139db1332d72c84ddd433b4ad6626d5c3d7d961167561e8902f497c8a858",
+      "0c50bfa090250afc2e1ab1b836a59fc0ef8ef0911920c860866c3fde79988c3c",
+      "11419eaa28ea8ec2817a151f7c16ad25952983b2e974581409e7cfa0a4b6e48a",
+      "143e9274a45a3d919fd9df400e83ebae3993a45703de1560e1676f5fea887549",
+      "17566d84365a248395cc61a5db96533af7e6d11c19ac6b70f6924c65fbaa7b41",
+      "1981a3694481b5350c731ff0d8cca6e8f9ef9d23849ee600b265dadfe51affa2",
+      "1b5bd7147f35629be43e987e46bba4a19e2eff650cf0756024d0222f9565a85a",
+      "218fe1dc4ef72094104bfe928be52274bc9ad2a8fdaf45130cd52f09d6f2e84b",
+      "22347aa8f1e934f1ae9df3ccafc9fa1cfa8e4860e3877441d1af7419a8394292",
+      "23c66b3a96584591bc54748bd5bd9b14efda5c150939dbb007d90633b6eae25d",
+      "24b32cf163087457334329d229161a19748828f81f15a4fb0b6d1dfae4e6a56c",
+      "265022207cef8c71985aeac63ad5228b5d3b214cc326cb38dbf7c5acb38f9c7d",
+      "273063c3a4d44f76f6d85e32f03dee163c68db1a6e1d03183a64b7d2f40ff9d6",
+      "2a8e7ec05e3c99213db76cb2d22d35c5fc49940be85ca4cd68d6e51bd6effb69",
+      "2e15b13d8d4b8b4b2a37c93b91d86a99cda995387c5d415c776d9893de0be941",
+      "376465a461ea66c3d3933c3b721fa433fd4f207094e91a44a19bb1342661f8b9",
+      "3d08d509d68f85db510960ad0a26fde8ea98a7c871cee680b668ae7be38c7ea6",
+      "3d973e23a4a0f3786d88cc911088f7cdef4843c96517bfb6ae86c9a76ee8f032",
+      "45e61ba865a5929f6c38491faab3a9b3e01cbd191c72a187975c270cb97c0867",
+      "45ec79bdb9168325f00b39710214c6e80086363dbce0b2e7f2c62ec53c3dea9e",
+      "4a26a21a52a45c3aa1450395ef06baf48db04ea910c4ad22a1e3adf8458a1971",
+      "4b376feb41b8746fab9e5384086932a064864e2ad1ad957b471dc0ad91c1960a",
+      "4ddf24647152d2fd532d6c020b5e3181b12f360f441c9e7d888953e6b1493ace",
+      "53cbd2fec0745430461c9acdee3b64999164cbbd09c1fa1c14acc115b034109d",
+      "5420b6a300947d621617ad8121dece1ffd772838ac63f6ef54027164fb89b35b",
+      "5522531f12fef65fd002b0b07e5a167fa4372d58420ae06a8f39f512d553638d",
+      "581587b0d8b9de9166067b3b8a63d38e72fa0d8680f26b386cfdee478d4696df",
+      "59a565dc1a33af567567449a2f3ce55a00143f5378f017f88e9c66601cf47522",
+      "5a2742b25553f0194d4b1311c59f22266dc453730787bb9c5121f5ff273d47aa",
+      "5ef8bb00a215caad52cd3ecc4bf588a66f046ed20069723f7b9c483ee6c5f51c",
+      "62db0c54f1f0cf388c06df23654baca956430e57e8b5f9ddff11955a2451e39a",
+      "65ddf7b2a021c2fda5ba4eea87555e8f5cb32074430c61e501d589d22d4d5aa9",
+      "685d0ea9caa8adc7673a911491caa945a8f51e33d2a5397495f9cf456d461760",
+      "689d0d365b00936fb8a84da23ab22e107bc9f4ebf3bf1ec8e23ca76f235c0c82",
+      "6a982099fcfc589bb38cb49bb69c712aeb8e7e09f9b0b63e5ee1dd2437dfa077",
+      "6d00444a4dc29bdf75f95e9f5c85b0d95a7212d37addb796d18c462c9477f851",
+      "6df0bdd770a2ff02085bc27b0e6251dc41129f3527737170fb50e6e3eeae8fdb",
+      "6f5972ef14a1791dabdfe50ec919164d3c491de68c4c7d734e217f386e51303d",
+      "6fb2ba154d5d27d9767a0a38003e8b24686c8b39c3c880928f99a56ac76a948e",
+      "703b679e2c214a243743f8ec33d64e98b4e3046bb32f49d1337536ccc0d7731a",
+      "70b693315f3efbdff66f7cc5b155727ce67cb6ec7f1884ab6db431bd72b552eb",
+      "739481e91dedd0e7a8613c37698a035adbc28c7fc8dbbdb91ed098f5d015aed5",
+      "73cc3d4c5cbb778a86d8bca4457a184d090c849970794f70fa2c77c4148a13d3",
+      "748b4860ca19387c86719d1d80de8840e59aa0129cc3023a3e2bd7616028aa47",
+      "76b6ad86e177f782de012a82c74d4e6b30c2986de05543d4a1225670d7517558",
+      "78d3a835ac810304edc48d01afc54b4497e158d164940e44c4ed3374a1db09b6",
+      "79decab5c8154af51c53e92f20729e465e46fd0aa6ab9dff77ed6de7d7fc4f75",
+      "7a7ba5935e512ce905fff0c71a236967272d522645d3cba9a24d6f5a645b1401",
+      "7e1e0c6de9977cae2f5d4b3e3778f3034f80ac8d8031fc228fed1baba3fca55c",
+      "7fa8e94e5aedf2107ea4f2cb3ef3c5d6595fb956b4665c87750d82b362e0b325",
+      "8543b62f99462ac083b29e400369560bc1a57aac5e75fb6b3fdbd45cb778fabb",
+      "86652a616d3b226cdb6978d32b0d4ea56f9f43cf93dd524ae7c39aeb8a985254",
+      "93257ba8b7599cc09642b8792443a7b72f662917a15056ed80190a973e9167b7",
+      "958930ee00b091b22df633a5d418f161a3d63f4c784a773894ee4c82c51de1e7",
+      "9805ae39861884ca08294d716b03e076f1cfa75563aad2a2f0233460ca4bd973",
+      "980d9108a0137592acec67527b1005f5ffd2e35fe5213598dd3c330a09498b13",
+      "9825752b25b3ee477fefad8d7567526df4c251c7c798cc51cc9a998ea5d80b67",
+      "997c005597c7a46a1f7c8f104d3857cf0881c1ee86c746248818333c596bd59d",
+      "9a271e9addfcfb5e1114ad6d986629cac005aac8eba0c3391d1c0e2d83a0a6c6",
+      "a3e54611b666778586cda34f45ae336c3550d74e889234cc42cc93aa3480a682",
+      "a7b3d5bacc4d9814a0d563ea03cf6b5c5fd1afe9638384e4d46fb3b0ec611a11",
+      "a82ec1f7c8d2fd7445354779e18f8834079b9a8ea7409f9de9afc745ead663a4",
+      "a8301891f6c574a9abc4ee7208036e9f3dd5d4c67f36e24d05503c4b7ca53fa0",
+      "a8455c85688b70fdc18a359070e83ab331afeb995d9917329ceb74fe7d16fe8b",
+      "a8dee85664f34a8ce91b4631e3b833c10f23935c596d8a95b7a63a51a1f26aea",
+      "ab29b0339f2114e68650f9e2d7b22fdc9bbc545768e97f3d72a6cef4bbb176c3",
+      "abc812d791a13d83f0f276873d143880e274c2f3cd04e3c5289708919c06c734",
+      "ad38de4d899b7aecbdbff31ab40925fd3a3c9a5d55d9848e9f69f4d3de1ceff3",
+      "af3b54a65e82d98371315bb191e8c35de6c812364a6f2c3b422c62edf1ad439b",
+      "b268a2e7ebe5174a5c4096991acbae1e9388e29b388a3c8fda919e737c2cf0e9",
+      "b2aac0c8e741cc0b361ed6f9418e16ee359e898c6efef5e08f8dfb83ab435af6",
+      "b2dde30d358e8ecf97e87c6900689c6519b0db4f37946980bff69c066e182efa",
+      "b3da06d20c363b5fb3f72506417487597cde613f1a87c3085fc46a21c0e993e9",
+      "b4c57bbf303846a43b633eb192e00c4cefbfe75e8895514e9c651f22e94b0c48",
+      "bceef639faf12b8d701bd6f487e7d551e24dd30dea85b8d5e471a02dfa18b508",
+      "c1c4af200fedff00cae41d6bd294278b6e269410cf4709ec0e791a427b2c742a",
+      "c1e8a3d4302cc1bb622088abedf5faf33e8f83da55e68cb687e27cfbc0690b01",
+      "ca226189381cf654f93ef82557349a1a986eeea1223963b4d33cd7a55ce06921",
+      "d051243fe97aaab891fcde3896ec092118a3ae497b6e4bc8b837ae9e42dc9525",
+      "d4154ec86216d8537bb9461412151412054af1b30cd54614d9ca6933bbd6c5cd",
+      "d5d22a8d9b098f84352a00ea6b44842192149635b5700019cded9410935a8972",
+      "d665439e8592754261a528cc34d02fe2c6f6467da9f35426dead5deb7f34066e",
+      "df61e66951ba1af0c1532ae940e55126b89d65600d387e94a880433938b6f0d3",
+      "e66cdc06221f35b3bf1013a71a9599b1920aeff895141beb91745ea441534297",
+      "e6bdbf09741d89c10009a89d23b7896a5fb4d4e2a99c727e45ba149c1a8831fd",
+      "e96881856655a17f2c3679a50aa44548281b80c73d69c07cd0bd3b6fe6a75eb1",
+      "e98e145d03ca301d39e1425615d3ab1449163cd4215eb346a8f81ef73ea19e3b",
+      "ef9c9add48011e28364096d28261686fe725a5d05c358b24d564d4b9b1ef6d38",
+      "f0fd43ca3109db00a8e990b42383ea6ecd233dc75f85a5db899c9fbccabc57ea",
+      "f48d774ead716519b1d64fc879eeda187f1185ea66d66fcda0101424ff2d2873",
+      "f5fed3e5b6d215c492bc504d0dca63a255ede069bcf5828e16058ac95943c493",
+      "f8d686146e0af54531eeccc6331667328a26226d0fd15b0420f3a03cb0a7f92b",
+      "f9b50c2d96d394af10d1bf8eb0770c87b5036c7accdae4f80e8f7cf611703796",
+      "fb65713d63e50f1c6367315c19d863a4f8355450ae5c6f749ebb215127b5ccdd",
+      "fbc31534d0b18ce4d4c44781223fc644d7a4b752b10bdc320043031a2d3cac5d",
+      "feda024970652e2aa0e0cb3ce573d4f96a52ca08e1c30c0beac6d550f6645a73",
+      "ffec084ee0abfeb5d56b50ac1c40247171833f2ea654617346ca08fd5df46267"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 6,
+     "record_ids": [
+      "049c189ddc9f2b667340dad6ef36efe61c1692d725b06bd0e68007b1560f5f49",
+      "143e9274a45a3d919fd9df400e83ebae3993a45703de1560e1676f5fea887549",
+      "65ddf7b2a021c2fda5ba4eea87555e8f5cb32074430c61e501d589d22d4d5aa9",
+      "a3e54611b666778586cda34f45ae336c3550d74e889234cc42cc93aa3480a682",
+      "a8dee85664f34a8ce91b4631e3b833c10f23935c596d8a95b7a63a51a1f26aea",
+      "f8d686146e0af54531eeccc6331667328a26226d0fd15b0420f3a03cb0a7f92b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "a4748ad5bff32cf7a63283ac5a61efc34042181af06d74168fd31c9bbf177133"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 6,
+     "record_ids": [
+      "1963507e20923f3abfaeb03546713d347b1408a88258dfb292be8102a58d3310",
+      "1c4f850b8c0eb1fa03e77b0330374982f6b871138b21a28678b8e818f2c39fad",
+      "6cc8d959c6e5d102e313f1c736880b526d2ecb7a72a955e06c311f9f8a87b03a",
+      "ac9b2b6811c318e4f8fe8b69eef6d15a5282ce36328a01a297a6a94d9046631f",
+      "c2f1decbb0a2a59bc705147114d2f38d206a6d61dfc9dca0078a3565a8251a82",
+      "d8ed3c3cb1ae83321d50a0ba609dc39e9b6ecbbdf848135928bc499ad2c3c69f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 2,
+     "record_ids": [
+      "0a4cb81083d1963c952af9a7f96c6100025b025f4b355315e49d682c2f7cbd9a",
+      "1139c75609712c371433a43c51c78dd34472e170cce768ffb5e2d13c0d68eb02",
+      "36da6533de4fb9991ebd9be4701c898a6cbe6d8a4a70a2898c5bfac8fb11059d",
+      "56461b87299bbe35a14921f79fe44ca8a17348b0cfa029e61f8ba58effb47861",
+      "6a01f34ca2a88f48706afeb9eefb912c0ad014dc74a5f4c2b8743410ff62cfd5"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 13,
+     "record_ids": [
+      "0d843a8a02318f9755adb19b1ff9166bd8705a69ab6c40fcd3e458a46d444549",
+      "0e6e546c5456de16bdc0a74a157502404937789af658fc0ae72f5c2f263b44b8",
+      "179d9594ced07ee3a0acb4e4cfa1c9100a01db24aa9d8c78240c285f37da407c",
+      "5a5b0f78689be9240e45030069c8985dad9b41010b62717f6d93f75ec6b45995",
+      "65072dc0c091a1659eb9d4fdddb578de680ec2e1fef05f7eb6ba38652bd29e24",
+      "74463d27d6028325746aba8181e455564f69179b52bf420fd3d9412b201c122e",
+      "7bf17c93555c6deee660e6abe04fa682f191fe5452d67ce151acbc9d488f773d",
+      "ba03837ad16eb222f9c3dc0f3ec83cfe376445e2cf14e7ca15fb36ed7f08dc35",
+      "c30c9699d1a17ee9b74594074e92cfb5830d989a54643fb1e2dbae2c44a2a84d",
+      "c501d6ce84379dc1b7ea14c2f98502e12e2ab9e1827928b705dfb870afcacfa4",
+      "dd54583cdb15029807ac60a563cbea50231fb2d4be02a3fd1fc09081013de8f4",
+      "eaabf5be70fb7bc87854f4bad97c44a305ec50f8003b4a76caae97bde51c51d4",
+      "efa6994a0706786c9b4220a017aca87eb9da483b55bd8f540036133d033f8959"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "fa027caa4d75295e0f902c4eb3d5db9f54b8a645d1a21b1c6bf350c0d10f8147"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "42ddac3385538ad340f1260d49c5ef1143ad624c9191f8ef797615cf33f53e28",
+      "4d82378b7ea004d99d5aec3016d1435a47fc576d5214cbe34c14dca449fa2e5d"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504013",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "RAINIER SPRINGS",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 59,
+     "record_ids": [
+      "3117e260efc0f620817eb8941c8cce4d05e944e043bdd8019cfd29763ecd9118"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 53,
+     "record_ids": [
+      "006caa6f9fd2ac4576be61d61d953cdbfb54d38b3e16b90083d61e6c77228def",
+      "0241db4411bc736dab98504626a11a9cdf0dc995a556ba646f397630522defb1",
+      "061c10a53b49d8ff4149da8547bab96fd08e4fe21034f7474ca7d26b79d6f321",
+      "116e71fda54ef53f729dbe395d0f3cb7b443b71b77cbc3c4e3083e8a3964e541",
+      "13c0eabc974916ea3f4c98e826013863ceb8c8552e419b5da413e4006939a84a",
+      "15721197658fbd1f3673b794275a2cfc64ccc9453655e7eaeb47865ac245d9bf",
+      "170f39e7b1287099cd39771d046a53f702c7a2849f3bf26d138d65f2c6413dd1",
+      "17355e4aad625fd0427bb700c035544dd28bbccfc437bbaed0bc2f7ee09f8cd2",
+      "2153b0c5cf10b26d70e88bb570bc74218a03d954be68de415b56fdeebd54d696",
+      "2c34c2ca58ab860df79cc13082e44341ef7d6ccfe6930b7a7a42560967dae4ef",
+      "2d04a07c6440952eefe648afcee4cb2e33e12f1c36f88dee8f64480b1200c0fd",
+      "2fddf5599579ee5192a95d9d7613d96f9885e9b71128fbc6eee60583f3111082",
+      "34a813296fa012c73f155ccc91021d9c8e7deedc049f489c06f4b176173d9d71",
+      "34afa2700115d3917e074e0f5f3e699d5d894be239b609fffb9c133b2ed7af95",
+      "34b8f569014ef82c5eb96fa8c054e91f5fc42b72788dbad7a18df2c11b86dd08",
+      "3cf436098df9eb1e8d95f0f70d337f61125a580f5787e27302259ad0b9fe0099",
+      "47ff627c41a310a5194df582b0d4ae9b85ae47dd699d151f0e6b1d2ad5c5102e",
+      "4e5e000169176180c4b4eb1fa1ba16a01ac634ad726e05a8b7045f6af8b96c2b",
+      "4ef86b77c15b872939012b829639a689ebd7f49dd96b52040260bcdc3350ace0",
+      "5e61ea1c10c4becc3cc00ac56835fea8d5c60578ef0fb9058930d1d55c74c2c2",
+      "638b3a79de6a179af51d867da74cd1e59c7e40950c23cc055d30dce6846ff1de",
+      "6c9c05b0436ef198cec8186430adf09f9996c5508b68d82cbb4cdbd86095af38",
+      "76ec93e4a6ba6f8872e09d96e0d9ce5a9e9527da8cd51fad4463062ff4a3de7e",
+      "8436fdc91d625a1275079a54daed8a943cc67ed2beaaaa7e77904d33bfa9d86d",
+      "88417fe8aacb2631d3556bf0526891caa6f0c9c79819002fdc320c45cb3650b2",
+      "88638cf521d04a2e3b62a22628fb76dcefbfeefc14d82153a8b5d1f0dbf19829",
+      "8b1d8956fe61d592e8e5377a0c65ba5dd5438c9decd8c8170dc6219947ef0acf",
+      "8f258b91b480ca4fc4337e812be9741a4c1277250cb5698f02386251d59e3b0b",
+      "92a52232ff6af9dbf2e9a1a39399676d2070b25b53ddca66cf42396d9bcfd599",
+      "9631656a49811138e5acd54dfa3b6038a4df03060731c25408e05bfb5fbaf3d0",
+      "ad8729a5bcf69d3337cc4a7100a66a0fa7933a230ee9cf24c3fd8a811ae64ef7",
+      "ae6ffbcb99e6c6162c5513220083f3897b6df7f0b2a180b82c1cf90b56437dae",
+      "b13cf0ae1205774a35573dc337d9a54140d37d328f8321c1fcc8c0c0b103c184",
+      "b416778bdf68392c40b3d1343d7a3f77abd01d502ee87251e654bafc370c1b1d",
+      "b8f180a9355328e9c1c3d401e92f7ea41461100dcc923bd2f16bd8aa033c6587",
+      "ba146c0d2cc74026971366298c1ada4da0a1d272b86f7ede0dfae9e193e7d711",
+      "c4695df8460a9fa8024ce1381dae2d6471ae2ddc723af6325265a20f6cf1750a",
+      "c89c2dc33a4100643c4233b43af879f14f31212c6dd9c0dae6aa8767a1f65875",
+      "c8e9e0acd434ed53f12759aa7c5b91ce524411cc4992bc2fff85d99f6bab76a3",
+      "cb412b618d5eec564f82523d5625030dcd26deb3e02c507017f7686913b51f11",
+      "d371070b20946eaf7b72b4d2eafc06250967150d166ef0e5745285d672727b9d",
+      "d5e5ad3dabed1e56f407db7edc382ac612f0def9d0f2fe1a3c48037ec6fbc65d",
+      "da71b48fb42f8cac6efc684cb3448ae06192294837250e22987db6582d4cfe11",
+      "db4e7e6420efe816244033996e51c1409626251395734bfee5cef5d2ce29130f",
+      "ddabf1e7a09223afc82ec7a0e8f791b9dc93d18408221b99394c17c2079ef3ab",
+      "e2af7ccc1100b05483ed21cc9a88da4f0224c80f4e8b73b294103d85e340a1b8",
+      "e511d957b6979e9954d7ba1e4d9cf84d5d904cb38b84f0252f8b406f35ebb21f",
+      "e596a25ccd5c52d6d65b04898a4dc5fc0ebd309cfe47c90e9c8b4c8a1f6c2562",
+      "e73077c742383be3534449d4287a844fe9da4487cffd4af01b028f58608bf14f",
+      "eec0195b9e609db65e87f1729ad0ef37074ddd82b1b217446d3c5fc762554b95",
+      "ef6284942d2d34d951bb9aeb88bd288d279267dae9b374279588512dfb263467",
+      "f55ebdf20b5ae5c43cd2de386d6668f3e61d6c60ece546b46f21a07a6999637c",
+      "f8e6548ae9e09bbdb116f8e04a61e907ff2c033a84df34c60358a78df468b57c"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 7,
+     "record_ids": [
+      "34b8f569014ef82c5eb96fa8c054e91f5fc42b72788dbad7a18df2c11b86dd08",
+      "88638cf521d04a2e3b62a22628fb76dcefbfeefc14d82153a8b5d1f0dbf19829",
+      "8b1d8956fe61d592e8e5377a0c65ba5dd5438c9decd8c8170dc6219947ef0acf",
+      "92a52232ff6af9dbf2e9a1a39399676d2070b25b53ddca66cf42396d9bcfd599",
+      "9631656a49811138e5acd54dfa3b6038a4df03060731c25408e05bfb5fbaf3d0",
+      "b416778bdf68392c40b3d1343d7a3f77abd01d502ee87251e654bafc370c1b1d",
+      "f55ebdf20b5ae5c43cd2de386d6668f3e61d6c60ece546b46f21a07a6999637c"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "bbbce9d22e7aa1a6facfc1f320505d5ba4b057b624f688731abfd064e5a4845b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 9,
+     "record_ids": [
+      "1d78037ede814f01ac19f0fbd1e4941b30e8ff0953ddaa85e1aa9a45d66709be",
+      "2749b82edf3c53df45b26943cf684b1c4905ce1197ee9bf66bb7904e954b13cc",
+      "32043daaa2cabec35ce57a269751f2d537d43e1d4b3752261025754d30fdfcf9",
+      "40e17384761fe2bf6e48cd224943e8dc8e939ce6840182b2c2838e0d7fc8c2eb",
+      "6356d4ad55c10383ff5f91978d73191845b6371b6503d08040fd49058e1adb7d",
+      "75537ff02ed6f9dfb67969a2944f2253bd4c7a92dbfb411a93950002535b8d8c",
+      "ae04fc7c7e8e679ffe7bbc2e17dcc3e62b654c0aed168e2aab6b4a90dd0523e8",
+      "bd265577cd585b60f275803d2aa1dd070ff09bf7a305cd709bd0ae3f7c5254d0",
+      "c489a69bddc305bca10648661d5b96f3ec6b46c55af0933e2b283ee201cbe383"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 7,
+     "record_ids": [
+      "06eed07a5cd3efb6cbb6fd3007bbe42e97b95db4d84651975efaa7ff5c134ae1",
+      "25af67ef2c4658e9cae57b7ebec94d3d768c2923ef03f08350bdfdbba0b5018c",
+      "4021bdb4c61c867d966b76ded3902eac92df0a18d637faede1e6b144547da075",
+      "4449d218bab699fad2330546dc9721632af53ebd00fcba85b1732b6547bd8fba",
+      "5e30be9d0a6e4e1c33713640fe334e0cb35a5000bd98696552d6679db5f9f51b",
+      "b6dfca27bf4b7068af3ac2be65dc59c5555801275afa7d0124ebe49dab0c5bb0",
+      "d09f69806b62d5965f448658ca9eb0c0e088995aa53e09c98b6912456fafdfac"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no official-ID link record lands on this CCN"
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 2,
+     "record_ids": [
+      "537e01198aa0b4a5501643500a614edde02288677c7bc3894292124c63577874",
+      "68aee0caff16fdcf34f14dbc23a0b72916079dafdf0c2319a79b2ce6afa6f822"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "c40c1d28196c8ba77b9f658896ccaefe587901b5eeee7f26e3eb191606a72e0a",
+      "e1250607278a3f5a19db46aa3ee385d065562c666ff2c26c7b15b32503c67407"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504014",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "INLAND NORTHWEST BEHAVIORAL HEALTH",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 100,
+     "record_ids": [
+      "d45cdb22ebd57a26d6af5b4d41b36a3f9ec164afcacd790c4ef91229326aec37"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 9,
+     "record_ids": [
+      "0589c59eaf8d92f20e7ed2cd2305f3c7bc3f10314be0259f9e43c9ce32d97535",
+      "0904ca436c4db8a4c3a4252f41686acc261bdf6a131b0547232c18e3ead7c1e4",
+      "5c6a553aa726ba5940231279e839be068fc094b9e3da24f10d1704ba16f482c9",
+      "6d4413ee5b381827a8d8b43ab33a872b139b6e0fa059df1631938bde05b8a127",
+      "82ac37008b374a89735584c3e61d0b99f3d4ae3956ade642873bb2dc57263f2d",
+      "ca69dd91fdda6910ac3c152eede5176882096fe3bda83c125c0a171a8935492f",
+      "d16cb0466d4692696560c24c943f930ee5f5ce448bd29b277f82c456b2c43f9c",
+      "e9f245c305caa7f23f909542f15e20c1e508739f6779310f42f4e528ad950481",
+      "faed6c0460ef1de81e15a820c079fe7edc45af9f5c26bc873b57f986d404a877"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 1,
+     "record_ids": [
+      "0589c59eaf8d92f20e7ed2cd2305f3c7bc3f10314be0259f9e43c9ce32d97535"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "d618c2e05e66b44ef99ecdd46825251e1785281e2630d8d55ed2e602506aad1c"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 8,
+     "record_ids": [
+      "05cad0af95a25fe827825d1cedbf2162cb593f9013591458869f4b7b449b7908",
+      "2e2417d035705edb71116a58744e5a5c2f07235dd30e10e7e943e677b540dc15",
+      "5f1e4f2e2faadf206a58d08c66f9babfc056c7755d28b7984eb9a68376ac1859",
+      "849e84466240f1382dd23431b1afce53aaab4bb2fba359a5001d4a20c7cc071b",
+      "a685ea800184cfefafd1864f6adf382306a250416ca3399b995cc8d51e0e9577",
+      "b4f520f40d5cf2264b33da060330d28a84924c88090de7309d25e474da026646",
+      "c80f03ed201c8cb26255322784bea5dafafb60723511f1bc5dd33a76e152e2b0",
+      "e8363a9c8db933f02f0e6375080c897995516b6fe96c731a064bb655c92592b9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 10,
+     "record_ids": [
+      "0c633a349e8ca097280a771e70f46762f7dd1c0228e01bb7cef89378a4ab2064",
+      "0f2c9157a0862e4d2c41503d9f1f214edceb95de4cae5b401d20d7b929a397f2",
+      "36b10000921a5cb0662ec55be74cae213b4a340c1c540f2244a5cf43aac20dce",
+      "3f5647fe63b8f5edef6d1f4ed78b583e105100d9921095ae80d0de04e85e33e3",
+      "9af195047ad66fb3ea266cdb670270a7d31130059345edd153ad80ed977fc4a1",
+      "a04456cbdadf7cf3e00d2bac98017469d820e6fb733c20a81c17736cd05e97f8",
+      "bf560d51eabd0f6433ef45fca7bd3bc73070c3b4a75ef6bc79e46d4bf3323b19",
+      "c517cf2d23fecd854c11e14b0699f03f03b609340a34079fab0df36681482a8d",
+      "cb531b01fd90cfed603aa645fe5dd6e8d6822a880c68a8e784c31c574d1909f6",
+      "d21a1bb915f5ee2d4bd2bc95f11b47f69a81e61cb2e06913ca173b76f6b1a3d7",
+      "dbd41b5bc968cbc967f7f3e8d09cc208ce81ea52abee1cc2c2108699d047a5f1",
+      "f5a3dd0f5f35394863f06d3e42faf1592390101d83cd4df6fb803f416c86cb6f",
+      "fa4253e0af78bef7e80cc7bc09cfb5ba74ef35ced48bbbffdeb7f6b398002166"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 22,
+     "record_ids": [
+      "00d291e95e202188c8074c1ff8d899ff2a15dee971a9570a8a6dd2ffc270965d",
+      "324766b19f1749183dee66dd1a4ec016ef84a46be94b006bed6f5e1a46940e37",
+      "55fd3cb00d08ccc1b671113875faa36a4a7cb7a98ea38b2eac6e37ca2878c065",
+      "64884fcb56048a22a4f9d65d33b54c3fab78d15f6aceee5c6a0d01472139c077",
+      "6768b50741bc6e95e3a795e34a41e13e54110ea913c4470199633e03f5507edb",
+      "6a155cc2c74c633ad91e704c82a4a562e455be73f25c724c8e3e49cd4b24f6b8",
+      "6c0aed13394c9eced5fefcd91284ca8da14b93ba252acdfec86abb25d4e16e79",
+      "73927be3147ffa84008aa2f22639b98c5ea5c5ef6d555d00946b4cff397b84c4",
+      "7f44fd96d56fb1eaa578b36cc99065d43a07b93bd1ec515445205bdbcebaca9c",
+      "9caf9850e13386200f54f79af07bfdef2657deb3bda4f54a2b842cd381aa3f70",
+      "af016f168358c732f34c253c7fa899674885b8e76ad3db084eed612b32844f88",
+      "b2abb9172f63a1cca4c494580ab3a550625ab55f834fc522fc71c0067fde8409",
+      "b8469c5de0ec6fbd3dfa5f6ef3c767d89e74034404d5952f98a68e6e0001357a",
+      "b9b386bb0bf4453d8e03fb509bf1424e9009c10c31b062316626e0e6038605c0",
+      "b9c5dff9babb9bd3ef070bc4376a4f47541f71bf359b126d6c55eeff8b3002cd",
+      "bb948db01f7b12d1d627899f67ced850c96547067616439d910b4f37348d19dc",
+      "d702d465049262479abef3db4012f2da5b3b68622c6fce44680313a4631b1c92",
+      "d8165c0a187b62fee202d2ea16164a8c93859f9bc883feae314d470c8d55194f",
+      "e396e59b52c4370c0854ea7703e04bd4437081482e04cee940e0b73657c50ed6",
+      "e7c8dd5f24c1853045cd566a464da30312940a1f5db0c8f07da4b2466c3c90fe",
+      "f3ae959cc4f8481a7567ae4d9671c7d6e931580b2392b933377c4370f44c4b55",
+      "fcc569c118b6f63a359f34258b3cf6cf4028fcb0e6c88ea909fb5dcb2a03041f"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "af544cc6f72eb3ecb0ed490803ac6ddf5a6949afdf360e7c58ff82f200d4160c"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 1,
+     "record_ids": [
+      "057bf5770177212e5d2a49ba2275d9faf51b9834f95e2f21cd6602aa17de105a"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "7965947dc630a0c73a0b81d3c8bdca8ded64264df1aac628648efb7430f8ac8f",
+      "fb9a55827705fc41c631312423de147d7b681e40f86fd8309bb9f7381719cb70"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504015",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "SOUTH SOUND BEHAVIORAL HOSPITAL",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 108,
+     "record_ids": [
+      "eb599fb249505a8b856c78b6b7291f309a00737d1bbc9a2ca660a9af37b7db28"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 5,
+     "record_ids": [
+      "55f634bcfdb0b41bf29cc5a386de44e07b0dfbbe40049889daa6212105de3320",
+      "814a5ca8645ceca45de01557405f58161a5421e1654abb04d4470dd97058662b",
+      "9a686d73d8c9ed17c63c214f2120c1453848b9a9a070b2e8a72b1da3b64e459d",
+      "f60ca318d23d42069a572bc697116636123ed8e9ba9b913c9efa956e882f4af7",
+      "fdc0c6012b0a40ee9fd273093f61975eb8de87e0e52e5481284637bac66dc836"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no restraint or seclusion citation (A0154 to A0214) for this CCN in the WA QCOR extract"
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "76e84ed61dccacc8439c79638281f722f6a0e8454c25813c7b41a9c2f537f087"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 3,
+     "record_ids": [
+      "2b3e1a758d37eff762b10333018a7e7b42c2f12598b3839bee8c87d09a589624",
+      "acbff405a831f1a91504043bc80728ad579f7a77b7667217d9e75cdd0b30d623",
+      "dbb641ac431b3093df5275d2e56f039b3659155a6c7394a561524de0ab37d5fa"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 2,
+     "record_ids": [
+      "134cf03db5b07b83d0f2248c15c232aeffce1b525b12463a68ca458dbb7f44b1",
+      "6c1f1c74373efb07fa1073879fd9522be31c6162503ea8e7faed332c7db23a99",
+      "851dd9584ceaf624c868e568867977ba22dc4dfd132f67f7682edab8f712e113",
+      "d931a01ca0a07324a4766849bc0c26a7daab5c39d9038d223fa73b619fe7e5be"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 20,
+     "record_ids": [
+      "0d0038b68f077f20812f221ed7f2e4c85e1bef87b371970c3fb58ca65a6a584b",
+      "1388ee69ce689caa23b1dc035c1b470c459a09c43d557f8bb98245c8c8f435fa",
+      "22f5035859176b17faeacc379c7b100eb746120c5564c1d94a6522b728f4a9dc",
+      "3c84edaf810a1c4d8b01dfce8cb91b5c71a71a1568d11f56b145c06d2f2a2345",
+      "534381796d4d60ace198d54c2ab73cc4ab26b4d53c6daf42fda07abecbcd164f",
+      "587c9fb702fbbd241d86dda82e20e2a95b4799b2852e606ec70a943c62eab74a",
+      "738094f69182686afc97eb84c48e9d2fbda5b41423e0414513c5dc9160c6b653",
+      "81c1498e434228f629e9a2637b2afefbc3e458edcdbbb4292e29aa44db8580bc",
+      "8fe3d2bc096208ea5383f7a1ee8c4d161f37a9a4e266c13b935c52abb84384b0",
+      "a5e8ac0ff956f7eaea38d0a6a85e55ad9489e63a9379fcc525218e659690c047",
+      "b1adf88c177440cd88e78d64c9c97ffa980d57e149a94dd8dad983e74c1f044e",
+      "bc5c20bbdd87798ca0489eae833001d0e35fe01ee6aa78df9ab78d97ff3d7416",
+      "bc8a621bd90809673e7d14181895757e45cae779041cae45283dbda40fd7ec7c",
+      "ce1338ef65ed58b5823efc33e80157b9cc8febcc9c0fb80e52043ef3d835ecd8",
+      "d44509100c958988405371191fb449c302f431fe482cec000ee65e9d6e8d74dc",
+      "d572506f7f877911d4b079623c61f35341a0272eede1a21edd5b96c65df9d454",
+      "d8757ea61aed356b280c232dfb9684457af4a4b6543a10a2e03e3b52b8493649",
+      "d88d549278742319cfdf2799a820dd8d2d4d3b6b1ae0c1469c9a3a8b13e51af9",
+      "f5198192bc182637668c0a9704d355d8c547508869d9f85e84d4c69d5eda9b8d",
+      "fe8a47dd6021243ac034cf8b97b4ea15bc9c2685bcf92288ca688643fcd208bd"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "350d4b99f805fb26d523385ef0a23a422292f07c5fa2fd3fe2a8c231e492337d"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "1a8171d3f7898ea77d5e99e1fe7ae7537d7a3f4a5083044d882e7dd97ddf05e5",
+      "c3b610abd910fdd200cb49f9b083c3b24c6e18f8dcc84d102777267339094608"
+     ],
+     "blank_reason": null
+    }
+   ]
+  },
+  {
+   "entity_id": "504016",
+   "kind": "psychiatric hospital",
+   "name_as_listed": "WELLFOUND BEHAVIORAL HEALTH HOSPITAL",
+   "in_findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "cells": [
+    {
+     "vector": "beds",
+     "field": "psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)",
+     "value": 120,
+     "record_ids": [
+      "34be777e079ef2980cc4837fcab93aa0abade49bd273ad6928e0eb2c9d6b982b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)",
+     "value": 5,
+     "record_ids": [
+      "522fc39e9cbaff683a17c7d44b3c4a2ac571e59a22d5c079d91a5d40ddb8daf9",
+      "7fc688ef5310fa479ab93a864ddf4f747c3930a92d27c9a14c626c5e181f1da3",
+      "d4a05a2bdb17423496aa4b8e876c4ce9380542f005a87c1bec2eb0d85db2d74b",
+      "f2d643a1e0582013e849566ec8aee2cd9569d9112da82733c86e7ed5b636940a",
+      "facbb89b027f7e80af84743f3155fe678cc22b90789f39bf25ccbbc08497f34b"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "citations",
+     "field": "QCOR restraint or seclusion citations (tags A0154 to A0214)",
+     "value": 1,
+     "record_ids": [
+      "522fc39e9cbaff683a17c7d44b3c4a2ac571e59a22d5c079d91a5d40ddb8daf9"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "quality",
+     "field": "rows in the CMS psychiatric quality file (IPFQR)",
+     "value": 1,
+     "record_ids": [
+      "c46682d0ce4a2517ea862192b58e236a8c1ac01bc9ad1672420e20cdf39475d8"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "organization owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 2,
+     "record_ids": [
+      "7e3d212313d3d54f9118df5e6b2c8014f8269089af55054ce2d7944d71df918e",
+      "a292992a9fe13217e023e9081d6f501f8ee08c64e935100fd35734b7815315d1"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "ownership",
+     "field": "individual owners in the CMS owner file (distinct owner PAC IDs)",
+     "value": 4,
+     "record_ids": [
+      "25273d9841c7fc181caa643a2c8d52bc7e93d61a9904575a862b18de1c3b3bc1",
+      "31946461fb27c2e286f922b6762b6aeb1349becc2b8436c533e9a591349b7dfb",
+      "7587b6fa9de113aa7f8c9ac8040c8a0125efe725ac53c2646b2c3f72ba2099f3",
+      "a443bb7f8e8a485a02d1fd4d059bfcca9a701f7a667bbdc5e6e58037a82d9690",
+      "a8f73537b9747b93e7f185a82c72140caef33fd76e594539f00ef08c005e1ebe",
+      "b3be8e3ee00e179b59aab533da309025f9c7cf5e4fd24bd436647d186a9b80dc",
+      "f49050fc1d80ac1e30cf17ae4da8daca71fb7ef1159444a303233f2f5758a7c3"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "prescribers",
+     "field": "prescribers linked by official ID (distinct NPIs)",
+     "value": 59,
+     "record_ids": [
+      "06b6519ae8940f7a4d13f0c456dc181dde1d9dc0bd7596a92762bcc5345817ca",
+      "082214a6cc5c4d7fae62ca1cfa848dac065181223e9379e8caf8393d1353ef89",
+      "1063443e944080c3111f1c667ffa4d385d03329c8b4a25152876f19a5fa0462b",
+      "109d19211637c2f9e2ad85937da8f88a9ab76598a725f06368ef4fb0df7c1a14",
+      "18bad28f00974cb98024977c2602bccb63fb4f649f0104be98af8575985c9df9",
+      "1af5d5ee93488d18a79ca610f3fed5e5e7e0b9ceea5b2d28d3bb68f53afb1f90",
+      "1e4ee331c26b4869d3f543e7fa35cc95d80596eb66733968ea0072aba2868993",
+      "22c1d2a2ac330eee999f7b389f960be9c0b5690643916fa229f17d711cba4316",
+      "236a299c3d239a7eca79f4c58d151158299374ff752261ece05c3831d7f15ba4",
+      "26e53b50a6b26639c814ba5319ce23c1a3d42c4916a30d1f40db05ea9530338a",
+      "2a1e69fe173fee9aba70d5b03f20bb57798cf4d087187417fdd4615bd8a8d767",
+      "2c173622e8f3455eed713dd51acafc2e81bee56264720bcc73d5696c4b461fec",
+      "3026474b75d52a0d0e02b0d6031cce11a6c7f91e791416472b78f579f14d10aa",
+      "30406c3b8ba1a91058f7dc159671ef3e1a623fc53e2fbbf3a2a05405614a0691",
+      "37aaba57620f233831979cc5b51a8b723f84f9d10ac9deadd2034da2c7c592db",
+      "3b2b6ac5a08af01034c1c70c89f956ad8a698e9692f6a794e3ddda9fc62f0d05",
+      "3d50a93738d9b6b15978116816846f500597f18dc7c917b256ec7d7052280d78",
+      "40325f7a33c7a061f7a499fca9ff8d0492b49391451a4621ebfcbb22af71fead",
+      "40ca13efcd0686d74727219302393cb131280799f21766b5b05b6c45a1e61016",
+      "46d74474ec22a5469a80a96beaf56e914dd1f34813ca658533ef0af2762b38b0",
+      "491c2342206244b7da2ff11fcc6a2919cb1a06e3b36a6c248846aac75041ba76",
+      "4fc18e9f1a5f9cc8994e0db8922d2eb36a6ab57868d07d99afda1c304b0deab4",
+      "52fd2469f9391cb89dc53c6b68d5ae2b7f8ae26e0387c4d18560ccae76ac95c7",
+      "551bb3e3690e8182ab97d4d40ca3b63952991c09e4248c581fc7a3266ea44339",
+      "58770b1c6fb0f3f5d86059024de6f53e8d8b5eb8b00ae86d6fa9e532fdcb57dc",
+      "5c2b8bec536bc385382fcba9bea04d733c5d422b7ca6fe12a1bbebc75eee84c2",
+      "5d1e45be9c3284e8b162ef88a7ff724504cebfc0122fb430007958c66999fd56",
+      "65c240cfb34e4715e190e1e1023ad05f968dc0e25375086e4fbd769ce00f28f0",
+      "69cb3abc4f4582103b28f28e683eaaf2e50994390dab1d2f388fb0850aff00cb",
+      "6f585af4aef18774bda6e0ad94d17ad948e94a2f97594b18df040e034f8b156c",
+      "846a29761c8ffa4a9885235165d33b59d4b3a8643eaa36a6b240f7d1a53487ca",
+      "86d4440fcfc31a0d8bd27565eef205d9f6bbf7b17aea579c044492a77abb02d7",
+      "878b6079d74dbc5588c4d7c4f14bf312dfec05d6965748006ccfaddef710a072",
+      "88e422d522423d009ec636a14033dd1a6cbddface3fc681f33ae154b6665d68a",
+      "8b58c20b4093446f1da4fc7c54b8db712f00ffc0db659e0552d60d6d13fb7171",
+      "955c618ed6fa413e1461e833ae2a9eb0a6afce92e3a9a97fda5769c139fd84ea",
+      "9a501ad766b783857f51989dea973247c6014eced0935b52126b23263b9f2d15",
+      "9c00ce5652dc937f8d7f2a431a8609eee266b29261fa0193fdf48420d292f891",
+      "a6d5c7c1ddd024aa3c6e8cc530f62c83bd07e031d60e8bdef419005a12e28592",
+      "a7fd15ed9422a50d3c71d216e17003d03febe24bd92e3f2ca885b45d579942a1",
+      "af375e173d652158e84cee8956dd058e11d83c37b583d58931f5a86e094c9365",
+      "b073e8ed3b8c59eba9df6017f7e8c0efb8616112bb352840accdce2e85ed5a9e",
+      "b0a5539cbe4acc50592e080437b6a789fc06b31ffafb4a90c68e516c243b41e3",
+      "b5d71482ba35f2c886f8e2abb864932b77ba3ae1afd34db510837c161ce97aa4",
+      "ba1acfa5d08e2352a39a17ec49ef23309c42140e78539d11747d3abe61f0fe57",
+      "ba79222ba13b54540c6a7971e100592c22cb1a2d5a8a1b71876fe5af75f7027d",
+      "c39518ecc952b1dfbde7b8afe138dd2292c298544fecfc847eafe889b2ebb378",
+      "c8092c2876946d4eae33582236e6f584daa0491a8838b165fc87a207f643db2b",
+      "cab28f829f76702345fde0c0d9f2c685ca55f382667a2d90e8ed26543cc080b1",
+      "cff6c2321b6fe59ce1309feaa4c0d482005357c827e09cab2fb135e2a3cb7211",
+      "d5939ef0a0f986a61e7e4fe7f4619e0a5aaabb18f23c8d899500b966dc9f7490",
+      "d83227556300cc6865d8da92719bcb7a6722ded8a837f82cf81c2d9f10f8000c",
+      "d8f4c5f98965a9f2d22b984d21674798a5c002c9e1a2ab8d38b98f143a200948",
+      "dcedf08352eb8605b76f726438252e75ffefc40f59ff43dae6079e75ea9b7b0f",
+      "e9f07324e7e8fd702fccf8c491296fd3cddcc780b0d54d224bfa59a91eb88db9",
+      "ea5b807b716f4ed2b70a4e4afa9a34daf5c62157ce843001d0d7c5a02be7cf51",
+      "ec091654ba88483590afd0d3ca3bb92cb53c7a346668b7885a60f5b0ce001ab9",
+      "f2785702109864bd2bf54b2fd729c30ffd7e2710898d313df47b38fd5def9180",
+      "f309a26e42ba16833ce832d323a15aa757dd990110e51cf704bfc26840746d7e"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "exclusions",
+     "field": "linked prescribers on the federal exclusion list (distinct NPIs)",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no prescriber linked to this hospital is on the exclusion list (checked by NPI)"
+    },
+    {
+     "vector": "money",
+     "field": "FY2024 Medicare cost reports held (HCRIS)",
+     "value": 1,
+     "record_ids": [
+      "856b14d61c40ff883871faa50cc77681c7190e4d50349f841b141a8d544b315a"
+     ],
+     "blank_reason": null
+    },
+    {
+     "vector": "oversight reports",
+     "field": "Disability Rights Washington reports that name the hospital by its exact CMS name",
+     "value": 0,
+     "record_ids": [],
+     "blank_reason": "no Disability Rights Washington report in the index names this hospital by its exact CMS name"
+    },
+    {
+     "vector": "provider numbers",
+     "field": "NPPES organization provider numbers (T68) tied to the hospital through a CMS enrollment row",
+     "value": 1,
+     "record_ids": [
+      "e3fe6102678b1063e27a2f2452894ad149e562505fed997b653a657c9dba1d64",
+      "e9de623382ea92ee159fd4c47dad3bd6880e669ca730688522407404b10196e6"
+     ],
+     "blank_reason": null
+    }
+   ]
+  }
+ ],
+ "finding_ccns": {
+  "export.mh.psych_hospital_terminated_health_safety": [
+   "504003",
+   "504010"
+  ],
+  "export.mh.psych_unit_no_ipf_quality_row": [
+   "500002",
+   "500003",
+   "500011",
+   "500016",
+   "500026",
+   "500037",
+   "500041",
+   "500044",
+   "500050",
+   "500088",
+   "500108",
+   "500139",
+   "501329",
+   "501334",
+   "501338"
+  ],
+  "export.mh.deemed_psych_hospital_survey_not_disclosable": [
+   "504002",
+   "504004",
+   "504008",
+   "504009",
+   "504012",
+   "504013",
+   "504014",
+   "504015",
+   "504016"
+  ],
+  "export.mh.active_psych_no_ipf_quality_row": [
+   "014013",
+   "014019",
+   "044013",
+   "044024",
+   "044025",
+   "054083",
+   "054114",
+   "054161",
+   "104041",
+   "104085",
+   "104087",
+   "104088",
+   "134018",
+   "134019",
+   "144039",
+   "154021",
+   "154068",
+   "154072",
+   "15J200",
+   "174016",
+   "184013",
+   "184018",
+   "194122",
+   "194123",
+   "224048",
+   "234047",
+   "234048",
+   "234049",
+   "234052",
+   "244016",
+   "244019",
+   "264028",
+   "294004",
+   "324015",
+   "344037",
+   "364038",
+   "364067",
+   "364069",
+   "364070",
+   "374017",
+   "394038",
+   "394047",
+   "394061",
+   "394063",
+   "394064",
+   "394065",
+   "404010",
+   "424013",
+   "424015",
+   "444033",
+   "454064",
+   "454090",
+   "454162",
+   "464016",
+   "49J300",
+   "524046",
+   "524047",
+   "534001"
+  ]
+ },
+ "pairs": [
+  {
+   "findings": [
+    "export.mh.active_psych_no_ipf_quality_row",
+    "export.mh.deemed_psych_hospital_survey_not_disclosable"
+   ],
+   "ccns": [],
+   "hospitals_in_both": 0
+  },
+  {
+   "findings": [
+    "export.mh.active_psych_no_ipf_quality_row",
+    "export.mh.psych_hospital_terminated_health_safety"
+   ],
+   "ccns": [],
+   "hospitals_in_both": 0
+  },
+  {
+   "findings": [
+    "export.mh.active_psych_no_ipf_quality_row",
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "ccns": [],
+   "hospitals_in_both": 0
+  },
+  {
+   "findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable",
+    "export.mh.psych_hospital_terminated_health_safety"
+   ],
+   "ccns": [],
+   "hospitals_in_both": 0
+  },
+  {
+   "findings": [
+    "export.mh.deemed_psych_hospital_survey_not_disclosable",
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "ccns": [],
+   "hospitals_in_both": 0
+  },
+  {
+   "findings": [
+    "export.mh.psych_hospital_terminated_health_safety",
+    "export.mh.psych_unit_no_ipf_quality_row"
+   ],
+   "ccns": [],
+   "hospitals_in_both": 0
+  }
+ ],
+ "T78": [
+  33,
+  32,
+  21,
+  18,
+  8,
+  9,
+  8,
+  0,
+  33,
+  6,
+  16
+ ],
+ "T79": [
+  0,
+  0,
+  0,
+  0,
+  24,
+  24,
+  24,
+  24,
+  0,
+  0,
+  0
+ ],
+ "T80": [
+  33,
+  363,
+  6,
+  0,
+  0
+ ],
+ "hospitals_in_more_than_one_finding": [],
+ "cell_values_by_ccn": {
+  "500002": [
+   16,
+   25,
+   4,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500003": [
+   15,
+   23,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500008": [
+   114,
+   21,
+   0,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   1
+  ],
+  "500011": [
+   21,
+   46,
+   6,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500015": [
+   58,
+   28,
+   3,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500016": [
+   21,
+   29,
+   3,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500024": [
+   18,
+   89,
+   3,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500026": [
+   25,
+   72,
+   1,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   1
+  ],
+  "500027": [
+   22,
+   24,
+   6,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500030": [
+   20,
+   25,
+   3,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500036": [
+   30,
+   17,
+   4,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   1
+  ],
+  "500037": [
+   15,
+   45,
+   2,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   1
+  ],
+  "500041": [
+   20,
+   27,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500044": [
+   38,
+   25,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   1,
+   0
+  ],
+  "500050": [
+   14,
+   27,
+   4,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   1
+  ],
+  "500051": [
+   37,
+   6,
+   2,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500054": [
+   48,
+   25,
+   6,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   1
+  ],
+  "500064": [
+   68,
+   36,
+   5,
+   1,
+   null,
+   null,
+   null,
+   null,
+   1,
+   1,
+   1
+  ],
+  "500088": [
+   19,
+   28,
+   5,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500108": [
+   20,
+   36,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "500139": [
+   10,
+   61,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "501329": [
+   10,
+   10,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "501334": [
+   10,
+   54,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "501338": [
+   10,
+   67,
+   0,
+   0,
+   null,
+   null,
+   null,
+   null,
+   1,
+   0,
+   0
+  ],
+  "504002": [
+   133,
+   32,
+   4,
+   1,
+   5,
+   10,
+   43,
+   0,
+   1,
+   0,
+   1
+  ],
+  "504004": [
+   287,
+   71,
+   15,
+   1,
+   0,
+   3,
+   41,
+   0,
+   1,
+   1,
+   1
+  ],
+  "504008": [
+   32,
+   0,
+   0,
+   1,
+   7,
+   7,
+   62,
+   0,
+   1,
+   1,
+   1
+  ],
+  "504009": [
+   68,
+   6,
+   0,
+   1,
+   1,
+   25,
+   36,
+   0,
+   1,
+   1,
+   1
+  ],
+  "504012": [
+   115,
+   102,
+   6,
+   1,
+   6,
+   2,
+   13,
+   0,
+   1,
+   0,
+   1
+  ],
+  "504013": [
+   59,
+   53,
+   7,
+   1,
+   9,
+   7,
+   0,
+   0,
+   2,
+   0,
+   1
+  ],
+  "504014": [
+   100,
+   9,
+   1,
+   1,
+   8,
+   10,
+   22,
+   0,
+   1,
+   1,
+   1
+  ],
+  "504015": [
+   108,
+   5,
+   0,
+   1,
+   3,
+   2,
+   20,
+   0,
+   1,
+   0,
+   1
+  ],
+  "504016": [
+   120,
+   5,
+   1,
+   1,
+   2,
+   4,
+   59,
+   0,
+   1,
+   0,
+   1
+  ]
+ },
+ "cell_record_counts_by_ccn": {
+  "500002": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500003": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500008": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "500011": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500015": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500016": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500024": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500026": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "500027": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500030": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500036": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "500037": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "500041": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500044": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "500050": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "500051": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500054": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "500064": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   2
+  ],
+  "500088": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500108": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "500139": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "501329": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "501334": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "501338": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "504002": [
+   1,
+   32,
+   4,
+   1,
+   5,
+   16,
+   43,
+   0,
+   1,
+   0,
+   2
+  ],
+  "504004": [
+   1,
+   71,
+   15,
+   1,
+   0,
+   8,
+   41,
+   0,
+   1,
+   1,
+   2
+  ],
+  "504008": [
+   1,
+   0,
+   0,
+   1,
+   7,
+   7,
+   62,
+   0,
+   1,
+   1,
+   2
+  ],
+  "504009": [
+   1,
+   6,
+   0,
+   1,
+   1,
+   28,
+   36,
+   0,
+   1,
+   1,
+   2
+  ],
+  "504012": [
+   1,
+   102,
+   6,
+   1,
+   6,
+   5,
+   13,
+   0,
+   1,
+   0,
+   2
+  ],
+  "504013": [
+   1,
+   53,
+   7,
+   1,
+   9,
+   7,
+   0,
+   0,
+   2,
+   0,
+   2
+  ],
+  "504014": [
+   1,
+   9,
+   1,
+   1,
+   8,
+   13,
+   22,
+   0,
+   1,
+   1,
+   2
+  ],
+  "504015": [
+   1,
+   5,
+   0,
+   1,
+   3,
+   4,
+   20,
+   0,
+   1,
+   0,
+   2
+  ],
+  "504016": [
+   1,
+   5,
+   1,
+   1,
+   2,
+   7,
+   59,
+   0,
+   1,
+   0,
+   2
+  ]
+ },
+ "value_sums": [
+  1701,
+  1129,
+  91,
+  18,
+  41,
+  70,
+  296,
+  0,
+  34,
+  6,
+  16
+ ]
+}
