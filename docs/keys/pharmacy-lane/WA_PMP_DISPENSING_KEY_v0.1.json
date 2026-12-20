@@ -1,0 +1,522 @@
+{
+ "key_id": "export.key.pharmacy-lane-wa-pmp-dispensing",
+ "key_version": "0.1",
+ "written": "2026-12-20",
+ "written_before_run": true,
+ "status": "Answer key for the pharmacy lane's WA Prescription Monitoring Program dispensing release v1: WA DOH's public use data (data.wa.gov 8y5c-ekcc), human dispensations only, summed by quarter, NDC, DOH drug class and schedule, with MME sums, and each NDC's FDA record. Values from wa_pmp_recount_v1.py (separate code, separate server queries): totals by quarter, by quarter, class and schedule, and by quarter and the human/animal flags, which agree with each other to the last decimal (S01). Written before the builder existed.",
+ "decided": {
+  "step_go": "Alexander, card 2026-12-20 03:16 UTC, 'Add it, held as state totals', answering 'Add WA's public PMP dispensing data to the pharmacy lane as a new step?'. The option read: 'Key first, then WA dispensing by quarter, DOH drug class, schedule and NDC (human only), with MME sums. Totals and query receipts held; not the ~150M raw rows.'",
+  "source_found_by": "The mental health thread found the dataset after Alexander said 'You have HUD. You have Socrata now.' (2026-12-20 03:06 UTC). Pulling it is the pharmacy lane's job; the mental health bundle pins the release later.",
+  "human_only": "Only records DOH flags human = 'y'. Animal and unflagged records are counted in the flag file and nowhere else.",
+  "drug_class_rule": "DOH's drugclass and schedule are shown as DOH prints them. lane_groups uses the same FDA rule as MEDICAID_SDUD_KEY_v0.1 (FDA Established Pharmacologic Class terms on the NDC's FDA record, never a drug name), so the two releases join by NDC on one rule. Alexander's call to change.",
+  "no_scores": "No rank, score, ratio, per-capita or per-day figure, and no verdict word. Numbers side by side as DOH's server summed them."
+ },
+ "inputs": {
+  "dataset": "WA DOH 'Prescription Monitoring Program (PMP) Public Use Data', https://data.wa.gov/resource/8y5c-ekcc.json (Socrata SoQL, server-side group-by sums). Attribution: Washington State Department of Health. Posting frequency quarterly; DOH's stated period 2012Q1-2026Q2.",
+  "metadata_pin": {
+   "rowsUpdatedAt": 1792782930,
+   "utc": "2026-10-23T19:15:30Z",
+   "rule": "the builder reads the dataset's metadata before and after its queries; both must show this rowsUpdatedAt, or nothing is published"
+  },
+  "recount_raw_responses_sha256": {
+   "recount-dataset-metadata.json": "f10235b78f17d093d04cd6714e0accd601958e67be6856267db39fa0730a9368",
+   "recount-by-quarter-human-animal.json": "22e6923cf19bcbdbea3a932712e301ada3391eafe954c1dab317b23f7c91e08d",
+   "recount-human-by-quarter.json": "12bf3ec55009910f373d06ed6b9635078ab44542951d30ee6f706645a56005d6",
+   "recount-human-by-quarter-class-schedule.json": "7c52f51f3e7183ddd20d5c48f3715b14c2da96b8dd76fb87e0f3504f72cf6724",
+   "recount-human-distinct-ndc.json": "b6660fc1d09d9f944409962591337b9a3702ffc8ebb319abcc3ce21991f39188",
+   "recount-dataset-metadata-after.json": "f10235b78f17d093d04cd6714e0accd601958e67be6856267db39fa0730a9368"
+  },
+  "fda_ndc_directory": {
+   "ndctext.zip": "sha256 a5e2de6ae618118d0cb6a2a27f5886a99abb48b31d950c5aab5202ff905219f1 (held, pharmacy-lane/raw-inputs/2026-12/fda-ndc/)",
+   "ndc_excluded.zip": "sha256 9eca8bc2d7e0f956c94cefb97142f6d9e7ce043b6da0ca5b2e2629c1db10ae58 (held, same folder)"
+  },
+  "sdud_wa_2024_for_reference_only": "pharmacy-lane/wa-2026-12-v1/medicaid-sdud/wa-medicaid-sdud-2024-by-ndc.csv sha256 5e7f0d8d4c84906531d2e5be7a798306112b14ad3b8ddfa7cda0bc311c402599",
+  "credentials": "SOCRATA_KEY_ID / SOCRATA_KEY_SECRET from the environment as basic auth, never written; the site also answers without them"
+ },
+ "definitions": {
+  "record": "one row of DOH's dataset: one dispensation as DOH publishes it (DOH: 'A sequential number assigned to each prescription record')",
+  "sums": "records = count(*); quantity, dayssupply, totalmme = DOH server sum() over the group, printed exactly as the server returns it (trailing zeros dropped). records_with_totalmme = count(totalmme), the records whose MME DOH filled. A sum over a group with no values is blank, never 0.",
+  "mme": "DOH: 'Total Morphine Milligram Equivalent (MME) for drugs identified as opioids. Calculated as (strengthperunit*quantity*mmefactor).' DOH's figure, summed; never recomputed.",
+  "ndc_11": "DOH's ndc as printed (DOH: valid entries are 11 characters). FDA package codes become 11 digits by zero-padding each part to 5-4-2, as in MEDICAID_SDUD_KEY_v0.1.",
+  "fda_record": "listed package file first, then the excluded package file; the first record of an NDC wins; product joins by PRODUCTID within the same pair. Values: listed, excluded, none.",
+  "groups": {
+   "fda_epc_opioid_agonist": [
+    "Opioid Agonist [EPC]",
+    "Partial Opioid Agonist [EPC]",
+    "Opioid Agonist/Antagonist [EPC]",
+    "Partial Opioid Agonist/Antagonist [EPC]",
+    "mu-Opioid Receptor Agonist [EPC]"
+   ],
+   "fda_epc_opioid_antagonist": [
+    "Opioid Antagonist [EPC]"
+   ],
+   "fda_epc_antipsychotic": [
+    "Atypical Antipsychotic [EPC]",
+    "Typical Antipsychotic [EPC]"
+   ]
+  },
+  "group_membership": "an NDC is in every group one of whose terms FDA prints in its PHARM_CLASSES; groups overlap and are never added together",
+  "blank_values": "a group column DOH left empty is an empty field, kept as its own row, never filled or merged"
+ },
+ "outputs": {
+  "wa-pmp-dispensations-by-ndc-quarter.csv": "yearqtr, ndc, drug, genericdrugname, drugclass, schedule, longshortacting, records, records_with_totalmme, quantity, dayssupply, totalmme, fda_record, fda_pharm_classes, lane_groups; one row per distinct combination of the first seven columns among human records; sorted by those seven columns",
+  "wa-pmp-dispensations-by-class-quarter.csv": "yearqtr, drugclass, schedule, records, records_with_totalmme, quantity, dayssupply, totalmme; computed from the NDC file by exact decimal sums; sorted by the first three columns",
+  "wa-pmp-records-by-quarter-and-flag.csv": "yearqtr, human, animal, records; every record of the dataset, human or not; sorted by the first three columns",
+  "lane-result.json": "graded values, traps, measured reference values, inputs",
+  "README.md, SHA256SUMS, tools/, reference/": "the builder, the recount, this key, the dataset metadata as read"
+ },
+ "expected": {
+  "M01_dataset_pin": {
+   "id": "8y5c-ekcc",
+   "rows_updated_at": 1792782930,
+   "unchanged_during_build": true
+  },
+  "P01_records_by_flag": {
+   "all": 150273993,
+   "animal_y": 2031791,
+   "both": 0,
+   "canonical_sha256": "daa7951b621b4e995da6670f8c0b00378ad266754800d252586a075c24c9c637",
+   "human_y": 148144129,
+   "neither": 98073,
+   "rows": 168
+  },
+  "P02_quarters": {
+   "first": "2012Q1",
+   "last": "2026Q2",
+   "missing_between_first_and_last": [
+    "2025Q3"
+   ],
+   "present": 57
+  },
+  "P03_human_by_quarter_records_quantity_dayssupply_totalmme": {
+   "2012Q1": [
+    "2856504",
+    "172891634.149",
+    "54615140",
+    "1472943630.1032"
+   ],
+   "2012Q2": [
+    "2843045",
+    "171717994.654",
+    "54723776",
+    "1471920687.8416"
+   ],
+   "2012Q3": [
+    "2779623",
+    "165095081.079",
+    "54146643",
+    "1457892771.8671"
+   ],
+   "2012Q4": [
+    "2872782",
+    "177782691.591",
+    "55498777",
+    "1477929258.9737"
+   ],
+   "2013Q1": [
+    "2820456",
+    "176780050.265",
+    "54281740",
+    "1868008858.8775"
+   ],
+   "2013Q2": [
+    "2757085",
+    "168925722.747",
+    "54011095",
+    "1828498925.0677"
+   ],
+   "2013Q3": [
+    "2724588",
+    "162940924.789",
+    "53768589",
+    "1810549904.911"
+   ],
+   "2013Q4": [
+    "2760291",
+    "170675979.664",
+    "55399354",
+    "1794011132.248"
+   ],
+   "2014Q1": [
+    "2720465",
+    "166297512.483",
+    "55871876",
+    "1713325764.7266"
+   ],
+   "2014Q2": [
+    "2749836",
+    "162141680.047",
+    "57100683",
+    "1705406883.975"
+   ],
+   "2014Q3": [
+    "2814645",
+    "165548805.641",
+    "58721443",
+    "1783548970.91"
+   ],
+   "2014Q4": [
+    "2828695",
+    "175627542.179",
+    "59235482",
+    "1820463036.81"
+   ],
+   "2015Q1": [
+    "2968282",
+    "187092287.613",
+    "62082841",
+    "1846549900.0071"
+   ],
+   "2015Q2": [
+    "2966176",
+    "186190234.142",
+    "63139696",
+    "1929562440.1554"
+   ],
+   "2015Q3": [
+    "2925112",
+    "179728701.405",
+    "62677973",
+    "1881489599.7326"
+   ],
+   "2015Q4": [
+    "2919376",
+    "179463917.185",
+    "62262903",
+    "1797707862.584"
+   ],
+   "2016Q1": [
+    "2923459",
+    "180690153.447",
+    "61790706",
+    "1740425862.3984"
+   ],
+   "2016Q2": [
+    "2846259",
+    "174027766.445",
+    "61549891",
+    "1695591307.3592"
+   ],
+   "2016Q3": [
+    "2762996",
+    "164680846.15",
+    "60023767",
+    "1612094851.1267"
+   ],
+   "2016Q4": [
+    "2827075",
+    "172701047.103",
+    "60483912",
+    "1589189949.17"
+   ],
+   "2017Q1": [
+    "2804625",
+    "171925708.06",
+    "59499595",
+    "1517925634.365"
+   ],
+   "2017Q2": [
+    "2740494",
+    "162604367.741",
+    "59388014",
+    "1470127509.537"
+   ],
+   "2017Q3": [
+    "2580792",
+    "150759573.611",
+    "56615540",
+    "1359364930.62"
+   ],
+   "2017Q4": [
+    "2615114",
+    "153555580.796",
+    "56698878",
+    "1329342192.375"
+   ],
+   "2018Q1": [
+    "2616971",
+    "153859636.457",
+    "56201601",
+    "1120214881.119"
+   ],
+   "2018Q2": [
+    "2561706",
+    "144096900.673",
+    "55733725",
+    "1157911033.709"
+   ],
+   "2018Q3": [
+    "2493994",
+    "138365071.082",
+    "54447697",
+    "1068108668.0119"
+   ],
+   "2018Q4": [
+    "2550168",
+    "142196110.551",
+    "55162690",
+    "1067220637.578"
+   ],
+   "2019Q1": [
+    "2448521",
+    "135788814.859",
+    "52445137",
+    "1058300659.789"
+   ],
+   "2019Q2": [
+    "2459434",
+    "133134625.769",
+    "53351785",
+    "1041972819.25"
+   ],
+   "2019Q3": [
+    "2419503",
+    "128661507.779",
+    "52980135",
+    "999459523.14"
+   ],
+   "2019Q4": [
+    "2464812",
+    "132925693.558",
+    "53778898",
+    "989977609.2571"
+   ],
+   "2020Q1": [
+    "2418571",
+    "131296855.923",
+    "53694543",
+    "934381344.37"
+   ],
+   "2020Q2": [
+    "2220846",
+    "121094506.4283",
+    "51678837",
+    "904927329.734"
+   ],
+   "2020Q3": [
+    "2355325",
+    "124180514.8334",
+    "52751579",
+    "924225594.1781"
+   ],
+   "2020Q4": [
+    "2363971",
+    "124840007.0522",
+    "53376951",
+    "908669443.5165"
+   ],
+   "2021Q1": [
+    "2319126",
+    "120546545.3836",
+    "52276608",
+    "856999957.586"
+   ],
+   "2021Q2": [
+    "2365519",
+    "123046034.8251",
+    "53383480",
+    "868874827.3175"
+   ],
+   "2021Q3": [
+    "2349985",
+    "122788987.637",
+    "53605601",
+    "845610062.801"
+   ],
+   "2021Q4": [
+    "2353437",
+    "126015306.3465",
+    "54642883",
+    "814590927.9345"
+   ],
+   "2022Q1": [
+    "2369887",
+    "126196232.5277",
+    "55516200",
+    "782581740.7325"
+   ],
+   "2022Q2": [
+    "2412614",
+    "128149784.31",
+    "56326380",
+    "783996007.526"
+   ],
+   "2022Q3": [
+    "2395797",
+    "126022704.7136",
+    "56073496",
+    "778843537.828"
+   ],
+   "2022Q4": [
+    "2367148",
+    "123846391.5592",
+    "54553299",
+    "766834954.9585"
+   ],
+   "2023Q1": [
+    "2362209",
+    "121216541.9733",
+    "54350865",
+    "742812798.9955"
+   ],
+   "2023Q2": [
+    "2388497",
+    "122279818.7777",
+    "55216263",
+    "742576917.333"
+   ],
+   "2023Q3": [
+    "2387910",
+    "124280249.0321",
+    "56278270",
+    "713711425.886"
+   ],
+   "2023Q4": [
+    "2422181",
+    "126664612.5422",
+    "57021960",
+    "716959866.218"
+   ],
+   "2024Q1": [
+    "2445907",
+    "126003836.7861",
+    "57497243",
+    "690044542.2646"
+   ],
+   "2024Q2": [
+    "2481759",
+    "127180652.6104",
+    "58911656",
+    "691894479.7432"
+   ],
+   "2024Q3": [
+    "2491590",
+    "127190616.665",
+    "59626428",
+    "685658773.5899"
+   ],
+   "2024Q4": [
+    "2504553",
+    "124772560.335",
+    "59113952",
+    "678099049.6721"
+   ],
+   "2025Q1": [
+    "2473706",
+    "121526300.9157",
+    "58226580",
+    "660460046.7716"
+   ],
+   "2025Q2": [
+    "2523358",
+    "123398142.3473",
+    "60017558",
+    "686685534.7727"
+   ],
+   "2025Q4": [
+    "2600342",
+    "129813544.8867",
+    "62710223",
+    "675023381.6586"
+   ],
+   "2026Q1": [
+    "2572501",
+    "127514033.2327",
+    "61941652",
+    "646054279.762"
+   ],
+   "2026Q2": [
+    "2774506",
+    "133335092.3882",
+    "70977509",
+    "636917042.0154"
+   ]
+  },
+  "P04_human_by_quarter_class_schedule": {
+   "canonical_sha256": "918898dfb562912f229954aec3ae1cbfbad9179f2f7860debab1d2a7ebb84b8c",
+   "drug_classes": [
+    "",
+    "Anabolic Stimulant",
+    "Benzodiazepine",
+    "CNS Stimulant",
+    "Not Classed",
+    "Opioid",
+    "Other CS",
+    "Sedative"
+   ],
+   "rows": 1135,
+   "schedules": [
+    "",
+    "-1",
+    "0",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "P05_human_by_year_records": {
+   "2012": 11351954,
+   "2013": 11062420,
+   "2014": 11113641,
+   "2015": 11778946,
+   "2016": 11359789,
+   "2017": 10741025,
+   "2018": 10222839,
+   "2019": 9792270,
+   "2020": 9358713,
+   "2021": 9388067,
+   "2022": 9545446,
+   "2023": 9560797,
+   "2024": 9923809,
+   "2025": 7597406,
+   "2026": 5347007
+  },
+  "P06_human_by_class_records": {
+   "": 3777,
+   "Anabolic Stimulant": 158820,
+   "Benzodiazepine": 26681319,
+   "CNS Stimulant": 27899020,
+   "Not Classed": 1539888,
+   "Opioid": 77367582,
+   "Other CS": 4130695,
+   "Sedative": 10363028
+  },
+  "P07_human_distinct_ndc_values": {
+   "blank": 1,
+   "records": 148144129,
+   "values": 8172
+  }
+ },
+ "expected_how_measured": {
+  "P01": "the flag file read back: counts of human = 'y', animal = 'y', neither, both, all; rows; canonical_sha256 over its four columns",
+  "P02": "distinct yearqtr in the NDC file; quarters 2012Q1 to the last that are absent",
+  "P03": "the NDC file summed per quarter: [records, quantity, dayssupply, totalmme]",
+  "P04": "the class file: rows, canonical_sha256 over yearqtr, drugclass, schedule, records, quantity, dayssupply, totalmme, distinct classes and schedules",
+  "P05_P06_P07": "the NDC file: records per year, per drugclass; distinct ndc values (blank counted as one), total records",
+  "canonical_sha256": "sha256 of the rows' fields joined by a tab, rows sorted as strings, joined by a newline, no header, numbers as printed"
+ },
+ "recount_checks": {
+  "S01_server_paths_agree": true,
+  "M01_unchanged_during_recount": true
+ },
+ "reference_measures_not_graded": {
+  "R01_quarter_missing_from_doh_file": "2025Q3 has no records in DOH's file although DOH states the period 2012Q1-2026Q2. Recorded as found; DOH's page gives no reason.",
+  "R02_recent_quarters_records": "2025Q1, 2025Q2, 2025Q4, 2026Q1, 2026Q2 human records side by side, as found, no reason stated",
+  "R03_records_by_fda_record": "human records and distinct NDCs by fda_record (listed, excluded, none) and whether a class is printed",
+  "R04_doh_class_by_lane_group": "human records by DOH drugclass and lane_groups, side by side, so the two class systems' differences are published",
+  "R05_sdud_2024_vs_pmp_2024_by_ndc_quarter": "WA Medicaid SDUD 2024 prescriptions (FFSU + MCOU, unsuppressed) beside PMP human records for the same NDC and quarter: pairs in both; pairs where SDUD's count is higher than PMP's; SDUD NDCs whose FDA record prints a DEA schedule CII-CV with no PMP record that quarter. Medicaid is a part of all dispensing, and PMP leaves out OTPs, hospitals and 24-hour supplies, so neither direction is a finding by itself.",
+  "R06_records_with_mme_by_doh_class": "records and records_with_totalmme by DOH drugclass"
+ },
+ "traps": [
+  "no column naming a patient, prescriber, dispenser, pharmacy, requestor, place or record number",
+  "no rank, score, ratio, per-capita or per-day column, and no flag or verdict word in a column name",
+  "no group from a drug name: every lane_groups value follows from fda_pharm_classes on the same row",
+  "the NDC file's records total equals P01 human_y, and its sums per quarter equal P03 exactly",
+  "the class file equals the NDC file summed",
+  "files sorted as defined; no duplicate key rows",
+  "the dataset's rowsUpdatedAt equals the pin before and after the builder's queries",
+  "two builds from the held query responses are byte-identical"
+ ]
+}
