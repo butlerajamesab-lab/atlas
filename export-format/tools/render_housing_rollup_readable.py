@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Readable PDF of the sealed US housing roll-up: a cover page with 'What this is', the plain-language synopsis (report 00,
-printed without codes), then the four reports with citation tokens kept (shown small).
+printed with its codes small and grey, as the elder-care v24 packet does), then the four reports with citation tokens kept
+(shown small), and how to check the bundle yourself.
+
+Changed 2026-12-20 for roll-up v2 (Alexander: "All lanes should be like this", about the WA elder-care v24 packet): the synopsis
+now prints with every code and every table row, and a closing section says how to recompute the seal and each member's seal.
 
 Written 2026-12-20 for the housing roll-up. The slice renderer (render_housing_readable.py) reads a slice's explorer index,
 which a roll-up does not carry, so this is a separate script; its markdown, style and plain-text helpers are copied from
@@ -119,13 +123,24 @@ def plain(txt):
 
 parts = ['@@COVER@@']
 _s = open(os.path.join(B, 'report', '00-synopsis.md'), encoding='utf-8').read()
-parts.append('<div class="synopsispage">' + md(plain(_s)) + '<p class="note">This synopsis prints without its codes; each line\'s source is in report 00 of '
-             'the sealed bundle, and every number in it comes from the reports that follow.</p></div>')
+parts.append('<div class="synopsispage">' + md(_s) + '<p class="note">This synopsis is sealed in the bundle as report/00-synopsis.md. The small grey codes point to '
+             'the exact document or gap each line rests on, and every number in it comes from the reports that follow.</p></div>')
 parts.append('<p class="note">Each line ends with its citation: D = document, G = gap. The sealed files are the evidence; this view only prints them.</p>')
 for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
     parts.append(md(open(os.path.join(B, 'report', r), encoding='utf-8').read()))
 
 T = {x['id']: x for x in manifest['totals']}
+_pins = manifest['pins']
+_np = len(_pins) if isinstance(_pins, (list, dict)) else 0
+parts.append("<h1>How to check this yourself</h1><ul>"
+             "<li>The seal is the SHA-256 of the bundle's SHA256SUMS file. Run <span class='mono'>sha256sum -c SHA256SUMS</span> inside the bundle, then "
+             "<span class='mono'>sha256sum SHA256SUMS</span>: the second must print the seal on the cover.</li>"
+             f"<li>The manifest pins {_np} member bundles by their seals. Each member, checked the same way inside its own folder, must print the seal pinned here; "
+             "a member with any other seal is not the one this roll-up stands over.</li>"
+             "<li>Every total in report 01 is a sum over the members' own sealed totals, or a count read from the national file named beside it in the document "
+             "index, with that file's fingerprint. The builder stops if any member's sum differs from the national file.</li>"
+             "<li>Anyone holding the same pinned inputs and the builder named in the manifest can rebuild the bundle in another folder and must get the same seal.</li>"
+             "</ul>")
 n = lambda v: f'{v:,}'
 u01, u02, u03, u06, u07, u08, u09 = (T[k]['value'] for k in ('U01', 'U02', 'U03', 'U06', 'U07', 'U08', 'U09'))
 syn = (f"This is the national roll-up of the housing records: it stands over {u01[2]} sealed bundles, one for each of the 50 states, the District of Columbia "

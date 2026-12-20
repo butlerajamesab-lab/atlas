@@ -3,11 +3,11 @@
 
 Usage:
   python3 -I build_housing_rollup.py <inputs_dir> <manifest-inputs.json> <key.json> <slice_dir_pattern> <wa_bundle_dir> <out_bundle_dir> \
-      --answer-key "export.key.us-housing-federal-slices-2026-12 v0.2"
+      --answer-key "export.key.us-housing-federal-slices-2026-12 v0.3"
 
   slice_dir_pattern  a path holding {st} (the lower-case code) that points at each slice's sealed bundle folder,
-                     e.g. /x/{st}-housing-federal-2026-12-v1/bundle
-  wa_bundle_dir      Washington's own sealed bundle (wa-housing-2026-12-v2/bundle), which stands for Washington here
+                     e.g. /x/{st}-housing-federal-2026-12-v2/bundle
+  wa_bundle_dir      Washington's own sealed bundle (the edition the key pins under scope.washington), which stands for Washington here
 
 What it does:
   - pins every member: seal = sha256 of the member's SHA256SUMS; the member's manifest.json must match its own SHA256SUMS line
@@ -25,7 +25,9 @@ import bundle_core as core
 from bundle_core import Bundle, BuildError, S
 from python_calamine import CalamineWorkbook
 
-VERSION = '0.1.1'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
+VERSION = '0.2.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
+# 0.2.0 (2026-12-20, national key v0.3): the manifest names the roll-up it supersedes (key rollup.supersedes), the title names the edition,
+# Washington's folder comes from the key, and the synopsis lead says the readable edition prints its codes small and grey (v24 layout)
 _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
@@ -87,7 +89,11 @@ for st in MEMBERS:
 summ = lambda tid, f=lambda x: x['value']: sum(f(MT[s][tid]) for s in MEMBERS)
 
 # ── national files ─────────────────────────────────────────────────────────────────────────────
-b = Bundle('Housing, United States roll-up of the federal slices (HUD, USAspending, CFPB national files)', os.path.abspath(__file__),
+SUP = KEY['rollup'].get('supersedes')
+if SUP and not re.fullmatch(r'us-housing-federal-2026-12-v\d+ \(seal [0-9a-f]{64}\)', SUP):
+    raise BuildError('rollup.supersedes in the key is not "<folder> (seal <sha256>)"')
+ED = ', second version' if SUP else ''
+b = Bundle(f'Housing, United States roll-up of the federal slices{ED} (HUD, USAspending, CFPB national files)', os.path.abspath(__file__),
            'export.bundle_builder.housing_federal_rollup', VERSION,
            {'domain': 'housing', 'files': 'national federal files only', 'pins': "one sealed slice per jurisdiction, and Washington's own bundle for Washington",
             'answer_key': ANSWER_KEY_ARG})
@@ -240,7 +246,7 @@ TV = {x['id']: x for x in b.totals}
 _tn = [TERR[s] for s in sorted(TERR)]
 terr_names = ', '.join(_tn[:-1]) + ' and ' + _tn[-1]
 r00 = ['# United States housing: what the national files show', '',
-       '_A plain-language summary of the roll-up. Every line ends with the code of the document or gap it rests on; the readable editions print it without the codes._', '',
+       '_A plain-language summary of the roll-up. Every line ends with the code of the document or gap it rests on; the readable edition prints the codes small and grey._', '',
        '## Scope', '',
        f"- This roll-up stands over {len(MEMBERS)} sealed housing bundles: one for each of the 50 states, the District of Columbia and Puerto Rico. Washington's bundle is its own deeper edition "
        f"with its state and city records; the other {len(SLICES)} are built from national files only. {DI('manifest')}",
@@ -286,9 +292,9 @@ for g in sorted(b.gaps, key=lambda g: g['gap_id']):
     r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. [G:{S(g['gap_id'])}]")
 r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up; each slice carries its own packet. {GI('state')}"]
 res = b.write(OUT, {'report/00-synopsis.md': r00, 'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
-              {'answer_key': ANSWER_KEY_ARG, 'pins': pins, 'supersedes': None, 'members': MEMBERS,
+              {'answer_key': ANSWER_KEY_ARG, 'pins': pins, 'supersedes': SUP, 'members': MEMBERS,
                'rollup_note': "Pins one sealed bundle per member (seal = sha256 of the member's SHA256SUMS), listed under pins in this manifest. Washington is pinned by its own bundle "
-                              "(wa-housing-2026-12-v2, the seal the key pins). Carries national totals and what no slice holds; no property, owner or complaint rows; no findings."})
+                              f"({KEY['scope']['washington']['folder']}, the seal the key pins). Carries national totals and what no slice holds; no property, owner or complaint rows; no findings."})
 meta_p = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(meta_p))
 meta['built_by'] = 'Claude (housing lane)'

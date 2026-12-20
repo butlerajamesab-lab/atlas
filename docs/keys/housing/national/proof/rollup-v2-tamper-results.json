@@ -1,0 +1,64 @@
+{
+ "rollup_seal": "2a9522f65a83c3e7544c71569a6358421b4f487f7a7720cb47adf2ed71dd5157",
+ "key": "v0.5",
+ "tests": [
+  {
+   "test": "unaltered",
+   "expected": null,
+   "failures": [],
+   "caught": true
+  },
+  {
+   "test": "supersedes seal changed",
+   "expected": "R_SUPERSEDES",
+   "failures": [
+    "R_SUPERSEDES"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a pin names the v1 folder",
+   "expected": "R_PINS_FOLDERS",
+   "failures": [
+    "R_PINS_FOLDERS",
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "graded beside WA v2, not v3",
+   "expected": "R_PINS_SEALS (the folder given is not the pinned Washington edition)",
+   "failures": [
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a pinned seal changed",
+   "expected": "(any pin item)",
+   "failures": [
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "graded beside the v1 slices",
+   "expected": "(any pin item)",
+   "failures": [
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "manifest pins Washington v2 instead of v3",
+   "expected": "R_WA_EDITION",
+   "failures": [
+    "R_PINS_FOLDERS",
+    "R_PINS_SEALS",
+    "R_WA_EDITION"
+   ],
+   "caught": true
+  }
+ ],
+ "caught": "7 of 7 (the first is the unaltered copy, which must pass)"
+}

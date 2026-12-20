@@ -1,0 +1,211 @@
+{
+ "key": "export.key.us-housing-federal-slices-2026-12 v0.5",
+ "passed": 41,
+ "items": [
+  {
+   "id": "R_SUM_T01",
+   "pass": true,
+   "detail": "bundle 23573 / key 23573"
+  },
+  {
+   "id": "R_SUM_T03",
+   "pass": true,
+   "detail": "bundle 24278 / key 24278"
+  },
+  {
+   "id": "R_SUM_T15",
+   "pass": true,
+   "detail": "bundle 55173 / key 55173"
+  },
+  {
+   "id": "R_SUM_T22",
+   "pass": true,
+   "detail": "bundle 464815 / key 464815"
+  },
+  {
+   "id": "R_SUM_T11",
+   "pass": true,
+   "detail": "bundle 26524 / key 26524"
+  },
+  {
+   "id": "R_SUM_T13",
+   "pass": true,
+   "detail": "bundle 110 / key 110"
+  },
+  {
+   "id": "R_MF_PROPS_NATIONAL",
+   "pass": true,
+   "detail": "bundle 23621 / key 23621"
+  },
+  {
+   "id": "R_MF_PROPS_IN",
+   "pass": true,
+   "detail": "bundle 23573 / key 23573"
+  },
+  {
+   "id": "R_MF_PROPS_OUT",
+   "pass": true,
+   "detail": "bundle {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20} / key {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20}"
+  },
+  {
+   "id": "R_MF_CONTRACTS_NATIONAL",
+   "pass": true,
+   "detail": "bundle 24326 / key 24326"
+  },
+  {
+   "id": "R_MF_CONTRACTS_OUT",
+   "pass": true,
+   "detail": "bundle {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20} / key {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20}"
+  },
+  {
+   "id": "R_MF_INSP_NATIONAL",
+   "pass": true,
+   "detail": "bundle 28787 / key 28787"
+  },
+  {
+   "id": "R_MF_INSP_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 1, \"MP\": 4, \"VI\": 18} / key {\"GU\": 1, \"MP\": 4, \"VI\": 18}"
+  },
+  {
+   "id": "R_PH_INSP_NATIONAL",
+   "pass": true,
+   "detail": "bundle 6135 / key 6135"
+  },
+  {
+   "id": "R_PH_INSP_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 4, \"VI\": 12} / key {\"GU\": 4, \"VI\": 12}"
+  },
+  {
+   "id": "R_LIHTC_NATIONAL",
+   "pass": true,
+   "detail": "bundle 55345 / key 55345"
+  },
+  {
+   "id": "R_LIHTC_OUT",
+   "pass": true,
+   "detail": "bundle {\"AS\": 119, \"GU\": 15, \"MP\": 5, \"VI\": 33} / key {\"AS\": 119, \"GU\": 15, \"MP\": 5, \"VI\": 33}"
+  },
+  {
+   "id": "R_USA_DISTINCT",
+   "pass": true,
+   "detail": "bundle 27079 / key 27079"
+  },
+  {
+   "id": "R_USA_IN",
+   "pass": true,
+   "detail": "bundle 26524 / key 26524"
+  },
+  {
+   "id": "R_USA_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 2, \"MP\": 4, \"VI\": 22} / key {\"GU\": 2, \"MP\": 4, \"VI\": 22}"
+  },
+  {
+   "id": "R_USA_NO_SLICE",
+   "pass": true,
+   "detail": "bundle {\"no_hyphen_equal_to_a_hud_contract_number\": 26, \"no_hyphen_not_a_hud_contract_number\": 212, \"prefix_is_no_hud_contract_number\": 289} / key {\"no_hyphen_equal_to_a_hud_contract_number\": 26, \"no_hyphen_not_a_hud_contract_number\": 212, \"prefix_is_no_hud_contract_number\": 289}"
+  },
+  {
+   "id": "R_USA_RULE",
+   "pass": true,
+   "detail": "the contract-number rule is stated as the key states it"
+  },
+  {
+   "id": "R_CFPB_NATIONAL",
+   "pass": true,
+   "detail": "bundle 470925 / key 470925"
+  },
+  {
+   "id": "R_CFPB_INDEX",
+   "pass": true,
+   "detail": "bundle \"2026-12-19T12:00:00-05:00\" / key \"2026-12-19T12:00:00-05:00\""
+  },
+  {
+   "id": "R_GAP_1",
+   "pass": true,
+   "detail": "Guam, Northern Mariana Islands, U.S. Virgin Islands and American Samoa: in the national files, not yet a slice"
+  },
+  {
+   "id": "R_GAP_2",
+   "pass": true,
+   "detail": "23 HUD Section 8 properties (23 contracts) with a blank state_code: in no slice"
+  },
+  {
+   "id": "R_GAP_3",
+   "pass": true,
+   "detail": "Award records no slice holds under the contract-number rule: 26 IDs equal to a contract number with no suffix, 212 with no hyphen that are no contract number, 289 whose prefix is no contract number"
+  },
+  {
+   "id": "R_GAP_4",
+   "pass": true,
+   "detail": "CFPB mortgage complaints outside the 52 members (territories, military addresses, blank state): national total minus the 52 slices"
+  },
+  {
+   "id": "R_CHECK_T01",
+   "pass": true,
+   "detail": "members 23573 + outside 48 = national 23621 (key 23621)"
+  },
+  {
+   "id": "R_PINS_COUNT",
+   "pass": true,
+   "detail": "52 pins; key 52 members"
+  },
+  {
+   "id": "R_PINS_SEALS",
+   "pass": true,
+   "detail": "every pinned seal equals the member folder seal; differ: []"
+  },
+  {
+   "id": "R_WA_EDITION",
+   "pass": true,
+   "detail": "Washington pinned 13e080e8912ec9801cb28473d59f62fb8e0e26d6d3688bd38ad67b3e3177df94; the key pins 13e080e8912ec9801cb28473d59f62fb8e0e26d6d3688bd38ad67b3e3177df94 (wa-housing-2026-12-v3)"
+  },
+  {
+   "id": "R_SUPERSEDES",
+   "pass": true,
+   "detail": "manifest supersedes 'us-housing-federal-2026-12-v1 (seal e0770bb492e81b9e87ec6d4ebf960162cc1b035a488b2a5599165c30ad9384ce)'; key 'us-housing-federal-2026-12-v1 (seal e0770bb492e81b9e87ec6d4ebf960162cc1b035a488b2a5599165c30ad9384ce)'"
+  },
+  {
+   "id": "R_PINS_FOLDERS",
+   "pass": true,
+   "detail": "pinned folders equal the key's (v2 slices, Washington wa-housing-2026-12-v3); differ: []"
+  },
+  {
+   "id": "R_KEY_NAMED",
+   "pass": true,
+   "detail": "manifest answer_key 'export.key.us-housing-federal-slices-2026-12 v0.5'"
+  },
+  {
+   "id": "R_NO_ROWS",
+   "pass": true,
+   "detail": "0 records, 0 findings (the roll-up carries none)"
+  },
+  {
+   "id": "R_SYN",
+   "pass": true,
+   "detail": "report/00-synopsis.md opens the roll-up with scope, sources, method, numbers and what the files cannot show"
+  },
+  {
+   "id": "R_NX18",
+   "pass": true,
+   "detail": "never '13,402'; never scores 'boosted'"
+  },
+  {
+   "id": "R_NO_RANK",
+   "pass": true,
+   "detail": "lines that rank: []"
+  },
+  {
+   "id": "R_PRIVACY",
+   "pass": true,
+   "detail": "privacy field names carried: [] (113 field names read across every data file and the manifest)"
+  },
+  {
+   "id": "R_BLOCKED",
+   "pass": true,
+   "detail": "12 screened names; found 0"
+  }
+ ]
+}

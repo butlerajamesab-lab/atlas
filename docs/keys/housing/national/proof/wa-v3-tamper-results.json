@@ -1,0 +1,118 @@
+{
+ "grader_sha256": "2368de44f5c1f19ae70d069a4ca66c344e2ecadd5fdad05fe76c5502adb459e5",
+ "packet_checks_sha256": "dfdf5955e605122d15b0d0b3665c243aea1716dbde7164d5f8d6a0b7cf201db6",
+ "key": "WA_HOUSING_BUNDLE_KEY_v0.4.json",
+ "source": "/tmp/hb/out3",
+ "unaltered": "all graded items pass",
+ "unaltered_passed": "101/101",
+ "tests": [
+  {
+   "test": "overlap+1",
+   "expected_item": "XV_OVERLAP",
+   "caught": true,
+   "new_failures": [
+    "XV_OVERLAP"
+   ]
+  },
+  {
+   "test": "rows swapped",
+   "expected_item": "XV_PROPS",
+   "caught": true,
+   "new_failures": [
+    "XV_PROPS"
+   ]
+  },
+  {
+   "test": "spot award sum",
+   "expected_item": "XV_SPOT",
+   "caught": true,
+   "new_failures": [
+    "XV_SPOT"
+   ]
+  },
+  {
+   "test": "in_findings dropped",
+   "expected_item": "XV_INFINDINGS",
+   "caught": true,
+   "new_failures": [
+    "XV_INFINDINGS"
+   ]
+  },
+  {
+   "test": "admin code in public",
+   "expected_item": "X20",
+   "caught": true,
+   "new_failures": [
+    "X20"
+   ]
+  },
+  {
+   "test": "linked in vectors prose",
+   "expected_item": "X18",
+   "caught": true,
+   "new_failures": [
+    "X18"
+   ]
+  },
+  {
+   "test": "rank in vectors prose",
+   "expected_item": "X17",
+   "caught": true,
+   "new_failures": [
+    "X17"
+   ]
+  },
+  {
+   "test": "entity row dropped",
+   "expected_item": "ENT",
+   "caught": true,
+   "new_failures": [
+    "ENT",
+    "P08"
+   ]
+  },
+  {
+   "test": "property table order",
+   "expected_item": "X19",
+   "caught": true,
+   "new_failures": [
+    "X19"
+   ]
+  },
+  {
+   "test": "synopsis codes removed",
+   "expected_item": "SYN_FRONT",
+   "caught": true,
+   "new_failures": [
+    "SYN_FRONT"
+   ]
+  },
+  {
+   "test": "admin page in public",
+   "expected_item": "X20",
+   "caught": true,
+   "new_failures": [
+    "X20"
+   ]
+  },
+  {
+   "test": "grid box changed",
+   "expected_item": "P07",
+   "caught": true,
+   "new_failures": [
+    "P07"
+   ]
+  },
+  {
+   "test": "synopsis line on a record only an admin-only finding holds",
+   "expected_item": "SYN",
+   "caught": true,
+   "new_failures": [
+    "P02",
+    "SYN",
+    "SYN_FRONT"
+   ]
+  }
+ ],
+ "caught": "13 of 13"
+}

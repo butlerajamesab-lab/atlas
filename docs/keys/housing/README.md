@@ -174,3 +174,41 @@ codes, as v24 does), and adds:
 Every value comes from `housing_key_recount_crossvector_v1.py` (mode `wa`) over the same pinned raw files; output in
 `housing_key_recount_crossvector_v1_wa_output.json`; key written by `make_wa_housing_key_v0_4.py`. The same recount runs in mode
 `us` for the national key v0.3, which is written after WA v3 is built so it can pin WA v3's seal.
+
+## Results in the v24 format, and what the runs found (2026-12-20)
+
+**Washington v3** (`wa-housing-2026-12-v3`, seal `13e080e8912ec980...`, builder `da9e533d`, supersedes v2): 12 of 12 shared
+checks, 102 of 102 items of key v0.4, the same seal when rebuilt from copied inputs in another folder. Public edition 53 pages,
+admin 61. Thirteen altered copies (overlap number, row order, an award sum, a dropped finding link, an admin code or an admin
+page in the public edition, "linked" or "rank" in the vectors text, a dropped entity row, the property table out of order, the
+synopsis codes removed, a grid box changed, and a synopsis line resting on a record only an admin-only finding holds) each fail
+the item aimed at them (`national/proof/wa-v3-tamper-results.json`, script `national/scripts/tamper_wa.py`). Built again with
+the earlier builder `76132873`, every sealed file but the manifest's builder field is identical
+(`national/proof/wa-regression-builder-da9e533d.json`).
+
+**The 51 national slices, v2** (`<st>-housing-federal-2026-12-v2`, each superseding its v1 by seal), graded by
+`national/grade_housing_national.py` with the shared packet checks in `housing_packet_checks.py`:
+
+- National key v0.3 (written before any v2 build) listed no admin-only findings. The first pass stopped at 29 slices: the
+  bundles rightly put the score-59 finding behind the admin gate in HI, IA and ID, where it rests on a single record
+  (Alexander's rule, 2026-12-19 09:21 UTC). Key **v0.4** states the rule and the five jurisdictions it touches (HI, IA, ID,
+  NV, VT). The same pass showed the renderer dropping the synopsis table (fixed; the grader now requires every printed code),
+  and that the v1 slices' synopsis listed the single property of that admin-only finding in its table (builder fix; the
+  grader now fails any synopsis line resting on such a record). The v1 slices placed earlier carry that defect.
+- Graded against v0.4, 49 of 51 passed every item (`national/proof/national-v2-first-pass-key-v0.4.json`). Texas was the
+  grader's misreading: a HUD property name holds another property's ID ("PARADISE GARDENS (also see 800501061)"); the grader
+  now counts only IDs that open a cell or a list item, which agrees with the key in all 102 entity tables. Ohio was the key's
+  error: its spot row wrote a $0 award sum for a property with no award record. Key **v0.5** restates it as blank with the
+  reason (unknown is never written as zero).
+- Reading the PDFs found one more defect the grader did not yet test: the five public editions said the single-record
+  finding "rests on address text alone". The renderer now gives each held-back finding its own reason, and the grader's P12
+  fails the old wording (checked on the old Hawaii render). Washington's editions are byte-identical after the change.
+- Rebuilt naming key v0.5: all 51 pass 12 of 12 checks and every key item (95 to 97), with the same seal on replay
+  (`national/proof/national-v2-results.json`).
+
+**Roll-up v2** (`us-housing-federal-2026-12-v2`, seal `2a9522f65a83c3e7...`, builder 0.2.0, supersedes v1, pins the 51 v2
+slices and Washington v3): 12 of 12 checks, 41 of 41 items of key v0.5, same seal on replay; six altered copies fail
+(`national/proof/rollup-v2-tamper-results.json`). The readable edition now prints the cited synopsis and how to check.
+
+The shared checker used was project files' `check_bundle.py` `98d03219` (the pharmacy lane's additive change); atlas's
+`4f1a2f9a` gives byte-identical results on Hawaii, Texas, Ohio and the roll-up.
