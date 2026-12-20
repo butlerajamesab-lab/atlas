@@ -148,7 +148,8 @@
     "documented_anomaly"
    ],
    "count_unit": "quarters",
-   "law": []
+   "law": [],
+   "held_as": "gap (see amendments_before_build)"
   },
   "F07": {
    "definition_id": "pharmacy.pmp_anabolic_stimulant_by_quarter",
@@ -1014,5 +1015,13 @@
   "X13": "F04 and F05 claim no influence or wrongdoing; each finding's not_shown says payments and roles are not proof of influence",
   "X14": "neither PDF contains the words 'score', 'rank', 'ranked', 'top 10', 'worst' or 'best' outside quoted source text",
   "X15": "each finding count equals the distinct entities in its own records (bundle core count-unit check) and equals the key's expected entity list exactly"
- }
+ },
+ "amendments_before_build": [
+  {
+   "date": "2026-12-20",
+   "what": "F06 (2025Q3 absent from DOH's PMP file) is held as a gap with failure flag pmp_quarter_absent, not as a finding.",
+   "why": "An absent quarter has no source row. The shared bundle core requires a finding's count to equal the distinct entities in its own records, so an absence can't be a finding without inventing a record. The format's gap rows exist for exactly this: a required item, why it is required, and what it blocks.",
+   "graded_as": "a gap whose required_item names 2025Q3, with failure_flag pmp_quarter_absent, shown in report 03 (end check 12) and cited in the synopsis; expected_findings.F06_pmp_quarter_absent stays the expected value for that gap's quarter list"
+  }
+ ]
 }
