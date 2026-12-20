@@ -420,7 +420,9 @@ if SL:
         o_nm = [x for x in osp if x['key_system'] == OW['name_only_key_system']]
         pairs10 = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in o_own)
         leads10 = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in o_nm)
-        X['X62'] = (sorted(set(sids), key=SL['spine_order'].index) == SL['spine_order'] and set(sids) == set(SL['spine_order'])
+        # the set test comes first so that a spine_id the key does not name fails here instead of stopping the grader
+        # (found when key v0.11 graded v11, which adds the prescriber spine)
+        X['X62'] = (set(sids) == set(SL['spine_order']) and sorted(set(sids), key=SL['spine_order'].index) == SL['spine_order']
                     and sids == sorted(sids, key=SL['spine_order'].index) and len(osp) == OW['rows']
                     and len(o_own) == OW['owner_rows'] and hashlib.sha256('\n'.join(pairs10).encode()).hexdigest() == OW['owner_spine_pairs_sha256']
                     and all(x['label'] == 'official_id' and x['visibility'] == 'public' for x in o_own)
