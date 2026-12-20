@@ -1,0 +1,379 @@
+{
+ "T01_wa_hud_mf_properties": {
+  "national_properties": 23621,
+  "rows": 431,
+  "unit": "properties (HUD property_id)",
+  "value": 431
+ },
+ "T02_wa_hud_mf_total_units": {
+  "unit": "units (property_total_unit_count, as HUD lists it)",
+  "value": 21620
+ },
+ "T03_wa_contracts": {
+  "assisted_units": 18136,
+  "by_number_prefix": {
+   "OR": 6,
+   "WA": 440
+  },
+  "by_status": {
+   "Active": 439,
+   "Expired": 6,
+   "Pending": 1
+  },
+  "non_WA_prefix_contracts": [
+   "OR16M000165",
+   "OR16Q001001",
+   "OR16Q091002",
+   "OR16RP00001",
+   "OR16S981002",
+   "OR16S981003"
+  ],
+  "unit": "contracts (contract_number)",
+  "value": 446
+ },
+ "T04_wa_contracts_by_program": {
+  "unit": "contracts",
+  "value": {
+   "202/162 NC": 1,
+   "202/8 NC": 62,
+   "515/8 NC": 31,
+   "811 PRA DEMO": 25,
+   "HFDA/8 NC": 5,
+   "HFDA/8 SR": 2,
+   "LMSA": 90,
+   "PRAC/202": 53,
+   "PRAC/811": 42,
+   "Preservation": 26,
+   "RAD Mod Rehab Conv": 5,
+   "RAD PRAC Conv": 5,
+   "SPRAC": 1,
+   "Sec 8 NC": 85,
+   "Sec 8 SR": 13
+  }
+ },
+ "T05_owners_by_participant_id": {
+  "owner_company_type_property_counts": {
+   "(blank)": 1,
+   "Limited Dividend": 12,
+   "Non-Profit": 205,
+   "Profit Motivated": 213
+  },
+  "owners_with_2plus_wa_properties": 33,
+  "properties_held_by_those_owners": 89,
+  "properties_without_owner_id": 0,
+  "unit": "owners (owner_participant_id)",
+  "value": 375
+ },
+ "T06_management_agents_by_participant_id": {
+  "agents_with_2plus_wa_properties": 65,
+  "properties_run_by_those_agents": 370,
+  "unit": "management agents (mgmt_agent_participant_id)",
+  "value": 126
+ },
+ "T07_same_owner_name_different_ids": {
+  "names": {},
+  "unit": "owner names listed under more than one participant ID",
+  "value": 0
+ },
+ "T08_wa_mf_inspections": {
+  "by_protocol": {
+   "NSPIRE": 446,
+   "UPCS": 131
+  },
+  "date_max": "2026-03-31",
+  "date_min": "2015-10-07",
+  "distinct_properties": 577,
+  "max_inspections_per_property_on_file": 1,
+  "not_on_sec8_file": 176,
+  "on_sec8_file": 401,
+  "sec8_properties_without_inspection_row": 30,
+  "unit": "inspections (INSPECTION_ID)",
+  "value": 577
+ },
+ "T09_wa_mf_published_score_at_or_below_30": {
+  "on_sec8_file": [
+   "800213376"
+  ],
+  "property_ids": [
+   "800213376"
+  ],
+  "unit": "properties (HUD property_id)",
+  "value": 1
+ },
+ "T10_wa_mf_published_score_under_60": {
+  "exactly_59": 6,
+  "exactly_59_nspire": 6,
+  "on_sec8_file": 7,
+  "unit": "properties (HUD property_id)",
+  "value": 16
+ },
+ "T11_wa_public_housing_inspections": {
+  "by_protocol": {
+   "NSPIRE": 62,
+   "UPCS": 30
+  },
+  "date_max": "2026-01-08",
+  "date_min": "2016-01-27",
+  "distinct_developments": 92,
+  "distinct_phas": 17,
+  "score_at_or_below_30": [],
+  "score_exactly_59": 1,
+  "score_under_60": 2,
+  "unit": "inspections (INSPECTION_ID)",
+  "value": 92
+ },
+ "T12_fy2025_award_records_by_contract_number": {
+  "award_amount_sum": 204592241.0,
+  "award_records": 489,
+  "award_records_by_award_id_year": {
+   "22": 29,
+   "23": 4,
+   "24": 28,
+   "25": 428
+  },
+  "awards_without_uei": 28,
+  "fuzzy_keyword_hits_dropped": 0,
+  "lookup_errors": 0,
+  "of_contracts": 446,
+  "place_of_performance_codes": {
+   "CA": 23,
+   "ID": 2,
+   "MT": 1,
+   "NY": 1,
+   "OR": 4,
+   "UT": 1,
+   "WA": 455,
+   "WI": 2
+  },
+  "recipient_ueis": 339,
+  "unit": "contracts with at least one award record active in the FY2025 search window (2024-10-01..2025-09-30) whose Award ID begins with the contract number",
+  "unit_award_records": "awards (Award ID)",
+  "value": 402
+ },
+ "T13_score_30_or_less_contract_and_money_after": {
+  "detail": [
+   {
+    "contracts": [
+     {
+      "assisted_units": 6,
+      "contract_number": "WA19Q001002",
+      "current_term_end": "2027-09-16",
+      "current_term_start": "2026-09-17",
+      "program": "PRAC/811",
+      "status": "Active"
+     }
+    ],
+    "inspection_date": "2025-07-11",
+    "inspection_id": "INSP-37366",
+    "obligations_dated_after_inspection": [
+     {
+      "action_date": "2026-08-04",
+      "award_id": "WA19Q001002-25I",
+      "obligation": 19548.0
+     }
+    ],
+    "property_id": "800213376",
+    "protocol": "NSPIRE",
+    "published_score": 0.0
+   }
+  ],
+  "of_score_30_or_less_on_sec8_file": 1,
+  "unit": "properties (HUD property_id) with a federal obligation dated after the inspection",
+  "value": 1
+ },
+ "T14_recipient_name_equals_hud_owner_org_name": {
+  "label": "shared_detail_not_identity",
+  "unit": "exact names shared (shared_detail_not_identity)",
+  "value": 185
+ },
+ "T15_wa_lihtc_projects": {
+  "li_units_sum": 118788,
+  "rows": 1430,
+  "rows_without_n_units": 0,
+  "unit": "projects (LIHTC hud_id)",
+  "units_sum": 124340,
+  "value": 1430
+ },
+ "T16_lihtc_address_equals_hud_property_address": {
+  "label": "shared_detail_not_identity",
+  "unit": "addresses shared (shared_detail_not_identity)",
+  "value": 37
+ },
+ "T17_seattle_rental_registrations": {
+  "by_status": {
+   "Active Registration": 29920
+  },
+  "rows": 29920,
+  "rows_without_units": 0,
+  "unit": "registrations (permitnum)",
+  "units_sum": 202967,
+  "value": 29920
+ },
+ "T18_seattle_code_landlord_tenant_records": {
+  "all_code_records": 253825,
+  "all_code_rows": 253828,
+  "by_kind": {
+   "Case": 598,
+   "Request": 23246
+  },
+  "opendate_max": "2026-12-17",
+  "opendate_min": "2004-06-18",
+  "rows": 23845,
+  "rows_by_kind": {
+   "Case": 599,
+   "Request": 23246
+  },
+  "unit": "code records (recordnum) whose type includes LandLord/Tenant",
+  "value": 23844
+ },
+ "T19_hud_seattle_address_with_landlord_tenant_record": {
+  "label": "shared_detail_not_identity",
+  "of_hud_seattle_addresses": 83,
+  "unit": "HUD Seattle property addresses with an exact-text address match (shared_detail_not_identity)",
+  "value": 46
+ },
+ "T20_wa_ag_complaints": {
+  "all_complaints_in_file": 290937,
+  "distinct_business_ids": {
+   "mh_landlord": 1338,
+   "mh_tenant_never_carried": 126,
+   "mortgage_lending": 951,
+   "residential_landlord": 5144
+  },
+  "distinct_ids_in_file": 290937,
+  "opened_2026_06_01_to_2026_12_18": {
+   "mh_landlord": 341,
+   "mh_tenant_never_carried": 4,
+   "mortgage_lending": 125,
+   "residential_landlord": 828
+  },
+  "opened_max": {
+   "mh_landlord": "2026-12-18",
+   "mh_tenant_never_carried": "2026-11-23",
+   "mortgage_lending": "2026-12-10",
+   "residential_landlord": "2026-12-18"
+  },
+  "opened_min": {
+   "mh_landlord": "2013-01-04",
+   "mh_tenant_never_carried": "2013-01-28",
+   "mortgage_lending": "2013-01-02",
+   "residential_landlord": "2013-01-03"
+  },
+  "rows": {
+   "mh_landlord": 6219,
+   "mh_tenant_never_carried": 138,
+   "mortgage_lending": 5631,
+   "residential_landlord": 8570
+  },
+  "unit": "complaints (id)",
+  "value": {
+   "mh_landlord": 6219,
+   "mh_tenant_never_carried": 138,
+   "mortgage_lending": 5631,
+   "residential_landlord": 8570
+  }
+ },
+ "T21_cfpb_wa_mortgage_complaints": {
+  "by_sub_product": {
+   "Conventional adjustable mortgage (ARM)": 626,
+   "Conventional fixed mortgage": 1640,
+   "Conventional home mortgage": 3235,
+   "FHA mortgage": 1261,
+   "Home equity loan or line of credit": 252,
+   "Home equity loan or line of credit (HELOC)": 312,
+   "Manufactured home loan": 17,
+   "Other mortgage": 2041,
+   "Other type of mortgage": 376,
+   "Reverse mortgage": 99,
+   "Second mortgage": 12,
+   "USDA mortgage": 9,
+   "VA mortgage": 681
+  },
+  "by_timely": {
+   "No": 209,
+   "Yes": 10352
+  },
+  "columns": [
+   "Date received",
+   "Product",
+   "Sub-product",
+   "Issue",
+   "Sub-issue",
+   "Company public response",
+   "Company",
+   "State",
+   "ZIP code",
+   "Tags",
+   "Submitted via",
+   "Date sent to company",
+   "Company response to consumer",
+   "Timely response?",
+   "Complaint ID"
+  ],
+  "distinct_companies": 423,
+  "received_max": "2026-12-15",
+  "received_min": "2011-12-03",
+  "rows": 10561,
+  "unit": "complaints (Complaint ID)",
+  "value": 10561
+ },
+ "T22_hmda_wa_2024": {
+  "by_action_taken": {
+   "1": 153487,
+   "2": 7831,
+   "3": 43560,
+   "4": 37542,
+   "5": 10934,
+   "6": 22303,
+   "7": 362,
+   "8": 1521
+  },
+  "filer_count_sum": 277540,
+  "filers": 828,
+  "sums_agree": true,
+  "unit": "loan application records (HMDA LAR rows)",
+  "unit_filers": "lenders (LEI)",
+  "value": 277540
+ },
+ "T22_hmda_wa_2025": {
+  "by_action_taken": {
+   "1": 175441,
+   "2": 9717,
+   "3": 44965,
+   "4": 43239,
+   "5": 13949,
+   "6": 31926,
+   "7": 388,
+   "8": 2557
+  },
+  "filer_count_sum": 322182,
+  "filers": 836,
+  "sums_agree": true,
+  "unit": "loan application records (HMDA LAR rows)",
+  "unit_filers": "lenders (LEI)",
+  "value": 322182
+ },
+ "inputs": {
+  "DataDictionary-Multifamily-Assisted-Property-Physical-2026.doc": "9cb42ffd66493ca302de5089a23ce1018e8713144dfececc1450fb52be98598e",
+  "DataDictionary-Pub-Hsg-Property-2026.doc": "dd70a330f45a45d2a858f9016b13a45fe6c7d51ce1135b97fdee2e4a62a10424",
+  "LIHTC Data Dictionary 2024.pdf": "24563cd784ae770c16d0483ae8b446a50dfb154fbc4b9af307ec39ab4e39a95f",
+  "LIHTCPUB.xlsx": "fd0b1775793be2c9c36e2cc045ee7bc616294754d85c6c3045352e9bc83936cd",
+  "MF-Assistance-Sec8-Contracts1.xlsx": "7417a7fa9dc26944d126cb5d8534790e79e5a271739df5c9534a0703008da544",
+  "MF-Properties-with-Assistance-Sec8-Contracts1.xlsx": "183f0955e6851719b0ff423d850c5be12c46264f2e25971e5f313401e5b5021c",
+  "cfpb_wa_mortgage.csv": "3a04d1256be2aa3fd4a940b68f43fb30c2ffeedfd69f0af5ea447c0b04c4e055",
+  "hmda_agg_wa_2024.json": "7e9355bd4683c688e4fce2246cf4c505d327ebfa7fb3f11cb493c925acd9a0b3",
+  "hmda_agg_wa_2025.json": "c033057933fea8aac1c215fcee92558f4dc566580f142f4eabde0fc72059406a",
+  "hmda_filers_wa_2024.json": "c71022a4582b82b2af6b11f7752e399a2a20d9362aa01f07bdc1a6c1914817c2",
+  "hmda_filers_wa_2025.json": "73bb366accaa7e44bff94d3f99ce043460e02486887ee9684752464183ae4373",
+  "lihtcpub.zip": "e07acee706174b276f89596d614ac5699efa9848659e5834fdfb5198fa0a7288",
+  "mfassistsec8cont1.zip": "4268396c3292c61204508ffbc9106cceb0daf79540d6006998cc03b1a0dfa218",
+  "multifamily_physical_inspection_scores_04082026.xlsx": "5fa36f980805dfbc66f8d401afb76b87f22c4f690568d9eb30149fcf8f871b73",
+  "public_housing_physical_inspection_scores_04082026.xlsx": "408775610cd7f7ea097782896ce0d402201527893d7aa82b264b9bf6bfe2c6df",
+  "seattle_code.csv": "def0959312d4732b972a0f243e13ca13a7515f3071aa07c62301f085996a013b",
+  "seattle_rrio.csv": "a3f48a094dcdabb26a86c924a8fc537dfb3c48e9b51455590049806851d26143",
+  "usa_WA19Q001002_all_years.json": "b5e71cdbc8ac57c5fd74e3f75e0179d86c22918b5fd60dce5e672ce995f139b8",
+  "usa_contracts_pull.py": "9a425bc0276c06743d60b6ad4a7e7455567f2fcd7a3d9efe352b75089eff7480",
+  "usa_wa_contract_awards.jsonl": "0b68bdbd9bc69889f568554fc40784d6cd77bc77af2e5a4a89ed7f8a6721c4b3",
+  "wa_ag_all.csv": "bb1df3c210fe0d0e68ce674de33239c8e996fb35109e3d51982fc3c2c99a4337"
+ }
+}
