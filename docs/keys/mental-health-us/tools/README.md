@@ -8,12 +8,19 @@ after the key version it answers to: key v0.1 (0f49d16) and key v0.2 (ff4730a, m
 | build_mh_federal_slice.py | 29429c78 | Builder 0.2.0: one slice per jurisdiction, and the roll-up with `--rollup`. N19 counts LEIE rows plus NPIs (key v0.2), and the slim index lists only roster CCNs and the entities a spine row points to (trap X19). |
 | build_mh_federal_slice_0.1.0.py | 8f624853 | Builder 0.1.0 (first full build, superseded before anything was published). Kept so that build can be repeated. |
 | build_mh_federal_slice_0.1.1.py | 434b3b8e | 0.1.1 changed only the roll-up: its pins moved into manifest.json, because shared check 11 has no pins file in its layout. |
-| render_mh_federal_readable.py | fc6046f1 | Readable PDF of a slice or the roll-up, in public and admin editions. Made from the WA renderer (c68c59db). Place names, the plain-words synopsis and the In short lines come from each slice's own sealed totals. |
+| render_mh_federal_readable.py | 1fe71814 | Readable PDF of a slice or the roll-up, in public and admin editions. Made from the WA renderer (c68c59db). Place names, the plain-words synopsis and the In short lines come from each slice's own sealed totals. The public edition also leaves admin-marked records out of the appendices and says how many, where they would be (Codex review on PR 153). The first version in this PR (fc6046f1) is in git history; no published PDF was made with it. |
+| copy_shared_modules.sh | 3f85e840 | Copies bundle_core.py and slice_parts.py beside the builder from the export lane's tools folder, and stops if either is not the exact version the slices were built with. |
 | check9_lists_federal.py | 8521ddf2 | Builds each slice's private owner-name screen for shared check 9: the screen minus the names found inside names the slice carries on purpose (Part D prescribers, CMS owner individuals). The lists stay private. Only their counts are published. |
 | qcor_us_extract.py | 8e743c04 | Streams the national QCOR hospital CMS-2567 xlsx and keeps the header plus every row at a roster CCN. The key's recount reads this extract. The builder reads the xlsx itself. |
 
-The builder imports two shared modules from export-format/tools in project files, which it doesn't copy here:
-bundle_core.py (88ff591d) and slice_parts.py (dd6a4a63). The shared checker is check_bundle.py. It is 613d16d0, or c986612b,
+The builder imports two shared modules that belong to the export lane and live in export-format/tools in project files:
+bundle_core.py (88ff591d) and slice_parts.py (dd6a4a63). They aren't committed here. Copy them beside the builder first;
+the builder runs with `python3 -I`, which ignores PYTHONPATH, so it only finds them in this folder:
+
+    sh copy_shared_modules.sh /mnt/project-files/export-format/tools
+
+The script stops if either file is a different version. Tested 2026-12-20: a fresh copy of this folder plus that step
+rebuilt the AK slice to the same seal as the build being published (e16445fb...). The shared checker is check_bundle.py. It is 613d16d0, or c986612b,
 which adds only the optional `--system-name-streams` flag; that flag is not used for these slices.
 
 Run (inputs.json maps key, pos, iqies, layout, ipf, ipfs, ipfn, enr, own, qcorx, partd, partdmeth, leie):

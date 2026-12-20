@@ -96,8 +96,8 @@ th { background: #eef2f6; }
 .sub { font-size: 13pt; color: #9a6b1f; margin: 0 0 16pt; font-weight: 600; } .covermeta th { width: 22%; background: #f6f8fa; text-align: left; }
 .covermeta td, .covermeta th { font-size: 10pt; padding: 5pt 7pt; } .mono { font-family: monospace; font-size: 9pt; word-break: break-all; }
 .cover b { color: #2b4a6f; }
-.syn { font-size: 9.4pt; line-height: 1.38; margin: 0 0 4pt; }
-.cover { padding-top: 14pt !important; } .cover .covermeta td, .cover .covermeta th { padding: 3pt 6pt; font-size: 9.4pt; } .cover h2 { margin: 8pt 0 3pt; } .cover .ctitle { font-size: 20pt; }
+.synopsis { font-size: 10.5pt; line-height: 1.45; margin: 0 0 4pt; }
+.cover { padding-top: 4pt !important; } .cover .ctitle { font-size: 22pt; } .cover .edition, .cover .note { font-size: 8.5pt; } .cover h2 { margin: 8pt 0 3pt; } .cover .covermeta td, .cover .covermeta th { padding: 3pt 6pt; font-size: 9.4pt; }
 .words { white-space: pre-wrap; font-size: 8pt; border-left: 2px solid #9fb3c8; padding: 2pt 0 2pt 7pt; margin: 2pt 0 8pt; }
 """
 parts = ['@@COVER@@', '<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>']
@@ -119,9 +119,22 @@ for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-find
 # Inspectors' words carried in records (any field named 'Statement of Deficiency Text ...'); printed as carried, after the reports
 recs = json.load(open(os.path.join(B, 'data', 'records.json'), encoding='utf-8'))
 wr = [r for r in recs if any(k.startswith('Statement of Deficiency Text') for k in r['fields'])]
-if wr:
+APPX_HELD = {}   # public edition: records the bundle marks admin are left out of every appendix too, counted where they would be
+def _pub(rows, where):
+    if EDITION != 'public':
+        return rows
+    held = [r for r in rows if r['record_id'] in ADMIN_R]
+    if held:
+        APPX_HELD[where] = len(held)
+    return [r for r in rows if r['record_id'] not in ADMIN_R]
+def _held_note(where):
+    n = APPX_HELD.get(where, 0)
+    return (f"<p class=\"note\">{n} {'record is' if n == 1 else 'records are'} left out of this public edition here, because the bundle marks "
+            f"{'it' if n == 1 else 'them'} admin (each rests on a single piece of evidence). {'It is' if n == 1 else 'They are'} kept in the admin and agency edition.</p>") if n else ''
+wr = _pub(wr, 'words')
+if wr or APPX_HELD.get('words'):
     wr.sort(key=lambda r: (r['fields'].get('CCN', ''), r['fields'].get('Survey Date', ''), r['fields'].get('Deficiency Tag', ''), r['record_id']))
-    w = ["<h1>Appendix. The inspectors' own words</h1>",
+    w = ["<h1>Appendix. The inspectors' own words</h1>", *([_held_note('words')] if APPX_HELD.get('words') else []),
          f"<p class=\"note\">Printed exactly as carried in the bundle's records ({len(wr)} citations), in hospital and date order. Patients appear only as the report's own labels. "
          "Each block names its record; the record names its source row.</p>"]
     for r in wr:
@@ -131,11 +144,11 @@ if wr:
                  f"<div class=\"words\">{html.escape(txt)}</div>")
     parts.append('\n'.join(w))
 # Prescribers tied to a facility by a link record (official ID or shared address); printed as carried, in NPI order
-lk = [r for r in recs if r['stream'] in ('prescriber_official_id_link', 'prescriber_address_link')]
-if lk:
+lk = _pub([r for r in recs if r['stream'] in ('prescriber_official_id_link', 'prescriber_address_link')], 'links')
+if lk or APPX_HELD.get('links'):
     npr = sum(1 for r in recs if r['stream'] == 'partd_prescriber_2024')
     lk.sort(key=lambda r: (r['entity_id'], r['fields'].get('facility_ccn', ''), r['stream'], r['record_id']))
-    w = ["<h1>Appendix. Prescribers tied to a facility by a link record</h1>",
+    w = ["<h1>Appendix. Prescribers tied to a facility by a link record</h1>", *([_held_note('links')] if APPX_HELD.get('links') else []),
          f"<p class=\"note\">{len(lk)} link records for {len({r['entity_id'] for r in lk})} prescribers, in NPI order, printed as carried. "
          "Official ID: the prescriber's CMS reassignment record names the organization that holds the facility's enrollment (label official_id_reassignment or "
          "official_id_physician_assistant_record). Shared address: the prescriber's NPPES practice location has the facility's address key (label shared_detail). "
@@ -150,11 +163,11 @@ if lk:
     w.append('</table>')
     parts.append('\n'.join(w))
 # Owners named in the CMS owner file, then owner-to-prescriber links; printed as carried
-ow = [r for r in recs if r['stream'] == 'cms_hospital_owner_individual']
-if ow:
+ow = _pub([r for r in recs if r['stream'] == 'cms_hospital_owner_individual'], 'owners')
+if ow or APPX_HELD.get('owners'):
     fac = {r['entity_id']: r['fields']['FAC_NAME'] for r in recs if r['stream'] == 'cms_pos_psych_hospital'}
     ow.sort(key=lambda r: (r['entity_id'], r['fields']['LAST NAME - OWNER'], r['fields']['FIRST NAME - OWNER'], r['fields']['ROLE CODE - OWNER'], r['record_id']))
-    w = ["<h1>Appendix. Owners named in the CMS owner file</h1>",
+    w = ["<h1>Appendix. Owners named in the CMS owner file</h1>", *([_held_note('owners')] if APPX_HELD.get('owners') else []),
          f"<p class=\"note\">{len(ow)} rows for {len({r['fields']['ASSOCIATE ID - OWNER'] for r in ow})} people at {len({r['entity_id'] for r in ow})} active {PLACE} psychiatric hospitals, "
          "printed as CMS lists them in its hospital owner file (2026-11-12): name, title, role, the date the role began, and the ownership percentage where CMS gives one. "
          "No street address or ZIP is carried. A role is what CMS records; it is not a finding about the person.</p>",
@@ -247,25 +260,23 @@ _src = _src.split('federal files only: ', 1)[-1].split(' Each count', 1)[0] if _
 if ROLLUP: _src = 'The same federal files as the slices (CMS Provider of Services Q3 2026, CMS psychiatric quality files 2026-10-19, CMS QCOR, CMS enrollment and owner files 2026-11-12, CMS Part D 2024, HHS OIG exclusion list).'
 _edname = 'Public edition' if EDITION == 'public' else 'Admin and agency edition'
 
-# Plain-words synopsis on the cover (Alexander, 2026-12-20): what the record is, what system it looks at, where the facts come from, how to read it
+# Plain-words synopsis on the cover (Alexander, 2026-12-20), in the shared pattern of every slice: what the record is, the system it
+# looks at and who runs it, where the facts come from, how to read it. One paragraph; numbers only from sealed totals.
 if ROLLUP:
-    _syn = ["This is the national summary of the mental health records, one record for each state, the District of Columbia and Puerto Rico. "
-            "It holds the national totals and the exact fingerprint (the seal) of each state record, so a reader can be sure which state records it sums up. "
-            "It has no hospital rows of its own; those are in the state records.",
-            "The facts come from public files of the Centers for Medicare &amp; Medicaid Services (CMS), the federal agency that runs Medicare, "
-            "and from the federal list of people barred from federal health programs.",
-            "How to read it: each number says what was counted and from which file. A count is not a judgment, and nothing here is scored or ranked."]
+    _syn = (f"This is the national summary of the mental health records: one record for each state, the District of Columbia and Puerto Rico, about the "
+            f"{_n(_T['N22'][0]) if 'N22' in _T else ''} places where Medicare pays for inpatient mental health care. "
+            "The federal government (CMS) sets the rules these hospitals must follow, sends inspectors to check them, and publishes who owns them. "
+            "This summary holds the national totals and the seal of each state record, so a reader can be sure which records it sums up; the hospital rows are in the state records. "
+            "Every fact comes from a government file and points back to it. Nothing here is an opinion, a score or a ranking.")
 else:
-    _syn = [f"This is a record of the places in {PLACE} where Medicare pays for inpatient mental health care: psychiatric hospitals, "
-            "and general hospitals with a psychiatric unit. It puts side by side what the federal government publishes about them: how many beds they have, "
-            "what inspectors checking Medicare's rules cited them for, who is listed as their owners, officers and managers, and the quality measures the hospitals report about themselves.",
-            f"It also lists every {PLACE} doctor, nurse practitioner and other prescriber who wrote prescriptions paid by Medicare's drug program in 2024, "
-            "and checks each one, by their federal provider number only, against the federal list of people barred from federal health programs.",
-            "The facts come from public files of the Centers for Medicare &amp; Medicaid Services (CMS), the federal agency that runs Medicare, and the inspector general of the "
-            "Department of Health and Human Services. Each file is kept with a fingerprint so anyone can check it.",
-            "How to read it: each number says what was counted and from which file. A count is not a finding of wrongdoing, and nothing here is scored or ranked. "
-            "What the federal files don't cover, such as places licensed only by the state, and waits in jail for court-ordered mental health evaluations, is listed as a gap rather than left out quietly."]
-_synh = "<h2>What this is</h2>" + ''.join(f"<p class='syn'>{x}</p>" for x in _syn)
+    _syn = (f"This is a collection of public records about the {_n(_idx.get('facility_total', ''))} places in {PLACE} where Medicare pays for inpatient mental health care: "
+            "psychiatric hospitals, and general hospitals with a psychiatric unit. "
+            "The federal government (CMS) sets the rules these hospitals must follow, sends inspectors to check them, and publishes who owns them. "
+            f"This record lays those government files side by side: beds, what the inspectors cited, who owns and runs each hospital, the quality figures hospitals report about themselves, "
+            f"and every {PLACE} prescriber paid by Medicare's drug program in 2024, checked against the federal list of people barred from federal health programs. "
+            "Every fact comes from a government file and points back to it. Nothing here is an opinion, a score or a ranking. "
+            "What the public files don't hold, such as places licensed only by the state, is listed as a gap, and what is missing is said.")
+_synh = "<h2>What this is</h2><p class='synopsis'>" + _syn + "</p>"
 _cover = ("<div class='cover'>"
           "<p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
           f"<div class='ctitle'>{html.escape(TITLE)}</div>"
