@@ -94,6 +94,13 @@ out['not_placed_by_state_field'] = dict(sorted((k, v) for k, v in by_st.items() 
 out['not_placed'] = sum(out['not_placed_by_state_field'].values())
 assert placed + out['not_placed'] == len(insc)
 out['not_placed_npis_sha256'] = H(sorted(r['npi'] for r in insc if r['st'] not in JUR))
+# added for key v0.8 (the roll-up's own pins); every field above is unchanged
+_np = sorted((r for r in insc if r['st'] not in JUR), key=lambda r: r['npi'])
+_ru5 = {e['entity_id']: e['id_system'] for e in json.load(open(os.path.join(V5, 'us-mental-health-federal-cms-2026q3-v5', 'bundle', 'data', 'entities.json')))}
+out['not_placed_npis'] = [r['npi'] for r in _np]
+out['not_placed_records_fields_sha256'] = H(json.dumps(r['fields'], sort_keys=True, ensure_ascii=False) for r in _np)
+out['not_placed_primary'] = sum(1 for r in _np if any(c in IN and s == 'Y' for c, s in r['codes']))
+out['not_placed_already_entities_in_v5_rollup'] = sorted(f"{r['npi']}|{_ru5[r['npi']]}" for r in _np if r['npi'] in _ru5)
 # WA proof set: the national WA slice must reproduce WA key v0.19's recount exactly
 W = json.load(open(W19)); wa = out['per_jurisdiction']['WA']
 pairs_w = sorted(f'{n}|{c}' for n, c in W['wa_roster_pairs'])

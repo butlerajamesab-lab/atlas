@@ -59,3 +59,11 @@ old row's `status` to superseded. Never delete a row.
   67c61da6b7a4976475fa01e1b4161287, and the live write checked the same fingerprint before and after its update
   and insert, inside one transaction. Files: `dryrun-06.sql`, `06-insert-mental-health-national-v5-rows.sql`,
   `UNDO-06-mental-health-national-v5-rows.sql`.
+
+## 2026-12-20 12:1x UTC, mental health WA v17
+
+- `dryrun-07.sql` returned 1 row, v16 matched and current, 0 already there, fingerprint `2364555b3c195a093213d3c44e0216b7`
+  (equal to the local one), after the backup thread's read-back at 12:10:35 UTC (46 files, every file matching).
+- `07-insert-mental-health-wa-v17-rows.sql` ran in one transaction with its guard: WA v17 `current` (seal 4cf59a5c...),
+  v16 `superseded`. Checked after: 1 current WA facilities row, v17.
+- Undo: `UNDO-07-mental-health-wa-v17-rows.sql` (saved before the write) removes the v17 row and sets v16 back to current.
