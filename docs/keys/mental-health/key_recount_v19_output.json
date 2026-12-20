@@ -1,0 +1,344 @@
+{
+ "source_zip_member": "npidata_pfile_20050523-20261213.csv",
+ "in_scope_codes": {
+  "261QM0801X": [
+   "Clinic/Center",
+   "Mental Health (Including Community Mental Health Center)",
+   "Definition to come..."
+  ],
+  "261QM0850X": [
+   "Clinic/Center",
+   "Adult Mental Health",
+   "An entity, facility, or distinct part of a facility providing diagnostic, treatment, and prescriptive services related to mental and behavioral disorders in adults."
+  ],
+  "261QM0855X": [
+   "Clinic/Center",
+   "Adolescent and Children Mental Health",
+   "An entity, facility, or distinct part of a facility providing diagnostic, treatment, and prescriptive services related to mental and behavioral disorders in children and adolescents.  Services may be provided to parents and family members of the patient in the form of conjoint, group, or individual therapy, and education and/or training."
+  ],
+  "273R00000X": [
+   "Psychiatric Unit",
+   "",
+   "In general, a distinct unit of a hospital that provides acute or long-term care to emotionally disturbed patients, including patients admitted for diagnosis and those admitted for treatment of psychiatric problems on the basis of physicians' orders and approved nursing care plans. Long-term care may include intensive supervision to the chronically mentally ill, mentally disordered or other mentally incompetent persons; (2) For Medicare, a distinct part of a general acute care hospital admitting only patients whose admission to the unit is required for active treatment, whose treatment is of an intensity that can be provided only in an inpatient hospital setting, and whose condition is described by a psychiatric principal diagnosis contained in the Third Edition of the American Psychiatric Association Diagnostic and Statistical Manual or in Chapter 5 (Mental Disorders) of the International Classification of Diseases, Ninth Revision, Clinical Modification (ICD-9-CM). The unit must furnish, through the use of qualified personnel, psychological services, social work services, psychiatric nursing, occupational therapy, and recreational therapy. The unit must maintain medical records that permit determination of the degree and intensity of treatment provided to individuals who are furnished services in the unit; the unit must meet special staff requirements in that the unit must have adequate numbers of qualified professional and supportive staff to evaluate inpatients, formulate written, individualized, comprehensive treatment plans, provide active treatment measures and engage in discharge planning."
+  ],
+  "283Q00000X": [
+   "Psychiatric Hospital",
+   "",
+   "An organization including a physical plant and personnel that provides multidisciplinary diagnostic and treatment mental health services to patients requiring the safety, security, and shelter of the inpatient or partial hospitalization settings."
+  ],
+  "320800000X": [
+   "Community Based Residential Treatment Facility, Mental Illness",
+   "",
+   "A home-like residential facility providing psychiatric treatment and psycho/social rehabilitative services to individuals diagnosed with mental illness."
+  ],
+  "322D00000X": [
+   "Residential Treatment Facility, Emotionally Disturbed Children",
+   "",
+   "A residential facility that provides habilitation services and other care and treatment to children diagnosed with mental health illness, behavioral issues, and intellectual disabilities and are not able to live independently."
+  ],
+  "323P00000X": [
+   "Psychiatric Residential Treatment Facility",
+   "",
+   "A residential treatment facility (RTF) is a facility or distinct part of a facility that provides to children and adolescents, a total, twenty-four hour, therapeutically planned group living and learning situation where distinct and individualized psychotherapeutic interventions can take place. Residential treatment is a specific level of care to be differentiated from acute, intermediate, and long-term hospital care, when the least restrictive environment is maintained to allow for normalization of the patient's surroundings. The RTF must be both physically and programmatically distinct if it is a part or subunit of a larger treatment program. An RTF is organized and professionally staffed to provide residential treatment of mental disorders to children and adolescents who have sufficient intellectual potential to respond to active treatment (that is, for whom it can reasonably be assumed that treatment of the mental disorder will result in an improved ability to function outside the RTF) for whom outpatient treatment, partial hospitalization or protected and structured environment is medically or psychologically necessary"
+  ]
+ },
+ "left_out_codes": {
+  "320600000X": [
+   "Residential Treatment Facility, Intellectual and/or Developmental Disabilities",
+   ""
+  ],
+  "320700000X": [
+   "Residential Treatment Facility, Physical Disabilities",
+   ""
+  ],
+  "320900000X": [
+   "Community Based Residential Treatment Facility, Intellectual and/or Developmental Disabilities",
+   ""
+  ],
+  "324500000X": [
+   "Substance Abuse Rehabilitation Facility",
+   ""
+  ],
+  "3245S0500X": [
+   "Substance Abuse Rehabilitation Facility",
+   "Substance Abuse Treatment, Children"
+  ]
+ },
+ "national_active_in_scope_npis": 75563,
+ "national_jurisdiction_codes": 72,
+ "by_state": {
+  "AE": 5,
+  "AK": 312,
+  "AL": 871,
+  "AR": 711,
+  "AS": 1,
+  "AZ": 3559,
+  "BELGIUM": 1,
+  "CA": 7770,
+  "CO": 2074,
+  "COSTA RICA": 1,
+  "CT": 969,
+  "CURACAO": 1,
+  "DC": 398,
+  "DE": 306,
+  "DOMINICAN RTEPUBLIC": 1,
+  "FL": 4391,
+  "GA": 1624,
+  "GEORGIA": 1,
+  "GU": 4,
+  "GYEONGGI-DO": 1,
+  "GYEONGGI-DO 17759": 1,
+  "HI": 312,
+  "IA": 670,
+  "ID": 670,
+  "IL": 4333,
+  "IN": 915,
+  "JALISCO": 1,
+  "KS": 495,
+  "KY": 597,
+  "LA": 1217,
+  "MA": 1670,
+  "MD": 3939,
+  "ME": 334,
+  "MI": 2137,
+  "MN": 1733,
+  "MO": 925,
+  "MP": 3,
+  "MS": 501,
+  "MT": 333,
+  "NA": 1,
+  "NC": 3893,
+  "ND": 192,
+  "NE": 505,
+  "NH": 319,
+  "NJ": 2400,
+  "NM": 557,
+  "NORTH CAROLINA": 1,
+  "NV": 1076,
+  "NY": 2293,
+  "OH": 2206,
+  "OK": 999,
+  "OKINAWA": 1,
+  "OR": 1530,
+  "PA": 2856,
+  "PANGASINAN": 1,
+  "PR": 536,
+  "PUERTO PLATA": 2,
+  "PUERTO RICO": 5,
+  "RI": 212,
+  "RIFT VALLEY": 1,
+  "SC": 682,
+  "SD": 169,
+  "TN": 921,
+  "TX": 4004,
+  "UT": 1031,
+  "VA": 1849,
+  "VI": 7,
+  "VT": 233,
+  "WA": 1448,
+  "WI": 1303,
+  "WV": 279,
+  "WY": 264
+ },
+ "wa_npis": 1448,
+ "wa_in_scope_primary": 1083,
+ "wa_in_scope_secondary_only": 365,
+ "wa_by_code": {
+  "261QM0801X": 934,
+  "261QM0850X": 432,
+  "261QM0855X": 211,
+  "273R00000X": 36,
+  "283Q00000X": 27,
+  "320800000X": 64,
+  "322D00000X": 3,
+  "323P00000X": 56
+ },
+ "wa_left_out_only_by_code": {
+  "320600000X": 17,
+  "320700000X": 7,
+  "320900000X": 23,
+  "324500000X": 137,
+  "3245S0500X": 13
+ },
+ "wa_npis_sha256": "ceb941c89937e6e4f18926320463d5346bfbf7dd6be652450578f0ae724a08e2",
+ "wa_roster_pairs": [
+  [
+   "1033107214",
+   "500026"
+  ],
+  [
+   "1053327890",
+   "504002"
+  ],
+  [
+   "1053359729",
+   "500064"
+  ],
+  [
+   "1053373480",
+   "500036"
+  ],
+  [
+   "1134178999",
+   "500050"
+  ],
+  [
+   "1144471715",
+   "500054"
+  ],
+  [
+   "1184764227",
+   "504009"
+  ],
+  [
+   "1326002049",
+   "500008"
+  ],
+  [
+   "1336605849",
+   "504015"
+  ],
+  [
+   "1467440602",
+   "504004"
+  ],
+  [
+   "1548342181",
+   "504008"
+  ],
+  [
+   "1679020150",
+   "504012"
+  ],
+  [
+   "1750881017",
+   "504013"
+  ],
+  [
+   "1851817308",
+   "500037"
+  ],
+  [
+   "1891298980",
+   "504016"
+  ],
+  [
+   "1932698107",
+   "504014"
+  ]
+ ],
+ "wa_roster_pair_npis": 16,
+ "wa_roster_pair_ccns": 16,
+ "wa_npis_in_any_enrollment_row": 21,
+ "enrollment_npis_with_ccn": 8668,
+ "deactivated_rows_seen": 0,
+ "fields_kept": [
+  "NPI",
+  "Entity Type Code",
+  "Provider Organization Name (Legal Business Name)",
+  "Provider Other Organization Name",
+  "Provider Other Organization Name Type Code",
+  "Provider Business Practice Location Address City Name",
+  "Provider Business Practice Location Address State Name",
+  "Provider Business Practice Location Address Postal Code",
+  "Provider Enumeration Date",
+  "Last Update Date",
+  "NPI Deactivation Date",
+  "NPI Reactivation Date",
+  "Healthcare Provider Taxonomy Code_1",
+  "Healthcare Provider Taxonomy Code_2",
+  "Healthcare Provider Taxonomy Code_3",
+  "Healthcare Provider Taxonomy Code_4",
+  "Healthcare Provider Taxonomy Code_5",
+  "Healthcare Provider Taxonomy Code_6",
+  "Healthcare Provider Taxonomy Code_7",
+  "Healthcare Provider Taxonomy Code_8",
+  "Healthcare Provider Taxonomy Code_9",
+  "Healthcare Provider Taxonomy Code_10",
+  "Healthcare Provider Taxonomy Code_11",
+  "Healthcare Provider Taxonomy Code_12",
+  "Healthcare Provider Taxonomy Code_13",
+  "Healthcare Provider Taxonomy Code_14",
+  "Healthcare Provider Taxonomy Code_15",
+  "Healthcare Provider Primary Taxonomy Switch_1",
+  "Healthcare Provider Primary Taxonomy Switch_2",
+  "Healthcare Provider Primary Taxonomy Switch_3",
+  "Healthcare Provider Primary Taxonomy Switch_4",
+  "Healthcare Provider Primary Taxonomy Switch_5",
+  "Healthcare Provider Primary Taxonomy Switch_6",
+  "Healthcare Provider Primary Taxonomy Switch_7",
+  "Healthcare Provider Primary Taxonomy Switch_8",
+  "Healthcare Provider Primary Taxonomy Switch_9",
+  "Healthcare Provider Primary Taxonomy Switch_10",
+  "Healthcare Provider Primary Taxonomy Switch_11",
+  "Healthcare Provider Primary Taxonomy Switch_12",
+  "Healthcare Provider Primary Taxonomy Switch_13",
+  "Healthcare Provider Primary Taxonomy Switch_14",
+  "Healthcare Provider Primary Taxonomy Switch_15",
+  "Is Organization Subpart",
+  "Parent Organization LBN",
+  "Certification Date"
+ ],
+ "wa_records_fields_sha256": "9ec1168fd312ef60df1ee25c71a9f02c5f77f0d98171d2357f389727000f9c0f",
+ "wa_records_fields_rule": "sha256 of the kept fields of each WA record, json with sorted keys, one per line, in NPI order",
+ "wa_npis_already_entities_in_v16": [],
+ "enrollment_rows_per_pair": {
+  "1033107214|500026": 1,
+  "1053327890|504002": 1,
+  "1053359729|500064": 1,
+  "1053373480|500036": 1,
+  "1134178999|500050": 1,
+  "1144471715|500054": 1,
+  "1184764227|504009": 1,
+  "1326002049|500008": 1,
+  "1336605849|504015": 1,
+  "1467440602|504004": 1,
+  "1548342181|504008": 1,
+  "1679020150|504012": 1,
+  "1750881017|504013": 1,
+  "1851817308|500037": 1,
+  "1891298980|504016": 1,
+  "1932698107|504014": 1
+ },
+ "pairs_held_in_v16_enrollment_records": [
+  "1053327890|504002",
+  "1184764227|504009",
+  "1336605849|504015",
+  "1467440602|504004",
+  "1548342181|504008",
+  "1679020150|504012",
+  "1750881017|504013",
+  "1891298980|504016",
+  "1932698107|504014"
+ ],
+ "pairs_held_in_v16_all_rows_equal": true,
+ "new_enrollment_rows": 7,
+ "new_enrollment_rows_fields_sha256": "ed82591d76142b55e3ff2193bfa75e85b08badab88d489e45da12a5fdebc635f",
+ "new_enrollment_rows_ids": [
+  "1033107214|500026|O20101109001021",
+  "1053359729|500064|O20060309000627",
+  "1053373480|500036|O20080226000177",
+  "1134178999|500050|O20130214000023",
+  "1144471715|500054|O20081119000863",
+  "1326002049|500008|O20040510001709",
+  "1851817308|500037|O20171026002672"
+ ],
+ "pairs_with_enrollment_ids": [
+  "1033107214|500026|O20101109001021",
+  "1053327890|504002|O20030507000012",
+  "1053359729|500064|O20060309000627",
+  "1053373480|500036|O20080226000177",
+  "1134178999|500050|O20130214000023",
+  "1144471715|500054|O20081119000863",
+  "1184764227|504009|O20070911000449",
+  "1326002049|500008|O20040510001709",
+  "1336605849|504015|O20190426001520",
+  "1467440602|504004|O20060505000766",
+  "1548342181|504008|O20180919003746",
+  "1679020150|504012|O20170404001183",
+  "1750881017|504013|O20180227003086",
+  "1851817308|500037|O20171026002672",
+  "1891298980|504016|O20180827002673",
+  "1932698107|504014|O20180623000103"
+ ]
+}
