@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import express from 'express';
+import { atlas_signin_middleware } from './atlas-signin-gate.js';
 import { ingestRouter } from './routes/ingest.js';
 import { streamsRouter } from './routes/streams.js';
 import { investigationsRouter } from './routes/investigations.js';
@@ -127,6 +128,8 @@ app.use(civicGenomeSnapshotsRouter(routeContext));
 // public-safe aggregate/source metadata and the public legislative-history stream.
 // They never expose service-role credentials, connector auth configuration, or
 // generic signal payloads from complaint/benefit/enforcement streams.
+// Login plan step 4: off unless ATLAS_REQUIRE_LIGHTHOUSE_SIGNIN=true.
+app.use(atlas_signin_middleware());
 app.use(atlasUiRouter(routeContext));
 app.use(express.static('public', { etag: true, maxAge: '5m' }));
 
