@@ -40,3 +40,20 @@ The raw inputs and their manifest (source, retrieval date, size, sha256) are in 
 
 What v1 does not hold, and why, is listed in the key under `expected_gaps_must_name`. No county parcel file
 is held yet, so v1 makes no parcel join.
+
+## Key v0.3 (2026-12-20), written before the second edition is built
+
+`WA_HOUSING_BUNDLE_KEY_v0.3.json` carries every item of v0.2 unchanged and adds two requirements:
+- a plain-language synopsis, `report/00-synopsis.md`, first among the reports and at the front of both readable editions
+  (Alexander, 2026-12-20 07:36 UTC: every vertical lane's bundle opens with an easily readable synopsis). Its
+  at-a-glance numbers must equal the key's totals, it carries no rate or ranking word, and no line rests on an
+  admin-only item;
+- S04: no machine-local path in any sealed file, with S01's replay built from a copy of the inputs in another folder
+  (code review on PR 159: builder 0.2.0 wrote the input list's project-files path into data/documents.json).
+
+The grader grades SYN, SYN_FRONT and S04 only when the key asks for them, so v0.1 and v0.2 grade as before. On the
+sealed first edition it gives v0.3 70/72 (no synopsis, and its documents list holds the project-files path), as expected.
+
+Correction before the second edition was graded (2026-12-20): SYN_FRONT looked for the text "01. Record", but report 01's
+heading is "01. The record"; it now finds report 01 by its heading tag. The second edition (seal 2d122d7c...) grades
+v0.3 75/75, v0.2 72/72 and v0.1 70/72 (T18 only), and a replay built from another folder gives the same SHA256SUMS.
