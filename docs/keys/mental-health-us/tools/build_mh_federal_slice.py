@@ -32,6 +32,13 @@ rows are admin address matches (street address key; shared detail, not identity)
 guide's table, so it has no read and names that as a gap. Rows whose own state differs from the state searched are
 carried in the roll-up only. Everything v2 sealed stays exactly as it was.
 
+Version 0.5.0 (written after key v0.5, atlas def3f20, on Alexander's words of 2026-12-20 07:36 UTC, "Every lane, vertical lane
+should have a human readable easily readable synopsis attached to the front of the packet bundle", and his standing rule of 03:23 UTC;
+WA bundle v16 carried it first) adds report/00-synopsis.md to every slice and the roll-up: a short plain-language summary inside the
+seal, every line cited so shared check 7 verifies it, every number taken from the bundle's own sealed totals, populations never added
+together, and the gaps restated under "What public files cannot show". The readable editions print it right after the cover.
+Everything v3 sealed stays exactly as it was.
+
 The national roll-up (--rollup) pins every slice seal and carries the prescribers whose Part D state is not a
 slice jurisdiction, so every prescriber sits in exactly one bundle. State-only sources are named as gaps.
 
@@ -49,8 +56,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.4.0'  # 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.4 (atlas 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.5.1'  # 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.5 (atlas def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -416,6 +423,200 @@ def gaps(b, st, types, missing=()):
     return G
 
 
+# ── key v0.5: the plain-language synopsis (report/00-synopsis.md) ──
+pl = lambda k, one, many: one if k == 1 else many
+nf = lambda v: f'{v:,}' if isinstance(v, int) else str(v)
+SYN_BAN = re.compile(r'\b(score[sd]?|scoring|rank(s|ed|ing|ings)?|rating[s]?|rated|stars?|worst|best|top|highest|lowest|leading|grade[sd]?|risk[sy]?|dangerous|confidence)\b', re.I)
+SYN_INTRO = ('_A plain-language summary of this sealed record. Every line carries its codes, and the readable editions print it without them. '
+             'Nothing here is graded, and nothing is put in order by its count._')
+
+
+def _td(tvals, *ids):
+    """Citation codes of the documents behind the named totals, in first-seen order."""
+    out = []
+    for i in ids:
+        for d in tvals[i]['doc_ids']:
+            if d not in out:
+                out.append(d)
+    return ' '.join(f'[D:{S(d)}]' for d in out)
+
+
+def _syn_check(lines, ban_numbers, where):
+    for l_ in lines:
+        t_ = re.sub(r'\[(?:Q|R|L|F|D|G|C):[^\]]+\]', ' ', l_)
+        if l_.startswith('- ') and SYN_BAN.search(t_):
+            raise core.BuildError(f'{where}: synopsis word not allowed: {SYN_BAN.search(t_).group(0)} in {l_[:80]}')
+        for n_ in ban_numbers:
+            if re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?![\d]|,\d)', t_):
+                raise core.BuildError(f'{where}: synopsis shows a sum of populations that are never added together ({n_})')
+    return lines
+
+
+def synopsis_slice(b, st, key_rec, GP, tvals, read):
+    nm = NAMES[st]
+    V = lambda i: tvals[i]['value']
+    TD = lambda *ids: _td(tvals, *ids)
+    GI = lambda k: f"[G:{S(GP[k])}]"
+    DI = lambda k: f"[D:{S(b.doc_by_key[k])}]"
+    N01, N02, N03, N04, N05, N07, N08, N09, N10 = (V(k) for k in ('N01', 'N02', 'N03', 'N04', 'N05', 'N07', 'N08', 'N09', 'N10'))
+    N12, N13, N15, N16, N17, N33, N34, N35, N36 = (V(k) for k in ('N12', 'N13', 'N15', 'N16', 'N17', 'N33', 'N34', 'N35', 'N36'))
+    N41 = V('N41') if read else None
+    N42 = V('N42') if read else None
+    hosp = lambda k: pl(k, 'hospital', 'hospitals')
+    nd = len(b.documents)
+    L = [f'# {nm} mental health facilities: what public records show', '', SYN_INTRO, '', '## Scope', '',
+         f"- This record covers the {N04[2]} {nm} {hosp(N04[2])} with Medicare-certified psychiatric beds: {N04[0]} psychiatric {hosp(N04[0])} and "
+         f"{N04[1]} general or critical access {hosp(N04[1])} with a psychiatric unit. {TD('N04')}",
+         f"- Beside them it carries {nf(N16[0])} {nm} {pl(N16[0], 'prescriber', 'prescribers')} with Medicare Part D claims in 2024 and "
+         + (f"{nf(N41[0])} self-reported {pl(N41[0], 'listing', 'listings')} from SAMHSA's treatment directory. "
+            if read else "no SAMHSA treatment directory listings, because the directory was not read here: their count is unknown, not zero. ")
+         + f"Hospitals, prescribers and listings are separate populations, never added together. {TD('N16')} "
+         + (TD('N41') if read else f"[G:{S(GP['samhsanoread'])}]"),
+         '', '## Sources', '',
+         f"- {nd} source {pl(nd, 'document', 'documents')}, each held with its fingerprint: CMS's provider of services files, its psychiatric quality files, the QCOR inspection "
+         "file, hospital enrollment and owner files, Medicare Part D prescriber records for 2024, the federal exclusion list (HHS OIG) and the fiscal year 2024 hospital "
+         "cost reports" + (", with SAMHSA's FindTreatment directory" if read else '') + f". {DI('pos')} {DI('qcor')} {DI('partd')} {DI('leie')} {DI('hcris')}",
+         '', '## Method', '',
+         f"- Records are joined only by official IDs: the CMS hospital number (CCN), the prescriber number (NPI) and the owner ID CMS assigns. {DI('pos')} {DI('partd')} {DI('own')}",
+         f"- Quality figures" + (" and directory listings are" if read else " are") + f" self-reported by each facility, and nothing in these files verifies them. {GI('ipf')}"
+         + (f" {GI('samhsaid')}" if read else ''),
+         f"- A match that rests on only a name or an address is a shared detail, not identity: it is kept to the admin edition and counted nowhere. {GI('bridge')}",
+         f"- Anything a file does not hold stays missing: it is named as a gap and never counted as zero. {GI('partd')}",
+         f"- Patients, families and the people who reported concerns are never named; owners and prescribers are named as CMS publishes them. {DI('own')} {DI('partd')}",
+         '', '## At a glance: the core numbers', '',
+         f"- {N04[2]} {hosp(N04[2])} with psychiatric beds: {N04[0]} psychiatric {hosp(N04[0])} with {nf(N02)} {pl(N02, 'bed', 'beds')}, and {N04[1]} general "
+         f"{hosp(N04[1])} with {nf(N03[1])} psychiatric unit {pl(N03[1], 'bed', 'beds')}. {TD('N04', 'N02', 'N03')}",
+         f"- {nf(N08[2])} {pl(N08[2], 'citation', 'citations')} in federal inspection reports at {N08[3]} of the {N01[0]} psychiatric hospital "
+         f"{pl(N01[0], 'number', 'numbers')} of every status: {nf(N09[0])} for restraint or seclusion, {nf(N09[2])} for pharmaceutical services and {nf(N09[4])} "
+         f"for drug administration. {TD('N08', 'N09')}",
+         f"- {N17[1]} of the {nf(N16[0])} prescribers {pl(N17[1], 'is', 'are')} on the current federal exclusion list, matched by NPI only. {TD('N17')}",
+         f"- Owner files name {N13[1]} {pl(N13[1], 'person', 'people')} and {N12[2]} {pl(N12[2], 'organization', 'organizations')} among the owners of the active "
+         f"psychiatric hospitals. {TD('N13', 'N12')}",
+         f"- {N36[1]} of the {N36[2]} {hosp(N36[2])} {pl(N36[1], 'has', 'have')} a fiscal year 2024 cost report in the money spine. {TD('N36')}"]
+    if N03[0]:
+        L += [f"- {nf(N10[1])} {pl(N10[1], 'citation', 'citations')} at the {N10[0]} general {hosp(N10[0])} with psychiatric units, counted over the whole hospital, "
+              f"not the unit alone. {TD('N10')} {GI('unitwhole')}",
+              f"- {N07[1]} of the {N03[0]} general {hosp(N03[0])} with psychiatric units {pl(N07[1], 'has', 'have')} no row in CMS's psychiatric quality file; "
+              f"the files do not say why. {TD('N07')}"]
+    L += ['', '## 1. Hospitals and their inspections', '',
+          f"- CMS's provider file lists {N01[0]} {nm} psychiatric hospital {pl(N01[0], 'number', 'numbers')} of every status, {N01[1]} active. {TD('N01')}",
+          f"- The federal list of psychiatric residential treatment facilities holds {N05[0]} {pl(N05[0], 'row', 'rows')} for {nm}, {N05[1]} active. {TD('N05')}",
+          f"- {nf(N08[4])} of the citations were condition-level, meaning a whole Medicare condition of participation was cited, across {nf(N08[5])} survey "
+          f"{pl(N08[5], 'event', 'events')} (inspection visits). {TD('N08')}",
+          '', '## 2. Owners', '',
+          f"- For the active psychiatric hospitals, CMS's owner file lists {N12[2]} {pl(N12[2], 'organization', 'organizations')} in a controlling role and "
+          f"{N13[0]} individual owner {pl(N13[0], 'record', 'records')} for {N13[1]} {pl(N13[1], 'person', 'people')}, named as CMS lists them, without street address. "
+          f"{TD('N12', 'N13')}",
+          f"- The ownership spine holds {nf(N15[0])} {pl(N15[0], 'row', 'rows')} for {nf(N15[1])} {pl(N15[1], 'owner ID', 'owner IDs')}, joined by owner ID only. "
+          f"{TD('N15')} {GI('unit_owners')}",
+          '', '## 3. Prescribers', '',
+          f"- {nf(N16[0])} {nm} {pl(N16[0], 'prescriber', 'prescribers')} had Medicare Part D claims in 2024, each carried as CMS publishes the row. Where CMS shows a "
+          f"count of 1 to 10 as blank, it stays blank: the opioid claim count is shown for {nf(N16[1])} and blank for {nf(N16[2])}. {TD('N16')}"]
+    if N17[1]:
+        dates = f"an exclusion date of {N17[2]}" if N17[2] == N17[3] else f"exclusion dates from {N17[2]} to {N17[3]}"
+        L.append(f"- {N17[1]} of them {pl(N17[1], 'is', 'are')} on the current federal exclusion list (HHS OIG), matched by NPI only, with {dates}. A yearly Part D "
+                 f"total cannot show whether any claim came after an exclusion date. {TD('N17')} {GI('rxafter')}")
+    else:
+        L.append(f"- None is on the current federal exclusion list (HHS OIG), matched by NPI only. {TD('N17')}")
+    L += [f"- Prescriptions paid by Medicaid, private plans or cash are not in these records. {GI('partd')}",
+          '', '## 4. Money', '']
+    if N33[0]:
+        L.append(f"- {nf(N33[0])} fiscal year 2024 cost {pl(N33[0], 'report was', 'reports were')} filed under {nm}'s psychiatric hospital numbers: "
+                 f"{nf(N34[0])} {pl(N34[0], 'shows', 'show')} a pharmacy amount and {nf(N34[1])} a drugs-charged-to-patients amount; a blank line is unknown, "
+                 f"not zero. {TD('N33', 'N34')}")
+    else:
+        L.append(f"- {nm}'s psychiatric hospital numbers have no fiscal year 2024 cost report in the CMS file. {TD('N33')}")
+    if N03[0]:
+        L.append(f"- The {N35[2]} general {hosp(N35[2])} with psychiatric units filed {nf(N35[0])} {pl(N35[0], 'report', 'reports')}; their amounts cover the "
+                 f"whole hospital, not the psychiatric unit alone. {TD('N35')} {GI('unitmoney')}")
+    else:
+        L.append(f"- No general hospital with psychiatric unit beds is on the roster, so no whole-hospital report is carried. {TD('N35')} {GI('unitmoney')}")
+    L += ['', '## 5. Beyond the hospitals', '']
+    if read:
+        L.append(f"- SAMHSA's treatment directory lists {nf(N41[0])} {pl(N41[0], 'listing', 'listings')} for {nm}, self-reported by each facility with no facility ID, "
+                 f"so none is joined to a hospital; they are their own population. {TD('N41')} {GI('samhsaid')}")
+        L.append(f"- {N42[1]} {pl(N42[1], 'listing shares', 'listings share')} a street address with a roster hospital; that is a shared detail, not identity, kept "
+                 f"to the admin edition. {TD('N42')}")
+    else:
+        L.append(f"- SAMHSA's treatment directory was not read for {nm}: its API guide gives no state ID for {nm}, so the count of listings is unknown, not zero. "
+                 f"{GI('samhsanoread')}")
+    L += [f"- Places in {nm} licensed only by the state, such as evaluation and treatment centers and crisis stabilization units, are not in the federal files. "
+          f"{GI('state_licensing')}",
+          f"- Waits for court-ordered competency services for people held in jail are not in any federal file. {GI('court_competency')}",
+          f"- Reports of {nm}'s protection and advocacy system are not read for this slice. {GI('pa_reports')}",
+          '', '## What public files cannot show', '',
+          f"- Whether the self-reported quality figures are right: nothing in these files verifies them, and chemical restraint and the number of psychiatric drugs "
+          f"per patient are not measured. {GI('ipf')}",
+          f"- Which ward a general hospital's citation concerns: the inspection file counts the whole hospital. {GI('unitwhole')}",
+          f"- Owners of the general hospitals with psychiatric units: CMS lists them, but this version does not carry them. {GI('unit_owners')}",
+          f"- Links between owners and prescribers by official ID: the pharmacy lane holds that bridge. {GI('bridge')}",
+          f"- Prescriptions paid by Medicaid, private plans or cash, and prescribers with no 2024 Part D claims. {GI('partd')}",
+          f"- Whether any 2024 Part D claim came after a prescriber's exclusion date: the file gives one yearly total per prescriber. {GI('rxafter')}",
+          f"- Past exclusions that were later reinstated: only the current list is read. {GI('pastexcl')}",
+          f"- What each exclusion type code means in law: the code is printed as the list gives it. {GI('excltype')}",
+          f"- The Washington line's finding definitions are not run in these federal slices yet. {GI('findings')}",
+          f"- State licensing lists, court competency waits and protection and advocacy reports: state sources, named for {nm} above. "
+          f"{GI('state_licensing')} {GI('court_competency')} {GI('pa_reports')}"]
+    L.append(f"- Whether a directory listing and a hospital are the same place: SAMHSA publishes no facility ID. {GI('samhsaid')}" if read
+             else f"- {nm}'s treatment directory listings: not read, because SAMHSA's guide gives no state ID for it. {GI('samhsanoread')}")
+    if 'moneymiss' in GP:
+        L.append(f"- Cost report amounts of the roster hospitals with no fiscal year 2024 report: unknown, not zero. {GI('moneymiss')}")
+    return _syn_check(L, key_rec['synopsis']['ban_numbers'], st)
+
+
+def synopsis_rollup(b, KEY, GP, tvr):
+    V = lambda i: tvr[i]['value']
+    TD = lambda *ids: _td(tvr, *ids)
+    GI = lambda k: f"[G:{S(GP[k])}]"
+    DI = lambda k: f"[D:{S(b.doc_by_key[k])}]"
+    N20, N21, N22, N23, N25, N26, N29, N30, N31 = (V(k) for k in ('N20', 'N21', 'N22', 'N23', 'N25', 'N26', 'N29', 'N30', 'N31'))
+    N37, N38, N39, N43, N44, N45 = (V(k) for k in ('N37', 'N38', 'N39', 'N43', 'N44', 'N45'))
+    nd = len(b.documents)
+    L = ['# United States mental health facilities: what public records show', '', SYN_INTRO, '', '## Scope', '',
+         f"- This roll-up covers {nf(N22[0])} hospitals with Medicare-certified psychiatric beds in {N22[1]} jurisdictions (every state, the District of Columbia "
+         f"and Puerto Rico), one sealed slice each. {TD('N22')}",
+         f"- Beside them the slices carry {nf(N30)} prescribers with Medicare Part D claims in 2024 and {nf(N43[0])} self-reported SAMHSA directory listings. "
+         f"Hospitals, prescribers and listings are separate populations, never added together. {TD('N30', 'N43')}",
+         '', '## Sources', '',
+         f"- {nd} source documents, each held with its fingerprint, and the {N22[1]} slices this roll-up pins by their seals; each slice lists its own sources. "
+         f"{DI('pos')} {DI('partd')}",
+         '', '## Method', '',
+         f"- Records are joined only by official IDs: the CMS hospital number (CCN) and the prescriber number (NPI). {DI('pos')} {DI('partd')}",
+         f"- Quality figures and directory listings are self-reported by each facility, and nothing in these files verifies them. {TD('N24', 'N43')}",
+         f"- A match that rests on only a name or an address is a shared detail, not identity: it is kept to the admin edition and counted nowhere. {TD('N44')}",
+         f"- Anything a file does not hold stays missing: it is named as a gap and never counted as zero. {GI('samhsa_pr')}",
+         f"- Patients, families and the people who reported concerns are never named; prescribers are named as CMS publishes them. {DI('partd')}",
+         '', '## At a glance: the core numbers', '',
+         f"- {nf(N22[0])} hospitals with psychiatric beds: {nf(N20[1])} psychiatric hospitals and {nf(N21[0])} general hospitals with {nf(N21[1])} psychiatric "
+         f"unit beds. {TD('N22', 'N20', 'N21')}",
+         f"- {N29[1]} of the {nf(N26[1])} prescribers with Part D claims in 2024 are on the current federal exclusion list, matched by NPI only. {TD('N29', 'N26')}",
+         f"- {nf(N39[1])} of the {nf(N39[2])} hospitals have a fiscal year 2024 cost report in the money spine. {TD('N39')}",
+         f"- {nf(N43[0])} listings in SAMHSA's treatment directory were read in {N43[2]} jurisdictions, each kept as its own population in its slice. {TD('N43')}",
+         '', '## 1. Hospitals and their inspections', '',
+         f"- CMS's provider file lists {nf(N20[0])} psychiatric hospital numbers of every status, {nf(N20[1])} active, in {N20[2]} jurisdictions. {TD('N20')}",
+         f"- The federal list of psychiatric residential treatment facilities holds {nf(N23[0])} rows, {nf(N23[1])} active in {N23[2]} states. {TD('N23')}",
+         f"- The inspection file holds {nf(N25)} rows at these hospitals; each slice counts its own citations. {TD('N25')}",
+         '', '## 2. Prescribers', '',
+         f"- CMS's Part D file for 2024 lists {nf(N26[0])} prescribers: {nf(N30)} sit in the slices, and the {nf(N31[0])} whose Part D state has no slice (a territory, "
+         f"a military address or none given) are carried here, so each sits in exactly one bundle. {TD('N26', 'N30', 'N31')} {GI('outside')}",
+         f"- {nf(N29[1])} of them are on the current federal exclusion list, matched by NPI only. {TD('N29')}",
+         '', '## 3. Money', '',
+         f"- {nf(N37[0])} fiscal year 2024 cost reports were filed under psychiatric hospital numbers, and {nf(N38[0])} by the general hospitals with psychiatric "
+         f"units, whose amounts cover the whole hospital, not the unit alone. {TD('N37', 'N38')}",
+         '', '## 4. Beyond the hospitals', '',
+         f"- The {nf(N43[0])} directory listings are self-reported to SAMHSA with no facility ID, so none is joined to a hospital. {TD('N43')}",
+         f"- {nf(N44[0])} address matches between a listing and a hospital are a shared detail, not identity: admin only, counted nowhere else. {TD('N44')}",
+         f"- {N45[0]} directory rows list another state than the state searched; they are carried here only. {TD('N45')} {GI('samhsa_other')}",
+         f"- Puerto Rico was not read: SAMHSA's guide gives it no state ID, so its listings are unknown, not zero. {GI('samhsa_pr')}",
+         '', '## What public files cannot show', '',
+         f"- Places licensed only by a state, protection and advocacy reports and court-ordered competency waits: state sources, named in each slice. {GI('state')}",
+         f"- Prescriptions paid by Medicaid, private plans or cash. {GI('partd')}",
+         f"- State-level views of the prescribers whose Part D state has no slice. {GI('outside')}",
+         f"- Puerto Rico's directory listings: unknown, not zero. {GI('samhsa_pr')}",
+         f"- The {N45[0]} rows that list another state, in that state's slice: they sit here only. {GI('samhsa_other')}"]
+    return _syn_check(L, KEY['rollup']['synopsis']['ban_numbers'], 'roll-up')
+
+
 def build_state(st, QC, PDB, key_rec):
     nm = NAMES[st]
     name = f'Mental health facilities, {nm} ({st}), federal files, CMS Q3 2026'
@@ -778,7 +979,8 @@ def build_state(st, QC, PDB, key_rec):
     for g in sorted(b.gaps, key=lambda g: g['gap_id']):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in this version, so the packet is empty. {GI(GP['findings'])}"]
-    reports = {'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04}
+    r00 = synopsis_slice(b, st, key_rec, GP, tvals, bool(srcs))
+    reports = {'report/00-synopsis.md': r00, 'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04}
 
     # ── explorer parts ──
     lx_ids = set(R_lx); excl_npis = {f['NPI'] for f in lx}
@@ -824,11 +1026,11 @@ def build_state(st, QC, PDB, key_rec):
     if sum(1 for x in sp_rows if x['spine_id'] == 'directory') != (tv['N42'][0] if srcs else 0):
         raise core.BuildError('directory spine rows differ from N42')
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    prev = key_rec['bundle_name'].replace('-v3', '-v2')
+    prev = key_rec['bundle_name'].replace('-v4', '-v3')
     import hashlib
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
-    if (prev, prev_seal) != (key_rec['unchanged_from_v2']['bundle'], key_rec['unchanged_from_v2']['seal']):
-        raise core.BuildError(f'{st}: the v2 slice found is not the one the key pins')
+    if (prev, prev_seal) != (key_rec['unchanged_from_v3']['bundle'], key_rec['unchanged_from_v3']['seal']):
+        raise core.BuildError(f'{st}: the v3 slice found is not the one the key pins')
     sup = f"{prev} (seal {prev_seal})"
     res = b.write(out, reports, {'answer_key': KEY_NOTE, 'jurisdiction': st, 'supersedes': sup,
                                  'slice_note': f"One slice of the US mental health federal slices (one per jurisdiction, same template); the national roll-up {KEY['rollup']['bundle_name']} pins every slice seal. "
@@ -966,17 +1168,20 @@ def build_rollup(slices_parent, PDB, KEY):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
-    prev = RU['bundle_name'].replace('-v3', '-v2')
+    prev = RU['bundle_name'].replace('-v4', '-v3')
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
-    return b.write(out, {'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
+    if (prev, prev_seal) != (RU['unchanged_from_v3']['bundle'], RU['unchanged_from_v3']['seal']):
+        raise core.BuildError('the v3 roll-up found is not the one the key pins')
+    r00 = synopsis_rollup(b, KEY, GP, tvr={t_['id']: t_ for t_ in b.totals})
+    return b.write(out, {'report/00-synopsis.md': r00, 'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
                    {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': f'{prev} (seal {prev_seal})',
                     'rollup_note': 'Pins one sealed slice per jurisdiction (seal = sha256 of the slice SHA256SUMS), listed under pins in this manifest. Carries national totals and the prescribers whose Part D state is not a slice jurisdiction; no facility rows.'})
 
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.4':
-        raise core.BuildError('builder 0.4.0 runs against key v0.4 only')
+    if KEY['version'] != '0.5':
+        raise core.BuildError('builder 0.5.0 runs against key v0.5 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)

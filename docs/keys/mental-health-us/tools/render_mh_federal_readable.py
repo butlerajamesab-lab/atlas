@@ -113,9 +113,25 @@ th { background: #eef2f6; }
 .cover b { color: #2b4a6f; }
 .synopsis { font-size: 10.5pt; line-height: 1.45; margin: 0 0 4pt; }
 .cover { padding-top: 4pt !important; } .cover .ctitle { font-size: 22pt; } .cover .edition, .cover .note { font-size: 8.5pt; } .cover h2 { margin: 8pt 0 3pt; } .cover .covermeta td, .cover .covermeta th { padding: 3pt 6pt; font-size: 9.4pt; }
+.synopsispage li { font-size: 9.8pt; line-height: 1.4; }
 .words { white-space: pre-wrap; font-size: 8pt; border-left: 2px solid #9fb3c8; padding: 2pt 0 2pt 7pt; margin: 2pt 0 8pt; }
 """
-parts = ['@@COVER@@', '<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>']
+parts = ['@@COVER@@']
+# key v0.5 (builder 0.5.0): the plain-language synopsis, report 00 of the sealed bundle, printed right after the cover without its citation codes
+# (they stay in the sealed report). A line citing an admin item is held from the public edition as everywhere else; key v0.5 allows none.
+_sp = os.path.join(B, 'report', '00-synopsis.md')
+if os.path.exists(_sp):
+    _sk = []
+    for _l in open(_sp, encoding='utf-8').read().split('\n'):
+        if _l.startswith('_') and _l.endswith('_'):
+            continue
+        if EDITION == 'public' and any(any(a.startswith(x) for a in A) for k_, A in (('Q', ADMIN_Q), ('R', ADMIN_R), ('F', ADMIN_F))
+                                       for x in re.findall(r'\[' + k_ + r':([0-9a-f]+)\]', _l)):
+            HELD_LINES.append('00-synopsis.md'); _sk.append('One line is left out of this public edition here, because it rests on an item the bundle marks admin.'); continue
+        _sk.append(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', _l).rstrip())
+    parts.append('<div class="synopsispage">' + md('\n'.join(_sk)) + '<p class="note">This synopsis prints without its codes; each line\'s source is in report 00 '
+                 'of the sealed bundle, and every number in it comes from the reports that follow.</p></div>')
+parts.append('<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>')
 for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
     _txt = open(os.path.join(B, 'report', r), encoding='utf-8').read()
     if EDITION == 'public' and (ADMIN_Q or ADMIN_R or ADMIN_F):

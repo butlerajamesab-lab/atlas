@@ -85,6 +85,10 @@ FindTreatment listings sealed since v3 become their own population in a new expl
 bundle's record id ('samhsa:' + record_id) and no listing is joined to a hospital. The only directory spine rows are
 address matches (the address key above) to roster hospitals: admin, shared_detail_not_identity, counted in no total.
 Totals T66 and T67 and one report section. Records, quotes, gaps and totals T01 to T65 are v14's.
+v16 (0.16.0): written after key v0.18 was pushed, on Alexander's words of 2026-12-20 07:36 UTC ("Every lane, vertical lane
+should have a human readable easily readable synopsis attached to the front of the packet bundle"). One change: a plain-language
+synopsis, report/00-synopsis.md, inside the seal. Every line cites what it rests on (shared check 7) and every number in it is read
+from the sealed totals, findings and documents of this same build. Every v15 data file, total and report 01 to 04 is unchanged.
 
 Usage: python3 -I build_mh_bundle.py <inputs_dir> <private_dir> <out_dir>
   inputs_dir  : lane inputs (cms/, pdc/, law/, guidance/, api/)
@@ -119,7 +123,7 @@ K4 = {'drug_flag_rule': ('A Part D row is antipsychotic or opioid when its brand
                       'with FIRST to TWENTIETH written as 1ST to 20TH. City tokens with MT written MOUNT. Key = house number | street core | city. A match is a shared address, '
                       'labeled shared_detail, and is not proof that the person works there.')}
 b = Bundle('Mental health facilities, WA with national counts, CMS Q3 2026, with every reachable WA list', os.path.abspath(__file__),
-           'export.bundle_builder.mental_health_facilities', '0.15.0',
+           'export.bundle_builder.mental_health_facilities', '0.16.0',
            {'state': 'WA', 'national_beside': True, 'facility_kinds': ['psychiatric hospital (POS subtypes 04, 24, 25)', 'psychiatric residential treatment facility (iQIES provider type 4)'],
             'facility_kinds_v3': ['general and critical access hospitals with psychiatric unit beds (POS PSYCH_UNIT_BED_CNT above 0)', 'QCOR hospital CMS-2567 citations',
                                   'SAMHSA FindTreatment.gov records (self-reported)', 'WA DOH open-data facility credential rows (counts only)',
@@ -1536,7 +1540,98 @@ def r04():
     return out
 
 
-reports = {'report/01-record.md': r01(), 'report/02-findings.md': r02(), 'report/03-gaps-and-conflicts.md': r03(), 'report/04-findings-packet.md': r04()}
+def r00():
+    """v16: the plain-language synopsis (key v0.18). Restates sealed totals, findings and gaps; adds no fact of its own."""
+    TT = {t_['id']: t_ for t_ in b.totals}
+    V = lambda i: TT[i]['value']
+    def n(v):
+        # thousands commas; published decimals kept as published ("9028.11" -> "9,028.11")
+        if isinstance(v, str) and re.fullmatch(r'\d+(\.\d+)?', v):
+            i_, _, d_ = v.partition('.')
+            return f'{int(i_):,}' + ('.' + d_ if d_ else '')
+        return f'{v:,}' if isinstance(v, (int, float)) else str(v)
+    def D(*ids):
+        seen = []
+        for i in ids:
+            for d_ in TT[i]['doc_ids']:
+                if d_ not in seen: seen.append(d_)
+        return ' '.join(f'[D:{S(d_)}]' for d_ in seen)
+    G = lambda k: f'[G:{S(GP[k])}]'
+    Fd = lambda k: f'[F:{S(F[k])}]'
+    LQ = lambda c: f'[Q:{S(b.law_qid(c))}] [L:{c}]'
+    t25 = re.search(r'field reads (\d{4}-\d\d-\d\d)', TT['T25']['what']).group(1)
+    rd = sorted(d_['read_at_date'] for d_ in b.documents)
+    pos_doc = TT['T01']['doc_ids'][0]
+    o = ['# Washington mental health facilities: what public records show', '',
+         '_A plain-language summary of this bundle. Every line ends with the code of the document, finding or gap it rests on; the readable editions print it without the codes._',
+         '', '## Scope', '',
+         f"- The {V('T29')[2]} Washington hospitals with Medicare-certified psychiatric beds: {V('T29')[0]} psychiatric hospitals with {n(V('T03'))} beds, and {V('T29')[1]} general and critical access hospitals with {n(V('T28')[1])} psychiatric unit beds. {D('T29', 'T03', 'T28')}",
+         f"- Beside them, each counted on its own and never added together: {n(V('T53')[0])} Washington prescribers with Medicare Part D claims in 2024, and {n(V('T66')[0])} listings that providers reported themselves to SAMHSA's national treatment directory. {D('T53', 'T66')}",
+         f"- Past the hospitals: the state's court-ordered reports on people held in jail while they wait for competency services, and the published reports of Disability Rights Washington. {D('T40', 'T44')}",
+         '', '## Sources', '',
+         f"- {len(b.documents)} source documents from federal agencies (CMS, the HHS Inspector General, SAMHSA) and Washington state offices (DSHS, the Department of Health), read between {rd[0]} and {rd[-1]}, with {len(b.law)} law and rule texts quoted word for word. Each document is listed with its fingerprint in report 04. [D:{S(pos_doc)}] {LQ('42 CFR 412.433(d)')}",
+         '', '## Method', '',
+         f"- Records are set side by side only on official IDs: CMS's hospital number (CCN), the national provider number (NPI), and CMS's owner and enrollment IDs. {D('T50', 'T57')}",
+         f"- Numbers are counts and values copied as each agency published them. This bundle adds no marks of its own and puts no hospital ahead of another. {D('T14')}",
+         f"- Psychiatric quality figures are what each hospital reports to CMS, so every one carries the label self-reported, unverified. [Q:{S(b.law_qid('42 CFR 412.433(d)'))}] [Q:{S(b.law_qid('42 CFR 412.433(g)'))}] {D('T52')}",
+         f"- Two records that share only a name or an address are never treated as the same person or place. They stay out of the public totals and appear, labeled, in the admin edition. {G('ownerjoin')} {G('nppesself')}",
+         f"- A file that could not be reached is listed as missing, never counted as zero. Patients, families and people who raised concerns are never named. {G('hca')} {G('doh')}",
+         '', '## At a glance: the core numbers', '',
+         f"- {V('T29')[2]} hospitals hold Medicare-certified psychiatric beds: {V('T29')[0]} psychiatric hospitals with {n(V('T03'))} beds and {V('T29')[1]} general hospitals with {n(V('T28')[1])} psychiatric unit beds. {D('T29', 'T03', 'T28')}",
+         f"- {n(V('T31')[2])} citations from federal inspections at {V('T31')[3]} of the {V('T01')} Washington psychiatric hospital numbers since 2010: {n(V('T32')[0])} about restraint or seclusion, {n(V('T32')[2])} about pharmacy services and {n(V('T32')[4])} about giving drugs. {D('T31', 'T32', 'T33')}",
+         f"- {n(V('T34')[0])} citations at the {V('T28')[0]} general hospitals with psychiatric units, filed under the whole hospital: {n(V('T34')[2])} about restraint or seclusion, {n(V('T34')[3])} about pharmacy services and {n(V('T34')[4])} about giving drugs. {D('T34')}",
+         f"- CMS's Washington figures count {n(V('T23')[0])} hours of physical restraint and {n(V('T24')[0])} hours of seclusion, as the hospitals reported them. Harborview Medical Center reported {n(V('T23')[2])} and {n(V('T24')[2])} of those hours. {D('T23', 'T24')}",
+         f"- {V('T30')[1]} of the {V('T28')[0]} general hospitals with psychiatric units have no row in CMS's psychiatric quality file, so no restraint or seclusion hours are published for those units. {Fd('unit')} {D('T30')}",
+         f"- {V('T61')[1]} of the {n(V('T53')[0])} Washington prescribers with 2024 Part D claims are on the current federal exclusion list, checked by provider number. {D('T61')}",
+         f"- {V('T57')[1]} people and {V('T17')[2]} organizations are named in CMS's owner file for the {V('T02')} active psychiatric hospitals. {D('T57', 'T17')}",
+         f"- ${n(V('T41')[5])} in court-ordered fines for October 2026 alone, for {V('T41')[4]} person-days of waiting in jail for a competency evaluation, as DSHS counts them. {D('T41')}",
+         '', '## 1. Hospitals and their inspections', '',
+         f"- CMS's file lists {V('T01')} Washington psychiatric hospital numbers, {V('T02')} active, with {n(V('T03'))} beds: {V('T04')[0]} private for-profit, {V('T04')[1]} private nonprofit and {V('T04')[2]} state-run. {D('T01', 'T02', 'T03', 'T04')}",
+         f"- {V('T06')[0]} of the numbers are terminated: {V('T06')[1]} by CMS for failing health and safety requirements, Western State Hospital in 2018 and Puget Sound Behavioral Health in 2006, and {V('T06')[2]} by a voluntary merger or closure. {Fd('term')} {D('T06')}",
+         f"- All {V('T05')[1]} active psychiatric hospitals are accredited by The Joint Commission, and federal law bars CMS from releasing those accreditation surveys. {Fd('deemed')}",
+         f"- BHC Fairfax Hospital is still listed as accredited, but its accreditation expiry field reads {t25}. {D('T25')}",
+         f"- The federal inspection citations at these hospitals run from {V('T33')[0]} to {V('T33')[1]}. Report 01 carries the inspectors' own words for the {n(V('T43')[1])} citations about restraint, seclusion, pharmacy and giving drugs. {D('T33', 'T43')}",
+         f"- By law the state's social and health services department runs Western State and Eastern State hospitals (RCW 72.01.050(1)). {LQ('RCW 72.01.050(1)')}",
+         '', '## 2. Restraint, seclusion and drugs', '',
+         f"- CMS publishes Washington's rate of physical restraint as {n(V('T14')[0])} hours per 1,000 patient hours, against {n(V('T14')[2])} nationally, and of seclusion as {n(V('T14')[1])} against {n(V('T14')[3])}. {D('T14')}",
+         f"- Drugs used as chemical restraint are not measured in CMS's quality file, though the hospital rule counts a drug used to restrict a patient as a restraint. {G('48225')}",
+         f"- Drugs given on the ward are paid inside Medicare's daily rate, so no public file shows them. {G('wardrx')}",
+         f"- Of the {V('T26')[0]} cost reports the psychiatric hospitals filed for fiscal year 2024, {V('T27')[0]} have a value on the pharmacy line and {V('T27')[1]} on the drugs-charged line. A blank line is not zero: a hospital may carry drug costs on other lines. {D('T26', 'T27')} {G('perday')}",
+         f"- Nationally, {V('T12')[1]} active psychiatric hospitals have no row in the quality file; none of them is in Washington. {Fd('noipf')} {D('T12')}",
+         '', '## 3. Owners', '',
+         f"- CMS's owner file names {V('T17')[2]} organizations and {V('T57')[0]} individual owner records for {V('T57')[1]} people at the active psychiatric hospitals, each as CMS lists them. {D('T17', 'T57')}",
+         f"- No owner of an active psychiatric hospital checks CMS's private-equity or REIT box; a blank box proves nothing either way. {D('T18')}",
+         f"- {V('T58')[2]} owner-file individuals are confirmed by official ID as Washington Part D prescribers. {D('T58')}",
+         f"- {V('T59')[3]} more prescribers have the same name as an owner-file individual, with no ID tying them together; those leads stay out of the public edition. {D('T59')} {G('ownerjoin')}",
+         '', '## 4. Prescribers', '',
+         f"- {n(V('T53')[0])} Washington prescribers with Medicare Part D claims in 2024 are carried, named as CMS publishes them. {D('T53')}",
+         f"- {V('T63')[0]} official-ID links tie {V('T63')[3]} of them to {V('T63')[4]} of the {V('T29')[2]} hospitals through CMS enrollment records (billing reassignments and physician assistant ties). The links reach the psychiatric hospitals only; the general hospitals' links are not built. {D('T63', 'T50')} {G('offgen')}",
+         f"- {V('T61')[1]} are on the current federal exclusion list, excluded between {V('T61')[2]} and {V('T61')[3]}. A yearly Part D total cannot show whether any prescription came after an exclusion date. {D('T61')} {G('rxafter')}",
+         f"- {n(V('T56')[0])} drug rows that CMS flags as antipsychotic or opioid belong to prescribers linked to a facility, copied as CMS publishes them. {D('T56')}",
+         '', '## 5. Beyond the hospitals', '',
+         f"- {V('T66')[0]} listings in SAMHSA's treatment directory, reported by the providers themselves. SAMHSA publishes no facility ID, so no listing is joined to a hospital. {D('T66')} {G('samhsaid')}",
+         f"- Washington's open data holds only part of the state's license list: {V('T39')[0]} acute hospital licenses where CMS lists {V('T39')[1]} hospitals. {D('T39')} {G('dohnames')}",
+         f"- Courts signed an average of {n(V('T40')[2])} court orders a month for jail-based competency evaluations from July 2022 to September 2026. {D('T40')}",
+         f"- DSHS's contempt fines for October 2026 came to ${n(V('T41')[5])}, for people waiting in jail for competency evaluations. {D('T41')}",
+         f"- Disability Rights Washington, the state's protection and advocacy system, has {V('T44')[0]} report pages; {V('T44')[2]} of its reports name {V('T44')[3]} Washington hospitals with psychiatric beds, by the name CMS lists. {D('T44')} {G('drwfac')}",
+         f"- CMS lists {V('T15')[3]} psychiatric residential treatment facilities in Washington; youth residential settings here sit under state law. {D('T15')} {G('prtfwa')}",
+         '', '## What public files cannot show', '',
+         f"- Which inspection citations involve a drug used as chemical restraint: the citation codes don't say. {G('48225')}",
+         f"- Which drugs are given on the ward, and how often. {G('wardrx')}",
+         f"- Deaths tied to restraint or seclusion, hospital by hospital: hospitals report them to CMS, and no public file carries them. {G('death')}",
+         f"- The accreditation surveys behind each hospital's deemed status: federal law closes them to the public. {G('ao')}",
+         f"- Plans of correction, revisit results and inspections before 2010. {G('2567')}",
+         f"- Citations about a general hospital's psychiatric unit alone: they are filed under the whole hospital. {G('unitcit')}",
+         f"- Whether any 2024 prescription came after a prescriber's exclusion date. {G('rxafter')}",
+         f"- Prescriptions paid by Medicaid, private plans or cash. {G('partd')}",
+         f"- State licensing and complaint records: the Department of Health's site refuses scripted reads. {G('doh')}",
+         f"- Jail-by-jail mental health records: DSHS publishes totals by state hospital and county. {G('jails')}",
+         f"- Which SAMHSA listing is which hospital or state license. {G('samhsaid')}",
+         f"- An empty field or a missing row never means nothing happened. {G('ipfqr')}"]
+    return o
+
+
+reports = {'report/00-synopsis.md': r00(), 'report/01-record.md': r01(), 'report/02-findings.md': r02(), 'report/03-gaps-and-conflicts.md': r03(), 'report/04-findings-packet.md': r04()}
 from slice_parts import slice_parts
 def _name_only(r):
     if r['stream'] != 'prescriber_owner_name_match':
@@ -1585,10 +1680,10 @@ _parts = slice_parts(b.name, _t29, 'hospitals (CCN) with Medicare-certified inpa
                                                 'population_id_basis': "this bundle's record id; SAMHSA publishes no facility ID",
                                                 'population_entities': len(_dir_ents),
                                                 'population_entities_unit': 'distinct name+address entities (listed name, second name, street and city)'}},
-                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v14, seal b87e82431044ee520e9d15b208effa30945468d4677e0a3ea3cb774aaeb05cd5',
+                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v15, seal 558655f9470b67348dbbabf0bcd02426bc6685f1f786f656bc4fb05a7bec0077',
                                   'facility_entity_ids': sorted(set(wa) | set(unit)),
                                   'totals': b.totals, 'gaps': [{k_: g_[k_] for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g_ in sorted(b.gaps, key=lambda x: x['gap_id'])]})
-res = b.write(OUT, reports, {'supersedes': 'wa-mental-health-facilities-cms-2026q3-v14, seal b87e82431044ee520e9d15b208effa30945468d4677e0a3ea3cb774aaeb05cd5',
+res = b.write(OUT, reports, {'supersedes': 'wa-mental-health-facilities-cms-2026q3-v15, seal 558655f9470b67348dbbabf0bcd02426bc6685f1f786f656bc4fb05a7bec0077',
                              'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json, data/spine.json, data/records_spine.json. Records are the v6 records unchanged plus the LEIE rows of the exclusions spine. The slim index declares facility_entity_ids, the hospitals facility_total counts, and the population of each spine (ownership: the hospitals; exclusions: the WA Part D prescribers). The exclusions spine holds the LEIE record and the Part D record of each excluded prescriber; records_spine carries the release of each record. The prescriber spine holds one row per official-ID link record at a roster hospital (T50, T63), keyed by NPI; its population is the roster. The money spine holds one row per FY2024 hospital cost report record (T26, T65, T64), keyed by CCN; the reports of the general hospitals cover the whole hospital, not the psychiatric unit alone; its population is the roster.', 'record_columns_note': 'No star rating, overall rating, readmission category or comparison column is carried: exports carry facts, not scores.',
                              'individuals_note': 'Individual owners of the active WA psychiatric hospitals are carried as CMS lists them, without street address or ZIP. Other owner-file individuals appear only when linked to a WA prescriber by official ID or kept as a labeled same-name lead. The owner-name screen runs outside the bundle.',
                              'prescribers_note': 'Every WA prescriber with Part D claims in 2024 is carried, named as CMS publishes the row; a prescriber is linked to an owner-file individual only by official ID. Prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'}, extra_files=_parts)
