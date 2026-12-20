@@ -21,6 +21,17 @@ every FY2024 hospital cost report (CMS HCRIS, form 2552-10) of the jurisdiction'
 whole hospital), with one public official_id money spine row per record at a roster hospital, keyed by the CCN.
 No per-day or per-bed figure is computed (Alexander decided on 2026-12-18).
 
+Version 0.4.0 (written after key v0.4, atlas 1a92f46, on Alexander's direction of 2026-12-20 03:17 UTC to widen the roster
+one layer at a time, SAMHSA first, and his standing rule of 03:23 UTC) adds the SAMHSA FindTreatment.gov listings the way
+WA bundle v15 carries them (WA key v0.17; prism key explorer-directory-listings 0.1): one record per listing of the
+jurisdiction's own read whose own state is the jurisdiction (WA: the 2026-12-18 file WA v3 to v15 sealed; every other
+state and DC: the 2026-12-20 read, one search per state ID of SAMHSA's API guide), labeled self_reported_to_samhsa_not_joined.
+The listings are their own population in the explorer files (the 'directory' spine), counted by listing beside the CCN
+roster and never added to it; SAMHSA publishes no facility ID, so no listing is joined to a hospital. The only directory
+rows are admin address matches (street address key; shared detail, not identity). Puerto Rico has no state ID in the
+guide's table, so it has no read and names that as a gap. Rows whose own state differs from the state searched are
+carried in the roll-up only. Everything v2 sealed stays exactly as it was.
+
 The national roll-up (--rollup) pins every slice seal and carries the prescribers whose Part D state is not a
 slice jurisdiction, so every prescriber sits in exactly one bundle. State-only sources are named as gaps.
 
@@ -38,8 +49,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.3.0'  # 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.3 (atlas 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.4.0'  # 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.4 (atlas 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -164,6 +175,90 @@ QFAM = {'restraint or seclusion (A0154 to A0214)': lambda t: 154 <= qn(t) <= 214
         'drug administration (A0405, A0406)': lambda t: t in ('A0405', 'A0406')}
 fam_of = lambda t: next((k for k, fn in QFAM.items() if fn(t)), '')
 
+# SAMHSA FindTreatment.gov listings (key v0.4): each jurisdiction's own read. WA: the 2026-12-18 file WA bundles v3 to v15
+# sealed (its records equal WA v15's byte for byte); every other state and DC: the 2026-12-20 read, one search per state ID
+# of SAMHSA's API guide; Puerto Rico has no state ID in the guide's table and has no read.
+SAMHSA = 'Substance Abuse and Mental Health Services Administration (FindTreatment.gov)'
+SAM_MAN = json.load(open(os.path.join(INP['samhsa_read'], 'MANIFEST.json')))
+SAM_FILES = collections.defaultdict(list)
+for _m in SAM_MAN['files']:
+    SAM_FILES[_m['state']].append(_m)
+SAM_SVC = {'FT': 'Facility Type', 'SET': 'Service Setting', 'TC': 'Type of Care', 'FOP': 'Facility Operation', 'LCA': 'License/Certification/Accreditation'}
+S_KEEP = ['locator row (as returned)', 'name1', 'name2', 'street1', 'city', 'state', 'zip'] + list(SAM_SVC.values())
+S_LEFT = '(phone, intake, website, coordinates and the other service lists are left out)'
+SAM_LABEL = 'self_reported_to_samhsa_not_joined'
+RU_STREAM = 'samhsa_findtreatment_listing_another_state'
+WA_SAM_URL = 'https://findtreatment.gov/locator/exportsAsJson/v2?sAddr="47.6062,-122.3321"&limitType=0&limitValue=15&sType=mh&pageSize=2000&page=1&sort=0'
+_DIRS = set('N S E W NE NW SE SW NORTH SOUTH EAST WEST NORTHEAST NORTHWEST SOUTHEAST SOUTHWEST'.split())
+_ORDW = ('FIRST SECOND THIRD FOURTH FIFTH SIXTH SEVENTH EIGHTH NINTH TENTH ELEVENTH TWELFTH THIRTEENTH FOURTEENTH '
+         'FIFTEENTH SIXTEENTH SEVENTEENTH EIGHTEENTH NINETEENTH TWENTIETH').split()
+_ORD = {w: f'{i}{"TH" if 11 <= i % 100 <= 13 else {1: "ST", 2: "ND", 3: "RD"}.get(i % 10, "TH")}' for i, w in enumerate(_ORDW, 1)}
+
+
+def _awords(s):
+    return re.sub(r'[^A-Z0-9]+', ' ', (s or '').upper()).split()
+
+
+def addr_key(line, city):
+    # the pharmacy lane's street address key (build_prescriber_lane_v2.py), as WA bundle v15 computes it:
+    # house number | first street word that is not a direction, ordinal words as numbers | city words, MT read as MOUNT
+    t_ = _awords(line)
+    h_ = next((i for i, w in enumerate(t_) if w.isdigit()), None)
+    if h_ is None:
+        return None
+    c_ = next((_ORD.get(w, w) for w in t_[h_ + 1:] if w not in _DIRS), None)
+    if c_ is None:
+        return None
+    return '|'.join((t_[h_], c_, ' '.join('MOUNT' if w == 'MT' else w for w in _awords(city))))
+
+
+ROSTER_KEY = {c: addr_key(f['ST_ADR'], f['CITY_NAME']) for c, f in [(c, POS[c]) for c in sorted(ACTIVE)] + sorted(UNIT.items())}
+
+
+def sam_fields(x, searched=None):
+    f = {'state searched': searched} if searched else {}
+    f.update({'locator row (as returned)': x['_irow'], 'name1': x['name1'], 'name2': x['name2'] or '', 'street1': x['street1'], 'city': x['city'], 'state': x['state'], 'zip': x['zip']})
+    for code, label in SAM_SVC.items():
+        f[label] = '; '.join(t.strip() for s_ in x['services'] if s_['f2'] == code for t in s_['f3'].split(';') if t.strip())
+    return f
+
+
+def sam_entity(x):
+    return f"samhsa: {x['name1']} | {x['name2'] or ''} | {x['street1']} | {x['city']}"   # as WA v15 sealed it (a missing street prints as None)
+
+
+def sam_sources(st):
+    """One entry per read file of the jurisdiction: (doc key, path, url, document release, read date, record release, state ID, sha256); [] when not read."""
+    if st == 'WA':
+        return [('samhsa', INP['samhsa_wa'], WA_SAM_URL, 'API read 2026-12-18 (Washington, state ID 15; mental health facilities)', '2026-12-18', 'read 2026-12-18', 15, INP['samhsa_wa_sha256'])]
+    ms = SAM_FILES.get(st, [])
+    return [('samhsa' if len(ms) == 1 else f'samhsa{i + 1}', os.path.join(INP['samhsa_read'], m['file']), m['url'],
+             f"API read 2026-12-20 ({NAMES[st]}, state ID {m['state_id']}; mental health facilities)", '2026-12-20', 'read 2026-12-20', m['state_id'], m['sha256'])
+            for i, m in enumerate(ms)]
+
+
+@functools.lru_cache(maxsize=None)
+def sam_state(st):
+    """The jurisdiction's read: sources, its own listings [(source, row)], rows listing another state [(source, row)], and the
+    address pairs {listing index: [roster CCNs whose POS street address key equals the listing's]}, with the count of listings without a key."""
+    srcs = sam_sources(st)
+    own, other = [], []
+    for s_ in srcs:
+        for x in json.load(open(s_[1], encoding='utf-8'))['rows']:
+            (own if x['state'] == st else other).append((s_, x))
+    rk = collections.defaultdict(list)
+    for c, k in ROSTER_KEY.items():
+        if k and (POS[c]['STATE_CD'] if c in POS else UNIT[c]['STATE_CD']) == st:
+            rk[k].append(c)
+    pairs, nokey = {}, 0
+    for i, (s_, x) in enumerate(own):
+        k = addr_key(x['street1'], x['city'])
+        if k is None:
+            nokey += 1
+        elif rk.get(k):
+            pairs[i] = sorted(rk[k])
+    return srcs, own, other, pairs, nokey
+
 
 def read_qcor(path, ccns):
     """Stream the QCOR sheet once; keep rows at the given CCNs. Row number counts data rows from 1 (header not counted)."""
@@ -287,8 +382,13 @@ def gaps(b, st, types, missing=()):
     G['court_competency'] = b.gap('source_not_federal', f'Waits for court-ordered competency evaluation and restoration services for people held in jail in {nm}: no federal file carries them',
                                   'people held in jail awaiting competency services sit outside every hospital list', ['jail waits beside the hospital beds'],
                                   f'{nm} court and state hospital system reports (in Washington, the reports under the Trueblood court order)')
-    G['samhsa'] = b.gap('source_not_read', f'SAMHSA FindTreatment.gov directory records for {nm} (self-reported by facilities) are not in this version',
-                        'the directory lists outpatient and residential places the CMS files do not carry', ['self-reported places beside the CMS lists'], 'findtreatment.gov')
+    if sam_sources(st):
+        G['samhsaid'] = b.gap('identifier_not_held', f'SAMHSA FindTreatment listings for {nm} are self-reported by each facility and carry no facility ID (no CCN or state license number), so no listing is joined to a hospital',
+                              'the directory is self-reported to SAMHSA; a shared name or street address is a shared detail, not identity', ['any join of a listing to a CMS hospital row'],
+                              'a facility ID published with the directory (SAMHSA publishes none)')
+    else:
+        G['samhsanoread'] = b.gap('source_not_read', f"SAMHSA FindTreatment listings for {nm}: the FindTreatment API guide's state table gives no state ID for {nm}, so the directory was not read for this slice; the count of its listings is unknown, not zero",
+                                  'the reads of this template search by the state ID of that table', [f'self-reported places in {nm} beside the CMS lists'], 'findtreatment.gov (a search by place, not by state ID)')
     G['unit_owners'] = b.gap('scope_limit', 'Owner rows for the general hospitals with psychiatric unit beds: the CMS owner file lists them, but they are not carried in this version',
                              'the owner rows of a general hospital describe the whole hospital, not its psychiatric unit', ['owners beside the unit hospitals'], 'CMS hospital owners file')
     G['bridge'] = b.gap('scope_limit', 'Links between owner-file individuals and prescribers by official ID (owner PAC ID to NPI through the Medicare provider enrollment file): the pharmacy lane owns that bridge, and it is not in this slice',
@@ -429,6 +529,27 @@ def build_state(st, QC, PDB, key_rec):
     b.columns_kept['hcris_unit_hospital_cost_report_lines'] = ('report header fields and Worksheet A column 7 of lines 15, 73 and 40 (Subprovider - IPF); the amounts cover the whole hospital, '
                                                                'not the psychiatric unit alone; blank means no amount on that line, not zero')
 
+    # SAMHSA FindTreatment listings (key v0.4): the jurisdiction's own listings, their own population; never joined to a hospital
+    srcs, s_own, s_other, s_pairs, s_nokey = sam_state(st)
+    stream = f'samhsa_findtreatment_{st.lower()}_mh'
+    R_sm = []
+    if srcs:
+        for s_ in srcs:
+            b.doc(s_[0], s_[1], 'api_read', SAMHSA, s_[2], s_[3], s_[4], expect_sha=s_[7])
+        b.doc('samhsaguide', INP['samhsaguide'], 'agency_api_guide_pdf', SAMHSA, 'https://findtreatment.gov/assets/FindTreatment-Developer-Guide.pdf',
+              'FindTreatment.gov API developer guide, August 17, 2026', '2026-12-18', expect_sha=INP['samhsaguide_sha256'])
+        C['samhsaid'] = b.quote('samhsaguide', 'page 9, Table 3, state ID table', f'{nm} {srcs[0][6]}', 'code_meaning', pdf_pages(b.doc_paths['samhsaguide'])[8], PRULE)
+        b.columns_kept[stream] = S_KEEP + [S_LEFT]
+        for s_, x in s_own:
+            f = sam_fields(x)
+            R_sm.append((f, b.record(stream, s_[5], sam_entity(x), 'samhsa_name_and_address_as_listed', x['name1'], f, s_[0], extra={'label': SAM_LABEL})))
+        if len({rid for _, rid in R_sm}) != len(R_sm):
+            raise core.BuildError(f'{st}: a SAMHSA listing repeated exactly')
+    dir_pairs = sorted((c, R_sm[i][1], R_sm[i][0]['name1']) for i, cs in s_pairs.items() for c in cs)
+    dir_rid = collections.defaultdict(list)
+    for c, rid, nm1 in dir_pairs:
+        dir_rid[rid].append((c, nm1))
+
     # totals N01 to N19 (ids and order as in the key)
     pdf_ = [dict(zip(PD_KEEP, t)) for t in pdr]
     ub = [num(UNIT[c]['PSYCH_UNIT_BED_CNT']) for c in un]
@@ -491,6 +612,14 @@ def build_state(st, QC, PDB, key_rec):
       'PRVDR_NUM equal to a CCN of N03; NMRC rows A000000, lines 01500, 07300 and 04000, column 00700; a blank stays blank', ['hcris', 'pos', 'form2552'])
     T('N36', 'Money spine (public, official ID): rows / hospitals (CCN) with rows / roster hospitals (N04)', [len(money_ids), len(money_ccns), len(roster)],
       'spine rows; hospitals (CCN)', 'one public row per FY2024 cost report record (N33, N35) at a roster hospital, keyed by its CCN', ['hcris', 'pos'])
+    if srcs:
+        T('N41', f'SAMHSA FindTreatment {nm} listings, their own population (never added to the roster): listings, counted by record / distinct name+address entities (listed name, second name, street and city)',
+          [len(R_sm), len({b.rec_by_id[rid]['entity_id'] for _, rid in R_sm})], 'listings; entities',
+          f"every row of the {srcs[0][5]} whose own state field is {st}, counted by record (rows listing another state are counted, not kept: {len(s_other)}); the entity count reads the listed name, "
+          'second name, street and city; SAMHSA publishes no facility ID', [s_[0] for s_ in srcs] + ['samhsaguide'])
+        T('N42', 'Explorer files (directory spine): address matches between a listing and a roster hospital (street address key; shared detail, not identity; admin; counted in no other total): rows / listings / hospitals (CCN)',
+          [len(dir_pairs), len(dir_rid), len({c for c, _, _ in dir_pairs})], 'rows; listings; hospitals (CCN)',
+          "the address key (street line 1 and city) of a listing equals a roster hospital's POS ST_ADR and CITY_NAME key; a shared detail, never a join", [s_[0] for s_ in srcs] + ['pos'])
     # sanity against the key's recount (the build stops rather than seal a slice the key disagrees with)
     tv = {t_['id']: t_['value'] for t_ in b.totals}
     want = {k.split('_')[0]: v for k, v in key_rec.items() if re.match(r'N\d\d_', k)}
@@ -508,7 +637,7 @@ def build_state(st, QC, PDB, key_rec):
     q_at = collections.Counter(r['CCN'] for r in q_cit)
     r01 = ['# 01. The record', '', f'_Mental health facilities, {nm} ({st}), federal files only: CMS Provider of Services Q3 2026 (hospital and iQIES files), CMS psychiatric quality files 2026-10-19, '
            'CMS QCOR hospital CMS-2567 file 2010 to 2026, CMS hospital enrollment and owner files 2026-11-12, CMS Part D Prescribers by Provider (data year 2024), HHS OIG exclusion list, '
-           'CMS HCRIS hospital cost reports for fiscal year 2024 (form 2552-10). '
+           'CMS HCRIS hospital cost reports for fiscal year 2024 (form 2552-10)' + (f', SAMHSA FindTreatment.gov directory listings (self-reported by each facility; {srcs[0][5]}). ' if srcs else '. ') +
            'Each count names its rule. Nothing here is graded, and nothing is put in order by its count._', '', '## Totals', '']
     r01 += [tline(t_) for t_ in b.totals]
     r01 += ['', '## Psychiatric hospitals (every status on the POS file)', '',
@@ -610,6 +739,37 @@ def build_state(st, QC, PDB, key_rec):
         u_ = L40 in f
         r01.append(f"| {f['CCN']} | {(UNIT if u_ else POS)[f['CCN']]['FAC_NAME']} | {'general hospital (amounts for the whole hospital)' if u_ else 'psychiatric hospital'} | {f['Report record number']} | "
                    f"{f['Fiscal year begin']} to {f['Fiscal year end']} | {f['Report status code']} | {hv(f[L15])} | {hv(f[L73])} | {hv(f[L40]) if u_ else 'not read'} | {'yes' if rid in money_ids else 'no (not active)'} | {RI(rid)} |")
+    if srcs:
+        n41, n42 = tv['N41'], tv['N42']
+        SD = ' '.join(DI(s_[0]) for s_ in srcs)
+        multi = sum(1 for v in dir_rid.values() if len(v) > 1)
+        both = f"{len(roster) + n41[0]:,}"
+        # key v0.4 X30 reads this section as text and forbids the sum of listings and hospitals in it; a citation token's short id
+        # can contain those digits by chance, so each line cites the first of its sources whose token does not
+        cands = [t_ for t_ in (SD, DI('samhsaguide'), GI(GP['samhsaid'])) if both not in t_]
+        if not cands:
+            raise core.BuildError(f'{st}: every directory citation token contains {both}')
+        cite = lambda *ts: ' '.join(t_ for t_ in ts if both not in t_) or cands[0]
+        sec = ['## Treatment directory listings (SAMHSA), their own population (N41, N42)', '',
+               f"- {n41[0]:,} listings self-reported to SAMHSA's FindTreatment.gov directory (N41) are their own population in the explorer files, counted by listing, beside the {len(roster)} roster hospitals counted by CCN (N04); the two are never added together. {cite(SD)}",
+               f"- SAMHSA publishes no facility ID, so no listing is joined to a hospital. A listing's population id is this bundle's own record id, written samhsa: and then the record id; the row a listing had in SAMHSA's answer is not an id. {cite(SD, GI(GP['samhsaid']))}",
+               f"- Counted by listing, never merged: {n41[0]:,} listings and {n41[1]:,} distinct name and address entities (listed name, second name, street and city). {cite(SD)}",
+               f"- {n42[1]} listings share a street address key (house number, first street word, city) with {n42[2]} roster hospitals (N42), in {n42[0]} rows"
+               + (f"; {multi} of those listings share it with more than one hospital, one row for each" if multi else '') +
+               f". That is a shared detail, not identity: those rows are shown only in the admin edition and count toward no other total. {s_nokey} listings have no house number and street word to key on. {cite(SD, DI('pos'))}"]
+        if any(both in l_ for l_ in sec):
+            raise core.BuildError(f'{st}: the directory section shows the sum of listings and hospitals ({both})')
+        r01 += [''] + sec
+        r01 += ['', '## Treatment directory listings (SAMHSA), as listed', '',
+                f"- Each listing is carried as SAMHSA returned it, labeled {SAM_LABEL}: self-reported by the facility, with no CCN or license number. {SD} {GI(GP['samhsaid'])}",
+                f"- {nm} is state ID {srcs[0][6]} in the API guide: \"{qtext[C['samhsaid']]}\" {QI(C['samhsaid'])}", '',
+                f'| Name as listed | City | Facility type | Service setting | License, certification or accreditation (as listed) | Records ({SD}) |', '|---|---|---|---|---|---|']
+        for f, rid in sorted(R_sm, key=lambda x: (x[0]['name1'], x[0]['name2'], x[0]['city'], x[0]['locator row (as returned)'])):
+            nm_ = f['name1'] + (' / ' + f['name2'] if f['name2'] else '')
+            r01.append(f"| {nm_} | {f['city']} | {f['Facility Type'] or 'not listed'} | {f['Service Setting'] or 'not listed'} | {f['License/Certification/Accreditation'] or 'not listed'} | {RI(rid)} |")
+    else:
+        r01 += ['', '## Treatment directory listings (SAMHSA)', '',
+                f"- No FindTreatment read for {nm}: SAMHSA's API guide gives no state ID for it, so its listings are unknown, not zero. {GI(GP['samhsanoread'])}"]
     r01 += ['', '## Document index', '']
     for d in sorted(b.documents, key=lambda x: x['doc_id']):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
@@ -632,14 +792,25 @@ def build_state(st, QC, PDB, key_rec):
         if r['record_id'] in money_ids:
             return [('ccn', r['fields']['CCN'], r['entity_id'], '', 'official_id', None)]
         return []
+    def dir_links(r):
+        # key v0.4: one admin row per (listing, roster CCN) pair whose street address keys are equal; keyed by that CCN, named as SAMHSA lists the listing
+        return [('ccn', c, c, nm1, 'shared_detail_not_identity', 'name_only') for c, nm1 in dir_rid.get(r['record_id'], [])]
     unit_txt = f'hospitals (CCN) with Medicare-certified inpatient psychiatric beds in {nm} (N04)'
+    xsp = [{'spine_id': 'exclusions', 'links': excl_links}, {'spine_id': 'money', 'links': money_links}]
+    pops = {'exclusions': {'population_total': len(pdf_), 'population_unit': f'{nm} prescribers with Medicare Part D claims in 2024 (NPI) (N16)'},
+            'money': {'population_total': len(roster), 'population_unit': unit_txt}}
+    if srcs:
+        xsp.append({'spine_id': 'directory', 'links': dir_links})
+        pops['directory'] = {'population_total': len(R_sm), 'population_unit': 'listings (self-reported to SAMHSA)',
+                             'population_ids': sorted('samhsa:' + rid for _, rid in R_sm),
+                             'population_id_basis': "this bundle's record id; SAMHSA publishes no facility ID",
+                             'population_entities': tv['N41'][1],
+                             'population_entities_unit': 'distinct name+address entities (listed name, second name, street and city)'}
     # slim index: only the roster CCNs and the entities a spine row points to (key v0.2 X19); entities.json keeps every entity
     slim_ids = set(roster) | {r['entity_id'] for r in b.records if r['stream'] in OWNER_STREAMS or r['record_id'] in lx_ids
                               or (r['stream'] == 'partd_prescriber_2024' and r['entity_id'] in excl_npis)}
     parts = slice_parts(b.name, len(roster), unit_txt, b.records, b.findings, b.quotes, [e for e in b.entities.values() if e['entity_id'] in slim_ids], OWNER_STREAMS,
-                        extra_spines=[{'spine_id': 'exclusions', 'links': excl_links}, {'spine_id': 'money', 'links': money_links}],
-                        populations={'exclusions': {'population_total': len(pdf_), 'population_unit': f'{nm} prescribers with Medicare Part D claims in 2024 (NPI) (N16)'},
-                                     'money': {'population_total': len(roster), 'population_unit': unit_txt}},
+                        extra_spines=xsp, populations=pops,
                         domain='mental_health', jurisdiction=st,
                         extra_index={'format_version': core.FORMAT_VERSION, 'facility_entity_ids': roster, 'totals': b.totals,
                                      'gaps': [{k_: g_[k_] for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g_ in sorted(b.gaps, key=lambda x: x['gap_id'])]})
@@ -650,15 +821,20 @@ def build_state(st, QC, PDB, key_rec):
         raise core.BuildError('exclusions spine rows differ from N19')
     if sum(1 for x in sp_rows if x['spine_id'] == 'money') != tv['N36'][0]:
         raise core.BuildError('money spine rows differ from N36')
+    if sum(1 for x in sp_rows if x['spine_id'] == 'directory') != (tv['N42'][0] if srcs else 0):
+        raise core.BuildError('directory spine rows differ from N42')
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    prev = key_rec['bundle_name'].replace('-v2', '-v1')
-    prev_sums = os.path.join(INP['v1_parent'], prev, 'bundle', 'SHA256SUMS')
+    prev = key_rec['bundle_name'].replace('-v3', '-v2')
     import hashlib
-    sup = f"{prev} (seal {hashlib.sha256(open(prev_sums, 'rb').read()).hexdigest()})" if os.path.exists(prev_sums) else prev
+    prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
+    if (prev, prev_seal) != (key_rec['unchanged_from_v2']['bundle'], key_rec['unchanged_from_v2']['seal']):
+        raise core.BuildError(f'{st}: the v2 slice found is not the one the key pins')
+    sup = f"{prev} (seal {prev_seal})"
     res = b.write(out, reports, {'answer_key': KEY_NOTE, 'jurisdiction': st, 'supersedes': sup,
                                  'slice_note': f"One slice of the US mental health federal slices (one per jurisdiction, same template); the national roll-up {KEY['rollup']['bundle_name']} pins every slice seal. "
                                                'Explorer files from export-format/tools/slice_parts.py: data/slim_index.json (domain mental_health, jurisdiction), data/spine.json (ownership by owner associate ID; exclusions by NPI; '
-                                               'money by CCN: FY2024 hospital cost reports, those of general hospitals labeled whole_hospital_not_psych_unit), data/records_spine.json.',
+                                               'money by CCN: FY2024 hospital cost reports, those of general hospitals labeled whole_hospital_not_psych_unit; directory by CCN: admin address matches between a SAMHSA listing '
+                                               'and a roster hospital, shared detail, not identity, with the listings as their own population), data/records_spine.json.',
                                  'individuals_note': 'Individual owners of the active psychiatric hospitals are carried as CMS lists them, without street address or ZIP.',
                                  'prescribers_note': 'Every prescriber with Part D claims in 2024 whose Part D state is this jurisdiction is carried, named as CMS publishes the row; prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'},
                   extra_files=parts)
@@ -723,16 +899,49 @@ def build_rollup(slices_parent, PDB, KEY):
       'one row per report at an active psychiatric hospital or a unit hospital; carried in the slices, not here', ['hcris', 'pos'])
     T('N40', 'FY2024 cost reports at psychiatric hospital CCNs in a jurisdiction without a slice', sum(1 for c, _ in hps if POS[c]['STATE_CD'] not in J), 'reports',
       'STATE_CD outside N22; such reports would be carried here', ['hcris', 'pos'])
+    # key v0.4: SAMHSA FindTreatment listings, summed over the slices, and the rows listing another state (carried here only)
+    sam_read = [st for st in J if sam_sources(st)]
+    own_keys = collections.defaultdict(set)
+    n43 = [0, 0, len(sam_read)]; n44 = [0, 0, set(), 0]; R_os = []
+    for st in sam_read:
+        srcs, s_own, s_other, s_pairs, _nk = sam_state(st)
+        for s_ in srcs:   # every read file is a document here: N43 and N44 are counted over all of them
+            b.doc(f'{s_[0]}_{st}', s_[1], 'api_read', SAMHSA, s_[2], s_[3], s_[4], expect_sha=s_[7])
+        n43[0] += len(s_own); n43[1] += len({sam_entity(x) for _, x in s_own})
+        n44[0] += sum(len(v) for v in s_pairs.values()); n44[1] += len(s_pairs); n44[2] |= {c for v in s_pairs.values() for c in v}; n44[3] += sum(1 for v in s_pairs.values() if len(v) > 1)
+        for s_, x in s_own:
+            own_keys[st].add((x['name1'], x['name2'] or '', x['street1'], x['city'], x['zip']))
+    b.columns_kept[RU_STREAM] = ['state searched'] + S_KEEP + [S_LEFT]
+    for st in sam_read:
+        srcs, s_own, s_other, s_pairs, _nk = sam_state(st)
+        for s_, x in sorted(s_other, key=lambda t: t[1]['_irow']):
+            dk = f'{s_[0]}_{st}'
+            also = (x['name1'], x['name2'] or '', x['street1'], x['city'], x['zip']) in own_keys.get(x['state'], set())
+            R_os.append((st, x, also, b.record(RU_STREAM, s_[5], sam_entity(x), 'samhsa_name_and_address_as_listed', x['name1'], sam_fields(x, st), dk,
+                                                extra={'label': 'listed_state_differs_from_state_searched'})))
+    n44[2] = len(n44[2])
+    rdocs = sorted({k_ for k_ in b.doc_by_key if k_.startswith('samhsa')})
+    T('N43', 'SAMHSA FindTreatment listings carried in the slices, each its own population there: listings / distinct name+address entities, summed over the slices / jurisdictions read',
+      n43, 'listings; entities; jurisdictions', "every row of a jurisdiction's own read whose own state field is that jurisdiction; Puerto Rico has no state ID in SAMHSA's guide and is not read; never added to the roster",
+      rdocs + ['pos'])
+    T('N44', 'Directory spine across the slices (admin address matches, shared detail, not identity): rows / listings / hospitals (CCN) / listings matching more than one hospital', n44,
+      'rows; listings; hospitals (CCN)', "a listing's street address key equals a roster hospital's POS ST_ADR and CITY_NAME key; carried in the slices, not here", rdocs + ['pos'])
+    T('N45', "FindTreatment rows listing another state than the state searched: carried here / also returned by the listed state's own search", [len(R_os), sum(1 for _, _, a, _ in R_os if a)],
+      'rows', "own state field differs from the state searched; also returned = the same name, second name, street, city and ZIP among the listed state's own rows", rdocs)
     _rw = {k.split('_')[0]: v for k, v in RU['national'].items() if re.match(r'N\d\d_', k)}
-    _rd = {t_['id']: (t_['value'], _rw.get(t_['id'])) for t_ in b.totals if t_['id'] in ('N37', 'N38', 'N39', 'N40') and t_['value'] != _rw.get(t_['id'])}
+    _rd = {t_['id']: (t_['value'], _rw.get(t_['id'])) for t_ in b.totals if t_['id'] in ('N37', 'N38', 'N39', 'N40', 'N43', 'N44', 'N45') and t_['value'] != _rw.get(t_['id'])}
     if _rd:
-        raise core.BuildError(f'roll-up money totals differ from the key: {_rd}')
+        raise core.BuildError(f'roll-up money and directory totals differ from the key: {_rd}')
     GP = {}
     GP['outside'] = b.gap('scope_limit', 'Prescribers whose Part D state is a territory without a slice, a military address (AA, AE, AP) or not given (XX, ZZ) are carried in this roll-up, not in a state slice',
                           'they have no psychiatric hospital roster to sit beside', ['state-level views of these prescribers'], 'CMS Part D Prescribers by Provider')
     GP['state'] = b.gap('source_not_federal', 'Psychiatric places licensed only by a state, protection and advocacy reports and court-ordered competency waits are not in the federal files; each slice names them for its jurisdiction',
                         'they are state sources', ['a full national count of psychiatric places'], 'each state')
     GP['partd'] = b.gap('scope_limit', 'Medicare Part D prescriber records cover Part D claims only', 'the CMS file is built from Part D prescription drug events', ['all prescribing'], 'not public by prescriber')
+    GP['samhsa_pr'] = b.gap('source_not_read', "SAMHSA FindTreatment listings for Puerto Rico: the FindTreatment API guide's state table gives no state ID for Puerto Rico, so no read was made and its listings are unknown, not zero",
+                            'the reads of this template search by the state ID of that table', ['self-reported places in Puerto Rico'], 'findtreatment.gov (a search by place, not by state ID)')
+    GP['samhsa_other'] = b.gap('scope_limit', f'{len(R_os)} FindTreatment rows list another state than the state searched: they are carried in this roll-up only, in no slice and in no population',
+                               "each slice keeps the listings whose own state is the slice's jurisdiction", ["these rows in their listed state's slice"], "the listed state's own search")
     tline = lambda t_: f"- {t_['id']}. {t_['what']}: {fmtv(t_['value']) if not isinstance(t_['value'], dict) else ', '.join(f'{k} {v}' for k, v in t_['value'].items()) or 'none'} {t_['count_unit']}. Rule: {t_['rule']}. " + ' '.join(f'[D:{S(d)}]' for d in t_['doc_ids'])
     r01 = ['# 01. The record', '', '_United States roll-up of the mental health federal slices: national totals, one pinned seal per jurisdiction, and the prescribers whose Part D state has no slice. '
            'No facility rows are carried here, so nothing is counted twice beside the slices. Nothing here is graded, and nothing is put in order by its count._', '', '## Totals', '']
@@ -742,7 +951,13 @@ def build_rollup(slices_parent, PDB, KEY):
         r01.append(f"_{p['jurisdiction']} {NAMES[p['jurisdiction']]}: {p['bundle']}, seal {p['seal']} (sha256 of that slice's SHA256SUMS; recompute it from the slice)._")
     r01 += ['', '## Prescribers carried here', '', f"- {len(R_pd)} prescribers whose Part D state has no slice are carried as records, named as CMS publishes the row. {DI('partd')} {GI(GP['outside'])}",
             f"- National row of the CMS psychiatric quality file as published: physical restraint {IPFN.get('N HBIPS-2 Overall Rate Per 1000', '') or 'blank'} and seclusion {IPFN.get('N HBIPS-3 Overall Rate Per 1000', '') or 'blank'} hours per 1,000 patient hours. {RI(R_us)}",
-            '', '## Document index', '']
+            '', '## FindTreatment rows that list another state (N45)', '',
+            f"- {len(R_os)} rows of the state reads name another state than the state searched. They are carried here only, labeled listed_state_differs_from_state_searched: in no slice and in no population. {GI(GP['samhsa_other'])}",
+            f"- Puerto Rico has no state ID in SAMHSA's API guide, so it was not read; its listings are unknown, not zero. {GI(GP['samhsa_pr'])}", '',
+            "| State searched | Listed state | Name as listed | City | Also returned by the listed state's own search | Record |", '|---|---|---|---|---|---|']
+    for st, x, also, rid in sorted(R_os, key=lambda t: (t[0], t[1]['_irow'])):
+        r01.append(f"| {st} | {x['state']} | {x['name1'] + (' / ' + x['name2'] if x['name2'] else '')} | {x['city']} | {'yes' if also else 'no'} | {RI(rid)} {DI(f'samhsa_{st}')} |")
+    r01 += ['', '## Document index', '']
     for d in sorted(b.documents, key=lambda x: x['doc_id']):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     r02 = ['# 02. Findings', '', f"- No finding definition is run in the roll-up. {GI(GP['state'])}"]
@@ -751,15 +966,17 @@ def build_rollup(slices_parent, PDB, KEY):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
+    prev = RU['bundle_name'].replace('-v3', '-v2')
+    prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
     return b.write(out, {'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
-                   {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': RU['bundle_name'].replace('-v2', '-v1'),
+                   {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': f'{prev} (seal {prev_seal})',
                     'rollup_note': 'Pins one sealed slice per jurisdiction (seal = sha256 of the slice SHA256SUMS), listed under pins in this manifest. Carries national totals and the prescribers whose Part D state is not a slice jurisdiction; no facility rows.'})
 
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.3':
-        raise core.BuildError('builder 0.3.0 runs against key v0.3 only')
+    if KEY['version'] != '0.4':
+        raise core.BuildError('builder 0.4.0 runs against key v0.4 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)

@@ -21,7 +21,17 @@ _q = json.load(open(os.path.join(B, 'data', 'quotes.json'), encoding='utf-8'))
 ADMIN_Q = {q['quote_id'] for q in _q if q.get('visibility') == 'admin'}
 _rsp = os.path.join(B, 'data', 'records_spine.json')
 _rs = json.load(open(_rsp, encoding='utf-8')) if os.path.exists(_rsp) else []
-ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in _rs if r.get('visibility') == 'admin'}
+# A record that is a member of a spine's own population (slim_index spines.*.population_ids, such as 'samhsa:<record_id>')
+# stays public: only its admin link is held, never the population member itself (as the WA renderer 37464013 does).
+_si = os.path.join(B, 'data', 'slim_index.json')
+POP_R = set()
+if os.path.exists(_si):
+    for _sp in (json.load(open(_si, encoding='utf-8')).get('spines') or {}).values():
+        for _pid in (_sp.get('population_ids') or []):
+            _tail = str(_pid).rsplit(':', 1)[-1]
+            if re.fullmatch(r'[0-9a-f]{64}', _tail):
+                POP_R.add(_tail)
+ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in _rs if r.get('visibility') == 'admin' and r['record_id'] not in POP_R}
 HELD_LINES = []
 seal = json.load(open(os.path.join(B, 'export_meta.json')))['seal']
 _bn = json.load(open(os.path.join(B, 'manifest.json')))['bundle']
@@ -208,21 +218,65 @@ if ow or APPX_HELD.get('owners'):
                  f"<td>{html.escape(f['Hospitals and roles in the owner file'])}</td><td><span class=\"tok\">[R:{r['record_id'][:12]}]</span></td></tr>")
       w.append('</table>')
     parts.append('\n'.join(w))
+# Directory spine rows (a treatment directory listing and a roster hospital share a street address key): printed in the
+# admin and agency edition; the public edition says how many are held and why. The listings themselves stay public either way.
+_spp = os.path.join(B, 'data', 'spine.json')
+_dir = [s for s in json.load(open(_spp, encoding='utf-8')) if s.get('spine_id') == 'directory'] if os.path.exists(_spp) else []
+if _dir:
+    _rid = {r['record_id']: r for r in recs}
+    _hn = {r['entity_id']: r['fields']['FAC_NAME'] for r in recs if r['stream'] in ('cms_pos_psych_hospital', 'cms_pos_psych_unit_hospital')}
+    _dh = [s for s in _dir if EDITION == 'public' and s.get('visibility') == 'admin']
+    _ds = sorted((s for s in _dir if s not in _dh), key=lambda s: (s['key_value'], s['record_id']))
+    w = ["<h1>Appendix. Treatment directory listings that share a street address with a roster hospital</h1>"]
+    if _dh:
+        w.append(f"<p class=\"note\">{len(_dh)} address {'match' if len(_dh) == 1 else 'matches'} between a SAMHSA directory listing and a roster hospital {'is' if len(_dh) == 1 else 'are'} left out of this public edition. "
+                 "A shared street address is a shared detail, not identity: SAMHSA publishes no facility ID, so nothing ties a listing to a hospital. "
+                 "They are kept, labeled shared_detail_not_identity, in the admin and agency edition, and count toward no total. The listings themselves are printed in the record above.</p>")
+    if _ds:
+        w += [f"<p class=\"note\">{len(_ds)} address {'match' if len(_ds) == 1 else 'matches'}. The listing's street line 1 and city give the same address key (house number, first street word that is not a direction, city) "
+              "as the hospital's street address and city in the CMS Provider of Services file. A shared street address is a shared detail, not identity: SAMHSA publishes no facility ID, so nothing ties a listing to a hospital. "
+              "Labeled shared_detail_not_identity; counted in no total; no finding uses them.</p>",
+              '<table><tr><th>Listing (as self-reported to SAMHSA)</th><th>City</th><th>Roster hospital (POS name, CCN)</th><th>Label</th><th>Record</th></tr>']
+        for s in _ds:
+            f = _rid[s['record_id']]['fields']
+            nm = ' / '.join(x for x in (f.get('name1', ''), f.get('name2', '')) if x)
+            w.append(f"<tr><td>{html.escape(nm)}</td><td>{html.escape(f.get('city', ''))}</td><td>{html.escape(_hn.get(s['key_value'], ''))} ({html.escape(s['key_value'])})</td>"
+                     f"<td>{html.escape(s['label'])}</td><td><span class=\"tok\">[R:{s['record_id'][:12]}]</span></td></tr>")
+        w.append('</table>')
+    parts.append('\n'.join(w))
+_nd_adm = sum(1 for s in _dir if s.get('visibility') == 'admin')
 _nl_all = sum(1 for r in recs if r['stream'] == 'prescriber_owner_name_match' and r['record_id'] in ADMIN_R)
 _nq = len(_q)
-if not ADMIN_Q and not ADMIN_R:
+def _adm_items(public):
+    # the admin items this bundle holds, named only when there are any
+    it = []
+    if _nl_all:
+        it.append(f"{_nl_all:,} same-name leads" + (f" (a {PLACE} prescriber and an owner-file individual who share a first and last name, with no official ID tying them)" if public else ''))
+    if _nd_adm:
+        it.append(f"{_nd_adm:,} address {'match' if _nd_adm == 1 else 'matches'} between a treatment directory listing and a roster hospital" + (" (a shared street address, with no facility ID tying them)" if public else ''))
+    if ADMIN_Q:
+        it.append(f"{len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages" + (" (passages read only by OCR from a scanned image, which can't be checked word for word)" if public else ' read only by OCR, labeled "OCR, not checkable"'))
+    return ', '.join(it[:-1]) + (' and ' if len(it) > 1 else '') + it[-1]
+if not ADMIN_Q and not ADMIN_R and not _nd_adm:
     _ed = (f"<p class='edition'><b>{'Public edition' if EDITION == 'public' else 'Admin and agency edition'}.</b> This {'roll-up' if ROLLUP else 'slice'} carries no item marked admin: "
            "no same-name lead and no passage read only by OCR. Every row is an official record as published, so the public and admin editions print the same record; "
            "only this banner differs.</p>")
+elif _nd_adm and not ADMIN_Q and not _nl_all:
+    # key v0.4 slices: the only admin items are directory address matches (the listings themselves are public)
+    _ed = (f"<p class='edition'><b>{'Public edition' if EDITION == 'public' else 'Admin and agency edition'}.</b> "
+           + (f"The {_adm_items(True)} {'is' if _nd_adm == 1 else 'are'} left out, because a shared street address is a single piece of evidence: SAMHSA publishes no facility ID. "
+              "The appendix says how many and why; the listings themselves are printed in the record. They are kept, labeled shared_detail_not_identity, in the admin and agency edition. "
+              if EDITION == 'public' else
+              f"This edition keeps the items the bundle marks admin: {_adm_items(False)}, labeled shared_detail_not_identity, in the last appendix. The public edition leaves them out and says how many. ")
+           + "Everything else in the record is the same in both editions.</p>")
 elif EDITION == 'public':
     _ed = (f"<p class='edition'><b>Public edition.</b> Items the bundle marks admin are left out, because each rests on a single piece of evidence: "
-           f"{_nl_all:,} same-name leads (a {PLACE} prescriber and an owner-file individual who share a first and last name, with no official ID tying them), "
-           f"and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages (passages read only by OCR from a scanned image, which can't be checked word for word). "
+           f"{_adm_items(True)}. "
            f"Each place is marked with a count{(' (' + str(len(HELD_LINES)) + ' report lines)') if HELD_LINES else ''}. They are kept, labeled, in the admin and agency edition, and an item moves into this edition "
            "once it rests on more than one piece of evidence: an official ID, or a checkable copy. Everything else in the record is the same in both editions.</p>")
 else:
-    _ed = (f"<p class='edition'><b>Admin and agency edition.</b> This edition keeps the items the bundle marks admin: {_nl_all:,} same-name leads, labeled "
-           f"shared_detail_not_identity, and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages read only by OCR, labeled \"OCR, not checkable\". "
+    _ed = (f"<p class='edition'><b>Admin and agency edition.</b> This edition keeps the items the bundle marks admin: {_adm_items(False)}; leads and matches are labeled "
+           f"shared_detail_not_identity. "
            "The public edition leaves them out and marks their places. Everything else in the record is the same in both editions.</p>")
 import datetime as _dt
 _idx_p = os.path.join(B, 'data', 'slim_index.json')
@@ -248,6 +302,11 @@ if not ROLLUP and 'N36' in _T:
                   "a general hospital's report covers the whole hospital, not the psychiatric unit alone, and a blank line is not zero"
                   + (f"; the other {_n(_m[2] - _m[1])} {'has' if _m[2] - _m[1] == 1 else 'have'} none in the file, so {'its amounts are' if _m[2] - _m[1] == 1 else 'their amounts are'} unknown" if _m[1] < _m[2] else '')
                   + " (N36, N35).")
+if not ROLLUP and 'N41' in _T:
+    _short.append(f"{_p(_T['N41'][0], 'listing', 'listings')} in SAMHSA's national treatment directory (FindTreatment.gov), self-reported by each place, are counted on their own beside the hospitals, never added to them; "
+                  "SAMHSA publishes no facility ID, so no listing is joined to a hospital (N41).")
+if ROLLUP and 'N43' in _T:
+    _short.append(f"{_n(_T['N43'][0])} SAMHSA treatment directory listings, self-reported, are carried in {_n(_T['N43'][2])} state records as their own population; Puerto Rico has no state ID in that directory's search (N43).")
 if ROLLUP and 'N39' in _T:
     _short.append(f"{_n(_T['N39'][1])} of the {_n(_T['N39'][2])} places have a fiscal year 2024 cost report in CMS's file ({_n(_T['N39'][0])} reports, carried in the slices) (N39).")
 if ROLLUP and 'N22' in _T and 'N20' in _T and 'N21' in _T:
@@ -284,7 +343,8 @@ else:
             "the yearly cost report each hospital files with CMS (a general hospital's covers the whole hospital, not the psychiatric unit alone), "
             f"and every {PLACE} prescriber paid by Medicare's drug program in 2024, checked against the federal list of people barred from federal health programs. "
             "Every fact comes from a government file and points back to it. Nothing here is an opinion, a score or a ranking. "
-            "What the public files don't hold, such as places licensed only by the state, is listed as a gap, and what is missing is said.")
+            + (f"It also lists the {_n(_T['N41'][0])} places that describe themselves in SAMHSA's national treatment directory, counted on their own: the directory gives no ID that ties a listing to a hospital. " if 'N41' in _T else '')
+            + "What the public files don't hold, such as places licensed only by the state, is listed as a gap, and what is missing is said.")
 _synh = "<h2>What this is</h2><p class='synopsis'>" + _syn + "</p>"
 _cover = ("<div class='cover'>"
           "<p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
