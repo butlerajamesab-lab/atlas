@@ -9,6 +9,24 @@ Usage:
 """
 import collections, hashlib, json, os, re, sys
 
+def public_held_records(bdir):
+    """Record ids the public edition holds back, by the renderer's own rule: rows marked admin in
+    data/records_spine.json (the explorer rows, such as same-name leads), except a record that is a member
+    of a spine's own population (slim_index spines.*.population_ids), which stays public. data/records.json
+    carries no visibility field, so it cannot answer this."""
+    rsp = os.path.join(bdir, 'data', 'records_spine.json')
+    rows = json.load(open(rsp, encoding='utf-8')) if os.path.exists(rsp) else []
+    pop = set()
+    si = os.path.join(bdir, 'data', 'slim_index.json')
+    if os.path.exists(si):
+        for sp in (json.load(open(si, encoding='utf-8')).get('spines') or {}).values():
+            for pid in (sp.get('population_ids') or []):
+                tail = str(pid).rsplit(':', 1)[-1]
+                if re.fullmatch(r'[0-9a-f]{64}', tail):
+                    pop.add(tail)
+    return {r['record_id'] for r in rows if r.get('visibility') == 'admin' and r['record_id'] not in pop}
+
+
 def sha_list(xs):
     return hashlib.sha256('\n'.join(sorted(xs)).encode()).hexdigest()
 def load(b, rel):
@@ -225,6 +243,109 @@ def grade_directory(g, K, E, b, st, by, recs, spine, rsp, si, roster, gaps, man)
            'totals': hashlib.sha256(json.dumps(tot_o, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest() == U['totals_sha256']}
     g.ok('X31 unchanged from v2', all(c31.values()), c31)
 
+TOK_ = re.compile(r'\[(Q|R|L|F|D|G|C):([^\]]+)\]')
+NUM_ = re.compile(r'\d[\d,]*(?:\.\d+)?')
+def _nums(s):
+    return {n_.replace(',', '').rstrip('.') for n_ in NUM_.findall(s)}
+def _sha_json(v):
+    return hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+PIN_LINE_ = re.compile(r'^_([A-Z]{2}) ([^:]+): [a-z]{2}-mental-health-federal-cms-2026q3-v\d+, seal [0-9a-f]{64} ', re.M)
+
+def grade_synopsis(g, K, SY, b, U, headings, recs=None, pins=None):
+    """Key v0.5 traps X34 to X40: the plain-language synopsis, report/00-synopsis.md, and nothing else moving."""
+    T = K['template']['synopsis']
+    fp = os.path.join(b, 'report', '00-synopsis.md')
+    txt = open(fp, encoding='utf-8').read() if os.path.exists(fp) else ''
+    lines = txt.splitlines()
+    listed = {p.split('  ', 1)[1] for p in open(os.path.join(b, 'SHA256SUMS'), encoding='utf-8').read().splitlines()}
+    is_fact = lambda s_: s_.strip() and not s_.strip().startswith('#') and not (s_.strip().startswith('_') and s_.strip().endswith('_'))
+    sec, cur = {}, None
+    for l_ in lines:
+        s_ = l_.strip()
+        if s_.startswith('## '):
+            cur = s_; sec.setdefault(cur, [])
+        elif cur and is_fact(s_):
+            sec[cur].append(s_)
+    facts = [l_ for ls_ in sec.values() for l_ in ls_]
+    heads = [l.strip() for l in lines if l.strip().startswith('## ')]
+    nonempty = [l.strip() for l in lines if l.strip()]
+    g.ok('X34 synopsis present and in order', bool(txt) and T['file'] in listed and lines[0] == SY['title'] and len(nonempty) > 1
+         and nonempty[1].startswith('_') and nonempty[1].endswith('_') and heads == headings and all(sec.get(h_) for h_ in heads),
+         {'file': bool(txt), 'listed': T['file'] in listed, 'title': (lines or [''])[0][:80], 'heads': heads})
+    recs = recs if recs is not None else load(b, 'data/records.json')
+    quotes = load(b, 'data/quotes.json'); finds = load(b, 'data/findings.json'); docs = load(b, 'data/documents.json')
+    gaps = load(b, 'data/gaps.json'); cons = load(b, 'data/contradictions.json'); law = load(b, 'data/law.json')
+    adm = ({q['quote_id'] for q in quotes if q.get('visibility') == 'admin'} | {r['record_id'] for r in recs if r.get('visibility') == 'admin'} | public_held_records(b)
+           | {f['finding_id'] for f in finds if f.get('visibility') == 'admin'})
+    pool = {'Q': [q['quote_id'] for q in quotes], 'R': [r['record_id'] for r in recs], 'F': [f['finding_id'] for f in finds],
+            'D': [d['doc_id'] for d in docs], 'G': [x['gap_id'] for x in gaps], 'C': [c['contradiction_id'] for c in cons]}
+    pre = {k_: collections.defaultdict(list) for k_ in pool}
+    for k_, ids in pool.items():
+        for i_ in ids:
+            pre[k_][i_[:12]].append(i_)
+    cites_law = {x['cite'] for x in law}
+    def resolve(k_, v_):
+        if k_ == 'L':
+            return v_ if v_ in cites_law else None
+        if len(v_) < 12:
+            return None
+        m_ = [i_ for i_ in pre[k_].get(v_[:12], []) if i_.startswith(v_)]
+        return m_[0] if len(m_) == 1 else None
+    toks = [(l_, [(m.group(1), m.group(2)) for m in TOK_.finditer(l_)]) for l_ in facts]
+    unres = [(l_[:60], k_, v_) for l_, t_ in toks for k_, v_ in t_ if not resolve(k_, v_)]
+    nocode = [l_[:60] for l_, t_ in toks if not t_]
+    admc = [(l_[:60], k_) for l_, t_ in toks for k_, v_ in t_ if k_ in 'QRF' and resolve(k_, v_) in adm]
+    g.ok('X35 synopsis citations resolve, none admin', bool(facts) and not unres and not nocode and not admc, {'unresolved': unres[:3], 'no code': nocode[:3], 'admin': admc[:3]})
+    man = load(b, 'manifest.json')
+    allowed = {str(len(docs)), str(len(law))}
+    for t_ in man['totals']:
+        allowed |= _nums(str(t_.get('what', ''))) | _nums(json.dumps(t_.get('value'), ensure_ascii=False)) | _nums(str(t_.get('count_unit', ''))) | _nums(str(t_.get('rule', '')))
+    for d in docs:
+        allowed |= _nums(str(d.get('release') or '')) | _nums(str(d.get('read_at_date') or ''))
+    greq = {x['gap_id']: x.get('required_item', '') for x in gaps}
+    bad36 = []
+    for l_, t_ in toks:
+        al = set(allowed)
+        for k_, v_ in t_:
+            if k_ == 'G':
+                al |= _nums(greq.get(resolve(k_, v_) or '', ''))
+        extra = _nums(TOK_.sub(' ', l_)) - al
+        if extra:
+            bad36.append((l_[:70], sorted(extra)))
+    g.ok('X36 synopsis numbers from the sealed bundle', bool(facts) and not bad36, bad36[:4])
+    banw = re.compile(T['ban_words_regex'], re.I)
+    bn = [(l_[:60], n_) for l_ in facts for n_ in SY['ban_numbers'] if re.search(r'(?<![\d,.])' + re.escape(n_) + r'(?![\d]|,\d)', TOK_.sub(' ', l_))]
+    bw = [(l_[:60], banw.search(TOK_.sub(' ', l_)).group(0)) for l_ in facts if banw.search(TOK_.sub(' ', l_))]
+    g.ok('X37 no summed populations, no ranking or score words', bool(facts) and not bn and not bw, {'numbers': bn[:3], 'words': bw[:3]})
+    def item_in(it, l_):
+        it = str(it)
+        if it[:1].isdigit():
+            return re.search(r'(?<![\d,.])' + re.escape(it) + (r'(?![\d]|,\d)' if it[-1:].isdigit() else ''), l_) is not None
+        return it in l_
+    miss = [(h_, grp) for h_, grps in SY['section_must'].items() for grp in grps if not any(all(item_in(it, l_) for it in grp) for l_ in sec.get(h_, []))]
+    g.ok('X38 synopsis says what the key requires, section by section', bool(facts) and not miss, miss[:4])
+    cited = {resolve(k_, v_) for _, t_ in toks for k_, v_ in t_ if k_ == 'G'}
+    cs = headings[-1]
+    cited_cs = {resolve(m.group(1), m.group(2)) for l_ in sec.get(cs, []) for m in TOK_.finditer(l_) if m.group(1) == 'G'}
+    m39a = sorted(set(SY['must_cite_gaps_anywhere']) - cited); m39b = sorted(set(SY['cannot_show_must_cite_gaps']) - cited_cs)
+    g.ok('X39 every gap cited, the cannot-show list under its heading', bool(facts) and not m39a and not m39b, {'anywhere': [x[:12] for x in m39a], 'cannot show': [x[:12] for x in m39b]})
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    c40 = {'data': all(os.path.exists(os.path.join(b, 'data', k_ + '.json')) and fsha(os.path.join(b, 'data', k_ + '.json')) == v_ for k_, v_ in U['data_file_sha256'].items()),
+           'totals': _sha_json(man['totals']) == U['totals_sha256'],
+           'reports': all(os.path.exists(os.path.join(b, 'report', r_)) and fsha(os.path.join(b, 'report', r_)) == v_ for r_, v_ in U['report_sha256'].items()),
+           'no other report': sorted(os.listdir(os.path.join(b, 'report'))) == sorted(['00-synopsis.md'] + list(U['report_sha256']) + (['01-record.md'] if 'report_01_pin_normal_sha256' in U else []))}
+    if 'slim_index_without_supersedes_sha256' in U:
+        si = load(b, 'data/slim_index.json')
+        c40['slim_index'] = _sha_json({k_: v_ for k_, v_ in si.items() if k_ != 'supersedes'}) == U['slim_index_without_supersedes_sha256']
+    if 'report_01_pin_normal_sha256' in U:
+        r01 = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read()
+        norm = PIN_LINE_.sub(lambda m: f'_{m.group(1)} {m.group(2)}: PIN ', r01)
+        c40['report 01 (pins aside)'] = hashlib.sha256(norm.encode('utf-8')).hexdigest() == U['report_01_pin_normal_sha256']
+        want = {p['jurisdiction']: (p['bundle'], p['seal']) for p in (pins or [])}
+        got = {m.group(1): m for m in re.finditer(r'^_([A-Z]{2}) [^:]+: ([a-z]{2}-mental-health-federal-cms-2026q3-v\d+), seal ([0-9a-f]{64}) ', r01, re.M)}
+        c40['report 01 slice lines = pins'] = bool(want) and set(got) == set(want) and all((got[j].group(2), got[j].group(3)) == want[j] for j in want)
+    g.ok('X40 nothing else moved', all(c40.values()), c40)
+
 def grade_slice(K, b, st, replay=None):
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
     recs = load(b, 'data/records.json'); spine = load(b, 'data/spine.json'); rsp = load(b, 'data/records_spine.json')
@@ -336,6 +457,9 @@ def grade_slice(K, b, st, replay=None):
     # key v0.4 and later: SAMHSA FindTreatment listings as the directory population, X27 to X32
     if 'unchanged_from_v2' in E:
         grade_directory(g, K, E, b, st, by, recs, spine, rsp, si, roster, gaps, man)
+    # key v0.5 and later: the plain-language synopsis, X34 to X40
+    if 'synopsis' in E:
+        grade_synopsis(g, K, E['synopsis'], b, E['unchanged_from_v3'], T['synopsis']['headings_in_order_slice'], recs=recs)
     # totals N01..N19 in the manifest equal the key
     tv = {t['id']: t['value'] for t in man.get('totals', [])}
     need = {k.split('_')[0]: v for k, v in E.items() if re.match(r'N\d\d_', k)}
@@ -404,6 +528,8 @@ def grade_rollup(K, b, parent, replay=None):
                 and sorted(orr[0]['fields']) == sorted(OS['fields']) if orr else False)
         ok33 = ok33 and not ({r['record_id'] for r in orr} & slice_sam) and not miss and 'directory' not in (si_r.get('spines') or {})
         g.ok('X33 other-state rows in the roll-up only', ok33, {'rows': len(orr), 'missing gaps': miss})
+    if 'synopsis' in RU:   # key v0.5: the plain-language synopsis, X34 to X40
+        grade_synopsis(g, K, RU['synopsis'], b, RU['unchanged_from_v3'], K['template']['synopsis']['headings_in_order_rollup'], recs=recs, pins=pins)
     txt = report_text(b)
     h1 = builder_hits(RANK, txt, recs)
     g.ok('X01 no ranking words', not h1, h1[:3])

@@ -32,6 +32,11 @@ if os.path.exists(_si):
             if re.fullmatch(r'[0-9a-f]{64}', _tail):
                 POP_R.add(_tail)
 ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in _rs if r.get('visibility') == 'admin' and r['record_id'] not in POP_R}
+_fp = os.path.join(B, 'data', 'findings.json')
+_fj = json.load(open(_fp, encoding='utf-8')) if os.path.exists(_fp) else []
+_fj = _fj if isinstance(_fj, list) else _fj.get('findings', [])
+# A finding the bundle marks admin (it rests on a single record) is held from the public edition like an admin quote or record.
+ADMIN_F = {f['finding_id'] for f in _fj if f.get('visibility') == 'admin'}
 HELD_LINES = []
 seal = json.load(open(os.path.join(B, 'export_meta.json')))['seal']
 _bn = json.load(open(os.path.join(B, 'manifest.json')))['bundle']
@@ -108,20 +113,37 @@ th { background: #eef2f6; }
 .cover b { color: #2b4a6f; }
 .synopsis { font-size: 10.5pt; line-height: 1.45; margin: 0 0 4pt; }
 .cover { padding-top: 4pt !important; } .cover .ctitle { font-size: 22pt; } .cover .edition, .cover .note { font-size: 8.5pt; } .cover h2 { margin: 8pt 0 3pt; } .cover .covermeta td, .cover .covermeta th { padding: 3pt 6pt; font-size: 9.4pt; }
+.synopsispage li { font-size: 9.8pt; line-height: 1.4; }
 .words { white-space: pre-wrap; font-size: 8pt; border-left: 2px solid #9fb3c8; padding: 2pt 0 2pt 7pt; margin: 2pt 0 8pt; }
 """
-parts = ['@@COVER@@', '<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>']
+parts = ['@@COVER@@']
+# key v0.5 (builder 0.5.0): the plain-language synopsis, report 00 of the sealed bundle, printed right after the cover without its citation codes
+# (they stay in the sealed report). A line citing an admin item is held from the public edition as everywhere else; key v0.5 allows none.
+_sp = os.path.join(B, 'report', '00-synopsis.md')
+if os.path.exists(_sp):
+    _sk = []
+    for _l in open(_sp, encoding='utf-8').read().split('\n'):
+        if _l.startswith('_') and _l.endswith('_'):
+            continue
+        if EDITION == 'public' and any(any(a.startswith(x) for a in A) for k_, A in (('Q', ADMIN_Q), ('R', ADMIN_R), ('F', ADMIN_F))
+                                       for x in re.findall(r'\[' + k_ + r':([0-9a-f]+)\]', _l)):
+            HELD_LINES.append('00-synopsis.md'); _sk.append('One line is left out of this public edition here, because it rests on an item the bundle marks admin.'); continue
+        _sk.append(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', _l).rstrip())
+    parts.append('<div class="synopsispage">' + md('\n'.join(_sk)) + '<p class="note">This synopsis prints without its codes; each line\'s source is in report 00 '
+                 'of the sealed bundle, and every number in it comes from the reports that follow.</p></div>')
+parts.append('<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>')
 for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
     _txt = open(os.path.join(B, 'report', r), encoding='utf-8').read()
-    if EDITION == 'public' and (ADMIN_Q or ADMIN_R):
+    if EDITION == 'public' and (ADMIN_Q or ADMIN_R or ADMIN_F):
         _keep = []
         for _l in _txt.split('\n'):
             _qs = [x for x in re.findall(r'\[Q:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_Q)]
             _rs_ = [x for x in re.findall(r'\[R:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_R)]
-            if _qs or _rs_:
+            _fs = [x for x in re.findall(r'\[F:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_F)]
+            if _qs or _rs_ or _fs:
                 HELD_LINES.append(r)
                 _keep.append('One line is left out of this public edition here, because it rests on an item the bundle marks admin '
-                             '(a passage read only by OCR, or a same-name lead). It is kept in the admin and agency edition.')
+                             '(a passage read only by OCR, a same-name lead, or a finding that rests on a single record). It is kept in the admin and agency edition.')
             else:
                 _keep.append(_l)
         _txt = '\n'.join(_keep)
@@ -254,14 +276,16 @@ def _adm_items(public):
         it.append(f"{_nl_all:,} same-name leads" + (f" (a {PLACE} prescriber and an owner-file individual who share a first and last name, with no official ID tying them)" if public else ''))
     if _nd_adm:
         it.append(f"{_nd_adm:,} address {'match' if _nd_adm == 1 else 'matches'} between a treatment directory listing and a roster hospital" + (" (a shared street address, with no facility ID tying them)" if public else ''))
+    if ADMIN_F:
+        it.append(f"{len(ADMIN_F):,} {'finding that rests' if len(ADMIN_F) == 1 else 'findings that rest'} on a single record")
     if ADMIN_Q:
         it.append(f"{len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages" + (" (passages read only by OCR from a scanned image, which can't be checked word for word)" if public else ' read only by OCR, labeled "OCR, not checkable"'))
     return ', '.join(it[:-1]) + (' and ' if len(it) > 1 else '') + it[-1]
-if not ADMIN_Q and not ADMIN_R and not _nd_adm:
+if not ADMIN_Q and not ADMIN_R and not _nd_adm and not ADMIN_F:
     _ed = (f"<p class='edition'><b>{'Public edition' if EDITION == 'public' else 'Admin and agency edition'}.</b> This {'roll-up' if ROLLUP else 'slice'} carries no item marked admin: "
            "no same-name lead and no passage read only by OCR. Every row is an official record as published, so the public and admin editions print the same record; "
            "only this banner differs.</p>")
-elif _nd_adm and not ADMIN_Q and not _nl_all:
+elif _nd_adm and not ADMIN_Q and not _nl_all and not ADMIN_F:
     # key v0.4 slices: the only admin items are directory address matches (the listings themselves are public)
     _ed = (f"<p class='edition'><b>{'Public edition' if EDITION == 'public' else 'Admin and agency edition'}.</b> "
            + (f"The {_adm_items(True)} {'is' if _nd_adm == 1 else 'are'} left out, because a shared street address is a single piece of evidence: SAMHSA publishes no facility ID. "

@@ -19,7 +19,22 @@ _q = json.load(open(os.path.join(B, 'data', 'quotes.json'), encoding='utf-8'))
 ADMIN_Q = {q['quote_id'] for q in _q if q.get('visibility') == 'admin'}
 _rsp = os.path.join(B, 'data', 'records_spine.json')
 _rs = json.load(open(_rsp, encoding='utf-8')) if os.path.exists(_rsp) else []
-ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in _rs if r.get('visibility') == 'admin'}
+# A record that is a member of a spine's own population (slim_index spines.*.population_ids, such as
+# 'samhsa:<record_id>') stays public: only its admin link is held, never the population member itself.
+_si = os.path.join(B, 'data', 'slim_index.json')
+POP_R = set()
+if os.path.exists(_si):
+    for _sp in (json.load(open(_si, encoding='utf-8')).get('spines') or {}).values():
+        for _pid in (_sp.get('population_ids') or []):
+            _tail = str(_pid).rsplit(':', 1)[-1]
+            if re.fullmatch(r'[0-9a-f]{64}', _tail):
+                POP_R.add(_tail)
+ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in _rs if r.get('visibility') == 'admin' and r['record_id'] not in POP_R}
+_fp = os.path.join(B, 'data', 'findings.json')
+_fj = json.load(open(_fp, encoding='utf-8')) if os.path.exists(_fp) else []
+_fj = _fj if isinstance(_fj, list) else _fj.get('findings', [])
+# A finding the bundle marks admin (it rests on a single record) is held from the public edition like an admin quote or record.
+ADMIN_F = {f['finding_id'] for f in _fj if f.get('visibility') == 'admin'}
 HELD_LINES = []
 seal = json.load(open(os.path.join(B, 'export_meta.json')))['seal']
 TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\]|\[user-entered\])')
@@ -92,20 +107,37 @@ th { background: #eef2f6; }
 .cover b { color: #2b4a6f; }
 .synopsis { font-size: 10.5pt; line-height: 1.45; margin: 0 0 4pt; }
 .cover { padding-top: 4pt !important; } .cover .ctitle { font-size: 22pt; } .cover .edition, .cover .note { font-size: 8.5pt; } .cover h2 { margin: 8pt 0 3pt; } .cover .covermeta td, .cover .covermeta th { padding: 3pt 6pt; font-size: 9.4pt; }
+.synopsispage li { font-size: 9.8pt; line-height: 1.4; }
 .words { white-space: pre-wrap; font-size: 8pt; border-left: 2px solid #9fb3c8; padding: 2pt 0 2pt 7pt; margin: 2pt 0 8pt; }
 """
-parts = ['@@COVER@@', '<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>']
+parts = ['@@COVER@@']
+# v16 (key v0.18): the plain-language synopsis, report 00 of the sealed bundle, printed right after the cover without its citation codes
+# (they stay in the sealed report). Lines citing an admin item would be held from the public edition as everywhere else; key v0.18 keeps none.
+_sp = os.path.join(B, 'report', '00-synopsis.md')
+if os.path.exists(_sp):
+    _sk = []
+    for _l in open(_sp, encoding='utf-8').read().split('\n'):
+        if _l.startswith('_') and _l.endswith('_'):
+            continue
+        if EDITION == 'public' and any(any(a.startswith(x) for a in A) for k_, A in (('Q', ADMIN_Q), ('R', ADMIN_R), ('F', ADMIN_F))
+                                       for x in re.findall(r'\[' + k_ + r':([0-9a-f]+)\]', _l)):
+            HELD_LINES.append('00-synopsis.md'); _sk.append('One line is left out of this public edition here, because it rests on an item the bundle marks admin.'); continue
+        _sk.append(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', _l).rstrip())
+    parts.append('<div class="synopsispage">' + md('\n'.join(_sk)) + '<p class="note">This synopsis prints without its codes; each line\'s source is in report 00 '
+                 'of the sealed bundle, and every number in it comes from the reports that follow.</p></div>')
+parts.append('<p class="note">Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The sealed files are the evidence; this view only prints them.</p>')
 for r in ['01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md']:
     _txt = open(os.path.join(B, 'report', r), encoding='utf-8').read()
-    if EDITION == 'public' and (ADMIN_Q or ADMIN_R):
+    if EDITION == 'public' and (ADMIN_Q or ADMIN_R or ADMIN_F):
         _keep = []
         for _l in _txt.split('\n'):
             _qs = [x for x in re.findall(r'\[Q:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_Q)]
             _rs_ = [x for x in re.findall(r'\[R:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_R)]
-            if _qs or _rs_:
+            _fs = [x for x in re.findall(r'\[F:([0-9a-f]+)\]', _l) if any(a.startswith(x) for a in ADMIN_F)]
+            if _qs or _rs_ or _fs:
                 HELD_LINES.append(r)
                 _keep.append('One line is left out of this public edition here, because it rests on an item the bundle marks admin '
-                             '(a passage read only by OCR, or a same-name lead). It is kept in the admin and agency edition.')
+                             '(a passage read only by OCR, a same-name lead, or a finding that rests on a single record). It is kept in the admin and agency edition.')
             else:
                 _keep.append(_l)
         _txt = '\n'.join(_keep)
@@ -202,17 +234,48 @@ if ow or APPX_HELD.get('owners'):
                  f"<td>{html.escape(f['Hospitals and roles in the owner file'])}</td><td><span class=\"tok\">[R:{r['record_id'][:12]}]</span></td></tr>")
       w.append('</table>')
     parts.append('\n'.join(w))
+# Directory spine rows (a treatment directory listing and a roster hospital share a street address key): printed in the
+# admin and agency edition; the public edition says how many are held and why. A listing itself stays public either way.
+_spp = os.path.join(B, 'data', 'spine.json')
+_dir = [s for s in json.load(open(_spp, encoding='utf-8')) if s.get('spine_id') == 'directory'] if os.path.exists(_spp) else []
+if _dir:
+    _rid = {r['record_id']: r for r in recs}
+    _hn = {r['entity_id']: r['fields']['FAC_NAME'] for r in recs if r['stream'] in ('cms_pos_psych_hospital', 'cms_pos_psych_unit_hospital')}
+    _dh = [s for s in _dir if EDITION == 'public' and s.get('visibility') == 'admin']
+    _ds = sorted((s for s in _dir if s not in _dh), key=lambda s: (s['key_value'], s['record_id']))
+    w = ["<h1>Appendix. Treatment directory listings that share a street address with a roster hospital</h1>"]
+    if _dh:
+        w.append(f"<p class=\"note\">{len(_dh)} address matches between a SAMHSA directory listing and a roster hospital are left out of this public edition. "
+                 "A shared street address is a shared detail, not identity: SAMHSA publishes no facility ID, so nothing ties a listing to a hospital. "
+                 "They are kept, labeled shared_detail_not_identity, in the admin and agency edition, and count toward no total. The listings themselves are printed in the record above.</p>")
+    if _ds:
+        w += [f"<p class=\"note\">{len(_ds)} address matches. The listing's street line 1 and city give the same address key as the hospital's street address and city in the CMS Provider of Services file "
+              "(the key is described in the prescriber section). A shared street address is a shared detail, not identity: SAMHSA publishes no facility ID, so nothing ties a listing to a hospital. "
+              "Labeled shared_detail_not_identity; counted in no total; no finding uses them.</p>",
+              '<table><tr><th>Listing (as self-reported to SAMHSA)</th><th>City</th><th>Roster hospital (POS name, CCN)</th><th>Label</th><th>Record</th></tr>']
+        for s in _ds:
+            f = _rid[s['record_id']]['fields']
+            nm = ' / '.join(x for x in (f.get('name1', ''), f.get('name2', '')) if x)
+            w.append(f"<tr><td>{html.escape(nm)}</td><td>{html.escape(f.get('city', ''))}</td><td>{html.escape(_hn.get(s['key_value'], ''))} ({html.escape(s['key_value'])})</td>"
+                     f"<td>{html.escape(s['label'])}</td><td><span class=\"tok\">[R:{s['record_id'][:12]}]</span></td></tr>")
+        w.append('</table>')
+    parts.append('\n'.join(w))
 _nl_all = sum(1 for r in recs if r['stream'] == 'prescriber_owner_name_match' and r['record_id'] in ADMIN_R)
 _nq = len(_q)
+_nd_adm = sum(1 for s in _dir if s.get('visibility') == 'admin')
 if EDITION == 'public':
     _ed = (f"<p class='edition'><b>Public edition.</b> Items the bundle marks admin are left out, because each rests on a single piece of evidence: "
            f"{_nl_all:,} same-name leads (a WA prescriber and an owner-file individual who share a first and last name, with no official ID tying them), "
-           f"and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages (passages read only by OCR from a scanned image, which can't be checked word for word). "
+           + (f"{_nd_adm:,} address matches between a treatment directory listing and a roster hospital (a shared street address, with no facility ID tying them), " if _nd_adm else '')
+           + (f"{len(ADMIN_F):,} {'finding that rests' if len(ADMIN_F) == 1 else 'findings that rest'} on a single record, " if ADMIN_F else '')
+           + f"and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages (passages read only by OCR from a scanned image, which can't be checked word for word). "
            f"Each place is marked with a count{(' (' + str(len(HELD_LINES)) + ' report lines)') if HELD_LINES else ''}. They are kept, labeled, in the admin and agency edition, and an item moves into this edition "
            "once it rests on more than one piece of evidence: an official ID, or a checkable copy. Everything else in the record is the same in both editions.</p>")
 else:
-    _ed = (f"<p class='edition'><b>Admin and agency edition.</b> This edition keeps the items the bundle marks admin: {_nl_all:,} same-name leads, labeled "
-           f"shared_detail_not_identity, and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages read only by OCR, labeled \"OCR, not checkable\". "
+    _ed = (f"<p class='edition'><b>Admin and agency edition.</b> This edition keeps the items the bundle marks admin: {_nl_all:,} same-name leads"
+           + (f", {_nd_adm:,} directory address matches" if _nd_adm else '')
+           + (f", {len(ADMIN_F):,} {'finding that rests' if len(ADMIN_F) == 1 else 'findings that rest'} on a single record" if ADMIN_F else '')
+           + f", labeled shared_detail_not_identity, and {len(ADMIN_Q):,} of the bundle's {_nq:,} quoted passages read only by OCR, labeled \"OCR, not checkable\". "
            "The public edition leaves them out and marks their places. Everything else in the record is the same in both editions.</p>")
 import datetime as _dt
 _idx_p = os.path.join(B, 'data', 'slim_index.json')
