@@ -301,6 +301,52 @@ if readable:
 else:
     put('COVER', None, 'no readable editions given')
 
+# ---------------------------------------------------------------- plain-language synopsis (key v0.3 on; Alexander 2026-12-20 07:36 UTC)
+if 'synopsis' in K:
+    sy = K['synopsis']
+    fn = sy['file'].split('/', 1)[1]
+    stx = rep.get(fn)
+    probs, found = [], 0
+    if stx is None:
+        probs.append('no ' + sy['file'])
+    else:
+        if sy.get('first_report') and sorted(rep)[0] != fn:
+            probs.append('not the first report')
+        heads = [l.lstrip('#').strip().lower() for l in stx.splitlines() if l.startswith('#')]
+        for h in sy['must_contain_headings']:
+            if not any(x.startswith(h.lower()) for x in heads):
+                probs.append('no heading ' + h)
+        for tid in sy['numbers_must_equal_totals']:
+            v = ET[tid]['value']
+            for x in (v if isinstance(v, list) else [v]):
+                if re.search(r'(?<![\d,.])' + re.escape(f'{x:,}') + r'(?![\d,]|\.\d)', stx):
+                    found += 1
+                else:
+                    probs.append(f'{tid} {x:,} not in the synopsis')
+        if '%' in stx:
+            probs.append('percent sign')
+        rk = sorted({w.lower() for w in re.findall(r'\b(worst|best|top|ranked|highest|lowest)\b', stx, re.I)})
+        if rk:
+            probs.append(f'ranking words {rk}')
+        adm_r = {r['record_id'][:12] for r in d['records'] if r.get('visibility') == 'admin'}
+        adm_f = {f['finding_id'][:12] for f in d['findings'] if f.get('visibility') == 'admin'}
+        adm = [c for c in re.findall(r'\[(R|F):([0-9a-f]+)\]', stx) if c[1][:12] in (adm_r if c[0] == 'R' else adm_f)]
+        if adm:
+            probs.append(f'{len(adm)} citations of admin-only items')
+    put('SYN', not probs, '; '.join(probs) or f'{sy["file"]} first, {len(sy["must_contain_headings"])} headings, {found} total values found, no rate or ranking word, no admin citation')
+    if readable:
+        fp = []
+        for h in readable:
+            t = open(h, encoding='utf-8').read()
+            i_ed, i_syn, i_01 = t.find("class='edition'"), t.find('At a glance'), t.find('01. Record')
+            if not (0 <= i_ed < i_syn < i_01):
+                fp.append(os.path.basename(h) + ' synopsis not between the cover and report 01')
+            elif re.search(r'\[(Q|R|L|F|D|G|C):[0-9a-f]', re.sub(r'<[^>]+>', '', t[i_syn:i_01])):
+                fp.append(os.path.basename(h) + ' citation codes in the synopsis')
+        put('SYN_FRONT', not fp and len(readable) >= 2, '; '.join(fp) or f'{len(readable)} editions open with the synopsis after the cover')
+    else:
+        put('SYN_FRONT', None, 'no readable editions given')
+
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
 if REPLAY:
@@ -311,6 +357,10 @@ else:
 authored = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs
                    if f not in ('export_meta.json', 'records.json', 'records_spine.json'))
 put('S02', not re.search(r'20\d\d-\d\d-\d\dT\d\d:\d\d|\b(localhost|hostname)\b', authored), 'no run time or host name in sealed files other than published record rows')
+if any(x['id'] == 'S04' for x in K['seal_checks']):
+    allsealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+    lp = sorted(set(m.group(0) for m in re.finditer(r'(?<![\w.])/(mnt|tmp|home)/[^\s"]*|project files [\w.-]+/[^\s"]*', allsealed)))
+    put('S04', not lp, f'local paths in sealed files: {lp[:3]}' if lp else 'no machine-local path in any sealed file (run S01 with a replay built in another folder)')
 zp = B.rstrip('/') + '.zip'
 if os.path.exists(zp):
     zi = zipfile.ZipFile(zp).infolist()
