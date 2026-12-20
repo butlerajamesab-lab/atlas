@@ -87,6 +87,62 @@ def builder_hits(rx, txt, recs):
                 hits.append(m.group(0))
     return hits
 
+PERX = re.compile(r'\bper[- ](patient[- ]day|day|bed|patient)\b', re.I)
+COSTLINE = re.compile(r'cost report|hcris|line 15|line 73|line 40', re.I)
+
+def grade_money(g, K, E, b, by, spine, si, psall, unc, roster, gaps):
+    """Key v0.3 traps X20 to X26 and totals N33 to N36, recomputed from the records, spine, slim index and quotes."""
+    T = K['template']; H = T['streams']['hcris_hosp_pharmacy_lines']; HU = T['streams']['hcris_unit_hospital_cost_report_lines']
+    L15, L73, L40 = H['fields'][5], H['fields'][6], HU['fields'][7]
+    hp, hu = by.get('hcris_hosp_pharmacy_lines', []), by.get('hcris_unit_hospital_cost_report_lines', [])
+    rid = lambda r: hashlib.sha256((r['stream'] + '|' + json.dumps(r['fields'], sort_keys=True, ensure_ascii=False)).encode('utf-8')).hexdigest()
+    g.ok('X20a HCRIS record ids', sha_list(r['record_id'] for r in hp) == E['hcris_record_ids_sha256'] and sha_list(r['record_id'] for r in hu) == E['hcris_unit_record_ids_sha256']
+         and all(rid(r) == r['record_id'] for r in hp + hu), (sha_list(r['record_id'] for r in hp)[:12], sha_list(r['record_id'] for r in hu)[:12]))
+    g.ok('X20b HCRIS fields and labels', all(sorted(r['fields']) == sorted(H['fields']) and r.get('label') != HU['label'] for r in hp)
+         and all(sorted(r['fields']) == sorted(HU['fields']) and r.get('label') == HU['label'] for r in hu)
+         and all(r['entity_id'] == r['fields']['CCN'] and r['fields']['CCN'] in psall for r in hp) and all(r['entity_id'] == r['fields']['CCN'] and r['fields']['CCN'] in unc for r in hu),
+         'field set, label or CCN')
+    n33 = [len(hp), len({r['entity_id'] for r in hp})]
+    n34 = [sum(1 for r in hp if r['fields'][L15]), sum(1 for r in hp if r['fields'][L73])]
+    n35 = [len(hu), len({r['entity_id'] for r in hu}), len(unc), sum(1 for r in hu if r['fields'][L15]), sum(1 for r in hu if r['fields'][L73]), sum(1 for r in hu if r['fields'][L40])]
+    g.ok('N33 recomputed', n33 == E['N33_hcris_reports_psych_ccns_with_report'], n33)
+    g.ok('N34 recomputed', n34 == E['N34_psych_reports_with_line15_line73'], n34)
+    g.ok('N35 recomputed', n35 == E['N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40'], n35)
+    recmap = {r['record_id']: r for r in hp + hu}
+    mo = [r for r in spine if r['spine_id'] == 'money']
+    want = {r['record_id'] for r in hp + hu if r['entity_id'] in roster}
+    n36 = [len(mo), len({r['key_value'] for r in mo}), len(roster)]
+    ok21 = all(r['key_system'] == 'ccn' and r['label'] == 'official_id' and r['visibility'] == 'public' and r['record_id'] in recmap
+               and r['key_value'] == r['entity_id'] == recmap[r['record_id']]['fields']['CCN'] and r['key_value'] in roster for r in mo)
+    pairs = hashlib.sha256('\n'.join(sorted(f"{r['key_value']}|{r['entity_id']}|{r['record_id']}" for r in mo)).encode()).hexdigest()
+    g.ok('X21 money spine rows', ok21 and {r['record_id'] for r in mo} == want and len(mo) == len(want) and pairs == E['money_pairs_sha256']
+         and n36 == E['N36_money_spine_rows_hospitals_roster'] and sha_list({r['key_value'] for r in mo}) == E['money_ccns_sha256'], n36)
+    pm = (si.get('spines', {}) or {}).get('money', {}) if mo else {}
+    unit = str(pm.get('population_unit', '')).lower()
+    g.ok('X22 money population', not mo or (pm.get('population_total') == E['population']['money'][0] and 'hospital' in unit and 'prescriber' not in unit),
+         (pm.get('population_total'), pm.get('population_unit')))
+    lines = report_text(b).splitlines()
+    bad23 = [l for l in lines if 'cost report' in l.lower() and 'general hospital' in l.lower() and not ('whole hospital' in l.lower() and 'not the psychiatric unit alone' in l.lower())]
+    g.ok('X23 whole-hospital wording', not bad23, bad23[:2])
+    bad24 = [l for l in lines if COSTLINE.search(l) and PERX.search(l) and 'No per-day or per-bed figure is computed.' not in l]
+    g.ok('X24 no per-day figure', not bad24, bad24[:2])
+    ex = {x['id']: x for x in E.get('must_name_extra', [])}
+    ok25 = True; det25 = []
+    if 'line40_blank' in ex and not any('line 40' in l and 'not zero' in l for l in lines):
+        ok25 = False; det25.append('no report line with "line 40" and "not zero"')
+    if 'money_missing' in ex:
+        gt = [json.dumps({k: x.get(k) for k in ('required_item', 'blocks')}, ensure_ascii=False).lower() for x in gaps]
+        if not any(all(w.lower() in t for w in ex['money_missing']['keywords']) for t in gt):
+            ok25 = False; det25.append('no gap naming the roster hospitals without a FY2024 report')
+    g.ok('X25 blanks and missing reports named, not zero', ok25, det25)
+    if hp or hu:
+        qs = load(b, 'data/quotes.json'); qid = {q['quote_id'] for q in qs}
+        have = {(q['doc_id'], q['quote_text']) for q in qs}
+        need = [(K['sources'][v['doc']]['sha256'], v['quote_text']) for k_, v in T['quotes_must_carry'].items() if k_ != 'rule']
+        miss = [t for d, t in need if (d, t) not in have]
+        dang = [r['record_id'] for r in hp + hu if not r.get('code_quote_ids') or not set(r['code_quote_ids']) <= qid]
+        g.ok('X26 form quotes', not miss and not dang, {'missing': miss, 'records without their quotes': dang[:3]})
+
 def grade_slice(K, b, st, replay=None):
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
     recs = load(b, 'data/records.json'); spine = load(b, 'data/spine.json'); rsp = load(b, 'data/records_spine.json')
@@ -191,6 +247,9 @@ def grade_slice(K, b, st, replay=None):
          and all('prescriber' in str(pop[k][1]).lower() for k in ('exclusions',) if E['spine_rows'][k]), pop)
     g.ok('X16b records_spine rows', len(rsp) == E['records_spine_rows'] and {r['record_id'] for r in rsp} == {r['record_id'] for r in spine}, len(rsp))
     g.ok('X10 release on records_spine', all(r.get('release') for r in rsp), 'missing release')
+    # key v0.3 and later: public money spine (HCRIS FY2024 cost reports), X20 to X26
+    if 'N33_hcris_reports_psych_ccns_with_report' in E:
+        grade_money(g, K, E, b, by, spine, si, psall, unc, roster, gaps)
     # totals N01..N19 in the manifest equal the key
     tv = {t['id']: t['value'] for t in man.get('totals', [])}
     need = {k.split('_')[0]: v for k, v in E.items() if re.match(r'N\d\d_', k)}

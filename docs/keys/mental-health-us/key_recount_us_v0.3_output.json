@@ -1,0 +1,1481 @@
+{
+ "jurisdictions": [
+  "AK",
+  "AL",
+  "AR",
+  "AZ",
+  "CA",
+  "CO",
+  "CT",
+  "DC",
+  "DE",
+  "FL",
+  "GA",
+  "HI",
+  "IA",
+  "ID",
+  "IL",
+  "IN",
+  "KS",
+  "KY",
+  "LA",
+  "MA",
+  "MD",
+  "ME",
+  "MI",
+  "MN",
+  "MO",
+  "MS",
+  "MT",
+  "NC",
+  "ND",
+  "NE",
+  "NH",
+  "NJ",
+  "NM",
+  "NV",
+  "NY",
+  "OH",
+  "OK",
+  "OR",
+  "PA",
+  "PR",
+  "RI",
+  "SC",
+  "SD",
+  "TN",
+  "TX",
+  "UT",
+  "VA",
+  "VT",
+  "WA",
+  "WI",
+  "WV",
+  "WY"
+ ],
+ "national": {
+  "N37_hcris_reports_psych_ccns": [
+   671,
+   647
+  ],
+  "N38_unit_reports_hospitals_with_report_unit_hospitals": [
+   1590,
+   1580,
+   1595
+  ],
+  "N39_money_spine_rows_hospitals_roster": [
+   2237,
+   2206,
+   2264
+  ],
+  "N40_reports_at_psych_ccns_outside_slices": 0,
+  "hcris_file_rows_rpt": 6113,
+  "hcris_zip_sha256": "291749abb7dca4d20aa93e7a5f6c560c4052206a626b8755963a7891b0dc8af2"
+ },
+ "per_jurisdiction": {
+  "AK": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    0
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    3,
+    3,
+    3
+   ],
+   "hcris_record_ids_sha256": "993bebc1e1644aa4b240276a2c6dfbce3910fbd212bf378e85dd4c797f149ee0",
+   "hcris_unit_record_ids_sha256": "ed0a71a9dcf0330b528b8476532ed1a3bbe61cbf939c415a8dc123624f2e0fd3",
+   "money_ccns_sha256": "5bab057256dd3570b51ea0f64ccdc1f4b5a502b56a5764e94cecbb6001ed3223",
+   "money_pairs_sha256": "604a93ed9a118b033996570e321fae827aafcec8ca419f6219ebeee44bd6cca5"
+  },
+  "AL": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    11,
+    11
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    2,
+    4
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    40,
+    40,
+    42,
+    29,
+    40,
+    29
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    51,
+    51,
+    53
+   ],
+   "hcris_record_ids_sha256": "7ddf0d3bebc017d10eeb00c2f44695fb6a2284d37e54040d6426b16b12280405",
+   "hcris_unit_record_ids_sha256": "6b9c35e0f81e6117d1e65341f7840c7e4955c4c8ccfb37870e9cedbce2094dd2",
+   "money_ccns_sha256": "3d0fb3969e0d44aee52b412f4ddcef90674eefca168fc1316884a4d87e5bdccf",
+   "money_pairs_sha256": "689e20f144b53fcb6c535c6bae88e4137a3e8e3aa182b4a4c40bd0d4b9d45460"
+  },
+  "AR": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    11,
+    11
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    5
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    30,
+    30,
+    33,
+    24,
+    29,
+    18
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    41,
+    41,
+    46
+   ],
+   "hcris_record_ids_sha256": "e169ff4640b121015e64d4b16a949a8eca03ba7beb9f771107f99e7dab5b1598",
+   "hcris_unit_record_ids_sha256": "5efccc3a1af2f91fa6d1712573399212f2df73d1678bd5abf07773e95843a28f",
+   "money_ccns_sha256": "4b00c9f913d7d49743ad246cd8f5ba4c1a0fe9c1963ccbde54b7cb64ad00e273",
+   "money_pairs_sha256": "9e93c0b9463dccae4dc3ff21f8a8933812d9689b61458ddb29830f22e86aa0c3"
+  },
+  "AZ": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    21,
+    20
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    4,
+    13
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    22,
+    22,
+    22,
+    21,
+    22,
+    11
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    43,
+    42,
+    42
+   ],
+   "hcris_record_ids_sha256": "da7a3c70f3a93dafb503ca6f34684982f8a07ae8d0680315b6b795541e90c3d3",
+   "hcris_unit_record_ids_sha256": "5d630bf499d61c67928001e18fea31bd867ee6cc94aa9a412a721113d895617a",
+   "money_ccns_sha256": "9b3dfb5aa0ecd5ba936ff938a08bdb995c338d0ec0f4078de5de43fb7200b7e1",
+   "money_pairs_sha256": "de75f3f4a51ef017cbed909a1e4f31d889c2a88429c1cfc6d3b1e7c418d436ef"
+  },
+  "CA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    40,
+    40
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    13,
+    23
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    111,
+    110,
+    111,
+    107,
+    111,
+    48
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    151,
+    150,
+    154
+   ],
+   "hcris_record_ids_sha256": "d24ca78dc345c2963a86bb177dcfb5c232f1cc81eb93fac6a8496934fdb88d6a",
+   "hcris_unit_record_ids_sha256": "d8f9b57671a144e754a1cff14e58f87d48f9bd5ea514133a1ef19797a31cede5",
+   "money_ccns_sha256": "1e1111ea70674548a4fec68186cfef2ba616f4ceb80d17c0bcea54272edae52b",
+   "money_pairs_sha256": "1e662cfa1fbda59660287cf84b3b890a3f20337e6eb446b6d8b7fe46e40df4d4"
+  },
+  "CO": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    10,
+    9
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    2,
+    7
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    21,
+    21,
+    21,
+    18,
+    21,
+    7
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    29,
+    28,
+    29
+   ],
+   "hcris_record_ids_sha256": "61b172f5678b48b3cb724c0a1496e69c016330cca68cf35ec62934d78b5b6dd3",
+   "hcris_unit_record_ids_sha256": "eed66b634c36be64961ee2dd33bc7c093410a213ec9a6488671f645e8911efff",
+   "money_ccns_sha256": "393997a75e2828ef2e3a83e8f262648b3928468c6f9ed80c1eec56fa031311e3",
+   "money_pairs_sha256": "2d02eb03584b1ef5dfcfd0777393ce2c3653f47a88cda8f8865fc1d86507f4de"
+  },
+  "CT": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    8,
+    8
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    6,
+    3
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    23,
+    23,
+    23,
+    16,
+    21,
+    16
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    31,
+    31,
+    31
+   ],
+   "hcris_record_ids_sha256": "0c1d78034336dad0ead2513b9277bb33c3886c02ddbfaecc98351c6e67876211",
+   "hcris_unit_record_ids_sha256": "1938231a6d462c8bc3ed11e91da5ebd5de2b601dbf0817799550e68403d906f5",
+   "money_ccns_sha256": "c4a458925ac4f734bb03fd8ee6b692b64c1a3326dcf23b28533852aae51296aa",
+   "money_pairs_sha256": "c7e13bee4cd1acad9dbee8cd6f2a8f0086e1450837961217ebeb846c8f3a167f"
+  },
+  "DC": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    0,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    4,
+    4,
+    5,
+    4,
+    4,
+    3
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    6,
+    6,
+    7
+   ],
+   "hcris_record_ids_sha256": "8c0f3ddbc5a39bcffffb33fae3787d21bd36cee31f0402a86444d96003be0216",
+   "hcris_unit_record_ids_sha256": "89d7674f834111313051f13c5b5d3dcbedf8a4afbef4226d95c3122f75af44db",
+   "money_ccns_sha256": "83887cf7b8d829e33d3062a92f2124857f413906c7ac757d58514080e0e60d69",
+   "money_pairs_sha256": "fb73157e6c9f3f86a8fb0a34970fb565c75be5472c091b80e1e1ea43df4734d0"
+  },
+  "DE": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    4,
+    4
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    1
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    8,
+    8,
+    9
+   ],
+   "hcris_record_ids_sha256": "e4e6a80b87d9783389b834a452f3eb53e323fa92857ec72cebd3cb679a4a6251",
+   "hcris_unit_record_ids_sha256": "ecd1648cf1d6789cfc34b5f5d3df0b35426e1e4a2aeb0449756ca075f27fedc9",
+   "money_ccns_sha256": "2ff657b76889778365d1edede483a3f5455180b48573f82f5b6a1eebcbb48158",
+   "money_pairs_sha256": "7567c8b26394584016278593745bd58ad8834217a13505a905f08864a0755218"
+  },
+  "FL": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    28,
+    28
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    11,
+    13
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    60,
+    60,
+    60,
+    44,
+    60,
+    32
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    87,
+    87,
+    91
+   ],
+   "hcris_record_ids_sha256": "b3c0c1a8ba4336421d039a108a81976ed59491d159db77aab2ff5bbcf8bb37fb",
+   "hcris_unit_record_ids_sha256": "959186078e4d1212f19a186866a24f8dcff13503c7030e4948b48ba9f23294f8",
+   "money_ccns_sha256": "51a5ada205ae55aed637e4687b3f9feadf9eabf99eca4b0c80b7b9d03d168bc9",
+   "money_pairs_sha256": "e74acc811bd84b2c493bf5bd5104f46c4dd358c3d66c22686d448d33668dd47d"
+  },
+  "GA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    13,
+    13
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    4,
+    2
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    46,
+    44,
+    45,
+    36,
+    41,
+    26
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    59,
+    57,
+    58
+   ],
+   "hcris_record_ids_sha256": "824290e3602d9b3b7346703a55a71af6a3c5541c3674e1e94910c23a63e9a52e",
+   "hcris_unit_record_ids_sha256": "3cfd8f02eafc71386c03c8207e91e6bac7835ed0bb54b05a7d13275dceba530e",
+   "money_ccns_sha256": "7ad421bc60dad00d62935435b827843d3499d9975815541c0ba53f4fe8ff3c7a",
+   "money_pairs_sha256": "5a44ec92d5b15227d2d4842b18b48caa9422769d779a81b94d836470a203ed0a"
+  },
+  "HI": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    1,
+    1
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    2,
+    2,
+    2
+   ],
+   "hcris_record_ids_sha256": "ef234c49528d3d23360e0373e3a645a778e689f245fcaefbdf167d9b061a5812",
+   "hcris_unit_record_ids_sha256": "b0a808d7e0599b1eba93da3acc27c2c75e836ca1c6cf7fb841f301af4cfce277",
+   "money_ccns_sha256": "52d47da7a9f29b866d2bc59dc3996ce0799d4d072188aa6dcfccdab3d370ab0e",
+   "money_pairs_sha256": "cbbd2f8ee0d96ad139fddd901789e2b3ee7ebe2a1a326c24f29dd465098404c8"
+  },
+  "IA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    4,
+    4
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    2
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    23,
+    22,
+    22,
+    20,
+    21,
+    8
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    27,
+    26,
+    26
+   ],
+   "hcris_record_ids_sha256": "6106e9f59c8fd6ebdd0f57914dddb9be641a6d8ffcd8a982fcbdcbf4ae252837",
+   "hcris_unit_record_ids_sha256": "b247ed921d75731c3ba20668e189a455f35aa9912792b761bbef75fc0cd93f1e",
+   "money_ccns_sha256": "8464e98bb2c1acaf8b3dcbc1c6402dfcf419af79fc623cee7f02cbcdb0a6861b",
+   "money_pairs_sha256": "5b41d3a7ad94ce51680fdcd7585cab38977cb5745a9295d876cff9cfe4175264"
+  },
+  "ID": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    6,
+    5
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    3,
+    0
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    8,
+    8,
+    8,
+    4,
+    8,
+    5
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    14,
+    13,
+    14
+   ],
+   "hcris_record_ids_sha256": "aedd79a5fd387f97736d6d8a244ff2441fe9998c21b23a574a6cf1664cea69f3",
+   "hcris_unit_record_ids_sha256": "6fcff60aa73bf93c320746f9db95ba096bfa0eae74f34a4a54a44d47bd5d5cd3",
+   "money_ccns_sha256": "642335e2d73d0051e59b93b7c159fd84663f1ef952a502de3f8f7b59f25dc20d",
+   "money_pairs_sha256": "0b83df873725019b5220f89110fb31d3d8c9ea728dabeab46f00079f6479ccfc"
+  },
+  "IL": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    17,
+    17
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    7,
+    7
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    72,
+    72,
+    72,
+    68,
+    70,
+    30
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    89,
+    89,
+    89
+   ],
+   "hcris_record_ids_sha256": "09159228f1315bf84945cb6c6610fa2be5889d310b59b74432ec43dfe425820e",
+   "hcris_unit_record_ids_sha256": "461e4dac0a3844d3bde375d3b5dadc649e0b149535410b0e3c3e189d6555a881",
+   "money_ccns_sha256": "f04c70ca224b3aa69d3733d0950a4a86b8cc9807115be1e3d435c89b47b94569",
+   "money_pairs_sha256": "6b6d253bcbab4e32460ca8e3a53826abf165e97c07e8db972d58d9bd65369cf5"
+  },
+  "IN": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    33,
+    33
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    6,
+    19
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    43,
+    43,
+    43,
+    40,
+    43,
+    15
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    74,
+    74,
+    76
+   ],
+   "hcris_record_ids_sha256": "d52bf36e1cc7aa4a98b7e8d283b2f550fe43d314282e52750a7a1b20e3b5ce8c",
+   "hcris_unit_record_ids_sha256": "b993268221ddc18b0efc0eb701c9f814c7942bc30f99d5a248ba188da4b60ac6",
+   "money_ccns_sha256": "f5c5ed6d490ceedeec04539932e8d6f773dbb5a422e96e5ffc9ae13d9dddb0c0",
+   "money_pairs_sha256": "88194a763780eafae6e7a49c40164598d26df33b89e9a7c8d5ddcb9d7dcb4f52"
+  },
+  "KS": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    8,
+    7
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    7
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    29,
+    28,
+    28,
+    21,
+    29,
+    8
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    37,
+    35,
+    35
+   ],
+   "hcris_record_ids_sha256": "9a9d7d344a1feddd90f83f2231dabe348c980e9a3111c37a064c10208e838dd6",
+   "hcris_unit_record_ids_sha256": "cb97917450dbe7403a7fa42e1507138977d0b3ec659f545c6f5edda9f8fe4dd0",
+   "money_ccns_sha256": "152b7d3a0459c38b63e3d5c114d5364a9b560d7531a996ef26516ffe041f55db",
+   "money_pairs_sha256": "a7c435e278cbf153cd5db19e6397c14ed2fcfab820541281d2897aea0eeb179c"
+  },
+  "KY": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    11,
+    11
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    5
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    34,
+    34,
+    34,
+    28,
+    33,
+    18
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    45,
+    45,
+    46
+   ],
+   "hcris_record_ids_sha256": "553d533968d244b509687110bc381ddbaecfacb9ec0154ef92b21958e6748780",
+   "hcris_unit_record_ids_sha256": "4410f5975145e24f80717e696fc58be1c7b27a1ccc684da00c705528deda4afd",
+   "money_ccns_sha256": "c9c1ec7394b3a8d094cedbc9ba42f7818fb765a53902f7dc9156ec5e9a4a6b4d",
+   "money_pairs_sha256": "9840bb5e1cd8f54d1127f6c772bd9f906f7ff8c55ad24ad61ec6b89716b2d72d"
+  },
+  "LA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    45,
+    44
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    5,
+    31
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    54,
+    54,
+    54,
+    30,
+    50,
+    33
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    97,
+    96,
+    98
+   ],
+   "hcris_record_ids_sha256": "f9a60553154a835a7c41488b96ac7b3743b2c5253f998486d2b3b9792bc0cab1",
+   "hcris_unit_record_ids_sha256": "8838d62177ae175dc337aabe670d8e5c10768f46b3dac7137ea532ada81998d2",
+   "money_ccns_sha256": "35a88b1030739dc75ff1b270bf5dbffd9ed681359fa5a8a915dc4964d4dae0b1",
+   "money_pairs_sha256": "082a9b68ab7dfdcbee89465c84720d4bd85e30604552bfcb59ad894a9e95e003"
+  },
+  "MA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    20,
+    19
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    12,
+    4
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    39,
+    39,
+    39,
+    39,
+    29,
+    30
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    59,
+    58,
+    59
+   ],
+   "hcris_record_ids_sha256": "fd3a2fabd321fee15d17f3e818adc00834f02f26b7424a77b6c52d4fecfe5fee",
+   "hcris_unit_record_ids_sha256": "5b32e8029204d1b31cd1c444f27375aef5890f6a7a525ed2a99ee3a0a65bf9a9",
+   "money_ccns_sha256": "b749a4ac806778a3a70da1f49c8de90d9931cf936e4f3dd20c589ab10e98df6f",
+   "money_pairs_sha256": "86c5df0658e080bd6e756e93d005cc78c1695ab70758930a5a2024d427e95d2f"
+  },
+  "MD": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    9,
+    8
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    6,
+    5
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    0
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    19,
+    18,
+    18
+   ],
+   "hcris_record_ids_sha256": "dc1b07c0c4d96aeeb6507ab7d1bea53b9dd2eab985cd240d595bc0dbbaab1ee9",
+   "hcris_unit_record_ids_sha256": "e51763a4068b7f64d6634f636bebd086f45fe5788b3e57d2a38d99ebc8e9b426",
+   "money_ccns_sha256": "3362fa0280c58c3d18b2fd54d1223470dc4bb58a4eb40fe9fda7438bb089f22e",
+   "money_pairs_sha256": "0b46482b84e2a9120faff9b48de7980c3b75cc6f44df21e5c2715a8ab9cf39b4"
+  },
+  "ME": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    4,
+    4
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    3,
+    4
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    6,
+    6,
+    7,
+    5,
+    6,
+    2
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    10,
+    10,
+    11
+   ],
+   "hcris_record_ids_sha256": "8b6d06742ea7cda8ef9f544ca3604cc890c6e464b544635ac104b50aa090a84a",
+   "hcris_unit_record_ids_sha256": "a7610de017dd3f69e2cd730ac4ddf6f972fcfb10493e2fad9ee135b855037071",
+   "money_ccns_sha256": "eff58ac8acf32d08de2141934ebd1cacb407063f109c5f2036f8346aeef854d2",
+   "money_pairs_sha256": "a336161d720891b2efb4b693d7a6bf5f46031963e67fceeb12435c082a31bec0"
+  },
+  "MI": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    16,
+    16
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    7,
+    10
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    59,
+    59,
+    59,
+    44,
+    54,
+    31
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    75,
+    75,
+    79
+   ],
+   "hcris_record_ids_sha256": "d46142ae6f3deedb0d88f40e68c11c78072117baf257bbba1a224ab95e25e827",
+   "hcris_unit_record_ids_sha256": "6dc0ad76efbc0817ee15765c3bb5cebab0283be0b3ebd3372a08c7f4bc55d714",
+   "money_ccns_sha256": "dba1a1311188edf5fce7fcede179eac8e0ce0151846ee196d28baaf225ea1938",
+   "money_pairs_sha256": "45e7a810505916e9f1263129d19a6f578af6a81c39ed82b74dc7e92434ac436c"
+  },
+  "MN": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    10,
+    10
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    7
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    31,
+    31,
+    31,
+    4,
+    31,
+    14
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    41,
+    41,
+    42
+   ],
+   "hcris_record_ids_sha256": "35349693b475682c73f726227e6bd73cbcef71b0733f592b1cfc431589aee0d8",
+   "hcris_unit_record_ids_sha256": "3711e0e02fe04f284d1200e47f42248b35167f5a247ba82d925b9b6e1f1cfe9e",
+   "money_ccns_sha256": "21a49cca5bf3d80560d1cdef22432c7f684068b69d551c8f0b82413d4fe5dd14",
+   "money_pairs_sha256": "0128b68a244762fd1e01d5f95122252fe0b96e2bebd1d87e1dbd672d2dfa1f79"
+  },
+  "MO": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    15,
+    15
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    5,
+    8
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    42,
+    42,
+    42,
+    35,
+    41,
+    18
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    56,
+    56,
+    56
+   ],
+   "hcris_record_ids_sha256": "1f9e1ee1cee0bdc571ec7229f36b9d3fe543523c897792ff44b8fb2231f5d311",
+   "hcris_unit_record_ids_sha256": "b30dcae8444d846bbad85eeb613475f09c9997c21e0236f7366a0847fadc7d47",
+   "money_ccns_sha256": "7115991babd12e23093774029bfaf678b3832a2a5fadf8d4b91876c7a1952fdd",
+   "money_pairs_sha256": "2852a88795c7f41a53916897a6f2fcc3406c0d7347df390ffa9fef880c0a03e3"
+  },
+  "MS": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    8,
+    8
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    3
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    42,
+    42,
+    44,
+    21,
+    40,
+    19
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    50,
+    50,
+    53
+   ],
+   "hcris_record_ids_sha256": "00b40eebf928f07c38b7ca51ab0e73636353bb866f73208a2ee83050d891464e",
+   "hcris_unit_record_ids_sha256": "1f6ab1ea42f5ad46d8c23eb8c7460e9a36ce2152ef7c3bba37f6c8f7cda3cb5b",
+   "money_ccns_sha256": "fa3830ab3e7a305d892f16241aca201a16c9846474e801b27b12daa4948bf22d",
+   "money_pairs_sha256": "57563dd5bc9f722232662d93023a0782bd0b9df320043315c3a5e0abc36e013f"
+  },
+  "MT": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    1,
+    1
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    0,
+    0
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    6,
+    6,
+    6,
+    5,
+    6,
+    0
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    7,
+    7,
+    7
+   ],
+   "hcris_record_ids_sha256": "ce1a15d5f45db1e4727a187e146cbc2abac81f8bb01d30d9d0b24087284f3843",
+   "hcris_unit_record_ids_sha256": "1d69f12594d271c3891736d842f5279e1f68f95b853dee2603309f878da9addd",
+   "money_ccns_sha256": "46f6b1d86e61e090fc129794694500f16dba4f49ac3ce498f24be1818716d42a",
+   "money_pairs_sha256": "83158076771b344bda6d049df913da0cdb6e70fb27305a3f5df55056af6aa6c2"
+  },
+  "NC": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    15,
+    14
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    7,
+    11
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    43,
+    43,
+    43,
+    36,
+    43,
+    22
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    58,
+    57,
+    58
+   ],
+   "hcris_record_ids_sha256": "957bbdaeda56cf17feb98eebf135e8971ec93b2f2215e6e2f69a3734033c1ae0",
+   "hcris_unit_record_ids_sha256": "792a8849f381c19f1ef750fd1d61771ee91798eb9010dc645454cf8a5190526c",
+   "money_ccns_sha256": "a84434e9e8c05f4ef16da7aeaebca51d97a9e965486b0f6c76815a5318fab0f3",
+   "money_pairs_sha256": "d2e2d10cbb75211b93ab7d156a99ad7c6f697ed4cee53d96e2a9964f4034d608"
+  },
+  "ND": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    7,
+    7,
+    7,
+    4,
+    6,
+    3
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    9,
+    9,
+    9
+   ],
+   "hcris_record_ids_sha256": "bdea412521659ebae924b792099a3e37c1080dae6ab06d497bc7495ab2ab0b41",
+   "hcris_unit_record_ids_sha256": "e498d6b0064ea40add327a071bd12bbdf670dff2c863338d0133ed6ec991fda9",
+   "money_ccns_sha256": "51497d636833138fe06ba11abedb41b8571e97de74a524155a81e8fe1b572775",
+   "money_pairs_sha256": "06b182c3d15beee6bfa3a7815b6a41f87ca4a113700a6223be033f0cd7a1140d"
+  },
+  "NE": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    2,
+    2
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    10,
+    10,
+    10,
+    7,
+    10,
+    6
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    12,
+    12,
+    12
+   ],
+   "hcris_record_ids_sha256": "198bdd6637d9c3216cbf6ec913cf2bdce94e4619b4385cd7c9c97103be8d17f1",
+   "hcris_unit_record_ids_sha256": "50075a6caadb723bf5edd4f333be85a456cdecdcaf66c7d13a961cfd6b6b004e",
+   "money_ccns_sha256": "4899f8d8a5b84dc0460d4009db2eed49fb2211f91160620717d7b36db1220396",
+   "money_pairs_sha256": "dc9a2bb1d1dc9aa959f1dbca3959896c70914323f4c51e96714d97505103d4e0"
+  },
+  "NH": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    0
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    16,
+    16,
+    16,
+    10,
+    15,
+    9
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    17,
+    17,
+    17
+   ],
+   "hcris_record_ids_sha256": "47dbf0e98bbb4d3cc8d758db2a61b64a00d088d00170236b2a9463cb9db5373f",
+   "hcris_unit_record_ids_sha256": "2229f3b4e7d9783a00e59bf49e40112324e5be5340fd588ce1109e0b713b7b30",
+   "money_ccns_sha256": "eb0324e27ead3fdfb9da68e55b9315c9a64a83d894662fb6a159b68f751efad7",
+   "money_pairs_sha256": "75050359e44198f67295cac5a36684adb17e8750036f30a4455658e39c5d97b5"
+  },
+  "NJ": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    14,
+    14
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    6,
+    10
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    41,
+    41,
+    41,
+    41,
+    40,
+    26
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    55,
+    55,
+    55
+   ],
+   "hcris_record_ids_sha256": "522e11f225abbdf23238bdc11771d48c4ef4e247041d3050e82c9a676c52837d",
+   "hcris_unit_record_ids_sha256": "d40e21bbd951ab680f9f3f58b3c4ff0facf0ad5128a31848a2f0dd816aa6b7fc",
+   "money_ccns_sha256": "687cbfe12839366b009f548032cf00da3fc4890e7b2fadc214978c8c44ed8073",
+   "money_pairs_sha256": "b060c6bff1605a8c73a1b9d7f227f4409f1e542a5c4401471f7afb2d8613d529"
+  },
+  "NM": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    4,
+    4
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    0,
+    2
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    9,
+    9,
+    9,
+    7,
+    8,
+    3
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    13,
+    13,
+    14
+   ],
+   "hcris_record_ids_sha256": "6d022b0ef00bef5039bdb3560d9a61cbf57161dba194e0983539101ac73d0c3a",
+   "hcris_unit_record_ids_sha256": "93bab59b3ef80deb02eed00f2439827af6a4facde71cc6e9e46cfb2f587feb1f",
+   "money_ccns_sha256": "77eb4424ffde548089e47a5d5ef0921ca674471310b59a5a251c6eecfc72b34e",
+   "money_pairs_sha256": "fda12d800cc9f438c168c8b00a2c86e0e5102ba7b734958317baee97e82112a5"
+  },
+  "NV": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    11,
+    8
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    2,
+    5
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    9,
+    9,
+    9,
+    8,
+    9,
+    6
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    16,
+    15,
+    16
+   ],
+   "hcris_record_ids_sha256": "bcd30b19e20db3a9b67836eacb99b60e29977ced5ce380c2d668b38a1b70647c",
+   "hcris_unit_record_ids_sha256": "a360b0851c5162cc15d854aba51cf916e8d8f5fa47bade326045ce359ab54837",
+   "money_ccns_sha256": "22186e7ac0ab1cf2d3aafa194af3e0087175d64dfe3b9923615196fbea23c315",
+   "money_pairs_sha256": "dd603c1668606790787fbcdb3010d750f1a96b665fb4b140e0568fd0409a239b"
+  },
+  "NY": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    28,
+    28
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    18,
+    4
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    88,
+    88,
+    89,
+    0,
+    75,
+    65
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    116,
+    116,
+    118
+   ],
+   "hcris_record_ids_sha256": "32e67f00728adbd77026e14a0483ef24b8e45c294b84086c2eebfb0732e60d2d",
+   "hcris_unit_record_ids_sha256": "cb1abc37f31fcd1c701c3df80f04f2697fb0e68c9e4e95186331fd5490b4d16d",
+   "money_ccns_sha256": "b45be00fecd120944ebf7d53e3114f5139006bd3fcc2a41ec1c21e9379cd4ad0",
+   "money_pairs_sha256": "8174560643cb343ca97bbd577d8fd9c840a2f363722ab9fbd6c5255e74ad5264"
+  },
+  "OH": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    36,
+    33
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    14,
+    17
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    75,
+    75,
+    75,
+    62,
+    72,
+    28
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    110,
+    107,
+    108
+   ],
+   "hcris_record_ids_sha256": "8d7f5f0d9e463607f01fe7c4e87d949c8deb3c2074a24b1346a53d91c0eacbbf",
+   "hcris_unit_record_ids_sha256": "9cabc297474ad8f99bafbe161b6acb5e9760da4f659d1701e92873224815bae4",
+   "money_ccns_sha256": "c0faff52d744860acfab0695c35ae589c7a774a8069984000c40ede49fe4a00a",
+   "money_pairs_sha256": "b55664b6f1fdcfbf56db6bc5b379f6e861f712b40f2148cbcbd90af167bae3f8"
+  },
+  "OK": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    14,
+    13
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    6,
+    5
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    31,
+    29,
+    29,
+    31,
+    30,
+    11
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    45,
+    42,
+    42
+   ],
+   "hcris_record_ids_sha256": "ae32f5a6aadbae448cc350e482c9893384037e5371f97ce151583e7380680cfd",
+   "hcris_unit_record_ids_sha256": "a28ad7f02cfb722cc89eeac502ce7b6611fd1732431d8b38909a40a3bdf41be0",
+   "money_ccns_sha256": "836df525eda252de5d88d791ed0e3a92f737fc24cc8f25d7a3462c4898c13940",
+   "money_pairs_sha256": "909178077933d9ae95418a7bef23e01351b3fe1050a55c634abc62e614a03ff3"
+  },
+  "OR": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    16,
+    16,
+    16,
+    14,
+    16,
+    10
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    18,
+    18,
+    18
+   ],
+   "hcris_record_ids_sha256": "aaa95d1ab863b1d8bcdc1b1d122b6a424371f295488fc78aa43e766e9e10ca0a",
+   "hcris_unit_record_ids_sha256": "bf0730bbbb32421b171eda47573a539e51c83134a8f7f43df797c260386eea8f",
+   "money_ccns_sha256": "9aaeaffb5bced577b176c7b079b6cb44a7337dc35b1356aa7e7ad3750dcfa38f",
+   "money_pairs_sha256": "f04270d2f2ca367900d81197c0b4dabd8be0ea2d044053341b7a5161c6580bb4"
+  },
+  "PA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    28,
+    27
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    9,
+    8
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    87,
+    87,
+    88,
+    84,
+    84,
+    37
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    114,
+    113,
+    118
+   ],
+   "hcris_record_ids_sha256": "e6f73b9e49849b7da1ffd437304f2a7bbbcda51fd398a6e1628830710f698487",
+   "hcris_unit_record_ids_sha256": "0227e5b61cd632f2377e919790d95d9feba331387a94e20b6bb7d7dfec9dccc5",
+   "money_ccns_sha256": "1c3853b8585dddcf77dc469617ea3941d3076631c6c1c4cca865565834dd5ef3",
+   "money_pairs_sha256": "cd9fab3f430f6ce1ceb9508a35f6928a42cdfcb87f3517c39dc966fb44e5dc3e"
+  },
+  "PR": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    4,
+    4
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    0,
+    3
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    4,
+    4,
+    4,
+    0,
+    4,
+    3
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    8,
+    8,
+    9
+   ],
+   "hcris_record_ids_sha256": "e729d59d1e7dea7d006507786601262014f3d099c396045b4f5d670032fc17ca",
+   "hcris_unit_record_ids_sha256": "120c63970a9107b6a6e55549638c866d28f858c74dddfb12270958feb406ca17",
+   "money_ccns_sha256": "d54e2840cab65235e3a66987aeba5f15d4eadb646523e7196f577b33f0ba286d",
+   "money_pairs_sha256": "5df3dcc291df0a1a3c2670adedf40d27024b0ef97b2943cea02810aa23665b4c"
+  },
+  "RI": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    1,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    6,
+    6,
+    6,
+    6,
+    5,
+    6
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    8,
+    8,
+    8
+   ],
+   "hcris_record_ids_sha256": "cbf59350dbf175b2011d37fdd38609e10a7f08fae31f55238f290081a155b391",
+   "hcris_unit_record_ids_sha256": "839e452e82a1018f03f8fef84a9409088489458376d31286c696ad9052511686",
+   "money_ccns_sha256": "3506e650e09bf9cd22f8f3d6edc123d37b201c0a65061edd85aff2ebbb75f8c5",
+   "money_pairs_sha256": "137ce140b5520b30092a722a461268391e66cb97a9f4811bfd7b93576a80856b"
+  },
+  "SC": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    10,
+    10
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    3,
+    5
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    17,
+    17,
+    17,
+    13,
+    17,
+    15
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    27,
+    27,
+    27
+   ],
+   "hcris_record_ids_sha256": "3015dba753b0665e3d86e16035b9496cddedccdb5e2eed718a400745608817fa",
+   "hcris_unit_record_ids_sha256": "1459b8b53ddd6381227411712da421a86862b53092742d9139b219a45c8a61df",
+   "money_ccns_sha256": "8201fa768a27eab4e70d13f73dda77c07b690ed4cd21db9afb6efcf38b516368",
+   "money_pairs_sha256": "7a5470471311c6a8fd2b0e3b9bf4a9d512b801aa5dc66b50ec010833c541dfcf"
+  },
+  "SD": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    1,
+    1
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    0,
+    0
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    4,
+    4,
+    4
+   ],
+   "hcris_record_ids_sha256": "e6046a9b1a400609b9f817ea0b0d522acbe2af89eafb6a6572443e96d13702a2",
+   "hcris_unit_record_ids_sha256": "2a6734f03062469e2bf2a383fa837b04675a3ece7634f7d2f9fb2afbf0dbd907",
+   "money_ccns_sha256": "3d21d14d6116a888e0b2de8bf8ca4ea8af562b461be3bb2db548c6809293ec77",
+   "money_pairs_sha256": "b383844008f490ea82b3f8a2c0f152f0d12e1d457a42065950bab2cc7977ac89"
+  },
+  "TN": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    21,
+    21
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    5,
+    13
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    45,
+    44,
+    46,
+    32,
+    44,
+    21
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    66,
+    65,
+    67
+   ],
+   "hcris_record_ids_sha256": "5b35481e4c55a6d243191192f8d5eef1ca2a888cec6238ab88e7fe779ecf05de",
+   "hcris_unit_record_ids_sha256": "8a216db153a1510c63c6b768e0f2bf908393edfc1dd7fddf84870ba4a50fb99c",
+   "money_ccns_sha256": "5cea06eccbbaaf491dcbbdf30523b42527a3f78eeaad7de2efabd14088511dd9",
+   "money_pairs_sha256": "ae11dd2a892d921a1a5f3a3b04dc830e58d8f5f98a913f363a12e06496c7a98d"
+  },
+  "TX": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    70,
+    63
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    13,
+    39
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    94,
+    92,
+    92,
+    48,
+    92,
+    27
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    159,
+    151,
+    154
+   ],
+   "hcris_record_ids_sha256": "99564f5cbc50f4990acd06dd03e70cde9e7fe68ae9e0d0c5f1cafd2098c73582",
+   "hcris_unit_record_ids_sha256": "89e8673f22f676bfe5e60b46f1044262f40c10f0fcd014c2c796c654bde8c218",
+   "money_ccns_sha256": "c729c4a9b5b8e859fa7aa97e7f6eb1d507612193f6c17d9e398158b0aa71a1fb",
+   "money_pairs_sha256": "b138b25125ea6f48c7917716b57fbc1e81a9237f4da1e85fffa7c6d91893f960"
+  },
+  "UT": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    6,
+    6
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    0,
+    3
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    15,
+    15,
+    15,
+    6,
+    15,
+    7
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    19,
+    19,
+    20
+   ],
+   "hcris_record_ids_sha256": "710b08fdc23c4884ce567f359df8706a92166e9c604fa3158575a054045f7fbc",
+   "hcris_unit_record_ids_sha256": "a2c4f7ea66372c151990ecd48d99808103e053d33a3db0f00e050d5a0308ecf0",
+   "money_ccns_sha256": "8621a65cdb8726c8d4d9bf0f511ddcb2e3c663a915f0bcc8772eb4c9b637a697",
+   "money_pairs_sha256": "d7bc9c64583669ed4e0ccc156fc7a028fe6b47e93811b57653bf350b3055818a"
+  },
+  "VA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    9,
+    9
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    5,
+    7
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    47,
+    47,
+    47,
+    30,
+    47,
+    28
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    56,
+    56,
+    57
+   ],
+   "hcris_record_ids_sha256": "dc2101fb53d94976c7613390f0d96cfe3a0941d7049c4c12f250e91d6319f4f1",
+   "hcris_unit_record_ids_sha256": "78328499a44a3d7c16da21abea91b5a0c4a81f61b929b105393aa8d009e319d6",
+   "money_ccns_sha256": "11769b2b1a14c0683792fe84c06e0887030acec900aced636225d6d56f934aa8",
+   "money_pairs_sha256": "a0c054e312f3d4b96aa5b9c3f34d50dd5e8653c6d3c40b61cfa01ef8e5f0d7ad"
+  },
+  "VT": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    2,
+    2
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    2,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    4,
+    4,
+    4,
+    3,
+    4,
+    1
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    6,
+    6,
+    6
+   ],
+   "hcris_record_ids_sha256": "71a3fea6fe6224ecae7391eedf2da017b01d0782edbcff4b39e9121a06ca17fc",
+   "hcris_unit_record_ids_sha256": "122cdda6665795107115c16a3cf7c4045c7e3d9845b72208db9e2cca980abe27",
+   "money_ccns_sha256": "58fbcd9091779df4d788848dfb7bc0c5c0ad9a00d2040d92e6388c9a6b3c2681",
+   "money_pairs_sha256": "e36407a9056f1d9ffc964abc6dcc97db41e4a450ea6133a61333ef185408d870"
+  },
+  "WA": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    10,
+    9
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    3,
+    6
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    24,
+    24,
+    24,
+    22,
+    24,
+    10
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    34,
+    33,
+    33
+   ],
+   "hcris_record_ids_sha256": "ee61805675b34cea623a58a866bbf06994b10708700de564ce5ad574c3fb4fac",
+   "hcris_unit_record_ids_sha256": "ce877412cbff27434f279326b704fbca92da955d054131a7c1aac218a6897adf",
+   "money_ccns_sha256": "9bddf5d04487dda363b87a44fa46e3bc955024d9ab03d95ed6796afa3746cca1",
+   "money_pairs_sha256": "53f96cd1e95fe8ed0731978169d69869808a6b12e0c8861f8f7e44c983fc763d"
+  },
+  "WI": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    14,
+    14
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    4,
+    6
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    20,
+    20,
+    20,
+    14,
+    17,
+    8
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    33,
+    33,
+    36
+   ],
+   "hcris_record_ids_sha256": "ddd80dcf7e5ccb16b5d63401a8eb25be59f71594981390dc100f7158d5d0dd80",
+   "hcris_unit_record_ids_sha256": "1286664efd0fec85319cce41f42f7d7e428c7d732f1fce26a8d33f3fe59a9a66",
+   "money_ccns_sha256": "e64c23b67d24319d90426f4ec75a64d22f21b9b987d42ad1363efdd3566868ab",
+   "money_pairs_sha256": "a88d79190208dcdb5fcc21b87f63ebfd0a30959f5285eca8245dc68a5e3a87e3"
+  },
+  "WV": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    5,
+    5
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    2,
+    1
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    13,
+    13,
+    13,
+    11,
+    11,
+    9
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    18,
+    18,
+    18
+   ],
+   "hcris_record_ids_sha256": "9abd8489d3b9c290fb9a70565a123f70b1671334d6d3b00ff6f86795fe8f9363",
+   "hcris_unit_record_ids_sha256": "857a286bc2fc6f0c0345353a1d7f108e1253329a8fcb3f189a11a87e35683357",
+   "money_ccns_sha256": "d9ac15c3b372a600623a8eb5cd97307d52763b767b0b8c4f3441eb7272bcca4d",
+   "money_pairs_sha256": "05cae2187e694a1e74bebdc6dab2f5376509f53ea67e6fd2b65e1c4ab577d3b5"
+  },
+  "WY": {
+   "N33_hcris_reports_psych_ccns_with_report": [
+    1,
+    1
+   ],
+   "N34_psych_reports_with_line15_line73": [
+    0,
+    0
+   ],
+   "N35_unit_reports_hospitals_with_report_unit_hospitals_line15_line73_line40": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    3
+   ],
+   "N36_money_spine_rows_hospitals_roster": [
+    5,
+    5,
+    6
+   ],
+   "hcris_record_ids_sha256": "c852bdefb67affc88a2829bb98cdb5d46510fd9d28a3acd36a47e5d7a5c3b23a",
+   "hcris_unit_record_ids_sha256": "d680bdbb8a2d1421d2fc167abcd933c4d081612586fc680b072e20714585fff5",
+   "money_ccns_sha256": "63fa40b0f8a0e0db2cf3efd3a7152d9e2a8e5979b3507af67b64599fcab347dd",
+   "money_pairs_sha256": "acf21b82468ae7d26970107755a8eccf7ac56c397757b2ee73e526f16e3d4e57"
+  }
+ }
+}
