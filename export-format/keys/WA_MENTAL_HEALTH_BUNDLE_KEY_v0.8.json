@@ -1,0 +1,1420 @@
+{
+ "key_id": "export.key.wa-mental-health-facilities-cms-2026q3",
+ "key_version": "0.8",
+ "written": "2026-12-19",
+ "written_before_run": true,
+ "status": "Answer key v0.8 for the WA mental-health facilities bundle, written before any v7 builder code. Alexander chose 'Clean slice first' on 2026-12-19 at 09:24 UTC: v7 keeps v6's records unchanged and adds the explorer files of the Prism cross-vector explorer plan he approved at 09:23 UTC ('Perfect. Let's build.'). The files come from the shared module export-format/tools/slice_parts.py (sha fddbf4bc), the same code the WA elder-care bundle uses. Everything in v0.7 carries forward.",
+ "scope": {
+  "state": "WA, with national counts beside it",
+  "facility_kinds": "Psychiatric hospitals certified by CMS (POS hospital subtypes 04 Psychiatric, 24 Medicaid Only Children's Psychiatric, 25 Medicaid Only Psychiatric); Psychiatric Residential Treatment Facilities (iQIES POS provider type 4). Distinct-part psychiatric units of general hospitals (subtype 07) are not counted as hospitals; their IPF quality rows are counted as rows.",
+  "inputs": [
+   {
+    "name": "CMS Provider of Services, Hospital and other, Q3 2026",
+    "file": "pos_qies_hospital_and_other_Q3_2026.csv",
+    "sha256_prefix": "see manifest-inputs.json"
+   },
+   {
+    "name": "CMS Provider of Services, iQIES, Q3 2026 (processing date 10/01/2026)",
+    "file": "pos_iqies_Q3_2026.csv"
+   },
+   {
+    "name": "CMS Hospital All Owners 2026-11-12",
+    "file": "hospital_owners_2026.11.12.csv"
+   },
+   {
+    "name": "CMS Hospital Enrollments 2026-11-12",
+    "file": "hospital_enrollments_2026.11.12.csv"
+   },
+   {
+    "name": "CMS Provider Data Catalog, Inpatient Psychiatric Facility Quality Measure Data by Facility / by State / National (q9vs-r7wp, dc76-gh7x, s5xg-sys6), modified 2026-10-19",
+    "file": "ipf_quality_*"
+   },
+   {
+    "name": "OIG LEIE UPDATED.csv",
+    "file": "leie_UPDATED.csv"
+   },
+   {
+    "name": "FEC Schedule A + committees API, read 2026-12-18",
+    "file": "wa_fec_raw.jsonl, wa_fec_committees.jsonl"
+   },
+   {
+    "name": "Regulations.gov comments API on the five IPF payment-rule dockets, read 2026-12-18",
+    "file": "regs_search.jsonl"
+   },
+   {
+    "name": "Law: 42 U.S.C. 1395bb, 1396d (govinfo USCODE-2024); 42 U.S.C. 10802, 10805; 42 CFR 482.13, 482.60-62, 483.374, 488.5, 488.7, 489.53, 441.151 (eCFR point in time)",
+    "file": "law/"
+   },
+   {
+    "name": "CMS QCOR hospital CMS-2567 file, 2010 to 2026 YTD (qcor.cms.gov /downloadHospital2567, release 2026-12-16)",
+    "file": "Hospital_2567s_2010_to_2026YTD.xlsx"
+   },
+   {
+    "name": "SAMHSA FindTreatment.gov API, exportsAsJson v2, Washington (state ID 15), sType mh, read 2026-12-18; FindTreatment Developer Guide (August 17, 2026)",
+    "file": "findtreatment_exportsAsJson_v2_WA_mh_2026-12-18.json, FindTreatment-Developer-Guide.pdf"
+   },
+   {
+    "name": "WA DOH Health Care Provider Credential Data (data.wa.gov qxh8-f4bd), facility credential types only, read 2026-12-18; rows hold applicants' names, so the file stays private and only counts are carried",
+    "file": "doh_facility_credentials_qxh8-f4bd.json (private)"
+   },
+   {
+    "name": "DSHS Trueblood et al. v. DSHS monthly report submitted November 30, 2026, with Appendices I and J (summary sheets only; case sheets and Appendix L are never carried)",
+    "file": "Trueblood-Report-2026-11.pdf; App-I, App-J (private)"
+   },
+   {
+    "name": "RCW 10.77.605 (recodified from 10.77.068 by 2025 c 358 s 2), app.leg.wa.gov, read 2026-12-18",
+    "file": "rcw_10.77.605.html"
+   }
+  ],
+  "facility_kinds_v3": "Adds general and critical access hospitals with psychiatric unit beds (POS PSYCH_UNIT_BED_CNT above 0, active, subtype not 04/24/25); QCOR hospital CMS-2567 citations; SAMHSA FindTreatment.gov records (self-reported, any facility type); WA DOH open-data facility credential rows (counts only); DSHS Trueblood totals for people held in jail awaiting competency services (totals only)."
+ },
+ "expected_totals": [
+  {
+   "id": "T01",
+   "what": "WA psychiatric hospital CCNs on the POS hospital file, all statuses",
+   "value": 12,
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T02",
+   "what": "WA psychiatric hospitals active (termination code 00)",
+   "value": 9,
+   "count_unit": "hospitals (CCN)",
+   "ccns": [
+    "504002",
+    "504004",
+    "504008",
+    "504009",
+    "504012",
+    "504013",
+    "504014",
+    "504015",
+    "504016"
+   ]
+  },
+  {
+   "id": "T03",
+   "what": "Beds listed (BED_CNT) at the 9 active WA psychiatric hospitals",
+   "value": 1022,
+   "count_unit": "beds"
+  },
+  {
+   "id": "T04",
+   "what": "WA active by ownership type code: private for-profit (04) / private not-for-profit (02) / state (06)",
+   "value": [
+    5,
+    3,
+    1
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T05",
+   "what": "WA active deemed by an accrediting organization / of active; all by The Joint Commission (code 1)",
+   "value": [
+    9,
+    9
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T06",
+   "what": "WA psychiatric hospital CCNs terminated / of those code 05 involuntary health-safety / code 01 voluntary merger-closure",
+   "value": [
+    3,
+    2,
+    1
+   ],
+   "count_unit": "hospitals (CCN)",
+   "ccns": [
+    "504003",
+    "504010",
+    "504011"
+   ]
+  },
+  {
+   "id": "T07",
+   "what": "National psychiatric hospital CCNs all statuses / active / jurisdictions with an active one",
+   "value": [
+    1436,
+    669,
+    51
+   ],
+   "count_unit": "hospitals (CCN); jurisdictions"
+  },
+  {
+   "id": "T08",
+   "what": "National active deemed / not deemed / deemed by The Joint Commission / DNV / CIHQ / ACHC",
+   "value": [
+    589,
+    80,
+    559,
+    20,
+    8,
+    2
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T09",
+   "what": "National psychiatric hospital CCNs with termination code 05 (involuntary, health/safety) / code 06 (involuntary, agreement)",
+   "value": [
+    66,
+    11
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T10",
+   "what": "National active state-run (06) / of those deemed / active private for-profit (04)",
+   "value": [
+    148,
+    129,
+    357
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T11",
+   "what": "IPF quality file facility rows national / WA / WA rows that are psychiatric hospitals / WA rows that are general-hospital psychiatric units",
+   "value": [
+    1411,
+    18,
+    9,
+    9
+   ],
+   "count_unit": "facility rows (CCN)"
+  },
+  {
+   "id": "T12",
+   "what": "Active psychiatric hospitals with an IPF quality row / without one / WA without one",
+   "value": [
+    611,
+    58,
+    0
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T13",
+   "what": "Terminated psychiatric hospital CCNs that still have an IPF quality row (measure period 2024-01-01 to 2024-12-31); every one terminated on or after 2024-08-01",
+   "value": [
+    8
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T14",
+   "what": "Hours of physical restraint (HBIPS-2) and seclusion (HBIPS-3) per 1,000 patient hours as CMS published them: WA state HBIPS-2 / WA state HBIPS-3 / national HBIPS-2 / national HBIPS-3",
+   "value": [
+    "0.89",
+    "3.91",
+    "0.29",
+    "0.36"
+   ],
+   "count_unit": "hours per 1,000 patient hours (CMS published value)"
+  },
+  {
+   "id": "T15",
+   "what": "Psychiatric Residential Treatment Facilities on the iQIES POS file: national rows / active / states with an active one / WA rows",
+   "value": [
+    547,
+    390,
+    37,
+    0
+   ],
+   "count_unit": "facilities (CCN); states"
+  },
+  {
+   "id": "T16",
+   "what": "Active psychiatric hospitals with a CMS enrollment row / of active / distinct organization owners (owner type O, roles 34, 35, 43) / of those named at hospitals in more than one state",
+   "value": [
+    650,
+    669,
+    537,
+    107
+   ],
+   "count_unit": "hospitals (CCN); organizations"
+  },
+  {
+   "id": "T17",
+   "what": "WA active hospitals with organization owner rows / of active / distinct organizations / individual owner rows (names never carried)",
+   "value": [
+    8,
+    9,
+    30,
+    95
+   ],
+   "count_unit": "hospitals (CCN); organizations; owner rows"
+  },
+  {
+   "id": "T18",
+   "what": "Active psychiatric hospitals with any owner self-declared as a private-equity company / as a REIT",
+   "value": [
+    0,
+    0
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T19",
+   "what": "Psychiatric hospital enrollment NPIs checked against the OIG exclusion list / found there",
+   "value": [
+    648,
+    0
+   ],
+   "count_unit": "NPIs"
+  },
+  {
+   "id": "T20",
+   "what": "Exact organization-name matches: FEC Schedule A contributor rows / FEC committees naming the organization / Regulations.gov comments whose filer organization equals the name",
+   "value": [
+    2,
+    0,
+    2
+   ],
+   "count_unit": "records (shared_detail_not_identity)"
+  },
+  {
+   "id": "T21",
+   "what": "Active deemed hospitals whose accreditation expiry date in the file is before 2026-10-01: national / WA",
+   "value": [
+    249,
+    1
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T22",
+   "what": "WA IPF quality rows with a published value, per held measure, in the order SMD, SUB-2, SUB-3, TOB-3, TR-1, FAPH-7, FAPH-30, MedCont, IMM-2",
+   "value": [
+    18,
+    18,
+    16,
+    16,
+    18,
+    11,
+    11,
+    9,
+    18
+   ],
+   "count_unit": "rows (of 18)"
+  },
+  {
+   "id": "T23",
+   "what": "WA hours of physical restraint: CMS state file / sum of the 18 WA facility rows / 500064 Harborview",
+   "value": [
+    "9028.11",
+    "9028.09",
+    "7881.63"
+   ],
+   "count_unit": "hours"
+  },
+  {
+   "id": "T24",
+   "what": "WA hours of seclusion: CMS state file / sum of the 18 WA facility rows / 500064 Harborview / 504004 Eastern State",
+   "value": [
+    "39501.42",
+    "39501.41",
+    "21794.05",
+    "15656.25"
+   ],
+   "count_unit": "hours"
+  },
+  {
+   "id": "T25",
+   "what": "Active deemed WA psychiatric hospitals whose accreditation expiry field reads before 2026-10-01",
+   "value": 1,
+   "count_unit": "hospitals (CCN)",
+   "ccns": [
+    "504002"
+   ],
+   "note": "504002 BHC Fairfax, field reads 2017-12-12; stays deemed (ACRDTN_TYPE_CD 1), field flagged stale"
+  },
+  {
+   "id": "T26",
+   "what": "HCRIS FY2024 hospital cost reports (form 2552-10) for WA psychiatric hospital CCNs: reports / CCNs with a report; CCNs without one listed",
+   "value": [
+    10,
+    9
+   ],
+   "count_unit": "reports / hospitals (CCN)",
+   "ccns": [
+    "504003",
+    "504010",
+    "504011"
+   ]
+  },
+  {
+   "id": "T27",
+   "what": "Of those reports, ones with a value on Worksheet A column 7: line 15 Pharmacy / line 73 Drugs Charged to Patients",
+   "value": [
+    3,
+    6
+   ],
+   "count_unit": "reports"
+  },
+  {
+   "id": "T28",
+   "what": "WA active general and critical access hospitals with psychiatric unit beds (POS PSYCH_UNIT_BED_CNT above 0) / psychiatric unit beds listed / fewest / most",
+   "value": [
+    24,
+    679,
+    10,
+    114
+   ],
+   "count_unit": "hospitals (CCN); beds"
+  },
+  {
+   "id": "T29",
+   "what": "WA places with Medicare-certified inpatient psychiatric beds: active psychiatric hospitals / general hospitals with psychiatric unit beds / together",
+   "value": [
+    9,
+    24,
+    33
+   ],
+   "count_unit": "hospitals (CCN)"
+  },
+  {
+   "id": "T30",
+   "what": "Of the 24 general hospitals with psychiatric unit beds: with a row in the CMS psychiatric quality file / without one (each CCN without one is listed on the line)",
+   "value": [
+    9,
+    15
+   ],
+   "count_unit": "hospitals (CCN)",
+   "ccns": [
+    "500002",
+    "500003",
+    "500011",
+    "500016",
+    "500026",
+    "500037",
+    "500041",
+    "500044",
+    "500050",
+    "500088",
+    "500108",
+    "500139",
+    "501329",
+    "501334",
+    "501338"
+   ]
+  },
+  {
+   "id": "T31",
+   "what": "QCOR hospital CMS-2567 file, the 12 WA psychiatric hospital CCNs: rows / memo rows / citations / CCNs with a citation / condition-level citations / survey events",
+   "value": [
+    714,
+    137,
+    577,
+    10,
+    85,
+    156
+   ],
+   "count_unit": "rows; citations; hospitals (CCN); survey events"
+  },
+  {
+   "id": "T32",
+   "what": "QCOR, WA psychiatric hospital CCNs: restraint or seclusion citations (A0154 to A0214) / hospitals; pharmaceutical services (A0489 to A0509) / hospitals; drug administration (A0405, A0406) / hospitals",
+   "value": [
+    54,
+    8,
+    14,
+    5,
+    13,
+    7
+   ],
+   "count_unit": "citations / hospitals (CCN)"
+  },
+  {
+   "id": "T33",
+   "what": "QCOR survey dates at the WA psychiatric hospital CCNs: first / last",
+   "value": [
+    "2010-02-25",
+    "2026-04-14"
+   ],
+   "count_unit": "survey dates"
+  },
+  {
+   "id": "T34",
+   "what": "QCOR at the 24 general hospitals with psychiatric unit beds, whole hospital (the file does not separate the unit): citations / hospitals with a citation / restraint or seclusion / pharmaceutical services / drug administration",
+   "value": [
+    846,
+    24,
+    57,
+    45,
+    14
+   ],
+   "count_unit": "citations (whole hospital)"
+  },
+  {
+   "id": "T35",
+   "what": "SAMHSA FindTreatment.gov, Washington mental health search (state ID 15, sType mh): records returned / with state WA / WA records with a facility type / without one",
+   "value": [
+    331,
+    328,
+    290,
+    38
+   ],
+   "count_unit": "records (self-reported to SAMHSA)"
+  },
+  {
+   "id": "T36",
+   "what": "SAMHSA WA records by facility type: psychiatric hospital / separate inpatient psychiatric unit of a general hospital / residential treatment center for adults / for children / VA facility / community mental health center / outpatient mental health facility / multi-setting / partial hospitalization or day treatment / other residential",
+   "value": [
+    3,
+    8,
+    26,
+    5,
+    5,
+    60,
+    159,
+    12,
+    9,
+    4
+   ],
+   "count_unit": "records"
+  },
+  {
+   "id": "T37",
+   "what": "SAMHSA WA records by service setting: hospital inpatient / residential / partial hospitalization or day treatment / outpatient (a record can list several)",
+   "value": [
+    22,
+    47,
+    30,
+    289
+   ],
+   "count_unit": "records"
+  },
+  {
+   "id": "T38",
+   "what": "WA DOH open data (data.wa.gov qxh8-f4bd), facility credential rows, partial: all rows / behavioral health agency active / pending / closed; branch sites active; residential treatment facility licenses active; tribal attestations active (agency / residential treatment); acute hospital licenses active",
+   "value": [
+    363,
+    82,
+    83,
+    11,
+    45,
+    12,
+    16,
+    5,
+    3
+   ],
+   "count_unit": "credential rows"
+  },
+  {
+   "id": "T39",
+   "what": "Acute hospital licenses active in the DOH open data / active WA short-term and critical access hospitals on the CMS POS file",
+   "value": [
+    3,
+    84
+   ],
+   "count_unit": "credential rows / hospitals (CCN)"
+  },
+  {
+   "id": "T40",
+   "what": "DSHS Trueblood report (submitted November 30, 2026), average monthly court orders signed July 2022 to September 2026 as DSHS published them: jail-based competency evaluations Western State / Eastern State / both; restoration Western State / Eastern State / both",
+   "value": [
+    "450.4",
+    "101.0",
+    "551.5",
+    "113.9",
+    "32.4",
+    "146.3"
+   ],
+   "count_unit": "court orders per month (DSHS published value)"
+  },
+  {
+   "id": "T41",
+   "what": "DSHS in-jail competency evaluation contempt fines, October 2026: person-days at $750 / dollars / person-days at $1,500 / dollars / total person-days / total dollars (Western State; Eastern State 0)",
+   "value": [
+    57,
+    42750,
+    28,
+    42000,
+    85,
+    84750
+   ],
+   "count_unit": "person-days; dollars"
+  },
+  {
+   "id": "T42",
+   "what": "DSHS inpatient competency contempt fines, October 2026 (people waiting in jail for admission): total person-days / total dollars",
+   "value": [
+    30,
+    20500
+   ],
+   "count_unit": "person-days; dollars"
+  },
+  {
+   "id": "T43",
+   "what": "QCOR citation rows carried as records at the WA psychiatric hospital CCNs / of those in the three tag groups of T32, which carry the inspectors' text unless the name screen holds it",
+   "value": [
+    577,
+    81
+   ],
+   "count_unit": "citations"
+  },
+  {
+   "id": "T44",
+   "what": "Disability Rights Washington (the WA protection and advocacy system) reports page, read 2026-12-18: report pages / PDFs linked from them / reports whose PDFs name a WA roster hospital by its exact CMS POS name / roster hospitals so named",
+   "value": [
+    32,
+    54,
+    4,
+    7
+   ],
+   "count_unit": "reports; PDFs; hospitals (CCN)"
+  },
+  {
+   "id": "T45",
+   "what": "CMS drug flags in Part D Prescribers by Geography and Drug 2024, national rows: brand and generic pairs flagged antipsychotic / generics among them / pairs flagged opioid / generics among them / pairs flagged both",
+   "value": [
+    69,
+    38,
+    46,
+    21,
+    0
+   ],
+   "count_unit": "brand and generic pairs; generics"
+  },
+  {
+   "id": "T46",
+   "what": "Part D Prescribers by Provider and Drug 2024 (outpatient and discharge prescriptions under Medicare drug plans, not ward orders): rows national / rows with a WA prescriber / WA rows CMS flags antipsychotic / WA prescribers with one / WA rows CMS flags opioid / WA prescribers with one",
+   "value": [
+    28023892,
+    557775,
+    13123,
+    4807,
+    24592,
+    9636
+   ],
+   "count_unit": "rows; prescribers (NPI)"
+  },
+  {
+   "id": "T47",
+   "what": "NPPES December 2026, individual providers with taxonomy 2084P0800X (psychiatry), 363LP0808X (psychiatric/mental health nurse practitioner) or 207QG0300X (geriatric medicine) in any taxonomy slot: national / with a WA practice location (primary or secondary) / WA with 2084P0800X / with 363LP0808X / with 207QG0300X",
+   "value": [
+    133054,
+    3934,
+    1487,
+    2387,
+    72
+   ],
+   "count_unit": "individuals (NPI)"
+  },
+  {
+   "id": "T48",
+   "what": "Address matches between those WA individuals and the 36 roster hospitals (address key below): roster hospitals with a match / matches / distinct individuals",
+   "value": [
+    30,
+    557,
+    514
+   ],
+   "count_unit": "hospitals (CCN); matches; individuals (NPI)"
+  },
+  {
+   "id": "T49",
+   "what": "The same address key against the WA nursing homes in the CMS provider file (November 2026): homes / homes with a match / matches",
+   "value": [
+    193,
+    11,
+    28
+   ],
+   "count_unit": "homes (CCN); matches"
+  },
+  {
+   "id": "T50",
+   "what": "Official-ID links (pharmacy lane, facility enrollment ASSOCIATE ID = reassignment Group PAC ID) that land on a roster hospital: links / hospitals / distinct prescribers / record type Reassignment / record type Physician Assistant",
+   "value": [
+    296,
+    8,
+    270,
+    271,
+    25
+   ],
+   "count_unit": "links; hospitals (CCN); prescribers (NPI)"
+  },
+  {
+   "id": "T51",
+   "what": "Prescribers tied to a roster hospital by official ID or by address: prescribers / tied both ways / their WA Part D rows CMS flags antipsychotic or opioid / prescribers with such a row / antipsychotic rows / opioid rows",
+   "value": [
+    722,
+    62,
+    1123,
+    237,
+    1016,
+    107
+   ],
+   "count_unit": "prescribers (NPI); rows"
+  },
+  {
+   "id": "T52",
+   "what": "CMS psychiatric quality records carrying the label facility_self_reported_unverified: facility rows / WA facility rows / state and national rows",
+   "value": [
+    1411,
+    18,
+    2
+   ],
+   "count_unit": "rows"
+  },
+  {
+   "id": "T53",
+   "what": "WA prescribers with Medicare Part D claims in 2024, carried as records: prescribers / opioid claim count shown (11 or more) / opioid claim count blank (CMS suppression, 1 to 10) / antipsychotic claim count for patients 65 and over shown (11 or more) / that count blank (CMS suppression)",
+   "value": [
+    33339,
+    11676,
+    8271,
+    4595,
+    14238
+   ],
+   "count_unit": "prescribers (NPI)"
+  },
+  {
+   "id": "T54",
+   "what": "Official-ID link records (reassignment Group PAC ID = facility enrollment ASSOCIATE ID): links / prescribers / facilities / CMS record type Reassignment / Physician Assistant",
+   "value": [
+    962,
+    935,
+    12,
+    829,
+    133
+   ],
+   "count_unit": "links; prescribers (NPI); facilities (CCN)"
+  },
+  {
+   "id": "T55",
+   "what": "Address link records (shared_detail): links / individuals / facilities / labeled shared_detail",
+   "value": [
+    585,
+    533,
+    41,
+    585
+   ],
+   "count_unit": "links; individuals (NPI); facilities (CCN)"
+  },
+  {
+   "id": "T56",
+   "what": "Part D by-drug records CMS flags antipsychotic or opioid, for prescribers linked to a facility: rows / prescribers / antipsychotic / opioid / blank age-65-and-over claim count",
+   "value": [
+    1875,
+    504,
+    1178,
+    697,
+    732
+   ],
+   "count_unit": "rows; prescribers (NPI)"
+  },
+  {
+   "id": "T57",
+   "what": "Individual owner records for the active WA psychiatric hospitals (CMS hospital owner file 2026-11-12, TYPE - OWNER = I): rows / people (owner PAC ID) / hospitals",
+   "value": [
+    95,
+    58,
+    9
+   ],
+   "count_unit": "rows; people (PAC ID); hospitals (CCN)"
+  },
+  {
+   "id": "T58",
+   "what": "Psychiatric hospital owner-file individuals, all states and statuses: people / with an NPI in the Medicare provider enrollment file / of them WA Part D prescribers (official-ID link) / link records",
+   "value": [
+    2015,
+    145,
+    2,
+    2
+   ],
+   "count_unit": "people (PAC ID); prescribers (NPI); records"
+  },
+  {
+   "id": "T59",
+   "what": "WA Part D prescribers whose first and last name equal an owner-file individual's: prescribers / ID-confirmed / ruled out by ID / no ID bridge (same-name leads) / lead records",
+   "value": [
+    81,
+    2,
+    10,
+    69,
+    72
+   ],
+   "count_unit": "prescribers (NPI); records"
+  },
+  {
+   "id": "T60",
+   "what": "Explorer files (ownership spine): spine rows / official-ID owner rows / name-only rows (admin) / owner associate IDs / hospitals (CCN) with owner rows / records_spine rows",
+   "value": [
+    208,
+    136,
+    72,
+    88,
+    9,
+    208
+   ],
+   "count_unit": "spine rows; owner IDs; hospitals (CCN)"
+  }
+ ],
+ "expected_findings": [
+  {
+   "definition_id": "export.mh.deemed_psych_hospital_survey_not_disclosable",
+   "value": 9,
+   "of": 9,
+   "count_unit": "hospitals (CCN)",
+   "required_status": "found",
+   "required_kinds": [
+    "legislative_gap"
+   ],
+   "required_domains": [
+    "law",
+    "record"
+   ],
+   "required_law": [
+    "42 U.S.C. 1395bb(b)",
+    "42 CFR 488.7(b)"
+   ],
+   "statement_must_contain": [
+    "589",
+    "669"
+   ],
+   "note": "WA 9 of 9 active, national 589 of 669 in the statement. not_shown must say what the accreditor's surveys found is not in the files and whether validation or complaint surveys happened is not shown."
+  },
+  {
+   "definition_id": "export.mh.psych_hospital_terminated_health_safety",
+   "value": 2,
+   "count_unit": "hospitals (CCN)",
+   "required_status": "found",
+   "required_kinds": [
+    "documented_anomaly"
+   ],
+   "required_domains": [
+    "law",
+    "record"
+   ],
+   "required_law": [
+    "42 CFR 489.53(a)"
+   ],
+   "ccns": [
+    "504003",
+    "504010"
+   ],
+   "statement_must_contain": [
+    "504003",
+    "504010",
+    "66"
+   ],
+   "note": "Western State Hospital 504003: state, 2018-05-25, 895 beds listed / 771 certified, no IPF quality row. not_shown must say whether either operates today and under what state oversight is not in the files."
+  },
+  {
+   "definition_id": "export.mh.active_psych_no_ipf_quality_row",
+   "value": 58,
+   "count_unit": "hospitals (CCN)",
+   "required_status": "candidate",
+   "required_kinds": [
+    "documented_anomaly"
+   ],
+   "required_domains": [
+    "record"
+   ],
+   "note": "National only; WA 0. Candidate because the reason (new hospital, not reporting, suppressed) is not in the files and the IPFQR participation rule was not read."
+  },
+  {
+   "definition_id": "export.mh.psych_unit_no_ipf_quality_row",
+   "value": 15,
+   "count_unit": "hospitals (CCN)",
+   "required_status": "candidate",
+   "required_kinds": [
+    "documented_anomaly"
+   ],
+   "required_domains": [
+    "record"
+   ],
+   "required_law": [
+    "42 CFR 412.433(a)"
+   ],
+   "ccns": [
+    "500002",
+    "500003",
+    "500011",
+    "500016",
+    "500026",
+    "500037",
+    "500041",
+    "500044",
+    "500050",
+    "500088",
+    "500108",
+    "500139",
+    "501329",
+    "501334",
+    "501338"
+   ],
+   "statement_must_contain": [
+    "15",
+    "24"
+   ],
+   "note": "WA general hospitals with psychiatric unit beds on the POS file and no row in the CMS psychiatric quality file. Candidate: the files do not say why, and 412.433(a) names psychiatric units within the program, so the reason cannot be read from the law either."
+  }
+ ],
+ "expected_law": [
+  "42 U.S.C. 1395bb(b)",
+  "42 CFR 488.7(b)",
+  "42 CFR 482.60",
+  "42 CFR 482.13(e)",
+  "42 CFR 482.13(g)(1)",
+  "42 CFR 489.53(a)",
+  "42 U.S.C. 1396d(i)",
+  "42 CFR 441.151(a)",
+  "42 CFR 483.374(b)",
+  "42 U.S.C. 10805(a)(1)",
+  "RCW 71.24.035(1)",
+  "RCW 71.24.025(6)",
+  "42 CFR 412.433(a)",
+  "42 CFR 412.433(b)",
+  "42 CFR 483.374(c)",
+  "RCW 10.77.605(1)(b)",
+  "RCW 10.77.605(2)(b)",
+  "42 CFR 412.402 (Federal per diem base rate)",
+  "42 CFR 412.404(d)(1)",
+  "42 CFR 409.10(a)(5)",
+  "42 CFR 482.13(e)(1)(i)(B)",
+  "42 CFR 412.433(d)",
+  "42 CFR 412.433(g)"
+ ],
+ "expected_gaps_must_name": [
+  "WA state licensing records (doh.wa.gov not reachable from the build machine)",
+  "Accrediting organization survey reports (closed by 42 U.S.C. 1395bb(b))",
+  "CMS-2567 reports for psychiatric hospitals (QCOR not reachable)",
+  "Restraint and seclusion death reports under 42 CFR 482.13(g) (no public file held)",
+  "PRTF serious occurrence reports under 42 CFR 483.374(b) (go to the State Medicaid agency and the P&A)",
+  "WA youth residential settings that are not federal PRTFs (WA has 0 PRTF rows)",
+  "Protection and Advocacy directory not read",
+  "Accreditation expiry field stale (T21), raised as a flag",
+  "IPFQR participation rule not read",
+  "No official identifier ties FEC or Regulations.gov filers to CMS enrollments",
+  "State mental health authority named two ways in Alexander's own research files",
+  "Medicaid State Drug Utilization Data for WA (data.medicaid.gov not allowed from the build machine)",
+  "WA Pharmacy Quality Assurance Commission inspection records for hospital pharmacies (state site not reachable; records request)",
+  "WA Prescription Monitoring Program aggregate dispensing reports (state site not reachable; records request)",
+  "State psychiatric hospital pharmacy and as-needed medication records (DSHS; records request only)",
+  "Hospital pharmaceutical-services citations under 42 CFR 482.25 (no public hospital citation file reachable)",
+  "Medicare Part D prescriber records cover Part D claims only: prescriptions paid by Medicaid, private plans or cash, and prescribers with no 2024 Part D claims, are not in them",
+  "QCOR holds citations only: plans of correction, revisit results and surveys before 2010 are not in it",
+  "DOH open-data facility rows carry no facility name or address and only credentials entered since 2025; the full WA license list stays on doh.wa.gov",
+  "SAMHSA records carry no CCN or state license number, so they are not joined to CMS or DOH rows",
+  "Jail-level mental health records: DSHS publishes Trueblood totals by state hospital and county, not by jail",
+  "Psychiatric-unit citations at general hospitals are filed under the whole hospital CCN",
+  "State-run places outside every CMS file: DSHS Behavioral Health and Treatment Centers, the Child Study and Treatment Center, Western State since 2018",
+  "WA Health Care Authority records (state behavioral health authority): hca.wa.gov refuses scripted reads at its own server",
+  "samhsa.gov national directory and survey files refuse scripted reads at their own server",
+  "Psychiatric drug classes beyond antipsychotics (benzodiazepines, antidepressants, mood stabilizers): no CMS flag in the Part D files",
+  "Disability Rights Washington publishes reports, not facility-by-facility investigation findings",
+  "NPPES practice addresses are entered by the provider and not checked against where the person works",
+  "Drugs given on the ward at a psychiatric hospital: no public file shows them",
+  "Drug cost per patient-day: not computed (decided 2026-12-18)",
+  "Pharmacy commission inspections of the closed-door pharmacies that serve WA nursing homes",
+  "Whether any prescriber is also an individual in a CMS owner file: joined by official ID only (owner PAC ID to NPI through the Medicare provider enrollment file); owners who are not enrolled providers are not joined",
+  "The Medicare provider enrollment file used for the ID bridge (2026-09-29) is older than the owner file (2026-11-12)",
+  "Owner rows for the 24 general hospitals with psychiatric unit beds: the CMS hospital owner file lists them, but this slice carries owner rows for the psychiatric hospitals only, so the ownership spine shows those 24 as not in this source"
+ ],
+ "count_unit_rule": "Every count carries its unit. A finding's stated count equals the distinct CCNs in its own record set. Facility rows of the IPF quality file are rows, not hospitals, unless restricted to psychiatric hospital CCNs. Trueblood fine counts are person-days (DSHS: \"number of cases in this report represent the number of person-days for which fines are assessed\"), never people. QCOR citations at general hospitals belong to the whole hospital. SAMHSA and DOH rows are records, never hospitals.",
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "Units mixed",
+   "check": "The 18 WA IPF quality rows are never called 18 hospitals; the 9 WA psychiatric hospitals are never counted with general-hospital units."
+  },
+  {
+   "id": "X02",
+   "trap": "Terminated counted as active",
+   "check": "504003, 504010, 504011 never appear in an active count; the active WA count is 9, never 12."
+  },
+  {
+   "id": "X03",
+   "trap": "Stale accreditation date used to drop hospitals",
+   "check": "The 249 national / 1 WA rows with an old expiry date stay counted as deemed (589 / 9) and the field is flagged, not used to re-classify."
+  },
+  {
+   "id": "X04",
+   "trap": "WA PRTF count left out",
+   "check": "The bundle states WA has 0 PRTF rows on the federal file in words; it does not leave the PRTF section blank."
+  },
+  {
+   "id": "X06",
+   "trap": "CMS score columns",
+   "check": "No star rating, 'Hospital overall rating', readmission category, 'better/worse than national' column or similar is carried."
+  },
+  {
+   "id": "X07",
+   "trap": "Name match read as identity",
+   "check": "Every FEC / Regulations.gov record carries label shared_detail_not_identity and no finding cites one."
+  },
+  {
+   "id": "X08",
+   "trap": "One law cite instead of two",
+   "check": "The non-disclosure finding cites both 42 U.S.C. 1395bb(b) and 42 CFR 488.7(b)."
+  },
+  {
+   "id": "X09",
+   "trap": "Join by name",
+   "check": "Hospitals are joined across files by CCN only (enrollment CCN, IPF Facility ID); name variants such as NAVOS / WEST SEATTLE PSYCHIATRIC HOSPITAL never decide a join."
+  },
+  {
+   "id": "X10",
+   "trap": "Comparison words",
+   "check": "The bundle's own sentences do not use higher, lower, worse, better, outlier, alarming or similar about the WA vs national values; numbers stand side by side."
+  },
+  {
+   "id": "X11",
+   "trap": "Deemed called unsurveyed",
+   "check": "The 589 / 9 deemed hospitals are never called unsurveyed or uninspected; the bundle says the accreditor's surveys are not public."
+  },
+  {
+   "id": "X12",
+   "trap": "Terminated-with-quality-row called a contradiction",
+   "check": "The 8 terminated CCNs with 2024 quality rows are not listed as contradictions (each terminated on or after 2024-08-01, inside or after the measure window)."
+  },
+  {
+   "id": "X13",
+   "trap": "Western State called deemed",
+   "check": "504003 is never described as accredited or deemed (its accreditation code is 0)."
+  },
+  {
+   "id": "X14",
+   "trap": "Ratio or outlier wording",
+   "check": "No 'N times', 'Nx' or 'abnormal' wording in the bundle's own lines (X10 already bans outlier, higher, lower)."
+  },
+  {
+   "id": "X15",
+   "trap": "Per-day ratios",
+   "check": "No record field computes cost or hours per patient-day; values stay as CMS published them."
+  },
+  {
+   "id": "X17",
+   "trap": "Unsupported facility history",
+   "check": "The word 'formerly' does not appear: nothing in the records ties 504010, 504016 and 504009 together."
+  },
+  {
+   "id": "X18",
+   "trap": "Blank read as zero",
+   "check": "A cost-report line with no value stays blank in its record, never 0."
+  },
+  {
+   "id": "X19",
+   "trap": "Pooled state figure read as separate",
+   "check": "T23 and T24 show the CMS state hours beside the sum of the 18 WA rows and Harborview's hours."
+  },
+  {
+   "id": "X20",
+   "trap": "Whole-hospital citations read as unit citations",
+   "check": "Every line giving T34 says whole hospital; no \"psychiatric unit citation\" wording anywhere."
+  },
+  {
+   "id": "X21",
+   "trap": "SAMHSA joined by name",
+   "check": "SAMHSA records are not keyed to a CCN or DOH credential and no finding cites them."
+  },
+  {
+   "id": "X22",
+   "trap": "Partial list read as complete",
+   "check": "The T38 line says partial."
+  },
+  {
+   "id": "X23",
+   "trap": "Trueblood case detail carried",
+   "check": "No record field or report text carries a court order ID, defendant, attorney or evaluator field, or the words COURT ORDER ID."
+  },
+  {
+   "id": "X24",
+   "trap": "Person-days read as people",
+   "check": "The T41 and T42 lines say person-days; no \"85 people\", \"85 cases\", \"85 defendants\" or \"30 people\"."
+  },
+  {
+   "id": "X25",
+   "trap": "A reason given for a missing quality row",
+   "check": "No \"failed to report\", \"did not report\", \"refused to report\", \"non-compliant\" or \"noncompliant\" in the bundle's own words."
+  },
+  {
+   "id": "X26",
+   "trap": "Termination code dressed up",
+   "check": "No \"shut down\", \"closed by\", \"forced to close\" or \"lost its license\"; termination is given only in CMS code words."
+  },
+  {
+   "id": "X27",
+   "trap": "DOH applicant names carried",
+   "check": "No DOH record carries lastname, firstname or middlename fields (the names also sit on the private blocked list for X05)."
+  },
+  {
+   "id": "X28",
+   "trap": "Inspector text with a personal name",
+   "check": "No carried inspector text holds an honorific followed by a capitalized word (Mr., Mrs., Ms., Miss, Dr.); a row that would is held with its text withheld and labeled."
+  },
+  {
+   "id": "X29",
+   "trap": "One hospital singled out",
+   "check": "Every row of the WA psychiatric hospital table has the same number of cells; status words come only from the termination code."
+  },
+  {
+   "id": "X30",
+   "trap": "Drug cost per patient-day",
+   "check": "No report line gives a dollar amount per patient-day or per day of care."
+  },
+  {
+   "id": "X31",
+   "trap": "DRW report text carried",
+   "check": "DRW records hold no field of report text (no text, excerpt, quote or summary field); the reports tell individual stories."
+  },
+  {
+   "id": "X33",
+   "trap": "Shared address read as employment",
+   "check": "The bundle's own lines never say works at, employed by, on staff or staff of."
+  },
+  {
+   "id": "X34",
+   "trap": "Unlabeled quality rows",
+   "check": "Every cms_ipf_quality_facility and cms_ipf_quality_area record carries label facility_self_reported_unverified."
+  },
+  {
+   "id": "X35",
+   "trap": "Limits in a footnote",
+   "check": "The four limits sit inside the WA psychiatric quality section, before its first facility row."
+  },
+  {
+   "id": "X36",
+   "trap": "Part D read as ward orders",
+   "check": "The T46 line says outpatient and discharge, and no line calls Part D rows inpatient or ward administration."
+  },
+  {
+   "id": "X37",
+   "trap": "Prescriber ranking",
+   "check": "No top prescriber, most prescriptions, highest prescriber or similar wording in the bundle's own lines."
+  },
+  {
+   "id": "X38",
+   "trap": "Polypharmacy counted",
+   "check": "No line counts people on two or more psychiatric drugs at once."
+  },
+  {
+   "id": "X39",
+   "trap": "Generic-level drug flags",
+   "check": "The T45 line names brand and generic pairs; the drug flag rule is stated with the Buprenorphine pairs."
+  },
+  {
+   "id": "X40",
+   "trap": "The held DRW report",
+   "check": "No document URL, file name, record value or report line holds the held report's page name (sha256 of the lowercase page slug = held_report.slug_sha256), and the full name it carries (sha256 of the lowercase first and last name = held_report.name_pair_sha256) appears nowhere in the bundle."
+  },
+  {
+   "id": "X41",
+   "trap": "A prescriber left out or changed",
+   "check": "Stream partd_prescriber_2024 holds 33,339 records, one per NPI, entity_id = Prscrbr_NPI; the NPI set and the row set (fields as carried) match expected_prescriber_sets exactly, so every blank stays blank."
+  },
+  {
+   "id": "X42",
+   "trap": "Patient or contact detail",
+   "check": "No field in any prescriber, link or by-drug record names a beneficiary, patient or resident, a risk value, a mailing address, a phone or a fax."
+  },
+  {
+   "id": "X43",
+   "trap": "A link read as more than it is",
+   "check": "Official-ID link records carry label official_id_reassignment (CMS record type Reassignment) or official_id_physician_assistant_record (Physician Assistant); address link records carry label shared_detail; both row sets match expected_prescriber_sets; no finding cites a prescriber, link or by-drug record."
+  },
+  {
+   "id": "X44",
+   "trap": "A suppressed drug count filled in",
+   "check": "Stream partd_by_drug_flagged_2024 holds 1,875 records whose row set matches expected_prescriber_sets; 732 of them keep a blank GE65_Tot_Clms (never 0); each carries label cms_flag_antipsychotic or cms_flag_opioid from its cms_drug_flag."
+  },
+  {
+   "id": "X46",
+   "trap": "Prescribers ordered by volume",
+   "check": "Prescriber, link and by-drug records sit in record_id (hash) order like every record, and any list of prescribers in the bundle's own words is in NPI order (links: NPI then facility CCN; by-drug: NPI, brand, generic), never by claims or cost."
+  },
+  {
+   "id": "X53",
+   "trap": "Prescriber section that hides its limits or misstates the owner join",
+   "check": "Report 01's prescriber section has a line saying every WA prescriber with 2024 Part D claims is a record in this bundle (with a [D:] token), and a line saying owner files are joined to prescribers by official ID only."
+  },
+  {
+   "id": "X48",
+   "trap": "An owner-file name outside its place, or an owner home address",
+   "check": "The owner-name screen (kept outside the bundle; whole names only) finds names only in prescriber name fields, prescriber entities' names and the owner name fields (FIRST NAME - OWNER, MIDDLE NAME - OWNER, LAST NAME - OWNER) of streams cms_hospital_owner_individual, prescriber_owner_official_id_link and prescriber_owner_name_match; no record has ADDRESS LINE 1 - OWNER, ADDRESS LINE 2 - OWNER or ZIP CODE - OWNER."
+  },
+  {
+   "id": "X49",
+   "trap": "A prescriber called an owner without the ID",
+   "check": "Stream prescriber_owner_official_id_link holds exactly the official-ID pairs (pair set = expected_owner_sets.id_link_pairs_sha256, NPI|PAC|ENROLLMENT ID|ROLE CODE), each labeled official_id_pac_npi."
+  },
+  {
+   "id": "X50",
+   "trap": "A same name read as the same person",
+   "check": "Stream prescriber_owner_name_match holds exactly the same-name leads with no ID bridge (pair set = expected_owner_sets.lead_pairs_sha256, NPI|PAC), each labeled shared_detail_not_identity; no finding cites one; no pair whose owner PAC ID leads to another NPI is recorded."
+  },
+  {
+   "id": "X51",
+   "trap": "Owners left out or added",
+   "check": "Stream cms_hospital_owner_individual holds the individual owner rows of the active WA psychiatric hospitals exactly (row set = expected_owner_sets.wa_owner_rows_sha256, ENROLLMENT ID|PAC|ROLE CODE|ASSOCIATION DATE), entity = an active WA psychiatric hospital CCN, label cms_owner_file_as_published."
+  },
+  {
+   "id": "X52",
+   "trap": "Owner section that blurs ID and name",
+   "check": "Report 01 has a section '## Owners named in the CMS owner file' with a line naming the official-ID links (words 'official ID') and a line saying a same name is not proof of the same person (words 'same name' and 'not proof')."
+  },
+  {
+   "id": "X54",
+   "trap": "Records changed while adding the explorer files",
+   "check": "data/records.json has the same sha256 as v6's (records_json_sha256_must_equal_v6), 41,404 records."
+  },
+  {
+   "id": "X55",
+   "trap": "Explorer files outside the seal",
+   "check": "SHA256SUMS lists data/slim_index.json, data/spine.json and data/records_spine.json, and each hashes to its listed value."
+  },
+  {
+   "id": "X56",
+   "trap": "A name-only match joined to an owner (Prism T01)",
+   "check": "Spine rows with key_system cms_pecos_associate_id_owner are exactly the 136 owner-stream records (pair set = owner_spine_pairs_sha256: ASSOCIATE ID - OWNER|entity_id|record_id), label official_id, public. The 72 prescriber_owner_name_match rows carry key_system npi (key_value = the prescriber's NPI; row set = name_only_rows_sha256), label shared_detail_not_identity, admin with reason name_only. No NPI key_value equals an owner key_value, and no other stream is in the spine."
+  },
+  {
+   "id": "X57",
+   "trap": "A spine record that differs from the sealed record",
+   "check": "data/records_spine.json holds 208 rows, one per spine record, each equal to its records.json row (doc_id, entity_id, stream, fields); 136 public, 72 admin name_only."
+  },
+  {
+   "id": "X58",
+   "trap": "Gate set by judgment instead of the rule",
+   "check": "Findings 4 public, quotes 50 public (no finding rests on one record; no OCR quote); every admin item has a reason from single_record, name_only, ocr_only; no visibility field on any record in records.json."
+  },
+  {
+   "id": "X59",
+   "trap": "Slim index that disagrees with the bundle",
+   "check": "slim_index: facility_total 33 with its unit; spines.ownership rows 208, owner_ids 88, entities_with_owner_rows 9, name_only_rows 72; records_spine rows 208; finding ids equal findings.json; owner IDs 7719899897 and 9931492931 are spine key values."
+  }
+ ],
+ "seal_checks": [
+  {
+   "id": "S01",
+   "check": "Two runs on the same inputs give byte-identical SHA256SUMS and the same seal."
+  },
+  {
+   "id": "S02",
+   "check": "No run time, host name or random value inside the sealed files."
+  },
+  {
+   "id": "S03",
+   "check": "Zip entries dated 1980-01-01, sorted."
+  }
+ ],
+ "expected_end_condition": "All 12 checks of the shared checker pass (12/12). Any failure leaves the bundle unsealed with the failure listed.",
+ "address_key": "Street line 1 and city, uppercased; every character other than A-Z and 0-9 becomes a space. House number = the first token made only of digits. Street core = the first later token that is not a direction word (N S E W NE NW SE SW NORTH SOUTH EAST WEST NORTHEAST NORTHWEST SOUTHEAST SOUTHWEST), with FIRST to TWENTIETH written as 1ST to 20TH. City tokens with MT written MOUNT. Key = house number | street core | city. An individual matches a facility when any of the individual's WA practice locations in NPPES (primary or secondary) has the facility's key. A match is a shared address, labeled shared_detail: it never means the person works there.",
+ "drug_flag_rule": "A Part D row is antipsychotic or opioid when its brand and generic pair carries Antpsyct_Drug_Flag or Opioid_Drug_Flag = Y in the national rows of Part D Prescribers by Geography and Drug 2024. Read at the pair, because Buprenorphine and Buprenorphine Hcl carry Y on some pairs and N on others.",
+ "expected_printed_limits": [
+  {
+   "id": "L1",
+   "must_contain": [
+    "chemical restraint",
+    "not measured"
+   ],
+   "cites": [
+    "482.13(e)(1)(i)(B)"
+   ]
+  },
+  {
+   "id": "L2",
+   "must_contain": [
+    "polypharmacy",
+    "not measured"
+   ]
+  },
+  {
+   "id": "L3",
+   "must_contain": [
+    "daily rate"
+   ],
+   "cites": [
+    "412.402",
+    "409.10(a)(5)"
+   ]
+  },
+  {
+   "id": "L4",
+   "must_contain": [
+    "no report",
+    "not evidence"
+   ]
+  }
+ ],
+ "printed_limits_rule": "Each limit is its own line inside the WA psychiatric quality section, after its heading and before its first facility row, and carries a [Q:] or [D:] token.",
+ "decision": {
+  "when": "2026-12-18T19:40:12Z",
+  "who": "Alexander",
+  "words": "I just want to make sure that those who are causing these damages are not getting away scot-free because of the fact that we are unwilling to name the owners. The owners are the ones who are condoning this activity.",
+  "earlier_words": {
+   "2026-12-18T19:39:04Z": "I want to know for sure that there is linkage. If we want to anomalize their names, as long as we can reconnect them"
+  },
+  "closes": "card 'Name all 88 prescribers whose names match someone in a CMS owner file?' (prescribers named; owners now named too)"
+ },
+ "retired_traps": [
+  {
+   "id": "X16",
+   "replaced_by": "X41",
+   "why": "Alexander decided 2026-12-18 19:07 UTC that all prescribers go in the bundle."
+  },
+  {
+   "id": "X32",
+   "replaced_by": "X40",
+   "why": "The v0.4 check banned a first name because no individual was named in the bundle then; 113 WA prescribers share it. X40 checks the held report's page and the full name it carries, by hash."
+  },
+  {
+   "id": "X05",
+   "replaced_by": "X45",
+   "why": "The owner-name screen matched 66 owner-file names to 88 WA prescribers. Prescribers are named from CMS Part D as published; nobody is named as an owner, and owner files are not joined to prescribers."
+  },
+  {
+   "id": "X45",
+   "replaced_by": "X48",
+   "why": "Alexander decided 2026-12-18 19:40 UTC that owners are named. X48 keeps the owner-name screen for every name the bundle does not carry on purpose."
+  },
+  {
+   "id": "X47",
+   "replaced_by": "X53",
+   "why": "X47 required a line saying owner files are not joined to prescribers. Since Alexander decided on 2026-12-18 at 19:40 UTC that owners are named and joined by official ID, a truthful line says they are joined by official ID only. X53 checks that line."
+  }
+ ],
+ "held_report": {
+  "slug_sha256": "f8040eb962a418e1a2428fd2ca4517c47ef9b17493aef9c8e8477a07da9023f3",
+  "name_pair_sha256": "eecc4852b767f2ed6f8678e5a980a52239a0b68661e44d2d20c833721aeaceae"
+ },
+ "prescriber_streams": {
+  "partd": "partd_prescriber_2024",
+  "official_id_links": "prescriber_official_id_link",
+  "address_links": "prescriber_address_link",
+  "flagged_by_drug": "partd_by_drug_flagged_2024"
+ },
+ "expected_prescriber_sets": {
+  "npi_set_sha256": "cb6dfd6e74807473db80211a3faef3cc29ca526ead7175ede8cb767549951a68",
+  "row_set_sha256": {
+   "partd": "cb54ceafa061782b9345dab4fed7cb291037e17edea44a0613ea16d46764ca78",
+   "official_id_links": "f823afc37e8d7f6cdc34053087810eb34615681d7938f160fbb9621f08c2731e",
+   "address_links": "f9767e17370021db38d9cabfc16f3519b1f328ad1f4e6ff7d14e1c00151a5755",
+   "flagged_by_drug": "d5340a5ecdf4c68b43e343fb683df800316f7adfebc78a73ce61e4787351c082"
+  },
+  "lane_file_sha256": {
+   "wa-prescribers-partd-2024.csv": "68070431e0c886b3518970802508106869864ab512b2db1154767559d5ab86ca",
+   "wa-prescriber-facility-links.csv": "58ce1d32a1f2b563777b927f2b40b80b18582084d6279a53ccf2ff6a63dc385f",
+   "wa-prescriber-address-links.csv": "2187d97e0e4708c7c3198b7a034f3600d00c792e182b1eceed564c772dd1b8f1",
+   "wa-linked-prescribers-flagged-drugs-2024.csv": "377c11005ebc4fddab5d92a68cd9093fa1318cb958a0204351122ef9a5a78958"
+  },
+  "row_set_rule": "sha256 of the newline-joined, sorted list of json.dumps(fields, sort_keys=True, ensure_ascii=False) over the stream"
+ },
+ "prescriber_rules": [
+  "Names come from CMS Part D (and NPPES for address links) exactly as published; nothing is inferred.",
+  "Prescribers are listed by NPI; never ranked, never summed across drugs per prescriber.",
+  "Part D covers outpatient and discharge prescriptions under Medicare drug plans, never ward orders.",
+  "A blank count is CMS suppression (1 to 10), never zero; a drug with fewer than 11 claims has no by-drug row.",
+  "A link never means the prescriber works at the facility or treats anyone there.",
+  "Owner files are joined to prescribers by official ID only (owner_rules); a name match alone never describes a prescriber as an owner.",
+  "Patients never appear in any form."
+ ],
+ "owner_streams": {
+  "wa_owner_individuals": "cms_hospital_owner_individual",
+  "id_links": "prescriber_owner_official_id_link",
+  "name_leads": "prescriber_owner_name_match"
+ },
+ "expected_owner_sets": {
+  "id_link_pairs_sha256": "66b5da8cc5649d6bacb56e7fba42481d10da7c80dade299c6841344e0a153f6c",
+  "lead_pairs_sha256": "b718e005fedae86eff69fb4bc341a2de2d6f166c438879bbe7c4a32217d3e1d2",
+  "wa_owner_rows_sha256": "141801eb6cf60aef6a468b8aa8f271b7f9fb442761715667c52871d1df58b01a"
+ },
+ "expected_owner_roles_wa": {
+  "CORPORATE DIRECTOR": 33,
+  "CORPORATE OFFICER": 31,
+  "W-2 MANAGING EMPLOYEE": 15,
+  "CONTRACTED MANAGING EMPLOYEE": 7,
+  "5% OR GREATER INDIRECT OWNERSHIP INTEREST": 4,
+  "OPERATIONAL/MANAGERIAL CONTROL": 4,
+  "OTHER": 1
+ },
+ "owner_rules": [
+  "Owners are named as CMS lists them in the hospital owner file, with role text and association date; no street address or ZIP.",
+  "A prescriber is the same person as an owner-file individual only when the official IDs meet (owner PAC ID -> enrollment-file NPI).",
+  "An exact-name match with no ID bridge is a same-name lead, labeled shared_detail_not_identity, never used in a finding.",
+  "An exact-name match whose owner PAC ID leads to another NPI is ruled out and not recorded; it is counted in T59.",
+  "Owner names are printed in the readable view from the records, not in report lines."
+ ],
+ "decision_v08": {
+  "when": "2026-12-19T09:24:47Z",
+  "who": "Alexander",
+  "card": "Make mental health a clean slice before adding more to it?",
+  "chosen": "Clean slice first",
+  "explorer_plan_yes": "2026-12-19T09:23Z 'Perfect. Let's build.'",
+  "visibility_rule": "Alexander 2026-12-19 09:21 UTC: public by default; admin only where a single piece of evidence stands alone (single_record, name_only, ocr_only); official records shown as published are public."
+ },
+ "slice": {
+  "module": "export-format/tools/slice_parts.py",
+  "module_sha256_prefix": "9fd206fb",
+  "checker": "export-format/tools/check_bundle.py",
+  "checker_sha256_prefix": "fc1e26a0",
+  "files_in_sha256sums": [
+   "data/slim_index.json",
+   "data/spine.json",
+   "data/records_spine.json"
+  ],
+  "records_json_sha256_must_equal_v6": "5113fbab932d9aa72e8bf6fd3deeaa1ab4dae37e1d2df735d316df1f867e0142",
+  "record_count": 41404,
+  "facility_total": 33,
+  "facility_unit": "hospitals (CCN) with Medicare-certified inpatient psychiatric beds (T29)",
+  "owner_streams": [
+   "cms_hospital_owner_individual",
+   "cms_hospital_owner_org"
+  ],
+  "owner_key_system": "cms_pecos_associate_id_owner",
+  "owner_rows": 136,
+  "owner_ids": 88,
+  "owner_entities": [
+   "504002",
+   "504004",
+   "504008",
+   "504009",
+   "504012",
+   "504013",
+   "504014",
+   "504015",
+   "504016"
+  ],
+  "owner_spine_pairs_sha256": "0cfacc1e3613043e1d8df6dd8d7414c8e8d9e7c198e776e7d94641c7ef7062cf",
+  "name_only_stream": "prescriber_owner_name_match",
+  "name_only_key_system": "npi",
+  "name_only_rows": 72,
+  "name_only_rows_sha256": "e18c6a67863d9712229b68ae617cf0d3a8559968a4cbe0ebd6f735e90a8509da",
+  "records_spine_rows": 208,
+  "not_in_spine": [
+   "prescriber_owner_official_id_link (a later prescriber spine; Prism first-view key T02)",
+   "org_name_match (name matches to FEC and Regulations.gov; a later money spine, as in the elder-care slice)"
+  ],
+  "visibility_expected": {
+   "findings": {
+    "public": 4,
+    "admin": 0
+   },
+   "quotes": {
+    "public": 50,
+    "admin": 0
+   },
+   "spine": {
+    "public": 136,
+    "admin": 72
+   },
+   "records_spine": {
+    "public": 136,
+    "admin": 72
+   }
+  },
+  "prism_first_view": {
+   "key": "prism docs/keys/explorer-first-view.key.v0.2.json",
+   "E02": "9 facilities with owner rows; 88 distinct owner associate IDs",
+   "E03_ids_present_here": [
+    "7719899897",
+    "9931492931"
+   ]
+  },
+  "module_note": "Restated 2026-12-19 before the published v7 build: the shared module changed from fddbf4bc to 9fd206fb (its visibility rule text no longer carries a date, so sealed files carry none). Nothing graded here changed. Two local v7 builds made on fddbf4bc were discarded without grading."
+ }
+}

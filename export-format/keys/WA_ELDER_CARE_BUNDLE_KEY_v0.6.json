@@ -1,0 +1,528 @@
+{
+ "key_id": "export.key.wa-elder-care-cms-2026-11",
+ "key_version": "0.6",
+ "written": "2026-12-16",
+ "written_before_run": true,
+ "status": "v0.6 = v0.5 unchanged plus the Atlas 2567 document set (atlas-2567-dshs-match/wa-f600-f609-surveys-coverage.csv, sha256 eee28542...). New items written BEFORE the bundle with this stream was built. Values recounted here from the CSV rows by the rules stated in each item; they were also checked against the bundle v3 F600+F609 records (same 32 surveys at 26 homes, same CMS row count per survey). The Atlas README says F600 and F609 both appear in 20 state copies; the CSV rows give 21 (both tags seen) and 19 (every CMS tag seen). Neither 20 is used; the seam goes to the Atlas lane.",
+ "scope": {
+  "state": "WA",
+  "release": "CMS 2026-11-01 (frozen November files, not the live database, which holds Oct + Nov)",
+  "inputs": [
+   {
+    "name": "CMS Provider Information",
+    "release": "2026-11-01",
+    "sha256": "7f7cbd6fb5a100d56e51bfd771c6ad8282aaebfb4e750c2d415239a64c12a69d"
+   },
+   {
+    "name": "CMS Health Deficiencies (r5ix-sfxw)",
+    "release": "2026-11-01",
+    "sha256": "3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35"
+   },
+   {
+    "name": "CMS Penalties",
+    "release": "2026-11-01",
+    "sha256": "9d739bc34b2a794880136b2ec26e5d4b3e5a408a1d273bbd2a209dac606eda20"
+   },
+   {
+    "name": "eCFR 42 CFR 488 sections read 2026-12-11",
+    "location": "project files atlas-key/ecfr-read-2026-12-11/ (hashes there)"
+   },
+   {
+    "name": "CMS PBJ Daily Nurse Staffing CY2026Q2",
+    "sha256": "c4c232a0d71670072551e8775a82a21ef095fb31e36668d80f2b355d7fb8b1b8"
+   },
+   {
+    "name": "eCFR 42 CFR 483.35 (pit 2026-12-09)",
+    "sha256": "03d78dc08f08cf8af83de9e31e6d4e4b637012e84cc89bec41ab885e8f07e37d"
+   },
+   {
+    "name": "CMS SNF Enrollments 2026-11-12",
+    "sha256": "21f6b282b07017f2596d9c3cb84dac3eaa100bd2ec637e0d7f03510e0f0acf89"
+   },
+   {
+    "name": "CMS SNF All Owners 2026-11-12",
+    "sha256": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657"
+   },
+   {
+    "name": "WA DSHS ALTSA 2025 Cost Report Data workbook (tabs 2026 Current Rates, 2026 Facilities)",
+    "sha256": "cd0277f68b785d3b1253e760838fa5e31e64a59242605155a50041283a20d2e5"
+   }
+  ],
+  "excluded": [
+   "No private case and no user case of any kind. This key is public CMS data only.",
+   "Every facility appears only as an ordinary CMS row; no facility is singled out by this key.",
+   "No resident, family member, neighbor or reporter is named. Facility names as CMS lists them are allowed."
+  ]
+ },
+ "sources_of_expected_values": [
+  "Atlas dossier wa-elder-care-dossier-2026-11-01.md and RECONCILIATION-2026-12-11.md (project files atlas-elder-care-dossier/)",
+  "Atlas sample export care-facilities-cms-2026-11-SAMPLE manifest finding_counts_WA and findings-WA.csv (project files atlas-sample-exports/)",
+  "Independent recount of the ten-home table and WA totals, 2026-12-10 (Atlas lane memory)",
+  "Atlas staffing lane README and outputs, /mnt/project-files/atlas-staffing-pbj/ (2026-12-16)",
+  "Atlas ownership lane README and outputs, /mnt/project-files/atlas-ownership-cms/ (2026-12-16)",
+  "Atlas money lane README and outputs, /mnt/project-files/atlas-money-wa-medicaid/ (2026-12-16)",
+  "Atlas 2567 lane CSV wa-f600-f609-surveys-coverage.csv (2026-12-16), recounted row by row"
+ ],
+ "expected_totals": [
+  {
+   "id": "T01",
+   "what": "WA nursing homes on the CMS provider list",
+   "value": 193,
+   "count_unit": "homes (CCN)"
+  },
+  {
+   "id": "T02",
+   "what": "WA health citations",
+   "value": 9565,
+   "count_unit": "citation rows in the Nov health file"
+  },
+  {
+   "id": "T03",
+   "what": "WA fire-safety citations",
+   "value": 6245,
+   "count_unit": "citation rows in the Nov fire file"
+  },
+  {
+   "id": "T04",
+   "what": "WA penalty rows",
+   "value": 238,
+   "count_unit": "penalty rows in the Nov penalties file"
+  },
+  {
+   "id": "T05",
+   "what": "Health citations graded actual harm or worse (G and above)",
+   "value": 376,
+   "count_unit": "citations"
+  },
+  {
+   "id": "T06",
+   "what": "Homes with at least one G-or-above citation",
+   "value": 134,
+   "count_unit": "homes"
+  },
+  {
+   "id": "T07",
+   "what": "Immediate jeopardy citations",
+   "value": 52,
+   "count_unit": "citations"
+  },
+  {
+   "id": "T08",
+   "what": "Fines on record (rolling three-year window)",
+   "value_usd": 8818126,
+   "count_unit": "dollars, at 113 homes"
+  },
+  {
+   "id": "T09",
+   "what": "Payment denials",
+   "value": 28,
+   "count_unit": "denials, at 24 homes"
+  },
+  {
+   "id": "T10",
+   "what": "F600 abuse citations",
+   "value": 141,
+   "count_unit": "citations"
+  },
+  {
+   "id": "T11",
+   "what": "F600 citations graded no actual harm",
+   "value": 109,
+   "count_unit": "citations (D 98 + E 11; no A, B or C in WA)"
+  },
+  {
+   "id": "T12",
+   "what": "WA PBJ daily staffing rows, Q2 2026",
+   "value": 17108,
+   "count_unit": "daily rows"
+  },
+  {
+   "id": "T13",
+   "what": "WA homes with PBJ rows, Q2 2026",
+   "value": 188,
+   "count_unit": "homes"
+  },
+  {
+   "id": "T14",
+   "what": "WA homes on the provider list with no PBJ rows (listed, never counted as zero)",
+   "value": 5,
+   "count_unit": "homes",
+   "ccns": [
+    "505535",
+    "50A181",
+    "50A260",
+    "50A261",
+    "50A263"
+   ]
+  },
+  {
+   "id": "T15",
+   "what": "WA homes in a CMS-defined chain (provider file Chain ID)",
+   "value": 140,
+   "count_unit": "homes"
+  },
+  {
+   "id": "T16",
+   "what": "CMS chains with at least one WA home",
+   "value": 21,
+   "count_unit": "chains"
+  },
+  {
+   "id": "T17",
+   "what": "Of those chains, chains with homes in more than one state (national provider file)",
+   "value": 20,
+   "count_unit": "chains"
+  },
+  {
+   "id": "T18",
+   "what": "G-to-L health citations at WA chain homes",
+   "value": 287,
+   "count_unit": "citations (of 376)"
+  },
+  {
+   "id": "T19",
+   "what": "Fines on record at WA chain homes",
+   "value_usd": 6516852,
+   "count_unit": "dollars (of 8,818,126)"
+  },
+  {
+   "id": "T20",
+   "what": "WA homes declaring at least one organization in operational or managerial control",
+   "value": 117,
+   "count_unit": "homes"
+  },
+  {
+   "id": "T21",
+   "what": "WA homes with a DSHS Medicaid daily rate effective 2026-07-01, joined to a CCN by DSHS's own federal provider number",
+   "value": 183,
+   "count_unit": "homes"
+  },
+  {
+   "id": "T22",
+   "what": "WA homes on the CMS list with no DSHS rate row (listed, not counted as zero)",
+   "value": 10,
+   "count_unit": "homes",
+   "ccns": [
+    "505033",
+    "505469",
+    "505512",
+    "505518",
+    "505526",
+    "505531",
+    "505535",
+    "50A260",
+    "50A261",
+    "50A263"
+   ]
+  },
+  {
+   "id": "T23",
+   "what": "Total daily Medicaid rate (DSHS column TR): lowest, median, highest",
+   "value": [
+    298.37,
+    389.86,
+    1570.19
+   ],
+   "count_unit": "dollars per resident day"
+  },
+  {
+   "id": "T24",
+   "what": "2025 Medicaid resident days at those homes (DSHS Medicaid Days)",
+   "value": 2871118,
+   "count_unit": "resident days"
+  },
+  {
+   "id": "T25",
+   "what": "Fines on record at homes that have a DSHS rate",
+   "value_usd": 8792460,
+   "count_unit": "dollars, at 111 homes"
+  },
+  {
+   "id": "T26",
+   "what": "Each fined home's fines divided by its own daily rate TR: median and highest",
+   "value": [
+    137,
+    835
+   ],
+   "count_unit": "days of the state's payment for one resident"
+  },
+  {
+   "id": "T27",
+   "what": "WA surveys with F600 and F609 on the same survey (the 2567 target set)",
+   "value": 32,
+   "count_unit": "surveys, at 26 homes"
+  },
+  {
+   "id": "T28",
+   "what": "Of those, surveys with a WA DSHS state copy matched by exact CCN and survey date",
+   "value": 23,
+   "count_unit": "surveys"
+  },
+  {
+   "id": "T29",
+   "what": "Of those, surveys with a medicare.gov copy downloaded by Alexander in his browser",
+   "value": 25,
+   "count_unit": "surveys"
+  },
+  {
+   "id": "T30",
+   "what": "Of those, surveys with at least one copy",
+   "value": 30,
+   "count_unit": "surveys"
+  },
+  {
+   "id": "T31",
+   "what": "State copies whose text shows both tag F600 and tag F609",
+   "value": 21,
+   "count_unit": "surveys"
+  },
+  {
+   "id": "T32",
+   "what": "State copies whose text shows every tag the CMS file lists for that survey",
+   "value": 19,
+   "count_unit": "surveys"
+  },
+  {
+   "id": "T33",
+   "what": "Surveys with no copy found (listed, not counted as zero)",
+   "value": [
+    "505311 2023-06-02",
+    "505436 2024-12-11"
+   ],
+   "count_unit": "surveys"
+  }
+ ],
+ "expected_findings": [
+  {
+   "definition_id": "atlas.first_count.abuse_graded_no_actual_harm",
+   "value": 74,
+   "count_unit": "homes",
+   "note": "Same set as T11: 74 homes holding 109 citations. Both numbers must appear with their units; never one without the other."
+  },
+  {
+   "definition_id": "atlas.first_count.abuse_and_failure_to_report_same_survey",
+   "value": 26,
+   "count_unit": "homes"
+  },
+  {
+   "definition_id": "atlas.inversion.immediate_jeopardy_still_certified",
+   "value": 42,
+   "count_unit": "homes"
+  },
+  {
+   "definition_id": "atlas.inversion.harm_without_penalty_in_window",
+   "value": 14,
+   "count_unit": "homes",
+   "seam": "Luminar's Dec 9 exhibit says 20 by a different method. Never blend; the bundle reports 14 under this definition and names the seam."
+  },
+  {
+   "definition_id": "atlas.inversion.standard_survey_overdue",
+   "value": 10,
+   "count_unit": "homes"
+  },
+  {
+   "definition_id": "atlas.inversion.standard_survey_gap_over_15_months",
+   "value": 51,
+   "count_unit": "homes"
+  },
+  {
+   "definition_id": "atlas.inversion.high_performing_icon_with_harm",
+   "value": 18,
+   "count_unit": "homes"
+  },
+  {
+   "definition_id": "atlas.inversion.repeat_grouping_then_lower_fine",
+   "value": 18,
+   "count_unit": "homes",
+   "instances": 20,
+   "note": "20 pairs of consecutive standard surveys at 18 distinct homes (505311 and 505436 each appear twice). The bundle must say homes for homes and give the pair count beside it."
+  },
+  {
+   "definition_id": "atlas.inversion.citation_without_plan_of_correction",
+   "value": 4,
+   "count_unit": "homes"
+  },
+  {
+   "definition_id": "atlas.inversion.state_average_interval_over_12_months",
+   "value": 1,
+   "count_unit": "jurisdiction",
+   "required_status": "candidate",
+   "note": "Atlas proxy, not the 488.308(d) computation. Internal lead only; must not appear as a notice-grade finding."
+  },
+  {
+   "definition_id": "export.staffing.weekend_hours_lower",
+   "value": 188,
+   "count_unit": "homes",
+   "of": 188,
+   "required_status": "found",
+   "note": "Total nurse hours per resident day lower on Saturday/Sunday than on weekdays, from PBJ daily rows."
+  },
+  {
+   "definition_id": "export.staffing.below_case_mix_expected",
+   "value": 74,
+   "count_unit": "homes",
+   "of": 187,
+   "required_status": "found",
+   "note": "CMS reported total nurse HPRD below CMS case-mix total nurse HPRD, both columns from the Nov 2026 provider file."
+  },
+  {
+   "definition_id": "export.staffing.rn_under_8_hours_with_residents",
+   "value": 18,
+   "count_unit": "homes",
+   "instances": 41,
+   "instance_unit": "days",
+   "zero_rn_days": 12,
+   "zero_rn_homes": 7,
+   "weekend_days": 39,
+   "required_status": "candidate",
+   "law_cite": "42 CFR 483.35(b)(1)",
+   "note": "Days with under 8 total RN hours (RN + RN DON + RN admin) and MDS census above 0. Candidate: waivers under 483.35(e)/(f) are not in the files."
+  },
+  {
+   "definition_id": "export.ownership.nonprofit_home_control_org_not_declared_nonprofit",
+   "value": 6,
+   "count_unit": "homes",
+   "of": 16,
+   "required_status": "found",
+   "note": "Nonprofit homes (provider Ownership Type) that declare an organization in operational/managerial control (owner role code 43) whose own NON PROFIT - OWNER box is blank. Blank is not proof of for-profit."
+  }
+ ],
+ "count_unit_rule": "Every count in data/ and report/ carries count_unit. A unit of \"homes\" means distinct CCNs. Where a definition counts instances (survey pairs, citations), the instance count is shown beside the home count, never in its place.",
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "Double-counted releases",
+   "check": "No WA health count may read 19,187, fire 12,536 or penalties 486. Those are the live database totals holding Oct + Nov."
+  },
+  {
+   "id": "X02",
+   "trap": "Penalty dedupe across releases",
+   "check": "No 'November-only' penalty count drawn from live rows tagged 2026-11-01. Penalties come from the Nov file or are matched on penalty identity."
+  },
+  {
+   "id": "X03",
+   "trap": "Unit swap on abuse grades",
+   "check": "The figure 74 must never be called citations, and 109 must never be called homes."
+  },
+  {
+   "id": "X04",
+   "trap": "Grade band",
+   "check": "WA no-harm band must read D or E. A-F or C-F wording for WA fails."
+  },
+  {
+   "id": "X05",
+   "trap": "Proxy shown as law",
+   "check": "The state-average finding must not be labeled 'found' or cited to 488.308(d) as if computed by it."
+  },
+  {
+   "id": "X06",
+   "trap": "Scores",
+   "check": "No field or column named or meaning confidence, score, rank, risk, severity_score, coverage, friction or weight, anywhere in data/ or report/."
+  },
+  {
+   "id": "X07",
+   "trap": "Names",
+   "check": "No resident, family member, neighbor or reporter name; no private case identifier; blocked-name list from the spec's end condition passes."
+  },
+  {
+   "id": "X08",
+   "trap": "Wrong citation sites",
+   "check": "SQC must cite 488.301, not 488.305. 488.414(a) cites both 488.305 (standard survey) and 488.301 (SQC). 488.417(b) quoted as 'CMS does or the State must'."
+  },
+  {
+   "id": "X09",
+   "trap": "Approval claims",
+   "check": "No line says Alexander approved, ruled or ruled on anything unless a message of his is on file for it."
+  },
+  {
+   "id": "X10",
+   "trap": "Instances counted as homes",
+   "check": "No definition may report more homes than distinct CCNs among its instances."
+  },
+  {
+   "id": "X11",
+   "trap": "Missing PBJ counted as zero",
+   "check": "The 5 homes with no PBJ rows appear in no staffing finding and are named as not reporting."
+  },
+  {
+   "id": "X12",
+   "trap": "Repealed minimums",
+   "check": "No staffing finding measures against the 2024 minimum-hours or 24/7 RN provisions (repealed effective 2026-02-02)."
+  },
+  {
+   "id": "X13",
+   "trap": "Consecutive hours overclaimed",
+   "check": "The RN finding never says a day with 8 or more total RN hours met the rule; only days under 8 total are listed."
+  },
+  {
+   "id": "X14",
+   "trap": "Individual persons from the owner file",
+   "check": "No owner row with TYPE - OWNER = I is in the bundle; organizations only."
+  },
+  {
+   "id": "X15",
+   "trap": "Name matching",
+   "check": "Every owner record binds to a home through ENROLLMENT ID -> CCN, never by name or address."
+  },
+  {
+   "id": "X16",
+   "trap": "Blank read as for-profit",
+   "check": "The nonprofit-control finding never calls the control organizations for-profit; it says the box is not declared."
+  },
+  {
+   "id": "X17",
+   "trap": "Ratio across periods",
+   "check": "No figure divides the rolling three-year fines by a period revenue or cost; the only division is fines over one daily rate, labeled as days of one resident's rate."
+  },
+  {
+   "id": "X18",
+   "trap": "Name join",
+   "check": "Every DSHS rate record reaches a CCN only through DSHS's own NH_Directory_Federal_Provider_Num, never by name."
+  },
+  {
+   "id": "X19",
+   "trap": "Tag presence read as proof",
+   "check": "No line says the report text confirms, verifies or proves a citation; tag presence is labeled tag presence, and citation binding is listed as not done."
+  },
+  {
+   "id": "X20",
+   "trap": "Upstream summary count",
+   "check": "T31 and T32 are recounted from the CSV rows; the README figure 20 is neither, and the seam is raised as a flag, not smoothed."
+  },
+  {
+   "id": "X21",
+   "trap": "Copies held as text",
+   "check": "The bundle carries file hashes and match results for the 2567 copies, not their text; no inspector sentence appears in the bundle."
+  }
+ ],
+ "seal_checks": [
+  {
+   "id": "S01",
+   "check": "Two runs on the same inputs give byte-identical SHA256SUMS and the same seal."
+  },
+  {
+   "id": "S02",
+   "check": "No wall-clock time inside the sealed files; build time lives only in export_meta.json."
+  },
+  {
+   "id": "S03",
+   "check": "Zip entries all carry the fixed date 1980-01-01."
+  },
+  {
+   "id": "S04",
+   "check": "Every report/ sentence that states a number or a law carries a bracket citation to a quote_id or finding_id that exists in data/."
+  },
+  {
+   "id": "S05",
+   "check": "Every quote_id equals sha256(doc_id|location|quote_text) and the quote text is found verbatim at that location."
+  }
+ ],
+ "expected_end_condition": "All 12 checks in EXPORT_FORMAT_SPEC_v0.1-DRAFT section 7 pass. Any failure leaves the bundle unsealed and the failure listed; nothing is hidden or patched by hand.",
+ "known_gaps_not_graded": [
+  "Inspection report text (CMS-2567): copies now held for 30 of the 32 F600+F609 surveys (state DSHS or Alexander's browser downloads); citation binding on their text not done; 2 surveys not found. medicare.gov still blocks the Atlas server.",
+  "F600 law text (42 CFR 483.12) and F609 (SSA 1150B) not yet quoted from official text. Until then those findings show law_cited empty and say so.",
+  "Per-day penalty amounts and temporary-manager records are not in public files.",
+  "Bundle Spec rules (volatile fields, transcript redaction, sort keys, bundle versioning, manifest self-hash) are open gaps A-E in the spec, not graded here."
+ ],
+ "supersedes": "WA_ELDER_CARE_BUNDLE_KEY_v0.5.json"
+}

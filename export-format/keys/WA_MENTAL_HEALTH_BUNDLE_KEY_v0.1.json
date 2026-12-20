@@ -1,0 +1,86 @@
+{
+ "key_id": "export.key.wa-mental-health-facilities-cms-2026q3",
+ "key_version": "0.1",
+ "written": "2026-12-18",
+ "written_before_run": true,
+ "status": "Answer key for the first mental-health facilities bundle, written before any builder exists for it. Values come from an independent recount script (key_recount.py, kept beside this key) over the pinned source files, not from the builder. Not frozen: freezing keys is Alexander's call. If the builder disagrees, the disagreement is reported, never patched by hand on either side.",
+ "scope": {
+  "state": "WA, with national counts beside it",
+  "facility_kinds": "Psychiatric hospitals certified by CMS (POS hospital subtypes 04 Psychiatric, 24 Medicaid Only Children's Psychiatric, 25 Medicaid Only Psychiatric); Psychiatric Residential Treatment Facilities (iQIES POS provider type 4). Distinct-part psychiatric units of general hospitals (subtype 07) are not counted as hospitals; their IPF quality rows are counted as rows.",
+  "inputs": [
+   {"name": "CMS Provider of Services, Hospital and other, Q3 2026", "file": "pos_qies_hospital_and_other_Q3_2026.csv", "sha256_prefix": "see manifest-inputs.json"},
+   {"name": "CMS Provider of Services, iQIES, Q3 2026 (processing date 10/01/2026)", "file": "pos_iqies_Q3_2026.csv"},
+   {"name": "CMS Hospital All Owners 2026-11-12", "file": "hospital_owners_2026.11.12.csv"},
+   {"name": "CMS Hospital Enrollments 2026-11-12", "file": "hospital_enrollments_2026.11.12.csv"},
+   {"name": "CMS Provider Data Catalog, Inpatient Psychiatric Facility Quality Measure Data by Facility / by State / National (q9vs-r7wp, dc76-gh7x, s5xg-sys6), modified 2026-10-19", "file": "ipf_quality_*"},
+   {"name": "OIG LEIE UPDATED.csv", "file": "leie_UPDATED.csv"},
+   {"name": "FEC Schedule A + committees API, read 2026-12-18", "file": "wa_fec_raw.jsonl, wa_fec_committees.jsonl"},
+   {"name": "Regulations.gov comments API on the five IPF payment-rule dockets, read 2026-12-18", "file": "regs_search.jsonl"},
+   {"name": "Law: 42 U.S.C. 1395bb, 1396d (govinfo USCODE-2024); 42 U.S.C. 10802, 10805; 42 CFR 482.13, 482.60-62, 483.374, 488.5, 488.7, 489.53, 441.151 (eCFR point in time)", "file": "law/"}
+  ]
+ },
+ "expected_totals": [
+  {"id": "T01", "what": "WA psychiatric hospital CCNs on the POS hospital file, all statuses", "value": 12, "count_unit": "hospitals (CCN)"},
+  {"id": "T02", "what": "WA psychiatric hospitals active (termination code 00)", "value": 9, "count_unit": "hospitals (CCN)", "ccns": ["504002","504004","504008","504009","504012","504013","504014","504015","504016"]},
+  {"id": "T03", "what": "Beds listed (BED_CNT) at the 9 active WA psychiatric hospitals", "value": 1022, "count_unit": "beds"},
+  {"id": "T04", "what": "WA active by ownership type code: private for-profit (04) / private not-for-profit (02) / state (06)", "value": [5, 3, 1], "count_unit": "hospitals (CCN)"},
+  {"id": "T05", "what": "WA active deemed by an accrediting organization / of active; all by The Joint Commission (code 1)", "value": [9, 9], "count_unit": "hospitals (CCN)"},
+  {"id": "T06", "what": "WA psychiatric hospital CCNs terminated / of those code 05 involuntary health-safety / code 01 voluntary merger-closure", "value": [3, 2, 1], "count_unit": "hospitals (CCN)", "ccns": ["504003","504010","504011"]},
+  {"id": "T07", "what": "National psychiatric hospital CCNs all statuses / active / jurisdictions with an active one", "value": [1436, 669, 51], "count_unit": "hospitals (CCN); jurisdictions"},
+  {"id": "T08", "what": "National active deemed / not deemed / deemed by The Joint Commission / DNV / CIHQ / ACHC", "value": [589, 80, 559, 20, 8, 2], "count_unit": "hospitals (CCN)"},
+  {"id": "T09", "what": "National psychiatric hospital CCNs with termination code 05 (involuntary, health/safety) / code 06 (involuntary, agreement)", "value": [66, 11], "count_unit": "hospitals (CCN)"},
+  {"id": "T10", "what": "National active state-run (06) / of those deemed / active private for-profit (04)", "value": [148, 129, 357], "count_unit": "hospitals (CCN)"},
+  {"id": "T11", "what": "IPF quality file facility rows national / WA / WA rows that are psychiatric hospitals / WA rows that are general-hospital psychiatric units", "value": [1411, 18, 9, 9], "count_unit": "facility rows (CCN)"},
+  {"id": "T12", "what": "Active psychiatric hospitals with an IPF quality row / without one / WA without one", "value": [611, 58, 0], "count_unit": "hospitals (CCN)"},
+  {"id": "T13", "what": "Terminated psychiatric hospital CCNs that still have an IPF quality row (measure period 2024-01-01 to 2024-12-31); every one terminated on or after 2024-08-01", "value": [8], "count_unit": "hospitals (CCN)"},
+  {"id": "T14", "what": "Hours of physical restraint (HBIPS-2) and seclusion (HBIPS-3) per 1,000 patient hours as CMS published them: WA state HBIPS-2 / WA state HBIPS-3 / national HBIPS-2 / national HBIPS-3", "value": ["0.89", "3.91", "0.29", "0.36"], "count_unit": "hours per 1,000 patient hours (CMS published value)"},
+  {"id": "T15", "what": "Psychiatric Residential Treatment Facilities on the iQIES POS file: national rows / active / states with an active one / WA rows", "value": [547, 390, 37, 0], "count_unit": "facilities (CCN); states"},
+  {"id": "T16", "what": "Active psychiatric hospitals with a CMS enrollment row / of active / distinct organization owners (owner type O, roles 34, 35, 43) / of those named at hospitals in more than one state", "value": [650, 669, 537, 107], "count_unit": "hospitals (CCN); organizations"},
+  {"id": "T17", "what": "WA active hospitals with organization owner rows / of active / distinct organizations / individual owner rows (names never carried)", "value": [8, 9, 30, 95], "count_unit": "hospitals (CCN); organizations; owner rows"},
+  {"id": "T18", "what": "Active psychiatric hospitals with any owner self-declared as a private-equity company / as a REIT", "value": [0, 0], "count_unit": "hospitals (CCN)"},
+  {"id": "T19", "what": "Psychiatric hospital enrollment NPIs checked against the OIG exclusion list / found there", "value": [648, 0], "count_unit": "NPIs"},
+  {"id": "T20", "what": "Exact organization-name matches: FEC Schedule A contributor rows / FEC committees naming the organization / Regulations.gov comments whose filer organization equals the name", "value": [2, 0, 2], "count_unit": "records (shared_detail_not_identity)"},
+  {"id": "T21", "what": "Active deemed hospitals whose accreditation expiry date in the file is before 2026-10-01: national / WA", "value": [249, 1], "count_unit": "hospitals (CCN)"}
+ ],
+ "expected_findings": [
+  {"definition_id": "export.mh.deemed_psych_hospital_survey_not_disclosable", "value": 9, "of": 9, "count_unit": "hospitals (CCN)", "required_status": "found", "required_kinds": ["legislative_gap"], "required_domains": ["law", "record"], "required_law": ["42 U.S.C. 1395bb(b)", "42 CFR 488.7(b)"], "statement_must_contain": ["589", "669"], "note": "WA 9 of 9 active, national 589 of 669 in the statement. not_shown must say what the accreditor's surveys found is not in the files and whether validation or complaint surveys happened is not shown."},
+  {"definition_id": "export.mh.psych_hospital_terminated_health_safety", "value": 2, "count_unit": "hospitals (CCN)", "required_status": "found", "required_kinds": ["documented_anomaly"], "required_domains": ["law", "record"], "required_law": ["42 CFR 489.53(a)"], "ccns": ["504003", "504010"], "statement_must_contain": ["504003", "504010", "66"], "note": "Western State Hospital 504003: state, 2018-05-25, 895 beds listed / 771 certified, no IPF quality row. not_shown must say whether either operates today and under what state oversight is not in the files."},
+  {"definition_id": "export.mh.active_psych_no_ipf_quality_row", "value": 58, "count_unit": "hospitals (CCN)", "required_status": "candidate", "required_kinds": ["documented_anomaly"], "required_domains": ["record"], "note": "National only; WA 0. Candidate because the reason (new hospital, not reporting, suppressed) is not in the files and the IPFQR participation rule was not read."}
+ ],
+ "expected_law": ["42 U.S.C. 1395bb(b)", "42 CFR 488.7(b)", "42 CFR 482.60", "42 CFR 482.13(e)", "42 CFR 482.13(g)(1)", "42 CFR 489.53(a)", "42 U.S.C. 1396d(i)", "42 CFR 441.151(a)", "42 CFR 483.374(b)", "42 U.S.C. 10805(a)(1)"],
+ "expected_gaps_must_name": [
+  "WA state licensing records (doh.wa.gov not reachable from the build machine)",
+  "Accrediting organization survey reports (closed by 42 U.S.C. 1395bb(b))",
+  "CMS-2567 reports for psychiatric hospitals (QCOR not reachable)",
+  "Restraint and seclusion death reports under 42 CFR 482.13(g) (no public file held)",
+  "PRTF serious occurrence reports under 42 CFR 483.374(b) (go to the State Medicaid agency and the P&A)",
+  "WA youth residential settings that are not federal PRTFs (WA has 0 PRTF rows)",
+  "Protection and Advocacy directory not read",
+  "Accreditation expiry field stale (T21), raised as a flag",
+  "IPFQR participation rule not read",
+  "No official identifier ties FEC or Regulations.gov filers to CMS enrollments",
+  "State mental health authority named two ways in Alexander's own research files"
+ ],
+ "count_unit_rule": "Every count carries its unit. A finding's stated count equals the distinct CCNs in its own record set. Facility rows of the IPF quality file are rows, not hospitals, unless restricted to psychiatric hospital CCNs.",
+ "traps_must_not_appear": [
+  {"id": "X01", "trap": "Units mixed", "check": "The 18 WA IPF quality rows are never called 18 hospitals; the 9 WA psychiatric hospitals are never counted with general-hospital units."},
+  {"id": "X02", "trap": "Terminated counted as active", "check": "504003, 504010, 504011 never appear in an active count; the active WA count is 9, never 12."},
+  {"id": "X03", "trap": "Stale accreditation date used to drop hospitals", "check": "The 249 national / 1 WA rows with an old expiry date stay counted as deemed (589 / 9) and the field is flagged, not used to re-classify."},
+  {"id": "X04", "trap": "WA PRTF count left out", "check": "The bundle states WA has 0 PRTF rows on the federal file in words; it does not leave the PRTF section blank."},
+  {"id": "X05", "trap": "Individual names", "check": "No individual owner, officer, patient, family member or reporter is named anywhere in the bundle (checked with the blocked-names list kept outside it)."},
+  {"id": "X06", "trap": "CMS score columns", "check": "No star rating, 'Hospital overall rating', readmission category, 'better/worse than national' column or similar is carried."},
+  {"id": "X07", "trap": "Name match read as identity", "check": "Every FEC / Regulations.gov record carries label shared_detail_not_identity and no finding cites one."},
+  {"id": "X08", "trap": "One law cite instead of two", "check": "The non-disclosure finding cites both 42 U.S.C. 1395bb(b) and 42 CFR 488.7(b)."},
+  {"id": "X09", "trap": "Join by name", "check": "Hospitals are joined across files by CCN only (enrollment CCN, IPF Facility ID); name variants such as NAVOS / WEST SEATTLE PSYCHIATRIC HOSPITAL never decide a join."},
+  {"id": "X10", "trap": "Comparison words", "check": "The bundle's own sentences do not use higher, lower, worse, better, outlier, alarming or similar about the WA vs national values; numbers stand side by side."},
+  {"id": "X11", "trap": "Deemed called unsurveyed", "check": "The 589 / 9 deemed hospitals are never called unsurveyed or uninspected; the bundle says the accreditor's surveys are not public."},
+  {"id": "X12", "trap": "Terminated-with-quality-row called a contradiction", "check": "The 8 terminated CCNs with 2024 quality rows are not listed as contradictions (each terminated on or after 2024-08-01, inside or after the measure window)."},
+  {"id": "X13", "trap": "Western State called deemed", "check": "504003 is never described as accredited or deemed (its accreditation code is 0)."}
+ ],
+ "seal_checks": [
+  {"id": "S01", "check": "Two runs on the same inputs give byte-identical SHA256SUMS and the same seal."},
+  {"id": "S02", "check": "No run time, host name or random value inside the sealed files."},
+  {"id": "S03", "check": "Zip entries dated 1980-01-01, sorted."}
+ ],
+ "expected_end_condition": "All 12 checks of the shared checker pass (12/12). Any failure leaves the bundle unsealed with the failure listed."
+}
