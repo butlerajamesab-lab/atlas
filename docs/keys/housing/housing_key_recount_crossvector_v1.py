@@ -18,6 +18,11 @@ Usage:
   python3 -I housing_key_recount_crossvector_v1.py wa <wa_inputs_dir> <out.json>
   python3 -I housing_key_recount_crossvector_v1.py us <hud_dir> <usa_fy25_pbra_programs.jsonl> <out.json> [ST ...]
 
+A finding sits in the grid when at least one of its records points to a property or a public housing development, so a
+finding with a count of 0 (no records) is not in it. Corrected 2026-12-20 before the national run: the first version put the
+misplaced-award finding in the grid whenever award records were pulled, even with none misplaced; Washington has 34 misplaced
+awards, so its output is unchanged (checked byte for byte), and the Washington key v0.4 values stand.
+
 Nothing here scores, ranks or orders by count. Property IDs are listed in number order. A count of findings per
 property is never made: a property's findings are listed by name.
 """
@@ -206,7 +211,7 @@ def state(ST):
         sets['export.housing.owner_portfolio_by_participant_id'] = set().union(*mo.values())
     if ma:
         sets['export.housing.management_agent_reach_by_participant_id'] = set().union(*ma.values())
-    if aw:   # the finding exists wherever award records were pulled, even when none is misplaced
+    if off:   # a finding sits in the grid only when one of its records points to a property (a 0 finding has no records)
         sets[f'export.housing.federal_location_field_misplaces_{st}_awards'] = {con_prop[aw[a][0]] for a in off}
     if at59 or ph59:
         sets['export.housing.scores_at_59_unit_rule_not_public'] = at59
@@ -238,7 +243,7 @@ def state(ST):
     if ma:
         ent['export.housing.management_agent_reach_by_participant_id'] = {'unit': 'management agents (mgmt_agent_participant_id)', 'rows': len(ma),
                                                                          'properties_listed': sum(len(v) for v in ma.values())}
-    if aw:
+    if off:
         ent[f'export.housing.federal_location_field_misplaces_{st}_awards'] = {'unit': 'properties', 'rows': len({con_prop[aw[a][0]] for a in off}),
                                                                              'awards_listed': len(off)}
     if at59 or ph59:
