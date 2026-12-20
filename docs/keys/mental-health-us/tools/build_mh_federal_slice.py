@@ -67,8 +67,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.7.0'  # 0.7.0: one gap per slice and one in the roll-up naming the residential care settings a state contracts with for behavior support (WA bundle v18's layer; no federal file lists them), key v0.10; 0.6.0 kept beside this file. Before: 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.10 (atlas 66dae34; v0.9 at 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.8.0'  # 0.8.0: the hospital-by-hospital view (data/cross_vector.json, 11 cells per roster hospital, every blank saying why) in every slice and its sums in the roll-up, key v0.11; 0.7.0 kept beside this file. Before: 0.7.0: one gap per slice and one in the roll-up naming the residential care settings a state contracts with for behavior support (WA bundle v18's layer; no federal file lists them), key v0.10; 0.6.0 kept beside this file. Before: 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.11 (atlas 8e7ab42; v0.10 at 66dae34; v0.9 at 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -525,6 +525,13 @@ def gaps(b, st, types, missing=()):
                                          'and assisted living facilities with an expanded community services contract, and enhanced services facilities',
                                          [f'a count of residential care settings under behavior support contracts in {nm}'],
                                          f'{nm} Medicaid long-term care or behavioral health agency')
+    # 0.8.0 (key v0.11): the view's two prescriber cells need official-ID links this template does not build
+    links_item = (f"Official-ID links between prescribers and the hospitals in {nm} (a CMS reassignment row tying a prescriber's NPI to the organization that "
+                  "holds a hospital's enrollment) are not built in this version of the federal slices, so the two prescriber cells of the hospital-by-hospital "
+                  'view are blank, never zero')
+    if st == 'WA':
+        links_item += "; the Washington mental health bundle builds them for Washington's psychiatric hospitals"
+    G['links'] = b.gap('scope_limit', links_item, CV_LINKS_WHY, ['prescribers linked to each hospital by official ID', 'linked prescribers on the federal exclusion list, hospital by hospital'], CV_LINKS_WHERE)
     return G
 
 
@@ -681,6 +688,20 @@ def synopsis_slice(b, st, key_rec, GP, tvals, read):
              else f"- {nm}'s treatment directory listings: not read, because SAMHSA's guide gives no state ID for it. {GI('samhsanoread')}")
     if 'moneymiss' in GP:
         L.append(f"- Cost report amounts of the roster hospitals with no fiscal year 2024 report: unknown, not zero. {GI('moneymiss')}")
+    # 0.8.0 (key v0.11): section 6 and the cannot-show line for the prescriber links
+    n04_, n55_ = tvals['N04']['value'], tvals['N55']['value']
+    DP = f"[D:{S(b.doc_by_key['pos'])}]"
+    s6 = [f'- A hospital-by-hospital table sets 11 kinds of public record side by side for each of the {n04_[2]:,} hospitals on the roster, from beds and '
+          f'inspection citations to owners, cost reports and provider numbers, matched only by official IDs. {DP}',
+          '- Where this slice does not carry a source, the cell is blank and says why, never zero: ' + ('owners at the general hospitals with psychiatric units, ' if n04_[1] else '')
+          + "prescriber links and the state's protection and advocacy reports. " + (GI('unit_owners') + ' ' if n04_[1] else '') + GI('links') + ' ' + GI('pa_reports')]
+    if n55_[5]:
+        k5 = n55_[5]
+        s6.append(f"- {k5} psychiatric {pl(k5, 'hospital', 'hospitals')} on the roster {pl(k5, 'has', 'have')} no bed count on {pl(k5, 'its', 'their')} CMS "
+                  f"record; {pl(k5, 'that cell is', 'those cells are')} blank, never zero. {DP}")
+    i_ = L.index('## What public files cannot show')
+    L[i_:i_] = ['## 6. Hospital by hospital', ''] + s6 + ['']
+    L.append(f"- Prescribers linked to each hospital by official ID: these federal slices do not build the links yet. {GI('links')}")
     return _syn_check(L, key_rec['synopsis']['ban_numbers'], st)
 
 
@@ -741,7 +762,257 @@ def synopsis_rollup(b, KEY, GP, tvr):
          f"- The {N45[0]} rows that list another state, in that state's slice: they sit here only. {GI('samhsa_other')}",
          f"- Whether a state licensed each organization for the mental health care its provider code names: the code is what the organization entered. {GI('nppescode')}",
          f"- Residential care settings under state behavior support contracts: state sources, named in each slice. {GI('residential_support')}"]
+    # 0.8.0 (key v0.11): section 5 and the cannot-show line for the prescriber links
+    n58_ = V('N58'); DP = DI('pos')
+    s5 = [f'- Each of the 52 slices sets the same 11 kinds of public record side by side, hospital by hospital, for its roster: {n58_[0]:,} hospitals in all, '
+          f'{n58_[1]:,} psychiatric hospitals and {n58_[2]:,} general hospitals with psychiatric unit beds, matched only by official IDs. {DP}',
+          '- Where a slice does not carry a source, the cell is blank and says why, never zero: owners at the general hospitals with psychiatric units, prescriber '
+          f"links and each state's protection and advocacy reports. {GI('links')} {GI('state')}",
+          f'- {n58_[5]} psychiatric hospitals have no bed count on their CMS record; those cells are blank, never zero. {DP}']
+    i_ = L.index('## What public files cannot show')
+    L[i_:i_] = ['## 5. Hospital by hospital', ''] + s5 + ['']
+    L.append(f"- Prescribers linked to each hospital by official ID: the federal slices do not build the links yet. {GI('links')}")
     return _syn_check(L, KEY['rollup']['synopsis']['ban_numbers'], 'roll-up')
+
+
+# ── 0.8.0 (key v0.11): the hospital-by-hospital view (data/cross_vector.json), as WA bundle v19 seals it for Washington ──
+# Alexander 2026-12-20 18:31 UTC about the WA elder-care packet: "All lanes should be like this"; his standing rule of 2026-12-20 03:23 UTC:
+# what WA carries, every state carries. 11 cells per roster hospital, every cell citing its records; a cell whose source the slice does
+# not carry is blank (value None) with its reason and gap, never 0; a bed count the POS record leaves empty is blank on the record.
+CV_CELLS = [
+    ('beds', 'psychiatric beds listed in CMS POS (BED_CNT at a psychiatric hospital, PSYCH_UNIT_BED_CNT at a general hospital)'),
+    ('citations', 'QCOR citations (psychiatric hospital: citation rows; general hospital: whole-hospital count)'),
+    ('citations', 'QCOR restraint or seclusion citations (tags A0154 to A0214)'),
+    ('quality', 'rows in the CMS psychiatric quality file (IPFQR)'),
+    ('ownership', 'organization owners in the CMS owner file (distinct owner PAC IDs)'),
+    ('ownership', 'individual owners in the CMS owner file (distinct owner PAC IDs)'),
+    ('prescribers', 'prescribers linked by official ID (distinct NPIs)'),
+    ('exclusions', 'linked prescribers on the federal exclusion list (distinct NPIs)'),
+    ('money', 'FY2024 Medicare cost reports held (HCRIS)'),
+    ('oversight reports', "reports of the state's protection and advocacy system that name the hospital by its exact CMS name"),
+    ('provider numbers', "NPPES organization provider numbers in the slice's mental health population, tied to the hospital through a CMS enrollment row"),
+]
+CV_ZERO = {2: 'no citation row for this CCN in the QCOR extract',
+           3: 'no restraint or seclusion citation (A0154 to A0214) for this CCN in the QCOR extract',
+           4: 'no row for this CCN in the CMS psychiatric quality file',
+           5: 'no organization owner row for this CCN in the CMS owner file',
+           6: 'no individual owner row for this CCN in the CMS owner file',
+           9: 'no FY2024 cost report for this CCN in the HCRIS file',
+           11: "no CMS enrollment row for this CCN carries an NPI that is in the slice's NPPES mental health population"}
+CV_NC = {'owners': 'not carried: owner rows for the general hospitals with psychiatric unit beds are not in this slice',
+         'links': 'not built: official-ID links between prescribers and these hospitals are not built in this slice',
+         'pa': "not read: the reports of the state's protection and advocacy system are not read for this slice"}
+CV_BLANK = 'blank on the record: the CMS POS record of this hospital leaves its bed count empty'
+CV_P, CV_U, CV_WHOLE = [1, 2, 3, 4, 5, 6, 9, 11], [1, 2, 3, 4, 9, 11], (2, 3, 9)
+CV_DOCKEYS = {1: ['pos'], 2: ['qcor'], 3: ['qcor'], 4: ['ipf'], 5: ['own'], 6: ['own'], 9: ['hcris'], 11: ['nppes', 'enr']}
+CV_GAPKEY = {'owners': 'unit_owners', 'links': 'links', 'pa': 'pa_reports', 'findings': 'findings', 'qcor_whole_hospital': 'unitwhole',
+             'cost_report_whole_hospital': 'unitmoney'}
+CV_NOT_SHOWN = [
+    ('cause: two facts sitting side by side do not show that one led to the other', ['D:pos']),
+    ('whole hospital: at a general hospital, citations and cost reports are filed for the whole hospital, not the psychiatric unit alone',
+     ['G:qcor_whole_hospital', 'G:cost_report_whole_hospital']),
+    ('self-reported: rows in the CMS psychiatric quality file are what each hospital reports to CMS, unverified', ['D:ipf']),
+    ('not built: official-ID links between prescribers and these hospitals are not built in the federal slices, so the two prescriber cells are blank, never zero',
+     ['G:links']),
+    ("not carried: owner rows are not carried for the general hospitals with psychiatric unit beds, and the reports of the state's protection and advocacy "
+     'system are not read, so those cells are blank, never zero', ['G:owners', 'G:pa']),
+    ('findings: the finding definitions of the WA line are not run in the federal slices, so no hospital is shown in a finding', ['G:findings']),
+    ('counts: every cell is a count or a value as published; nothing is added up across cells and no hospital is put ahead of another', ['D:pos']),
+]
+CV_VECTORS = sorted({v for v, _ in CV_CELLS})
+CV_SEC = '## Cross-vector view: hospital by hospital (N53 to N55)'
+CV_INTRO = ('_Facts set beside each other, hospital by hospital. Nothing is added up across record types and no hospital is put ahead of another. '
+            'Every cell in data/cross_vector.json lists the records it comes from, and every blank says why._')
+CV_FIND = '- The finding definitions of the WA line are not run in this slice, so no hospital is shown in a finding.'
+CV_TH = '### Each hospital, cell by cell'
+CV_COLS = ['Beds', 'Citations', 'Restraint or seclusion', 'Quality rows', 'Owner organizations', 'Owner people', 'Linked prescribers',
+           'Linked prescribers excluded', 'Cost reports', 'Protection and advocacy reports', 'Provider numbers']
+CV_THDR = '| CCN | Hospital as CMS lists it | Kind | ' + ' | '.join(CV_COLS) + ' | Findings | Record |'
+CV_RSEC = '## Hospital by hospital, across the slices (N56 to N58)'
+CV_RINTRO = ('_The sums over the 52 slices of the hospital-by-hospital view each slice seals. Nothing is added up across record types and no hospital '
+             'or state is put ahead of another._')
+CV_RTABLES = '- Each slice prints its own table, hospital by hospital; the pinned slices above name each slice and its seal.'
+CV_SEC_BAN = re.compile(r'\b(rank(s|ed|ing)?|top|worst|best|most|least|higher|lower|caused|due to|as a result|more than any|fewer than any|score[sd]?)\b', re.I)
+CV_LINKS_WHY = ('the hospital-by-hospital view has a cell for prescribers tied to each hospital by official ID, and one for those of them on the federal '
+                'exclusion list; the federal slices carry the Part D prescribers and the hospitals, but not the CMS reassignment rows that tie the two')
+CV_LINKS_WHERE = 'CMS Revalidation Clinic Group Practice Reassignment file (national, data.cms.gov)'
+_cv_sha = lambda s: __import__('hashlib').sha256(s.encode('utf-8')).hexdigest()
+_cv_qn = lambda t: int(t[1:]) if t[:1] == 'A' and t[1:].isdigit() else -1
+
+
+def cv_rows(b, st, roster, GP):
+    """One row per roster hospital (CCN order), from this slice's own records; returns rows, N53, N54, N55."""
+    by = collections.defaultdict(list)
+    for r in b.records:
+        by[(r['stream'], r['entity_id'])].append(r)
+    one = lambda stream, c: by.get((stream, c), [])
+    org_npi = {r['entity_id']: r['record_id'] for r in b.records if r['stream'] == f'nppes_org_{st.lower()}_mh'}
+    psych = {r['entity_id']: r for r in b.records if r['stream'] == 'cms_pos_psych_hospital' and r['entity_id'] in roster}
+    unit = {r['entity_id']: r for r in b.records if r['stream'] == 'cms_pos_psych_unit_hospital' and r['entity_id'] in roster}
+    if set(psych) & set(unit) or set(psych) | set(unit) != set(roster):
+        raise core.BuildError(f'{st}: the view roster is not the POS psychiatric and unit hospitals')
+
+    def cell(n, value, rids):
+        v_, f_ = CV_CELLS[n - 1]
+        rids = sorted(set(rids))
+        if not rids and value != 0:
+            raise core.BuildError(f'{st}: a carried cell with no record must be 0 (cell {n})')
+        return {'vector': v_, 'field': f_, 'value': value, 'record_ids': rids, 'blank_reason': None if rids else CV_ZERO[n]}
+
+    def blank(n, why):
+        v_, f_ = CV_CELLS[n - 1]
+        return {'vector': v_, 'field': f_, 'value': None, 'record_ids': [], 'blank_reason': CV_NC[why], 'gap_id': GP[CV_GAPKEY[why]]}
+
+    rows = []
+    for c in sorted(roster):
+        is_p = c in psych
+        pos = psych[c] if is_p else unit[c]
+        bv = str(pos['fields']['BED_CNT' if is_p else 'PSYCH_UNIT_BED_CNT']).strip()
+        if bv == '':
+            cells = [{'vector': CV_CELLS[0][0], 'field': CV_CELLS[0][1], 'value': None, 'record_ids': [pos['record_id']], 'blank_reason': CV_BLANK}]
+        else:
+            cells = [cell(1, int(bv), [pos['record_id']])]
+        if is_p:
+            q = one('qcor_psych_citation', c)
+            rs = [r for r in q if 154 <= _cv_qn(r['fields']['Deficiency Tag']) <= 214]
+            cells += [cell(2, len(q), [r['record_id'] for r in q]), cell(3, len(rs), [r['record_id'] for r in rs])]
+        else:
+            q = one('qcor_unit_hospital_counts', c)
+            if len(q) != 1:
+                raise core.BuildError(f'{st} {c}: one QCOR count row expected')
+            cells += [cell(2, int(q[0]['fields']['Citations, whole hospital']), [q[0]['record_id']]),
+                      cell(3, int(q[0]['fields']['Restraint or seclusion citations (A0154 to A0214)']), [q[0]['record_id']])]
+        ipf_ = one('cms_ipf_quality_facility', c)
+        cells.append(cell(4, len(ipf_), [r['record_id'] for r in ipf_]))
+        if is_p:
+            oo, oi = one('cms_hospital_owner_org', c), one('cms_hospital_owner_individual', c)
+            cells.append(cell(5, len({r['fields']['ASSOCIATE ID - OWNER'] for r in oo}), [r['record_id'] for r in oo]))
+            cells.append(cell(6, len({r['fields']['ASSOCIATE ID - OWNER'] for r in oi}), [r['record_id'] for r in oi]))
+        else:
+            if one('cms_hospital_owner_org', c) or one('cms_hospital_owner_individual', c):
+                raise core.BuildError(f'{st} {c}: owner rows at a unit hospital')
+            cells += [blank(5, 'owners'), blank(6, 'owners')]
+        cells += [blank(7, 'links'), blank(8, 'links')]
+        hc = one('hcris_hosp_pharmacy_lines' if is_p else 'hcris_unit_hospital_cost_report_lines', c)
+        cells.append(cell(9, len(hc), [r['record_id'] for r in hc]))
+        cells.append(blank(10, 'pa'))
+        enr_ = [r for r in one('cms_hospital_enrollment' if is_p else 'cms_unit_hospital_enrollment', c) if r['fields']['NPI'] in org_npi]
+        tn = sorted({r['fields']['NPI'] for r in enr_})
+        cells.append(cell(11, len(tn), [r['record_id'] for r in enr_] + [org_npi[n_] for n_ in tn]))
+        rows.append({'view': 'hospital', 'view_id': _cv_sha('hospital|' + c), 'layer': 'L2', 'entity_id': c,
+                     'kind': 'psychiatric hospital' if is_p else 'general hospital with psychiatric unit beds',
+                     'name_as_listed': pos['fields']['FAC_NAME'], 'in_findings': [], 'finding_ids': [], 'cells': cells, '_pos': pos['record_id']})
+    P = [x for x in rows if x['kind'] == 'psychiatric hospital']
+    U = [x for x in rows if x['kind'] != 'psychiatric hospital']
+    above = lambda cl: isinstance(cl['value'], int) and cl['value'] > 0
+    n53 = [sum(1 for x in P if above(x['cells'][n - 1])) for n in CV_P]
+    n54 = [sum(1 for x in U if above(x['cells'][n - 1])) for n in CV_U]
+    n55 = [len(rows), len(P), len(U), len(rows) * len(CV_CELLS),
+           sum(1 for x in rows for cl in x['cells'] if cl['value'] is None and not cl['record_ids']),
+           sum(1 for x in rows for cl in x['cells'] if cl['value'] is None and cl['record_ids'])]
+    if n55[4] != len(P) * 3 + len(U) * 5:
+        raise core.BuildError(f'{st}: blank cells are not 3 per psychiatric hospital and 5 per unit hospital')
+    return rows, n53, n54, n55
+
+
+def cv_file(rows):
+    """data/cross_vector.json: the hospital rows, then the not_shown row."""
+    return [{k: v for k, v in x.items() if not k.startswith('_')} for x in rows] + [
+        {'view': 'not_shown', 'view_id': _cv_sha('view|not_shown'), 'layer': 'L4', 'not_shown': [t for t, _ in CV_NOT_SHOWN], 'vectors': CV_VECTORS}]
+
+
+def _cv_plural(n, one_, many):
+    return one_ if n == 1 else many
+
+
+def _cv_part_p(a, P):
+    return f'{a:,} of {P:,} psychiatric {_cv_plural(P, "hospital", "hospitals")}' if P else 'no psychiatric hospital on the roster'
+
+
+def _cv_part_u(v, U, whole):
+    if not U:
+        return 'no general hospital with psychiatric unit beds on the roster'
+    return f'{v:,} of {U:,} general {_cv_plural(U, "hospital", "hospitals")} with psychiatric unit beds' + (' (whole hospital, not the psychiatric unit alone)' if whole else '')
+
+
+def cv_cell_lines(b, P, U, n53, n54, n55, G, scope='this slice'):
+    """The report 01 cell lines with their codes; G maps owners / links / pa to gap ids (owners None in the roll-up)."""
+    pv, uv = dict(zip(CV_P, n53)), dict(zip(CV_U, n54))
+    dk = lambda n: [f'[D:{d}]' for d in sorted({S(b.doc_by_key[k]) for k in CV_DOCKEYS[n]})]
+    out = []
+    for n, (_, field) in enumerate(CV_CELLS, 1):
+        if n in (7, 8):
+            text, cites = f'not built in {scope}, for any hospital.', [f"[G:{S(G['links'])}]"]
+        elif n == 10:
+            text, cites = f'not read for {scope}, for any hospital.', ([f"[G:{S(G['pa'])}]"] if G.get('pa') else [])
+        elif n in (5, 6):
+            text = _cv_part_p(pv[n], P) + ('; general hospitals with psychiatric unit beds: not carried' if U else '') + '.'
+            cites = dk(n) + ([f"[G:{S(G['owners'])}]"] if (U and G.get('owners')) else [])
+        else:
+            text = _cv_part_p(pv[n], P) + '; ' + _cv_part_u(uv[n], U, n in CV_WHOLE)
+            if n == 1 and n55[5]:
+                text += f'; blank on the record at {n55[5]:,} psychiatric {_cv_plural(n55[5], "hospital", "hospitals")}'
+            text += '.'
+            cites = dk(n)
+        out.append(f'- {field}: {text}' + (' ' + ' '.join(cites) if cites else ''))
+    return out
+
+
+def cv_table_rows(rows):
+    out = []
+    for x in rows:
+        cells = []
+        for n, cl in enumerate(x['cells'], 1):
+            v = cl['value']
+            if v is not None:
+                cells.append(f'{v:,}')
+            elif n == 1 and cl['record_ids']:
+                cells.append('blank on the record')
+            elif n in (7, 8):
+                cells.append('not built')
+            elif n == 10:
+                cells.append('not read')
+            else:
+                cells.append('not carried')
+        out.append(f"| {x['entity_id']} | {x['name_as_listed']} | {x['kind']} | " + ' | '.join(cells) + f" | not run | [R:{S(x['_pos'])}] |")
+    return out
+
+
+def cv_section_slice(b, rows, n53, n54, n55, GP):
+    P, U = n55[1], n55[2]
+    G = {k: GP[v] for k, v in CV_GAPKEY.items()}
+    tok = {'D:pos': f"[D:{S(b.doc_by_key['pos'])}]", 'D:ipf': f"[D:{S(b.doc_by_key['ipf'])}]"}
+    tok.update({'G:' + k: f'[G:{S(v)}]' for k, v in G.items()})
+    L = ['', CV_SEC, '', CV_INTRO, '',
+         f"- data/cross_vector.json holds one row per roster hospital (N04): {n55[0]:,} rows of 11 cells, each cell with its value and the records it rests "
+         f"on, or the reason it is blank (N55). Records are matched by official IDs only: CCN, NPI and CMS enrollment and owner IDs. {tok['D:pos']}"]
+    L += cv_cell_lines(b, P, U, n53, n54, n55, G)
+    L.append(f"{CV_FIND} {tok['G:findings']}")
+    L += [f'- Not shown by this view: {t}. ' + ' '.join(tok[c] for c in cs) for t, cs in CV_NOT_SHOWN]
+    L += ['', CV_TH, '', CV_THDR, '|' + '---|' * 16] + cv_table_rows(rows)
+    bad = [l_ for l_ in L if l_.startswith('- ') and CV_SEC_BAN.search(re.sub(r'\[(?:Q|R|L|F|D|G|C):[^\]]+\]|\bN\d\d\b', ' ', l_))]
+    if bad:
+        raise core.BuildError(f'view section: a word that ranks or states a cause: {bad[0][:80]}')
+    return L
+
+
+def cv_section_rollup(b, n56, n57, n58, GP):
+    D_ = lambda k: f"[D:{S(b.doc_by_key[k])}]"
+    G = {'links': GP['links'], 'pa': GP['state'], 'owners': None}   # the roll-up holds no owners gap: its owner lines cite the owner file only
+    cites = {0: [D_('pos')], 1: [D_('qcor'), D_('hcris')], 2: [D_('ipf')], 3: [f"[G:{S(GP['links'])}]"], 4: [D_('own'), f"[G:{S(GP['state'])}]"],
+             5: [D_('pos')], 6: [D_('pos')]}
+    L = ['', CV_RSEC, '', CV_RINTRO, '',
+         f"- Each slice's data/cross_vector.json holds one row per roster hospital, 11 cells each; across the 52 slices: {n58[0]:,} rows, {n58[1]:,} psychiatric "
+         f'hospitals and {n58[2]:,} general hospitals with psychiatric unit beds, {n58[3]:,} cells, {n58[4]:,} blank because their source is not carried, built or '
+         f"read, and {n58[5]:,} blank on the record (N58). {D_('pos')}"]
+    L += cv_cell_lines(b, n58[1], n58[2], n56, n57, n58, G, scope='the federal slices')
+    L.append(f"{CV_RTABLES} {D_('pos')}")
+    L += [f'- Not shown by this view: {t}. ' + ' '.join(cites[i]) for i, (t, _) in enumerate(CV_NOT_SHOWN)]
+    bad = [l_ for l_ in L if l_.startswith('- ') and CV_SEC_BAN.search(re.sub(r'\[(?:Q|R|L|F|D|G|C):[^\]]+\]|\bN\d\d\b', ' ', l_))]
+    if bad:
+        raise core.BuildError(f'roll-up view section: a word that ranks or states a cause: {bad[0][:80]}')
+    return L
+
 
 
 def build_state(st, QC, PDB, key_rec):
@@ -994,6 +1265,25 @@ def build_state(st, QC, PDB, key_rec):
       f"(NUCC: {'; '.join(' '.join(x for x in (NUCC[c]['Classification'].strip(), NUCC[c]['Specialization'].strip()) if x) for c in ORG_LEFT)}); counted under each such code they hold; in no other total",
       [ORG_LEFT_N[st].get(c, 0) for c in ORG_LEFT], 'organization provider numbers (NPI) per code',
       "residential treatment for developmental or physical disability and substance use rehabilitation are not mental health codes in NUCC's own names", ['nppes', 'nucc'])
+    GP = gaps(b, st, types, missing)
+    # 0.8.0 (key v0.11): the hospital-by-hospital view over the roster; N53 to N55 are the last totals
+    CV, n53, n54, n55 = cv_rows(b, st, set(roster), GP)
+    T('N53', f"Hospital-by-hospital view (data/cross_vector.json): of the {n55[1]} active psychiatric hospitals on the roster (N04), those with a value above "
+      'zero in each of the 8 cells carried for them, in cell order: beds / QCOR citations / restraint or seclusion citations / rows in the CMS psychiatric '
+      'quality file / organization owners / individual owners / FY2024 cost reports / NPPES organization provider numbers tied through an enrollment row; '
+      'the two prescriber-link cells and the protection and advocacy cell are not carried and stay blank, never zero',
+      n53, 'psychiatric hospitals (CCN) per cell', 'a cell counts when its value is above zero; the values and the records behind them are in data/cross_vector.json',
+      ['pos', 'qcor', 'ipf', 'own', 'hcris', 'nppes', 'enr'])
+    T('N54', f"Hospital-by-hospital view: of the {n55[2]} general hospitals with psychiatric unit beds on the roster (N04), those with a value above zero in "
+      'each of the 6 cells carried for them, in cell order: beds / QCOR citations / restraint or seclusion citations / rows in the CMS psychiatric quality '
+      'file / FY2024 cost reports / NPPES organization provider numbers tied through an enrollment row; at a general hospital the citations and cost reports '
+      'cover the whole hospital, not the psychiatric unit alone; owners, prescriber links and protection and advocacy reports are not carried for them and '
+      'stay blank, never zero',
+      n54, 'general hospitals with psychiatric unit beds (CCN) per cell',
+      'a cell counts when its value is above zero', ['pos', 'qcor', 'ipf', 'hcris', 'nppes', 'enr'])
+    T('N55', 'Hospital-by-hospital view: hospital rows / psychiatric hospitals / general hospitals with psychiatric unit beds / cells / cells blank because '
+      'their source is not carried, built or read / cells blank on the record (a bed count the CMS POS record leaves empty)',
+      n55, 'rows; hospitals (CCN); hospitals (CCN); cells; cells; cells', 'counted from data/cross_vector.json; a blank cell is never counted as zero', ['pos'])
     # sanity against the key's recount (the build stops rather than seal a slice the key disagrees with)
     tv = {t_['id']: t_['value'] for t_ in b.totals}
     want = {k.split('_')[0]: v for k, v in key_rec.items() if re.match(r'N\d\d_', k)}
@@ -1001,7 +1291,6 @@ def build_state(st, QC, PDB, key_rec):
     if diff:
         raise core.BuildError(f'{st}: totals differ from the key recount: {diff}')
 
-    GP = gaps(b, st, types, missing)
 
     # ── reports ──
     tvals = {t_['id']: t_ for t_ in b.totals}
@@ -1172,15 +1461,18 @@ def build_state(st, QC, PDB, key_rec):
                        f"{b.rec_by_id[rid_]['fields']['ENROLLMENT ID']} | {RI(R_org[npi_])} {RI(rid_)} |")
     else:
         r01.append(f"- No CMS hospital enrollment row in these files carries both an N46 NPI and a roster CCN in {nm}, so the provider_number spine has no rows here. {DI('enr')} {DI('nppes')}")
+    r01 += cv_section_slice(b, CV, n53, n54, n55, GP)   # 0.8.0 (key v0.11)
     r01 += ['', '## Document index', '']
     for d in sorted(b.documents, key=lambda x: x['doc_id']):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     r02 = ['# 02. Findings', '', f"- No finding definition is run in this version of the federal slice. {GI(GP['findings'])}"]
     # key v0.7: the first line keeps citing the smallest gap v5 carried (report 03 without the new gap line equals v5's)
     # key v0.10: and not the residential_support gap either (report 03's first line is v6's)
-    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions are listed in this slice. ' + GI(min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['residential_support']))), '']
+    r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions are listed in this slice. ' + GI(min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['residential_support'], GP['links']))), '']
     if GP['residential_support'] != key_rec['residential_support_v0.10']['gap_id']:
         raise core.BuildError(f'{st}: the residential_support gap is not the one key v0.10 pins')
+    if GP['links'] != key_rec['prescriber_links_v0.11']['gap_id']:
+        raise core.BuildError(f'{st}: the prescriber-links gap is not the one key v0.11 pins')
     for g in sorted(b.gaps, key=lambda g: g['gap_id']):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in this version, so the packet is empty. {GI(GP['findings'])}"]
@@ -1245,9 +1537,10 @@ def build_state(st, QC, PDB, key_rec):
         raise core.BuildError('directory spine rows differ from N42')
     if sum(1 for x in sp_rows if x['spine_id'] == 'provider_number') != tv['N47'][0]:
         raise core.BuildError('provider_number spine rows differ from N47')
+    parts['data/cross_vector.json'] = cv_file(CV)   # 0.8.0 (key v0.11)
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    # 0.7.0 (key v0.10): a -v7 slice supersedes the -v6 slice the key pins in unchanged_from_v6
-    PV = key_rec['unchanged_from_v6']
+    # 0.8.0 (key v0.11): a -v8 slice supersedes the -v7 slice the key pins in unchanged_from_v7
+    PV = key_rec['unchanged_from_v7']
     prev = PV['bundle']
     import hashlib
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
@@ -1255,6 +1548,7 @@ def build_state(st, QC, PDB, key_rec):
         raise core.BuildError(f'{st}: the previous slice found is not the one the key pins')
     sup = f"{prev} (seal {prev_seal})"
     res = b.write(out, reports, {'answer_key': KEY_NOTE, 'jurisdiction': st, 'supersedes': sup,
+                                 'cross_vector_note': 'data/cross_vector.json (v8, key v0.11): one row per roster hospital with 11 cells side by side, each citing its records or saying why it is blank (never zero), then what the view cannot show; the federal slices state no findings. N53 to N55 count it.',
                                  'slice_note': f"One slice of the US mental health federal slices (one per jurisdiction, same template); the national roll-up {KEY['rollup']['bundle_name']} pins every slice seal. "
                                                'Explorer files from export-format/tools/slice_parts.py: data/slim_index.json (domain mental_health, jurisdiction), data/spine.json (ownership by owner associate ID; exclusions by NPI; '
                                                'money by CCN: FY2024 hospital cost reports, those of general hospitals labeled whole_hospital_not_psych_unit; directory by CCN: admin address matches between a SAMHSA listing '
@@ -1371,8 +1665,29 @@ def build_rollup(slices_parent, PDB, KEY):
       n51, 'rows; provider numbers (NPI); hospitals (CCN)', 'carried in the slices, not here', ['nppes', 'enr'])
     T('N52', 'Provider numbers carried here, by practice location state field as written', dict(sorted(collections.Counter(f_['Provider Business Practice Location Address State Name'] for f_, _ in ORG_OUT.values()).items())),
       'organization provider numbers (NPI)', 'Provider Business Practice Location Address State Name not one of the 52 jurisdiction codes; read as written', ['nppes'])
+    # 0.8.0 (key v0.11): N56 to N58, the sums of N53 to N55 recounted from each pinned slice's data/cross_vector.json
+    n56, n57, n58 = [0] * len(CV_P), [0] * len(CV_U), [0] * 6
+    for p in pins:
+        sb = os.path.join(slices_parent, p['bundle'], 'bundle')
+        hosp = [x for x in json.load(open(os.path.join(sb, 'data', 'cross_vector.json'), encoding='utf-8')) if x['view'] == 'hospital']
+        Pp = [x for x in hosp if x['kind'] == 'psychiatric hospital']; Uu = [x for x in hosp if x['kind'] != 'psychiatric hospital']
+        ab = lambda cl: isinstance(cl['value'], int) and cl['value'] > 0
+        a53 = [sum(1 for x in Pp if ab(x['cells'][n - 1])) for n in CV_P]; a54 = [sum(1 for x in Uu if ab(x['cells'][n - 1])) for n in CV_U]
+        a55 = [len(hosp), len(Pp), len(Uu), sum(len(x['cells']) for x in hosp), sum(1 for x in hosp for cl in x['cells'] if cl['value'] is None and not cl['record_ids']),
+               sum(1 for x in hosp for cl in x['cells'] if cl['value'] is None and cl['record_ids'])]
+        mt = {t_['id']: t_['value'] for t_ in json.load(open(os.path.join(sb, 'manifest.json'), encoding='utf-8'))['totals']}
+        if [mt.get('N53'), mt.get('N54'), mt.get('N55')] != [a53, a54, a55]:
+            raise core.BuildError(f"roll-up: slice {p['jurisdiction']}: its view does not recount to its N53 to N55")
+        n56 = [x + y for x, y in zip(n56, a53)]; n57 = [x + y for x, y in zip(n57, a54)]; n58 = [x + y for x, y in zip(n58, a55)]
+    T('N56', 'Hospital-by-hospital view, summed over the 52 pinned slices: psychiatric hospitals with a value above zero in each of the 8 cells carried for them (N53)',
+      n56, 'psychiatric hospitals (CCN) per cell', "element-wise sum of N53 over the slices, recounted from each slice's data/cross_vector.json", ['pos'])
+    T('N57', 'Hospital-by-hospital view, summed over the 52 pinned slices: general hospitals with psychiatric unit beds with a value above zero in each of the 6 cells carried for them (N54)',
+      n57, 'general hospitals with psychiatric unit beds (CCN) per cell', "element-wise sum of N54 over the slices, recounted from each slice's data/cross_vector.json", ['pos'])
+    T('N58', 'Hospital-by-hospital view, summed over the 52 pinned slices: hospital rows / psychiatric hospitals / general hospitals with psychiatric unit beds / cells / '
+      'cells blank because their source is not carried, built or read / cells blank on the record (N55)',
+      n58, 'rows; hospitals (CCN); hospitals (CCN); cells; cells; cells', "element-wise sum of N55 over the slices, recounted from each slice's data/cross_vector.json", ['pos'])
     _rw = {k.split('_')[0]: v for k, v in RU['national'].items() if re.match(r'N\d\d_', k)}
-    _rd = {t_['id']: (t_['value'], _rw.get(t_['id'])) for t_ in b.totals if t_['id'] in ('N37', 'N38', 'N39', 'N40', 'N43', 'N44', 'N45', 'N50', 'N51', 'N52') and t_['value'] != _rw.get(t_['id'])}
+    _rd = {t_['id']: (t_['value'], _rw.get(t_['id'])) for t_ in b.totals if t_['id'] in ('N37', 'N38', 'N39', 'N40', 'N43', 'N44', 'N45', 'N50', 'N51', 'N52', 'N56', 'N57', 'N58') and t_['value'] != _rw.get(t_['id'])}
     if _rd:
         raise core.BuildError(f'roll-up money and directory totals differ from the key: {_rd}')
     GP = {}
@@ -1400,6 +1715,11 @@ def build_rollup(slices_parent, PDB, KEY):
                                       "each state's Medicaid long-term care or behavioral health agency")
     if GP['residential_support'] != RU['residential_support_v0.10']['gap_id']:
         raise core.BuildError('roll-up: the residential_support gap is not the one key v0.10 pins')
+    GP['links'] = b.gap('scope_limit', "Official-ID links between prescribers and the hospitals are not built in the federal slices; each slice names this for its "
+                        "jurisdiction, and the Washington mental health bundle builds them for Washington's psychiatric hospitals",
+                        CV_LINKS_WHY, ['a national count of prescribers tied to these hospitals by official ID'], CV_LINKS_WHERE)
+    if GP['links'] != RU['prescriber_links_v0.11']['gap_id']:
+        raise core.BuildError('roll-up: the prescriber-links gap is not the one key v0.11 pins')
     tline = lambda t_: f"- {t_['id']}. {t_['what']}: {fmtv(t_['value']) if not isinstance(t_['value'], dict) else ', '.join(f'{k} {v}' for k, v in t_['value'].items()) or 'none'} {t_['count_unit']}. Rule: {t_['rule']}. " + ' '.join(f'[D:{S(d)}]' for d in t_['doc_ids'])
     r01 = ['# 01. The record', '', '_United States roll-up of the mental health federal slices: national totals, one pinned seal per jurisdiction, and the prescribers whose Part D state has no slice. '
            'No facility rows are carried here, so nothing is counted twice beside the slices. Nothing here is graded, and nothing is put in order by its count._', '', '## Totals', '']
@@ -1429,12 +1749,13 @@ def build_rollup(slices_parent, PDB, KEY):
         f_ = ORG_OUT[n_][0]
         r01.append(f"| {n_} | {f_['Provider Organization Name (Legal Business Name)']} | {f_['Provider Business Practice Location Address State Name']} | "
                    f"{f_['Provider Business Practice Location Address City Name']} | {RI(R_po[n_])} {DI('nppes')} |")
+    r01 += cv_section_rollup(b, n56, n57, n58, GP)   # 0.8.0 (key v0.11)
     r01 += ['', '## Document index', '']
     for d in sorted(b.documents, key=lambda x: x['doc_id']):
         r01.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}; {d['source_url']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     r02 = ['# 02. Findings', '', f"- No finding definition is run in the roll-up. {GI(GP['state'])}"]
     # key v0.8: the first line keeps citing the state-sources gap, the smallest gap v5 carried
-    first_ = min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['nppes_not_placed'], GP['residential_support']))
+    first_ = min(g['gap_id'] for g in b.gaps if g['gap_id'] not in (GP['nppescode'], GP['nppes_not_placed'], GP['residential_support'], GP['links']))
     if first_ != GP['state']:
         raise core.BuildError('roll-up report 03: the smallest v5 gap is not the state-sources gap')
     r03 = ['# 03. Gaps and conflicts', '', '- 0 contradictions. ' + GI(GP['state']), '']
@@ -1442,7 +1763,7 @@ def build_rollup(slices_parent, PDB, KEY):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
-    PV = RU['unchanged_from_v6']   # 0.7.0 (key v0.10): -v7 supersedes the pinned -v6 roll-up
+    PV = RU['unchanged_from_v7']   # 0.8.0 (key v0.11): -v8 supersedes the pinned -v7 roll-up
     prev = PV['bundle']
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
     if prev_seal != PV['seal']:
@@ -1450,13 +1771,14 @@ def build_rollup(slices_parent, PDB, KEY):
     r00 = synopsis_rollup(b, KEY, GP, tvr={t_['id']: t_ for t_ in b.totals})
     return b.write(out, {'report/00-synopsis.md': r00, 'report/01-record.md': r01, 'report/02-findings.md': r02, 'report/03-gaps-and-conflicts.md': r03, 'report/04-findings-packet.md': r04},
                    {'answer_key': KEY_NOTE, 'pins': pins, 'supersedes': f'{prev} (seal {prev_seal})',
+                    'cross_vector_note': "N56 to N58 (v8, key v0.11) sum the hospital-by-hospital views the 52 pinned slices seal; each slice holds its own data/cross_vector.json.",
                     'rollup_note': 'Pins one sealed slice per jurisdiction (seal = sha256 of the slice SHA256SUMS), listed under pins in this manifest. Carries national totals, the prescribers whose Part D state is not a slice jurisdiction and the NPPES organization provider numbers whose practice location state field is not a jurisdiction code; no facility rows.'})
 
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.10':
-        raise core.BuildError('builder 0.7.0 runs against key v0.10 only')
+    if KEY['version'] != '0.11':
+        raise core.BuildError('builder 0.8.0 runs against key v0.11 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)
