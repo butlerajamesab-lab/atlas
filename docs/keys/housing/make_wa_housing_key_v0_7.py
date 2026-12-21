@@ -25,6 +25,7 @@ fmt = dict(named=f(d['named']['value']), counted=f(d['counted_not_named']['value
            resid=f(d['counted_not_named']['of_which_the_sale_principal_use_reads_residential']), sam_rows=f(sam['hud_individual_rows']),
            court_named=f(c['named']), court_counted=f(sum(v for k, v in c.items() if k.startswith('counted_'))),
            small_named=f(d['complexes_under_5_units']['with_a_name']), small_blank=f(d['complexes_under_5_units']['blank']), screen=sam['marker_screen'])
+fmt.update(sam_named=f(sam['by_state'][X.ST]['named']), sam_held=f(sam['by_state'][X.ST]['held_back_by_the_marker_screen']))
 
 # what the recount must agree with in key v0.6 before anything is added (the two keys read the same raw files)
 T = {t['id']: t for t in K['expected_totals']}
@@ -135,7 +136,23 @@ K['every_state_note_v0_7'] = ("Washington is the proof set (Alexander, 2026-12-2
                               "per-city work. Board members and officers come after, from sources with an official ID where one exists (SAM.gov entity registrations "
                               "by UEI) and labeled name-only where none does (IRS Form 990 Part VII).")
 
-# carry check: everything of v0.6 is unchanged except the lines restated above, each listed in restated_from_v0_6
+# amended before any build (2026-12-21): two expectations carried from earlier keys that the names layer itself changes; see key_items_names.AMENDED
+t31 = next(t for t in K['expected_totals'] if t['id'] == 'T31')
+assert t31['split']['complex_name_withheld_under_5_units'] == d['complexes_under_5_units']['with_a_name']
+t31['split']['complex_name_withheld_under_5_units'] = 0
+f9 = next(x for x in K['expected_findings'] if x['definition_id'] == 'export.housing.hud_excluded_firms_on_exclusion_list')
+xs = sam['by_state'][X.ST]
+assert f9.pop('individuals_counted_not_named') == xs['rows'] == xs['named'] + xs['held_back_by_the_marker_screen']
+f9['individuals_named'] = xs['named']
+f9['individuals_held_back_by_the_marker_screen'] = xs['held_back_by_the_marker_screen']
+f9['note'] = X.F9_NOTE
+K['amended_before_any_build'] = {
+    'rule': ("An answer key is written before the build it grades. This key was first committed in atlas 5ae3d1e. The lines below were corrected after that commit and "
+             "before any build ran against the key; each fault was found while the builder was being written, none from a build's output. The first text is in git "
+             "history."),
+    'items': [{k: (v.format(**fmt) if isinstance(v, str) else v) for k, v in a.items()} for a in X.AMENDED]}
+
+# carry check: everything of v0.6 is unchanged except the lines restated above, each listed in restated_from_v0_6 or amended_before_any_build
 def strip(k):
     k = json.loads(json.dumps(k))
     for key in ('key_version', 'written', 'status', 'expected_end_condition'):
@@ -146,7 +163,19 @@ changed = sorted(key for key in a if a[key] != b.get(key))
 allowed = {'scope', 'expected_totals', 'expected_findings', 'expected_gaps_must_name', 'privacy_rules', 'traps_must_not_appear', 'synopsis', 'expected_entity_tables',
            'packet_format', 'expected_cross_vector'}
 assert set(changed) <= allowed, changed
-assert b['expected_totals'][:len(a['expected_totals'])] == a['expected_totals'] and b['expected_findings'][:len(a['expected_findings'])] == a['expected_findings']
+def same_but(old, new, ident, id_field, allowed_fields):
+    """Every carried item equals its v0.6 text, except the named fields of the one amended item."""
+    for o, n in zip(old, new):
+        if o == n:
+            continue
+        assert o[id_field] == ident, o[id_field]
+        diff = {k for k in set(o) | set(n) if o.get(k) != n.get(k)}
+        assert diff <= allowed_fields, diff
+same_but(a['expected_totals'], b['expected_totals'], 'T31', 'id', {'split'})
+t31a = next(t for t in a['expected_totals'] if t['id'] == 'T31')
+assert {k: v for k, v in t31a['split'].items() if k != 'complex_name_withheld_under_5_units'} == {k: v for k, v in t31['split'].items() if k != 'complex_name_withheld_under_5_units'}
+same_but(a['expected_findings'], b['expected_findings'], 'export.housing.hud_excluded_firms_on_exclusion_list', 'definition_id',
+         {'individuals_counted_not_named', 'individuals_named', 'individuals_held_back_by_the_marker_screen', 'note'})
 ta = {t['id']: t for t in a['traps_must_not_appear']}
 for t in b['traps_must_not_appear'][:len(a['traps_must_not_appear'])]:
     assert t == ta[t['id']] or t['id'] in X.TRAP_RESTATED, t['id']

@@ -90,8 +90,31 @@ FIELDS_KEPT = {
                                            "key, and the three fields the rule read (JURIS, the plaintiff reading, the cited section). The docket number is on the case "
                                            "record already (United States plaintiff)."),
 }
-CHANGED_RECORDS = ("One field of existing records changes: county_apartment_complex gains the complex name for complexes of fewer than 5 units ({small_named} records; "
-                   "{small_blank} such complexes have no name on the county file). Every other record of the fifth version is unchanged.")
+CHANGED_RECORDS = ("Two fields of existing records change: on the {small_named} county_apartment_complex records of complexes of fewer than 5 units that have a name, "
+                   "complex_name is filled and complex_name_withheld_under_5_units reads false ({small_blank} such complexes have no name on the county file). Every "
+                   "other record of the fifth version is unchanged.")
+
+# Amended 2026-12-21 about 11:00 UTC, before any build against this key. Two faults in the key as first committed (atlas 5ae3d1e) were found while the builder was
+# being written. Each is restated openly in the key under amended_before_any_build; the first text stays in git history.
+AMENDED = [
+    {'id': 'T31_SPLIT_NAMES_WITHHELD', 'on': '2026-12-21', 'found': 'while writing builder 0.8.0, before any build',
+     'fault': ("The key carried T31 from v0.6 unchanged, with complex_name_withheld_under_5_units = {small_named}, while the same key says the sixth version carries those "
+               "names (streams_v0_7.changed_records, T50). Both cannot hold."),
+     'v0_7_as_first_committed': "T31.split.complex_name_withheld_under_5_units = {small_named}",
+     'v0_7_amended': "T31.split.complex_name_withheld_under_5_units = 0 in the sixth version (no name is withheld); the {small_named} now carried are T50's "
+                     "complexes_under_5_units_with_a_name. Every other value of T31 is unchanged. Graded against the fifth version, key v0.6 still expects {small_named}."},
+    {'id': 'F9_INDIVIDUALS_FIELD', 'on': '2026-12-21', 'found': 'while writing builder 0.8.0, before any build',
+     'fault': ("The key carried the expected finding on HUD exclusions from v0.5 unchanged, with the field individuals_counted_not_named = {sam_named} and a note that "
+               "individuals are counted, never named, while decided_names and T47 say the sixth version names them. Both cannot hold."),
+     'v0_7_as_first_committed': "expected finding hud_excluded_firms_on_exclusion_list: individuals_counted_not_named = {sam_named}",
+     'v0_7_amended': "the same finding carries individuals_named = {sam_named} and individuals_held_back_by_the_marker_screen = {sam_held}, and no "
+                     "individuals_counted_not_named field; its statement and its not-shown line say the individuals are named by SAM Number. Its value (firms and special "
+                     "entities), unit, status, domains, law and visibility are unchanged. Because the statement changes, the finding's ID changes; that is the one "
+                     "finding of the fifth version restated in the sixth."},
+]
+F9_NOTE = ("Firms and special entities named as SAM lists them, with type, program and dates; individuals HUD excluded are named by SAM Number in "
+           "sam_hud_excluded_individual (T47), unless a row's own text marks a tenant or assistance recipient (held back and counted; 0 rows). not_shown must say why "
+           "each was excluded is not in the extract, that ended exclusions are absent, and that no official ID ties a SAM firm to a HUD participant ID.")
 
 RULES = {
     'deed_party_kind': ("organization: key v0.6's deed-party organization rule, unchanged. Otherwise trust: a token TRUST, TRUSTEE, TRUSTEES, TTEE or TTEES. Otherwise "

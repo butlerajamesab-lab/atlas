@@ -531,7 +531,7 @@
     "address_with_zip": 7930,
     "address_without_zip": 795,
     "complex_name_blank": 1181,
-    "complex_name_withheld_under_5_units": 1045
+    "complex_name_withheld_under_5_units": 0
    },
    "detail": {
     "by_present_use": {
@@ -1791,7 +1791,6 @@
    "definition_id": "export.housing.hud_excluded_firms_on_exclusion_list",
    "value": 5,
    "count_unit": "exclusion records (SAM Number)",
-   "individuals_counted_not_named": 12,
    "required_status": "found",
    "required_domains": [
     "law",
@@ -1807,7 +1806,9 @@
     "5",
     "12"
    ],
-   "note": "Firms and special entities named as SAM lists them, with type, program and dates; individuals counted, never named, with the reason (2 CFR 2424.995(h) and 2424.1017 let subsidized tenants be excluded). not_shown must say why each was excluded is not in the extract, that ended exclusions are absent, and that no official ID ties a SAM firm to a HUD participant ID."
+   "note": "Firms and special entities named as SAM lists them, with type, program and dates; individuals HUD excluded are named by SAM Number in sam_hud_excluded_individual (T47), unless a row's own text marks a tenant or assistance recipient (held back and counted; 0 rows). not_shown must say why each was excluded is not in the extract, that ended exclusions are absent, and that no official ID ties a SAM firm to a HUD participant ID.",
+   "individuals_named": 12,
+   "individuals_held_back_by_the_marker_screen": 0
   },
   {
    "definition_id": "export.housing.federal_443_civil_rights_cases",
@@ -4107,7 +4108,7 @@
    "sam_hud_exclusion_notes": "SAM Number, Cross-Reference and Additional Comments as listed (the firm's other columns stay in sam_hud_exclusion, unchanged)",
    "fjc_443_individual_defendant_named": "the court record's row fingerprint, the first-listed defendant as filed (the file cuts names at 30 characters), its court name key, and the three fields the rule read (JURIS, the plaintiff reading, the cited section). The docket number is on the case record already (United States plaintiff)."
   },
-  "changed_records": "One field of existing records changes: county_apartment_complex gains the complex name for complexes of fewer than 5 units (1,045 records; 163 such complexes have no name on the county file). Every other record of the fifth version is unchanged.",
+  "changed_records": "Two fields of existing records change: on the 1,045 county_apartment_complex records of complexes of fewer than 5 units that have a name, complex_name is filled and complex_name_withheld_under_5_units reads false (163 such complexes have no name on the county file). Every other record of the fifth version is unchanged.",
   "every_record": "a record that carries a person's name carries the source row's own ID beside it; no field name holds a score-like word (shared check 8)"
  },
  "rules_v0_7": {
@@ -4326,5 +4327,26 @@
    }
   }
  },
- "every_state_note_v0_7": "Washington is the proof set (Alexander, 2026-12-20 03:23 UTC). The HUD, SAM.gov and court parts of the names layer are national files and go to every state's slice next, under a national key written before those builds; the King County and Seattle parts are per-county and per-city work. Board members and officers come after, from sources with an official ID where one exists (SAM.gov entity registrations by UEI) and labeled name-only where none does (IRS Form 990 Part VII)."
+ "every_state_note_v0_7": "Washington is the proof set (Alexander, 2026-12-20 03:23 UTC). The HUD, SAM.gov and court parts of the names layer are national files and go to every state's slice next, under a national key written before those builds; the King County and Seattle parts are per-county and per-city work. Board members and officers come after, from sources with an official ID where one exists (SAM.gov entity registrations by UEI) and labeled name-only where none does (IRS Form 990 Part VII).",
+ "amended_before_any_build": {
+  "rule": "An answer key is written before the build it grades. This key was first committed in atlas 5ae3d1e. The lines below were corrected after that commit and before any build ran against the key; each fault was found while the builder was being written, none from a build's output. The first text is in git history.",
+  "items": [
+   {
+    "id": "T31_SPLIT_NAMES_WITHHELD",
+    "on": "2026-12-21",
+    "found": "while writing builder 0.8.0, before any build",
+    "fault": "The key carried T31 from v0.6 unchanged, with complex_name_withheld_under_5_units = 1,045, while the same key says the sixth version carries those names (streams_v0_7.changed_records, T50). Both cannot hold.",
+    "v0_7_as_first_committed": "T31.split.complex_name_withheld_under_5_units = 1,045",
+    "v0_7_amended": "T31.split.complex_name_withheld_under_5_units = 0 in the sixth version (no name is withheld); the 1,045 now carried are T50's complexes_under_5_units_with_a_name. Every other value of T31 is unchanged. Graded against the fifth version, key v0.6 still expects 1,045."
+   },
+   {
+    "id": "F9_INDIVIDUALS_FIELD",
+    "on": "2026-12-21",
+    "found": "while writing builder 0.8.0, before any build",
+    "fault": "The key carried the expected finding on HUD exclusions from v0.5 unchanged, with the field individuals_counted_not_named = 12 and a note that individuals are counted, never named, while decided_names and T47 say the sixth version names them. Both cannot hold.",
+    "v0_7_as_first_committed": "expected finding hud_excluded_firms_on_exclusion_list: individuals_counted_not_named = 12",
+    "v0_7_amended": "the same finding carries individuals_named = 12 and individuals_held_back_by_the_marker_screen = 0, and no individuals_counted_not_named field; its statement and its not-shown line say the individuals are named by SAM Number. Its value (firms and special entities), unit, status, domains, law and visibility are unchanged. Because the statement changes, the finding's ID changes; that is the one finding of the fifth version restated in the sixth."
+   }
+  ]
+ }
 }
