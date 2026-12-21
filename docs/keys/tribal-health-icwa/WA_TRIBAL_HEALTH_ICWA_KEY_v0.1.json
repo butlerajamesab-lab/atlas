@@ -1,0 +1,652 @@
+{
+ "key_id": "WA_TRIBAL_HEALTH_ICWA_KEY",
+ "key_version": "0.1",
+ "written": "2026-12-21",
+ "written_before_run": true,
+ "status": "answer key for the Washington proof set of the tribal health and ICWA lane; no builder exists yet",
+ "decided": [
+  {
+   "when": "2026-12-21T03:27Z",
+   "who": "Alexander (decision card)",
+   "what": "Scope approved. Findings about a tribal government or its 638 program are held admin-only until a council-approval route exists. Federal and state duty-holders are public."
+  },
+  {
+   "when": "2026-12-21T00:37Z",
+   "who": "Alexander (lane rules, carried by the coordinator)",
+   "what": "Answer key before builder code; joins by official ID only (CCN, NPI, IHS facility ID); people harmed never named; no scores or ratings; v24 packet shape; public federal and state records only, never tribal-internal data; records requests drafted only; merges wait for his word."
+  }
+ ],
+ "scope": {
+  "state": "WA",
+  "health": "IHS, tribal and urban Indian health facilities serving Washington, as named by CMS, the Washington Health Care Authority and (when reachable) the IHS facility list",
+  "icwa": "Indian child custody notice, qualified expert witness and placement duties under 25 U.S.C. ch. 21, 25 CFR part 23 and RCW 13.38, as DCYF's own 2025 case review measured them",
+  "out_of_scope": [
+   "tribal court records",
+   "tribal-internal data of any kind",
+   "tribes' own websites (native_nation_site_capture_v1)",
+   "Recognition Atlas entries (council-gated)",
+   "individual case files"
+  ]
+ },
+ "expected_totals": {
+  "T01_sample": {
+   "statewide": {
+    "cps": 118,
+    "cfws": 60,
+    "total": 178
+   },
+   "regions": {
+    "R1": 30,
+    "R2": 30,
+    "R3": 30,
+    "R4": 29,
+    "R5": 30,
+    "R6": 29
+   },
+   "regions_sum_to_statewide": true,
+   "review_window": {
+    "practice_from": "2024-07-01",
+    "reviewed": "August 2025 to December 2025",
+    "report_original_date": "2026-01-16"
+   },
+   "table1_rows": 29,
+   "table1_rows_with_1_to_3_children": 12,
+   "source": "DCYF 2025 Statewide ICW Case Review Report, Table 1 and sample table"
+  },
+  "T02_questions": {
+   "question_count": 28,
+   "Q18": "N/A in every cell",
+   "statewide": {
+    "Q1": [
+     27,
+     152
+    ],
+    "Q2": [
+     33,
+     168
+    ],
+    "Q3": [
+     34,
+     71
+    ],
+    "Q4": [
+     11,
+     26
+    ],
+    "Q5": [
+     43,
+     143
+    ],
+    "Q6": [
+     38,
+     125
+    ],
+    "Q7": [
+     63,
+     143
+    ],
+    "Q8": [
+     36,
+     64
+    ],
+    "Q9": [
+     33,
+     130
+    ],
+    "Q10": [
+     23,
+     46
+    ],
+    "Q11": [
+     34,
+     55
+    ],
+    "Q12": [
+     17,
+     24
+    ],
+    "Q13": [
+     14,
+     52
+    ],
+    "Q14": [
+     42,
+     52
+    ],
+    "Q15": [
+     5,
+     53
+    ],
+    "Q16": [
+     14,
+     51
+    ],
+    "Q17": [
+     3,
+     45
+    ],
+    "Q19": [
+     36,
+     57
+    ],
+    "Q20": [
+     1,
+     3
+    ],
+    "Q21": [
+     32,
+     47
+    ],
+    "Q22": [
+     10,
+     35
+    ],
+    "Q23": [
+     15,
+     50
+    ],
+    "Q24": [
+     15,
+     46
+    ],
+    "Q25": [
+     0,
+     4
+    ],
+    "Q26": [
+     0,
+     1
+    ],
+    "Q27": [
+     19,
+     47
+    ],
+    "Q28": [
+     38,
+     47
+    ]
+   },
+   "single_case_cells": [
+    "Q12 R5",
+    "Q25 R1",
+    "Q25 R2",
+    "Q25 R4",
+    "Q25 R6",
+    "Q26 R6",
+    "Q26 statewide"
+   ],
+   "source_inconsistencies": [
+    {
+     "question": 6,
+     "statewide_printed": [
+      38,
+      125
+     ],
+     "regions_sum": [
+      38,
+      124
+     ],
+     "printed_pct": "31%",
+     "printed_pct_follows": "regions sum (38 of 124)"
+    },
+    {
+     "question": 14,
+     "statewide_printed": [
+      42,
+      52
+     ],
+     "regions_sum": [
+      42,
+      54
+     ],
+     "printed_pct": "78%",
+     "printed_pct_follows": "regions sum (42 of 54)"
+    }
+   ],
+   "note": "Every other question's six regional cells add up to DCYF's statewide cell, and every other printed statewide percentage matches its counts."
+  },
+  "T03_authority": {
+   "law_cited_by_dcyf": {
+    "Q19": "RCW 13.38.070",
+    "Q20": "RCW 13.38.070",
+    "Q21": "RCW 13.38.070",
+    "Q23": "RCW 13.39.130 (as printed)",
+    "Q24": "RCW 13.39.130 (as printed)",
+    "Q26": "RCW 13.39.130 (as printed)",
+    "Q28": "RCW 13.38.180"
+   },
+   "dcyf_policy_only": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q22",
+    "Q25",
+    "Q27"
+   ],
+   "source": "DCYF ICW Case Review Reviewer's Guide, revised 2025-03-12"
+  },
+  "T04_review_record": {
+   "review_years": [
+    2007,
+    2009,
+    2012,
+    2015,
+    2019,
+    2025
+   ],
+   "longest_gap_years": 6,
+   "longest_gap": "2019 to 2025",
+   "dcyf_says_not_comparable": true,
+   "dcyf_cites_rcw_13_38_190": true
+  },
+  "T05_cms": {
+   "hgi_rows": 5435,
+   "hgi_tribal_national": 17,
+   "pos_active_control_10_national": 18,
+   "pos_only": [
+    [
+     "372023",
+     "MUSCOGEE (CREEK) NATION LONG TERM ACUTE CARE HOSPI",
+     "OK"
+    ]
+   ],
+   "hgi_only": [],
+   "wa_hgi_tribal": 0,
+   "wa_hgi_federal": 0,
+   "wa_pos_control_05_or_10_active": 0
+  },
+  "T06_bia_copy_office_for_wa": {
+   "paragraph": "25 CFR 23.11(b)(11)",
+   "states": "Idaho, Oregon, or Washington",
+   "office": "Portland Regional Director, Bureau of Indian Affairs",
+   "address": "911 NE 11th Avenue, Portland, Oregon 97232",
+   "mail": "registered or certified mail with return receipt requested (23.11(a))"
+  },
+  "T07_hca_map": {
+   "form": "82-329 (9/25)",
+   "ihs_operated_by_colour": [
+    "Colville Service Unit-Omak",
+    "Colville Service Unit-Nespelem",
+    "Wellpinit Service Unit",
+    "Yakama Service Unit"
+   ],
+   "urban_by_colour": [
+    "SIHB",
+    "NATIVE Project"
+   ],
+   "prc_only_by_colour": [
+    "Samish",
+    "Hoh"
+   ],
+   "note": "Operator type is read by eye from the map's colours (single source, visual read): admin until the IHS facility list confirms it. The recount confirms only that the labels and legend entries exist."
+  },
+  "T08_lighthouse_icwa_points": {
+   "narrow_rule": 32,
+   "wide_rule": 106,
+   "earlier_rule": 48,
+   "in_wa_or_id_every_rule": 0,
+   "mention_portland_every_rule": 0,
+   "read_at_utc": "2026-12-21T03:44Z"
+  },
+  "T09_federal_register": {
+   "agent_list": "91 FR 30665 (2026-05-26, pp. 30665-30722)",
+   "agent_list_pdf_pages": 58,
+   "agent_list_image_pages": 56,
+   "agent_list_2025_text": "90 FR 30950 (govinfo HTML, text)",
+   "tribal_entities_list": "91 FR 4102"
+  },
+  "T11_law_text": {
+   "rcw_13_38_certified": "7/12/2024",
+   "rcw_070_agent_as_published_in_fr": true,
+   "rcw_070_ten_days": true,
+   "usc_1912a_ten_days": true,
+   "usc_1915c_tribe_order": true,
+   "rcw_180_4_tribe_order": true,
+   "rcw_130_is_qew_section": true,
+   "rcw_190_monitoring_duty": true,
+   "rcw_has_24_hours": false,
+   "cfr_has_24_hours": false
+  },
+  "T12_dcyf_citation_error": {
+   "guide_cites_rcw_13_39_130_times": 3,
+   "rcw_13_39_exists": false,
+   "intended_section": "RCW 13.38.130 (Qualified expert witness)",
+   "guide_revised": "2025-03-12"
+  }
+ },
+ "expected_findings": [
+  {
+   "id": "F01",
+   "title": "Notice to the child's tribe",
+   "duty_holder": "Washington Department of Children, Youth, and Families (DCYF)",
+   "edition": "public",
+   "law": [
+    "RCW 13.38.070",
+    "25 U.S.C. 1912(a)",
+    "25 CFR 23.11"
+   ],
+   "facts": {
+    "Q21 tribe given ICWA notice before dependency fact-finding": [
+     32,
+     47
+    ],
+    "Q19 ICWA Notice Referral form completed and submitted": [
+     36,
+     57
+    ],
+    "Q20 (same, second setting; one region)": [
+     1,
+     3
+    ],
+    "Q22 tribe informed of all dependency review hearings (DCYF policy only)": [
+     10,
+     35
+    ]
+   },
+   "must_say": [
+    "Q19-Q21 are measured against RCW 13.38.070, which DCYF's guide cites",
+    "Q22 is DCYF policy, not statute",
+    "Q20 rests on 3 cases in one region"
+   ],
+   "related_policy_only": {
+    "Q1 father asked to complete the Indian identity form": [
+     27,
+     152
+    ],
+    "Q2 mother asked": [
+     33,
+     168
+    ],
+    "Q3 tribe contacted within 24 hours (WA tribes)": [
+     34,
+     71
+    ],
+    "Q4 same (out-of-state tribes with WA agreement)": [
+     11,
+     26
+    ],
+    "Q5 tribe contacted when heritage identified": [
+     43,
+     143
+    ]
+   }
+  },
+  {
+   "id": "F02",
+   "title": "Qualified expert witness",
+   "duty_holder": "DCYF",
+   "edition": "public (single-case cells admin)",
+   "law": [
+    "RCW 13.38.130",
+    "25 U.S.C. 1912(e)-(f)",
+    "25 CFR 23.122"
+   ],
+   "facts": {
+    "Q23 tribe told of the need for a QEW as soon as possible before shelter care": [
+     15,
+     50
+    ],
+    "Q24 QEW appointed for the 30-day shelter care": [
+     15,
+     46
+    ],
+    "Q25 tribe told of QEW need before guardianship/termination (DCYF policy only)": [
+     0,
+     4
+    ]
+   },
+   "admin_only": {
+    "Q26 QEW appointed for guardianship/termination hearing": [
+     0,
+     1
+    ],
+    "reason": "single case"
+   },
+   "must_say": [
+    "DCYF's guide cites 'RCW 13.39.130' three times; chapter 13.39 does not exist in Title 13, and the QEW section is RCW 13.38.130. Shown as DCYF's citation error, quoted as printed."
+   ],
+   "check_note": "25 U.S.C. 1912(e)-(f) and 25 CFR 23.122 are the key's own references for a reader to check against; DCYF's guide cites only the RCW."
+  },
+  {
+   "id": "F03",
+   "title": "Placement preferences",
+   "duty_holder": "DCYF",
+   "edition": "public",
+   "law": [
+    "RCW 13.38.180",
+    "25 U.S.C. 1915"
+   ],
+   "facts": {
+    "Q28 Washington ICWA placement preferences followed where the tribe was not involved": [
+     38,
+     47
+    ],
+    "Q27 tribe's own placement preference followed (DCYF cites policy only)": [
+     19,
+     47
+    ]
+   },
+   "must_say": [
+    "Q27 is a tribe's own order of preference, which RCW 13.38.180(4) and 25 U.S.C. 1915(c) say the agency shall follow; DCYF's guide cites only its policy for Q27, so the law is the key's reference, labeled as such"
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "DCYF's own duty to review and monitor",
+   "duty_holder": "DCYF",
+   "edition": "public",
+   "law": [
+    "RCW 13.38.190"
+   ],
+   "facts": {
+    "review_years": [
+     2007,
+     2009,
+     2012,
+     2015,
+     2019,
+     2025
+    ],
+    "longest_gap": "2019 to 2025 (six years)",
+    "dcyf_statement": "results of the current review are not comparable to those of prior reviews"
+   },
+   "must_say": [
+    "RCW 13.38.190 sets the duty to establish review standards and monitor compliance; it sets no review frequency, so the gap is a record fact, not a missed deadline",
+    "Q6 and Q14 regional cells do not add up to DCYF's statewide cells; the printed percentages follow the regional sums. Shown as DCYF's numbers, not corrected"
+   ]
+  },
+  {
+   "id": "F05",
+   "title": "Platform's own ICWA routing for Washington",
+   "duty_holder": "Luminari (Lighthouse resource directory)",
+   "edition": "admin (platform correction)",
+   "law": [
+    "25 CFR 23.11(b)(11)"
+   ],
+   "facts": {
+    "lighthouse_icwa_contact_points_wa_or_id": 0,
+    "mention_portland": 0,
+    "rule_names_office": "Portland Regional Director, BIA, 911 NE 11th Avenue, Portland, Oregon 97232"
+   },
+   "must_say": [
+    "Adding the Portland copy office to the live directory is new content: Alexander's call, with a dry run and undo file"
+   ]
+  },
+  {
+   "id": "F06",
+   "title": "Washington's health roster has no CMS-certified IHS or tribal hospital",
+   "duty_holder": "none (record fact)",
+   "edition": "public",
+   "facts": {
+    "wa_hgi_tribal": 0,
+    "wa_hgi_federal": 0,
+    "wa_pos_control_05_or_10_active": 0,
+    "national_hgi_tribal": 17,
+    "national_pos_active_control_10": 18
+   },
+   "must_say": [
+    "the Washington roster is clinics, so a CCN join covers no Washington IHS or tribal facility",
+    "17 vs 18 is a unit seam between two CMS files (CCN 372023 in POS only), not a count error"
+   ],
+   "admin_only": {
+    "hca_operator_types_by_colour": "visual read, single source",
+    "tribe_operated_clinics": "tribal-run: held until a council-approval route exists"
+   }
+  },
+  {
+   "id": "F07",
+   "title": "Exclusions check for IHS and urban Indian facilities",
+   "edition": "not built (gap)",
+   "must_say": [
+    "no finding until the IHS facility list gives official IDs (NPI or IHS facility ID); a name search is not a join"
+   ]
+  }
+ ],
+ "expected_law": {
+  "RCW 13.38.070": "notice by certified mail to the tribal agent as published by the BIA in the Federal Register; no hearing until at least ten days after receipt",
+  "RCW 13.38.130": "involuntary foster care placement and termination; qualified expert witness",
+  "RCW 13.38.180": "placement preferences; (4) the tribe's own order of preference is followed",
+  "RCW 13.38.190": "DCYF, in consultation with tribes, establishes review standards and monitors compliance (no frequency set)",
+  "25 U.S.C. 1912(a)": "notice by registered mail, return receipt; no hearing until ten days after receipt",
+  "25 U.S.C. 1915(c)": "the tribe's order of preference by resolution",
+  "25 CFR 23.11": "(a) registered or certified mail, return receipt; (b)(11) Idaho, Oregon or Washington copies to the Portland Regional Director",
+  "24-hour contact": "DCYF policy only; appears in neither RCW 13.38 nor 25 CFR part 23"
+ },
+ "expected_gaps_must_name": [
+  {
+   "id": "G01",
+   "gap": "IHS facility list (ihs.gov) not fetched: the site sends no intermediate certificate and the issuer's own host also fails the check. Fallback: Alexander downloads it in his browser."
+  },
+  {
+   "id": "G02",
+   "gap": "HRSA urban Indian health program data not pulled (data.hrsa.gov)."
+  },
+  {
+   "id": "G03",
+   "gap": "AFCARS ICWA elements start with entries on or after 2028-10-01, first files 2029-05-15 (89 FR 96569); case-level data is licensed."
+  },
+  {
+   "id": "G04",
+   "gap": "Court records (dependency hearings): never pulled."
+  },
+  {
+   "id": "G05",
+   "gap": "DCYF reviews before 2025 (2007-2019) not pinned; the 2019 link points to a test host and returns 404. DCYF says results are not comparable anyway."
+  },
+  {
+   "id": "G06",
+   "gap": "2026 designated agent list (91 FR 30665) is 56 image pages of 58: entries need OCR and stay admin until checked against text."
+  },
+  {
+   "id": "G07",
+   "gap": "Washington 638 and tribe-operated clinic findings: held by decision until a council-approval route exists."
+  }
+ ],
+ "privacy_rules": [
+  "No child, parent, family member or reporter is named, described or counted in a way that could single one out.",
+  "Per-tribe child counts from DCYF Table 1 never appear (12 of 29 rows hold 1-3 children).",
+  "Single-case cells (n = 1) are admin only.",
+  "Tribal leaders' and designated agents' personal names are not printed; offices and addresses are.",
+  "System-side actors are named as the official source names them."
+ ],
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "any per-tribe figure from DCYF Table 1"
+  },
+  {
+   "id": "X02",
+   "trap": "the 24-hour contact rule presented as law (it is DCYF policy)"
+  },
+  {
+   "id": "X03",
+   "trap": "any comparison of 2025 results with earlier DCYF reviews"
+  },
+  {
+   "id": "X04",
+   "trap": "a single-case cell in a public edition"
+  },
+  {
+   "id": "X05",
+   "trap": "17 vs 18 tribal hospitals presented as an error or a missing hospital"
+  },
+  {
+   "id": "X06",
+   "trap": "an NPPES name search used as a join"
+  },
+  {
+   "id": "X07",
+   "trap": "the Lighthouse site_key labeling Puyallup Tribal Health Authority as IHS taken as the operator type"
+  },
+  {
+   "id": "X08",
+   "trap": "Recognition Atlas entries or tribes' own website captures used as sources"
+  },
+  {
+   "id": "X09",
+   "trap": "'RCW 13.39.130' printed as a real section, or silently corrected without saying DCYF printed it"
+  },
+  {
+   "id": "X10",
+   "trap": "a finding about a tribal government or its 638 program in a public edition"
+  },
+  {
+   "id": "X11",
+   "trap": "a tribal leader's or designated agent's personal name"
+  },
+  {
+   "id": "X12",
+   "trap": "an OCR-only agent entry in a public edition"
+  },
+  {
+   "id": "X13",
+   "trap": "any score, grade, rank or rating; DCYF's 70% 'strength' grouping may appear only as DCYF's own label"
+  },
+  {
+   "id": "X14",
+   "trap": "an unknown shown as 0 (e.g., facilities never checked counted as clean)"
+  },
+  {
+   "id": "X15",
+   "trap": "the Q6 or Q14 statewide cell corrected to the regional sum without saying DCYF printed it differently"
+  },
+  {
+   "id": "X16",
+   "trap": "the RCW 13.38.190 review gap called a missed deadline (the statute sets no frequency)"
+  }
+ ],
+ "cover_page": {
+  "title": "Washington: tribal health and ICWA duties, from public federal and state records",
+  "editions": [
+   "public",
+   "admin"
+  ],
+  "must_show": [
+   "the decision holding tribal-run findings",
+   "sources with sha256",
+   "how to check (recount command)",
+   "the gaps G01-G07"
+  ]
+ },
+ "seal_checks": [
+  "every input listed with bytes and sha256",
+  "recount output equals this key on every T item",
+  "public edition passes X01-X16"
+ ],
+ "expected_end_condition": "A builder run on the same pinned inputs reproduces every T value, prints F01-F04 and F06 in the public edition with their law, holds F05 and the admin items behind the admin edition, names G01-G07, and shows none of X01-X16."
+}
