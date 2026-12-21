@@ -1,0 +1,3718 @@
+{
+ "key_from": "v0.12",
+ "from_version": "v9",
+ "leie_file": "leie_UPDATED.csv",
+ "leie_sha256": "af5addad6153c81b10233b3b29bf7b4c9890a4a9010898a60a97e3aab17c8992",
+ "leie_rows": 84316,
+ "oig_columns": [
+  "LASTNAME",
+  "FIRSTNAME",
+  "MIDNAME",
+  "BUSNAME",
+  "GENERAL",
+  "SPECIALTY",
+  "UPIN",
+  "NPI",
+  "DOB",
+  "ADDRESS",
+  "CITY",
+  "STATE",
+  "ZIP",
+  "EXCLTYPE",
+  "EXCLDATE",
+  "REINDATE",
+  "WAIVERDATE",
+  "WVRSTATE"
+ ],
+ "carried_in_v9": [
+  "NPI",
+  "GENERAL",
+  "SPECIALTY",
+  "EXCLTYPE",
+  "EXCLDATE",
+  "REINDATE",
+  "WAIVERDATE",
+  "WVRSTATE",
+  "STATE"
+ ],
+ "name_fields": [
+  "LASTNAME",
+  "FIRSTNAME",
+  "MIDNAME",
+  "BUSNAME"
+ ],
+ "still_left_out": [
+  "UPIN",
+  "DOB",
+  "ADDRESS",
+  "CITY",
+  "ZIP"
+ ],
+ "rule": "for each LEIE record of a sealed v9 slice: the OIG rows with the same NPI whose 9 carried fields equal the record's; exactly one such row; its LASTNAME, FIRSTNAME, MIDNAME and BUSNAME as printed",
+ "per_jurisdiction": {
+  "AK": {
+   "bundle_v9": "ak-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "cd9996107e275832cbebb89199446c48a28c5e6c38cce19f809404e7ad5b03ea",
+     "NPI": "1114077468",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "CARLSON",
+     "FIRSTNAME": "RAY",
+     "MIDNAME": "LYNN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "87078e88e52e316318b091986e2abcc2265ced642a9343d822ea096ed7e466dc",
+     "NPI": "1649249483",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "TAN",
+     "FIRSTNAME": "CLARIBEL",
+     "MIDNAME": "KOHCHET CHUA",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "AL": {
+   "bundle_v9": "al-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 6,
+   "rows": [
+    {
+     "v9_record_id": "e34ef221c7f175ca7a02e4277ad291ce645898a95e953c100a6d893aef4d7ee6",
+     "NPI": "1063428415",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PARKER",
+     "FIRSTNAME": "GREGORY",
+     "MIDNAME": "KEITH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "decefba611a957d1439b54e5f02f9be3e4dfd18ee2f7cdaa316a9ddde71dac3d",
+     "NPI": "1215901517",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "NORMAN",
+     "FIRSTNAME": "STEVE",
+     "MIDNAME": "ENNIS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d0cc262864979b97dee928ab0e5c9bcb3f45e17d1b8e523b1de7d056f406f949",
+     "NPI": "1356798607",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CARRIGAN",
+     "FIRSTNAME": "DIVYA",
+     "MIDNAME": "ALAPATI",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "815a2357c438129630388e85123f19230b445acf805fbfb2ae67113a6f256e17",
+     "NPI": "1477531283",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WAYNE",
+     "FIRSTNAME": "ALAN",
+     "MIDNAME": "JOEL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "445bf606ad241c1c61095aeffdceea842b8d850cefe1a46bf6d3772934a25b6b",
+     "NPI": "1578561593",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "POLANSKY",
+     "FIRSTNAME": "DANIEL",
+     "MIDNAME": "ALAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5671cbed9b572620db58099c3b83d86c89efba8ecfa552bd39356cafc5b5a7d3",
+     "NPI": "1790880698",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HALVORSON",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "JAMES",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "AR": {
+   "bundle_v9": "ar-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 3,
+   "rows": [
+    {
+     "v9_record_id": "326958930bab31c2d289f4caf6c743a5854d7ac9883ef2c9308199e8435f7962",
+     "NPI": "1710381082",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "FAULKNER",
+     "FIRSTNAME": "BRANDON",
+     "MIDNAME": "CHRISTOPHER",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "974aecadeb54ab905290f59d85c2b692c1680a458561e1cedc989c3128e68b3e",
+     "NPI": "1841258738",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128a2",
+     "LASTNAME": "MAASS",
+     "FIRSTNAME": "ADAM",
+     "MIDNAME": "JAMES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "26f0214815d1eb51bdf564fcadce90dff3ff553d3ee55506a32116100a6f4d3a",
+     "NPI": "1871708180",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LANKFORD",
+     "FIRSTNAME": "LADARYL",
+     "MIDNAME": "MARQUIS",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "AZ": {
+   "bundle_v9": "az-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 5,
+   "rows": [
+    {
+     "v9_record_id": "bebf4fdaa88277b5a1dfbd7a0a6b0594b027d3ebdeb2ea6000a208361c1156d8",
+     "NPI": "1003242314",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "EARLE",
+     "FIRSTNAME": "CHRISTOPHER",
+     "MIDNAME": "IAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ee1ced965b5684c90c8e1c5a2935520cf79fddc9ef4ce2379809f16006bc237a",
+     "NPI": "1093810137",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ROTH",
+     "FIRSTNAME": "DIANE",
+     "MIDNAME": "DORIS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a378f25b14afa76335d8877091d943eeef4b3608e6e163dd6240a40d9824f1b5",
+     "NPI": "1134691173",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ALLEN-BRADY",
+     "FIRSTNAME": "RYAN",
+     "MIDNAME": "WILLIAM",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "69c45964d9d9e738085de4c4940a15ed2a0c588eb1c917700be540f747c8ea67",
+     "NPI": "1376538496",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "RUBIN",
+     "FIRSTNAME": "MARK",
+     "MIDNAME": "JONATHAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "cfce21344afa37b4b0e21e1801849604e4f0cae60df45cc95093f6cdd498f383",
+     "NPI": "1588604797",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MILLER",
+     "FIRSTNAME": "RONALD",
+     "MIDNAME": "CHARLES",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "CA": {
+   "bundle_v9": "ca-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 58,
+   "rows": [
+    {
+     "v9_record_id": "96b6a210366e0fdec422f4d80dd5649f9ba6ae7b172d99e60750f3ee9f4ccdaa",
+     "NPI": "1013180355",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "GISLASON",
+     "FIRSTNAME": "IRVING",
+     "MIDNAME": "LEE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "bc64acb38a4d6ad9fe23a441c3036ab820ed4990f2903fa9b884ceb1c215c263",
+     "NPI": "1013975846",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128b1",
+     "LASTNAME": "MEIS",
+     "FIRSTNAME": "STEPHEN",
+     "MIDNAME": "RICHARD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "055d4f4e9f3c1cd585d44480d77a7055b0824c579b95431dd829258ddead2f12",
+     "NPI": "1033223037",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "CONTRERAS",
+     "FIRSTNAME": "VICTOR",
+     "MIDNAME": "DELGADO",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "80711afc991024beb3916ea2562c3b6f4224fa2a94853ba1e534ac3f529634bc",
+     "NPI": "1043361546",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "RASEKHI",
+     "FIRSTNAME": "MOHAMMAD",
+     "MIDNAME": "HASSAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a1f9b98630b1f5a961de649eab6038589938b9e62ca35044a75526261abee39c",
+     "NPI": "1053555029",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HOWELL",
+     "FIRSTNAME": "JEAN",
+     "MIDNAME": "GREGORY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "3c58ea366cb82d6c111d7b7e6a367a1026a6f4fd13fdba5dfa47dc30e591f7a6",
+     "NPI": "1073615118",
+     "EXCLDATE": "20240418",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "TAGUCHI",
+     "FIRSTNAME": "JULIE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "546c87a186f9397487db4cc01a362915a1c7c56e2562256dabf87d45c3065119",
+     "NPI": "1154392892",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CRITSER",
+     "FIRSTNAME": "GARY",
+     "MIDNAME": "MULFORD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0169899dd9f1e97edbc907852c03f1769a33be1f7de02583f258a377bbc82b8c",
+     "NPI": "1154552305",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BALTAIAN",
+     "FIRSTNAME": "LILIT",
+     "MIDNAME": "GAGIKOVNA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "49066ece8b11c28b657a126776d22ce9d56a532213c912713ee817a644577b59",
+     "NPI": "1174588891",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "THOMPSON",
+     "FIRSTNAME": "WILLIAM",
+     "MIDNAME": "MOORE IV",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "edf544e4f2bb6231aa938c16bd94ded0b151e249caa24ac574a486f36a07b90e",
+     "NPI": "1184685281",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BARRIENTOS",
+     "FIRSTNAME": "DOMINGO",
+     "MIDNAME": "CHUA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "94ce1332095a61b667e4c747eac82faa75f49daa4928d0e9d4aa5a61f39d46c4",
+     "NPI": "1235142894",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "WATSON",
+     "FIRSTNAME": "HENRY",
+     "MIDNAME": "GEOFFREY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2a1a893aca0a10c9c6de84ea746db3d12f1b0ea5fc282274940fa5ba3a59245c",
+     "NPI": "1245371814",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "CREIGHTON",
+     "FIRSTNAME": "WILLIAM",
+     "MIDNAME": "DODSON",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "97bff3d3d6802c703fd4349ee877dacf6ea8f8d6f9aceed49e7507cadf9885a8",
+     "NPI": "1275721649",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128b1",
+     "LASTNAME": "RAJBANSHI",
+     "FIRSTNAME": "RANJAN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7bbfd282bc5dfcb85d09864a796ad2f08773afc1ee281ad143626151f74ef043",
+     "NPI": "1285699595",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LERNER",
+     "FIRSTNAME": "ABRAHAM",
+     "MIDNAME": "DAVID",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e4e3e36d17593ff3f3f617c00e037c72e639c390b2f6da1f0f8646eff3cbdc91",
+     "NPI": "1285701185",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WONG",
+     "FIRSTNAME": "ERNA",
+     "MIDNAME": "WEI",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e47a76088be1e1a0820f3e208c140d0db0a0094733cfffd238edbffebd6fdb6f",
+     "NPI": "1285816868",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "NIKNIA",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "ELIGH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9970a79f112418fd0bbd990498dc9ec60d514f46b92e9a4c05be1c6d7da7735a",
+     "NPI": "1295721876",
+     "EXCLDATE": "20241007",
+     "EXCLTYPE": "1128b7",
+     "LASTNAME": "GRAY",
+     "FIRSTNAME": "JANETTE",
+     "MIDNAME": "JOYCE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "101930da2019f5ac62e4086b057377369039c1650d32ba0f60549b0bc7255fbd",
+     "NPI": "1295896041",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "STAAHL",
+     "FIRSTNAME": "THEODORE",
+     "MIDNAME": "EDMUND",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "60ae6afb2710d697118bace8d7ae850733f0e8dbe0520bccff08575639f7a5e9",
+     "NPI": "1326037771",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "RIOS",
+     "FIRSTNAME": "CONRAD",
+     "MIDNAME": "JOSEPH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "db47b0432b8cf8e7879e3b735b4b4ced97701f76aafe1ff5af3bfcd354bb55c7",
+     "NPI": "1336338458",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "FRIEDMAN",
+     "FIRSTNAME": "MICHAEL",
+     "MIDNAME": "LANGE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "32868604f23435ea45e0acb9a0f0ebdf3050c007856d74427b5d94db747f4953",
+     "NPI": "1356556021",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "RITTER",
+     "FIRSTNAME": "STEVEN",
+     "MIDNAME": "FRANK",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e9eaa9c30faa19a467020bc6a978a5e1d24e622e1f61bc16a265e87eb3852735",
+     "NPI": "1417034083",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HASHMI",
+     "FIRSTNAME": "NAEEM",
+     "MIDNAME": "UL ISLAM",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5f52a868e683661dddcaa17e0757591e812fe8b8bac654bb855597779fd86a94",
+     "NPI": "1417212739",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SIDRANSKY",
+     "FIRSTNAME": "RODNEY",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b5f63ccccd626f0b285d08092f864f046f8015d87cce6a29128948fefac09d1f",
+     "NPI": "1417928516",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "OHASHI",
+     "FIRSTNAME": "GARY",
+     "MIDNAME": "MICHAEL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f59683846d56df7797e548987a9b97a635af59f457e0b9ea64c1b2573c20f3d3",
+     "NPI": "1427060011",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BROCK",
+     "FIRSTNAME": "BARRY",
+     "MIDNAME": "JOEL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b0b98766b21ad6022c24f278d6a899494c7a1ce67b17dabb7729e91d2c5cb2ba",
+     "NPI": "1427128073",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "THROPAY",
+     "FIRSTNAME": "JOHN",
+     "MIDNAME": "PAUL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c409dca73b64b5caa2fdf3f47bc6889f1a6722500601d1388543e0ab5ac9ae0b",
+     "NPI": "1437149242",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "COHANSHOHET",
+     "FIRSTNAME": "KAMYAR",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "aa5cbc4b76428003aa28b24dcd8465a12e5a82ef0f39008c4e14157470bbbd94",
+     "NPI": "1457442659",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ZAGHA",
+     "FIRSTNAME": "MAURICE",
+     "MIDNAME": "T",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6f968508f346d2464f3c52ae28170b4399b5006dbfa7df4f2fcb50ed62363839",
+     "NPI": "1457658338",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "VELASQUEZ",
+     "FIRSTNAME": "MAGALY",
+     "MIDNAME": "MERCEDES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4e38d29e85333ef76a66c7e3e4f5627539901bc5fbec4a0118f4d9867322d931",
+     "NPI": "1508527847",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "SPANG",
+     "FIRSTNAME": "NATALIE",
+     "MIDNAME": "ANN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "fd44a0fba7c860be6222b78f104aacc40773809b8c97d953c2d76b9bfa476315",
+     "NPI": "1548444631",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ZHU",
+     "FIRSTNAME": "ANDY",
+     "MIDNAME": "YONGDE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "28b9270e3cc1f3be4253a5898e8609358a8f5667d72eaec9519030152246542b",
+     "NPI": "1568605269",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "RUIZ",
+     "FIRSTNAME": "FELIPE",
+     "MIDNAME": "D",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e3140bc1e6485b2794d48d0729b8fbaf202b831ed19c9754552f35c5d839ae60",
+     "NPI": "1588649859",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MCELHERAN",
+     "FIRSTNAME": "DANIEL",
+     "MIDNAME": "HUGH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4b4c9cfab7b66bbaa52c3a1debf5f1e89bf9a5df23ff2e3c8c8310dfb09ee00d",
+     "NPI": "1588715015",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "POULOS",
+     "FIRSTNAME": "STANLEY",
+     "MIDNAME": "GORDON",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5e0bb55f6d7587f22828c02e5b45db16724f6a75ed4d363a9b70e96c5e267070",
+     "NPI": "1588784508",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "EYZAGUIRRE",
+     "FIRSTNAME": "ROBERT",
+     "MIDNAME": "DEL GRANADO",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "3d31253089d7b49047e06a53b0c8464d3e6257f43d1b7dd14560f9f030a4fd8b",
+     "NPI": "1649376351",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KUNZ",
+     "FIRSTNAME": "JOHN",
+     "MIDNAME": "DAVID",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "39fdbfa882a693ced7597cbda3db9ed7c348aa509c07c03bd74fa4d8810a04f8",
+     "NPI": "1699784652",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "FOZOUNI",
+     "FIRSTNAME": "DERAKHSH",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "005ebf825c37ef83b66665aa54bcf7101317eb64014f88285ce9c66e525b41a6",
+     "NPI": "1700821709",
+     "EXCLDATE": "20250120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WAGNER",
+     "FIRSTNAME": "MARK",
+     "MIDNAME": "STEPHEN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f61f666939aa8752af3691f1a321810b6ee46e63b5d384fa721024a3695e4c6b",
+     "NPI": "1720135726",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "ROSTAMI",
+     "FIRSTNAME": "MIKE",
+     "MIDNAME": "MANSOUR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c59ff3d458a716639b76c46c99b14bc669ed846cb303e15c1ccc32dd9d27fbc8",
+     "NPI": "1720181779",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "TIU",
+     "FIRSTNAME": "DENNIS",
+     "MIDNAME": "LIM",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "47da8a95f2441cff84c0928cf4ead73fdc30260963d1cff68e6a1320dee0b583",
+     "NPI": "1740321413",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CHANDY",
+     "FIRSTNAME": "VALSAMMA",
+     "MIDNAME": "JOSEPH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "1c29de8067fe1712a4331af5f6e63585baad0266a62b14e2e093cffc97f90ddc",
+     "NPI": "1770556060",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PENDLETON",
+     "FIRSTNAME": "ROBERT",
+     "MIDNAME": "BRIAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "31125bda0d474f32f684f6084804e43cd3a070ee8927861b6f7be701bd679fec",
+     "NPI": "1801064050",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "BONIADI",
+     "FIRSTNAME": "MONICA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9aea04a5036ac30d729da96cb7a52619e231f4b427d244f7a524dbb56af8fe75",
+     "NPI": "1811930357",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b3",
+     "LASTNAME": "SMITH",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "JAMES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7cc0d90d87b69ca02a7c6b00a68bb3f6bee8c70c266228e0cabd2f80dd3e312f",
+     "NPI": "1821181215",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "O'BRIEN",
+     "FIRSTNAME": "MICHAEL",
+     "MIDNAME": "TERRENCE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "67f9d3cfcf4af370f885b31b0116b9135adfe170c138917cb2fb3f02dfc14f5c",
+     "NPI": "1821188483",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BIRLEW",
+     "FIRSTNAME": "NICHOLAS",
+     "MIDNAME": "RAYMOND",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b7c83807fc9c00f8b8841168903fc1716de8b4b341d443de078e133fc9d976c0",
+     "NPI": "1831250489",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "SABBAGH",
+     "FIRSTNAME": "AHMAD",
+     "MIDNAME": "OMAR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b732bdcca839624b3222cf7b61b1228745f558a5261fe4d8b21d46a01b19d66c",
+     "NPI": "1861415374",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "SIAO",
+     "FIRSTNAME": "DONALD",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d85d4c3a5561282507afb9a1ee2f19cb70dbb45d8fb600dfe7a67821de511356",
+     "NPI": "1881953156",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "PLASENCIA",
+     "FIRSTNAME": "SALVADOR",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "645dd499ee00f6d5e70e1c7c21e944848455550d22507813f8dc091bb0164345",
+     "NPI": "1891964904",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128b1",
+     "LASTNAME": "VO",
+     "FIRSTNAME": "TIEN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0c69067fb99b6e340f163b3b8a4fd565a8ad5ecf255913f2d93e4376fc3d40c5",
+     "NPI": "1902965841",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BETTS",
+     "FIRSTNAME": "ANDRES",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e88ea45a624ed917e277cbe22e3256c20824904c9c6f051cacd73e4f9ca907b3",
+     "NPI": "1912999087",
+     "EXCLDATE": "20241020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SCHWARTZ",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "WAYNE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8629127cfc186803679c5f7fe39125a6f2945b442fd33c5731d7f88f38228129",
+     "NPI": "1922059831",
+     "EXCLDATE": "20240119",
+     "EXCLTYPE": "1128b6",
+     "LASTNAME": "COSTELLO",
+     "FIRSTNAME": "LLOYD",
+     "MIDNAME": "ALAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7915c2b463cf69486482f99f7897e85d975a0027a07126daec27ba7a535c92c3",
+     "NPI": "1942318134",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "PLANCE",
+     "FIRSTNAME": "DONALD",
+     "MIDNAME": "WAYNE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9f23d270f6a168025d97e69c0253fd6bb0cbdd257125042e3acb12dbf3b0aba5",
+     "NPI": "1952407694",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WALI",
+     "FIRSTNAME": "SUSHMA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "139232b329600c00deda375ef360bd4dd572d4b7fe875521d6e73b479ff9def2",
+     "NPI": "1972530418",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SURA",
+     "FIRSTNAME": "ANJANA",
+     "MIDNAME": "SAILESH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "74a34fa4b187ae9972ea66fd25a1ac173ec23110d5495ce7dfe914bf2d7ca7da",
+     "NPI": "1972530418",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "SURA",
+     "FIRSTNAME": "ANJANA",
+     "MIDNAME": "SAILESH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f06ad4ad7679b635bf4fd0d3c29f8f0420c675a0537ef2710bf0796aa008cd53",
+     "NPI": "1982892865",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "YOUABIAN",
+     "FIRSTNAME": "KAMBIZ",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "CO": {
+   "bundle_v9": "co-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "12ebdabfce9d72a047d0c57540f7b15754139ca606422d2b92ee84da49bb49ad",
+     "NPI": "1336496330",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PONDER",
+     "FIRSTNAME": "SUSAN",
+     "MIDNAME": "JO",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "983465ac187077d0b24ab5b862d028b4bb5321a58d43df3c04a35dbe33afe660",
+     "NPI": "1982099297",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MATTHEWS",
+     "FIRSTNAME": "STEPHEN",
+     "MIDNAME": "DANIEL",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "CT": {
+   "bundle_v9": "ct-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 4,
+   "rows": [
+    {
+     "v9_record_id": "57a7bb96120422ce10ccca249a4415c7d41c8d6fe6960d429dd7a2ecf05fd130",
+     "NPI": "1023506763",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ROESER",
+     "FIRSTNAME": "JEFFREY",
+     "MIDNAME": "CARLTON",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5d0fe726f064958a48d9d55f66d3c976d3e6787c372126979f678eba625ac4c7",
+     "NPI": "1235186255",
+     "EXCLDATE": "20240118",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "PASACRETA",
+     "FIRSTNAME": "JEANNIE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "826f5745e7b198f376c7103f33a25303b187f525becf311aa5b387e4ef02cfae",
+     "NPI": "1518160514",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "MUZYKA",
+     "FIRSTNAME": "MICHELE",
+     "MIDNAME": "RENE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "613f1e05c12e74ca576f12765c2c317c29a233f349bfbdf4b5a2748fad841d95",
+     "NPI": "1962623165",
+     "EXCLDATE": "20261013",
+     "EXCLTYPE": "1128b7",
+     "LASTNAME": "MURPHY",
+     "FIRSTNAME": "STEVEN",
+     "MIDNAME": "A R",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "DC": {
+   "bundle_v9": "dc-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 1,
+   "rows": [
+    {
+     "v9_record_id": "243c809d7ba7f03b006212b68c69f3038412c2b66289b63f6040e64a879101d2",
+     "NPI": "1891944476",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "PRICE",
+     "FIRSTNAME": "STEVEN",
+     "MIDNAME": "ANDREW",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "DE": {
+   "bundle_v9": "de-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 1,
+   "rows": [
+    {
+     "v9_record_id": "1bf4fb9f721b916194f95d5d355b3dbd153c9599e9931e9cc2a0b1055688c3f4",
+     "NPI": "1609854470",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WILLIAMS-MOORE",
+     "FIRSTNAME": "JANE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "FL": {
+   "bundle_v9": "fl-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 27,
+   "rows": [
+    {
+     "v9_record_id": "6f46c273b5dff98d8a6d6b798de35f2771e75670a665324b3aee00eb69a75a97",
+     "NPI": "1003078684",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "GOK",
+     "FIRSTNAME": "HAYRIYE",
+     "MIDNAME": "BERIL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a7578551b5ea0be73ec7a11a4d85ce578250922ecbda5de75a0b8383e16aeb65",
+     "NPI": "1033185848",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HAGEN",
+     "FIRSTNAME": "KARL",
+     "MIDNAME": "MATTHEW",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "77b7bf3ef4788c3a8d2362a5c6aace276dfb04107a9c7ff85e75139689036aec",
+     "NPI": "1154336907",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "RASUL",
+     "FIRSTNAME": "IFTIKHAR",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c1e4a18ed38dad2c687989442120813bef9f34f1d5cccb034e7e05fea87b9f0f",
+     "NPI": "1194778852",
+     "EXCLDATE": "20260430",
+     "EXCLTYPE": "1128b7",
+     "LASTNAME": "HANFLINK",
+     "FIRSTNAME": "NATHAN",
+     "MIDNAME": "JOSHUA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "784bc3107996af29cf8c4144329edf30db984b852ab2a657b1a3af737bf23196",
+     "NPI": "1225011885",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WENTZELL",
+     "FIRSTNAME": "THOMAS",
+     "MIDNAME": "HENRY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7fe900353683fa1cd9a6f2b474d8c5036589771a17e036b4ab48c3466ec3f90d",
+     "NPI": "1255725602",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SORIAL",
+     "FIRSTNAME": "ANDREW",
+     "MIDNAME": "LEWIS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "04e436bbfdf5133b5b458b08a060b46b17a70cfa89af3696688293c834c92cdd",
+     "NPI": "1336131481",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SASTRY",
+     "FIRSTNAME": "VATSALA",
+     "MIDNAME": "SITARAMA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f91da32f46c88ddc47e0e84e2e6524452976a8503d097bb1fe93fc309e35b409",
+     "NPI": "1346403177",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "MCCLELLAND",
+     "FIRSTNAME": "KATIE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5d586200d9d1a68be24f0fd7e6e0bd2506126f2ae580ef4afc8239c90c9278d4",
+     "NPI": "1356342786",
+     "EXCLDATE": "20241020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SHARP",
+     "FIRSTNAME": "ELAINE",
+     "MIDNAME": "CECILE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "10a8791fc7e139fc1f31a7a697a2dcc64dd65e91191d41ccf705b6cab1f0c367",
+     "NPI": "1538528286",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PALUMBO",
+     "FIRSTNAME": "ANTHONY",
+     "MIDNAME": "THOMAS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2b98199887530db4d7bbbba13d04645b37a371122e0d0b5819b27039250994db",
+     "NPI": "1558314716",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LEEDY",
+     "FIRSTNAME": "STEPHEN",
+     "MIDNAME": "ANDREW",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "86886a5f17804ee49e64e1906864a2659c5c9cd27e924efebf0fcabd7f45532c",
+     "NPI": "1568690014",
+     "EXCLDATE": "20250120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SHAKNOVSKY",
+     "FIRSTNAME": "THOMAS",
+     "MIDNAME": "JACOB",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d282ad97f32867c44bc6a9e611124be270aba692f3ffeb1487fa5256a8c7daf1",
+     "NPI": "1609113463",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KRUEGER",
+     "FIRSTNAME": "TODD",
+     "MIDNAME": "ARNOLD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "bfb4aa1701d59e14889de6f73984c226ecb41e5b4c7166bdff3d2a9b7d12cef3",
+     "NPI": "1609306737",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WITT",
+     "FIRSTNAME": "JACOB",
+     "MIDNAME": "XAVIOR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6ed47cc4deae9c6fa0033bf4e35f84ac257aec2f28cb2b304baf8274c5c2c7a0",
+     "NPI": "1639220064",
+     "EXCLDATE": "20240919",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BURACK",
+     "FIRSTNAME": "STEVEN",
+     "MIDNAME": "ADAM",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5f7bceb86046d9617927724f97cf1fb9996b668f7789eee0f9b50f952401eb8d",
+     "NPI": "1649201153",
+     "EXCLDATE": "20250220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SCOLA",
+     "FIRSTNAME": "JERE",
+     "MIDNAME": "ANTHONY III",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4453a4dde3c5ac1e5f15d55813d68d1b91fb3a9abaf3a2ac0a3dac263cca3116",
+     "NPI": "1659348548",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DAS",
+     "FIRSTNAME": "RAJIVE",
+     "MIDNAME": "KUMAR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "163e9ed17faba02c02c28a72db0d3df2a4606343c48dcb3fad1212ff229b1e52",
+     "NPI": "1659423796",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ADELSON",
+     "FIRSTNAME": "CHARLES",
+     "MIDNAME": "JAY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b5a4cd207a016873549fcadcae72188f3a124d52a0b4dff0bb610452301492a9",
+     "NPI": "1710090915",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DONOFRIO",
+     "FIRSTNAME": "DANIEL",
+     "MIDNAME": "JOSEPH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "3256695e5709f0dcce3bef5468f710a9813f1b9b17f41d55de7c683a41f78e91",
+     "NPI": "1720139959",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SKELTON",
+     "FIRSTNAME": "AIXA",
+     "MIDNAME": "MARGARITA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4b4b13bf978df7258078d9c62c6bb9a74854ab163302d4b104963ce019ba4c96",
+     "NPI": "1720475247",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SUPAN",
+     "FIRSTNAME": "PETE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "74b01092d5212836e9072b29169af0cab9e83b1cccac0c99530bd85ebaea916b",
+     "NPI": "1801839063",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KEITH",
+     "FIRSTNAME": "MARGARET",
+     "MIDNAME": "ANN LLANES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ee875535b9e963aa3d01d659876515fe6db12c28ba5b7efe0eb7f9baedf7f119",
+     "NPI": "1801848478",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "BAYOLO",
+     "FIRSTNAME": "JUAN",
+     "MIDNAME": "CARLOS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0776f9c9723d20d2a3b67029bc788de5892cec4a255c6f8005dc24bc80cbe2be",
+     "NPI": "1841060027",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CRESPO",
+     "FIRSTNAME": "LISA",
+     "MIDNAME": "MARIE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d44e9b7da6970f13aaa78d6e591cfbab023dcdf5703b822cbb0934e0da253c57",
+     "NPI": "1932157062",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "RERKO",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "285109e6a17b70cb9ea5020ff22a04401eb57c8549847c951d11930e122d34a0",
+     "NPI": "1942217526",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "MORALES",
+     "FIRSTNAME": "OSMIN",
+     "MIDNAME": "A",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "87cf0535c859bb16be33ecd099f6a1acd4a5ea311cadaa4b7715ff1b1be87360",
+     "NPI": "1942470422",
+     "EXCLDATE": "20240320",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "LAZCANO",
+     "FIRSTNAME": "MARITZA",
+     "MIDNAME": "TAMARA",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "GA": {
+   "bundle_v9": "ga-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 9,
+   "rows": [
+    {
+     "v9_record_id": "feda70221bbcbe2851e8b39ed48efc9dc2c8fc756a7004fdfab1675b92876018",
+     "NPI": "1184635484",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MOGHADDAM",
+     "FIRSTNAME": "FARID",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ceb6f853083153ae282083069257a7f4b8fc7bbd0ad916616ba7af3017b12380",
+     "NPI": "1265518567",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "YASIN",
+     "FIRSTNAME": "NURA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ff9df39daff520da3fdcadde428eaa53bde84bc8dec6b802127e767d2cdd7a00",
+     "NPI": "1376631663",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "GROSSMAN",
+     "FIRSTNAME": "PETER",
+     "MIDNAME": "DANIEL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2a5cb6fd5ee77e57fd0a643f5bf5ffefa40a7fe6b6f55589f6260aa2245e3324",
+     "NPI": "1528164092",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CHEEKS",
+     "FIRSTNAME": "CURTIS",
+     "MIDNAME": "JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d4019e57e0984bcb4815e02feb64aaf5c8ba37b49c9d4d2397eb060226e06f5a",
+     "NPI": "1619170701",
+     "EXCLDATE": "20240220",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "GRAY",
+     "FIRSTNAME": "DURIEL",
+     "MIDNAME": "DONNELL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d28936a9383c163eae55dfb2d134fb0dee2a7623e54a127f8af3a502d557387b",
+     "NPI": "1720031503",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BERINHOUT",
+     "FIRSTNAME": "RANDALL",
+     "MIDNAME": "CHARLES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4b94d53bd887b3a78647e5aa482998274f2a2dbec825628e41b95b94fb067742",
+     "NPI": "1811085038",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "CHANDLER",
+     "FIRSTNAME": "CHARLES",
+     "MIDNAME": "EDWARD II",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "81c824b75c0ec7401eeac4f19531779028f675d5c67340a932ea9170b62460b4",
+     "NPI": "1902819352",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "PATEL",
+     "FIRSTNAME": "KETANKUMAR",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c6d3dd0f1e78e2af6745cb6c48c9c68018338d84bc47e41ac2c4766be344edc1",
+     "NPI": "1992883201",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LESLIE",
+     "FIRSTNAME": "HARVEY",
+     "MIDNAME": "BOWEN SR",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "HI": {
+   "bundle_v9": "hi-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  },
+  "IA": {
+   "bundle_v9": "ia-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 5,
+   "rows": [
+    {
+     "v9_record_id": "d028ec202f7e815830af82d60489852fd207f973e8e07a87a0301f3943241bbf",
+     "NPI": "1023642162",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "VANDER LINDEN",
+     "FIRSTNAME": "BRYAN",
+     "MIDNAME": "PAUL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "71e831e1067a50cac2ecae009c5de1747497fc862fa480bef92661dc4e50621a",
+     "NPI": "1194712976",
+     "EXCLDATE": "20250918",
+     "EXCLTYPE": "1128a2",
+     "LASTNAME": "PIPER",
+     "FIRSTNAME": "SCOTT",
+     "MIDNAME": "JAMES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0cfb8576e18c1560928c3c3d96b134c3f59472faf104942d4a99adfef01d2cde",
+     "NPI": "1356788616",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BONEBRAKE",
+     "FIRSTNAME": "TED",
+     "MIDNAME": "ARTHUR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5f41c674e01761b28a32b7c4ca45dc51b14304a0e16f6b1b9cb20d66adf4a5bd",
+     "NPI": "1801839444",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DICKERSON",
+     "FIRSTNAME": "JAMES",
+     "MIDNAME": "DAVIN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "438a0a342b443875c3396f1bd02f473cbea5a740d3ba85626b3171ced43dcd07",
+     "NPI": "1962718684",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "KELLY",
+     "FIRSTNAME": "THOMAS",
+     "MIDNAME": "BEBELL",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "ID": {
+   "bundle_v9": "id-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "2306e17bd346fcac245c20994e03d58f31e54cc592de017acdec3dde4fcd00a8",
+     "NPI": "1336193598",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "HUGHES",
+     "FIRSTNAME": "ANGELA",
+     "MIDNAME": "KATHRYN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8d459ac956091f470ae17ac05c9a0bc18da73c05f69ea9c2c0c4602fa5079a64",
+     "NPI": "1649597055",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WILLS",
+     "FIRSTNAME": "ALEX",
+     "MIDNAME": "BRENT",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "IL": {
+   "bundle_v9": "il-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 3,
+   "rows": [
+    {
+     "v9_record_id": "de6e50ae118c8fc6a65b238068aed014ee4dd1e84585fb605027b976c4250e9b",
+     "NPI": "1346248481",
+     "EXCLDATE": "20250220",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "GREENE",
+     "FIRSTNAME": "PHILLIP",
+     "MIDNAME": "JEFFREY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2c0415d20ea75230bf9b48ca2b9fa197b031fd9f4d61978c23aabfd530e8dbd6",
+     "NPI": "1740238757",
+     "EXCLDATE": "20250120",
+     "EXCLTYPE": "1128a2",
+     "LASTNAME": "MAHESHWARI",
+     "FIRSTNAME": "HIRALAL",
+     "MIDNAME": "G",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6effabe03fc5db4cae68459e73e152092a12e19ba612ca7273555fa1a350059c",
+     "NPI": "1821134495",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "AHMED",
+     "FIRSTNAME": "MAKIN",
+     "MIDNAME": "UDDIN",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "IN": {
+   "bundle_v9": "in-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 3,
+   "rows": [
+    {
+     "v9_record_id": "61540b7678e3b1cb6037bfaa0d03961622d0db47e5f9e4a80c9835cf8407e7f8",
+     "NPI": "1043275761",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "FARLEY",
+     "FIRSTNAME": "JOHANN",
+     "MIDNAME": "DAVID",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7a9ef9cc760a16e4a5ffc994237397a28869cbe0da0026eb1d0a637f277e3d43",
+     "NPI": "1205890886",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "CATALDI",
+     "FIRSTNAME": "BETHANY",
+     "MIDNAME": "A",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "09deb1bea7904d1285574b623d609b39a2f1a3c4209e9947a8cb480f813d6395",
+     "NPI": "1306865746",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MAASSEN",
+     "FIRSTNAME": "MARTIN",
+     "MIDNAME": "JAY",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "KS": {
+   "bundle_v9": "ks-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  },
+  "KY": {
+   "bundle_v9": "ky-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 9,
+   "rows": [
+    {
+     "v9_record_id": "98c6da9e2242ee36f20014a57ac6c3b28970ce311c67c052a34bfd5ca29cffee",
+     "NPI": "1083673180",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ROSENBLUM",
+     "FIRSTNAME": "FREDERICK",
+     "MIDNAME": "JAY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "fbd89293671ad41b55605d1721ea94430560eef95dba4f15c8c3ae05be33e5dd",
+     "NPI": "1114911773",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BARNES",
+     "FIRSTNAME": "CHERYL",
+     "MIDNAME": "LYNNE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "1b3c0faf50627dfe7807d7e1853b40502c5c98e747ed917e90fcb203cd529dba",
+     "NPI": "1194796169",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "GAINEY",
+     "FIRSTNAME": "MICHAEL",
+     "MIDNAME": "SHANE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "54a7ed8bdf5edc0910439f036282a9fe005816cdc63989bf2e91d7ef9bc06c5d",
+     "NPI": "1417927229",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "PETERS",
+     "FIRSTNAME": "LAWRENCE",
+     "MIDNAME": "HOLT",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "70785e6a37acd6cc28213756aa9ea20218d857cc69478d8a4ed53174c50ba48b",
+     "NPI": "1447411459",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ADAMS",
+     "FIRSTNAME": "CHRISTOPHER",
+     "MIDNAME": "DAVID",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "356339e1823cc9a073a058470a39f93f349be328e389f24ae6e245ffcd221bae",
+     "NPI": "1548798309",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "MCALPINE",
+     "FIRSTNAME": "LINDSEY",
+     "MIDNAME": "ELORA HEYER",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5a45c589dee48b4bb26f7bb21cf4315e0ef93d034b47bc357545432fa3f7bc97",
+     "NPI": "1609291079",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "PARMAN",
+     "FIRSTNAME": "SARA",
+     "MIDNAME": "BETH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0ed7f6161329d039d0be7d4cee2528b20cf13792de3a6c2793d854ba8f24b876",
+     "NPI": "1922246594",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "LEWIS",
+     "FIRSTNAME": "MATTHEW",
+     "MIDNAME": "TYLER",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "1daa195b5bf655d67981776251675b80f340c94e69f9d497c2e72ce5eb5b0b47",
+     "NPI": "1992988257",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MOHAMED",
+     "FIRSTNAME": "AMR",
+     "MIDNAME": "ELHUSSEINI",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "LA": {
+   "bundle_v9": "la-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 8,
+   "rows": [
+    {
+     "v9_record_id": "35a1064fa13ead0048a166269eae38df5fe36364c601ecffd36eb79cbb2ea31a",
+     "NPI": "1245329325",
+     "EXCLDATE": "20240820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BARRETT",
+     "FIRSTNAME": "MELISSA",
+     "MIDNAME": "ROSE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9994d485e9c704d12415743c60480c8bc5cb521dbb9dcb53002674abd6c2e0bf",
+     "NPI": "1306014667",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "TASSIN",
+     "FIRSTNAME": "ROBERT",
+     "MIDNAME": "L JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e835f10fdc502e2ca5683a14dd16a6d24b2bdd6b62c017ea3cfa946605836427",
+     "NPI": "1376905901",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "JUAKALI",
+     "FIRSTNAME": "EBONY",
+     "MIDNAME": "AYANA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "980c8a8393c783954fba04aed0b878890ba410c35285a888b66e4fe0f997bd05",
+     "NPI": "1437107406",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "DO",
+     "FIRSTNAME": "HIEU",
+     "MIDNAME": "TRONG",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "44dd2ee877cfa2c69dd1c0d261d077dfec1215456c297114650e2dfa16fd9ef2",
+     "NPI": "1538100078",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HICKEY",
+     "FIRSTNAME": "KEITH",
+     "MIDNAME": "GREGORY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c56e55767569ce40d42b7e4baec0cb524c928a250057b2d7515acff8042a09c4",
+     "NPI": "1679643639",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "AKULA",
+     "FIRSTNAME": "SHIVA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "894a00dade86fd018ebcc5868d813ab2c303f50b3b1e6408ccd3ec4287cc5878",
+     "NPI": "1831547868",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "CHATMAN-ASHLEY",
+     "FIRSTNAME": "SHANONE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "348e2b3b9b5d679ed19af5ce0416e9c38b6fc0837e82c4d6061381250df9c2ef",
+     "NPI": "1891185948",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b1",
+     "LASTNAME": "WATSON",
+     "FIRSTNAME": "MELISSA",
+     "MIDNAME": "J",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "MA": {
+   "bundle_v9": "ma-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "9254e50014076d9e5da7ffdd882edba6be581d2d613d48542f082b060defadc2",
+     "NPI": "1053669473",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BETHI",
+     "FIRSTNAME": "LAKSHMI",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "fd0f6c1011493b26f15637b29efb00479401191358c82a1c43afef35ced89afa",
+     "NPI": "1477579456",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PERLMAN",
+     "FIRSTNAME": "BERNARD",
+     "MIDNAME": "H",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "MD": {
+   "bundle_v9": "md-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 6,
+   "rows": [
+    {
+     "v9_record_id": "1e1e9d34f1a7a35f9534aaed173aa8378e5c19abc90488abe16d33d1e90b0cc4",
+     "NPI": "1003918558",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ROBERSON",
+     "FIRSTNAME": "JAMES",
+     "MIDNAME": "CURTIS II",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e5c22904e7675814e54ddbfd9243719f02a4cb0767a065ab68563827584c69f1",
+     "NPI": "1225110075",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HOLCOMB",
+     "FIRSTNAME": "HENRY",
+     "MIDNAME": "HILLIARD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "08d9323a8808ddda9916589a185e569d492df5a6d0777512ae7792546785375a",
+     "NPI": "1447418918",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "MAROOF",
+     "FIRSTNAME": "ANISSA",
+     "MIDNAME": "MIRZA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f463156e2e5627f104488205340fa92afbf422b2dc608d7596a7dc03dc7b69a6",
+     "NPI": "1457413734",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "FRIED",
+     "FIRSTNAME": "ANDREW",
+     "MIDNAME": "THEEMAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8bab3b59c3d2552f3a1926925fc44f648b04bcb0c621631845951dba0ad2f1fd",
+     "NPI": "1699149492",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DEGRAFENREID",
+     "FIRSTNAME": "REGINALD",
+     "MIDNAME": "EUGENE JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "656c680372bb5b51ec4374195e64641691b86e2758e006bfacfa5d1e928420b1",
+     "NPI": "1790069490",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "GILLIS",
+     "FIRSTNAME": "STEPHANIE",
+     "MIDNAME": "RAE",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "ME": {
+   "bundle_v9": "me-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "1f3c0b6304034f5ee3d0ffa3a1927723ab1508fa343fb440eafa8577283f99e8",
+     "NPI": "1053336206",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "GILMORE",
+     "FIRSTNAME": "MICHAEL",
+     "MIDNAME": "JAKE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2e762e5754dad8c5fa902b62031887f8094fe5dd413e68fc705eb5e2a1fd2888",
+     "NPI": "1386684868",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "NORRIS",
+     "FIRSTNAME": "MERIDETH",
+     "MIDNAME": "CATHERINE",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "MI": {
+   "bundle_v9": "mi-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 12,
+   "rows": [
+    {
+     "v9_record_id": "b420fbd5a0cd93ded64b901c0ab104ecaad5af15312a10a1ad32096c418db446",
+     "NPI": "1104210582",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "EFFIONG",
+     "FIRSTNAME": "UTIBE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "eb6d33a8eda70fd6f42298e74e035f7550669f708efa2e8577936c6ac8a4476f",
+     "NPI": "1144603721",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "DELVA",
+     "FIRSTNAME": "MARISLENE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "057c792a1cb2575d1252656c05963a4a120f2c0e08b4434a79416fe306ba19fa",
+     "NPI": "1235146002",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "ASLAM",
+     "FIRSTNAME": "NAVEED",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e9760c92a0e885790b512b29e16154b61ba24d215b9ee3475935c5219fb982d5",
+     "NPI": "1366592768",
+     "EXCLDATE": "20241020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "STURLA",
+     "FIRSTNAME": "CESAR",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4e4df47a2c2767b598916aa2b854d9484def3914ce8521e0fc6aa8121884b4d6",
+     "NPI": "1437169034",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "KORDISH",
+     "FIRSTNAME": "THERESA",
+     "MIDNAME": "ANN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "efd39e6575060837ecb60c9130a482c9e14e701af2fb267546bc4cbffbc8a9fa",
+     "NPI": "1588377915",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KLINESMITH",
+     "FIRSTNAME": "NATOSHA",
+     "MIDNAME": "LYNN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "70d4a12c79c4336a4507afc3b506bbfdee4df7051fb887ec5113c2125d42f331",
+     "NPI": "1639260573",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "FANEGO",
+     "FIRSTNAME": "LUIS",
+     "MIDNAME": "FELIPE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7234c9bdfe539c7e2b75fcd21fcb444eca4a4fd37f601c85e8aefbff85dc6660",
+     "NPI": "1649213463",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "FARAJ",
+     "FIRSTNAME": "DAOUD",
+     "MIDNAME": "A",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a804c7cc55c08e9eec048b89914eec53f3ee601d086ffaa9d2c21f0377fee6f7",
+     "NPI": "1780674218",
+     "EXCLDATE": "20260219",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "ZAKI",
+     "FIRSTNAME": "GAMAL",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "37df2de964599604549d025ae2c64a6d5d663e6bd2e5dac7a6e8778b3c36f1bc",
+     "NPI": "1811989650",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "HAGEN",
+     "FIRSTNAME": "JOSEPH",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "896bf1de867e5161f725ab49a3ae7d53f66166dcc6987284445ad14c72da6908",
+     "NPI": "1831596428",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "ABOU-RASS",
+     "FIRSTNAME": "HASSAN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b852b930fac766ad0442fbf6a964891502fed67d299a3b596389bcbce477d3bb",
+     "NPI": "1942375837",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BAUL",
+     "FIRSTNAME": "TERRY",
+     "MIDNAME": "S",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "MN": {
+   "bundle_v9": "mn-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "d6c3f1d8bab66ecc2ef2eb0738d7cbbf083e66dfefb33b25b33d8cbc4cf67a8a",
+     "NPI": "1457670903",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MOHAMMAD",
+     "FIRSTNAME": "EMRAN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ad538690266374814a3a4cbbac1dcb6b8d755944c952dab6ccd00e984f34878c",
+     "NPI": "1821160193",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KAMEL",
+     "FIRSTNAME": "MARKO",
+     "MIDNAME": "MICHEL AMIN",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "MO": {
+   "bundle_v9": "mo-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 11,
+   "rows": [
+    {
+     "v9_record_id": "8d9c0b8502588ec64a75b3cd11feb229ec215dc1c4ae3b6e10bacc7997a772fa",
+     "NPI": "1033161120",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BRUGGEMAN",
+     "FIRSTNAME": "JERRY",
+     "MIDNAME": "JOSEPH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "93b893e80730b3c5420d2ebc75419e256e73c4b7134a4d15807d7d72818ea900",
+     "NPI": "1033422357",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "IZQUIERDO-MALON",
+     "FIRSTNAME": "ROMEL",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0d4e9ca2908306d9c162b56676669d295d92b394b8d06dca37566d5361c21007",
+     "NPI": "1205800257",
+     "EXCLDATE": "20240520",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "CHAND",
+     "FIRSTNAME": "SUNIL",
+     "MIDNAME": "GUPTA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c2a14dd820e5506ac06cb06383938c8f48d3e58dbc2c98f9b4ec925cc396b091",
+     "NPI": "1346342920",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "LIBRACH",
+     "FIRSTNAME": "STANLEY",
+     "MIDNAME": "L",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b9db8f2283cc86b2d99ba03f124f667f02956260a8e5f0e392b7737a066a7e4b",
+     "NPI": "1407449234",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LAWRENCE",
+     "FIRSTNAME": "JAMES",
+     "MIDNAME": "HARLAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "1130e2816e890f167a00c98a9cc5cb7d47398ea697bcd343f2ef6e10856be4b5",
+     "NPI": "1477552206",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MALIK",
+     "FIRSTNAME": "SHAZIA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ae55d5fbf42666d36451947e1e14ee8bf27ff5ce4d9743a82feeacc8704dbc15",
+     "NPI": "1578596235",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "SAGGAR",
+     "FIRSTNAME": "SONNY",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f480c2ca6a0d6364339c5ad4342be4e639adfb4b996bd46efe63289a37e39f53",
+     "NPI": "1639292329",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "ROETHLE",
+     "FIRSTNAME": "SCOTT",
+     "MIDNAME": "TAGGART",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "658c201e3a9e5d7b6f5241f020f222f3ea6bf47adf2e3922206be4d7dea643de",
+     "NPI": "1669429908",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BEE",
+     "FIRSTNAME": "LEE",
+     "MIDNAME": "PETER",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ed1b8b9c2f07a66b44668aaa5f81dfc4970e5e903bf1f393e9d8a82d394bd6e6",
+     "NPI": "1740584747",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "AALBERS",
+     "FIRSTNAME": "BRIAN",
+     "MIDNAME": "MICHAEL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a04da6820dfc8fdeef6b5846b368c9249c2ccc9c113f487f7bc4b064d31709d7",
+     "NPI": "1942208715",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MALIK",
+     "FIRSTNAME": "MOHD",
+     "MIDNAME": "AZFAR",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "MS": {
+   "bundle_v9": "ms-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "b0f9390784efa2ea41fa63111e88f9bdec2e92c22fcc8d03eeaca942c6a52836",
+     "NPI": "1548263627",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "RYAN",
+     "FIRSTNAME": "CHARLES",
+     "MIDNAME": "G JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "505d96dad2fa85f9803ce6cea50ddbffb6555c92bd7170784efaeb3d38203559",
+     "NPI": "1801968011",
+     "EXCLDATE": "20240220",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "PELTAN",
+     "FIRSTNAME": "HAROLD",
+     "MIDNAME": "LEE",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "MT": {
+   "bundle_v9": "mt-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "0b687afd8b01a3e101268d059861184a488f73ab6f8805de8bf3b2333b31fcce",
+     "NPI": "1437198074",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "DEAN",
+     "FIRSTNAME": "RONALD",
+     "MIDNAME": "DAVID",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "671cfb795e212be3b9693fca3bbf56215a6077ec2eae2752764fd97c3563bff0",
+     "NPI": "1538260179",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WEINER",
+     "FIRSTNAME": "THOMAS",
+     "MIDNAME": "CARL",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "NC": {
+   "bundle_v9": "nc-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 10,
+   "rows": [
+    {
+     "v9_record_id": "b887b2fee04612dfb2d3cc57ab9702fd79a92b529bfd3fa69fab53d060b33a04",
+     "NPI": "1124109830",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ASADI",
+     "FIRSTNAME": "KATHERINE",
+     "MIDNAME": "ANNE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9b7c685cecd9ba3e6b81a8ff29f904d909f439ab3a7c5037db087c463d76757c",
+     "NPI": "1184983066",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DRISKILL",
+     "FIRSTNAME": "DANIEL",
+     "MIDNAME": "WAYNE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e18ecc651353afed563e5b0d715b1832a8ed589d28de40919ebace5fdaeed53a",
+     "NPI": "1225349053",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MCDONOUGH",
+     "FIRSTNAME": "ADAM",
+     "MIDNAME": "CARLTON",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "94fedac78d5484aca22850def6e82259b5c5490ed2b850267494d12e74063161",
+     "NPI": "1255979613",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "COODY",
+     "FIRSTNAME": "MICHAEL",
+     "MIDNAME": "RAYMOND FLOYD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b5d173703dbbfc063ec3dcde0a3351a4f99ec7fd8e842d04e550fe5e67a9258c",
+     "NPI": "1346268323",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "FERREE",
+     "FIRSTNAME": "CHARLES",
+     "MIDNAME": "ELLIOT",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "3ccd9756f976b778092e6733e721d2f10fea8a2aad7f533edc2bbc15c25c8cf2",
+     "NPI": "1841257508",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WARONSKY",
+     "FIRSTNAME": "ROY",
+     "MIDNAME": "GEORGE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d0e6c9a7174f73fab7d4a43411362ff0ecf16da0d85271253858243e65967fe3",
+     "NPI": "1841415601",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CHO",
+     "FIRSTNAME": "ALEX",
+     "MIDNAME": "HAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "fb9a7f63efe4ed9b74f78fdfc6177611d07ce89ebdd1355749a64dcf2c24729e",
+     "NPI": "1881339182",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BALISKY",
+     "FIRSTNAME": "TIMOTHY",
+     "MIDNAME": "ALAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2d436dfec3725ce5978085187d3abcb54fa650a2a40047d238760729199ef634",
+     "NPI": "1922256130",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "MARKO",
+     "FIRSTNAME": "BRUCE",
+     "MIDNAME": "HOWARD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8cc0f887c1cef22ebb806255d928d21b12fb9010266833b5695b9772912bdefc",
+     "NPI": "1972563989",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "OENBRINK",
+     "FIRSTNAME": "RAYMOND",
+     "MIDNAME": "JOSEPH",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "ND": {
+   "bundle_v9": "nd-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 1,
+   "rows": [
+    {
+     "v9_record_id": "5974318afcf639ec55fceea730ac3cae9e5bb470e81e569ed7e68ca6723988de",
+     "NPI": "1821591546",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HOOVESTOL",
+     "FIRSTNAME": "LAURA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "NE": {
+   "bundle_v9": "ne-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  },
+  "NH": {
+   "bundle_v9": "nh-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "de9dc892bd7899ee68ba7b732c741772511b53d2cd3746227c894ef712b93930",
+     "NPI": "1245363761",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "KHAN",
+     "FIRSTNAME": "ADNAN",
+     "MIDNAME": "SIKANDER",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c13186d9812111ae3847c10ada597b91746020d729430df8fae28880f955ffa9",
+     "NPI": "1609857747",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "SOUCY",
+     "FIRSTNAME": "ROBERT",
+     "MIDNAME": "G JR",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "NJ": {
+   "bundle_v9": "nj-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 5,
+   "rows": [
+    {
+     "v9_record_id": "b0fa47f6efd868f7984b748de9d16af00aa89811024b30c50df3870c722fb5a6",
+     "NPI": "1275643116",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MARESSA",
+     "FIRSTNAME": "JULIAN",
+     "MIDNAME": "MARK",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "48a74adf49bf3e6461775a70981696ea3a65f7c1a12a3c5bc0fdb9b924bf93dd",
+     "NPI": "1326121872",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PEREZ",
+     "FIRSTNAME": "HUMBERTO",
+     "MIDNAME": "TOMAS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "03c21e653d5c202426dc687ca58b15f6ebd90016aaa4d45530e3f8ea6ef58e1e",
+     "NPI": "1497863468",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "BUTTERWORTH",
+     "FIRSTNAME": "ELIZABETH",
+     "MIDNAME": "ANN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a0d122b0f897e7e4a374518a13666375854b14badfcbab74ae9ca04ed8e7230e",
+     "NPI": "1700174141",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "OKEREKE",
+     "FIRSTNAME": "LILIAN",
+     "MIDNAME": "ONYEKA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f9bb3230acc18932ba52a2bbf3f0d3dab05c0a7ea6a6191da054a17cc1390109",
+     "NPI": "1811991284",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MCGEE",
+     "FIRSTNAME": "JOHN",
+     "MIDNAME": "RICHARD",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "NM": {
+   "bundle_v9": "nm-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 3,
+   "rows": [
+    {
+     "v9_record_id": "c7eba584a1dfae06485537de10e1fa8af19ea673118764723cbab5e619de1a2c",
+     "NPI": "1366999633",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MILTENBERGER",
+     "FIRSTNAME": "LUCAS",
+     "MIDNAME": "WAYNE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8ff5dfd568bb23b90f936772c34c07f2dce707c8bcc0bb3c02c1dd2f96ea74cf",
+     "NPI": "1700270873",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "GADOMSKI",
+     "FIRSTNAME": "RICHARD",
+     "MIDNAME": "DELLMORE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "3e36a9567b1d6808063906eb6a5f0b08eefc8eaccc62a26f60592a6627f57dbe",
+     "NPI": "1902819550",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "TIERNAN",
+     "FIRSTNAME": "PETER",
+     "MIDNAME": "KING JR",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "NV": {
+   "bundle_v9": "nv-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 6,
+   "rows": [
+    {
+     "v9_record_id": "8cfd0b524c02a2460842c3391204463a0910ebeb78e3eb21712dcd20869a8d1f",
+     "NPI": "1346354917",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "VON FELDMANN",
+     "FIRSTNAME": "DIETRICH",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "13c5047e188e3d15242600b2925c0d1368d8377b5bbfec62b148463d8e5719a0",
+     "NPI": "1386063618",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MCCLEVE",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "KAYLE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d9d5afb5bfb18261403b870537670b2f9f129dcce3276e8373ca526ed9fbd601",
+     "NPI": "1518907435",
+     "EXCLDATE": "20250220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "WELCH",
+     "FIRSTNAME": "ANDREW",
+     "MIDNAME": "JACKSON III",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "dd9609c6bb78a70df6f7e27b12d5a4f5646298e56c0d972dac3a0f5b39038b4b",
+     "NPI": "1588633143",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ASSAD",
+     "FIRSTNAME": "ABDOLLAH",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "3ed70261943bf876153c15ea4595d809790b3d0ac9e25da3a5aa60089d1ff4b0",
+     "NPI": "1760723092",
+     "EXCLDATE": "20240919",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MCDONALD",
+     "FIRSTNAME": "ANNELEISA",
+     "MIDNAME": "GAIL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "554478a9576403c4f1045bc48eb7cca215ca4aa868aac13c146428bff19fdb91",
+     "NPI": "1932241007",
+     "EXCLDATE": "20250918",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "EBONKA",
+     "FIRSTNAME": "FESTUS",
+     "MIDNAME": "ONYEMALIOSIA",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "NY": {
+   "bundle_v9": "ny-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 21,
+   "rows": [
+    {
+     "v9_record_id": "bbe02d8d75cd7563c71abf2a2ba8beac1aa9be98d6355502ba1f6dce22a4d450",
+     "NPI": "1013036706",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ILOZUE",
+     "FIRSTNAME": "FRANCES",
+     "MIDNAME": "EBELECHUKWU",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "68328db6ce425dea9fd65861e695c90d789f2a13c96fc6a782390f2825600957",
+     "NPI": "1083680003",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "MITTAL",
+     "FIRSTNAME": "NIRANJAN",
+     "MIDNAME": "KUMAR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a828232b7434d2f70c182fef0998ab1fb8dd06733a17f14c3354b2e306719edc",
+     "NPI": "1124049861",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MOHAMED",
+     "FIRSTNAME": "KHALED",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0bfea00e0fb9567e30bb208af5d5bcddf834731019add5e22ad5b1643ef244fe",
+     "NPI": "1144380114",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "RODRIGUEZ-OSPINA",
+     "FIRSTNAME": "JOSE",
+     "MIDNAME": "IGNACIO",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b86f89179369e79efe6158a2b5315001d30f36e5bc7e614374678fd8315c66ad",
+     "NPI": "1174592455",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "BAR",
+     "FIRSTNAME": "MORDECHAI",
+     "MIDNAME": "F",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "43a24f4424b9621795cc174f7a6ab977e302efcf1fc818c171047864fa4ad628",
+     "NPI": "1184663445",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BAILEY",
+     "FIRSTNAME": "MICHAEL",
+     "MIDNAME": "SCOTT",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "1f371473e6a17afecfe169456859f718221798cd2911cf22d2d039404059e75b",
+     "NPI": "1205919115",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "SEODAT",
+     "FIRSTNAME": "VISHNUDAT",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "818cafb3c1fe2fc773f9f68078c3826bfd380bc737b5b8413f589be2844de518",
+     "NPI": "1275760100",
+     "EXCLDATE": "20241020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "HADI",
+     "FIRSTNAME": "MOHAMMED",
+     "MIDNAME": "ABDUL-ALEEM JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "936cc6d680ac35c6644f72481e2f8f6953f28ced9fcd60176ca21fa3f1ba4c2d",
+     "NPI": "1336324656",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "FRIEDENTHAL",
+     "FIRSTNAME": "STEVEN",
+     "MIDNAME": "B",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f39611ccc83d68553a5ca63c55a5f8082bc0708fbd26b832fd1a50c6202ad2f7",
+     "NPI": "1396067682",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "SHAH",
+     "FIRSTNAME": "AMIT",
+     "MIDNAME": "RAJENDRA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6d2d47ddf3f72e196b5ab90fd59d6783f6ba9dbea09e563b4f05a75e3d9fc1e3",
+     "NPI": "1437568383",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MAK",
+     "FIRSTNAME": "HONG",
+     "MIDNAME": "YUEN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f42f884224057aa5a7ff5d4ba64c81fe8d00cba02172fa2355fd85cbb3c2fb6a",
+     "NPI": "1477570802",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "JAFARI-HASSAD",
+     "FIRSTNAME": "ROYA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "774362e28d2d0ec83e6f9d6ba1a40a04f95e8048a73fbffa016d5be9963cf266",
+     "NPI": "1649291451",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "FISHBERGER",
+     "FIRSTNAME": "KENNETH",
+     "MIDNAME": "IRWIN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a1951cf31db80ce47a579f0d6e803a5e5e56041ceb6fb6226ae53875440302c0",
+     "NPI": "1649521774",
+     "EXCLDATE": "20240919",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "AHMED",
+     "FIRSTNAME": "FARHANA",
+     "MIDNAME": "K",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4e478b9ca407c360d893b3e79b05ec49de9d9ead2216ed4a2ec572a107180388",
+     "NPI": "1700970670",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "ROJAS",
+     "FIRSTNAME": "HENRY",
+     "MIDNAME": "LUIS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9932d13ae4fa4079b41efb0b7be14c007b2fd28faa5a76e7053e6914703b5a0f",
+     "NPI": "1740440155",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "YIU",
+     "FIRSTNAME": "JOHN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "abf597109b20902a740581d102a66c99450813df4c601330e69b1f20fc3e2d2c",
+     "NPI": "1861815011",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "SALAMACK",
+     "FIRSTNAME": "ANJA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "3d06a785299d243d48e6e05d68ce0f15b290a22207b82d88f80892d10ea66258",
+     "NPI": "1871859090",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MARJI",
+     "FIRSTNAME": "LUKE",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "aa1330a3fffc92174b6855aff537c92bb7a782c0e1d3687e375be98c2f69fbc9",
+     "NPI": "1881677409",
+     "EXCLDATE": "20250619",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "MIRZA",
+     "FIRSTNAME": "MUHAMMAD",
+     "MIDNAME": "ASAD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "70c7e71f279006d47a6553f8ef92825678758be722a47b18631f7208b2fbf0c0",
+     "NPI": "1952370173",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "STEPHAN",
+     "FIRSTNAME": "WILLIAM",
+     "MIDNAME": "HENRY III",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "41479c5ea342b095544d071490dd3e2dbc37f71fd1734d070ac17973d15971b1",
+     "NPI": "1962651836",
+     "EXCLDATE": "20240820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "O'CONNOR",
+     "FIRSTNAME": "CHRISTIAN",
+     "MIDNAME": "J",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "OH": {
+   "bundle_v9": "oh-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 11,
+   "rows": [
+    {
+     "v9_record_id": "35036d363bc07e8ec6ec3d43d40529a573b138544506db34f94a2a7f6b13c168",
+     "NPI": "1033472386",
+     "EXCLDATE": "20260219",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "AHMAD",
+     "FIRSTNAME": "MOHAMMED",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "68f0644a9744d07c03fabbc27a4271939b671ffd67ed85ecf70c2c70f62c89b6",
+     "NPI": "1033534292",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b1",
+     "LASTNAME": "BALL",
+     "FIRSTNAME": "JOHN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "cf4ba20b1c572e7cef9b9bf1d0b03a9b71c9d56d46968f0618d5636541e1f693",
+     "NPI": "1144293267",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "YAMANI-SHARIF",
+     "FIRSTNAME": "BAHMAN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "df085f00a26588dac6fec50b84b86b34e5152f73730d8741a107263a0fcd20d8",
+     "NPI": "1295902484",
+     "EXCLDATE": "20240418",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "EMARA-JALLAQ",
+     "FIRSTNAME": "GEHAN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "48829193e7185578b7deaa739d77e482072c41fc8c8ddd8b7be8db1b6c4db321",
+     "NPI": "1336228022",
+     "EXCLDATE": "20241020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "GERBER",
+     "FIRSTNAME": "GREGORY",
+     "MIDNAME": "J",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c70888fe606ffadec3d86170fded232965a2c5036c4f7de7520cf0a82707e0c6",
+     "NPI": "1376723684",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "FLOREA",
+     "FIRSTNAME": "ROBERT",
+     "MIDNAME": "ANDREI",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "51a726c4ea20fa08be5856d4313a350ef45b30a3f24d922617bbf8f13b26bbc3",
+     "NPI": "1619069739",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PAOLONE",
+     "FIRSTNAME": "VINCENT",
+     "MIDNAME": "ANTHONY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "442a3370d4b68cfff50784548e0bcc732f694d83c1eea747d508aa2f53756c5f",
+     "NPI": "1730474040",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "ORRA",
+     "FIRSTNAME": "MUNA",
+     "MIDNAME": "MICHELLE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8bad704b6b2e8c0c606341747838260999aa26bade423fbb407d4c8ec68f0a0e",
+     "NPI": "1841385119",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "POPA",
+     "FIRSTNAME": "CARMEN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "91ae2f6c8429eefc5bce9b7f183e83003e6a73c278ab68910665d2364d6517cb",
+     "NPI": "1851831556",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SMITH-MURRAY",
+     "FIRSTNAME": "DEWAN",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "fb917fc5da2e647b50c6dc753093c72870f6c6e1136069f99696337a125b0549",
+     "NPI": "1922095264",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "JOHNSTON",
+     "FIRSTNAME": "JAMES",
+     "MIDNAME": "PATRICK",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "OK": {
+   "bundle_v9": "ok-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "998f612534be64a110c07ef61db6f2d9553697d008c8babdff2b10213eef21c0",
+     "NPI": "1164450573",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128a2",
+     "LASTNAME": "FRANK",
+     "FIRSTNAME": "ALEXANDER",
+     "MIDNAME": "FREDERICK",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "70813082f4d6d1f3a483b9879a20b024e2ca3c1f18e4d63e800d42dc7b6496fb",
+     "NPI": "1790199982",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BELK",
+     "FIRSTNAME": "JOHN",
+     "MIDNAME": "THOMAS",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "OR": {
+   "bundle_v9": "or-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 4,
+   "rows": [
+    {
+     "v9_record_id": "2d9afac3ae1c1a70942e86282c5b0dad8e8c173c0f8471085acf3be80490b3d3",
+     "NPI": "1013090877",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KLEIN",
+     "FIRSTNAME": "JOEL",
+     "MIDNAME": "BRUCE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "db4738afef93094cf14fe6bc493456f491b1e3e6f68c8a7725dbc47e1536b217",
+     "NPI": "1144218454",
+     "EXCLDATE": "20240919",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LAWRENCE",
+     "FIRSTNAME": "SHARON",
+     "MIDNAME": "MARIE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7cfaaaba19ab0ecfecb5d96a9f4a2719278636a67be5be0b0edf13cc2bc9876c",
+     "NPI": "1649270745",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MOHLER",
+     "FIRSTNAME": "CRAIG",
+     "MIDNAME": "GIFFORD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ab7bf594cad523c2a711952f038f105330a6fe1795fd0b7d688d36b0ceea2d4c",
+     "NPI": "1750362554",
+     "EXCLDATE": "20241219",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "JUNGWIRTH-LARGE",
+     "FIRSTNAME": "LANCE",
+     "MIDNAME": "BRANDON",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "PA": {
+   "bundle_v9": "pa-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 16,
+   "rows": [
+    {
+     "v9_record_id": "1067c63b440af0029a6d1a955169177a76d6b8957d70bcabeec88784fcbf2f97",
+     "NPI": "1003896523",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "GUPTA",
+     "FIRSTNAME": "ADARSH",
+     "MIDNAME": "KUMAR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e34738d677346b4d925c9c5b4dd0014afe8ab6c97047c0604394b7aa68cceea8",
+     "NPI": "1043270143",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CAMPBELL",
+     "FIRSTNAME": "HIGHLAND",
+     "MIDNAME": "RICHARD JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b1e93f89696d113a3f06a6f9449a3ee183d1d88e429a169d9b014acbece686ad",
+     "NPI": "1063073757",
+     "EXCLDATE": "20250918",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "ADIBI",
+     "FIRSTNAME": "JUSTIN",
+     "MIDNAME": "SAAM",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a429021bfa34343cb136ac7a37fea60f193545af17976ed3f691d6a50b09adad",
+     "NPI": "1144473208",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DAVIS",
+     "FIRSTNAME": "CHRISTOPHER",
+     "MIDNAME": "JACKSON",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "78498d7de74e82d28ad88d8e18e793ed28f02530df4a3084f69db375021e0b61",
+     "NPI": "1154321891",
+     "EXCLDATE": "20241020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "KURTZER",
+     "FIRSTNAME": "YITZCHOK",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "48c345a9faff57cf15a7d1c729bff52b156ed6dd195f8c3e9dd556140f3baa7a",
+     "NPI": "1174548499",
+     "EXCLDATE": "20240820",
+     "EXCLTYPE": "1128b3",
+     "LASTNAME": "SIMONS",
+     "FIRSTNAME": "BERNIE",
+     "MIDNAME": "MICHAEL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "21b15eea9d51ca482173bb629bbd3d15dc67627805334acdcdca5e15c1e469fc",
+     "NPI": "1275580748",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "DICROCE",
+     "FIRSTNAME": "JOSEPH",
+     "MIDNAME": "NICHOLAS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7c723551298c0006d99bdc1028d23758bca3686dd6da9719a9f236fdfac0077c",
+     "NPI": "1326681024",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "ZHANG",
+     "FIRSTNAME": "XING",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d9451a09108e605b5efab032e7701d2d2cf3a57feeb2317d2d55fe3862826d58",
+     "NPI": "1386060549",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "DILLINGER",
+     "FIRSTNAME": "JASON",
+     "MIDNAME": "LAWRENCE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "b1fb2352dca7a5261f039df49ccbcfdb49ba16b1becc26fa8c920b550ddfac81",
+     "NPI": "1417042417",
+     "EXCLDATE": "20240820",
+     "EXCLTYPE": "1128a2",
+     "LASTNAME": "HAZZOURI",
+     "FIRSTNAME": "ALBERT",
+     "MIDNAME": "ALEX JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f012a7839dd6f16385b4b40b33880182f55193dcb6dcafb1755f87a1be94828e",
+     "NPI": "1457306128",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DUER",
+     "FIRSTNAME": "NATHAN",
+     "MIDNAME": "BROWNING",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7bf764dd82c308970094d2d36452a6bba7ff792f061f87cde610efa2d57b9e0d",
+     "NPI": "1538222658",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BIRD",
+     "FIRSTNAME": "LUIS",
+     "MIDNAME": "JESUS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5c051350a41430771909f921c944b053ccccf1e8ac4f168ab5bd1447768e1ad7",
+     "NPI": "1710083977",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "SAPP",
+     "FIRSTNAME": "JOSEPH",
+     "MIDNAME": "GERALD JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0bb27f1f518a604b5150664ea89d9a6fc7376e3ba1b123a8aa2b3df19cf6a6dc",
+     "NPI": "1730102450",
+     "EXCLDATE": "20240820",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "DEGIROLAMO",
+     "FIRSTNAME": "MATTHEW",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c6b255766ceeff35f06e6b1936d0d6a6ca0f0f837af0a49af23b69c722d0287a",
+     "NPI": "1922158849",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "SHETTSLINE",
+     "FIRSTNAME": "JAMES",
+     "MIDNAME": "M",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "dc9c8d161dee004d6926458e629919f6ea61c6b2e4e26f47561ba9eeb5990510",
+     "NPI": "1982647756",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "NOTHSTEIN",
+     "FIRSTNAME": "GARY",
+     "MIDNAME": "DAVID",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "PR": {
+   "bundle_v9": "pr-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "5437e3ae9e7aa26218fb2a0df5ad064d68a033624d38e2be817e81a52126367f",
+     "NPI": "1194721431",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "DE JESUS-SANTOS",
+     "FIRSTNAME": "JORGE",
+     "MIDNAME": "RAMON",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2e534fc2b67c247a55cb41d464c34d793f0f8e34f3ae3cf699bd16234b45a70b",
+     "NPI": "1194871277",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MUNIZ",
+     "FIRSTNAME": "CARLOS",
+     "MIDNAME": "A SR",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "RI": {
+   "bundle_v9": "ri-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  },
+  "SC": {
+   "bundle_v9": "sc-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 2,
+   "rows": [
+    {
+     "v9_record_id": "2b3ca22af642e12a86f3cdc54d7b2be8521a15509a77bf9767a9e6ea256c738e",
+     "NPI": "1891854873",
+     "EXCLDATE": "20240320",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "WILLIAMS",
+     "FIRSTNAME": "JAMES",
+     "MIDNAME": "OSCAR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d273cb19a97f8e7ff614e7f44f3f39331cd83acf7b6efca4cfd51ec5470c480f",
+     "NPI": "1952399222",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "RODRIGUEZ",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "CARLOS JR",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "SD": {
+   "bundle_v9": "sd-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  },
+  "TN": {
+   "bundle_v9": "tn-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 14,
+   "rows": [
+    {
+     "v9_record_id": "95bcacb0f41add9554ba5b80c08ecfc2b7ca100ba0602bd05a70e81377a8742c",
+     "NPI": "1003248733",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BILBREY",
+     "FIRSTNAME": "JENNIFER",
+     "MIDNAME": "BLAINE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "be2a0dd9af8612dc2cfbd2bc95489e53107582140754b494e1679dfe3e7ddd8a",
+     "NPI": "1083716682",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "POTEET-JOHNSON",
+     "FIRSTNAME": "DEBORAH",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d2b778a000887c63d3c2722c506d5b6a324b6843c227ff1f37be48386c8fd127",
+     "NPI": "1114968856",
+     "EXCLDATE": "20240418",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "BIDAWID",
+     "FIRSTNAME": "HELEN",
+     "MIDNAME": "SUSAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6ad2de298e732062bb16ce9966e4e832dfb5196a6e2bbf34263fd1de267b9086",
+     "NPI": "1134216633",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MORRIS",
+     "FIRSTNAME": "TERASA",
+     "MIDNAME": "ELAINE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6c82228836a88273d9cddce33e7031f05a80fbc5aa1b2f6a6e6843c6e38f94a9",
+     "NPI": "1194831164",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "YATES",
+     "FIRSTNAME": "VIRGIL",
+     "MIDNAME": "DALE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "dc0e570977bbc6c5aeb3f4cdb4ef904893126bafc30a468cbf400dd58ec22ae0",
+     "NPI": "1215431861",
+     "EXCLDATE": "20241120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MANUEL",
+     "FIRSTNAME": "MICHELLE",
+     "MIDNAME": "L",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ba45d4c7f792009ea4e8c5811bec1658373155d9b54efcf4a84fbe64b1a00c37",
+     "NPI": "1285674333",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "SPARKS",
+     "FIRSTNAME": "REX",
+     "MIDNAME": "EDWARD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c4423f3cb089444ec01fcf648c19ae2bf636d3d0848b5eef704d1feb9aad6f9a",
+     "NPI": "1417996117",
+     "EXCLDATE": "20250918",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CANTRELL",
+     "FIRSTNAME": "CAROL",
+     "MIDNAME": "R",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "049289b1549a507ac3131deb0944ec790619c35cd2ac91407346c05480a6e926",
+     "NPI": "1477594455",
+     "EXCLDATE": "20240919",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "COBLE",
+     "FIRSTNAME": "ROBERT",
+     "MIDNAME": "V",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8c1d0ab4b812a3a1e8ae2087e8445434081ec2264d9055bfc395aea0e2bd5138",
+     "NPI": "1760436091",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HARRIS",
+     "FIRSTNAME": "JAMES",
+     "MIDNAME": "THOMAS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9751da40a3958e99bbcde5c96ec9cd26b11d26f9ba5296981c380f610fb6e36a",
+     "NPI": "1770607665",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KASSER",
+     "FIRSTNAME": "CHRISTINE",
+     "MIDNAME": "LEE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e50a0e970d842b7e5db51eb4b1bf4279a7208aff0cafd9d170e6d214b2eec955",
+     "NPI": "1821020587",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "DOWLING",
+     "FIRSTNAME": "CARRIE",
+     "MIDNAME": "L",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6d70e73b67901a2e708d36e58f54be39acf483bb510575434a912e0c8a02000b",
+     "NPI": "1922096221",
+     "EXCLDATE": "20240620",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "ALPEROVICH",
+     "FIRSTNAME": "ALEXANDER",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9acc1629cb9558d27fc6b3fb7bf85e1d69f24eaaf018db6e6011ccecaba88445",
+     "NPI": "1972776854",
+     "EXCLDATE": "20261220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MYERS",
+     "FIRSTNAME": "ELIZABETH",
+     "MIDNAME": "L",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "TX": {
+   "bundle_v9": "tx-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 31,
+   "rows": [
+    {
+     "v9_record_id": "269149c9dccf6203898560e25b8972889f4e645deb5a006b9bdac0635195a067",
+     "NPI": "1013986629",
+     "EXCLDATE": "20250306",
+     "EXCLTYPE": "BRCH SA",
+     "LASTNAME": "DE JESUS",
+     "FIRSTNAME": "ALEX",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "5fc0c1da3b5b1c78accdf3665aa7a60e4b9f141068dfa14018697f30911d8a76",
+     "NPI": "1063436947",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "RICH",
+     "FIRSTNAME": "BRIAN",
+     "MIDNAME": "KEITH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "60912d07166f6fee89b1d6d34840a7a9e1c7af1af12c664d82a5755d2bb2a20f",
+     "NPI": "1073576435",
+     "EXCLDATE": "20250320",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "PENA-RODRIGUEZ",
+     "FIRSTNAME": "CESAR",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "57c45794cfec39eb784f457acbf7286137730d6d89bbffcd87302800c44fedbc",
+     "NPI": "1073804944",
+     "EXCLDATE": "20250220",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "CHACKO",
+     "FIRSTNAME": "JISHA",
+     "MIDNAME": "CHERIAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "c827a4bb6dbeac4b363f239c6f6f72e0e3ebeb2a5da9a8cdf0cbabf1558db034",
+     "NPI": "1104968684",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "SEYMOUR",
+     "FIRSTNAME": "ELIZABETH",
+     "MIDNAME": "RUTH",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9184abfa3647b547dc5f9ae98f7f27972690b79fc7b76f236ff0dfa43278796d",
+     "NPI": "1114989092",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CAMPBELL",
+     "FIRSTNAME": "ODETTE",
+     "MIDNAME": "LOUISE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "99f85ee489f61a05fdedf2addadb2318c6dcddb732c8615f69c70d8a8decefec",
+     "NPI": "1285673012",
+     "EXCLDATE": "20150618",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MIRANDA",
+     "FIRSTNAME": "EDUARDO",
+     "MIDNAME": "SIRIA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "017039286be0b3eed4743478d700773b77ba5f4b1164c83849242fec260010bd",
+     "NPI": "1326046616",
+     "EXCLDATE": "20250220",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HAYGOOD",
+     "FIRSTNAME": "KENNETH",
+     "MIDNAME": "DONALD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9ad912abc7d707d4a4b225a76ed7117a98d10bac34d162cec8ab74ffc2f52eab",
+     "NPI": "1326046616",
+     "EXCLDATE": "20260319",
+     "EXCLTYPE": "1128a2",
+     "LASTNAME": "HAYGOOD",
+     "FIRSTNAME": "KENNETH",
+     "MIDNAME": "DONALD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "57af699505bf6523f10d6fa7b3531595cab57fb469c89bd6732f3da346a21f0a",
+     "NPI": "1326423435",
+     "EXCLDATE": "20250120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "TAILLON",
+     "FIRSTNAME": "ROBERTA",
+     "MIDNAME": "LOUISE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9f0609d9161741816236b963bf097e17c2826d436feb430a5ab868c39a75447a",
+     "NPI": "1396247292",
+     "EXCLDATE": "20261119",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LABANINO",
+     "FIRSTNAME": "RUBILDO",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "f00da809a7b7b1b0fe4eee9b1d43e7cd05e78f41d96fda9539b36039a40366cb",
+     "NPI": "1447362488",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "NGUYEN",
+     "FIRSTNAME": "THUY",
+     "MIDNAME": "NGOC",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "9bb6b19cf5bbb3150df5abb1e4e202aa315e5f4b70fc493793e0f08958c6c7b9",
+     "NPI": "1477540953",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "NAHAS",
+     "FIRSTNAME": "OSAMA",
+     "MIDNAME": "BACHIR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "34ee1ccd6527ba2e527791908eb07c953a6b1274b315f7a2c18ebf77c1f75d09",
+     "NPI": "1528019452",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "SHELTON",
+     "FIRSTNAME": "KEVIN",
+     "MIDNAME": "JAMES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ba91c56526b5f948a9fa8333ff8404ba047b4f57d0c24b568d84b8c3af4cc40d",
+     "NPI": "1588671853",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "HORNEDO",
+     "FIRSTNAME": "CARLOS",
+     "MIDNAME": "NORBERTO III",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "63eba744dea2ce76f3ddba9ac32fbc4870f922a69d70bab6929780f81eb0c832",
+     "NPI": "1609237239",
+     "EXCLDATE": "20250220",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "ASHBY",
+     "FIRSTNAME": "JILL",
+     "MIDNAME": "LORI",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ab0b1221486632d31327bfcb5bbb7e41a40c648f37e4ccc427b5f271c53b7d85",
+     "NPI": "1609808500",
+     "EXCLDATE": "20250420",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "SALINAS",
+     "FIRSTNAME": "HERIBERTO",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0e7a8576952fc335d618387d8393fc236f62632c75895ae39679d60182c2ae86",
+     "NPI": "1609955350",
+     "EXCLDATE": "20251120",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BROWN",
+     "FIRSTNAME": "FREDERICK",
+     "MIDNAME": "ANTHONY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a262a03a14907049636081cc16d34dc22b271352b1b3ed05e30fe6b5ab373eee",
+     "NPI": "1609955350",
+     "EXCLDATE": "20260205",
+     "EXCLTYPE": "BRCH SA",
+     "LASTNAME": "BROWN",
+     "FIRSTNAME": "FREDERICK",
+     "MIDNAME": "ANTHONY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "0b1e2af2e151626918dafad0bbb0496d8641cea4b65bc10d61fca5bd30384485",
+     "NPI": "1609985852",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MALAVE",
+     "FIRSTNAME": "ERNESTO",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "27a0bbb8912b8e0c7927575c8ad642031733efbab78b69164155489aa1ae6488",
+     "NPI": "1649289935",
+     "EXCLDATE": "20240820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MARTINEZ",
+     "FIRSTNAME": "JOSE",
+     "MIDNAME": "DEJESUS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "eb549c767c76272a0586687668a0abe54f770fda4659fce2740069e1961089df",
+     "NPI": "1720024029",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "TABA",
+     "FIRSTNAME": "MICHAEL",
+     "MIDNAME": "MEHRA",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "a1d18d6c58ab01a7c24b105d903ddc5ce92b33456cfeb047a5f36eb4de0b24da",
+     "NPI": "1760445936",
+     "EXCLDATE": "20250120",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "MENDEZ",
+     "FIRSTNAME": "LEOVARES",
+     "MIDNAME": "A",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "33dad7a506090cd201faa00db3d0d4cd8ffa7fe72eee1943ff5efd4da6a04a93",
+     "NPI": "1790795383",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "UBALDO",
+     "FIRSTNAME": "HECTOR",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "4d4ef556125005f41865a8447a77a570d198d634089c53071af062b2816d922d",
+     "NPI": "1790937407",
+     "EXCLDATE": "20241020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LAYNE",
+     "FIRSTNAME": "CHERYL",
+     "MIDNAME": "DANIEL",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "aa730cb20ecf22daf6bb2abdf1ca7c7a983bfe87af290773b63fab25648b6441",
+     "NPI": "1801847587",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "LAGUNAS",
+     "FIRSTNAME": "YOLANDA",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6bc234b73a8e665db8c14249112b0937192b7d22b229134a947249dcf7a6a733",
+     "NPI": "1851301204",
+     "EXCLDATE": "20250720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "YOUNG",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "MATTHEW",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "2014076e657b190f632e7f09ed963e30b226692a31e48bfd426370b2839623f2",
+     "NPI": "1861408205",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KALLAL",
+     "FIRSTNAME": "KEVIN",
+     "MIDNAME": "JOHN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "e5e32f272deb6bdc63ff522d460c33f9e1951151466c489c352f385628572648",
+     "NPI": "1891769709",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "MAZZARE",
+     "FIRSTNAME": "MARK",
+     "MIDNAME": "ALAN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d9adb5fabb502a30a52a570a732b4925ba64105adcad761b98e9209177c3358a",
+     "NPI": "1912145285",
+     "EXCLDATE": "20260920",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CORDES",
+     "FIRSTNAME": "BRETT",
+     "MIDNAME": "MCCORMACK",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ed9737eb34a4de6d0541d45844f7e7c7f26f5e0061408bf95add506acfa99591",
+     "NPI": "1912941873",
+     "EXCLDATE": "20260720",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CANTU",
+     "FIRSTNAME": "DENNIS",
+     "MIDNAME": "DAVID",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "UT": {
+   "bundle_v9": "ut-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  },
+  "VA": {
+   "bundle_v9": "va-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 5,
+   "rows": [
+    {
+     "v9_record_id": "9be7753e899cc26170564f3af49d04c190a8e7378254535035f77e4d9ea58c1f",
+     "NPI": "1538229497",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "ALLINGHAM",
+     "FIRSTNAME": "DAVID",
+     "MIDNAME": "GEOFFREY JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "63f0d103b0cd37039c9c451843e5624d6524bc3c13c60f89530e3af81ae7a526",
+     "NPI": "1619226438",
+     "EXCLDATE": "20260420",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "FUSSELL",
+     "FIRSTNAME": "LUCAS",
+     "MIDNAME": "ALLEN",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "8b6f741faaf759991fd40a6e4ec5f3c97acb9e0989a8c9a6e49688c43cf9b477",
+     "NPI": "1780044115",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "QUINN",
+     "FIRSTNAME": "KIRA",
+     "MIDNAME": "SELINE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "54ca075e27837c853d259e39e100ea1e772a2b81dac8aaf0a85dfebf7bc18112",
+     "NPI": "1801070313",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "BREWER",
+     "FIRSTNAME": "STEVEN",
+     "MIDNAME": "ARON",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "d5fc30faffc759d3c677694c862cdfb24626b4e16037edc860b77da0108261f4",
+     "NPI": "1992148100",
+     "EXCLDATE": "20250120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "CLANTON",
+     "FIRSTNAME": "SAMUEL",
+     "MIDNAME": "THOMAS",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "VT": {
+   "bundle_v9": "vt-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 1,
+   "rows": [
+    {
+     "v9_record_id": "a84adb6dcb85ae8960a976b7f7f423ee05e5128c4799987fb9cedf589f4a59e6",
+     "NPI": "1902196777",
+     "EXCLDATE": "20250520",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "STEADE",
+     "FIRSTNAME": "SALENA",
+     "MIDNAME": "EILEEN",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "WA": {
+   "bundle_v9": "wa-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 9,
+   "rows": [
+    {
+     "v9_record_id": "b5b3c32d57f9323331195305787e177945c2a34c14ab21cda22df0c61cbfd4b8",
+     "NPI": "1043292956",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "PIERSON",
+     "FIRSTNAME": "REBEKAH",
+     "MIDNAME": "TOWER",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "24a11748b3994f7ef7aaa4244e411109ac83d1954992700c9f2b7a4c3d23bece",
+     "NPI": "1154418580",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "THOMPSON",
+     "FIRSTNAME": "ROBERT",
+     "MIDNAME": "GAIL JR",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "114f3335704e036fb577a0148753dfc0a4f3e433f23a52715ec79e5a2c746a47",
+     "NPI": "1346444296",
+     "EXCLDATE": "20261020",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "STENEKER",
+     "FIRSTNAME": "SJARDO",
+     "MIDNAME": "SIARDUS",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "6a0fdbce52ca5f71554b46c8c9e24d07289efae57b3830855d3847b213ac9214",
+     "NPI": "1366404592",
+     "EXCLDATE": "20260820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "HAEGER",
+     "FIRSTNAME": "ERIC",
+     "MIDNAME": "EDWARD",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "76ac50aa1ac0bbb3c529bd03554fea5018ec8811e4798d9658ec0b24fb0bbfd2",
+     "NPI": "1366448359",
+     "EXCLDATE": "20240320",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KIMURA",
+     "FIRSTNAME": "IRENE",
+     "MIDNAME": "KIMIYO",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "7def5f082d8fad65386c0df3b96827f28cdd9142b2f1a3aa5b30e751d9b29a8c",
+     "NPI": "1427427178",
+     "EXCLDATE": "20251020",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "BOLLING",
+     "FIRSTNAME": "KRISTEN",
+     "MIDNAME": "ROSE",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "002ea92bd125b96ebf36799a6bca3de44ad4ab88961f6bba4ab3ed1d8b25afc2",
+     "NPI": "1487719597",
+     "EXCLDATE": "20251218",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "KARR",
+     "FIRSTNAME": "MEDEA",
+     "MIDNAME": "REVERELLY",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "86cf6362578a06124642be7a62eca4628667974b44fb031eb729fcbb047a8a85",
+     "NPI": "1780768861",
+     "EXCLDATE": "20260520",
+     "EXCLTYPE": "1128a3",
+     "LASTNAME": "WASHINGTON",
+     "FIRSTNAME": "WILLIAM",
+     "MIDNAME": "JAMES",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "feed271938f6e6c5ed8b4cace31a95ea073e417af44c57513bbf90997a80598e",
+     "NPI": "1962896415",
+     "EXCLDATE": "20250120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "HANSEN",
+     "FIRSTNAME": "SCOTT",
+     "MIDNAME": "",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "WI": {
+   "bundle_v9": "wi-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 3,
+   "rows": [
+    {
+     "v9_record_id": "04369cbf5ae9a655141231aa0849419b40d768e967ab6ae598bf7f235361b1a5",
+     "NPI": "1689625436",
+     "EXCLDATE": "20260120",
+     "EXCLTYPE": "1128b4",
+     "LASTNAME": "MORASKI",
+     "FIRSTNAME": "LUANN",
+     "MIDNAME": "T",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ae7c52380e2974e7802e0ade1ad87da0d87c4de2e52ae9260f23716e8f3e9d6b",
+     "NPI": "1700351301",
+     "EXCLDATE": "20260618",
+     "EXCLTYPE": "1128a4",
+     "LASTNAME": "FRIDAY",
+     "FIRSTNAME": "JESSICA",
+     "MIDNAME": "L",
+     "BUSNAME": ""
+    },
+    {
+     "v9_record_id": "ad29dd9566391c4fbb9e867613e40a53ba0fc121ce257ba0bcded5b8d366ef32",
+     "NPI": "1952593725",
+     "EXCLDATE": "20250820",
+     "EXCLTYPE": "1128a1",
+     "LASTNAME": "FREA",
+     "FIRSTNAME": "ANNE",
+     "MIDNAME": "MARIE",
+     "BUSNAME": ""
+    }
+   ]
+  },
+  "WV": {
+   "bundle_v9": "wv-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  },
+  "WY": {
+   "bundle_v9": "wy-mental-health-federal-cms-2026q3-v9",
+   "leie_records": 0,
+   "rows": []
+  }
+ },
+ "rollup": {
+  "bundle_v9": "us-mental-health-federal-cms-2026q3-v9",
+  "leie_records": 0
+ },
+ "leie_records_in_the_52_slices": 335,
+ "with_LASTNAME": 335,
+ "with_MIDNAME": 272,
+ "with_BUSNAME": 0,
+ "with_neither_LASTNAME_nor_BUSNAME": 0,
+ "jurisdictions_with_records": 44
+}

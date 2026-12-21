@@ -10,6 +10,10 @@ X57 and X59 (pinned to v2, v5 and v6) are not run (the key's not_run_from_v0.11)
 Key v0.12 adds X71 (slice) and X72 (roll-up): a bed count the CMS POS record leaves empty reads "blank on the record" in
 report 01's hospital table, never 0, with one cited note line after the table; everything else is pinned to v8. Under v0.12
 X68 and X70 (pinned to v7) are not run as well (the key's not_run_from_v0.12): each passed on v8.
+Key v0.13 adds X73 (slice) and X74 (roll-up): each OIG exclusion record carries the four name fields the OIG file prints
+(LASTNAME, FIRSTNAME, MIDNAME, BUSNAME), report 01's exclusion table prints the name in its own column, the exclusions spine
+row carries it, the NPI stays the only join, and everything else is pinned to v9. Under v0.13 X71 and X72 (pinned to v8) are
+not run as well (the key's not_run_from_v0.13): each passed on v9.
 Usage:
   python3 -I grade_mh_federal_key.py slice <key.json> <bundle_dir> <JURISDICTION> [<replay_bundle_dir>] [--json out.json]
   python3 -I grade_mh_federal_key.py rollup <key.json> <rollup_bundle_dir> <bundles_parent_dir> [<replay_bundle_dir>] [--json out.json]
@@ -946,9 +950,100 @@ def grade_v012_rollup(g, K, b, parent, pins, man):
            'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
     g.ok('X72 roll-up unchanged from v8, v9 slices pinned', all(c72.values()), {k_: v_ for k_, v_ in c72.items() if not v_})
 
+def _name_as_listed(f):
+    """key v0.13 name_as_listed_rule, built only from the record's own fields"""
+    if (f.get('BUSNAME') or '').strip():
+        return f['BUSNAME'].strip()
+    rest = ' '.join(x_ for x_ in ((f.get('FIRSTNAME') or '').strip(), (f.get('MIDNAME') or '').strip()) if x_)
+    return (f.get('LASTNAME') or '').strip() + (', ' + rest if rest else '')
+
+def grade_v013_slice(g, K, b, st, recs, spine, rsp, man):
+    """Key v0.13: X73 for a slice (each LEIE record carries the name the OIG file prints; nothing else moved since v9)."""
+    T = K['template']['leie_names_v0.13']; E = K['per_jurisdiction'][st]; L = E['leie_names_v0.13']; U = E['unchanged_from_v9']
+    STREAM = T['stream']; NAMES = T['fields_added']
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    sj = lambda x_: json.dumps(x_, sort_keys=True, ensure_ascii=False)
+    sums = _sums_of(b)
+    MOVED = ['data/records.json', 'data/records_spine.json', 'data/spine.json', 'report/01-record.md']
+    lx = [r for r in recs if r['stream'] == STREAM]
+    by_id = {r['record_id']: r for r in lx}
+    rows = L['rows']
+    r01t = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read()
+    r01 = r01t.split('\n')
+    R1 = L.get('report_01')
+    sp_by = collections.defaultdict(list)
+    for x_ in spine:
+        sp_by[x_['record_id']].append(x_)
+    excl = [x_ for x_ in spine if x_['spine_id'] == 'exclusions']
+    rsp_ids = collections.Counter(r['record_id'] for r in rsp)
+    if rows:
+        hi = [i_ for i_, l_ in enumerate(r01) if l_ == R1['table_header']]
+        got_rows = []
+        if len(hi) == 1:
+            for l_ in r01[hi[0] + 2:]:
+                if not l_.startswith('| '):
+                    break
+                got_rows.append(l_)
+        table_ok = (len(hi) == 1 and r01[hi[0] + 1] == R1['table_rule_line'] and got_rows == [x_['table_row'] for x_ in rows]
+                    and r01[hi[0] - 2:hi[0]] == [R1['note_line_with_cite'], ''] and r01.count(R1['note_line_with_cite']) == 1
+                    and all(l_.split(' | ')[2] == _name_as_listed(by_id[x_['record_id']]['fields']) for l_, x_ in zip(got_rows, rows) if x_['record_id'] in by_id))
+    else:
+        table_ok = R1 is None and 'as the OIG list prints it' not in r01t and T['note_line'] not in r01t
+    c73 = {'records are the keyed rows': len(lx) == L['records'] == len(rows) and set(by_id) == {x_['record_id'] for x_ in rows},
+           'name fields as the OIG file prints them': all(x_['record_id'] in by_id and all(by_id[x_['record_id']]['fields'].get(k_) == x_[k_] for k_ in NAMES + ['NPI', 'EXCLDATE', 'EXCLTYPE']) for x_ in rows),
+           'every record has a name': all((r['fields'].get('LASTNAME') or '').strip() or (r['fields'].get('BUSNAME') or '').strip() for r in lx),
+           'field set': all(sorted(r['fields']) == sorted(T['fields']) and not (set(r['fields']) & set(T['still_left_out'])) for r in lx),
+           'record id rule': all(_sha(STREAM + '|' + sj(r['fields'])) == r['record_id'] for r in lx),
+           'no v9 id left': not ({x_['v9_record_id'] for x_ in rows} & ({r['record_id'] for r in recs} | {x_['record_id'] for x_ in spine} | set(rsp_ids))),
+           'records_spine carries each once': all(rsp_ids.get(x_['record_id']) == 1 for x_ in rows),
+           'name_as_listed rule': all(x_['record_id'] in by_id and _name_as_listed(by_id[x_['record_id']]['fields']) == x_['name_as_listed'] for x_ in rows),
+           'spine rows as keyed': all(sp_by.get(x_['record_id']) == [x_['spine_row']] for x_ in rows),
+           'spine row id rule': all(_sha('spine|' + sj({k_: v_ for k_, v_ in y_.items() if k_ != 'spine_row_id'})) == y_['spine_row_id'] for x_ in rows for y_ in sp_by.get(x_['record_id'], [])),
+           'spine join is the NPI': all(y_['key_system'] == 'npi' and y_['key_value'] == y_['entity_id'] == by_id[y_['record_id']]['fields']['NPI'] and y_['label'] == 'official_id' and y_['visibility'] == 'public'
+                                        for y_ in excl if y_['record_id'] in by_id),
+           'no name_only exclusions row': not any(y_.get('label') == 'name_only' or y_.get('visibility_reason') == 'name_only' for y_ in excl),
+           'report 01 table and note': bool(table_ok),
+           'report 01 equals the keyed text': _sha(r01t) == U['report_01_sha256'],
+           'files listed': set(sums) == set(U['file_sha256']) | {'manifest.json'} | set(MOVED),
+           'sealed files': all(fsha(os.path.join(b, p_)) == h_ for p_, h_ in U['file_sha256'].items()),
+           'moved data files hold the keyed content': all(_sha(sj(load(b, p_))) == h_ for p_, h_ in U['content_sha256'].items()),
+           'no record: the four files equal v9': bool(rows) or (sorted(U['same_as_v9']) == sorted(MOVED) and all(sums.get(p_) == U['v9_file_sha256_of_moved'][p_] for p_ in MOVED)),
+           'manifest rest': _sha(sj({k_: v_ for k_, v_ in man.items() if k_ not in U['manifest_moves']})) == U['manifest_rest_sha256'],
+           'manifest scope rest': _sha(sj({k_: v_ for k_, v_ in (man.get('scope') or {}).items() if k_ != 'answer_key'})) == U['manifest_scope_rest_sha256'],
+           'manifest record columns rest': _sha(sj({k_: v_ for k_, v_ in (man.get('record_columns_kept') or {}).items() if k_ != STREAM})) == U['manifest_record_columns_rest_sha256'],
+           'manifest LEIE columns': (man.get('record_columns_kept') or {}).get(STREAM) == T['record_columns_kept_slice'],
+           'manifest prescribers note': man.get('prescribers_note') == T['prescribers_note'],
+           'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
+    g.ok('X73 OIG names carried; slice unchanged from v9', all(c73.values()), {k_: v_ for k_, v_ in c73.items() if not v_})
+
+def grade_v013_rollup(g, K, b, parent, pins, man, recs):
+    """Key v0.13: X74 for the roll-up (the 52 v10 slices pinned; nothing else moved since v9)."""
+    T = K['template']['leie_names_v0.13']; U = K['rollup']['unchanged_from_v9']; STREAM = T['stream']
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    sj = lambda x_: json.dumps(x_, sort_keys=True, ensure_ascii=False)
+    sums = _sums_of(b)
+    r01t = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read()
+    want = sorted(K['per_jurisdiction'][s_]['bundle_name'] for s_ in K['per_jurisdiction'])
+    seals_ok = all(os.path.exists(os.path.join(parent, p_['bundle'], 'bundle', 'SHA256SUMS')) and seal_of(os.path.join(parent, p_['bundle'], 'bundle')) == p_['seal'] for p_ in pins)
+    pin_lines = {(m.group(0).split(': ', 1)[1].split(', seal ')[0], m.group(0).split(', seal ')[1].strip()) for m in PIN_LINE_.finditer(r01t)}
+    lx = [r for r in recs if r['stream'] == STREAM]
+    c74 = {'pins name the 52 v10 slices': [p_['bundle'] for p_ in pins] == want and len(pins) == 52 and all(n_.endswith('-v10') for n_ in want),
+           'pin seals': seals_ok,
+           'report 01 pin lines': pin_lines == {(p_['bundle'], p_['seal']) for p_ in pins},
+           'report 01 rest (pins aside) equals v9': _sha(PIN_LINE_.sub(lambda m: f'_{m.group(1)} {m.group(2)}: PIN ', r01t)) == U['report_01_pin_normal_sha256'],
+           'LEIE records as keyed': len(lx) == U['leie_records'] and all(not (set(r['fields']) & set(T['still_left_out'])) for r in lx),
+           'files listed': set(sums) == set(U['file_sha256']) | {'manifest.json', 'report/01-record.md'},
+           'sealed files': all(fsha(os.path.join(b, p_)) == h_ for p_, h_ in U['file_sha256'].items()),
+           'manifest rest': _sha(sj({k_: v_ for k_, v_ in man.items() if k_ not in U['manifest_moves']})) == U['manifest_rest_sha256'],
+           'manifest scope rest': _sha(sj({k_: v_ for k_, v_ in (man.get('scope') or {}).items() if k_ != 'answer_key'})) == U['manifest_scope_rest_sha256'],
+           'manifest record columns rest': _sha(sj({k_: v_ for k_, v_ in (man.get('record_columns_kept') or {}).items() if k_ != STREAM})) == U['manifest_record_columns_rest_sha256'],
+           'manifest LEIE columns': (man.get('record_columns_kept') or {}).get(STREAM) == T['record_columns_kept_rollup'],
+           'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
+    g.ok('X74 roll-up unchanged from v9, v10 slices pinned', all(c74.values()), {k_: v_ for k_, v_ in c74.items() if not v_})
+
 def _not_run(K):
-    """checks a key sets aside: not_run_from_v0.11 and, from key v0.12, not_run_from_v0.12"""
-    return {k_ for v_ in ('not_run_from_v0.11', 'not_run_from_v0.12') for k_ in (K.get(v_) or {}) if k_.startswith('X')}
+    """checks a key sets aside: not_run_from_v0.11 and, from keys v0.12 and v0.13, not_run_from_v0.12 and not_run_from_v0.13"""
+    return {k_ for v_ in ('not_run_from_v0.11', 'not_run_from_v0.12', 'not_run_from_v0.13') for k_ in (K.get(v_) or {}) if k_.startswith('X')}
 
 def grade_slice(K, b, st, replay=None):
     NOT_RUN.clear(); NOT_RUN.update(_not_run(K))
@@ -1088,8 +1183,10 @@ def grade_slice(K, b, st, replay=None):
         grade_v010(g, K, b, E['residential_support_v0.10'], E['unchanged_from_v6'], True)
     if 'cross_vector_v0.11' in E:   # key v0.11: X60 to X68
         grade_v011_slice(g, K, b, st, recs, si, man, gaps)
-    if 'blank_beds_v0.12' in E:   # key v0.12: X71
+    if 'blank_beds_v0.12' in E and 'X71' not in NOT_RUN:   # key v0.12: X71 (not run from key v0.13)
         grade_v012_slice(g, K, b, st, man)
+    if 'leie_names_v0.13' in E:   # key v0.13: X73
+        grade_v013_slice(g, K, b, st, recs, spine, rsp, man)
     # seal and replay
     meta = load(b, 'export_meta.json')
     fb = files_match(b)
@@ -1164,8 +1261,10 @@ def grade_rollup(K, b, parent, replay=None):
         grade_v010(g, K, b, RU['residential_support_v0.10'], RU['unchanged_from_v6'], False)
     if 'cross_vector_v0.11' in RU:   # key v0.11: X69, X70
         grade_v011_rollup(g, K, b, parent, pins, man)
-    if 'unchanged_from_v8' in RU:   # key v0.12: X72
+    if 'unchanged_from_v8' in RU and 'X72' not in NOT_RUN:   # key v0.12: X72 (not run from key v0.13)
         grade_v012_rollup(g, K, b, parent, pins, man)
+    if 'unchanged_from_v9' in RU:   # key v0.13: X74
+        grade_v013_rollup(g, K, b, parent, pins, man, recs)
     txt = report_text(b)
     h1 = builder_hits(RANK, txt, recs)
     g.ok('X01 no ranking words', not h1, h1[:3])
