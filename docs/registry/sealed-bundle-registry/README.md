@@ -146,3 +146,26 @@ old row's `status` to superseded. Never delete a row.
 - `19-housing-exclusions-courts-rows.sql` ran in one transaction with a guard after (160 rows, 53 current, the same fingerprint). Read back after the write: 160 housing rows, 53 current, 107 superseded, the same fingerprint; current rows 409 files / 347,072,738 bytes; the answer-key, builder, notes and read-back text match the file by md5. Other lanes untouched: 574 rows, 120 current, the same fingerprint before and after.
 - Undo: `UNDO-19-housing-exclusions-courts-rows.sql`, saved before the write. It marks the 53 new rows withdrawn and the 53 earlier rows current again, and deletes nothing. Generator: `make_registry_sql_19_housing.py`. Intended rows: `intended-rows-19-housing.json`.
 - Next free number: 20.
+
+## 2026-12-21 10:4x UTC, mental health national v10 (file 24)
+
+- v10: the 335 OIG exclusion records in the slices carry the four name fields OIG's file prints (LASTNAME, FIRSTNAME, MIDNAME,
+  BUSNAME); UPIN, birth date and address stay out, and the NPI is still the only join (key US v0.13, builder 0.10.0, atlas
+  PR 186). Alexander's names rule: name every system actor a government source names.
+- The backup thread read all 53 v10 folders back in the bucket at 10:40 to 10:41 UTC: 1,428 files, 1,894,748,965 bytes, every
+  file by size and S3 ETag against the project files copy, 1,428 of 1,428; every `bundle/SHA256SUMS` downloaded from the bucket,
+  53 of 53 equal; the roll-up's hashes to 9755e61e. The per-folder counts and seals in
+  `archive-readback/mh-national-v10-readback-2026-12-21.tsv` equal the local ones for all 53 folders.
+- Rows before, read live: 53 v9 rows current, fingerprint over name and seal `d7d40eea62a59c44302e97fd92b99545`, equal to the
+  seals of the v9 folders' `bundle/SHA256SUMS`.
+- `dryrun-24-mental-health-national-v10.sql`: 53 values, 53 matched v9 rows, all 53 current, 0 already there, fingerprint
+  `17fbec0c12ed638966169148986e4a3c`.
+- `24-insert-mental-health-national-v10-rows.sql` ran in one transaction: a guard first (0 v10 rows, 53 current v9 rows), the
+  53 v9 rows marked superseded, the 53 v10 rows inserted (joined on the v9 name and seal), and a guard after on the same
+  fingerprint. Read back after: 53 v10 current, the same fingerprint, 1,894,748,965 bytes, 53 v9 superseded, 0 v9 current.
+  Mental health lane totals: 54 current (WA v19 + 53 national v10), 495 superseded. No row deleted.
+- The file is the generator's `--compact` form: each row gives its two-letter prefix once and both names are rebuilt from it,
+  so the whole write goes in one call. Same rows, guards and fingerprint as the long form.
+- Undo: `UNDO-24-mental-health-national-v10-rows.sql` (saved before the write) removes the 53 v10 rows and sets the 53 v9
+  rows back to current.
+- Config: `make_cfg_mental_health_names.py national`. Next free number: 25.

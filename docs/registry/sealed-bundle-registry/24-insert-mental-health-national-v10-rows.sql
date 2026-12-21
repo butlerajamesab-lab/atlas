@@ -1,0 +1,72 @@
+begin;
+do $$ begin
+  if (select count(*) from atlas.sealed_bundle_registry where bundle_name like '__-mental-health-federal-cms-2026q3-v10') <> 0
+     or (select count(*) from atlas.sealed_bundle_registry where bundle_name like '__-mental-health-federal-cms-2026q3-v9' and status='current') <> 53
+  then raise exception 'registry is not in the state the dry run saw (new rows already there, or a predecessor not current); nothing written'; end if;
+end $$;
+update atlas.sealed_bundle_registry set status='superseded' where bundle_name like '__-mental-health-federal-cms-2026q3-v9' and status='current';
+insert into atlas.sealed_bundle_registry (bundle_name,lane,jurisdiction,version_label,seal_sha256,supersedes_bundle,supersedes_seal,status,answer_key,builder,storage_project,storage_bucket,storage_prefix,file_count,total_bytes,read_back_at,read_back_note)
+with c(st,seal,sup_seal,files,bytes) as (values
+('ak','2a7b7699fb5a6fb30b496f39d4df8f5c34429e3d9ef0101343d56c490f837b01','00b5cdd16af335d4b38cf57f6e5e2b97f7cccf36c76e907b2d313929d0e5ccc7',27,7340997),
+('al','10dff8cfd15fb6fc1bd7b962f0effc3c5c2f0459e36ed5ea0c5c913022135509','212cd272bb289c7506ad5555c9fdadf5d341a747b730170652da654defe623dd',27,26071503),
+('ar','3983a9b73160b82c6bb56a8c9362480621a70f3e0ba15a7d5559996629af0286','c8fb1b31b03a92531ac50f9b6feb052760cdcfadb93696edb65f583ead59a8ec',27,17536282),
+('az','6a93f007da8bfde3f3467ec4ede090835343aad92f3daf348b31032fdb2aa811','c36fc66117a98ea62bff68f9dd5b50b08fcefe2643356c5687aa916a8f56a863',27,49414754),
+('ca','5dab2790dd59249cdfcd94e4f98d6882a0368d5f31fa4d56a8c4e0fff7783f49','9ccf4ebbba88f62414c5e1787a13a8be18d540c32019f4e43c30c5d8b9bd60e3',27,186113763),
+('co','9c8c4e1c90c59856af196b085f39446b1df1d21fc489ff1b42865405bd11d3fe','11cf6c4266545762c0ac0c87aea2693cff012c448b4d7ba436c2df99663689eb',27,35664696),
+('ct','df1e20fcfc53b0b766e123fee1ec54984fad76ec6a0aec6c00497fe60302d79e','dc9402b81cb2fdb95bfb0e2f160a971bde7e5b9edcf5d07221902d59504b8329',27,26543288),
+('dc','286013183ae563c5729cf33f8b5236466c84533534b92a412d243bbe296a4bb0','ae0e0904a549bd4bbd5b25a8b4e70fc69f4f85fdaeafcd9163d04f0c9dd24834',27,8155286),
+('de','ad893da9de7120f6eb98ad403abdfde0db8fe9adde31c1ca9dcb350bf9b4ff57','abe36bbb69603acd7ed859ea3da796980bbb767259bee11788485c3b21712c8a',27,7432107),
+('fl','6b18933b3202a7dbab09eaffe390fa1609d08edd56c3f4a1cc9fb3dfe32c2e8f','b116e2643f956c0f930d964ecc4432cfb1de8a40709f0166d1572ac56289e3f2',27,120476714),
+('ga','be4ce6f0fe4113b757a0e968ab2d39ea1e44b35f09a1a81edd8c886c1e622077','926816b360d2a5864a7c7a3de37677aa237365359ead80130deda87069ce8247',27,47464524),
+('hi','98cef696510c696025036946dc4d37c43895c91d2f811b32fb51c66760356654','603046f603d25ff53412a0de523cd4b667dabd1b75a7b3b218ae2da5f5087bd2',27,6898544),
+('ia','47e16f813a33b99e92f0c4b3c46d28ba5620060c6b4c94115e93268f5bb83e47','23c92365c4c0c49a9775f24331737dcc7a8fab3e976b796a30c3a2ea46b58124',27,17474273),
+('id','3499104f397de5895dcc5969357ff7be92eac08e4e098c445489dcbda226aeb1','40662c2ec18d2e53f6abe55bde7450ac8d2516c227c60331d732147f466828aa',27,13420734),
+('il','b77714a30733990d49ded7652814e48e9e919fa4f9076934180fcfdfff17ff38','8f53f7e2853b296a1e7c4fa6e76264b72c9b3ab3131a36a1006c5563bc78fdff',27,72901858),
+('in','8cef878b09cd6c41ad118059ed4a1f05998308f559c78c801149615e8d416802','c51578bbe414fd8b84c90a371c358ee40ff22d86c19f3ccc93281ad8df0b77ab',27,38101521),
+('ks','57eb9dac19f7ed5066e64eb3679c536cb3aaffd3b6c23b76cb5c1d6c79fe8ee7','dc81d83b17f486c09e74cb9947cabb717eede0e353bc39278fd1cbad1054681b',27,16343923),
+('ky','5bf7187d78c699bb5e3135da7ea194c70ba39d64058aa5b7d1307ffae4f36a9a','613cafe802217b3ac5c3f956cbc040cb5b96915e8b3246a650f266a0279b3104',27,26177147),
+('la','9116aa9cf49be7076d1e021ec120c14cae3c694c34bb1d1ce356a81d1dc6aed6','d16082696174fd788e8556b06fd4032def0ec9ee5ed44f4bfa742cd3a6e2d968',27,39330137),
+('ma','1f397b0b4d5c39d4375f0a8a1c5e73ddd101642ff53eb9b056a7a8089fe7d527','2cf3cca298aacc895a704e5e11b2cc1f08d0687c772a4305f5053ecc28379043',27,51354834),
+('md','4558901469b9b2222fb76e83e223f30ce967365f9797509487bfd869efc5c377','237a198270024d07857174e1a13c27cdce33aa42cfd97132c612c05a235454aa',27,42886199),
+('me','b674e525119b64300a4ecc968bbbbb938023a55173d4b9cbaa663ae6dc6e8d4f','012701d57fafba2c5d9d8c580529e0d93518eb6ba4d4c97d40115a3f0219b825',27,9959873),
+('mi','48d33608ad4a2b37758366b8e2c3b74d3ff89eabd737a3f8c06a1e52eca11df1','1e047c38a710ec62d6f6529b16372097123c234a4ab1fa1844db411f96886cdc',27,60736433),
+('mn','15093b064c1a4fb102558ca337bf8a218358e6bb422c0d62f5b070732a52df7b','f5a3e911ba8e004aecb2e105012973ee8caa1b0a2e8115ec16a425148f244f65',27,35251754),
+('mo','b6d9c044433ccab193e5903fc9d122bf83907003a7b6cb40055e569e4ab0395d','392cc4517dd5ea92307639438a5c541ed7168d45b8833b7a4b99edf48e5d1a04',27,33911005),
+('ms','1659c5a734d2d9e393bfa6a82feccbe3514f2b91f7661c4baccb37df780487e2','7fbb1acf99596894e5696f5334931c20627dbdba43046dbd0633897362f5ad73',27,14825642),
+('mt','aa81531dd22b96bf6f3efb65c7b03c954145c447da3105b499bce245d35190bb','2e7d8b3b88e78426a3d207a6f40e4b65519d3e7a61d1e837bec346c2ed90ecfa',27,7792839),
+('nc','16e6f1769fe70b81cc9950791d19bea3a7fe3f530790d4f4891bd4d83f4db33b','961d26c0a6850f6fd844892c00c4d3e7a873de2b64564044bae3fff7cbb4247d',27,62969838),
+('nd','5565221f798396317da05d5498a264a9c87f5c2e570fade5b741c43a060e0381','3688440d2fe69432cc2b19d13294100839a0026f704b50da4356cf70a5a7f22f',27,6071318),
+('ne','8fb170fcf0a30f6b2d5a58807bc940383ab5a553defd6cebaa754f819240d874','bfb7d21aa8a80bfec5864c9391a1f7f14eca9ba7e2c93c0514c311b3abb75e8d',27,11358731),
+('nh','139c1eb5a459b1e2dd2f9ee9a5c76d8407448bc7c07a360bf4589a87185aa180','b13569a4239feb3c7597e09456348e0c543eb80c9902066629c4ff7444c1ec9b',27,9534020),
+('nj','80634da5f3ee2ee221f6a8fc6cda1291bab744b2478a7f17f0140c1e8f5dc75c','bdd94b55c8fd2660fb1277ddd303b1e4edef3abdcc944776b7fed4c443a44645',27,49514005),
+('nm','5ed4ceb7442d5b1487352b826adadc731df945ce3e4593b54448fd3096f456ab','0dd8a9d1f34ce467b4aa04438bb2157836a14b14df652ee4b9bbfcc025b1b151',27,12027880),
+('nv','9f4d69292a6f9756dbe400a9282f787e5db0710b7f91b0fcc3c24128d2313e93','c43286915b73c58d04e220d65728be7a69acf45928857e15f984ccfa758dcb3b',27,16156470),
+('ny','bfc72c83e015900e6044144dc2894498fb70e9335a9d095bf325d2224cb6cb46','8e13e6bd583f378e0cda2c10cab4c9cf1daea463d49659e638d03a2215565f14',27,122119324),
+('oh','03611caa9962ef8db6490287f1c260a6a7fcd9071f45272d609aa2419166692d','b96ae8e95430f9f078c21ee8914ec241013e9d8b2aa77f3ceda60cf9ef48e2e6',27,69305457),
+('ok','3913a6c3eb2a9ee68adaafe1bd313805ad89ae181e2ae2ad3579c3579fd13b3c','651e72a50b3d5e38f3e4c04ec7e0e558e19f748e8eb0defe5f622b4c2d2b22b1',27,20990999),
+('or','2a0533a2be5b7c5b66dae3f6ab0a5ecfebd6fd12a719659f239e11a9c8212fa5','6f858d43abf1d85ed4242b211cece72f7d2bcaa759a8766bac6346344a199175',27,27221380),
+('pa','056c45b6e45552f0a53089724fa91b92e2329c3c6e4fe9b608b1ced435209990','659e8cbd3d16750794a71d82db0aa42470d1564fdad7723ca74ebaa5071b460c',27,83791632),
+('pr','80130c51d77957fc7f58578aae342f88032be6a8181f3fdeb3005d272906c162','bb7f5cb9e9cbfa6e185d01111a2cc4dd7c433e2b1e1064010ddfcb77027d83ac',27,14509845),
+('ri','7290289d50b8e1e8a288182dbf8784e5710cbaa477aa299301dad3c564ce65b5','a81392308c4caf92dd3afcc5f49ce2f0d6f8c272a4687d26d02f1e02490b4bcc',27,8009818),
+('sc','3e4cf0fd1f212c028a9458b5a52290393e037fb51e73045394aab8ef89cf4905','53ecaea6a38e61b8c5b504f771ab455a36d8807ff6e6553629f1aef866b8ed4a',27,26882216),
+('sd','1c11dcbc4578262789a84cefe49bcbf827cbe84d4ed3b650adfff94f0d283030','57101273c8a9fccb891cc1b59ebaff75c30174322e035ccc597bbd7f37065406',27,5713753),
+('tn','8c828cee6b41518100fb551b3a3d6e7ff97cd52c7803ca8bad60b3a4d2819f22','1a26d24e40780b1ba8348163408627ac4ce4651ea8e9731ea64c697b7e8cce0c',27,37704637),
+('tx','1ac4d0ae3ec25b5b4307ff98e681611cabc57c564fb5cec1965d97ffae9e95ce','ab2c500f33883e55b0b7eea2ecdec97a55d8bcf27edc678688900d8d0393b0ec',27,127408800),
+('us','9755e61ecaaf6ba20466c668c4ecdb2a9a55a451eaae07e94fd1f14d58edb897','7fce1a9f06406afcfe47759bded847bde8f76d1e55f1f29a74b62138151a7bfc',24,1811955),
+('ut','45a60d4b0e72e2b23f303ec231a338654beb9420e45626c6932c89ca6fda829a','56bd693ecb41017d38dee761d210ffe6129301f300695589b7cabc63a832c4c6',27,17683456),
+('va','29a2ca3b2df1adbc85aeed51bccf6485c49fcd025f40f5e81deb1f1bc845e5b7','9388f649971ad78b0186d26410ec9333f0ded670a3818bc9548561843596ae1d',27,42947736),
+('vt','6fd2593bf0f737f6d458a75bdd0549175cf6697ead7a49d116412d588daecaf5','8783ad904e207cad726a9bdb4bd3b2517a6346f628b67366af0968f13e7951a4',27,5568548),
+('wa','3081579ea6139d02bcdb59501b946eb7147878d349af155e2910cf2516177a0a','84bf0880684779f9c96126dabd58e7173bf0ba7ecb3678910f8a16d6f7b71603',27,43531135),
+('wi','30602e6c6b8a1779a5af7455a9c3afd95b6eca03f1688473a0acabace508f900','571f8dfaf39fc0a106d830dfd81135d997339828399635d32df7ed519a17a8d4',27,35554672),
+('wv','ac86d8ae91246fff646a3435fadb7a6c534ff1a9b89025c1c19405f3df0bb8bb','30dda5612dd68c2df8b16014e953528c2a040c93ee4b7ca6e1b0a70f5f38770b',27,12526696),
+('wy','2c7f5a638ae91b252aef37347b51371b94b49846c204c98e9e60917a18454346','c5f910d0d32886e1a29ccc6b286f81cba165f684bdfacb428b3762026c48e1f0',27,4254014)),
+v as (select st||'-mental-health-federal-cms-2026q3-v10' as name, seal, st||'-mental-health-federal-cms-2026q3-v9' as sup, sup_seal, files, bytes from c)
+select v.name,'mental_health',upper(left(v.name,2)),'v10',v.seal,v.sup,v.sup_seal,'current','US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.13 (atlas f164a0b; the OIG exclusion records carry the four name fields OIG prints, UPIN, birth date and address stay out, the NPI is the only join; everything else pinned to v9; older keys stay frozen)',case when v.name like 'us-%' then 'export.bundle_builder.mental_health_federal_rollup 0.10.0 b183e432' else 'export.bundle_builder.mental_health_federal_slice 0.10.0 b183e432' end,'wepxlinwbjrkqdzkqpar','luminari-project-archive','files/export-format/bundles/'||v.name||'/',v.files,v.bytes,'2026-12-21 10:41:00+00'::timestamptz,'Bucket read-back by the backup thread 10:40 to 10:41 UTC Dec 21: 53 folders, 1,428 files, 1,894,748,965 bytes, each file size + S3 ETag against the project files copy, 1,428 of 1,428; every bundle/SHA256SUMS downloaded from the bucket, 53 of 53 equal; roll-up seal 9755e61e. Ledger: archive-readback/mh-national-v10-readback-2026-12-21.tsv'
+from v join atlas.sealed_bundle_registry p on p.bundle_name=v.sup and p.seal_sha256=v.sup_seal;
+do $$ begin
+  if (select count(*) from atlas.sealed_bundle_registry where bundle_name like '__-mental-health-federal-cms-2026q3-v10') <> 53
+     or (select md5(string_agg(bundle_name||'|'||seal_sha256||'|'||supersedes_seal||'|'||file_count||'|'||total_bytes, ',' order by bundle_name)) from atlas.sealed_bundle_registry where bundle_name like '__-mental-health-federal-cms-2026q3-v10') <> '17fbec0c12ed638966169148986e4a3c'
+     or (select count(*) from atlas.sealed_bundle_registry where bundle_name like '__-mental-health-federal-cms-2026q3-v9' and status='superseded') <> 53
+  then raise exception 'registry rows do not match the dry run'; end if;
+end $$;
+commit;
