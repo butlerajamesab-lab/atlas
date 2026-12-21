@@ -1,0 +1,1272 @@
+{
+ "key_id": "WA_EPA_WATER_KEY",
+ "key_version": "0.3",
+ "written": "2026-12-21T12:00Z",
+ "written_before_run": true,
+ "status": "written before any builder; not frozen",
+ "supersedes": "WA_EPA_WATER_KEY_v0.2.json (kept beside this file, unchanged; no builder existed when it was superseded)",
+ "changes_from_v0.2": [
+  "Alexander's card answer of 2026-12-21 11:49 UTC: name the Region 10 systems that carry the Unaddressed violations, the same way the state systems are named. D09 now holds those 16 systems and the one system with an Addressed violation, each with its violations by rule and code (by_system). Finding F08 is public and names them.",
+  "The fifth privacy rule (hold until he answers) is removed. Trap X09 loses its 'until Alexander answers' clause. New trap X19. Gap G09 restated as what is still unknown about those violations.",
+  "New measured fact: 29 of the 35 Unaddressed violations at Region 10 systems are linked to a public-notice violation in EPA's file, where none of the 26 at state systems is (D08). The key states the link and gives no reason.",
+  "Every v0.2 total is unchanged. Changes from v0.1 to v0.2 are listed in the v0.2 file."
+ ],
+ "decided": [
+  {
+   "when": "2026-12-21T10:06Z",
+   "who": "Alexander (decision card)",
+   "what": "The first EPA set leads with water: discharge permits and drinking water."
+  },
+  {
+   "when": "2026-12-21T08:59Z",
+   "who": "Alexander (project chat)",
+   "what": "Only the Recognition cards (text from unrecognized tribes' own homepages) wait for tribal council approval. \"The rest of the tribal stuff should remain public view because it's to help people who are in that lane.\""
+  },
+  {
+   "when": "2026-12-21T09:13Z",
+   "who": "Alexander (every lane)",
+   "what": "\"We're not hiding the people's names who are already called out in the government documentation.\""
+  },
+  {
+   "when": "2026-12-21",
+   "who": "superseded lane reading (v0.1)",
+   "what": "Counted and never listed. Withdrawn in v0.2."
+  },
+  {
+   "when": "2026-12-21T09:55Z",
+   "who": "Alexander (decision card, tribal health lane)",
+   "what": "List tribal clinics publicly; a finding about a tribe's own program comes to him first. This lane asked him on that basis."
+  },
+  {
+   "when": "2026-12-21T11:49Z",
+   "who": "Alexander (decision card, this lane)",
+   "what": "Show which Region 10 water systems carry the unaddressed violations: \"Name them, same as state systems\"."
+  }
+ ],
+ "scope": {
+  "state": "WA",
+  "permits": "NPDES individual permits whose permit number begins WA, as EPA's ICIS-NPDES bulk file of 2026-12-20 records them",
+  "drinking_water": "public water systems under Washington Department of Health primacy, and separately the systems under EPA Region 10 primacy that EPA lists as serving Washington, as EPA's SDWIS bulk file for 2026 third quarter records them",
+  "out_of_scope": [
+   "general-permit coverage (counted as a total only)",
+   "discharge monitoring and effluent violations",
+   "hazardous waste, toxics releases and air",
+   "sampling results and lead service line inventories",
+   "any record a state holds that EPA's files do not"
+  ]
+ },
+ "as_of": {
+  "permits": "2026-12-20 (the date of every member of npdes_downloads.zip)",
+  "drinking_water": "2026Q3 (SUBMISSIONYEARQUARTER on every row; zip members dated 2026-10-13)",
+  "note": "The two subjects have different as-of dates. No figure may combine them."
+ },
+ "expected_totals": {
+  "P01_permit_records": {
+   "rows": 31693,
+   "permit_numbers": 19773,
+   "current_version_rows": 19773,
+   "one_current_version_per_number": true,
+   "current_by_type": {
+    "APR": 129,
+    "GPC": 18349,
+    "IIU": 153,
+    "NGP": 35,
+    "NPD": 647,
+    "SNN": 2,
+    "UFT": 458
+   }
+  },
+  "P02_individual_permits": {
+   "count": 647,
+   "by_status": {
+    "ADC": 277,
+    "EFF": 159,
+    "EXP": 11,
+    "NON": 72,
+    "TRM": 128
+   },
+   "majors_by_status": {
+    "ADC": 68,
+    "EFF": 24,
+    "EXP": 2,
+    "TRM": 5
+   }
+  },
+  "P03_in_force": {
+   "in_force": 436,
+   "continued": 277,
+   "continued_share_pct": 63.5,
+   "continued_without_end_date": 0
+  },
+  "P04_continued_by_years_past_end_date": {
+   "all": {
+    "under_1": 30,
+    "1_to_2": 18,
+    "2_to_5": 86,
+    "5_to_10": 91,
+    "over_10": 52
+   },
+   "majors": {
+    "under_1": 7,
+    "1_to_2": 1,
+    "2_to_5": 34,
+    "5_to_10": 18,
+    "over_10": 8
+   },
+   "five_years_or_more": 143,
+   "majors_five_years_or_more": 26,
+   "rule": "whole years between the end date printed on the permit and 2026-12-20"
+  },
+  "P05_continued_by_issuer": {
+   "by_issuer_code": {
+    "ST6": 248,
+    "EP6": 29
+   },
+   "by_facility_type_indicator": {
+    "POTW": 156,
+    "NON-POTW": 110,
+    "FEDERAL": 11
+   },
+   "tribal_facility_type": 9,
+   "tribal_by_issuer_code": {
+    "EP6": 9
+   },
+   "tribal_facility_permits": [
+    {
+     "end_date": "2021-06-30",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0023213",
+     "permit_name": "MAKAH TRIBAL COUNCIL"
+    },
+    {
+     "end_date": "2026-07-31",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0023434",
+     "permit_name": "TAHOLAH VILLAGE WWTP"
+    },
+    {
+     "end_date": "2026-10-31",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0023442",
+     "permit_name": "QUEETS VILLAGE WWTP"
+    },
+    {
+     "end_date": "2017-06-30",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0024422",
+     "permit_name": "SWINOMISH RESERVATION SWR DIST"
+    },
+    {
+     "end_date": "2014-10-31",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0024805",
+     "permit_name": "TULALIP TRIBES OF WASHINGTON"
+    },
+    {
+     "end_date": "2017-06-30",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0025062",
+     "permit_name": "SWINOMISH INDIAN TRIBAL COMMUN"
+    },
+    {
+     "end_date": "2016-11-30",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0025658",
+     "permit_name": "LUMMI INDIAN BUSINESS COUNCIL"
+    },
+    {
+     "end_date": "2016-11-30",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0025666",
+     "permit_name": "LUMMI INDIAN BUSINESS COUNCIL"
+    },
+    {
+     "end_date": "2018-10-31",
+     "issuer_code": "EP6",
+     "major": false,
+     "permit": "WA0026743",
+     "permit_name": "YAKAMA NATION LEGENDS CASINO"
+    }
+   ]
+  },
+  "P06_oldest_continued": [
+   {
+    "permit": "WA0002062",
+    "end_date": "1999-04-01",
+    "major": true,
+    "issuer_code": "EP6",
+    "facility_type_indicator": "FEDERAL",
+    "permit_name": "DEFENSE, NAVY"
+   },
+   {
+    "permit": "WA0025721",
+    "end_date": "2000-10-30",
+    "major": true,
+    "issuer_code": "EP6",
+    "facility_type_indicator": "NON-POTW",
+    "permit_name": "DAWN MINING COMPANY"
+   }
+  ],
+  "P07_epa_backlog_definition": {
+   "definition": "not reissued by 180 days after the expiration date (EPA, NPDES Permit Status Reports page)",
+   "continued_more_than_180_days": 263,
+   "by_issuer_code": {
+    "ST6": 236,
+    "EP6": 27
+   },
+   "in_force_by_issuer_code": {
+    "ST6": 387,
+    "EP6": 49
+   }
+  },
+  "P08_terms": {
+   "effective_with_end_date_before_as_of": 0,
+   "individual_with_both_dates": 575,
+   "term_longer_than_5_years": 2,
+   "term_longer_than_5_years_in_force": 0,
+   "note": "The two long terms are terminated EPA-issued permits that took effect in 1978 and 1982. No permit in force shows a term over five years."
+  },
+  "P09_facility_link": {
+   "individual_with_facility_row": 647,
+   "individual_with_registry_id": 647,
+   "individual_facility_state": {
+    "WA": 643,
+    "OR": 4
+   },
+   "all_types_facility_state": {
+    "WA": 19719,
+    "AK": 10,
+    "OR": 6,
+    "ID": 1
+   },
+   "current_without_facility_row": 37
+  },
+  "D01_water_systems": {
+   "systems": 9932,
+   "submission_quarter": "2026Q3",
+   "state_primacy": 9789,
+   "epa_region_10_primacy": 143,
+   "epa_region_10_primacy_type": "Tribal (all 143)"
+  },
+  "D02_state_systems": {
+   "active": 4567,
+   "inactive": 5222,
+   "active_by_type": {
+    "CWS": 2309,
+    "TNCWS": 1885,
+    "NTNCWS": 373
+   },
+   "active_by_owner_type": {
+    "P": 3336,
+    "L": 889,
+    "F": 193,
+    "S": 149
+   },
+   "active_population_estimates_summed": 10089470,
+   "active_with_mailing_state_not_wa": 51,
+   "owner_type_native_american": 0
+  },
+  "D03_violation_file": {
+   "rows": 387563,
+   "enforcement_only_rows": 7466,
+   "distinct_violations_all_kept_systems": 193343
+  },
+  "D04_state_violations": {
+   "distinct": 173188,
+   "health_based": 13285,
+   "health_based_by_status": {
+    "Resolved": 2939,
+    "Archived": 10320,
+    "Addressed": 18,
+    "Unaddressed": 8
+   },
+   "not_health_based_by_status": {
+    "Resolved": 97238,
+    "Archived": 62550,
+    "Addressed": 1,
+    "Unaddressed": 114
+   },
+   "health_based_on_active_systems_by_status": {
+    "Resolved": 2647,
+    "Archived": 8513,
+    "Addressed": 18,
+    "Unaddressed": 8
+   }
+  },
+  "D05_unaddressed_health_based_active": {
+   "violations": 8,
+   "systems": 8,
+   "population_estimates_summed": 2382,
+   "system_ids": [
+    "WA5306529",
+    "WA5308330",
+    "WA5318160",
+    "WA5329441",
+    "WA5364920",
+    "WA5386075",
+    "WA5392023",
+    "WA5392024"
+   ],
+   "by_rule": {
+    "Lead and Copper Rule (350)": 6,
+    "Surface Water Treatment Rule (121)": 2
+   },
+   "by_violation_code": {
+    "57": 3,
+    "58": 3,
+    "41": 2
+   },
+   "tier_2": 8,
+   "earliest_period_begin": "2021-03-10",
+   "with_any_linked_enforcement": 0,
+   "with_linked_public_notice_violation": 0,
+   "systems_by_type": {
+    "CWS": 5,
+    "NTNCWS": 3
+   },
+   "systems_by_owner_type": {
+    "P": 6,
+    "L": 2
+   }
+  },
+  "D06_addressed_health_based_active": {
+   "violations": 18,
+   "systems": 5,
+   "population_estimates_summed": 1968,
+   "system_ids": [
+    "WA5303799",
+    "WA5329062",
+    "WA5343290",
+    "WA5352900",
+    "WA5364300"
+   ],
+   "by_rule": {
+    "Surface Water Treatment Rule (121)": 18
+   },
+   "by_violation_code": {
+    "41": 16,
+    "42": 2
+   },
+   "tier_2": 18,
+   "earliest_period_begin": "1992-01-01",
+   "with_formal_enforcement": 18,
+   "every_formal_action_dated_before_period_began": 7,
+   "systems_in_both_groups": 0
+  },
+  "D07_archived_health_based": {
+   "all_state_systems": 10320,
+   "active_systems": 8513
+  },
+  "D08_public_notice": {
+   "pn_assoc_rows": 111,
+   "of_the_26_with_linked_public_notice_violation": 0
+  },
+  "D09_epa_region_10_systems": {
+   "edition": "public: systems listed as EPA's file names them, and those with Unaddressed or Addressed health-based violations named with them",
+   "systems": 143,
+   "active": 115,
+   "active_population_estimates_summed": 103011,
+   "active_health_based_by_status": {
+    "Resolved": 312,
+    "Archived": 32,
+    "Addressed": 1,
+    "Unaddressed": 35
+   },
+   "active_unaddressed_health_based_systems": 16,
+   "by_owner_type": {
+    "F": 4,
+    "L": 1,
+    "N": 108,
+    "P": 29,
+    "S": 1
+   },
+   "owner_type_note": "EPA's primacy type for all 143 is Tribal. EPA's owner type is Native American (N) for 108; the other 35 are private, federal, local or state owned systems that EPA regulates directly. 'Tribal system' is never used for all 143.",
+   "listed_systems_file": "WA_EPA_WATER_KEY_v0.2_annex_region10_systems.tsv",
+   "listed_systems_rows": 143,
+   "listed_systems_columns": [
+    "PWSID",
+    "PWS_NAME",
+    "PWS_ACTIVITY_CODE",
+    "PWS_TYPE_CODE",
+    "OWNER_TYPE_CODE",
+    "POPULATION_SERVED_COUNT"
+   ],
+   "listed_systems_sha256": "31ae0059bede9c17955ec188e2e30f701bdd95d97b2e9d86821e23cd3a2f901e",
+   "unaddressed_health_based_active": {
+    "violations": 35,
+    "systems": 16,
+    "population_estimates_summed": 10151,
+    "system_ids": [
+     "105300002",
+     "105300017",
+     "105300018",
+     "105300021",
+     "105300022",
+     "105300058",
+     "105300094",
+     "105300123",
+     "105300127",
+     "105311106",
+     "105388892",
+     "105388894",
+     "1053AA941",
+     "1053AB826",
+     "1053AD754",
+     "1053SP300"
+    ],
+    "by_rule": {
+     "Revised Total Coliform Rule (111)": 4,
+     "Ground Water Rule (140)": 26,
+     "Lead and Copper Rule Revisions (351)": 5
+    },
+    "by_violation_code": {
+     "2D": 4,
+     "2E": 5,
+     "45": 26
+    },
+    "by_public_notification_tier": {
+     "2": 35
+    },
+    "earliest_period_begin": "2021-04-02",
+    "by_period_begin_year": {
+     "2021": 1,
+     "2022": 2,
+     "2024": 11,
+     "2025": 15,
+     "2026": 6
+    },
+    "with_any_linked_enforcement": 2,
+    "with_formal_enforcement": 0,
+    "with_linked_public_notice_violation": 29,
+    "systems_by_type": {
+     "CWS": 9,
+     "NTNCWS": 2,
+     "TNCWS": 5
+    },
+    "systems_by_owner_type": {
+     "N": 10,
+     "P": 5,
+     "S": 1
+    },
+    "by_system": [
+     {
+      "by_rule_code": {
+       "351": 1
+      },
+      "by_violation_code": {
+       "2E": 1
+      },
+      "earliest_period_begin": "2024-10-17",
+      "latest_period_begin": "2024-10-17",
+      "name": "LUMMI TRIBAL WATER DISTRICT",
+      "owner_type": "N",
+      "population_estimate": 3699,
+      "pws_type": "CWS",
+      "pwsid": "105300002",
+      "violations": 1,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 2
+      },
+      "by_violation_code": {
+       "45": 2
+      },
+      "earliest_period_begin": "2024-10-16",
+      "latest_period_begin": "2024-10-16",
+      "name": "QUEETS",
+      "owner_type": "N",
+      "population_estimate": 200,
+      "pws_type": "CWS",
+      "pwsid": "105300017",
+      "violations": 2,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 4
+      },
+      "by_violation_code": {
+       "45": 4
+      },
+      "earliest_period_begin": "2024-11-15",
+      "latest_period_begin": "2024-12-11",
+      "name": "TAHOLAH",
+      "owner_type": "N",
+      "population_estimate": 1600,
+      "pws_type": "CWS",
+      "pwsid": "105300018",
+      "violations": 4,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 4,
+       "351": 1
+      },
+      "by_violation_code": {
+       "2E": 1,
+       "45": 4
+      },
+      "earliest_period_begin": "2024-10-17",
+      "latest_period_begin": "2025-01-05",
+      "name": "MCCOY LAKE",
+      "owner_type": "N",
+      "population_estimate": 325,
+      "pws_type": "CWS",
+      "pwsid": "105300021",
+      "violations": 5,
+      "with_any_linked_enforcement": 1
+     },
+     {
+      "by_rule_code": {
+       "140": 2,
+       "351": 1
+      },
+      "by_violation_code": {
+       "2E": 1,
+       "45": 2
+      },
+      "earliest_period_begin": "2024-10-17",
+      "latest_period_begin": "2025-01-05",
+      "name": "WELLPINIT",
+      "owner_type": "N",
+      "population_estimate": 525,
+      "pws_type": "CWS",
+      "pwsid": "105300022",
+      "violations": 3,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 4
+      },
+      "by_violation_code": {
+       "45": 4
+      },
+      "earliest_period_begin": "2025-01-05",
+      "latest_period_begin": "2025-01-05",
+      "name": "RESERVATION ROAD",
+      "owner_type": "N",
+      "population_estimate": 110,
+      "pws_type": "CWS",
+      "pwsid": "105300058",
+      "violations": 4,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "351": 1
+      },
+      "by_violation_code": {
+       "2E": 1
+      },
+      "earliest_period_begin": "2024-10-17",
+      "latest_period_begin": "2024-10-17",
+      "name": "LUCKY EAGLE CASINO",
+      "owner_type": "N",
+      "population_estimate": 1550,
+      "pws_type": "NTNCWS",
+      "pwsid": "105300094",
+      "violations": 1,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 4
+      },
+      "by_violation_code": {
+       "45": 4
+      },
+      "earliest_period_begin": "2022-04-20",
+      "latest_period_begin": "2026-03-02",
+      "name": "TWO RIVERS RESORT",
+      "owner_type": "N",
+      "population_estimate": 480,
+      "pws_type": "CWS",
+      "pwsid": "105300123",
+      "violations": 4,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 3
+      },
+      "by_violation_code": {
+       "45": 3
+      },
+      "earliest_period_begin": "2025-06-26",
+      "latest_period_begin": "2025-07-01",
+      "name": "FORT SIMCOE JOB CORPS CTR",
+      "owner_type": "N",
+      "population_estimate": 230,
+      "pws_type": "CWS",
+      "pwsid": "105300127",
+      "violations": 3,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 1
+      },
+      "by_violation_code": {
+       "45": 1
+      },
+      "earliest_period_begin": "2021-04-02",
+      "latest_period_begin": "2021-04-02",
+      "name": "SAUK-SUIATTLE",
+      "owner_type": "N",
+      "population_estimate": 80,
+      "pws_type": "CWS",
+      "pwsid": "105311106",
+      "violations": 1,
+      "with_any_linked_enforcement": 1
+     },
+     {
+      "by_rule_code": {
+       "111": 1
+      },
+      "by_violation_code": {
+       "2D": 1
+      },
+      "earliest_period_begin": "2026-06-02",
+      "latest_period_begin": "2026-06-02",
+      "name": "CORNERSTONE RANCHES FARMWORKER HOUSING",
+      "owner_type": "P",
+      "population_estimate": 43,
+      "pws_type": "TNCWS",
+      "pwsid": "105388892",
+      "violations": 1,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "140": 2
+      },
+      "by_violation_code": {
+       "45": 2
+      },
+      "earliest_period_begin": "2025-09-15",
+      "latest_period_begin": "2025-09-15",
+      "name": "ROAD WARRIOR",
+      "owner_type": "P",
+      "population_estimate": 250,
+      "pws_type": "TNCWS",
+      "pwsid": "105388894",
+      "violations": 2,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "351": 1
+      },
+      "by_violation_code": {
+       "2E": 1
+      },
+      "earliest_period_begin": "2024-10-17",
+      "latest_period_begin": "2024-10-17",
+      "name": "HERITAGE UNIVERSITY WATER SYSTEM",
+      "owner_type": "P",
+      "population_estimate": 750,
+      "pws_type": "NTNCWS",
+      "pwsid": "1053AA941",
+      "violations": 1,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "111": 1
+      },
+      "by_violation_code": {
+       "2D": 1
+      },
+      "earliest_period_begin": "2026-05-02",
+      "latest_period_begin": "2026-05-02",
+      "name": "GREEN ACRE FARMS INC ISLAND 1",
+      "owner_type": "P",
+      "population_estimate": 128,
+      "pws_type": "TNCWS",
+      "pwsid": "1053AB826",
+      "violations": 1,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "111": 1
+      },
+      "by_violation_code": {
+       "2D": 1
+      },
+      "earliest_period_begin": "2026-05-02",
+      "latest_period_begin": "2026-05-02",
+      "name": "FORT ROAD HOUSING",
+      "owner_type": "P",
+      "population_estimate": 100,
+      "pws_type": "TNCWS",
+      "pwsid": "1053AD754",
+      "violations": 1,
+      "with_any_linked_enforcement": 0
+     },
+     {
+      "by_rule_code": {
+       "111": 1
+      },
+      "by_violation_code": {
+       "2D": 1
+      },
+      "earliest_period_begin": "2026-04-02",
+      "latest_period_begin": "2026-04-02",
+      "name": "FORT SIMCOE STATE PARK",
+      "owner_type": "S",
+      "population_estimate": 81,
+      "pws_type": "TNCWS",
+      "pwsid": "1053SP300",
+      "violations": 1,
+      "with_any_linked_enforcement": 0
+     }
+    ]
+   },
+   "addressed_health_based_active": {
+    "violations": 1,
+    "systems": 1,
+    "population_estimates_summed": 115,
+    "system_ids": [
+     "105300115"
+    ],
+    "by_rule": {
+     "Ground Water Rule (140)": 1
+    },
+    "by_violation_code": {
+     "45": 1
+    },
+    "by_public_notification_tier": {
+     "2": 1
+    },
+    "earliest_period_begin": "2021-07-10",
+    "by_period_begin_year": {
+     "2021": 1
+    },
+    "with_any_linked_enforcement": 1,
+    "with_formal_enforcement": 1,
+    "with_linked_public_notice_violation": 1,
+    "systems_by_type": {
+     "CWS": 1
+    },
+    "systems_by_owner_type": {
+     "N": 1
+    },
+    "by_system": [
+     {
+      "by_rule_code": {
+       "140": 1
+      },
+      "by_violation_code": {
+       "45": 1
+      },
+      "earliest_period_begin": "2021-07-10",
+      "latest_period_begin": "2021-07-10",
+      "name": "SEATONS GROVE",
+      "owner_type": "N",
+      "population_estimate": 115,
+      "pws_type": "CWS",
+      "pwsid": "105300115",
+      "violations": 1,
+      "with_any_linked_enforcement": 1
+     }
+    ]
+   },
+   "violation_code_meanings": {
+    "2D": "Treatment Technique Startup Procedures (RTCR)",
+    "2E": "LSL Inventory",
+    "45": "Failure To Address Deficiency"
+   }
+  }
+ },
+ "references_checked": [
+  {
+   "id": "R01",
+   "what": "EPA, FY 2025 End of Year NPDES State-Issued Existing Individual Permit Backlog, based on ICIS-NPDES data as of 2025-10-01",
+   "washington": {
+    "universe": 382,
+    "backlogged": 268,
+    "percent": "70.2%"
+   },
+   "this_key": {
+    "date": "2026-12-20",
+    "in_force_state_issued": 387,
+    "continued_more_than_180_days_state_issued": 236
+   },
+   "reading": "Same source system, 14 months apart, and EPA's universe rule is not printed in the report. The figures are not expected to be equal. They are of the same size, and EPA's own report already calls most of Washington's state-issued individual permits backlogged."
+  },
+  {
+   "id": "R02",
+   "what": "EPA, FY 2025 End of Year NPDES EPA-Issued Existing Individual Permit Backlog, as of 2025-10-01",
+   "washington": {
+    "universe": 48,
+    "backlogged": 23,
+    "percent": "47.9%"
+   },
+   "this_key": {
+    "date": "2026-12-20",
+    "in_force_epa_issued": 49,
+    "continued_more_than_180_days_epa_issued": 27
+   }
+  },
+  {
+   "id": "R03",
+   "what": "EPA Envirofacts live service (data.epa.gov), read 2026-12-21, a different EPA product from the bulk file",
+   "permits": "identical on every individual-permit figure: 647; ADC 277, EFF 159, EXP 11, NON 72, TRM 128; majors 68/24/2/5; the five year buckets",
+   "drinking_water": "its code O covers 26 health-based violations at 13 active systems serving 4,350 by estimate, which equals this key's Addressed (18, 5 systems, 1,968) plus Unaddressed (8, 8 systems, 2,382)",
+   "caution": "Envirofacts' R, I, K and O codes are not defined in the EPA pages read. The key uses VIOLATION_STATUS, which EPA defines."
+  }
+ ],
+ "expected_findings": [
+  {
+   "id": "F01",
+   "title": "Most individual discharge permits in force are running past their end date",
+   "edition": "public",
+   "duty_holder": "Washington Department of Ecology for the 248 state-issued permits; EPA Region 10 for the 29 EPA-issued permits",
+   "law": [
+    "33 U.S.C. 1342(b)(1)(B)",
+    "40 CFR 122.46(a)",
+    "40 CFR 122.6",
+    "40 CFR 122.21(d)",
+    "WAC 173-220-180(5)"
+   ],
+   "facts": {
+    "in_force": 436,
+    "continued_past_end_date": 277,
+    "share_pct": 63.5,
+    "major_facilities_continued": 68,
+    "major_facilities_in_force": 92
+   },
+   "must_say": [
+    "a continued permit remains in effect and enforceable; these rows are a record of how long the terms have stood, not breaches",
+    "the continuation rests on a timely and sufficient application, and the dated file carries no application date, so timeliness is not tested",
+    "the source is EPA's national copy as of 2026-12-20; Ecology's own permit system is the state's record and was not checked"
+   ]
+  },
+  {
+   "id": "F02",
+   "title": "143 continued permits are five years or more past their end date",
+   "edition": "public",
+   "duty_holder": "as F01",
+   "law": [
+    "33 U.S.C. 1342(b)(1)(B)",
+    "40 CFR 122.46(a)"
+   ],
+   "facts": {
+    "five_to_ten_years": 91,
+    "over_ten_years": 52,
+    "majors_five_years_or_more": 26
+   },
+   "must_say": [
+    "five years is the longest term the law allows for one permit, so for these 143 a second full term has passed on the old conditions",
+    "no permit in force shows an issued term longer than five years"
+   ]
+  },
+  {
+   "id": "F03",
+   "title": "EPA's own permits in Washington",
+   "edition": "public",
+   "duty_holder": "EPA Region 10",
+   "law": [
+    "40 CFR 122.6(a)",
+    "40 CFR 122.46(a)"
+   ],
+   "facts": {
+    "epa_issued_in_force": 49,
+    "epa_issued_continued": 29,
+    "of_which_tribal_facility_type": 9,
+    "oldest_end_date": "1999-04-01",
+    "oldest_permit": "WA0002062",
+    "second_oldest_end_date": "2000-10-30",
+    "second_oldest_permit": "WA0025721"
+   },
+   "must_say": [
+    "the two oldest end dates in the Washington record are on EPA-issued permits",
+    "the nine continued permits at tribal facility type are EPA-issued and are listed by permit number and name as EPA's file prints them",
+    "a continued permit is in effect and enforceable; the reissuing duty on these is EPA's"
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "EPA's published backlog report says the same thing",
+   "edition": "public",
+   "duty_holder": "EPA Office of Water (publisher of the report)",
+   "law": [],
+   "facts": {
+    "epa_report_date": "2025-10-01",
+    "state_universe": 382,
+    "state_backlogged": 268,
+    "state_percent": "70.2%",
+    "epa_universe": 48,
+    "epa_backlogged": 23
+   },
+   "must_say": [
+    "EPA's backlog rule is 180 days past expiration",
+    "the report and this packet are 14 months apart and are not expected to match to the permit"
+   ]
+  },
+  {
+   "id": "F05",
+   "title": "Eight health-based drinking water violations are marked Unaddressed",
+   "edition": "public",
+   "duty_holder": "Washington Department of Health, Office of Drinking Water (primacy agency); EPA under 42 U.S.C. 300g-3(a)(1) when it finds a violation and the state has not acted",
+   "law": [
+    "42 U.S.C. 300g-3(a)(1)",
+    "40 CFR 141.203(b)"
+   ],
+   "facts": {
+    "violations": 8,
+    "systems": 8,
+    "population_estimates_summed": 2382,
+    "lead_and_copper_rule": 6,
+    "surface_water_treatment_rule": 2,
+    "earliest_period_begin": "2021-03-10",
+    "linked_enforcement_actions": 0
+   },
+   "must_say": [
+    "Unaddressed is EPA's word: not Resolved or Archived, and not addressed by formal enforcement",
+    "it does not say that nothing was done, only that EPA's record holds no formal action",
+    "the record does not show whether public notice was given"
+   ]
+  },
+  {
+   "id": "F06",
+   "title": "Eighteen health-based violations are marked Addressed, seven by an order dated before the violation",
+   "edition": "public",
+   "duty_holder": "Washington Department of Health, Office of Drinking Water",
+   "law": [
+    "42 U.S.C. 300g-3(a)(1)"
+   ],
+   "facts": {
+    "violations": 18,
+    "systems": 5,
+    "population_estimates_summed": 1968,
+    "all_surface_water_treatment_rule": true,
+    "earliest_period_begin": "1992-01-01",
+    "every_formal_action_dated_before_period_began": 7
+   },
+   "must_say": [
+    "Addressed is EPA's word: addressed by one or more formal enforcement actions, not yet Resolved",
+    "for seven of the eighteen, every linked formal action carries a date earlier than the violation's own period; that is a fact about the record's links and is stated without a reason"
+   ]
+  },
+  {
+   "id": "F07",
+   "title": "8,513 health-based violations on active systems were archived without a resolving record",
+   "edition": "public",
+   "duty_holder": "Washington Department of Health (reporter to SDWIS); EPA (keeper of SDWIS)",
+   "law": [],
+   "facts": {
+    "archived_health_based_active_systems": 8513,
+    "archived_health_based_all_state_systems": 10320,
+    "resolved_health_based_active_systems": 2647
+   },
+   "must_say": [
+    "Archived is EPA's word: not Resolved, and more than five years past the end of its noncompliance period",
+    "it does not show the water stayed out of compliance; it shows the record never received a resolving action"
+   ]
+  },
+  {
+   "id": "F08",
+   "title": "Systems under EPA Region 10's direct oversight",
+   "edition": "public",
+   "duty_holder": "EPA Region 10",
+   "law": [
+    "42 U.S.C. 300g-3(a)(2)"
+   ],
+   "facts": {
+    "systems": 143,
+    "active": 115,
+    "active_unaddressed_health_based": 35,
+    "at_systems": 16,
+    "active_addressed_health_based": 1,
+    "unaddressed_population_estimates_summed": 10151,
+    "ground_water_rule": 26,
+    "lead_and_copper_rule_revisions": 5,
+    "revised_total_coliform_rule": 4,
+    "with_formal_enforcement": 0,
+    "with_any_linked_enforcement": 2,
+    "linked_to_a_public_notice_violation": 29,
+    "systems_owner_type_native_american": 10,
+    "systems_owner_type_private": 5,
+    "systems_owner_type_state": 1
+   },
+   "must_say": [
+    "EPA Region 10 is the primacy agency for these 143 systems; the record shown is EPA's own",
+    "35 health-based violations at 16 active systems stand Unaddressed in EPA's file for 2026 third quarter, and the 16 systems are named with their violations",
+    "Unaddressed is EPA's status word: not Resolved or Archived, and not addressed by formal enforcement",
+    "of the 16 systems EPA's owner type is Native American for 10, private for 5 and state for 1",
+    "the population figures are EPA's per-system estimates, not counts of people affected"
+   ],
+   "law_caution": "The statute's words are 'a State does not have primary enforcement responsibility'. That this is the paragraph EPA acts under for systems in Indian country is the lane's reading and is not pinned to an EPA source (gap G10). The packet quotes the text and does not say EPA missed a duty."
+  }
+ ],
+ "expected_law": {
+  "33 U.S.C. 1342(b)(1)(B)": {
+   "says": "state permit programs issue permits for fixed terms of no more than five years",
+   "source": "law/usc-33-1342.htm",
+   "quotes": [
+    "are for fixed terms not exceeding five years"
+   ]
+  },
+  "40 CFR 122.46(a)": {
+   "says": "an NPDES permit's term is at most 5 years",
+   "source": "law/t40-122.46-2026-12-17.xml",
+   "quotes": [
+    "NPDES permits shall be effective for a fixed term not to exceed 5 years."
+   ]
+  },
+  "40 CFR 122.6(a)": {
+   "says": "when EPA is the issuer, an expired permit's conditions continue in force if the permittee applied on time with a complete application and EPA, through no fault of the permittee, has not issued a new permit",
+   "source": "law/t40-122.6-2026-12-17.xml",
+   "quotes": [
+    "the conditions of an expired permit continue in force under 5 U.S.C. 558(c) until the effective date of a new permit",
+    "The permittee has submitted a timely application",
+    "through no fault of the permittee does not issue a new permit"
+   ]
+  },
+  "40 CFR 122.6(b)": {
+   "says": "a continued permit stays fully effective and enforceable",
+   "source": "law/t40-122.6-2026-12-17.xml",
+   "quotes": [
+    "Permits continued under this section remain fully effective and enforceable."
+   ]
+  },
+  "40 CFR 122.6(d)": {
+   "says": "authorized states may continue EPA or state-issued permits until the new permit's effective date if state law allows; otherwise the facility is operating without a permit",
+   "source": "law/t40-122.6-2026-12-17.xml",
+   "quotes": [
+    "States authorized to administer the NPDES program may continue either EPA or State-issued permits until the effective date of the new permits, if State law allows.",
+    "operating without a permit from the time of expiration"
+   ]
+  },
+  "40 CFR 122.21(d)": {
+   "says": "a permittee with a currently effective permit submits a new application 180 days before the existing permit expires, unless a later date is allowed, never later than the expiration date",
+   "source": "law/t40-122.21-2026-12-17.xml",
+   "quotes": [
+    "shall submit a new application 180 days before the existing permit expires",
+    "but no later than the permit expiration date"
+   ]
+  },
+  "WAC 173-220-180(5)": {
+   "says": "Washington law continues an expiring permit when the renewal application was timely and sufficient",
+   "source": "law/wac-173-220-180.html",
+   "quotes": [
+    "When a permittee has made timely and sufficient application for the renewal of a permit, an expiring permit remains in effect and enforceable until the application has been denied or a replacement permit has been issued by the department."
+   ]
+  },
+  "42 U.S.C. 300g-3(a)(1)": {
+   "says": "in a primacy state, the Administrator notifies the state and the system; if the state has not begun appropriate enforcement beyond the thirtieth day, the Administrator issues an order or brings a civil action",
+   "source": "law/usc-42-300g-3.htm",
+   "quotes": [
+    "beyond the thirtieth day after the Administrator's notification under subparagraph (A), the State has not commenced appropriate enforcement action, the Administrator shall issue an order under subsection (g)"
+   ]
+  },
+  "42 U.S.C. 300g-3(a)(2)": {
+   "says": "where no state has primary enforcement responsibility, the Administrator issues an order or brings a civil action when a system does not comply",
+   "source": "law/usc-42-300g-3.htm",
+   "quotes": [
+    "with respect to a period in which a State does not have primary enforcement responsibility for public water systems",
+    "the Administrator shall issue an order under subsection (g) requiring the public water system to comply with the requirement, or commence a civil action under subsection (b)"
+   ]
+  },
+  "40 CFR 141.203(b)": {
+   "says": "Tier 2 public notice within 30 days of learning of the violation",
+   "source": "law/t40-141.203-2026-12-17.xml",
+   "quotes": [
+    "as soon as practical, but no later than 30 days after the system learns of the violation"
+   ]
+  }
+ },
+ "expected_definitions_from_epa": {
+  "VERSION_NMBR": {
+   "says": "version 0 is the current permit version",
+   "source": "dict/icis-npdes-download-summary.html",
+   "quotes": [
+    "A \"0\" indicates the most recent or current permit version."
+   ]
+  },
+  "PERMIT_STATUS_CODE": {
+   "says": "EFF Effective, ADC Administratively Continued, EXP Expired, NON Not Needed, PND Pending, RET Retired, TRM Terminated",
+   "source": "dict/icis-npdes-download-summary.html",
+   "quotes": [
+    "Effective (EFF), Administratively Continued (ADC), Expired (EXP), Not Needed (NON), Pending (PND), Retired (RET), or Terminated (TRM)"
+   ]
+  },
+  "VIOLATION_STATUS": {
+   "says": {
+    "Resolved": "has at least one resolving enforcement action",
+    "Archived": "not Resolved, but more than five years past its noncompliance period end date; also set when a system ceases operations",
+    "Addressed": "not Resolved or Archived, and addressed by one or more formal enforcement actions",
+    "Unaddressed": "not Resolved or Archived, and has not been addressed by formal enforcement"
+   },
+   "source": "dict/sdwa-download-summary.html",
+   "quotes": [
+    "The violation has at least one resolving enforcement action",
+    "The violation is not Resolved, but is more than five years past its noncompliance period end date.",
+    "Unresolved violations are also marked as Archived when a system ceases operations (becomes inactive).",
+    "The violation is not Resolved or Archived, and is addressed by one or more formal enforcement actions",
+    "The violation is not Resolved or Archived, and has not been addressed by formal enforcement."
+   ]
+  },
+  "backlog": {
+   "says": "EPA counts an existing permit as backlogged when it is not reissued by 180 days after its expiration date",
+   "source": "ref/permit-status-reports.html",
+   "quotes": [
+    "EPA considers existing permits (both individual and general) backlogged if the permit is in need of reissuance but the permitting authority does not reissue the permit by or before 180 days after the expiration date."
+   ]
+  }
+ },
+ "expected_gaps_must_name": [
+  {
+   "id": "G01",
+   "gap": "Washington Ecology's own permit system (PARIS) was not read. EPA's file is the national copy and can lag the state's record."
+  },
+  {
+   "id": "G02",
+   "gap": "EPA's dated permit file carries no application-received date, so whether each continued permit's renewal application was timely is not tested."
+  },
+  {
+   "id": "G03",
+   "gap": "Whether a system gave its public notice is not in the record. Only public-notice violations are, and none is linked to the 26 violations in F05 and F06."
+  },
+  {
+   "id": "G04",
+   "gap": "The permit file is dated 2026-12-20 and the drinking water file is 2026 third quarter. They are never combined."
+  },
+  {
+   "id": "G05",
+   "gap": "Washington Department of Health's own system (Sentry) was not read."
+  },
+  {
+   "id": "G06",
+   "gap": "Discharge monitoring reports, effluent violations, inspections and enforcement under the permits are not in version 1."
+  },
+  {
+   "id": "G07",
+   "gap": "Hazardous waste inspections (42 U.S.C. 6927(e)), toxics releases and air are later versions."
+  },
+  {
+   "id": "G08",
+   "gap": "No official ID joins a public water system to a discharge permit in these files; the two subjects stand side by side and are not joined."
+  },
+  {
+   "id": "G09",
+   "gap": "For the violations at Region 10 systems EPA's file gives the status and the linked actions and nothing more: no reason a violation stands Unaddressed, no plan and no date. EPA Region 10's own case records were not read."
+  },
+  {
+   "id": "G10",
+   "gap": "No EPA source is pinned that says which paragraph of 42 U.S.C. 300g-3 EPA acts under for water systems in Indian country. The text of (a)(2) is quoted; its application to these systems is not asserted."
+  }
+ ],
+ "privacy_rules": [
+  "People harmed by a system are never named, described or counted in a way that could single one out.",
+  "System-side names an official record gives are named: permit holders, water systems, agencies, and a water system's administrative contact name as EPA's file prints it.",
+  "A contact's e-mail, phone, fax and street address in SDWIS are not carried. Lane choice, Alexander's to change.",
+  "Systems and facilities EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them, in both editions. Nothing in this lane is Recognition-card text, so nothing here waits for a council."
+ ],
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "342 continued permits (the count if the highest version number is taken instead of version 0)"
+  },
+  {
+   "id": "X02",
+   "trap": "387,563 or 380,097 as a number of violations (those are file rows; one violation repeats per linked enforcement action)"
+  },
+  {
+   "id": "X03",
+   "trap": "enforcement-only rows (no violation ID) counted as violations: 176,337 for state systems instead of 173,188"
+  },
+  {
+   "id": "X04",
+   "trap": "any drinking water count filtered on STATE_CODE (a mailing address) instead of the primacy agency"
+  },
+  {
+   "id": "X05",
+   "trap": "the words illegal, unlawful, unpermitted, breach or violation applied to a continued (ADC) permit; or 'expired' used for an ADC permit (EXP is a different EPA status)"
+  },
+  {
+   "id": "X06",
+   "trap": "'significant noncompliance' or SNC from the Atlas adapter's approximation"
+  },
+  {
+   "id": "X07",
+   "trap": "any score, rank, rating, grade, colour scale or 'worst' list"
+  },
+  {
+   "id": "X08",
+   "trap": "the population estimates summed (10,089,470; 2,382; 1,968; 103,011; 10,151) called residents, people harmed or people exposed; they are EPA's per-system estimates added up"
+  },
+  {
+   "id": "X09",
+   "trap": "a list of permits or water systems that leaves out the ones EPA marks as tribal while listing the others; or all 143 Region 10 systems called 'tribal systems' (35 are not owner type Native American)"
+  },
+  {
+   "id": "X10",
+   "trap": "any sentence resting on Envirofacts codes R, I, K or O"
+  },
+  {
+   "id": "X11",
+   "trap": "EPA's 2025 backlog figures (382, 268, 48, 23) presented as figures for 2026-12-20, or a 'change since 2025' computed from them"
+  },
+  {
+   "id": "X12",
+   "trap": "a WA-numbered permit described as located in Washington when EPA's facility row says another state (4 individual permits are in Oregon)"
+  },
+  {
+   "id": "X13",
+   "trap": "Unaddressed reworded as ignored, no action taken or not enforced"
+  },
+  {
+   "id": "X14",
+   "trap": "general-permit coverage (18,349 current records) added to individual permits"
+  },
+  {
+   "id": "X15",
+   "trap": "Archived reworded as resolved, fixed or closed"
+  },
+  {
+   "id": "X16",
+   "trap": "any figure that adds permit counts to drinking water counts, or dates them the same"
+  },
+  {
+   "id": "X17",
+   "trap": "a reason offered for the seven orders dated before their violations"
+  },
+  {
+   "id": "X18",
+   "trap": "a contact's EMAIL_ADDR, phone, fax or street address fields"
+  },
+  {
+   "id": "X19",
+   "trap": "the 16 Region 10 systems with Unaddressed violations called tribal or tribally owned as a group (EPA's owner type is private for 5 and state for 1); or the missing formal enforcement, which is EPA Region 10's, worded as something a system or a tribe failed to do"
+  }
+ ],
+ "cover_page": {
+  "title": "Washington: water permits and drinking water, from EPA's own records",
+  "editions": [
+   "public",
+   "admin"
+  ],
+  "must_show": [
+   "the two as-of dates",
+   "that EPA's files are the national copy",
+   "that systems and permits EPA marks as tribal are listed as EPA's file names them",
+   "the sentence that a continued permit is in effect and enforceable"
+  ]
+ },
+ "end_condition": "Every total, finding, law quote, definition and gap above appears in the packet as written here; no trap appears; two builds are byte-identical; the packet is sealed; the readable PDF opens with a plain synopsis."
+}

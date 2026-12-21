@@ -15,10 +15,14 @@ Counting rules (each is a trap in the key if broken):
   * Systems under EPA regional primacy (PRIMACY_TYPE Tribal) and permits at tribal facility type (TRB) are
     listed by ID and name as EPA's file prints them, like every other system and permit (Alexander,
     2026-12-21 08:59 UTC: only the Recognition cards wait for council approval; the rest is public).
-    Which of those systems carry the Unaddressed violations is counted here, not listed (see the key, F08).
+    From key v0.3 the Region 10 systems that carry Unaddressed or Addressed health-based violations are
+    named with them, the same way the state systems are (Alexander's card answer, 2026-12-21 11:49 UTC).
 
 Added 2026-12-21 for key v0.2, nothing removed or changed: P05_continued_tribal_facility_permits,
 D09_regional_by_owner_type, D09_regional_systems_listed, D09_regional_systems_listed_sha256.
+Added for key v0.3, nothing removed or changed: D09_regional_unaddressed_health_based_active,
+D09_regional_addressed_health_based_active (each with by_system), and D10 code meanings for every
+rule and violation code those two groups use.
 """
 import collections
 import csv
@@ -180,8 +184,9 @@ PN = {(r["PWSID"], r["RELATED_VIOLATION_ID"]) for r in read(files[6])}
 V["D08_pn_assoc_rows"] = len(read(files[6]))
 
 
-def group(status):
-    hb = {k: v for k, v in A.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == status}
+def group(status, among=None):
+    among = A if among is None else among
+    hb = {k: v for k, v in among.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == status}
     systems = sorted({k[0] for k in hb})
     before = 0
     for k, v in hb.items():
@@ -221,6 +226,25 @@ V["D09_regional_active"] = len(reg_active)
 V["D09_regional_active_population_estimates_summed"] = sum(int(S[p]["POPULATION_SERVED_COUNT"] or 0) for p in reg_active)
 V["D09_regional_active_health_based_by_status"] = counter(v["VIOLATION_STATUS"] for v in T.values() if v["IS_HEALTH_BASED_IND"] == "Y")
 V["D09_regional_active_unaddressed_health_based_systems"] = len({k[0] for k, v in T.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Unaddressed"})
+# key v0.3 (Alexander's card, 2026-12-21 11:49 UTC: name them, same as state systems)
+def by_system(status):
+    g = group(status, T)
+    out = []
+    for p in g["system_ids"]:
+        mine = {k: v for k, v in T.items() if k[0] == p and v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == status}
+        out.append({"pwsid": p, "name": S[p]["PWS_NAME"], "pws_type": S[p]["PWS_TYPE_CODE"], "owner_type": S[p]["OWNER_TYPE_CODE"],
+                    "population_estimate": int(S[p]["POPULATION_SERVED_COUNT"] or 0), "violations": len(mine),
+                    "by_rule_code": counter(v["RULE_CODE"] for v in mine.values()),
+                    "by_violation_code": counter(v["VIOLATION_CODE"] for v in mine.values()),
+                    "earliest_period_begin": min(mdy(v["COMPL_PER_BEGIN_DATE"]) for v in mine.values()).isoformat(),
+                    "latest_period_begin": max(mdy(v["COMPL_PER_BEGIN_DATE"]) for v in mine.values()).isoformat(),
+                    "with_any_linked_enforcement": sum(1 for k in mine if enf[k])})
+    g["by_system"] = out
+    return g
+
+
+V["D09_regional_unaddressed_health_based_active"] = by_system("Unaddressed")
+V["D09_regional_addressed_health_based_active"] = by_system("Addressed")
 V["D09_regional_by_owner_type"] = counter(S[p]["OWNER_TYPE_CODE"] for p in reg)
 LISTED = ("PWSID", "PWS_NAME", "PWS_ACTIVITY_CODE", "PWS_TYPE_CODE", "OWNER_TYPE_CODE", "POPULATION_SERVED_COUNT")
 V["D09_regional_systems_listed"] = [[S[p][c] for c in LISTED] for p in sorted(reg)]
@@ -231,8 +255,8 @@ ref = collections.defaultdict(dict)
 for r in read("SDWA_REF_CODE_VALUES.csv"):
     ref[r["VALUE_TYPE"]][r["VALUE_CODE"]] = r["VALUE_DESCRIPTION"]
 V["D10_code_meanings"] = {
-    "rule": {c: ref["RULE_CODE"].get(c) for c in ("121", "350")},
-    "violation": {c: ref["VIOLATION_CODE"].get(c) for c in ("41", "42", "57", "58")},
+    "rule": {c: ref["RULE_CODE"].get(c) for c in sorted({"121", "350"} | set(V["D09_regional_unaddressed_health_based_active"]["by_rule_code"]) | set(V["D09_regional_addressed_health_based_active"]["by_rule_code"]))},
+    "violation": {c: ref["VIOLATION_CODE"].get(c) for c in sorted({"41", "42", "57", "58"} | set(V["D09_regional_unaddressed_health_based_active"]["by_violation_code"]) | set(V["D09_regional_addressed_health_based_active"]["by_violation_code"]))},
     "enforcement": {c: ref["ENFORCEMENT_ACTION_TYPE_CODE"].get(c) for c in ("SFL", "SFK", "EFJ")},
 }
 

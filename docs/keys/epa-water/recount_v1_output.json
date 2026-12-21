@@ -191,6 +191,56 @@
   },
   "D09_regional_active_population_estimates_summed": 103011,
   "D09_regional_active_unaddressed_health_based_systems": 16,
+  "D09_regional_addressed_health_based_active": {
+   "by_period_begin_year": {
+    "2021": 1
+   },
+   "by_public_notification_tier": {
+    "2": 1
+   },
+   "by_rule_code": {
+    "140": 1
+   },
+   "by_system": [
+    {
+     "by_rule_code": {
+      "140": 1
+     },
+     "by_violation_code": {
+      "45": 1
+     },
+     "earliest_period_begin": "2021-07-10",
+     "latest_period_begin": "2021-07-10",
+     "name": "SEATONS GROVE",
+     "owner_type": "N",
+     "population_estimate": 115,
+     "pws_type": "CWS",
+     "pwsid": "105300115",
+     "violations": 1,
+     "with_any_linked_enforcement": 1
+    }
+   ],
+   "by_violation_code": {
+    "45": 1
+   },
+   "earliest_period_begin": "2021-07-10",
+   "every_formal_action_dated_before_period_began": 0,
+   "population_estimates_summed": 115,
+   "system_ids": [
+    "105300115"
+   ],
+   "systems": 1,
+   "systems_by_owner_type": {
+    "N": 1
+   },
+   "systems_by_type": {
+    "CWS": 1
+   },
+   "violations": 1,
+   "with_any_linked_enforcement": 1,
+   "with_formal_enforcement": 1,
+   "with_linked_public_notice_violation": 1
+  },
   "D09_regional_by_owner_type": {
    "F": 4,
    "L": 1,
@@ -1349,6 +1399,342 @@
    ]
   ],
   "D09_regional_systems_listed_sha256": "31ae0059bede9c17955ec188e2e30f701bdd95d97b2e9d86821e23cd3a2f901e",
+  "D09_regional_unaddressed_health_based_active": {
+   "by_period_begin_year": {
+    "2021": 1,
+    "2022": 2,
+    "2024": 11,
+    "2025": 15,
+    "2026": 6
+   },
+   "by_public_notification_tier": {
+    "2": 35
+   },
+   "by_rule_code": {
+    "111": 4,
+    "140": 26,
+    "351": 5
+   },
+   "by_system": [
+    {
+     "by_rule_code": {
+      "351": 1
+     },
+     "by_violation_code": {
+      "2E": 1
+     },
+     "earliest_period_begin": "2024-10-17",
+     "latest_period_begin": "2024-10-17",
+     "name": "LUMMI TRIBAL WATER DISTRICT",
+     "owner_type": "N",
+     "population_estimate": 3699,
+     "pws_type": "CWS",
+     "pwsid": "105300002",
+     "violations": 1,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 2
+     },
+     "by_violation_code": {
+      "45": 2
+     },
+     "earliest_period_begin": "2024-10-16",
+     "latest_period_begin": "2024-10-16",
+     "name": "QUEETS",
+     "owner_type": "N",
+     "population_estimate": 200,
+     "pws_type": "CWS",
+     "pwsid": "105300017",
+     "violations": 2,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 4
+     },
+     "by_violation_code": {
+      "45": 4
+     },
+     "earliest_period_begin": "2024-11-15",
+     "latest_period_begin": "2024-12-11",
+     "name": "TAHOLAH",
+     "owner_type": "N",
+     "population_estimate": 1600,
+     "pws_type": "CWS",
+     "pwsid": "105300018",
+     "violations": 4,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 4,
+      "351": 1
+     },
+     "by_violation_code": {
+      "2E": 1,
+      "45": 4
+     },
+     "earliest_period_begin": "2024-10-17",
+     "latest_period_begin": "2025-01-05",
+     "name": "MCCOY LAKE",
+     "owner_type": "N",
+     "population_estimate": 325,
+     "pws_type": "CWS",
+     "pwsid": "105300021",
+     "violations": 5,
+     "with_any_linked_enforcement": 1
+    },
+    {
+     "by_rule_code": {
+      "140": 2,
+      "351": 1
+     },
+     "by_violation_code": {
+      "2E": 1,
+      "45": 2
+     },
+     "earliest_period_begin": "2024-10-17",
+     "latest_period_begin": "2025-01-05",
+     "name": "WELLPINIT",
+     "owner_type": "N",
+     "population_estimate": 525,
+     "pws_type": "CWS",
+     "pwsid": "105300022",
+     "violations": 3,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 4
+     },
+     "by_violation_code": {
+      "45": 4
+     },
+     "earliest_period_begin": "2025-01-05",
+     "latest_period_begin": "2025-01-05",
+     "name": "RESERVATION ROAD",
+     "owner_type": "N",
+     "population_estimate": 110,
+     "pws_type": "CWS",
+     "pwsid": "105300058",
+     "violations": 4,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "351": 1
+     },
+     "by_violation_code": {
+      "2E": 1
+     },
+     "earliest_period_begin": "2024-10-17",
+     "latest_period_begin": "2024-10-17",
+     "name": "LUCKY EAGLE CASINO",
+     "owner_type": "N",
+     "population_estimate": 1550,
+     "pws_type": "NTNCWS",
+     "pwsid": "105300094",
+     "violations": 1,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 4
+     },
+     "by_violation_code": {
+      "45": 4
+     },
+     "earliest_period_begin": "2022-04-20",
+     "latest_period_begin": "2026-03-02",
+     "name": "TWO RIVERS RESORT",
+     "owner_type": "N",
+     "population_estimate": 480,
+     "pws_type": "CWS",
+     "pwsid": "105300123",
+     "violations": 4,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 3
+     },
+     "by_violation_code": {
+      "45": 3
+     },
+     "earliest_period_begin": "2025-06-26",
+     "latest_period_begin": "2025-07-01",
+     "name": "FORT SIMCOE JOB CORPS CTR",
+     "owner_type": "N",
+     "population_estimate": 230,
+     "pws_type": "CWS",
+     "pwsid": "105300127",
+     "violations": 3,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 1
+     },
+     "by_violation_code": {
+      "45": 1
+     },
+     "earliest_period_begin": "2021-04-02",
+     "latest_period_begin": "2021-04-02",
+     "name": "SAUK-SUIATTLE",
+     "owner_type": "N",
+     "population_estimate": 80,
+     "pws_type": "CWS",
+     "pwsid": "105311106",
+     "violations": 1,
+     "with_any_linked_enforcement": 1
+    },
+    {
+     "by_rule_code": {
+      "111": 1
+     },
+     "by_violation_code": {
+      "2D": 1
+     },
+     "earliest_period_begin": "2026-06-02",
+     "latest_period_begin": "2026-06-02",
+     "name": "CORNERSTONE RANCHES FARMWORKER HOUSING",
+     "owner_type": "P",
+     "population_estimate": 43,
+     "pws_type": "TNCWS",
+     "pwsid": "105388892",
+     "violations": 1,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "140": 2
+     },
+     "by_violation_code": {
+      "45": 2
+     },
+     "earliest_period_begin": "2025-09-15",
+     "latest_period_begin": "2025-09-15",
+     "name": "ROAD WARRIOR",
+     "owner_type": "P",
+     "population_estimate": 250,
+     "pws_type": "TNCWS",
+     "pwsid": "105388894",
+     "violations": 2,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "351": 1
+     },
+     "by_violation_code": {
+      "2E": 1
+     },
+     "earliest_period_begin": "2024-10-17",
+     "latest_period_begin": "2024-10-17",
+     "name": "HERITAGE UNIVERSITY WATER SYSTEM",
+     "owner_type": "P",
+     "population_estimate": 750,
+     "pws_type": "NTNCWS",
+     "pwsid": "1053AA941",
+     "violations": 1,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "111": 1
+     },
+     "by_violation_code": {
+      "2D": 1
+     },
+     "earliest_period_begin": "2026-05-02",
+     "latest_period_begin": "2026-05-02",
+     "name": "GREEN ACRE FARMS INC ISLAND 1",
+     "owner_type": "P",
+     "population_estimate": 128,
+     "pws_type": "TNCWS",
+     "pwsid": "1053AB826",
+     "violations": 1,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "111": 1
+     },
+     "by_violation_code": {
+      "2D": 1
+     },
+     "earliest_period_begin": "2026-05-02",
+     "latest_period_begin": "2026-05-02",
+     "name": "FORT ROAD HOUSING",
+     "owner_type": "P",
+     "population_estimate": 100,
+     "pws_type": "TNCWS",
+     "pwsid": "1053AD754",
+     "violations": 1,
+     "with_any_linked_enforcement": 0
+    },
+    {
+     "by_rule_code": {
+      "111": 1
+     },
+     "by_violation_code": {
+      "2D": 1
+     },
+     "earliest_period_begin": "2026-04-02",
+     "latest_period_begin": "2026-04-02",
+     "name": "FORT SIMCOE STATE PARK",
+     "owner_type": "S",
+     "population_estimate": 81,
+     "pws_type": "TNCWS",
+     "pwsid": "1053SP300",
+     "violations": 1,
+     "with_any_linked_enforcement": 0
+    }
+   ],
+   "by_violation_code": {
+    "2D": 4,
+    "2E": 5,
+    "45": 26
+   },
+   "earliest_period_begin": "2021-04-02",
+   "every_formal_action_dated_before_period_began": 0,
+   "population_estimates_summed": 10151,
+   "system_ids": [
+    "105300002",
+    "105300017",
+    "105300018",
+    "105300021",
+    "105300022",
+    "105300058",
+    "105300094",
+    "105300123",
+    "105300127",
+    "105311106",
+    "105388892",
+    "105388894",
+    "1053AA941",
+    "1053AB826",
+    "1053AD754",
+    "1053SP300"
+   ],
+   "systems": 16,
+   "systems_by_owner_type": {
+    "N": 10,
+    "P": 5,
+    "S": 1
+   },
+   "systems_by_type": {
+    "CWS": 9,
+    "NTNCWS": 2,
+    "TNCWS": 5
+   },
+   "violations": 35,
+   "with_any_linked_enforcement": 2,
+   "with_formal_enforcement": 0,
+   "with_linked_public_notice_violation": 29
+  },
   "D10_code_meanings": {
    "enforcement": {
     "EFJ": "Federal issued Formal Notice of Violation",
@@ -1356,12 +1742,18 @@
     "SFL": "State Administrative/Compliance Order without penalty issued"
    },
    "rule": {
+    "111": "Revised Total Coliform Rule",
     "121": "Surface Water Treatment Rule",
-    "350": "Lead and Copper Rule"
+    "140": "Ground Water Rule",
+    "350": "Lead and Copper Rule",
+    "351": "Lead and Copper Rule Revisions"
    },
    "violation": {
+    "2D": "Treatment Technique Startup Procedures (RTCR)",
+    "2E": "LSL Inventory",
     "41": "Treatment Technique (SWTR and GWR)",
     "42": "Failure to Filter (SWTR)",
+    "45": "Failure To Address Deficiency",
     "57": "OCCT/SOWT Study/Recommendation",
     "58": "OCCT/SOWT Treatment Installation/Demonstration"
    }

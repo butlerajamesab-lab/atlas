@@ -221,6 +221,35 @@ if "listed_systems_file" in d:
     eq("D09 owner types", d["by_owner_type"], V["D09_regional_by_owner_type"])
     eq("D09 owner types add up", sum(d["by_owner_type"].values()), d["systems"])
 
+# key v0.3 on: the Region 10 systems with Unaddressed or Addressed health-based violations, named
+for kk, vv in (("unaddressed_health_based_active", "D09_regional_unaddressed_health_based_active"),
+               ("addressed_health_based_active", "D09_regional_addressed_health_based_active")):
+    if kk not in d:
+        continue
+    g9, r9 = d[kk], V[vv]
+    counts, names = rules_by_code(g9["by_rule"])
+    eq(f"D09 {kk} rules by code", counts, r9["by_rule_code"])
+    eq(f"D09 {kk} rule names as EPA's code file gives them", names, {c: V["D10_code_meanings"]["rule"].get(c) for c in counts})
+    for f in ("violations", "systems", "system_ids", "population_estimates_summed", "by_violation_code", "by_public_notification_tier",
+              "earliest_period_begin", "by_period_begin_year", "with_any_linked_enforcement", "with_formal_enforcement",
+              "with_linked_public_notice_violation", "systems_by_type", "systems_by_owner_type", "by_system"):
+        eq(f"D09 {kk} {f}", g9[f], r9[f])
+    eq(f"D09 {kk} systems add up", sum(x["violations"] for x in g9["by_system"]), g9["violations"])
+    eq(f"D09 {kk} every named system is in the list file", sorted(x["pwsid"] for x in g9["by_system"] if [x["pwsid"], x["name"]] in [r[:2] for r in V["D09_regional_systems_listed"]]), g9["system_ids"])
+if "unaddressed_health_based_active" in d:
+    u9 = d["unaddressed_health_based_active"]
+    eq("D09 unaddressed = status count", u9["violations"], d["active_health_based_by_status"]["Unaddressed"])
+    eq("D09 unaddressed systems = count", u9["systems"], d["active_unaddressed_health_based_systems"])
+    eq("D09 addressed = status count", d["addressed_health_based_active"]["violations"], d["active_health_based_by_status"]["Addressed"])
+    eq("D09 violation code meanings", d["violation_code_meanings"], {c: V["D10_code_meanings"]["violation"].get(c) for c in d["violation_code_meanings"]})
+    f8 = {f["id"]: f["facts"] for f in KEY["expected_findings"]}["F08"]
+    r8 = V["D09_regional_unaddressed_health_based_active"]
+    eq("F08 repeats (v0.3)", [f8["unaddressed_population_estimates_summed"], f8["ground_water_rule"], f8["lead_and_copper_rule_revisions"], f8["revised_total_coliform_rule"],
+                              f8["with_formal_enforcement"], f8["with_any_linked_enforcement"], f8["linked_to_a_public_notice_violation"],
+                              f8["systems_owner_type_native_american"], f8["systems_owner_type_private"], f8["systems_owner_type_state"]],
+       [r8["population_estimates_summed"], r8["by_rule_code"]["140"], r8["by_rule_code"]["351"], r8["by_rule_code"]["111"], r8["with_formal_enforcement"],
+        r8["with_any_linked_enforcement"], r8["with_linked_public_notice_violation"], r8["systems_by_owner_type"]["N"], r8["systems_by_owner_type"]["P"], r8["systems_by_owner_type"]["S"]])
+
 # findings repeat totals: check the repeats agree inside the key
 F = {f["id"]: f["facts"] for f in KEY["expected_findings"]}
 eq("F01 repeats", [F["F01"]["in_force"], F["F01"]["continued_past_end_date"], F["F01"]["share_pct"], F["F01"]["major_facilities_continued"], F["F01"]["major_facilities_in_force"]],
