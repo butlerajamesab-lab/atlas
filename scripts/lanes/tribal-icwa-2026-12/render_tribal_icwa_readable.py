@@ -180,7 +180,8 @@ what = ("This is a collection of public records about two things in Washington: 
         "custody case, and what the record shows about IHS, tribal and urban Indian health facilities. The law is the federal Indian Child Welfare "
         "Act (ICWA), its federal rule, and Washington's own Indian Child Welfare Act. The record is the 2025 review that Washington's "
         "child welfare agency (DCYF) made of its own cases, with tribal partners, the hospital files the federal government (CMS) "
-        "publishes, and the Indian Health Service's own list of facilities. This record lays the law beside what DCYF's own review marked, question by question, and says for each measure "
+        "publishes, the Indian Health Service's own list of facilities, and the Bureau of Indian Affairs' listing of the agent each tribe has designated to receive ICWA notice. "
+        "This record lays the law beside what DCYF's own review marked, question by question, and says for each measure "
         "whether it rests on a statute or on DCYF's own policy. Every fact comes from a public federal or state file and points back "
         "to it. No tribal-internal data is used. No score, rank or rating is given, and nothing here is an opinion.")
 short = [
@@ -198,6 +199,13 @@ elif 'T15' in T:
     short.append(f"IHS's own facility list has {T['T15'][0]} active Washington rows ({T['T15'][1]} facility IDs) and {T['T15'][5]} hospitals. {T['T15A'][5]} rows are listed, those that "
                  f"all three of IHS's operator fields say IHS ({T['T15A'][0]}) or an urban Indian organization ({T['T15A'][2]}) runs; the {T['T15A'][4]} rows any field marks as tribal are counted, not listed (T15).")
     short.append(f"Those three fields disagree in {T['T14A'][3]} of {T['T14'][0]:,} rows nationwide and in {T['T15A'][3]} of {T['T15'][0]} Washington rows; counts only (T14, T15).")
+AG = man.get('agent_lists')   # from key v0.5 on: BIA's own listing of designated agents, and after it the superseded 2025 Federal Register list
+if AG:
+    bl, f25, inf = AG['bia_listing'], AG['fr_2025_list'], AG['list_in_force']
+    short.append(f"BIA's own listing of designated ICWA agents has {bl['washington_rows']} rows with a Washington mailing address. Each is listed as BIA prints it, with the agent, title, address, "
+                 f"phone and e-mail. Its data was last edited on {bl['data_last_edited'][:10]} and it was read on {bl['read_on']} (T19).")
+    short.append(f"The last designated-agent list the Federal Register printed as text ({f25['citation']}, {f25['published']}) was {f25['status']}. Its {f25['washington_entries']} Washington entries "
+                 f"are listed after BIA's listing, labeled superseded. The two tables are not matched to each other, and the list in force is page images and is not read (T18, T09).")
 decision = ("<p class='edition'><b>Decided by Alexander, 2026-12-21.</b> Findings about a tribal government or its 638 program are held until a "
             "council-approval route exists, as with Recognition Atlas. This version lists no tribe-operated clinic in either edition: a row of IHS's facility list that "
             "any operator field marks as tribal is counted and never listed. "
@@ -206,7 +214,8 @@ if ALL_ROWS:
     decision = ("<p class='edition'><b>Decided by Alexander, 2026-12-21.</b> Only the Recognition cards, taken from unrecognized tribes' own home pages, wait for tribal council "
                 "approval. The rest of the tribal material is public, because it helps people in that lane. So this version lists every Washington row of IHS's facility list, "
                 "tribally run clinics included, with the contact IHS prints. Names that a government document prints are not hidden. A finding about a tribe's own program "
-                "would come to him first, and this version makes none. Findings here are about federal and state duty-holders.</p>")
+                "would come to him first, and this version makes none. Findings here are about federal and state duty-holders."
+                + (" At 11:58 UTC he allowed the two sites that BIA's listing of designated agents is read from." if AG else '') + "</p>")
 if EDITION == 'public':
     ed_note = (f"<p class='edition'><b>Public edition.</b> {n_admin_f} findings and {len(ADMIN['R'])} records are left out, because each rests on a single piece of "
                "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye. Their places are marked with a count of the "
@@ -220,10 +229,13 @@ gap_names = ''.join(f"<li>{html.escape(g['required_item'])}</li>" for g in sorte
 cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
          f"<div class='ctitle'>{html.escape(TITLE)}</div><p class='sub'>{ED}</p><table class='covermeta'>"
          "<tr><th>Scope</th><td>Washington: ICWA notice, qualified expert witness and placement duties and the state's own monitoring duty, as DCYF's 2025 case review "
-         "measured them; CMS's record of IHS and tribal hospitals; IHS's own list of IHS, tribal and urban Indian health facilities</td></tr>"
+         "measured them; CMS's record of IHS and tribal hospitals; IHS's own list of IHS, tribal and urban Indian health facilities"
+         + ("; each tribe's designated ICWA agent, as BIA's own listing prints it and as the 2025 Federal Register list printed it" if AG else '') + "</td></tr>"
          "<tr><th>Data as of</th><td>DCYF 2025 ICW case review (report dated 2026-01-16; practice from 2024-07-01); chapter 13.38 RCW certified 2024-07-12; "
          "25 CFR part 23 as of 2026-12-01; 25 U.S.C. chapter 21, 2023 edition; CMS Hospital General Information 2026-10-26 and Provider of Services Q3 2026"
-         + (f"; IHS's facility list as last edited {man['ihs_list']['data_last_edited']} (fetched 2026-12-21) and its Excel file released June 2023. " if 'ihs_list' in man else '. ') +
+         + (f"; IHS's facility list as last edited {man['ihs_list']['data_last_edited']} (fetched 2026-12-21) and its Excel file released June 2023" if 'ihs_list' in man else '')
+         + (f"; BIA's listing of designated ICWA agents as last edited {AG['bia_listing']['data_last_edited'][:10]} (read {AG['bia_listing']['read_on']}); the 2025 Federal Register list of designated agents, "
+            f"published {AG['fr_2025_list']['published']} and {AG['fr_2025_list']['status']}" if AG else '') + '. ' +
          "Each source is listed in report 01 with its address and fingerprint.</td></tr>"
          f"<tr><th>This view made</th><td>{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}</td></tr>"
          f"<tr><th>Edition</th><td>{ED}</td></tr><tr><th>Seal</th><td class='mono'>{seal}</td></tr>"
@@ -232,7 +244,10 @@ cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view 
          "<h2>In short</h2><ul>" + ''.join(f'<li>{html.escape(x)}</li>' for x in short) + "</ul>" + decision + ed_note +
          "<h2>What is missing</h2><ul>" + gap_names + "</ul>"
          + ("<p class='note'>Agencies, offices and clinics are named as the government names them, and the contact IHS's list gives for a clinic is printed as IHS prints it. "
-            "No child, parent, family member or reporter is named, and no figure is given by tribe. No tribal leader or designated agent is listed by name in this version. The seal above"
+            "No child, parent, family member or reporter is named, and no figure is given by tribe. "
+            + ("A designated agent is named only as BIA's own listing or the 2025 Federal Register list prints the name, each with its source and date. The seal above" if AG else
+               "No tribal leader or designated agent is listed by name in this version. The seal above") +
+            ''
             if ALL_ROWS else
             "<p class='note'>Agencies and offices are named as the government names them. No child, parent, family member, reporter, tribal leader or tribal agent is named, "
             "and no figure is given by tribe. No contact name, e-mail address or phone number from IHS's list is carried. The seal above")
@@ -253,18 +268,28 @@ how = ("# How to read this, and how to check it\n\n"
           if ALL_ROWS else
           "- IHS's facility list says who runs a site in three fields (ITU code, operated by, governance type). \"Run by\" is printed only where all three agree. A row is a site or service line, so rows can outnumber facility IDs (ASUFAC).\n") +
        "- IHS's live list and its 2023 Excel file are two files with different dates and row rules. They are printed as two sets of counts and nothing is said about when any row differed.\n"
-       "- Lists are in question, year or ID order, never by size.\n")
+       + ("- A tribe's designated ICWA agent is shown from two sources, one after the other. The first is BIA's own listing, the one bia.gov links as \"Find Agent\": a live view, printed as BIA prints it, with the date its data was last edited and the date it was read. "
+          "The second is the last list the Federal Register printed as text (2025), which has been superseded; it is printed as it was printed and labeled superseded on every row.\n"
+          "- The two tables are not matched to each other or to anything else, and nothing is said about any difference between them. The Federal Register list in force (2026) prints its entries as page images and is not read here. "
+          "Before sending a notice, check the list in force or BIA's listing itself.\n" if AG else '') +
+       "- Lists are in question, year, ID or printed order, never by size.\n")
 parts.append(md(how))
 IHS_RC = 'v3' if ALL_ROWS else 'v2'
 parts.append("<h2>To recount the answer key from the same public files</h2>"
              "<pre>python3 -I tribal_icwa_key_recount_v1.py &lt;pinned_inputs_dir&gt; out.json\n"
              f"python3 -I compare_key_to_recount_v1.py {KEYFILE} out.json\n"
              + (f"python3 -I tribal_icwa_key_recount_{IHS_RC}_ihs.py &lt;ihs_download_dir&gt; out_ihs.json\npython3 -I compare_key_to_recount_{IHS_RC}_ihs.py {KEYFILE} out_ihs.json\n" if 'ihs_list' in man else '') +
+             ("python3 -I tribal_icwa_key_recount_v4_agents.py &lt;pinned_inputs_dir&gt;/fr/2025-13018.pdf &gt; out_agents_2025.json\n"
+                f"python3 -I compare_key_to_recount_v4_agents.py {KEYFILE} out_agents_2025.json\n"
+                "python3 -I tribal_icwa_key_recount_v5_bia_agents.py &lt;bia_download_dir&gt; &gt; out_bia_agents.json\n"
+                f"python3 -I compare_key_to_recount_v5_bia_agents.py {KEYFILE} out_bia_agents.json\n" if AG else '') +
              f"python3 -I grade_tribal_icwa_key.py {KEYFILE} &lt;bundle_dir&gt; --inputs &lt;pinned_inputs_dir&gt; --public public.html --admin admin.html</pre>"
              "<p class='note'>The key and its recounts are in the Atlas repository under docs/keys/tribal-health-icwa/; the grader is beside the builder under "
              "scripts/lanes/tribal-icwa-2026-12/. The pinned input files are listed in report 01 with their sha256."
              + (" The IHS recount reads the whole IHS download, so that it can check every line of the download receipt: &lt;ihs_download_dir&gt; holds the 25 files "
-                "listed in pinned_inputs_ihs_sha256.txt in the key folder. This bundle reads 10 of them, and those 10 are the ihs folder of &lt;pinned_inputs_dir&gt;." if 'ihs_list' in man else '') + "</p>")
+                "listed in pinned_inputs_ihs_sha256.txt in the key folder. This bundle reads 10 of them, and those 10 are the ihs folder of &lt;pinned_inputs_dir&gt;." if 'ihs_list' in man else '')
+             + (" &lt;bia_download_dir&gt; holds the 15 BIA files listed in pinned_inputs_bia_agents_sha256.txt with their receipt under its own name, RECEIPT.tsv; the bia folder of &lt;pinned_inputs_dir&gt; "
+                "holds the same 15 files and the receipt as bia_agents_RECEIPT.tsv. Every file this bundle reads is listed in pinned_inputs_packet_v5_sha256.txt." if AG else '') + "</p>")
 for r in ('01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md'):
     parts.append(md(report(r)))
 

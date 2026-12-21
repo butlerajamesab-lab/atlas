@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Grade a sealed tribal health and ICWA bundle against WA_TRIBAL_HEALTH_ICWA_KEY v0.3 (v0.2 with every Washington row of IHS's list public).
+"""Grade a sealed tribal health and ICWA bundle against WA_TRIBAL_HEALTH_ICWA_KEY v0.5 (v0.3 with the designated ICWA agents: the Washington
+entries of the superseded 2025 Federal Register list, added by v0.4, and the Washington rows of BIA's own listing, added by v0.5).
 
 Usage: python3 -I grade_tribal_icwa_key.py <key.json> <bundle_dir> --inputs <pinned inputs dir> --public <public.html> --admin <admin.html> [--json out.json]
 
 Key v0.1 was written and merged before the builder; key v0.2 was committed before the builder read the IHS list;
-key v0.3 was committed before the builder printed a tribally marked row or a contact field.
+key v0.3 was committed before the builder printed a tribally marked row or a contact field; keys v0.4 and v0.5 were committed before the
+builder read either list of designated agents.
 This grader reads the bundle's own files, the two rendered editions and, for the traps, the pinned inputs themselves;
 it shares no code with the builder. A bundle that lacks an item fails that item; the grader does not stop.
 Exit 0 only if every item passes.
@@ -75,7 +77,8 @@ R2 = REP['02-findings.md']
 SEC = {'F01': section(R2, 'Notice to the child'), 'F02': section(R2, 'Qualified expert witness') , 'F02A': section(R2, 'Qualified expert witness for guardianship'),
        'F03': section(R2, 'Placement preferences'), 'F04': section(R2, "DCYF's own duty"), 'F04B': section(R2, "Where DCYF's 2025 tables"),
        'F05': section(R2, "Luminari's own ICWA routing"), 'F06': section(R2, 'Washington has no CMS-certified'), 'F06A': section(R2, 'Operator types on HCA'),
-       'F08': section(R2, "Washington sites in IHS's own facility list"), 'F09': section(R2, "Where IHS's facility list disagrees")}
+       'F08': section(R2, "Washington sites in IHS's own facility list"), 'F09': section(R2, "Where IHS's facility list disagrees"),
+       'F11': section(R2, "Washington rows in BIA's own current listing"), 'F10': section(R2, 'Washington entries in the 2025 Federal Register list')}
 
 # ---------------------------------------------------------------- totals
 kt = K['expected_totals']
@@ -142,6 +145,10 @@ eq('T08 Lighthouse counts', [t['narrow_rule'], t['wide_rule'], t['in_wa_or_id_ev
 t = kt['T09_federal_register']
 eq('T09 agent list pages', [t['agent_list_pdf_pages'], t['agent_list_image_pages']], T['T09'])
 eq('T09 citations', [t['agent_list'], True, t['tribal_entities_list']], [T['T09C'][0], T['T09C'][1] == '90 FR 30950 is text', T['T09C'][2]])
+AGL = man.get('agent_lists', {})
+A25, ABL, AINF = AGL.get('fr_2025_list', {}), AGL.get('bia_listing', {}), AGL.get('list_in_force', {})
+eq("T09 the list in force: its date line, and the 2025 list's status", [t['agent_list_in_force_dates'], True, t['agent_list_image_pages']],
+   [(T['T09S'] or [None])[0], t['agent_list_2025_status'].startswith(A25.get('status') or 'no status in the bundle'), AINF.get('text_copy_omitted_images')])
 t = kt['T11_law_text']
 cites = {x['cite'] for x in law}
 need = {'rcw_070_agent_as_published_in_fr': 'RCW 13.38.070(1)', 'rcw_070_ten_days': 'RCW 13.38.070(1), ten days', 'usc_1912a_ten_days': '25 U.S.C. 1912(a)', 'usc_1915c_tribe_order': '25 U.S.C. 1915(c)',
@@ -226,6 +233,83 @@ eq("T15 the fingerprint of the Washington rows, recomputed here from the pinned 
 eq('T15 every listed record equals its row of the pinned layer, field for field (rows that differ)', [],
    sorted(rowno(r) for r in LISTED if {f_: r['fields'].get(l_) for f_, l_ in LBL.items()} != {f_: PIN.get(rowno(r), {}).get(f_) for f_ in LBL}))
 eq('T15 the rows carried are the Washington rows of the pinned layer, each once (row numbers)', sorted(PIN), sorted(rowno(r) for r in LISTED))
+
+# ---------------------------------------------------------------- totals: the 2025 Federal Register list (key v0.4)
+fp_of = lambda rows_: hashlib.sha256(json.dumps(rows_, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest()
+t = kt['T18_agent_list_2025_wa']
+FRK = t['entries']
+FRREC = by_stream['fr_2025_designated_agent_list_state_entries_superseded']
+FL = {'tribe_as_printed': 'Tribe (as printed)', 'agent_as_printed': 'ICWA Agent (the cell as printed)', 'mailing_address_as_printed': 'Mailing Address', 'phone_as_printed': 'Phone',
+      'fax_as_printed': 'Fax', 'email_as_printed': "E-mail In GPO's Text Copy"}
+fr_of = lambda r: dict({k_: r['fields'].get(l_) for k_, l_ in FL.items()}, fr_page=int(r['fields'].get('Federal Register Page') or 0))
+FR_BY = {(e['fr_page'], e['tribe_as_printed']): e for e in FRK}
+FR_GOT = sorted((fr_of(r) for r in FRREC), key=lambda e: FRK.index(FR_BY[(e['fr_page'], e['tribe_as_printed'])]) if (e['fr_page'], e['tribe_as_printed']) in FR_BY else 999)
+eq('T18 entries in the Northwest table, Washington entries, entries by page, entries with no fax', [t['northwest_region_entries'], t['washington_entries'], t['entries_on_page'], t['entries_with_no_fax_printed']],
+   [A25.get('northwest_region_entries'), A25.get('washington_entries'), A25.get('entries_on_page'), A25.get('entries_with_no_fax_printed')])
+eq('T18 the same counts as a total row (T18)', [t['northwest_region_entries'], t['washington_entries']] + list(t['entries_on_page'].values()) + [t['entries_with_no_fax_printed']], T['T18'])
+eq("T18 the carried entries are the key's 29 entries, each with the key's six cells and page, in printed order", FRK, FR_GOT)
+eq("T18 the fingerprint of the entries as carried in the bundle's records equals the key's (recomputed here from records.json)", t['entries_fingerprint_sha256'], fp_of(FR_GOT))
+eq('T18 the bundle states the same fingerprint (total T18R and the manifest)', [t['entries_fingerprint_sha256']] * 2, [(T['T18R'] or [None] * 3)[2], A25.get('entries_fingerprint_sha256')])
+eq('T18 e-mail cells: obscured in the saved copy, inside broken markup, cells that differ between the copies', [t['emails_encoded_in_saved_copy'], t['emails_inside_broken_markup'], t['cells_that_differ_between_copies']],
+   [A25.get('emails_encoded_in_saved_copy'), A25.get('emails_inside_broken_markup'), len(A25.get('copies_differ') or [])])
+eq("T18 the one cell where GPO's two copies differ is the key's, with both values", [{k_: v_ for k_, v_ in x.items() if k_ != 'note'} for x in t['copies_differ']], A25.get('copies_differ'))
+eq('T18 the regional office line above the table, as printed', t['regional_director_line_as_printed'], T['T18D'])
+eq("T18 the list is carried as superseded, with the notices' own date lines", [t['list_status'], t['list_dates_as_printed'], t['superseding_notice_dates_as_printed'], True],
+   ['superseded' if (A25.get('status') or '').startswith('superseded on 2026-05-26') else A25.get('status'), A25.get('dates_as_printed'), AINF.get('dates_as_printed'), AINF.get('read') is False])
+eq("T18 both of GPO's copies are documents of the bundle (the text copy and the PDF)", True,
+   {t['source_file'].split('sha256 ')[1], t['second_copy_sha256']} <= {d['doc_id'] for d in docs})
+# the grader's own look at GPO's PDF: every printed phone and every e-mail (but the one that differs) stands in the PDF's Northwest table
+pdf25 = os.path.join(a.inputs, 'fr', '2025-13018.pdf')
+P25 = subprocess.run(['pdftotext', '-raw', pdf25, '-'], check=True, capture_output=True, text=True).stdout if os.path.exists(pdf25) else ''
+P25 = P25[P25.rfind('7. Northwest Region'):]
+P25 = P25[:P25.find('8. Pacific Region')] if '8. Pacific Region' in P25 else P25
+P25_FLAT = re.sub(r'\s+', '', P25).replace('\u2013', '-')
+differ_tribes = {x['tribe_as_printed'] for x in t['copies_differ']}
+eq("T18 read from GPO's PDF by this grader: the phone of every carried entry, and the e-mail of every entry but the one that differs, stand in the Northwest table (entries not found)", [],
+   [e['tribe_as_printed'] for e in FR_GOT if re.sub(r'\s+', '', e['phone_as_printed'] or 'missing') not in P25_FLAT
+    or (e['tribe_as_printed'] not in differ_tribes and (e['email_as_printed'] or 'missing') not in P25_FLAT)])
+PDF_PHONES = set(re.findall(r'\(\d{3}\)\d{3}-\d{4}', P25_FLAT))
+
+# ---------------------------------------------------------------- totals: BIA's own listing (key v0.5)
+t = kt['T19_bia_agent_listing_wa']
+BL = {'Name': 'Tribe', 'ICWA_Designated_Agent': 'Designated Agent', 'ICWA_Contact_Title': 'Contact Title', 'ICWA_Phone_1': 'Phone 1', 'ICWA_Phone_2': 'Phone 2', 'ICWA_Fax': 'Fax', 'ICWA_Email_1': 'E-mail 1',
+      'ICWA_Email_2': 'E-mail 2', 'ICWA_Street_1': 'Street 1', 'ICWA_Street_2': 'Street 2', 'ICWA_City': 'City', 'ICWA_State': 'State', 'ICWA_Zip_Code': 'ZIP', 'Tribe_Affiliations': 'Tribe Affiliations'}
+brow = lambda r: int(r['fields'].get('Row Number (OBJECTID)', 0) or 0)
+BREC = sorted(by_stream['bia_icwa_designated_agent_listing_state_rows'], key=brow)
+b_of = lambda r: dict({f_: r['fields'].get(l_) for f_, l_ in BL.items()}, objectid=brow(r))
+eq('T19 rows, Northwest rows, Washington rows, last edit and read date', [t['rows'], t['northwest_region_rows'], t['washington_rows'], t['data_last_edited'], t['fetched']], T['T19'])
+eq("T19 the printed fields are the key's 14 fields, in the key's order", t['printed_fields'], ABL.get('printed_fields'))
+eq("T19 the carried rows are the key's 29 rows, each with the key's 14 fields and row number", t['listed_rows'], [b_of(r) for r in BREC])
+eq("T19 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)", t['rows_fingerprint_sha256'], fp_of([b_of(r) for r in BREC]))
+eq('T19 the bundle states the same fingerprint (total T19R and the manifest)', [t['rows_fingerprint_sha256']] * 2, [(T['T19R'] or [None] * 3)[2], ABL.get('rows_fingerprint_sha256')])
+eq('T19 how many rows fill each printed field', t['field_fill'], {f_: sum(1 for r in BREC if r['fields'].get(l_)) for f_, l_ in BL.items()})
+pv, ch = t['provenance'], ABL.get('chain', {})
+eq('T19 where the listing comes from: application, its title and owner, web map, layer owner, organization, receipt rows',
+   [pv['bia_page_links_application'], pv['application_title'], pv['application_owner'], pv['application_names_web_map'], pv['layer_owner'], pv['web_map_names_layer'][0], pv['receipt_rows']],
+   [ch.get('app'), ch.get('app_title'), ch.get('app_owner'), ch.get('web_map'), ch.get('layer_owner'), ch.get('org'), ABL.get('receipt_rows')])
+eq('T19 the chain holds in the bundle: page, application, web map, layer, one organization; public; the companion table holds the same rows', [True] * 4 + [[pv['application_access']], True],
+   [ch.get(k_) for k_ in ('page_links_app', 'app_names_web_map', 'web_map_names_layer', 'one_organization')] + [ch.get('access'), ABL.get('companion_table_holds_the_same_washington_rows')])
+# the same listing, read by the grader from the pinned files
+BI = lambda n: os.path.join(a.inputs, 'bia', n)
+bi_ok = all(os.path.exists(BI(n)) for n in ('agents_layer0_all.json', 'agents_layer0_all.geojson', 'agents_layer0_count.json', 'agents_table0_all.json', 'bia_agents_RECEIPT.tsv'))
+BLAYER = [f['attributes'] for f in json.load(open(BI('agents_layer0_all.json'), encoding='utf-8'))['features']] if bi_ok else []
+nrm = lambda v: re.sub(r'\s+', ' ', str(v if v is not None else '')).strip()
+bwa = sorted((r for r in BLAYER if nrm(r['ICWA_State']) == man['scope']['state']), key=lambda r: r['OBJECTID'])
+BPIN = {r['OBJECTID']: dict({f_: nrm(r[f_]) for f_ in BL}, objectid=r['OBJECTID']) for r in bwa}
+if bi_ok:
+    b_geo = len(json.load(open(BI('agents_layer0_all.geojson'), encoding='utf-8'))['features'])
+    b_cnt = json.load(open(BI('agents_layer0_count.json')))['count']
+    b_rc = [l.split('\t') for l in open(BI('bia_agents_RECEIPT.tsv'), encoding='utf-8-sig', newline='').read().splitlines()[1:] if l.strip()]
+    b_have = {f: hashlib.sha256(open(BI(f), 'rb').read()).hexdigest() for f in os.listdir(os.path.join(a.inputs, 'bia'))}
+    b_tab = [f['attributes'] for f in json.load(open(BI('agents_table0_all.json'), encoding='utf-8'))['features']]
+    eq('T19 the count endpoint, the JSON copy and the GeoJSON copy agree on the row count (read from the pinned files)', [t['rows']] * 3, [len(BLAYER), b_geo, b_cnt])
+    eq('T19 every pinned BIA file is on the receipt with the same sha256 and status 200 (the receipt does not list itself)', [],
+       sorted(f for f, h in b_have.items() if f != 'bia_agents_RECEIPT.tsv' and not any(r[0] == f and r[4].lower() == h and r[2] == '200' for r in b_rc)))
+    eq("T19 BIA's companion table holds the same Washington rows, field for field (read from the pinned files)", sorted(tuple(BPIN[k_][f_] for f_ in BL) for k_ in BPIN),
+       sorted(tuple(nrm(r.get(f_)) for f_ in BL) for r in b_tab if nrm(r.get('ICWA_State')) == man['scope']['state']))
+else:
+    put('T19 the pinned BIA files are there to check', False, 'no bia folder under --inputs')
+eq("T19 the fingerprint of the Washington rows, recomputed here from the pinned layer file, equals the key's", t['rows_fingerprint_sha256'], fp_of([BPIN[k_] for k_ in sorted(BPIN)]))
 
 # ---------------------------------------------------------------- findings
 kf = {f['id']: f for f in K['expected_findings']}
