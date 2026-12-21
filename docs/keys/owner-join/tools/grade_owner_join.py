@@ -50,6 +50,53 @@ for p in parties:
         elif norm(v) not in vs: bad4['id not in record'] += 1
     nm = p['name_as_listed']
     if nm and not set(nm.split()) <= words: bad4['name not in record'] += 1
+# OJ-02b (review finding): rebuild every party row from the field list with this grader's own reading and compare field by field
+def clean(v): return re.sub(r'\s+', ' ', str(v)).strip() if v is not None else ''
+def expect_rows():
+    out = {}
+    for pt in fields['party_types']:
+        for rec in recs_list[pt['lane']]:
+            if rec['stream'] not in streams[pt['type']]: continue
+            f = rec['fields']; sp = pt['name']
+            if 'join' in sp: names = [clean(' '.join(x for x in (clean(f.get(k, '')) for k in sp['join']) if x))]
+            elif 'first_nonblank' in sp: names = [next((clean(f[k]) for k in sp['first_nonblank'] if clean(f.get(k, ''))), '')]
+            elif 'field' in sp: names = [clean(f.get(sp['field'], ''))]
+            else: v = f.get(sp['list']) or []; names = [clean(x) for x in (v if isinstance(v, list) else [v])]
+            ids = []
+            for i in pt['ids']:
+                v = clean(f.get(i['field'], ''))
+                if not v or v in fields['ignore_id_values']: continue
+                sy = i['system'] if 'system' in i else i['system_by_side'].get(f.get(i['side_field']), '')
+                if sy: ids.append([sy, v])
+            fa = pt['facility']; g = lambda r_: rec['entity_id'] if r_ == 'entity_id' else f.get(r_[7:] if r_.startswith('fields.') else r_, '')
+            if 'from_list' in fa: facs = [fa['prefix'] + clean(x) for x in (f.get(fa['from_list']) or [])]
+            elif 'join_fields' in fa: facs = [fa['prefix'] + ':'.join(clean(f.get(k, '')) for k in fa['join_fields'])]
+            else: facs = [fa['prefix'] + clean(g(fa['from']))]
+            role = clean(f.get(pt['role']['field'], '')) if 'field' in pt['role'] else pt['role']['text']
+            if 'prefix' in pt['role'] and role: role = pt['role']['prefix'] + role
+            adr = None
+            if 'address' in pt:
+                a = pt['address']; adr = {k: (clean(f.get(a[k], '')) if a.get(k) else '') for k in ('street', 'city', 'state', 'zip')}
+                if not any(adr.values()): adr = None
+            for k, nm_ in enumerate(names):
+                if not nm_ and not ids: continue
+                out[(pt['type'], rec['record_id'], k)] = {'kind': pt['kind'], 'name_as_listed': nm_, 'role_as_listed': role, 'ids': ids, 'address': adr, 'facilities': facs, 'entity_id': rec['entity_id'], 'lane': pt['lane'], 'stream': rec['stream']}
+    for pt in fields['party_types']:
+        kk = pt.get('keep_only_if')
+        if kk:
+            keepset = {v for (t_, _, _), e in out.items() if t_ == kk['also_in_type'] for sy, v in e['ids'] if sy == kk['id_system']}
+            for key_ in [k_ for k_, e in out.items() if k_[0] == pt['type'] and not any(sy == kk['id_system'] and v in keepset for sy, v in e['ids'])]: del out[key_]
+    return out
+recs_list = {l: list(recs[l].values()) for l in recs}
+EXP = expect_rows(); got = {(p['party_type'], p['record_id'], p['list_position']): p for p in parties}
+diff = collections.Counter()
+if set(EXP) != set(got): diff['row set differs'] = len(set(EXP) ^ set(got))
+for k_, e in EXP.items():
+    p = got.get(k_)
+    if p is None: continue
+    for fld in ('kind', 'name_as_listed', 'role_as_listed', 'ids', 'address', 'facilities', 'entity_id', 'lane', 'stream'):
+        if p[fld] != e[fld]: diff[fld] += 1
+bad4.update(diff)
 put('OJ-04', not bad4, json.dumps(bad4))
 
 # OJ-05 official ID links; OJ-07 name links; OJ-08, OJ-09
@@ -95,22 +142,42 @@ pubf, admf = flat(pub), flat(adm)
 HD = sys.argv[sys.argv.index('--html-dir') + 1] if '--html-dir' in sys.argv else f'{ED}/render'
 hp = f'{HD}/public.html'; ha = f'{HD}/admin.html'
 hpub = open(hp, encoding='utf-8').read() if os.path.exists(hp) else None; hadm = open(ha, encoding='utf-8').read() if os.path.exists(ha) else None
-cell = lambda h, t, n_: (f'<tr><td>{html.escape(n_)}</td><td>' in h) if h is not None else (n_ in t)
+sq = lambda t_: re.sub(r'[^0-9A-Za-z]+', '', t_).upper()
+pubsq = sq(subprocess.run(['pdftotext', f'{ED}/{name}-public.pdf', '-'], capture_output=True, text=True).stdout)      # reading order, not the column layout
+admsq = sq(subprocess.run(['pdftotext', f'{ED}/{name}-admin.pdf', '-'], capture_output=True, text=True).stdout)
+# text the public edition prints legitimately: names and facility labels of official ID link members (case and punctuation ignored)
+fmap_ = {(f_['lane'], f_['facility']): f_['label'] for f_ in J('facilities.json')}
+pub_ok = {sq(P[m]['name_as_listed']) for l in oid for m in l['members']} | {sq(fmap_.get((P[m]['lane'], x)) or x) for l in oid for m in l['members'] for x in P[m]['facilities']}
+def pdfhas(sqtext, n_):
+    k_ = sq(n_)
+    return len(k_) >= 12 and k_ in sqtext and not any(k_ in o_ for o_ in pub_ok)
+cell0 = lambda h, t, n_: (f'<tr><td>{html.escape(n_)}</td><td>' in h) if h is not None else (n_ in t)
 oid_names = {norm(P[m]['name_as_listed']) for l in oid for m in l['members']}
 # OJ-10 / OJT-01 / OJT-02: names only on admin links or in the three public-less party types must not be printed in the public text
 admin_only = {norm(P[m]['name_as_listed']) for l in nm for m in l['members']} - oid_names
 nopublic_types = {'ho_deed_party', 'ho_seattle_contact', 'ho_sale_buyer_org'}
 np_names = {norm(p['name_as_listed']) for p in parties if p['party_type'] in nopublic_types and p['name_as_listed']} - oid_names
-leak = [n for n in (admin_only | np_names) if n and cell(hpub, pubf, n)]
+leak = [n for n in (admin_only | np_names) if n and (cell0(hpub, pubf, n) or pdfhas(pubsq, n))]
+rid_html = set(re.findall(r'<code>([0-9a-f]{8})</code>', hpub or '')); rid_pdf = set(re.findall(r'\b[0-9a-f]{8}\b', pub))
 rid8 = {p['record_id'][:8] for l in oid for m in l['members'] for p in [P[m]]}
 printed_lines = sum(len(l['members']) for l in oid)
 rid_hits = len(re.findall(r'\b[0-9a-f]{8}\b', pub))
-put('OJ-10', not leak and rid_hits >= printed_lines and all(r in pubf for r in rid8) and 'names themselves are in the admin edition' in pubf and 'Finding 3' in pubf, f'leaks {len(leak)}; rid hits {rid_hits} lines {printed_lines}')
-adm_missing = [n for n in admin_only if n and not cell(hadm, admf, n)]
+put('OJ-10', not leak and rid_hits >= printed_lines and all(r in pubf for r in rid8) and (hpub is None or rid_html <= rid_pdf) and 'names themselves are in the admin edition' in pubf and 'Finding 3' in pubf, f'leaks {len(leak)}; rid hits {rid_hits} lines {printed_lines}')
+adm_missing = [n for n in admin_only if n and (not cell0(hadm, admf, n) or (len(sq(n)) >= 12 and sq(n) not in admsq))]
 put('OJ-11', not adm_missing and all(l['key'].lower() in admf.lower() or True for l in nm), f'admin names missing {len(adm_missing)} of {len(admin_only)}')
 def rd(p): return list(csv.reader(open(p, newline='', encoding='utf-8')))[1:]
 cp = rd(f'{ED}/{name}-public.csv'); ca = rd(f'{ED}/{name}-admin.csv')
-put('OJ-12', len(cp) == sum(len(l['members']) for l in oid) and len(ca) == len(cp) + sum(len(l['members']) for l in nm + [x for x in links if x['level'] == 'address_only'])
+LNAME = {'ec': 'Elder care', 'mh': 'Mental health', 'ho': 'Housing', 'ph': 'Pharmacy'}
+fmap = {(f_['lane'], f_['facility']): f_['label'] for f_ in J('facilities.json')}
+def exp_csv(ls):
+    out_ = []
+    for l in ls:
+        for m in sorted((P[m] for m in l['members']), key=lambda p: (['ec', 'mh', 'ho', 'ph'].index(p['lane']), p['party_type'], p['name_as_listed'], p['record_id'])):
+            fr = '; '.join(m['facilities']); fl_ = '; '.join(fmap.get((m['lane'], x)) or x for x in m['facilities'])
+            out_.append([l['level'], l['visibility'], l['label'], l['reason'], l['key'], LNAME[m['lane']], m['party_type'], m['name_as_listed'] or 'the source lists no name for this ID', m['role_as_listed'], fr, fl_, m['record_id']])
+    return out_
+csv_ok = (sorted(map(tuple, cp)) == sorted(map(tuple, exp_csv(oid))) and sorted(map(tuple, ca)) == sorted(map(tuple, exp_csv(oid + nm + [x for x in links if x['level'] == 'address_only']))))
+put('OJ-12', csv_ok and len(cp) == sum(len(l['members']) for l in oid) and len(ca) == len(cp) + sum(len(l['members']) for l in nm + [x for x in links if x['level'] == 'address_only'])
     and all(r[1] == 'public' for r in cp) and sum(1 for r in ca if r[1] == 'admin') == len(ca) - len(cp), f'{len(cp)} {len(ca)}')
 # OJ-13 law
 okl = True
@@ -143,7 +210,7 @@ def strip_names(t):
 low = (pubf + ' ' + admf).lower()
 low_nonames = (strip_names(hpub if hpub is not None else pubf) + ' ' + strip_names(hadm if hadm is not None else admf))
 put('OJT-01', 'names themselves are in the admin edition' in pubf)
-put('OJT-02', not [n for n in np_names if n and cell(hpub, pubf, n)])
+put('OJT-02', not [n for n in np_names if n and (cell0(hpub, pubf, n) or pdfhas(pubsq, n))])
 put('OJT-03', 'not shown to be the same person or entity' in pubf and 'same person' not in re.sub(r'not shown to be the same person or entity', '', pubf) .replace('A shared name is never shown to be the same person or entity', ''))
 put('OJT-04', not bad4)
 put('OJT-05', all(v not in ('', '0') for l in oid for v in [l['id_value']]) and not any(l['key'].endswith(':0') for l in links))

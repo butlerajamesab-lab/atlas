@@ -65,6 +65,28 @@ def banned_word_in_public_pdf(c):
 @t
 def readme_seal_changed(c):
     p = f'{c}/README.md'; s = open(p, encoding='utf-8').read(); i = s.index('`') ; open(p, 'w', encoding='utf-8').write(s.replace(hashlib.sha256(open(f'{c}/bundle/SHA256SUMS', 'rb').read()).hexdigest(), '0' * 64))
+@t
+def public_csv_row_swapped_to_admin_name(c):
+    import csv
+    L = rl(f'{c}/bundle/data/links.jsonl.gz'); P = {p['party_id']: p for p in rl(f'{c}/bundle/data/parties.jsonl.gz')}
+    oidn = {P[m]['name_as_listed'] for l in L if l['level'] == 'official_id' for m in l['members']}
+    n = next(P[m]['name_as_listed'] for l in L if l['level'] == 'name_only' for m in l['members'] if P[m]['name_as_listed'] not in oidn)
+    p = f'{c}/{name}-public.csv'; rows = list(csv.reader(open(p, newline='', encoding='utf-8'))); rows[3][7] = n
+    csv.writer(open(p, 'w', newline='', encoding='utf-8')).writerows(rows)
+@t
+def party_role_changed(c):
+    p = f'{c}/bundle/data/parties.jsonl.gz'; x = rl(p); x[11]['role_as_listed'] = 'a role the record does not hold'; wl(p, x); reseal(c)
+@t
+def party_facility_changed(c):
+    p = f'{c}/bundle/data/parties.jsonl.gz'; x = rl(p); i = next(i for i, r in enumerate(x) if r['facilities']); x[i]['facilities'] = ['ccn:000000']; wl(p, x); reseal(c)
+@t
+def pdf_altered_html_clean(c):
+    L = rl(f'{c}/bundle/data/links.jsonl.gz'); P = {p['party_id']: p for p in rl(f'{c}/bundle/data/parties.jsonl.gz')}
+    oidn = {P[m]['name_as_listed'] for l in L if l['level'] == 'official_id' for m in l['members']}
+    n = next(P[m]['name_as_listed'] for l in L if l['level'] == 'name_only' for m in l['members'] if len(P[m]['name_as_listed']) >= 14 and P[m]['name_as_listed'] not in oidn)
+    h = f'{c}/render/public.html'; orig = open(h, encoding='utf-8').read()
+    sub_html(c, 'public', "<p class='note'>The names themselves are in the admin edition.</p>", f"<p>{n}</p>")
+    open(h, 'w', encoding='utf-8').write(orig)       # the html stays clean; only the delivered PDF carries the name
 res = {}
 for k, f in T.items():
     if only and k not in only: continue

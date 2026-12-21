@@ -15,7 +15,9 @@
   "caught": true,
   "failed_items": [
    "OJ-02",
-   "OJ-16"
+   "OJ-04",
+   "OJ-16",
+   "OJT-04"
   ]
  },
  "file_changed_without_reseal": {
@@ -51,13 +53,13 @@
   "failed_items": [
    "OJ-13",
    "OJ-16"
-  ],
-  "note": "rerun after the OJ-13 check was tightened; first run caught it only on OJ-16"
+  ]
  },
  "name_link_labeled_official": {
   "caught": true,
   "failed_items": [
    "OJ-07",
+   "OJ-12",
    "OJ-16",
    "OJT-14"
   ]
@@ -66,6 +68,7 @@
   "caught": true,
   "failed_items": [
    "OJ-07",
+   "OJ-12",
    "OJ-16"
   ]
  },
@@ -77,12 +80,44 @@
    "OJT-02"
   ]
  },
+ "party_facility_changed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-04",
+   "OJ-12",
+   "OJ-16",
+   "OJT-04"
+  ]
+ },
  "party_name_changed": {
   "caught": true,
   "failed_items": [
    "OJ-04",
    "OJ-16",
    "OJT-04"
+  ]
+ },
+ "party_role_changed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-04",
+   "OJ-12",
+   "OJ-16",
+   "OJT-04"
+  ]
+ },
+ "pdf_altered_html_clean": {
+  "caught": true,
+  "failed_items": [
+   "OJ-10",
+   "OJT-01",
+   "OJT-02"
+  ]
+ },
+ "public_csv_row_swapped_to_admin_name": {
+  "caught": true,
+  "failed_items": [
+   "OJ-12"
   ]
  },
  "readme_seal_changed": {
