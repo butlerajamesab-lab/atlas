@@ -325,3 +325,40 @@ takes the folder as an argument). Their results are kept here. To run either aga
 bucket prefix `files/export-format/bundles/wa-housing-2026-12-v3/`.
 
 The registry record of this layer's rows is `docs/registry/sealed-bundle-registry/` file 19 (160 housing rows, 53 current).
+
+## Key v0.6: King County land and owners (written 2026-12-21, before any build)
+
+Why: the spine of the housing lane is land and owners, county + parcel number + address, with HUD as an overlay
+(Alexander, 2026-12-20 00:15 UTC, Vector A, King County first). The county's sites were allowed on 2026-12-21 at
+05:36 UTC; the decline recorded on Dec 20 was an accidental tap (his words, 05:35 UTC).
+
+Order kept, as for every version: raw files pinned, then an independent recount, then the key, then (not yet) the build.
+
+- `king-county/recount_king_county_v1.py` reads only the raw county zips (apartment complexes, parcels, tax accounts,
+  sales, lookup) and, for the address and name checks, the HUD, tax-credit, Seattle and Attorney General files the
+  fourth edition pins. It imports nothing from the builder. Output: `king-county/king_county_recount_v1_output.json`.
+- `king-county/key_items_king_county.py` holds the items (totals T31 to T42, findings f14 to f22, law passages, gaps,
+  privacy rules, traps X32 to X45, entity tables, stream counts). Every value is read from the recount output.
+- `make_wa_housing_key_v0_6.py` writes `WA_HOUSING_BUNDLE_KEY_v0.6.json` from v0.5 and the recount output;
+  `carry_check.py` passes (every v0.5 item is in v0.6 unchanged).
+
+What the recount found before the key was written: naming a tax-mail group by its lowest parcel number alone gave 16
+groups a shared name, because a parcel with tax accounts at two addresses sits in two groups. The naming rule was fixed
+(order by lowest parcel, then the parcel list, then the address key; `#1`, `#2` where a lowest parcel is shared) and
+the recount run again; no other value changed.
+
+Official IDs: a parcel is `county_parcel:53033:<10 digits>` (a parcel number is unique only inside its county); a sale is
+`county_sale:53033:<excise tax number>` (the county's own identifier for a sale row is excise tax number + parcel). No
+official ID ties a parcel to a HUD property, a tax-credit project, a Seattle record or an Attorney General complaint, so
+those ties are address or name text, labeled `shared_detail_not_identity`, admin edition only.
+
+Choices made by the builder of this layer, stated in the key (`decided_king_county`) and Alexander's to reverse:
+buyer and seller names are kept only for parties the deed-party organization rule accepts (people, trusts and estates
+are counted, never kept); the tax account file's attention line is never read and its mailing address is read only to
+group parcels, never kept; a complex's name is carried only for 5 or more units; the latest deed record's buyer is
+called the latest recorded buyer, never the owner (the county's bulk account file carries no taxpayer name).
+
+Three wordings of the fourth edition are restated openly for the fifth (`restated_from_v0_5`): the county-parcels gap
+(now "the other 38 counties"), the excise-tax-sales gap, and the lines saying county land records were not reached.
+No total or finding of v0.1 to v0.5 changes. The key also requires that a build without the King County inputs gives
+the fourth edition's data and reports byte for byte.

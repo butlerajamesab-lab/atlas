@@ -1,0 +1,1515 @@
+{
+ "recount": "king_county_recount_v1",
+ "written": "2026-12-21",
+ "county_fips": "53033",
+ "inputs_read": [
+  "Apartment Complex.zip",
+  "Parcel.zip",
+  "Real Property Account.zip",
+  "Real Property Sales.zip",
+  "Lookup.zip",
+  "MF-Properties-with-Assistance-Sec8-Contracts1.xlsx",
+  "LIHTCPUB.xlsx",
+  "seattle_rrio.csv",
+  "seattle_code.csv",
+  "wa_ag_all.csv"
+ ],
+ "rules": {
+  "parcel": "Major zero-filled to 6 + Minor zero-filled to 4; unique inside King County only (county FIPS 53033)",
+  "sale": "Excise Tax Number + Major + Minor, as the county defines it; one sale = one excise number",
+  "roster": "every parcel on the apartment complex file, plus every parcel whose present use is Mobile Home Park (lookup 102, code 38)",
+  "organization_rule": {
+   "split": "a buyer or seller field is split into parties at each '+'",
+   "kept": "a party is kept, as recorded with outer spaces trimmed, only if, in upper case with every character other than A-Z, 0-9 and & made a space, it has a token in the legal-form or business-word list, or contains one of the phrases as whole words",
+   "legal_forms": [
+    "COMPANY",
+    "CORP",
+    "CORPORATION",
+    "INC",
+    "INCORPORATED",
+    "LIMITED",
+    "LLC",
+    "LLLP",
+    "LLP",
+    "LP",
+    "LTD",
+    "PARTNERSHIP",
+    "PLLC"
+   ],
+   "business_words": [
+    "APARTMENTS",
+    "APTS",
+    "ASSN",
+    "ASSOC",
+    "ASSOCIATES",
+    "ASSOCIATION",
+    "AUTHORITY",
+    "BANCORP",
+    "CAPITAL",
+    "COLLEGE",
+    "COOPERATIVE",
+    "DEVELOPMENT",
+    "ENTERPRISES",
+    "FEDERAL",
+    "FOUNDATION",
+    "FUND",
+    "GROUP",
+    "HOLDINGS",
+    "HOSPITAL",
+    "HOUSING",
+    "INSTITUTE",
+    "INVESTMENTS",
+    "INVESTORS",
+    "MANAGEMENT",
+    "MORTGAGE",
+    "PARTNERS",
+    "PROPERTIES",
+    "REALTY",
+    "SAVINGS",
+    "SERVICES",
+    "UNIVERSITY",
+    "VENTURES"
+   ],
+   "phrases": [
+    "UNITED STATES",
+    "CITY OF",
+    "STATE OF",
+    "COUNTY OF",
+    "KING COUNTY",
+    "PORT OF",
+    "TOWN OF",
+    "SCHOOL DISTRICT",
+    "BANK OF",
+    "NATIONAL BANK",
+    "SAVINGS BANK",
+    "STATE BANK",
+    "MUTUAL BANK",
+    "CREDIT UNION"
+   ],
+   "left_out_on_purpose": "TRUST, TRUSTEE, ESTATE, CHURCH, BANK alone, PARK, HOMES, CO, PS, PC, NA: each is also a surname, initials, or marks a person's own holding"
+  },
+  "latest_deed_record": "per parcel, the row with the latest document date (ties: the higher excise number) after setting aside rows the county flags 24 easement or right-of-way, 33 lease or lease-hold, 37 securing of debt, 42 or 43 development rights, and rows whose sale reason is 15 Easement",
+  "buyer_name_group": "kept buyer parties on the latest deed record, grouped by the exact-name rule; a group is a name on 2 or more roster parcels",
+  "tax_mail_group": "tax accounts grouped by address line + city/state + first 5 ZIP digits (upper case, other characters to spaces, spaces collapsed; a blank address line is never grouped); a group is 2 or more roster parcels; groups are ordered by lowest parcel number, then their sorted parcel numbers, then the address key, and a group is named by its lowest parcel number, with #1, #2, ... added in that order when more than one group has the same lowest parcel; the address is never kept",
+  "address_zip": "street text and 5-digit ZIP both required; upper case, every character other than A-Z, 0-9 and space to a space, spaces collapsed; no suffix rewritten; the county side is the apartment file address with its trailing ZIP split off",
+  "exact_name": "upper case; initials like A.B. joined; periods and commas to spaces; spaces collapsed"
+ },
+ "T31": {
+  "value": 8758,
+  "rows": 8758,
+  "units": 370887,
+  "complexes_under_5_units": 1208,
+  "complexes_5_or_more_units": 7550,
+  "on_parcel_file": 8758,
+  "address_blank": 33,
+  "address_with_zip": 7930,
+  "address_without_zip": 795,
+  "complex_name_blank": 1181,
+  "complex_name_withheld_under_5_units": 1045,
+  "by_present_use": {
+   "4-Plex": 931,
+   "Apartment": 6211,
+   "Apartment(Co-op)": 41,
+   "Apartment(Mixed Use)": 799,
+   "Apartment(Subsidized)": 170,
+   "Church/Welfare/Relig Srvc": 5,
+   "Condominium(Mixed Use)": 1,
+   "Condominium(Residential)": 2,
+   "Congregate Housing": 119,
+   "Daycare Center": 1,
+   "Duplex": 67,
+   "Fraternity/Sorority House": 1,
+   "Grocery Store": 2,
+   "Group Home": 4,
+   "Historic Prop(Rec/Entertain)": 1,
+   "Historic Prop(Residence)": 3,
+   "Hotel/Motel": 15,
+   "Industrial(Gen Purpose)": 2,
+   "Marina": 3,
+   "Medical/Dental Office": 3,
+   "Mini Warehouse": 2,
+   "Nursing Home": 44,
+   "Office Building": 16,
+   "Parking(Assoc)": 1,
+   "Parking(Commercial Lot)": 3,
+   "Residence Hall/Dorm": 1,
+   "Resort/Lodge/Retreat": 1,
+   "Restaurant/Lounge": 6,
+   "Retail Store": 19,
+   "Retail(Line/Strip)": 4,
+   "Retirement Facility": 157,
+   "Rooming House": 10,
+   "Service Station": 1,
+   "Shell Structure": 1,
+   "Shopping Ctr(Community)": 1,
+   "Shopping Ctr(Nghbrhood)": 1,
+   "Single Family(C/I Zone)": 10,
+   "Single Family(Res Use/Zone)": 16,
+   "Townhouse Plat": 25,
+   "Triplex": 19,
+   "Vacant(Commercial)": 8,
+   "Vacant(Multi-family)": 23,
+   "Vacant(Single-family)": 2,
+   "Vet/Animal Control Srvc": 1,
+   "Warehouse": 1,
+   "code 0 (not in the county lookup)": 4
+  },
+  "by_district": {
+   "ALGONA": 2,
+   "AUBURN": 194,
+   "BELLEVUE": 289,
+   "BLACK DIAMOND": 3,
+   "BOTHELL": 82,
+   "BURIEN": 232,
+   "CARNATION": 14,
+   "COVINGTON": 7,
+   "DES MOINES": 73,
+   "DUVALL": 18,
+   "ENUMCLAW": 33,
+   "FEDERAL WAY": 151,
+   "ISSAQUAH": 103,
+   "KENMORE": 67,
+   "KENT": 289,
+   "KING COUNTY": 183,
+   "KIRKLAND": 201,
+   "LAKE FOREST PARK": 13,
+   "MAPLE VALLEY": 13,
+   "MERCER ISLAND": 31,
+   "MILTON": 3,
+   "NEWCASTLE": 14,
+   "NORMANDY PARK": 12,
+   "NORTH BEND": 23,
+   "PACIFIC": 17,
+   "REDMOND": 142,
+   "RENTON": 259,
+   "SAMMAMISH": 8,
+   "SEATTLE": 5889,
+   "SHORELINE": 194,
+   "SNOQUALMIE": 15,
+   "SeaTac": 74,
+   "TUKWILA": 81,
+   "WOODINVILLE": 29
+  },
+  "parcel_ids_sha256_16": "e4bd060e38befae0"
+ },
+ "T32": {
+  "value": 171,
+  "also_on_apartment_file": 0,
+  "with_property_name": 170,
+  "by_district": {
+   "AUBURN": 23,
+   "BELLEVUE": 1,
+   "BLACK DIAMOND": 2,
+   "BOTHELL": 9,
+   "BURIEN": 3,
+   "CARNATION": 1,
+   "DES MOINES": 4,
+   "DUVALL": 2,
+   "ENUMCLAW": 6,
+   "FEDERAL WAY": 10,
+   "ISSAQUAH": 2,
+   "KENMORE": 6,
+   "KENT": 26,
+   "KING COUNTY": 28,
+   "MILTON": 15,
+   "NORTH BEND": 6,
+   "PACIFIC": 2,
+   "REDMOND": 3,
+   "RENTON": 10,
+   "SEATTLE": 3,
+   "SeaTac": 4,
+   "TUKWILA": 5
+  },
+  "by_prop_type": {
+   "C": 168,
+   "K": 2,
+   "R": 1
+  },
+  "parcel_ids_sha256_16": "e40b4e4dee1c34df",
+  "parcel_file_rows": 629051
+ },
+ "T33": {
+  "value": 9514,
+  "distinct_account_numbers": 9512,
+  "account_numbers_on_more_than_one_row": 2,
+  "duplicate_account_detail": [
+   {
+    "parcels": [
+     "5436200021"
+    ],
+    "rows": 2,
+    "rows_identical_in_kept_fields": false
+   },
+   {
+    "parcels": [
+     "9825701131"
+    ],
+    "rows": 2,
+    "rows_identical_in_kept_fields": false
+   }
+  ],
+  "parcels_with_account": 8923,
+  "parcels_without_account": 6,
+  "parcels_without_account_ids": [
+   "0303300000",
+   "1684500000",
+   "3395060394",
+   "7853800010",
+   "7853800020",
+   "8823902795"
+  ],
+  "parcels_with_more_than_one_account": 586,
+  "bill_years": {
+   "2026": 9514
+  },
+  "apartments": {
+   "rows": 9342,
+   "by_status": {
+    "Exempt": 1429,
+    "Taxable": 7913
+   },
+   "reason_by_status": {
+    "Exempt": {
+     "EX": 1194,
+     "MX": 4,
+     "NP": 231
+    },
+    "Taxable": {
+     "(blank)": 7818,
+     "CU": 1,
+     "DP": 2,
+     "FS": 23,
+     "HP": 9,
+     "MX": 4,
+     "NP": 56
+    }
+   },
+   "appraised_value_sum": 98388007777,
+   "taxable_value_sum": 75187284318,
+   "exempt_rows_appraised_value_sum": 22993047061
+  },
+  "mobile_home_parks": {
+   "rows": 172,
+   "by_status": {
+    "Exempt": 17,
+    "Taxable": 155
+   },
+   "reason_by_status": {
+    "Exempt": {
+     "EX": 15,
+     "NP": 2
+    },
+    "Taxable": {
+     "(blank)": 153,
+     "FS": 1,
+     "NP": 1
+    }
+   },
+   "appraised_value_sum": 967789200,
+   "taxable_value_sum": 910716910,
+   "exempt_rows_appraised_value_sum": 54951600
+  },
+  "account_file_rows": 740119
+ },
+ "T34": {
+  "value": 34383,
+  "distinct_sales": 31723,
+  "parcels_with_a_sale_record": 8537,
+  "parcels_without_a_sale_record": 392,
+  "rows_price_above_0": 16853,
+  "sales_price_above_0": 15607,
+  "sales_with_more_than_one_roster_parcel": 1548,
+  "sales_that_also_include_parcels_outside_the_roster": 3574,
+  "dates": [
+   "1960-01-12",
+   "2026-12-11"
+  ],
+  "rows_by_kind": {
+   "apartment_complex": 33797,
+   "mobile_home_park": 586
+  },
+  "by_instrument": {
+   "Assumption Warranty Deed": 1,
+   "Bargain and Sales Deed": 1032,
+   "Contract (equity)": 2,
+   "DEED": 786,
+   "Deed of Personal Rep": 437,
+   "Executor's Deed": 50,
+   "Fiduciary Deed": 13,
+   "Grant Deed": 21,
+   "None": 2,
+   "Other - See Affidavit": 693,
+   "Purchaser's Assignment": 113,
+   "Quit Claim Deed": 12241,
+   "Real Estate Contract": 115,
+   "Receivers Deed": 8,
+   "Seller's Assignment": 42,
+   "Sheriff's Deed": 19,
+   "Special Warranty Deed": 1540,
+   "Statutory Warranty Deed": 12019,
+   "Trustees' Deed": 419,
+   "Warranty Deed": 4784,
+   "code 0 (not in the county lookup)": 46
+  },
+  "by_reason": {
+   "Assumption": 95,
+   "Community Prop Established": 313,
+   "Correction (refiling)": 783,
+   "Divorce Settlement": 324,
+   "Easement": 17,
+   "Estate Settlement": 1355,
+   "Executor-to admin guardian": 58,
+   "Foreclosure": 396,
+   "None": 14606,
+   "Other": 10572,
+   "Partial Int - love,aff,gft": 871,
+   "Property Settlement": 893,
+   "Quit Claim Deed - gift/full or part interest": 23,
+   "Settlement": 1020,
+   "Tenancy Partition": 189,
+   "Testamentary Trust": 66,
+   "Trade": 299,
+   "Trust": 2327,
+   "code 0 (not in the county lookup)": 176
+  },
+  "sale_file_rows": 2456135,
+  "sale_file_distinct_excise_numbers": 2258319,
+  "naive_price_sum_over_rows": 97715073354,
+  "price_sum_once_per_sale": 79451550034
+ },
+ "T35": {
+  "value": 25015,
+  "sales_with_a_flag": 22416,
+  "rows_without_a_flag": 9368,
+  "by_code": {
+   "1": {
+    "words": "PERSONAL PROPERTY INCLUDED",
+    "rows": 1543,
+    "sales": 1293
+   },
+   "2": {
+    "words": "1031 TRADE",
+    "rows": 287,
+    "sales": 258
+   },
+   "3": {
+    "words": "CONTRACT OR CASH SALE",
+    "rows": 38,
+    "sales": 35
+   },
+   "4": {
+    "words": "PRESALE",
+    "rows": 6,
+    "sales": 6
+   },
+   "5": {
+    "words": "FULL SALES PRICE NOT REPORTED",
+    "rows": 11,
+    "sales": 10
+   },
+   "6": {
+    "words": "REFUND",
+    "rows": 4,
+    "sales": 4
+   },
+   "7": {
+    "words": "QUESTIONABLE PER SALES IDENTIFICATION",
+    "rows": 129,
+    "sales": 127
+   },
+   "8": {
+    "words": "QUESTIONABLE PER APPRAISAL",
+    "rows": 81,
+    "sales": 71
+   },
+   "9": {
+    "words": "QUESTIONABLE PER MAINFRAME SYSTEM (Obsolete code)",
+    "rows": 1,
+    "sales": 1
+   },
+   "10": {
+    "words": "TEAR DOWN",
+    "rows": 406,
+    "sales": 398
+   },
+   "11": {
+    "words": "CORPORATE AFFILIATES",
+    "rows": 7033,
+    "sales": 6413
+   },
+   "12": {
+    "words": "ESTATE ADMINISTRATOR, GUARDIAN, OR EXECUTOR",
+    "rows": 1672,
+    "sales": 1598
+   },
+   "13": {
+    "words": "BANKRUPTCY - RECEIVER OR TRUSTEE",
+    "rows": 189,
+    "sales": 164
+   },
+   "14": {
+    "words": "SHERIFF / TAX SALE",
+    "rows": 26,
+    "sales": 25
+   },
+   "15": {
+    "words": "NO MARKET EXPOSURE",
+    "rows": 462,
+    "sales": 437
+   },
+   "16": {
+    "words": "GOV'T TO GOV'T",
+    "rows": 821,
+    "sales": 744
+   },
+   "17": {
+    "words": "NON-PROFIT ORGANIZATION",
+    "rows": 121,
+    "sales": 108
+   },
+   "18": {
+    "words": "QUIT CLAIM DEED",
+    "rows": 6178,
+    "sales": 5767
+   },
+   "19": {
+    "words": "SELLER'S OR PURCHASER'S ASSIGNMENT",
+    "rows": 57,
+    "sales": 56
+   },
+   "20": {
+    "words": "CORRECTION DEED",
+    "rows": 813,
+    "sales": 715
+   },
+   "21": {
+    "words": "TRADE",
+    "rows": 191,
+    "sales": 179
+   },
+   "22": {
+    "words": "PARTIAL INTEREST (1/3, 1/2, Etc.)",
+    "rows": 1570,
+    "sales": 1462
+   },
+   "23": {
+    "words": "FORCED SALE",
+    "rows": 143,
+    "sales": 127
+   },
+   "24": {
+    "words": "EASEMENT OR RIGHT-OF-WAY",
+    "rows": 480,
+    "sales": 463
+   },
+   "25": {
+    "words": "FULFILLMENT OF CONTRACT DEED",
+    "rows": 4,
+    "sales": 4
+   },
+   "26": {
+    "words": "IMP. CHARACTERISTICS CHANGED SINCE SALE",
+    "rows": 202,
+    "sales": 189
+   },
+   "27": {
+    "words": "TIMBER AND FOREST LAND",
+    "rows": 1,
+    "sales": 1
+   },
+   "29": {
+    "words": "SEGREGATION AND/OR MERGER",
+    "rows": 86,
+    "sales": 82
+   },
+   "30": {
+    "words": "HISTORIC PROPERTY",
+    "rows": 35,
+    "sales": 35
+   },
+   "31": {
+    "words": "EXEMPT FROM EXCISE TAX",
+    "rows": 11439,
+    "sales": 10561
+   },
+   "32": {
+    "words": "$1,000 SALE OR LESS",
+    "rows": 2314,
+    "sales": 2058
+   },
+   "33": {
+    "words": "LEASE OR LEASE-HOLD",
+    "rows": 187,
+    "sales": 182
+   },
+   "34": {
+    "words": "CHANGE OF USE",
+    "rows": 97,
+    "sales": 94
+   },
+   "35": {
+    "words": "OPEN SPACE DESIGNATION CONTINUED/OK'D AFTER SALE",
+    "rows": 8,
+    "sales": 8
+   },
+   "36": {
+    "words": "PLOTTAGE",
+    "rows": 93,
+    "sales": 90
+   },
+   "37": {
+    "words": "SECURING OF DEBT",
+    "rows": 5,
+    "sales": 4
+   },
+   "38": {
+    "words": "DIVORCE",
+    "rows": 324,
+    "sales": 315
+   },
+   "39": {
+    "words": "ASSUMPTION OF MORTGAGE W/NO ADDL CONSIDERATION PD",
+    "rows": 23,
+    "sales": 22
+   },
+   "40": {
+    "words": "RELOCATION - SALE TO SERVICE",
+    "rows": 5,
+    "sales": 5
+   },
+   "41": {
+    "words": "RELOCATION - SALE BY SERVICE",
+    "rows": 5,
+    "sales": 5
+   },
+   "42": {
+    "words": "DEVELOPMENT RIGHTS TO CNTY,CTY,OR PRVT DEVELOPER",
+    "rows": 21,
+    "sales": 20
+   },
+   "43": {
+    "words": "DEVELOPMENT RIGHTS PARCEL TO PRVT SECTOR",
+    "rows": 9,
+    "sales": 9
+   },
+   "44": {
+    "words": "TENANT",
+    "rows": 23,
+    "sales": 23
+   },
+   "45": {
+    "words": "MULTI-PARCEL SALE",
+    "rows": 6358,
+    "sales": 4098
+   },
+   "46": {
+    "words": "NON-REPRESENTATIVE SALE",
+    "rows": 209,
+    "sales": 183
+   },
+   "47": {
+    "words": "NON-CONVENTIONAL HEATING SYSTEM",
+    "rows": 6,
+    "sales": 6
+   },
+   "48": {
+    "words": "CONDO WITH GARAGE, MOORAGE, OR STORAGE",
+    "rows": 2,
+    "sales": 2
+   },
+   "49": {
+    "words": "MOBILE HOME",
+    "rows": 97,
+    "sales": 71
+   },
+   "50": {
+    "words": "CONDO WHOLESALE",
+    "rows": 22,
+    "sales": 22
+   },
+   "51": {
+    "words": "RELATED PARTY, FRIEND, OR NEIGHBOR",
+    "rows": 6288,
+    "sales": 5920
+   },
+   "52": {
+    "words": "STATEMENT TO DOR",
+    "rows": 1441,
+    "sales": 1258
+   },
+   "53": {
+    "words": "RESIDUAL SALES",
+    "rows": 1,
+    "sales": 1
+   },
+   "54": {
+    "words": "AFFORDABLE HOUSING SALES",
+    "rows": 101,
+    "sales": 89
+   },
+   "55": {
+    "words": "SHELL",
+    "rows": 13,
+    "sales": 13
+   },
+   "56": {
+    "words": "BUILDER OR DEVELOPER SALES",
+    "rows": 70,
+    "sales": 67
+   },
+   "57": {
+    "words": "SELLING OR BUYING COSTS AFFECTING SALE PRICE",
+    "rows": 11,
+    "sales": 11
+   },
+   "58": {
+    "words": "PRELIMINARY SHORTPLAT APPROVAL",
+    "rows": 3,
+    "sales": 3
+   },
+   "59": {
+    "words": "BULK PORTFOLIO SALE",
+    "rows": 178,
+    "sales": 153
+   },
+   "60": {
+    "words": "SHORT SALE",
+    "rows": 16,
+    "sales": 16
+   }
+  },
+  "codes_not_in_lookup": []
+ },
+ "T36": {
+  "value": 34383,
+  "buyer": {
+   "rows_with_a_kept_organization": 17533,
+   "rows_with_no_party_kept": 16844,
+   "rows_blank": 6,
+   "parties_kept": 17910,
+   "parties_not_kept": 24936,
+   "rows_mixing_kept_and_not_kept_parties": 290,
+   "distinct_kept_names": 12767,
+   "names_at_the_50_character_cut": 441,
+   "kept_names_sha256_16": "5fc5108c9e655da8"
+  },
+  "seller": {
+   "rows_with_a_kept_organization": 12173,
+   "rows_with_no_party_kept": 22179,
+   "rows_blank": 31,
+   "parties_kept": 12469,
+   "parties_not_kept": 32637,
+   "rows_mixing_kept_and_not_kept_parties": 302,
+   "distinct_kept_names": 8964,
+   "names_at_the_50_character_cut": 467,
+   "kept_names_sha256_16": "364cc7de18619f70"
+  }
+ },
+ "T37": {
+  "value": 8518,
+  "apartment_complexes": 8356,
+  "mobile_home_parks": 162,
+  "rows_set_aside": 702,
+  "parcels_whose_only_records_are_set_aside": 19,
+  "parcels_without_a_deed_record": 411,
+  "buyer_has_a_kept_organization": 6534,
+  "buyer_no_party_kept": 1983,
+  "buyer_blank": 1,
+  "with_price_above_0": 4729,
+  "flagged_corporate_affiliates": 2001,
+  "by_decade": {
+   "1980s": 165,
+   "1990s": 678,
+   "2000s": 1688,
+   "2010s": 3145,
+   "2020s": 2842
+  },
+  "excise_by_parcel_sha256_16": "eba336b690ed1653"
+ },
+ "T38": {
+  "value": 547,
+  "parcels": 1663,
+  "names_on_one_parcel_only": 4973,
+  "by_group_size": {
+   "2 to 4": 496,
+   "25 or more": 3,
+   "10 to 24": 13,
+   "5 to 9": 35
+  },
+  "names_sha256_16": "f75d846ed6543833",
+  "group_members_sha256_16": "3ac28d524c108ae5"
+ },
+ "T39": {
+  "value": 1220,
+  "parcels": 5246,
+  "account_rows_with_blank_address_line": 1,
+  "addresses_with_one_roster_parcel": 3848,
+  "by_group_size": {
+   "5 to 9": 164,
+   "2 to 4": 984,
+   "25 or more": 18,
+   "10 to 24": 54
+  },
+  "groups_sharing_their_lowest_parcel_with_another": 16,
+  "parcels_in_more_than_one_group": 87,
+  "groups_with_the_same_parcels_as_another": 1,
+  "groups_whose_parcels_have_2_or_more_latest_buyer_names": 762,
+  "groups_whose_parcels_have_5_or_more_latest_buyer_names": 149,
+  "group_keys_sha256_16": "68971e32ed64f230",
+  "group_members_sha256_16": "aca8de67df5c0e34"
+ },
+ "T40": {
+  "hud": {
+   "king_county_properties": 123,
+   "address_keys": 121,
+   "addresses_matched": 55,
+   "hud_properties_matched": 56,
+   "parcels_matched": 57,
+   "hud_property_ids_sha256_16": "6ace0983665068a1",
+   "hud_property_ids": [
+    "800022340",
+    "800022365",
+    "800022376",
+    "800022381",
+    "800022386",
+    "800022397",
+    "800022430",
+    "800022437",
+    "800022467",
+    "800022471",
+    "800022474",
+    "800022477",
+    "800022498",
+    "800022502",
+    "800022511",
+    "800022521",
+    "800022522",
+    "800022533",
+    "800022535",
+    "800022536",
+    "800022547",
+    "800022554",
+    "800022556",
+    "800022558",
+    "800022559",
+    "800022564",
+    "800022565",
+    "800022567",
+    "800022577",
+    "800022583",
+    "800022590",
+    "800022594",
+    "800022599",
+    "800022606",
+    "800022625",
+    "800022631",
+    "800022634",
+    "800022652",
+    "800022657",
+    "800022679",
+    "800022727",
+    "800022733",
+    "800022759",
+    "800022769",
+    "800022791",
+    "800022821",
+    "800022834",
+    "800022835",
+    "800112200",
+    "800213376",
+    "800225011",
+    "800241925",
+    "800247728",
+    "800248963",
+    "800250037",
+    "800256790"
+   ],
+   "parcels_by_hud_property": {
+    "800022340": [
+     "2776600077"
+    ],
+    "800022365": [
+     "2705600016"
+    ],
+    "800022376": [
+     "4226900050"
+    ],
+    "800022381": [
+     "1220000955"
+    ],
+    "800022386": [
+     "2197600175"
+    ],
+    "800022397": [
+     "6046401275"
+    ],
+    "800022430": [
+     "4302201175"
+    ],
+    "800022437": [
+     "7234600600"
+    ],
+    "800022467": [
+     "2225059107"
+    ],
+    "800022471": [
+     "9826700770",
+     "9826700785"
+    ],
+    "800022474": [
+     "5315101345"
+    ],
+    "800022477": [
+     "7792900220"
+    ],
+    "800022498": [
+     "2966800145"
+    ],
+    "800022502": [
+     "5247801000"
+    ],
+    "800022511": [
+     "7227801027"
+    ],
+    "800022521": [
+     "6087100935"
+    ],
+    "800022522": [
+     "6003000860"
+    ],
+    "800022533": [
+     "0955000340"
+    ],
+    "800022535": [
+     "3846100020"
+    ],
+    "800022536": [
+     "2254501275"
+    ],
+    "800022547": [
+     "0126039059"
+    ],
+    "800022554": [
+     "2112700800"
+    ],
+    "800022556": [
+     "3448400020",
+     "3448400100"
+    ],
+    "800022558": [
+     "3448400020",
+     "3448400100"
+    ],
+    "800022559": [
+     "3667500085"
+    ],
+    "800022564": [
+     "1728800005"
+    ],
+    "800022565": [
+     "5247801550"
+    ],
+    "800022567": [
+     "5247801865"
+    ],
+    "800022577": [
+     "3319500515"
+    ],
+    "800022583": [
+     "3885807800"
+    ],
+    "800022590": [
+     "3451000485"
+    ],
+    "800022594": [
+     "9465200170"
+    ],
+    "800022599": [
+     "2660500400"
+    ],
+    "800022606": [
+     "6021503395"
+    ],
+    "800022625": [
+     "3043200045"
+    ],
+    "800022631": [
+     "5464300020"
+    ],
+    "800022634": [
+     "3324069521"
+    ],
+    "800022652": [
+     "2926049469"
+    ],
+    "800022657": [
+     "7593200025"
+    ],
+    "800022679": [
+     "3667500025"
+    ],
+    "800022727": [
+     "0694000115"
+    ],
+    "800022733": [
+     "6850700060"
+    ],
+    "800022759": [
+     "0653000150"
+    ],
+    "800022769": [
+     "2254501240"
+    ],
+    "800022791": [
+     "3339900420"
+    ],
+    "800022821": [
+     "3320000005"
+    ],
+    "800022834": [
+     "9379300070"
+    ],
+    "800022835": [
+     "1250200310"
+    ],
+    "800112200": [
+     "3395060360"
+    ],
+    "800213376": [
+     "1563100725"
+    ],
+    "800225011": [
+     "0921049299"
+    ],
+    "800241925": [
+     "8804900020"
+    ],
+    "800247728": [
+     "0695000075"
+    ],
+    "800248963": [
+     "2426039134"
+    ],
+    "800250037": [
+     "2926049627"
+    ],
+    "800256790": [
+     "0942000555"
+    ]
+   },
+   "rows_sha256_16": "0dd72371b5504f87"
+  },
+  "lihtc": {
+   "wa_projects": 1430,
+   "address_keys": 1360,
+   "addresses_matched": 88,
+   "projects_matched": 95,
+   "parcels_matched": 88,
+   "hud_ids_sha256_16": "6f4642c29859125b"
+  },
+  "county_side": {
+   "complexes_with_street_and_zip": 7930,
+   "address_keys": 7850,
+   "keys_with_more_than_one_parcel": 50
+  }
+ },
+ "T41": {
+  "rrio": {
+   "rows": 29920,
+   "address_keys": 25646,
+   "addresses_matched": 3781,
+   "registrations_matched": 3800,
+   "parcels_matched": 3788
+  },
+  "code_landlord_tenant": {
+   "rows": 23845,
+   "address_keys": 10018,
+   "addresses_matched": 2360,
+   "code_records_matched": 8074,
+   "parcels_matched": 2366,
+   "parcels_sha256_16": "4b87f9fc147c97ac",
+   "code_records_by_year_opened": {
+    "2004": 1,
+    "2014": 1,
+    "2015": 1,
+    "2016": 7,
+    "2017": 112,
+    "2018": 486,
+    "2019": 469,
+    "2020": 451,
+    "2021": 531,
+    "2022": 1053,
+    "2023": 1295,
+    "2024": 1211,
+    "2025": 1098,
+    "2026": 1358
+   },
+   "rows_sha256_16": "30eb1e40257599db"
+  },
+  "seattle_district_complexes": 5889,
+  "seattle_district_complexes_with_street_and_zip": 5274
+ },
+ "T42": {
+  "value": 6,
+  "park_names": 153,
+  "ag_business_names": 769,
+  "parcels": 6,
+  "complaints": 39,
+  "names_sha256_16": "3742e9d0d7557026"
+ },
+ "f14": {
+  "value": 1411,
+  "every_account_exempt": 870,
+  "some_accounts_exempt": 541,
+  "units": 113828,
+  "exempt_account_rows": 1429,
+  "by_reason_on_exempt_rows": {
+   "EX": 1181,
+   "MX": 4,
+   "NP": 226
+  },
+  "by_present_use": {
+   "4-Plex": 29,
+   "Apartment": 899,
+   "Apartment(Co-op)": 1,
+   "Apartment(Mixed Use)": 191,
+   "Apartment(Subsidized)": 137,
+   "Church/Welfare/Relig Srvc": 2,
+   "Congregate Housing": 28,
+   "Duplex": 22,
+   "Group Home": 2,
+   "Hotel/Motel": 1,
+   "Marina": 1,
+   "Medical/Dental Office": 1,
+   "Nursing Home": 14,
+   "Office Building": 3,
+   "Parking(Commercial Lot)": 2,
+   "Residence Hall/Dorm": 1,
+   "Restaurant/Lounge": 1,
+   "Retail Store": 2,
+   "Retail(Line/Strip)": 1,
+   "Retirement Facility": 30,
+   "Rooming House": 1,
+   "Service Station": 1,
+   "Shopping Ctr(Community)": 1,
+   "Single Family(C/I Zone)": 1,
+   "Single Family(Res Use/Zone)": 6,
+   "Townhouse Plat": 18,
+   "Vacant(Commercial)": 5,
+   "Vacant(Multi-family)": 7,
+   "Vacant(Single-family)": 1,
+   "Warehouse": 1,
+   "code 0 (not in the county lookup)": 1
+  },
+  "by_district": {
+   "AUBURN": 31,
+   "BELLEVUE": 53,
+   "BOTHELL": 11,
+   "BURIEN": 30,
+   "CARNATION": 1,
+   "COVINGTON": 4,
+   "DES MOINES": 17,
+   "DUVALL": 2,
+   "ENUMCLAW": 4,
+   "FEDERAL WAY": 33,
+   "ISSAQUAH": 12,
+   "KENMORE": 12,
+   "KENT": 60,
+   "KING COUNTY": 73,
+   "KIRKLAND": 38,
+   "LAKE FOREST PARK": 1,
+   "MAPLE VALLEY": 3,
+   "MERCER ISLAND": 4,
+   "MILTON": 1,
+   "NORMANDY PARK": 1,
+   "NORTH BEND": 4,
+   "PACIFIC": 1,
+   "REDMOND": 25,
+   "RENTON": 37,
+   "SAMMAMISH": 1,
+   "SEATTLE": 870,
+   "SHORELINE": 43,
+   "SNOQUALMIE": 2,
+   "SeaTac": 11,
+   "TUKWILA": 19,
+   "WOODINVILLE": 7
+  },
+  "district_table": {
+   "AUBURN": {
+    "complexes": 31,
+    "units": 3216,
+    "exempt_account_rows": 31
+   },
+   "BELLEVUE": {
+    "complexes": 53,
+    "units": 5559,
+    "exempt_account_rows": 53
+   },
+   "BOTHELL": {
+    "complexes": 11,
+    "units": 995,
+    "exempt_account_rows": 11
+   },
+   "BURIEN": {
+    "complexes": 30,
+    "units": 2058,
+    "exempt_account_rows": 30
+   },
+   "CARNATION": {
+    "complexes": 1,
+    "units": 15,
+    "exempt_account_rows": 1
+   },
+   "COVINGTON": {
+    "complexes": 4,
+    "units": 634,
+    "exempt_account_rows": 4
+   },
+   "DES MOINES": {
+    "complexes": 17,
+    "units": 1818,
+    "exempt_account_rows": 17
+   },
+   "DUVALL": {
+    "complexes": 2,
+    "units": 15,
+    "exempt_account_rows": 2
+   },
+   "ENUMCLAW": {
+    "complexes": 4,
+    "units": 161,
+    "exempt_account_rows": 4
+   },
+   "FEDERAL WAY": {
+    "complexes": 33,
+    "units": 4098,
+    "exempt_account_rows": 33
+   },
+   "ISSAQUAH": {
+    "complexes": 12,
+    "units": 808,
+    "exempt_account_rows": 12
+   },
+   "KENMORE": {
+    "complexes": 12,
+    "units": 478,
+    "exempt_account_rows": 12
+   },
+   "KENT": {
+    "complexes": 60,
+    "units": 4813,
+    "exempt_account_rows": 60
+   },
+   "KING COUNTY": {
+    "complexes": 73,
+    "units": 2607,
+    "exempt_account_rows": 73
+   },
+   "KIRKLAND": {
+    "complexes": 38,
+    "units": 3194,
+    "exempt_account_rows": 38
+   },
+   "LAKE FOREST PARK": {
+    "complexes": 1,
+    "units": 105,
+    "exempt_account_rows": 1
+   },
+   "MAPLE VALLEY": {
+    "complexes": 3,
+    "units": 178,
+    "exempt_account_rows": 3
+   },
+   "MERCER ISLAND": {
+    "complexes": 4,
+    "units": 326,
+    "exempt_account_rows": 4
+   },
+   "MILTON": {
+    "complexes": 1,
+    "units": 116,
+    "exempt_account_rows": 1
+   },
+   "NORMANDY PARK": {
+    "complexes": 1,
+    "units": 43,
+    "exempt_account_rows": 1
+   },
+   "NORTH BEND": {
+    "complexes": 4,
+    "units": 216,
+    "exempt_account_rows": 4
+   },
+   "PACIFIC": {
+    "complexes": 1,
+    "units": 75,
+    "exempt_account_rows": 1
+   },
+   "REDMOND": {
+    "complexes": 25,
+    "units": 4959,
+    "exempt_account_rows": 25
+   },
+   "RENTON": {
+    "complexes": 37,
+    "units": 2780,
+    "exempt_account_rows": 38
+   },
+   "SAMMAMISH": {
+    "complexes": 1,
+    "units": 50,
+    "exempt_account_rows": 1
+   },
+   "SEATTLE": {
+    "complexes": 870,
+    "units": 63992,
+    "exempt_account_rows": 887
+   },
+   "SHORELINE": {
+    "complexes": 43,
+    "units": 6306,
+    "exempt_account_rows": 43
+   },
+   "SNOQUALMIE": {
+    "complexes": 2,
+    "units": 221,
+    "exempt_account_rows": 2
+   },
+   "SeaTac": {
+    "complexes": 11,
+    "units": 1316,
+    "exempt_account_rows": 11
+   },
+   "TUKWILA": {
+    "complexes": 19,
+    "units": 2055,
+    "exempt_account_rows": 19
+   },
+   "WOODINVILLE": {
+    "complexes": 7,
+    "units": 621,
+    "exempt_account_rows": 7
+   }
+  },
+  "appraised_value_sum_exempt_rows": 22993047061,
+  "assessor_class_apartment_subsidized": {
+   "complexes": 170,
+   "of_them_with_an_exempt_account": 137,
+   "of_them_without_any_account_row": 0
+  },
+  "parcel_ids_sha256_16": "7ac1c4462532b1de"
+ },
+ "f15": {
+  "value": 6413,
+  "rows": 7033,
+  "parcels": 4498,
+  "apartment_complex_rows": 6906,
+  "mobile_home_park_rows": 127,
+  "sales_price_above_0": 384,
+  "dates": [
+   "1975-12-31",
+   "2026-12-10"
+  ],
+  "by_year": {
+   "1975": 1,
+   "1977": 1,
+   "1979": 1,
+   "1980": 1,
+   "1981": 2,
+   "1982": 13,
+   "1983": 29,
+   "1984": 19,
+   "1985": 32,
+   "1986": 45,
+   "1987": 34,
+   "1988": 46,
+   "1989": 61,
+   "1990": 74,
+   "1991": 86,
+   "1992": 386,
+   "1993": 365,
+   "1994": 353,
+   "1995": 131,
+   "1996": 106,
+   "1997": 79,
+   "1998": 93,
+   "1999": 161,
+   "2000": 179,
+   "2001": 154,
+   "2002": 155,
+   "2003": 152,
+   "2004": 101,
+   "2005": 139,
+   "2006": 186,
+   "2007": 275,
+   "2008": 231,
+   "2009": 167,
+   "2010": 125,
+   "2011": 164,
+   "2012": 182,
+   "2013": 182,
+   "2014": 196,
+   "2015": 181,
+   "2016": 218,
+   "2017": 168,
+   "2018": 104,
+   "2019": 108,
+   "2020": 171,
+   "2021": 156,
+   "2022": 160,
+   "2023": 114,
+   "2024": 107,
+   "2025": 125,
+   "2026": 94
+  },
+  "excise_numbers_sha256_16": "3a97efb26bcad8ee",
+  "sales_with_kept_organization_on_both_sides": 1654
+ },
+ "f16": {
+  "value": 153,
+  "rows": 178,
+  "parcels": 161,
+  "apartment_complex_rows": 178,
+  "mobile_home_park_rows": 0,
+  "sales_price_above_0": 152,
+  "dates": [
+   "2005-07-22",
+   "2026-06-17"
+  ],
+  "by_year": {
+   "2005": 2,
+   "2006": 3,
+   "2007": 1,
+   "2008": 2,
+   "2009": 4,
+   "2010": 4,
+   "2011": 7,
+   "2012": 4,
+   "2013": 11,
+   "2014": 5,
+   "2015": 19,
+   "2016": 14,
+   "2017": 11,
+   "2018": 8,
+   "2019": 10,
+   "2020": 17,
+   "2021": 9,
+   "2022": 8,
+   "2023": 2,
+   "2024": 3,
+   "2025": 7,
+   "2026": 2
+  },
+  "excise_numbers_sha256_16": "5a7b10af07c159b9",
+  "first_row": {
+   "excise_tax_number": "2143430",
+   "document_date": "2005-07-22",
+   "sale_price": 29000000,
+   "roster_parcels": [
+    "2881700330"
+   ],
+   "parcels_on_the_sale_in_the_whole_file": 1,
+   "buyer_organizations_as_recorded": [
+    "HCP SHORE LLC"
+   ],
+   "seller_organizations_as_recorded": [
+    "AEGIS OF SHORELINE LLC"
+   ],
+   "buyer_parties_not_carried": 0,
+   "seller_parties_not_carried": 0
+  },
+  "rows_sha256_16": "9fce64108b124ce5",
+  "sales_with_a_kept_organization_buyer": 141,
+  "sales_that_also_include_parcels_outside_the_roster": 34
+ },
+ "f17": {
+  "value": 555,
+  "rows": 616,
+  "parcels": 505,
+  "apartment_complex_rows": 613,
+  "mobile_home_park_rows": 3,
+  "sales_price_above_0": 239,
+  "dates": [
+   "1976-04-30",
+   "2026-06-22"
+  ],
+  "by_year": {
+   "1976": 1,
+   "1983": 1,
+   "1984": 5,
+   "1985": 2,
+   "1986": 2,
+   "1987": 2,
+   "1988": 1,
+   "1989": 1,
+   "1990": 3,
+   "1991": 3,
+   "1992": 23,
+   "1993": 37,
+   "1994": 31,
+   "1995": 21,
+   "1996": 16,
+   "1997": 12,
+   "1998": 3,
+   "1999": 9,
+   "2000": 5,
+   "2001": 10,
+   "2002": 7,
+   "2003": 12,
+   "2004": 8,
+   "2005": 3,
+   "2006": 4,
+   "2007": 8,
+   "2008": 24,
+   "2009": 55,
+   "2010": 61,
+   "2011": 33,
+   "2012": 36,
+   "2013": 22,
+   "2014": 23,
+   "2015": 9,
+   "2016": 7,
+   "2017": 5,
+   "2018": 3,
+   "2020": 7,
+   "2021": 8,
+   "2022": 1,
+   "2023": 9,
+   "2024": 9,
+   "2025": 12,
+   "2026": 1
+  },
+  "excise_numbers_sha256_16": "9752ca25e126f1d4",
+  "sales_with_a_kept_organization_buyer": 336,
+  "by_mark": {
+   "bankruptcy_receiver_or_trustee": 164,
+   "sheriff_or_tax_sale": 25,
+   "forced_sale": 127,
+   "short_sale": 16,
+   "sale_reason_foreclosure": 351
+  }
+ },
+ "f18": {
+  "value": 547,
+  "parcels": 1663
+ },
+ "f19": {
+  "value": 1220,
+  "parcels": 5246
+ },
+ "f20": {
+  "value": 55,
+  "hud_properties": 56,
+  "parcels": 57
+ },
+ "f21": {
+  "value": 2360,
+  "code_records": 8074,
+  "parcels": 2366
+ },
+ "f22": {
+  "value": 6,
+  "parcels": 6,
+  "complaints": 39
+ }
+}
