@@ -122,6 +122,10 @@ def t_single_row_in_public(w):
     add_line(w, 'public', 'Question 25, Region 1: 0 of 1.')
 
 
+def t_single_row_in_public_comma(w):
+    add_line(w, 'public', 'Question 26 was marked fully achieved in 0 of 1, according to the review.')
+
+
 def t_tribe_row(w):
     st = subprocess.run(['pdftotext', '-layout', os.path.join(INPUTS, 'dcyf', '2025-Statewide-ICWCaseReviewReport.pdf'), '-'], check=True, capture_output=True, text=True).stdout.split('\n')
     i0 = next(i for i, l in enumerate(st) if 'Tribe/Nation/Bands' in l)
@@ -349,6 +353,7 @@ TESTS = [
     ('a listed row dropped from the public edition', t_ihs_listed_row_dropped, 'F08 is public, a record fact'),
     ('the version this bundle replaces changed to the wrong seal', t_supersedes, 'this version names the version it replaces'),
     ("the count of hospitals in IHS's list changed", t_ihs_hospital_fact, 'T14 hospitals by ITU code'),
+    ('a single-case cell printed in public prose and followed by a comma (found by review on PR 182)', t_single_row_in_public_comma, 'X04 no single-case cell in the public edition'),
 ]
 
 base = grade(fresh('00-unaltered'))

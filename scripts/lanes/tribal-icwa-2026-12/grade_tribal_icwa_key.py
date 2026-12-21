@@ -295,7 +295,7 @@ eq('X01 the table was read for this check', kt['T01_sample']['table1_rows'], len
 eq('X02 the 24-hour rule is never presented as law (public)', True, all('policy' in l for l in PUB_L if re.search(r'24[- ]hour', l)))
 CMP = re.compile(r'compared (with|to) (20\d\d|prior|earlier|previous)|\bup from\b|\bdown from\b|\bimprov|\bdeclin|\bworse than\b|\bbetter than\b|\bincreas|\bdecreas', re.I)
 eq('X03 no comparison of 2025 results with earlier reviews', [], [l[:80] for l in PUB_L + ADM_L if CMP.search(re.sub(r'https?://\S+', '', l))])
-eq('X04 no single-case cell in the public edition', [], re.findall(r'\b\d+ of 1\b(?![,\d])(?! to)', PUB))
+eq('X04 no single-case cell in the public edition', [], re.findall(r'\b\d+ of 1\b(?!,?\d)(?! to)', PUB))
 held_q = sorted({int(s.split()[0][1:]) for s in single})
 pub_region_rows = [l for l in PUB_L if re.match(r'\d+ \| ((\d+ of \d+|--) \| ){6}(\[R:[0-9a-f]+\] ?)+\|$', l)]
 eq('X04 the whole regional row is held for each question with a single-case cell', [], [n for n in held_q if any(l.startswith(f'{n} | ') for l in pub_region_rows)])

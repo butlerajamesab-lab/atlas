@@ -26,9 +26,9 @@ v3 adds IHS's own facility list, fetched on Alexander's computer on 2026-12-21 (
 
 - Seal `a85bdcd8f50e478291dccf62ff1227e548ed99e1a38d6c650c8f7aae62cfad12`; bundle `wa-tribal-health-icwa-2026-12-v3`; builder 0.3.0. Supersedes v2 (the manifest's `supersedes` is v2's seal).
 - Key grade: 172 of 172 items against key v0.2, with both editions (`proof/wa-v3-key-grade.json`). v2 under the same grader and key: 127 of 172; every failed item is about the IHS list, its gaps, the key version or the version replaced (`proof/wa-v2-regrade-with-v3-grader.json`).
-- Shared end checks: 11 of 12 (`proof/wa-v3-end-checks.txt`). Check 9 (blocked names) has to be run again on v3 by the exports thread.
+- Shared end checks: 11 of 12 in the lane's own run (`proof/wa-v3-end-checks.txt`). Check 9 (blocked names) was then run on v3 by the exports thread, which holds the private list: 0 found, so all 12 pass; both edition HTML files were scanned too, 0 found.
 - Replay: a second build from the same inputs is byte-identical in every sealed file, and both edition HTML files are byte-identical.
-- Tamper: 38 of 38 altered copies caught, each by the item it was aimed at (`proof/wa-v3-tamper-results.json`): the 22 earlier tests and 16 new ones on the IHS items.
+- Tamper: 39 of 39 altered copies caught, each by the item it was aimed at (`proof/wa-v3-tamper-results.json`): the 22 earlier tests, 16 new ones on the IHS items, and one from code review on PR 182.
 - Recounts, run as the packet prints them: `tribal_icwa_key_recount_v1.py` 54 of 54; `tribal_icwa_key_recount_v2_ihs.py` on the 25-file download 48 of 48, its output byte-identical to the committed one.
 - 263 records, 11 findings (8 public, 3 admin), 8 gaps, 13 law rows, 32 documents. Public PDF 19 pages, admin PDF 22 pages.
 
@@ -132,11 +132,12 @@ The key was not changed.
    - X20 (no change wording): the phrase "nothing here says when a row changed" was only half set aside. **Grader fixed**.
 9. Found by running the printed commands: the IHS recount needs the whole 25-file download (it checks every receipt line), not the 10-file `ihs/` folder the builder reads. The editions printed the wrong folder. **Renderer fixed**, and the grader has an item for it (172 items).
 
+10. Found by code review on PR 182: my X04 fix in item 8 went too far. It let any comma after a single-case cell through, so "0 of 1, according to the review" in public prose would have passed. **Grader fixed**: only a comma that runs on into more digits (as in "1,150") is set aside. Tamper test 39 prints exactly that sentence; it is caught. The bundle and both editions are unchanged (same seal).
+
 Key v0.2 was not changed by any of this.
 
 ## Not done in v3
 
-- Check 9 (blocked names) has not been run on v3.
 - No registry row has been written for this bundle (v2 has none either; one write will mark v2 superseded and v3 current after the read-back and check 9).
 - The exclusions check (key F07) is not built; with no ASUFAC to CCN or NPI crosswalk it has no official ID to join on (G08).
 - No records request has been drafted or sent. Nothing has been sent anywhere.

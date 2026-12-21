@@ -11,9 +11,9 @@
  },
  "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.2",
  "key_grade": "172 of 172",
- "shared_end_checks": "11 of 12 (check 9 needs the private blocked-names list held by the exports thread; not run on v3 yet)",
+ "shared_end_checks": "11 of 12 in the lane's own run (proof/wa-v3-end-checks.txt); check 9 (blocked names) was then run by the exports thread on 2026-12-21, which holds the private list: 0 found, all 12 pass, and 0 found in both edition HTML files",
  "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
- "tamper": "38 of 38 altered copies caught",
+ "tamper": "39 of 39 altered copies caught",
  "recounts": {
   "tribal_icwa_key_recount_v1.py on the 22 files": "54 of 54 against key v0.2",
   "tribal_icwa_key_recount_v2_ihs.py on the 25-file IHS download": "48 of 48 against key v0.2; output byte-identical to the committed recount_v2_ihs_output.json"
@@ -39,8 +39,8 @@
  },
  "tools": {
   "build_tribal_icwa_bundle.py": "f0005dd5b2f77a5226d7f9c26aaebbc6f3b8f43120649be0788b3ffb8ed9a3a9",
-  "grade_tribal_icwa_key.py": "569626347304d778b2c1fe984bd8abcafa8a2c6af11c16639a6eaec8e795e6b9",
+  "grade_tribal_icwa_key.py": "808d8fb5427d4b6f8964bcc3047fa7e5ab3caa51b39ff6087db7b107cbacbf76",
   "render_tribal_icwa_readable.py": "ee29a6c490662f75a3f05d1bc95132381971b76fd5addc0004928b56b834f386",
-  "tamper_tribal_icwa.py": "907ed87a5b4b0c6f3d6e2a71b12f6ecc13027a25ee55d48f92f314f22828bbfc"
+  "tamper_tribal_icwa.py": "fad4c49d806f141cb96b881398121650276ea39c132815b6e375dac902dc97e6"
  }
 }

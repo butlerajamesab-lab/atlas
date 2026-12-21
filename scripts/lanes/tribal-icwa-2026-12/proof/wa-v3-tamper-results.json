@@ -1,7 +1,7 @@
 {
  "unaltered_copy_passes_every_item": true,
- "caught": 38,
- "tests": 38,
+ "caught": 39,
+ "tests": 39,
  "results": [
   {
    "test": 1,
@@ -411,6 +411,17 @@
     "F06 facts from IHS's own list: no Washington hospital in the live list or the 2023 file; hospitals nationwide",
     "T14 hospitals by ITU code",
     "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 39,
+   "change": "a single-case cell printed in public prose and followed by a comma (found by review on PR 182)",
+   "aimed_at": "X04 no single-case cell in the public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 no single-case cell in the public edition",
+    "editions: the admin edition holds what the public edition leaves out"
    ]
   }
  ]
