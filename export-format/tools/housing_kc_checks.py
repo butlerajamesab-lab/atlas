@@ -44,6 +44,20 @@ Readings, fixed here before any fifth-version bundle was graded with this file
   * X42: the distress page prints no entity table and none of its sales' excise numbers, in both editions and in report 02.
   * Counts tables in an edition are read by their data-part and data-k attributes, entity tables by data-finding and data-rows.
 Nothing found is ever printed by name: details give counts and places only.
+
+Key v0.7 (people a government record names, 2026-12-21). Where the key given holds 'decided_names', five readings follow the key's own
+restated items (restated_from_v0_6); with key v0.6 every line reads as before. They were written after the first sixth-version build,
+which the v0.6 readings could not grade:
+  * KC_FINDINGS: the corporate-affiliate finding's not-shown item on people no longer says 'counted, never named'; it must say those the
+    deed rule reaches are named and the others counted (words 'deed rule' and 'counted').
+  * KC_SYN: the v0.6 phrase 'never named' is met by the names section's line on tenants, residents, complainants and applicants
+    (key item SYNOPSIS_AND_REPORT_WORDING), so it is looked for in the county section or in that section.
+  * KC_TITLES: the two name-group pages the key adds (packet_format.v0_7) follow the county pages, so they are not 'earlier pages'.
+  * X41: a named deed party's entity is county_deed_party:<FIPS>:<excise tax number>:<parcel>:<B or S><position> (ids_v0_7).
+  * X39, as restated: (B) complex names are let through for every complex, the entity of a person-name group is read by the names checks
+    (its text is a named deed party), and the number of complexes under 5 units that carry a name must equal T50's count instead of 0;
+    (C) the refused parties looked for are those no county_deed_party_named record carries (the entries the deed rule does not reach),
+    attention lines and small-complex names are no longer looked for (they are carried), and mailing addresses still are.
 """
 import collections, hashlib, html as _html, json, os, re
 
@@ -213,6 +227,9 @@ def run(B, d, rep, man, totals, readable, put, K, src):
              'king_county_bulk_portfolio_sales': [['outside the roster'], ["assessor's"]],
              'king_county_distress_sales': [['who lost'], ['why']],
              'king_county_tax_bills_sent_to_one_address': [['tax agent', 'lender', 'manager']]}
+    V07 = 'decided_names' in K
+    if V07:
+        NS_KW['king_county_sales_marked_corporate_affiliates'] = [['controls'], ['controlling interest', '82.45.010'], ['deed rule', 'counted']]
     fbad = []
     for dfn, kf in KF.items():
         f = FD.get(dfn)
@@ -482,7 +499,8 @@ def run(B, d, rep, man, totals, readable, put, K, src):
     b41 = sum(1 for r in CREC if fl(r).get('county_fips') != FIPS)
     b41 += sum(1 for s, pat in idre.items() for r in by.get(s, []) if not re.fullmatch(pat % FIPS, r['entity_id']))
     b41 += sum(1 for s in SC if s not in idre for r in by.get(s, []) if not re.match(r'shared_[a-z_]+:%s:' % FIPS, r['entity_id']))
-    b41 += sum(1 for e_ in d['entities'] if e_['entity_id'].startswith('county_') and not re.fullmatch(r'county_(parcel:%s:\d{10}|sale:%s:\d+)' % (FIPS, FIPS), e_['entity_id']))
+    _ent41 = r'county_(parcel:%s:\d{10}|sale:%s:\d+)' % (FIPS, FIPS) if not V07 else r'county_(parcel:%s:\d{10}|sale:%s:\d+|deed_party:%s:\d+:\d{10}:[BS]\d+)' % (FIPS, FIPS, FIPS)
+    b41 += sum(1 for e_ in d['entities'] if e_['entity_id'].startswith('county_') and not re.fullmatch(_ent41, e_['entity_id']))
     b41 += sum(1 for r in by['county_sale'] + by['county_latest_deed_record'] + by['county_tax_account'] + cx + mh if not r['entity_id'].endswith(
         ':' + (fl(r)['excise_tax_number'] if r['stream'] == 'county_sale' else pn(r))))
     put('X41', b41 == 0 and bool(CREC), f'{b41} county records or entities without the county FIPS in their ID' if b41 else f'{len(CREC):,} county records carry county FIPS {FIPS}; every parcel and sale ID is written with it')
@@ -530,7 +548,11 @@ def run(B, d, rep, man, totals, readable, put, K, src):
     s6 = K['synopsis']['v0_6']
     sec = sect(syn, next((l for l in syn.splitlines() if l.startswith('## ') and s6['section'] in l), '\x00'), '\n## ')
     gl = sect(syn, next((l for l in syn.splitlines() if l.startswith('## ') and 'At a glance' in l), '\x00'), '\n## ')
-    sb = [f'section lacks "{w}"' for w in s6['must_contain'] if w.lower() not in sec.lower()]
+    sec7 = ''
+    if V07:
+        s7 = K['synopsis']['v0_7']
+        sec7 = sect(syn, next((l for l in syn.splitlines() if l.startswith('## ') and s7['section'] in l), '\x00'), '\n## ')
+    sb = [f'section lacks "{w}"' for w in s6['must_contain'] if w.lower() not in sec.lower() and not (V07 and w == 'never named' and w in sec7.lower())]
     sb += [f'glance lacks {t}' for t in s6['glance_add'] if f"{ET[t]['value']:,}" not in gl]
     sb += [f'section lacks {t}' for t in s6['numbers_must_equal_totals_add'] if f"{ET[t]['value']:,}" not in sec]
     af12 = {f['finding_id'][:12] for f in d['findings'] if f.get('visibility') == 'admin'}
@@ -570,7 +592,8 @@ def run(B, d, rep, man, totals, readable, put, K, src):
             shown6 = [x for x in titles if x in pos]
             want6 = [x for x in titles if x in FD and not (pub and FD[x].get('visibility') == 'admin')]
             if shown6 != want6: tb_.append(f'{nm} prints {len(shown6)} county pages, expected {len(want6)}')
-            if [pos[x] for x in shown6] != sorted(pos[x] for x in shown6) or (shown6 and min(pos[x] for x in shown6) < max([v for k, v in pos.items() if k not in titles] or [0])):
+            later = set((K['packet_format'].get('v0_7') or {}).get('finding_titles', {}))
+            if [pos[x] for x in shown6] != sorted(pos[x] for x in shown6) or (shown6 and min(pos[x] for x in shown6) < max([v for k, v in pos.items() if k not in titles and k not in later] or [0])):
                 tb_.append(f'{nm} county pages out of order')
             for dfn in shown6:
                 pg = PAGE[(ed, dfn)]
@@ -612,6 +635,8 @@ def run(B, d, rep, man, totals, readable, put, K, src):
 
     # ---------------------------------------------------------------- X39
     small = [r for r in cx if fl(r)['units'] < 5 and fl(r)['complex_name']]
+    if V07:
+        small = []   # key v0.7 carries those names; their number is checked against T50 inside the raw check
     if not src.get('kc'):
         put('X39', None if not small else False, 'the county\'s raw files were not given (--kc), so the people-never-named check was not run'
             if not small else f'{len(small)} complexes of fewer than 5 units carry a name')
@@ -701,7 +726,8 @@ def _x39(kc, K, B, d, rep, ED, by, CREC, FD, KF, SC, n_small):
     # (B) every text value in a county record, and every county entity name, is accounted for
     units = {p: int(r['NbrUnits'] or 0) for p, r in apt.items()}
     legit = set(kept) | {name_key(x) for x in kept}
-    legit |= {r['ComplexDescr'].strip() for p, r in apt.items() if units[p] >= 5} | {r['Address'].strip() for r in apt.values()}
+    V07 = 'decided_names' in K
+    legit |= {r['ComplexDescr'].strip() for p, r in apt.items() if units[p] >= 5 or V07} | {r['Address'].strip() for r in apt.values()}
     legit |= {r['PropName'].strip() for p, r in par.items() if r['PresentUse'].strip() == mhp_code} | {r['DistrictName'].strip() for r in par.values()}
     legit |= {name_key(x) for x in list(legit)}
     for r in apt.values():
@@ -733,6 +759,8 @@ def _x39(kc, K, B, d, rep, ED, by, CREC, FD, KF, SC, n_small):
     for (s, k), v in rules.items():
         if len(v) > 3: un[(s, k)] += len(v)
     for e_ in d['entities']:
+        if V07 and e_['entity_id'].startswith('shared_name_deed_buyer_person:'):
+            continue   # a named deed party's text, grouped; read by the names checks against the named records
         if e_['entity_id'].split(':')[0] in ('county_parcel', 'county_sale') or re.match(r'shared_[a-z_]+:\d{5}:', e_['entity_id']):
             s = e_.get('name_as_listed') or ''
             if not (safe.fullmatch(s) or flat(s) in legf or flat(re.sub(r'\b\d{5}$', '', s)) in legf):
@@ -745,6 +773,11 @@ def _x39(kc, K, B, d, rep, ED, by, CREC, FD, KF, SC, n_small):
     groups = {'refused deed parties': refused, 'attention lines': {r['AttnLine'].strip() for r in acct if r['AttnLine'].strip()},
               'mailing addresses': {r['AddrLine'].strip() + ' ' + r['CityState'].strip() for r in acct if r['AddrLine'].strip() and r['CityState'].strip()},
               'withheld complex names': withheld}
+    n_named_texts = 0
+    if V07:
+        named_flat = {flat(fl(r)['party_as_recorded']) for r in by.get('county_deed_party_named', [])}
+        n_named_texts = len(named_flat)
+        groups = {'refused deed parties no named record carries': {x for x in refused if flat(x) not in named_flat}, 'mailing addresses': groups['mailing addresses']}
     pats, first, of = set(), collections.defaultdict(set), {}
     for g, strs in groups.items():
         p_, f_ = _pat(strs)
@@ -789,4 +822,12 @@ def _x39(kc, K, B, d, rep, ED, by, CREC, FD, KF, SC, n_small):
            f"{sum(un.values())} text values in county records and entity names not accounted for" + (f" {dict(list(un.items())[:4])}" if un else '') + '; '
            f"{small_named} complexes under 5 units named; {len(pats):,} refused parties, attention lines, mailing addresses and withheld names "
            f"looked for in {len(texts)} reports, editions and sealed files: {len(cand)} found unexplained" + (f" {dict(where.most_common(4))}" if where else '') + ' (never printed)')
+    if V07:
+        want_small = next(t for t in K['expected_totals'] if t['id'] == 'T50')['split']['complexes_under_5_units_with_a_name']
+        ok = not (a_bad or un or wrong_units or cand) and small_named == want_small
+        det = (f"{len(by['county_sale']):,} sale rows: kept organizations and not-carried counts equal the key's organization rule ({a_bad} differ); "
+               f"{sum(un.values())} text values in county records and entity names not accounted for" + (f" {dict(list(un.items())[:4])}" if un else '') + '; '
+               f"{small_named} complexes under 5 units carry their name (key {want_small}); {len(pats):,} refused deed parties that no named record carries "
+               f"({n_named_texts:,} distinct named texts set aside) and mailing addresses looked for in {len(texts)} reports, editions and sealed files: "
+               f"{len(cand)} found unexplained" + (f" {dict(where.most_common(4))}" if where else '') + ' (never printed)')
     return ok, det
