@@ -140,8 +140,13 @@ k['names_v0_8'] = {
                      "an organization whose name has none of the rule's words; the bundle never states, as a fact, that such a defendant is a person. The limitation line "
                      "is in the synopsis section and in the names section of both editions. 'Individual' for HUD's property file and SAM.gov's list is the source's own "
                      "word and stays (WA key v0.8 kind_v0_8.hud_and_sam)."},
-    'gap_keywords': {'rule': 'read as the Washington key reads its own; each list is one gap that must be named',
-                     'keywords': [['board members', 'officers'], ['deed', 'county'], ['not matched', 'across files'], ['whether a named', 'person']]},
+    'gap_keywords': {'rule': "copied from the frozen Washington key: its three federal lists of gap_keywords_v0_7 and the list of gap_keywords_v0_8; each list of lower-case "
+                             "words must all appear in one gap's item, reason or blocks text. County deed, tax-account and city contact names are covered by the county "
+                             "and city gaps key v0.7 already requires of every slice (expected_gaps_must_name, carried).",
+                     'keywords': [x for x in wk['gap_keywords_v0_7']['keywords'] if x[0] in ('board members', 'housing authority', 'not matched')] + wk['gap_keywords_v0_8']['keywords'],
+                     'corrected_before_any_slice_build': "As first committed (atlas 014d2b6) this block held four lists typed by hand, one of them ('not matched', 'across "
+                                                         "files') in words the Washington key does not use. A scratch Alaska build showed it; the lists are now copied from "
+                                                         "the frozen Washington key, as this generator's own rule says. No slice had been built for sealing."},
     'screen': {'rule': "A slice's screen list is every first-listed court party name (plaintiff or defendant) the organization rule refuses, of 2 or more tokens and 8 or more "
                        "characters, less the first-listed defendants the court rule names and less a refused form that is part of an organization or place name another "
                        "record carries (WA key v0.8 screen_v0_8, court half; a slice holds no Attorney General complaints). The Washington tenant screen is still run on "
