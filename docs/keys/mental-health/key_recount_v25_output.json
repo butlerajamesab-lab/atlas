@@ -1,0 +1,163 @@
+{
+ "recount": "key_recount_v25.py",
+ "from_seal": "f88d86484dc35f0bb827e50220af8c3215f8df680b6f93a68f13903949b8ef88",
+ "leie_file_sha256": "af5addad6153c81b10233b3b29bf7b4c9890a4a9010898a60a97e3aab17c8992",
+ "leie_file_rows": 84316,
+ "leie_header": [
+  "LASTNAME",
+  "FIRSTNAME",
+  "MIDNAME",
+  "BUSNAME",
+  "GENERAL",
+  "SPECIALTY",
+  "UPIN",
+  "NPI",
+  "DOB",
+  "ADDRESS",
+  "CITY",
+  "STATE",
+  "ZIP",
+  "EXCLTYPE",
+  "EXCLDATE",
+  "REINDATE",
+  "WAIVERDATE",
+  "WVRSTATE"
+ ],
+ "name_fields": [
+  "LASTNAME",
+  "FIRSTNAME",
+  "MIDNAME",
+  "BUSNAME"
+ ],
+ "carried_in_v19": [
+  "NPI",
+  "GENERAL",
+  "SPECIALTY",
+  "EXCLTYPE",
+  "EXCLDATE",
+  "REINDATE",
+  "WAIVERDATE",
+  "WVRSTATE",
+  "STATE"
+ ],
+ "still_left_out": [
+  "UPIN",
+  "DOB",
+  "ADDRESS",
+  "CITY",
+  "ZIP"
+ ],
+ "match_rule": "the OIG rows whose NPI, GENERAL, SPECIALTY, EXCLTYPE, EXCLDATE, REINDATE, WAIVERDATE, WVRSTATE and STATE equal the record's fields; exactly one row for every record",
+ "records": 9,
+ "with_LASTNAME": 9,
+ "with_FIRSTNAME": 9,
+ "with_MIDNAME": 8,
+ "with_BUSNAME": 0,
+ "with_no_name": 0,
+ "rows": [
+  {
+   "NPI": "1043292956",
+   "EXCLTYPE": "1128b4",
+   "EXCLDATE": "20261020",
+   "LASTNAME": "PIERSON",
+   "FIRSTNAME": "REBEKAH",
+   "MIDNAME": "TOWER",
+   "BUSNAME": "",
+   "v19_record_id": "b5b3c32d57f9323331195305787e177945c2a34c14ab21cda22df0c61cbfd4b8",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1154418580",
+   "EXCLTYPE": "1128b4",
+   "EXCLDATE": "20250820",
+   "LASTNAME": "THOMPSON",
+   "FIRSTNAME": "ROBERT",
+   "MIDNAME": "GAIL JR",
+   "BUSNAME": "",
+   "v19_record_id": "24a11748b3994f7ef7aaa4244e411109ac83d1954992700c9f2b7a4c3d23bece",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1346444296",
+   "EXCLTYPE": "1128b4",
+   "EXCLDATE": "20261020",
+   "LASTNAME": "STENEKER",
+   "FIRSTNAME": "SJARDO",
+   "MIDNAME": "SIARDUS",
+   "BUSNAME": "",
+   "v19_record_id": "114f3335704e036fb577a0148753dfc0a4f3e433f23a52715ec79e5a2c746a47",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1366404592",
+   "EXCLTYPE": "1128a1",
+   "EXCLDATE": "20260820",
+   "LASTNAME": "HAEGER",
+   "FIRSTNAME": "ERIC",
+   "MIDNAME": "EDWARD",
+   "BUSNAME": "",
+   "v19_record_id": "6a0fdbce52ca5f71554b46c8c9e24d07289efae57b3830855d3847b213ac9214",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1366448359",
+   "EXCLTYPE": "1128b4",
+   "EXCLDATE": "20240320",
+   "LASTNAME": "KIMURA",
+   "FIRSTNAME": "IRENE",
+   "MIDNAME": "KIMIYO",
+   "BUSNAME": "",
+   "v19_record_id": "76ac50aa1ac0bbb3c529bd03554fea5018ec8811e4798d9658ec0b24fb0bbfd2",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1427427178",
+   "EXCLTYPE": "1128a1",
+   "EXCLDATE": "20251020",
+   "LASTNAME": "BOLLING",
+   "FIRSTNAME": "KRISTEN",
+   "MIDNAME": "ROSE",
+   "BUSNAME": "",
+   "v19_record_id": "7def5f082d8fad65386c0df3b96827f28cdd9142b2f1a3aa5b30e751d9b29a8c",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1487719597",
+   "EXCLTYPE": "1128b4",
+   "EXCLDATE": "20251218",
+   "LASTNAME": "KARR",
+   "FIRSTNAME": "MEDEA",
+   "MIDNAME": "REVERELLY",
+   "BUSNAME": "",
+   "v19_record_id": "002ea92bd125b96ebf36799a6bca3de44ad4ab88961f6bba4ab3ed1d8b25afc2",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1780768861",
+   "EXCLTYPE": "1128a3",
+   "EXCLDATE": "20260520",
+   "LASTNAME": "WASHINGTON",
+   "FIRSTNAME": "WILLIAM",
+   "MIDNAME": "JAMES",
+   "BUSNAME": "",
+   "v19_record_id": "86cf6362578a06124642be7a62eca4628667974b44fb031eb729fcbb047a8a85",
+   "oig_rows_with_this_npi": 1
+  },
+  {
+   "NPI": "1962896415",
+   "EXCLTYPE": "1128b4",
+   "EXCLDATE": "20250120",
+   "LASTNAME": "HANSEN",
+   "FIRSTNAME": "SCOTT",
+   "MIDNAME": "",
+   "BUSNAME": "",
+   "v19_record_id": "feed271938f6e6c5ed8b4cace31a95ea073e417af44c57513bbf90997a80598e",
+   "oig_rows_with_this_npi": 1
+  }
+ ],
+ "pos_file_sha256": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c",
+ "wa_psych_hospital_rows_every_status": 12,
+ "wa_psych_hospital_rows_with_empty_bed_count": [],
+ "wa_active_unit_hospitals": 24,
+ "wa_active_general_hospital_rows_with_a_non_number_in_the_unit_bed_field": []
+}

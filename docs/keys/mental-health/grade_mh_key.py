@@ -510,6 +510,16 @@ if SL:
                     and sorted(x['key_value'] for x in xsp) == EXS['npis'])
         pd_ents = {r_['entity_id'] for r_ in d['records'] if r_['stream'] == 'partd_prescriber_2024'}
         npi_ents = {e['entity_id'] for e in d['entities'] if e.get('id_system') == 'npi'}
+        # key v0.25 (written before the v20 build): each LEIE record carries the name the OIG list prints, and its spine row
+        # carries that name. Under older keys the name is empty, as before.
+        N25 = EXS.get('names_v25')
+        def _nm25(f_):
+            if not N25:
+                return ''
+            if (f_.get('BUSNAME') or '').strip():
+                return f_['BUSNAME'].strip()
+            rest_ = ' '.join(v_ for v_ in ((f_.get('FIRSTNAME') or '').strip(), (f_.get('MIDNAME') or '').strip()) if v_)
+            return (f_.get('LASTNAME') or '').strip() + (', ' + rest_ if rest_ else '')
         xsec = []
         on_ = False
         for l in lines01:
@@ -528,9 +538,13 @@ if SL:
         def _row_rec(l):
             c_ = [x_.strip() for x_ in l.strip().strip('|').split('|')]
             hit = [tk for tk in tok_rec if f'[R:{tk}' in l]
-            if len(c_) < 6 or len(hit) != 1:
+            if len(c_) < (7 if N25 else 6) or len(hit) != 1:
                 return None
             f_ = tok_rec[hit[0]]['fields']; dt = f_['EXCLDATE']
+            if N25:   # key v0.25: the OIG name is the third cell
+                if c_[2] != _nm25(f_):
+                    return None
+                c_ = c_[:2] + c_[3:]
             ok = (c_[0] == f_['NPI'] and c_[2] == '2024' and c_[3] == f_['EXCLTYPE'] and c_[4] == f'{dt[0:4]}-{dt[4:6]}-{dt[6:8]}'
                   and f"[R:{pd_tok.get(f_['NPI'], '-')}" in c_[5])
             return hit[0] if ok else None
@@ -538,7 +552,7 @@ if SL:
         X['X68'] = (len(xsp) == EXS['rows'] and all(
                         x['key_system'] == 'npi' and x['key_value'] == x['entity_id'] == rec[x['record_id']]['fields'].get('NPI')
                         and rec[x['record_id']]['stream'] == RB['new_stream'] and x['label'] == 'official_id' and x['visibility'] == 'public'
-                        and x['name_as_listed'] == '' and x['key_value'] in pd_ents and x['key_value'] in npi_ents for x in xsp)
+                        and x['name_as_listed'] == _nm25(rec[x['record_id']]['fields']) and x['key_value'] in pd_ents and x['key_value'] in npi_ents for x in xsp)
                     and not any(k_ in r_['fields'] for r_ in new_recs for k_ in EXS['fields_left_out'])
                     and sorted(x['key_value'] for x in xsp) == EXS['npis']
                     and any('NPI only' in l and 'never by name' in l for l in xsec)
@@ -578,7 +592,7 @@ if SL:
             X['X73'] = (len(xsp) == EXS['rows'] and len(x_le) == EXS['leie_rows'] and len(x_pd) == EXS['partd_rows'] and len(x_le) + len(x_pd) == len(xsp)
                         and sorted(x['key_value'] for x in x_le) == EXS['npis'] and sorted(x['key_value'] for x in x_pd) == EXS['npis']
                         and all(x['key_system'] == 'npi' and x['key_value'] == x['entity_id'] == rec[x['record_id']]['fields'].get('NPI')
-                                and x['label'] == 'official_id' and x['visibility'] == 'public' and x['name_as_listed'] == ''
+                                and x['label'] == 'official_id' and x['visibility'] == 'public' and x['name_as_listed'] == _nm25(rec[x['record_id']]['fields'])
                                 and x['key_value'] in pd_ents and x['key_value'] in npi_ents for x in x_le)
                         and all(x['key_system'] == 'npi' and x['key_value'] == x['entity_id'] == rec[x['record_id']]['fields'].get('Prscrbr_NPI')
                                 and x['label'] == 'official_id' and x['visibility'] == 'public'
@@ -1357,8 +1371,94 @@ if CV24 and U24:
         'r01': hs24('\n'.join(r01).rstrip('\n')) == U24['report_sha256_rstripped']['01-record.md'],
         'r00': hs24('\n'.join(r00).rstrip('\n')) == U24['report_sha256_rstripped']['00-synopsis.md']}
     X['X128'] = all(parts128.values())
-    if not X['X128']:
+    if not X['X128'] and any(t_['id'] == 'X128' for t_ in K['traps_must_not_appear']):
         print('X128 parts:', parts128, file=sys.stderr)
+# added with key v0.25 (written before the v20 build): each of the 9 OIG exclusion records carries the name the OIG list prints
+# (Alexander's names rule), and an empty bed count is never printed as 0. X129 checks v20 against v19, X130 the names, X131 the beds.
+U25 = K.get('unchanged_v25')
+if U25:
+    import hashlib as _h25
+    hs25 = lambda s_: _h25.sha256(s_.encode('utf-8')).hexdigest()
+    hf25 = lambda p_: _h25.sha256(open(p_, 'rb').read()).hexdigest()
+    LJ25 = lambda v_: hs25(json.dumps(v_, sort_keys=True, ensure_ascii=False))
+    EX25 = K['slice']['spines']['exclusions']; N25_ = EX25['names_v25']; STR25 = EX25['stream']
+    sums25 = {ln.split('  ', 1)[1]: ln.split('  ', 1)[0] for ln in open(os.path.join(B, 'SHA256SUMS')).read().splitlines()}
+    idx25 = json.load(open(os.path.join(B, 'data', 'slim_index.json'), encoding='utf-8'))
+    man25 = json.load(open(os.path.join(B, 'manifest.json'), encoding='utf-8'))
+    spine25 = json.load(open(os.path.join(B, 'data', 'spine.json'), encoding='utf-8'))
+    rs25 = json.load(open(os.path.join(B, 'data', 'records_spine.json'), encoding='utf-8'))
+    rep25 = {r_: open(os.path.join(B, 'report', r_), encoding='utf-8').read() for r_ in sorted(os.listdir(os.path.join(B, 'report')))}
+    RS25 = U25['report_sha256']
+    cols25 = man25.get('record_columns_kept') or {}
+    parts129 = {
+        'files': sorted(sums25) == U25['files_in_sha256sums'],
+        'data': all(hf25(os.path.join(B, 'data', n_ + '.json')) == h_ for n_, h_ in U25['data_file_sha256'].items()),
+        'content': all(LJ25(json.load(open(os.path.join(B, 'data', n_ + '.json'), encoding='utf-8'))) == h_ for n_, h_ in U25['content_sha256'].items()),
+        'slim': LJ25({k_: v_ for k_, v_ in idx25.items() if k_ != 'supersedes'}) == U25['slim_index_without_supersedes_sha256'] and idx25.get('supersedes') == U25['supersedes'],
+        'reports': sorted(rep25) == sorted(RS25) and all(hs25(rep25[r_]) == RS25[r_] for r_ in RS25 if r_ in rep25),
+        'totals': LJ25(man25.get('totals')) == U25['totals_sha256'],
+        'manifest_rest': LJ25({k_: v_ for k_, v_ in man25.items() if k_ not in U25['manifest_moves']}) == U25['manifest_rest_sha256'],
+        'manifest_scope': LJ25({k_: v_ for k_, v_ in (man25.get('scope') or {}).items() if k_ != 'answer_key'}) == U25['manifest_scope_rest_sha256']
+                          and U25['manifest_answer_key_must_name'] in ((man25.get('scope') or {}).get('answer_key') or ''),
+        'manifest_columns': LJ25({k_: v_ for k_, v_ in cols25.items() if k_ != STR25}) == U25['manifest_record_columns_rest_sha256'] and cols25.get(STR25) == U25['manifest_leie_columns'],
+        'manifest_notes': man25.get('prescribers_note') == U25['manifest_prescribers_note'] and man25.get('supersedes') == U25['supersedes']}
+    X['X129'] = all(parts129.values())
+    if not X['X129']:
+        print('X129 parts:', parts129, file=sys.stderr)
+    lx25 = {r_['record_id']: r_ for r_ in d['records'] if r_['stream'] == STR25}
+    rows25 = N25_['rows']
+    nm25 = lambda f_: ((f_.get('BUSNAME') or '').strip() or
+                       ((f_.get('LASTNAME') or '').strip() + (', ' + ' '.join(v_ for v_ in ((f_.get('FIRSTNAME') or '').strip(), (f_.get('MIDNAME') or '').strip()) if v_)
+                                                              if ((f_.get('FIRSTNAME') or '').strip() or (f_.get('MIDNAME') or '').strip()) else '')))
+    sp_by25 = collections.defaultdict(list)
+    for x_ in spine25:
+        sp_by25[x_['record_id']].append(x_)
+    old25 = {x_['v19_record_id'] for x_ in rows25}
+    l01 = rep25['01-record.md'].split('\n')
+    R125 = N25_['report_01']
+    hi25 = [i_ for i_, l_ in enumerate(l01) if l_ == R125['table_header']]
+    got25 = []
+    if len(hi25) == 1:
+        for l_ in l01[hi25[0] + 2:]:
+            if not l_.startswith('| '):
+                break
+            got25.append(l_)
+    parts130 = {
+        'records': set(lx25) == {x_['record_id'] for x_ in rows25} and len(lx25) == len(rows25) == EX25['records'],
+        'names': all(x_['record_id'] in lx25 and all(lx25[x_['record_id']]['fields'].get(k_) == x_[k_] for k_ in N25_['fields_added'] + ['NPI', 'EXCLTYPE', 'EXCLDATE']) for x_ in rows25),
+        'has_name': all((r_['fields'].get('LASTNAME') or '').strip() or (r_['fields'].get('BUSNAME') or '').strip() for r_ in lx25.values()),
+        'field_set': all(sorted(r_['fields']) == sorted(EX25['fields_kept']) and not (set(r_['fields']) & set(N25_['still_left_out'])) for r_ in lx25.values()),
+        'id_rule': all(hs25(STR25 + '|' + json.dumps(r_['fields'], sort_keys=True, ensure_ascii=False)) == i_ for i_, r_ in lx25.items()),
+        'no_v19_id': not (old25 & (set(rec) | {x_['record_id'] for x_ in spine25} | {r_['record_id'] for r_ in rs25})) and not any(i_[:12] in t_ for i_ in old25 for t_ in rep25.values()),
+        'name_rule': all(x_['record_id'] in lx25 and nm25(lx25[x_['record_id']]['fields']) == x_['name_as_listed'] for x_ in rows25),
+        'spine_rows': all(sp_by25.get(x_['record_id']) == [x_['spine_row']] for x_ in rows25),
+        'spine_row_id_rule': all(hs25('spine|' + json.dumps({k_: v_ for k_, v_ in y_.items() if k_ != 'spine_row_id'}, sort_keys=True, ensure_ascii=False)) == y_['spine_row_id']
+                                 for x_ in rows25 for y_ in sp_by25.get(x_['record_id'], [])),
+        'no_name_only': not any(y_.get('label') == 'name_only' or y_.get('visibility_reason') == 'name_only' for y_ in spine25 if y_['spine_id'] == 'exclusions'),
+        'table': len(hi25) == 1 and l01[hi25[0] + 1] == R125['table_rule_line'] and got25 == [x_['table_row'] for x_ in rows25],
+        'carried_line': l01.count(R125['carried_line_with_cite']) == 1}
+    X['X130'] = all(parts130.values())
+    if not X['X130']:
+        print('X130 parts:', parts130, file=sys.stderr)
+    BB25 = K['blank_beds_v25']
+    psy25 = [r_ for r_ in d['records'] if r_['stream'] == 'cms_pos_psych_hospital' and r_['fields'].get('STATE_CD') == 'WA']   # the table lists the WA rows; the stream holds every state's
+    blank25 = sorted(r_['entity_id'] for r_ in psy25 if not (r_['fields'].get('BED_CNT') or '').strip().isdigit())
+    th25 = [i_ for i_, l_ in enumerate(l01) if l_.startswith('| CCN | Name as listed | City | Ownership type | Beds listed | ')]
+    bed25 = {}
+    if len(th25) == 1:
+        for l_ in l01[th25[0] + 2:]:
+            if not l_.startswith('| '):
+                break
+            c_ = [v_.strip() for v_ in l_.strip().strip('|').split('|')]
+            bed25[c_[0]] = c_[4]
+    parts131 = {
+        'blank_as_keyed': blank25 == BB25['ccns_with_empty_bed_count'],
+        'table_found': len(th25) == 1 and len(bed25) == len(psy25) == BB25['wa_psych_hospital_rows_every_status'],
+        'blank_cells': all(bed25.get(c_) == BB25['cell_text'] for c_ in blank25),
+        'other_cells': all(bed25.get(r_['entity_id']) == f"{int(r_['fields']['BED_CNT']):,}" for r_ in psy25 if r_['entity_id'] not in blank25)}
+    X['X131'] = all(parts131.values())
+    if not X['X131']:
+        print('X131 parts:', parts131, file=sys.stderr)
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
