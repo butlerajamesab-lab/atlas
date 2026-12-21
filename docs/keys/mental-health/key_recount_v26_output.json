@@ -1,0 +1,153 @@
+{
+ "by_class": {
+  "admin_address_only": 3,
+  "admin_name_only": 1,
+  "neither": 1,
+  "public_name_and_address": 1
+ },
+ "from_seal": "779874160e9bd22978fe07e2ad47355864f2e036c7a9620769d81a98b65b138e",
+ "hospitals_in_a_pair": 6,
+ "listings": 328,
+ "listings_in_a_pair": 6,
+ "listings_without_address_key": 24,
+ "pairs": 6,
+ "pairs_not_in_v20_rows": 0,
+ "po_box_and_zip": 0,
+ "reads": {
+  "pos": {
+   "file": "pos_qies_hospital_and_other_Q3_2026.csv",
+   "sha256": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c"
+  },
+  "samhsa_wa": {
+   "file": "findtreatment_exportsAsJson_v2_WA_mh_2026-12-18.json",
+   "sha256": "807351fc8e41485414eb7c0b88030c6c010d2c0de2cdbf8534a67d1741d0346c"
+  }
+ },
+ "recount": "wa mental health key v0.26: directory links by name and address",
+ "roster_hospitals": 33,
+ "rows": [
+  {
+   "address_key_equal": "yes",
+   "also_shared": "",
+   "ccn": "500015",
+   "city_as_cms_lists": "AUBURN",
+   "city_as_source_lists": "Auburn",
+   "class": "admin_name_only",
+   "hospital_record_id": "7ac69c9720fbb35f14ef018cfc62d45f64c5b5251e13cf2e89597fd4880a7ad3",
+   "in_v20_directory_rows": true,
+   "listing_record_id": "514ce13b89dea01b7a1d0604e077d6969916f6f300fe5541eb09553957e2b4d1",
+   "name_as_cms_lists": "MULTICARE AUBURN MEDICAL CENTER",
+   "name_as_source_lists": "MultiCare Auburn Medical Center",
+   "name_equal": "yes",
+   "street_as_cms_lists": "202 NORTH DIVISION STREET PLAZA ONE",
+   "street_as_source_lists": "202 North Division Street",
+   "zip_as_cms_lists": "98001",
+   "zip_as_source_lists": "98001"
+  },
+  {
+   "address_key_equal": "yes",
+   "also_shared": "street_and_zip",
+   "ccn": "500024",
+   "city_as_cms_lists": "OLYMPIA",
+   "city_as_source_lists": "Olympia",
+   "class": "admin_address_only",
+   "hospital_record_id": "db57bae2f669d6fb71b7b68fe230bfc5f7cd4d069d82d3f828cfbcb9208c1913",
+   "in_v20_directory_rows": true,
+   "listing_record_id": "935f61105dc143685c2f05718f79bb3e9dd48698b3909a151d1193f25666d3dd",
+   "name_as_cms_lists": "PROVIDENCE ST PETER HOSPITAL",
+   "name_as_source_lists": "Providence Saint Peter Hospital",
+   "name_equal": "no",
+   "street_as_cms_lists": "413 LILLY ROAD NE",
+   "street_as_source_lists": "413 Lilly Road NE",
+   "zip_as_cms_lists": "98506",
+   "zip_as_source_lists": "98506"
+  },
+  {
+   "address_key_equal": "yes",
+   "also_shared": "street_and_zip",
+   "ccn": "500026",
+   "city_as_cms_lists": "EDMONDS",
+   "city_as_source_lists": "Edmonds",
+   "class": "public_name_and_address",
+   "hospital_record_id": "661980e53514479009ac11c5d1daef668f9148432074f890b1671c91f4255714",
+   "in_v20_directory_rows": true,
+   "listing_record_id": "0f79d51088bfeac9b3811d07982332b42570496584e8ecb89c20e9af16dbb6ce",
+   "name_as_cms_lists": "SWEDISH EDMONDS HOSPITAL",
+   "name_as_source_lists": "Swedish Edmonds Hospital",
+   "name_equal": "yes",
+   "street_as_cms_lists": "21601 76TH AVENUE WEST",
+   "street_as_source_lists": "21601 76th Avenue West",
+   "zip_as_cms_lists": "98026",
+   "zip_as_source_lists": "98026"
+  },
+  {
+   "address_key_equal": "yes",
+   "also_shared": "street_and_zip",
+   "ccn": "500041",
+   "city_as_cms_lists": "LONGVIEW",
+   "city_as_source_lists": "Longview",
+   "class": "admin_address_only",
+   "hospital_record_id": "8d1fdd822f1072d61b88c34f73fe07b07ae2e3d63c998ed00ef9213b8b7809e5",
+   "in_v20_directory_rows": true,
+   "listing_record_id": "af37912d88d294aca9f5eeccecfd9e0a71dad1365cb145403c1eb57014d47393",
+   "name_as_cms_lists": "PEACEHEALTH ST JOHN MEDICAL CENTER",
+   "name_as_source_lists": "PeaceHealth Saint John Medical Center",
+   "name_equal": "no",
+   "street_as_cms_lists": "1615 DELAWARE STREET",
+   "street_as_source_lists": "1615 Delaware Street",
+   "zip_as_cms_lists": "98632",
+   "zip_as_source_lists": "98632"
+  },
+  {
+   "address_key_equal": "yes",
+   "also_shared": "street_and_zip",
+   "ccn": "500054",
+   "city_as_cms_lists": "SPOKANE",
+   "city_as_source_lists": "Spokane",
+   "class": "admin_address_only",
+   "hospital_record_id": "c2c5e223f332d3eeccdd33827075241f3966834c4bd4cd1760ec47c0b8a19fb5",
+   "in_v20_directory_rows": true,
+   "listing_record_id": "b374b3946171300a854c8dd26c41862ef7c2fa581d5aa21bc7cb3338e6d675c8",
+   "name_as_cms_lists": "PROV SACRED HRT MED CTR & CHILDS HOSP.",
+   "name_as_source_lists": "Providence Sacred Heart Medical Center",
+   "name_equal": "no",
+   "street_as_cms_lists": "101 WEST 8TH AVENUE",
+   "street_as_source_lists": "101 West 8th Avenue",
+   "zip_as_cms_lists": "99204",
+   "zip_as_source_lists": "99204"
+  },
+  {
+   "address_key_equal": "yes",
+   "also_shared": "",
+   "ccn": "504002",
+   "city_as_cms_lists": "KIRKLAND",
+   "city_as_source_lists": "Kirkland",
+   "class": "neither",
+   "hospital_record_id": "ba7ac46f20f8a953929d8c7b80662439fae499d02a7cc308f12b617e2e71ac2f",
+   "in_v20_directory_rows": true,
+   "listing_record_id": "1f9a57bcdfd51efd9ca27864c7ccb8f8c4339b8c44b58e77511d1947108091c0",
+   "name_as_cms_lists": "BHC FAIRFAX HOSPITAL",
+   "name_as_source_lists": "Fairfax Behavioral Health",
+   "name_equal": "no",
+   "street_as_cms_lists": "10200 NE 132ND ST",
+   "street_as_source_lists": "10200 NE 132nd Street",
+   "zip_as_cms_lists": "98034",
+   "zip_as_source_lists": "98034"
+  }
+ ],
+ "rule": {
+  "address_key": "house number | first street word that is not a direction, ordinal words as numbers | city words, MT read as MOUNT (the key the v20 rows were made by)",
+  "classes": [
+   "public_name_and_address",
+   "admin_name_only",
+   "admin_address_only",
+   "neither"
+  ],
+  "name": "SAMHSA name1 against CMS FAC_NAME",
+  "norm": "uppercase; runs of characters other than A-Z and 0-9 to one space; trimmed; nothing else",
+  "pairs_kept": "today's directory pairs plus every public_name_and_address pair",
+  "street": "SAMHSA street1 against CMS ST_ADR",
+  "zip": "first 5 digits of SAMHSA zip against CMS ZIP_CD"
+ },
+ "v20_directory_rows": 6
+}

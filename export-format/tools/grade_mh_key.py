@@ -174,9 +174,12 @@ X['X19'] = any(l.startswith('- T23. ') for l in lines01) and any(l.startswith('-
 # traps added with key v0.3 (written before the v3 build)
 line_of = lambda tid: next((l for l in lines01 if l.startswith(f'- {tid}. ')), '')
 X['X20'] = 'whole hospital' in line_of('T34') and not re.search(r'psychiatric[- ]unit citation', allrep, re.I)
-sm = [r for r in d['records'] if r['stream'].startswith('samhsa')]
+LR26 = K.get('link_rule_v26')   # key v0.26: the derived match records are keyed to their pair's CCN by design; the SAMHSA records are the listings
+sm = [r for r in d['records'] if r['stream'].startswith('samhsa') and not (LR26 and r['stream'] == LR26['match_record']['stream'])]
 ent_sys = {e['entity_id']: e['id_system'] for e in d['entities']}   # id_system lives on the entity, not the record
 X['X21'] = bool(sm) and all(ent_sys.get(r['entity_id']) not in ('cms_ccn', 'doh_credential') for r in sm) and not any(r['record_id'] in cited for r in sm)
+if LR26:
+    X['X21'] = X['X21'] and not any(r['record_id'] in cited for r in d['records'] if r['stream'] == LR26['match_record']['stream'])
 X['X22'] = 'partial' in line_of('T38')
 blob_all = ''.join(open(os.path.join(r, f), errors='replace').read() for r, _, fs in os.walk(B) for f in fs)
 X['X23'] = not any(re.search(r'court order|defendant|attorney|evaluator', k, re.I) for r in d['records'] for k in r['fields']) and 'court order id' not in blob_all.lower()
@@ -480,6 +483,8 @@ if SL:
                     and all(rec[x['record_id']]['stream'] == OW['name_only_stream'] and rec[x['record_id']]['fields']['Prscrbr_NPI'] == x['key_value'] for x in o_nm)
                     and len(o_own) + len(o_nm) == len(osp) and not ({x['key_value'] for x in o_nm} & {x['key_value'] for x in o_own})
                     and len({x['spine_row_id'] for x in spine}) == len(spine))
+        # key v0.26 (link rule): an admin directory link names the detail it rests on
+        LINK_REASONS = ('name_only', 'address_only', 'address_key_only') if K.get('link_rule_v26') else ('name_only',)
         vc10 = lambda rows: {'public': sum(1 for x in rows if x['visibility'] == 'public'), 'admin': sum(1 for x in rows if x['visibility'] == 'admin')}
         VE10 = SL['visibility_expected']
         sp_by_rec10 = {}
@@ -490,10 +495,10 @@ if SL:
                     and all(r_['record_id'] in rec and all(r_[k_] == rec[r_['record_id']][k_] for k_ in ('doc_id', 'entity_id', 'stream', 'fields')) for r_ in rs)
                     and all(len(sp_by_rec10[r_['record_id']]) == 1 and r_.get('visibility') == sp_by_rec10[r_['record_id']][0].get('visibility')
                             and r_.get('visibility_reason') == sp_by_rec10[r_['record_id']][0].get('visibility_reason') for r_ in rs)
-                    and vc10(rs) == VE10['records_spine'] and all(x['visibility_reason'] == 'name_only' for x in rs if x['visibility'] == 'admin'))
+                    and vc10(rs) == VE10['records_spine'] and all(x['visibility_reason'] in LINK_REASONS for x in rs if x['visibility'] == 'admin'))
         X['X64'] = (vc10(d['findings']) == VE10['findings'] and vc10(d['quotes']) == VE10['quotes'] and vc10(spine) == VE10['spine']
                     and vc10(osp) == VE10['per_spine']['ownership'] and vc10(xsp) == VE10['per_spine']['exclusions']
-                    and all(x.get('visibility_reason') in ('single_record', 'name_only', 'ocr_only') for rows in (spine, rs, d['findings'], d['quotes']) for x in rows if x.get('visibility') == 'admin')
+                    and all(x.get('visibility_reason') in ('single_record', 'ocr_only') + LINK_REASONS for rows in (spine, rs, d['findings'], d['quotes']) for x in rows if x.get('visibility') == 'admin')
                     and all(x.get('visibility_reason') is None for rows in (spine, rs, d['findings'], d['quotes']) for x in rows if x.get('visibility') == 'public')
                     and not any('visibility' in r_ for r_ in d['records']))
         six = idx.get('spines', {}); so10, sx10 = six.get('ownership', {}), six.get('exclusions', {})
@@ -822,16 +827,17 @@ if DS and U17:
     dpairs = sorted(f"{x['key_value']}|{x['entity_id']}|{x['record_id']}" for x in dsp)
     roster17 = set(K['slice']['facility_entity_ids'])
     rs_dir = [r_ for r_ in rs_d if r_['record_id'] in {x['record_id'] for x in dsp}]
-    X['X97'] = (len(dsp) == DS['rows'] and None not in drec and all(r_['stream'] == DS['stream'] for r_ in drec)
-                and hashlib.sha256('\n'.join(dpairs).encode()).hexdigest() == DS['pairs_sha256']
-                and all(x['key_system'] == 'ccn' and x['key_value'] == x['entity_id'] and x['entity_id'] in roster17 and x['name_as_listed'] == r_['fields']['name1']
-                        and x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' and x['visibility_reason'] == 'name_only' for x, r_ in zip(dsp, drec))
-                and sorted({x['entity_id'] for x in dsp}) == DS['ccns_matched'] and len({x['record_id'] for x in dsp}) == DS['listings_matched']
-                and sd.get('rows') == DS['rows'] and sd.get('official_id_rows') == 0 and sd.get('name_only_rows') == DS['name_only_rows']
-                and sd.get('visibility') == K['slice']['visibility_expected']['per_spine']['directory']
-                and len(rs_dir) == DS['listings_matched'] and all(r_['visibility'] == 'admin' and r_['visibility_reason'] == 'name_only' for r_ in rs_dir)
-                and tot17.get('T67', {}).get('value') == [t_ for t_ in K['expected_totals'] if t_['id'] == 'T67'][0]['value']
-                and all(r_.get('label') == DS['record_label'] for r_ in lrec))
+    if not K.get('link_rule_v26'):
+        X['X97'] = (len(dsp) == DS['rows'] and None not in drec and all(r_['stream'] == DS['stream'] for r_ in drec)
+                    and hashlib.sha256('\n'.join(dpairs).encode()).hexdigest() == DS['pairs_sha256']
+                    and all(x['key_system'] == 'ccn' and x['key_value'] == x['entity_id'] and x['entity_id'] in roster17 and x['name_as_listed'] == r_['fields']['name1']
+                            and x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' and x['visibility_reason'] == 'name_only' for x, r_ in zip(dsp, drec))
+                    and sorted({x['entity_id'] for x in dsp}) == DS['ccns_matched'] and len({x['record_id'] for x in dsp}) == DS['listings_matched']
+                    and sd.get('rows') == DS['rows'] and sd.get('official_id_rows') == 0 and sd.get('name_only_rows') == DS['name_only_rows']
+                    and sd.get('visibility') == K['slice']['visibility_expected']['per_spine']['directory']
+                    and len(rs_dir) == DS['listings_matched'] and all(r_['visibility'] == 'admin' and r_['visibility_reason'] == 'name_only' for r_ in rs_dir)
+                    and tot17.get('T67', {}).get('value') == [t_ for t_ in K['expected_totals'] if t_['id'] == 'T67'][0]['value']
+                    and all(r_.get('label') == DS['record_label'] for r_ in lrec))
     X['X98'] = (bool(dsec) and all(any(all(s_ in l for s_ in grp) for l in dsec) for grp in DS['section_must']) and not banl(dsec))
     X['X99'] = (all(hashlib.sha256(open(os.path.join(B, 'data', n + '.json'), 'rb').read()).hexdigest() == s for n, s in U17['data_file_sha256'].items())
                 and hashlib.sha256(json.dumps([t_ for t_ in man17['totals'] if t_['id'] not in ('T66', 'T67')], sort_keys=True).encode()).hexdigest() == U17['totals_T01_T65_sha256']
@@ -1459,6 +1465,156 @@ if U25:
     X['X131'] = all(parts131.values())
     if not X['X131']:
         print('X131 parts:', parts131, file=sys.stderr)
+# added with key v0.26 (written before the v21 build): the directory spine follows the link rule of 2026-12-21 (Prism key explorer-link-visibility v0.2).
+# A pair of a listing and a roster hospital is public only when the listed name AND the street address with ZIP are both equal in the two records.
+# X97 is read the v0.26 way, X132 checks v21 against v20, X133 the match records, X134 that no pair is missing or extra.
+LR = K.get('link_rule_v26'); U26 = K.get('unchanged_v26')
+if LR and U26:
+    import hashlib as _h26
+    hs26 = lambda s_: _h26.sha256(s_.encode('utf-8')).hexdigest()
+    hf26 = lambda p_: _h26.sha256(open(p_, 'rb').read()).hexdigest()
+    LJ26 = lambda v_: hs26(json.dumps(v_, sort_keys=True, ensure_ascii=False))
+    J26 = lambda n_: json.load(open(os.path.join(B, 'data', n_ + '.json'), encoding='utf-8'))
+    # the comparison, written here from link_rule_v26.compare (not taken from the builder)
+    n26 = lambda s_: re.sub(r'[^A-Z0-9]+', ' ', (s_ or '').upper()).strip()
+    z26 = lambda z_: re.sub(r'[^0-9]', '', z_ or '')[:5]
+    def box26(s_):
+        m_ = re.search(r'(?:^| )(?:P O|PO|POST OFFICE) BOX ([A-Z0-9]+)(?: |$)', n26(s_))
+        return m_.group(1) if m_ else None
+    DIR26 = set('N S E W NE NW SE SW NORTH SOUTH EAST WEST NORTHEAST NORTHWEST SOUTHEAST SOUTHWEST'.split())
+    ORD26 = {w_: f"{i_}{'TH' if 11 <= i_ % 100 <= 13 else {1: 'ST', 2: 'ND', 3: 'RD'}.get(i_ % 10, 'TH')}" for i_, w_ in enumerate(
+        'FIRST SECOND THIRD FOURTH FIFTH SIXTH SEVENTH EIGHTH NINTH TENTH ELEVENTH TWELFTH THIRTEENTH FOURTEENTH FIFTEENTH SIXTEENTH SEVENTEENTH EIGHTEENTH NINETEENTH TWENTIETH'.split(), 1)}
+    def key26(line_, city_):
+        t_ = n26(line_).split()
+        h_ = next((i_ for i_, w_ in enumerate(t_) if w_.isdigit()), None)
+        if h_ is None:
+            return None
+        c_ = next((ORD26.get(w_, w_) for w_ in t_[h_ + 1:] if w_ not in DIR26), None)
+        return None if c_ is None else '|'.join((t_[h_], c_, ' '.join('MOUNT' if w_ == 'MT' else w_ for w_ in n26(city_).split())))
+    def cmp26(lf_, hf_):
+        """(name_equal, also_shared, address_key_equal) for a listing record's fields and a hospital record's fields."""
+        ne_ = n26(lf_.get('name1')) != '' and n26(lf_.get('name1')) == n26(hf_.get('FAC_NAME'))
+        ze_ = len(z26(lf_.get('zip'))) == 5 and z26(lf_.get('zip')) == z26(hf_.get('ZIP_CD'))
+        sz_ = n26(lf_.get('street1')) != '' and n26(lf_.get('street1')) == n26(hf_.get('ST_ADR')) and ze_
+        pz_ = (not sz_) and box26(lf_.get('street1')) is not None and box26(lf_.get('street1')) == box26(hf_.get('ST_ADR')) and ze_
+        ka_, kb_ = key26(lf_.get('street1'), lf_.get('city')), key26(hf_.get('ST_ADR'), hf_.get('CITY_NAME'))
+        return ne_, ('street_and_zip' if sz_ else 'po_box_and_zip' if pz_ else ''), ka_ is not None and ka_ == kb_
+    cls26 = lambda ne_, sh_: 'name_and_address' if ne_ and sh_ else 'name_only' if ne_ else 'address_only' if sh_ else 'address_key_only'
+    yn26 = lambda v_: 'yes' if v_ else 'no'
+    MR = LR['match_record']; CL = LR['classes']; krows = LR['rows']
+    spine26, rs26, idx26 = J26('spine'), J26('records_spine'), J26('slim_index')
+    man26 = json.load(open(os.path.join(B, 'manifest.json'), encoding='utf-8'))
+    rep26 = {r_: open(os.path.join(B, 'report', r_), encoding='utf-8').read() for r_ in sorted(os.listdir(os.path.join(B, 'report')))}
+    sums26 = {ln.split('  ', 1)[1]: ln.split('  ', 1)[0] for ln in open(os.path.join(B, 'SHA256SUMS')).read().splitlines()}
+    DS26 = K['slice']['spines']['directory']
+    roster26 = set(K['slice']['facility_entity_ids'])
+    mrecs = {r_['record_id']: r_ for r_ in d['records'] if r_['stream'] == MR['stream']}
+    lrecs = {r_['record_id']: r_ for r_ in d['records'] if r_['stream'] == MR['listing_stream']}
+    hrecs = {r_['entity_id']: r_ for r_ in d['records'] if r_['stream'] in MR['hospital_streams'] and r_['entity_id'] in roster26}
+    dsp26 = [x_ for x_ in spine26 if x_['spine_id'] == 'directory']
+    rs_by26 = {r_['record_id']: r_ for r_ in rs26}
+    srid26 = lambda y_: hs26('spine|' + json.dumps({k_: v_ for k_, v_ in y_.items() if k_ != 'spine_row_id'}, sort_keys=True, ensure_ascii=False))
+    skey26 = lambda y_: (y_['key_value'], y_['entity_id'], y_['record_id'])
+    want26 = sorted((y_ for x_ in krows for y_ in x_['spine_rows']), key=skey26)
+    tot26 = {t_['id']: t_ for t_ in man26.get('totals') or []}
+    exp26 = {t_['id']: t_ for t_ in K['expected_totals']}
+    sd26 = (idx26.get('spines') or {}).get('directory') or {}
+    def pair_ok26(x_):
+        got_ = [y_ for y_ in dsp26 if y_['key_value'] == x_['ccn'] and y_['record_id'] in (x_['match_record_id'], x_['listing_record_id'])]
+        l_ = lrecs.get(x_['listing_record_id'])
+        return (len(got_) == 2 and {y_['record_id'] for y_ in got_} == {x_['match_record_id'], x_['listing_record_id']} and l_ is not None
+                and all(y_['key_system'] == 'ccn' and y_['key_value'] == y_['entity_id'] and y_['entity_id'] in roster26 and y_['name_as_listed'] == l_['fields']['name1']
+                        and y_['label'] == x_['label'] == CL[x_['class']]['label'] and y_['visibility'] == x_['visibility'] == CL[x_['class']]['visibility']
+                        and y_['visibility_reason'] == x_['visibility_reason'] == CL[x_['class']]['visibility_reason'] and y_['spine_row_id'] == srid26(y_) for y_ in got_)
+                and all(rs_by26.get(i_, {}).get('visibility') == x_['visibility'] and rs_by26.get(i_, {}).get('visibility_reason') == x_['visibility_reason']
+                        for i_ in (x_['match_record_id'], x_['listing_record_id'])))
+    parts97 = {
+        'rows': sorted(dsp26, key=skey26) == want26 and len(dsp26) == DS26['rows'] == 2 * len(krows),
+        'pairs_sha': hs26('\n'.join(sorted(f"{y_['key_value']}|{y_['entity_id']}|{y_['record_id']}" for y_ in dsp26))) == DS26['pairs_sha256'],
+        'per_pair': all(pair_ok26(x_) for x_ in krows),
+        'labels': (sum(1 for y_ in dsp26 if y_['visibility'] == 'public') == LR['spine']['public_rows'] and sum(1 for y_ in dsp26 if y_['visibility'] == 'admin') == LR['spine']['admin_rows']
+                   and all((y_['label'], y_['visibility_reason']) == ('name_and_address_as_listed', None) for y_ in dsp26 if y_['visibility'] == 'public')
+                   and all(y_['label'] == 'shared_detail_not_identity' and y_['visibility_reason'] in ('name_only', 'address_only', 'address_key_only') for y_ in dsp26 if y_['visibility'] == 'admin')),
+        'slim': ({k_: v_ for k_, v_ in sd26.items() if k_ != 'population_ids'} == LR['slim_index']['spines_directory_without_population_ids']
+                 and sd26.get('visibility') == K['slice']['visibility_expected']['per_spine']['directory']),
+        'match_rs': all(rs_by26.get(i_) is not None and all(rs_by26[i_][k_] == m_[k_] for k_ in ('doc_id', 'entity_id', 'stream', 'release', 'fields')) for i_, m_ in mrecs.items()),
+        'ccns': sorted({y_['entity_id'] for y_ in dsp26}) == DS26['ccns_matched'] and len({x_['listing_record_id'] for x_ in krows}) == DS26['listings_matched'],
+        'T67': tot26.get('T67', {}).get('value') == exp26['T67']['value'] and tot26.get('T67', {}).get('count_unit') == exp26['T67']['count_unit'],
+        'listing_labels': bool(lrecs) and all(r_.get('label') == DS26['record_label'] for r_ in lrecs.values())}
+    X['X97'] = all(parts97.values())
+    if not X['X97']:
+        print('X97 parts (v0.26):', parts97, file=sys.stderr)
+    # X132: v21 against v20
+    cols26 = man26.get('record_columns_kept') or {}
+    RS26 = U26['report_sha256']
+    parts132 = {
+        'files': sorted(sums26) == U26['files_in_sha256sums'],
+        'data': all(hf26(os.path.join(B, 'data', n_ + '.json')) == h_ for n_, h_ in U26['data_file_sha256'].items()),
+        'content': all(LJ26(J26(n_)) == h_ for n_, h_ in U26['content_sha256'].items()),
+        'v20_records': (lambda o_: len(o_) == U26['v20_records'] and LJ26(o_) == U26['v20_records_content_sha256'])([r_ for r_ in d['records'] if r_['stream'] != MR['stream']]),
+        'slim': (LJ26({k_: v_ for k_, v_ in idx26.items() if k_ not in U26['slim_index_moves']}) == U26['slim_index_rest_sha256']
+                 and LJ26({k_: v_ for k_, v_ in (idx26.get('spines') or {}).items() if k_ != 'directory'}) == U26['slim_index_other_spines_sha256']
+                 and LJ26({k_: v_ for k_, v_ in (idx26.get('visibility') or {}).items() if k_ != 'rule'}) == U26['slim_index_visibility_without_rule_sha256']
+                 and (idx26.get('visibility') or {}).get('rule') == LR['slim_index']['visibility_rule'] and idx26.get('records_spine') == LR['slim_index']['records_spine']
+                 and idx26.get('supersedes') == U26['supersedes'] and idx26.get('totals') == man26.get('totals') and LJ26(idx26) == U26['slim_index_content_sha256']),
+        'reports': sorted(rep26) == sorted(RS26) and all(hs26(rep26[r_]) == RS26[r_] for r_ in RS26 if r_ in rep26),
+        'totals': LJ26(man26.get('totals')) == U26['totals_sha256'] and LJ26([t_ for t_ in man26.get('totals') or [] if t_['id'] not in ('T67', 'T81')]) == U26['totals_without_T67_T81_sha256'],
+        'manifest_rest': LJ26({k_: v_ for k_, v_ in man26.items() if k_ not in U26['manifest_moves']}) == U26['manifest_rest_sha256'],
+        'manifest_scope': LJ26({k_: v_ for k_, v_ in (man26.get('scope') or {}).items() if k_ != 'answer_key'}) == U26['manifest_scope_rest_sha256']
+                          and U26['manifest_answer_key_must_name'] in ((man26.get('scope') or {}).get('answer_key') or ''),
+        'manifest_columns': LJ26({k_: v_ for k_, v_ in cols26.items() if k_ != MR['stream']}) == U26['manifest_record_columns_rest_sha256'] and cols26.get(MR['stream']) == U26['manifest_match_columns'],
+        'manifest_notes': man26.get('slice_note') == U26['manifest_slice_note'] and man26.get('supersedes') == U26['supersedes']}
+    X['X132'] = all(parts132.values())
+    if not X['X132']:
+        print('X132 parts:', parts132, file=sys.stderr)
+    # X133: the match records, each rechecked from the two records it names
+    def match_ok26(m_):
+        f_ = m_['fields']
+        l_ = lrecs.get(f_.get('listing_record_id')); h_ = hrecs.get(f_.get('ccn'))
+        if sorted(f_) != sorted(MR['fields']) or l_ is None or h_ is None or h_['record_id'] != f_.get('hospital_record_id'):
+            return False
+        ne_, sh_, ke_ = cmp26(l_['fields'], h_['fields'])
+        c_ = CL[cls26(ne_, sh_)]
+        return (hs26(MR['stream'] + '|' + json.dumps(f_, sort_keys=True, ensure_ascii=False)) == m_['record_id'] and m_['entity_id'] == f_['ccn'] and m_['doc_id'] == l_['doc_id']
+                and m_.get('release') == MR['release'] and m_.get('layer') == MR['layer'] and m_.get('label') == f_['label'] == c_['label'] and f_['match_basis'] == c_['match_basis']
+                and (f_['name_as_source_lists'], f_['street_as_source_lists'], f_['city_as_source_lists'], f_['zip_as_source_lists']) == tuple(l_['fields'][k_] for k_ in ('name1', 'street1', 'city', 'zip'))
+                and (f_['name_as_cms_lists'], f_['street_as_cms_lists'], f_['city_as_cms_lists'], f_['zip_as_cms_lists']) == tuple(h_['fields'][k_] for k_ in ('FAC_NAME', 'ST_ADR', 'CITY_NAME', 'ZIP_CD'))
+                and (f_['name_equal'], f_['also_shared'], f_['address_key_equal']) == (yn26(ne_), sh_, yn26(ke_)))
+    by_pair26 = {(m_['fields'].get('ccn'), m_['fields'].get('listing_record_id')): m_ for m_ in mrecs.values()}
+    def row_pair26(y_):
+        if y_['record_id'] in mrecs:
+            return mrecs[y_['record_id']]
+        return by_pair26.get((y_['key_value'], y_['record_id']))
+    pub_ok26 = lambda m_: m_['fields'].get('name_equal') == 'yes' and (m_['fields'].get('also_shared') or '') != ''
+    cnt26 = collections.Counter(cls26(m_['fields'].get('name_equal') == 'yes', m_['fields'].get('also_shared') or '') for m_ in mrecs.values())
+    parts133 = {
+        'records': set(mrecs) == {x_['match_record_id'] for x_ in krows} and len(mrecs) == len(krows) and all(mrecs.get(x_['match_record_id']) == x_['match_record'] for x_ in krows),
+        'each': bool(mrecs) and all(match_ok26(m_) for m_ in mrecs.values()),
+        'public_iff': bool(dsp26) and all(row_pair26(y_) is not None and (y_['visibility'] == 'public') == pub_ok26(row_pair26(y_)) for y_ in dsp26),
+        'never_official_id': not any(y_['label'] == 'official_id' for y_ in dsp26) and sd26.get('official_id_rows') == 0,
+        'T81': tot26.get('T81', {}).get('value') == [cnt26.get(c_, 0) for c_ in LR['class_order']] == exp26['T81']['value'],
+        'not_cited_by_findings': not any(i_ in mrecs or i_ in lrecs for f_ in d['findings'] for i_ in f_['record_ids'])}
+    X['X133'] = all(parts133.values())
+    if not X['X133']:
+        print('X133 parts:', parts133, file=sys.stderr)
+    # X134: every listing against every roster hospital
+    kept26, pubs26 = set(), set()
+    for l_ in lrecs.values():
+        for c_, h_ in hrecs.items():
+            ne_, sh_, ke_ = cmp26(l_['fields'], h_['fields'])
+            if ke_ or (ne_ and sh_):
+                kept26.add((c_, l_['record_id']))
+            if ne_ and sh_:
+                pubs26.add((c_, l_['record_id']))
+    public_pairs26 = {(m_['fields']['ccn'], m_['fields']['listing_record_id']) for m_ in mrecs.values()
+                      if any(y_['visibility'] == 'public' for y_ in dsp26 if y_['record_id'] == m_['record_id'])}
+    parts134 = {
+        'roster_read': len(hrecs) == len(roster26) and len(lrecs) == DS26['population_total'],
+        'pairs': kept26 == {(x_['ccn'], x_['listing_record_id']) for x_ in krows} == set(by_pair26),
+        'public': pubs26 == public_pairs26 == {(x_['ccn'], x_['listing_record_id']) for x_ in krows if x_['visibility'] == 'public'}}
+    X['X134'] = all(parts134.values())
+    if not X['X134']:
+        print('X134 parts:', parts134, file=sys.stderr)
 for t in K['traps_must_not_appear']:
     v = X.get(t['id'])
     put(t['id'], v is True, 'not graded (no blocked list given)' if v is None else t['check'])
