@@ -483,3 +483,20 @@ check lists the only paths allowed to differ). No expected number comes from a b
 The builder, reader and grader changes that key v0.8 grades are not in this commit. They follow with the sixth version,
 its replay from another folder, the proof that a build without the rule document gives the fifth version's bytes, and
 the altered-copy tests.
+
+## National key v0.8: the names layer for every state (2026-12-21, written before any build)
+
+`national/US_HOUSING_FEDERAL_SLICE_KEY_v0.8.json`, written by `national/make_us_housing_key_v0_8.py` from key v0.7, the frozen
+Washington key v0.8, the every-state recount (`names/names_recount_v2_output.json`), the screen-list recount
+(`national/names_recount_us_v1_output.json`), the third-version seals and the builder 0.8.0 proof. No number is typed.
+
+- Each of the 51 slices moves to a fourth version and gains T46 (individuals HUD lists as or beside an owner or agent), T47
+  (individuals HUD excluded, by SAM Number) and T48 (first-listed defendants in United States Fair Housing Act cases, admin
+  edition). Members' sums: 64 owner-side and 79 agent-side pairs; 1,866 excluded individuals named, 0 held back, of 1,876
+  on the file (4 outside the members, 6 with no two-letter state).
+- Rules, kind wording and traps are copied from the frozen Washington key; NX28 and NX29 are restated and NX34 to NX42 added.
+- Deed, tax-account and city contact names stay a county and city gap in every slice.
+- Stated openly, Alexander's to reverse: in CA and IL a screen-list string is also text inside a name the slice carries from
+  another government record (4 strings, 3 as whole words; 2 are plaintiff-side, 1 of them as whole words). The excluded
+  individual is named as SAM.gov lists the row; the court party stays counted and unnamed; no record ties one to the other.
+- The generator's last step checks that every other v0.7 item is carried unchanged.
