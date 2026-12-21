@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.5.0';
+export const LANE_REGISTRY_VERSION = '1.6.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -92,15 +92,15 @@ export const LANES = Object.freeze([
   },
   {
     lane_id: 'fec_schedule_a_receipt',
-    label: 'FEC Schedule A receipts whose contributor name matched a WA ownership-stack organization name',
-    streams: ['fec_schedule_a_receipts_wa_stack_names'],
+    label: 'FEC Schedule A receipts whose contributor name matched an ownership-stack organization name',
+    streams: ['fec_schedule_a_receipts_wa_stack_names', 'fec_schedule_a_receipts'],
     date_field: 'event_date',
     date_meaning: 'contribution receipt date as the committee reported it to the FEC',
     place_field: 'contributor_state',
     place_meaning: 'state in the contributor address on the filing (not the committee and not the facility)',
     key_fields: ['record_id'],
     joinable_ids: ['committee_id'],
-    coverage_note: 'Only receipts found by querying FEC for the 523 WA-stack organization names (and listed variants), 2022-2026 cycles; not all FEC money. The receipt joins to a CMS owner ONLY through the money name-match reference table, labeled shared_detail_not_identity: never a finding until an official ID ties them',
+    coverage_note: 'Only receipts found by querying FEC for ownership-stack organization names, 2022-2026 cycles: the filed WA file (523 WA-stack names and listed variants) and the live pull (every organization in the national stack run, src/reference/fecStackOrgNames.json, one slice a day); a name with more than 20 result pages is reported truncated; not all FEC money. The receipt joins to a CMS owner ONLY through the money name-match reference table, labeled shared_detail_not_identity: never a finding until an official ID ties them',
   },
   {
     lane_id: 'wa_pdc_contribution',

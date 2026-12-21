@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import axios from 'axios';
 import dotenv from 'dotenv';
-import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 import { SourceFetchError } from './sourceFetchError.js';
 dotenv.config();
 
@@ -224,19 +224,23 @@ export async function ingestSecCompanyFilings({
     if (sleepMs) await new Promise((r) => { setTimeout(r, sleepMs); });
   }
   let posted = 0;
+  const postReceipts = [];
   if (!dryRun && signals.length) {
     for (let i = 0; i < signals.length; i += 500) {
-      await post({
+      postReceipts.push(await post({
         sourceId: SEC_FILINGS_SOURCE_ID,
         jurisdictionId: 'us_federal',
         moduleHint: 'corporate_finance',
         signals: signals.slice(i, i + 500),
         apiBaseUrl,
-      });
+      }));
       posted += Math.min(500, signals.length - i);
     }
   }
-  return { companies: perCompany, signals_built: signals.length, signals_posted: posted, held_count: held.length, held, dry_run: dryRun };
+  return {
+    ...(dryRun ? {} : combineIngestReceipts(postReceipts)),
+    ...(!dryRun && !signals.length ? { status: 'source_empty' } : {}),
+    companies: perCompany, signals_built: signals.length, signals_posted: posted, held_count: held.length, held, dry_run: dryRun };
 }
 
 export async function ingestSecSignals({ formTypes = ['4', '8-K', '13F-HR'], apiBaseUrl } = {}) {

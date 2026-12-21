@@ -150,3 +150,34 @@ export async function postSignalsToAtlas({
 
   return aggregate;
 }
+
+// Combine the transport receipts of several postSignalsToAtlas calls into
+// one adapter receipt the runners accept (top-level accepted/status), so a
+// function that posts in its own batches reports what the ingest API said.
+// Any refused or failed batch makes the whole receipt not accepted.
+export function combineIngestReceipts(receipts) {
+  const out = {
+    accepted: true,
+    status: 'completed',
+    ingested_count: 0,
+    replayed_count: 0,
+    records_seen: 0,
+    records_failed: 0,
+    partial_completion: false,
+    batches: 0,
+    run_ids: [],
+  };
+  for (const r of receipts || []) {
+    out.batches += Number(r?.batches ?? 1);
+    out.ingested_count += Number(r?.ingested_count ?? 0);
+    out.replayed_count += Number(r?.replayed_count ?? 0);
+    out.records_seen += Number(r?.records_seen ?? 0);
+    out.records_failed += Number(r?.records_failed ?? 0);
+    out.partial_completion = out.partial_completion || Boolean(r?.partial_completion);
+    if (Array.isArray(r?.run_ids)) out.run_ids.push(...r.run_ids);
+    else if (r?.run_id) out.run_ids.push(r.run_id);
+    if (r?.accepted !== true || r?.status === 'failed') { out.accepted = false; out.status = 'failed'; }
+    else if (r?.status === 'partial' && out.status !== 'failed') out.status = 'partial';
+  }
+  return out;
+}

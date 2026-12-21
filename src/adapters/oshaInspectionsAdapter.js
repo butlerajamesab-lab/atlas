@@ -1,6 +1,6 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
-import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 import { readDolV4Response, fetchAllDolPages, withDolRetries } from './dolV4Paging.js';
 dotenv.config();
 
@@ -361,19 +361,22 @@ export async function ingestOshaStateHistory({
   const { postable, held } = splitOshaInspections(drawn.records);
   const signals = postable.map(normalizeInspection);
   let posted = 0;
+  const postReceipts = [];
   if (!dryRun) {
     for (let i = 0; i < signals.length; i += batchSize) {
-      await post({
+      postReceipts.push(await post({
         sourceId: 'osha_inspections',
         jurisdictionId: `us_state_${state}`,
         moduleHint: 'workplace_safety',
         signals: signals.slice(i, i + batchSize),
         apiBaseUrl,
-      });
+      }));
       posted += Math.min(batchSize, signals.length - i);
     }
   }
   return {
+    ...(dryRun ? {} : combineIngestReceipts(postReceipts)),
+    ...(!dryRun && !signals.length ? { status: 'source_empty' } : {}),
     state,
     filter: drawn.filter,
     pages: drawn.pages.length,
@@ -476,19 +479,22 @@ export async function ingestOshaCitationHistory({
   }
   const signals = postable.map((row) => normalizeCitation(row, { state }));
   let posted = 0;
+  const postReceipts = [];
   if (!dryRun) {
     for (let i = 0; i < signals.length; i += postBatchSize) {
-      await post({
+      postReceipts.push(await post({
         sourceId: OSHA_CITATION_SOURCE_ID,
         jurisdictionId: `us_state_${state}`,
         moduleHint: 'workplace_safety',
         signals: signals.slice(i, i + postBatchSize),
         apiBaseUrl,
-      });
+      }));
       posted += Math.min(postBatchSize, signals.length - i);
     }
   }
   return {
+    ...(dryRun ? {} : combineIngestReceipts(postReceipts)),
+    ...(!dryRun && !signals.length ? { status: 'source_empty' } : {}),
     state,
     inspections_asked: ids.length,
     citation_rows: rows.length,
