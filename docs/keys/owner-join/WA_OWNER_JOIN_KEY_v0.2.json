@@ -1,0 +1,246 @@
+{
+ "key_id": "WA_OWNER_JOIN_KEY",
+ "version": "0.2",
+ "restates": "WA_OWNER_JOIN_KEY_v0.1 (atlas 02c769f, committed before any builder). The field list was corrected in two facility references after reading the records (wa-owner-join-fields-v0.2.json says which); no builder had run and no count changed except the member rows of the name links (240 became 177 once the 543 bridge rows and the prescriber rows sit at their hospital CCN). Every item and trap is carried unchanged.",
+ "written": "2026-12-21",
+ "written_before": "the builder (build_owner_join.py) exists; counts are the independent recount (recount-v2.json), not the builder",
+ "status": "Not frozen. His to freeze.",
+ "asked_by": "Alexander, 2026-12-21 18:48 UTC: \"Run it.\" (the complete Washington cross-lane owner join, joined by official ID across elder care v28, housing including the WA v6 names version, mental health and pharmacy)",
+ "link_rules": "the Prism lane's explorer-link-visibility key v0.5 (prism docs/keys): V01 official ID equal is public; V02 and V02b name and address equal is public; V03 a name printed in the entity's own record is public on that entity's own key; V04 name equal only across separate filings is admin; V09 address equal with names different is admin. This key restates none of them and adds none.",
+ "inputs": {
+  "ec": {
+   "folder": "wa-elder-care-cms-2026-11-v28",
+   "seal": "121983821e8b973247e17af681defbb19dcfa2e4e9f45ad57f1a9afbcf103b8c"
+  },
+  "mh": {
+   "folder": "wa-mental-health-facilities-cms-2026q3-v20",
+   "seal": "779874160e9bd22978fe07e2ad47355864f2e036c7a9620769d81a98b65b138e"
+  },
+  "ho": {
+   "folder": "wa-housing-2026-12-v6",
+   "seal": "a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693"
+  },
+  "ph": {
+   "folder": "wa-pharmacy-lane-2026-12-v3",
+   "seal": "8f43d08297a4e76e267e9df42d5cb651b3363b322eee5e8d8781f2380c6a6960"
+  }
+ },
+ "field_list": {
+  "file": "wa-owner-join-fields-v0.2.json",
+  "sha256": "d26e93f282fe5661d5a95e09d5576cac6ba2d4f4bd44ac2656db973a813dac33"
+ },
+ "recount": {
+  "file": "recount-v2.json",
+  "sha256": "e395e32bfa93b8af7b0b35e419bdcfd7dee6a598425d98ca10f89780761c1d50"
+ },
+ "expected": {
+  "address_only_groups": 0,
+  "address_only_groups_by_lanes": {},
+  "address_only_member_rows": 0,
+  "components": 105980,
+  "distinct_official_ids_by_system": {
+   "cms_affiliation_entity_id": 21,
+   "hud_mgmt_agent_participant_id": 125,
+   "hud_owner_participant_id": 375,
+   "npi": 139,
+   "pecos_associate_id": 1873
+  },
+  "l1_cross_lane": 67,
+  "l1_cross_lane_by_lanes": {
+   "ec+mh": 3,
+   "ec+mh+ph": 1,
+   "ec+ph": 62,
+   "mh+ph": 1
+  },
+  "l1_cross_lane_by_system": {
+   "npi": 1,
+   "pecos_associate_id": 66
+  },
+  "l1_links": 593,
+  "l1_member_rows_cross_lane": 596,
+  "l1_member_rows_within_lane": 3671,
+  "l1_within_lane_by_lane": {
+   "ec": 310,
+   "ho": 97,
+   "mh": 23,
+   "ph": 96
+  },
+  "l1_within_lane_by_system": {
+   "cms_affiliation_entity_id": 14,
+   "hud_mgmt_agent_participant_id": 64,
+   "hud_owner_participant_id": 33,
+   "npi": 65,
+   "pecos_associate_id": 350
+  },
+  "name_group_member_rows": 177,
+  "name_groups_cross_lane": 32,
+  "name_groups_name_only_admin": 32,
+  "name_groups_name_only_by_lanes": {
+   "ec+ho": 27,
+   "ec+mh": 1,
+   "ho+mh": 4
+  },
+  "name_groups_public_by_lanes": {},
+  "name_groups_public_v02": 0,
+  "name_groups_public_v02b": 0,
+  "rows": 110074,
+  "rows_by_lane": {
+   "ec": 6462,
+   "ho": 102916,
+   "mh": 153,
+   "ph": 543
+  },
+  "rows_by_party_type": {
+   "ec_affiliation": 140,
+   "ec_chain": 140,
+   "ec_enrolled_org": 189,
+   "ec_landlord_holder": 66,
+   "ec_landlord_org": 73,
+   "ec_licensee": 183,
+   "ec_operator_legal": 193,
+   "ec_owner_individual": 3080,
+   "ec_owner_org": 1517,
+   "ec_prescriber": 1,
+   "ec_related_holder": 360,
+   "ec_related_org": 520,
+   "ho_deed_party": 48640,
+   "ho_hud_agent": 428,
+   "ho_hud_individual": 6,
+   "ho_hud_owner": 431,
+   "ho_sale_buyer_org": 24582,
+   "ho_seattle_contact": 28829,
+   "mh_enrolled_org": 16,
+   "mh_owner_individual": 95,
+   "mh_owner_org": 41,
+   "mh_prescriber": 1,
+   "ph_owner_prescriber": 543
+  },
+  "rows_with_no_name": 382,
+  "rows_with_street_and_zip": 1517
+ },
+ "items": [
+  {
+   "id": "OJ-01",
+   "expect": "the join reads exactly four sealed Washington slices, each named with its seal in wa-owner-join-fields-v0.2.json: ec wa-elder-care-cms-2026-11-v28 121983821e8b; mh wa-mental-health-facilities-cms-2026q3-v20 779874160e9b; ho wa-housing-2026-12-v6 a79a0cf7e214; ph wa-pharmacy-lane-2026-12-v3 8f43d08297a4. Each slice passes sha256sum -c and its SHA256SUMS hashes to the pinned seal."
+  },
+  {
+   "id": "OJ-02",
+   "expect": "party rows: 110,074 in all (by lane {\"ec\": 6462, \"ho\": 102916, \"mh\": 153, \"ph\": 543}; by party type {\"ec_affiliation\": 140, \"ec_chain\": 140, \"ec_enrolled_org\": 189, \"ec_landlord_holder\": 66, \"ec_landlord_org\": 73, \"ec_licensee\": 183, \"ec_operator_legal\": 193, \"ec_owner_individual\": 3080, \"ec_owner_org\": 1517, \"ec_prescriber\": 1, \"ec_related_holder\": 360, \"ec_related_org\": 520, \"ho_deed_party\": 48640, \"ho_hud_agent\": 428, \"ho_hud_individual\": 6, \"ho_hud_owner\": 431, \"ho_sale_buyer_org\": 24582, \"ho_seattle_contact\": 28829, \"mh_enrolled_org\": 16, \"mh_owner_individual\": 95, \"mh_owner_org\": 41, \"mh_prescriber\": 1, \"ph_owner_prescriber\": 543}). One row per party type, source record and list position, by the field list. Graded: every row's name, role, ID values, address strings and facility equal the source record's own fields, found by record_id in that slice's data/records.json."
+  },
+  {
+   "id": "OJ-03",
+   "expect": "382 rows list no name (CMS leaves the owner name fields blank on them). They stay as rows because the official ID is real; they print as 'the source lists no name for this ID', never with a name taken from anywhere else."
+  },
+  {
+   "id": "OJ-04",
+   "expect": "no row comes from a record whose visibility in its slice is admin; no record stream outside the field list contributes a row; the ID values '' and '0' are never an ID (HUD uses 0 for no management agent)."
+  },
+  {
+   "id": "OJ-05",
+   "expect": "official ID links (Prism link key V01, public): 593 IDs sit on rows at two or more places (a place = a lane and a facility). Cross-lane 67 (by lanes {\"ec+mh\": 3, \"ec+mh+ph\": 1, \"ec+ph\": 62, \"mh+ph\": 1}; by ID system {\"npi\": 1, \"pecos_associate_id\": 66}). Within one lane, at two or more facilities: {\"ec\": 310, \"ho\": 97, \"mh\": 23, \"ph\": 96}. Every one is visibility public and names the system, the value, every member row and every facility."
+  },
+  {
+   "id": "OJ-06",
+   "expect": "distinct official IDs by system: {\"cms_affiliation_entity_id\": 21, \"hud_mgmt_agent_participant_id\": 125, \"hud_owner_participant_id\": 375, \"npi\": 139, \"pecos_associate_id\": 1873}. A PECOS associate ID is one number space across the owner files and the enrollment files; the pharmacy lane's owner-to-prescriber bridge row carries both the owner's PAC and the prescriber's NPI."
+  },
+  {
+   "id": "OJ-07",
+   "expect": "name links (Prism link key V04, admin): 32 names appear on party rows of two or more lanes that no official ID connects (by lanes {\"ec+ho\": 27, \"ec+mh\": 1, \"ho+mh\": 4}), 177 member rows. Names are compared as V02 normalizes them (uppercase, punctuation to spaces, one space) and are never reordered or standardized. Each is admin, label shared_detail_not_identity, reason name_only."
+  },
+  {
+   "id": "OJ-08",
+   "expect": "name and address links (V02, V02b, public): 0 by exact street and ZIP, 0 after postal standardizing. Only 1,517 rows carry a street and ZIP at all, all of them elder care owner organizations; the housing slice lists a city and state for a HUD owner or agent and no street, a county deed party has no address, so a name and address match across lanes cannot be tested. The edition says so."
+  },
+  {
+   "id": "OJ-09",
+   "expect": "address-only links (V09, admin): 0 groups. Same street and ZIP, different names, in two lanes."
+  },
+  {
+   "id": "OJ-10",
+   "expect": "public edition: prints a party only when its row is in an official ID link; every printed party line carries the first 8 characters of its record_id; prints counts and no names for the admin name links; never prints a county deed party, a Seattle registration contact or a buyer organization (none has an official ID)."
+  },
+  {
+   "id": "OJ-11",
+   "expect": "admin edition: public edition plus every admin name link with every member row (name as listed, party type, role as listed, facility, record_id) and every address-only link."
+  },
+  {
+   "id": "OJ-12",
+   "expect": "two spreadsheets: wa-owner-join-public.csv has one line per member row of every official ID link; wa-owner-join-admin.csv has the same lines plus one per member row of every admin link, each marked admin with its reason. Counts equal the data files line for line."
+  },
+  {
+   "id": "OJ-13",
+   "expect": "law: 42 CFR 420.206(a)(1) and 24 CFR 200.216(a)(1) quoted word for word from the pinned eCFR files (cross-sections/law, point in time 2026-12-01); named as the reason the owner lists exist, nothing more is claimed from them."
+  },
+  {
+   "id": "OJ-14",
+   "expect": "gaps named on the page: (a) no street address on the housing side, so no name and address test across lanes; (b) no EIN or TIN in the HUD files, so no official ID joins HUD owners to CMS owners; (c) county deed parties and Seattle contacts are written 'last first' or 'first last' and are not reordered, so a person is matched only when both files write the name the same way; (d) no IRS Form 990 officer or director stream is sealed, so nonprofit boards are not in; (e) the related parties spine is not installed in the explorer yet; (f) the housing WA v6 registry rows are not written yet; (g) the pharmacy bridge covers Washington Part D prescribers only."
+  },
+  {
+   "id": "OJ-15",
+   "expect": "reproducible: two builds from the same four slices are byte identical file for file; the bundle's SHA256SUMS hashes to the seal named in manifest.json; manifest names this key, the builder's version and sha256, the four input seals and the field list's sha256."
+  },
+  {
+   "id": "OJ-16",
+   "expect": "README (outside the seal) says what it is, how to check it with commands, the seal, the file list with sha256, and that it is a draft that names no one as having done wrong."
+  }
+ ],
+ "traps": [
+  {
+   "id": "OJT-01",
+   "trap": "a name link printed in the public edition"
+  },
+  {
+   "id": "OJT-02",
+   "trap": "a county deed party, a Seattle registration contact or a buyer organization printed in the public edition"
+  },
+  {
+   "id": "OJT-03",
+   "trap": "two rows called the same person or the same company on a name link: the words are same name, not shown to be the same person or entity"
+  },
+  {
+   "id": "OJT-04",
+   "trap": "a row from an admin-visibility record, or a stream outside the field list"
+  },
+  {
+   "id": "OJT-05",
+   "trap": "the ID value 0 or blank treated as an official ID"
+  },
+  {
+   "id": "OJT-06",
+   "trap": "a name group in one lane only counted as a cross-lane link"
+  },
+  {
+   "id": "OJT-07",
+   "trap": "a prescriber called an owner on the strength of a name; only the bridge row (PAC and NPI) does that"
+  },
+  {
+   "id": "OJT-08",
+   "trap": "a kind (individual or organization) that the source record does not itself give: a county party stays person_or_unrecognized_organization"
+  },
+  {
+   "id": "OJT-09",
+   "trap": "a count printed without its denominator"
+  },
+  {
+   "id": "OJT-10",
+   "trap": "a confidence score, a likelihood or a ranking of links"
+  },
+  {
+   "id": "OJT-11",
+   "trap": "a word that says or implies wrongdoing (illegal, fraud, scheme, shell, evade, hide)"
+  },
+  {
+   "id": "OJT-12",
+   "trap": "a resident, patient, tenant, witness, complainant or reporter named"
+  },
+  {
+   "id": "OJT-13",
+   "trap": "a row dropped or added between the party rows file and the links (every link member exists as a row)"
+  },
+  {
+   "id": "OJT-14",
+   "trap": "an address-only or name-only link given the label official_id"
+  }
+ ],
+ "undo": "nothing is written outside project files by this key. Delete the folder export-format/bundles/wa-owner-join-2026-12-v1 and its registry rows (UNDO file) to take it back."
+}

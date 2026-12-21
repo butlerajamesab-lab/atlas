@@ -1,0 +1,85 @@
+{
+ "address_only_groups": 0,
+ "address_only_groups_by_lanes": {},
+ "address_only_member_rows": 0,
+ "components": 105980,
+ "distinct_official_ids_by_system": {
+  "cms_affiliation_entity_id": 21,
+  "hud_mgmt_agent_participant_id": 125,
+  "hud_owner_participant_id": 375,
+  "npi": 139,
+  "pecos_associate_id": 1873
+ },
+ "l1_cross_lane": 67,
+ "l1_cross_lane_by_lanes": {
+  "ec+mh": 3,
+  "ec+mh+ph": 1,
+  "ec+ph": 62,
+  "mh+ph": 1
+ },
+ "l1_cross_lane_by_system": {
+  "npi": 1,
+  "pecos_associate_id": 66
+ },
+ "l1_links": 593,
+ "l1_member_rows_cross_lane": 596,
+ "l1_member_rows_within_lane": 3671,
+ "l1_within_lane_by_lane": {
+  "ec": 310,
+  "ho": 97,
+  "mh": 23,
+  "ph": 96
+ },
+ "l1_within_lane_by_system": {
+  "cms_affiliation_entity_id": 14,
+  "hud_mgmt_agent_participant_id": 64,
+  "hud_owner_participant_id": 33,
+  "npi": 65,
+  "pecos_associate_id": 350
+ },
+ "name_group_member_rows": 177,
+ "name_groups_cross_lane": 32,
+ "name_groups_name_only_admin": 32,
+ "name_groups_name_only_by_lanes": {
+  "ec+ho": 27,
+  "ec+mh": 1,
+  "ho+mh": 4
+ },
+ "name_groups_public_by_lanes": {},
+ "name_groups_public_v02": 0,
+ "name_groups_public_v02b": 0,
+ "rows": 110074,
+ "rows_by_lane": {
+  "ec": 6462,
+  "ho": 102916,
+  "mh": 153,
+  "ph": 543
+ },
+ "rows_by_party_type": {
+  "ec_affiliation": 140,
+  "ec_chain": 140,
+  "ec_enrolled_org": 189,
+  "ec_landlord_holder": 66,
+  "ec_landlord_org": 73,
+  "ec_licensee": 183,
+  "ec_operator_legal": 193,
+  "ec_owner_individual": 3080,
+  "ec_owner_org": 1517,
+  "ec_prescriber": 1,
+  "ec_related_holder": 360,
+  "ec_related_org": 520,
+  "ho_deed_party": 48640,
+  "ho_hud_agent": 428,
+  "ho_hud_individual": 6,
+  "ho_hud_owner": 431,
+  "ho_sale_buyer_org": 24582,
+  "ho_seattle_contact": 28829,
+  "mh_enrolled_org": 16,
+  "mh_owner_individual": 95,
+  "mh_owner_org": 41,
+  "mh_prescriber": 1,
+  "ph_owner_prescriber": 543
+ },
+ "rows_with_no_name": 382,
+ "rows_with_street_and_zip": 1517
+}

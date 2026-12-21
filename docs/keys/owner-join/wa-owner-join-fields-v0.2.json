@@ -1,0 +1,589 @@
+{
+ "what": "Field list for the Washington cross-lane owner join: which record streams of the four sealed Washington slices name a party, and which field carries what. Written before the builder. Read by the builder, the recount and the grader.",
+ "inputs": {
+  "ec": {
+   "folder": "wa-elder-care-cms-2026-11-v28",
+   "seal": "121983821e8b973247e17af681defbb19dcfa2e4e9f45ad57f1a9afbcf103b8c"
+  },
+  "mh": {
+   "folder": "wa-mental-health-facilities-cms-2026q3-v20",
+   "seal": "779874160e9bd22978fe07e2ad47355864f2e036c7a9620769d81a98b65b138e"
+  },
+  "ho": {
+   "folder": "wa-housing-2026-12-v6",
+   "seal": "a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693"
+  },
+  "ph": {
+   "folder": "wa-pharmacy-lane-2026-12-v3",
+   "seal": "8f43d08297a4e76e267e9df42d5cb651b3363b322eee5e8d8781f2380c6a6960"
+  }
+ },
+ "lane_order": [
+  "ec",
+  "mh",
+  "ho",
+  "ph"
+ ],
+ "lane_names": {
+  "ec": "Elder care",
+  "mh": "Mental health",
+  "ho": "Housing",
+  "ph": "Pharmacy"
+ },
+ "name_spec": {
+  "join": "the listed fields, blank ones dropped, joined by one space",
+  "first_nonblank": "the first listed field that is not blank",
+  "field": "the one field",
+  "list": "the field holds a list of names; one party row per name"
+ },
+ "ignore_id_values": [
+  "",
+  "0"
+ ],
+ "id_systems": {
+  "pecos_associate_id": "CMS PECOS associate control ID (PAC). The owner files call it ASSOCIATE ID - OWNER; the enrollment files call the enrolled organization's own ASSOCIATE ID. Same ten-digit number space (pharmacy owner-to-prescriber ID bridge key OWNER_PRESCRIBER_ID_BRIDGE_KEY_v0.1 joins ASSOCIATE ID - OWNER to PECOS_ASCT_CNTL_ID).",
+  "npi": "National Provider Identifier",
+  "cms_affiliation_entity_id": "CMS affiliation entity ID",
+  "hud_owner_participant_id": "HUD participant ID, owner side",
+  "hud_mgmt_agent_participant_id": "HUD participant ID, management agent side"
+ },
+ "party_types": [
+  {
+   "type": "ec_owner_individual",
+   "lane": "ec",
+   "stream": "cms_snf_owner_individuals",
+   "kind": "individual",
+   "name": {
+    "join": [
+     "FIRST NAME - OWNER",
+     "MIDDLE NAME - OWNER",
+     "LAST NAME - OWNER"
+    ]
+   },
+   "role": {
+    "field": "ROLE TEXT - OWNER"
+   },
+   "ids": [
+    {
+     "system": "pecos_associate_id",
+     "field": "ASSOCIATE ID - OWNER"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_owner_org",
+   "lane": "ec",
+   "stream": "cms_snf_owners",
+   "kind": "organization",
+   "name": {
+    "first_nonblank": [
+     "ORGANIZATION NAME - OWNER",
+     "DOING BUSINESS AS NAME - OWNER"
+    ]
+   },
+   "role": {
+    "field": "ROLE TEXT - OWNER"
+   },
+   "ids": [
+    {
+     "system": "pecos_associate_id",
+     "field": "ASSOCIATE ID - OWNER"
+    }
+   ],
+   "address": {
+    "street": "ADDRESS LINE 1 - OWNER",
+    "city": "CITY - OWNER",
+    "state": "STATE - OWNER",
+    "zip": "ZIP CODE - OWNER"
+   },
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_landlord_org",
+   "lane": "ec",
+   "stream": "hcris_a81_landlord_as_filed",
+   "kind": "organization",
+   "name": {
+    "field": "related_org_as_filed"
+   },
+   "role": {
+    "field": "type_of_business_as_filed"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_landlord_holder",
+   "lane": "ec",
+   "stream": "hcris_a81_landlord_as_filed",
+   "kind": "unknown",
+   "name": {
+    "field": "interest_holder_as_filed"
+   },
+   "role": {
+    "text": "interest holder in the landlord, as the home filed it"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_related_org",
+   "lane": "ec",
+   "stream": "hcris_a81_related_party_as_filed",
+   "kind": "organization",
+   "name": {
+    "field": "related_org_as_filed"
+   },
+   "role": {
+    "field": "type_of_business_as_filed"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_related_holder",
+   "lane": "ec",
+   "stream": "hcris_a81_related_party_as_filed",
+   "kind": "unknown",
+   "name": {
+    "field": "interest_holder_as_filed"
+   },
+   "role": {
+    "text": "interest holder in the related organization, as the home filed it"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_operator_legal",
+   "lane": "ec",
+   "stream": "cms_provider_info",
+   "kind": "organization",
+   "name": {
+    "field": "Legal Business Name"
+   },
+   "role": {
+    "text": "legal business name on the CMS provider record"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_chain",
+   "lane": "ec",
+   "stream": "cms_provider_info",
+   "kind": "organization",
+   "name": {
+    "field": "Chain Name"
+   },
+   "role": {
+    "text": "chain name on the CMS provider record"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_licensee",
+   "lane": "ec",
+   "stream": "dshs_nf_facilities",
+   "kind": "organization",
+   "name": {
+    "field": "NH_Directory__Licensee_Name"
+   },
+   "role": {
+    "text": "licensee in the DSHS nursing home directory"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_enrolled_org",
+   "lane": "ec",
+   "stream": "cms_snf_enrollments",
+   "kind": "organization",
+   "name": {
+    "field": "ORGANIZATION NAME"
+   },
+   "role": {
+    "text": "organization enrolled with Medicare"
+   },
+   "ids": [
+    {
+     "system": "pecos_associate_id",
+     "field": "ASSOCIATE ID"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_affiliation",
+   "lane": "ec",
+   "stream": "cms_snf_enrollments",
+   "kind": "organization",
+   "name": {
+    "field": "AFFILIATION ENTITY NAME"
+   },
+   "role": {
+    "text": "affiliation entity on the Medicare enrollment"
+   },
+   "ids": [
+    {
+     "system": "cms_affiliation_entity_id",
+     "field": "AFFILIATION ENTITY ID"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ec_prescriber",
+   "lane": "ec",
+   "stream": "pharmacy_prescriber_facility_link",
+   "kind": "individual",
+   "name": {
+    "field": "prescriber_name"
+   },
+   "role": {
+    "text": "prescriber linked to the home by its enrolling group's ID (kept only when this NPI is also an owner or manager in the owner-to-prescriber bridge)"
+   },
+   "ids": [
+    {
+     "system": "npi",
+     "field": "prescriber_npi"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   },
+   "keep_only_if": {
+    "id_system": "npi",
+    "also_in_type": "ph_owner_prescriber"
+   }
+  },
+  {
+   "type": "mh_owner_individual",
+   "lane": "mh",
+   "stream": "cms_hospital_owner_individual",
+   "kind": "individual",
+   "name": {
+    "join": [
+     "FIRST NAME - OWNER",
+     "MIDDLE NAME - OWNER",
+     "LAST NAME - OWNER"
+    ]
+   },
+   "role": {
+    "field": "ROLE TEXT - OWNER"
+   },
+   "ids": [
+    {
+     "system": "pecos_associate_id",
+     "field": "ASSOCIATE ID - OWNER"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "mh_owner_org",
+   "lane": "mh",
+   "stream": "cms_hospital_owner_org",
+   "kind": "organization",
+   "name": {
+    "first_nonblank": [
+     "ORGANIZATION NAME - OWNER",
+     "DOING BUSINESS AS NAME - OWNER"
+    ]
+   },
+   "role": {
+    "field": "ROLE TEXT - OWNER"
+   },
+   "ids": [
+    {
+     "system": "pecos_associate_id",
+     "field": "ASSOCIATE ID - OWNER"
+    }
+   ],
+   "address": {
+    "street": "ADDRESS LINE 1 - OWNER",
+    "city": "CITY - OWNER",
+    "state": "STATE - OWNER",
+    "zip": "ZIP CODE - OWNER"
+   },
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "mh_enrolled_org",
+   "lane": "mh",
+   "stream": [
+    "cms_hospital_enrollment",
+    "cms_unit_hospital_enrollment"
+   ],
+   "kind": "organization",
+   "name": {
+    "field": "ORGANIZATION NAME"
+   },
+   "role": {
+    "text": "organization enrolled with Medicare"
+   },
+   "ids": [
+    {
+     "system": "pecos_associate_id",
+     "field": "ASSOCIATE ID"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "mh_prescriber",
+   "lane": "mh",
+   "stream": "prescriber_official_id_link",
+   "kind": "individual",
+   "name": {
+    "field": "prescriber_name"
+   },
+   "role": {
+    "text": "prescriber linked to the hospital by its enrolling group's ID (kept only when this NPI is also an owner or manager in the owner-to-prescriber bridge)"
+   },
+   "ids": [
+    {
+     "system": "npi",
+     "field": "prescriber_npi"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "fields.facility_ccn"
+   },
+   "keep_only_if": {
+    "id_system": "npi",
+    "also_in_type": "ph_owner_prescriber"
+   }
+  },
+  {
+   "type": "ho_hud_owner",
+   "lane": "ho",
+   "stream": "hud_owner_participant",
+   "kind": "unknown",
+   "name": {
+    "first_nonblank": [
+     "owner_organization_name",
+     "owner_individual_full_name"
+    ]
+   },
+   "role": {
+    "text": "owner on the HUD multifamily property file"
+   },
+   "ids": [
+    {
+     "system": "hud_owner_participant_id",
+     "field": "owner_participant_id"
+    }
+   ],
+   "address": {
+    "street": null,
+    "city": "owner_city_name",
+    "state": "owner_state_code",
+    "zip": null
+   },
+   "facility": {
+    "prefix": "hud_property:",
+    "from": "fields.property_id"
+   }
+  },
+  {
+   "type": "ho_hud_agent",
+   "lane": "ho",
+   "stream": "hud_mgmt_agent_participant",
+   "kind": "unknown",
+   "name": {
+    "first_nonblank": [
+     "mgmt_agent_org_name",
+     "mgmt_agent_full_name"
+    ]
+   },
+   "role": {
+    "text": "management agent on the HUD multifamily property file"
+   },
+   "ids": [
+    {
+     "system": "hud_mgmt_agent_participant_id",
+     "field": "mgmt_agent_participant_id"
+    }
+   ],
+   "address": {
+    "street": null,
+    "city": "mgmt_agent_city_name",
+    "state": "mgmt_agent_state_code",
+    "zip": null
+   },
+   "facility": {
+    "prefix": "hud_property:",
+    "from": "fields.property_id"
+   }
+  },
+  {
+   "type": "ho_hud_individual",
+   "lane": "ho",
+   "stream": "hud_participant_individual",
+   "kind": "individual",
+   "name": {
+    "list": "individual_names_as_listed"
+   },
+   "role": {
+    "text": "individual listed beside a HUD participant"
+   },
+   "ids": [
+    {
+     "system_by_side": {
+      "owner": "hud_owner_participant_id",
+      "management_agent": "hud_mgmt_agent_participant_id"
+     },
+     "side_field": "side",
+     "field": "participant_id"
+    }
+   ],
+   "facility": {
+    "prefix": "hud_property:",
+    "from_list": "hud_property_ids"
+   }
+  },
+  {
+   "type": "ho_deed_party",
+   "lane": "ho",
+   "stream": "county_deed_party_named",
+   "kind": "unknown",
+   "name": {
+    "field": "party_as_recorded"
+   },
+   "role": {
+    "field": "side",
+    "prefix": "deed party, side: "
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "county_parcel:",
+    "join_fields": [
+     "county_fips",
+     "parcel_number"
+    ]
+   }
+  },
+  {
+   "type": "ho_sale_buyer_org",
+   "lane": "ho",
+   "stream": [
+    "county_sale",
+    "county_latest_deed_record"
+   ],
+   "kind": "organization",
+   "name": {
+    "list": "buyer_organizations_as_recorded"
+   },
+   "role": {
+    "text": "buyer organization on the county sale record"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "county_parcel:",
+    "join_fields": [
+     "county_fips",
+     "parcel_number"
+    ]
+   }
+  },
+  {
+   "type": "ho_seattle_contact",
+   "lane": "ho",
+   "stream": "seattle_registration_contact_name",
+   "kind": "unknown",
+   "name": {
+    "field": "property_contact_name_as_published"
+   },
+   "role": {
+    "text": "property contact on the Seattle rental registration"
+   },
+   "ids": [],
+   "facility": {
+    "prefix": "",
+    "from": "entity_id"
+   }
+  },
+  {
+   "type": "ph_owner_prescriber",
+   "lane": "ph",
+   "stream": "owner_role_official_id",
+   "kind": "individual",
+   "name": {
+    "field": "owner_name_as_published"
+   },
+   "role": {
+    "text": "owner or manager of a facility who is also a Washington Part D prescriber (owner-to-prescriber ID bridge)"
+   },
+   "ids": [
+    {
+     "system": "pecos_associate_id",
+     "field": "owner_pac_id"
+    },
+    {
+     "system": "npi",
+     "field": "prescriber_npi"
+    }
+   ],
+   "facility": {
+    "prefix": "ccn:",
+    "from": "fields.facility_ccn"
+   }
+  }
+ ],
+ "left_out": [
+  "hcris and 990 nonprofit boards: no Form 990 Part VII stream is sealed in any slice (a named gap, not a finding)",
+  "money and influence parties (donors, committees): their own spine, not an owner relationship",
+  "court parties (fjc_443_*), AG complaint businesses, HMDA filers, SAM exclusions: other spines or admin-only streams",
+  "the admin-only derived match streams of the housing slice (seattle_contact_name_group, county_buyer_name_group and the like): this join makes its own",
+  "prescribers who are not also an owner or manager of a facility in the pharmacy lane's owner-to-prescriber bridge: that is the prescriber cross-section's subject (us-cross-section-prescriber), not an owner join. The 633 NPIs the elder care and mental health lanes both carry as prescribers stay out unless the bridge names them"
+ ],
+ "restates": "wa-owner-join-fields-v0.1.json (committed atlas 02c769f before any builder). Two facility references corrected after reading the records: the mental health prescriber link record is keyed by the prescriber NPI, not the hospital, so its facility is fields.facility_ccn; the pharmacy owner-role record names the facility CCN in fields.facility_ccn, which is now its facility (it was the enrollment ID). No party type, name, ID or address field changed."
+}
