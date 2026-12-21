@@ -223,7 +223,7 @@ parts.append(md(how))
 parts.append("<h2>To recount the answer key from the same public files</h2>"
              "<pre>python3 -I tribal_icwa_key_recount_v1.py &lt;pinned_inputs_dir&gt; out.json\n"
              "python3 -I compare_key_to_recount_v1.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json out.json\n"
-             "python3 -I grade_tribal_icwa_key.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json &lt;bundle_dir&gt; --public public.html --admin admin.html</pre>"
+             "python3 -I grade_tribal_icwa_key.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json &lt;bundle_dir&gt; --inputs &lt;pinned_inputs_dir&gt; --public public.html --admin admin.html</pre>"
              "<p class='note'>The key and its recount are in the Atlas repository under docs/keys/tribal-health-icwa/; the grader is beside the builder under "
              "scripts/lanes/tribal-icwa-2026-12/. The pinned input files are listed in report 01 with their sha256.</p>")
 for r in ('01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md'):

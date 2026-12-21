@@ -1,4 +1,4 @@
-# Tribal health and ICWA lane: sealed bundle tools (Washington v1, 2026-12-21)
+# Tribal health and ICWA lane: sealed bundle tools (Washington v2, 2026-12-21)
 
 Builds the Washington tribal health and ICWA packet as one sealed bundle in export format 0.1-DRAFT, in the shape of the
 elder-care v24 packet (cover, cited synopsis, one section per finding with the law, public and admin editions).
@@ -18,14 +18,28 @@ The key and its separate recount (`docs/keys/tribal-health-icwa/`, PR 178, merge
 
 The pinned inputs are in the platform archive under `files/tribal-lane/wa-2026-12-v1/inputs/` (placed and read back 2026-12-21, 30 of 30 files).
 
-## Washington v1 result (`proof/`)
+## Washington v2 result (`proof/`), current
 
-- Seal `2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501`; bundle `wa-tribal-health-icwa-2026-12-v1`; builder 0.1.0.
-- Key grade: 119 of 119 items, with both editions (`proof/wa-v1-key-grade.json`).
-- Shared end checks: 11 of 12 (`proof/wa-v1-end-checks.txt`). Check 9 needs the private blocked-names list, which the exports thread holds and runs. Until it is run, the packet is not complete by the format's own end condition.
+- Seal `f22539a3e58bed44c159e2a4ea08cf4af62b2cdd12b1d7a2f2b3f9c49cf9ce40`; bundle `wa-tribal-health-icwa-2026-12-v2`; builder 0.2.0. Supersedes v1.
+- Key grade: 122 of 122 items, with both editions (`proof/wa-v2-key-grade.json`).
+- Shared end checks: 11 of 12 (`proof/wa-v2-end-checks.txt`). Check 9 needs the private blocked-names list, which the exports thread holds and runs. Until it is run, the packet is not complete by the format's own end condition.
 - Replay: a second build from the same inputs is byte-identical in every sealed file, and both edition HTML files are byte-identical.
-- Tamper: 21 of 21 altered copies caught, each by the item it was aimed at (`proof/wa-v1-tamper-results.json`).
+- Tamper: 22 of 22 altered copies caught, each by the item it was aimed at (`proof/wa-v2-tamper-results.json`).
 - 254 records, 9 findings (6 public, 3 admin), 7 gaps, 13 law rows, 22 documents. Public PDF 16 pages, admin PDF 19 pages.
+
+## Washington v1, superseded: a defect in its public edition
+
+v1 (builder 0.1.0 at commit fc008f0, seal `2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501`) graded 119 of 119 under the grader of that commit,
+and it was wrong. Its public edition printed two rows of the "record in numbers" table that carry the figures of admin-only findings: the Lighthouse snapshot counts
+(T08, the substance of F05) and the HCA map colour counts (T07, the substance of F06A). The total rows cited only their documents, and the renderer holds a line only when it
+cites an admin record, finding or quote. The grader's probes did not look at the totals table, so it passed. Code review on PR 179 found it.
+
+- Fix in the builder: a total drawn from admin-only records cites those records, so the public edition holds the row with them. Nothing else in the record changed.
+- Fix in the grader: three new items (admin-drawn totals are in the admin edition only; no admin-only finding's figures in the public edition; the printed grade command carries `--inputs`).
+  Under the new grader v1 scores 119 of 122 (`proof/wa-v1-regrade-with-v2-grader.json`), failing exactly those three.
+- New tamper test 22 puts the Lighthouse total row back into the public edition; it is caught.
+- The second review finding: the grade command printed in both editions left out the required `--inputs` argument. Fixed in the renderer.
+- v1's public PDF was shown to Alexander only. It was not registered, not merged and not sent anywhere. v1's proof files are kept as the record of what was claimed.
 
 ## What the packet holds, against the key
 
@@ -78,9 +92,11 @@ The grader was written after the key and after the builder's first run. First gr
 
 The key was not changed.
 
+7. Found by code review on PR 179 (see "Washington v1, superseded" above): the grader did not test the totals table for admin-only figures, and did not test the printed grade command. **Grader fixed**: three items added.
+
 ## Not done in v1
 
-- Check 9 (blocked names) has not been run on this bundle.
+- Check 9 (blocked names) has not been run on v2.
 - No registry row has been written for this bundle.
 - No records request has been drafted or sent. Nothing has been sent anywhere.
 - Other states: the builder takes a state code, but only Washington has sources pinned.

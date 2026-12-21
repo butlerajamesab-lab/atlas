@@ -181,6 +181,12 @@ def t_zero_exclusions(w):
     add_line(w, 'public', 'The check found 0 exclusions among Washington tribal health providers.')
 
 
+def t_admin_total_in_public(w):
+    # v1's defect: a total row that carries an admin-only finding's figures printed in the public edition
+    row = next(l for l in re.findall(r'<tr>.*?</tr>', open(os.path.join(w, 'admin.html'), encoding='utf-8').read(), flags=re.S) if 'ICWA contact points Lighthouse serves' in l)
+    tedit(w, 'public.html', lambda t: t.replace('</body>', f'<table>{row}</table></body>', 1))
+
+
 def t_seal_text(w):
     seal = json.load(open(os.path.join(w, 'bundle', 'export_meta.json')))['seal']
     tedit(w, 'public.html', lambda t: t.replace(seal, seal[:-1] + ('0' if seal[-1] != '0' else '1')))
@@ -207,6 +213,7 @@ TESTS = [
     ('a pinned document dropped from the bundle', t_document_dropped, 'seal check: every pinned input is a document'),
     ('an e-mail address and phone number printed', t_contact_detail, 'X11 no e-mail address or phone number'),
     ('an unchecked item shown as zero (exclusions)', t_zero_exclusions, 'X14 nothing unchecked is shown as zero'),
+    ("an admin-only total row printed in the public edition (v1's defect)", t_admin_total_in_public, 'editions: totals drawn from admin-only records'),
     ('the seal printed in the public edition altered', t_seal_text, 'seal check: both editions print this seal'),
 ]
 

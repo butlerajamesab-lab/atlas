@@ -263,6 +263,12 @@ seal = hashlib.sha256(sums).hexdigest()
 eq('seal check: every sealed file matches SHA256SUMS and the seal recomputes', True, ok and json.load(open(os.path.join(B, 'export_meta.json')))['seal'] == seal)
 eq('seal check: both editions print this seal', True, seal in PUB and seal in ADM)
 eq('editions: the admin edition holds what the public edition leaves out', True, all(re.search(s, ADM) and not re.search(s, PUB) for s in (r'\b0 of 1\b', 'Naming Portland', 'Wellpinit')))
+adm_totals = {'T07': ' / '.join(map(str, T['T07'])), 'T08': ' / '.join(map(str, T['T08']))}
+eq("editions: totals drawn from admin-only records (HCA map colours T07, Lighthouse snapshot T08) are in the admin edition only", [],
+   [k for k, v in adm_totals.items() if not any(v in l for l in ADM_L) or any(v in l and re.search(r'HCA|Lighthouse', l) for l in PUB_L)])
+eq("editions: no admin-only finding's figures are printed in the public edition (Lighthouse counts, HCA operator counts)", [],
+   [l[:90] for l in PUB_L if re.search(r'ICWA contact points Lighthouse serves|by operator type, read from its colours|Naming Portland', l)])
+eq('how to check: the printed grade command carries every argument the grader requires', True, all('--inputs' in tx and '--public' in tx and '--admin' in tx for tx in (PUB, ADM)))
 eq('editions: the public edition says what it leaves out', True, 'left out of this public edition' in PUB and 'left out of th' not in ADM.split('Admin edition.')[1].split('What is missing')[1])
 eq('key named in the manifest; key written before the run', True, man['key'] == 'WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json' and K['written_before_run'] is True)
 

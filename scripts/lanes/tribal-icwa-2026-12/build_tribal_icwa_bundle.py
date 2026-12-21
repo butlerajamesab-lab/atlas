@@ -20,10 +20,15 @@ STATE, IN, TOOLS, OUT = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 sys.path.insert(0, TOOLS)
 import bundle_core as bc  # noqa: E402
 
-BUILDER_VERSION = '0.1.0'
+BUILDER_VERSION = '0.2.0'
 if STATE != 'WA':
     raise SystemExit(f'no source table for {STATE} yet: only WA is built (each state needs its own ICWA law and review sources)')
-NAME = 'wa-tribal-health-icwa-2026-12-v1'
+NAME = 'wa-tribal-health-icwa-2026-12-v2'
+# v1 (builder 0.1.0, seal 2cd8b687809a...) printed two total rows in the public edition that carry the figures of admin-only findings
+# (the Lighthouse snapshot counts and the HCA map colour counts). Found by code review on PR 179. v2 ties each of those rows to its
+# admin records, so the public edition holds them. Nothing else in the record changed.
+SUPERSEDES = {'bundle': 'wa-tribal-health-icwa-2026-12-v1', 'seal': '2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501',
+              'why': "v1's public edition printed two total rows (T07, T08) that carry the figures of admin-only findings F06A and F05; v2 holds them"}
 P = lambda *a: os.path.join(IN, *a)
 b = bc.Bundle(NAME, os.path.abspath(__file__), 'tribal.icwa_health_state_bundle', BUILDER_VERSION,
               {'state': 'WA', 'domain': 'tribal_health_icwa',
@@ -537,7 +542,9 @@ synopsis = [
 
 rec = ['# Report 01: the record', '', '## The record in numbers', '', f"| What | Value | Unit | How counted | Source {D('statewide')} |", '|---|---|---|---|---|']
 for t in b.totals:
-    rec.append(f"| {t['what']} | {bc.fmtv(t['value']) if not (isinstance(t['value'], list) and any(isinstance(v, list) for v in t['value'])) else ' / '.join(', '.join(map(str, v)) or 'none' if isinstance(v, list) else str(v) for v in t['value'])} | {t['count_unit']} | {t['rule']} | {' '.join(f'[D:{S(x)}]' for x in t['doc_ids'])} |")
+    # a total drawn from admin-only records cites those records, so the public edition holds the row with them
+    held_recs = ' '.join(R(x) for x in sorted({'T07': list(MREC.values()), 'T08': list(LREC.values())}.get(t['id'], [])))
+    rec.append(f"| {t['what']} | {bc.fmtv(t['value']) if not (isinstance(t['value'], list) and any(isinstance(v, list) for v in t['value'])) else ' / '.join(', '.join(map(str, v)) or 'none' if isinstance(v, list) else str(v) for v in t['value'])} | {t['count_unit']} | {t['rule']} | {' '.join(f'[D:{S(x)}]' for x in t['doc_ids'])}{' ' + held_recs if held_recs else ''} |")
 rec += ['', "## DCYF's 28 review questions, statewide", '',
         f"_'Fully achieved' is DCYF's mark on its own case file. The percentage is the one DCYF prints. 'Authority' is what DCYF's reviewer's guide cites under the question. {D('statewide')} {D('guide')}_", '',
         f"| Question | DCYF's question | Cases marked fully achieved | DCYF's printed percentage | Authority DCYF cites | Record {D('statewide')} |", '|---|---|---|---|---|---|']
@@ -707,6 +714,7 @@ res = b.write(OUT, reports, {
     'decided': "Alexander, 2026-12-21 03:27 UTC (decision card): scope approved; findings about a tribal government or its 638 program are held admin-only until a council-approval route exists; federal and state duty-holders are public.",
     'visibility_rule': "public by default; admin where an item rests on a single piece of evidence (here: single-case cells, one snapshot of Luminari's own directory, map colours read by eye), reason single_record (Alexander, 2026-12-19 09:21 UTC). A question's regional row is held from the public edition when one of its regions is a single case. Tribe-operated clinics are not listed in either edition.",
     'table_mismatches': MISMATCH, 'appendix_b_check': APX_CHECK, 'single_case_cells': SINGLE_LIST,
+    'supersedes': SUPERSEDES,
     'beyond_key': ['T13: Appendix B set beside the summary tables (a check the key does not hold)'],
 }, extra_files={'data/records_spine.json': sorted(spine, key=lambda x: x['record_id'])})
 meta_p = os.path.join(OUT, 'export_meta.json')
