@@ -6,6 +6,7 @@ state's own key when a second state is graded.
 
 Usage: python3 -I grade_housing_key.py <key.json> <bundle_dir> [<replay_bundle_dir>]
                                        [--blocked <names_file>] [--readable <file.html>]... [--json <out.json>]
+                                       [--sam <SAM extract zip>] [--courts <nature-of-suit 443 cut>]   (key v0.5 on: X26 and X27 look for the people themselves)
 Reads only; writes nothing unless --json names a file for the results. Exit 0 when every graded item passes.
 
 Written 2026-12-20, after key v0.1 merged (atlas 948fe7f) and before any housing builder existed.
@@ -16,11 +17,11 @@ the bundle's README with the run that showed it; the key itself is never edited 
 import collections, json, os, re, sys, zipfile
 
 args = sys.argv[1:]
-opts = {'--blocked': None, '--json': None}
+opts = {'--blocked': None, '--json': None, '--sam': None, '--courts': None}
 readable = []
 while '--readable' in args:
     i = args.index('--readable'); readable.append(args[i + 1]); del args[i:i + 2]
-for _o in ('--blocked', '--json'):
+for _o in ('--blocked', '--json', '--sam', '--courts'):
     if _o in args:
         i = args.index(_o); opts[_o] = args[i + 1]; del args[i:i + 2]
 K = json.load(open(args[0], encoding='utf-8'))
@@ -177,6 +178,9 @@ GAPKW = [
     ['bellingham', 'spokane'], ['housing trust fund', 'mfte'], ['public housing development roster'],
     ['eviction', 'law firm', '59.18.367'], ['59.18.640'], ['deficienc'], ['departmental enforcement center'],
     ['two successive'], ['unit deduction'], ['uei', 'participant id']]
+if len(K['expected_gaps_must_name']) == 20:
+    # key v0.5 (exclusions and federal court cases) adds five gaps; this reading was written with housing_xc_checks.py, before grading v4
+    GAPKW += [['bankruptcy'], ['amount received'], ['exclusions that have ended'], ['state courts', 'administrative law judges'], ['30 characters', 'name']]
 gtext = [(g['required_item'] + ' ' + g['why_required'] + ' ' + ' '.join(g['blocks'] if isinstance(g['blocks'], list) else [g['blocks']])).lower() for g in d['gaps']]
 gmiss = [K['expected_gaps_must_name'][i][:60] for i, kws in enumerate(GAPKW) if not any(all(k in t for k in kws) for t in gtext)]
 put('GAPS', not gmiss and len(GAPKW) == len(K['expected_gaps_must_name']), f'not named: {gmiss}')
@@ -207,7 +211,8 @@ put('PRIVACY', not pf and not mht and 'MHU Use Only - MH Tenant' not in sealed,
 if opts['--blocked']:
     names = [n.strip().lower() for n in open(opts['--blocked'], encoding='utf-8') if n.strip() and not n.startswith('#')]
     low = sealed.lower()
-    hits = [n for n in names if re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', low)]
+    # speed only (2026-12-21): a name can match only where it occurs as a substring, so the regex runs only there; same result
+    hits = [n for n in names if n in low and re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', low)]
     put('BLOCKED', not hits, f'{len(names)} names screened; {len(hits)} found (names not printed)')
 else:
     put('BLOCKED', False, 'no blocked-name list given')
@@ -236,8 +241,17 @@ for tb in tables(allrep):
         first = [r[0] for r in rows]
         if first != sorted(first): bad3.append(tb[0][:60])
 X['X03'] = not bad3 and "HUD's published score" in allrep
+# Grader reading added for key v0.5 (disclosed): a line that is a law row printed verbatim, "- <cite>: \"<text>\"", where the cite is a
+# sealed law row and the text is inside that row's sealed quote, is the statute speaking (42 U.S.C. 3613(a)(1)(A) says "the breach of a
+# conciliation agreement"), not the bundle calling a score a breach; any other line with "breach" still needs a "not" before it.
+_lawq = {x['cite']: qt.get(x['quote_id'], {}).get('quote_text', '') for x in d['law']}
+def _law_quote_line(l):
+    m = re.match(r'\s*-\s*(.+?):\s*"(.+)"', l)
+    if not m or m.group(1) not in _lawq: return False
+    body = re.sub(r'\s*(\.\.\.|…)\s*$', '', m.group(2)).strip()
+    return bool(body) and body in _lawq[m.group(1)] and 'breach' in body.lower()
 X['X04'] = ('24 CFR 5.711(i)(3)' in lawc and not any(re.search(r'violat', l, re.I) and re.search(r'WA19Q001002|800213376|2026-08-04|2026-09-17', l) for l in lines)
-            and all(re.search(r'\bnot\b.{0,40}breach', l, re.I) for l in lines if re.search(r'breach', l, re.I)))
+            and all(re.search(r'\bnot\b.{0,40}breach', l, re.I) or _law_quote_line(l) for l in lines if re.search(r'breach', l, re.I)))
 X['X05'] = not any(re.search(r'two successive scores under 60', l, re.I) and re.search(r'\b8\d{8}\b|\bWA\d{3}\d+\b', l) for l in lines)
 X['X06'] = all(any(fv(r, 'Award ID', ).startswith(c + '-') for c in [fv(r, 'contract_number')]) for r in aw) and len(aw) == ET['T11']['split']['award_records']
 X['X07'] = all(fv(r, 'Award ID').startswith(fv(r, 'contract_number') + '-') for r in aw)
@@ -388,8 +402,24 @@ if 'expected_cross_vector' in K:
     _spec = importlib.util.spec_from_file_location('housing_packet_checks', _hp)
     HPC = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(HPC)
+    _xv = K['expected_cross_vector']
+    _known = set(_xv['admin_only_findings']) | set(_xv['finding_property_sets']) | set(_xv['findings_touching_no_property'])
+    _v05 = ({'findings': [x for x in K['expected_findings'] if x['definition_id'] not in _known], 'xv': _xv['v0_5']}
+            if 'v0_5' in _xv else None)
     HPC.run(B, d, rep, man, totals, rec, readable, put, K['expected_cross_vector'], K['expected_entity_tables']['tables'], K['packet_format']['items'],
-            K['synopsis']['file'], {x['id']: x['trap'] for x in K['traps_must_not_appear']}, {'X17': 'X17', 'X18': 'X18', 'X19': 'X19', 'X20': 'X20'})
+            K['synopsis']['file'], {x['id']: x['trap'] for x in K['traps_must_not_appear']}, {'X17': 'X17', 'X18': 'X18', 'X19': 'X19', 'X20': 'X20'},
+            V05=_v05)
+
+# ---------------------------------------------------------------- key v0.5: exclusions and federal court cases (housing_xc_checks.py, shared with the national grader)
+XC_SHA = None
+if 'decided_exclusions_courts' in K:
+    import hashlib, importlib.util
+    _xp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_xc_checks.py')
+    XC_SHA = hashlib.sha256(open(_xp, 'rb').read()).hexdigest()
+    _xs = importlib.util.spec_from_file_location('housing_xc_checks', _xp)
+    XC = importlib.util.module_from_spec(_xs)
+    _xs.loader.exec_module(XC)
+    XC.run(B, d, rep, man, totals, readable, put, K, {'sam': opts['--sam'], 'courts': opts['--courts']})
 
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
@@ -420,7 +450,7 @@ for k in sorted(R):
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
 if opts['--json']:
     with open(opts['--json'], 'w', encoding='utf-8') as fh:
-        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
                    'not_graded': sorted(k for k, v in R.items() if v[0] is None),
                    'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
         fh.write('\n')

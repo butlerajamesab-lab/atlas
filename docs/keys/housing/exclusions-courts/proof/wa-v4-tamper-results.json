@@ -1,0 +1,181 @@
+{
+ "grader_sha256": "24fad8a80e3a75db852678741119ed48bf6b141f5df51192a6d115f497759224",
+ "packet_checks_sha256": "50c43ec01c555b33cf82bc0d108ef237cdfaa77152ff49f6fec76bea4886cd54",
+ "xc_checks_sha256": "c47d21cb181efbf0910f93d36a21178b33babaca49ff5359be084037ec29dfa6",
+ "key": "WA_HOUSING_BUNDLE_KEY_v0.5.json",
+ "source": "/tmp/hb4/out",
+ "unaltered": "all graded items pass",
+ "unaltered_passed": "128/128",
+ "tests": [
+  {
+   "test": "overlap+1",
+   "expected_item": "XV_OVERLAP",
+   "caught": true,
+   "new_failures": [
+    "XV_OVERLAP"
+   ]
+  },
+  {
+   "test": "rows swapped",
+   "expected_item": "XV_PROPS",
+   "caught": true,
+   "new_failures": [
+    "XV_PROPS"
+   ]
+  },
+  {
+   "test": "spot award sum",
+   "expected_item": "XV_SPOT",
+   "caught": true,
+   "new_failures": [
+    "XV_SPOT"
+   ]
+  },
+  {
+   "test": "in_findings dropped",
+   "expected_item": "XV_INFINDINGS",
+   "caught": true,
+   "new_failures": [
+    "XV_INFINDINGS"
+   ]
+  },
+  {
+   "test": "admin code in public",
+   "expected_item": "X20",
+   "caught": true,
+   "new_failures": [
+    "X20"
+   ]
+  },
+  {
+   "test": "linked in vectors prose",
+   "expected_item": "X18",
+   "caught": true,
+   "new_failures": [
+    "X18"
+   ]
+  },
+  {
+   "test": "rank in vectors prose",
+   "expected_item": "X17",
+   "caught": true,
+   "new_failures": [
+    "X17"
+   ]
+  },
+  {
+   "test": "entity row dropped",
+   "expected_item": "ENT",
+   "caught": true,
+   "new_failures": [
+    "ENT",
+    "P08"
+   ]
+  },
+  {
+   "test": "property table order",
+   "expected_item": "X19",
+   "caught": true,
+   "new_failures": [
+    "X19"
+   ]
+  },
+  {
+   "test": "synopsis codes removed",
+   "expected_item": "SYN_FRONT",
+   "caught": true,
+   "new_failures": [
+    "SYN_FRONT"
+   ]
+  },
+  {
+   "test": "admin page in public",
+   "expected_item": "X20",
+   "caught": true,
+   "new_failures": [
+    "X20",
+    "XC_PACKET"
+   ]
+  },
+  {
+   "test": "grid box changed",
+   "expected_item": "P07",
+   "caught": true,
+   "new_failures": [
+    "P07"
+   ]
+  },
+  {
+   "test": "synopsis line on a record only an admin-only finding holds",
+   "expected_item": "SYN",
+   "caught": true,
+   "new_failures": [
+    "P02",
+    "SYN",
+    "SYN_FRONT"
+   ]
+  },
+  {
+   "test": "excluded individual named in the synopsis",
+   "expected_item": "X26",
+   "caught": true,
+   "new_failures": [
+    "BLOCKED",
+    "P02",
+    "X26"
+   ]
+  },
+  {
+   "test": "amount received field carried",
+   "expected_item": "X21",
+   "caught": true,
+   "new_failures": [
+    "X21"
+   ]
+  },
+  {
+   "test": "pending placeholder printed as a date",
+   "expected_item": "X22",
+   "caught": true,
+   "new_failures": [
+    "X22"
+   ]
+  },
+  {
+   "test": "name match labeled as the same entity",
+   "expected_item": "X30",
+   "caught": true,
+   "new_failures": [
+    "F:export.housing.hud_owner_agent_names_equal_443_defendants",
+    "X30"
+   ]
+  },
+  {
+   "test": "T28 disposition code dropped",
+   "expected_item": "X31",
+   "caught": true,
+   "new_failures": [
+    "T28",
+    "X31"
+   ]
+  },
+  {
+   "test": "court defendant name in the public edition",
+   "expected_item": "XC_PUBLIC_COURT_NAMES",
+   "caught": true,
+   "new_failures": [
+    "XC_PUBLIC_COURT_NAMES"
+   ]
+  },
+  {
+   "test": "443 record count changed in the synopsis",
+   "expected_item": "XC_SYN",
+   "caught": true,
+   "new_failures": [
+    "P02",
+    "XC_SYN"
+   ]
+  }
+ ],
+ "caught": "20 of 20"
+}

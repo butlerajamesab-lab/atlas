@@ -2,16 +2,17 @@
 """Grade the US housing roll-up bundle against the rollup block of US_HOUSING_FEDERAL_SLICE_KEY (v0.1 or later).
 
 Usage: python3 -I grade_housing_rollup.py <key.json> <rollup_bundle_dir> <slice_dir_pattern> <wa_bundle_dir> [--blocked names.txt] [--json out.json]
+                                       [--sam <SAM extract zip>]   (key v0.6 on: no SAM Number and no excluded person's name may appear)
   slice_dir_pattern holds {st} (lower-case code) and points at each slice's sealed bundle folder.
 
 Every item compares a number or a text in the sealed roll-up with the key, which was written from the roll-up recount
 before the roll-up was built. Exit 0 only when every item passes.
 """
-import hashlib, json, os, re, sys
+import csv, hashlib, io, json, os, re, sys, zipfile
 
 argv = sys.argv[1:]
 opt = {}
-for o in ('--blocked', '--json'):
+for o in ('--blocked', '--json', '--sam'):
     if o in argv:
         i = argv.index(o); opt[o] = argv[i + 1]; del argv[i:i + 2]
 KEYP, RU, PATTERN, WA = argv
@@ -63,6 +64,27 @@ eq('R_CFPB_INDEX', g('U08', f='index_last_updated'), N['cfpb_mortgage_complaints
 gi = [x['required_item'] for x in data['gaps']]
 for i, want in enumerate(RB['gaps_must_name'], 1):
     item(f'R_GAP_{i}', any(want in x for x in gi), want)
+if 'sums_over_members_v0_6' in RB:   # key v0.6 on: HUD exclusions (SAM.gov) and 443 court records (FJC)
+    S6, N6 = RB['sums_over_members_v0_6'], RB['national_and_outside_v0_6']
+    eq('R_SUM_T25', g('U10', 1), S6['T25_hud_exclusions'])
+    eq('R_SUM_T27', g('U11', 1), S6['T27_443_case_records'])
+    sa, fj = N6['sam_hud_exclusions'], N6['fjc_443_case_records']
+    eq('R_SAM_NATIONAL', g('U10', 0), sa['national'])
+    eq('R_SAM_IN', g('U10', 1), sa['in_members'])
+    eq('R_SAM_OUT', g('U10', f='outside_by_sam_state'), sa['outside_members_by_sam_state'])
+    eq('R_SAM_BLANK', g('U10', 3), sa['blank_state'])
+    eq('R_SAM_BLANK_COUNTRY', g('U10', f='no_state_by_country'), sa['blank_state_by_country'])
+    eq('R_FJC_NATIONAL', g('U11', 0), fj['national'])
+    eq('R_FJC_IN', g('U11', 1), fj['in_members'])
+    eq('R_FJC_OUT', g('U11', f='outside_by_district_state'), fj['outside_members_by_district_state'])
+    eq('R_FJC_DOCKETS', g('U11', f='distinct_dockets_national'), fj['distinct_dockets_national'])
+    _gi = [x['required_item'] for x in data['gaps']]
+    for i, want in enumerate(RB['gaps_must_name_v0_6'], 1):
+        item(f'R_GAP_V06_{i}', any(want in x for x in _gi), want)
+    _v = (T.get('U10') or {}).get('value') or [None] * 4
+    item('R_CHECK_T25', None not in _v and _v[1] + _v[2] + _v[3] == _v[0] == sa['national'], f'members {_v[1]} + outside {_v[2]} + blank state {_v[3]} = national {_v[0]} (key {sa["national"]})')
+    _v = (T.get('U11') or {}).get('value') or [None] * 3
+    item('R_CHECK_T27', None not in _v and _v[1] + _v[2] == _v[0] == fj['national'], f'members {_v[1]} + outside districts {_v[2]} = national {_v[0]} (key {fj["national"]})')
 # checks block
 p = T.get('U02', {}).get('value') or [None, None, None]
 item('R_CHECK_T01', p[1] is not None and p[1] + sum(T['U02']['outside_by_state_code'].values()) == p[0] == N['hud_mf_properties']['national'],
@@ -85,7 +107,7 @@ if 'supersedes' in RB:   # key v0.3 on: the roll-up names the roll-up it replace
     item('R_SUPERSEDES', man.get('supersedes') == RB['supersedes'], f"manifest supersedes {man.get('supersedes')!r}; key {RB['supersedes']!r}")
     _pf = {x['jurisdiction']: x['bundle'] for x in man.get('pins', [])}
     _wf = {st: (K['scope']['washington']['folder'] if st == 'WA' else K['per_jurisdiction'][st]['folder']) for st in _pf}
-    item('R_PINS_FOLDERS', _pf == _wf, f"pinned folders equal the key's (v2 slices, Washington {K['scope']['washington']['folder']}); differ: {sorted(k for k in _pf if _pf[k] != _wf.get(k))[:5]}")
+    item('R_PINS_FOLDERS', _pf == _wf, f"pinned folders equal the key's (slices, Washington {K['scope']['washington']['folder']}); differ: {sorted(k for k in _pf if _pf[k] != _wf.get(k))[:5]}")
 item('R_KEY_NAMED', man.get('answer_key') == f"{K['key_id']} v{K['key_version']}", f"manifest answer_key {man.get('answer_key')!r}")
 item('R_NO_ROWS', not data.get('records') and not data.get('findings'), f"{len(data.get('records', []))} records, {len(data.get('findings', []))} findings (the roll-up carries none)")
 syn = rep.get('00-synopsis.md', '')
@@ -116,6 +138,15 @@ for f in data.values():
 _keys(man)
 bad_f = sorted(x for x in names if x in BANF or re.search(r'tenant|complainant|applicant|resident_name', x, re.I))
 item('R_PRIVACY', not bad_f, f'privacy field names carried: {bad_f} ({len(names)} field names read across every data file and the manifest)')
+if '--sam' in opt:   # the roll-up carries no exclusion rows: no SAM Number, and no excluded person's name, may appear anywhere in it
+    with zipfile.ZipFile(opt['--sam']) as _z:
+        _rows = list(csv.DictReader(io.StringIO(_z.read(_z.namelist()[0]).decode('utf-8'), newline='')))
+    _hud = [r for r in _rows if r['Excluding Agency'] == 'HUD']
+    _alltx = '\n'.join(rep.values()) + json.dumps(man) + json.dumps(data)
+    _sn = [r['SAM Number'] for r in _hud if r['SAM Number'] and r['SAM Number'] in _alltx]
+    _pp = [1 for r in _hud if r['Classification'] == 'Individual' and r['First'] and r['Last'] and len(r['Last']) >= 4
+           and re.search(r'\b' + re.escape(f"{r['First']} {r['Last']}") + r'\b', _alltx, re.I)]
+    item('R_NO_PEOPLE', not _sn and not _pp, f'{len(_hud)} HUD exclusion rows read; SAM Numbers found {len(_sn)}; individuals named {len(_pp)} (names not printed)')
 if '--blocked' in opt:
     bl = [l.strip() for l in open(opt['--blocked'], encoding='utf-8') if l.strip()]
     hit = [x for x in bl if x.lower() in alltext.lower()]

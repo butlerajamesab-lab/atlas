@@ -15,10 +15,45 @@ data-pair, data-pid, data-gap) are printed by render_housing_readable.py from th
 import collections, html as _html, json, os, re
 
 
-def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TRAPS, TID):
+def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TRAPS, TID, V05=None):
     cvp = os.path.join(B, XK['file'])
     CVR = json.load(open(cvp, encoding='utf-8')) if os.path.exists(cvp) else []
     FD = {f['definition_id']: f for f in d['findings']}
+    COV_ADD = {}
+    if V05:
+        # Washington key v0.5 (exclusions and federal court cases) adds findings the v0.4 expectations above do not name.
+        # Grader reading, disclosed: the v0.4 lists are extended from key v0.5 itself. An added finding joins the admin list when the
+        # key gives it admin visibility; joins the property sets only when the sealed set's fingerprint equals the key's
+        # property_ids_sha256_16 (sha256 of the sorted IDs joined by '|', first 16 hex) and its size equals the key's count;
+        # its overlap pairs are then read from that pinned set and the key-pinned sets; spot rows may add it only where the
+        # property is in that pinned set; the no-property list gains the key's v0_5 additions in the key's order; and the
+        # coverage line gains the key's T30 counts.
+        import copy as _cp, hashlib as _hl
+        XK = _cp.deepcopy(XK)
+        _ps = {x['finding']: x for x in CVR if x['view'] == 'finding_property_set'}
+        _pinned = {}
+        for kf in V05['findings']:
+            dfn = kf['definition_id']
+            if dfn not in FD: continue
+            if kf.get('visibility') == 'admin' and dfn not in XK['admin_only_findings']: XK['admin_only_findings'].append(dfn)
+            if 'property_ids_sha256_16' in kf:
+                ids = sorted(set(_ps.get(dfn, {}).get('property_ids', [])), key=int)
+                ok = _hl.sha256('|'.join(ids).encode()).hexdigest()[:16] == kf['property_ids_sha256_16'] and len(ids) == kf['properties']
+                XK['finding_property_sets'][dfn] = kf['properties'] if ok else -1
+                if ok: _pinned[dfn] = set(ids)
+        for dfn, ids in _pinned.items():
+            for other in XK['finding_property_sets']:
+                if other == dfn or any(set(o['findings']) == {dfn, other} for o in XK['overlap']): continue
+                oset = _pinned.get(other) or set(_ps.get(other, {}).get('property_ids', []))
+                XK['overlap'].append({'findings': sorted([dfn, other]), 'properties_in_both': len(ids & oset)})
+        XK['findings_touching_no_property'] = list(XK['findings_touching_no_property']) + [k for k in V05['xv'].get('findings_touching_no_property_add', {}) if k in FD]
+        order = [f['definition_id'] for f in d['findings']]
+        for sp in XK['property_view']['spot_rows'].values():
+            add = [dfn for dfn, ids in _pinned.items() if sp['property_id'] in ids]
+            if add and 'in_findings' in sp:
+                # the key's own list keeps its order; an added finding goes after it, in the bundle's finding order
+                sp['in_findings'] = list(sp['in_findings']) + sorted((a for a in add if a not in sp['in_findings']), key=order.index)
+        COV_ADD = {k: v for k, v in V05['xv'].get('T30', {}).items() if k != 'properties'}
     DEF_OF = {f['finding_id']: f['definition_id'] for f in d['findings']}
     ADM_DEF = {f['definition_id'] for f in d['findings'] if f.get('visibility') == 'admin'}
     put('XV_VIEWS', bool(CVR) and set(XK['views_required']) <= {x['view'] for x in CVR}, f"views {sorted({x['view'] for x in CVR})}")
@@ -89,7 +124,8 @@ def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TR
             if k != 'property_id' and k in g and g[k] != v and not (isinstance(v, float) and g[k] is not None and abs(g[k] - v) < 0.005):
                 spbad.append(f'{nm}.{k}: {g[k]!r} vs key {v!r}')
     put('XV_SPOT', not spbad, '; '.join(spbad[:4]) or f"{len(pv['spot_rows'])} spot rows equal the key cell by cell")
-    t24 = totals.get('T24', {}).get('value', {})
+    t24 = dict(totals.get('T24', {}).get('value', {}))
+    t24.update(COV_ADD)   # key v0.5: the T30 coverage rows are printed under the T24 rows
 
     # ---- readable editions
     if readable:
@@ -230,11 +266,14 @@ def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TR
                 if int(pairs.get(f'{id12[dfn]}|{id12[dfn]}', -1)) != v: P['P07'].append(f'{nm} diagonal {dfn[-24:]}')
             pids = re.findall(r"<tr data-pid='(\d+)'>", vs)
             if len(pids) != pv['rows'] or pids != sorted(pids, key=int): X19b.append(f'{nm} property table {len(pids)} rows, order {pids == sorted(pids, key=int)}')
-            ptab = vs[vs.find("<table class='props'>"):]
+            # the property table may carry a width class ('props wide', fourth Washington version); read it either way
+            _m = re.search(r"<table class='props(?: [a-z]+)*'>", vs)
+            ptab = vs[_m.start():] if _m else ''
             phead = re.findall(r'<th>(.*?)</th>', ptab[:ptab.find('</tr>')])
             if not any("HUD&#x27;s published score" in x or "HUD's published score" in x for x in phead): X19b.append(f'{nm} inspection column not named as HUD\'s published score')
             if pub and any('same address' in x for x in phead): X20b.append(f'{nm} prints address columns')
-            _nsd = len([c for c in prows[0]['cells'] if c['visibility'] == 'admin']) if prows else 0   # 2 in Washington, 1 in the national slices
+            # address columns only: key v0.5 adds admin name columns ('same name'), which are not address columns
+            _nsd = len([c for c in prows[0]['cells'] if c['visibility'] == 'admin' and c['vector'].startswith('shared detail (address')]) if prows else 0   # 2 in Washington, 1 in the national slices
             if not pub and sum('same address' in x for x in phead) != _nsd: P['P07'].append(f'{nm} admin address columns {phead}')
             if pub and ADM_DEF and 'left out of this public edition' not in vst: P['P07'].append(f'{nm} does not say what the view leaves out')
             # X17, X18: the section's own prose (text outside the tables, whose cells carry names as the sources list them)

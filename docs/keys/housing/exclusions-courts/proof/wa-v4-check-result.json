@@ -1,0 +1,59 @@
+{
+ "bundle": "Housing, Washington: HUD overlay, Seattle and state records, mortgages, federal exclusions and court cases (fourth version)",
+ "status": "complete",
+ "unmet": [],
+ "checks": {
+  "1": {
+   "pass": true,
+   "detail": "43 of 43 documents checked against their bytes; missing []; mismatched []; layout []"
+  },
+  "2": {
+   "pass": true,
+   "detail": "28 quotes; orphan 0; id does not recompute 0"
+  },
+  "3": {
+   "pass": true,
+   "detail": "12 findings bound; 460 cross-vector rows bound"
+  },
+  "4": {
+   "pass": true,
+   "detail": "status, kind, domain, count_unit, not_shown on every finding"
+  },
+  "5": {
+   "pass": true,
+   "detail": "0 contradictions; single-document []"
+  },
+  "6": {
+   "pass": true,
+   "detail": "20 gaps; without blocks []"
+  },
+  "7": {
+   "pass": true,
+   "detail": "857 fact lines; uncited []; unresolved []"
+  },
+  "8": {
+   "pass": true,
+   "detail": "none found, including inside published record fields"
+  },
+  "9": {
+   "pass": true,
+   "detail": "119 names checked; 0 found"
+  },
+  "10": {
+   "pass": true,
+   "detail": "22 law rows; incomplete []"
+  },
+  "11": {
+   "pass": true,
+   "detail": "19 files match; seal 298293e379823001baea1b848149652580e0b3be044fd8f6f73139bc29273387"
+  },
+  "12": {
+   "pass": true,
+   "detail": "2 flags raised; not shown []"
+  }
+ },
+ "flags_raised": [
+  "source_not_reached:county_assessor_parcels",
+  "source_refuses_scripted_read"
+ ]
+}

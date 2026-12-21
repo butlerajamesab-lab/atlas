@@ -1,0 +1,1696 @@
+{
+ "files": {
+  "contracts_at_properties": 24303,
+  "hud_rows": 2459,
+  "hud_rows_blank_state": 9,
+  "hud_rows_blank_state_by_country": {
+   "CAN": 1,
+   "PRI": 8
+  },
+  "mf_properties": 23621,
+  "national_award_rows_by_contract": 26552,
+  "sam_distinct_uei": 38485,
+  "sam_org_name_keys": 27673,
+  "sam_rows": 169833,
+  "wa_award_rows": 489
+ },
+ "states": {
+  "AK": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 31,
+   "award_records": 91,
+   "awards_without_uei": 0,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 10,
+    "Individual": 9
+   },
+   "hud_by_program": {
+    "NonProcurement": 16,
+    "Reciprocal": 3
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 17,
+    "Ineligible (Proceedings Pending)": 2
+   },
+   "hud_exclusions": 19,
+   "hud_firm_names_fingerprint": "51b9e780d4ed4e95",
+   "hud_firm_or_entity_names": 10,
+   "hud_termination_indefinite": 19,
+   "hud_with_uei": 10,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 65,
+   "properties": 75,
+   "recipient_ueis": 55,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "AL": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 123,
+   "award_records": 470,
+   "awards_without_uei": 15,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 4,
+    "Individual": 20,
+    "Special Entity Designation": 1
+   },
+   "hud_by_program": {
+    "NonProcurement": 1,
+    "Reciprocal": 24
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 21,
+    "Ineligible (Proceedings Pending)": 4
+   },
+   "hud_exclusions": 25,
+   "hud_firm_names_fingerprint": "c5c1600e8fd6b85f",
+   "hud_firm_or_entity_names": 5,
+   "hud_termination_indefinite": 25,
+   "hud_with_uei": 5,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 378,
+   "properties": 399,
+   "recipient_ueis": 347,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "AR": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 113,
+   "award_records": 398,
+   "awards_without_uei": 11,
+   "hud_active_date_blank": 1,
+   "hud_by_classification": {
+    "Firm": 3,
+    "Individual": 12
+   },
+   "hud_by_program": {
+    "NonProcurement": 9,
+    "Reciprocal": 6
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 12,
+    "Ineligible (Proceedings Pending)": 2,
+    "Voluntary Exclusion": 1
+   },
+   "hud_exclusions": 15,
+   "hud_firm_names_fingerprint": "b06dde07a09476a1",
+   "hud_firm_or_entity_names": 3,
+   "hud_termination_indefinite": 15,
+   "hud_with_uei": 3,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 338,
+   "properties": 341,
+   "recipient_ueis": 321,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "AZ": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 65,
+   "award_records": 201,
+   "awards_without_uei": 2,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 2,
+    "Individual": 11
+   },
+   "hud_by_program": {
+    "NonProcurement": 2,
+    "Reciprocal": 11
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 12,
+    "Ineligible (Proceedings Pending)": 1
+   },
+   "hud_exclusions": 13,
+   "hud_firm_names_fingerprint": "8c8c91b10775f156",
+   "hud_firm_or_entity_names": 2,
+   "hud_termination_indefinite": 13,
+   "hud_with_uei": 2,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 188,
+   "properties": 202,
+   "recipient_ueis": 165,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "CA": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 340,
+   "award_records": 2168,
+   "awards_without_uei": 19,
+   "hud_active_date_blank": 16,
+   "hud_by_classification": {
+    "Firm": 31,
+    "Individual": 269,
+    "Special Entity Designation": 6
+   },
+   "hud_by_program": {
+    "NonProcurement": 39,
+    "Reciprocal": 267
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 5,
+    "Ineligible (Proceedings Completed)": 212,
+    "Ineligible (Proceedings Pending)": 64,
+    "Prohibition/Restriction": 16,
+    "Voluntary Exclusion": 9
+   },
+   "hud_exclusions": 306,
+   "hud_firm_names_fingerprint": "6817d8217287ed81",
+   "hud_firm_or_entity_names": 37,
+   "hud_termination_indefinite": 293,
+   "hud_with_uei": 35,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 1666,
+   "properties": 1788,
+   "recipient_ueis": 1602,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "CO": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 142,
+   "award_records": 381,
+   "awards_without_uei": 16,
+   "hud_active_date_blank": 6,
+   "hud_by_classification": {
+    "Firm": 20,
+    "Individual": 30,
+    "Special Entity Designation": 2
+   },
+   "hud_by_program": {
+    "NonProcurement": 36,
+    "Reciprocal": 16
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 39,
+    "Ineligible (Proceedings Pending)": 7,
+    "Prohibition/Restriction": 6
+   },
+   "hud_exclusions": 52,
+   "hud_firm_names_fingerprint": "e39590be9bc8733a",
+   "hud_firm_or_entity_names": 22,
+   "hud_termination_indefinite": 51,
+   "hud_with_uei": 22,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 316,
+   "properties": 343,
+   "recipient_ueis": 287,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "CT": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 138,
+   "award_records": 452,
+   "awards_without_uei": 15,
+   "hud_active_date_blank": 3,
+   "hud_by_classification": {
+    "Firm": 11,
+    "Individual": 34,
+    "Special Entity Designation": 8
+   },
+   "hud_by_program": {
+    "NonProcurement": 5,
+    "Reciprocal": 48
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 33,
+    "Ineligible (Proceedings Pending)": 16,
+    "Prohibition/Restriction": 3
+   },
+   "hud_exclusions": 53,
+   "hud_firm_names_fingerprint": "9f395eb0a703970d",
+   "hud_firm_or_entity_names": 19,
+   "hud_termination_indefinite": 51,
+   "hud_with_uei": 19,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 396,
+   "properties": 409,
+   "recipient_ueis": 350,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "DC": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 56,
+   "award_records": 119,
+   "awards_without_uei": 14,
+   "hud_active_date_blank": 9,
+   "hud_by_classification": {
+    "Firm": 8,
+    "Individual": 11
+   },
+   "hud_by_program": {
+    "NonProcurement": 12,
+    "Reciprocal": 7
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 3,
+    "Ineligible (Proceedings Pending)": 6,
+    "Prohibition/Restriction": 9,
+    "Voluntary Exclusion": 1
+   },
+   "hud_exclusions": 19,
+   "hud_firm_names_fingerprint": "f6c6d69645607bc0",
+   "hud_firm_or_entity_names": 8,
+   "hud_termination_indefinite": 19,
+   "hud_with_uei": 8,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 99,
+   "properties": 100,
+   "recipient_ueis": 84,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "DE": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 50,
+   "award_records": 106,
+   "awards_without_uei": 3,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 3,
+    "Individual": 5
+   },
+   "hud_by_program": {
+    "NonProcurement": 3,
+    "Reciprocal": 5
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 3,
+    "Prohibition/Restriction": 3,
+    "Voluntary Exclusion": 1
+   },
+   "hud_exclusions": 8,
+   "hud_firm_names_fingerprint": "bef703e064aac447",
+   "hud_firm_or_entity_names": 3,
+   "hud_termination_indefinite": 5,
+   "hud_with_uei": 3,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 122,
+   "properties": 126,
+   "recipient_ueis": 82,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "FL": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 167,
+   "award_records": 807,
+   "awards_without_uei": 25,
+   "hud_active_date_blank": 3,
+   "hud_by_classification": {
+    "Firm": 19,
+    "Individual": 162,
+    "Special Entity Designation": 44
+   },
+   "hud_by_program": {
+    "NonProcurement": 15,
+    "Reciprocal": 210
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 5,
+    "Ineligible (Proceedings Completed)": 174,
+    "Ineligible (Proceedings Pending)": 43,
+    "Prohibition/Restriction": 1,
+    "Voluntary Exclusion": 2
+   },
+   "hud_exclusions": 225,
+   "hud_firm_names_fingerprint": "1120ac2c310eecb0",
+   "hud_firm_or_entity_names": 63,
+   "hud_termination_indefinite": 216,
+   "hud_with_uei": 62,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 654,
+   "properties": 688,
+   "recipient_ueis": 620,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "GA": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 231,
+   "award_records": 683,
+   "awards_without_uei": 32,
+   "hud_active_date_blank": 5,
+   "hud_by_classification": {
+    "Firm": 17,
+    "Individual": 53,
+    "Special Entity Designation": 1
+   },
+   "hud_by_program": {
+    "NonProcurement": 22,
+    "Reciprocal": 49
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 5,
+    "Ineligible (Proceedings Completed)": 38,
+    "Ineligible (Proceedings Pending)": 16,
+    "Prohibition/Restriction": 10,
+    "Voluntary Exclusion": 2
+   },
+   "hud_exclusions": 71,
+   "hud_firm_names_fingerprint": "cb63c3159e44dbe3",
+   "hud_firm_or_entity_names": 18,
+   "hud_termination_indefinite": 66,
+   "hud_with_uei": 17,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 584,
+   "properties": 624,
+   "recipient_ueis": 474,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "GU": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 1,
+   "award_records": 2,
+   "awards_without_uei": 0,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 1
+   },
+   "hud_by_program": {
+    "Reciprocal": 1
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Pending)": 1
+   },
+   "hud_exclusions": 1,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 1,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 1,
+   "properties": 1,
+   "recipient_ueis": 1,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "HI": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 25,
+   "award_records": 130,
+   "awards_without_uei": 1,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {},
+   "hud_by_program": {},
+   "hud_by_type": {},
+   "hud_exclusions": 0,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 0,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 97,
+   "properties": 105,
+   "recipient_ueis": 93,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "IA": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 89,
+   "award_records": 284,
+   "awards_without_uei": 14,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 1,
+    "Individual": 3
+   },
+   "hud_by_program": {
+    "Reciprocal": 4
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 2,
+    "Ineligible (Proceedings Pending)": 2
+   },
+   "hud_exclusions": 4,
+   "hud_firm_names_fingerprint": "f9d2bf51721a9936",
+   "hud_firm_or_entity_names": 1,
+   "hud_termination_indefinite": 4,
+   "hud_with_uei": 1,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 244,
+   "properties": 259,
+   "recipient_ueis": 227,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "ID": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 39,
+   "award_records": 149,
+   "awards_without_uei": 11,
+   "hud_active_date_blank": 4,
+   "hud_by_classification": {
+    "Firm": 4,
+    "Individual": 2
+   },
+   "hud_by_program": {
+    "NonProcurement": 6
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 6
+   },
+   "hud_exclusions": 6,
+   "hud_firm_names_fingerprint": "321196715b3bb55a",
+   "hud_firm_or_entity_names": 4,
+   "hud_termination_indefinite": 6,
+   "hud_with_uei": 4,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 95,
+   "properties": 131,
+   "recipient_ueis": 88,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "IL": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 287,
+   "award_records": 1047,
+   "awards_without_uei": 54,
+   "hud_active_date_blank": 11,
+   "hud_by_classification": {
+    "Firm": 15,
+    "Individual": 127,
+    "Special Entity Designation": 10
+   },
+   "hud_by_program": {
+    "NonProcurement": 14,
+    "Reciprocal": 138
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 10,
+    "Ineligible (Proceedings Completed)": 77,
+    "Ineligible (Proceedings Pending)": 52,
+    "Prohibition/Restriction": 10,
+    "Voluntary Exclusion": 3
+   },
+   "hud_exclusions": 152,
+   "hud_firm_names_fingerprint": "b268551f514bdcd8",
+   "hud_firm_or_entity_names": 25,
+   "hud_termination_indefinite": 140,
+   "hud_with_uei": 25,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 886,
+   "properties": 936,
+   "recipient_ueis": 783,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "IN": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 122,
+   "award_records": 602,
+   "awards_without_uei": 34,
+   "hud_active_date_blank": 1,
+   "hud_by_classification": {
+    "Firm": 5,
+    "Individual": 19,
+    "Special Entity Designation": 2
+   },
+   "hud_by_program": {
+    "NonProcurement": 7,
+    "Reciprocal": 19
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 3,
+    "Ineligible (Proceedings Completed)": 12,
+    "Ineligible (Proceedings Pending)": 11
+   },
+   "hud_exclusions": 26,
+   "hud_firm_names_fingerprint": "af33445b7a6e46dc",
+   "hud_firm_or_entity_names": 7,
+   "hud_termination_indefinite": 23,
+   "hud_with_uei": 7,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 460,
+   "properties": 491,
+   "recipient_ueis": 425,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "KS": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 110,
+   "award_records": 294,
+   "awards_without_uei": 4,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 17,
+    "Individual": 17,
+    "Special Entity Designation": 8
+   },
+   "hud_by_program": {
+    "NonProcurement": 7,
+    "Reciprocal": 35
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 2,
+    "Ineligible (Proceedings Completed)": 12,
+    "Ineligible (Proceedings Pending)": 20,
+    "Voluntary Exclusion": 8
+   },
+   "hud_exclusions": 42,
+   "hud_firm_names_fingerprint": "760001eb253155e4",
+   "hud_firm_or_entity_names": 25,
+   "hud_termination_indefinite": 40,
+   "hud_with_uei": 25,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 265,
+   "properties": 274,
+   "recipient_ueis": 251,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "KY": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 144,
+   "award_records": 568,
+   "awards_without_uei": 35,
+   "hud_active_date_blank": 4,
+   "hud_by_classification": {
+    "Firm": 1,
+    "Individual": 17
+   },
+   "hud_by_program": {
+    "NonProcurement": 4,
+    "Reciprocal": 14
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 3,
+    "Ineligible (Proceedings Completed)": 6,
+    "Ineligible (Proceedings Pending)": 5,
+    "Prohibition/Restriction": 4
+   },
+   "hud_exclusions": 18,
+   "hud_firm_names_fingerprint": "2c42d11e0c70b853",
+   "hud_firm_or_entity_names": 1,
+   "hud_termination_indefinite": 15,
+   "hud_with_uei": 1,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 471,
+   "properties": 484,
+   "recipient_ueis": 416,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "LA": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 101,
+   "award_records": 352,
+   "awards_without_uei": 21,
+   "hud_active_date_blank": 2,
+   "hud_by_classification": {
+    "Firm": 6,
+    "Individual": 16,
+    "Special Entity Designation": 4
+   },
+   "hud_by_program": {
+    "NonProcurement": 3,
+    "Reciprocal": 23
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 2,
+    "Ineligible (Proceedings Completed)": 7,
+    "Ineligible (Proceedings Pending)": 15,
+    "Prohibition/Restriction": 2
+   },
+   "hud_exclusions": 26,
+   "hud_firm_names_fingerprint": "4d0762933d8d3e7a",
+   "hud_firm_or_entity_names": 10,
+   "hud_termination_indefinite": 21,
+   "hud_with_uei": 8,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 331,
+   "properties": 339,
+   "recipient_ueis": 276,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MA": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 228,
+   "award_records": 1025,
+   "awards_without_uei": 23,
+   "hud_active_date_blank": 3,
+   "hud_by_classification": {
+    "Firm": 4,
+    "Individual": 42,
+    "Special Entity Designation": 1
+   },
+   "hud_by_program": {
+    "NonProcurement": 11,
+    "Reciprocal": 36
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 26,
+    "Ineligible (Proceedings Pending)": 17,
+    "Prohibition/Restriction": 3
+   },
+   "hud_exclusions": 47,
+   "hud_firm_names_fingerprint": "9714e4fb12db4b1a",
+   "hud_firm_or_entity_names": 5,
+   "hud_termination_indefinite": 45,
+   "hud_with_uei": 5,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 852,
+   "properties": 874,
+   "recipient_ueis": 755,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MD": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 163,
+   "award_records": 552,
+   "awards_without_uei": 44,
+   "hud_active_date_blank": 8,
+   "hud_by_classification": {
+    "Firm": 25,
+    "Individual": 47,
+    "Special Entity Designation": 2
+   },
+   "hud_by_program": {
+    "NonProcurement": 18,
+    "Procurement": 1,
+    "Reciprocal": 55
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 54,
+    "Ineligible (Proceedings Pending)": 14,
+    "Prohibition/Restriction": 5
+   },
+   "hud_exclusions": 74,
+   "hud_firm_names_fingerprint": "a471637401e5cb6c",
+   "hud_firm_or_entity_names": 27,
+   "hud_termination_indefinite": 73,
+   "hud_with_uei": 26,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 484,
+   "properties": 500,
+   "recipient_ueis": 367,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "ME": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 86,
+   "award_records": 321,
+   "awards_without_uei": 7,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 2
+   },
+   "hud_by_program": {
+    "Reciprocal": 2
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 2
+   },
+   "hud_exclusions": 2,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 1,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 263,
+   "properties": 293,
+   "recipient_ueis": 242,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MI": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 167,
+   "award_records": 771,
+   "awards_without_uei": 22,
+   "hud_active_date_blank": 7,
+   "hud_by_classification": {
+    "Firm": 3,
+    "Individual": 28,
+    "Special Entity Designation": 4
+   },
+   "hud_by_program": {
+    "NonProcurement": 7,
+    "Reciprocal": 28
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 2,
+    "Ineligible (Proceedings Completed)": 16,
+    "Ineligible (Proceedings Pending)": 6,
+    "Prohibition/Restriction": 7,
+    "Voluntary Exclusion": 4
+   },
+   "hud_exclusions": 35,
+   "hud_firm_names_fingerprint": "6b07acafeb00364e",
+   "hud_firm_or_entity_names": 7,
+   "hud_termination_indefinite": 33,
+   "hud_with_uei": 7,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 697,
+   "properties": 705,
+   "recipient_ueis": 631,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MN": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 174,
+   "award_records": 739,
+   "awards_without_uei": 30,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 14,
+    "Individual": 15,
+    "Special Entity Designation": 1
+   },
+   "hud_by_program": {
+    "NonProcurement": 10,
+    "Reciprocal": 20
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 26,
+    "Ineligible (Proceedings Pending)": 4
+   },
+   "hud_exclusions": 30,
+   "hud_firm_names_fingerprint": "a31181032fe17b3a",
+   "hud_firm_or_entity_names": 15,
+   "hud_termination_indefinite": 30,
+   "hud_with_uei": 13,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 645,
+   "properties": 693,
+   "recipient_ueis": 549,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MO": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 146,
+   "award_records": 600,
+   "awards_without_uei": 42,
+   "hud_active_date_blank": 9,
+   "hud_by_classification": {
+    "Firm": 17,
+    "Individual": 32,
+    "Special Entity Designation": 1
+   },
+   "hud_by_program": {
+    "NonProcurement": 22,
+    "Reciprocal": 28
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 29,
+    "Ineligible (Proceedings Pending)": 16,
+    "Prohibition/Restriction": 2,
+    "Voluntary Exclusion": 2
+   },
+   "hud_exclusions": 50,
+   "hud_firm_names_fingerprint": "2a1c990cf21260de",
+   "hud_firm_or_entity_names": 18,
+   "hud_termination_indefinite": 49,
+   "hud_with_uei": 17,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 482,
+   "properties": 489,
+   "recipient_ueis": 425,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MP": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 1,
+   "award_records": 4,
+   "awards_without_uei": 0,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {},
+   "hud_by_program": {},
+   "hud_by_type": {},
+   "hud_exclusions": 0,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 0,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 1,
+   "properties": 4,
+   "recipient_ueis": 1,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MS": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 81,
+   "award_records": 396,
+   "awards_without_uei": 28,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 2
+   },
+   "hud_by_program": {
+    "Reciprocal": 2
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Pending)": 2
+   },
+   "hud_exclusions": 2,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 2,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 313,
+   "properties": 346,
+   "recipient_ueis": 287,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "MT": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 46,
+   "award_records": 129,
+   "awards_without_uei": 1,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 3,
+    "Individual": 5
+   },
+   "hud_by_program": {
+    "NonProcurement": 4,
+    "Reciprocal": 4
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 2,
+    "Ineligible (Proceedings Completed)": 6
+   },
+   "hud_exclusions": 8,
+   "hud_firm_names_fingerprint": "836a8d925cbaf83a",
+   "hud_firm_or_entity_names": 3,
+   "hud_termination_indefinite": 6,
+   "hud_with_uei": 2,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 107,
+   "properties": 117,
+   "recipient_ueis": 104,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "NC": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 145,
+   "award_records": 1023,
+   "awards_without_uei": 31,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 9,
+    "Individual": 61,
+    "Special Entity Designation": 1
+   },
+   "hud_by_program": {
+    "NonProcurement": 2,
+    "Reciprocal": 69
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 4,
+    "Ineligible (Proceedings Completed)": 56,
+    "Ineligible (Proceedings Pending)": 10,
+    "Voluntary Exclusion": 1
+   },
+   "hud_exclusions": 71,
+   "hud_firm_names_fingerprint": "898627428361df32",
+   "hud_firm_or_entity_names": 10,
+   "hud_termination_indefinite": 54,
+   "hud_with_uei": 6,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 895,
+   "properties": 911,
+   "recipient_ueis": 771,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "ND": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 40,
+   "award_records": 118,
+   "awards_without_uei": 0,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 3
+   },
+   "hud_by_program": {
+    "NonProcurement": 1,
+    "Reciprocal": 2
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Pending)": 2,
+    "Voluntary Exclusion": 1
+   },
+   "hud_exclusions": 3,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 3,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 78,
+   "properties": 103,
+   "recipient_ueis": 74,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "NE": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 103,
+   "award_records": 239,
+   "awards_without_uei": 10,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 6,
+    "Individual": 10
+   },
+   "hud_by_program": {
+    "NonProcurement": 7,
+    "Reciprocal": 9
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 10,
+    "Ineligible (Proceedings Pending)": 6
+   },
+   "hud_exclusions": 16,
+   "hud_firm_names_fingerprint": "6e3676f7f14d8a16",
+   "hud_firm_or_entity_names": 6,
+   "hud_termination_indefinite": 15,
+   "hud_with_uei": 6,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 199,
+   "properties": 213,
+   "recipient_ueis": 180,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "NH": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 67,
+   "award_records": 220,
+   "awards_without_uei": 4,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 1
+   },
+   "hud_by_program": {
+    "Reciprocal": 1
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Pending)": 1
+   },
+   "hud_exclusions": 1,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 1,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 217,
+   "properties": 241,
+   "recipient_ueis": 155,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "NJ": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 242,
+   "award_records": 681,
+   "awards_without_uei": 13,
+   "hud_active_date_blank": 11,
+   "hud_by_classification": {
+    "Firm": 19,
+    "Individual": 119,
+    "Special Entity Designation": 5
+   },
+   "hud_by_program": {
+    "NonProcurement": 14,
+    "Reciprocal": 129
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 14,
+    "Ineligible (Proceedings Completed)": 81,
+    "Ineligible (Proceedings Pending)": 37,
+    "Prohibition/Restriction": 11
+   },
+   "hud_exclusions": 143,
+   "hud_firm_names_fingerprint": "bd76c85764285985",
+   "hud_firm_or_entity_names": 24,
+   "hud_termination_indefinite": 117,
+   "hud_with_uei": 23,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 649,
+   "properties": 682,
+   "recipient_ueis": 541,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "NM": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 34,
+   "award_records": 152,
+   "awards_without_uei": 9,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 1,
+    "Individual": 2
+   },
+   "hud_by_program": {
+    "NonProcurement": 1,
+    "Reciprocal": 2
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 2,
+    "Ineligible (Proceedings Pending)": 1
+   },
+   "hud_exclusions": 3,
+   "hud_firm_names_fingerprint": "dd84b5ae0a11425e",
+   "hud_firm_or_entity_names": 1,
+   "hud_termination_indefinite": 3,
+   "hud_with_uei": 1,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 127,
+   "properties": 135,
+   "recipient_ueis": 109,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "NV": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 24,
+   "award_records": 64,
+   "awards_without_uei": 1,
+   "hud_active_date_blank": 1,
+   "hud_by_classification": {
+    "Firm": 4,
+    "Individual": 13
+   },
+   "hud_by_program": {
+    "NonProcurement": 1,
+    "Reciprocal": 16
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 7,
+    "Ineligible (Proceedings Pending)": 5,
+    "Prohibition/Restriction": 1,
+    "Voluntary Exclusion": 4
+   },
+   "hud_exclusions": 17,
+   "hud_firm_names_fingerprint": "ee01c3cd96307a8b",
+   "hud_firm_or_entity_names": 4,
+   "hud_termination_indefinite": 17,
+   "hud_with_uei": 3,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 64,
+   "properties": 65,
+   "recipient_ueis": 54,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "NY": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 403,
+   "award_records": 1606,
+   "awards_without_uei": 52,
+   "hud_active_date_blank": 4,
+   "hud_by_classification": {
+    "Firm": 82,
+    "Individual": 224,
+    "Special Entity Designation": 14
+   },
+   "hud_by_program": {
+    "NonProcurement": 14,
+    "Reciprocal": 306
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 50,
+    "Ineligible (Proceedings Completed)": 183,
+    "Ineligible (Proceedings Pending)": 73,
+    "Prohibition/Restriction": 5,
+    "Voluntary Exclusion": 9
+   },
+   "hud_exclusions": 320,
+   "hud_firm_names_fingerprint": "5ee9fa270efbc06d",
+   "hud_firm_or_entity_names": 96,
+   "hud_termination_indefinite": 231,
+   "hud_with_uei": 79,
+   "name_hits_fingerprint": "56521dca689756d4",
+   "owner_org_name_equal_excluded_org": 1,
+   "owner_org_names": 1310,
+   "properties": 1341,
+   "recipient_ueis": 1213,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "OH": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 332,
+   "award_records": 1459,
+   "awards_without_uei": 62,
+   "hud_active_date_blank": 5,
+   "hud_by_classification": {
+    "Firm": 15,
+    "Individual": 61,
+    "Special Entity Designation": 3
+   },
+   "hud_by_program": {
+    "NonProcurement": 10,
+    "Reciprocal": 69
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 5,
+    "Ineligible (Proceedings Completed)": 33,
+    "Ineligible (Proceedings Pending)": 30,
+    "Prohibition/Restriction": 5,
+    "Voluntary Exclusion": 6
+   },
+   "hud_exclusions": 79,
+   "hud_firm_names_fingerprint": "106b946dee222534",
+   "hud_firm_or_entity_names": 18,
+   "hud_termination_indefinite": 71,
+   "hud_with_uei": 18,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 1337,
+   "properties": 1385,
+   "recipient_ueis": 1153,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "OK": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 72,
+   "award_records": 292,
+   "awards_without_uei": 12,
+   "hud_active_date_blank": 2,
+   "hud_by_classification": {
+    "Firm": 7,
+    "Individual": 18
+   },
+   "hud_by_program": {
+    "NonProcurement": 12,
+    "Reciprocal": 13
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 18,
+    "Ineligible (Proceedings Pending)": 5,
+    "Prohibition/Restriction": 2
+   },
+   "hud_exclusions": 25,
+   "hud_firm_names_fingerprint": "4313f77e45818020",
+   "hud_firm_or_entity_names": 7,
+   "hud_termination_indefinite": 25,
+   "hud_with_uei": 7,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 257,
+   "properties": 262,
+   "recipient_ueis": 236,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "OR": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 82,
+   "award_records": 379,
+   "awards_without_uei": 22,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 9
+   },
+   "hud_by_program": {
+    "NonProcurement": 4,
+    "Reciprocal": 5
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 7,
+    "Ineligible (Proceedings Pending)": 1
+   },
+   "hud_exclusions": 9,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 8,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 308,
+   "properties": 328,
+   "recipient_ueis": 269,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "PA": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 303,
+   "award_records": 1093,
+   "awards_without_uei": 33,
+   "hud_active_date_blank": 1,
+   "hud_by_classification": {
+    "Firm": 18,
+    "Individual": 68,
+    "Special Entity Designation": 4
+   },
+   "hud_by_program": {
+    "NonProcurement": 4,
+    "Reciprocal": 86
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 5,
+    "Ineligible (Proceedings Completed)": 53,
+    "Ineligible (Proceedings Pending)": 26,
+    "Prohibition/Restriction": 1,
+    "Voluntary Exclusion": 5
+   },
+   "hud_exclusions": 90,
+   "hud_firm_names_fingerprint": "1d63a392f23d07ac",
+   "hud_firm_or_entity_names": 22,
+   "hud_termination_indefinite": 73,
+   "hud_with_uei": 21,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 1000,
+   "properties": 1047,
+   "recipient_ueis": 862,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "PR": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 43,
+   "award_records": 209,
+   "awards_without_uei": 7,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 1
+   },
+   "hud_by_program": {
+    "Reciprocal": 1
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 1
+   },
+   "hud_exclusions": 1,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 0,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 183,
+   "properties": 196,
+   "recipient_ueis": 169,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "RI": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 76,
+   "award_records": 315,
+   "awards_without_uei": 11,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 16,
+    "Special Entity Designation": 3
+   },
+   "hud_by_program": {
+    "Reciprocal": 19
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 2,
+    "Ineligible (Proceedings Completed)": 1,
+    "Ineligible (Proceedings Pending)": 16
+   },
+   "hud_exclusions": 19,
+   "hud_firm_names_fingerprint": "9f486091b028dd98",
+   "hud_firm_or_entity_names": 3,
+   "hud_termination_indefinite": 17,
+   "hud_with_uei": 3,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 247,
+   "properties": 250,
+   "recipient_ueis": 221,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "SC": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 105,
+   "award_records": 494,
+   "awards_without_uei": 25,
+   "hud_active_date_blank": 2,
+   "hud_by_classification": {
+    "Firm": 4,
+    "Individual": 17
+   },
+   "hud_by_program": {
+    "NonProcurement": 2,
+    "Reciprocal": 19
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 17,
+    "Ineligible (Proceedings Pending)": 2,
+    "Prohibition/Restriction": 1,
+    "Voluntary Exclusion": 1
+   },
+   "hud_exclusions": 21,
+   "hud_firm_names_fingerprint": "c0bb83c92097bed4",
+   "hud_firm_or_entity_names": 4,
+   "hud_termination_indefinite": 20,
+   "hud_with_uei": 4,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 381,
+   "properties": 402,
+   "recipient_ueis": 349,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "SD": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 72,
+   "award_records": 217,
+   "awards_without_uei": 3,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 5
+   },
+   "hud_by_program": {
+    "Reciprocal": 5
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 1,
+    "Ineligible (Proceedings Pending)": 3
+   },
+   "hud_exclusions": 5,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 4,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 167,
+   "properties": 187,
+   "recipient_ueis": 153,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "TN": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 153,
+   "award_records": 732,
+   "awards_without_uei": 44,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 2,
+    "Individual": 21
+   },
+   "hud_by_program": {
+    "NonProcurement": 4,
+    "Reciprocal": 19
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 13,
+    "Ineligible (Proceedings Pending)": 6,
+    "Voluntary Exclusion": 3
+   },
+   "hud_exclusions": 23,
+   "hud_firm_names_fingerprint": "aa1f72849be5c776",
+   "hud_firm_or_entity_names": 2,
+   "hud_termination_indefinite": 20,
+   "hud_with_uei": 2,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 551,
+   "properties": 604,
+   "recipient_ueis": 484,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "TX": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 284,
+   "award_records": 1039,
+   "awards_without_uei": 61,
+   "hud_active_date_blank": 6,
+   "hud_by_classification": {
+    "Firm": 22,
+    "Individual": 133,
+    "Special Entity Designation": 3
+   },
+   "hud_by_program": {
+    "NonProcurement": 29,
+    "Reciprocal": 129
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 8,
+    "Ineligible (Proceedings Completed)": 99,
+    "Ineligible (Proceedings Pending)": 42,
+    "Prohibition/Restriction": 5,
+    "Voluntary Exclusion": 4
+   },
+   "hud_exclusions": 158,
+   "hud_firm_names_fingerprint": "22c2bfd25e3ccdd2",
+   "hud_firm_or_entity_names": 25,
+   "hud_termination_indefinite": 148,
+   "hud_with_uei": 24,
+   "name_hits_fingerprint": "8006d41f7fce878b",
+   "owner_org_name_equal_excluded_org": 1,
+   "owner_org_names": 947,
+   "properties": 1005,
+   "recipient_ueis": 764,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "UT": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 28,
+   "award_records": 132,
+   "awards_without_uei": 7,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 3,
+    "Individual": 9
+   },
+   "hud_by_program": {
+    "NonProcurement": 7,
+    "Reciprocal": 5
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 10,
+    "Ineligible (Proceedings Pending)": 1
+   },
+   "hud_exclusions": 12,
+   "hud_firm_names_fingerprint": "75ab057f4e9c9f6c",
+   "hud_firm_or_entity_names": 3,
+   "hud_termination_indefinite": 11,
+   "hud_with_uei": 3,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 103,
+   "properties": 106,
+   "recipient_ueis": 95,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "VA": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 177,
+   "award_records": 519,
+   "awards_without_uei": 10,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 7,
+    "Individual": 27,
+    "Special Entity Designation": 1
+   },
+   "hud_by_program": {
+    "NonProcurement": 6,
+    "Reciprocal": 29
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 2,
+    "Ineligible (Proceedings Completed)": 21,
+    "Ineligible (Proceedings Pending)": 12
+   },
+   "hud_exclusions": 35,
+   "hud_firm_names_fingerprint": "f3f9c48382bd882f",
+   "hud_firm_or_entity_names": 8,
+   "hud_termination_indefinite": 34,
+   "hud_with_uei": 7,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 463,
+   "properties": 469,
+   "recipient_ueis": 409,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "VI": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 8,
+   "award_records": 22,
+   "awards_without_uei": 0,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 1,
+    "Individual": 3,
+    "Special Entity Designation": 2
+   },
+   "hud_by_program": {
+    "Reciprocal": 6
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Pending)": 6
+   },
+   "hud_exclusions": 6,
+   "hud_firm_names_fingerprint": "a2113a94db9eee39",
+   "hud_firm_or_entity_names": 3,
+   "hud_termination_indefinite": 6,
+   "hud_with_uei": 3,
+   "name_hits_fingerprint": "fc714a8e254f646a",
+   "owner_org_name_equal_excluded_org": 1,
+   "owner_org_names": 17,
+   "properties": 20,
+   "recipient_ueis": 17,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "VT": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 45,
+   "award_records": 177,
+   "awards_without_uei": 3,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {},
+   "hud_by_program": {},
+   "hud_by_type": {},
+   "hud_exclusions": 0,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 0,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 136,
+   "properties": 148,
+   "recipient_ueis": 124,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "WA": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 125,
+   "award_records": 489,
+   "awards_without_uei": 28,
+   "hud_active_date_blank": 2,
+   "hud_by_classification": {
+    "Firm": 5,
+    "Individual": 12
+   },
+   "hud_by_program": {
+    "NonProcurement": 11,
+    "Reciprocal": 6
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 11,
+    "Ineligible (Proceedings Pending)": 4,
+    "Prohibition/Restriction": 2
+   },
+   "hud_exclusions": 17,
+   "hud_firm_names_fingerprint": "560bf8453a716c82",
+   "hud_firm_or_entity_names": 5,
+   "hud_termination_indefinite": 17,
+   "hud_with_uei": 5,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 375,
+   "properties": 431,
+   "recipient_ueis": 339,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "WI": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 190,
+   "award_records": 732,
+   "awards_without_uei": 61,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Firm": 1,
+    "Individual": 13
+   },
+   "hud_by_program": {
+    "Reciprocal": 14
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Completed)": 9,
+    "Ineligible (Proceedings Pending)": 5
+   },
+   "hud_exclusions": 14,
+   "hud_firm_names_fingerprint": "2dc20e9f3f6682b4",
+   "hud_firm_or_entity_names": 1,
+   "hud_termination_indefinite": 14,
+   "hud_with_uei": 1,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 565,
+   "properties": 649,
+   "recipient_ueis": 503,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "WV": {
+   "agent_org_name_equal_excluded_org": 1,
+   "agent_org_names": 81,
+   "award_records": 236,
+   "awards_without_uei": 21,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {
+    "Individual": 33
+   },
+   "hud_by_program": {
+    "Reciprocal": 33
+   },
+   "hud_by_type": {
+    "Ineligible (Proceedings Complete)": 1,
+    "Ineligible (Proceedings Completed)": 30,
+    "Ineligible (Proceedings Pending)": 2
+   },
+   "hud_exclusions": 33,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 29,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "0c04526f085f5923",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 189,
+   "properties": 217,
+   "recipient_ueis": 172,
+   "recipient_ueis_on_exclusion_list": 0
+  },
+  "WY": {
+   "agent_org_name_equal_excluded_org": 0,
+   "agent_org_names": 36,
+   "award_records": 72,
+   "awards_without_uei": 0,
+   "hud_active_date_blank": 0,
+   "hud_by_classification": {},
+   "hud_by_program": {},
+   "hud_by_type": {},
+   "hud_exclusions": 0,
+   "hud_firm_names_fingerprint": "e3b0c44298fc1c14",
+   "hud_firm_or_entity_names": 0,
+   "hud_termination_indefinite": 0,
+   "hud_with_uei": 0,
+   "name_hits_fingerprint": "334359b90efed75d",
+   "owner_org_name_equal_excluded_org": 0,
+   "owner_org_names": 63,
+   "properties": 65,
+   "recipient_ueis": 61,
+   "recipient_ueis_on_exclusion_list": 0
+  }
+ }
+}
