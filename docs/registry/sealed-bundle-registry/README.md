@@ -147,6 +147,33 @@ old row's `status` to superseded. Never delete a row.
 - Undo: `UNDO-19-housing-exclusions-courts-rows.sql`, saved before the write. It marks the 53 new rows withdrawn and the 53 earlier rows current again, and deletes nothing. Generator: `make_registry_sql_19_housing.py`. Intended rows: `intended-rows-19-housing.json`.
 - Next free number: 20.
 
+## 2026-12-21 06:38 UTC, tribal health and ICWA, Washington (file 20)
+
+- Three rows in one write, lane `other` (the table's lane check has no tribal value): `wa-tribal-health-icwa-2026-12-v1` superseded (defective public edition,
+  never listed or shared), `-v2` superseded (not wrong; it named the IHS facility list as missing), `-v3` current (seal a85bdcd8f50e..., supersedes v2).
+  The chain is entered whole because `supersedes_bundle` must point at a row that exists.
+- Before the write: the copy-out thread's read-back of v3 (06:27 to 06:32 UTC: 27 of 27 files on size and S3 ETag, download-back sha256 27 of 27, SHA256SUMS 16 of 16,
+  seal recomputed, diff -r identical), check 9 on v3 by the exports thread (0 found, 12 of 12), and my own read-only storage.objects recheck
+  (v1 28 files 1,133,714 bytes; v2 28 files 1,135,883; v3 27 files 1,351,350; each equal to project files).
+- `dryrun-20-tribal-health-icwa-wa.sql` (the same text ending in rollback) ran without raising: the guard (734 rows, fingerprint ad981365d994e83a9133efe2070f2ea1,
+  no tribal row), the insert, and the after-check (new-row fingerprint 593072094ff3f9f285c2b08aa3bc9981, 737 rows, 13 other/current). After it: still 734 rows, 0 tribal.
+- `20-tribal-health-icwa-wa-rows.sql` then ran with the same guard and after-check inside its transaction. Checked after: 737 rows; the three rows carry the intended
+  fingerprint and the intended text (md5 d10421ec88a159c595aae8b13b21d0d5); every other row's fingerprint is unchanged (ad981365d994e83a9133efe2070f2ea1);
+  other = 13 current, 12 superseded.
+- Undo: `UNDO-20-tribal-health-icwa-wa-rows.sql` (saved before the write) marks the three rows withdrawn; no row is deleted. Intended rows:
+  `intended-rows-20-tribal-health-icwa-wa.json`. Generator: `make_registry_sql_20_tribal.py`.
+
+## 2026-12-21 10:35 UTC, housing: King County land and owners (file 21)
+
+Two rows, by the housing lane: `wa-housing-2026-12-v5` (seal `547bc3f2...`, 31 files, 215,621,205 bytes) and `us-housing-federal-2026-12-v4` (seal `162c7bfb...`, 24 files, 265,316 bytes), both current. `wa-housing-2026-12-v4` and `us-housing-federal-2026-12-v3` are marked superseded. The 51 state slices are unchanged (still v3) and got no row.
+
+- Before: 160 housing rows, 53 current, fingerprint `8675d1a412a8a38088c056b54b7ad22f` (the live file raises if the table has moved from that).
+- `dryrun-21-housing-king-county.sql` (begin..rollback) ran without raising and returned 162 rows, 53 current, fingerprint `635bd3ccd0ee2ec2d8c70825dd336e3d`; the table read 160 rows with the old fingerprint afterward.
+- `21-housing-king-county-rows.sql` ran in one transaction. Its guard checks inside the transaction that the 158 housing rows it does not name are unchanged, that every other lane's rows are unchanged, that the 4 rows it names read as intended, and that the fingerprint of all housing rows equals the dry run's. Read back after the write: 162 housing rows, 53 current, the same fingerprint; other lanes 577 rows, 121 current, as before.
+- The bucket was read first: the archive thread's note of 10:29 UTC (55 of 55 files downloaded back, sha256 equal, seals equal) and the housing lane's own read of storage.objects (31 and 24 objects, the same bytes).
+- Undo: `UNDO-21-housing-king-county-rows.sql`, saved and read back before the write. It marks the 2 new rows withdrawn and the 2 earlier rows current again, and deletes nothing. Generator: `make_registry_sql_21_housing_king_county.py`. Intended rows: `intended-rows-21-housing-king-county.json`.
+- Number 20 was taken by the tribal health lane, so this file is 21. File names carry the lane word.
+
 ## 2026-12-21 10:58 UTC, cross-section editions version 3 (file 23)
 
 - 12 new rows, lane other, jurisdiction US, version v3, status current: `us-cross-section-<spine>-2026-12-v3` for directory, exclusions, management-agent, money, money-influence, ownership, prescriber, provider-number, real-estate, regulator-deadlines, residential-support and shared-address. Each names the v2 edition and seal it supersedes. Version 3 adds the name index (every public row that names a party, with the role and title in the source's own words); no row's visibility changed.

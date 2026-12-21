@@ -1,0 +1,119 @@
+{
+ "records": {
+  "v4": 91746,
+  "v5": 161147,
+  "v4_missing_in_v5": [],
+  "v4_changed_in_v5": [],
+  "new_in_v5": 69401
+ },
+ "findings": {
+  "v4": 12,
+  "v5": 21,
+  "v4_missing_in_v5": [],
+  "v4_changed_in_v5": [
+   "3a21e788800b4cdd3786a6a56ba02a7dfdf6fd78cfe258fc9455d2d2f1bd5b25",
+   "73f69dc4981b4c7e9768506aaaf26702a93c1d2319ba1e37d766addba4ef6dde"
+  ],
+  "new_in_v5": 9,
+  "changed": [
+   {
+    "definition_id": "export.housing.owner_portfolio_by_participant_id",
+    "fields_changed": [
+     "not_shown"
+    ],
+    "not_shown_lines_changed": 1,
+    "v4_line": "Owners outside HUD programs: county parcel and deed records were not reached, so market-rate holdings of the same owners are not shown",
+    "v5_line": "Owners outside HUD programs: King County's parcel and sale records are held from this version, but no official ID ties a HUD owner to a county parcel, and the other 38 counties' land records were not reached, so what these owners hold outside HUD programs is not shown"
+   },
+   {
+    "definition_id": "export.housing.mortgage_complaints_and_lending_counts",
+    "fields_changed": [
+     "not_shown"
+    ],
+    "not_shown_lines_changed": 1,
+    "v4_line": "Foreclosure filings by servicer: county and court records were not reached",
+    "v5_line": "Foreclosure filings by servicer: court records were not reached; King County's sale file marks sales with a foreclosure reason (T35) but is not a list of filings by servicer, and the other 38 counties' land records are not held"
+   }
+  ]
+ },
+ "gaps": {
+  "v4": 20,
+  "v5": 26,
+  "v4_missing_in_v5": [
+   "0096fdb053d4dc14f532d2a85d1e7466087b09d1b55ad51efe2dc033127cfd3d",
+   "4c716e4e9cd29ac863e0cb1ed054efba71583b50fe2ec89be0977bdc0720d177"
+  ],
+  "v4_changed_in_v5": [],
+  "new_in_v5": 8,
+  "restated": [
+   {
+    "restated": "GAP_COUNTY_PARCELS",
+    "v4_text": "County assessor parcels and sales for every county (King County's files are on a site not allowed by choice; Pierce and Snohomish are browser-only; Spokane and Clark bulk files not found)",
+    "v5_text": "Parcels, tax accounts and sales of the other 38 Washington counties: not held (Pierce refuses scripted reads; Snohomish, Spokane and Clark not pulled)",
+    "same_gap_type": true
+   },
+   {
+    "restated": "GAP_EXCISE_TAX_SALES",
+    "v4_text": "No statewide real estate excise tax sale file (deeded sales affidavits go to county treasurers)",
+    "v5_text": "No statewide real estate excise tax sale file (deeded sales affidavits go to county treasurers); King County's sale file is held, the other 38 counties' are not",
+    "same_gap_type": true
+   }
+  ]
+ },
+ "quotes": {
+  "v4": 28,
+  "v5": 45,
+  "v4_missing_in_v5": [],
+  "v4_changed_in_v5": [],
+  "new_in_v5": 17
+ },
+ "law": {
+  "v4": 22,
+  "v5": 30,
+  "v4_missing_in_v5": [],
+  "v4_changed_in_v5": [],
+  "new_in_v5": 8
+ },
+ "entities": {
+  "v4": 89717,
+  "v5": 136483,
+  "v4_missing_in_v5": [],
+  "v4_changed_in_v5": [],
+  "new_in_v5": 46766
+ },
+ "documents": {
+  "v4": 43,
+  "v5": 62,
+  "v4_missing_in_v5": [
+   "7effa1d628572f554f61f2d9694abed0b58d4e5ac9aeb20d3b3e7ef97bff7fef"
+  ],
+  "v4_changed_in_v5": [],
+  "new_in_v5": 20,
+  "replaced": [
+   {
+    "file_name": "manifest-inputs.json",
+    "doc_type": "lane_input_manifest"
+   }
+  ]
+ },
+ "totals": {
+  "v4": 30,
+  "v5": 42,
+  "v4_changed_in_v5": [],
+  "new_in_v5": [
+   "T31",
+   "T32",
+   "T33",
+   "T34",
+   "T35",
+   "T36",
+   "T37",
+   "T38",
+   "T39",
+   "T40",
+   "T41",
+   "T42"
+  ]
+ },
+ "result": "every statement holds"
+}

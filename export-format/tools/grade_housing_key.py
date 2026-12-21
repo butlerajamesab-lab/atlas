@@ -7,6 +7,7 @@ state's own key when a second state is graded.
 Usage: python3 -I grade_housing_key.py <key.json> <bundle_dir> [<replay_bundle_dir>]
                                        [--blocked <names_file>] [--readable <file.html>]... [--json <out.json>]
                                        [--sam <SAM extract zip>] [--courts <nature-of-suit 443 cut>]   (key v0.5 on: X26 and X27 look for the people themselves)
+                                       [--kc <folder holding the county's zip files>]                   (key v0.6 on: X39 looks for refused deed parties and mailing text)
 Reads only; writes nothing unless --json names a file for the results. Exit 0 when every graded item passes.
 
 Written 2026-12-20, after key v0.1 merged (atlas 948fe7f) and before any housing builder existed.
@@ -17,11 +18,11 @@ the bundle's README with the run that showed it; the key itself is never edited 
 import collections, json, os, re, sys, zipfile
 
 args = sys.argv[1:]
-opts = {'--blocked': None, '--json': None, '--sam': None, '--courts': None}
+opts = {'--blocked': None, '--json': None, '--sam': None, '--courts': None, '--kc': None}
 readable = []
 while '--readable' in args:
     i = args.index('--readable'); readable.append(args[i + 1]); del args[i:i + 2]
-for _o in ('--blocked', '--json', '--sam', '--courts'):
+for _o in ('--blocked', '--json', '--sam', '--courts', '--kc'):
     if _o in args:
         i = args.index(_o); opts[_o] = args[i + 1]; del args[i:i + 2]
 K = json.load(open(args[0], encoding='utf-8'))
@@ -178,9 +179,12 @@ GAPKW = [
     ['bellingham', 'spokane'], ['housing trust fund', 'mfte'], ['public housing development roster'],
     ['eviction', 'law firm', '59.18.367'], ['59.18.640'], ['deficienc'], ['departmental enforcement center'],
     ['two successive'], ['unit deduction'], ['uei', 'participant id']]
-if len(K['expected_gaps_must_name']) == 20:
+if len(K['expected_gaps_must_name']) >= 20:
     # key v0.5 (exclusions and federal court cases) adds five gaps; this reading was written with housing_xc_checks.py, before grading v4
     GAPKW += [['bankruptcy'], ['amount received'], ['exclusions that have ended'], ['state courts', 'administrative law judges'], ['30 characters', 'name']]
+if 'gap_keywords_v0_6' in K:
+    # key v0.6 (King County land and owners) gives its own keyword lists for its seven gaps; the grader reads them from the key
+    GAPKW += [list(x) for x in K['gap_keywords_v0_6']['keywords']]
 gtext = [(g['required_item'] + ' ' + g['why_required'] + ' ' + ' '.join(g['blocks'] if isinstance(g['blocks'], list) else [g['blocks']])).lower() for g in d['gaps']]
 gmiss = [K['expected_gaps_must_name'][i][:60] for i, kws in enumerate(GAPKW) if not any(all(k in t for k in kws) for t in gtext)]
 put('GAPS', not gmiss and len(GAPKW) == len(K['expected_gaps_must_name']), f'not named: {gmiss}')
@@ -264,11 +268,22 @@ sd_ids = {r['record_id'] for r in sd_recs}
 lab = {r['stream'] for r in sd_recs if r.get('label') == 'shared_detail_not_identity'}
 rec_admin = bool(sd_recs) and all(r.get('label') == 'shared_detail_not_identity' and r.get('visibility') == 'admin' and r.get('visibility_reason')
                                   for r in sd_recs)
+# Reading fixed 2026-12-21 on the first fifth-version build (run /tmp/kcb/v5a, old reading failed X10 on coverage alone): the spines' roster
+# is HUD properties, so spine coverage is owed by exactly the shared-detail records that name a HUD property (field hud_property_ids).
+# Until key v0.6 every shared-detail record did. A county shared-detail record that touches no HUD property (a buyer-name group, a tax-mail
+# group, a county parcel beside a Seattle or tax-credit record, a park name beside a complaint business) has no spine row to be in; it must
+# still be labeled and admin-only (rec_admin), and if it does appear in a spine file the row must be labeled and admin-only.
+def _hud_ids(r):
+    v = r['fields'].get('hud_property_ids')
+    return v if isinstance(v, list) else ([v] if v else [])
+sd_spine_ids = {r['record_id'] for r in sd_recs if _hud_ids(r)}
+sd_no_property = collections.Counter(r['stream'] for r in sd_recs if not _hud_ids(r))
 sp_sd = [x for x in (d['spine'] or []) if x['label'] == 'shared_detail_not_identity' or x['record_id'] in sd_ids]
 sp_admin = (bool(sp_sd) and all(x['label'] == 'shared_detail_not_identity' and x['visibility'] == 'admin' for x in sp_sd)
-            and {x['record_id'] for x in sp_sd} == sd_ids)
+            and {x['record_id'] for x in sp_sd} >= sd_spine_ids and {x['record_id'] for x in sp_sd} <= sd_ids)
 rs_sd = [x for x in (d['records_spine'] or []) if x['record_id'] in sd_ids or x['stream'] in SDS]
-rs_admin = bool(rs_sd) and all(x['visibility'] == 'admin' for x in rs_sd) and {x['record_id'] for x in rs_sd} == sd_ids
+rs_admin = (bool(rs_sd) and all(x['visibility'] == 'admin' for x in rs_sd) and {x['record_id'] for x in rs_sd} >= sd_spine_ids
+            and {x['record_id'] for x in rs_sd} <= sd_ids)
 X['X10'] = (SDS <= lab and rec_admin and sp_admin and rs_admin
             and all(re.search(r'\bnot\b', l, re.I) for l in lines if re.search(r'same (property|owner|building)', l, re.I)))
 X['X11'] = (not any('atlas' in (x.get('source_party') or '').lower() for x in d['documents'])
@@ -404,11 +419,14 @@ if 'expected_cross_vector' in K:
     _spec.loader.exec_module(HPC)
     _xv = K['expected_cross_vector']
     _known = set(_xv['admin_only_findings']) | set(_xv['finding_property_sets']) | set(_xv['findings_touching_no_property'])
-    _v05 = ({'findings': [x for x in K['expected_findings'] if x['definition_id'] not in _known], 'xv': _xv['v0_5']}
+    # key v0.6's nine county findings are told apart by the key's own table list (expected_entity_tables.tables_v0_6)
+    _k06 = set((K['expected_entity_tables'].get('tables_v0_6') or {})) if 'v0_6' in _xv else set()
+    _v05 = ({'findings': [x for x in K['expected_findings'] if x['definition_id'] not in _known and x['definition_id'] not in _k06], 'xv': _xv['v0_5']}
             if 'v0_5' in _xv else None)
+    _v06 = ({'findings': [x for x in K['expected_findings'] if x['definition_id'] in _k06], 'xv': _xv['v0_6']} if 'v0_6' in _xv else None)
     HPC.run(B, d, rep, man, totals, rec, readable, put, K['expected_cross_vector'], K['expected_entity_tables']['tables'], K['packet_format']['items'],
             K['synopsis']['file'], {x['id']: x['trap'] for x in K['traps_must_not_appear']}, {'X17': 'X17', 'X18': 'X18', 'X19': 'X19', 'X20': 'X20'},
-            V05=_v05)
+            V05=_v05, V06=_v06)
 
 # ---------------------------------------------------------------- key v0.5: exclusions and federal court cases (housing_xc_checks.py, shared with the national grader)
 XC_SHA = None
@@ -420,6 +438,17 @@ if 'decided_exclusions_courts' in K:
     XC = importlib.util.module_from_spec(_xs)
     _xs.loader.exec_module(XC)
     XC.run(B, d, rep, man, totals, readable, put, K, {'sam': opts['--sam'], 'courts': opts['--courts']})
+
+# ---------------------------------------------------------------- key v0.6: King County land and owners (housing_kc_checks.py)
+KC_SHA = None
+if 'decided_king_county' in K:
+    import hashlib, importlib.util
+    _kp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_kc_checks.py')
+    KC_SHA = hashlib.sha256(open(_kp, 'rb').read()).hexdigest()
+    _ks = importlib.util.spec_from_file_location('housing_kc_checks', _kp)
+    KC = importlib.util.module_from_spec(_ks)
+    _ks.loader.exec_module(KC)
+    KC.run(B, d, rep, man, totals, readable, put, K, {'kc': opts['--kc']})
 
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
@@ -450,7 +479,7 @@ for k in sorted(R):
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
 if opts['--json']:
     with open(opts['--json'], 'w', encoding='utf-8') as fh:
-        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'kc_checks_sha256': KC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
                    'not_graded': sorted(k for k, v in R.items() if v[0] is None),
                    'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
         fh.write('\n')

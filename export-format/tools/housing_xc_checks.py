@@ -410,6 +410,11 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
                     probs.append(f"{nm}: {did.split('.')[-1]} rows {m.group(1) if m else None} != {spec['rows']}")
             if pf5:
                 order = re.findall(r"<div class='finding' data-definition='([^']+)'>", t)
+                # Washington key v0.6 (2026-12-21) puts its own pages after these ("the new finding pages follow the v0.5 pages"), so the
+                # pages a later key version adds are set aside before the order is read. Seen on the first fifth-version render, where
+                # this check, written when v0.5 was the newest layer, read the county pages as out of place.
+                _later = set((K['packet_format'].get('v0_6') or {}).get('finding_titles', {}))
+                order = [x for x in order if x not in _later]
                 new = [x for x in pf5['finding_titles'] if x in fd and not (pub and fd[x].get('visibility') == 'admin')]
                 if order[-len(new):] != new:
                     probs.append(f'{nm}: the new finding pages are not last, in the order f9 to f13')

@@ -3,6 +3,8 @@
 
 Usage: python3 -I grade_housing_rollup.py <key.json> <rollup_bundle_dir> <slice_dir_pattern> <wa_bundle_dir> [--blocked names.txt] [--json out.json]
                                        [--sam <SAM extract zip>]   (key v0.6 on: no SAM Number and no excluded person's name may appear)
+  Key v0.7 on: the restated state, county and city records gap (R_GAP_V07_n, R_NOT_SAID_V07, R_SYN_V07, R_COUNTY_HELD_V07,
+  R_NO_STATEWIDE_CLAIM_V07). With an earlier key none of these items is made, so an earlier roll-up grades as it did.
   slice_dir_pattern holds {st} (lower-case code) and points at each slice's sealed bundle folder.
 
 Every item compares a number or a text in the sealed roll-up with the key, which was written from the roll-up recount
@@ -85,6 +87,10 @@ if 'sums_over_members_v0_6' in RB:   # key v0.6 on: HUD exclusions (SAM.gov) and
     item('R_CHECK_T25', None not in _v and _v[1] + _v[2] + _v[3] == _v[0] == sa['national'], f'members {_v[1]} + outside {_v[2]} + blank state {_v[3]} = national {_v[0]} (key {sa["national"]})')
     _v = (T.get('U11') or {}).get('value') or [None] * 3
     item('R_CHECK_T27', None not in _v and _v[1] + _v[2] == _v[0] == fj['national'], f'members {_v[1]} + outside districts {_v[2]} = national {_v[0]} (key {fj["national"]})')
+if 'gaps_must_name_v0_7' in RB:   # key v0.7 on: the state, county and city records gap says no more than the bundles hold
+    _g7 = [x['required_item'] for x in data['gaps']]
+    for i, want in enumerate(RB['gaps_must_name_v0_7'], 1):
+        item(f'R_GAP_V07_{i}', any(want in x for x in _g7), want)
 # checks block
 p = T.get('U02', {}).get('value') or [None, None, None]
 item('R_CHECK_T01', p[1] is not None and p[1] + sum(T['U02']['outside_by_state_code'].values()) == p[0] == N['hud_mf_properties']['national'],
@@ -113,6 +119,28 @@ item('R_NO_ROWS', not data.get('records') and not data.get('findings'), f"{len(d
 syn = rep.get('00-synopsis.md', '')
 item('R_SYN', syn.startswith('# ') and '## At a glance' in syn and 'cannot show' in syn, 'report/00-synopsis.md opens the roll-up with scope, sources, method, numbers and what the files cannot show')
 alltext = '\n'.join(rep.values()) + json.dumps(man)
+if 'must_not_say_v0_7' in RB:   # key v0.7 on
+    _all7 = '\n'.join(rep.values()) + json.dumps(man) + json.dumps(data)
+    _said = [w for w in RB['must_not_say_v0_7'] if w in _all7]
+    item('R_NOT_SAID_V07', not _said, f'wordings the key retires, found anywhere in the reports, the manifest or the data files: {_said}')
+    _miss = [w for w in RB['synopsis_must_contain_v0_7'] if w not in syn]
+    item('R_SYN_V07', not _miss, f'synopsis phrases the key requires, missing: {_miss}')
+    # the county is read from the pinned Washington bundle's own manifest, and the roll-up names that county and no other
+    _wc = json.load(open(os.path.join(WA, 'manifest.json'), encoding='utf-8')).get('county_layer') or {}
+    _held = RB['county_land_records_held_v0_7']
+    _g7t = ' '.join(x['required_item'] for x in data['gaps'])
+    item('R_COUNTY_HELD_V07', [x['county'] for x in _held] == [_wc.get('county')] and [x['county_fips'] for x in _held] == [_wc.get('county_fips')]
+         and all(x['county'] in syn and x['county'] in _g7t for x in _held),
+         f"key {[(x['county'], x['county_fips']) for x in _held]}; Washington's manifest county_layer {(_wc.get('county'), _wc.get('county_fips'))}; named in the synopsis and in a gap")
+    # no line may say that county parcels, a business registry, a manufactured-home registry or eviction filings are held for a whole state
+    # Read sentence by sentence (split after a full stop or a semicolon), not line by line: on the first altered-copy run a sentence saying a
+    # business registry is held for Washington, added to a gap text whose other sentence holds the word "not", passed the line-level reading.
+    _lines = [x.strip() for l in [l for t in rep.values() for l in t.splitlines()] + [x['required_item'] for x in data['gaps']]
+              for x in re.split(r'(?<=[.;])\s+', l) if x.strip()]
+    _over = [l[:160] for l in _lines
+             if (re.search(r'county parcels', l, re.I) and not re.search(r'one county only|\bnot\b|\bno\b', l, re.I))
+             or (re.search(r'business registr|manufactured-home (community )?registr|eviction filings', l, re.I) and not re.search(r'no state|\bnot\b|\bno\b', l, re.I))]
+    item('R_NO_STATEWIDE_CLAIM_V07', not _over, f'{len(_lines)} sentences of the reports and gap texts read; sentences that name those records without saying one county only, no state or not: {_over[:3]}')
 item('R_NX18', '13,402' not in alltext and 'boosted' not in alltext.lower(), "never '13,402'; never scores 'boosted'")
 rank = [l for l in alltext.splitlines() if re.search(r'\brank', l, re.I) and not re.search(r'\b(no|not|nothing|never)\b', l, re.I)]
 item('R_NO_RANK', not rank, f'lines that rank: {rank[:3]}')

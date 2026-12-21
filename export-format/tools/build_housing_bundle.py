@@ -87,6 +87,18 @@ read, and the synopsis's method line describes only the check that ran. With bot
 and report is byte for byte what 0.6.0 wrote; only this builder's own version and fingerprint in manifest.json differ. No sealed
 bundle was built from one input alone, so no sealed bundle carried the defect. 0.6.0 is kept beside this file as
 build_housing_bundle_969e038e.py, the builder the fourth Washington version and the third state versions name.
+
+0.7.0 (2026-12-21, for county land records; written after WA_HOUSING_BUNDLE_KEY_v0.6.json was committed, atlas e7eba5c): the spine of
+the lane is land and owners (Alexander, 2026-12-20 00:15 UTC), and the first county's assessor files are read (King County, Washington).
+County files are a state's own pieces, so they are read by the state's profile and a county module it calls
+(housing_county_wa_king.py); this builder only gains the places a profile can add to. A profile may now: switch its edition on what
+the inputs manifest holds (configure); add totals after T30 and findings after f13 (totals_after, findings_after); add a section to
+report 01 and sections, method lines and core numbers to the synopsis; name more address-match streams for the property grid and a
+cell per property (ADDRESS_STREAMS_MORE, cv_cells_more); give the not-shown phrase of a finding that touches no HUD property
+(NOPROP_MORE); restate three lines that said county land records were not reached (WORDING); and add rules to the manifest. Every
+one of these has an empty default. A build whose inputs hold no county files (any state without a profile, and Washington from the
+fourth version's inputs) writes every data file and report byte for byte as 0.6.1 wrote them; only this builder's own version and
+fingerprint in manifest.json differ (proof: prove_builder_070.py). 0.6.1 is kept beside this file as build_housing_bundle_89b491c4.py.
 """
 import collections, csv, datetime, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -201,6 +213,12 @@ if SUPERSEDES_ARG:
     assert f'{_ord} version' in GenericProfile.TITLE
     GenericProfile.EDITION += f', {_ord} version'
 plural = lambda n, one, many: one if n == 1 else many
+# 0.7.0: a profile may switch its edition on what the inputs hold (Washington: King County's land records, from the fifth version)
+if hasattr(PROFILE, 'configure'):
+    PROFILE.configure(M)
+_hook = lambda name, default: getattr(PROFILE, name, default)   # 0.7.0: the optional pieces of a profile, each with an empty default
+WORDING = _hook('WORDING', {})                                  # 0.7.0: lines a profile restates once county land records are held
+ADDRESS_STREAMS_MORE = tuple(_hook('ADDRESS_STREAMS_MORE', ()))  # 0.7.0: address-match streams keyed by street text + ZIP
 
 # Optional national pieces: each needs a per-state pull; one not pulled yet becomes a gap, never a 0
 HAS_USA = f'usa_{st}_contract_awards.jsonl' in M
@@ -218,7 +236,7 @@ if HAS_FJC and 'civil_codebook_1988_forward_10252023.pdf' not in M:
 if HAS_SAM and not HAS_USA:
     raise SystemExit('the exclusion check reads the award records: pull USAspending for the state first')
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.6.1',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.7.0',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -450,6 +468,7 @@ if HIST:
     b.columns_kept['usaspending_transaction'] = 'award_id, action_date, federal_action_obligation, action_type_description, with the HUD contract number and property ID the award ID begins with, and row_in_file (the transaction\'s place in the API response, because the API returns no transaction ID and three transactions on one award are alike in every other field)'
 
 C.b, C.keep, C.rows_csv = b, keep, rows_csv
+C.M, C.st_props, C.li_rows, C.name_key, C.NAME_RULE, C.DI, C.RI, C.plural = M, st_props, li_rows, name_key, NAME_RULE, DI, RI, plural   # 0.7.0
 PROFILE.load(C)   # the state's own records (Washington: Seattle registrations and code records, Attorney General complaints)
 
 # ── mortgage sub-lane ────────────────────────────────────────────────────
@@ -1016,6 +1035,8 @@ if HAS_SAM or HAS_FJC:
           'each property counted once per kind; a property with none of a kind is counted out of that kind, never as 0 of a value' + ''.join('; ' + x for x in _n30),
           ['mfprops'] + (['usa', 'sam'] if HAS_SAM else []) + (['fjc'] if HAS_FJC else []))
 
+_hook('totals_after', lambda C, total: None)(C, total)   # 0.7.0: a profile's totals after T30 (Washington: King County, T31 to T42)
+
 # ── findings ─────────────────────────────────────────────────────────────
 F = {}
 if len(L30) == 1:
@@ -1061,7 +1082,7 @@ F['f2'] = b.finding(
     f"{len(multi_own)} owners, each one HUD owner participant ID, hold 2 or more of the {len(st_pids)} {ST} properties on HUD's Section 8 property file: "
     f"{sum(len(v) for v in multi_own.values())} properties in all. Rows are ordered by participant ID.",
     [], [owner_rec[p] for k in multi_own for p in multi_own[k]], len(multi_own), 'owners (owner_participant_id)',
-    ['Owners outside HUD programs: county parcel and deed records were not reached, so market-rate holdings of the same owners are not shown',
+    [WORDING.get('f2_outside_hud', 'Owners outside HUD programs: county parcel and deed records were not reached, so market-rate holdings of the same owners are not shown'),
      'Common control: two participant IDs with related names are never merged; a participant ID is HUD\'s key, not a corporate family'],
     extra={'properties': sum(len(v) for v in multi_own.values())})
 F['f3'] = b.finding(
@@ -1102,7 +1123,7 @@ if HAS_CFPB and HAS_HMDA:
         + f"; HMDA lists {mort_vals['hmda_2025_records']:,} {STNAME} loan application records for 2025, of which "
         f"{mort_vals['hmda_2025_denied']:,} were denied (action 3). No rate is computed and no lender is ordered by count.",
         [], cf_rec + (MX['records'] if MX else []), len(cf_rows) + (MX['count'] if MX else 0), MX['count_unit'] if MX else 'complaints (CFPB Complaint ID)',
-        (MX['not_shown_first'] if MX else []) + ['Foreclosure filings by servicer: county and court records were not reached',
+        (MX['not_shown_first'] if MX else []) + [WORDING.get('f8_foreclosure', 'Foreclosure filings by servicer: county and court records were not reached'),
                                                   'CFPB company names and HMDA lender names are never joined except as shared detail'],
         extra={'values': mort_vals})
 
@@ -1191,6 +1212,8 @@ if exm_rec:
          'Excluded firms under other spellings of the same name are not looked for'],
         extra={'label': NAMEONLY, 'properties': len(ex_props)})
 
+_hook('findings_after', lambda C, F, LQ, GQ: None)(C, F, LQ, GQ)   # 0.7.0: a profile's findings after f13 (Washington: King County, f14 to f22)
+
 # ── gaps ─────────────────────────────────────────────────────────────────
 G = {}
 def gap(k, gtype, item, why, blocks, where, flag=None):
@@ -1272,7 +1295,8 @@ def tline(t):
     for k in ('split', 'rows', 'of', 'of_rows', 'national', 'assisted_units', 'business_ids', 'dates', 'property_ids', 'filed_years', 'districts'):
         if k in t:
             v = t[k]
-            extra.append(f"{k.replace('_', ' ')}: " + (', '.join(f"{kk.replace('_', ' ')} {fmtd(vv)}" for kk, vv in v.items()) if isinstance(v, dict) else fmtv(v)))
+            # 0.7.0: a year inside a split (T33's bill_year) is printed as a year, never with a thousands comma; no earlier split key ends in _year
+            extra.append(f"{k.replace('_', ' ')}: " + (', '.join(f"{kk.replace('_', ' ')} {vv if kk.endswith('_year') else fmtd(vv)}" for kk, vv in v.items()) if isinstance(v, dict) else fmtv(v)))
     val = ', '.join(f'{k} {fmtv(v)}' for k, v in t['value'].items()) if isinstance(t['value'], dict) else fmtv(t['value'])
     unit = ' / '.join(t['count_unit']) if isinstance(t['count_unit'], list) else t['count_unit']
     return f"- {t['id']}. {t['what']}: {val} ({unit})" + ('; ' + '; '.join(extra) if extra else '') + f". Rule: {t['rule']}. " + ' '.join(f'[D:{S(d)}]' for d in t['doc_ids'])
@@ -1391,6 +1415,7 @@ def r01():
             out.append(f"| {k} | {hm['2025']['by_action'][k]:,} | {RI(hm['2025']['recs'][k])} |")
         out += ['', f"- Lenders are listed by LEI in the records (stream hmda_filer); none is ordered by count and no rate is computed. {DI('hmdaf25')} {DI('hmdaf24')}"]
     out += r01_exclusions_courts()
+    out += _hook('r01_more', lambda C, G, tot: [])(C, G, tot)   # 0.7.0: a profile's own section (Washington: King County land and owners)
     out += ['',
             '## Not in this source', ''] + PROFILE.r01_not_in_source(C, G) + [
             f"- {_w}: not yet pulled for {STNAME}. [G:{S(G['pull_' + _k])}]" for _k, _w in (('usa', 'USAspending award records'), ('cfpb', 'CFPB mortgage complaints'), ('hmda', 'HMDA counts'))
@@ -1499,7 +1524,7 @@ def r04():
 #    scope, sources, method, the core numbers, short sections by theme, what public files cannot show. Every number comes from the same
 #    computed values as the totals; no rate, no ranking word, nothing resting on an admin-only item.
 NATIONAL_PARTIES = {'hud', 'huduser', 'usa', 'cfpb', 'ffiec', 'gsa', 'fjc'}
-DATA_TYPES = ('hud_release_file', 'api_read', 'socrata_export', 'federal_release_file')
+DATA_TYPES = ('hud_release_file', 'api_read', 'socrata_export', 'federal_release_file') + tuple(_hook('DATA_TYPES_MORE', ()))   # 0.7.0: a profile's own data file types
 
 
 def syn_glance_060(TV, n):
@@ -1554,7 +1579,8 @@ def r00():
     n = lambda v: f'{v:,}'
     fed = [k for k, f, dt, party in DOCS if dt in DATA_TYPES and party in NATIONAL_PARTIES]
     stn = [k for k, f, dt, party in DOCS if dt in DATA_TYPES and party not in NATIONAL_PARTIES]
-    lawd = [k for k, f, dt, party in DOCS if dt not in DATA_TYPES and party != 'lane' and 'dictionary' not in dt and not dt.endswith('_zip')]
+    lawd = [k for k, f, dt, party in DOCS if dt not in DATA_TYPES and party != 'lane' and 'dictionary' not in dt and not dt.endswith('_zip')
+            and dt not in _hook('OTHER_DOC_TYPES', ())]   # 0.7.0: a source's own terms page is neither data nor law
     reads = sorted(M[f]['retrieved'] for k, f, dt, party in DOCS if dt in DATA_TYPES)
     SY = PROFILE.synopsis(C, TV, DI, FI, GI)
     t01, t02, t03 = TV['T01']['value'], TV['T02']['value'], TV['T03']['value']
@@ -1570,7 +1596,7 @@ def r00():
            f"Beside them: {andj(held)}" + ('; and federal mortgage complaint and home loan counts' if HAS_CFPB and HAS_HMDA else '') + f". {DI('mfprops')} {DI('lihtc')}", '',
            '## Sources', '',
            f"- {len(fed)} public data files from federal agencies ({andj(agencies)})"
-           + (f" and {len(stn)} from {STNAME} state and city offices" if stn else '') + (f", read on {reads[0]}" if reads[0] == reads[-1] else f", read from {reads[0]} to {reads[-1]}")
+           + (f" and {len(stn)} from {WORDING.get('offices', STNAME + ' state and city offices')}" if stn else '') + (f", read on {reads[0]}" if reads[0] == reads[-1] else f", read from {reads[0]} to {reads[-1]}")
            + f", with {len(lawd)} law and oversight texts. "
            f"Each is listed with its fingerprint in report 04. {DI('manifest')}", '',
            '## Method', '',
@@ -1584,6 +1610,7 @@ def r00():
                                    + (['Court records carry no business ID, so a court party is compared with HUD owners and agents by name only, as shared detail '
                                        'shown in the admin edition.'] if HAS_FJC else []))
                    + ' ' + ' '.join(DI(k) for k in ('sam', 'fjc') if k in b.doc_by_key))
+    out += SY.get('method', [])   # 0.7.0: a profile's own method lines (Washington: the county's parcel and sale IDs)
     out += ['',
            '## At a glance: the core numbers', '',
            f"- {n(t01)} properties with {n(t02)} homes hold a HUD rent assistance contract in {STNAME}, under {n(t03)} contracts. {DI('mfprops')} {DI('mfcons')}",
@@ -1649,8 +1676,8 @@ def r00():
             + f". {DI('mfprops')}",
             (f"- No owner name appears under more than one HUD owner ID: a counted zero from the file. {DI('mfprops')}" if TV['T06']['value'] == 0 else
              f"- {n(TV['T06']['value'])} owner names appear under more than one HUD owner ID; the IDs are kept apart, never merged by name. {DI('mfprops')}"),
-            f"- What HUD does not list: who stands behind each owner company, and what the same owners hold outside HUD programs. County land records would show that; "
-            f"they were not reached. {GI('parcels')}"]
+            f"- What HUD does not list: who stands behind each owner company, and what the same owners hold outside HUD programs. "
+            f"{WORDING.get('syn_land_records', 'County land records would show that; they were not reached.')} {GI('parcels')}"]
     if HAS_USA:
         t11 = TV['T11']
         out += ['', '## 3. Federal money', '',
@@ -1661,6 +1688,9 @@ def r00():
     k = 4 if HAS_USA else 3
     if SY['section']:
         out += ['', f"## {k}. {SY['section'][0]}", ''] + SY['section'][1]
+        k += 1
+    for _t, _ls in SY.get('more_sections', []):   # 0.7.0: a profile's further sections (Washington: King County land and owners)
+        out += ['', f'## {k}. {_t}', ''] + _ls
         k += 1
     _sx = syn_section_060(TV, FI, GI, n, _single)
     if _sx:
@@ -1725,6 +1755,9 @@ def address_links(r):
     if r['stream'] in ('lihtc_hud_address_match',) + PROFILE.ADDRESS_STREAMS:
         f = r['fields']
         return [('exact_address_text', f['address_text'] + ', ' + f['city_text'], PE(p), f['address_text'] + ', ' + f['city_text'], NAMEONLY, 'name_only') for p in f['hud_property_ids']]
+    if r['stream'] in ADDRESS_STREAMS_MORE:   # 0.7.0: matched by street text + ZIP (the county's complex address carries no city)
+        f = r['fields']
+        return [('exact_address_text', f['address_text'] + ', ' + f['zip_text'], PE(p), f['address_text'] + ', ' + f['zip_text'], NAMEONLY, 'name_only') for p in f['hud_property_ids']]
     return []
 
 
@@ -1737,7 +1770,8 @@ parts = slice_parts(b.name, len(roster), 'properties (HUD property_id) on the Se
                     extra_spines=[{'spine_id': 'management_agent', 'links': agent_links}, {'spine_id': 'shared_address', 'links': address_links}],
                     extra_index={'facility_entity_ids': roster, 'totals': [{'id': t['id'], 'value': t['value']} for t in b.totals],
                                  'entities_note': 'Complaint, registration and code-record entities (one per row) are left out of this list to keep it small; their records are in data/records.json.'
-                                                  + (' So are court case records and court party names (0.6.0).' if HAS_FJC else '')})
+                                                  + (' So are court case records and court party names (0.6.0).' if HAS_FJC else '')
+                                                  + _hook('ENTITIES_NOTE_MORE', '')})
 # A finding labeled shared_detail_not_identity rests on address text alone: admin, reason name_only (Alexander's rule of 2026-12-19 09:21 UTC)
 for f in b.findings:
     if f.get('label') == NAMEONLY:
@@ -1754,7 +1788,7 @@ for r in b.records:
 
 # ── the vectors side by side (0.5.0): sealed data/cross_vector.json ───────
 PROP_STREAMS = {'hud_mf_inspection', 'hud_mf_contract', 'usaspending_transaction', 'hud_owner_participant', 'hud_mgmt_agent_participant', 'usaspending_award',
-                'lihtc_hud_address_match', 'hud_court_name_match', 'hud_excluded_name_match'} | set(PROFILE.ADDRESS_STREAMS)
+                'lihtc_hud_address_match', 'hud_court_name_match', 'hud_excluded_name_match'} | set(PROFILE.ADDRESS_STREAMS) | set(ADDRESS_STREAMS_MORE)
 fdef = {f['finding_id']: f for f in b.findings}
 
 
@@ -1783,7 +1817,8 @@ NOPROP = {'export.housing.mh_landlord_complaints_without_community_registry': 't
 NOPROP_060 = {'export.housing.hud_excluded_firms_on_exclusion_list': 'excluded firms (SAM records carry no HUD property ID)',
               'export.housing.federal_443_civil_rights_cases': 'federal 443 court records (court records carry no HUD property ID)',
               'export.housing.federal_443_cases_brought_by_united_states': 'federal 443 court records brought by the United States (no HUD property ID)'}
-if any(fdef[f]['definition_id'] not in NOPROP and fdef[f]['definition_id'] not in NOPROP_060 for f in OUTSIDE):
+NOPROP_MORE = _hook('NOPROP_MORE', {})   # 0.7.0: a profile's findings that carry no HUD property ID (Washington: the King County findings)
+if any(fdef[f]['definition_id'] not in NOPROP and fdef[f]['definition_id'] not in NOPROP_060 and fdef[f]['definition_id'] not in NOPROP_MORE for f in OUTSIDE):
     raise BuildError('a finding with no property in its records has no phrase for the not-shown list: ' + str([fdef[f]['definition_id'] for f in OUTSIDE]))
 _np = [NOPROP[fdef[f]['definition_id']] for f in OUTSIDE if fdef[f]['definition_id'] in NOPROP]
 _np6 = [NOPROP_060[fdef[f]['definition_id']] for f in OUTSIDE if fdef[f]['definition_id'] in NOPROP_060]
@@ -1797,6 +1832,9 @@ if _np:
     CV_NOT_SHOWN.append('no property: ' + ' and '.join(_np) + ' carry no HUD property ID, so they sit outside the grid')
 if _np6:
     CV_NOT_SHOWN.append('no property: ' + (', '.join(_np6[:-1]) + ' and ' + _np6[-1] if len(_np6) > 1 else _np6[0]) + ' sit outside the grid')
+_np7 = list(dict.fromkeys(NOPROP_MORE[fdef[f]['definition_id']] for f in OUTSIDE if fdef[f]['definition_id'] in NOPROP_MORE))   # each phrase once, in finding order
+if _np7:
+    CV_NOT_SHOWN.append('no property: ' + (', '.join(_np7[:-1]) + ' and ' + _np7[-1] if len(_np7) > 1 else _np7[0]) + ' sit outside the grid')
 _vid = lambda s_: hashlib.sha256(s_.encode('utf-8')).hexdigest()
 cross = [{'view_id': _vid('view|not_shown'), 'view': 'not_shown', 'not_shown': CV_NOT_SHOWN,
           'vectors': ['contracts', 'inspection', 'ownership', 'management', 'money'] + ['shared detail (address, not identity)']
@@ -1883,6 +1921,7 @@ for pid in sorted(st_pids, key=int):
                              'no Seattle LandLord/Tenant code record at the same address text' if _city == 'SEATTLE' else
                              "not a Seattle address: Seattle's code file covers the city only", admin=True))
     cells += cv_cells_060(pid, aws)
+    cells += _hook('cv_cells_more', lambda C, pid, cv_cell: [])(C, pid, cv_cell)   # 0.7.0
     inf = [f for f in GRID if pid in FSET[f]]
     cross.append({'view_id': _vid('property|' + pid), 'view': 'property', 'entity_id': PE(pid), 'property_id': pid, 'name_as_listed': pname[pid],
                   'city': pcity[pid], 'cells': cells, 'in_findings': [fdef[f]['definition_id'] for f in inf], 'finding_ids': inf, 'layer': 'L2'})
@@ -1908,6 +1947,7 @@ res = b.write(OUT, reports, {'state_profile': _prof, **({'supersedes': PROFILE.S
                              'fuzzy_award_rows_dropped': aw_fuzzy,
                              'exact_name_rule': NAME_RULE, 'exact_address_rule': ADDR_RULE,
                              **({'court_name_key_rule': COURT_KEY_RULE, 'court_organization_rule': ORG_RULE} if HAS_FJC else {}),
+                             **_hook('manifest_more', lambda C: {})(C),   # 0.7.0: a profile's own rules (Washington: the county rules)
                              'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json (domain housing, '
                                            f'jurisdiction {ST}, facility_entity_ids = the {len(st_pids)} HUD properties), data/spine.json (ownership by HUD owner participant ID; management_agent by HUD agent '
                                            'participant ID; shared_address and exact-name rows admin, labeled shared_detail_not_identity), data/records_spine.json.'},

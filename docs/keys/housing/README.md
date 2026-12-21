@@ -362,3 +362,90 @@ Three wordings of the fourth edition are restated openly for the fifth (`restate
 (now "the other 38 counties"), the excise-tax-sales gap, and the lines saying county land records were not reached.
 No total or finding of v0.1 to v0.5 changes. The key also requires that a build without the King County inputs gives
 the fourth edition's data and reports byte for byte.
+
+## Washington fifth version: King County land and owners (built 2026-12-21, after key v0.6)
+
+Built with builder 0.7.0 (`export-format/tools/build_housing_bundle.py`), the Washington profile and the county module
+`housing_county_wa_king.py`. Seal `547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0`; it supersedes
+the fourth version by seal. The commands are in `king-county/scripts/wa_v5_final.sh`.
+
+What was run, and the result of each (files under `king-county/proof/`):
+
+- Shared checks: 12 of 12 (`wa-v5-end-check-result.json`). 118 names screened, 0 found.
+- Key v0.6: 174 of 174 graded, nothing ungraded (`wa-v5-grade-result-key-v0.6.json`). A second build from a copied
+  inputs folder, run from another directory, gives the same seal.
+- Nothing sealed before changes (`wa-v4-to-v5-carry-result.json`, script `scripts/compare_wa_v4_v5.py`): all 91,746
+  records of the fourth version are in the fifth unchanged, with every quote, law row, entity and total; 69,401 records
+  are new. Two gaps and one not-shown line in each of two findings are restated, as key v0.6 says.
+- The builder's switch (`builder-070-no-county-result.json`, script `scripts/prove_builder_070.py`): from the fourth
+  version's inputs, builder 0.7.0 writes the fourth version's data and reports byte for byte (only the builder's own
+  fingerprint fields differ), and each of the 51 other jurisdictions rebuilt with 0.7.0 equals its sealed slice in the
+  same way. So no slice was rebuilt for this version.
+- The fourth version reads the same under the new grader and renderer (`wa-v4-reads-the-same-result.json`, script
+  `scripts/prove_v4_reads_the_same.py`): both editions render to the same bytes, and the grade is 129 of 129 with every
+  item's detail unchanged.
+- Altered copies: `scripts/tamper_wa_v5.py` holds 51 tests (the 20 of the fourth version and 31 for the county layer).
+  Result (`wa-v5-tamper-results.json`, run ended 2026-12-21 10:18 UTC): the unaltered copy passes every graded item
+  (173 of 173; the run grades without the second build, so the replay item is not among them) and all 51 altered
+  copies fail the item each was written to trip.
+
+Readings of the grader corrected on runs before the final grade, each stated in the code beside its check with the run
+that showed it: X10, X37, X39 (twice), XC_PACKET and the two gap lists. None changed a value in the bundle. The first
+build and the final build have the same seal.
+
+Known limits of this version, stated in its README and report:
+
+- A party the deed-party organization rule keeps is carried as recorded; one-word refused parties are covered by the
+  structured checks only.
+- The court layer's organization rule refuses city names that the county rule keeps.
+- County shared-detail records that touch no HUD property have no spine row yet.
+- The fourth version's public edition said "address text alone" for a held finding that rests on name text; the fifth
+  says "address or name text alone".
+
+### Roll-up wording restated (national key v0.7, written before any fourth roll-up)
+
+The first three roll-ups said state and city records "are sourced only for Washington so far" and listed county parcels
+and sales, business registries, manufactured-home community registries and eviction filings among them. Washington's
+own bundle lists the last three as gaps and held no county parcels before its fifth version. That sentence was the
+roll-up builder's wording, not a key item. `national/US_HOUSING_FEDERAL_SLICE_KEY_v0.7.json` (generator
+`national/make_us_housing_key_v0_7.py`) pins Washington's fifth version, names the fourth roll-up, and requires the
+restated gap: what is held for Washington only, what is held for one county only (King County), and what is held for
+no state. No number changes. Roll-up builder 0.4.0 writes the new wording only when the key asks for it; 0.3.0 is kept
+as `build_housing_rollup_5d98d0a6.py`.
+
+### People's names: the choices of key v0.6 are reversed in the next version
+
+Alexander, 2026-12-21 09:13 UTC: to connect the vectors the bundles need all the involved people, the owners and the
+board members, and the names government documents already call out are not hidden. The fifth version still follows
+key v0.6 (organizations only on deeds, no attention line, no Seattle property contact, excluded individuals and
+individual court parties counted). A check of the sealed fifth version found these system-side names left out: 57,573
+deed party entries (people, trusts and estates), with no buyer shown on 1,983 of 8,518 latest deed records; the
+property contact on 28,829 of 29,920 Seattle registrations; the person HUD lists beside an owner or agent
+organization (kept as a field, never printed or made an entity); the tax account's attention line; 12 individuals HUD
+excluded with a Washington address; individual court parties.
+
+The exclusion-list caution in keys v0.5 and v0.6 ("HUD's rules let subsidized tenants be excluded") rested on the
+rule's wording alone (2 CFR 2424.995(h), 2424.1017). Checked on 2026-12-21: of the 1,876 HUD individual rows in the
+extract, none mentions a tenant, Section 8, a voucher or public housing in its comments or cross-reference, and HUD's
+inspector general's closed-case summary for 2018 shows tenant cases ending in prosecution, restitution or eviction
+referral, never debarment. The next Washington key restates these choices openly before any build: people whom a
+government record names on the system side are named; tenants, residents, complainants and applicants stay counts.
+
+### Fourth roll-up (built 2026-12-21, after national key v0.7 was committed in cbf8f6b)
+
+Seal `162c7bfb62ce627c7ce55a0f5ed4e216fa3125835d4dc6d9070eef6d06b45c05`; it pins the 51 v3 slices, unchanged, and
+Washington's fifth version, and supersedes the third roll-up by seal. Commands: `national/scripts/rollup_v4_final.sh`.
+
+- Shared checks 12 of 12 (`national/proof/rollup-v4-check-result.json`); a second build from a copied inputs folder, run
+  from another directory, gives the same seal.
+- National key v0.7: 64 of 64 (`national/proof/rollup-v4-grade-key-v0.7.json`). The grader's new items are made only
+  when the key holds the v0.7 roll-up block; the third roll-up regrades to its sealed grade item for item (the grader of
+  the third roll-up is kept as `national/grade_housing_rollup_5ad7bf7e.py`).
+- Roll-up builder 0.4.0 with key v0.6 and Washington's fourth version rebuilds the third roll-up byte for byte, apart
+  from its own fingerprint (`national/proof/rollup-builder-040-result.json`, script `prove_rollup_builder_040.py`).
+- Against the third roll-up, the only differences are the restated gap (and its ID where reports cite it), the two
+  synopsis lines that follow from it, Washington's pin, the superseded roll-up and the key named. All 11 totals are equal.
+- Altered copies: 24 of 24 caught (`national/proof/rollup-v4-tamper-results.json`, script `tamper_rollup_v4.py`). The
+  first run caught 23: a sentence saying a business registry is held for Washington, added to a gap text whose other
+  sentence holds the word "not", passed a line-level reading. The grader now reads sentence by sentence; the bundle did
+  not change, and both roll-ups were graded again after the correction.

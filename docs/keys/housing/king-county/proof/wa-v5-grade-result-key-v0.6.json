@@ -1,0 +1,883 @@
+{
+ "key": "export.key.wa-housing-2026-12",
+ "key_version": "0.6",
+ "packet_checks_sha256": "ae8d60e1ccb4758f8f66aad2a820b7ef0653d844891cd77566870222bf91844a",
+ "xc_checks_sha256": "e3ed9d05b17dce6e3172886dd38d6c95b1faaa8ef999105429749fe663408e49",
+ "kc_checks_sha256": "81f0a4712d5bfab5c7a09fbe8896b961808c0f139ddcc935f61400a32ac4d67c",
+ "passed": 174,
+ "of": 174,
+ "failed": [],
+ "not_graded": [],
+ "results": [
+  {
+   "item": "BLOCKED",
+   "pass": true,
+   "detail": "118 names screened; 0 found (names not printed)"
+  },
+  {
+   "item": "COVER",
+   "pass": true,
+   "detail": "2 editions"
+  },
+  {
+   "item": "ENT",
+   "pass": true,
+   "detail": "6 entity tables equal the key in both editions (the admin-only one in admin only)"
+  },
+  {
+   "item": "EXPLORER",
+   "pass": true,
+   "detail": "domain housing, ownership population 431, owner IDs 375"
+  },
+  {
+   "item": "F1_not_shown",
+   "pass": true,
+   "detail": "not_shown names the referral, the evaluation, routine business (5.711(i)(3)) and record-not-breach"
+  },
+  {
+   "item": "F2_order",
+   "pass": true,
+   "detail": "owner table rows 33, ordered by participant ID: True"
+  },
+  {
+   "item": "F:export.housing.federal_443_cases_brought_by_united_states",
+   "pass": true,
+   "detail": "count 36 case records (FJC row)"
+  },
+  {
+   "item": "F:export.housing.federal_443_civil_rights_cases",
+   "pass": true,
+   "detail": "count 406 case records (FJC row)"
+  },
+  {
+   "item": "F:export.housing.federal_location_field_misplaces_wa_awards",
+   "pass": true,
+   "detail": "count 34 awards (Award ID)"
+  },
+  {
+   "item": "F:export.housing.hud_excluded_firms_on_exclusion_list",
+   "pass": true,
+   "detail": "count 5 exclusion records (SAM Number)"
+  },
+  {
+   "item": "F:export.housing.hud_owner_agent_names_equal_443_defendants",
+   "pass": true,
+   "detail": "count 5 names (court name key)"
+  },
+  {
+   "item": "F:export.housing.king_county_apartment_complexes_with_exempt_tax_account",
+   "pass": true,
+   "detail": "count 1411 parcels (county 53033 + parcel number)"
+  },
+  {
+   "item": "F:export.housing.king_county_bulk_portfolio_sales",
+   "pass": true,
+   "detail": "count 153 sales (excise tax number)"
+  },
+  {
+   "item": "F:export.housing.king_county_buyer_names_on_two_or_more_parcels",
+   "pass": true,
+   "detail": "count 547 organization names (exact-name rule)"
+  },
+  {
+   "item": "F:export.housing.king_county_distress_sales",
+   "pass": true,
+   "detail": "count 555 sales (excise tax number)"
+  },
+  {
+   "item": "F:export.housing.king_county_parcels_at_hud_property_addresses",
+   "pass": true,
+   "detail": "count 55 addresses (street text + ZIP)"
+  },
+  {
+   "item": "F:export.housing.king_county_park_names_equal_ag_mh_landlord_business_names",
+   "pass": true,
+   "detail": "count 6 names (exact-name rule)"
+  },
+  {
+   "item": "F:export.housing.king_county_sales_marked_corporate_affiliates",
+   "pass": true,
+   "detail": "count 6413 sales (excise tax number)"
+  },
+  {
+   "item": "F:export.housing.king_county_tax_bills_sent_to_one_address",
+   "pass": true,
+   "detail": "count 1220 address groups (named by lowest parcel number)"
+  },
+  {
+   "item": "F:export.housing.management_agent_reach_by_participant_id",
+   "pass": true,
+   "detail": "count 65 management agents (mgmt_agent_participant_id)"
+  },
+  {
+   "item": "F:export.housing.mh_landlord_complaints_without_community_registry",
+   "pass": true,
+   "detail": "count 6219 complaints (AG id)"
+  },
+  {
+   "item": "F:export.housing.mortgage_complaints_and_lending_counts",
+   "pass": true,
+   "detail": "count 16192 complaints (CFPB Complaint ID or AG id)"
+  },
+  {
+   "item": "F:export.housing.owner_portfolio_by_participant_id",
+   "pass": true,
+   "detail": "count 33 owners (owner_participant_id)"
+  },
+  {
+   "item": "F:export.housing.score_30_or_less_contract_and_money_after",
+   "pass": true,
+   "detail": "count 1 properties (HUD property_id)"
+  },
+  {
+   "item": "F:export.housing.scores_at_59_unit_rule_not_public",
+   "pass": true,
+   "detail": "count 7 properties and developments (HUD property_id, DEVELOPMENT_ID)"
+  },
+  {
+   "item": "F:export.housing.seattle_landlord_tenant_records_at_hud_addresses",
+   "pass": true,
+   "detail": "count 46 addresses"
+  },
+  {
+   "item": "F:export.housing.seattle_landlord_tenant_records_at_king_county_complex_addresses",
+   "pass": true,
+   "detail": "count 2360 addresses (street text + ZIP)"
+  },
+  {
+   "item": "GAPS",
+   "pass": true,
+   "detail": "not named: []"
+  },
+  {
+   "item": "KC_BULK_ROWS",
+   "pass": true,
+   "detail": "153 bulk-sale rows rebuilt from the sealed sale records: first row, fingerprint and the finding's own list equal the key; sales with two prices or dates on their rows: 0"
+  },
+  {
+   "item": "KC_ENT",
+   "pass": true,
+   "detail": "9 county entity tables equal the key in the editions that print them (5 admin only; 4 are summary counts)"
+  },
+  {
+   "item": "KC_FINDINGS",
+   "pass": true,
+   "detail": "9 county findings: counts, fingerprints and not-shown items equal the key, each recounted from its own records"
+  },
+  {
+   "item": "KC_FINGERPRINTS",
+   "pass": true,
+   "detail": "15 fingerprints on T31 to T42 recomputed from the sealed records equal the key"
+  },
+  {
+   "item": "KC_GRID",
+   "pass": true,
+   "detail": "56 properties carry county FIPS + parcel numbers from their match records; every other row carries a blank reason"
+  },
+  {
+   "item": "KC_LATEST",
+   "pass": true,
+   "detail": "8518 latest deed records; 0 differ from the latest sale record left after the set-aside rule"
+  },
+  {
+   "item": "KC_LAW",
+   "pass": true,
+   "detail": "8 law passages and 8 county definitions quoted as the key gives them, each found in its file"
+  },
+  {
+   "item": "KC_STREAMS",
+   "pass": true,
+   "detail": "12 county streams hold the key's records and entities"
+  },
+  {
+   "item": "KC_SYN",
+   "pass": true,
+   "detail": "the synopsis section states T31 and T32, the required phrases, no admin-only number and no deed party"
+  },
+  {
+   "item": "KC_TITLES",
+   "pass": true,
+   "detail": "the nine county pages carry the key's titles and follow the earlier pages in the order f14 to f22"
+  },
+  {
+   "item": "LAW",
+   "pass": true,
+   "detail": "missing []"
+  },
+  {
+   "item": "P01",
+   "pass": true,
+   "detail": "cover (2 editions)"
+  },
+  {
+   "item": "P02",
+   "pass": true,
+   "detail": "cited synopsis (2 editions)"
+  },
+  {
+   "item": "P03",
+   "pass": true,
+   "detail": "How to read this (2 editions)"
+  },
+  {
+   "item": "P04",
+   "pass": true,
+   "detail": "The record in numbers (2 editions)"
+  },
+  {
+   "item": "P05",
+   "pass": true,
+   "detail": "The findings at a glance and How each label is given (2 editions)"
+  },
+  {
+   "item": "P06",
+   "pass": true,
+   "detail": "one page per finding (2 editions)"
+  },
+  {
+   "item": "P07",
+   "pass": true,
+   "detail": "The vectors side by side (2 editions)"
+  },
+  {
+   "item": "P08",
+   "pass": true,
+   "detail": "named as HUD lists them (2 editions)"
+  },
+  {
+   "item": "P09",
+   "pass": true,
+   "detail": "What is missing, and what it holds back (2 editions)"
+  },
+  {
+   "item": "P10",
+   "pass": true,
+   "detail": "Sources (2 editions)"
+  },
+  {
+   "item": "P11",
+   "pass": true,
+   "detail": "How to check this yourself (2 editions)"
+  },
+  {
+   "item": "P12",
+   "pass": true,
+   "detail": "two editions (2 editions)"
+  },
+  {
+   "item": "PRIVACY",
+   "pass": true,
+   "detail": "banned fields [] (1140 field names read across every data file and the manifest); MH tenant rows 0"
+  },
+  {
+   "item": "S01",
+   "pass": true,
+   "detail": "replay gives the same SHA256SUMS"
+  },
+  {
+   "item": "S02",
+   "pass": true,
+   "detail": "no run time or host name in sealed files other than published record rows"
+  },
+  {
+   "item": "S03",
+   "pass": true,
+   "detail": "20 zip entries"
+  },
+  {
+   "item": "S04",
+   "pass": true,
+   "detail": "no machine-local path in any sealed file (run S01 with a replay built in another folder)"
+  },
+  {
+   "item": "SYN",
+   "pass": true,
+   "detail": "report/00-synopsis.md first, 5 headings, 20 total values found, no rate or ranking word, no admin citation"
+  },
+  {
+   "item": "SYN_FRONT",
+   "pass": true,
+   "detail": "2 editions print the cited synopsis after the cover, before Summary (v0.4)"
+  },
+  {
+   "item": "T01",
+   "pass": true,
+   "detail": "value 431"
+  },
+  {
+   "item": "T01_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T02",
+   "pass": true,
+   "detail": "value 21620"
+  },
+  {
+   "item": "T03",
+   "pass": true,
+   "detail": "value 446"
+  },
+  {
+   "item": "T03_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T04",
+   "pass": true,
+   "detail": "value [375, 33, 89]"
+  },
+  {
+   "item": "T04_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T05",
+   "pass": true,
+   "detail": "value [126, 65, 370]"
+  },
+  {
+   "item": "T05_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T06",
+   "pass": true,
+   "detail": "value 0"
+  },
+  {
+   "item": "T07",
+   "pass": true,
+   "detail": "value 577"
+  },
+  {
+   "item": "T07_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T08",
+   "pass": true,
+   "detail": "value 1"
+  },
+  {
+   "item": "T08_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T09",
+   "pass": true,
+   "detail": "value [16, 7, 6]"
+  },
+  {
+   "item": "T10",
+   "pass": true,
+   "detail": "value 92"
+  },
+  {
+   "item": "T10_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T11",
+   "pass": true,
+   "detail": "value 402"
+  },
+  {
+   "item": "T11_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T12",
+   "pass": true,
+   "detail": "value {\"WA\": 455, \"CA\": 23, \"OR\": 4, \"ID\": 2, \"WI\": 2, \"MT\": 1, \"NY\": 1, \"UT\": 1}"
+  },
+  {
+   "item": "T12_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T13",
+   "pass": true,
+   "detail": "value 1"
+  },
+  {
+   "item": "T14",
+   "pass": true,
+   "detail": "value 185"
+  },
+  {
+   "item": "T15",
+   "pass": true,
+   "detail": "value 1430"
+  },
+  {
+   "item": "T15_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T16",
+   "pass": true,
+   "detail": "value 37"
+  },
+  {
+   "item": "T17",
+   "pass": true,
+   "detail": "value 29920"
+  },
+  {
+   "item": "T17_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T18",
+   "pass": true,
+   "detail": "value 23844"
+  },
+  {
+   "item": "T18_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T19",
+   "pass": true,
+   "detail": "value 46"
+  },
+  {
+   "item": "T20",
+   "pass": true,
+   "detail": "value [8570, 6219, 5631]"
+  },
+  {
+   "item": "T20_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T21",
+   "pass": true,
+   "detail": "value [828, 341, 125]"
+  },
+  {
+   "item": "T22",
+   "pass": true,
+   "detail": "value 10561"
+  },
+  {
+   "item": "T22_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T23",
+   "pass": true,
+   "detail": "value 322182"
+  },
+  {
+   "item": "T24",
+   "pass": true,
+   "detail": "value {\"properties\": 431, \"with_agent_participant_id\": 431, \"with_award_record_by_cont"
+  },
+  {
+   "item": "T25",
+   "pass": true,
+   "detail": "value 17"
+  },
+  {
+   "item": "T26",
+   "pass": true,
+   "detail": "value 0"
+  },
+  {
+   "item": "T27",
+   "pass": true,
+   "detail": "value 406"
+  },
+  {
+   "item": "T28",
+   "pass": true,
+   "detail": "value 393"
+  },
+  {
+   "item": "T29",
+   "pass": true,
+   "detail": "value 180"
+  },
+  {
+   "item": "T30",
+   "pass": true,
+   "detail": "value {\"properties\": 431, \"with_award_recipient_uei_on_exclusion_list\": 0, \"with_owner"
+  },
+  {
+   "item": "T31",
+   "pass": true,
+   "detail": "value 8758"
+  },
+  {
+   "item": "T32",
+   "pass": true,
+   "detail": "value 171"
+  },
+  {
+   "item": "T33",
+   "pass": true,
+   "detail": "value 9514"
+  },
+  {
+   "item": "T34",
+   "pass": true,
+   "detail": "value 34383"
+  },
+  {
+   "item": "T35",
+   "pass": true,
+   "detail": "value 25015"
+  },
+  {
+   "item": "T36",
+   "pass": true,
+   "detail": "value [12767, 8964]"
+  },
+  {
+   "item": "T37",
+   "pass": true,
+   "detail": "value 8518"
+  },
+  {
+   "item": "T38",
+   "pass": true,
+   "detail": "value 547"
+  },
+  {
+   "item": "T39",
+   "pass": true,
+   "detail": "value 1220"
+  },
+  {
+   "item": "T40",
+   "pass": true,
+   "detail": "value 55"
+  },
+  {
+   "item": "T41",
+   "pass": true,
+   "detail": "value 2360"
+  },
+  {
+   "item": "T42",
+   "pass": true,
+   "detail": "value 6"
+  },
+  {
+   "item": "X01",
+   "pass": true,
+   "detail": "Contract number prefix read as the property's state"
+  },
+  {
+   "item": "X02",
+   "pass": true,
+   "detail": "Same name merged across participant IDs"
+  },
+  {
+   "item": "X03",
+   "pass": true,
+   "detail": "HUD's score used to sort, rank or color"
+  },
+  {
+   "item": "X04",
+   "pass": true,
+   "detail": "Score rule stated as a payment rule"
+  },
+  {
+   "item": "X05",
+   "pass": true,
+   "detail": "Two successive scores under 60 claimed"
+  },
+  {
+   "item": "X06",
+   "pass": true,
+   "detail": "Location field used to place federal money"
+  },
+  {
+   "item": "X07",
+   "pass": true,
+   "detail": "Fuzzy keyword hits kept"
+  },
+  {
+   "item": "X08",
+   "pass": true,
+   "detail": "Award amount called money paid"
+  },
+  {
+   "item": "X09",
+   "pass": true,
+   "detail": "Award-window year called the funding year"
+  },
+  {
+   "item": "X10",
+   "pass": true,
+   "detail": "Address or name match shown as identity"
+  },
+  {
+   "item": "X11",
+   "pass": true,
+   "detail": "Atlas row counts used as complaint counts"
+  },
+  {
+   "item": "X12",
+   "pass": true,
+   "detail": "The directive's wrong figures repeated"
+  },
+  {
+   "item": "X13",
+   "pass": true,
+   "detail": "Unknown written as zero"
+  },
+  {
+   "item": "X14",
+   "pass": true,
+   "detail": "Mortgage applicants or tenants shown as rows"
+  },
+  {
+   "item": "X15",
+   "pass": true,
+   "detail": "Secretary of State extract cited"
+  },
+  {
+   "item": "X16",
+   "pass": true,
+   "detail": "Privacy fields carried"
+  },
+  {
+   "item": "X17",
+   "pass": true,
+   "detail": "A score by another name in the cross-finding section"
+  },
+  {
+   "item": "X18",
+   "pass": true,
+   "detail": "Comparative or causal wording beside side-by-side records"
+  },
+  {
+   "item": "X19",
+   "pass": true,
+   "detail": "Property table ordered by score"
+  },
+  {
+   "item": "X20",
+   "pass": true,
+   "detail": "Admin-only item printed in the public edition"
+  },
+  {
+   "item": "X21",
+   "pass": true,
+   "detail": "Amount fields read as money paid"
+  },
+  {
+   "item": "X22",
+   "pass": true,
+   "detail": "Pending placeholder printed as a date"
+  },
+  {
+   "item": "X23",
+   "pass": true,
+   "detail": "No UEI on the list read as a clean record"
+  },
+  {
+   "item": "X24",
+   "pass": true,
+   "detail": "Nature of suit 443 called housing only"
+  },
+  {
+   "item": "X25",
+   "pass": true,
+   "detail": "Records called cases with no unit"
+  },
+  {
+   "item": "X26",
+   "pass": true,
+   "detail": "Excluded individual named [12 individuals, 48 strings looked for, 0 found (not printed)]"
+  },
+  {
+   "item": "X27",
+   "pass": true,
+   "detail": "Court individual named [71 refused names looked for (11 set aside: part of an organization or property name, or carried by a source other than the court file), 0 found (not printed)]"
+  },
+  {
+   "item": "X28",
+   "pass": true,
+   "detail": "Awards picked by the Award ID's prefix for the UEI check"
+  },
+  {
+   "item": "X29",
+   "pass": true,
+   "detail": "SAM's state read as where the conduct happened"
+  },
+  {
+   "item": "X30",
+   "pass": true,
+   "detail": "Name match presented as the same entity"
+  },
+  {
+   "item": "X31",
+   "pass": true,
+   "detail": "One record counted in two outcome groups"
+  },
+  {
+   "item": "X32",
+   "pass": true,
+   "detail": "the row sum is in no sealed file and no edition; no price-sum field; every bulk-sale row prints one price"
+  },
+  {
+   "item": "X33",
+   "pass": true,
+   "detail": "county lines say 'latest recorded buyer'; 'current owner' only where it is said not to be shown"
+  },
+  {
+   "item": "X34",
+   "pass": true,
+   "detail": "702 sale rows set aside (marks 24, 33, 37, 42, 43 or sale reason Easement); no latest deed record rests on one; T37's line states the number"
+  },
+  {
+   "item": "X35",
+   "pass": true,
+   "detail": "T40, T41, f20 and f21 say an unmatched address is not shown to be unassisted or without a code record"
+  },
+  {
+   "item": "X36",
+   "pass": true,
+   "detail": "'Apartment(Subsidized)' is printed only as the assessor's present-use class, never as a count of subsidized or HUD complexes"
+  },
+  {
+   "item": "X37",
+   "pass": true,
+   "detail": "f18 and f19 are candidate, admin and labeled; every admin county stream is labeled shared detail and admin"
+  },
+  {
+   "item": "X38",
+   "pass": true,
+   "detail": "f14 says an exemption is provided by law; no tax amount is computed and the appraised value is never called tax lost or a subsidy"
+  },
+  {
+   "item": "X39",
+   "pass": true,
+   "detail": "34,383 sale rows: kept parties and not-carried counts equal the key's organization rule (0 differ); 0 text values in county records and entity names not accounted for; 0 complexes under 5 units named; 33,162 refused parties, attention lines, mailing addresses and withheld names looked for in 20 reports, editions and sealed files: 0 found unexplained (never printed)"
+  },
+  {
+   "item": "X40",
+   "pass": true,
+   "detail": "f15 says the mark is the assessor's; 'common control' only where it is said not to be shown"
+  },
+  {
+   "item": "X41",
+   "pass": true,
+   "detail": "69,401 county records carry county FIPS 53033; every parcel and sale ID is written with it"
+  },
+  {
+   "item": "X42",
+   "pass": true,
+   "detail": "the distress page prints summary counts only, in both editions and in report 02"
+  },
+  {
+   "item": "X43",
+   "pass": true,
+   "detail": "5,246 distinct parcels in the groups, 87 in more than one; T39's line and f19 state both"
+  },
+  {
+   "item": "X44",
+   "pass": true,
+   "detail": "9,514 account rows, 9,512 distinct account numbers, 8,923 parcels with an account; T33's line states all three"
+  },
+  {
+   "item": "X45",
+   "pass": true,
+   "detail": "every line that says county land records are not held says the other 38 counties', with King County's held"
+  },
+  {
+   "item": "XC_FINDINGS",
+   "pass": true,
+   "detail": "individuals counted, court records, name and property fingerprints as the key gives them"
+  },
+  {
+   "item": "XC_PACKET",
+   "pass": true,
+   "detail": "2 editions: entity tables, titles, order and T30 coverage as the key gives them"
+  },
+  {
+   "item": "XC_PUBLIC_COURT_NAMES",
+   "pass": true,
+   "detail": "314 court organization name forms; 259 found only in the court records, looked for in 1 public edition(s): 0 found (not printed)"
+  },
+  {
+   "item": "XC_SYN",
+   "pass": true,
+   "detail": "section 'Exclusions and federal court cases', every required phrase, T25 and T27 in the glance"
+  },
+  {
+   "item": "XC_TOTALS",
+   "pass": true,
+   "detail": "T25 to T30 extra fields and fingerprints recounted from the records match the key"
+  },
+  {
+   "item": "XC_VECTORS",
+   "pass": true,
+   "detail": "3 new cells on each of 431 properties, T30 recounted from the cells, f12 set and boxes consistent"
+  },
+  {
+   "item": "XV_ADMIN",
+   "pass": true,
+   "detail": "admin-only findings ['export.housing.hud_owner_agent_names_equal_443_defendants', 'export.housing.king_county_buyer_names_on_two_or_more_parcels', 'export.housing.king_county_parcels_at_hud_property_addresses', 'export.housing.king_county_park_names_equal_ag_mh_landlord_business_names', 'export.housing.king_county_tax_bills_sent_to_one_address', 'export.housing.seattle_landlord_tenant_records_at_hud_addresses', 'export.housing.seattle_landlord_tenant_records_at_king_county_complex_addresses']; key ['export.housing.hud_owner_agent_names_equal_443_defendants', 'export.housing.king_county_buyer_names_on_two_or_more_parcels', 'export.housing.king_county_parcels_at_hud_property_addresses', 'export.housing.king_county_park_names_equal_ag_mh_landlord_business_names', 'export.housing.king_county_tax_bills_sent_to_one_address', 'export.housing.seattle_landlord_tenant_records_at_hud_addresses', 'export.housing.seattle_landlord_tenant_records_at_king_county_complex_addresses']"
+  },
+  {
+   "item": "XV_CELLS",
+   "pass": true,
+   "detail": "every cell has its source rows or a blank reason; shared-detail cells are admin only"
+  },
+  {
+   "item": "XV_INFINDINGS",
+   "pass": true,
+   "detail": "every property row names exactly the findings whose property sets hold it"
+  },
+  {
+   "item": "XV_NOTSHOWN",
+   "pass": true,
+   "detail": "7 not-shown items; outside the grid ['export.housing.mh_landlord_complaints_without_community_registry', 'export.housing.mortgage_complaints_and_lending_counts', 'export.housing.hud_excluded_firms_on_exclusion_list', 'export.housing.federal_443_civil_rights_cases', 'export.housing.federal_443_cases_brought_by_united_states', 'export.housing.king_county_apartment_complexes_with_exempt_tax_account', 'export.housing.king_county_sales_marked_corporate_affiliates', 'export.housing.king_county_bulk_portfolio_sales', 'export.housing.king_county_distress_sales', 'export.housing.king_county_buyer_names_on_two_or_more_parcels', 'export.housing.king_county_tax_bills_sent_to_one_address', 'export.housing.seattle_landlord_tenant_records_at_king_county_complex_addresses', 'export.housing.king_county_park_names_equal_ag_mh_landlord_business_names']"
+  },
+  {
+   "item": "XV_OVERLAP",
+   "pass": true,
+   "detail": "28 pairs equal the key, zeros included; pairs with an admin finding are admin"
+  },
+  {
+   "item": "XV_PROPS",
+   "pass": true,
+   "detail": "431 property rows (key 431), property_id order True"
+  },
+  {
+   "item": "XV_SETS",
+   "pass": true,
+   "detail": "8 finding property sets equal the key"
+  },
+  {
+   "item": "XV_SPOT",
+   "pass": true,
+   "detail": "3 spot rows equal the key cell by cell"
+  },
+  {
+   "item": "XV_VIEWS",
+   "pass": true,
+   "detail": "views ['finding_overlap', 'finding_property_set', 'not_shown', 'property']"
+  }
+ ]
+}

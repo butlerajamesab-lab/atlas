@@ -11,10 +11,16 @@ This file was moved out of build_housing_bundle.py on 2026-12-20 without changin
 built after the move has the same data and reports, file for file, as the one built before it (only the builder's own
 fingerprint in manifest.json differs). Everything here is Washington-specific by nature; nothing here is used for
 another state.
+
+From the fifth version (builder 0.7.0, 2026-12-21) the profile also holds the state's first county: when the inputs
+manifest carries King County's assessor files, configure() switches the edition and calls housing_county_wa_king.py
+for the county's records, totals T31 to T42, findings f14 to f22, gaps and report sections. With those files absent,
+nothing here changes: the bundle is the fourth version's, data file for data file and report for report.
 """
 import collections, csv, re
 
 from bundle_core import BuildError, S, markup_text
+import housing_county_wa_king as KC
 
 NAME = 'Washington'
 TITLE = 'Housing, Washington: HUD overlay, Seattle and state records, mortgages, federal exclusions and court cases (fourth version)'
@@ -39,6 +45,30 @@ HUD_REQUEST = {'gap_item': 'records request drafted, not sent', 'gap_where': "HU
                'unit_where': 'HUD inspection reports (records request drafted)',
                'not_shown': 'The deficiencies behind the score are not published (a records request is drafted, not sent)'}
 AG_CATS = ['Residential Landlord', 'MHU Use Only - MH landlord', 'Mortgage Lending']
+KC_ON = False   # set by configure(): True when the inputs manifest holds King County's files
+
+
+def configure(M):
+    """0.7.0: switch to the fifth version when the inputs hold King County's assessor files. A build without them is the fourth version, unchanged."""
+    global KC_ON, TITLE, EDITION, SUPERSEDES, HELD, PARTY, DOCS_A, DOCS_B, SLIM_EXCLUDE, ANSWER_KEY
+    if not KC.present(M):
+        return
+    KC_ON = True
+    TITLE = ('Housing, Washington: HUD overlay, King County land and owners, Seattle and state records, mortgages, federal exclusions and court cases '
+             '(fifth version)')
+    EDITION = 'fifth version'
+    SUPERSEDES = 'wa-housing-2026-12-v4 (seal 298293e379823001baea1b848149652580e0b3be044fd8f6f73139bc29273387)'
+    HELD = HELD + ["King County assessor files: apartment complexes and mobile home park parcels, their tax accounts and sale records (organizations among the "
+                   "buyers and sellers named as recorded; people counted, never named)"]
+    PARTY = {**PARTY, **KC.PARTY}
+    _a, _b = KC.docs()
+    DOCS_A, DOCS_B = DOCS_A + _a, DOCS_B + _b
+    SLIM_EXCLUDE = SLIM_EXCLUDE + KC.SLIM_EXCLUDE
+    ANSWER_KEY += ('; v0.6 (atlas e7eba5c, written before the fifth version) adds King County land and owners, T31 to T42 and findings f14 to f22, and '
+                   'restates the county-parcel and excise-tax gaps')
+    globals().update(WORDING=KC.WORDING, ADDRESS_STREAMS_MORE=KC.ADDRESS_STREAMS_MORE, NOPROP_MORE=KC.NOPROP_MORE, DATA_TYPES_MORE=(KC.DATA_TYPE,),
+                     OTHER_DOC_TYPES=(KC.TERMS_TYPE,), ENTITIES_NOTE_MORE=KC.ENTITIES_NOTE_MORE, totals_after=KC.totals, findings_after=KC.findings,
+                     r01_more=KC.r01_more, cv_cells_more=KC.cv_cells_more, manifest_more=KC.manifest_more)
 
 
 def load(C):
@@ -85,6 +115,8 @@ def load(C):
                                          + ". Left out: business street lines, ZIP and geocode, and every row of the category for complaints against tenants (those name tenants).")
     W.agi = {c: {b.rec_by_id[r]['fields']['id'] for r in W.ag_rec[c]} for c in AG_CATS}
     W.agb = {c: {b.rec_by_id[r]['fields']['business_id'] for r in W.ag_rec[c]} - {''} for c in AG_CATS}
+    if KC_ON:
+        KC.load(C)
 
 
 def shared_detail(C):
@@ -103,7 +135,7 @@ def shared_detail(C):
         W.sl_rec[k] = b.record('seattle_lt_hud_address_match', 'made in this bundle from the HUD property file and the Seattle code records',
                                'shared_address:' + '|'.join(k), 'exact_address_text', ', '.join(k), f, 'mfprops',
                                extra={'label': C.NAMEONLY, 'second_doc_id': b.doc_by_key['code']})
-    return ['seattle_lt_hud_address_match']
+    return ['seattle_lt_hud_address_match'] + (KC.shared_detail(C) if KC_ON else [])
 
 
 def law(C, LQ, GQ, R_):
@@ -130,6 +162,8 @@ def law(C, LQ, GQ, R_):
     if not _rep:
         raise BuildError('RCW 36.22.179 disposition text not found as expected')
     GQ['rcw36'] = b.quote('rcw36', 'disposition row for 36.22.179', rcw36_t[_i:_i + _rep.end()], 'statute_disposition', rcw36_t, R_)
+    if KC_ON:
+        KC.law(C, LQ, GQ, R_)
 
 
 def totals(C, total):
@@ -196,11 +230,19 @@ def mortgage(C):
 
 def gaps(C, gap, F):
     """Washington's own gaps: land and owners, sales, the business registry, the community registry, DFI, other cities, subsidies, evictions."""
-    gap('parcels', 'source_not_reached', 'County assessor parcels and sales for every county (King County\'s files are on a site not allowed by choice; Pierce and Snohomish are browser-only; Spokane and Clark bulk files not found)',
-        'the spine is land and owners: owner portfolios outside HUD programs need county + parcel number + address', ['area A: market-rate owners and sales', F['f2']],
-        'county assessor and treasurer download pages, or a hand download', 'source_not_reached:county_assessor_parcels')
-    gap('reet', 'source_not_published', 'No statewide real estate excise tax sale file (deeded sales affidavits go to county treasurers)', 'sales tie a parcel to its buyer and seller on a date',
-        ['area A: sales'], 'county treasurers; the Department of Revenue publishes no statewide sale file')
+    if KC_ON:   # the fifth version: King County is held, so both gaps are restated for the other 38 counties (key v0.6, restated_from_v0_5)
+        gap('parcels', 'source_not_reached', KC.GAP_PARCELS,
+            "the spine is land and owners: outside King County, owner portfolios need each county assessor's parcels and sales, by county + parcel number + address",
+            ['area A: market-rate owners and sales outside King County', F['f2']], 'county assessor and treasurer download pages, or a hand download',
+            'source_not_reached:county_assessor_parcels')
+        gap('reet', 'source_not_published', KC.GAP_REET, 'sales tie a parcel to its buyer and seller on a date', ['area A: sales outside King County'],
+            'county treasurers and assessors; the Department of Revenue publishes no statewide sale file')
+    else:
+        gap('parcels', 'source_not_reached', 'County assessor parcels and sales for every county (King County\'s files are on a site not allowed by choice; Pierce and Snohomish are browser-only; Spokane and Clark bulk files not found)',
+            'the spine is land and owners: owner portfolios outside HUD programs need county + parcel number + address', ['area A: market-rate owners and sales', F['f2']],
+            'county assessor and treasurer download pages, or a hand download', 'source_not_reached:county_assessor_parcels')
+        gap('reet', 'source_not_published', 'No statewide real estate excise tax sale file (deeded sales affidavits go to county treasurers)', 'sales tie a parcel to its buyer and seller on a date',
+            ['area A: sales'], 'county treasurers; the Department of Revenue publishes no statewide sale file')
     gap('sos', 'source_discontinued', 'Secretary of State bulk corporation extract discontinued (Advanced Search export only, in a browser)',
         'owner entities resolve to registered agents and governors by UBI', ['area A: owner entities', F['f2']], 'Secretary of State Advanced Search, by hand')
     gap('mhreg', 'source_not_published', 'Manufactured-home community registry (Department of Revenue, RCW 59.30.050): no public list found',
@@ -217,19 +259,24 @@ def gaps(C, gap, F):
         'area D: who files evictions, through which law firm', ['area D: evictions'], 'Administrative Office of the Courts data dissemination request (drafted, needs Alexander\'s word)')
     gap('rtc', 'privacy_limit', 'Right-to-counsel appointments (RCW 59.18.640): only aggregate counts can be public', 'how many tenants had a lawyer appointed, by county',
         ['area D: evictions'], 'Office of Civil Legal Aid aggregate reports')
+    if KC_ON:
+        KC.gaps(C, gap, F)
 
 
 def r01_areas(C, G, DI):
     """Where each area of the housing system stands: spine, then (after the builder's Overlay 1 line) areas A to D."""
-    return ([f"- Spine, land and owners: HUD owner participant IDs only. County parcels, sales and the business registry are not in this source. [G:{S(G['parcels'])}] [G:{S(G['sos'])}]"],
-            [f"- Area A, market-rate owners and sales: not in this source. [G:{S(G['parcels'])}] [G:{S(G['reet'])}]",
+    _spine, _a = KC.r01_areas(C, G, DI) if KC_ON else (
+        [f"- Spine, land and owners: HUD owner participant IDs only. County parcels, sales and the business registry are not in this source. [G:{S(G['parcels'])}] [G:{S(G['sos'])}]"],
+        f"- Area A, market-rate owners and sales: not in this source. [G:{S(G['parcels'])}] [G:{S(G['reet'])}]")
+    return (_spine,
+            [_a,
              f"- Area B, manufactured-home communities: Attorney General complaints held (T20); the community registry is not in this source. [G:{S(G['mhreg'])}]",
              f"- Area C, city registries, code records, subsidies and tax breaks: Seattle held (T17 to T19); other cities, Housing Trust Fund awards and MFTE lists are not in this source. [G:{S(G['cities'])}] [G:{S(G['htf'])}]",
              f"- Area D, evictions and the mortgage sub-lane: mortgage counts held (T20 to T23); eviction filings are not in this source. [G:{S(G['evict'])}] [G:{S(G['dfi'])}]"])
 
 
 def r01_not_in_source(C, G):
-    return [f"- County parcels, deeds and sales for all 39 counties: not in this source. [G:{S(G['parcels'])}]",
+    return [KC.r01_not_in_source(C, G) if KC_ON else f"- County parcels, deeds and sales for all 39 counties: not in this source. [G:{S(G['parcels'])}]",
             f"- Rental registries and code records outside Seattle (Tacoma, Spokane, Bellingham, Burien, Tukwila, Auburn, Kenmore): not in this source. [G:{S(G['cities'])}]",
             f"- Manufactured-home communities as registered with the Department of Revenue: not in this source; the number of communities is unknown here, not 0. [G:{S(G['mhreg'])}]",
             f"- Eviction filings: not in this source. [G:{S(G['evict'])}]"]
@@ -243,7 +290,8 @@ def r03_corrections(C, qtext, GQ, LQ):
 
 def r04_shared_summary(C, DI):
     W = C.st
-    return [f"- {len(W.sl_rec)} of {len(W.sea_hud)} Seattle HUD addresses share address text with a LandLord/Tenant code record (T19). {DI('mfprops')} {DI('code')}"]
+    return [f"- {len(W.sl_rec)} of {len(W.sea_hud)} Seattle HUD addresses share address text with a LandLord/Tenant code record (T19). {DI('mfprops')} {DI('code')}"] \
+        + (KC.r04_shared_summary(C, DI) if KC_ON else [])
 
 
 def r04_shared_rows(C, RI):
@@ -252,13 +300,13 @@ def r04_shared_rows(C, RI):
     for k in sorted(W.sl_rec):
         f = b.rec_by_id[W.sl_rec[k]]['fields']
         out.append(f"- Address \"{k[0]}, SEATTLE\": HUD properties {', '.join(f['hud_property_ids'])}; {len(f['seattle_code_recordnums'])} LandLord/Tenant code records. Label: {C.NAMEONLY}. {RI(W.sl_rec[k])}")
-    return out
+    return out + (KC.r04_shared_rows(C, RI) if KC_ON else [])
 
 
 def synopsis(C, TV, DI, FI, GI):
     """Washington's lines in report 00 (the plain-language synopsis): Seattle's records, the Attorney General's complaints, the gaps to name."""
     t17, t18, t20 = TV['T17'], TV['T18'], TV['T20']
-    return {
+    SY = {
         'scope': ["Seattle's rental registrations and landlord and tenant code records", "the Attorney General's complaints against landlords and mortgage lenders"],
         'glance': [f"- {t17['value']:,} Seattle rental registrations and {t18['value']:,} Seattle housing code records about landlord and tenant matters. {DI('rrio')} {DI('code')}",
                    f"- {t20['value'][0]:,} Attorney General complaints against residential landlords, {t20['value'][1]:,} against manufactured-home community landlords "
@@ -272,3 +320,11 @@ def synopsis(C, TV, DI, FI, GI):
             f"- Seattle code records that share only an address with a HUD property are kept to the admin edition: Seattle publishes no property ID with them. {DI('code')}"]),
         'missing': [],
         'gaps': ['parcels', 'reet', 'sos', 'mhreg', 'evict', 'cities', 'dfi']}
+    if KC_ON:   # the county's own lines: its scope, its method line, its glance line, its section, its gaps
+        _k = KC.synopsis(C, TV, DI, FI, GI)
+        SY['scope'] = SY['scope'] + _k['scope']
+        SY['method'] = _k['method']
+        SY['glance'] = SY['glance'] + _k['glance']
+        SY['more_sections'] = [_k['section']]
+        SY['gaps'] = SY['gaps'] + _k['gaps']
+    return SY

@@ -1,0 +1,30 @@
+{
+ "what": "The sealed fourth Washington housing version read by the fifth version's renderer and grader",
+ "sealed_seal": "298293e379823001baea1b848149652580e0b3be044fd8f6f73139bc29273387",
+ "renderer_old_sha256": "f2cf9cc6a9ef87b57fb077f4a602b9162077ee1ce10455f798fddc0455630226",
+ "renderer_new_sha256": "3d6bb247f0e8d7d52b5fcc2fa463b49e518cef8865dba6e68233965521a76fa3",
+ "grader_sha256": "fec568ccf7ced43c66524daa3beb82400ceb4847462b1c1d46b3b738873dd001",
+ "key": "WA_HOUSING_BUNDLE_KEY_v0.5.json",
+ "renderer": {
+  "public": {
+   "html_sha256_old_renderer": "93aa2188512397449b99c6e43a6ee78ee83d75e1a2d918fa538572fa4bc8f5ba",
+   "html_sha256_new_renderer": "93aa2188512397449b99c6e43a6ee78ee83d75e1a2d918fa538572fa4bc8f5ba",
+   "html_sha256_edition_graded_when_sealed": "93aa2188512397449b99c6e43a6ee78ee83d75e1a2d918fa538572fa4bc8f5ba"
+  },
+  "admin": {
+   "html_sha256_old_renderer": "2662451dedafaf801ad721e6b5b6131b196e0e1a8ebe6f774bb16730dfbe8705",
+   "html_sha256_new_renderer": "2662451dedafaf801ad721e6b5b6131b196e0e1a8ebe6f774bb16730dfbe8705",
+   "html_sha256_edition_graded_when_sealed": "2662451dedafaf801ad721e6b5b6131b196e0e1a8ebe6f774bb16730dfbe8705"
+  }
+ },
+ "grader": {
+  "sealed_grade": "129/129",
+  "grade_now": "129/129",
+  "items": 129,
+  "items_now": 129,
+  "items_whose_pass_mark_or_detail_differs": [],
+  "not_graded_then": [],
+  "not_graded_now": []
+ },
+ "result": "every statement holds"
+}
