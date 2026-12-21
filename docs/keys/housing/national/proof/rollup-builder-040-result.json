@@ -1,0 +1,31 @@
+{
+ "what": "The third housing roll-up built again with roll-up builder 0.4.0 from key v0.6, the same inputs, the same 51 slices and Washington v4",
+ "why": "builder 0.4.0 writes the restated state, county and city records wording only when the key asks for it; with key v0.6 it must write what 0.3.0 wrote",
+ "builder_sha256": "934be350098e38b0302c5b4bccd39e4e2f455a544cdc2f44c6b48f37bcaa8bcb",
+ "key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+ "key_sha256": "0dc5093c742d222eaf899babcf4adf73cdae0778855877ec03627f31ebe5a27a",
+ "sealed_seal": "936cbe43f7b4eb3f5854b87b07e94ae720c275558e942f69853fc140d6033a22",
+ "sealed_builder_version": "0.3.0",
+ "rebuilt_seal": "f90f1756e51fe1ab72384aba52070ae6da88e166a8bbdc5cb08743d9c4d1a274",
+ "rebuilt_builder_version": "0.4.0",
+ "files_in_bundle": [
+  17,
+  17
+ ],
+ "files_differing": [
+  "SHA256SUMS",
+  "export_meta.json",
+  "manifest.json"
+ ],
+ "manifest_fields_differing": [
+  "/builder/builder_sha256",
+  "/builder/builder_version"
+ ],
+ "statements_checked": [
+  "same file names in both bundles",
+  "only SHA256SUMS, export_meta.json and manifest.json differ",
+  "the manifest differs only in the builder's fingerprint and version",
+  "the rebuild names builder 0.4.0"
+ ],
+ "result": "every statement holds"
+}

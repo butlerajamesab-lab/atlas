@@ -428,3 +428,22 @@ extract, none mentions a tenant, Section 8, a voucher or public housing in its c
 inspector general's closed-case summary for 2018 shows tenant cases ending in prosecution, restitution or eviction
 referral, never debarment. The next Washington key restates these choices openly before any build: people whom a
 government record names on the system side are named; tenants, residents, complainants and applicants stay counts.
+
+### Fourth roll-up (built 2026-12-21, after national key v0.7 was committed in cbf8f6b)
+
+Seal `162c7bfb62ce627c7ce55a0f5ed4e216fa3125835d4dc6d9070eef6d06b45c05`; it pins the 51 v3 slices, unchanged, and
+Washington's fifth version, and supersedes the third roll-up by seal. Commands: `national/scripts/rollup_v4_final.sh`.
+
+- Shared checks 12 of 12 (`national/proof/rollup-v4-check-result.json`); a second build from a copied inputs folder, run
+  from another directory, gives the same seal.
+- National key v0.7: 64 of 64 (`national/proof/rollup-v4-grade-key-v0.7.json`). The grader's new items are made only
+  when the key holds the v0.7 roll-up block; the third roll-up regrades to its sealed grade item for item (the grader of
+  the third roll-up is kept as `national/grade_housing_rollup_5ad7bf7e.py`).
+- Roll-up builder 0.4.0 with key v0.6 and Washington's fourth version rebuilds the third roll-up byte for byte, apart
+  from its own fingerprint (`national/proof/rollup-builder-040-result.json`, script `prove_rollup_builder_040.py`).
+- Against the third roll-up, the only differences are the restated gap (and its ID where reports cite it), the two
+  synopsis lines that follow from it, Washington's pin, the superseded roll-up and the key named. All 11 totals are equal.
+- Altered copies: 24 of 24 caught (`national/proof/rollup-v4-tamper-results.json`, script `tamper_rollup_v4.py`). The
+  first run caught 23: a sentence saying a business registry is held for Washington, added to a gap text whose other
+  sentence holds the word "not", passed a line-level reading. The grader now reads sentence by sentence; the bundle did
+  not change, and both roll-ups were graded again after the correction.

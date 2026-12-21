@@ -1,0 +1,56 @@
+{
+ "bundle": "Housing, United States roll-up of the federal slices, fourth version (HUD, USAspending, CFPB, SAM.gov, federal courts national files)",
+ "status": "complete",
+ "unmet": [],
+ "checks": {
+  "1": {
+   "pass": true,
+   "detail": "13 of 13 documents checked against their bytes; missing []; mismatched []; layout []"
+  },
+  "2": {
+   "pass": true,
+   "detail": "0 quotes; orphan 0; id does not recompute 0"
+  },
+  "3": {
+   "pass": true,
+   "detail": "0 findings bound"
+  },
+  "4": {
+   "pass": true,
+   "detail": "status, kind, domain, count_unit, not_shown on every finding"
+  },
+  "5": {
+   "pass": true,
+   "detail": "0 contradictions; single-document []"
+  },
+  "6": {
+   "pass": true,
+   "detail": "7 gaps; without blocks []"
+  },
+  "7": {
+   "pass": true,
+   "detail": "52 fact lines; uncited []; unresolved []"
+  },
+  "8": {
+   "pass": true,
+   "detail": "none found, including inside published record fields"
+  },
+  "9": {
+   "pass": true,
+   "detail": "118 names checked; 0 found"
+  },
+  "10": {
+   "pass": true,
+   "detail": "0 law rows; incomplete []"
+  },
+  "11": {
+   "pass": true,
+   "detail": "15 files match; seal 162c7bfb62ce627c7ce55a0f5ed4e216fa3125835d4dc6d9070eef6d06b45c05"
+  },
+  "12": {
+   "pass": true,
+   "detail": "0 flags raised; not shown []"
+  }
+ },
+ "flags_raised": []
+}
