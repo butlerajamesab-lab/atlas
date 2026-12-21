@@ -14,6 +14,7 @@ key, rc, SL, root, outp = json.load(open(sys.argv[1])), json.load(open(sys.argv[
 prev_root = sys.argv[6] if len(sys.argv) > 6 else None
 V3 = 'supersedes_editions' in key  # key v0.3 and later
 V4 = 'name_index_fields' in key    # key v0.4 and later
+V5 = 'related_parties' in key.get('still_pending', {})   # key v0.5 and later: -10 counts rows a slice re-issued
 ONLY = set(sys.argv[8:])
 if V4:
     FM = json.load(open(sys.argv[7])); OWN = set(FM['own_record_key_systems'])
@@ -144,6 +145,32 @@ for sp, ed in sorted(key['editions'].items()):
             R['10_carry_forward'] = all(mine[k] == want_c[k] == cf[k] for k in mine) and cf['gone_re_keyed_by_slice'] == want_c['gone_re_keyed_by_slice'] \
                 and cf['gone_re_keyed_entities'] == want_c['gone_re_keyed_entities'] and len(cf['gone_rows']) == mine['gone'] \
                 and f"{mine['kept_identical']:,}" in FP and f"{mine['kept_identical']:,}" in FA
+            if V5:
+                # re-issued rows, recomputed here: same place, equal in every field but the four a re-issue changes; one new row per earlier row
+                RE = ('name_as_listed', 'spine_row_id', 'record_id', 'doc_id')
+                sg = lambda k, v: json.dumps([k[0], k[1], k[2], {f: x for f, x in v.items() if f not in RE}], sort_keys=True)
+                gone_ = sorted(k for k in old if k not in new); pool_ = collections.defaultdict(list)
+                for k in sorted(k for k in new if k not in old): pool_[sg(k, new[k])].append(k)
+                ri_ = {}
+                for same_record in (True, False):
+                    for k in gone_:
+                        if k in ri_: continue
+                        c_ = pool_.get(sg(k, old[k]), [])
+                        j_ = next((i for i, a_ in enumerate(c_) if new[a_]['record_id'] == old[k]['record_id'] or not same_record), None)
+                        if j_ is not None: ri_[k] = c_.pop(j_)
+                m5 = {'gone_reissued_by_slice': len(ri_), 'gone_reissued_same_record': sum(1 for k, a_ in ri_.items() if new[a_]['record_id'] == old[k]['record_id']),
+                      'gone_reissued_new_record': sum(1 for k, a_ in ri_.items() if new[a_]['record_id'] != old[k]['record_id']),
+                      'gone_reissued_name_filled': sum(1 for k, a_ in ri_.items() if not (old[k].get('name_as_listed') or '') and (new[a_].get('name_as_listed') or '')),
+                      'gone_reissued_name_changed': sum(1 for k, a_ in ri_.items() if (old[k].get('name_as_listed') or '') and (new[a_].get('name_as_listed') or '') != old[k]['name_as_listed']),
+                      'gone_reissued_sha256': sha('\n'.join('|'.join(k) + '>' + ri_[k][3] for k in sorted(ri_)).encode()),
+                      'gone_unexplained': len(gone_) - len(ri_) - cf['gone_re_keyed_by_slice'], 'added_new': mine['added'] - len(ri_) - cf['gone_re_keyed_by_slice']}
+                R['10_carry_forward'] = R['10_carry_forward'] and all(m5[k] == want_c[k] == cf[k] for k in m5) \
+                    and {(x['lane'], x['jurisdiction'], x['role'], x['row']['spine_row_id']): x['reissued_as'] for x in cf['gone_rows']} == {k: (ri_[k][3] if k in ri_ else None) for k in gone_} \
+                    and all(not x['now_under_entities'] for x in cf['gone_rows'] if x['reissued_as']) \
+                    and (not ri_ or all(ns(f"{len(ri_):,} are here as their slice re-issued them") in t_ for t_ in (NP, NA)))   # compared without spaces: the PDF can wrap inside "re-issued"
+                R['T11_no_row_dropped_unexplained'] = m5['gone_unexplained'] == 0 and cf['gone_unexplained'] == 0
+                # T14: every earlier row is here, identical or re-issued, with the same visibility; nothing new is public unless the key says so
+                R['T14_visibility_as_previous'] = all(new[k]['visibility'] == v['visibility'] for k, v in old.items() if k in new) and all(new[a_]['visibility'] == old[k]['visibility'] and new[a_]['label'] == old[k]['label'] for k, a_ in ri_.items())
             R['11_supersedes'] = man['supersedes'] == sup and sup['seal'] in FP and sup['seal'] in FA and ns(sup['edition']) in NP
         else:
             R['10_carry_forward'] = cf is None and want_c.get('previous_edition') is None and 'First edition' in FP
@@ -257,6 +284,7 @@ for sp, ed in sorted(key['editions'].items()):
             R['14_empty_index_says_why'] = all('names a party' in ' '.join(t_.split()) and 'does not mean no one is involved' in ' '.join(t_.split()).lower() for t_ in (pub_main, adm_main)) and not vol_files
             R['15_no_spreadsheet_for_an_empty_index'] = not glob.glob(f'{root}/{ed}/{ed}-names-*')
         if sp == 'ownership': R['T17_board_gap_named'] = all('Form 990' in ' '.join(t_.split()) and 'not a finding that there are none' in ' '.join(t_.split()) for t_ in (pub_main, adm_main))
+        if V5 and sp in ('ownership', 'real_estate'): R['T17_related_parties_gap_named'] = all('A-8-1' in ' '.join(t_.split()) and 'related parties each home filed' in ' '.join(t_.split()) and ' '.join(t_.split()).count('not a finding that there are none') >= (2 if sp == 'ownership' else 1) for t_ in (pub_main, adm_main))
         R['T18_streams_are_listed_ones'] = all(x['stream'] in FM['streams'] for x in IDX)
     res[ed] = {'seal': seal, 'checks': R, 'pass': all(R.values()), 'leaks_first': leaks[:5], 'admin_missing_first': miss[:5] if 'miss' in dir() else [], 'score_hits': hits[:5]}
     print(ed, 'PASS' if all(R.values()) else 'FAIL', [k for k, v in R.items() if not v])

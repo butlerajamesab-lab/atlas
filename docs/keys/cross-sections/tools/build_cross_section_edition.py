@@ -15,7 +15,7 @@ sealed data/records_spine.json. No row's visibility is changed: only rows the sl
 Usage: python3 -I build_cross_section_edition.py <spine_id> <slices.json> <key.json> <law-quotes.json> <law_dir> <out_dir> <earlier editions parent dir> <name-index-fields.json>
 """
 import collections, gzip, hashlib, io, json, os, re, html, sys, zipfile
-BUILDER_VERSION = '0.3.0'
+BUILDER_VERSION = '0.4.0'
 B = '/mnt/project-files/export-format/bundles'
 sha_b = lambda b: hashlib.sha256(b).hexdigest()
 LANE = {'ec': 'Elder care (nursing homes)', 'mh': 'Mental health (psychiatric hospitals and listings)', 'ho': 'Housing (HUD Section 8 properties)'}
@@ -178,15 +178,38 @@ def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root, fm_pa
         for l in gzip.open(pd + '/data/rows.jsonl.gz', 'rt', encoding='utf-8'):
             x = json.loads(l); old[(x['lane'], x['jurisdiction'], x['role'], x['row']['spine_row_id'])] = x['row']
         new = {(x['lane'], x['jurisdiction'], x['role'], x['row']['spine_row_id']): x['row'] for x in rows_out}
-        gone = sorted(k for k in old if k not in new); added = [k for k in new if k not in old]
+        gone = sorted(k for k in old if k not in new); added = sorted(k for k in new if k not in old)
+        # 0.4.0: a row its slice re-issued (equal in every field but these four, same place) is counted as re-issued, before re-keyed
+        REISSUE = ('name_as_listed', 'spine_row_id', 'record_id', 'doc_id')
+        sig = lambda k, r: json.dumps([k[0], k[1], k[2], {f: v for f, v in r.items() if f not in REISSUE}], sort_keys=True)
+        pool = collections.defaultdict(list)
+        for k in added: pool[sig(k, new[k])].append(k)
+        ri = {}
+        for same_record in (True, False):
+            for k in gone:
+                if k in ri: continue
+                c = pool.get(sig(k, old[k]), [])
+                j = next((i for i, a_ in enumerate(c) if new[a_]['record_id'] == old[k]['record_id'] or not same_record), None)
+                if j is not None: ri[k] = c.pop(j)
+        used = set(ri.values())
         where = collections.defaultdict(set)
-        for k in added: where[(k[0], k[1], k[2], new[k]['record_id'], new[k]['key_system'], new[k]['key_value'])].add(new[k]['entity_id'])
-        rk = [(k, old[k]['entity_id'], sorted(where.get((k[0], k[1], k[2], old[k]['record_id'], old[k]['key_system'], old[k]['key_value']), ()))) for k in gone]
+        for k in added:
+            if k not in used: where[(k[0], k[1], k[2], new[k]['record_id'], new[k]['key_system'], new[k]['key_value'])].add(new[k]['entity_id'])
+        rk = [(k, old[k]['entity_id'], [] if k in ri else sorted(where.get((k[0], k[1], k[2], old[k]['record_id'], old[k]['key_system'], old[k]['key_value']), ()))) for k in gone]
         carry = {'previous_edition': sup['edition'], 'previous_seal': sup['seal'], 'previous_rows': len(old), 'new_rows': len(new),
                  'kept_identical': sum(1 for k, r in old.items() if new.get(k) == r), 'kept_changed': sum(1 for k, r in old.items() if k in new and new[k] != r),
                  'gone': len(gone), 'added': len(added), 'gone_re_keyed_by_slice': sum(1 for _, _, b in rk if b),
                  'gone_re_keyed_entities': sorted({f"{k[0]}:{k[1]} {a} -> {','.join(b)}" for k, a, b in rk if b}),
-                 'gone_rows': [{'lane': k[0], 'jurisdiction': k[1], 'role': k[2], 'row': old[k], 'now_under_entities': b} for k, a, b in rk]}
+                 'gone_reissued_by_slice': len(ri), 'gone_reissued_same_record': sum(1 for k, a_ in ri.items() if new[a_]['record_id'] == old[k]['record_id']),
+                 'gone_reissued_new_record': sum(1 for k, a_ in ri.items() if new[a_]['record_id'] != old[k]['record_id']),
+                 'gone_reissued_name_filled': sum(1 for k, a_ in ri.items() if not (old[k].get('name_as_listed') or '') and (new[a_].get('name_as_listed') or '')),
+                 'gone_reissued_name_changed': sum(1 for k, a_ in ri.items() if (old[k].get('name_as_listed') or '') and (new[a_].get('name_as_listed') or '') != old[k]['name_as_listed']),
+                 'gone_reissued_by_place': dict(sorted(collections.Counter(f'{k[0]}:{k[1]}' for k in ri).items())),
+                 'gone_reissued_sha256': sha_b('\n'.join('|'.join(k) + '>' + ri[k][3] for k in sorted(ri)).encode()),
+                 'reissue_rule': 'a row counts as re-issued when its slice carries, in the same lane, jurisdiction and slice, a row equal to it in every field except ' + ', '.join(REISSUE) + '; each new row answers for at most one earlier row',
+                 'gone_rows': [{'lane': k[0], 'jurisdiction': k[1], 'role': k[2], 'row': old[k], 'now_under_entities': b, 'reissued_as': ri[k][3] if k in ri else None} for k, a, b in rk]}
+        carry['gone_unexplained'] = carry['gone'] - carry['gone_reissued_by_slice'] - carry['gone_re_keyed_by_slice']
+        carry['added_new'] = carry['added'] - carry['gone_reissued_by_slice'] - carry['gone_re_keyed_by_slice']
     files['data/carry_forward.json'] = canon(carry).encode()
     ec = [s for s in SL['slices'] if s['lane'] == 'ec']; ru = next((r for r in SL.get('rollups_not_read_for_rows', []) if 'elder-care' in r['folder']), None)
     wa_deep = next((s['folder'] for s in ec if s['role'] == 'wa_proof'), None)
@@ -229,6 +252,7 @@ def synopsis(spine, edition, t, wa, key, law, sup, carry, readings, not_quoted, 
     else:
         L.append(f"- Name index: no public row of this cross-section names a party ({n(ns['non_party_rows'])} public rows are keyed by the facility's own number with no name; {n(t['admin_rows'])} rows are behind the admin gate). This does not mean no one is involved. [data/name_index_summary.json]")
     L.append("- No row's visibility is changed here. The link rule decided on 2026-12-21 (a name plus an address or PO box is public; a name printed in the entity's own record is public; a name-only match across filings stays behind the admin gate) is the Prism lane's key, and it reaches this edition when the slices are sealed again under it. [manifest.json]")
+    if spine in ('ownership', 'real_estate'): L.append("- Not on any cross-section yet: the related parties each home filed on its cost report (Worksheet A-8-1 Part B: related organization and interest holder, as filed). The elder care slices carry those records since WA v28 and states v7, and the Prism lane has written the key for a related-parties cross-section, but no slice carries its rows yet. This is a gap, not a finding that there are none. [manifest.json]")
     if spine == 'ownership': L.append('- Not in this source yet: board members of nonprofit owners as IRS Form 990 lists them. No sealed slice carries them (Washington has 260 rows matched by name, behind the admin gate). This is a gap, not a finding that there are none. [data/name_index_summary.json]')
     L.append(f"- Distinct official IDs: {n(t['distinct_official_ids'])}. [data/rows.jsonl.gz]")
     L.append(f"- The same official ID in more than one lane: {n(t['cross_lane_ids'])}. [data/cross_lane.json]")
@@ -243,8 +267,13 @@ def synopsis(spine, edition, t, wa, key, law, sup, carry, readings, not_quoted, 
     if readings: L.append(f"- What a row means is printed under Finding 1 in the slices' own words ({n(len(readings))} reading, declared by {n(sum(len(f) for f in readings.values()))} slice{'' if sum(len(f) for f in readings.values()) == 1 else 's'}). [data/readings.json]")
     if sup:
         L.append(f"- Supersedes edition `{sup['edition']}`, seal {sup['seal']}. [manifest.json]")
-        g = f"; {n(carry['gone'])} are no longer in any slice" + (f" ({n(carry['gone_re_keyed_by_slice'])} of them re-keyed by the slice itself, {'; '.join(carry['gone_re_keyed_entities'])}: the same record now sits under the home's own entity)" if carry['gone_re_keyed_by_slice'] else '') if carry['gone'] else '; none was dropped'
-        L.append(f"- Carried forward: of the {n(carry['previous_rows'])} rows in that edition, {n(carry['kept_identical'])} are here with an identical row object{g}; {n(carry['added'])} rows are new. [data/carry_forward.json]")
+        g = ''
+        if carry['gone_reissued_by_slice']:
+            g += (f"; {n(carry['gone_reissued_by_slice'])} are here as their slice re-issued them: equal in every field except the name as listed and the row's own ids, with the same official ID, facility and visibility "
+                  f"({n(carry['gone_reissued_name_filled'])} had no name and now carry one, {n(carry['gone_reissued_name_changed'])} changed a name they had; {n(carry['gone_reissued_same_record'])} under the same record id, {n(carry['gone_reissued_new_record'])} under a re-issued record)")
+        if carry['gone_re_keyed_by_slice']: g += f"; {n(carry['gone_re_keyed_by_slice'])} were re-keyed by the slice itself, {'; '.join(carry['gone_re_keyed_entities'])}: the same record now sits under the home's own entity"
+        g += f"; {n(carry['gone_unexplained'])} are no longer in any slice" if carry['gone_unexplained'] else '; none was dropped'
+        L.append(f"- Carried forward: of the {n(carry['previous_rows'])} rows in that edition, {n(carry['kept_identical'])} are here with an identical row object{g}; {n(carry['added_new'])} rows are new. [data/carry_forward.json]")
     else:
         L.append('- First edition of this cross-section: nothing earlier to carry forward. [manifest.json]')
     L.append('- Nothing is added up and nothing is put in order of size: the cross lists are ordered by ID, and the name index by name as listed, then ID. [data/cross_state.json]')

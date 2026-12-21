@@ -1,0 +1,2143 @@
+{
+ "key_id": "US_CROSS_SECTION_EDITIONS_KEY",
+ "version": "0.5",
+ "written": "2026-12-21",
+ "written_before": "any change to the builder, renderer or grader for version 4 of the editions",
+ "basis": "Alexander 2026-12-21 00:41 UTC: \"Yes, it's imperative that I have all of the architecture. These are all things that are going to be inside of our Explorer, so we have to be able to have the cross sections, right?\" Each horizontal cross-section (spine) gets its own sealed, labeled edition, public and admin, in the v24 packet shape. Version 2: the Prism lane reported (2026-12-21 05:17 UTC) that elder care WA v26 and every-state v5 are sealed with the real estate (every state), regulator deadlines and money and influence spines; the v0.1 key named exactly this as the point to cut new versions. Version 3: Alexander, 2026-12-21 09:13 UTC (all lanes): 'we have to have all the involved people, i.e. the owners, the board members. In order to see the full picture, you have to have all the names. We're not hiding the people's names who are already called out in the government documentation.' Measured on version 2: the public PDFs printed 5,250 of 99,610 named entries and never a role. Version 4: Alexander, 2026-12-21 12:39 UTC, after the lane reported version 4 measured and on hold: 'I think that you're a pretty important lane, and we should get you to a solid output.' Read by the lane as: cut now, from exactly what the Explorer reads, so the editions and the Explorer rest on the same slices. Measured before the cut: against version 3, 992 elder care owner rows and 344 mental health exclusion rows were re-issued by their slices with a name filled in, 56 admin shared-address rows are new (Washington housing v5), and every other row is identical.",
+ "not_redefined": "Spines and their rules belong to the Prism lane (prism docs/keys explorer-*). These editions carry spine rows exactly as the slices sealed them and restate nothing about how a row is made.",
+ "supersedes": {
+  "key": "US_CROSS_SECTION_EDITIONS_KEY v0.4",
+  "sha256": "2d2ae2105ed47aa13f7676e857c4d3417ef2f2fe700988cee92322ae5e8d53d0"
+ },
+ "slice_list": {
+  "file": "cross-sections/slices-2026-12-21-v4.json",
+  "sha256": "87b632f05d9bf7ddc883b7293fd9a6e8b9c6f510343a3e92204340ae9dffe948",
+  "rule": "Slice list for the cross-section editions: newest sealed slice per lane per jurisdiction.\nElder care: every slice the named national roll-up pins in its SLICES.json (the WA deep slice it pins is WA's proof set).\nMental health and housing: the federal slices with the named folder suffix, plus the named WA deep slice\n(checked after against atlas.sealed_bundle_registry: every seal must be a current row).\nRoll-ups carry no spine rows and are listed apart.\n(v1 was cut from elder care roll-up v3 with WA v25 swapped in by hand; v2 from roll-up v5, MH v9 + WA v19, housing v2 + WA v3.)\nUsage: python3 -I make_slice_list.py <out.json> <elder-care roll-up folder> <mh federal suffix> <mh WA deep folder> <mh roll-up> <housing federal suffix> <housing WA deep folder> <housing roll-up>"
+ },
+ "name_index_fields": {
+  "file": "cross-sections/name-index-fields-v0.1.json",
+  "sha256": "d7716f4a3531cb43b1ad80f3c263032efd892003ae2cb7c7259afcb348b1b39f",
+  "party_row_rule": "A spine row enters the name index when the slice seals it visibility 'public' and label 'official_id', and either its key is not the facility's own CCN (the named party has its own official ID), or its key is the facility's CCN and name_as_listed is not empty (a name printed in the facility's own record). A public row keyed by the facility's CCN with an empty name names no party and is counted as such.",
+  "sections": {
+   "A": "Parties with an official ID and a name: one entry per (key system, key value), every name the rows list for that ID, every facility it is tied to. Ordered by name as listed, then ID.",
+   "B": "Names printed in a facility's own record, where the source gives the named party no ID: one line per row, ordered by lane, jurisdiction, facility ID, row ID. They are never grouped by name: the same text at two facilities is a name-only match, which stays behind the admin gate (Alexander, 2026-12-21 09:19 UTC; Prism key explorer-link-visibility, commit 0def638).",
+   "C": "Official IDs for which no row lists a name: one entry per ID, ordered by key system then ID, with whatever the source record does carry."
+  }
+ },
+ "editions": {
+  "directory": "us-cross-section-directory-2026-12-v4",
+  "exclusions": "us-cross-section-exclusions-2026-12-v4",
+  "management_agent": "us-cross-section-management-agent-2026-12-v4",
+  "money": "us-cross-section-money-2026-12-v4",
+  "money_influence": "us-cross-section-money-influence-2026-12-v4",
+  "ownership": "us-cross-section-ownership-2026-12-v4",
+  "prescriber": "us-cross-section-prescriber-2026-12-v4",
+  "provider_number": "us-cross-section-provider-number-2026-12-v4",
+  "real_estate": "us-cross-section-real-estate-2026-12-v4",
+  "regulator_deadlines": "us-cross-section-regulator-deadlines-2026-12-v4",
+  "residential_support": "us-cross-section-residential-support-2026-12-v4",
+  "shared_address": "us-cross-section-shared-address-2026-12-v4"
+ },
+ "supersedes_editions": {
+  "directory": {
+   "edition": "us-cross-section-directory-2026-12-v3",
+   "seal": "dc0aeeb62e18d3772220f21016f7647c92fb5deca01ec027361ff1f86e324558"
+  },
+  "exclusions": {
+   "edition": "us-cross-section-exclusions-2026-12-v3",
+   "seal": "d053098d01c99962449e5c556de5ed151540267af015745f00d8f962b043d2f0"
+  },
+  "management_agent": {
+   "edition": "us-cross-section-management-agent-2026-12-v3",
+   "seal": "87113009c7ddb7a455719037cf034ca2a3aa465b0625bf087285a15c58baf268"
+  },
+  "money": {
+   "edition": "us-cross-section-money-2026-12-v3",
+   "seal": "d87cc1b652c6949574c57b6beb18acd53226d425f84a9727e623b7ce65a23b18"
+  },
+  "money_influence": {
+   "edition": "us-cross-section-money-influence-2026-12-v3",
+   "seal": "860eb7f860805c20e3709cfc39be379cceb2522f0341eacad4c41ff32d16cfad"
+  },
+  "ownership": {
+   "edition": "us-cross-section-ownership-2026-12-v3",
+   "seal": "d24d352da38a48390045b7a0050f57b781f9b1907838cceb255133576c5b3039"
+  },
+  "prescriber": {
+   "edition": "us-cross-section-prescriber-2026-12-v3",
+   "seal": "613fa1cee61e86d181505fef1429e8f6775f34145092c496c941711b8ce02c22"
+  },
+  "provider_number": {
+   "edition": "us-cross-section-provider-number-2026-12-v3",
+   "seal": "e9952a9fd91cb55d84cb248772ca0e86e2e748de19f56f626e56dda1ac64da26"
+  },
+  "real_estate": {
+   "edition": "us-cross-section-real-estate-2026-12-v3",
+   "seal": "7ceb3446b4db070de528aa9f366cbfc244a1cbf7eb1f14b622f03a39d623bfca"
+  },
+  "regulator_deadlines": {
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v3",
+   "seal": "8179f75fa4a637dce1299b25cd22acbb5b8e0fe234783e9f11356d497806f004"
+  },
+  "residential_support": {
+   "edition": "us-cross-section-residential-support-2026-12-v3",
+   "seal": "c682b4d8aa1afd6edccffb9cc36cca1bcda7c69f431779c1d0f07bd89ed46dc3"
+  },
+  "shared_address": {
+   "edition": "us-cross-section-shared-address-2026-12-v3",
+   "seal": "a2a46005125b382e10eb2a69ee61831fd35bf5837a431101efe1906e899c22d8"
+  }
+ },
+ "still_pending": {
+  "money_influence_outside_wa": "the elder care lane adds it to the other slices once the national ownership stack is in (roll-up v5 README); a later version of this edition follows",
+  "link_rule_reissue": "the mental health and elder care lanes are re-sealing slices under the Prism link-visibility key (name and address equal goes public). None is installed. A later version of these editions follows the install.",
+  "related_parties": "the Prism lane has written the key for a related_parties cross-section (one public row per cost report A-8-1 Part B line, keyed by the filing home, name as filed). The elder care lane is asked to carry its rows in WA v29 / states v8. A later version adds it as a 13th edition.",
+  "nonprofit_boards": "IRS Form 990 officers and directors for nonprofit owners: not in any sealed slice; the Atlas lane has a pull scheduled."
+ },
+ "wa_proof": {
+  "ec:money": {
+   "entities": 189,
+   "official_ids": 189,
+   "rows": 732
+  },
+  "ec:money_influence": {
+   "entities": 141,
+   "official_ids": 6,
+   "rows": 3099
+  },
+  "ec:ownership": {
+   "entities": 189,
+   "official_ids": 1543,
+   "rows": 4857
+  },
+  "ec:prescriber": {
+   "entities": 3,
+   "official_ids": 633,
+   "rows": 633
+  },
+  "ec:real_estate": {
+   "entities": 111,
+   "official_ids": 121,
+   "rows": 389
+  },
+  "ec:regulator_deadlines": {
+   "entities": 193,
+   "official_ids": 193,
+   "rows": 399
+  },
+  "ho:management_agent": {
+   "entities": 431,
+   "official_ids": 126,
+   "rows": 431
+  },
+  "ho:ownership": {
+   "entities": 431,
+   "official_ids": 375,
+   "rows": 700
+  },
+  "ho:shared_address": {
+   "entities": 100,
+   "official_ids": 0,
+   "rows": 141
+  },
+  "mh:directory": {
+   "entities": 6,
+   "official_ids": 0,
+   "rows": 6
+  },
+  "mh:exclusions": {
+   "entities": 9,
+   "official_ids": 9,
+   "rows": 18
+  },
+  "mh:money": {
+   "entities": 33,
+   "official_ids": 33,
+   "rows": 34
+  },
+  "mh:ownership": {
+   "entities": 78,
+   "official_ids": 88,
+   "rows": 208
+  },
+  "mh:prescriber": {
+   "entities": 8,
+   "official_ids": 270,
+   "rows": 296
+  },
+  "mh:provider_number": {
+   "entities": 16,
+   "official_ids": 16,
+   "rows": 16
+  },
+  "prescriber_npis_in_both_wa_lanes": [
+   "1669855409"
+  ]
+ },
+ "wa_proof_restates_prism_keys": {
+  "P02": "ec:prescriber 633 NPIs at 3 homes",
+  "P03": "mh:prescriber 270 NPIs at 8 hospitals",
+  "P04": "NPI 1669855409 in both",
+  "X02/X03": "mh:exclusions 9 NPIs (18 rows: a row per listing)",
+  "M04": "money population stays the roster; no record = not in these sources",
+  "D01+D03": "ec:regulator_deadlines 399 rows at 193 homes (384 interval records + 15 homes with no later standard survey in the file)",
+  "I06": "ec:money_influence 3,099 rows reach 141 homes; 62 public rows (prism key v0.2 restated)",
+  "real estate v0.3": "ec:real_estate 389 rows in WA, unchanged from v25"
+ },
+ "role_text_owner_values": {
+  "5% OR GREATER DIRECT OWNERSHIP INTEREST": 19159,
+  "5% OR GREATER INDIRECT OWNERSHIP INTEREST": 29384,
+  "5% OR GREATER MORTGAGE INTEREST": 1849,
+  "5% OR GREATER SECURITY INTEREST": 1796,
+  "ADP OF THE SNF": 98087,
+  "CONTRACTED MANAGING EMPLOYEE": 1477,
+  "CORPORATE DIRECTOR": 26955,
+  "CORPORATE OFFICER": 25971,
+  "DIRECT OWNERSHIP INTEREST": 4412,
+  "GENERAL PARTNERSHIP INTEREST": 579,
+  "INDIRECT OWNERSHIP INTEREST": 13178,
+  "LIMITED PARTNERSHIP INTEREST": 755,
+  "MANAGING CONTROL - GOVERNING BODY": 13376,
+  "OPERATIONAL/MANAGERIAL CONTROL": 60467,
+  "OTHER": 1264,
+  "TRUSTEE OF THE SNF": 4578,
+  "W-2 MANAGING EMPLOYEE": 6007
+ },
+ "items": [
+  {
+   "id": "DIR-01",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "reads the 52 slices that carry or declare spine 'directory', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "DIR-02",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "52 slices declare it, in 51 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "DIR-03",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "rows carried: 632 (0 official ID, 632 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "DIR-04",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "the sealed bundle carries all 632 rows (0 public, 632 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 632 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "DIR-05",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "DIR-06",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "DIR-07",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "DIR-08",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "DIR-09",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "DIR-10",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-directory-2026-12-v3 (seal dc0aeeb62e18d3772220f21016f7647c92fb5deca01ec027361ff1f86e324558): of its 632 rows, 632 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 632,
+    "new_rows": 632,
+    "previous_edition": "us-cross-section-directory-2026-12-v3",
+    "previous_rows": 632,
+    "previous_seal": "dc0aeeb62e18d3772220f21016f7647c92fb5deca01ec027361ff1f86e324558"
+   }
+  },
+  {
+   "id": "DIR-11",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-directory-2026-12-v3, seal dc0aeeb62e18d3772220f21016f7647c92fb5deca01ec027361ff1f86e324558"
+  },
+  {
+   "id": "DIR-12",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "no public row of this cross-section names a party (0 public rows are keyed by the facility's own CCN with no name; 632 rows are behind the admin gate): the name index is empty and the edition says why, never 'no one is involved'",
+   "names": {
+    "party_rows": 0,
+    "non_party_rows": 0,
+    "detail_values": 0,
+    "party_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "details_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_name_fields_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "streams": {},
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "DIR-13",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 0 IDs on 0 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 0,
+    "section_A_rows": 0,
+    "section_A_distinct_names": 0,
+    "section_A_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "DIR-14",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "DIR-15",
+   "edition": "us-cross-section-directory-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 0 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 632 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "EXC-01",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "reads the 106 slices that carry or declare spine 'exclusions', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "EXC-02",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "106 slices declare it, in 53 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "EXC-03",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "rows carried: 735 (685 official ID, 50 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "EXC-04",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "the sealed bundle carries all 735 rows (685 public, 50 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 50 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "EXC-05",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "332 distinct official IDs"
+  },
+  {
+   "id": "EXC-06",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "EXC-07",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "EXC-08",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 1001.1901(b)(1) \"no payment will be made by Medicare, including Medicare Advantage and Prescription Drug Plans, Medicaid, or any other Federal health care program for any item or service furnished, on or after the effective date specified in the notice\""
+  },
+  {
+   "id": "EXC-09",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "EXC-10",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-exclusions-2026-12-v3 (seal d053098d01c99962449e5c556de5ed151540267af015745f00d8f962b043d2f0): of its 735 rows, 391 are carried with an identical row object, 0 with a changed one, and 344 are no longer in the slices under their row id: 344 of those were re-issued by their slice (the slice carries, in the same place, a row equal in every field except name_as_listed, spine_row_id, record_id and doc_id; 0 under the same record id, 344 under a re-issued record; 344 had no name and now carry one, 0 changed a name they had), 0 were re-keyed to another entity by the slice, and 0 are explained by neither; 0 rows are new",
+   "carry": {
+    "added": 344,
+    "added_by_place": {
+     "mh:AK": 2,
+     "mh:AL": 6,
+     "mh:AR": 3,
+     "mh:AZ": 5,
+     "mh:CA": 58,
+     "mh:CO": 2,
+     "mh:CT": 4,
+     "mh:DC": 1,
+     "mh:DE": 1,
+     "mh:FL": 27,
+     "mh:GA": 9,
+     "mh:IA": 5,
+     "mh:ID": 2,
+     "mh:IL": 3,
+     "mh:IN": 3,
+     "mh:KY": 9,
+     "mh:LA": 8,
+     "mh:MA": 2,
+     "mh:MD": 6,
+     "mh:ME": 2,
+     "mh:MI": 12,
+     "mh:MN": 2,
+     "mh:MO": 11,
+     "mh:MS": 2,
+     "mh:MT": 2,
+     "mh:NC": 10,
+     "mh:ND": 1,
+     "mh:NH": 2,
+     "mh:NJ": 5,
+     "mh:NM": 3,
+     "mh:NV": 6,
+     "mh:NY": 21,
+     "mh:OH": 11,
+     "mh:OK": 2,
+     "mh:OR": 4,
+     "mh:PA": 16,
+     "mh:PR": 2,
+     "mh:SC": 2,
+     "mh:TN": 14,
+     "mh:TX": 31,
+     "mh:VA": 5,
+     "mh:VT": 1,
+     "mh:WA": 18,
+     "mh:WI": 3
+    },
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 344,
+    "gone_by_place": {
+     "mh:AK": 2,
+     "mh:AL": 6,
+     "mh:AR": 3,
+     "mh:AZ": 5,
+     "mh:CA": 58,
+     "mh:CO": 2,
+     "mh:CT": 4,
+     "mh:DC": 1,
+     "mh:DE": 1,
+     "mh:FL": 27,
+     "mh:GA": 9,
+     "mh:IA": 5,
+     "mh:ID": 2,
+     "mh:IL": 3,
+     "mh:IN": 3,
+     "mh:KY": 9,
+     "mh:LA": 8,
+     "mh:MA": 2,
+     "mh:MD": 6,
+     "mh:ME": 2,
+     "mh:MI": 12,
+     "mh:MN": 2,
+     "mh:MO": 11,
+     "mh:MS": 2,
+     "mh:MT": 2,
+     "mh:NC": 10,
+     "mh:ND": 1,
+     "mh:NH": 2,
+     "mh:NJ": 5,
+     "mh:NM": 3,
+     "mh:NV": 6,
+     "mh:NY": 21,
+     "mh:OH": 11,
+     "mh:OK": 2,
+     "mh:OR": 4,
+     "mh:PA": 16,
+     "mh:PR": 2,
+     "mh:SC": 2,
+     "mh:TN": 14,
+     "mh:TX": 31,
+     "mh:VA": 5,
+     "mh:VT": 1,
+     "mh:WA": 18,
+     "mh:WI": 3
+    },
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {
+     "mh:AK": 2,
+     "mh:AL": 6,
+     "mh:AR": 3,
+     "mh:AZ": 5,
+     "mh:CA": 58,
+     "mh:CO": 2,
+     "mh:CT": 4,
+     "mh:DC": 1,
+     "mh:DE": 1,
+     "mh:FL": 27,
+     "mh:GA": 9,
+     "mh:IA": 5,
+     "mh:ID": 2,
+     "mh:IL": 3,
+     "mh:IN": 3,
+     "mh:KY": 9,
+     "mh:LA": 8,
+     "mh:MA": 2,
+     "mh:MD": 6,
+     "mh:ME": 2,
+     "mh:MI": 12,
+     "mh:MN": 2,
+     "mh:MO": 11,
+     "mh:MS": 2,
+     "mh:MT": 2,
+     "mh:NC": 10,
+     "mh:ND": 1,
+     "mh:NH": 2,
+     "mh:NJ": 5,
+     "mh:NM": 3,
+     "mh:NV": 6,
+     "mh:NY": 21,
+     "mh:OH": 11,
+     "mh:OK": 2,
+     "mh:OR": 4,
+     "mh:PA": 16,
+     "mh:PR": 2,
+     "mh:SC": 2,
+     "mh:TN": 14,
+     "mh:TX": 31,
+     "mh:VA": 5,
+     "mh:VT": 1,
+     "mh:WA": 18,
+     "mh:WI": 3
+    },
+    "gone_reissued_by_slice": 344,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 344,
+    "gone_reissued_new_record": 344,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "fabad87c42a589c32a4b822fb8c64551733387d691d17ab6732d5dff5ec8794d",
+    "gone_sha256": "6c3f85a02446eb5de6327543ae663b889ef5ee20128353702915fa94ea07fa98",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 391,
+    "new_rows": 735,
+    "previous_edition": "us-cross-section-exclusions-2026-12-v3",
+    "previous_rows": 735,
+    "previous_seal": "d053098d01c99962449e5c556de5ed151540267af015745f00d8f962b043d2f0"
+   }
+  },
+  {
+   "id": "EXC-11",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-exclusions-2026-12-v3, seal d053098d01c99962449e5c556de5ed151540267af015745f00d8f962b043d2f0"
+  },
+  {
+   "id": "EXC-12",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "name index, sealed as data/name_index.jsonl.gz: 685 public rows name a party; each is carried once, its row object identical to its slice row, with the listed source fields word for word from the slice's data/records_spine.json (3,765 field values). 0 public rows are keyed by the facility's own CCN and name no party: they are counted, not listed",
+   "names": {
+    "party_rows": 685,
+    "non_party_rows": 0,
+    "detail_values": 3765,
+    "party_rows_sha256": "cc3cc7366a74246e691a1c59dd061819ad7f882e5146bb0b7f6c8262701dd095",
+    "details_sha256": "90ac60e4f2a9f225cfcaa1e30ccbd5d6df64abb48a39cfde6c406561a5536a7f",
+    "source_name_fields_sha256": "8cb891591aa236a7fe1cdfa9a2e1b11edc81bd27ad51514a650fcc32563eacb6",
+    "streams": {
+     "oig_leie_exclusion_prescriber": 344,
+     "partd_prescriber_2024": 341
+    },
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "EXC-13",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 332 IDs on 685 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 332,
+    "section_A_rows": 685,
+    "section_A_distinct_names": 664,
+    "section_A_ids_sha256": "adb3cbfdf81632e2a0f4b9ae3989bbccbb1bce8f162e620122b51b76ce7d78f1",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "EXC-14",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "EXC-15",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 685 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 50 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "MAN-01",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "reads the 52 slices that carry or declare spine 'management_agent', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "MAN-02",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "52 slices declare it, in 52 jurisdictions, lanes ['ho']; lanes not declaring it ['ec', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "MAN-03",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "rows carried: 23573 (23573 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "MAN-04",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "the sealed bundle carries all 23573 rows (23573 public, 0 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 0 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "MAN-05",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "5199 distinct official IDs"
+  },
+  {
+   "id": "MAN-06",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MAN-07",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "539 official IDs appear in more than one jurisdiction; sorted list sha256 5962f65ff616fd37977bdcc24ffa2ef183c3ddb74ae63a7e61a4109e31aaec0a",
+   "first": [
+    "hud_mgmt_agent_participant_id:0",
+    "hud_mgmt_agent_participant_id:10364",
+    "hud_mgmt_agent_participant_id:103656"
+   ]
+  },
+  {
+   "id": "MAN-08",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 24 CFR 200.216(a)(3) \"A management agent\""
+  },
+  {
+   "id": "MAN-09",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "MAN-10",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-management-agent-2026-12-v3 (seal 87113009c7ddb7a455719037cf034ca2a3aa465b0625bf087285a15c58baf268): of its 23573 rows, 23573 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 23573,
+    "new_rows": 23573,
+    "previous_edition": "us-cross-section-management-agent-2026-12-v3",
+    "previous_rows": 23573,
+    "previous_seal": "87113009c7ddb7a455719037cf034ca2a3aa465b0625bf087285a15c58baf268"
+   }
+  },
+  {
+   "id": "MAN-11",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-management-agent-2026-12-v3, seal 87113009c7ddb7a455719037cf034ca2a3aa465b0625bf087285a15c58baf268"
+  },
+  {
+   "id": "MAN-12",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "name index, sealed as data/name_index.jsonl.gz: 23,573 public rows name a party; each is carried once, its row object identical to its slice row, with the listed source fields word for word from the slice's data/records_spine.json (94,061 field values). 0 public rows are keyed by the facility's own CCN and name no party: they are counted, not listed",
+   "names": {
+    "party_rows": 23573,
+    "non_party_rows": 0,
+    "detail_values": 94061,
+    "party_rows_sha256": "0b36ae9df9cb599f4a628e9fc128dfb7f04af14eb210adcffd69f69050960ea9",
+    "details_sha256": "758d7e74c97fe5c1f0389dfe5967f1f91863e6d6a025422c230a3a41fcab4cd6",
+    "source_name_fields_sha256": "0ef3424cfbdcbaec26a12223675bc9cf59e04826b425ecf5acb950584ede20ee",
+    "streams": {
+     "hud_mgmt_agent_participant": 23573
+    },
+    "party_rows_with_empty_name_as_listed": 72
+   }
+  },
+  {
+   "id": "MAN-13",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 5,198 IDs on 23,501 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 1 IDs on 72 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 5198,
+    "section_A_rows": 23501,
+    "section_A_distinct_names": 5157,
+    "section_A_ids_sha256": "c171d80ffb508f1e05f0ad1c820d2de0718090a3d99fa42032e76c40abc75adb",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 1,
+    "section_C_rows": 72,
+    "section_C_ids_sha256": "5f9e4b59a32f68bc7eefd956a00a5025ae93a05e2b04ad0bc3bbec7278672eea",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "MAN-14",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "MAN-15",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 23,573 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 0 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "MON-01",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "reads the 106 slices that carry or declare spine 'money', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "MON-02",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "106 slices declare it, in 53 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "MON-03",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "rows carried: 41737 (41737 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "MON-04",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "the sealed bundle carries all 41737 rows (41737 public, 0 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 0 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "MON-05",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "16400 distinct official IDs"
+  },
+  {
+   "id": "MON-06",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MON-07",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MON-08",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 413.20(b) \"Cost reports are required from providers on an annual basis with reporting periods based on the provider's accounting year.\""
+  },
+  {
+   "id": "MON-09",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 53 slices); nothing is added to it",
+   "readings_sha256": {
+    "bb5f7f07edaf318d045962586b1a0889594664485eb01e61cc02730152a7f573": 53
+   }
+  },
+  {
+   "id": "MON-10",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-money-2026-12-v3 (seal d87cc1b652c6949574c57b6beb18acd53226d425f84a9727e623b7ce65a23b18): of its 41737 rows, 41737 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 41737,
+    "new_rows": 41737,
+    "previous_edition": "us-cross-section-money-2026-12-v3",
+    "previous_rows": 41737,
+    "previous_seal": "d87cc1b652c6949574c57b6beb18acd53226d425f84a9727e623b7ce65a23b18"
+   }
+  },
+  {
+   "id": "MON-11",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-money-2026-12-v3, seal d87cc1b652c6949574c57b6beb18acd53226d425f84a9727e623b7ce65a23b18"
+  },
+  {
+   "id": "MON-12",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "no public row of this cross-section names a party (41,737 public rows are keyed by the facility's own CCN with no name; 0 rows are behind the admin gate): the name index is empty and the edition says why, never 'no one is involved'",
+   "names": {
+    "party_rows": 0,
+    "non_party_rows": 41737,
+    "detail_values": 0,
+    "party_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "details_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_name_fields_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "streams": {},
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "MON-13",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 0 IDs on 0 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 0,
+    "section_A_rows": 0,
+    "section_A_distinct_names": 0,
+    "section_A_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "MON-14",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "MON-15",
+   "edition": "us-cross-section-money-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 0 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 0 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "INF-01",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "reads the 1 slices that carry or declare spine 'money_influence', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "INF-02",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "1 slices declare it, in 1 jurisdictions, lanes ['ec']; lanes not declaring it ['ho', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "INF-03",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "rows carried: 3099 (62 official ID, 3037 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "INF-04",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "the sealed bundle carries all 3099 rows (62 public, 3037 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 3037 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "INF-05",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "6 distinct official IDs"
+  },
+  {
+   "id": "INF-06",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "INF-07",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "INF-08",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 11 CFR 104.3(a)(4)(i) \"Each person, other than any political committee, who makes a contribution to the reporting political committee during the reporting period, whose contribution or contributions aggregate in excess of $200 per calendar year (or per election cycle in the case of an authorized committee), together with the date of receipt and amount of any such contributions\" It also says, in these words: \"The Washington Public Disclosure Commission rows are filed under Washington's own campaign finance and lobbying disclosure law. That state text is not pinned here, so it is not quoted.\""
+  },
+  {
+   "id": "INF-09",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 1 slices); nothing is added to it",
+   "readings_sha256": {
+    "10f5f2b51dc1dafb62d72c9ae100516bb58cc24b308a12974a17e0a2ecefa82d": 1
+   }
+  },
+  {
+   "id": "INF-10",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-money-influence-2026-12-v3 (seal 860eb7f860805c20e3709cfc39be379cceb2522f0341eacad4c41ff32d16cfad): of its 3099 rows, 3099 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 3099,
+    "new_rows": 3099,
+    "previous_edition": "us-cross-section-money-influence-2026-12-v3",
+    "previous_rows": 3099,
+    "previous_seal": "860eb7f860805c20e3709cfc39be379cceb2522f0341eacad4c41ff32d16cfad"
+   }
+  },
+  {
+   "id": "INF-11",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-money-influence-2026-12-v3, seal 860eb7f860805c20e3709cfc39be379cceb2522f0341eacad4c41ff32d16cfad"
+  },
+  {
+   "id": "INF-12",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "name index, sealed as data/name_index.jsonl.gz: 62 public rows name a party; each is carried once, its row object identical to its slice row, with the listed source fields word for word from the slice's data/records_spine.json (734 field values). 0 public rows are keyed by the facility's own CCN and name no party: they are counted, not listed",
+   "names": {
+    "party_rows": 62,
+    "non_party_rows": 0,
+    "detail_values": 734,
+    "party_rows_sha256": "de4061adaee4d565f76add089d89cf135da09c667d019605903a5c12ba714539",
+    "details_sha256": "a745d7cf5eeecbe0be5e58c65f722888ff160a60c573ca9115f4318bc8f8ac44",
+    "source_name_fields_sha256": "bbe782bd1ce38b99eec960ac3a6c6850d5f05e97b847a8bb6e2e81760116058d",
+    "streams": {
+     "atlas_org_name_match": 62
+    },
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "INF-13",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 6 IDs on 62 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 6,
+    "section_A_rows": 62,
+    "section_A_distinct_names": 6,
+    "section_A_ids_sha256": "98766fd08465de4b9d00716bc33096134fcf05a441c9157805450dd9a2e56aed",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "INF-14",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "INF-15",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 62 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 3,037 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "OWN-01",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "reads the 158 slices that carry or declare spine 'ownership', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "OWN-02",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "158 slices declare it, in 53 jurisdictions, lanes ['ec', 'ho', 'mh']; lanes not declaring it [] read 'not in this source', never 0"
+  },
+  {
+   "id": "OWN-03",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "rows carried: 344637 (332867 official ID, 11770 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "OWN-04",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "the sealed bundle carries all 344637 rows (332867 public, 11770 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 11770 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "OWN-05",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "116265 distinct official IDs"
+  },
+  {
+   "id": "OWN-06",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "369 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 8fb833908ac04e39ad715aed0a568414e54c52b99192675a2b16d64f45b5f948",
+   "first": [
+    "cms_pecos_associate_id_owner:0042433294",
+    "cms_pecos_associate_id_owner:0042492340",
+    "cms_pecos_associate_id_owner:0042644866"
+   ]
+  },
+  {
+   "id": "OWN-07",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "4549 official IDs appear in more than one jurisdiction; sorted list sha256 4cc00d2fabfde280d4b73ad6daac25b1e964d596a9d414a59415d1cf5bd56740",
+   "first": [
+    "cms_pecos_associate_id_owner:0042121345",
+    "cms_pecos_associate_id_owner:0042122830",
+    "cms_pecos_associate_id_owner:0042123242"
+   ]
+  },
+  {
+   "id": "OWN-08",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 420.206(a)(1) \"The name and address of each person with an ownership or control interest in the entity\"; 24 CFR 200.216(a)(1) \"An owner of a Covered Project\""
+  },
+  {
+   "id": "OWN-09",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "OWN-10",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-ownership-2026-12-v3 (seal d24d352da38a48390045b7a0050f57b781f9b1907838cceb255133576c5b3039): of its 344637 rows, 343645 are carried with an identical row object, 0 with a changed one, and 992 are no longer in the slices under their row id: 992 of those were re-issued by their slice (the slice carries, in the same place, a row equal in every field except name_as_listed, spine_row_id, record_id and doc_id; 992 under the same record id, 0 under a re-issued record; 992 had no name and now carry one, 0 changed a name they had), 0 were re-keyed to another entity by the slice, and 0 are explained by neither; 0 rows are new",
+   "carry": {
+    "added": 992,
+    "added_by_place": {
+     "ec:AL": 87,
+     "ec:AR": 1,
+     "ec:AZ": 5,
+     "ec:CA": 67,
+     "ec:CO": 1,
+     "ec:CT": 4,
+     "ec:DE": 2,
+     "ec:FL": 20,
+     "ec:GA": 142,
+     "ec:IA": 15,
+     "ec:ID": 2,
+     "ec:IL": 20,
+     "ec:IN": 41,
+     "ec:KS": 20,
+     "ec:KY": 8,
+     "ec:LA": 26,
+     "ec:MA": 4,
+     "ec:MD": 4,
+     "ec:ME": 1,
+     "ec:MI": 24,
+     "ec:MN": 12,
+     "ec:MO": 22,
+     "ec:MS": 28,
+     "ec:MT": 2,
+     "ec:NC": 45,
+     "ec:ND": 1,
+     "ec:NE": 1,
+     "ec:NH": 6,
+     "ec:NJ": 31,
+     "ec:NM": 1,
+     "ec:NV": 1,
+     "ec:NY": 33,
+     "ec:OH": 40,
+     "ec:OK": 20,
+     "ec:OR": 2,
+     "ec:PA": 111,
+     "ec:PR": 3,
+     "ec:RI": 4,
+     "ec:SC": 16,
+     "ec:TX": 20,
+     "ec:VA": 32,
+     "ec:VT": 8,
+     "ec:WA": 20,
+     "ec:WI": 29,
+     "ec:WV": 6,
+     "ec:WY": 4
+    },
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 992,
+    "gone_by_place": {
+     "ec:AL": 87,
+     "ec:AR": 1,
+     "ec:AZ": 5,
+     "ec:CA": 67,
+     "ec:CO": 1,
+     "ec:CT": 4,
+     "ec:DE": 2,
+     "ec:FL": 20,
+     "ec:GA": 142,
+     "ec:IA": 15,
+     "ec:ID": 2,
+     "ec:IL": 20,
+     "ec:IN": 41,
+     "ec:KS": 20,
+     "ec:KY": 8,
+     "ec:LA": 26,
+     "ec:MA": 4,
+     "ec:MD": 4,
+     "ec:ME": 1,
+     "ec:MI": 24,
+     "ec:MN": 12,
+     "ec:MO": 22,
+     "ec:MS": 28,
+     "ec:MT": 2,
+     "ec:NC": 45,
+     "ec:ND": 1,
+     "ec:NE": 1,
+     "ec:NH": 6,
+     "ec:NJ": 31,
+     "ec:NM": 1,
+     "ec:NV": 1,
+     "ec:NY": 33,
+     "ec:OH": 40,
+     "ec:OK": 20,
+     "ec:OR": 2,
+     "ec:PA": 111,
+     "ec:PR": 3,
+     "ec:RI": 4,
+     "ec:SC": 16,
+     "ec:TX": 20,
+     "ec:VA": 32,
+     "ec:VT": 8,
+     "ec:WA": 20,
+     "ec:WI": 29,
+     "ec:WV": 6,
+     "ec:WY": 4
+    },
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {
+     "ec:AL": 87,
+     "ec:AR": 1,
+     "ec:AZ": 5,
+     "ec:CA": 67,
+     "ec:CO": 1,
+     "ec:CT": 4,
+     "ec:DE": 2,
+     "ec:FL": 20,
+     "ec:GA": 142,
+     "ec:IA": 15,
+     "ec:ID": 2,
+     "ec:IL": 20,
+     "ec:IN": 41,
+     "ec:KS": 20,
+     "ec:KY": 8,
+     "ec:LA": 26,
+     "ec:MA": 4,
+     "ec:MD": 4,
+     "ec:ME": 1,
+     "ec:MI": 24,
+     "ec:MN": 12,
+     "ec:MO": 22,
+     "ec:MS": 28,
+     "ec:MT": 2,
+     "ec:NC": 45,
+     "ec:ND": 1,
+     "ec:NE": 1,
+     "ec:NH": 6,
+     "ec:NJ": 31,
+     "ec:NM": 1,
+     "ec:NV": 1,
+     "ec:NY": 33,
+     "ec:OH": 40,
+     "ec:OK": 20,
+     "ec:OR": 2,
+     "ec:PA": 111,
+     "ec:PR": 3,
+     "ec:RI": 4,
+     "ec:SC": 16,
+     "ec:TX": 20,
+     "ec:VA": 32,
+     "ec:VT": 8,
+     "ec:WA": 20,
+     "ec:WI": 29,
+     "ec:WV": 6,
+     "ec:WY": 4
+    },
+    "gone_reissued_by_slice": 992,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 992,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 992,
+    "gone_reissued_sha256": "01c8bce943d4501c636bd5cd011d880443f8b949396858f3e6782d4de6af151b",
+    "gone_sha256": "1d641039e1ee196fae88e5b9a6206a2d8c8eac6e0a90cf073a092d09c5ff46dd",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 343645,
+    "new_rows": 344637,
+    "previous_edition": "us-cross-section-ownership-2026-12-v3",
+    "previous_rows": 344637,
+    "previous_seal": "d24d352da38a48390045b7a0050f57b781f9b1907838cceb255133576c5b3039"
+   }
+  },
+  {
+   "id": "OWN-11",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-ownership-2026-12-v3, seal d24d352da38a48390045b7a0050f57b781f9b1907838cceb255133576c5b3039"
+  },
+  {
+   "id": "OWN-12",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "name index, sealed as data/name_index.jsonl.gz: 332,867 public rows name a party; each is carried once, its row object identical to its slice row, with the listed source fields word for word from the slice's data/records_spine.json (2,203,081 field values). 0 public rows are keyed by the facility's own CCN and name no party: they are counted, not listed",
+   "names": {
+    "party_rows": 332867,
+    "non_party_rows": 0,
+    "detail_values": 2203081,
+    "party_rows_sha256": "df3ec7d3c138c523a56fc7290c9c4b9e48d2e3f061ee28692b22f816fae46da0",
+    "details_sha256": "15de66a423f8249ee019d1296f0628287614c031f1c3f467d71a7409fc02c7de",
+    "source_name_fields_sha256": "36f7fda439257a25824e3c88753dff9ae9b86f4d06e6c95f7f8bdc7c0df80be9",
+    "streams": {
+     "cms_hospital_owner_individual": 5673,
+     "cms_hospital_owner_org": 2170,
+     "cms_snf_owner_individuals": 201465,
+     "cms_snf_owners": 99986,
+     "hud_owner_participant": 23573
+    },
+    "party_rows_with_empty_name_as_listed": 26503
+   }
+  },
+  {
+   "id": "OWN-13",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 90,840 IDs on 306,364 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 25,425 IDs on 26,503 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 90840,
+    "section_A_rows": 306364,
+    "section_A_distinct_names": 89306,
+    "section_A_ids_sha256": "427e83e9bd4c5f3197bd64f9876215d198fcfdcf0f367df4aa0da16bdcc780db",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 25425,
+    "section_C_rows": 26503,
+    "section_C_ids_sha256": "48481d9f4aa6bcca6f9c05ccce8d1b84407b9fab174ed2e1089b6d5e778502de",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "OWN-14",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "OWN-15",
+   "edition": "us-cross-section-ownership-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 332,867 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 11,770 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "PRE-01",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "reads the 2 slices that carry or declare spine 'prescriber', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "PRE-02",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "2 slices declare it, in 1 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "PRE-03",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "rows carried: 929 (929 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "PRE-04",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "the sealed bundle carries all 929 rows (929 public, 0 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 0 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "PRE-05",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "902 distinct official IDs"
+  },
+  {
+   "id": "PRE-06",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "1 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 71d506274afaf1901f437cdbdf06f2d698613355635b174cf4fc51cf40572130",
+   "first": [
+    "npi:1669855409"
+   ]
+  },
+  {
+   "id": "PRE-07",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRE-08",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 424.80(b)(1) \"Medicare may pay the supplier's employer if the supplier is required, as a condition of employment, to turn over to the employer the fees for his or her services.\"; 42 CFR 424.80(b)(2) \"Medicare may pay an entity enrolled in the Medicare program if there is a contractual arrangement between the entity and the supplier under which the entity bills for the supplier\""
+  },
+  {
+   "id": "PRE-09",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "PRE-10",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-prescriber-2026-12-v3 (seal 613fa1cee61e86d181505fef1429e8f6775f34145092c496c941711b8ce02c22): of its 929 rows, 929 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 929,
+    "new_rows": 929,
+    "previous_edition": "us-cross-section-prescriber-2026-12-v3",
+    "previous_rows": 929,
+    "previous_seal": "613fa1cee61e86d181505fef1429e8f6775f34145092c496c941711b8ce02c22"
+   }
+  },
+  {
+   "id": "PRE-11",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-prescriber-2026-12-v3, seal 613fa1cee61e86d181505fef1429e8f6775f34145092c496c941711b8ce02c22"
+  },
+  {
+   "id": "PRE-12",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "name index, sealed as data/name_index.jsonl.gz: 929 public rows name a party; each is carried once, its row object identical to its slice row, with the listed source fields word for word from the slice's data/records_spine.json (6,503 field values). 0 public rows are keyed by the facility's own CCN and name no party: they are counted, not listed",
+   "names": {
+    "party_rows": 929,
+    "non_party_rows": 0,
+    "detail_values": 6503,
+    "party_rows_sha256": "0792eb26133ab7edf4ad8ccba1409098c9221cef4b83798bcf392d1156c42058",
+    "details_sha256": "d8c8fad1519032a1098826cc1df3602c6ff660bfbd32f47314ebc106faba62de",
+    "source_name_fields_sha256": "37eab34825621fd7cf848d8f13a208e2a05aff6a7240281cb278083425c15679",
+    "streams": {
+     "pharmacy_prescriber_facility_link": 633,
+     "prescriber_official_id_link": 296
+    },
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "PRE-13",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 902 IDs on 929 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 902,
+    "section_A_rows": 929,
+    "section_A_distinct_names": 899,
+    "section_A_ids_sha256": "aedf70befab3cdf502d9374768d0a499caa76efb2c95a26ea98d7f132283e72e",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "PRE-14",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "PRE-15",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 929 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 0 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "PRO-01",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "reads the 53 slices that carry or declare spine 'provider_number', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "PRO-02",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "53 slices declare it, in 52 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "PRO-03",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "rows carried: 855 (855 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "PRO-04",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "the sealed bundle carries all 855 rows (855 public, 0 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 0 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "PRO-05",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "837 distinct official IDs"
+  },
+  {
+   "id": "PRO-06",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRO-07",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRO-08",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 45 CFR 162.410(a)(1) \"Obtain, by application if necessary, an NPI from the National Provider System (NPS) for itself\""
+  },
+  {
+   "id": "PRO-09",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "PRO-10",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-provider-number-2026-12-v3 (seal e9952a9fd91cb55d84cb248772ca0e86e2e748de19f56f626e56dda1ac64da26): of its 855 rows, 855 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 855,
+    "new_rows": 855,
+    "previous_edition": "us-cross-section-provider-number-2026-12-v3",
+    "previous_rows": 855,
+    "previous_seal": "e9952a9fd91cb55d84cb248772ca0e86e2e748de19f56f626e56dda1ac64da26"
+   }
+  },
+  {
+   "id": "PRO-11",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-provider-number-2026-12-v3, seal e9952a9fd91cb55d84cb248772ca0e86e2e748de19f56f626e56dda1ac64da26"
+  },
+  {
+   "id": "PRO-12",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "name index, sealed as data/name_index.jsonl.gz: 855 public rows name a party; each is carried once, its row object identical to its slice row, with the listed source fields word for word from the slice's data/records_spine.json (9,441 field values). 0 public rows are keyed by the facility's own CCN and name no party: they are counted, not listed",
+   "names": {
+    "party_rows": 855,
+    "non_party_rows": 0,
+    "detail_values": 9441,
+    "party_rows_sha256": "9feba79829a09ce9e81eb1cea8d914611a242bea2e1b0c2e9cf22ac741405ac7",
+    "details_sha256": "7fe6ecc80f3a51443f168023e225a052946d23f2ba4dce94899a715412fff727",
+    "source_name_fields_sha256": "c2cef03bc52d6ee97cbd84567797c959a25db826f55c49ff2c4fe98aaeb511c7",
+    "streams": {
+     "cms_hospital_enrollment": 656,
+     "cms_unit_hospital_enrollment": 199
+    },
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "PRO-13",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 837 IDs on 855 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 837,
+    "section_A_rows": 855,
+    "section_A_distinct_names": 725,
+    "section_A_ids_sha256": "c1ecf0f8a69065867f7cbad5438d96c1948b87aad6d4dc9919360b2df5725738",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "PRO-14",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "PRO-15",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 855 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 0 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "REA-01",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "reads the 53 slices that carry or declare spine 'real_estate', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "REA-02",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "53 slices declare it, in 53 jurisdictions, lanes ['ec']; lanes not declaring it ['ho', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "REA-03",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "rows carried: 25570 (22991 official ID, 2579 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "REA-04",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "the sealed bundle carries all 25570 rows (22991 public, 2579 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 2579 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "REA-05",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "8530 distinct official IDs"
+  },
+  {
+   "id": "REA-06",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REA-07",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "21 official IDs appear in more than one jurisdiction; sorted list sha256 8c0b19992c145def8a3726fde393e1ea851e5fff9cc2b718228473952e940908",
+   "first": [
+    "cms_pecos_associate_id_owner:0345157285",
+    "cms_pecos_associate_id_owner:0345158556",
+    "cms_pecos_associate_id_owner:0547249872"
+   ]
+  },
+  {
+   "id": "REA-08",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 413.17(a) \"costs applicable to services, facilities, and supplies furnished to the provider by organizations related to the provider by common ownership or control are includable in the allowable cost of the provider at the cost to the related organization\""
+  },
+  {
+   "id": "REA-09",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 53 slices); nothing is added to it",
+   "readings_sha256": {
+    "d108a9d9dcc7ecb637a7c36db85ca02d1df7a893111e86f1352cdf47b178f6b7": 53
+   }
+  },
+  {
+   "id": "REA-10",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-real-estate-2026-12-v3 (seal 7ceb3446b4db070de528aa9f366cbfc244a1cbf7eb1f14b622f03a39d623bfca): of its 25570 rows, 25570 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 25570,
+    "new_rows": 25570,
+    "previous_edition": "us-cross-section-real-estate-2026-12-v3",
+    "previous_rows": 25570,
+    "previous_seal": "7ceb3446b4db070de528aa9f366cbfc244a1cbf7eb1f14b622f03a39d623bfca"
+   }
+  },
+  {
+   "id": "REA-11",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-real-estate-2026-12-v3, seal 7ceb3446b4db070de528aa9f366cbfc244a1cbf7eb1f14b622f03a39d623bfca"
+  },
+  {
+   "id": "REA-12",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "name index, sealed as data/name_index.jsonl.gz: 7,361 public rows name a party; each is carried once, its row object identical to its slice row, with the listed source fields word for word from the slice's data/records_spine.json (61,109 field values). 15,630 public rows are keyed by the facility's own CCN and name no party: they are counted, not listed",
+   "names": {
+    "party_rows": 7361,
+    "non_party_rows": 15630,
+    "detail_values": 61109,
+    "party_rows_sha256": "1f01ba97eb0c565cef836fd9c91074bc099b44d4b614901e704951aba38ecd54",
+    "details_sha256": "854848cb0473d11c41a1d0665c54d83ed5a37700c909df2e521222116fcba78e",
+    "source_name_fields_sha256": "eb16e66d603f2cb19cc2ead9180cdc101c6fd683e78e9d966fce8605ccdc5e82",
+    "streams": {
+     "cms_snf_owner_individuals": 1643,
+     "cms_snf_owners": 574,
+     "hcris_a81_landlord_as_filed": 5144
+    },
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "REA-13",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 549 IDs on 3,724 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 3,637 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 549,
+    "section_A_rows": 3724,
+    "section_A_distinct_names": 557,
+    "section_A_ids_sha256": "f26d430c164810b883cebc0ab4167efbada0d1094e62e13eda97ba8ca906a5f7",
+    "section_B_rows": 3637,
+    "section_B_distinct_name_texts": 1726,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "REA-14",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "REA-15",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 7,361 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 2,579 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "REG-01",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "reads the 53 slices that carry or declare spine 'regulator_deadlines', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "REG-02",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "53 slices declare it, in 53 jurisdictions, lanes ['ec']; lanes not declaring it ['ho', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "REG-03",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "rows carried: 32286 (32286 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "REG-04",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "the sealed bundle carries all 32286 rows (32286 public, 0 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 0 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "REG-05",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "14650 distinct official IDs"
+  },
+  {
+   "id": "REG-06",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REG-07",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REG-08",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 488.308(a) \"The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.\""
+  },
+  {
+   "id": "REG-09",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 53 slices); nothing is added to it",
+   "readings_sha256": {
+    "474f11e6e25a925c1f77b13440f7a7117337ed111ee3ad5ae2c8bd9122a3e050": 53
+   }
+  },
+  {
+   "id": "REG-10",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-regulator-deadlines-2026-12-v3 (seal 8179f75fa4a637dce1299b25cd22acbb5b8e0fe234783e9f11356d497806f004): of its 32286 rows, 32286 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 32286,
+    "new_rows": 32286,
+    "previous_edition": "us-cross-section-regulator-deadlines-2026-12-v3",
+    "previous_rows": 32286,
+    "previous_seal": "8179f75fa4a637dce1299b25cd22acbb5b8e0fe234783e9f11356d497806f004"
+   }
+  },
+  {
+   "id": "REG-11",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-regulator-deadlines-2026-12-v3, seal 8179f75fa4a637dce1299b25cd22acbb5b8e0fe234783e9f11356d497806f004"
+  },
+  {
+   "id": "REG-12",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "no public row of this cross-section names a party (32,286 public rows are keyed by the facility's own CCN with no name; 0 rows are behind the admin gate): the name index is empty and the edition says why, never 'no one is involved'",
+   "names": {
+    "party_rows": 0,
+    "non_party_rows": 32286,
+    "detail_values": 0,
+    "party_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "details_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_name_fields_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "streams": {},
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "REG-13",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 0 IDs on 0 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 0,
+    "section_A_rows": 0,
+    "section_A_distinct_names": 0,
+    "section_A_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "REG-14",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "REG-15",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 0 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 0 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "RES-01",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "reads the 1 slices that carry or declare spine 'residential_support', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "RES-02",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "1 slices declare it, in 1 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "RES-03",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "rows carried: 0 (0 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "RES-04",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "the sealed bundle carries all 0 rows (0 public, 0 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 0 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "RES-05",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "RES-06",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "RES-07",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "RES-08",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "RES-09",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "RES-10",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-residential-support-2026-12-v3 (seal c682b4d8aa1afd6edccffb9cc36cca1bcda7c69f431779c1d0f07bd89ed46dc3): of its 0 rows, 0 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "added_new": 0,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 0,
+    "new_rows": 0,
+    "previous_edition": "us-cross-section-residential-support-2026-12-v3",
+    "previous_rows": 0,
+    "previous_seal": "c682b4d8aa1afd6edccffb9cc36cca1bcda7c69f431779c1d0f07bd89ed46dc3"
+   }
+  },
+  {
+   "id": "RES-11",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-residential-support-2026-12-v3, seal c682b4d8aa1afd6edccffb9cc36cca1bcda7c69f431779c1d0f07bd89ed46dc3"
+  },
+  {
+   "id": "RES-12",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "no public row of this cross-section names a party (0 public rows are keyed by the facility's own CCN with no name; 0 rows are behind the admin gate): the name index is empty and the edition says why, never 'no one is involved'",
+   "names": {
+    "party_rows": 0,
+    "non_party_rows": 0,
+    "detail_values": 0,
+    "party_rows_sha256": null,
+    "details_sha256": null,
+    "source_name_fields_sha256": null,
+    "streams": null,
+    "party_rows_with_empty_name_as_listed": null
+   }
+  },
+  {
+   "id": "RES-13",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 0 IDs on 0 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 0,
+    "section_A_rows": 0,
+    "section_A_distinct_names": null,
+    "section_A_ids_sha256": null,
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": null,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": null,
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "RES-14",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "RES-15",
+   "edition": "us-cross-section-residential-support-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 0 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 0 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  },
+  {
+   "id": "SHA-01",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "reads the 52 slices that carry or declare spine 'shared_address', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "SHA-02",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "52 slices declare it, in 52 jurisdictions, lanes ['ho']; lanes not declaring it ['ec', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "SHA-03",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "rows carried: 2098 (0 official ID, 2098 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "SHA-04",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "the sealed bundle carries all 2098 rows (0 public, 2098 admin) in data/rows.jsonl.gz; the public PDF, its name volumes and the public spreadsheet print no admin row text and show the 2098 admin rows as a count only; the admin PDF lists every admin row. Restated from v0.3: the public rows that name a party are now printed one by one in the name index (-12 to -15)"
+  },
+  {
+   "id": "SHA-05",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "SHA-06",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "SHA-07",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "SHA-08",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "SHA-09",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "SHA-10",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "carry-forward from us-cross-section-shared-address-2026-12-v3 (seal a2a46005125b382e10eb2a69ee61831fd35bf5837a431101efe1906e899c22d8): of its 2042 rows, 2042 are carried with an identical row object, 0 with a changed one, and 0 are no longer in the slices under their row id; 56 rows are new",
+   "carry": {
+    "added": 56,
+    "added_by_place": {
+     "ho:WA": 56
+    },
+    "added_new": 56,
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_reissued_by_place": {},
+    "gone_reissued_by_slice": 0,
+    "gone_reissued_name_changed": 0,
+    "gone_reissued_name_filled": 0,
+    "gone_reissued_new_record": 0,
+    "gone_reissued_same_record": 0,
+    "gone_reissued_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gone_unexplained": 0,
+    "kept_changed": 0,
+    "kept_identical": 2042,
+    "new_rows": 2098,
+    "previous_edition": "us-cross-section-shared-address-2026-12-v3",
+    "previous_rows": 2042,
+    "previous_seal": "a2a46005125b382e10eb2a69ee61831fd35bf5837a431101efe1906e899c22d8"
+   }
+  },
+  {
+   "id": "SHA-11",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-shared-address-2026-12-v3, seal a2a46005125b382e10eb2a69ee61831fd35bf5837a431101efe1906e899c22d8"
+  },
+  {
+   "id": "SHA-12",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "no public row of this cross-section names a party (0 public rows are keyed by the facility's own CCN with no name; 2,098 rows are behind the admin gate): the name index is empty and the edition says why, never 'no one is involved'",
+   "names": {
+    "party_rows": 0,
+    "non_party_rows": 0,
+    "detail_values": 0,
+    "party_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "details_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_name_fields_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "streams": {},
+    "party_rows_with_empty_name_as_listed": 0
+   }
+  },
+  {
+   "id": "SHA-13",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "sections: A (an official ID with a name) 0 IDs on 0 rows, ordered by name as listed then ID; B (a name in the facility's own record, no ID for the named party) 0 rows, one line each, ordered by lane, jurisdiction, facility and row, never grouped by name; C (an official ID whose rows list no name) 0 IDs on 0 rows, ordered by ID, printed by ID with the words that the rows list no name",
+   "sections": {
+    "section_A_ids": 0,
+    "section_A_rows": 0,
+    "section_A_distinct_names": 0,
+    "section_A_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_B_rows": 0,
+    "section_B_distinct_name_texts": 0,
+    "section_C_ids": 0,
+    "section_C_rows": 0,
+    "section_C_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "section_C_ids_with_a_name_field_in_the_source_record": 0
+   }
+  },
+  {
+   "id": "SHA-14",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "the public and the admin readable editions print the whole name index (inside the PDF, or in numbered name volumes beside it when it is long): every Section A and C entry with its ID and every name the rows list, every Section B line, in the stated order, and with each entry every role, title and other value the field list marks 'pdf', word for word. A legend names the source field behind each label"
+  },
+  {
+   "id": "SHA-15",
+   "edition": "us-cross-section-shared-address-2026-12-v4",
+   "expect": "beside the PDFs, outside the seal: <edition>-names-public.csv with exactly the 0 party rows, one line each, values equal to the sealed index; <edition>-names-admin.csv with those plus the 2,098 admin rows, each marked admin with its reason. Both are plain UTF-8 CSV a spreadsheet opens"
+  }
+ ],
+ "traps": [
+  {
+   "id": "T01",
+   "expect": "a name-only row (shared_detail_not_identity) never enters a cross-lane or cross-state list"
+  },
+  {
+   "id": "T02",
+   "expect": "IDs join only within one key system: a HUD participant ID is never matched to a CMS associate ID, an NPI never to a CCN, even when the digits are equal"
+  },
+  {
+   "id": "T03",
+   "expect": "WA mental health has two sealed slices (federal v9 and the deep v19); an ID in both is one lane, never a cross-lane join"
+  },
+  {
+   "id": "T04",
+   "expect": "no dollar sums, no ranks, no score words in the edition's own text; lists ordered by key or by name as listed, never by count. Text carried word for word from a source is not scanned: a slice reading (-09), a name as listed, and a role, title or other field value in the name index (a title can be 'RISK MANAGER')"
+  },
+  {
+   "id": "T05",
+   "expect": "a declared spine with 0 rows reads 0 with its population (residential support: 3,206 settings, 0 joins); an undeclared one reads 'not in this source'"
+  },
+  {
+   "id": "T06",
+   "expect": "money and influence is carried by the Washington slice only; every other elder care slice reads 'not in this source' for it, never 0, and no edition says a state has no political money"
+  },
+  {
+   "id": "T07",
+   "expect": "every carried row keeps folder, seal, spine_row_id, record_id and doc_id; re-deriving each row from its slice by spine_row_id matches 100%"
+  },
+  {
+   "id": "T08",
+   "expect": "the slice list is what the Explorer (prism main 98552aa, 2026-12-21 12:32 UTC) reads: elder care from the 53 slices the national roll-up v7 pins (WA deep slice v28 among them); mental health from federal v10 and WA v20. Housing is not in the Explorer yet and is read from the registry-current slices: v3 and WA v5. The cover names the elder care roll-up and its seal"
+  },
+  {
+   "id": "T09",
+   "expect": "an edition is done only once placed on the platform, read back file by file, and given a registry row"
+  },
+  {
+   "id": "T10",
+   "expect": "the carried rows are exactly the source rows: the multiset of (folder, spine_row_id) in the edition equals the set in the slices, each once (Codex P2 on PR 176: a duplicated row replacing a missing one must fail)"
+  },
+  {
+   "id": "T11",
+   "expect": "a version 4 edition never drops a version 3 row without saying so: -10 of every edition is recomputed by the grader from the sealed v3 rows and the v4 rows. A row counts as re-issued only when the new row equals it in every field except name_as_listed, spine_row_id, record_id and doc_id, in the same lane, jurisdiction and slice; each v4 row answers for at most one v3 row. gone_unexplained is 0 in every edition"
+  },
+  {
+   "id": "T12",
+   "expect": "regulator deadlines: the duty is the State survey agency's, not the home's; no edition calls a home late, overdue or in breach. Money and influence: no edition says or implies wrongdoing. The name index states a role as the source words it; being named is not a finding against anyone, and the index says so"
+  },
+  {
+   "id": "T13",
+   "expect": "a name without an official ID is never grouped with the same text at another facility: Section B is one line per row, ordered by facility. Two entries are the same party only when the key system and the ID are the same"
+  },
+  {
+   "id": "T14",
+   "expect": "the edition changes no row's visibility. Alexander's link rule is the Prism lane's key explorer-link-visibility (v0.5 on prism main 98552aa, not frozen). No slice re-sealed under it is installed yet: every version 3 row is carried with the same visibility (identical or re-issued, and visibility is one of the fields a re-issue cannot change), and the only new rows are 56 admin shared-address rows. No admin row enters the name index, the public PDF, a public name volume or the public spreadsheet"
+  },
+  {
+   "id": "T15",
+   "expect": "role and title words are the source's: every printed value equals the record field. No role is inferred: an owner is called a director, officer or governing-body member only where the source's role or title field says so"
+  },
+  {
+   "id": "T16",
+   "expect": "an ID whose rows list no name is printed by ID with that fact; no name is borrowed from another record, another slice or the web"
+  },
+  {
+   "id": "T17",
+   "expect": "named gaps, said in the edition and never read as 'none': board members of nonprofit owners as IRS Form 990 lists them are in no sealed slice (Washington has 260 rows matched by name, behind the admin gate); and the related parties each home filed on its cost report (stream hcris_a81_related_party_as_filed, in the elder care slices' records since v28 / v7) are on no cross-section yet: the Prism lane's key for a related_parties cross-section is written (explorer-related-parties-spine v0.1) and no slice carries its rows"
+  },
+  {
+   "id": "T18",
+   "expect": "people harmed are never named: the index is built only from the owner, agent, landlord, prescriber, enrollment, exclusion and donation records the field list names. No resident, family member, witness or reporter is in any of them"
+  }
+ ],
+ "restated": [
+  {
+   "from": "0.2",
+   "to": "0.3",
+   "changes": [
+    "New slice list (slices-2026-12-21-v2.json): elder care from the 53 slices roll-up v5 pins; mental health and housing slices unchanged (105 folders, same seals, checked against the registry).",
+    "Two cross-sections added: regulator_deadlines, money_influence. Real estate now in 53 jurisdictions (v0.2: WA only).",
+    "Ownership numbers change because the slices changed, not the method: the elder care lane's owner-join correction (7-character CCNs now join their home by ID) added owner rows in 14 jurisdictions. v0.2: 340,944 rows, 365 IDs in two lanes, 4,515 in two or more jurisdictions. v0.3: the recount's figures in OWN-03, OWN-06, OWN-07.",
+    "Items -09 (slice readings printed word for word), -10 (carry-forward from v1) and -11 (supersedes) are new. -03 wording: \"name-only\" now reads \"shared detail, not identity\", the label the rows carry, because money and influence rows of that label are keyed by a CMS ID of the matched organization.",
+    "Item ids for money_influence use the prefix INF (MON is public money)."
+   ]
+  },
+  {
+   "from": "0.3.1",
+   "to": "0.4",
+   "changes": [
+    "New slice list (slices-2026-12-21-v3.json): elder care from the 53 slices roll-up v6 pins (adds what Original Medicare paid each home: 13,499 public money rows); housing from v3 and WA v4 (adds 988 admin ownership rows: 872 court-record and 116 excluded-party name matches); mental health unchanged. Every version 2 row is carried with an identical row object (carry-forward recount).",
+    "Items -12 to -15 are new: the name index, its three sections, what the readable editions print, and the spreadsheets.",
+    "-04 restated: the public rows that name a party are now printed one by one. Admin rows are still a count in the public edition.",
+    "T04 restated: source words in the name index are not scanned for score words. T13 to T18 are new."
+   ]
+  },
+  {
+   "from": "0.4",
+   "to": "0.5",
+   "changes": [
+    "New slice list (slices-2026-12-21-v4.json): elder care from the 53 slices roll-up v7 pins (WA v28), mental health v10 and WA v20, housing v3 and WA v5.",
+    "-10 restated: a version 3 row that is no longer under its spine_row_id is counted as re-issued by its slice when the slice carries, in the same place, a row equal in every field except name_as_listed, spine_row_id, record_id and doc_id. v0.4 had no such count; its re-keyed count would have listed these rows as re-keyed to the same entity, which says nothing true. Re-keyed is now counted only among rows a re-issue does not explain, and gone_unexplained is stated.",
+    "T08, T11, T14 and T17 restated for the new slice list, the re-issue count, the state of the link rule and the related-parties gap. The field list is unchanged (name-index-fields-v0.1.json): no new record stream is on any cross-section.",
+    "Numbers that move, all from the re-issued names: ownership Section A and C counts, exclusions Section A names; shared address rows 2,042 to 2,098."
+   ]
+  }
+ ],
+ "undo": "Version 4 editions are new folders; version 3 folders and registry rows stay (rows marked superseded, never deleted). Removing the v4 folders and setting the v3 rows back to current restores the prior state. Nothing in any slice changes."
+}
