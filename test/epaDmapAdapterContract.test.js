@@ -200,7 +200,7 @@ test('fetchViolators aggregates DMAP rows into the preserved signal shape', asyn
   assert.ok(queries.length >= 8, 'pipeline should page permits, violations, xref, facilities and enrichment');
   assert.match(queries[0], /atlasEpaPermits/);
 
-  const [first, second] = signals; // sorted by violation_count desc
+  const [first, second] = signals; // in ICIS facility-interest id order
   assert.equal(first.payload.facility_name, 'ACME WATER RECLAMATION');
   assert.equal(first.payload.registry_id, '110012345678');
   assert.equal(first.payload.external_id, 'epa_110012345678');
@@ -213,8 +213,8 @@ test('fetchViolators aggregates DMAP rows into the preserved signal shape', asyn
   assert.equal(first.payload.last_inspection, '2024-06-01 00:00:00'); // comp-monitor activity 777 end date
   assert.equal(first.payload.program_areas, 'Clean Water Act');
   assert.equal(first.payload.in_significant_noncompliance, true); // permit 222 has an unresolved SNC-type violation
-  assert.equal(first.payload.is_repeat_offender, true);
-  assert.equal(first.signal_type, 'repeat_environmental_violator');
+  assert.ok(!('is_repeat_offender' in first.payload));
+  assert.equal(first.signal_type, 'environmental_violation');
   assert.equal(first.payload.last_violation_date, '2025-03-03 00:00:00');
   assert.deepEqual(first.payload.npdes_permit_numbers, ['WA0001111', 'WA0002222']);
   assert.equal(first.payload.dmap_facility_interest_id, 9001);
@@ -230,7 +230,7 @@ test('fetchViolators aggregates DMAP rows into the preserved signal shape', asyn
   assert.equal(second.payload.federal_penalty, 1500.5); // shared enforcement activity 777
   assert.equal(second.payload.last_inspection, '2024-06-01 00:00:00'); // shared inspection 777 is newer than 888
   assert.equal(second.payload.in_significant_noncompliance, false);
-  assert.equal(second.payload.is_repeat_offender, false);
+  assert.ok(!('is_repeat_offender' in second.payload));
   assert.equal(second.signal_type, 'environmental_violation');
   assert.equal(second.payload.latitude, null);
   assert.equal(second.payload.longitude, null);
