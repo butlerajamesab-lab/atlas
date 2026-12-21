@@ -14,3 +14,8 @@ us-cross-section-real-estate-2026-12-v2 FAIL ['cover_seal', '11_supersedes']
 us-cross-section-regulator-deadlines-2026-12-v2 PASS []
 us-cross-section-residential-support-2026-12-v2 PASS []
 us-cross-section-shared-address-2026-12-v2 PASS []
+
+Added after review (Codex P2 on PR 180), 2026-12-21:
+7 earlier edition altered: one of the 14 removed ownership rows changed in a copy of the v1 rows file, its SHA256SUMS left as sealed. Before the fix the grader read it; now it stops:
+AssertionError: us-cross-section-ownership-2026-12-v1: rows file does not match its SHA256SUMS line
+Renderer: v1 bundles (prescriber, ownership) rendered again with the fixed renderer; PDF text identical to the placed v1 PDFs, public and admin. v2 (money and influence, real estate) unchanged.

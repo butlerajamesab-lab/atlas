@@ -93,7 +93,10 @@ for sp, ed in sorted(key['editions'].items()):
         cf = json.load(open(d + '/data/carry_forward.json'))
         if sup:
             pd = f"{prev_root}/{sup['edition']}/bundle"
-            assert sha(open(pd + '/SHA256SUMS', 'rb').read()) == sup['seal'], sup['edition']
+            psums = open(pd + '/SHA256SUMS', 'rb').read()
+            assert sha(psums) == sup['seal'], sup['edition']
+            # the rows read below must be the sealed ones: check the file against its line in the sealed list
+            assert dict((l.split('  ', 1)[1], l.split('  ', 1)[0]) for l in psums.decode().splitlines())['data/rows.jsonl.gz'] == sha(open(pd + '/data/rows.jsonl.gz', 'rb').read()), sup['edition'] + ': rows file does not match its SHA256SUMS line'
             old = {}
             for l in gzip.open(pd + '/data/rows.jsonl.gz', 'rt', encoding='utf-8'):
                 x = json.loads(l); old[(x['lane'], x['jurisdiction'], x['role'], x['row']['spine_row_id'])] = x['row']

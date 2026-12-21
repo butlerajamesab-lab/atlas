@@ -36,12 +36,16 @@ def render(ed_dir, edition_kind):
              f'<tr><th>Who decides the spine rules</th><td>{E(man["spine_rules_owned_by"])}</td></tr></table>')
     sup = man.get('supersedes')
     H.append('<p class="note">' + (f'Supersedes edition <code>{E(sup["edition"])}</code>, seal <code>{E(sup["seal"])}</code>.' if sup else 'First edition of this cross-section.') + '</p>')
-    H.append(f'<p class="note">{E(man["cover_note"])}</p></div>')
+    V1_NOTE = 'Elder care Washington is read from slice v25 (it adds real estate). The national elder care roll-up v3 still pins v24; its next version pins v25.'
+    if 'cover_note' in man:  # builder 0.2.0 and later
+        H.append(f'<p class="note">{E(man["cover_note"])}</p></div>')
+    else:  # a version 1 bundle (builder 0.1.0): render it exactly as the 0.1.0 renderer did
+        H[-1] = f'<p class="note">{V1_NOTE}</p></div>'
     H.append('<div class="page"><h2>Synopsis</h2>' + md_lines(open(f'{b}/report/00-synopsis.md').read()) + '</div>')
     lawbox = ''.join(f'<div class="law"><b>{E(l["cite"])}</b>: "{E(l["quote"])}"<br><span class="note">eCFR point in time 2026-12-01; file sha256 {E(l["file_sha256"][:16])}…</span></div>' for l in law) or \
         '<div class="law">No rule is claimed for this cross-section. It sets records side by side; it does not say a rule was broken.</div>'
     if man.get('law_not_quoted'): lawbox += f'<p class="note">{E(man["law_not_quoted"])}</p>'
-    readings = J('data/readings.json')
+    readings = J('data/readings.json') if os.path.exists(f'{b}/data/readings.json') else []  # absent in version 1 bundles
     # Finding 1
     H.append('<div class="page"><h2>Finding 1. Where this cross-section is recorded</h2>' + lawbox)
     for rd in readings:
@@ -114,7 +118,7 @@ def render(ed_dir, edition_kind):
              '<li>Every row in <code>data/rows.jsonl.gz</code> names its slice folder and seal. Open that slice, check its seal the same way, and find the row by <code>spine_row_id</code> in its <code>data/spine.json</code>: the row object must be identical.</li>'
              '<li>Each law quote must appear word for word in the eCFR file named in <code>data/law.json</code> (sha256 given).</li>'
              '<li>The cross lists can be recomputed from the rows: group official-ID rows by key system and value; keep those in two or more lanes, or two or more jurisdictions.</li>'
-             '<li>If this edition supersedes one, <code>data/carry_forward.json</code> can be recomputed: compare that edition\'s rows with these by lane, jurisdiction, slice role and <code>spine_row_id</code>.</li></ol>')
+             + ('<li>If this edition supersedes one, <code>data/carry_forward.json</code> can be recomputed: compare that edition\'s rows with these by lane, jurisdiction, slice role and <code>spine_row_id</code>.</li>' if 'cover_note' in man else '') + '</ol>')
     H.append('<h2>Fingerprints</h2><h3>Files in this bundle</h3><table><tr><th>File</th><th>sha256</th></tr>' +
              ''.join(f'<tr><td><code>{E(k)}</code></td><td><code>{E(v)}</code></td></tr>' for k, v in man['files'].items()) + '</table>')
     H.append('<h3>Slices read</h3><table><tr><th>Slice</th><th>Seal</th><th>Carries it</th></tr>' +
