@@ -29,8 +29,17 @@ TITLE = 'Washington: tribal health and ICWA duties, from public federal and stat
 ED = 'Public edition' if EDITION == 'public' else 'Admin edition'
 KEYFILE = man.get('key', 'WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json')
 TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
+LONG = re.compile(r'[^\s<>&;]{24,}')   # a web or e-mail address too long for a table cell gets places where a line may break; its text is unchanged
 FINDING_TITLES = set()
 HELD = {'lines': 0, 'places': 0}
+
+
+def breakable(m):
+    """Places where a long address or fingerprint may break across lines. The text itself is unchanged."""
+    w = m.group(0)
+    if re.search(r'[/@._-]', w):
+        return re.sub(r'([/@._-])', r'\1<wbr>', w)
+    return '<wbr>'.join(w[i:i + 16] for i in range(0, len(w), 16))
 
 
 def inline(s):
@@ -39,7 +48,7 @@ def inline(s):
         if TOK.fullmatch(part or ''):
             out.append(f'<span class="tok">{html.escape(part)}</span>')
         else:
-            out.append(re.sub(r'&quot;(.+?)&quot;', r'<q>\1</q>', html.escape(part)))
+            out.append(LONG.sub(breakable, re.sub(r'&quot;(.+?)&quot;', r'<q>\1</q>', html.escape(part))))
     return ''.join(out)
 
 
@@ -147,8 +156,9 @@ ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 0 0 3pt; }
 q { font-style: italic; color: #333; }
 p.note { color: #555; font-style: italic; }
 table { border-collapse: collapse; width: 100%; font-size: 7.6pt; margin: 4pt 0 8pt; }
-th, td { border: 1px solid #c9d1da; padding: 2pt 3pt; vertical-align: top; text-align: left; }
+th, td { border: 1px solid #c9d1da; padding: 2pt 3pt; vertical-align: top; text-align: left; overflow-wrap: break-word; }
 th { background: #eef2f6; }
+tr { page-break-inside: avoid; }
 .cover { page-break-after: always; padding-top: 4pt; }
 .ctitle { font-size: 21pt; font-weight: 700; color: #2b4a6f; margin: 6pt 0; line-height: 1.2; }
 .kicker { color: #5b6773; font-size: 10pt; letter-spacing: .5pt; text-transform: uppercase; margin: 0; }
@@ -179,7 +189,12 @@ short = [
     f"DCYF names statewide reviews in {', '.join(map(str, T['T04']))}; the longest gap is {T['T04G'][0]} years ({T['T04G'][1]} to {T['T04G'][2]}) (T04).",
     f"In {T['T02'][3]} questions the regional figures do not add up to the statewide figure DCYF prints; they are shown as printed (T02).",
     f"CMS lists {T['T05'][1]} hospitals under tribal ownership in one file and {T['T05'][2]} under tribal control in another; {T['T05'][3]} are in Washington (T05)."]
-if 'T15' in T:
+ALL_ROWS = 'T15C' in T   # from key v0.3 on, every Washington row of IHS's list is listed, with its contact
+if ALL_ROWS:
+    short.append(f"IHS's own facility list has {T['T15'][0]} active Washington rows ({T['T15'][1]} facility IDs) and {T['T15'][5]} hospitals. All {T['T15A'][5]} rows are listed as IHS prints them, "
+                 f"with address, hours, phone and contact: {T['T15A'][1]} run by a tribe, {T['T15A'][0]} by IHS, {T['T15A'][2]} by an urban Indian organization, by IHS's three operator fields (T15).")
+    short.append(f"Those three fields disagree in {T['T14A'][3]} of {T['T14'][0]:,} rows nationwide and in {T['T15A'][3]} of {T['T15'][0]} Washington rows; the Washington rows are shown as IHS prints them (T14, T15).")
+elif 'T15' in T:
     short.append(f"IHS's own facility list has {T['T15'][0]} active Washington rows ({T['T15'][1]} facility IDs) and {T['T15'][5]} hospitals. {T['T15A'][5]} rows are listed, those that "
                  f"all three of IHS's operator fields say IHS ({T['T15A'][0]}) or an urban Indian organization ({T['T15A'][2]}) runs; the {T['T15A'][4]} rows any field marks as tribal are counted, not listed (T15).")
     short.append(f"Those three fields disagree in {T['T14A'][3]} of {T['T14'][0]:,} rows nationwide and in {T['T15A'][3]} of {T['T15'][0]} Washington rows; counts only (T14, T15).")
@@ -187,6 +202,11 @@ decision = ("<p class='edition'><b>Decided by Alexander, 2026-12-21.</b> Finding
             "council-approval route exists, as with Recognition Atlas. This version lists no tribe-operated clinic in either edition: a row of IHS's facility list that "
             "any operator field marks as tribal is counted and never listed. "
             "Findings here are about federal and state duty-holders.</p>")
+if ALL_ROWS:
+    decision = ("<p class='edition'><b>Decided by Alexander, 2026-12-21.</b> Only the Recognition cards, taken from unrecognized tribes' own home pages, wait for tribal council "
+                "approval. The rest of the tribal material is public, because it helps people in that lane. So this version lists every Washington row of IHS's facility list, "
+                "tribally run clinics included, with the contact IHS prints. Names that a government document prints are not hidden. A finding about a tribe's own program "
+                "would come to him first, and this version makes none. Findings here are about federal and state duty-holders.</p>")
 if EDITION == 'public':
     ed_note = (f"<p class='edition'><b>Public edition.</b> {n_admin_f} findings and {len(ADMIN['R'])} records are left out, because each rests on a single piece of "
                "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye. Their places are marked with a count of the "
@@ -211,9 +231,12 @@ cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view 
          f"<h2>What this is</h2><p class='synopsis'>{html.escape(what)}</p>"
          "<h2>In short</h2><ul>" + ''.join(f'<li>{html.escape(x)}</li>' for x in short) + "</ul>" + decision + ed_note +
          "<h2>What is missing</h2><ul>" + gap_names + "</ul>"
-         "<p class='note'>Agencies and offices are named as the government names them. No child, parent, family member, reporter, tribal leader or tribal agent is named, "
-         "and no figure is given by tribe. No contact name, e-mail address or phone number from IHS's list is carried. The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the "
-         "bundle's own files.</p></div>")
+         + ("<p class='note'>Agencies, offices and clinics are named as the government names them, and the contact IHS's list gives for a clinic is printed as IHS prints it. "
+            "No child, parent, family member or reporter is named, and no figure is given by tribe. No tribal leader or designated agent is listed by name in this version. The seal above"
+            if ALL_ROWS else
+            "<p class='note'>Agencies and offices are named as the government names them. No child, parent, family member, reporter, tribal leader or tribal agent is named, "
+            "and no figure is given by tribe. No contact name, e-mail address or phone number from IHS's list is carried. The seal above")
+         + " names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the bundle's own files.</p></div>")
 
 parts = [cover]
 parts.append('<div class="synopsispage">' + md(report('00-synopsis.md', strip_codes=True)) +
@@ -225,14 +248,18 @@ how = ("# How to read this, and how to check it\n\n"
        "- \"Law cited by DCYF\" means DCYF's reviewer's guide prints a statute under the question. \"DCYF policy only\" means it prints only DCYF's own policies. Where this record adds a law reference of its own, it says so.\n"
        "- \"found\" means the finding was computed from the files and checked. \"candidate\" means a piece is missing, and the line says which piece.\n"
        "- A number DCYF prints is shown as printed, even where DCYF's own tables do not add up; the mismatch is shown beside it and nothing is corrected.\n"
-       "- IHS's facility list says who runs a site in three fields (ITU code, operated by, governance type). \"Run by\" is printed only where all three agree. A row is a site or service line, so rows can outnumber facility IDs (ASUFAC).\n"
+       + ("- IHS's facility list says who runs a site in three fields (ITU code, operated by, governance type). \"Run by\" is what all three say; where they differ the row says \"fields disagree\" and all three are printed. A row is a site or service line, so rows can outnumber facility IDs (ASUFAC).\n"
+          "- Every value from IHS's list is printed as IHS prints it, spelling included. An empty cell is a field IHS left empty. The list is a directory, not a finding about any tribe, program or clinic.\n"
+          if ALL_ROWS else
+          "- IHS's facility list says who runs a site in three fields (ITU code, operated by, governance type). \"Run by\" is printed only where all three agree. A row is a site or service line, so rows can outnumber facility IDs (ASUFAC).\n") +
        "- IHS's live list and its 2023 Excel file are two files with different dates and row rules. They are printed as two sets of counts and nothing is said about when any row differed.\n"
        "- Lists are in question, year or ID order, never by size.\n")
 parts.append(md(how))
+IHS_RC = 'v3' if ALL_ROWS else 'v2'
 parts.append("<h2>To recount the answer key from the same public files</h2>"
              "<pre>python3 -I tribal_icwa_key_recount_v1.py &lt;pinned_inputs_dir&gt; out.json\n"
              f"python3 -I compare_key_to_recount_v1.py {KEYFILE} out.json\n"
-             + (f"python3 -I tribal_icwa_key_recount_v2_ihs.py &lt;ihs_download_dir&gt; out_ihs.json\npython3 -I compare_key_to_recount_v2_ihs.py {KEYFILE} out_ihs.json\n" if 'ihs_list' in man else '') +
+             + (f"python3 -I tribal_icwa_key_recount_{IHS_RC}_ihs.py &lt;ihs_download_dir&gt; out_ihs.json\npython3 -I compare_key_to_recount_{IHS_RC}_ihs.py {KEYFILE} out_ihs.json\n" if 'ihs_list' in man else '') +
              f"python3 -I grade_tribal_icwa_key.py {KEYFILE} &lt;bundle_dir&gt; --inputs &lt;pinned_inputs_dir&gt; --public public.html --admin admin.html</pre>"
              "<p class='note'>The key and its recounts are in the Atlas repository under docs/keys/tribal-health-icwa/; the grader is beside the builder under "
              "scripts/lanes/tribal-icwa-2026-12/. The pinned input files are listed in report 01 with their sha256."
@@ -246,12 +273,15 @@ hp = OUT[:-4] + '.html'
 open(hp, 'w', encoding='utf-8').write(doc)
 footer = (f'<div style="font-size:7px;width:100%;text-align:center;color:#777;font-family:sans-serif">Draft, not a notice. {STATE} tribal health and ICWA, {ED.lower()}. '
           f'Seal {seal[:16]}… · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>')
+# Page scale is set on purpose. Up to v3 the browser shrank every page to about 70% by itself, because one long address was wider than the page;
+# long addresses can now break across lines, so nothing is shrunk by accident, and the pages are printed at 80% so that the wide tables fit and stay readable.
+PDF_SCALE = '0.8'
 js = """const { chromium } = require('playwright');
-(async () => { const [hp, out, footer] = process.argv.slice(1);
+(async () => { const [hp, out, footer, scale] = process.argv.slice(1); const PDF_SCALE = Number(scale);
   const b = await chromium.launch(); const p = await b.newPage();
   await p.goto('file://' + hp);
-  await p.pdf({ path: out, format: 'Letter', printBackground: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer,
+  await p.pdf({ path: out, format: 'Letter', printBackground: true, scale: PDF_SCALE, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer,
                 margin: { top: '0.6in', bottom: '0.65in', left: '0.55in', right: '0.55in' } });
   await b.close(); })();"""
-subprocess.run(['node', '-e', js, os.path.abspath(hp), os.path.abspath(OUT), footer], check=True)
+subprocess.run(['node', '-e', js, os.path.abspath(hp), os.path.abspath(OUT), footer, PDF_SCALE], check=True)
 print(OUT, 'held lines:', HELD['lines'], 'in', HELD['places'], 'places')
