@@ -2,33 +2,39 @@
 """Sealed bundle of the tribal health and ICWA lane for one state (export format 0.1-DRAFT), built with the shared bundle core.
 
 Shape: the elder-care v24 packet (Alexander, 2026-12-20 18:31 UTC: "All lanes should be like this").
-Key: docs/keys/tribal-health-icwa/WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json, merged before this builder was written.
-This builder shares no code with the key's recount (tribal_icwa_key_recount_v1.py): it reads the same pinned
-public inputs with its own parsers.
+Key: docs/keys/tribal-health-icwa/WA_TRIBAL_HEALTH_ICWA_KEY_v0.2.json. v0.1 was merged before this builder was written;
+v0.2 (the IHS facility list) was committed before this builder read that list.
+This builder shares no code with the key's recounts (tribal_icwa_key_recount_v1.py, tribal_icwa_key_recount_v2_ihs.py):
+it reads the same pinned public inputs with its own parsers (the IHS layer from its JSON copy, the 2023 file with openpyxl).
 
 Decided by Alexander, 2026-12-21 03:27 UTC: findings about a tribal government or its 638 program are held
-admin-only until a council-approval route exists. v1 goes further and lists no tribe-operated clinic at all.
+admin-only until a council-approval route exists. The bundle goes further and lists no tribe-operated clinic at all:
+a row of IHS's list that any operator field marks as tribal is counted and never carried. No contact field is read.
 
 The state is a parameter from the start. Only WA has a source table so far; any other state stops with a plain error.
 
 Usage: python3 -I build_tribal_icwa_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <out_dir>
-Needs poppler (pdftotext, pdfimages, pdfinfo) on PATH.
+Needs poppler (pdftotext, pdfimages, pdfinfo) on PATH, and openpyxl.
 """
-import csv, json, os, re, subprocess, sys
+import csv, datetime, json, os, re, subprocess, sys
 
 STATE, IN, TOOLS, OUT = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 sys.path.insert(0, TOOLS)
 import bundle_core as bc  # noqa: E402
 
-BUILDER_VERSION = '0.2.0'
+BUILDER_VERSION = '0.3.0'
 if STATE != 'WA':
     raise SystemExit(f'no source table for {STATE} yet: only WA is built (each state needs its own ICWA law and review sources)')
-NAME = 'wa-tribal-health-icwa-2026-12-v2'
+NAME = 'wa-tribal-health-icwa-2026-12-v3'
 # v1 (builder 0.1.0, seal 2cd8b687809a...) printed two total rows in the public edition that carry the figures of admin-only findings
 # (the Lighthouse snapshot counts and the HCA map colour counts). Found by code review on PR 179. v2 ties each of those rows to its
 # admin records, so the public edition holds them. Nothing else in the record changed.
-SUPERSEDES = {'bundle': 'wa-tribal-health-icwa-2026-12-v1', 'seal': '2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501',
-              'why': "v1's public edition printed two total rows (T07, T08) that carry the figures of admin-only findings F06A and F05; v2 holds them"}
+# v3 (builder 0.3.0, key v0.2) adds IHS's own facility list, fetched on Alexander's computer on 2026-12-21. The key's IHS items were committed first.
+SUPERSEDES = 'f22539a3e58bed44c159e2a4ea08cf4af62b2cdd12b1d7a2f2b3f9c49cf9ce40'   # the seal of v2, as the shared registry tool reads it
+SUPERSEDES_DETAIL = [
+    {'bundle': 'wa-tribal-health-icwa-2026-12-v2', 'seal': SUPERSEDES, 'why': "v3 adds IHS's facility list (key v0.2); the v2 record is carried unchanged apart from the lines that named the list as missing"},
+    {'bundle': 'wa-tribal-health-icwa-2026-12-v1', 'seal': '2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501',
+     'why': "v1's public edition printed two total rows (T07, T08) that carry the figures of admin-only findings F06A and F05; v2 holds them"}]
 P = lambda *a: os.path.join(IN, *a)
 b = bc.Bundle(NAME, os.path.abspath(__file__), 'tribal.icwa_health_state_bundle', BUILDER_VERSION,
               {'state': 'WA', 'domain': 'tribal_health_icwa',
@@ -92,6 +98,35 @@ for i, pin in enumerate(['fe13f86bb72cea00aab87b23a75c89c93e12629c4ae55aa9e1877c
                          'c7c19f266295dd3facd43b1e835ffc6df09398ddfb01013e9b56acdaf3ebe560', '4db294c2fd32f4addf6876cc5e8a959507ade10c3a3329953d87a5eb2ce90f9f'], 1):
     DOCS.append((f'region{i}', f'dcyf/2025-Region{i}-ICWCaseReviewReport.pdf', pin, f'DCYF Region {i} 2025 ICW Case Review Report (narrative; not parsed in v1)', DCYF,
                  f'https://www.dcyf.wa.gov/sites/default/files/pdf/2025-Region{i}-ICWCaseReviewReport.pdf', '2025 review'))
+IHS = 'Indian Health Service (IHS)'
+IHS_ARC = "Indian Health Service (IHS), on ArcGIS Online (organization VFLAJVozK0rtzQmT, owner basemaps_IHS)"
+LAYER_URL = 'https://services2.arcgis.com/VFLAJVozK0rtzQmT/arcgis/rest/services/ITU_Health_Facilities_View/FeatureServer/0'
+DOCS += [
+    ('ihs_page', 'ihs/findhealthcaremap.html', '46dfb12675bb58f282b362930a5da154ecafacbcaae6c64fbc459419eee53723',
+     "IHS 'Find Health Care' page (it embeds the map app and holds no data of its own)", IHS, 'https://www.ihs.gov/findhealthcaremap/', 'fetched 2026-12-21'),
+    ('ihs_app_item', 'ihs/arcgis_experience_item.json', '4937667163f1d50090c4bda245d614d77a2f15d4eee3bcca507952de7d17b94b',
+     "catalogue entry of the 'IHS Find Health Care Map Application'", IHS_ARC, 'https://www.arcgis.com/sharing/rest/content/items/81d3f6caf10544569371078979cff522?f=json', 'fetched 2026-12-21'),
+    ('ihs_app_config', 'ihs/arcgis_experience_config.json', '17ad7ce033b138dbe4c0641a1821d0768758faf64dba8154b80172ba482c9b9f',
+     "configuration of the 'IHS Find Health Care Map Application' (names its web map)", IHS_ARC, 'https://www.arcgis.com/sharing/rest/content/items/81d3f6caf10544569371078979cff522/data?f=json', 'fetched 2026-12-21'),
+    ('ihs_webmap', 'ihs/arcgis_webmap_config.json', 'fcb0904e34c87ca3378b5aa5c32a4c2764f6d67f5d3e9fdb6f6a11f086e9d36d',
+     "web map of the 'IHS Find Health Care Map Application' (names its facility layer)", IHS_ARC, 'https://www.arcgis.com/sharing/rest/content/items/8424d1b6e66645cf9ac6ec0e8679aed4/data?f=json', 'fetched 2026-12-21'),
+    ('ihs_layer_info', 'ihs/arcgis_layer0_info.json', '230ff477e435e235ba1521ef00810f6a8dc0b3da145ff46ff26647c9c120ef5d',
+     'IHS facility layer IHS_Health_Facilities_WEB: its definition (fields, filter, last edit)', IHS_ARC, LAYER_URL + '?f=json', 'data last edited 2026-12-18'),
+    ('ihs_layer_count', 'ihs/arcgis_layer0_count.json', '3739bf65430a08d53202d0c78783cb6c39a17e115f558183d0bb05b5f23b0461',
+     'IHS facility layer: row count from its own count endpoint', IHS_ARC, LAYER_URL + '/query?where=1%3D1&returnCountOnly=true&f=json', 'data last edited 2026-12-18'),
+    ('ihs_layer', 'ihs/ITU_Health_Facilities_View_layer0_all.json', '4e15c469dfa739271e6c73b8a9a15e79340dc7072a78f4c919fd1e19f2bf1370',
+     'IHS facility layer: every active row (IHS, tribal and urban Indian health facilities), JSON', IHS_ARC,
+     LAYER_URL + '/query?where=1%3D1&outFields=*&orderByFields=OBJECTID_1&returnGeometry=true&f=json', 'data last edited 2026-12-18'),
+    ('ihs_layer_geojson', 'ihs/ITU_Health_Facilities_View_layer0_all.geojson', '1a5251126eb759d8ca95401a80d5926f45e38bfa41ae485dbbf2ac3ce627eda4',
+     "IHS facility layer: the same rows as GeoJSON (the answer key's recount reads this copy)", IHS_ARC,
+     LAYER_URL + '/query?where=1%3D1&outFields=*&orderByFields=OBJECTID_1&returnGeometry=true&f=geojson', 'data last edited 2026-12-18'),
+    ('ihs_2023', 'ihs/ihs_facilities.xlsx', 'fc4eff993048e84b545a5f1da6451fde2bc18920d0a8cab8ea7d5bde057bb6d0',
+     'IHS, Tribal, & Urban Indian Health Facilities List, released June 2023 (Excel)', IHS, 'https://www.ihs.gov/sites/locations/themes/responsive2017/display_objects/documents/ihs_facilities.xlsx', 'released June 2023'),
+    ('ihs_receipt', 'ihs/RECEIPT.tsv', '7cc6d0e9ebc130f841777ef4241eb5ae4fda8528758b07820e05909c415dece8',
+     "download receipt for the IHS files: address, status, headers, time, size and sha256 of each file as fetched on Alexander's computer", 'Luminari (tribal health and ICWA lane)',
+     "written beside the downloads, 2026-12-21 05:41 to 05:43 UTC", 'fetched 2026-12-21'),
+]
+N_IHS_DOCS = sum(1 for d_ in DOCS if d_[1].startswith('ihs/'))
 for key, rel, pin, dtype, party, url, release in DOCS:
     b.doc(key, P(rel), dtype, party, url, release, READ, expect_sha=pin)
 D = lambda k: f'[D:{S(b.doc_by_key[k])}]'
@@ -368,6 +403,84 @@ for label, probe, kind in HCA_READ:
     spine_row(MREC[label], 'single_record')
 HCA_N = {k: sum(1 for _, _, x in HCA_READ if x == k) for k in ('IHS-operated', 'urban Indian health program', 'no clinic, Purchased and Referred Care only')}
 
+# IHS facility list (key v0.2) ---------------------------------------------------------
+# A row is carried as a record only when ITU_CODE, OPERATED_BY and LOCATION_TYPE (IHS's "GOVERNANCE TYPE") all say IHS or all say Urban.
+# A row that any of the three marks as tribal is counted and never carried (Alexander's decision of 2026-12-21). No contact field is ever read into a record.
+ihs_rows = [f['attributes'] for f in json.load(open(b.doc_paths['ihs_layer'], encoding='utf-8'))['features']]
+ihs_info = json.load(open(b.doc_paths['ihs_layer_info'], encoding='utf-8'))
+ihs_item = json.load(open(b.doc_paths['ihs_app_item'], encoding='utf-8'))
+ITU_CLASS = {'I': 'IHS', 'T': 'Tribal', 'U': 'Urban', 'N': 'Non-IHS'}
+GOV_CLASS = {'IHS': 'IHS', 'Title 5 Tribal 638': 'Tribal', 'Title 1 Tribal': 'Tribal', 'Self-Governance': 'Tribal', 'Urban': 'Urban', 'Non-IHS': 'Non-IHS'}
+for r_ in ihs_rows:
+    if r_['ITU_CODE'] not in ITU_CLASS or r_['LOCATION_TYPE'] not in GOV_CLASS:
+        raise bc.BuildError(f"IHS layer: an operator code the builder does not know: {r_['ITU_CODE']!r} / {r_['LOCATION_TYPE']!r}")
+op3 = lambda r_: (ITU_CLASS[r_['ITU_CODE']], (r_['OPERATED_BY'] or '').strip() or None, GOV_CLASS[r_['LOCATION_TYPE']])
+op_agreed = lambda r_: op3(r_)[0] if len(set(op3(r_))) == 1 else None
+
+
+def ihs_shape(sel):
+    ag = [op_agreed(r_) for r_ in sel]
+    return {'rows': len(sel), 'ids': len({r_['ASUFAC'] for r_ in sel}), 'itu': {c: sum(1 for r_ in sel if r_['ITU_CODE'] == c) for c in 'ITUN'},
+            'agree': {c: ag.count(c) for c in ('IHS', 'Tribal', 'Urban')}, 'disagree': ag.count(None), 'any_tribal': sum(1 for r_ in sel if 'Tribal' in op3(r_)),
+            'hosp': {c: sum(1 for r_ in sel if r_['ITU_CODE'] == c and r_['FHC_Facility_Type'] == 'Hospital') for c in 'ITUN'}}
+
+
+ihs_state = lambda code: [r_ for r_ in ihs_rows if (r_['STATE'] or '').strip() == code]
+IHS_ALL, IHS_WA = ihs_shape(ihs_rows), ihs_shape(ihs_state(STATE))
+IHS_EDIT = datetime.datetime.fromtimestamp(ihs_info['editingInfo']['dataLastEditDate'] / 1000, datetime.timezone.utc).strftime('%Y-%m-%d')
+if ihs_info.get('viewDefinitionQuery') != "STATUS = 'Active'" or json.load(open(b.doc_paths['ihs_layer_count']))['count'] != len(ihs_rows):
+    raise bc.BuildError('IHS layer: the filter or the count endpoint does not match the rows held')
+# provenance chain, read from the saved files: page -> app -> web map -> layer, all in one ArcGIS organization
+_page = open(b.doc_paths['ihs_page'], encoding='utf-8').read()
+_app = re.search(r'experience\.arcgis\.com/experience/([0-9a-f]{32})', _page).group(1)
+_webmap = '8424d1b6e66645cf9ac6ec0e8679aed4'
+CHAIN = {'page_embeds_app': _app == ihs_item['id'], 'app_names_web_map': _webmap in open(b.doc_paths['ihs_app_config'], encoding='utf-8').read(),
+         'web_map_names_layer': f"services2.arcgis.com/{ihs_item['orgId']}/arcgis/rest/services/ITU_Health_Facilities_View/FeatureServer" in open(b.doc_paths['ihs_webmap'], encoding='utf-8').read(),
+         'owner': ihs_item['owner'], 'org': ihs_item['orgId'], 'access': ihs_item['access']}
+if not (CHAIN['page_embeds_app'] and CHAIN['app_names_web_map'] and CHAIN['web_map_names_layer'] and CHAIN['access'] == 'public'):
+    raise bc.BuildError('IHS layer: the chain from the ihs.gov page to the layer does not hold in the saved files')
+_receipt = [r_ for r_ in csv.reader(open(b.doc_paths['ihs_receipt'], encoding='utf-8-sig', newline=''), delimiter='\t')][1:]
+RECEIPT_N = len([r_ for r_ in _receipt if r_])
+for r_ in _receipt:
+    for k_, p_ in b.doc_paths.items():
+        if r_ and os.path.basename(p_) == r_[0] and k_.startswith('ihs_') and b.doc_by_key[k_] != r_[8].lower():
+            raise bc.BuildError('IHS receipt: the hash of ' + r_[0] + ' does not match the pinned file')
+IREC, IHS_LISTED = {}, []
+for r_ in sorted(ihs_state(STATE), key=lambda x: x['ASUFAC']):
+    if op_agreed(r_) in ('IHS', 'Urban'):
+        row_ = {'ASUFAC': r_['ASUFAC'], 'Facility Name': r_['FACILITY_NAME'].strip(), 'Facility Type': r_['FHC_Facility_Type'], 'City': r_['CITY'].strip(),
+                'ITU Code': r_['ITU_CODE'], 'Operated By': r_['OPERATED_BY'].strip(), 'Governance Type': r_['LOCATION_TYPE'], 'Run By': op_agreed(r_)}
+        if r_['ASUFAC'] in IREC:
+            raise bc.BuildError('IHS layer: a listed facility ID repeats: ' + r_['ASUFAC'])
+        IREC[r_['ASUFAC']] = b.record('ihs_facility_layer_state_listed', f'IHS facility layer, data last edited {IHS_EDIT}', 'asufac:' + r_['ASUFAC'], 'asufac', row_['Facility Name'], row_, 'ihs_layer')
+        spine_row(IREC[r_['ASUFAC']])
+        IHS_LISTED.append(row_)
+AREC = {}
+for scope_, sh_ in (('national', IHS_ALL), (STATE, IHS_WA)):
+    AREC[scope_] = b.record('ihs_facility_layer_operator_fields', f'IHS facility layer, data last edited {IHS_EDIT}', 'ihs-layer:' + scope_, 'ihs_layer_scope', 'IHS facility layer, ' + scope_,
+                            {'Scope': scope_, 'Rows': str(sh_['rows']), 'All Three Fields Say IHS': str(sh_['agree']['IHS']), 'All Three Fields Say Tribal': str(sh_['agree']['Tribal']),
+                             'All Three Fields Say Urban': str(sh_['agree']['Urban']), 'Fields Disagree': str(sh_['disagree']), 'Any Field Says Tribal': str(sh_['any_tribal'])}, 'ihs_layer')
+    spine_row(AREC[scope_])
+# the 2023 Excel file: counts only
+try:
+    import openpyxl
+except ImportError:
+    raise bc.BuildError('the 2023 IHS Excel file needs openpyxl to be read')
+_ws = openpyxl.load_workbook(b.doc_paths['ihs_2023'], read_only=True, data_only=True).worksheets[0]
+_x = list(_ws.iter_rows(values_only=True))
+_h = [str(c).strip() if c is not None else '' for c in _x[2]]
+X23 = [dict(zip(_h, r_)) for r_ in _x[3:] if r_[0] is not None]
+x23_wa = [x_ for x_ in X23 if str(x_['STATE']).strip() == STATE]
+x23_hosp = lambda x_: 'hospital' in str(x_['FACILITY TYPE']).lower()
+IHS23 = {'title': str(next(c for c in _x[0] if c is not None)).strip(), 'itu': {c: sum(1 for x_ in X23 if x_['ITU CODE'] == c) for c in 'ITU'},
+         'status': {c: sum(1 for x_ in X23 if str(x_['STATUS']).strip() == c) for c in 'AI'},
+         'sheet': _ws.title, 'rows': len(X23), 'ids': len({x_['ASUFAC'] for x_ in X23}), 'wa': len(x23_wa), 'wa_itu': {c: sum(1 for x_ in x23_wa if x_['ITU CODE'] == c) for c in 'ITU'},
+         'wa_hosp': sum(1 for x_ in x23_wa if x23_hosp(x_)), 'hosp': {c: sum(1 for x_ in X23 if x_['ITU CODE'] == c and x23_hosp(x_)) for c in 'ITU'}}
+# the HCA map labels beside IHS's list, by place name only (admin; not a join)
+HCA_PLACE = {'Colville Service Unit-Omak': 'Omak', 'Colville Service Unit-Nespelem': 'Nespelem', 'Wellpinit Service Unit': 'Wellpinit', 'Yakama Service Unit': 'Yakama'}
+HCA_BESIDE = {lab: sorted(x_['ASUFAC'] for x_ in IHS_LISTED if x_['Run By'] == 'IHS' and (pl in x_['Facility Name'] or pl == x_['City'])) for lab, pl in HCA_PLACE.items()}
+HCA_MATCHED = sorted(a_ for v_ in HCA_BESIDE.values() for a_ in v_)
+
 frj = json.load(open(b.doc_paths['fr_agents_meta'], encoding='utf-8'))
 img = subprocess.run(['pdfimages', '-list', b.doc_paths['fr_agents']], check=True, capture_output=True, text=True).stdout
 FR_IMG_PAGES = len({int(l.split()[0]) for l in img.splitlines()[2:] if l.strip()})
@@ -413,6 +526,29 @@ total('T09C', 'Federal Register lists this lane uses', [FR_CITE, '90 FR 30950 is
       "2026 designated-agent list / 2025 designated-agent list / 2026 list of recognized tribes", "the Federal Register API record; the 2025 page's own header; the 2026 notice's page header", ['fr_agents_meta', 'fr_agents_2025', 'fr_tribes'])
 total('T11', "The phrase '24 hours' in the law texts (the 24-hour tribal contact is DCYF policy)", ['absent' if not HAS_24H['rcw'] else 'present', 'absent' if not HAS_24H['cfr'] else 'present'], 'chapter 13.38 RCW / 25 CFR part 23', "search for '24 hours', 'twenty-four hours' or '24-hour'", ['rcw', 'cfr'])
 total('T12', "Times the reviewer's guide cites 'RCW 13.39.130'", [N_1339, 'chapter 13.39 is listed in Title 13' if '13.39' in T13_CHAPTERS else 'no chapter 13.39 is listed in Title 13', GUIDE_REVISED or 'revision date not found'], 'times / chapter check / guide revised', 'count in the guide text; chapter list read from the Legislature', ['guide', 'title13'])
+total('T14', "Rows in IHS's facility list (active rows, every state)", [IHS_ALL['rows'], IHS_ALL['ids'], IHS_ALL['itu']['I'], IHS_ALL['itu']['T'], IHS_ALL['itu']['U'], IHS_ALL['itu']['N']],
+      'rows / distinct facility IDs (ASUFAC) / ITU code I (IHS) / T (tribal) / U (urban) / N (non-IHS)', f"the layer's own filter is STATUS = 'Active'; data last edited {IHS_EDIT}; the count endpoint agrees", ['ihs_layer', 'ihs_layer_info', 'ihs_layer_count'])
+total('T14A', "IHS's three operator fields, every state", [IHS_ALL['agree']['IHS'], IHS_ALL['agree']['Tribal'], IHS_ALL['agree']['Urban'], IHS_ALL['disagree'], IHS_ALL['any_tribal']],
+      'rows where all three say IHS / all say tribal / all say urban / rows where they disagree / rows any field marks tribal', 'ITU_CODE, OPERATED_BY and LOCATION_TYPE (which IHS labels GOVERNANCE TYPE) set side by side', ['ihs_layer'])
+total('T14H', "Hospitals in IHS's facility list, every state", [IHS_ALL['hosp']['I'], IHS_ALL['hosp']['T'], IHS_ALL['hosp']['N']], 'ITU code I / T / N', "rows whose facility type is 'Hospital'", ['ihs_layer'])
+total('T14C', "IHS's facility list: states and territories with a row, and rows that hold a contact name (none is carried)",
+      [len({r_['STATE'] for r_ in ihs_rows}), sum(1 for r_ in ihs_rows if r_.get('POC_NAME'))], 'states and territories / rows with a contact name',
+      'a count of rows only: no contact name, e-mail address or phone number from the list is read into any record', ['ihs_layer'])
+total('T15', f"Washington rows in IHS's facility list", [IHS_WA['rows'], IHS_WA['ids'], IHS_WA['itu']['I'], IHS_WA['itu']['T'], IHS_WA['itu']['U'], sum(IHS_WA['hosp'].values())],
+      'rows / distinct facility IDs (ASUFAC) / ITU code I / T / U / hospitals', 'rows whose STATE is WA; a row is a site or service line, so rows outnumber facility IDs', ['ihs_layer'])
+total('T15A', "IHS's three operator fields, Washington", [IHS_WA['agree']['IHS'], IHS_WA['agree']['Tribal'], IHS_WA['agree']['Urban'], IHS_WA['disagree'], IHS_WA['any_tribal'], len(IHS_LISTED)],
+      'all three say IHS / all say tribal / all say urban / fields disagree / any field marks tribal (counted, never listed) / rows listed in this bundle',
+      'a row is listed only when all three fields say IHS or all say urban', ['ihs_layer'])
+total('T15N', "Oregon and Idaho rows in IHS's facility list", [len(ihs_state('OR')), len(ihs_state('ID'))], 'Oregon rows / Idaho rows', 'the other two states of the Portland Area', ['ihs_layer'])
+total('T15P', "IHS Area of the Washington rows", sorted({r_['IHS_AREA'] for r_ in ihs_state(STATE)}), 'IHS Area', "the list's own IHS_AREA field", ['ihs_layer'])
+total('T16N', "IHS's 2023 Excel list, every state", [IHS23['itu']['I'], IHS23['itu']['T'], IHS23['itu']['U'], IHS23['status']['A'], IHS23['status']['I'], IHS23['hosp']['I'], IHS23['hosp']['T'], IHS23['title']],
+      'ITU code I / T / U / status A / status I / hospitals with ITU code I / hospitals with ITU code T / the title cell of the sheet', "counts of the sheet's own columns", ['ihs_2023'])
+total('T16', "IHS's 2023 Excel list", [IHS23['rows'], IHS23['ids'], IHS23['wa'], IHS23['wa_itu']['I'], IHS23['wa_itu']['T'], IHS23['wa_itu']['U'], IHS23['wa_hosp']],
+      'rows / distinct facility IDs / Washington rows / Washington ITU code I / T / U / Washington hospitals',
+      f"sheet '{IHS23['sheet']}', released June 2023; a different file with its own row rules, printed beside the live list and not as a change over time", ['ihs_2023'])
+total('T17', "Where IHS's facility list comes from", [ihs_item['id'], CHAIN['owner'], CHAIN['org'], 'the page embeds the app, the app names the web map, the web map names the layer' if all((CHAIN['page_embeds_app'], CHAIN['app_names_web_map'], CHAIN['web_map_names_layer'])) else 'chain broken', RECEIPT_N],
+      'ArcGIS app embedded by the ihs.gov page / its owner / its organization / the chain / files on the download receipt',
+      "read from the saved page, app, web map and layer files; fetched on Alexander's computer because the cloud proxy rejects www.ihs.gov's certificate chain", ['ihs_page', 'ihs_app_item', 'ihs_app_config', 'ihs_webmap', 'ihs_receipt'])
 apx_bad = [x['q'] for x in APX_CHECK if not x['agrees_with_summary']]
 apx_self = [x['q'] for x in APX_CHECK if not x['appendix_self_consistent']]
 total('T13', "Appendix B set beside the summary tables (questions 1 to 9)", [len(APX_CHECK), apx_bad, apx_self], 'questions checked / questions where CPS + CFWS differs from the summary cell / questions where an Appendix B statewide cell differs from its own regions',
@@ -477,21 +613,36 @@ FID['F06'] = b.finding('tribal.state_has_no_cms_tribal_or_ihs_hospital', '1', 'f
     [], list(HREC.values()) + list(PREC.values()), len(all_ccn), 'hospitals (CCN), none in Washington',
     ["Washington's IHS, tribal and urban Indian health sites are clinics, which have no CMS Certification Number, so a CCN join covers none of them",
      f"{len(HREC)} against {len(PREC)} is a seam between two CMS files ({', '.join('CCN ' + c for c in POS_ONLY)} is in Provider of Services only), not a count error",
-     'the IHS facility list, which would give official IDs for clinics, could not be fetched for this version'])
+     f"IHS's own facility list, read separately, also shows no hospital in Washington ({sum(IHS_WA['hosp'].values())} of {IHS_WA['rows']} rows; {IHS23['wa_hosp']} of {IHS23['wa']} in the 2023 file)"])
 FID['F06A'] = b.finding('tribal.hca_map_operator_types_visual_read', '1', 'candidate', ['documented_anomaly'], ['tribal_health'],
     f"HCA's map (82-329, 9/25) colours {HCA_N['IHS-operated']} sites as IHS-operated, {HCA_N['urban Indian health program']} as urban Indian health programs and {HCA_N['no clinic, Purchased and Referred Care only']} tribes as having no clinic (Purchased and Referred Care only) "
     "(candidate: the operator type is a colour read by eye from one map, with no official ID).",
     [], list(MREC.values()), len(MREC), 'map labels',
-    ['the operator type is read by eye from the map colours and waits on the IHS facility list to confirm it', 'tribe-operated clinics on the same map are not listed in this bundle (held by decision, 2026-12-21)'],
+    ['the operator type is read by eye from the map colours',
+     f"beside IHS's list, by place name only (not a join by official ID): {len(HCA_MATCHED)} of the {HCA_N['IHS-operated']} labels read as IHS-operated carry the place name of a Washington row that all three operator fields mark IHS; the other {HCA_N['IHS-operated'] - len(HCA_MATCHED)} do not, and concern sites IHS's list marks tribal, so nothing more is said about them",
+     'tribe-operated clinics on the same map are not listed in this bundle (held by decision, 2026-12-21)'],
     extra={'visibility': 'admin', 'visibility_reason': 'single_record'})
+FID['F08'] = b.finding('tribal.ihs_list_state_sites_run_by_ihs_or_urban', '1', 'found', ['documented_anomaly'], ['tribal_health'],
+    f"IHS's own facility list has {IHS_WA['rows']} active Washington rows ({IHS_WA['ids']} distinct facility IDs) and no hospital among them. "
+    f"In {len(IHS_LISTED)} rows all three of IHS's operator fields agree that IHS ({IHS_WA['agree']['IHS']}) or an urban Indian organization ({IHS_WA['agree']['Urban']}) runs the site; "
+    f"the {IHS_WA['any_tribal']} rows that any of those fields marks as tribal are counted and not listed.",
+    [], list(IREC.values()), len(IREC), 'sites (IHS facility ID, ASUFAC)',
+    ['a row is listed only when ITU_CODE, OPERATED_BY and LOCATION_TYPE all say IHS or all say Urban',
+     f"the {IHS_WA['any_tribal']} rows that any of those fields marks as tribal are counted, not listed (held by decision, 2026-12-21)",
+     f"{IHS_WA['rows']} rows are {IHS_WA['ids']} distinct facility IDs: a row is a site or service line, not always a separate facility",
+     'no public file links ASUFAC to a CCN or NPI, so no join to a CMS file is made',
+     f"the list is a live view edited in place (last edit {IHS_EDIT}); the pinned copy is the reference",
+     'no contact name, e-mail or phone from the list is carried'])
+FID['F09'] = b.finding('tribal.ihs_list_operator_fields_disagree', '1', 'found', ['documented_anomaly'], ['tribal_health'],
+    f"In IHS's facility list the three fields that say who runs a site (ITU code, operated by, governance type) disagree in {IHS_ALL['disagree']} of {IHS_ALL['rows']:,} rows nationwide and in {IHS_WA['disagree']} of {IHS_WA['rows']} Washington rows.",
+    [], list(AREC.values()), len(AREC), 'scopes (every state, Washington)',
+    ['counts only: no row is listed, because the Washington rows concern sites that a field marks as tribal', 'shown as IHS prints it; nothing is corrected',
+     'a record fact, not a claim that any site is run by someone other than IHS says'])
 F = lambda k: f'[F:{S(FID[k])}]'
 R = lambda rid: f'[R:{S(rid)}]'
 
 # gaps -------------------------------------------------------------------------------
 G = {}
-G['G01'] = b.gap('not_in_files', 'the IHS facility list (IHS, tribal and urban Indian health sites with their official IDs)', 'it is the roster every health join in this lane starts from',
-    "any roster of Washington's IHS, tribal and urban Indian health sites by official ID, and the exclusions check (the key's F07), which is not built",
-    "ihs.gov, which sends its certificate without the intermediate, so a verified download fails from here; Alexander's browser can download it", flag='ihs_facility_list_not_fetched')
 G['G02'] = b.gap('not_in_files', 'HRSA health center data for urban Indian health programs', 'it gives official IDs and reported figures for the urban programs', 'any record of the urban Indian health programs beyond their map labels', 'data.hrsa.gov (not pulled for this version)')
 G['G03'] = b.gap('not_public', 'national ICWA case data (AFCARS)', 'it would let any state be compared on notice, expert witness and placement',
     'any state-by-state ICWA comparison; the new data elements start with children entering care on or after 2028-10-01 and the first files are due 2029-05-15 (89 FR 96569), and case-level data is licensed, not open', 'HHS Children\'s Bureau')
@@ -502,6 +653,10 @@ G['G06'] = b.gap('not_checkable', f"the 2026 list of each tribe's designated ICW
     "checking any tribe's notice address against the 2026 list by text; entries read by OCR would stay in the admin edition", 'the Federal Register PDF; the BIA also posts the list online')
 G['G07'] = b.gap('held', "findings about a tribal government or its 638 program, and the tribe-operated clinics on HCA's map", "Alexander's decision of 2026-12-21: these are held until a council-approval route exists",
     'any listing of tribe-operated clinics or finding about a tribally run program, in either edition of this version', 'a council-approval route, as with Recognition Atlas', flag='tribal_run_items_held')
+G['G08'] = b.gap('not_in_files', "a public crosswalk from the IHS facility ID (ASUFAC) to a CMS Certification Number (CCN) or an NPI", 'it is the only way to join an IHS, tribal or urban site to CMS or provider files by official ID',
+    "any join of an IHS, tribal or urban site to CMS or NPPES files, and the exclusions check (the key's F07), which is not built", 'IHS or CMS; none is published')
+G['G09'] = b.gap('not_in_files', "a dated release of IHS's live facility list", 'the live list is a view edited in place, and the last dated list is the 2023 Excel file',
+    'any statement about when a row changed, or about who ran a site on an earlier date', 'IHS (not published)')
 Gt = lambda k: f'[G:{S(G[k])}]'
 
 # reports ----------------------------------------------------------------------------
@@ -509,16 +664,17 @@ auth_lbl = lambda n: ('RCW ' + ', '.join(AUTH[n]['rcw']) + ' (as printed)') if A
 pct = lambda n: QS[n]['pct'] or ''
 synopsis = [
     '# Washington: tribal health and ICWA duties, what public records show', '',
-    f"Scope: what federal and Washington law require when a Native child is in a custody case (notice to the tribe, a qualified expert witness, placement preferences, the state's own monitoring), what Washington's child welfare agency (DCYF) found when it reviewed its own cases in 2025, and what CMS records show about IHS and tribal hospitals. {D('statewide')} {D('rcw')} {D('hgi')}",
-    f"Sources: DCYF's 2025 Indian Child Welfare case review and reviewer's guide, chapter 13.38 RCW, 25 U.S.C. chapter 21, 25 CFR part 23, the Federal Register lists, two CMS hospital files and HCA's tribal clinic map, each fingerprinted in report 01. {D('guide')} {D('cfr')} {D('usc')}",
-    f"Method: public federal and state records only, never tribal-internal data; each DCYF measure is labeled law or DCYF policy; counts are printed as DCYF prints them; no child, parent, family or tribe is named. {D('statewide')}", '',
+    f"Scope: what federal and Washington law require when a Native child is in a custody case (notice to the tribe, a qualified expert witness, placement preferences, the state's own monitoring), what Washington's child welfare agency (DCYF) found when it reviewed its own cases in 2025, what CMS records show about IHS and tribal hospitals, and what IHS's own facility list shows for Washington. {D('statewide')} {D('rcw')} {D('hgi')} {D('ihs_layer')}",
+    f"Sources: DCYF's 2025 Indian Child Welfare case review and reviewer's guide, chapter 13.38 RCW, 25 U.S.C. chapter 21, 25 CFR part 23, the Federal Register lists, two CMS hospital files, HCA's tribal clinic map and IHS's facility list (the live list and its 2023 Excel file), each fingerprinted in report 01. {D('guide')} {D('cfr')} {D('usc')} {D('ihs_layer')} {D('ihs_2023')}",
+    f"Method: public federal and state records only, never tribal-internal data; each DCYF measure is labeled law or DCYF policy; counts are printed as DCYF prints them; no child, parent, family or tribe is named; no tribe-operated clinic is listed and no contact name, e-mail or phone is carried. {D('statewide')} {D('ihs_layer')}", '',
     '## At a glance', '',
     f"- DCYF reviewed {T['T01'][0]} randomly chosen cases ({T['T01'][1]} CPS and CPS/FAR, {T['T01'][2]} CFWS) for practice from July 1, 2024. {R(SREC['Statewide'])}",
     f"- Notice: the child's tribe was given ICWA notice before the fact-finding, guardianship or termination hearing in {xy(21)} cases. {F('F01')}",
     f"- Qualified expert witness: one was appointed for the 30-day shelter care hearing in {xy(24)} cases. {F('F02')}",
     f"- Placement: Washington's placement preferences were followed in {xy(28)} cases where the tribe was not involved, and the tribe's own preference in {xy(27)}. {F('F03')}",
     f"- Monitoring: DCYF names reviews in {', '.join(map(str, YEARS))}, and says the 2025 results are not comparable to earlier ones. {F('F04')}",
-    f"- Washington has no IHS or tribal hospital certified by CMS; its IHS, tribal and urban Indian health sites are clinics. {F('F06')}", '',
+    f"- Washington has no IHS or tribal hospital certified by CMS; its IHS, tribal and urban Indian health sites are clinics. {F('F06')}",
+    f"- IHS's own facility list has {IHS_WA['rows']} active Washington rows ({IHS_WA['ids']} facility IDs) and no hospital; {len(IHS_LISTED)} rows are listed here, the ones IHS's three operator fields agree are run by IHS ({IHS_WA['agree']['IHS']}) or by an urban Indian organization ({IHS_WA['agree']['Urban']}). {F('F08')}", '',
     '## 1. What is law and what is DCYF policy', '',
     f"- DCYF's reviewer's guide cites a statute for {len(LAWQ)} of the 28 questions (Questions {', '.join(map(str, LAWQ))}) and only its own policies for the other {28 - len(LAWQ)}. {D('guide')}",
     f"- The 24-hour tribal contact measure (Questions 3 and 4: {xy(3)} and {xy(4)}) is DCYF policy; the phrase is in neither chapter 13.38 RCW nor 25 CFR part 23. {R(QREC[3])} {R(QREC[4])}",
@@ -526,18 +682,24 @@ synopsis = [
     "## 2. Where DCYF's own documents disagree with themselves", '',
     f"- In {len(MISMATCH)} questions ({', '.join('Question ' + str(x['q']) for x in MISMATCH)}) the regional figures do not add up to the statewide figure DCYF prints; the numbers are shown here as printed, not corrected. {F('F04B')}",
     f"- The guide cites 'RCW 13.39.130' {N_1339} times; Title 13 RCW has no chapter 13.39, and the qualified expert witness section is RCW 13.38.130. {D('guide')} {D('title13')}", '',
-    '## 3. Held for the admin edition', '',
+    "## 3. Where IHS's facility list disagrees with itself", '',
+    f"- Three fields of the list say who runs a site. They disagree in {IHS_ALL['disagree']} of {IHS_ALL['rows']:,} rows nationwide and in {IHS_WA['disagree']} of {IHS_WA['rows']} Washington rows; counts only, shown as IHS prints it. {F('F09')}", '',
+    '## 4. Held for the admin edition', '',
     f"- One qualified expert witness figure rests on a single case. {F('F02A')}",
     f"- Luminari's own directory and the Portland BIA copy office for Washington cases. {F('F05')}",
-    f"- The operator types on HCA's clinic map, read by eye. {F('F06A')}", '',
+    f"- The operator types on HCA's clinic map, read by eye, and those labels set beside IHS's list by place name only. {F('F06A')}", '',
     "## What public files can't show", '',
-    f"- The IHS facility list could not be fetched, so no roster of Washington's clinics by official ID is in this version. {Gt('G01')}",
+    f"- No public file links an IHS facility ID to a CMS Certification Number or an NPI, so no IHS, tribal or urban site is joined to a CMS or provider file. {Gt('G08')}",
+    f"- IHS publishes no dated release of its live list, so nothing here says when a row changed; the live list and the 2023 file are two sets of counts. {Gt('G09')}",
+    f"- The {IHS_WA['any_tribal']} Washington rows that an operator field marks as tribal are counted and not listed. {Gt('G07')}",
     f"- Court records hold what notice was sent and what each court found; they are not public and are never pulled. {Gt('G04')}",
     f"- National ICWA case data starts with children entering care on or after October 1, 2028. {Gt('G03')}",
     f"- DCYF's earlier review reports are not held. {Gt('G05')}",
     f"- The 2026 list of tribes' designated agents is mostly page images. {Gt('G06')}",
     f"- Findings about a tribal government or its 638 program, and the tribe-operated clinics on HCA's map, are held by decision until a council-approval route exists. {Gt('G07')}",
     f"- HRSA data on urban Indian health programs was not pulled. {Gt('G02')}", '',
+    '## Closed since the last version', '',
+    f"- The IHS facility list, missing from versions 1 and 2, was fetched on 2026-12-21 on Alexander's computer with certificate checking on; {RECEIPT_N} files, each with a receipt line. {D('ihs_receipt')}", '',
     '_This synopsis is sealed inside the bundle, ahead of the reports._']
 
 rec = ['# Report 01: the record', '', '## The record in numbers', '', f"| What | Value | Unit | How counted | Source {D('statewide')} |", '|---|---|---|---|---|']
@@ -578,10 +740,25 @@ by_state = sorted({r['State'] for r in hgi_t} | {r['STATE_CD'] for r in pos_t})
 for stt in by_state:
     rec.append(f"| {stt} | {sum(1 for r in hgi_t if r['State'] == stt)} | {sum(1 for r in pos_t if r['STATE_CD'] == stt)} | {D('hgi')} {D('pos')} |")
 rec.append(f"| WA | {WA_HGI_TRIBAL} | {sum(1 for r in pos_t if r['STATE_CD'] == 'WA')} | {D('hgi')} {D('pos')} |")
+rec += ['', "## IHS's facility list: Washington rows by who runs the site", '',
+        f"_Three fields of IHS's list say who runs a site: the ITU code, 'operated by' and the governance type. A row is a site or service line, so the {IHS_WA['rows']} Washington rows are {IHS_WA['ids']} facility IDs. {D('ihs_layer')}_", '',
+        f"| What the three fields say | Washington rows | Rows, every state | Listed in this bundle | Source {D('ihs_layer')} |", '|---|---|---|---|---|',
+        f"| All three say IHS | {IHS_WA['agree']['IHS']} | {IHS_ALL['agree']['IHS']} | yes, Washington rows | {D('ihs_layer')} {F('F08')} |",
+        f"| All three say urban | {IHS_WA['agree']['Urban']} | {IHS_ALL['agree']['Urban']} | yes, Washington rows | {D('ihs_layer')} {F('F08')} |",
+        f"| All three say tribal | {IHS_WA['agree']['Tribal']} | {IHS_ALL['agree']['Tribal']} | no: counted only | {D('ihs_layer')} {Gt('G07')} |",
+        f"| The fields disagree | {IHS_WA['disagree']} | {IHS_ALL['disagree']} | no: counted only | {D('ihs_layer')} {F('F09')} |",
+        f"| All rows | {IHS_WA['rows']} | {IHS_ALL['rows']:,} | {len(IHS_LISTED)} | {D('ihs_layer')} |",
+        '', "## IHS's live list beside its 2023 Excel file", '',
+        f"_Two files with different dates and different row rules. They are printed as two sets of counts; this bundle says nothing about when or whether any site's operator differs between them. {D('ihs_layer')} {D('ihs_2023')}_", '',
+        f"| File | Washington rows | ITU code I | ITU code T | ITU code U | Washington hospitals | Source {D('ihs_layer')} {D('ihs_2023')} |", '|---|---|---|---|---|---|---|',
+        f"| Live list, data last edited {IHS_EDIT} | {IHS_WA['rows']} | {IHS_WA['itu']['I']} | {IHS_WA['itu']['T']} | {IHS_WA['itu']['U']} | {sum(IHS_WA['hosp'].values())} | {D('ihs_layer')} |",
+        f"| Excel file released June 2023 | {IHS23['wa']} | {IHS23['wa_itu']['I']} | {IHS23['wa_itu']['T']} | {IHS23['wa_itu']['U']} | {IHS23['wa_hosp']} | {D('ihs_2023')} |"]
 rec += ['', '## Which edition prints what', '',
         f"- Public by default. An item is admin when it rests on a single piece of evidence: a single case ({', '.join(SINGLE_LIST)}), one read-only snapshot of Luminari's own directory, or a map colour read by eye. {F('F02A')} {F('F05')} {F('F06A')}",
         f"- Findings about a tribal government or its 638 program are held by Alexander's decision of 2026-12-21; this version lists no tribe-operated clinic in either edition. {Gt('G07')}",
         f"- No figure from DCYF's table of children by tribe is carried in any file of this bundle ({T['T01T'][1]} of its {T['T01T'][0]} rows hold 1 to 3 children). {D('statewide')}",
+        f"- A row of IHS's facility list is carried only when all three operator fields say IHS or all say urban ({len(IHS_LISTED)} Washington rows). The {IHS_WA['any_tribal']} Washington rows that any of those fields marks as tribal are counted and never carried, in either edition. {F('F08')} {Gt('G07')}",
+        f"- No contact name, e-mail address or phone number from IHS's list is carried in any file of this bundle. {D('ihs_layer')}",
         '', '## Sources', '']
 for d_ in sorted(b.documents, key=lambda x: x['file_name']):
     size = os.path.getsize(next(pth for k_, pth in b.doc_paths.items() if b.doc_by_key[k_] == d_['doc_id']))
@@ -590,11 +767,14 @@ for d_ in sorted(b.documents, key=lambda x: x['file_name']):
 FT = [('F01', "Notice to the child's tribe"), ('F02', 'Qualified expert witness'), ('F02A', 'Qualified expert witness for guardianship and termination hearings (admin: a single case)'),
       ('F03', 'Placement preferences'), ('F04', "DCYF's own duty to review and monitor"), ('F04B', "Where DCYF's 2025 tables do not add up"),
       ('F05', "Luminari's own ICWA routing for Washington (admin: platform correction)"), ('F06', 'Washington has no CMS-certified IHS or tribal hospital'),
-      ('F06A', "Operator types on HCA's clinic map (admin: read by eye)")]
+      ('F06A', "Operator types on HCA's clinic map (admin: read by eye)"),
+      ('F08', "Washington sites in IHS's own facility list that IHS or an urban Indian organization runs"),
+      ('F09', "Where IHS's facility list disagrees with itself about who runs a site")]
 fx = {f['finding_id']: f for f in b.findings}
 KN = {'documented_anomaly': 'Documented anomaly', 'documented_contradiction': 'Record set against a stated rule', 'accountability_gap': 'A rule names a step and the files show no sign of it'}
 DUTY = {'F01': 'Washington State Department of Children, Youth, and Families (DCYF)', 'F02': 'DCYF', 'F02A': 'DCYF', 'F03': 'DCYF', 'F04': 'DCYF', 'F04B': 'DCYF (as author of the report)',
-        'F05': 'Luminari (Lighthouse resource directory)', 'F06': 'none: a fact about the record', 'F06A': 'none: a fact about the record'}
+        'F05': 'Luminari (Lighthouse resource directory)', 'F06': 'none: a fact about the record', 'F06A': 'none: a fact about the record',
+        'F08': 'none: a fact about the record', 'F09': 'Indian Health Service (as author of the record)'}
 fin = ['# Report 02: findings', '', '## The findings at a glance', '', f"| Finding | How many | Status | Kind | Duty-holder | Source {D('statewide')} |", '|---|---|---|---|---|---|']
 for k, title in FT:
     f = fx[FID[k]]
@@ -679,23 +859,51 @@ for c in POS_ONLY:
     fin.append(f"- CCN {c}, a hospital in {POS_BY[c]['STATE_CD']}, is in the Provider of Services file and not in Hospital General Information: a seam between two CMS files, not a missing hospital. {R(PREC[c])} {F('F06')}")
 for c in HGI_ONLY:
     fin.append(f"- CCN {c} is in Hospital General Information and not in the Provider of Services file. {R(HREC[c])} {F('F06')}")
+fin += ['', "### What IHS's own list shows", '',
+        f"- IHS's facility list has {IHS_ALL['hosp']['I'] + IHS_ALL['hosp']['T'] + IHS_ALL['hosp']['N']} hospitals among its {IHS_ALL['rows']:,} active rows nationwide, and {sum(IHS_WA['hosp'].values())} among its {IHS_WA['rows']} Washington rows. {D('ihs_layer')} {F('F06')}",
+        f"- IHS's 2023 Excel file has {IHS23['wa_hosp']} hospitals among its {IHS23['wa']} Washington rows. {D('ihs_2023')} {F('F06')}"]
 fin += tail('F06')
 fin += head('F06A', FT[8][1])
 fin += ['', '### The map labels', '', f"| Map label | Operator type by colour | How read | Record {F('F06A')} |", '|---|---|---|---|']
 for label, _, kind in HCA_READ:
     fin.append(f"| {label} | {kind} | by eye against the legend | {R(MREC[label])} {F('F06A')} |")
+fin += ['', "### The labels read as IHS-operated, beside IHS's list (by place name only)", '',
+        f"_Name only: this is not a join by official ID. A label is set beside a Washington row of IHS's list only where all three operator fields of that row say IHS and the row carries the label's place name. {D('ihs_layer')} {F('F06A')}_", '',
+        f"| Map label | IHS row that all three fields mark IHS and that carries the label's place name (ASUFAC) | Record {F('F06A')} |", '|---|---|---|']
+for label in sorted(HCA_PLACE):
+    hit = HCA_BESIDE[label]
+    fin.append(f"| {label} | {', '.join(hit) if hit else 'none'} | {R(MREC[label])} {' '.join(R(IREC[a_]) for a_ in hit)} {F('F06A')} |".replace('  ', ' '))
 fin += tail('F06A')
+fin += head('F08', FT[9][1])
+fin += ['', "### The rows, as IHS prints them", '',
+        f"_Joined by nothing: each row stands on its IHS facility ID (ASUFAC). 'Run by' is what all three of IHS's operator fields say. {D('ihs_layer')} {F('F08')}_", '',
+        f"| IHS facility ID (ASUFAC) | Name as IHS prints it | Facility type | City | Run by | Record {F('F08')} |", '|---|---|---|---|---|---|']
+for x_ in IHS_LISTED:
+    fin.append(f"| {x_['ASUFAC']} | {x_['Facility Name']} | {x_['Facility Type']} | {x_['City']} | {'IHS' if x_['Run By'] == 'IHS' else 'an urban Indian organization'} | {R(IREC[x_['ASUFAC']])} {F('F08')} |")
+fin += ['', f"- Where the list comes from: the 'Find Health Care' page on www.ihs.gov embeds a map app owned by IHS's ArcGIS account ({CHAIN['owner']}); the app names a web map and the web map names the facility layer, all in one ArcGIS organization. {D('ihs_page')} {D('ihs_app_item')} {D('ihs_app_config')} {D('ihs_webmap')} {F('F08')}",
+        f"- The layer's own filter is STATUS = 'Active'; its count endpoint, its JSON copy and its GeoJSON copy agree on {IHS_ALL['rows']:,} rows. {D('ihs_layer_info')} {D('ihs_layer_count')} {D('ihs_layer')} {D('ihs_layer_geojson')} {F('F08')}"]
+fin += tail('F08')
+fin += head('F09', FT[10][1])
+fin += ['', '### What the list shows', '', f"| Scope | Rows | All three fields say IHS | All say tribal | All say urban | The fields disagree | Record {F('F09')} |", '|---|---|---|---|---|---|---|']
+for scope_, lbl_ in (('national', 'Every state'), (STATE, 'Washington')):
+    f_ = b.rec_by_id[AREC[scope_]]['fields']
+    fin.append(f"| {lbl_} | {int(f_['Rows']):,} | {f_['All Three Fields Say IHS']} | {f_['All Three Fields Say Tribal']} | {f_['All Three Fields Say Urban']} | {f_['Fields Disagree']} | {R(AREC[scope_])} {F('F09')} |")
+fin += tail('F09')
 
 gap = ['# Report 03: gaps and conflicts', '', '## What is missing, and what each gap holds back', '']
 for gk in sorted(G):
     g = next(x for x in b.gaps if x['gap_id'] == G[gk])
     gap.append(f"- {g['required_item']}: {g['why_required']}. Holds back: {g['blocks']}. Usually from: {g['where_it_usually_comes_from']}." + (f" Flag: {g['failure_flag']}." if g['failure_flag'] else '') + f" {Gt(gk)}")
+gap += ['', '## Closed since version 2', '',
+        f"- The IHS facility list (named as missing in versions 1 and 2): fetched on 2026-12-21 on Alexander's computer with certificate checking on, because the cloud proxy rejects www.ihs.gov's certificate chain. {RECEIPT_N} files were saved with a receipt line each (address, status, time, size, sha256); the ones this bundle reads are fingerprinted in report 01. {D('ihs_receipt')}"]
 gap += ['', '## Conflicts between documents', '',
-        f"- None recorded between two documents. The mismatches inside DCYF's own report are a finding, not a conflict between documents. {F('F04B')}"]
+        f"- None recorded between two documents. The mismatches inside DCYF's own report are a finding, not a conflict between documents. {F('F04B')}",
+        f"- IHS's live list and its 2023 Excel file give different counts for Washington. They are two files with different dates and row rules, printed side by side in report 01, and not treated as a conflict or as a change over time. {D('ihs_layer')} {D('ihs_2023')}"]
 
 pk = ['# Report 04: findings packet', '', '## How to check this yourself', '',
-      f"- Every source is listed in report 01 with its address and sha256; the same 22 files are fingerprinted in the key folder's pinned_inputs_sha256.txt. {D('statewide')}",
-      f"- The answer key (WA_TRIBAL_HEALTH_ICWA_KEY v0.1) and a separate recount were committed before this builder was written; the recount reads the same files with its own code. {D('statewide')}",
+      f"- Every source is listed in report 01 with its address and sha256; the same {len(DOCS)} files are fingerprinted in the key folder's pinned_inputs_sha256.txt ({len(DOCS) - N_IHS_DOCS}) and pinned_inputs_ihs_sha256.txt (the IHS download, which holds these {N_IHS_DOCS} and the other files of the receipt). {D('statewide')} {D('ihs_receipt')}",
+      f"- The answer key (WA_TRIBAL_HEALTH_ICWA_KEY v0.2) and its two recounts were committed before the builder read the files they cover: v0.1 before any builder code, v0.2 (IHS's list) before the builder read that list. The recounts read the same files with their own code. {D('statewide')} {D('ihs_layer_geojson')}",
+      f"- IHS's list: each of the {len(IHS_LISTED)} listed rows can be looked up by its facility ID (ASUFAC) in the pinned layer file; the three operator fields are ITU_CODE, OPERATED_BY and LOCATION_TYPE. {D('ihs_layer')}",
       f"- Each law quote names its section and sentence and was found word for word in the pinned text of chapter 13.38 RCW, 25 U.S.C. chapter 21 or 25 CFR part 23. {D('rcw')} {D('usc')} {D('cfr')}",
       f"- DCYF's figures are in the statewide report's question tables; the authority under each question is in the reviewer's guide. {D('statewide')} {D('guide')}",
       f"- The CMS counts come from the 'Hospital Ownership' column and from GNRL_CNTL_TYPE_CD and PGM_TRMNTN_CD. {D('hgi')} {D('pos')}",
@@ -708,13 +916,17 @@ for k, title in FT:
 reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec, 'report/02-findings.md': fin,
            'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
 res = b.write(OUT, reports, {
-    'key': 'WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json',
-    'finding_key_map': {'F01': 'F01', 'F02': 'F02', 'F02A': 'F02 (admin part: Question 26)', 'F03': 'F03', 'F04': 'F04', 'F04B': 'F04 (table mismatches)', 'F05': 'F05', 'F06': 'F06', 'F06A': 'F06 (admin part: HCA map colours)'},
+    'key': 'WA_TRIBAL_HEALTH_ICWA_KEY_v0.2.json',
+    'finding_key_map': {'F01': 'F01', 'F02': 'F02', 'F02A': 'F02 (admin part: Question 26)', 'F03': 'F03', 'F04': 'F04', 'F04B': 'F04 (table mismatches)', 'F05': 'F05', 'F06': 'F06', 'F06A': 'F06 (admin part: HCA map colours, and the labels beside IHS rows by place name only)', 'F08': 'F08', 'F09': 'F09'},
     'finding_ids': FID,
     'decided': "Alexander, 2026-12-21 03:27 UTC (decision card): scope approved; findings about a tribal government or its 638 program are held admin-only until a council-approval route exists; federal and state duty-holders are public.",
-    'visibility_rule': "public by default; admin where an item rests on a single piece of evidence (here: single-case cells, one snapshot of Luminari's own directory, map colours read by eye), reason single_record (Alexander, 2026-12-19 09:21 UTC). A question's regional row is held from the public edition when one of its regions is a single case. Tribe-operated clinics are not listed in either edition.",
+    'visibility_rule': "public by default; admin where an item rests on a single piece of evidence (here: single-case cells, one snapshot of Luminari's own directory, map colours read by eye), reason single_record (Alexander, 2026-12-19 09:21 UTC). A question's regional row is held from the public edition when one of its regions is a single case. Tribe-operated clinics are not listed in either edition: a row of IHS's list that any operator field marks as tribal is counted and never carried.",
     'table_mismatches': MISMATCH, 'appendix_b_check': APX_CHECK, 'single_case_cells': SINGLE_LIST,
-    'supersedes': SUPERSEDES,
+    'supersedes': SUPERSEDES, 'supersedes_detail': SUPERSEDES_DETAIL,
+    'ihs_list': {'listing_rule': 'a row is carried only when ITU_CODE, OPERATED_BY and LOCATION_TYPE all say IHS or all say Urban; a row any of the three marks as tribal is counted and never carried',
+                 'contact_fields': 'never read into a record', 'data_last_edited': IHS_EDIT, 'chain': CHAIN, 'receipt_rows': RECEIPT_N,
+                 'hca_labels_beside_ihs_rows_name_only': HCA_BESIDE},
+    'closed_gaps': [{'id': 'G01', 'closed': "2026-12-21: the IHS facility list was fetched on Alexander's computer with certificate checking on"}],
     'beyond_key': ['T13: Appendix B set beside the summary tables (a check the key does not hold)'],
 }, extra_files={'data/records_spine.json': sorted(spine, key=lambda x: x['record_id'])})
 meta_p = os.path.join(OUT, 'export_meta.json')

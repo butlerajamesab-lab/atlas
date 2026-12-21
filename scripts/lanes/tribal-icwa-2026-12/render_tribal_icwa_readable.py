@@ -27,6 +27,7 @@ T = {t['id']: t['value'] for t in man['totals']}
 STATE = man['scope']['state']
 TITLE = 'Washington: tribal health and ICWA duties, from public federal and state records'
 ED = 'Public edition' if EDITION == 'public' else 'Admin edition'
+KEYFILE = man.get('key', 'WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json')
 TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
 FINDING_TITLES = set()
 HELD = {'lines': 0, 'places': 0}
@@ -166,10 +167,10 @@ pre { font-size: 7.8pt; background: #f6f8fa; border: 1px solid #c9d1da; padding:
 
 n_admin_f = len(ADMIN['F'])
 what = ("This is a collection of public records about two things in Washington: what the law requires when a Native child is in a "
-        "custody case, and what the record shows about IHS and tribal health facilities. The law is the federal Indian Child Welfare "
+        "custody case, and what the record shows about IHS, tribal and urban Indian health facilities. The law is the federal Indian Child Welfare "
         "Act (ICWA), its federal rule, and Washington's own Indian Child Welfare Act. The record is the 2025 review that Washington's "
-        "child welfare agency (DCYF) made of its own cases, with tribal partners, and the hospital files the federal government (CMS) "
-        "publishes. This record lays the law beside what DCYF's own review marked, question by question, and says for each measure "
+        "child welfare agency (DCYF) made of its own cases, with tribal partners, the hospital files the federal government (CMS) "
+        "publishes, and the Indian Health Service's own list of facilities. This record lays the law beside what DCYF's own review marked, question by question, and says for each measure "
         "whether it rests on a statute or on DCYF's own policy. Every fact comes from a public federal or state file and points back "
         "to it. No tribal-internal data is used. No score, rank or rating is given, and nothing here is an opinion.")
 short = [
@@ -178,8 +179,13 @@ short = [
     f"DCYF names statewide reviews in {', '.join(map(str, T['T04']))}; the longest gap is {T['T04G'][0]} years ({T['T04G'][1]} to {T['T04G'][2]}) (T04).",
     f"In {T['T02'][3]} questions the regional figures do not add up to the statewide figure DCYF prints; they are shown as printed (T02).",
     f"CMS lists {T['T05'][1]} hospitals under tribal ownership in one file and {T['T05'][2]} under tribal control in another; {T['T05'][3]} are in Washington (T05)."]
+if 'T15' in T:
+    short.append(f"IHS's own facility list has {T['T15'][0]} active Washington rows ({T['T15'][1]} facility IDs) and {T['T15'][5]} hospitals. {T['T15A'][5]} rows are listed, those that "
+                 f"all three of IHS's operator fields say IHS ({T['T15A'][0]}) or an urban Indian organization ({T['T15A'][2]}) runs; the {T['T15A'][4]} rows any field marks as tribal are counted, not listed (T15).")
+    short.append(f"Those three fields disagree in {T['T14A'][3]} of {T['T14'][0]:,} rows nationwide and in {T['T15A'][3]} of {T['T15'][0]} Washington rows; counts only (T14, T15).")
 decision = ("<p class='edition'><b>Decided by Alexander, 2026-12-21.</b> Findings about a tribal government or its 638 program are held until a "
-            "council-approval route exists, as with Recognition Atlas. This version lists no tribe-operated clinic in either edition. "
+            "council-approval route exists, as with Recognition Atlas. This version lists no tribe-operated clinic in either edition: a row of IHS's facility list that "
+            "any operator field marks as tribal is counted and never listed. "
             "Findings here are about federal and state duty-holders.</p>")
 if EDITION == 'public':
     ed_note = (f"<p class='edition'><b>Public edition.</b> {n_admin_f} findings and {len(ADMIN['R'])} records are left out, because each rests on a single piece of "
@@ -194,9 +200,10 @@ gap_names = ''.join(f"<li>{html.escape(g['required_item'])}</li>" for g in sorte
 cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
          f"<div class='ctitle'>{html.escape(TITLE)}</div><p class='sub'>{ED}</p><table class='covermeta'>"
          "<tr><th>Scope</th><td>Washington: ICWA notice, qualified expert witness and placement duties and the state's own monitoring duty, as DCYF's 2025 case review "
-         "measured them; CMS's record of IHS and tribal hospitals</td></tr>"
+         "measured them; CMS's record of IHS and tribal hospitals; IHS's own list of IHS, tribal and urban Indian health facilities</td></tr>"
          "<tr><th>Data as of</th><td>DCYF 2025 ICW case review (report dated 2026-01-16; practice from 2024-07-01); chapter 13.38 RCW certified 2024-07-12; "
-         "25 CFR part 23 as of 2026-12-01; 25 U.S.C. chapter 21, 2023 edition; CMS Hospital General Information 2026-10-26 and Provider of Services Q3 2026. "
+         "25 CFR part 23 as of 2026-12-01; 25 U.S.C. chapter 21, 2023 edition; CMS Hospital General Information 2026-10-26 and Provider of Services Q3 2026"
+         + (f"; IHS's facility list as last edited {man['ihs_list']['data_last_edited']} (fetched 2026-12-21) and its Excel file released June 2023. " if 'ihs_list' in man else '. ') +
          "Each source is listed in report 01 with its address and fingerprint.</td></tr>"
          f"<tr><th>This view made</th><td>{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}</td></tr>"
          f"<tr><th>Edition</th><td>{ED}</td></tr><tr><th>Seal</th><td class='mono'>{seal}</td></tr>"
@@ -205,7 +212,7 @@ cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view 
          "<h2>In short</h2><ul>" + ''.join(f'<li>{html.escape(x)}</li>' for x in short) + "</ul>" + decision + ed_note +
          "<h2>What is missing</h2><ul>" + gap_names + "</ul>"
          "<p class='note'>Agencies and offices are named as the government names them. No child, parent, family member, reporter, tribal leader or tribal agent is named, "
-         "and no figure is given by tribe. The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the "
+         "and no figure is given by tribe. No contact name, e-mail address or phone number from IHS's list is carried. The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the "
          "bundle's own files.</p></div>")
 
 parts = [cover]
@@ -218,14 +225,19 @@ how = ("# How to read this, and how to check it\n\n"
        "- \"Law cited by DCYF\" means DCYF's reviewer's guide prints a statute under the question. \"DCYF policy only\" means it prints only DCYF's own policies. Where this record adds a law reference of its own, it says so.\n"
        "- \"found\" means the finding was computed from the files and checked. \"candidate\" means a piece is missing, and the line says which piece.\n"
        "- A number DCYF prints is shown as printed, even where DCYF's own tables do not add up; the mismatch is shown beside it and nothing is corrected.\n"
+       "- IHS's facility list says who runs a site in three fields (ITU code, operated by, governance type). \"Run by\" is printed only where all three agree. A row is a site or service line, so rows can outnumber facility IDs (ASUFAC).\n"
+       "- IHS's live list and its 2023 Excel file are two files with different dates and row rules. They are printed as two sets of counts and nothing is said about when any row differed.\n"
        "- Lists are in question, year or ID order, never by size.\n")
 parts.append(md(how))
 parts.append("<h2>To recount the answer key from the same public files</h2>"
              "<pre>python3 -I tribal_icwa_key_recount_v1.py &lt;pinned_inputs_dir&gt; out.json\n"
-             "python3 -I compare_key_to_recount_v1.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json out.json\n"
-             "python3 -I grade_tribal_icwa_key.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json &lt;bundle_dir&gt; --inputs &lt;pinned_inputs_dir&gt; --public public.html --admin admin.html</pre>"
-             "<p class='note'>The key and its recount are in the Atlas repository under docs/keys/tribal-health-icwa/; the grader is beside the builder under "
-             "scripts/lanes/tribal-icwa-2026-12/. The pinned input files are listed in report 01 with their sha256.</p>")
+             f"python3 -I compare_key_to_recount_v1.py {KEYFILE} out.json\n"
+             + (f"python3 -I tribal_icwa_key_recount_v2_ihs.py &lt;ihs_download_dir&gt; out_ihs.json\npython3 -I compare_key_to_recount_v2_ihs.py {KEYFILE} out_ihs.json\n" if 'ihs_list' in man else '') +
+             f"python3 -I grade_tribal_icwa_key.py {KEYFILE} &lt;bundle_dir&gt; --inputs &lt;pinned_inputs_dir&gt; --public public.html --admin admin.html</pre>"
+             "<p class='note'>The key and its recounts are in the Atlas repository under docs/keys/tribal-health-icwa/; the grader is beside the builder under "
+             "scripts/lanes/tribal-icwa-2026-12/. The pinned input files are listed in report 01 with their sha256."
+             + (" The IHS recount reads the whole IHS download, so that it can check every line of the download receipt: &lt;ihs_download_dir&gt; holds the 25 files "
+                "listed in pinned_inputs_ihs_sha256.txt in the key folder. This bundle reads 10 of them, and those 10 are the ihs folder of &lt;pinned_inputs_dir&gt;." if 'ihs_list' in man else '') + "</p>")
 for r in ('01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md'):
     parts.append(md(report(r)))
 

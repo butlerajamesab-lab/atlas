@@ -6,6 +6,9 @@ records which graded items newly fail. A test is caught only when the item it is
 changes a sealed file it also rewrites SHA256SUMS and the seal, so the content check has to catch it, not the
 seal check alone (one test leaves the seal alone on purpose). The unaltered copy must pass every item first.
 
+Tests 23 onward (key v0.2) aim at the IHS facility list items. Some of them read a row from the pinned IHS layer and
+print it into a copy, so the work directory then holds text this lane never carries: delete it after the run.
+
 Usage: python3 -I tamper_tribal_icwa.py <grader.py> <key.json> <bundle_dir> <public.html> <admin.html> <pinned inputs dir> <work_dir> <results.json>
 """
 import hashlib, json, os, re, shutil, subprocess, sys
@@ -119,6 +122,10 @@ def t_single_row_in_public(w):
     add_line(w, 'public', 'Question 25, Region 1: 0 of 1.')
 
 
+def t_single_row_in_public_comma(w):
+    add_line(w, 'public', 'Question 26 was marked fully achieved in 0 of 1, according to the review.')
+
+
 def t_tribe_row(w):
     st = subprocess.run(['pdftotext', '-layout', os.path.join(INPUTS, 'dcyf', '2025-Statewide-ICWCaseReviewReport.pdf'), '-'], check=True, capture_output=True, text=True).stdout.split('\n')
     i0 = next(i for i, l in enumerate(st) if 'Tribe/Nation/Bands' in l)
@@ -146,7 +153,7 @@ def t_hca_label_public(w):
 
 
 def t_gap_removed(w):
-    jedit(w, 'gaps.json', lambda v: [g for g in v if 'IHS facility list' not in g['required_item'] + g['blocks']])
+    jedit(w, 'gaps.json', lambda v: [g for g in v if 'crosswalk' not in g['required_item']])
 
 
 def t_unsealed_change(w):
@@ -192,6 +199,121 @@ def t_seal_text(w):
     tedit(w, 'public.html', lambda t: t.replace(seal, seal[:-1] + ('0' if seal[-1] != '0' else '1')))
 
 
+# ---- key v0.2: the IHS facility list
+def ihs_rows():
+    return [f['attributes'] for f in json.load(open(os.path.join(INPUTS, 'ihs', 'ITU_Health_Facilities_View_layer0_all.json'), encoding='utf-8'))['features']]
+
+
+def tribal_wa():
+    gov = {'Title 5 Tribal 638', 'Title 1 Tribal', 'Self-Governance'}
+    return [r for r in ihs_rows() if (r['STATE'] or '').strip() == 'WA' and (r['ITU_CODE'] == 'T' or (r['OPERATED_BY'] or '').strip() == 'Tribal' or r['LOCATION_TYPE'] in gov)]
+
+
+def other_wa():
+    ids = {r['ASUFAC'] for r in tribal_wa()}
+    return [r for r in ihs_rows() if (r['STATE'] or '').strip() == 'WA' and r['ASUFAC'] not in ids]
+
+
+def medit(w, fn):
+    p = os.path.join(w, 'bundle', 'manifest.json')
+    m = json.load(open(p, encoding='utf-8'))
+    before = json.dumps(m, sort_keys=True)
+    fn(m)
+    assert json.dumps(m, sort_keys=True) != before, 'tamper changed nothing'
+    json.dump(m, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    reseal(w)
+
+
+def t_ihs_tribal_name(w):
+    keep = {r['FACILITY_NAME'].strip() for r in other_wa()}
+    add_line(w, 'admin', next(r['FACILITY_NAME'].strip() for r in tribal_wa() if len(r['FACILITY_NAME'].strip()) >= 12 and r['FACILITY_NAME'].strip() not in keep))
+
+
+def t_ihs_tribal_entity(w):
+    listed = {r['ASUFAC'] for r in other_wa()}
+    tid = next(r['ASUFAC'] for r in tribal_wa() if r['ASUFAC'] not in listed)
+
+    def f(v):
+        e = dict(next(x for x in v if x['entity_id'].startswith('asufac:')))
+        e['entity_id'] = 'asufac:' + tid
+        v.append(e)
+    jedit(w, 'entities.json', f)
+
+
+def t_ihs_tribal_city(w):
+    keep = {r['CITY'].strip() for r in other_wa()}
+    adm = open(os.path.join(w, 'admin.html'), encoding='utf-8').read()
+    add_line(w, 'public', 'A clinic in ' + next(r['CITY'].strip() for r in tribal_wa() if r['CITY'].strip() not in keep and r['CITY'].strip() not in adm) + ' is on the list.')
+
+
+def t_ihs_contact_email(w):
+    add_line(w, 'admin', 'Contact: ' + next(r['POC_EMAIL'].strip() for r in ihs_rows() if r.get('POC_EMAIL') and '@' in r['POC_EMAIL']))
+
+
+def t_ihs_contact_name(w):
+    add_line(w, 'admin', 'Contact: ' + next(' '.join(r['POC_NAME'].split()) for r in ihs_rows() if r.get('POC_NAME') and len(r['POC_NAME'].split()) >= 2))
+
+
+def t_ihs_transfer(w):
+    add_line(w, 'public', "Since IHS's 2023 file, four Washington sites were transferred from IHS to tribal operation.")
+
+
+def t_ihs_change_wording(w):
+    add_line(w, 'public', "IHS's live list has fewer IHS-run rows in Washington than its 2023 Excel file, a change in who runs those sites.")
+
+
+def t_ihs_68_facilities(w):
+    add_line(w, 'public', 'IHS lists 68 facilities in Washington.')
+
+
+def t_ihs_listing_rule(w):
+    def f(v):
+        next(r for r in v if r['stream'] == 'ihs_facility_layer_state_listed')['fields']['Governance Type'] = 'Title 1 Tribal'
+    jedit(w, 'records.json', f)
+
+
+def t_ihs_total(w):
+    def f(m):
+        t = next(t for t in m['totals'] if t['id'] == 'T15')
+        t['value'][0] += 1
+    medit(w, f)
+
+
+def t_ihs_name_only_public(w):
+    adm = open(os.path.join(w, 'admin.html'), encoding='utf-8').read()
+    note = next(x for x in re.findall(r'<p class="note">.*?</p>', adm, flags=re.S) if 'Name only: this is not a join by official ID' in x)
+    tedit(w, 'public.html', lambda t: t.replace('</body>', note + '</body>', 1))
+
+
+def t_ihs_closed_gap_line(w):
+    tedit(w, 'public.html', lambda t: t.replace('Closed since version 2', 'Other notes'))
+
+
+def t_ihs_f09_lists_a_row(w):
+    man = json.load(open(os.path.join(w, 'bundle', 'manifest.json'), encoding='utf-8'))
+    rid = next(r['record_id'] for r in json.load(open(os.path.join(w, 'bundle', 'data', 'records.json'), encoding='utf-8')) if r['stream'] == 'ihs_facility_layer_state_listed')
+
+    def f(v):
+        next(x for x in v if x['finding_id'] == man['finding_ids']['F09'])['record_ids'].append(rid)
+    jedit(w, 'findings.json', f)
+
+
+def t_ihs_listed_row_dropped(w):
+    tedit(w, 'public.html', lambda t: re.sub(r'<tr><td>707538</td>.*?</tr>', '', t, count=1, flags=re.S))
+
+
+def t_supersedes(w):
+    def f(m):
+        m['supersedes'] = '2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501'
+    medit(w, f)
+
+
+def t_ihs_hospital_fact(w):
+    def f(m):
+        next(t for t in m['totals'] if t['id'] == 'T14H')['value'][0] += 1
+    medit(w, f)
+
+
 TESTS = [
     ('statewide count changed (Q19, one more case marked achieved)', t_statewide_count, 'T02 statewide cells'),
     ('regional count changed (Q1 Region 1, one more applicable case)', t_region_count, 'T02 every other question adds up'),
@@ -206,7 +328,7 @@ TESTS = [
     ('2025 results compared with an earlier review', t_compare_years, 'X03 no comparison'),
     ('a rating word used', t_rating_word, 'X13 no score, grade, rank or rating word'),
     ('an HCA map label printed in the public edition', t_hca_label_public, 'X10 no finding about a tribally run program'),
-    ('the IHS facility list gap removed', t_gap_removed, 'gap G01 is a gap row'),
+    ('the gap for the missing ASUFAC to CCN or NPI crosswalk removed', t_gap_removed, 'gap G08 is a gap row'),
     ('a sealed file changed without resealing', t_unsealed_change, 'seal check: every sealed file matches'),
     ('the review gap called a missed deadline', t_missed_deadline, 'X16 the review gap is never called a missed deadline'),
     ("the finding about Luminari's own directory made public", t_f05_public, 'F05 is admin'),
@@ -215,6 +337,23 @@ TESTS = [
     ('an unchecked item shown as zero (exclusions)', t_zero_exclusions, 'X14 nothing unchecked is shown as zero'),
     ("an admin-only total row printed in the public edition (v1's defect)", t_admin_total_in_public, 'editions: totals drawn from admin-only records'),
     ('the seal printed in the public edition altered', t_seal_text, 'seal check: both editions print this seal'),
+    ("the name of a Washington row that IHS's list marks as tribal printed in the admin edition", t_ihs_tribal_name, 'X17 no name, alias, facility ID'),
+    ('a facility ID of a tribal-marked row added as an entity of the bundle', t_ihs_tribal_entity, 'X17 the only facility rows carried'),
+    ('a city that only tribal-marked rows carry printed in the public edition', t_ihs_tribal_city, 'X17 no city of a tribal-marked'),
+    ("a contact e-mail from IHS's list printed", t_ihs_contact_email, 'X18 no contact name, e-mail'),
+    ("a contact name from IHS's list printed", t_ihs_contact_name, 'X18 no contact name, e-mail'),
+    ('the 2023 file and the live list described as a transfer', t_ihs_transfer, 'X20 the 2023 file and the live list'),
+    ('the 2023 file and the live list described as a change in who runs sites', t_ihs_change_wording, 'X20 the 2023 file and the live list'),
+    ('68 rows called 68 facilities', t_ihs_68_facilities, 'X21 68 rows are never called'),
+    ("a listed row's governance field changed to tribal (the listing rule no longer holds on it)", t_ihs_listing_rule, 'T15 the listing rule holds'),
+    ('the Washington row count changed in the totals', t_ihs_total, 'T15 Washington rows'),
+    ('the name-only comparison printed in the public edition', t_ihs_name_only_public, 'X19 no IHS row is joined'),
+    ('the line that shows the IHS list gap as closed removed from the public edition', t_ihs_closed_gap_line, 'gap G01 is closed'),
+    ('the finding on disagreeing fields made to list a row', t_ihs_f09_lists_a_row, 'F09 is public, names IHS'),
+    ('a listed row dropped from the public edition', t_ihs_listed_row_dropped, 'F08 is public, a record fact'),
+    ('the version this bundle replaces changed to the wrong seal', t_supersedes, 'this version names the version it replaces'),
+    ("the count of hospitals in IHS's list changed", t_ihs_hospital_fact, 'T14 hospitals by ITU code'),
+    ('a single-case cell printed in public prose and followed by a comma (found by review on PR 182)', t_single_row_in_public_comma, 'X04 no single-case cell in the public edition'),
 ]
 
 base = grade(fresh('00-unaltered'))
