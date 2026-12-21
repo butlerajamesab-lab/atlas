@@ -16,7 +16,7 @@ itself is never edited to fit a bundle.
 import collections, json, os, re, sys, zipfile
 
 args = sys.argv[1:]
-opts = {'--blocked': None, '--json': None, '--state': None}
+opts = {'--blocked': None, '--json': None, '--state': None, '--sam': None, '--courts': None}
 readable = []
 while '--readable' in args:
     i = args.index('--readable'); readable.append(args[i + 1]); del args[i:i + 2]
@@ -163,9 +163,12 @@ put('LAW', not miss and not extra_l and all(qt[x['quote_id']]['checked_against_s
 GAPKW = [['assessor', 'parcel'], ['business registry', 'manufactured-home'], ['attorney general', 'rental registr', 'code records', 'state housing law'],
          ['eviction', 'law firm'], ['public housing development roster'], ['deficienc'], ['two successive'], ['unit deduction'], ['uei', 'participant id'],
          ['departmental enforcement center']]
+if len(K['expected_gaps_must_name']) == 15:
+    # key v0.6 (exclusions and federal court cases) adds five gaps after the referral gap; same reading as the Washington grader's for WA key v0.5
+    GAPKW += [['bankruptcy'], ['amount received'], ['exclusions that have ended'], ['state courts', 'administrative law judges'], ['30 characters', 'name']]
 assert len(GAPKW) == len(K['expected_gaps_must_name'])
 gtext = [(g['required_item'] + ' ' + g['why_required'] + ' ' + ' '.join(g['blocks'] if isinstance(g['blocks'], list) else [g['blocks']])).lower() for g in d['gaps']]
-need = GAPKW if J['dec_gap_expected'] else GAPKW[:-1]
+need = GAPKW if J['dec_gap_expected'] else [g for g in GAPKW if g != ['departmental enforcement center']]   # the referral gap applies only when T13 > 0
 gmiss = [K['expected_gaps_must_name'][GAPKW.index(kws)][:60] for kws in need if not any(all(k in t for k in kws) for t in gtext)]
 dec_extra = (not J['dec_gap_expected']) and any('departmental enforcement center' in t and 'referred' in t for t in gtext)
 pull_gaps = [g['required_item'][:60] for g in d['gaps'] if g.get('gap_type') == 'per_state_pull_missing' or g.get('flag') == 'per_state_pull_missing'
@@ -195,7 +198,7 @@ put('PRIVACY', not pf, f'banned fields {pf} ({len(fields)} field names read acro
 if opts['--blocked']:
     names = [n.strip().lower() for n in open(opts['--blocked'], encoding='utf-8') if n.strip() and not n.startswith('#')]
     low = sealed.lower()
-    hits = [n for n in names if re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', low)]
+    hits = [n for n in names if n in low and re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', low)]   # substring first: speed only, same result
     put('BLOCKED', not hits, f'{len(names)} names screened; {len(hits)} found (names not printed)')
 else:
     put('BLOCKED', False, 'no names screen given')
@@ -242,9 +245,18 @@ for tb in tables(allrep):
 X['NX03'] = not bad3 and "HUD's published score" in allrep
 t13 = [ET['T13']['detail']] if 'detail' in ET['T13'] else ET['T13'].get('details', [])
 t13ids = {x['property_id'] for x in t13} | {x['contract_number'] for x in t13} | {c['contract_number'] for x in t13 for c in x.get('other_contracts', [])}
+# Grader reading added for key v0.6 (as in the Washington grader for WA key v0.5): a line that prints a sealed law row verbatim,
+# "- <cite>: \"<text>\"", with the text inside that row's sealed quote, is the statute speaking (42 U.S.C. 3613(a)(1)(A) says "the breach of a
+# conciliation agreement"), not the bundle calling a score a breach.
+_lawq = {x['cite']: qt.get(x['quote_id'], {}).get('quote_text', '') for x in d['law']}
+def _law_quote_line(l):
+    m = re.match(r'\s*-\s*(.+?):\s*"(.+)"', l)
+    if not m or m.group(1) not in _lawq: return False
+    body = re.sub(r'\s*(\.\.\.|…)\s*$', '', m.group(2)).strip()
+    return bool(body) and body in _lawq[m.group(1)] and 'breach' in body.lower()
 X['NX04'] = ('24 CFR 5.711(i)(3)' in lawc
              and not any(re.search(r'violat', l, re.I) and any(i in l for i in t13ids) for l in lines)
-             and all(re.search(r'\bnot\b.{0,40}breach', l, re.I) for l in lines if re.search(r'breach', l, re.I)))
+             and all(re.search(r'\bnot\b.{0,40}breach', l, re.I) or _law_quote_line(l) for l in lines if re.search(r'breach', l, re.I)))
 X['NX05'] = not any(re.search(r'two successive scores under 60', l, re.I) and re.search(r'\b8\d{8}\b', l) for l in lines)
 X['NX06'] = len(aw) == ET['T11']['split']['award_records'] and all(fv(r, 'Award ID').startswith(fv(r, 'contract_number') + '-') for r in aw)
 X['NX07'] = all(fv(r, 'Award ID').startswith(fv(r, 'contract_number') + '-') for r in aw)
@@ -398,10 +410,31 @@ if 'expected_cross_vector' in K:
     XKJ = {**K['expected_cross_vector'], **{k_: v_ for k_, v_ in _jx.items() if k_ != 'property_view'},
            'property_view': {**K['expected_cross_vector']['property_view'], **_jx['property_view']}}
     rec = {r['record_id']: r for r in d['records']}
+    _known = set(XKJ['admin_only_findings']) | set(XKJ['finding_property_sets']) | set(XKJ['findings_touching_no_property'])
+    _v05 = ({'findings': [x for x in J['expected_findings'] if x['definition_id'] not in _known], 'xv': _jx['v0_5']} if 'v0_5' in _jx else None)
     HPC.run(B, d, rep, man, totals, rec, readable, put, XKJ, J['expected_entity_tables'], K['packet_format']['items'], K['synopsis']['file'],
-            {x['id']: x['trap'] for x in K['traps_must_not_appear']}, {'X17': 'NX19', 'X18': 'NX20', 'X19': 'NX21', 'X20': 'NX22'})
+            {x['id']: x['trap'] for x in K['traps_must_not_appear']}, {'X17': 'NX19', 'X18': 'NX20', 'X19': 'NX21', 'X20': 'NX22'}, V05=_v05)
     # S05: lineage
     put('S05', man.get('supersedes') == J['supersedes'], f"manifest supersedes {str(man.get('supersedes'))[:60]}; key {J['supersedes'][:60]}")
+
+# ---------------------------------------------------------------- key v0.6: exclusions and federal court cases (housing_xc_checks.py, shared with the Washington grader)
+# The jurisdiction's pieces of the key are handed over in the shape of a Washington key; the module's items X21-X31 are this key's NX23-NX33.
+XC_SHA = None
+if 'decided_exclusions_courts' in K:
+    import hashlib, importlib.util
+    _xp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_xc_checks.py')
+    XC_SHA = hashlib.sha256(open(_xp, 'rb').read()).hexdigest()
+    _xs = importlib.util.spec_from_file_location('housing_xc_checks', _xp)
+    XC = importlib.util.module_from_spec(_xs)
+    _xs.loader.exec_module(XC)
+    _ren = {f'X{21 + i}': f'NX{23 + i}' for i in range(11)}
+    _back = {v: k for k, v in _ren.items()}
+    KJ = {'expected_totals': J['expected_totals'], 'expected_findings': J['expected_findings'],
+          'expected_cross_vector': J['expected_cross_vector'], 'expected_entity_tables': J['expected_entity_tables'],
+          'packet_format': K['packet_format'], 'privacy_rules': K['privacy_rules'], 'scope': {'state': ST}, 'synopsis': K['synopsis'],
+          'traps_must_not_appear': [{**x, 'id': _back[x['id']]} for x in K['traps_must_not_appear'] if x['id'] in _back]}
+    XC.run(B, d, rep, man, totals, readable, lambda item, ok, detail='': put(_ren.get(item, item), ok, detail), KJ,
+           {'sam': opts['--sam'], 'courts': opts['--courts']})
 
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
@@ -429,7 +462,7 @@ for k in sorted(R):
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
 if opts['--json']:
     with open(opts['--json'], 'w', encoding='utf-8') as fh:
-        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'state': ST, 'packet_checks_sha256': HPC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'state': ST, 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
                    'not_graded': sorted(k for k, v in R.items() if v[0] is None),
                    'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
         fh.write('\n')

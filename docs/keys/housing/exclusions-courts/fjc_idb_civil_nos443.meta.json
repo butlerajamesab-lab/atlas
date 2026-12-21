@@ -1,0 +1,10 @@
+{
+ "codes": [
+  "443"
+ ],
+ "kept": 32365,
+ "kept_needing_quote_aware_split": 1,
+ "rows_needing_quote_aware_split": 638,
+ "rows_read": 11071506,
+ "source_member": "cv88on.txt"
+}

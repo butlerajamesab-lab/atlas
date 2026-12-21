@@ -1,0 +1,66 @@
+{
+ "records": {
+  "v3": 91052,
+  "v4": 91746,
+  "v3_missing_in_v4": [],
+  "v3_changed_in_v4": [],
+  "new_in_v4": 694
+ },
+ "findings": {
+  "v3": 8,
+  "v4": 12,
+  "v3_missing_in_v4": [],
+  "v3_changed_in_v4": [],
+  "new_in_v4": 4
+ },
+ "gaps": {
+  "v3": 15,
+  "v4": 20,
+  "v3_missing_in_v4": [],
+  "v3_changed_in_v4": [],
+  "new_in_v4": 5
+ },
+ "quotes": {
+  "v3": 21,
+  "v4": 28,
+  "v3_missing_in_v4": [],
+  "v3_changed_in_v4": [],
+  "new_in_v4": 7
+ },
+ "law": {
+  "v3": 17,
+  "v4": 22,
+  "v3_missing_in_v4": [],
+  "v3_changed_in_v4": [],
+  "new_in_v4": 5
+ },
+ "entities": {
+  "v3": 89105,
+  "v4": 89717,
+  "v3_missing_in_v4": [],
+  "v3_changed_in_v4": [],
+  "new_in_v4": 612
+ },
+ "documents": {
+  "v3": 35,
+  "v4": 43,
+  "v3_missing_in_v4": [
+   "bad8d1fa9949f137da80776485423b7d6602d0a14e30f8e2f87e4f2c9a997a5a"
+  ],
+  "v3_changed_in_v4": [],
+  "new_in_v4": 9
+ },
+ "totals": {
+  "v3": 24,
+  "v4": 30,
+  "v3_changed_in_v4": [],
+  "new_in_v4": [
+   "T25",
+   "T26",
+   "T27",
+   "T28",
+   "T29",
+   "T30"
+  ]
+ }
+}

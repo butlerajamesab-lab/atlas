@@ -1,0 +1,114 @@
+{
+ "rollup_seal": "936cbe43f7b4eb3f5854b87b07e94ae720c275558e942f69853fc140d6033a22",
+ "key": "v0.6",
+ "tests": [
+  {
+   "test": "unaltered",
+   "expected": null,
+   "failures": [],
+   "caught": true
+  },
+  {
+   "test": "supersedes seal changed",
+   "expected": "R_SUPERSEDES",
+   "failures": [
+    "R_SUPERSEDES"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a pin names the v2 folder",
+   "expected": "R_PINS_FOLDERS",
+   "failures": [
+    "R_PINS_FOLDERS",
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "graded beside Washington v3, not v4",
+   "expected": "R_PINS_SEALS",
+   "failures": [
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "graded beside the v2 slices",
+   "expected": "R_PINS_SEALS",
+   "failures": [
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "manifest pins Washington v3 instead of v4",
+   "expected": "R_WA_EDITION",
+   "failures": [
+    "R_PINS_FOLDERS",
+    "R_PINS_SEALS",
+    "R_WA_EDITION"
+   ],
+   "caught": true
+  },
+  {
+   "test": "HUD exclusions in the members +1",
+   "expected": "R_SUM_T25 / R_SAM_IN / R_CHECK_T25",
+   "failures": [
+    "R_CHECK_T25",
+    "R_SAM_IN",
+    "R_SUM_T25"
+   ],
+   "caught": true
+  },
+  {
+   "test": "exclusions with no state: country dropped",
+   "expected": "R_SAM_BLANK_COUNTRY",
+   "failures": [
+    "R_SAM_BLANK_COUNTRY"
+   ],
+   "caught": true
+  },
+  {
+   "test": "443 records outside: Guam changed",
+   "expected": "R_FJC_OUT",
+   "failures": [
+    "R_FJC_OUT"
+   ],
+   "caught": true
+  },
+  {
+   "test": "443 distinct dockets changed",
+   "expected": "R_FJC_DOCKETS",
+   "failures": [
+    "R_FJC_DOCKETS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "gap naming exclusions outside the members dropped",
+   "expected": "R_GAP_V06_1",
+   "failures": [
+    "R_GAP_V06_1"
+   ],
+   "caught": true
+  },
+  {
+   "test": "an excluded individual named in the synopsis",
+   "expected": "R_NO_PEOPLE",
+   "failures": [
+    "R_NO_PEOPLE"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a SAM Number in the synopsis",
+   "expected": "R_NO_PEOPLE",
+   "failures": [
+    "R_NO_PEOPLE"
+   ],
+   "caught": true
+  }
+ ],
+ "caught": "13 of 13 (the first is the unaltered copy, which must pass)"
+}

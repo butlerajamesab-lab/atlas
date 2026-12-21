@@ -1,0 +1,90 @@
+{
+ "folder": "housing-lane/national-2026-12-v3/rollup",
+ "note": "Pinned inputs for the US housing roll-up v3 (national files only; built 2026-12-21)",
+ "files": {
+  "LIHTCPUB.xlsx": {
+   "bytes": 12975834,
+   "retrieved": "2026-12-20",
+   "sha256": "fd0b1775793be2c9c36e2cc045ee7bc616294754d85c6c3045352e9bc83936cd",
+   "source": "inside lihtcpub.zip",
+   "what": "HUD LIHTC database, spreadsheet inside lihtcpub.zip"
+  },
+  "MF-Assistance-Sec8-Contracts1.xlsx": {
+   "bytes": 7110252,
+   "retrieved": "2026-12-20",
+   "sha256": "7417a7fa9dc26944d126cb5d8534790e79e5a271739df5c9534a0703008da544",
+   "source": "https://www.hud.gov/sites/default/files/Housing/documents/mfassistsec8cont1.zip",
+   "what": "HUD Multifamily Assistance and Section 8 Contracts database: contracts (inside mfassistsec8cont1.zip)"
+  },
+  "MF-Properties-with-Assistance-Sec8-Contracts1.xlsx": {
+   "bytes": 11150577,
+   "retrieved": "2026-12-20",
+   "sha256": "183f0955e6851719b0ff423d850c5be12c46264f2e25971e5f313401e5b5021c",
+   "source": "https://www.hud.gov/sites/default/files/Housing/documents/mfassistsec8cont1.zip",
+   "what": "HUD Multifamily Assistance and Section 8 Contracts database: properties (inside mfassistsec8cont1.zip)"
+  },
+  "SAM_Exclusions_Public_Extract_V2_26354.ZIP": {
+   "bytes": 11938417,
+   "retrieved": "2026-12-20",
+   "sha256": "a9e8eabc3a0905c4ed6d850e8fd863c13b8a7b3814db521a5e32e1000ddf8ced",
+   "source": "https://api.sam.gov/data-services/v1/extracts?fileType=EXCLUSION (SAM.gov public exclusions extract V2, daily file 26354; API key not recorded)",
+   "what": "SAM.gov public exclusions extract: every current (Active) exclusion, all agencies"
+  },
+  "cfpb_mortgage_aggs.json": {
+   "bytes": 152239,
+   "retrieved": "2026-12-20",
+   "sha256": "2f90a34f5aa792bd820d0b02961c5f2517b4e09a14ec386db3873634a389f4db",
+   "source": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/ (product=Mortgage, no rows returned, aggregations only; one direct request at 2026-12-20 08:30 UTC)",
+   "what": "CFPB Consumer Complaint Database, product=Mortgage, every state and none: total count (hits.total) and the count by state code (aggregations.state); no complaint rows; the index _meta.last_updated is 2026-12-19T12:00:00-05:00"
+  },
+  "civil_codebook_1988_forward_10252023.pdf": {
+   "bytes": 172315,
+   "retrieved": "2026-12-20",
+   "sha256": "57c1ab722420e3e680fabf02865fca3d49b3939261f380c04ba7873979c81adf",
+   "source": "https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf",
+   "what": "FJC civil codebook (1988 forward, 10/25/2023): district, disposition and judgment tables"
+  },
+  "filter_idb_nos_v2.py": {
+   "bytes": 1719,
+   "retrieved": "2026-12-21",
+   "sha256": "82fae559bfe727c4238f72683a1e3780768508ea7d8d9ec377bee06f1162588c",
+   "source": "housing lane script, atlas docs/keys/housing/exclusions-courts/filter_idb_nos_v2.py",
+   "what": "cuts the FJC civil file to the lines with given nature-of-suit codes, unchanged"
+  },
+  "fjc_idb_civil_nos443.tsv": {
+   "bytes": 6124893,
+   "retrieved": "2026-12-21",
+   "sha256": "133e41ded52c389854f73c4cf9813e93d169937bdd58456a6404d98d6ed0ff8b",
+   "source": "cut from https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip (sha256 ff1b429a6e7ed1d3bae15e917debff529c6ab1a41fe2b7149286cbc938dd4e33, 332,825,766 bytes, read 2026-12-20 23:59 UTC) by filter_idb_nos_v2.py",
+   "what": "Federal Judicial Center Integrated Database, civil cases SY1988 to present: the 32,365 lines with nature of suit 443 (the codebook's 'Civil Rights Accommodations': housing or public accommodation), written unchanged"
+  },
+  "multifamily_physical_inspection_scores_04082026.xlsx": {
+   "bytes": 4528370,
+   "retrieved": "2026-12-20",
+   "sha256": "5fa36f980805dfbc66f8d401afb76b87f22c4f690568d9eb30149fcf8f871b73",
+   "source": "linked from https://www.huduser.gov/portal/datasets/pis.html",
+   "what": "HUD multifamily physical inspection scores, file dated 04/08/2026"
+  },
+  "public_housing_physical_inspection_scores_04082026.xlsx": {
+   "bytes": 1075068,
+   "retrieved": "2026-12-20",
+   "sha256": "408775610cd7f7ea097782896ce0d402201527893d7aa82b264b9bf6bfe2c6df",
+   "source": "linked from https://www.huduser.gov/portal/datasets/pis.html",
+   "what": "HUD public housing physical inspection scores, file dated 04/08/2026"
+  },
+  "pull_usa_programs.py": {
+   "bytes": 2016,
+   "retrieved": "2026-12-20",
+   "sha256": "aab36ad34aac9d9d4c80cbba5cde5463aaff81f5e7d9d993ad1ad234e0c4b843",
+   "source": "(this lane)",
+   "what": "The script that made the national FY2025 program pull"
+  },
+  "usa_fy25_pbra_programs.jsonl": {
+   "bytes": 9545388,
+   "retrieved": "2026-12-20",
+   "sha256": "d8601f728b2ae8215d8726541d52dd82bc0767675e973b6dcfe8cc69c30c9fb6",
+   "source": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+   "what": "USAspending direct-payment award records (award types 06 and 10) for HUD programs 14.195, 14.157, 14.181 and 14.856, action dates 2024-10-01 to 2025-09-30, every page of each program (rows read equal the count USAspending reported at the start); made by pull_usa_programs.py"
+  }
+ }
+}

@@ -1,0 +1,4797 @@
+{
+ "files": {
+  "districts": 94,
+  "jurisdictions": 55,
+  "mf_properties": 23621,
+  "nos443_rows": 32365,
+  "rows_needing_quote_aware_split": 1,
+  "sam_org_name_keys": 27673
+ },
+ "national": {
+  "defendant_names_not_org": 14514,
+  "defendant_names_org": 17851,
+  "distinct_dockets": 31212,
+  "distinct_org_defendant_keys": 14579,
+  "fha_section_cited": 11202,
+  "filed_on_or_after_2016_10_01": 9169,
+  "filed_years": [
+   "1979",
+   "2026"
+  ],
+  "gov_defendant": 843,
+  "gov_plaintiff": 1626,
+  "gov_plaintiff_by_disp": {
+   "0": 8,
+   "1": 2,
+   "12": 92,
+   "13": 525,
+   "14": 194,
+   "17": 35,
+   "18": 82,
+   "2": 17,
+   "3": 11,
+   "4": 11,
+   "5": 499,
+   "6": 63,
+   "7": 31,
+   "8": 3,
+   "9": 29
+  },
+  "gov_plaintiff_judgment_for": {
+   "both": 98,
+   "defendant": 79,
+   "missing": 105,
+   "plaintiff": 437,
+   "unknown": 34
+  },
+  "gov_plaintiff_pending": 24,
+  "gov_plaintiff_terminated": 1602,
+  "judgment_for": {
+   "both": 381,
+   "defendant": 2979,
+   "missing": 1077,
+   "plaintiff": 1586,
+   "unknown": 180
+  },
+  "org_defendants_fingerprint": "a701fd66466eda2e",
+  "pending": 1006,
+  "pending_termdate_placeholder_1900": 1006,
+  "plaintiff_names_not_org": 27830,
+  "plaintiff_names_org": 4535,
+  "records": 32365,
+  "records_with_docket_carried": 4650,
+  "row_ids_fingerprint": "5879ad30b5665ca7",
+  "terminated": 31359,
+  "terminated_by_disp": {
+   "0": 367,
+   "1": 803,
+   "10": 20,
+   "11": 13,
+   "12": 4914,
+   "13": 12284,
+   "14": 5005,
+   "15": 7,
+   "16": 35,
+   "17": 853,
+   "18": 681,
+   "19": 4,
+   "2": 1048,
+   "20": 4,
+   "3": 702,
+   "4": 199,
+   "5": 1151,
+   "6": 2593,
+   "7": 415,
+   "8": 31,
+   "9": 230
+  },
+  "terminated_by_group": {
+   "dismissal": 23953,
+   "judgment": 6203,
+   "transferred_or_remanded": 1203
+  }
+ },
+ "states": {
+  "AK": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "c8ca87c6bcd16fe9",
+    "properties": 1,
+    "property_ids_fingerprint": "6c52f884cc435b6f"
+   },
+   "defendant_names_not_org": 12,
+   "defendant_names_org": 14,
+   "distinct_dockets": 25,
+   "distinct_org_defendant_keys": 8,
+   "fha_section_cited": 7,
+   "filed_on_or_after_2016_10_01": 5,
+   "filed_years": [
+    "1988",
+    "2026"
+   ],
+   "gov_defendant": 0,
+   "gov_plaintiff": 3,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 1,
+    "17": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 3,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 4,
+    "missing": 1,
+    "plaintiff": 1
+   },
+   "org_defendants_fingerprint": "0e78cb2335a63ae4",
+   "pending": 1,
+   "pending_termdate_placeholder_1900": 1,
+   "plaintiff_names_not_org": 23,
+   "plaintiff_names_org": 3,
+   "properties": 75,
+   "records": 26,
+   "records_with_docket_carried": 3,
+   "row_ids_fingerprint": "030ef4dc3f9440e0",
+   "terminated": 25,
+   "terminated_by_disp": {
+    "1": 1,
+    "12": 4,
+    "13": 3,
+    "14": 6,
+    "17": 4,
+    "2": 2,
+    "3": 3,
+    "6": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 18,
+    "judgment": 6,
+    "transferred_or_remanded": 1
+   }
+  },
+  "AL": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "eef381cdfc5cdbe8",
+    "properties": 3,
+    "property_ids_fingerprint": "bbca7d507f73138c"
+   },
+   "defendant_names_not_org": 169,
+   "defendant_names_org": 251,
+   "distinct_dockets": 405,
+   "distinct_org_defendant_keys": 195,
+   "fha_section_cited": 175,
+   "filed_on_or_after_2016_10_01": 84,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 4,
+   "gov_plaintiff": 30,
+   "gov_plaintiff_by_disp": {
+    "13": 8,
+    "14": 3,
+    "17": 1,
+    "18": 3,
+    "4": 1,
+    "5": 12,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "defendant": 1,
+    "missing": 5,
+    "plaintiff": 10,
+    "unknown": 1
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 29,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 2,
+    "property_ids_fingerprint": "e57f98f5a12478d4"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 34,
+    "missing": 14,
+    "plaintiff": 26,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "105e8ddd74e28e8a",
+   "pending": 11,
+   "pending_termdate_placeholder_1900": 11,
+   "plaintiff_names_not_org": 354,
+   "plaintiff_names_org": 66,
+   "properties": 399,
+   "records": 420,
+   "records_with_docket_carried": 67,
+   "row_ids_fingerprint": "e0144cf3fda19d29",
+   "terminated": 409,
+   "terminated_by_disp": {
+    "0": 3,
+    "1": 19,
+    "12": 24,
+    "13": 157,
+    "14": 101,
+    "17": 11,
+    "18": 6,
+    "2": 17,
+    "3": 10,
+    "4": 3,
+    "5": 18,
+    "6": 25,
+    "7": 9,
+    "9": 6
+   },
+   "terminated_by_group": {
+    "dismissal": 309,
+    "judgment": 78,
+    "transferred_or_remanded": 22
+   }
+  },
+  "AR": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 1,
+    "names_fingerprint": "596310dcf5d1f9fe",
+    "properties": 2,
+    "property_ids_fingerprint": "02668215757ff93c"
+   },
+   "defendant_names_not_org": 103,
+   "defendant_names_org": 94,
+   "distinct_dockets": 189,
+   "distinct_org_defendant_keys": 76,
+   "fha_section_cited": 87,
+   "filed_on_or_after_2016_10_01": 31,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 4,
+   "gov_plaintiff": 29,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 4,
+    "18": 1,
+    "2": 1,
+    "5": 15,
+    "7": 4,
+    "9": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 5,
+    "missing": 1,
+    "plaintiff": 16
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 28,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 5,
+    "defendant": 35,
+    "missing": 2,
+    "plaintiff": 27,
+    "unknown": 4
+   },
+   "org_defendants_fingerprint": "75c2982f853dacfe",
+   "pending": 5,
+   "pending_termdate_placeholder_1900": 5,
+   "plaintiff_names_not_org": 160,
+   "plaintiff_names_org": 37,
+   "properties": 341,
+   "records": 197,
+   "records_with_docket_carried": 39,
+   "row_ids_fingerprint": "ac05291e2e350775",
+   "terminated": 192,
+   "terminated_by_disp": {
+    "0": 1,
+    "1": 4,
+    "12": 33,
+    "13": 59,
+    "14": 4,
+    "18": 2,
+    "2": 12,
+    "3": 6,
+    "5": 22,
+    "6": 30,
+    "7": 10,
+    "8": 1,
+    "9": 8
+   },
+   "terminated_by_group": {
+    "dismissal": 114,
+    "judgment": 73,
+    "transferred_or_remanded": 5
+   }
+  },
+  "AZ": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 125,
+   "defendant_names_org": 126,
+   "distinct_dockets": 238,
+   "distinct_org_defendant_keys": 108,
+   "fha_section_cited": 104,
+   "filed_on_or_after_2016_10_01": 90,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 12,
+   "gov_plaintiff": 12,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 2,
+    "14": 1,
+    "17": 1,
+    "5": 5,
+    "6": 1,
+    "7": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "defendant": 2,
+    "plaintiff": 5
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 12,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 47,
+    "missing": 5,
+    "plaintiff": 15,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "7fdb67622523041e",
+   "pending": 14,
+   "pending_termdate_placeholder_1900": 14,
+   "plaintiff_names_not_org": 203,
+   "plaintiff_names_org": 48,
+   "properties": 202,
+   "records": 251,
+   "records_with_docket_carried": 49,
+   "row_ids_fingerprint": "7e681da56737ba73",
+   "terminated": 237,
+   "terminated_by_disp": {
+    "1": 11,
+    "12": 25,
+    "13": 75,
+    "14": 28,
+    "17": 10,
+    "2": 17,
+    "3": 10,
+    "5": 12,
+    "6": 45,
+    "7": 3,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 155,
+    "judgment": 71,
+    "transferred_or_remanded": 11
+   }
+  },
+  "CA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 7,
+    "names": 1,
+    "names_fingerprint": "335a679f7faee064"
+   },
+   "court_name_hits": {
+    "as_agent_name": 13,
+    "as_owner_name": 7,
+    "court_records": 25,
+    "names": 18,
+    "names_fingerprint": "fdffa0603bb0d5fe",
+    "properties": 227,
+    "property_ids_fingerprint": "2a620d7f4d19c79c"
+   },
+   "defendant_names_not_org": 2744,
+   "defendant_names_org": 2999,
+   "distinct_dockets": 5602,
+   "distinct_org_defendant_keys": 2509,
+   "fha_section_cited": 3021,
+   "filed_on_or_after_2016_10_01": 2284,
+   "filed_years": [
+    "1983",
+    "2026"
+   ],
+   "gov_defendant": 97,
+   "gov_plaintiff": 178,
+   "gov_plaintiff_by_disp": {
+    "12": 11,
+    "13": 53,
+    "14": 29,
+    "17": 1,
+    "18": 4,
+    "2": 4,
+    "3": 1,
+    "4": 1,
+    "5": 57,
+    "6": 7,
+    "7": 4,
+    "9": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 19,
+    "defendant": 6,
+    "missing": 5,
+    "plaintiff": 46
+   },
+   "gov_plaintiff_pending": 4,
+   "gov_plaintiff_terminated": 174,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 77,
+    "defendant": 360,
+    "missing": 87,
+    "plaintiff": 237,
+    "unknown": 16
+   },
+   "org_defendants_fingerprint": "309106405f2fb9d3",
+   "pending": 124,
+   "pending_termdate_placeholder_1900": 124,
+   "plaintiff_names_not_org": 5208,
+   "plaintiff_names_org": 535,
+   "properties": 1788,
+   "records": 5743,
+   "records_with_docket_carried": 547,
+   "row_ids_fingerprint": "608d9011ebd35e18",
+   "terminated": 5619,
+   "terminated_by_disp": {
+    "0": 48,
+    "1": 245,
+    "10": 3,
+    "11": 1,
+    "12": 1507,
+    "13": 2058,
+    "14": 682,
+    "16": 1,
+    "17": 100,
+    "18": 56,
+    "2": 187,
+    "20": 1,
+    "3": 111,
+    "4": 14,
+    "5": 189,
+    "6": 337,
+    "7": 52,
+    "8": 4,
+    "9": 23
+   },
+   "terminated_by_group": {
+    "dismissal": 4545,
+    "judgment": 777,
+    "transferred_or_remanded": 297
+   }
+  },
+  "CO": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 3,
+    "as_owner_name": 2,
+    "court_records": 7,
+    "names": 4,
+    "names_fingerprint": "7b259a48b0ba314a",
+    "properties": 13,
+    "property_ids_fingerprint": "b60721f7a0dfab0b"
+   },
+   "defendant_names_not_org": 110,
+   "defendant_names_org": 158,
+   "distinct_dockets": 262,
+   "distinct_org_defendant_keys": 128,
+   "fha_section_cited": 118,
+   "filed_on_or_after_2016_10_01": 96,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 12,
+   "gov_plaintiff": 24,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 12,
+    "14": 3,
+    "17": 1,
+    "18": 1,
+    "5": 5,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 2,
+    "missing": 1,
+    "plaintiff": 5
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 24,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 4,
+    "defendant": 32,
+    "missing": 7,
+    "plaintiff": 13,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "615eeb7977a84e09",
+   "pending": 25,
+   "pending_termdate_placeholder_1900": 25,
+   "plaintiff_names_not_org": 228,
+   "plaintiff_names_org": 40,
+   "properties": 343,
+   "records": 268,
+   "records_with_docket_carried": 41,
+   "row_ids_fingerprint": "56fcfe0df07442b8",
+   "terminated": 243,
+   "terminated_by_disp": {
+    "0": 1,
+    "1": 6,
+    "12": 26,
+    "13": 77,
+    "14": 56,
+    "17": 8,
+    "18": 5,
+    "2": 12,
+    "3": 8,
+    "5": 10,
+    "6": 25,
+    "7": 9
+   },
+   "terminated_by_group": {
+    "dismissal": 179,
+    "judgment": 57,
+    "transferred_or_remanded": 7
+   }
+  },
+  "CT": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 1,
+    "court_records": 2,
+    "names": 2,
+    "names_fingerprint": "ab416693259e0332",
+    "properties": 6,
+    "property_ids_fingerprint": "e5bb3c419394e3c8"
+   },
+   "defendant_names_not_org": 153,
+   "defendant_names_org": 187,
+   "distinct_dockets": 322,
+   "distinct_org_defendant_keys": 148,
+   "fha_section_cited": 116,
+   "filed_on_or_after_2016_10_01": 69,
+   "filed_years": [
+    "1985",
+    "2026"
+   ],
+   "gov_defendant": 14,
+   "gov_plaintiff": 12,
+   "gov_plaintiff_by_disp": {
+    "12": 2,
+    "13": 2,
+    "14": 1,
+    "17": 1,
+    "18": 1,
+    "5": 3,
+    "6": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 3,
+    "missing": 1,
+    "plaintiff": 2,
+    "unknown": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 12,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 6,
+    "defendant": 47,
+    "missing": 12,
+    "plaintiff": 25,
+    "unknown": 4
+   },
+   "org_defendants_fingerprint": "9f51558ea8a80701",
+   "pending": 7,
+   "pending_termdate_placeholder_1900": 7,
+   "plaintiff_names_not_org": 298,
+   "plaintiff_names_org": 42,
+   "properties": 409,
+   "records": 340,
+   "records_with_docket_carried": 45,
+   "row_ids_fingerprint": "cf7c9e646c401627",
+   "terminated": 333,
+   "terminated_by_disp": {
+    "0": 3,
+    "1": 11,
+    "12": 56,
+    "13": 131,
+    "14": 27,
+    "17": 19,
+    "18": 7,
+    "2": 9,
+    "3": 2,
+    "4": 2,
+    "5": 13,
+    "6": 39,
+    "7": 7,
+    "8": 1,
+    "9": 6
+   },
+   "terminated_by_group": {
+    "dismissal": 225,
+    "judgment": 94,
+    "transferred_or_remanded": 14
+   }
+  },
+  "DC": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 130,
+   "defendant_names_org": 169,
+   "distinct_dockets": 290,
+   "distinct_org_defendant_keys": 141,
+   "fha_section_cited": 85,
+   "filed_on_or_after_2016_10_01": 52,
+   "filed_years": [
+    "1985",
+    "2026"
+   ],
+   "gov_defendant": 49,
+   "gov_plaintiff": 7,
+   "gov_plaintiff_by_disp": {
+    "13": 4,
+    "14": 2,
+    "5": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 7,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 4,
+    "defendant": 36,
+    "missing": 7,
+    "plaintiff": 12
+   },
+   "org_defendants_fingerprint": "ca7c484b000fac1e",
+   "pending": 8,
+   "pending_termdate_placeholder_1900": 8,
+   "plaintiff_names_not_org": 262,
+   "plaintiff_names_org": 37,
+   "properties": 100,
+   "records": 299,
+   "records_with_docket_carried": 37,
+   "row_ids_fingerprint": "c98b4e7ee484a411",
+   "terminated": 291,
+   "terminated_by_disp": {
+    "0": 26,
+    "1": 4,
+    "11": 2,
+    "12": 52,
+    "13": 76,
+    "14": 50,
+    "15": 1,
+    "17": 4,
+    "18": 3,
+    "2": 10,
+    "3": 12,
+    "5": 5,
+    "6": 37,
+    "7": 5,
+    "8": 1,
+    "9": 3
+   },
+   "terminated_by_group": {
+    "dismissal": 200,
+    "judgment": 59,
+    "transferred_or_remanded": 32
+   }
+  },
+  "DE": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 1,
+    "names_fingerprint": "aeced2b7fd9c2101",
+    "properties": 13,
+    "property_ids_fingerprint": "40e0404cbb0513aa"
+   },
+   "defendant_names_not_org": 19,
+   "defendant_names_org": 62,
+   "distinct_dockets": 76,
+   "distinct_org_defendant_keys": 49,
+   "fha_section_cited": 26,
+   "filed_on_or_after_2016_10_01": 15,
+   "filed_years": [
+    "1988",
+    "2026"
+   ],
+   "gov_defendant": 1,
+   "gov_plaintiff": 4,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "12": 1,
+    "13": 1,
+    "5": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "plaintiff": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 4,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 4,
+    "plaintiff": 4
+   },
+   "org_defendants_fingerprint": "e032ed544972fb17",
+   "pending": 3,
+   "pending_termdate_placeholder_1900": 3,
+   "plaintiff_names_not_org": 71,
+   "plaintiff_names_org": 10,
+   "properties": 126,
+   "records": 81,
+   "records_with_docket_carried": 10,
+   "row_ids_fingerprint": "cf40fe95f6c93007",
+   "terminated": 78,
+   "terminated_by_disp": {
+    "0": 3,
+    "1": 3,
+    "12": 3,
+    "13": 36,
+    "14": 16,
+    "2": 6,
+    "3": 3,
+    "4": 1,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 64,
+    "judgment": 8,
+    "transferred_or_remanded": 6
+   }
+  },
+  "FL": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 3,
+    "names": 1,
+    "names_fingerprint": "335a679f7faee064"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 7,
+    "court_records": 9,
+    "names": 8,
+    "names_fingerprint": "8a2945675ede201c",
+    "properties": 8,
+    "property_ids_fingerprint": "ff4686233ec44f9e"
+   },
+   "defendant_names_not_org": 2781,
+   "defendant_names_org": 4051,
+   "distinct_dockets": 6616,
+   "distinct_org_defendant_keys": 3626,
+   "fha_section_cited": 871,
+   "filed_on_or_after_2016_10_01": 1991,
+   "filed_years": [
+    "1979",
+    "2026"
+   ],
+   "gov_defendant": 45,
+   "gov_plaintiff": 122,
+   "gov_plaintiff_by_disp": {
+    "12": 6,
+    "13": 36,
+    "14": 19,
+    "17": 4,
+    "18": 17,
+    "2": 2,
+    "4": 1,
+    "5": 32,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 4,
+    "defendant": 6,
+    "missing": 18,
+    "plaintiff": 29,
+    "unknown": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 122,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 6,
+    "property_ids_fingerprint": "28b789536bfac7ae"
+   },
+   "judgment_for": {
+    "both": 47,
+    "defendant": 150,
+    "missing": 342,
+    "plaintiff": 219,
+    "unknown": 26
+   },
+   "org_defendants_fingerprint": "f49369f99b8ff7db",
+   "pending": 121,
+   "pending_termdate_placeholder_1900": 121,
+   "plaintiff_names_not_org": 6013,
+   "plaintiff_names_org": 819,
+   "properties": 688,
+   "records": 6832,
+   "records_with_docket_carried": 844,
+   "row_ids_fingerprint": "4b5264459b1ad9d0",
+   "terminated": 6711,
+   "terminated_by_disp": {
+    "0": 50,
+    "1": 76,
+    "10": 5,
+    "11": 1,
+    "12": 1112,
+    "13": 3550,
+    "14": 941,
+    "16": 16,
+    "17": 94,
+    "18": 276,
+    "2": 135,
+    "3": 57,
+    "4": 74,
+    "5": 128,
+    "6": 155,
+    "7": 27,
+    "8": 2,
+    "9": 12
+   },
+   "terminated_by_group": {
+    "dismissal": 5795,
+    "judgment": 784,
+    "transferred_or_remanded": 132
+   }
+  },
+  "GA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 268,
+   "defendant_names_org": 406,
+   "distinct_dockets": 659,
+   "distinct_org_defendant_keys": 348,
+   "fha_section_cited": 302,
+   "filed_on_or_after_2016_10_01": 193,
+   "filed_years": [
+    "1984",
+    "2026"
+   ],
+   "gov_defendant": 14,
+   "gov_plaintiff": 32,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "12": 4,
+    "13": 7,
+    "14": 8,
+    "17": 1,
+    "18": 6,
+    "5": 3,
+    "6": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "defendant": 2,
+    "missing": 6,
+    "plaintiff": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 32,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 5,
+    "property_ids_fingerprint": "721641ff5937c1d6"
+   },
+   "judgment_for": {
+    "both": 3,
+    "defendant": 94,
+    "missing": 37,
+    "plaintiff": 18,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "3381cb37fdf77ef1",
+   "pending": 23,
+   "pending_termdate_placeholder_1900": 23,
+   "plaintiff_names_not_org": 564,
+   "plaintiff_names_org": 110,
+   "properties": 624,
+   "records": 674,
+   "records_with_docket_carried": 112,
+   "row_ids_fingerprint": "eb674487d35be0d8",
+   "terminated": 651,
+   "terminated_by_disp": {
+    "0": 10,
+    "1": 35,
+    "10": 1,
+    "12": 82,
+    "13": 202,
+    "14": 142,
+    "17": 16,
+    "18": 27,
+    "2": 14,
+    "3": 12,
+    "4": 4,
+    "5": 10,
+    "6": 78,
+    "7": 14,
+    "9": 4
+   },
+   "terminated_by_group": {
+    "dismissal": 452,
+    "judgment": 153,
+    "transferred_or_remanded": 46
+   }
+  },
+  "GU": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 1,
+   "defendant_names_org": 10,
+   "distinct_dockets": 11,
+   "distinct_org_defendant_keys": 10,
+   "fha_section_cited": 1,
+   "filed_on_or_after_2016_10_01": 10,
+   "filed_years": [
+    "2011",
+    "2023"
+   ],
+   "gov_defendant": 0,
+   "gov_plaintiff": 1,
+   "gov_plaintiff_by_disp": {
+    "13": 1
+   },
+   "gov_plaintiff_judgment_for": {},
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 1,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 1
+   },
+   "org_defendants_fingerprint": "e9eaffb85bc6be18",
+   "pending": 0,
+   "pending_termdate_placeholder_1900": 0,
+   "plaintiff_names_not_org": 10,
+   "plaintiff_names_org": 1,
+   "properties": 1,
+   "records": 11,
+   "records_with_docket_carried": 1,
+   "row_ids_fingerprint": "2a44092e8958539f",
+   "terminated": 11,
+   "terminated_by_disp": {
+    "13": 1,
+    "14": 9,
+    "6": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 10,
+    "judgment": 1
+   }
+  },
+  "HI": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 1,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "5b9e4c6562dbf8e1",
+    "properties": 2,
+    "property_ids_fingerprint": "a8c6cd18ab265164"
+   },
+   "defendant_names_not_org": 84,
+   "defendant_names_org": 110,
+   "distinct_dockets": 188,
+   "distinct_org_defendant_keys": 94,
+   "fha_section_cited": 59,
+   "filed_on_or_after_2016_10_01": 45,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 7,
+   "gov_plaintiff": 7,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 2,
+    "18": 1,
+    "5": 2,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 1,
+    "plaintiff": 3
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 7,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 32,
+    "missing": 8,
+    "plaintiff": 9
+   },
+   "org_defendants_fingerprint": "0f85081a45c4d5a4",
+   "pending": 5,
+   "pending_termdate_placeholder_1900": 5,
+   "plaintiff_names_not_org": 168,
+   "plaintiff_names_org": 26,
+   "properties": 105,
+   "records": 194,
+   "records_with_docket_carried": 27,
+   "row_ids_fingerprint": "d75af27440f04634",
+   "terminated": 189,
+   "terminated_by_disp": {
+    "1": 3,
+    "12": 36,
+    "13": 70,
+    "14": 9,
+    "17": 2,
+    "18": 5,
+    "2": 14,
+    "3": 6,
+    "4": 2,
+    "5": 4,
+    "6": 31,
+    "7": 2,
+    "8": 1,
+    "9": 4
+   },
+   "terminated_by_group": {
+    "dismissal": 135,
+    "judgment": 51,
+    "transferred_or_remanded": 3
+   }
+  },
+  "IA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "c046dd6b64a27273"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 47,
+   "defendant_names_org": 62,
+   "distinct_dockets": 105,
+   "distinct_org_defendant_keys": 58,
+   "fha_section_cited": 34,
+   "filed_on_or_after_2016_10_01": 14,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 4,
+   "gov_plaintiff": 6,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 1,
+    "17": 1,
+    "18": 1,
+    "5": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "missing": 2,
+    "plaintiff": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 6,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 2,
+    "property_ids_fingerprint": "01dcdb8c09030102"
+   },
+   "judgment_for": {
+    "both": 1,
+    "defendant": 30,
+    "missing": 3,
+    "plaintiff": 14
+   },
+   "org_defendants_fingerprint": "87bfa520c675ee6a",
+   "pending": 1,
+   "pending_termdate_placeholder_1900": 1,
+   "plaintiff_names_not_org": 99,
+   "plaintiff_names_org": 10,
+   "properties": 259,
+   "records": 109,
+   "records_with_docket_carried": 10,
+   "row_ids_fingerprint": "5128adb9ec0f42f7",
+   "terminated": 108,
+   "terminated_by_disp": {
+    "0": 2,
+    "1": 5,
+    "10": 1,
+    "12": 21,
+    "13": 18,
+    "14": 5,
+    "17": 11,
+    "18": 1,
+    "2": 3,
+    "20": 1,
+    "3": 5,
+    "5": 3,
+    "6": 22,
+    "7": 6,
+    "9": 4
+   },
+   "terminated_by_group": {
+    "dismissal": 52,
+    "judgment": 48,
+    "transferred_or_remanded": 8
+   }
+  },
+  "ID": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 40,
+   "defendant_names_org": 78,
+   "distinct_dockets": 117,
+   "distinct_org_defendant_keys": 69,
+   "fha_section_cited": 91,
+   "filed_on_or_after_2016_10_01": 36,
+   "filed_years": [
+    "1990",
+    "2026"
+   ],
+   "gov_defendant": 3,
+   "gov_plaintiff": 21,
+   "gov_plaintiff_by_disp": {
+    "12": 3,
+    "13": 4,
+    "14": 3,
+    "2": 1,
+    "5": 9,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 4,
+    "defendant": 2,
+    "missing": 1,
+    "plaintiff": 3
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 21,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 5,
+    "defendant": 7,
+    "missing": 3,
+    "plaintiff": 15
+   },
+   "org_defendants_fingerprint": "81a624669726fd70",
+   "pending": 5,
+   "pending_termdate_placeholder_1900": 5,
+   "plaintiff_names_not_org": 65,
+   "plaintiff_names_org": 53,
+   "properties": 131,
+   "records": 118,
+   "records_with_docket_carried": 53,
+   "row_ids_fingerprint": "634f447ebe1375bf",
+   "terminated": 113,
+   "terminated_by_disp": {
+    "1": 5,
+    "12": 28,
+    "13": 30,
+    "14": 17,
+    "17": 5,
+    "18": 1,
+    "2": 1,
+    "3": 2,
+    "5": 18,
+    "6": 3,
+    "7": 2,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 78,
+    "judgment": 30,
+    "transferred_or_remanded": 5
+   }
+  },
+  "IL": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 2,
+    "names": 1,
+    "names_fingerprint": "f6a6ef1f334f2b85"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 2,
+    "names_fingerprint": "8040d4a04206cfe5",
+    "properties": 2,
+    "property_ids_fingerprint": "43f46cad74233f28"
+   },
+   "defendant_names_not_org": 762,
+   "defendant_names_org": 637,
+   "distinct_dockets": 1325,
+   "distinct_org_defendant_keys": 530,
+   "fha_section_cited": 559,
+   "filed_on_or_after_2016_10_01": 297,
+   "filed_years": [
+    "1982",
+    "2026"
+   ],
+   "gov_defendant": 50,
+   "gov_plaintiff": 126,
+   "gov_plaintiff_by_disp": {
+    "12": 5,
+    "13": 42,
+    "14": 7,
+    "18": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 52,
+    "6": 8,
+    "7": 3,
+    "9": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 12,
+    "defendant": 8,
+    "missing": 5,
+    "plaintiff": 42
+   },
+   "gov_plaintiff_pending": 3,
+   "gov_plaintiff_terminated": 123,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 34,
+    "defendant": 152,
+    "missing": 16,
+    "plaintiff": 128,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "85b1d9b6fb49aa8e",
+   "pending": 51,
+   "pending_termdate_placeholder_1900": 51,
+   "plaintiff_names_not_org": 1193,
+   "plaintiff_names_org": 206,
+   "properties": 936,
+   "records": 1399,
+   "records_with_docket_carried": 216,
+   "row_ids_fingerprint": "eb50493cbfc712f6",
+   "terminated": 1348,
+   "terminated_by_disp": {
+    "0": 14,
+    "1": 23,
+    "10": 2,
+    "12": 166,
+    "13": 466,
+    "14": 205,
+    "16": 1,
+    "17": 12,
+    "18": 3,
+    "2": 75,
+    "3": 66,
+    "4": 16,
+    "5": 112,
+    "6": 144,
+    "7": 28,
+    "8": 1,
+    "9": 14
+   },
+   "terminated_by_group": {
+    "dismissal": 978,
+    "judgment": 331,
+    "transferred_or_remanded": 39
+   }
+  },
+  "IN": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 1,
+    "names_fingerprint": "cf9c89a2079fc922",
+    "properties": 1,
+    "property_ids_fingerprint": "869c31bff1d6f433"
+   },
+   "defendant_names_not_org": 145,
+   "defendant_names_org": 236,
+   "distinct_dockets": 366,
+   "distinct_org_defendant_keys": 202,
+   "fha_section_cited": 156,
+   "filed_on_or_after_2016_10_01": 133,
+   "filed_years": [
+    "1983",
+    "2026"
+   ],
+   "gov_defendant": 7,
+   "gov_plaintiff": 24,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "12": 1,
+    "13": 6,
+    "14": 3,
+    "18": 1,
+    "5": 12
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 3,
+    "defendant": 1,
+    "missing": 2,
+    "plaintiff": 7
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 24,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 7,
+    "property_ids_fingerprint": "6dd774b6589999b5"
+   },
+   "judgment_for": {
+    "both": 7,
+    "defendant": 60,
+    "missing": 12,
+    "plaintiff": 19
+   },
+   "org_defendants_fingerprint": "8f60b133a577abab",
+   "pending": 7,
+   "pending_termdate_placeholder_1900": 7,
+   "plaintiff_names_not_org": 318,
+   "plaintiff_names_org": 63,
+   "properties": 491,
+   "records": 381,
+   "records_with_docket_carried": 64,
+   "row_ids_fingerprint": "4ecf81b714b160e8",
+   "terminated": 374,
+   "terminated_by_disp": {
+    "0": 5,
+    "1": 4,
+    "10": 1,
+    "12": 41,
+    "13": 135,
+    "14": 60,
+    "17": 9,
+    "18": 6,
+    "2": 13,
+    "3": 17,
+    "4": 3,
+    "5": 20,
+    "6": 52,
+    "7": 2,
+    "9": 6
+   },
+   "terminated_by_group": {
+    "dismissal": 266,
+    "judgment": 98,
+    "transferred_or_remanded": 10
+   }
+  },
+  "KS": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 55,
+   "defendant_names_org": 66,
+   "distinct_dockets": 119,
+   "distinct_org_defendant_keys": 62,
+   "fha_section_cited": 34,
+   "filed_on_or_after_2016_10_01": 35,
+   "filed_years": [
+    "1985",
+    "2026"
+   ],
+   "gov_defendant": 8,
+   "gov_plaintiff": 16,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 5,
+    "14": 2,
+    "5": 6,
+    "6": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 1,
+    "missing": 1,
+    "plaintiff": 4,
+    "unknown": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 16,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 1,
+    "property_ids_fingerprint": "2fb775c74ffedeed"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 22,
+    "missing": 5,
+    "plaintiff": 5,
+    "unknown": 3
+   },
+   "org_defendants_fingerprint": "2bd41c6fc450fd77",
+   "pending": 3,
+   "pending_termdate_placeholder_1900": 3,
+   "plaintiff_names_not_org": 98,
+   "plaintiff_names_org": 23,
+   "properties": 274,
+   "records": 121,
+   "records_with_docket_carried": 23,
+   "row_ids_fingerprint": "c90d10f66078c69e",
+   "terminated": 118,
+   "terminated_by_disp": {
+    "0": 2,
+    "1": 3,
+    "12": 14,
+    "13": 32,
+    "14": 14,
+    "2": 8,
+    "3": 8,
+    "5": 7,
+    "6": 27,
+    "7": 1,
+    "9": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 76,
+    "judgment": 37,
+    "transferred_or_remanded": 5
+   }
+  },
+  "KY": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 0,
+    "court_records": 3,
+    "names": 2,
+    "names_fingerprint": "2ec36ffe3b288cb2",
+    "properties": 15,
+    "property_ids_fingerprint": "c99e483f23c7800c"
+   },
+   "defendant_names_not_org": 76,
+   "defendant_names_org": 102,
+   "distinct_dockets": 168,
+   "distinct_org_defendant_keys": 91,
+   "fha_section_cited": 51,
+   "filed_on_or_after_2016_10_01": 27,
+   "filed_years": [
+    "1984",
+    "2026"
+   ],
+   "gov_defendant": 10,
+   "gov_plaintiff": 13,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 6,
+    "14": 4,
+    "5": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "plaintiff": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 13,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 4,
+    "property_ids_fingerprint": "ba598fe3ef2777e4"
+   },
+   "judgment_for": {
+    "both": 1,
+    "defendant": 22,
+    "missing": 7,
+    "plaintiff": 7
+   },
+   "org_defendants_fingerprint": "0f9682c6aac14e5d",
+   "pending": 2,
+   "pending_termdate_placeholder_1900": 2,
+   "plaintiff_names_not_org": 153,
+   "plaintiff_names_org": 25,
+   "properties": 484,
+   "records": 178,
+   "records_with_docket_carried": 25,
+   "row_ids_fingerprint": "3b288d07a69bf3ea",
+   "terminated": 176,
+   "terminated_by_disp": {
+    "1": 7,
+    "12": 13,
+    "13": 67,
+    "14": 34,
+    "17": 4,
+    "18": 1,
+    "2": 7,
+    "3": 11,
+    "5": 5,
+    "6": 23,
+    "7": 4
+   },
+   "terminated_by_group": {
+    "dismissal": 132,
+    "judgment": 37,
+    "transferred_or_remanded": 7
+   }
+  },
+  "LA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 1,
+    "names_fingerprint": "9bcdf469fd15de42",
+    "properties": 6,
+    "property_ids_fingerprint": "13cd77c77e9ea28c"
+   },
+   "defendant_names_not_org": 276,
+   "defendant_names_org": 220,
+   "distinct_dockets": 479,
+   "distinct_org_defendant_keys": 180,
+   "fha_section_cited": 230,
+   "filed_on_or_after_2016_10_01": 109,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 17,
+   "gov_plaintiff": 24,
+   "gov_plaintiff_by_disp": {
+    "13": 8,
+    "14": 1,
+    "18": 2,
+    "5": 9,
+    "6": 1,
+    "7": 1,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "missing": 2,
+    "plaintiff": 8,
+    "unknown": 3
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 23,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 1,
+    "property_ids_fingerprint": "8acbfe69de867fc3"
+   },
+   "judgment_for": {
+    "both": 4,
+    "defendant": 68,
+    "missing": 48,
+    "plaintiff": 32,
+    "unknown": 8
+   },
+   "org_defendants_fingerprint": "a70df5bcaf39a734",
+   "pending": 6,
+   "pending_termdate_placeholder_1900": 6,
+   "plaintiff_names_not_org": 421,
+   "plaintiff_names_org": 75,
+   "properties": 339,
+   "records": 496,
+   "records_with_docket_carried": 75,
+   "row_ids_fingerprint": "b23269936ca693d3",
+   "terminated": 490,
+   "terminated_by_disp": {
+    "0": 5,
+    "1": 12,
+    "12": 47,
+    "13": 204,
+    "14": 46,
+    "17": 24,
+    "18": 32,
+    "2": 13,
+    "3": 3,
+    "4": 1,
+    "5": 22,
+    "6": 64,
+    "7": 8,
+    "9": 9
+   },
+   "terminated_by_group": {
+    "dismissal": 313,
+    "judgment": 160,
+    "transferred_or_remanded": 17
+   }
+  },
+  "MA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 9,
+    "as_owner_name": 4,
+    "court_records": 12,
+    "names": 9,
+    "names_fingerprint": "6b6a3b503f735f91",
+    "properties": 82,
+    "property_ids_fingerprint": "f139d410833496aa"
+   },
+   "defendant_names_not_org": 271,
+   "defendant_names_org": 331,
+   "distinct_dockets": 584,
+   "distinct_org_defendant_keys": 271,
+   "fha_section_cited": 140,
+   "filed_on_or_after_2016_10_01": 113,
+   "filed_years": [
+    "1982",
+    "2026"
+   ],
+   "gov_defendant": 30,
+   "gov_plaintiff": 41,
+   "gov_plaintiff_by_disp": {
+    "12": 3,
+    "13": 12,
+    "18": 6,
+    "4": 1,
+    "5": 15,
+    "6": 2,
+    "7": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "defendant": 1,
+    "missing": 6,
+    "plaintiff": 16,
+    "unknown": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 41,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 1,
+    "property_ids_fingerprint": "0a176e5655064e65"
+   },
+   "judgment_for": {
+    "both": 8,
+    "defendant": 59,
+    "missing": 29,
+    "plaintiff": 34,
+    "unknown": 3
+   },
+   "org_defendants_fingerprint": "35aa62c62cce64c8",
+   "pending": 23,
+   "pending_termdate_placeholder_1900": 23,
+   "plaintiff_names_not_org": 507,
+   "plaintiff_names_org": 95,
+   "properties": 874,
+   "records": 602,
+   "records_with_docket_carried": 98,
+   "row_ids_fingerprint": "c4955615b052e089",
+   "terminated": 579,
+   "terminated_by_disp": {
+    "0": 8,
+    "1": 19,
+    "11": 3,
+    "12": 73,
+    "13": 187,
+    "14": 85,
+    "17": 5,
+    "18": 21,
+    "2": 38,
+    "3": 33,
+    "4": 3,
+    "5": 30,
+    "6": 61,
+    "7": 13
+   },
+   "terminated_by_group": {
+    "dismissal": 416,
+    "judgment": 133,
+    "transferred_or_remanded": 30
+   }
+  },
+  "MD": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 3,
+    "names": 1,
+    "names_fingerprint": "67faaec55fa95e8a",
+    "properties": 2,
+    "property_ids_fingerprint": "d04cbabd2f836376"
+   },
+   "defendant_names_not_org": 280,
+   "defendant_names_org": 337,
+   "distinct_dockets": 588,
+   "distinct_org_defendant_keys": 301,
+   "fha_section_cited": 174,
+   "filed_on_or_after_2016_10_01": 138,
+   "filed_years": [
+    "1981",
+    "2026"
+   ],
+   "gov_defendant": 21,
+   "gov_plaintiff": 18,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 7,
+    "14": 1,
+    "17": 1,
+    "2": 1,
+    "3": 2,
+    "5": 2,
+    "6": 1,
+    "9": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "defendant": 2,
+    "plaintiff": 3
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 18,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 6,
+    "defendant": 100,
+    "missing": 12,
+    "plaintiff": 29
+   },
+   "org_defendants_fingerprint": "e71f1be2b2f2f0f0",
+   "pending": 26,
+   "pending_termdate_placeholder_1900": 26,
+   "plaintiff_names_not_org": 541,
+   "plaintiff_names_org": 76,
+   "properties": 500,
+   "records": 617,
+   "records_with_docket_carried": 81,
+   "row_ids_fingerprint": "afe80f94c6f8c102",
+   "terminated": 591,
+   "terminated_by_disp": {
+    "0": 5,
+    "1": 20,
+    "11": 1,
+    "12": 49,
+    "13": 166,
+    "14": 174,
+    "16": 1,
+    "17": 14,
+    "18": 6,
+    "2": 19,
+    "3": 10,
+    "4": 2,
+    "5": 13,
+    "6": 93,
+    "7": 7,
+    "8": 1,
+    "9": 10
+   },
+   "terminated_by_group": {
+    "dismissal": 418,
+    "judgment": 147,
+    "transferred_or_remanded": 26
+   }
+  },
+  "ME": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 1,
+    "court_records": 3,
+    "names": 2,
+    "names_fingerprint": "6a1a5c02ce7294c8",
+    "properties": 2,
+    "property_ids_fingerprint": "7bf2e29927465e6f"
+   },
+   "defendant_names_not_org": 32,
+   "defendant_names_org": 51,
+   "distinct_dockets": 83,
+   "distinct_org_defendant_keys": 45,
+   "fha_section_cited": 22,
+   "filed_on_or_after_2016_10_01": 27,
+   "filed_years": [
+    "1992",
+    "2026"
+   ],
+   "gov_defendant": 1,
+   "gov_plaintiff": 6,
+   "gov_plaintiff_by_disp": {
+    "13": 3,
+    "5": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "plaintiff": 2
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 5,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 11,
+    "missing": 4,
+    "plaintiff": 5,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "66d7eadd6652edb2",
+   "pending": 7,
+   "pending_termdate_placeholder_1900": 7,
+   "plaintiff_names_not_org": 77,
+   "plaintiff_names_org": 6,
+   "properties": 293,
+   "records": 83,
+   "records_with_docket_carried": 7,
+   "row_ids_fingerprint": "4d40873db42b6d2d",
+   "terminated": 76,
+   "terminated_by_disp": {
+    "1": 1,
+    "12": 6,
+    "13": 32,
+    "14": 12,
+    "17": 4,
+    "18": 2,
+    "19": 1,
+    "2": 4,
+    "5": 3,
+    "6": 10,
+    "7": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 54,
+    "judgment": 21,
+    "transferred_or_remanded": 1
+   }
+  },
+  "MI": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 5,
+    "as_owner_name": 0,
+    "court_records": 6,
+    "names": 5,
+    "names_fingerprint": "642f31cf60a9f76e",
+    "properties": 25,
+    "property_ids_fingerprint": "428caf61e7b24bc4"
+   },
+   "defendant_names_not_org": 356,
+   "defendant_names_org": 481,
+   "distinct_dockets": 823,
+   "distinct_org_defendant_keys": 443,
+   "fha_section_cited": 147,
+   "filed_on_or_after_2016_10_01": 268,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 21,
+   "gov_plaintiff": 25,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "12": 1,
+    "13": 8,
+    "14": 1,
+    "18": 1,
+    "5": 11,
+    "7": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "missing": 3,
+    "plaintiff": 8,
+    "unknown": 2
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 24,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 9,
+    "property_ids_fingerprint": "37261695de3d3a53"
+   },
+   "judgment_for": {
+    "both": 4,
+    "defendant": 124,
+    "missing": 18,
+    "plaintiff": 41,
+    "unknown": 4
+   },
+   "org_defendants_fingerprint": "16a1fa067403a0a6",
+   "pending": 21,
+   "pending_termdate_placeholder_1900": 21,
+   "plaintiff_names_not_org": 765,
+   "plaintiff_names_org": 72,
+   "properties": 705,
+   "records": 837,
+   "records_with_docket_carried": 74,
+   "row_ids_fingerprint": "7ec4384d22280f9e",
+   "terminated": 816,
+   "terminated_by_disp": {
+    "0": 10,
+    "1": 26,
+    "12": 62,
+    "13": 396,
+    "14": 77,
+    "15": 1,
+    "16": 2,
+    "17": 11,
+    "18": 10,
+    "2": 34,
+    "3": 20,
+    "4": 4,
+    "5": 29,
+    "6": 116,
+    "7": 13,
+    "8": 1,
+    "9": 4
+   },
+   "terminated_by_group": {
+    "dismissal": 589,
+    "judgment": 191,
+    "transferred_or_remanded": 36
+   }
+  },
+  "MN": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 4,
+    "as_owner_name": 0,
+    "court_records": 4,
+    "names": 4,
+    "names_fingerprint": "8c4cd07685f2fb1b",
+    "properties": 46,
+    "property_ids_fingerprint": "e89c603384963de8"
+   },
+   "defendant_names_not_org": 201,
+   "defendant_names_org": 194,
+   "distinct_dockets": 384,
+   "distinct_org_defendant_keys": 167,
+   "fha_section_cited": 197,
+   "filed_on_or_after_2016_10_01": 140,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 13,
+   "gov_plaintiff": 36,
+   "gov_plaintiff_by_disp": {
+    "13": 9,
+    "14": 3,
+    "18": 1,
+    "2": 1,
+    "5": 22
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 3,
+    "missing": 2,
+    "plaintiff": 14,
+    "unknown": 4
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 36,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 6,
+    "defendant": 71,
+    "missing": 11,
+    "plaintiff": 22,
+    "unknown": 7
+   },
+   "org_defendants_fingerprint": "772f1071d1ff4e6f",
+   "pending": 15,
+   "pending_termdate_placeholder_1900": 15,
+   "plaintiff_names_not_org": 337,
+   "plaintiff_names_org": 58,
+   "properties": 693,
+   "records": 395,
+   "records_with_docket_carried": 59,
+   "row_ids_fingerprint": "68f11facb782ef50",
+   "terminated": 380,
+   "terminated_by_disp": {
+    "0": 6,
+    "1": 5,
+    "12": 23,
+    "13": 125,
+    "14": 80,
+    "17": 11,
+    "18": 4,
+    "19": 2,
+    "2": 12,
+    "3": 12,
+    "5": 28,
+    "6": 69,
+    "7": 3
+   },
+   "terminated_by_group": {
+    "dismissal": 252,
+    "judgment": 117,
+    "transferred_or_remanded": 11
+   }
+  },
+  "MO": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "335a679f7faee064"
+   },
+   "court_name_hits": {
+    "as_agent_name": 3,
+    "as_owner_name": 2,
+    "court_records": 6,
+    "names": 5,
+    "names_fingerprint": "cfc1afb7a64c83a9",
+    "properties": 26,
+    "property_ids_fingerprint": "af478c6f4fcba598"
+   },
+   "defendant_names_not_org": 190,
+   "defendant_names_org": 287,
+   "distinct_dockets": 452,
+   "distinct_org_defendant_keys": 237,
+   "fha_section_cited": 160,
+   "filed_on_or_after_2016_10_01": 112,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 22,
+   "gov_plaintiff": 46,
+   "gov_plaintiff_by_disp": {
+    "12": 8,
+    "13": 5,
+    "14": 5,
+    "17": 1,
+    "18": 1,
+    "3": 1,
+    "4": 1,
+    "5": 14,
+    "6": 4,
+    "7": 2,
+    "9": 4
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "defendant": 3,
+    "missing": 2,
+    "plaintiff": 20
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 46,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 10,
+    "property_ids_fingerprint": "acc1caeaff29f1e6"
+   },
+   "judgment_for": {
+    "both": 6,
+    "defendant": 51,
+    "missing": 21,
+    "plaintiff": 39,
+    "unknown": 5
+   },
+   "org_defendants_fingerprint": "61e20a367cd7e82e",
+   "pending": 19,
+   "pending_termdate_placeholder_1900": 19,
+   "plaintiff_names_not_org": 402,
+   "plaintiff_names_org": 75,
+   "properties": 489,
+   "records": 477,
+   "records_with_docket_carried": 79,
+   "row_ids_fingerprint": "b3aac71e495ccfed",
+   "terminated": 458,
+   "terminated_by_disp": {
+    "0": 6,
+    "1": 15,
+    "12": 85,
+    "13": 81,
+    "14": 125,
+    "15": 1,
+    "17": 13,
+    "18": 6,
+    "19": 1,
+    "2": 7,
+    "3": 17,
+    "4": 4,
+    "5": 21,
+    "6": 53,
+    "7": 8,
+    "9": 15
+   },
+   "terminated_by_group": {
+    "dismissal": 315,
+    "judgment": 122,
+    "transferred_or_remanded": 21
+   }
+  },
+  "MP": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 4,
+   "defendant_names_org": 6,
+   "distinct_dockets": 10,
+   "distinct_org_defendant_keys": 6,
+   "fha_section_cited": 0,
+   "filed_on_or_after_2016_10_01": 0,
+   "filed_years": [
+    "1996",
+    "2010"
+   ],
+   "gov_defendant": 1,
+   "gov_plaintiff": 0,
+   "gov_plaintiff_by_disp": {},
+   "gov_plaintiff_judgment_for": {},
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 0,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 1
+   },
+   "org_defendants_fingerprint": "c10eb9d5b957bb91",
+   "pending": 0,
+   "pending_termdate_placeholder_1900": 0,
+   "plaintiff_names_not_org": 10,
+   "plaintiff_names_org": 0,
+   "properties": 4,
+   "records": 10,
+   "records_with_docket_carried": 0,
+   "row_ids_fingerprint": "18f3f154f1024f7d",
+   "terminated": 10,
+   "terminated_by_disp": {
+    "13": 8,
+    "14": 1,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 9,
+    "judgment": 1
+   }
+  },
+  "MS": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "e653871659fc2699"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 1,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "3c708e6d0c51b00e",
+    "properties": 1,
+    "property_ids_fingerprint": "87e301a64211b45a"
+   },
+   "defendant_names_not_org": 94,
+   "defendant_names_org": 96,
+   "distinct_dockets": 183,
+   "distinct_org_defendant_keys": 88,
+   "fha_section_cited": 61,
+   "filed_on_or_after_2016_10_01": 32,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 3,
+   "gov_plaintiff": 28,
+   "gov_plaintiff_by_disp": {
+    "13": 12,
+    "14": 3,
+    "18": 3,
+    "3": 1,
+    "5": 8,
+    "7": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "missing": 3,
+    "plaintiff": 5,
+    "unknown": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 28,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 1,
+    "property_ids_fingerprint": "abd83281537b8a35"
+   },
+   "judgment_for": {
+    "both": 5,
+    "defendant": 18,
+    "missing": 10,
+    "plaintiff": 11,
+    "unknown": 5
+   },
+   "org_defendants_fingerprint": "3fa3331af0baf3d5",
+   "pending": 5,
+   "pending_termdate_placeholder_1900": 5,
+   "plaintiff_names_not_org": 148,
+   "plaintiff_names_org": 42,
+   "properties": 346,
+   "records": 190,
+   "records_with_docket_carried": 43,
+   "row_ids_fingerprint": "96d3dbe0f006cea7",
+   "terminated": 185,
+   "terminated_by_disp": {
+    "0": 2,
+    "1": 5,
+    "12": 19,
+    "13": 60,
+    "14": 30,
+    "16": 1,
+    "17": 4,
+    "18": 8,
+    "2": 12,
+    "3": 8,
+    "4": 1,
+    "5": 9,
+    "6": 19,
+    "7": 5,
+    "9": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 129,
+    "judgment": 49,
+    "transferred_or_remanded": 7
+   }
+  },
+  "MT": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 41,
+   "defendant_names_org": 32,
+   "distinct_dockets": 69,
+   "distinct_org_defendant_keys": 28,
+   "fha_section_cited": 37,
+   "filed_on_or_after_2016_10_01": 14,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 4,
+   "gov_plaintiff": 10,
+   "gov_plaintiff_by_disp": {
+    "13": 3,
+    "14": 2,
+    "18": 1,
+    "3": 1,
+    "5": 2,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "missing": 1,
+    "plaintiff": 3
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 10,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 4,
+    "missing": 2,
+    "plaintiff": 5
+   },
+   "org_defendants_fingerprint": "3ca028b90747f585",
+   "pending": 5,
+   "pending_termdate_placeholder_1900": 5,
+   "plaintiff_names_not_org": 50,
+   "plaintiff_names_org": 23,
+   "properties": 117,
+   "records": 73,
+   "records_with_docket_carried": 24,
+   "row_ids_fingerprint": "2e5824aefc7806ad",
+   "terminated": 68,
+   "terminated_by_disp": {
+    "0": 3,
+    "12": 4,
+    "13": 22,
+    "14": 14,
+    "17": 1,
+    "18": 1,
+    "2": 3,
+    "20": 1,
+    "3": 9,
+    "5": 5,
+    "6": 3,
+    "7": 1,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 52,
+    "judgment": 13,
+    "transferred_or_remanded": 3
+   }
+  },
+  "NC": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "c9171e36f3aa365f",
+    "properties": 3,
+    "property_ids_fingerprint": "d87e6d9cc4c49d8c"
+   },
+   "defendant_names_not_org": 116,
+   "defendant_names_org": 198,
+   "distinct_dockets": 312,
+   "distinct_org_defendant_keys": 181,
+   "fha_section_cited": 94,
+   "filed_on_or_after_2016_10_01": 92,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 11,
+   "gov_plaintiff": 19,
+   "gov_plaintiff_by_disp": {
+    "13": 7,
+    "14": 2,
+    "17": 1,
+    "18": 2,
+    "4": 1,
+    "5": 4,
+    "6": 1,
+    "7": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "defendant": 1,
+    "missing": 3,
+    "plaintiff": 4,
+    "unknown": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 19,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 1,
+    "property_ids_fingerprint": "c2dce4eefb75c334"
+   },
+   "judgment_for": {
+    "both": 4,
+    "defendant": 63,
+    "missing": 5,
+    "plaintiff": 15,
+    "unknown": 7
+   },
+   "org_defendants_fingerprint": "efa50833d44b3f5a",
+   "pending": 20,
+   "pending_termdate_placeholder_1900": 20,
+   "plaintiff_names_not_org": 277,
+   "plaintiff_names_org": 37,
+   "properties": 911,
+   "records": 314,
+   "records_with_docket_carried": 40,
+   "row_ids_fingerprint": "c1b4c90b9666e1d1",
+   "terminated": 294,
+   "terminated_by_disp": {
+    "0": 3,
+    "1": 5,
+    "11": 1,
+    "12": 50,
+    "13": 70,
+    "14": 55,
+    "17": 16,
+    "18": 2,
+    "2": 7,
+    "3": 9,
+    "4": 1,
+    "5": 12,
+    "6": 58,
+    "7": 3,
+    "9": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 191,
+    "judgment": 94,
+    "transferred_or_remanded": 9
+   }
+  },
+  "ND": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 23,
+   "defendant_names_org": 19,
+   "distinct_dockets": 41,
+   "distinct_org_defendant_keys": 18,
+   "fha_section_cited": 28,
+   "filed_on_or_after_2016_10_01": 6,
+   "filed_years": [
+    "1988",
+    "2025"
+   ],
+   "gov_defendant": 0,
+   "gov_plaintiff": 12,
+   "gov_plaintiff_by_disp": {
+    "13": 7,
+    "18": 1,
+    "5": 3,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "missing": 1,
+    "plaintiff": 3,
+    "unknown": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 12,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 2,
+    "missing": 1,
+    "plaintiff": 7,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "565790d3fbb5ffa5",
+   "pending": 0,
+   "pending_termdate_placeholder_1900": 0,
+   "plaintiff_names_not_org": 20,
+   "plaintiff_names_org": 22,
+   "properties": 103,
+   "records": 42,
+   "records_with_docket_carried": 22,
+   "row_ids_fingerprint": "d679dcf0ee2f3a2e",
+   "terminated": 42,
+   "terminated_by_disp": {
+    "0": 1,
+    "12": 5,
+    "13": 19,
+    "14": 2,
+    "17": 3,
+    "18": 1,
+    "2": 1,
+    "5": 7,
+    "6": 1,
+    "9": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 27,
+    "judgment": 14,
+    "transferred_or_remanded": 1
+   }
+  },
+  "NE": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 1,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "f788754ecf82b3eb",
+    "properties": 1,
+    "property_ids_fingerprint": "65af9d56c561cd97"
+   },
+   "defendant_names_not_org": 81,
+   "defendant_names_org": 89,
+   "distinct_dockets": 164,
+   "distinct_org_defendant_keys": 69,
+   "fha_section_cited": 51,
+   "filed_on_or_after_2016_10_01": 24,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 3,
+   "gov_plaintiff": 6,
+   "gov_plaintiff_by_disp": {
+    "13": 4,
+    "18": 1,
+    "5": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "missing": 1,
+    "plaintiff": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 6,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 24,
+    "missing": 18,
+    "plaintiff": 11
+   },
+   "org_defendants_fingerprint": "2fb2e9888c78deff",
+   "pending": 7,
+   "pending_termdate_placeholder_1900": 7,
+   "plaintiff_names_not_org": 158,
+   "plaintiff_names_org": 12,
+   "properties": 213,
+   "records": 170,
+   "records_with_docket_carried": 12,
+   "row_ids_fingerprint": "5f9d1b000a809897",
+   "terminated": 163,
+   "terminated_by_disp": {
+    "1": 1,
+    "12": 18,
+    "13": 64,
+    "14": 18,
+    "16": 2,
+    "17": 2,
+    "18": 1,
+    "2": 3,
+    "3": 4,
+    "4": 2,
+    "5": 8,
+    "6": 34,
+    "7": 4,
+    "9": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 107,
+    "judgment": 55,
+    "transferred_or_remanded": 1
+   }
+  },
+  "NH": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 1,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "f80ee8f994fad0a2",
+    "properties": 1,
+    "property_ids_fingerprint": "225784b2549bd6fe"
+   },
+   "defendant_names_not_org": 37,
+   "defendant_names_org": 26,
+   "distinct_dockets": 61,
+   "distinct_org_defendant_keys": 24,
+   "fha_section_cited": 24,
+   "filed_on_or_after_2016_10_01": 16,
+   "filed_years": [
+    "1989",
+    "2026"
+   ],
+   "gov_defendant": 4,
+   "gov_plaintiff": 19,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 3,
+    "18": 1,
+    "5": 11,
+    "6": 1,
+    "7": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 4,
+    "missing": 1,
+    "plaintiff": 8,
+    "unknown": 1
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 18,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 6,
+    "defendant": 8,
+    "missing": 2,
+    "plaintiff": 11,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "ac4602aa02849b24",
+   "pending": 3,
+   "pending_termdate_placeholder_1900": 3,
+   "plaintiff_names_not_org": 40,
+   "plaintiff_names_org": 23,
+   "properties": 241,
+   "records": 63,
+   "records_with_docket_carried": 23,
+   "row_ids_fingerprint": "f852d55668b84739",
+   "terminated": 60,
+   "terminated_by_disp": {
+    "0": 1,
+    "1": 3,
+    "12": 10,
+    "13": 14,
+    "17": 3,
+    "18": 2,
+    "3": 4,
+    "5": 15,
+    "6": 6,
+    "7": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 28,
+    "judgment": 28,
+    "transferred_or_remanded": 4
+   }
+  },
+  "NJ": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "335a679f7faee064"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 0,
+    "court_records": 3,
+    "names": 2,
+    "names_fingerprint": "4950b9266b9fb9b2",
+    "properties": 10,
+    "property_ids_fingerprint": "540090d346d55952"
+   },
+   "defendant_names_not_org": 351,
+   "defendant_names_org": 446,
+   "distinct_dockets": 714,
+   "distinct_org_defendant_keys": 352,
+   "fha_section_cited": 301,
+   "filed_on_or_after_2016_10_01": 195,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 36,
+   "gov_plaintiff": 46,
+   "gov_plaintiff_by_disp": {
+    "13": 23,
+    "14": 1,
+    "18": 3,
+    "4": 1,
+    "5": 10,
+    "6": 4,
+    "9": 3
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "defendant": 3,
+    "missing": 5,
+    "plaintiff": 11
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 45,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 3,
+    "defendant": 100,
+    "missing": 45,
+    "plaintiff": 37,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "deecb596265aa325",
+   "pending": 18,
+   "pending_termdate_placeholder_1900": 18,
+   "plaintiff_names_not_org": 663,
+   "plaintiff_names_org": 134,
+   "properties": 682,
+   "records": 797,
+   "records_with_docket_carried": 136,
+   "row_ids_fingerprint": "44266bc8669502b4",
+   "terminated": 779,
+   "terminated_by_disp": {
+    "0": 2,
+    "1": 21,
+    "12": 51,
+    "13": 375,
+    "14": 55,
+    "17": 2,
+    "18": 38,
+    "2": 63,
+    "3": 26,
+    "4": 3,
+    "5": 18,
+    "6": 115,
+    "7": 1,
+    "9": 9
+   },
+   "terminated_by_group": {
+    "dismissal": 570,
+    "judgment": 186,
+    "transferred_or_remanded": 23
+   }
+  },
+  "NM": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 66,
+   "defendant_names_org": 38,
+   "distinct_dockets": 102,
+   "distinct_org_defendant_keys": 35,
+   "fha_section_cited": 46,
+   "filed_on_or_after_2016_10_01": 22,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 1,
+   "gov_plaintiff": 18,
+   "gov_plaintiff_by_disp": {
+    "12": 2,
+    "13": 4,
+    "4": 1,
+    "5": 9,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "plaintiff": 9,
+    "unknown": 2
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 17,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 3,
+    "defendant": 6,
+    "missing": 3,
+    "plaintiff": 12,
+    "unknown": 3
+   },
+   "org_defendants_fingerprint": "dacfaaa5ffe54ff7",
+   "pending": 3,
+   "pending_termdate_placeholder_1900": 3,
+   "plaintiff_names_not_org": 73,
+   "plaintiff_names_org": 31,
+   "properties": 135,
+   "records": 104,
+   "records_with_docket_carried": 32,
+   "row_ids_fingerprint": "9bc77c51a67e03da",
+   "terminated": 101,
+   "terminated_by_disp": {
+    "0": 1,
+    "1": 4,
+    "12": 9,
+    "13": 48,
+    "14": 9,
+    "17": 1,
+    "18": 3,
+    "2": 2,
+    "3": 1,
+    "4": 3,
+    "5": 12,
+    "6": 4,
+    "7": 2,
+    "8": 1,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 69,
+    "judgment": 27,
+    "transferred_or_remanded": 5
+   }
+  },
+  "NV": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 126,
+   "defendant_names_org": 157,
+   "distinct_dockets": 277,
+   "distinct_org_defendant_keys": 146,
+   "fha_section_cited": 93,
+   "filed_on_or_after_2016_10_01": 90,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 8,
+   "gov_plaintiff": 39,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "12": 3,
+    "13": 8,
+    "14": 5,
+    "18": 1,
+    "2": 3,
+    "5": 17,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "defendant": 1,
+    "missing": 3,
+    "plaintiff": 11,
+    "unknown": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 39,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 7,
+    "defendant": 25,
+    "missing": 11,
+    "plaintiff": 21,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "8b1f23c63e476c0e",
+   "pending": 34,
+   "pending_termdate_placeholder_1900": 34,
+   "plaintiff_names_not_org": 232,
+   "plaintiff_names_org": 51,
+   "properties": 65,
+   "records": 283,
+   "records_with_docket_carried": 53,
+   "row_ids_fingerprint": "d4268a71fe0ca3a0",
+   "terminated": 249,
+   "terminated_by_disp": {
+    "0": 5,
+    "1": 9,
+    "12": 26,
+    "13": 61,
+    "14": 62,
+    "17": 12,
+    "18": 5,
+    "2": 16,
+    "3": 4,
+    "4": 2,
+    "5": 25,
+    "6": 20,
+    "7": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 169,
+    "judgment": 66,
+    "transferred_or_remanded": 14
+   }
+  },
+  "NY": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 6,
+    "as_owner_name": 1,
+    "court_records": 8,
+    "names": 7,
+    "names_fingerprint": "269718212db9863a",
+    "properties": 36,
+    "property_ids_fingerprint": "5a65be8936ca57fd"
+   },
+   "defendant_names_not_org": 973,
+   "defendant_names_org": 1399,
+   "distinct_dockets": 2280,
+   "distinct_org_defendant_keys": 1182,
+   "fha_section_cited": 920,
+   "filed_on_or_after_2016_10_01": 581,
+   "filed_years": [
+    "1981",
+    "2026"
+   ],
+   "gov_defendant": 66,
+   "gov_plaintiff": 130,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "12": 12,
+    "13": 48,
+    "14": 22,
+    "17": 12,
+    "18": 1,
+    "2": 1,
+    "4": 1,
+    "5": 25,
+    "6": 3
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 3,
+    "defendant": 5,
+    "missing": 3,
+    "plaintiff": 30,
+    "unknown": 1
+   },
+   "gov_plaintiff_pending": 4,
+   "gov_plaintiff_terminated": 126,
+   "hud_name_equal_excluded_org": {
+    "names": 2,
+    "names_fingerprint": "91a2e1881c1fc06a",
+    "properties": 3,
+    "property_ids_fingerprint": "5035e551600941e0"
+   },
+   "judgment_for": {
+    "both": 22,
+    "defendant": 351,
+    "missing": 45,
+    "plaintiff": 101,
+    "unknown": 7
+   },
+   "org_defendants_fingerprint": "86e181ff5869c925",
+   "pending": 116,
+   "pending_termdate_placeholder_1900": 116,
+   "plaintiff_names_not_org": 1892,
+   "plaintiff_names_org": 480,
+   "properties": 1341,
+   "records": 2372,
+   "records_with_docket_carried": 489,
+   "row_ids_fingerprint": "125693a1177cf091",
+   "terminated": 2256,
+   "terminated_by_disp": {
+    "0": 41,
+    "1": 25,
+    "11": 1,
+    "12": 311,
+    "13": 797,
+    "14": 464,
+    "15": 2,
+    "16": 3,
+    "17": 200,
+    "18": 11,
+    "2": 66,
+    "3": 25,
+    "4": 10,
+    "5": 59,
+    "6": 190,
+    "7": 39,
+    "8": 3,
+    "9": 9
+   },
+   "terminated_by_group": {
+    "dismissal": 1663,
+    "judgment": 526,
+    "transferred_or_remanded": 67
+   }
+  },
+  "OH": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 6,
+    "as_owner_name": 5,
+    "court_records": 9,
+    "names": 9,
+    "names_fingerprint": "3688fa73bc2210b7",
+    "properties": 73,
+    "property_ids_fingerprint": "60808dbbda96861a"
+   },
+   "defendant_names_not_org": 633,
+   "defendant_names_org": 524,
+   "distinct_dockets": 1122,
+   "distinct_org_defendant_keys": 464,
+   "fha_section_cited": 538,
+   "filed_on_or_after_2016_10_01": 195,
+   "filed_years": [
+    "1982",
+    "2026"
+   ],
+   "gov_defendant": 18,
+   "gov_plaintiff": 71,
+   "gov_plaintiff_by_disp": {
+    "12": 2,
+    "13": 13,
+    "14": 11,
+    "17": 1,
+    "18": 2,
+    "5": 37,
+    "6": 3,
+    "7": 1,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 8,
+    "defendant": 6,
+    "missing": 1,
+    "plaintiff": 24,
+    "unknown": 6
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 71,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 49,
+    "property_ids_fingerprint": "08e48ab6b4b2a14f"
+   },
+   "judgment_for": {
+    "both": 17,
+    "defendant": 126,
+    "missing": 30,
+    "plaintiff": 100,
+    "unknown": 14
+   },
+   "org_defendants_fingerprint": "408ae619de8f0e07",
+   "pending": 34,
+   "pending_termdate_placeholder_1900": 34,
+   "plaintiff_names_not_org": 901,
+   "plaintiff_names_org": 256,
+   "properties": 1385,
+   "records": 1157,
+   "records_with_docket_carried": 260,
+   "row_ids_fingerprint": "c708d46914c4dd43",
+   "terminated": 1123,
+   "terminated_by_disp": {
+    "0": 11,
+    "1": 24,
+    "10": 1,
+    "12": 120,
+    "13": 424,
+    "14": 215,
+    "16": 3,
+    "17": 28,
+    "18": 8,
+    "2": 22,
+    "3": 19,
+    "4": 12,
+    "5": 88,
+    "6": 103,
+    "7": 30,
+    "8": 3,
+    "9": 12
+   },
+   "terminated_by_group": {
+    "dismissal": 800,
+    "judgment": 287,
+    "transferred_or_remanded": 36
+   }
+  },
+  "OK": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "84031b5e5d6a4631",
+    "properties": 5,
+    "property_ids_fingerprint": "d4983c3ff805470e"
+   },
+   "defendant_names_not_org": 92,
+   "defendant_names_org": 94,
+   "distinct_dockets": 178,
+   "distinct_org_defendant_keys": 79,
+   "fha_section_cited": 72,
+   "filed_on_or_after_2016_10_01": 76,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 7,
+   "gov_plaintiff": 16,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 9,
+    "14": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 1,
+    "plaintiff": 2
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 15,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 25,
+    "missing": 3,
+    "plaintiff": 7,
+    "unknown": 5
+   },
+   "org_defendants_fingerprint": "776570c111df01b6",
+   "pending": 11,
+   "pending_termdate_placeholder_1900": 11,
+   "plaintiff_names_not_org": 154,
+   "plaintiff_names_org": 32,
+   "properties": 262,
+   "records": 186,
+   "records_with_docket_carried": 35,
+   "row_ids_fingerprint": "ecfa3d73d07eb2ee",
+   "terminated": 175,
+   "terminated_by_disp": {
+    "0": 3,
+    "1": 12,
+    "12": 22,
+    "13": 56,
+    "14": 29,
+    "16": 1,
+    "17": 10,
+    "18": 1,
+    "2": 4,
+    "3": 7,
+    "4": 1,
+    "5": 2,
+    "6": 21,
+    "7": 5,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 118,
+    "judgment": 42,
+    "transferred_or_remanded": 15
+   }
+  },
+  "OR": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 2,
+    "names_fingerprint": "447cf78ed52e59dc",
+    "properties": 8,
+    "property_ids_fingerprint": "a051d13546982ead"
+   },
+   "defendant_names_not_org": 235,
+   "defendant_names_org": 164,
+   "distinct_dockets": 397,
+   "distinct_org_defendant_keys": 146,
+   "fha_section_cited": 214,
+   "filed_on_or_after_2016_10_01": 104,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 12,
+   "gov_plaintiff": 35,
+   "gov_plaintiff_by_disp": {
+    "1": 1,
+    "12": 3,
+    "13": 12,
+    "14": 1,
+    "17": 3,
+    "5": 14,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 4,
+    "defendant": 1,
+    "missing": 1,
+    "plaintiff": 12
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 35,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 25,
+    "defendant": 47,
+    "missing": 8,
+    "plaintiff": 28,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "fca9ae1da6d99f07",
+   "pending": 15,
+   "pending_termdate_placeholder_1900": 15,
+   "plaintiff_names_not_org": 347,
+   "plaintiff_names_org": 52,
+   "properties": 328,
+   "records": 399,
+   "records_with_docket_carried": 54,
+   "row_ids_fingerprint": "0011870cb49a92f1",
+   "terminated": 384,
+   "terminated_by_disp": {
+    "0": 2,
+    "1": 14,
+    "12": 71,
+    "13": 133,
+    "14": 23,
+    "17": 37,
+    "2": 20,
+    "3": 11,
+    "4": 2,
+    "5": 23,
+    "6": 37,
+    "7": 8,
+    "9": 3
+   },
+   "terminated_by_group": {
+    "dismissal": 258,
+    "judgment": 110,
+    "transferred_or_remanded": 16
+   }
+  },
+  "PA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 3,
+    "as_owner_name": 0,
+    "court_records": 3,
+    "names": 3,
+    "names_fingerprint": "722f9c692c5b7ff4",
+    "properties": 27,
+    "property_ids_fingerprint": "948d123519699bc3"
+   },
+   "defendant_names_not_org": 556,
+   "defendant_names_org": 715,
+   "distinct_dockets": 1137,
+   "distinct_org_defendant_keys": 534,
+   "fha_section_cited": 456,
+   "filed_on_or_after_2016_10_01": 297,
+   "filed_years": [
+    "1984",
+    "2026"
+   ],
+   "gov_defendant": 45,
+   "gov_plaintiff": 72,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "1": 1,
+    "12": 2,
+    "13": 26,
+    "14": 10,
+    "18": 8,
+    "3": 1,
+    "5": 13,
+    "6": 4,
+    "7": 2,
+    "9": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 4,
+    "defendant": 3,
+    "missing": 8,
+    "plaintiff": 14
+   },
+   "gov_plaintiff_pending": 2,
+   "gov_plaintiff_terminated": 70,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 4,
+    "property_ids_fingerprint": "5502c5303e3b90be"
+   },
+   "judgment_for": {
+    "both": 7,
+    "defendant": 98,
+    "missing": 74,
+    "plaintiff": 73
+   },
+   "org_defendants_fingerprint": "2e24847aa32daeb0",
+   "pending": 38,
+   "pending_termdate_placeholder_1900": 38,
+   "plaintiff_names_not_org": 1079,
+   "plaintiff_names_org": 192,
+   "properties": 1047,
+   "records": 1271,
+   "records_with_docket_carried": 195,
+   "row_ids_fingerprint": "557ce5400c825d80",
+   "terminated": 1233,
+   "terminated_by_disp": {
+    "0": 13,
+    "1": 21,
+    "10": 1,
+    "12": 111,
+    "13": 586,
+    "14": 187,
+    "15": 2,
+    "16": 2,
+    "17": 5,
+    "18": 67,
+    "2": 27,
+    "3": 35,
+    "4": 13,
+    "5": 44,
+    "6": 89,
+    "7": 19,
+    "8": 2,
+    "9": 9
+   },
+   "terminated_by_group": {
+    "dismissal": 946,
+    "judgment": 252,
+    "transferred_or_remanded": 35
+   }
+  },
+  "PR": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 0,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "99c286674b2e6f25",
+    "properties": 9,
+    "property_ids_fingerprint": "db33238314af0e24"
+   },
+   "defendant_names_not_org": 35,
+   "defendant_names_org": 33,
+   "distinct_dockets": 65,
+   "distinct_org_defendant_keys": 31,
+   "fha_section_cited": 16,
+   "filed_on_or_after_2016_10_01": 12,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 6,
+   "gov_plaintiff": 7,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 2,
+    "14": 2,
+    "18": 1,
+    "5": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "missing": 1,
+    "plaintiff": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 7,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 7,
+    "missing": 3,
+    "plaintiff": 5
+   },
+   "org_defendants_fingerprint": "d950beb04911f56d",
+   "pending": 2,
+   "pending_termdate_placeholder_1900": 2,
+   "plaintiff_names_not_org": 60,
+   "plaintiff_names_org": 8,
+   "properties": 196,
+   "records": 68,
+   "records_with_docket_carried": 9,
+   "row_ids_fingerprint": "19b8a2f808971a90",
+   "terminated": 66,
+   "terminated_by_disp": {
+    "0": 4,
+    "1": 2,
+    "12": 11,
+    "13": 11,
+    "14": 14,
+    "17": 1,
+    "18": 1,
+    "2": 5,
+    "3": 4,
+    "5": 2,
+    "6": 8,
+    "7": 2,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 45,
+    "judgment": 15,
+    "transferred_or_remanded": 6
+   }
+  },
+  "RI": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 35,
+   "defendant_names_org": 51,
+   "distinct_dockets": 84,
+   "distinct_org_defendant_keys": 46,
+   "fha_section_cited": 16,
+   "filed_on_or_after_2016_10_01": 35,
+   "filed_years": [
+    "1988",
+    "2025"
+   ],
+   "gov_defendant": 13,
+   "gov_plaintiff": 5,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 1,
+    "14": 2,
+    "5": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "plaintiff": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 5,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 9,
+    "plaintiff": 2
+   },
+   "org_defendants_fingerprint": "21e175889177f553",
+   "pending": 3,
+   "pending_termdate_placeholder_1900": 3,
+   "plaintiff_names_not_org": 73,
+   "plaintiff_names_org": 13,
+   "properties": 250,
+   "records": 86,
+   "records_with_docket_carried": 14,
+   "row_ids_fingerprint": "dc113683332591d8",
+   "terminated": 83,
+   "terminated_by_disp": {
+    "0": 4,
+    "1": 4,
+    "12": 15,
+    "13": 23,
+    "14": 14,
+    "17": 2,
+    "2": 6,
+    "3": 6,
+    "5": 3,
+    "6": 5,
+    "7": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 64,
+    "judgment": 11,
+    "transferred_or_remanded": 8
+   }
+  },
+  "SC": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 2,
+    "names_fingerprint": "588cba2ff9975964",
+    "properties": 5,
+    "property_ids_fingerprint": "5f5ebaa1b804c9ee"
+   },
+   "defendant_names_not_org": 70,
+   "defendant_names_org": 75,
+   "distinct_dockets": 143,
+   "distinct_org_defendant_keys": 65,
+   "fha_section_cited": 44,
+   "filed_on_or_after_2016_10_01": 40,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 0,
+   "gov_plaintiff": 9,
+   "gov_plaintiff_by_disp": {
+    "12": 2,
+    "13": 2,
+    "14": 3,
+    "18": 1,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 1,
+    "missing": 1
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 9,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "defendant": 19,
+    "missing": 7,
+    "plaintiff": 3,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "69635a29842c0a98",
+   "pending": 8,
+   "pending_termdate_placeholder_1900": 8,
+   "plaintiff_names_not_org": 125,
+   "plaintiff_names_org": 20,
+   "properties": 402,
+   "records": 145,
+   "records_with_docket_carried": 20,
+   "row_ids_fingerprint": "7ba87802ce215625",
+   "terminated": 137,
+   "terminated_by_disp": {
+    "1": 7,
+    "10": 1,
+    "12": 19,
+    "13": 50,
+    "14": 26,
+    "17": 7,
+    "18": 2,
+    "2": 2,
+    "3": 2,
+    "4": 1,
+    "5": 3,
+    "6": 13,
+    "7": 3,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 99,
+    "judgment": 30,
+    "transferred_or_remanded": 8
+   }
+  },
+  "SD": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 24,
+   "defendant_names_org": 21,
+   "distinct_dockets": 45,
+   "distinct_org_defendant_keys": 21,
+   "fha_section_cited": 24,
+   "filed_on_or_after_2016_10_01": 15,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 2,
+   "gov_plaintiff": 16,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 7,
+    "14": 2,
+    "18": 1,
+    "5": 5
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "defendant": 1,
+    "missing": 1,
+    "plaintiff": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 16,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 9,
+    "missing": 2,
+    "plaintiff": 3,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "d38500383118ca42",
+   "pending": 2,
+   "pending_termdate_placeholder_1900": 2,
+   "plaintiff_names_not_org": 23,
+   "plaintiff_names_org": 22,
+   "properties": 187,
+   "records": 45,
+   "records_with_docket_carried": 22,
+   "row_ids_fingerprint": "e0739cd6209e2630",
+   "terminated": 43,
+   "terminated_by_disp": {
+    "12": 2,
+    "13": 11,
+    "14": 7,
+    "17": 3,
+    "18": 1,
+    "2": 2,
+    "3": 3,
+    "5": 6,
+    "6": 8
+   },
+   "terminated_by_group": {
+    "dismissal": 25,
+    "judgment": 18
+   }
+  },
+  "TN": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 0,
+    "court_records": 2,
+    "names": 2,
+    "names_fingerprint": "8194653ad8f212e3",
+    "properties": 14,
+    "property_ids_fingerprint": "afd3614879769a4a"
+   },
+   "defendant_names_not_org": 187,
+   "defendant_names_org": 240,
+   "distinct_dockets": 413,
+   "distinct_org_defendant_keys": 215,
+   "fha_section_cited": 204,
+   "filed_on_or_after_2016_10_01": 154,
+   "filed_years": [
+    "1983",
+    "2026"
+   ],
+   "gov_defendant": 10,
+   "gov_plaintiff": 14,
+   "gov_plaintiff_by_disp": {
+    "0": 1,
+    "12": 1,
+    "13": 6,
+    "18": 1,
+    "2": 1,
+    "5": 4
+   },
+   "gov_plaintiff_judgment_for": {
+    "missing": 1,
+    "plaintiff": 2,
+    "unknown": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 14,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 1,
+    "property_ids_fingerprint": "8d4226a615ef9603"
+   },
+   "judgment_for": {
+    "both": 2,
+    "defendant": 42,
+    "missing": 14,
+    "plaintiff": 10,
+    "unknown": 6
+   },
+   "org_defendants_fingerprint": "cc938b41fb114bc9",
+   "pending": 32,
+   "pending_termdate_placeholder_1900": 32,
+   "plaintiff_names_not_org": 391,
+   "plaintiff_names_org": 36,
+   "properties": 604,
+   "records": 427,
+   "records_with_docket_carried": 36,
+   "row_ids_fingerprint": "81e95b8cf524bea1",
+   "terminated": 395,
+   "terminated_by_disp": {
+    "0": 23,
+    "1": 6,
+    "12": 45,
+    "13": 102,
+    "14": 126,
+    "16": 2,
+    "17": 8,
+    "18": 7,
+    "2": 12,
+    "3": 7,
+    "4": 1,
+    "5": 10,
+    "6": 35,
+    "7": 4,
+    "8": 1,
+    "9": 6
+   },
+   "terminated_by_group": {
+    "dismissal": 292,
+    "judgment": 74,
+    "transferred_or_remanded": 29
+   }
+  },
+  "TX": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "335a679f7faee064"
+   },
+   "court_name_hits": {
+    "as_agent_name": 3,
+    "as_owner_name": 3,
+    "court_records": 9,
+    "names": 4,
+    "names_fingerprint": "437ba83b0ef26e20",
+    "properties": 16,
+    "property_ids_fingerprint": "03c2e5a12b44ba1a"
+   },
+   "defendant_names_not_org": 500,
+   "defendant_names_org": 851,
+   "distinct_dockets": 1321,
+   "distinct_org_defendant_keys": 709,
+   "fha_section_cited": 410,
+   "filed_on_or_after_2016_10_01": 375,
+   "filed_years": [
+    "1982",
+    "2026"
+   ],
+   "gov_defendant": 61,
+   "gov_plaintiff": 45,
+   "gov_plaintiff_by_disp": {
+    "12": 2,
+    "13": 19,
+    "14": 12,
+    "17": 1,
+    "5": 6,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 2
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 2,
+    "defendant": 1,
+    "plaintiff": 9
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 45,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "c800c552eb96f0d1",
+    "properties": 1,
+    "property_ids_fingerprint": "d459cb4115a3af0e"
+   },
+   "judgment_for": {
+    "both": 16,
+    "defendant": 110,
+    "missing": 29,
+    "plaintiff": 41,
+    "unknown": 28
+   },
+   "org_defendants_fingerprint": "b5fae14bed614a92",
+   "pending": 71,
+   "pending_termdate_placeholder_1900": 71,
+   "plaintiff_names_not_org": 1145,
+   "plaintiff_names_org": 206,
+   "properties": 1005,
+   "records": 1351,
+   "records_with_docket_carried": 208,
+   "row_ids_fingerprint": "81ecfa29c42f93fe",
+   "terminated": 1280,
+   "terminated_by_disp": {
+    "0": 27,
+    "1": 38,
+    "10": 2,
+    "11": 3,
+    "12": 205,
+    "13": 375,
+    "14": 334,
+    "17": 38,
+    "18": 17,
+    "2": 49,
+    "3": 23,
+    "4": 10,
+    "5": 22,
+    "6": 113,
+    "7": 8,
+    "8": 3,
+    "9": 13
+   },
+   "terminated_by_group": {
+    "dismissal": 986,
+    "judgment": 224,
+    "transferred_or_remanded": 70
+   }
+  },
+  "UT": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 92,
+   "defendant_names_org": 86,
+   "distinct_dockets": 177,
+   "distinct_org_defendant_keys": 77,
+   "fha_section_cited": 102,
+   "filed_on_or_after_2016_10_01": 44,
+   "filed_years": [
+    "1987",
+    "2026"
+   ],
+   "gov_defendant": 4,
+   "gov_plaintiff": 4,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "5": 2,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "defendant": 1,
+    "plaintiff": 2
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 4,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 1,
+    "defendant": 13,
+    "missing": 1,
+    "plaintiff": 7,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "5c0207e1491e585a",
+   "pending": 3,
+   "pending_termdate_placeholder_1900": 3,
+   "plaintiff_names_not_org": 162,
+   "plaintiff_names_org": 16,
+   "properties": 106,
+   "records": 178,
+   "records_with_docket_carried": 16,
+   "row_ids_fingerprint": "da6ec52fc0e9c930",
+   "terminated": 175,
+   "terminated_by_disp": {
+    "0": 1,
+    "1": 6,
+    "12": 37,
+    "13": 60,
+    "14": 36,
+    "17": 6,
+    "2": 10,
+    "3": 2,
+    "4": 1,
+    "5": 3,
+    "6": 12,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 145,
+    "judgment": 23,
+    "transferred_or_remanded": 7
+   }
+  },
+  "VA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 2,
+    "as_owner_name": 2,
+    "court_records": 3,
+    "names": 3,
+    "names_fingerprint": "fb58cdfa23093d96",
+    "properties": 14,
+    "property_ids_fingerprint": "cfcf821a8f68ba4a"
+   },
+   "defendant_names_not_org": 267,
+   "defendant_names_org": 312,
+   "distinct_dockets": 563,
+   "distinct_org_defendant_keys": 283,
+   "fha_section_cited": 165,
+   "filed_on_or_after_2016_10_01": 119,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 22,
+   "gov_plaintiff": 25,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 11,
+    "14": 7,
+    "5": 2,
+    "6": 1,
+    "8": 1,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "defendant": 1,
+    "plaintiff": 3
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 24,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 3,
+    "property_ids_fingerprint": "b2bbb47ee34679d6"
+   },
+   "judgment_for": {
+    "both": 3,
+    "defendant": 52,
+    "missing": 14,
+    "plaintiff": 17,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "54a90459423af874",
+   "pending": 19,
+   "pending_termdate_placeholder_1900": 19,
+   "plaintiff_names_not_org": 534,
+   "plaintiff_names_org": 45,
+   "properties": 469,
+   "records": 579,
+   "records_with_docket_carried": 46,
+   "row_ids_fingerprint": "32b2fce72756a83a",
+   "terminated": 560,
+   "terminated_by_disp": {
+    "0": 4,
+    "1": 11,
+    "10": 2,
+    "12": 96,
+    "13": 176,
+    "14": 160,
+    "17": 15,
+    "18": 3,
+    "2": 8,
+    "3": 15,
+    "4": 2,
+    "5": 4,
+    "6": 38,
+    "7": 16,
+    "8": 4,
+    "9": 6
+   },
+   "terminated_by_group": {
+    "dismissal": 455,
+    "judgment": 88,
+    "transferred_or_remanded": 17
+   }
+  },
+  "VI": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 14,
+   "defendant_names_org": 15,
+   "distinct_dockets": 28,
+   "distinct_org_defendant_keys": 14,
+   "fha_section_cited": 3,
+   "filed_on_or_after_2016_10_01": 10,
+   "filed_years": [
+    "1986",
+    "2024"
+   ],
+   "gov_defendant": 2,
+   "gov_plaintiff": 2,
+   "gov_plaintiff_by_disp": {
+    "14": 1,
+    "2": 1
+   },
+   "gov_plaintiff_judgment_for": {},
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 2,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "3844647c8fe36aba",
+    "properties": 4,
+    "property_ids_fingerprint": "ccaee8a39f2baee8"
+   },
+   "judgment_for": {
+    "both": 1,
+    "defendant": 7,
+    "plaintiff": 2
+   },
+   "org_defendants_fingerprint": "984c72656c2b7c9f",
+   "pending": 0,
+   "pending_termdate_placeholder_1900": 0,
+   "plaintiff_names_not_org": 25,
+   "plaintiff_names_org": 4,
+   "properties": 20,
+   "records": 29,
+   "records_with_docket_carried": 5,
+   "row_ids_fingerprint": "899d2a2d72261ed3",
+   "terminated": 29,
+   "terminated_by_disp": {
+    "0": 2,
+    "12": 1,
+    "13": 5,
+    "14": 9,
+    "2": 1,
+    "3": 1,
+    "5": 3,
+    "6": 1,
+    "9": 6
+   },
+   "terminated_by_group": {
+    "dismissal": 17,
+    "judgment": 10,
+    "transferred_or_remanded": 2
+   }
+  },
+  "VT": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 1,
+    "as_owner_name": 1,
+    "court_records": 1,
+    "names": 1,
+    "names_fingerprint": "c9171e36f3aa365f",
+    "properties": 5,
+    "property_ids_fingerprint": "5bc60063a21af413"
+   },
+   "defendant_names_not_org": 29,
+   "defendant_names_org": 28,
+   "distinct_dockets": 56,
+   "distinct_org_defendant_keys": 25,
+   "fha_section_cited": 25,
+   "filed_on_or_after_2016_10_01": 10,
+   "filed_years": [
+    "1990",
+    "2026"
+   ],
+   "gov_defendant": 1,
+   "gov_plaintiff": 4,
+   "gov_plaintiff_by_disp": {
+    "12": 1,
+    "13": 1,
+    "5": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1
+   },
+   "gov_plaintiff_pending": 1,
+   "gov_plaintiff_terminated": 3,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 1,
+    "defendant": 4,
+    "missing": 2,
+    "plaintiff": 1
+   },
+   "org_defendants_fingerprint": "83485e60fc444e58",
+   "pending": 3,
+   "pending_termdate_placeholder_1900": 3,
+   "plaintiff_names_not_org": 52,
+   "plaintiff_names_org": 5,
+   "properties": 148,
+   "records": 57,
+   "records_with_docket_carried": 7,
+   "row_ids_fingerprint": "cd8b540d8d80a2c3",
+   "terminated": 54,
+   "terminated_by_disp": {
+    "1": 5,
+    "12": 7,
+    "13": 23,
+    "14": 8,
+    "18": 1,
+    "2": 2,
+    "3": 1,
+    "5": 3,
+    "6": 3,
+    "9": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 41,
+    "judgment": 8,
+    "transferred_or_remanded": 5
+   }
+  },
+  "WA": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 3,
+    "as_owner_name": 3,
+    "court_records": 6,
+    "names": 5,
+    "names_fingerprint": "f1909bc6d8ab9d73",
+    "properties": 58,
+    "property_ids_fingerprint": "f525f3780559a54d"
+   },
+   "defendant_names_not_org": 183,
+   "defendant_names_org": 223,
+   "distinct_dockets": 389,
+   "distinct_org_defendant_keys": 180,
+   "fha_section_cited": 162,
+   "filed_on_or_after_2016_10_01": 116,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 27,
+   "gov_plaintiff": 36,
+   "gov_plaintiff_by_disp": {
+    "13": 16,
+    "14": 8,
+    "18": 1,
+    "3": 1,
+    "5": 5,
+    "6": 1,
+    "7": 3,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 1,
+    "defendant": 1,
+    "missing": 1,
+    "plaintiff": 8
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 36,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 4,
+    "defendant": 76,
+    "missing": 20,
+    "plaintiff": 23
+   },
+   "org_defendants_fingerprint": "bf0c1cddb2884527",
+   "pending": 13,
+   "pending_termdate_placeholder_1900": 13,
+   "plaintiff_names_not_org": 351,
+   "plaintiff_names_org": 55,
+   "properties": 431,
+   "records": 406,
+   "records_with_docket_carried": 56,
+   "row_ids_fingerprint": "fb8407adad56c129",
+   "terminated": 393,
+   "terminated_by_disp": {
+    "0": 3,
+    "1": 6,
+    "12": 43,
+    "13": 113,
+    "14": 62,
+    "17": 30,
+    "18": 11,
+    "2": 31,
+    "20": 1,
+    "3": 12,
+    "5": 9,
+    "6": 60,
+    "7": 8,
+    "9": 4
+   },
+   "terminated_by_group": {
+    "dismissal": 261,
+    "judgment": 123,
+    "transferred_or_remanded": 9
+   }
+  },
+  "WI": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 4,
+    "as_owner_name": 0,
+    "court_records": 5,
+    "names": 4,
+    "names_fingerprint": "9cec6d5050cc8d44",
+    "properties": 103,
+    "property_ids_fingerprint": "f7340d41fc3b2243"
+   },
+   "defendant_names_not_org": 180,
+   "defendant_names_org": 144,
+   "distinct_dockets": 316,
+   "distinct_org_defendant_keys": 116,
+   "fha_section_cited": 101,
+   "filed_on_or_after_2016_10_01": 62,
+   "filed_years": [
+    "1986",
+    "2026"
+   ],
+   "gov_defendant": 5,
+   "gov_plaintiff": 63,
+   "gov_plaintiff_by_disp": {
+    "13": 27,
+    "14": 1,
+    "17": 3,
+    "18": 5,
+    "3": 1,
+    "5": 20,
+    "6": 3,
+    "7": 2,
+    "9": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "both": 4,
+    "defendant": 5,
+    "missing": 6,
+    "plaintiff": 19
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 63,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 7,
+    "defendant": 67,
+    "missing": 15,
+    "plaintiff": 31,
+    "unknown": 2
+   },
+   "org_defendants_fingerprint": "6fed94ad2526f8f1",
+   "pending": 8,
+   "pending_termdate_placeholder_1900": 8,
+   "plaintiff_names_not_org": 233,
+   "plaintiff_names_org": 91,
+   "properties": 649,
+   "records": 324,
+   "records_with_docket_carried": 91,
+   "row_ids_fingerprint": "a4baeca7c2be2def",
+   "terminated": 316,
+   "terminated_by_disp": {
+    "0": 1,
+    "1": 8,
+    "12": 12,
+    "13": 135,
+    "14": 17,
+    "17": 26,
+    "18": 10,
+    "2": 3,
+    "3": 18,
+    "4": 1,
+    "5": 28,
+    "6": 39,
+    "7": 13,
+    "8": 1,
+    "9": 4
+   },
+   "terminated_by_group": {
+    "dismissal": 185,
+    "judgment": 122,
+    "transferred_or_remanded": 9
+   }
+  },
+  "WV": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 36,
+   "defendant_names_org": 39,
+   "distinct_dockets": 74,
+   "distinct_org_defendant_keys": 35,
+   "fha_section_cited": 25,
+   "filed_on_or_after_2016_10_01": 14,
+   "filed_years": [
+    "1989",
+    "2025"
+   ],
+   "gov_defendant": 5,
+   "gov_plaintiff": 11,
+   "gov_plaintiff_by_disp": {
+    "13": 5,
+    "14": 2,
+    "5": 3,
+    "6": 1
+   },
+   "gov_plaintiff_judgment_for": {
+    "plaintiff": 4
+   },
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 11,
+   "hud_name_equal_excluded_org": {
+    "names": 1,
+    "names_fingerprint": "9631d5d632449118",
+    "properties": 5,
+    "property_ids_fingerprint": "fef4c7ce512f44fb"
+   },
+   "judgment_for": {
+    "defendant": 10,
+    "missing": 2,
+    "plaintiff": 6,
+    "unknown": 1
+   },
+   "org_defendants_fingerprint": "39878581c5357921",
+   "pending": 0,
+   "pending_termdate_placeholder_1900": 0,
+   "plaintiff_names_not_org": 61,
+   "plaintiff_names_org": 14,
+   "properties": 217,
+   "records": 75,
+   "records_with_docket_carried": 14,
+   "row_ids_fingerprint": "a8e769fc56cc42ca",
+   "terminated": 75,
+   "terminated_by_disp": {
+    "0": 2,
+    "1": 3,
+    "12": 3,
+    "13": 28,
+    "14": 18,
+    "17": 2,
+    "2": 1,
+    "3": 1,
+    "5": 3,
+    "6": 12,
+    "7": 2
+   },
+   "terminated_by_group": {
+    "dismissal": 51,
+    "judgment": 19,
+    "transferred_or_remanded": 5
+   }
+  },
+  "WY": {
+   "court_defendant_equal_excluded_org": {
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14"
+   },
+   "court_name_hits": {
+    "as_agent_name": 0,
+    "as_owner_name": 0,
+    "court_records": 0,
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "defendant_names_not_org": 4,
+   "defendant_names_org": 11,
+   "distinct_dockets": 15,
+   "distinct_org_defendant_keys": 8,
+   "fha_section_cited": 3,
+   "filed_on_or_after_2016_10_01": 5,
+   "filed_years": [
+    "1993",
+    "2024"
+   ],
+   "gov_defendant": 0,
+   "gov_plaintiff": 1,
+   "gov_plaintiff_by_disp": {
+    "12": 1
+   },
+   "gov_plaintiff_judgment_for": {},
+   "gov_plaintiff_pending": 0,
+   "gov_plaintiff_terminated": 1,
+   "hud_name_equal_excluded_org": {
+    "names": 0,
+    "names_fingerprint": "e3b0c44298fc1c14",
+    "properties": 0,
+    "property_ids_fingerprint": "e3b0c44298fc1c14"
+   },
+   "judgment_for": {
+    "both": 1,
+    "defendant": 3
+   },
+   "org_defendants_fingerprint": "a0c30e38bf421cd5",
+   "pending": 0,
+   "pending_termdate_placeholder_1900": 0,
+   "plaintiff_names_not_org": 13,
+   "plaintiff_names_org": 2,
+   "properties": 65,
+   "records": 15,
+   "records_with_docket_carried": 2,
+   "row_ids_fingerprint": "2fde7421afecaff5",
+   "terminated": 15,
+   "terminated_by_disp": {
+    "12": 3,
+    "13": 1,
+    "14": 5,
+    "2": 1,
+    "3": 1,
+    "5": 1,
+    "6": 2,
+    "7": 1
+   },
+   "terminated_by_group": {
+    "dismissal": 11,
+    "judgment": 4
+   }
+  }
+ }
+}
