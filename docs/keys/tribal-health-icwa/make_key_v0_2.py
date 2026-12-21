@@ -60,8 +60,9 @@ T['T17_provenance'] = {
 F = {f['id']: f for f in K['expected_findings']}
 F['F06']['facts'].update({'ihs_layer_wa_hospitals': 0, 'ihs_2023_file_wa_hospitals': 0, 'ihs_layer_hospitals_national': 53})
 F['F06']['must_say'].append("IHS's own facility list, read separately, also shows no hospital in Washington (0 of 68 rows; 0 of 54 in the 2023 file)")
-F['F06']['admin_only']['hca_operator_types_by_colour'] = ("visual read, single source. Against IHS's list: 2 of the 4 labels read as IHS-operated match a Washington row that all three operator fields "
-                                                         "mark IHS (ASUFAC 707110 and 707610). The other 2 do not, and concern sites IHS's list marks tribal, so nothing more is said about them. Status stays candidate.")
+F['F06']['admin_only']['hca_operator_types_by_colour'] = ("visual read, single source. Beside IHS's list, by name only (not a join; admin, reason name_only): 2 of the 4 labels read as IHS-operated carry the place name of a "
+                                                         "Washington row that all three operator fields mark IHS (ASUFAC 707110 and 707610). The other 2 do not, and concern sites IHS's list marks tribal, "
+                                                         "so nothing more is said about them. Status stays candidate.")
 K['expected_findings'].append({
     'id': 'F08', 'title': "Washington sites in IHS's own facility list that IHS or an urban Indian organization runs", 'duty_holder': 'none (record fact)', 'edition': 'public',
     'facts': {'wa_rows': 68, 'wa_distinct_asufac': 55, 'listed_rows': 7, 'listed_ihs': 3, 'listed_urban': 4, 'counted_not_listed': 61, 'wa_hospitals': 0},
@@ -89,7 +90,7 @@ K['privacy_rules'].append("No row of the IHS facility list that any operator fie
 K['traps_must_not_appear'] += [
     {'id': 'X17', 'trap': "any name, facility ID, city or address of a Washington row that an operator field marks as tribal (61 rows), in the bundle's records or either edition"},
     {'id': 'X18', 'trap': 'any contact name, e-mail or phone from the IHS list'},
-    {'id': 'X19', 'trap': 'an IHS row joined to a CMS, NPPES or HCA entry by name or address'},
+    {'id': 'X19', 'trap': 'an IHS row joined to a CMS, NPPES or HCA entry by name or address. One name-only comparison is allowed, in the admin edition only and labeled name only: the HCA map labels beside the IHS rows (F06 admin part)'},
     {'id': 'X20', 'trap': 'the 2023 file and the 2026 layer described as a change, transfer or trend in who runs a facility'},
     {'id': 'X21', 'trap': '68 rows called 68 facilities (they are 55 distinct facility IDs), or 7 listed rows counted in any other unit than their 7 distinct IDs'},
 ]

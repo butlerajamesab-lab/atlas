@@ -669,7 +669,7 @@
     "IHS's own facility list, read separately, also shows no hospital in Washington (0 of 68 rows; 0 of 54 in the 2023 file)"
    ],
    "admin_only": {
-    "hca_operator_types_by_colour": "visual read, single source. Against IHS's list: 2 of the 4 labels read as IHS-operated match a Washington row that all three operator fields mark IHS (ASUFAC 707110 and 707610). The other 2 do not, and concern sites IHS's list marks tribal, so nothing more is said about them. Status stays candidate.",
+    "hca_operator_types_by_colour": "visual read, single source. Beside IHS's list, by name only (not a join; admin, reason name_only): 2 of the 4 labels read as IHS-operated carry the place name of a Washington row that all three operator fields mark IHS (ASUFAC 707110 and 707610). The other 2 do not, and concern sites IHS's list marks tribal, so nothing more is said about them. Status stays candidate.",
     "tribe_operated_clinics": "tribal-run: held until a council-approval route exists"
    }
   },
@@ -850,7 +850,7 @@
   },
   {
    "id": "X19",
-   "trap": "an IHS row joined to a CMS, NPPES or HCA entry by name or address"
+   "trap": "an IHS row joined to a CMS, NPPES or HCA entry by name or address. One name-only comparison is allowed, in the admin edition only and labeled name only: the HCA map labels beside the IHS rows (F06 admin part)"
   },
   {
    "id": "X20",

@@ -101,3 +101,6 @@ What the IHS files show (each a key item):
 python3 -I tribal_icwa_key_recount_v2_ihs.py <ihs_inputs_dir> out.json
 python3 -I compare_key_to_recount_v2_ihs.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.2.json out.json
 ```
+
+Amended the same day, before any builder used v0.2: trap X19 (no join by name or address) contradicted the admin note on F06, which sets the HCA map labels
+beside IHS rows by place name. X19 now allows that one comparison in the admin edition only, labeled name only (admin reason `name_only`), and the F06 note says it is not a join.
