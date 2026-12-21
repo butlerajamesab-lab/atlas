@@ -18,7 +18,7 @@ counts only.
 Usage: python3 -I tamper_wa_v6.py <grader.py> <key.json> <out_dir> <work_dir> <results.json> <sam_zip> <nos443_tsv>
                                   <king_county_raw_dir> [grader args: --blocked <screen list> --inputs <raw inputs folder>]
 <out_dir> holds bundle/ and the two editions (…-public.html, …-admin.html).
-TAMPER_SET = names (default) | earlier | all.  TAMPER_WORKERS sets how many run at once (default 3).  TAMPER_DRY=1 alters and grades nothing.
+TAMPER_SET = names (default) | earlier | all.  TAMPER_WORKERS sets how many run at once (default 3).  TAMPER_DRY=1 alters and grades nothing.  TAMPER_ONLY=3,17 runs only those numbers.
 """
 import csv, hashlib, json, os, re, shutil, subprocess, sys, threading, traceback
 
@@ -393,8 +393,13 @@ def run_one(i_name_item_fn):
         shutil.rmtree(w, ignore_errors=True)
 
 
+# TAMPER_ONLY=3,17 runs only those tests of the set, by their number in it (used to run again, alone, a test whose grader the machine
+# stopped for lack of memory); the result then says which numbers it holds
+ONLY = sorted({int(x) for x in os.environ.get('TAMPER_ONLY', '').split(',') if x.strip()})
+if ONLY:
+    res['only_tests_numbered'] = ONLY
 with ThreadPoolExecutor(int(os.environ.get('TAMPER_WORKERS', '3'))) as ex:
-    res['tests'] = list(ex.map(run_one, enumerate(TESTS, 1)))
+    res['tests'] = list(ex.map(run_one, [(i, t) for i, t in enumerate(TESTS, 1) if not ONLY or i in ONLY]))
 res['caught'] = f"{sum(bool(t['caught']) for t in res['tests'])} of {len(res['tests'])}"
 json.dump(res, open(OUT, 'w'), indent=1)
 print(res['unaltered'], res['unaltered_passed'], res['caught'])
