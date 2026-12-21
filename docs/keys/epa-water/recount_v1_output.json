@@ -1,0 +1,366 @@
+{
+ "inputs": {
+  "ICIS_FACILITIES_WA.csv": {
+   "bytes": 3137567,
+   "sha256": "16148b22dc27222657b191e8868e99a53cdcb41926c7b3ab312d2219415e192c"
+  },
+  "ICIS_PERMITS_WA.csv": {
+   "bytes": 6945534,
+   "sha256": "7a8bcb0799b63f1e41c83532aa5a0a98c102f2f7ffb54aafd5ae5fe0475b2e97"
+  },
+  "SDWA_GEOGRAPHIC_AREAS_WA.csv": {
+   "bytes": 795483,
+   "sha256": "2f7de6c451fea25e753e54dfe4449e9733c8242457f382551e00ae4e6eb205ee"
+  },
+  "SDWA_PN_VIOLATION_ASSOC_WA.csv": {
+   "bytes": 12742,
+   "sha256": "f769f2833d5de73ddf49e4ed1063578d5b42df231bf12e53e20306d9a0460096"
+  },
+  "SDWA_PUB_WATER_SYSTEMS_WA.csv": {
+   "bytes": 2983871,
+   "sha256": "f77b0c055623e5c5d3f56850e62f37476336992d36892ed5c33fa14994d42dea"
+  },
+  "SDWA_REF_CODE_VALUES.csv": {
+   "bytes": 125792,
+   "sha256": "3dc9c4bc8488c304607e7d128ca55b0039378ca0b50b55dc157ffbb3776ba5dc"
+  },
+  "SDWA_SERVICE_AREAS_WA.csv": {
+   "bytes": 468993,
+   "sha256": "5cf36e5d251d2c9cf982fdbeb3d1d5c1b14490d09b953221aabb52891ebe821c"
+  },
+  "SDWA_VIOLATIONS_ENFORCEMENT_WA.csv": {
+   "bytes": 110768832,
+   "sha256": "f63c5e54004aa408e8f4d9010121a78a27ded251a9be6f11cb776af2e9e17af2"
+  }
+ },
+ "permits_as_of": "2026-12-20",
+ "state": "WA",
+ "values": {
+  "D01_by_primacy_code_and_type": {
+   "10|Tribal": 143,
+   "WA|State": 9789
+  },
+  "D01_submission_quarter": {
+   "2026Q3": 9932
+  },
+  "D01_systems": 9932,
+  "D02_state_active_by_owner_type": {
+   "F": 193,
+   "L": 889,
+   "P": 3336,
+   "S": 149
+  },
+  "D02_state_active_by_type": {
+   "CWS": 2309,
+   "NTNCWS": 373,
+   "TNCWS": 1885
+  },
+  "D02_state_active_mailing_state_not_state": 51,
+  "D02_state_active_population_estimates_summed": 10089470,
+  "D02_state_by_activity": {
+   "A": 4567,
+   "I": 5222
+  },
+  "D02_state_owner_type_native_american": 0,
+  "D02_state_primacy_systems": 9789,
+  "D03_distinct_violations_all_kept_systems": 193343,
+  "D03_enforcement_only_rows": 7466,
+  "D03_file_rows": 387563,
+  "D04_state_active_systems_by_health_and_status": {
+   "N|Addressed": 1,
+   "N|Archived": 46799,
+   "N|Resolved": 90202,
+   "N|Unaddressed": 114,
+   "Y|Addressed": 18,
+   "Y|Archived": 8513,
+   "Y|Resolved": 2647,
+   "Y|Unaddressed": 8
+  },
+  "D04_state_by_health_and_status": {
+   "N|Addressed": 1,
+   "N|Archived": 62550,
+   "N|Resolved": 97238,
+   "N|Unaddressed": 114,
+   "Y|Addressed": 18,
+   "Y|Archived": 10320,
+   "Y|Resolved": 2939,
+   "Y|Unaddressed": 8
+  },
+  "D04_state_health_based": 13285,
+  "D04_state_violations": 173188,
+  "D05_unaddressed_health_based_active": {
+   "by_period_begin_year": {
+    "2021": 1,
+    "2024": 1,
+    "2025": 3,
+    "2026": 3
+   },
+   "by_public_notification_tier": {
+    "2": 8
+   },
+   "by_rule_code": {
+    "121": 2,
+    "350": 6
+   },
+   "by_violation_code": {
+    "41": 2,
+    "57": 3,
+    "58": 3
+   },
+   "earliest_period_begin": "2021-03-10",
+   "every_formal_action_dated_before_period_began": 0,
+   "population_estimates_summed": 2382,
+   "system_ids": [
+    "WA5306529",
+    "WA5308330",
+    "WA5318160",
+    "WA5329441",
+    "WA5364920",
+    "WA5386075",
+    "WA5392023",
+    "WA5392024"
+   ],
+   "systems": 8,
+   "systems_by_owner_type": {
+    "L": 2,
+    "P": 6
+   },
+   "systems_by_type": {
+    "CWS": 5,
+    "NTNCWS": 3
+   },
+   "violations": 8,
+   "with_any_linked_enforcement": 0,
+   "with_formal_enforcement": 0,
+   "with_linked_public_notice_violation": 0
+  },
+  "D06_addressed_health_based_active": {
+   "by_period_begin_year": {
+    "1992": 2,
+    "2020": 8,
+    "2021": 3,
+    "2024": 2,
+    "2025": 1,
+    "2026": 2
+   },
+   "by_public_notification_tier": {
+    "2": 18
+   },
+   "by_rule_code": {
+    "121": 18
+   },
+   "by_violation_code": {
+    "41": 16,
+    "42": 2
+   },
+   "earliest_period_begin": "1992-01-01",
+   "every_formal_action_dated_before_period_began": 7,
+   "population_estimates_summed": 1968,
+   "system_ids": [
+    "WA5303799",
+    "WA5329062",
+    "WA5343290",
+    "WA5352900",
+    "WA5364300"
+   ],
+   "systems": 5,
+   "systems_by_owner_type": {
+    "L": 1,
+    "P": 3,
+    "S": 1
+   },
+   "systems_by_type": {
+    "CWS": 3,
+    "TNCWS": 2
+   },
+   "violations": 18,
+   "with_any_linked_enforcement": 18,
+   "with_formal_enforcement": 18,
+   "with_linked_public_notice_violation": 0
+  },
+  "D06_systems_in_both_groups": 0,
+  "D07_archived_health_based_active_systems": 8513,
+  "D07_archived_health_based_all_state_systems": 10320,
+  "D08_pn_assoc_rows": 111,
+  "D09_regional_active": 115,
+  "D09_regional_active_health_based_by_status": {
+   "Addressed": 1,
+   "Archived": 32,
+   "Resolved": 312,
+   "Unaddressed": 35
+  },
+  "D09_regional_active_population_estimates_summed": 103011,
+  "D09_regional_active_unaddressed_health_based_systems": 16,
+  "D09_regional_primacy_systems": 143,
+  "D09_regional_primacy_types": {
+   "Tribal": 143
+  },
+  "D10_code_meanings": {
+   "enforcement": {
+    "EFJ": "Federal issued Formal Notice of Violation",
+    "SFK": "State Bilateral Compliance Agreement signed",
+    "SFL": "State Administrative/Compliance Order without penalty issued"
+   },
+   "rule": {
+    "121": "Surface Water Treatment Rule",
+    "350": "Lead and Copper Rule"
+   },
+   "violation": {
+    "41": "Treatment Technique (SWTR and GWR)",
+    "42": "Failure to Filter (SWTR)",
+    "57": "OCCT/SOWT Study/Recommendation",
+    "58": "OCCT/SOWT Treatment Installation/Demonstration"
+   }
+  },
+  "P01_current_by_type": {
+   "APR": 129,
+   "GPC": 18349,
+   "IIU": 153,
+   "NGP": 35,
+   "NPD": 647,
+   "SNN": 2,
+   "UFT": 458
+  },
+  "P01_current_version_rows": 19773,
+  "P01_one_current_version_per_number": true,
+  "P01_permit_numbers": 19773,
+  "P01_rows": 31693,
+  "P02_by_status": {
+   "ADC": 277,
+   "EFF": 159,
+   "EXP": 11,
+   "NON": 72,
+   "TRM": 128
+  },
+  "P02_individual_permits": 647,
+  "P02_majors_by_status": {
+   "ADC": 68,
+   "EFF": 24,
+   "EXP": 2,
+   "TRM": 5
+  },
+  "P03_continued": 277,
+  "P03_continued_share_pct_1dp": 63.5,
+  "P03_continued_without_end_date": 0,
+  "P03_in_force": 436,
+  "P04_continued_5_years_or_more": 143,
+  "P04_continued_by_years_past_end": {
+   "1_to_2": 18,
+   "2_to_5": 86,
+   "5_to_10": 91,
+   "over_10": 52,
+   "under_1": 30
+  },
+  "P04_continued_majors_5_years_or_more": 26,
+  "P04_continued_majors_by_years_past_end": {
+   "1_to_2": 1,
+   "2_to_5": 34,
+   "5_to_10": 18,
+   "over_10": 8,
+   "under_1": 7
+  },
+  "P05_continued_by_facility_type_code": {
+   "COR": 6,
+   "CTG": 2,
+   "FDF": 11,
+   "MWD": 151,
+   "POF": 98,
+   "TRB": 9
+  },
+  "P05_continued_by_facility_type_indicator": {
+   "FEDERAL": 11,
+   "NON-POTW": 110,
+   "POTW": 156
+  },
+  "P05_continued_by_issuer_code": {
+   "EP6": 29,
+   "ST6": 248
+  },
+  "P05_continued_tribal_by_issuer_code": {
+   "EP6": 9
+  },
+  "P05_continued_tribal_facility_type": 9,
+  "P06_oldest_continued": [
+   {
+    "end_date": "1999-04-01",
+    "facility_type_code": "FDF",
+    "facility_type_indicator": "FEDERAL",
+    "issuer_code": "EP6",
+    "major": true,
+    "permit": "WA0002062",
+    "permit_name": "DEFENSE, NAVY"
+   },
+   {
+    "end_date": "2000-10-30",
+    "facility_type_code": "COR",
+    "facility_type_indicator": "NON-POTW",
+    "issuer_code": "EP6",
+    "major": true,
+    "permit": "WA0025721",
+    "permit_name": "DAWN MINING COMPANY"
+   },
+   {
+    "end_date": "2005-06-30",
+    "facility_type_code": "POF",
+    "facility_type_indicator": "NON-POTW",
+    "issuer_code": "ST6",
+    "major": false,
+    "permit": "WA0045420",
+    "permit_name": "Simplot Land & Livestock"
+   },
+   {
+    "end_date": "2007-03-19",
+    "facility_type_code": "POF",
+    "facility_type_indicator": "NON-POTW",
+    "issuer_code": "ST6",
+    "major": false,
+    "permit": "WA0040878",
+    "permit_name": "WDFW"
+   },
+   {
+    "end_date": "2009-05-31",
+    "facility_type_code": "POF",
+    "facility_type_indicator": "NON-POTW",
+    "issuer_code": "ST6",
+    "major": false,
+    "permit": "WA0001317",
+    "permit_name": "Teck Cominco Incorporated"
+   },
+   {
+    "end_date": "2011-06-30",
+    "facility_type_code": "POF",
+    "facility_type_indicator": "NON-POTW",
+    "issuer_code": "ST6",
+    "major": false,
+    "permit": "WA0000361",
+    "permit_name": "Safe Coast Seafoods Washington"
+   }
+  ],
+  "P07_continued_more_than_180_days": 263,
+  "P07_continued_more_than_180_days_by_issuer_code": {
+   "EP6": 27,
+   "ST6": 236
+  },
+  "P07_in_force_by_issuer_code": {
+   "EP6": 49,
+   "ST6": 387
+  },
+  "P08_effective_with_end_date_before_as_of": 0,
+  "P08_individual_term_longer_than_5_years": 2,
+  "P08_individual_with_both_dates": 575,
+  "P09_all_types_facility_state": {
+   "AK": 10,
+   "ID": 1,
+   "OR": 6,
+   "WA": 19719
+  },
+  "P09_current_without_facility_row": 37,
+  "P09_individual_facility_state": {
+   "OR": 4,
+   "WA": 643
+  },
+  "P09_individual_with_facility_row": 647,
+  "P09_individual_with_registry_id": 647,
+  "P10_wrong_count_if_highest_version_taken": 342
+ }
+}

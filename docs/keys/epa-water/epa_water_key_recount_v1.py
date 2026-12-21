@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Independent recount for the EPA water answer key (one state), from the pinned extracts.
+
+Run:  python3 -I epa_water_key_recount_v1.py <STATE> <pinned_state_dir> <permits_as_of YYYY-MM-DD> <out.json>
+
+Reads only the files extract_state_inputs_v1.py wrote. Shares no code with any builder.
+Never reads the clock: the permit as-of date is an argument (the date of EPA's ICIS-NPDES file).
+
+Counting rules (each is a trap in the key if broken):
+  * A permit's current version is VERSION_NMBR 0 (EPA's ICIS-NPDES download summary).
+  * An individual permit is PERMIT_TYPE_CODE NPD. General-permit coverage (GPC) is not counted with it.
+  * A drinking water violation is one distinct (PWSID, VIOLATION_ID). The file repeats a violation once per
+    linked enforcement action, and holds enforcement-only rows with no VIOLATION_ID: neither is a violation.
+  * A state's water systems are those with PRIMACY_AGENCY_CODE = the state. STATE_CODE is a mailing address.
+  * Systems under EPA regional primacy (PRIMACY_TYPE Tribal) are counted here and never listed.
+"""
+import collections
+import csv
+import datetime
+import hashlib
+import json
+import os
+import sys
+
+csv.field_size_limit(1 << 30)
+STATE, DIR, AS_OF, OUT = sys.argv[1].upper(), sys.argv[2], sys.argv[3], sys.argv[4]
+as_of = datetime.date.fromisoformat(AS_OF)
+
+
+def path(name):
+    return os.path.join(DIR, name)
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def read(name):
+    with open(path(name), newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def mdy(s):
+    return datetime.datetime.strptime(s, "%m/%d/%Y").date()
+
+
+def whole_years(later, earlier):
+    return later.year - earlier.year - ((later.month, later.day) < (earlier.month, earlier.day))
+
+
+def counter(it):
+    return dict(sorted(collections.Counter(it).items()))
+
+
+V, inputs = {}, {}
+files = [f"ICIS_PERMITS_{STATE}.csv", f"ICIS_FACILITIES_{STATE}.csv", f"SDWA_PUB_WATER_SYSTEMS_{STATE}.csv",
+         f"SDWA_VIOLATIONS_ENFORCEMENT_{STATE}.csv", f"SDWA_SERVICE_AREAS_{STATE}.csv",
+         f"SDWA_GEOGRAPHIC_AREAS_{STATE}.csv", f"SDWA_PN_VIOLATION_ASSOC_{STATE}.csv", "SDWA_REF_CODE_VALUES.csv"]
+for n in files:
+    inputs[n] = {"bytes": os.path.getsize(path(n)), "sha256": sha(path(n))}
+
+# ---------------------------------------------------------------- permits
+P = read(files[0])
+F = {r["NPDES_ID"]: r for r in read(files[1])}
+cur = [r for r in P if r["VERSION_NMBR"] == "0"]
+numbers = {r["EXTERNAL_PERMIT_NMBR"] for r in P}
+V["P01_rows"] = len(P)
+V["P01_permit_numbers"] = len(numbers)
+V["P01_current_version_rows"] = len(cur)
+V["P01_one_current_version_per_number"] = len(cur) == len(numbers) == len({r["EXTERNAL_PERMIT_NMBR"] for r in cur})
+V["P01_current_by_type"] = counter(r["PERMIT_TYPE_CODE"] for r in cur)
+
+npd = [r for r in cur if r["PERMIT_TYPE_CODE"] == "NPD"]
+V["P02_individual_permits"] = len(npd)
+V["P02_by_status"] = counter(r["PERMIT_STATUS_CODE"] for r in npd)
+V["P02_majors_by_status"] = counter(r["PERMIT_STATUS_CODE"] for r in npd if r["MAJOR_MINOR_STATUS_FLAG"] == "M")
+adc = [r for r in npd if r["PERMIT_STATUS_CODE"] == "ADC"]
+eff = [r for r in npd if r["PERMIT_STATUS_CODE"] == "EFF"]
+V["P03_in_force"] = len(adc) + len(eff)
+V["P03_continued"] = len(adc)
+V["P03_continued_share_pct_1dp"] = round(1000 * len(adc) / (len(adc) + len(eff))) / 10
+V["P03_continued_without_end_date"] = sum(1 for r in adc if not r["EXPIRATION_DATE"])
+
+
+def bucket(r):
+    y = whole_years(as_of, mdy(r["EXPIRATION_DATE"]))
+    return "under_1" if y < 1 else "1_to_2" if y < 2 else "2_to_5" if y < 5 else "5_to_10" if y < 10 else "over_10"
+
+
+V["P04_continued_by_years_past_end"] = counter(bucket(r) for r in adc)
+V["P04_continued_majors_by_years_past_end"] = counter(bucket(r) for r in adc if r["MAJOR_MINOR_STATUS_FLAG"] == "M")
+V["P04_continued_5_years_or_more"] = sum(1 for r in adc if bucket(r) in ("5_to_10", "over_10"))
+V["P04_continued_majors_5_years_or_more"] = sum(1 for r in adc if bucket(r) in ("5_to_10", "over_10") and r["MAJOR_MINOR_STATUS_FLAG"] == "M")
+V["P05_continued_by_issuer_code"] = counter(r["AGENCY_TYPE_CODE"] for r in adc)
+V["P05_continued_by_facility_type_indicator"] = counter(r["FACILITY_TYPE_INDICATOR"] for r in adc)
+V["P05_continued_by_facility_type_code"] = counter(F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"] for r in adc)
+V["P05_continued_tribal_facility_type"] = sum(1 for r in adc if F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"] == "TRB")
+V["P05_continued_tribal_by_issuer_code"] = counter(r["AGENCY_TYPE_CODE"] for r in adc if F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"] == "TRB")
+oldest = sorted(adc, key=lambda r: (mdy(r["EXPIRATION_DATE"]), r["EXTERNAL_PERMIT_NMBR"]))
+V["P06_oldest_continued"] = [{"permit": r["EXTERNAL_PERMIT_NMBR"], "end_date": mdy(r["EXPIRATION_DATE"]).isoformat(),
+                              "major": r["MAJOR_MINOR_STATUS_FLAG"] == "M", "issuer_code": r["AGENCY_TYPE_CODE"],
+                              "facility_type_indicator": r["FACILITY_TYPE_INDICATOR"],
+                              "facility_type_code": F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"],
+                              "permit_name": r["PERMIT_NAME"]} for r in oldest[:6]]
+# EPA's backlog definition: not reissued by 180 days after the expiration date
+late = [r for r in adc if (as_of - mdy(r["EXPIRATION_DATE"])).days > 180]
+V["P07_continued_more_than_180_days"] = len(late)
+V["P07_in_force_by_issuer_code"] = counter(r["AGENCY_TYPE_CODE"] for r in adc + eff)
+V["P07_continued_more_than_180_days_by_issuer_code"] = counter(r["AGENCY_TYPE_CODE"] for r in late)
+V["P08_effective_with_end_date_before_as_of"] = sum(1 for r in eff if r["EXPIRATION_DATE"] and mdy(r["EXPIRATION_DATE"]) < as_of)
+terms = [(mdy(r["EXPIRATION_DATE"]) - mdy(r["EFFECTIVE_DATE"])).days for r in npd if r["EXPIRATION_DATE"] and r["EFFECTIVE_DATE"]]
+V["P08_individual_with_both_dates"] = len(terms)
+V["P08_individual_term_longer_than_5_years"] = sum(1 for t in terms if t > 1827)
+V["P09_individual_with_facility_row"] = sum(1 for r in npd if r["EXTERNAL_PERMIT_NMBR"] in F)
+V["P09_individual_with_registry_id"] = sum(1 for r in npd if F.get(r["EXTERNAL_PERMIT_NMBR"], {}).get("FACILITY_UIN"))
+V["P09_individual_facility_state"] = counter(F[r["EXTERNAL_PERMIT_NMBR"]]["STATE_CODE"] for r in npd)
+V["P09_all_types_facility_state"] = counter(F[r["EXTERNAL_PERMIT_NMBR"]]["STATE_CODE"] for r in cur if r["EXTERNAL_PERMIT_NMBR"] in F)
+V["P09_current_without_facility_row"] = sum(1 for r in cur if r["EXTERNAL_PERMIT_NMBR"] not in F)
+V["P10_wrong_count_if_highest_version_taken"] = None
+by_num = collections.defaultdict(list)
+for r in P:
+    by_num[r["EXTERNAL_PERMIT_NMBR"]].append(r)
+top = [max(v, key=lambda x: int(x["VERSION_NMBR"])) for v in by_num.values()]
+V["P10_wrong_count_if_highest_version_taken"] = sum(1 for r in top if r["PERMIT_TYPE_CODE"] == "NPD" and r["PERMIT_STATUS_CODE"] == "ADC")
+
+# ---------------------------------------------------------------- drinking water
+S = {r["PWSID"]: r for r in read(files[2])}
+V["D01_systems"] = len(S)
+V["D01_submission_quarter"] = counter(r["SUBMISSIONYEARQUARTER"] for r in S.values())
+V["D01_by_primacy_code_and_type"] = counter(f'{r["PRIMACY_AGENCY_CODE"]}|{r["PRIMACY_TYPE"]}' for r in S.values())
+st = {p for p, r in S.items() if r["PRIMACY_AGENCY_CODE"] == STATE}
+st_active = {p for p in st if S[p]["PWS_ACTIVITY_CODE"] == "A"}
+V["D02_state_primacy_systems"] = len(st)
+V["D02_state_by_activity"] = counter(S[p]["PWS_ACTIVITY_CODE"] for p in st)
+V["D02_state_active_by_type"] = counter(S[p]["PWS_TYPE_CODE"] for p in st_active)
+V["D02_state_active_by_owner_type"] = counter(S[p]["OWNER_TYPE_CODE"] for p in st_active)
+V["D02_state_active_population_estimates_summed"] = sum(int(S[p]["POPULATION_SERVED_COUNT"] or 0) for p in st_active)
+V["D02_state_active_mailing_state_not_state"] = sum(1 for p in st_active if S[p]["STATE_CODE"] != STATE)
+V["D02_state_owner_type_native_american"] = sum(1 for p in st if S[p]["OWNER_TYPE_CODE"] == "N")
+
+rows = enf_only = 0
+vio = {}
+enf = collections.defaultdict(set)
+with open(path(files[3]), newline="", encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        rows += 1
+        if not r["VIOLATION_ID"]:
+            enf_only += 1
+            continue
+        k = (r["PWSID"], r["VIOLATION_ID"])
+        if k not in vio:
+            vio[k] = r
+        if r["ENFORCEMENT_ID"]:
+            enf[k].add((r["ENFORCEMENT_DATE"], r["ENFORCEMENT_ACTION_TYPE_CODE"], r["ENF_ACTION_CATEGORY"]))
+V["D03_file_rows"] = rows
+V["D03_enforcement_only_rows"] = enf_only
+V["D03_distinct_violations_all_kept_systems"] = len(vio)
+W = {k: v for k, v in vio.items() if k[0] in st}
+V["D04_state_violations"] = len(W)
+V["D04_state_health_based"] = sum(1 for v in W.values() if v["IS_HEALTH_BASED_IND"] == "Y")
+V["D04_state_by_health_and_status"] = counter(f'{v["IS_HEALTH_BASED_IND"]}|{v["VIOLATION_STATUS"]}' for v in W.values())
+A = {k: v for k, v in W.items() if k[0] in st_active}
+V["D04_state_active_systems_by_health_and_status"] = counter(f'{v["IS_HEALTH_BASED_IND"]}|{v["VIOLATION_STATUS"]}' for v in A.values())
+
+PN = {(r["PWSID"], r["RELATED_VIOLATION_ID"]) for r in read(files[6])}
+V["D08_pn_assoc_rows"] = len(read(files[6]))
+
+
+def group(status):
+    hb = {k: v for k, v in A.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == status}
+    systems = sorted({k[0] for k in hb})
+    before = 0
+    for k, v in hb.items():
+        formal = [mdy(d) for d, _, cat in enf[k] if cat == "Formal"]
+        if formal and max(formal) < mdy(v["COMPL_PER_BEGIN_DATE"]):
+            before += 1
+    return {
+        "violations": len(hb), "systems": len(systems), "system_ids": systems,
+        "population_estimates_summed": sum(int(S[p]["POPULATION_SERVED_COUNT"] or 0) for p in systems),
+        "systems_by_type": counter(S[p]["PWS_TYPE_CODE"] for p in systems),
+        "systems_by_owner_type": counter(S[p]["OWNER_TYPE_CODE"] for p in systems),
+        "by_rule_code": counter(v["RULE_CODE"] for v in hb.values()),
+        "by_violation_code": counter(v["VIOLATION_CODE"] for v in hb.values()),
+        "by_public_notification_tier": counter(v["PUBLIC_NOTIFICATION_TIER"] for v in hb.values()),
+        "by_period_begin_year": counter(v["COMPL_PER_BEGIN_DATE"][-4:] for v in hb.values()),
+        "earliest_period_begin": min(mdy(v["COMPL_PER_BEGIN_DATE"]) for v in hb.values()).isoformat() if hb else None,
+        "with_any_linked_enforcement": sum(1 for k in hb if enf[k]),
+        "with_formal_enforcement": sum(1 for k in hb if any(c == "Formal" for _, _, c in enf[k])),
+        "every_formal_action_dated_before_period_began": before,
+        "with_linked_public_notice_violation": sum(1 for k in hb if k in PN),
+    }
+
+
+V["D05_unaddressed_health_based_active"] = group("Unaddressed")
+V["D06_addressed_health_based_active"] = group("Addressed")
+V["D06_systems_in_both_groups"] = len(set(V["D05_unaddressed_health_based_active"]["system_ids"]) & set(V["D06_addressed_health_based_active"]["system_ids"]))
+V["D07_archived_health_based_active_systems"] = sum(1 for v in A.values() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Archived")
+V["D07_archived_health_based_all_state_systems"] = sum(1 for v in W.values() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Archived")
+
+# EPA regional primacy (tribal): counts only, never a list
+reg = {p for p, r in S.items() if r["PRIMACY_AGENCY_CODE"] != STATE}
+reg_active = {p for p in reg if S[p]["PWS_ACTIVITY_CODE"] == "A"}
+T = {k: v for k, v in vio.items() if k[0] in reg_active}
+V["D09_regional_primacy_systems"] = len(reg)
+V["D09_regional_primacy_types"] = counter(S[p]["PRIMACY_TYPE"] for p in reg)
+V["D09_regional_active"] = len(reg_active)
+V["D09_regional_active_population_estimates_summed"] = sum(int(S[p]["POPULATION_SERVED_COUNT"] or 0) for p in reg_active)
+V["D09_regional_active_health_based_by_status"] = counter(v["VIOLATION_STATUS"] for v in T.values() if v["IS_HEALTH_BASED_IND"] == "Y")
+V["D09_regional_active_unaddressed_health_based_systems"] = len({k[0] for k, v in T.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Unaddressed"})
+
+ref = collections.defaultdict(dict)
+for r in read("SDWA_REF_CODE_VALUES.csv"):
+    ref[r["VALUE_TYPE"]][r["VALUE_CODE"]] = r["VALUE_DESCRIPTION"]
+V["D10_code_meanings"] = {
+    "rule": {c: ref["RULE_CODE"].get(c) for c in ("121", "350")},
+    "violation": {c: ref["VIOLATION_CODE"].get(c) for c in ("41", "42", "57", "58")},
+    "enforcement": {c: ref["ENFORCEMENT_ACTION_TYPE_CODE"].get(c) for c in ("SFL", "SFK", "EFJ")},
+}
+
+with open(OUT, "w") as f:
+    json.dump({"state": STATE, "permits_as_of": AS_OF, "inputs": inputs, "values": V}, f, indent=1, sort_keys=True)
+    f.write("\n")
+print("wrote", OUT)
