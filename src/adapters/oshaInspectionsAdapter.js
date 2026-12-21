@@ -386,6 +386,120 @@ export async function ingestOshaStateHistory({
   };
 }
 
+// --- OSHA citations (OSHA_violation) as their own records ----------------
+// The inspection table carries no penalty; citations and penalties live in
+// OSHA_violation, one row per citation item, keyed by activity_nr +
+// citation_id. That table has no state field, so a state's citations are
+// drawn by its inspections' activity numbers, 100 per request (keeps the
+// address short), each batch paged to an empty page. Every field is kept
+// as DOL publishes it: no severity label is derived. delete_flag "X" means
+// DOL marks the citation deleted; the record keeps the flag.
+// Event time = issuance_date (the date the citation was issued). The same
+// source-date holds apply: missing, not a date, or after DOL's load_dt.
+export const OSHA_CITATION_SOURCE_ID = 'osha_violations';
+
+export function oshaCitationDateHold(row) {
+  const used = row?.issuance_date || '';
+  if (!used) return 'source_date_missing';
+  const eventMs = new Date(used).getTime();
+  if (Number.isNaN(eventMs)) return 'source_date_invalid';
+  const loadMs = row?.load_dt ? new Date(row.load_dt).getTime() : NaN;
+  if (Number.isFinite(loadMs) && eventMs > loadMs) return 'source_date_after_load';
+  return null;
+}
+
+export function normalizeCitation(row, { state }) {
+  const activity = row.activity_nr ?? '';
+  const citation = row.citation_id ?? '';
+  return {
+    signal_type: 'osha_citation',
+    timestamp: toIsoTimestamp(row.issuance_date),
+    spacetime: {
+      region: state ? `us_state_${state}` : 'us_federal',
+      jurisdiction: state ? `us_state_${state}` : 'us_federal',
+      state: state || '',
+    },
+    provenance: {
+      channel: 'osha',
+      source_system: 'osha_enforcement',
+      source_url: `https://www.osha.gov/pls/imis/establishment.inspection_detail?id=${activity}`,
+    },
+    payload: {
+      external_id: `osha_citation_${activity}_${citation}`,
+      activity_nr: activity,
+      citation_id: citation,
+      issuance_date: row.issuance_date ?? null,
+      state_of_inspection: state || '',
+      deleted_by_dol: row.delete_flag === 'X',
+      dol_row: row,
+    },
+  };
+}
+
+export async function fetchCitationsForInspections(activityNrs, {
+  fetchPage = fetchOshaFilteredRecords, batchSize = 100, retry = {}, onBatch = null,
+} = {}) {
+  const rows = new Map();
+  const ids = [...new Set((activityNrs || []).map((v) => Number(v)).filter((v) => Number.isSafeInteger(v)))].sort((a, b) => a - b);
+  for (let i = 0; i < ids.length; i += batchSize) {
+    const batch = ids.slice(i, i + batchSize);
+    const filter = { field: 'activity_nr', operator: 'in', value: batch };
+    const res = await fetchAllDolPages(
+      ({ limit, offset }) => withDolRetries(
+        () => fetchPage({ dataset: 'violation', filter, limit, offset, sortBy: 'citation_id', sort: 'asc' }),
+        retry,
+      ),
+      { pageSize: 10000, maxPages: 500 },
+    );
+    for (const r of res.records) rows.set(`${r.activity_nr}|${r.citation_id}`, r);
+    if (onBatch) onBatch({ batch: i / batchSize + 1, inspections: batch.length, rows: res.total });
+  }
+  return [...rows.values()];
+}
+
+export async function ingestOshaCitationHistory({
+  state = 'WA', activityNrs = null, apiBaseUrl, fetchPage, post = postSignalsToAtlas,
+  postBatchSize = 500, dryRun = false, onBatch = null,
+} = {}) {
+  let ids = activityNrs;
+  if (!ids) {
+    const drawn = await fetchAllStateInspections({ state, fetchPage });
+    ids = drawn.records.map((r) => r.activity_nr);
+  }
+  const rows = await fetchCitationsForInspections(ids, { fetchPage, onBatch });
+  const postable = [];
+  const held = [];
+  for (const row of rows) {
+    const reason = oshaCitationDateHold(row);
+    if (reason) held.push({ activity_nr: row.activity_nr ?? null, citation_id: row.citation_id ?? null, reason, issuance_date: row.issuance_date ?? null, load_dt: row.load_dt ?? null });
+    else postable.push(row);
+  }
+  const signals = postable.map((row) => normalizeCitation(row, { state }));
+  let posted = 0;
+  if (!dryRun) {
+    for (let i = 0; i < signals.length; i += postBatchSize) {
+      await post({
+        sourceId: OSHA_CITATION_SOURCE_ID,
+        jurisdictionId: `us_state_${state}`,
+        moduleHint: 'workplace_safety',
+        signals: signals.slice(i, i + postBatchSize),
+        apiBaseUrl,
+      });
+      posted += Math.min(postBatchSize, signals.length - i);
+    }
+  }
+  return {
+    state,
+    inspections_asked: ids.length,
+    citation_rows: rows.length,
+    held_count: held.length,
+    held,
+    signals_built: signals.length,
+    signals_posted: posted,
+    dry_run: dryRun,
+  };
+}
+
 export async function ingestOshaSignals({ state = 'WA', apiBaseUrl, httpGet } = {}) {
   const rows = await fetchInspectionRows({ state, httpGet });
   const { postable, held } = splitOshaInspections(rows);
@@ -412,9 +526,12 @@ export async function ingestOshaSignals({ state = 'WA', apiBaseUrl, httpGet } = 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const state = process.argv[2] || 'WA';
   const history = process.argv.includes('--all');
+  const citations = process.argv.includes('--citations');
   const dryRun = process.argv.includes('--dry-run');
   console.log(`Fetching ${history ? 'every' : 'the newest'} OSHA inspection${history ? '' : 's'} for ${state}${dryRun ? ' (dry run, nothing posted)' : ''}...`);
-  const result = history
+  const result = citations
+    ? await ingestOshaCitationHistory({ state, dryRun, onBatch: ({ batch, rows }) => { if (batch % 50 === 0) console.log(`  batch ${batch} rows ${rows}`); } })
+    : history
     ? await ingestOshaStateHistory({ state, dryRun, onPage: ({ offset, count, total }) => console.log(`  offset ${offset} rows ${count} total ${total}`) })
     : await ingestOshaSignals({ state });
   console.log(JSON.stringify({ ok: true, source: 'osha', state, result }, null, 2));

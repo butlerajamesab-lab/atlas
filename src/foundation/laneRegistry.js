@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.3.0';
+export const LANE_REGISTRY_VERSION = '1.4.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -136,7 +136,19 @@ export const LANES = Object.freeze([
     place_meaning: 'state of the inspected establishment',
     key_fields: ['activity_nr'],
     joinable_ids: [],
-    coverage_note: 'Atlas holds a partial pull (hundreds of inspections), not the national history',
+    coverage_note: 'Atlas holds a partial pull (hundreds of inspections); the full-state draw (ingestOshaStateHistory) fills a state\'s history',
+  },
+  {
+    lane_id: 'osha_citation',
+    label: 'OSHA citations and penalties',
+    streams: ['osha_violations'],
+    date_field: 'issuance_date',
+    date_meaning: 'date OSHA issued the citation',
+    place_field: 'state_of_inspection',
+    place_meaning: 'state of the inspection the citation belongs to (the citation table has no state field)',
+    key_fields: ['activity_nr', 'citation_id'],
+    joinable_ids: [],
+    coverage_note: 'Drawn by a state\'s inspection numbers; joins to the inspection lane by activity_nr, to employers by name and address only (shared detail)',
   },
   {
     lane_id: 'cfpb_complaint',
