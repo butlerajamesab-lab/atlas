@@ -69,3 +69,35 @@ G06 2026 agent list is images (OCR = admin) · G07 tribe-operated clinic finding
 ## Not changed
 
 No live database, no builder, no packet. This folder adds files only.
+
+## Key v0.2 (2026-12-21): the IHS facility list
+
+Written **before any builder code reads the IHS files**. v0.1 stays in place; v0.2 carries its items unchanged (22 groups, checked by `make_key_v0_2.py`) and adds the IHS list.
+
+Alexander, 2026-12-21 05:39 UTC: "Download anything that you need." The files were fetched on his computer with certificate checking on, because the cloud proxy
+rejects www.ihs.gov's incomplete certificate chain. 23 files with a receipt; every hash was rechecked after the copy into the project
+(project files `tribal-lane/ihs-2026-12-21/`; hashes in `pinned_inputs_ihs_sha256.txt`).
+
+| File | What it is |
+|---|---|
+| `WA_TRIBAL_HEALTH_ICWA_KEY_v0.2.json` | v0.1 plus totals T14-T17, findings F08 and F09, additions to F06, gaps G08 and G09 (G01 closed), traps X17-X21, two privacy rules. |
+| `make_key_v0_2.py` | Writes v0.2 from v0.1 and checks that every other v0.1 item is carried unchanged. The new values are typed in it. |
+| `tribal_icwa_key_recount_v2_ihs.py` | Independent recount of the IHS files. It reads the GeoJSON copy of the layer and the Excel file's raw XML. |
+| `recount_v2_ihs_output.json` | Its output. Two runs were byte-identical. It holds no tribal-run row and no contact detail. |
+| `compare_key_to_recount_v2_ihs.py` | Key against recount: **48 of 48 items match**. `compare_key_to_recount_v1.py` on the v0.2 key: 54 of 54 still match. |
+
+What the IHS files show (each a key item):
+
+- IHS's "Find Health Care" page holds no data. It embeds an ArcGIS app owned by `basemaps_IHS`, which reads one facility layer in the same ArcGIS organization. The chain page, app, web map, layer is checked from the saved files (T17).
+- The layer: 1,150 active rows, 1,076 distinct facility IDs (ASUFAC), last edited 2026-12-18 (T14). Washington: 68 rows, 55 distinct IDs, no hospital (T15), which agrees with F06.
+- A Washington row is listed only when three fields (ITU code, operated by, governance type) all say IHS or all say Urban: 3 IHS rows and 4 urban rows (F08).
+  The 61 rows that any of those fields marks as tribal are counted and never listed (Alexander's decision of 2026-12-21).
+- IHS's list disagrees with itself on who runs a site in 56 rows nationally and 4 in Washington (F09, counts only).
+- The 2023 Excel file has 1,008 rows and 54 Washington rows (T16). The two files are printed as two sets of counts, never as a change in who runs a facility (X20).
+- New gaps: no public crosswalk from ASUFAC to CCN or NPI (G08); no dated release of the live list (G09).
+- The layer carries a contact name on 313 rows. No contact detail is carried anywhere (X18).
+
+```
+python3 -I tribal_icwa_key_recount_v2_ihs.py <ihs_inputs_dir> out.json
+python3 -I compare_key_to_recount_v2_ihs.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.2.json out.json
+```

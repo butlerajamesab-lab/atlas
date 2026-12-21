@@ -1,0 +1,259 @@
+{
+ "checks": {
+  "count_endpoint_equals_rows": true,
+  "layer_json_and_geojson_same_row_count": true,
+  "layer_org_equals_experience_org": true,
+  "listed_rows_have_distinct_asufac": true,
+  "no_transfer_limit_flag": true,
+  "page_experience_equals_item": true,
+  "receipt_hashes_match": true
+ },
+ "inputs": {
+  "ITU_Health_Facilities_View_layer0_all.geojson": {
+   "bytes": 1731959,
+   "sha256": "1a5251126eb759d8ca95401a80d5926f45e38bfa41ae485dbbf2ac3ce627eda4"
+  },
+  "ITU_Health_Facilities_View_layer0_all.json": {
+   "bytes": 1696476,
+   "sha256": "4e15c469dfa739271e6c73b8a9a15e79340dc7072a78f4c919fd1e19f2bf1370"
+  },
+  "ITU_Health_Facilities_View_layer0_all.pbf": {
+   "bytes": 920929,
+   "sha256": "ace6d34f7dcdc1ffd14934d27a7ceb187a456639a711441a6ff6ac931e976204"
+  },
+  "NOTES.txt": {
+   "bytes": 9834,
+   "sha256": "49a8849ed57a5e0d2130264f6f34ee2e0e8cf0ed6bfc52501537eeffca33b0ff"
+  },
+  "RECEIPT.tsv": {
+   "bytes": 7908,
+   "sha256": "7cc6d0e9ebc130f841777ef4241eb5ae4fda8528758b07820e05909c415dece8"
+  },
+  "arcgis_experience_config.json": {
+   "bytes": 515403,
+   "sha256": "17ad7ce033b138dbe4c0641a1821d0768758faf64dba8154b80172ba482c9b9f"
+  },
+  "arcgis_experience_item.json": {
+   "bytes": 1658,
+   "sha256": "4937667163f1d50090c4bda245d614d77a2f15d4eee3bcca507952de7d17b94b"
+  },
+  "arcgis_featureserver_info.json": {
+   "bytes": 3680,
+   "sha256": "ffdabdd31ff3364c1c6329be79abcf10f6c0b6fefdf561a5c8277e1831ed8d49"
+  },
+  "arcgis_layer0_count.json": {
+   "bytes": 14,
+   "sha256": "3739bf65430a08d53202d0c78783cb6c39a17e115f558183d0bb05b5f23b0461"
+  },
+  "arcgis_layer0_info.json": {
+   "bytes": 39377,
+   "sha256": "230ff477e435e235ba1521ef00810f6a8dc0b3da145ff46ff26647c9c120ef5d"
+  },
+  "arcgis_layer_item.json": {
+   "bytes": 151,
+   "sha256": "9c0f313cfa3d399abb1dedb14f7d50ed9bc32c4bcdc87cd616e5de988e787542"
+  },
+  "arcgis_webmap_config.json": {
+   "bytes": 112165,
+   "sha256": "fcb0904e34c87ca3378b5aa5c32a4c2764f6d67f5d3e9fdb6f6a11f086e9d36d"
+  },
+  "findhealthcare.html": {
+   "bytes": 547,
+   "sha256": "46dfb12675bb58f282b362930a5da154ecafacbcaae6c64fbc459419eee53723"
+  },
+  "findhealthcaremap.html": {
+   "bytes": 547,
+   "sha256": "46dfb12675bb58f282b362930a5da154ecafacbcaae6c64fbc459419eee53723"
+  },
+  "ihs_facilities.xlsx": {
+   "bytes": 296217,
+   "sha256": "fc4eff993048e84b545a5f1da6451fde2bc18920d0a8cab8ea7d5bde057bb6d0"
+  },
+  "locations.html": {
+   "bytes": 116569,
+   "sha256": "08f690dce96eb1b23832ff2abfb94f060cbbe993c6a06aa00be704463139c94e"
+  },
+  "locations_map_params_osm.js": {
+   "bytes": 4926,
+   "sha256": "f58e73477deb945a335a89b770de0a076d1a077fbe6d4cc275f3dee114a74887"
+  },
+  "portland.html": {
+   "bytes": 69961,
+   "sha256": "d9f9d041e16d8d824b853b33bdfe04ea19744bd1e770492c69267f8b1d1593ac"
+  },
+  "portland_aboutus.html": {
+   "bytes": 71430,
+   "sha256": "e31954c282f013fc1c9662e54cd6d50b5c09b3470a85c2380d33b1c4ef84933e"
+  },
+  "portland_contactus.html": {
+   "bytes": 73445,
+   "sha256": "a0774146e35924e66537ca6313804ffc351ca9b05c18f9124156c402e549ee0c"
+  },
+  "portland_hcf_forthall.html": {
+   "bytes": 74818,
+   "sha256": "49e2141c35adbc2ff6027cc8b41181f39dac15b53f2f793d82146cf79a0ab64c"
+  },
+  "portland_hcf_warmsprings.html": {
+   "bytes": 73438,
+   "sha256": "d15f454361501bcc8d4b92720324184c5c0ab9e5c357aae6400d71612da206ec"
+  },
+  "portland_hcf_westernoregon.html": {
+   "bytes": 72563,
+   "sha256": "03d57c3e50dbb682d736f68e06dfb6547e1a56c41744a575f065333cb8222b99"
+  },
+  "portland_hcf_yakama.html": {
+   "bytes": 78347,
+   "sha256": "384479db399334ffa0437499a86f86fcdaf38a7f8357ba9dc19ddce83e9f37b2"
+  },
+  "portland_healthcarefacilities.html": {
+   "bytes": 70540,
+   "sha256": "7e2a54bcac467fe1ffe56b81a23888c0d486f5cb9e4baa974d366b5a2aafc3fb"
+  }
+ },
+ "values": {
+  "T14_ihs_layer": {
+   "any_field_tribal": 916,
+   "by_itu_code": {
+    "I": 131,
+    "N": 18,
+    "T": 905,
+    "U": 96
+   },
+   "data_last_edited": "2026-12-18",
+   "distinct_asufac": 1076,
+   "hospitals_by_itu_code": {
+    "I": 21,
+    "N": 7,
+    "T": 25
+   },
+   "layer_name": "IHS_Health_Facilities_WEB",
+   "rows": 1150,
+   "rows_with_a_contact_name": 313,
+   "states_and_territories": 37,
+   "status_filter": "STATUS = 'Active'",
+   "three_fields_agree": {
+    "IHS": 127,
+    "Non-IHS": 0,
+    "Tribal": 881,
+    "Urban": 86
+   },
+   "three_fields_disagree": 56
+  },
+  "T15_ihs_wa": {
+   "any_field_tribal": 61,
+   "by_itu_code": {
+    "I": 4,
+    "T": 60,
+    "U": 4
+   },
+   "distinct_asufac": 55,
+   "hospitals_by_itu_code": {},
+   "idaho_rows": 9,
+   "ihs_area": [
+    "PORTLAND"
+   ],
+   "listed_rows": [
+    {
+     "asufac": "707110",
+     "city": "Nespelem",
+     "facility_type": "Health Center",
+     "name_as_ihs_prints": "Nespelem Clinic",
+     "operator": "IHS"
+    },
+    {
+     "asufac": "707538",
+     "city": "Auburn",
+     "facility_type": "Dental Clinic",
+     "name_as_ihs_prints": "Muckleshoot Dental Clinic",
+     "operator": "IHS"
+    },
+    {
+     "asufac": "707610",
+     "city": "Toppenish",
+     "facility_type": "Health Center",
+     "name_as_ihs_prints": "Yakama Indian Health Clinic",
+     "operator": "IHS"
+    },
+    {
+     "asufac": "778131",
+     "city": "Spokane",
+     "facility_type": "Health Center",
+     "name_as_ihs_prints": "The Native Project",
+     "operator": "Urban"
+    },
+    {
+     "asufac": "797514",
+     "city": "Seattle",
+     "facility_type": "Health Center",
+     "name_as_ihs_prints": "Seattle Indian Health Board - International District Clinic",
+     "operator": "Urban"
+    },
+    {
+     "asufac": "797520",
+     "city": "Seattle",
+     "facility_type": "Health Center",
+     "name_as_ihs_prints": "Seattle Indian Health Board - Lake City Clinic",
+     "operator": "Urban"
+    },
+    {
+     "asufac": "797530",
+     "city": "Seattle",
+     "facility_type": "Health Center",
+     "name_as_ihs_prints": "Seattle Indian Health Board - Pioneer Square Clinic",
+     "operator": "Urban"
+    }
+   ],
+   "oregon_rows": 28,
+   "rows": 68,
+   "three_fields_agree": {
+    "IHS": 3,
+    "Non-IHS": 0,
+    "Tribal": 57,
+    "Urban": 4
+   },
+   "three_fields_disagree": 4
+  },
+  "T16_ihs_2023_file": {
+   "by_itu_code": {
+    "I": 140,
+    "T": 792,
+    "U": 76
+   },
+   "distinct_asufac": 972,
+   "hospitals_by_itu_code": {
+    "I": 21,
+    "T": 23
+   },
+   "rows": 1008,
+   "sheet": "06-08-2023",
+   "status": {
+    "A": 1006,
+    "I": 2
+   },
+   "title_cell": "IHS, Tribal, & Urban Indian Health Facilities List - Released June, 2023",
+   "wa_by_itu_code": {
+    "I": 8,
+    "T": 44,
+    "U": 2
+   },
+   "wa_hospitals": 0,
+   "wa_rows": 54
+  },
+  "T17_provenance": {
+   "experience_access": "public",
+   "experience_org": "VFLAJVozK0rtzQmT",
+   "experience_owner": "basemaps_IHS",
+   "experience_title": "IHS Find Health Care Map Application",
+   "ihs_page_embeds_experience": "81d3f6caf10544569371078979cff522",
+   "layer_named_in_web_map": [
+    [
+     "VFLAJVozK0rtzQmT",
+     "ITU_Health_Facilities_View"
+    ]
+   ],
+   "web_map_fetched": "8424d1b6e66645cf9ac6ec0e8679aed4",
+   "web_map_is_named_in_experience": true
+  },
+  "receipt_rows": 23
+ }
+}
