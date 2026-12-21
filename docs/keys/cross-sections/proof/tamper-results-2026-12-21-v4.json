@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-21",
+ "key": "US_CROSS_SECTION_EDITIONS_KEY v0.5",
+ "caught": 11,
+ "of": 11,
+ "note": "Altered copies of the version 4 build, each graded with the checker as committed (atlas ccfb1a5). 'cover_seal' fails in the re-sealed copies because the PDFs still print the original seal.",
+ "tests": [
+  {
+   "test": 1,
+   "altered": "prescriber: one index line dropped (bundle re-sealed)",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "12_index_is_the_public_party_rows",
+    "13_counts_equal_key",
+    "15_admin_spreadsheet",
+    "15_public_spreadsheet",
+    "cover_seal"
+   ]
+  },
+  {
+   "test": 2,
+   "altered": "exclusions: one exclusion type changed (re-sealed)",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "12_index_is_the_public_party_rows",
+    "14_every_entry_printed",
+    "15_admin_spreadsheet",
+    "15_public_spreadsheet",
+    "cover_seal"
+   ]
+  },
+  {
+   "test": 3,
+   "altered": "real estate: one admin row put into the index (re-sealed)",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "12_index_is_the_public_party_rows",
+    "13_counts_equal_key",
+    "13_order",
+    "13_sections",
+    "14_every_entry_printed",
+    "15_admin_spreadsheet",
+    "15_public_spreadsheet",
+    "T14_no_admin_row_in_index",
+    "cover_seal"
+   ]
+  },
+  {
+   "test": 4,
+   "altered": "management agent: first two entries swapped (re-sealed)",
+   "edition": "us-cross-section-management-agent-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "13_order",
+    "14_every_entry_printed",
+    "cover_seal"
+   ]
+  },
+  {
+   "test": 5,
+   "altered": "provider number: PDFs printed without one entry (bundle untouched)",
+   "edition": "us-cross-section-provider-number-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "14_every_entry_printed"
+   ]
+  },
+  {
+   "test": 6,
+   "altered": "money and influence: one admin row added to the public spreadsheet",
+   "edition": "us-cross-section-money-influence-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "15_public_spreadsheet",
+    "T14_public_spreadsheet_has_no_admin_row"
+   ]
+  },
+  {
+   "test": 7,
+   "altered": "prescriber: one prescriber type changed in the public spreadsheet",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "15_public_spreadsheet"
+   ]
+  },
+  {
+   "test": 8,
+   "altered": "real estate: two Section B lines folded into one entry (re-sealed)",
+   "edition": "us-cross-section-real-estate-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "12_index_is_the_public_party_rows",
+    "13_counts_equal_key",
+    "14_every_entry_printed",
+    "15_admin_spreadsheet",
+    "15_public_spreadsheet",
+    "T13_section_B_one_line_per_row",
+    "cover_seal"
+   ]
+  },
+  {
+   "test": 9,
+   "altered": "prescriber: PDFs printed without one value of one entry; the next entry prints the same value (bundle untouched)",
+   "edition": "us-cross-section-prescriber-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "14_every_entry_printed"
+   ]
+  },
+  {
+   "test": 10,
+   "altered": "exclusions: the admin spreadsheet repeats one public row and leaves another out",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "15_admin_spreadsheet"
+   ]
+  },
+  {
+   "test": 11,
+   "altered": "exclusions: one row its slice re-issued is carried with its visibility changed to admin (re-sealed); new in version 4, for the re-issue rule",
+   "edition": "us-cross-section-exclusions-2026-12-v4",
+   "caught": true,
+   "failed_checks": [
+    "04_public_has_no_admin_text",
+    "04_visibility_recomputed",
+    "10_carry_forward",
+    "15_admin_spreadsheet",
+    "T07_rows_identical",
+    "T11_no_row_dropped_unexplained",
+    "T14_public_spreadsheet_has_no_admin_row",
+    "cover_seal"
+   ]
+  }
+ ]
+}
