@@ -61,10 +61,10 @@ assert sha(f'{A}/WA_HOUSING_BUNDLE_KEY_v0.8.json') == 'dccf64ea73a0acc66ed82e083
 PR = f'{A}/names/proof'
 ta = json.load(open(f'{PR}/tamper-wa-v6-all-result.json')); t1 = json.load(open(f'{PR}/tamper-wa-v6-names-first-run.json'))
 assert all(t.get('caught') for t in ta['tests']) and ta['unaltered'] == 'all graded items pass' and ta['set'] == 'all', 'the altered-copy run missed a test'
-cf = json.load(open(f'{PR}/wa-v5-to-v6-carry-result.json')); bp = json.load(open(f'{PR}/builder-080-no-names-rule-result.json'))
+cf = json.load(open(f'{PR}/wa-v5-to-v6-carry-result.json')); bp = json.load(open(f'{PR}/builder-081-no-names-rule-result.json'))
 assert cf['result'] == bp['result'] == 'every statement holds'
 man = json.load(open(f'{W}/bundle/manifest.json')); T = {t['id']: t for t in man['totals']}
-assert man['builder']['builder_version'] == '0.8.0' and man['names_layer']['rule_document'] == WK['rule_document_v0_7']['file']
+assert man['builder']['builder_version'] == '0.8.1' and bp['builder_0_8_1_sha256'] == man['builder']['builder_sha256'] and man['names_layer']['rule_document'] == WK['rule_document_v0_7']['file']
 s43, s47, s48, s49, s50 = (T[i]['split'] for i in ('T43', 'T47', 'T48', 'T49', 'T50'))
 ds = s43['named_sellers_on_distress_marked_sales']
 sv = WK['screen_v0_8']; A8, C8 = sv['attorney_general_tenant_category'], sv['federal_court_refused_first_listed_names']
@@ -102,6 +102,14 @@ readme = [f'# Washington housing, sixth version ({FOLDER}): the people the recor
           f'The organization rule reads only the words of a name. A name it does not read is not thereby a person: a public agency or a nonprofit written with none of the rule\'s '
           f'words is refused too. So the kind is `{kind}`, and the synopsis and both editions say "No party is called a person on the rule alone". Of the {s43["by_kind"][kind]:,} '
           f"such entries, {sh['one_word']:,} are one word, {sh['with_a_digit']:,} hold a digit and {sh['with_an_ampersand']:,} hold an ampersand.", '',
+          '## A second wording fault, found after the first build and before anything was placed', '',
+          'The first build of this version (builder 0.8.0, seal `ed4c443e667d7af98747198a94fad16fee287eaf0fc71cbe3b90c70887cc98f3`, never placed) passed all 205 key items. '
+          'Reading it again showed the same kind of fault in another place: two not-shown lines of the court findings said "an individual is named" of a first-listed court '
+          'defendant, and the reader headed the admin court table "Individuals the United States sued" and used the word in three notes. The court organization rule reads '
+          'a name\'s words only, so a defendant it does not read as an organization is not shown to be a person (trap X56). The check had read only the names sections and '
+          'missed it. Fixed before placing: builder 0.8.1 restates the two lines, the reader says "first-listed defendants not read as organizations", and the check now reads '
+          'every report line, finding, gap and edition; the first build fails it. This build differs from the first only in those two lines of two findings and the files that '
+          'carry them. Every count is the same. The stream keeps its ID `fjc_443_individual_defendant_named`, which the frozen key names; an ID is not a statement about a party.', '',
           '## Choices of this layer made by the lane (in the key, Alexander\'s to reverse)', '',
           f"- {s43['counted_not_named']:,} deed entries dated before the complex existed are counted, not named: the sale may be of an earlier house on the land.",
           f"- {s48['counted']} first-listed defendants in private or other court cases are counted, not named.",
@@ -125,10 +133,10 @@ readme = [f'# Washington housing, sixth version ({FOLDER}): the people the recor
           f"{sum(1 for t in ta['tests'] if t['expected_item'].startswith(('NM_', 'SCREEN', 'BLOCKED')) or t['expected_item'] in ('X46', 'X47', 'X48', 'X49', 'X50', 'X51', 'X52', 'X53', 'X54', 'X55', 'X56', 'T45'))} "
           'aimed at the names layer. Three earlier tests are not run because the names decision reverses what they tested (an excluded individual named, a small complex '
           'named, a refused deed party printed); the file lists them.',
-          f"- `proof/tamper-results-names-first-run.json`: the first run of the names tests, {t1['caught']}. The one counted as missed was caught by another check than the one "
+          f"- `proof/tamper-results-names-first-run.json`: the first run of the names tests, on the first build, {t1['caught']}. The one counted as missed was caught by another check than the one "
           'it was aimed at (the total\'s own item); the test was re-aimed and one was added, before the full run above.',
           '- `proof/carry-forward.json`: every v5 item compared with v6.',
-          f"- `proof/builder-switch.json`: without the rule document among its inputs, builder 0.8.0 writes the fifth version and all {bp['jurisdictions_without_a_profile']['rebuilt']} slices byte for byte as "
+          f"- `proof/builder-switch.json`: without the rule document among its inputs, builder 0.8.1 writes the fifth version and all {bp['jurisdictions_without_a_profile']['rebuilt']} slices byte for byte as "
           'sealed, apart from its own fingerprints. So no slice was rebuilt for this version.', '',
           f"Builder build_housing_bundle.py {man['builder']['builder_version']} (sha256 in the manifest), state profile housing_state_wa.py, county module housing_county_wa_king.py, "
           'names module housing_names.py. A second build from copied inputs in another folder, with the inputs list renamed, gave the same seal.', '']
@@ -141,7 +149,7 @@ for a, b in [(f'{W}/bundle.zip', 'bundle.zip'), (f'{W}/WA-housing-readable-DRAFT
              (f'{W}/WA-housing-readable-DRAFT-v6-admin.pdf', 'WA-housing-readable-DRAFT-v6-admin.pdf'), (f'{W}/end-check-result.json', 'end-check-result.json'),
              (f'{W}/grade-result-key-v0.8.json', 'grade-result-key-v0.8.json'), (f'{PR}/tamper-wa-v6-all-result.json', 'proof/tamper-results.json'),
              (f'{PR}/tamper-wa-v6-names-first-run.json', 'proof/tamper-results-names-first-run.json'), (f'{PR}/wa-v5-to-v6-carry-result.json', 'proof/carry-forward.json'),
-             (f'{PR}/builder-080-no-names-rule-result.json', 'proof/builder-switch.json'), (f'{P}/README-wa.md', 'README.md')]:
+             (f'{PR}/builder-081-no-names-rule-result.json', 'proof/builder-switch.json'), (f'{P}/README-wa.md', 'README.md')]:
     put(a, f'{wd}/{b}')
 print('WA', FOLDER, seal[:12], flush=True)
 
