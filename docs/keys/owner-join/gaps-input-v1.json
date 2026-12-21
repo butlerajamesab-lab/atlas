@@ -1,0 +1,30 @@
+[
+ {
+  "id": "a",
+  "text": "The housing files list a city and state for a HUD owner or agent and no street, and a county deed party has no address, so a name-and-address match across lanes cannot be tested."
+ },
+ {
+  "id": "b",
+  "text": "The HUD files carry no EIN or TIN, so no official ID joins a HUD owner to a CMS owner. Elder care and housing connect only by name, which is an admin link."
+ },
+ {
+  "id": "c",
+  "text": "County deed parties and Seattle contacts are written 'last first' or 'first last' and are not reordered, so a person is matched only when both files write the name the same way."
+ },
+ {
+  "id": "d",
+  "text": "No IRS Form 990 officer or director stream is sealed, so nonprofit boards are not in."
+ },
+ {
+  "id": "e",
+  "text": "The related parties spine is not installed in the explorer yet."
+ },
+ {
+  "id": "f",
+  "text": "The housing WA v6 registry rows are not written yet (the registry has no wa-housing-2026-12-v6 row as of 2026-12-21 19:05 UTC)."
+ },
+ {
+  "id": "g",
+  "text": "The pharmacy owner-to-prescriber bridge covers Washington Part D prescribers only."
+ }
+]
