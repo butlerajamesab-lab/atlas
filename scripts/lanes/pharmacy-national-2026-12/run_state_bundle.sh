@@ -1,0 +1,22 @@
+#!/bin/bash
+# Build, replay, grade and end-check one state's pharmacy bundle.
+# Usage: run_state_bundle.sh <ST> <out_root>
+#   writes <out_root>/b/<st> (the bundle), <out_root>/g/<st>.json (grade), <out_root>/c/<st>.json (end checks) and prints one line:
+#   "<ST> seal <first 12> replay same|DIFFERENT | grade <ST> n / n | end checks n of 12, unmet [...] | size"
+# Paths: L = pharmacy-lane folder, T = export-format tools, S = this folder, K = the state key (override by environment).
+st=$1; s=$(echo $st | tr A-Z a-z); O=$2
+L=${L:-/mnt/project-files/pharmacy-lane}; T=${T:-/mnt/project-files/export-format/tools}; S=${S:-$(cd "$(dirname "$0")" && pwd)}
+K=${K:-$S/../../../docs/keys/pharmacy-lane/US_PHARMACY_STATE_BUNDLES_KEY_v0.2.json}
+rm -rf $O/b/$s $O/r/$s; mkdir -p $O/b $O/r $O/g $O/c
+python3 -I $S/build_us_pharmacy_state_bundle.py $st $L $T $O/b/$s > $O/b/$s.log 2>&1 || { echo "$st BUILD FAIL"; tail -3 $O/b/$s.log; exit 1; }
+python3 -I $S/build_us_pharmacy_state_bundle.py $st $L $T $O/r/$s > $O/r/$s.log 2>&1 || { echo "$st REPLAY FAIL"; exit 1; }
+if diff -rq $O/b/$s $O/r/$s > /dev/null; then rp=same; else rp=DIFFERENT; fi
+rm -rf $O/r/$s
+V2=""; [ "$st" = "WA" ] && V2=/mnt/project-files/export-format/bundles/wa-pharmacy-lane-2026-12-v2/bundle
+g=$(python3 -I $S/grade_us_pharmacy_state_bundle.py $K $st $O/b/$s $O/g/$s.json $V2 2>&1 | tail -1)
+D="--docs $L/national-2026-12-v1/$s --docs $L/national-2026-12-v1/national --docs $L/national-2026-12-v1 --docs $L/dea-arcos-2026-12-v1/$s --docs $L/dea-arcos-2026-12-v1 --docs $L/raw-inputs/2026-12 --docs $L/raw-inputs/2026-12/cms-nursing-homes --docs $L/raw-inputs/2026-12-national --docs $L/raw-inputs/2026-12/ecfr --docs $L/wa-2026-12-v1/medicaid-sdud --docs $L/wa-2026-12-v1/hospitals/reference"
+if [ "$st" = "WA" ]; then for d in industry-payments owner-id-bridge medicaid-sdud wa-pmp hospitals; do D="$D --docs $L/wa-2026-12-v1/$d"; done; D="$D --docs $L/wa-2026-12-v2/nursing-homes"; fi
+python3 -I $T/check_bundle.py $O/b/$s $D --system-name-streams partd_prescriber_2024:Prscrbr_First_Name+Prscrbr_Last_Org_Name --json > $O/c/$s.json 2>/dev/null
+c=$(python3 -I -c "import json; r=json.load(open('$O/c/$s.json')); print(sum(v['pass'] for v in r['checks'].values()), 'of 12, unmet', r['unmet'])")
+seal=$(grep -o '"seal": "[0-9a-f]*"' $O/b/$s.log | cut -c10-21)
+echo "$st seal $seal replay $rp | grade $g | end checks $c | $(du -sh $O/b/$s | cut -f1)"
