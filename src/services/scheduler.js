@@ -96,7 +96,7 @@ const ADAPTER_REGISTRY = [
   { name: 'hud_fmr', module: '../adapters/hudHousingAdapter.js', fn: 'ingestHudSignals', args: { stateCode: STATE_FIPS }, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'bls_employment', module: '../adapters/blsEmploymentAdapter.js', fn: 'ingestBlsSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'fec_campaign_finance', module: '../adapters/fecCampaignFinanceAdapter.js', fn: 'ingestFecSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'low' },
-  { name: 'sec_edgar', module: '../adapters/secEdgarAdapter.js', fn: 'ingestSecSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
+  { name: 'sec_edgar', module: '../adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'usa_spending', module: '../adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'irs_exempt_orgs', module: '../adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsExemptSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'opensecrets_lda', module: '../adapters/openSecretsAdapter.js', fn: 'ingestOpenSecretsSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },

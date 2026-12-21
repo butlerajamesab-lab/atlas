@@ -27,7 +27,7 @@ async function surveyRun(releases = NOV) {
 }
 
 test('both new lanes are registered with a declared date, place, key and CCN join', () => {
-  assert.ok(['1.2.0', '1.3.0', '1.4.0'].includes(LANE_REGISTRY_VERSION));
+  assert.ok(['1.2.0', '1.3.0', '1.4.0', '1.5.0'].includes(LANE_REGISTRY_VERSION));
   const pbj = laneForStream('cms_pbj_daily_nurse_staffing_national');
   assert.deepEqual(pbj.key_fields, ['cms_certification_number_ccn', 'work_date']);
   assert.deepEqual(pbj.joinable_ids, ['cms_certification_number_ccn']);

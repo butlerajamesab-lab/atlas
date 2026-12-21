@@ -1,0 +1,59 @@
+{
+ "cik": "0001125376",
+ "name": "ENSIGN GROUP, INC",
+ "addresses": {
+  "business": {
+   "city": "SAN JUAN CAPISTRANO",
+   "stateOrCountry": "CA"
+  }
+ },
+ "filings": {
+  "recent": {
+   "accessionNumber": [
+    "0001125376-26-000050",
+    "0001125376-26-000047",
+    "0001125376-26-000052"
+   ],
+   "filingDate": [
+    "2026-12-09",
+    "2026-10-27",
+    "2026-12-15"
+   ],
+   "reportDate": [
+    "2026-12-08",
+    "2026-10-27",
+    "2026-12-11"
+   ],
+   "acceptanceDateTime": [
+    "2026-12-09T14:03:32.000Z",
+    "2026-10-27T20:11:35.000Z",
+    "2026-12-15T22:50:10.000Z"
+   ],
+   "form": [
+    "8-K",
+    "8-K",
+    "4"
+   ],
+   "fileNumber": [
+    "001-33757",
+    "001-33757",
+    ""
+   ],
+   "items": [
+    "7.01,8.01,9.01",
+    "2.02,9.01",
+    ""
+   ],
+   "primaryDocument": [
+    "ensg-20261208.htm",
+    "ensg-20261027.htm",
+    "xslF345X06/wk-form4_1797375006.xml"
+   ],
+   "primaryDocDescription": [
+    "8-K",
+    "8-K",
+    "FORM 4"
+   ]
+  }
+ }
+}
