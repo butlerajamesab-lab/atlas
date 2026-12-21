@@ -18,6 +18,10 @@ dry = (f"with v(name,seal,sup,sup_seal,files,bytes) as (values\n{vals})\n"
        "from v left join atlas.sealed_bundle_registry p on p.bundle_name=v.sup and p.seal_sha256=v.sup_seal;")
 bld = (f"case when v.name like 'us-%' then {q(cfg['builder_rollup'])} else {q(cfg['builder_slice'])} end" if cfg.get('builder_rollup') else q(cfg['builder_slice']))
 live = ("begin;\n"
+        "do $$ begin\n"
+        f"  if (select count(*) from atlas.sealed_bundle_registry where bundle_name in ({names})) <> 0\n"
+        f"     or (select count(*) from atlas.sealed_bundle_registry where bundle_name in ({sups}) and status='current') <> {len(rows)}\n"
+        "  then raise exception 'registry is not in the state the dry run saw (new rows already there, or a predecessor not current); nothing written'; end if;\nend $$;\n"
         f"update atlas.sealed_bundle_registry set status='superseded' where bundle_name in ({sups}) and status='current';\n"
         "insert into atlas.sealed_bundle_registry (bundle_name,lane,jurisdiction,version_label,seal_sha256,supersedes_bundle,supersedes_seal,status,answer_key,builder,storage_project,storage_bucket,storage_prefix,file_count,total_bytes,read_back_at,read_back_note)\n"
         f"with v(name,seal,sup,sup_seal,files,bytes) as (values\n{vals})\n"
