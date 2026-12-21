@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.3.0';
+export const LANE_REGISTRY_VERSION = '1.5.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -136,7 +136,31 @@ export const LANES = Object.freeze([
     place_meaning: 'state of the inspected establishment',
     key_fields: ['activity_nr'],
     joinable_ids: [],
-    coverage_note: 'Atlas holds a partial pull (hundreds of inspections), not the national history',
+    coverage_note: 'Atlas holds a partial pull (hundreds of inspections); the full-state draw (ingestOshaStateHistory) fills a state\'s history',
+  },
+  {
+    lane_id: 'osha_citation',
+    label: 'OSHA citations and penalties',
+    streams: ['osha_violations'],
+    date_field: 'issuance_date',
+    date_meaning: 'date OSHA issued the citation',
+    place_field: 'state_of_inspection',
+    place_meaning: 'state of the inspection the citation belongs to (the citation table has no state field)',
+    key_fields: ['activity_nr', 'citation_id'],
+    joinable_ids: [],
+    coverage_note: 'Drawn by a state\'s inspection numbers; joins to the inspection lane by activity_nr, to employers by name and address only (shared detail)',
+  },
+  {
+    lane_id: 'sec_filing',
+    label: 'SEC filings of followed parent companies',
+    streams: ['sec_edgar'],
+    date_field: 'filing_date',
+    date_meaning: 'date EDGAR accepted the filing as filed',
+    place_field: 'business_state',
+    place_meaning: 'state of the company\'s business address as EDGAR lists it (older rows from the 30-day search draw carry no place and are held)',
+    key_fields: ['accession_number'],
+    joinable_ids: ['cik'],
+    coverage_note: 'Followed companies only (src/reference/secParentCompanies.json), EDGAR\'s recent-filings index (about the last 1,000 filings per company)',
   },
   {
     lane_id: 'cfpb_complaint',
@@ -225,7 +249,6 @@ export const NOT_ADMITTED = Object.freeze({
   atlas_integrity_observations: 'derived from dol_whd_violations; admitting it would count the same cases twice',
   grants_gov: 'grant opportunities, not events about an entity',
   regulations_gov: 'rulemaking documents, not events about an entity',
-  sec_edgar: 'filing references with no place; joins by ID inside the older integrity detector, not as a lane (to become its own lane: plan 2026-12-10)',
   court_listener: 'first page only and no place (Atlas audit 2026-11-01)',
   fec_campaign_finance: 'joins by ID inside the older integrity detector, not as a lane (to become its own lane: plan 2026-12-10)',
   fara_foreign_agents: 'joins by ID inside the older integrity detector, not as a lane (to become its own lane: plan 2026-12-10)',

@@ -126,6 +126,50 @@ export function normalizeWhdCase(record) {
   };
 }
 
+// Hold, don't post, a case whose source dates can't stand as its
+// event time. Two cases seen in the stored copy (Dec 20, 2026):
+//   source_date_missing     both findings dates are null in DOL's row
+//                           (2,975 stored rows, 1,389 cases, were
+//                           stamped with the day Atlas fetched them by
+//                           older code; the current code threw instead,
+//                           failing the whole run on one such row)
+//   source_date_after_load  the findings date falls after DOL's own
+//                           load_dt for the row (case 1766129: findings
+//                           end 3021-05-01, loaded 2022-10-06)
+//   source_date_invalid     a findings date that isn't a date
+// The comparison is against the source's own load_dt, never the clock.
+// A held case is reported back by case id and reason; nothing about a
+// good case changes, so its stored identity is unchanged.
+export function whdSourceDateHold(record) {
+  const used = record?.findings_end_date || record?.findings_start_date || '';
+  if (!used) return 'source_date_missing';
+  const eventMs = new Date(used).getTime();
+  if (Number.isNaN(eventMs)) return 'source_date_invalid';
+  const loadMs = record?.load_dt ? new Date(record.load_dt).getTime() : NaN;
+  if (Number.isFinite(loadMs) && eventMs > loadMs) return 'source_date_after_load';
+  return null;
+}
+
+export function splitWhdRecords(records) {
+  const postable = [];
+  const held = [];
+  for (const record of records || []) {
+    const reason = whdSourceDateHold(record);
+    if (reason) {
+      held.push({
+        case_id: record?.case_id ?? null,
+        reason,
+        findings_start_date: record?.findings_start_date ?? null,
+        findings_end_date: record?.findings_end_date ?? null,
+        load_dt: record?.load_dt ?? null,
+      });
+    } else {
+      postable.push(record);
+    }
+  }
+  return { postable, held };
+}
+
 // Build the v4 query parameters for one page of WHD enforcement
 // cases: newest loaded first (see the header for why load_dt, not a
 // findings date, is the sort key).
@@ -398,10 +442,17 @@ export function buildWhdDeclarations(records) {
 }
 
 export async function ingestWhdSignals({ apiBaseUrl, httpGet, limit } = {}) {
-  const records = await fetchWhdRecords({ httpGet, limit });
+  const fetched = await fetchWhdRecords({ httpGet, limit });
+  const { postable: records, held } = splitWhdRecords(fetched);
   const signals = records.map(normalizeWhdCase);
   if (!signals.length) {
-    return { accepted: true, ingested_count: 0, note: 'No WHD enforcement cases returned' };
+    return {
+      accepted: true,
+      ingested_count: 0,
+      held_count: held.length,
+      held,
+      note: fetched.length ? 'Every WHD case returned was held for its source dates' : 'No WHD enforcement cases returned',
+    };
   }
   const result = await postSignalsToAtlas({
     sourceId: 'dol_whd',
@@ -424,7 +475,7 @@ export async function ingestWhdSignals({ apiBaseUrl, httpGet, limit } = {}) {
       apiBaseUrl,
     });
   }
-  return { ...result, declarations_posted: declarations.length, declaration_result: declarationResult };
+  return { ...result, held_count: held.length, held, declarations_posted: declarations.length, declaration_result: declarationResult };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -1,0 +1,26 @@
+{
+  "about": "Public parent companies whose own SEC filings Atlas follows by CIK. Every CIK is taken from a filing already used in a frozen Atlas key (the EDGAR URL path /edgar/data/<CIK>/), and its name was confirmed against data.sec.gov/submissions on 2026-12-21. Add a company only with the filing that ties it to the care-home, hospital, insurer or pharmacy work.",
+  "companies": [
+    { "cik": "64803", "name": "CVS HEALTH Corp", "from_key": "docs/keys/wa-wider-ownership.key.json" },
+    { "cik": "49071", "name": "HUMANA INC", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "731766", "name": "UNITEDHEALTH GROUP INC", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "860730", "name": "HCA Healthcare, Inc.", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "1125376", "name": "ENSIGN GROUP, INC", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "2001184", "name": "PACS Group, Inc.", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "70318", "name": "TENET HEALTHCARE CORP", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "352915", "name": "UNIVERSAL HEALTH SERVICES INC", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "1156039", "name": "Elevance Health, Inc.", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "1071739", "name": "CENTENE CORP", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "766704", "name": "WELLTOWER INC.", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "888491", "name": "OMEGA HEALTHCARE INVESTORS INC", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "1492298", "name": "Sabra Health Care REIT, Inc.", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "1332349", "name": "Brookdale Senior Living Inc.", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "1014739", "name": "Option Care Health, Inc.", "from_key": "docs/keys/wa-wider-ownership-sec.key.json" },
+    { "cik": "104169", "name": "Walmart Inc.", "from_key": "docs/keys/wa-pharmacy-ownership.key.json" },
+    { "cik": "1618921", "name": "Walgreens Boots Alliance, Inc.", "from_key": "docs/keys/wa-pharmacy-ownership.key.json" },
+    { "cik": "1646972", "name": "Albertsons Companies, Inc.", "from_key": "docs/keys/wa-pharmacy-ownership.key.json" },
+    { "cik": "1865782", "name": "BrightSpring Health Services, Inc.", "from_key": "docs/keys/wa-pharmacy-ownership.key.json" },
+    { "cik": "56873", "name": "KROGER CO", "from_key": "docs/keys/wa-pharmacy-ownership.key.json" },
+    { "cik": "909832", "name": "COSTCO WHOLESALE CORP /NEW", "from_key": "docs/keys/wa-pharmacy-ownership.key.json" }
+  ]
+}
