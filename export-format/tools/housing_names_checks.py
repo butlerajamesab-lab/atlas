@@ -21,6 +21,12 @@ run(B, d, rep, man, totals, readable, put, K, raw) adds, through put():
   NM_PUBLIC    (needs a public edition) no deed party, attention line, Seattle contact or named court defendant found only in the names
                streams is printed in the public edition
   X46 to X54   the key's traps (X55 is put by grade_housing_key.py, which holds the results of the earlier items)
+  SCREEN       (key v0.8 on; needs --inputs, --courts, --blocked) the screen list given holds every tenant-category name and every refused
+               first-listed court name, and nothing else; both halves recounted from the raw files equal the key's screen_v0_8
+  BLOCKED      (key v0.8 on; put here, not by grade_housing_key.py) every line of the screen list read by plain substring in every sealed file
+               and edition: none occurs outside a name value a names stream carries from its own source
+  X56          (key v0.8 on) no line of the bundle's own writing calls a party the organization rule could not read a person as a fact; the
+               kind is the key's; the limitation line is in the synopsis and both editions
 
 Raw files (options of grade_housing_key.py): --kc <folder with the county's zip files>, --sam <SAM extract zip>, --courts <443 cut>,
 --inputs <the bundle's raw inputs folder> (read here: seattle_rrio.csv, wa_ag_all.csv and
