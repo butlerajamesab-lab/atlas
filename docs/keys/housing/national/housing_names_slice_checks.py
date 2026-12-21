@@ -380,7 +380,14 @@ def run(B, d, rep, man, totals, readable, K, J, ST, raw, put):
         outside_txt = ' '.join(json.dumps([r['fields'] for r in d['records'] if r['stream'] not in NS and not r['stream'].startswith('fjc_443_') and r['stream'] != 'hud_court_name_match']
                                           + [e for e in d['entities'] if e['entity_id'] in outside and not e['entity_id'].startswith(('fjc_443_record:', 'shared_name_'))]
                                           + d['documents'] + d['gaps'] + d['law'] + d['quotes'], ensure_ascii=False).lower().split())
-        unexplained = {n for n in left if n not in outside_txt}
+        # the builder's own description of each stream and its columns (manifest) is builder text, not a record: a refused form that is also a
+        # phrase of that text (a truncated court entry that reads like ordinary words) cannot be screened without refusing the manifest
+        # itself. It is left off only when it is there as whole words, and it is counted apart in the detail.
+        _crt = ('fjc_443_case_record', 'fjc_443_party_org_name', 'hud_court_name_match', 'fjc_443_individual_defendant_named')
+        man_txt = ' '.join(json.dumps([{k_: v_ for k_, v_ in (man.get(p_) or {}).items() if k_ not in _crt} for p_ in ('record_streams', 'record_columns_kept')],
+                                      ensure_ascii=False).lower().split())
+        in_builder_text = {n for n in left if n not in outside_txt and wb(n, man_txt)}
+        unexplained = {n for n in left if n not in outside_txt} - in_builder_text
         if unexplained:
             sbad.append(f'{len(unexplained)} refused court names are off the list and are not part of a name another record carries')
         whole, part, bysrc = set(), set(), {}
@@ -395,15 +402,18 @@ def run(B, d, rep, man, totals, readable, K, J, ST, raw, put):
                 E['inside_a_name'], E['as_whole_words'], E['only_inside_a_longer_word'], E['by_source'], E['inside_a_name_by_side'], E['as_whole_words_by_side']):
             sbad.append('the screen strings inside a carried name differ from the key')
         scr_ok = not sbad
-        put('SCREEN', scr_ok, '; '.join(sbad) or f"{len(base)} tenant screen lines and {len(given - base)} refused court names on the list; {len(left)} left off, each part of "
-            f"a name another record carries; {len(whole | part)} strings also inside a name the slice carries, as the key says (nothing printed)")
+        put('SCREEN', scr_ok, '; '.join(sbad) or f"{len(base)} tenant screen lines and {len(given - base)} refused court names on the list; {len(left)} left off, {len(left - in_builder_text)} each part of "
+            f"a name another record carries and {len(in_builder_text)} a phrase of the builder's own stream descriptions in the manifest; {len(whole | part)} strings also inside a name the slice carries, as the key says (nothing printed)")
         # BLOCKED
         sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
         low_all = ' '.join((sealed + ' ' + ' '.join(eds.values())).lower().split())
         shared = (whole | part) & given
         masked = low_all
         if shared:
-            carriers = sorted({v for vs in vals.values() for v in vs if any(n in v for n in shared)} | {v for v in sam_forms if any(n in v for n in shared)}, key=len, reverse=True)
+            # found on the Illinois slice: a named defendant's name is carried twice in its own record, as filed and as its court name key (the same
+            # name without punctuation); a screen string inside that name is inside the key too, so the key is a carrier as well
+            _keys = {norm(r['fields']['court_name_key']) for r in crt}
+            carriers = sorted({v for vs in vals.values() for v in vs if any(n in v for n in shared)} | {v for v in sam_forms | _keys if any(n in v for n in shared)}, key=len, reverse=True)
             for v in carriers:
                 for form in {v, _html.escape(v, quote=True), _html.escape(v, quote=False), json.dumps(v)[1:-1]}:
                     masked = masked.replace(form, ' ')

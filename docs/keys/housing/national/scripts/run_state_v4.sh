@@ -6,7 +6,8 @@ ST=$1; st=$(echo $ST | tr A-Z a-z); H=/tmp/hnat; AK="export.key.us-housing-feder
 N=/home/user/atlas/docs/keys/housing; T=/home/user/atlas/export-format/tools; READER=${READER:-$T}
 KEY=$N/national/US_HOUSING_FEDERAL_SLICE_KEY_v0.8.json
 SAMZ=/tmp/hx/raw/sam/SAM_Exclusions_Public_Extract_V2_26354.ZIP; TSV=/tmp/hx/raw/fjc/nos443/fjc_idb_civil_nos443.tsv; BASE=/tmp/hb/screen/blocked_names.txt
-SYS="fjc_443_individual_defendant_named:first_defendant_as_filed,sam_hud_excluded_individual:First+Last"
+# the court name key is the named defendant's own name without punctuation (found on the Illinois slice: a screen string sat inside it)
+SYS="fjc_443_individual_defendant_named:first_defendant_as_filed,fjc_443_individual_defendant_named:court_name_key,sam_hud_excluded_individual:First+Last"
 SUP=$(python3 -I -c "import json,sys; print(json.load(open('$KEY'))['per_jurisdiction']['$ST']['supersedes'])")
 cd $H; mkdir -p logs5 b5 rp5 in5 screen5
 rm -rf in5/$st b5/$st rp5/${st}_in rp5/$st
