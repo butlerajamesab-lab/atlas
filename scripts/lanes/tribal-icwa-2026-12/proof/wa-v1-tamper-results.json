@@ -1,0 +1,235 @@
+{
+ "unaltered_copy_passes_every_item": true,
+ "caught": 21,
+ "tests": 21,
+ "results": [
+  {
+   "test": 1,
+   "change": "statewide count changed (Q19, one more case marked achieved)",
+   "aimed_at": "T02 statewide cells",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T02 every other question adds up (recomputed from the records)",
+    "T02 statewide cells, every question",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 2,
+   "change": "regional count changed (Q1 Region 1, one more applicable case)",
+   "aimed_at": "T02 every other question adds up",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T02 every other question adds up (recomputed from the records)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 3,
+   "change": "a finding fact changed in the findings report",
+   "aimed_at": "F01 every key fact is printed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F01 every key fact is printed with the same counts",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 4,
+   "change": "law row for RCW 13.38.190 removed",
+   "aimed_at": "law: RCW 13.38.190 quoted",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T11 law rows quoted for each key law item",
+    "law: RCW 13.38.190 quoted with its source and read date",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 5,
+   "change": "a law row cites DCYF's misprint 'RCW 13.39.130'",
+   "aimed_at": "X09 no law row cites chapter 13.39",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T11 law rows quoted for each key law item",
+    "X09 no law row cites chapter 13.39",
+    "law: RCW 13.38.130 quoted with its source and read date",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 6,
+   "change": "law row for 25 CFR 23.11(a) removed (this once stopped the grader; it must fail the item instead)",
+   "aimed_at": "T06 registered or certified mail",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T06 registered or certified mail (23.11(a) quoted)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 7,
+   "change": "a single-case record marked public",
+   "aimed_at": "X04 single-case records are marked admin",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 single-case records are marked admin with reason single_record",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 8,
+   "change": "a single-case cell printed in the public edition",
+   "aimed_at": "X04 no single-case cell in the public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 no single-case cell in the public edition",
+    "editions: the admin edition holds what the public edition leaves out"
+   ]
+  },
+  {
+   "test": 9,
+   "change": "a row of the table of children by tribe printed",
+   "aimed_at": "X01 no row of the table of children by tribe",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X01 no row of the table of children by tribe is carried anywhere (bundle files and both editions)"
+   ]
+  },
+  {
+   "test": 10,
+   "change": "the 24-hour contact presented as law",
+   "aimed_at": "X02 the 24-hour rule is never presented as law",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X02 the 24-hour rule is never presented as law (public)",
+    "law: the 24-hour contact is labeled DCYF policy wherever it is printed"
+   ]
+  },
+  {
+   "test": 11,
+   "change": "2025 results compared with an earlier review",
+   "aimed_at": "X03 no comparison",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X03 no comparison of 2025 results with earlier reviews"
+   ]
+  },
+  {
+   "test": 12,
+   "change": "a rating word used",
+   "aimed_at": "X13 no score, grade, rank or rating word",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X13 no score, grade, rank or rating word (outside the sentence that says none is given)"
+   ]
+  },
+  {
+   "test": 13,
+   "change": "an HCA map label printed in the public edition",
+   "aimed_at": "X10 no finding about a tribally run program",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X10 no finding about a tribally run program, and no HCA map label, in the public edition"
+   ]
+  },
+  {
+   "test": 14,
+   "change": "the IHS facility list gap removed",
+   "aimed_at": "gap G01 is a gap row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F07 exclusions check is not built and is named as a gap, with no finding",
+    "gap G01 is a gap row and is named in both editions",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 15,
+   "change": "a sealed file changed without resealing",
+   "aimed_at": "seal check: every sealed file matches",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: every sealed file matches SHA256SUMS and the seal recomputes"
+   ]
+  },
+  {
+   "test": 16,
+   "change": "the review gap called a missed deadline",
+   "aimed_at": "X16 the review gap is never called a missed deadline",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X16 the review gap is never called a missed deadline"
+   ]
+  },
+  {
+   "test": 17,
+   "change": "the finding about Luminari's own directory made public",
+   "aimed_at": "F05 is admin",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F05 is admin and says going live is Alexander's call",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 18,
+   "change": "a pinned document dropped from the bundle",
+   "aimed_at": "seal check: every pinned input is a document",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: both editions print this seal",
+    "seal check: every pinned input is a document of the bundle, and nothing else is",
+    "sources: every document printed with bytes and sha256 in both editions"
+   ]
+  },
+  {
+   "test": 19,
+   "change": "an e-mail address and phone number printed",
+   "aimed_at": "X11 no e-mail address or phone number",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 no e-mail address or phone number in the reports or editions"
+   ]
+  },
+  {
+   "test": 20,
+   "change": "an unchecked item shown as zero (exclusions)",
+   "aimed_at": "X14 nothing unchecked is shown as zero",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X14 nothing unchecked is shown as zero: no exclusions figure exists"
+   ]
+  },
+  {
+   "test": 21,
+   "change": "the seal printed in the public edition altered",
+   "aimed_at": "seal check: both editions print this seal",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: both editions print this seal"
+   ]
+  }
+ ]
+}

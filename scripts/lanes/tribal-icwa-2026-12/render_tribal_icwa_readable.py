@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Readable PDF of a sealed tribal health and ICWA bundle, in the shape of the elder-care v24 packet
+(Alexander, 2026-12-20 18:31 UTC: "All lanes should be like this").
+
+Order: cover (what this is, in short, the decision on tribally run programs, edition) -> the sealed synopsis without
+its codes -> how to read this and how to check it -> reports 01 to 04, each finding on its own page.
+
+Edition rule (the bundle's manifest, visibility_rule): public by default. In the public edition a line is left out
+when it cites an item the bundle marks admin: an admin finding, an admin quote, or an admin record in
+data/records_spine.json. The place is marked with how many lines were left out. Nothing else differs.
+
+Usage: python3 -I render_tribal_icwa_readable.py <bundle_dir> <out.pdf> public|admin
+Writes the PDF and an .html beside it. The bundle is not changed; its seal is printed on the cover and in every footer.
+Needs node with the playwright package.
+"""
+import datetime, html, json, os, re, subprocess, sys
+
+B, OUT, EDITION = sys.argv[1], sys.argv[2], sys.argv[3]
+assert EDITION in ('public', 'admin'), EDITION
+J = lambda p: json.load(open(os.path.join(B, p), encoding='utf-8'))
+man, quotes, finds, spine, gaps = J('manifest.json'), J('data/quotes.json'), J('data/findings.json'), J('data/records_spine.json'), J('data/gaps.json')
+seal = json.load(open(os.path.join(B, 'export_meta.json')))['seal']
+ADMIN = {'Q': {q['quote_id'] for q in quotes if q.get('visibility') == 'admin'},
+         'F': {f['finding_id'] for f in finds if f.get('visibility') == 'admin'},
+         'R': {r['record_id'] for r in spine if r.get('visibility') == 'admin'}}
+T = {t['id']: t['value'] for t in man['totals']}
+STATE = man['scope']['state']
+TITLE = 'Washington: tribal health and ICWA duties, from public federal and state records'
+ED = 'Public edition' if EDITION == 'public' else 'Admin edition'
+TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
+FINDING_TITLES = set()
+HELD = {'lines': 0, 'places': 0}
+
+
+def inline(s):
+    out = []
+    for part in TOK.split(s):
+        if TOK.fullmatch(part or ''):
+            out.append(f'<span class="tok">{html.escape(part)}</span>')
+        else:
+            out.append(re.sub(r'&quot;(.+?)&quot;', r'<q>\1</q>', html.escape(part)))
+    return ''.join(out)
+
+
+def md(text):
+    h, in_list, in_table = [], False, False
+    for line in text.splitlines():
+        s = line.rstrip()
+        if s.startswith('|') and re.fullmatch(r'\|[\s\-|]+\|', s):
+            continue
+        if s.startswith('|'):
+            cells = [c.strip() for c in s.strip('|').split('|')]
+            if not in_table:
+                h.append('<table><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in cells) + '</tr>'); in_table = True
+            else:
+                h.append('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in cells) + '</tr>')
+            continue
+        if in_table:
+            h.append('</table>'); in_table = False
+        if s.startswith('- '):
+            if not in_list:
+                h.append('<ul>'); in_list = True
+            h.append(f'<li>{inline(s[2:])}</li>'); continue
+        if in_list:
+            h.append('</ul>'); in_list = False
+        if s.startswith('### '):
+            h.append(f'<h3>{inline(s[4:])}</h3>')
+        elif s.startswith('## '):
+            cls = ' class="finding"' if s[3:].strip() in FINDING_TITLES else ''
+            h.append(f'<h2{cls}>{inline(s[3:])}</h2>')
+        elif s.startswith('# '):
+            h.append(f'<h1>{inline(s[2:])}</h1>')
+        elif s.startswith('_') and s.endswith('_'):
+            h.append(f'<p class="note">{inline(s[1:-1])}</p>')
+        elif s:
+            h.append(f'<p>{inline(s)}</p>')
+    if in_list: h.append('</ul>')
+    if in_table: h.append('</table>')
+    return '\n'.join(h)
+
+
+def is_held(line):
+    if EDITION != 'public':
+        return False
+    for kind, ids in ADMIN.items():
+        for x in re.findall(r'\[' + kind + r':([0-9a-f]+)\]', line):
+            if any(a.startswith(x) for a in ids):
+                return True
+    return False
+
+
+def note(n):
+    one = n == 1
+    return (f"_{n} {'line is' if one else 'lines are'} left out of this public edition here, because {'it rests' if one else 'they rest'} on an item the bundle "
+            f"marks admin (a single piece of evidence). {'It is' if one else 'They are'} kept in the admin edition._")
+
+
+def report(name, strip_codes=False):
+    """The report's text for this edition. Public: held lines are dropped and counted. Rows held inside a table are counted
+    after the table, so the table stays whole. A section whose every cited line is held prints its heading and one note."""
+    lines = open(os.path.join(B, 'report', name), encoding='utf-8').read().split('\n')
+    # split into sections at '## ' headings
+    sections, cur = [], []
+    for l in lines:
+        if l.startswith('## ') and cur:
+            sections.append(cur); cur = []
+        cur.append(l)
+    sections.append(cur)
+    out = []
+    for sec in sections:
+        cited = [l for l in sec if TOK.search(l)]
+        if EDITION == 'public' and cited and all(is_held(l) for l in cited) and sec[0].startswith('## '):
+            HELD['lines'] += len(cited); HELD['places'] += 1
+            FINDING_TITLES.discard(sec[0][3:].strip())
+            out += [sec[0], '', f"_This part is left out of the public edition ({len(cited)} lines), because it rests on an item the bundle marks admin (a single piece of evidence). It is kept in the admin edition._", '']
+            continue
+        run = 0
+        for l in sec:
+            if is_held(l):
+                run += 1
+                continue
+            if run and l.strip() and not l.startswith('|') and not l.startswith('- '):
+                HELD['lines'] += run; HELD['places'] += 1
+                out += ['', note(run), '']
+                run = 0
+            out.append(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', l).rstrip() if strip_codes else l)
+        if run:
+            HELD['lines'] += run; HELD['places'] += 1
+            out += ['', note(run), '']
+    return '\n'.join(out)
+
+
+for l in open(os.path.join(B, 'report', '02-findings.md'), encoding='utf-8'):
+    if l.startswith('| ') and '[F:' in l and not l.startswith('| Finding'):
+        FINDING_TITLES.add(l.split('|')[1].strip())
+
+css = """
+@page { size: Letter; margin: 0.6in 0.55in; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1b1f24; }
+h1 { font-size: 15pt; margin: 18pt 0 6pt; border-bottom: 1.5px solid #2b4a6f; padding-bottom: 3pt; page-break-before: always; }
+h2 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #2b4a6f; }
+h2.finding { page-break-before: always; font-size: 13pt; border-bottom: 1px solid #c9d1da; padding-bottom: 2pt; }
+h3 { font-size: 10pt; margin: 9pt 0 3pt; color: #3d4a57; }
+ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 0 0 3pt; }
+.tok { font-size: 7pt; color: #7a8591; white-space: nowrap; }
+q { font-style: italic; color: #333; }
+p.note { color: #555; font-style: italic; }
+table { border-collapse: collapse; width: 100%; font-size: 7.6pt; margin: 4pt 0 8pt; }
+th, td { border: 1px solid #c9d1da; padding: 2pt 3pt; vertical-align: top; text-align: left; }
+th { background: #eef2f6; }
+.cover { page-break-after: always; padding-top: 4pt; }
+.ctitle { font-size: 21pt; font-weight: 700; color: #2b4a6f; margin: 6pt 0; line-height: 1.2; }
+.kicker { color: #5b6773; font-size: 10pt; letter-spacing: .5pt; text-transform: uppercase; margin: 0; }
+.sub { font-size: 13pt; color: #9a6b1f; margin: 0 0 12pt; font-weight: 600; }
+.covermeta th { width: 22%; background: #f6f8fa; }
+.covermeta td, .covermeta th { font-size: 9.4pt; padding: 3pt 6pt; }
+.mono { font-family: monospace; font-size: 9pt; word-break: break-all; }
+.cover h2 { margin: 8pt 0 3pt; }
+.synopsis { font-size: 10.3pt; line-height: 1.45; margin: 0 0 4pt; }
+.edition { border: 1px solid #9a6b1f; background: #fbf8f2; padding: 6pt 8pt; font-size: 8.6pt; margin: 5pt 0; }
+.synopsispage { page-break-after: always; }
+.synopsispage h1 { page-break-before: avoid; }
+.synopsispage li { font-size: 9.6pt; line-height: 1.4; }
+pre { font-size: 7.8pt; background: #f6f8fa; border: 1px solid #c9d1da; padding: 4pt 6pt; white-space: pre-wrap; }
+"""
+
+n_admin_f = len(ADMIN['F'])
+what = ("This is a collection of public records about two things in Washington: what the law requires when a Native child is in a "
+        "custody case, and what the record shows about IHS and tribal health facilities. The law is the federal Indian Child Welfare "
+        "Act (ICWA), its federal rule, and Washington's own Indian Child Welfare Act. The record is the 2025 review that Washington's "
+        "child welfare agency (DCYF) made of its own cases, with tribal partners, and the hospital files the federal government (CMS) "
+        "publishes. This record lays the law beside what DCYF's own review marked, question by question, and says for each measure "
+        "whether it rests on a statute or on DCYF's own policy. Every fact comes from a public federal or state file and points back "
+        "to it. No tribal-internal data is used. No score, rank or rating is given, and nothing here is an opinion.")
+short = [
+    f"DCYF reviewed {T['T01'][0]} randomly chosen cases ({T['T01'][1]} CPS and CPS/FAR, {T['T01'][2]} CFWS) against {T['T02'][0]} questions (T01, T02).",
+    f"DCYF's reviewer's guide cites a statute for {T['T03'][0]} of those questions and only its own policies for the other {T['T03'][1]} (T03).",
+    f"DCYF names statewide reviews in {', '.join(map(str, T['T04']))}; the longest gap is {T['T04G'][0]} years ({T['T04G'][1]} to {T['T04G'][2]}) (T04).",
+    f"In {T['T02'][3]} questions the regional figures do not add up to the statewide figure DCYF prints; they are shown as printed (T02).",
+    f"CMS lists {T['T05'][1]} hospitals under tribal ownership in one file and {T['T05'][2]} under tribal control in another; {T['T05'][3]} are in Washington (T05)."]
+decision = ("<p class='edition'><b>Decided by Alexander, 2026-12-21.</b> Findings about a tribal government or its 638 program are held until a "
+            "council-approval route exists, as with Recognition Atlas. This version lists no tribe-operated clinic in either edition. "
+            "Findings here are about federal and state duty-holders.</p>")
+if EDITION == 'public':
+    ed_note = (f"<p class='edition'><b>Public edition.</b> {n_admin_f} findings and {len(ADMIN['R'])} records are left out, because each rests on a single piece of "
+               "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye. Their places are marked with a count of the "
+               "lines left out. When one region's figure for a question is a single case, that question's whole regional row is left out, so the single case can't be "
+               "worked out from the others. They are kept in the admin edition. Everything else is the same in both editions.</p>")
+else:
+    ed_note = (f"<p class='edition'><b>Admin edition.</b> This edition also prints the {n_admin_f} findings and {len(ADMIN['R'])} records that rest on a single piece of "
+               "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye. Treat each as a lead to check, not as an "
+               "established fact. The public edition leaves them out and marks their places. Everything else is the same in both editions.</p>")
+gap_names = ''.join(f"<li>{html.escape(g['required_item'])}</li>" for g in sorted(gaps, key=lambda g: g['required_item']))
+cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
+         f"<div class='ctitle'>{html.escape(TITLE)}</div><p class='sub'>{ED}</p><table class='covermeta'>"
+         "<tr><th>Scope</th><td>Washington: ICWA notice, qualified expert witness and placement duties and the state's own monitoring duty, as DCYF's 2025 case review "
+         "measured them; CMS's record of IHS and tribal hospitals</td></tr>"
+         "<tr><th>Data as of</th><td>DCYF 2025 ICW case review (report dated 2026-01-16; practice from 2024-07-01); chapter 13.38 RCW certified 2024-07-12; "
+         "25 CFR part 23 as of 2026-12-01; 25 U.S.C. chapter 21, 2023 edition; CMS Hospital General Information 2026-10-26 and Provider of Services Q3 2026. "
+         "Each source is listed in report 01 with its address and fingerprint.</td></tr>"
+         f"<tr><th>This view made</th><td>{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}</td></tr>"
+         f"<tr><th>Edition</th><td>{ED}</td></tr><tr><th>Seal</th><td class='mono'>{seal}</td></tr>"
+         "<tr><th>Status</th><td>Draft. Not a notice. Nothing has been sent.</td></tr></table>"
+         f"<h2>What this is</h2><p class='synopsis'>{html.escape(what)}</p>"
+         "<h2>In short</h2><ul>" + ''.join(f'<li>{html.escape(x)}</li>' for x in short) + "</ul>" + decision + ed_note +
+         "<h2>What is missing</h2><ul>" + gap_names + "</ul>"
+         "<p class='note'>Agencies and offices are named as the government names them. No child, parent, family member, reporter, tribal leader or tribal agent is named, "
+         "and no figure is given by tribe. The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the "
+         "bundle's own files.</p></div>")
+
+parts = [cover]
+parts.append('<div class="synopsispage">' + md(report('00-synopsis.md', strip_codes=True)) +
+             "<p class='note'>This synopsis prints without its codes; each line's source is in report 00 of the sealed bundle, and every number in it "
+             "comes from the reports that follow.</p></div>")
+how = ("# How to read this, and how to check it\n\n"
+       "- Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The first 12 characters of an ID are printed; the full ID is in the bundle's data files.\n"
+       "- \"Fully achieved\" is DCYF's own mark on its own case file, and the percentage beside it is the one DCYF prints. It is not a court ruling that the law was broken in any case.\n"
+       "- \"Law cited by DCYF\" means DCYF's reviewer's guide prints a statute under the question. \"DCYF policy only\" means it prints only DCYF's own policies. Where this record adds a law reference of its own, it says so.\n"
+       "- \"found\" means the finding was computed from the files and checked. \"candidate\" means a piece is missing, and the line says which piece.\n"
+       "- A number DCYF prints is shown as printed, even where DCYF's own tables do not add up; the mismatch is shown beside it and nothing is corrected.\n"
+       "- Lists are in question, year or ID order, never by size.\n")
+parts.append(md(how))
+parts.append("<h2>To recount the answer key from the same public files</h2>"
+             "<pre>python3 -I tribal_icwa_key_recount_v1.py &lt;pinned_inputs_dir&gt; out.json\n"
+             "python3 -I compare_key_to_recount_v1.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json out.json\n"
+             "python3 -I grade_tribal_icwa_key.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.1.json &lt;bundle_dir&gt; --public public.html --admin admin.html</pre>"
+             "<p class='note'>The key and its recount are in the Atlas repository under docs/keys/tribal-health-icwa/; the grader is beside the builder under "
+             "scripts/lanes/tribal-icwa-2026-12/. The pinned input files are listed in report 01 with their sha256.</p>")
+for r in ('01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md'):
+    parts.append(md(report(r)))
+
+doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(TITLE)}</title><style>{css}</style></head><body>' + '\n'.join(parts) + '</body></html>'
+hp = OUT[:-4] + '.html'
+open(hp, 'w', encoding='utf-8').write(doc)
+footer = (f'<div style="font-size:7px;width:100%;text-align:center;color:#777;font-family:sans-serif">Draft, not a notice. {STATE} tribal health and ICWA, {ED.lower()}. '
+          f'Seal {seal[:16]}… · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>')
+js = """const { chromium } = require('playwright');
+(async () => { const [hp, out, footer] = process.argv.slice(1);
+  const b = await chromium.launch(); const p = await b.newPage();
+  await p.goto('file://' + hp);
+  await p.pdf({ path: out, format: 'Letter', printBackground: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer,
+                margin: { top: '0.6in', bottom: '0.65in', left: '0.55in', right: '0.55in' } });
+  await b.close(); })();"""
+subprocess.run(['node', '-e', js, os.path.abspath(hp), os.path.abspath(OUT), footer], check=True)
+print(OUT, 'held lines:', HELD['lines'], 'in', HELD['places'], 'places')
