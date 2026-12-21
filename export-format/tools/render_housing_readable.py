@@ -86,7 +86,17 @@ TITLES = [('score_30_or_less_contract_and_money_after', 'Scored 30 or less: the 
           ('federal_443_civil_rights_cases', 'Federal civil rights cases over housing or public accommodation (nature of suit 443)', '443 cases'),
           ('federal_443_cases_brought_by_united_states', 'Nature-of-suit 443 cases the United States brought', '443 cases, US'),
           ('hud_owner_agent_names_equal_443_defendants', 'HUD owners and agents whose names match a defendant in those cases (name only)', 'Name = 443 defendant'),
-          ('hud_owner_agent_names_equal_excluded_firms', 'HUD owners and agents whose names match an excluded firm (name only)', 'Name = excluded firm')]
+          ('hud_owner_agent_names_equal_excluded_firms', 'HUD owners and agents whose names match an excluded firm (name only)', 'Name = excluded firm'),
+          # key v0.6 (King County land and owners): the nine titles are the key's own, in its order
+          ('king_county_apartment_complexes_with_exempt_tax_account', 'King County apartment complexes with a tax account listed as exempt', 'Exempt tax account'),
+          ('king_county_sales_marked_corporate_affiliates', 'Sales the assessor marks as between corporate affiliates', 'Affiliate sales'),
+          ('king_county_bulk_portfolio_sales', 'Sales the assessor marks as bulk portfolio sales', 'Bulk sales'),
+          ('king_county_distress_sales', 'Bankruptcy, forced, sheriff, short and foreclosure sales of rental housing', 'Distress sales'),
+          ('king_county_buyer_names_on_two_or_more_parcels', 'Buyer names that are the latest recorded buyer of two or more parcels (name only)', 'Buyer name, 2+ parcels'),
+          ('king_county_tax_bills_sent_to_one_address', 'Parcels whose tax bills go to one mailing address (address only)', 'One tax mailing address'),
+          ('king_county_parcels_at_hud_property_addresses', 'County parcels at the address of a HUD property (address only)', 'County parcel, same address'),
+          ('seattle_landlord_tenant_records_at_king_county_complex_addresses', 'Seattle code records at the address of an apartment complex (address only)', 'Seattle code, complex address'),
+          ('king_county_park_names_equal_ag_mh_landlord_business_names', 'Mobile home park names that match a business in an Attorney General complaint (name only)', 'Park name = AG business')]
 
 
 def tinfo(d):
@@ -174,6 +184,15 @@ if 'usaspending_award' in streams: beside.append('the federal award records tied
 if 'seattle_rental_registration' in streams or 'seattle_code_landlord_tenant' in streams: beside.append("Seattle's rental and code records")
 if 'wa_ag_complaint' in streams: beside.append("the Attorney General's complaints against landlords and lenders")
 if 'cfpb_mortgage_complaint' in streams or 'hmda_action_count' in streams: beside.append('federal mortgage complaint and home loan counts')
+# key v0.6 (2026-12-21): a county land layer, when the manifest carries one. Every county wording below is printed only then, so a
+# bundle without the layer renders exactly as before (proved on the fourth Washington version, both editions byte for byte).
+CL = man.get('county_layer') or {}
+COUNTY = bool(CL)
+CNAME = (CL.get('county') or '').split(',')[0]
+CFIPS = CL.get('county_fips', '')
+_oc = re.match(r'The (other \d+ [A-Za-z ]+ counties) are a named gap', CL.get('other_counties', ''))
+OTHERC = ('the ' + _oc.group(1)) if _oc else 'the other counties'
+if COUNTY: beside.append(f"{CNAME}'s assessor records on apartment complexes, mobile home parks and their sales")
 HAS_SAM = any(d_['file_name'].startswith('SAM_Exclusions_Public_Extract') for d_ in D)
 EXC = NAMEC = False
 HAS_FJC = any(d_['file_name'] == 'fjc_idb_civil_nos443.tsv' for d_ in D)
@@ -184,8 +203,11 @@ H.append("<div class='finding'><h2>Summary: what this record shows</h2>"
          f"<p class='lead'>This is the public record on the {n(TV.get('T01', ''))} rental properties in {e(STNAME)} that hold a HUD rent assistance contract, laid side by side with {e(_bes)}. "
          "Nothing here is an opinion, a score or a ranking of ours: each line is a count from the sealed files, and the small grey code after it names where it comes from. "
          "\"Candidate\" means a field the definition needs is not in public files, so it is a lead, not a conclusion.</p>"
-         f"<p><b>What it can't show.</b> {plural(len(G), 'gap is', 'gaps are')} listed at the end, each with what it holds back. The largest: county parcel and sale records, "
-         "eviction filings, and the inspection details behind HUD's scores are not in any file this bundle could read.</p>"
+         f"<p><b>What it can't show.</b> {plural(len(G), 'gap is', 'gaps are')} listed at the end, each with what it holds back. "
+         + (f"The largest: only {e(CNAME)}'s parcel and sale records are held ({e(OTHERC)} are a named gap); eviction filings and the inspection details behind HUD's scores "
+            "are not in any file this bundle could read.</p>" if COUNTY else
+            "The largest: county parcel and sale records, "
+            "eviction filings, and the inspection details behind HUD's scores are not in any file this bundle could read.</p>") +
          "<p><b>Where to look.</b> The findings follow one per page, each with the law it is measured against where one applies, the owners, agents, properties or awards it names, "
          "and the source rows. Then: the vectors side by side, property by property; what is missing; the sources with their fingerprints; and how to check every number yourself.</p></div>")
 H.append("<h2>How to read this</h2><ul>"
@@ -195,6 +217,8 @@ H.append("<h2>How to read this</h2><ul>"
          "<li><b>What these files can't show</b> is listed under every finding. Nothing here says why something happened, or that anyone broke the law.</li>"
          "<li><b>HUD's published score</b> is HUD's own inspection number, printed as HUD lists it with its protocol and date. It is HUD's, never ours, and it never orders a list.</li>"
          "<li><b>Shared detail, not identity</b>: two records that share only an address or a name are not treated as the same property or owner. Such matches print only in the admin and agency edition.</li>"
+         + (f"<li><b>Latest recorded buyer</b> is the buyer on the newest deed record the {e(CNAME)} assessor's sale file holds for a parcel. It is what the file records, and it is not printed as who holds the parcel today. "
+            "A buyer or seller is named only when it is an organization; people on deeds are counted, never named.</li>" if COUNTY else '') +
          "<li>The small grey codes are the source links: D = document, R = record, Q = quoted passage, F = finding, G = gap. Each points to an exact row or passage inside the sealed bundle.</li>"
          "<li>No score, rating, rank or confidence number of ours appears anywhere.</li></ul>")
 
@@ -238,7 +262,10 @@ if HELD_F:
     HELD_PLACES['findings'] += len(HELD_F)
     _hs = [f for f in HELD_F if f['finding_id'] in SINGLE_F]
     _hn = [f for f in HELD_F if f['finding_id'] not in SINGLE_F]
-    if _hn and not _hs:
+    if _hn and not _hs and COUNTY:
+        H.append(f"<p class='nocopy'>{plural(len(HELD_F), 'finding is', 'findings are')} held back from this public edition ({e('; '.join(TITLE_OF[f['finding_id']] for f in HELD_F))}), "
+                 "because each rests on address or name text alone, with no official ID tying the records. They are kept, labeled shared detail, not identity, in the admin and agency edition.</p>")
+    elif _hn and not _hs:
         H.append(f"<p class='nocopy'>{plural(len(HELD_F), 'finding is', 'findings are')} held back from this public edition ({e('; '.join(TITLE_OF[f['finding_id']] for f in HELD_F))}), "
                  "because each rests on address text alone, with no official ID tying the records. They are kept, labeled shared detail, not identity, in the admin and agency edition.</p>")
     else:
@@ -279,9 +306,92 @@ def by_year(rids, field):
     return sorted(c.items())
 
 
+def counts_table(f, part, head, col, rows):
+    """Summary counts with a row hook (key v0.6): rows are (key, label, count); data-k carries the sealed key."""
+    return [f"<table class='counts' data-finding='{f['definition_id']}' data-part='{part}'><tr><th>{e(head)}</th><th class='num'>{e(col)}</th></tr>"
+            + ''.join(f"<tr data-k='{html.escape(str(k), quote=True)}'><td>{e(lab)}</td><td class='num'>{n(c)}</td></tr>" for k, lab, c in rows) + '</table>']
+
+
+MARKS = {'bankruptcy_receiver_or_trustee': "assessor's warning: bankruptcy, receiver or trustee", 'sheriff_or_tax_sale': "assessor's warning: sheriff or tax sale",
+         'forced_sale': "assessor's warning: forced sale", 'short_sale': "assessor's warning: short sale", 'sale_reason_foreclosure': 'sale reason: Foreclosure'}
+
+
+def county_entities(f, d, rs):
+    """Key v0.6 pages (expected_entity_tables.rules_v0_6). Everything printed is in the sealed finding or its sealed records."""
+    fd = lambda r: r['fields']
+    plist = lambda ps, k=10: ', '.join(e(x) for x in ps[:k]) + (f' and {n(len(ps) - k)} more' if len(ps) > k else '')
+    orgs = lambda names, left: (('; '.join(e(x) for x in names) + (f" <span class='note'>(and {plural(left, 'party', 'parties')} not carried)</span>" if left else '')) if names else
+                                (f"<span class='note'>{plural(left, 'party', 'parties')}, not carried</span>" if left else "<span class='note'>blank on the county's row</span>"))
+    if d.endswith('apartment_complexes_with_exempt_tax_account'):
+        dist = {fd(r)['parcel_number']: fd(r)['district_name'] for r in rs if r['stream'] == 'county_apartment_complex'}
+        byd = collections.defaultdict(list)
+        for r in rs:
+            byd[dist.get(fd(r)['parcel_number'])].append(r['record_id'])
+        rows = [([e(k), n(v['complexes']), n(v['units']), n(v['exempt_account_rows'])], byd.get(k, [])) for k, v in sorted(f['district_table'].items())]
+        out = ent_table(f, 'City districts, as the county lists them', ['City district', 'Complexes with an exempt account', 'Their units', 'Exempt account rows'], rows)
+        out.append("<p class='note'>One row per city district, never a row per complex. The complexes and their account rows are in the sealed records.</p>")
+        out += counts_table(f, 'reason', "The county's reason code on the exempt rows (the county's own words for each code are quoted above)", 'Complexes',
+                            [(k, k, v) for k, v in f['by_reason_on_exempt_rows'].items()])
+        out += counts_table(f, 'present_use', "The assessor's present-use class, as the county writes it (the class names are the assessor's labels, not HUD's)", 'Complexes',
+                            [(k, k, v) for k, v in f['by_present_use'].items()])
+        return out
+    if d.endswith('sales_marked_corporate_affiliates') or d.endswith('king_county_distress_sales'):
+        out = ["<h3>Summary counts</h3><p class='note'>Counts only, never a row per sale. A sale is counted once, by its excise tax number, however many parcels it covers. "
+               f"Of these sales, {n(f['sales_price_above_0'])} carry a price above 0 and {n(f['sales_with_a_kept_organization_buyer'])} have a buyer that is an organization.</p>"]
+        if 'by_mark' in f:
+            out += counts_table(f, 'mark', 'Sales by mark (a sale can carry more than one)', 'Sales', [(k, MARKS.get(k, k.replace('_', ' ')), v) for k, v in f['by_mark'].items()])
+        out += counts_table(f, 'year', 'Sales by year of the document date', 'Sales', [(k, k, v) for k, v in f['by_year'].items()])
+        return out
+    if d.endswith('bulk_portfolio_sales'):
+        byx = collections.defaultdict(list)
+        for r in rs:
+            byx[fd(r)['excise_tax_number']].append(r['record_id'])
+        rows = [([e(x['excise_tax_number']), e(x['document_date']), f"${x['sale_price']:,}",
+                  plist(x['roster_parcels']) + f" <span class='note'>({plural(x['parcels_on_the_sale_in_the_whole_file'], 'parcel', 'parcels')} on the sale in the whole file)</span>",
+                  orgs(x['buyer_organizations_as_recorded'], x['buyer_parties_not_carried']), orgs(x['seller_organizations_as_recorded'], x['seller_parties_not_carried'])],
+                 byx.get(x['excise_tax_number'], [])) for x in f['sales']]
+        out = ent_table(f, 'Sales, in excise tax number order', ['Excise tax number', 'Document date', 'Price, once per sale', f'Roster parcels (county {CFIPS})',
+                                                               'Buyer organizations, as recorded', 'Seller organizations, as recorded'], rows)
+        out.append("<p class='note'>The price is the sale's, printed once: a sale that covers several parcels repeats its price on each of the county's rows, so prices are never added up over rows. "
+                   "A party that is not an organization is counted, never named.</p>")
+        out += counts_table(f, 'year', 'Sales by year of the document date', 'Sales', [(k, k, v) for k, v in f['by_year'].items()])
+        return out
+    if d.endswith('buyer_names_on_two_or_more_parcels'):
+        rows = [([e(fd(r)['name_text']), f"{plural(fd(r)['parcels'], 'parcel', 'parcels')}: {plist(fd(r)['parcel_numbers'])}", n(fd(r)['complex_units'])], [r['record_id']])
+                for r in sorted(rs, key=lambda r: fd(r)['name_text'])]
+        return ent_table(f, 'Buyer names (shared detail, not identity)', ['Name (exact-name rule)', f'Parcels where it is the latest recorded buyer (county {CFIPS})', 'Units in those complexes'], rows)
+    if d.endswith('tax_bills_sent_to_one_address'):
+        rows = [([e(fd(r)['group_name']), f"{plural(fd(r)['parcels'], 'parcel', 'parcels')}: {plist(fd(r)['parcel_numbers'])}", n(fd(r)['complex_units']),
+                  n(fd(r)['different_latest_buyer_organization_names'])], [r['record_id']]) for r in sorted(rs, key=lambda r: fd(r)['group_name'])]
+        out = ent_table(f, 'Address groups (shared detail, not identity)', ['Group (named by its lowest parcel number)', f'Parcels in the group (county {CFIPS})', 'Units in those complexes',
+                                                                          'Different latest-buyer organization names'], rows)
+        out.append("<p class='note'>The mailing address itself is never carried: it is read only to group parcels. A group is a lead to check, not a statement about who holds the parcels.</p>")
+        return out
+    if d.endswith('parcels_at_hud_property_addresses'):
+        rows = []
+        for r in sorted(rs, key=lambda r: (fd(r)['address_text'], fd(r)['zip_text'])):
+            lb = fd(r)['latest_recorded_buyer_organizations_by_parcel']
+            rows.append(([f"{e(fd(r)['address_text'])} {e(fd(r)['zip_text'])}", '; '.join(f"{e(p)} {e(pdesc(p))}" for p in fd(r)['hud_property_ids']), plist(fd(r)['parcel_numbers']),
+                          '<br>'.join(f"{e(p)}: {'; '.join(e(x) for x in lb[p]) if lb.get(p) else 'no organization kept'}" for p in fd(r)['parcel_numbers'])], [r['record_id']]))
+        return ent_table(f, 'Addresses (shared detail, not identity)', ['Street text and ZIP', 'HUD property IDs, as HUD lists them', f'County parcels (county {CFIPS})',
+                                                                     'Latest recorded buyer organization, by parcel'], rows)
+    if d.endswith('records_at_king_county_complex_addresses'):
+        out = [f"<h3>Summary counts</h3><p class='note'>Counts only: {n(f['code_records'])} Seattle code records at {n(f['count'])} addresses, on {n(f['parcels'])} parcels. "
+               "The addresses and record numbers are in the sealed records, admin only. Complainants are never carried.</p>"]
+        out += counts_table(f, 'year_opened', 'Seattle code records at those addresses, by year opened', 'Records', [(k, k, v) for k, v in f['by_year_opened'].items()])
+        return out
+    if d.endswith('park_names_equal_ag_mh_landlord_business_names'):
+        rows = [([e(fd(r)['name_text']), plist(fd(r)['parcel_numbers']), ', '.join(e(x) for x in fd(r)['ag_business_ids']), n(fd(r)['complaints'])], [r['record_id']])
+                for r in sorted(rs, key=lambda r: fd(r)['name_text'])]
+        return ent_table(f, 'Names (shared detail, not identity)', ['Name (exact-name rule)', f'Mobile home park parcels (county {CFIPS})', 'Attorney General business IDs', 'Complaints'], rows)
+    return []
+
+
 def entities(f):
     d = f['definition_id'].split('.')[-1]
     rs = [R[r] for r in f['record_ids']]
+    if 'king_county' in d:
+        return county_entities(f, d, rs)
     if d.startswith('score_30_or_less'):
         byp = collections.defaultdict(list)
         for r in rs:
@@ -480,7 +590,11 @@ if CV:
     H.append(f"<h3>How many of the {n(t24.get('properties', ''))} properties each source covers</h3><table class='coverage'><tr><th>Source</th><th class='num'>Properties</th></tr>"
              + ''.join(f"<tr data-key='{k}' data-count='{v}'><td>{e(LAB.get(k, k))}</td><td class='num'>{n(v)}</td></tr>" for k, v in t24.items() if k != 'properties')
              + ''.join(f"<tr data-key='{k}' data-count='{v}'><td>{e(LAB.get(k, k))}</td><td class='num'>{n(v)}</td></tr>" for k, v in TV.get('T30', {}).items() if k != 'properties')
-             + (f"</table><p class='note'>From totals T24 and T30. {cite(*(code('D', d) for d in sorted(set(T['T24']['doc_ids']) | set(T['T30']['doc_ids']))))}</p>" if 'T30' in T else
+             + (f"<tr data-key='properties_with_king_county_parcel_same_address' data-count='{T['T40']['split']['hud_properties_matched']}'>"
+                f"<td>a {e(CNAME)} parcel at the same street text and ZIP (shared detail, not identity)</td><td class='num'>{n(T['T40']['split']['hud_properties_matched'])}</td></tr>"
+                f"</table><p class='note'>From totals T24, T30 and T40. {cite(*(code('D', d) for d in sorted(set(T['T24']['doc_ids']) | set(T['T30']['doc_ids']) | set(T['T40']['doc_ids']))))}</p>"
+                if COUNTY and 'T40' in T and 'T30' in T else
+                f"</table><p class='note'>From totals T24 and T30. {cite(*(code('D', d) for d in sorted(set(T['T24']['doc_ids']) | set(T['T30']['doc_ids']))))}</p>" if 'T30' in T else
                 f"</table><p class='note'>From total T24. {cite(*(code('D', d) for d in T['T24']['doc_ids']))}</p>"))
     sets = {x['finding_id']: x for x in CV if x['view'] == 'finding_property_set'}
     grid = [f['finding_id'] for f in SHOWN if f['finding_id'] in sets]
@@ -498,9 +612,15 @@ if CV:
         HELD_PLACES['grid boxes'] += len(held_pairs)
         _why = ('which rests on address text alone' if not (ADMIN_F & SINGLE_F) else
                 'which rests on a single record' if not NAMEONLY_F else 'each resting on a single record or on address text alone')
-        H.append(f"<p class='nocopy'>{plural(len(held_pairs), 'box is', 'boxes are')} left out of this public edition: the pairs with the finding held back above, {_why}.</p>")
+        if COUNTY and not (ADMIN_F & SINGLE_F):
+            H.append(f"<p class='nocopy'>{plural(len(held_pairs), 'box is', 'boxes are')} left out of this public edition: the pairs with a finding held back above, each resting on address or name text alone.</p>")
+        else:
+            H.append(f"<p class='nocopy'>{plural(len(held_pairs), 'box is', 'boxes are')} left out of this public edition: the pairs with the finding held back above, {_why}.</p>")
     if ns.get('findings_touching_no_property'):
-        H.append(f"<p class='note'>Not in the grid: {e('; '.join(tinfo(d)[1] for d in ns['findings_touching_no_property']))}. Their records carry no HUD property ID.</p>")
+        # with a county layer some findings outside the grid are admin only; the public edition names them once, in its held-back note above
+        _adm_def = {f['definition_id'] for f in F if f['finding_id'] in ADMIN_F}
+        _out = [d for d in ns['findings_touching_no_property'] if not (COUNTY and PUB and d in _adm_def)]
+        H.append(f"<p class='note'>Not in the grid: {e('; '.join(tinfo(d)[1] for d in _out))}. Their records carry no HUD property ID.</p>")
     rows = [x for x in CV if x['view'] == 'property']
     sd_cols = [] if (PUB or not rows) else [c['field'] for c in rows[0]['cells'] if c['visibility'] == 'admin']
     EXC = bool(rows) and any(c['vector'] == 'exclusions' for c in rows[0]['cells'])
@@ -515,6 +635,9 @@ if CV:
            'Seattle LandLord/Tenant code records at the same address text (count of recordnum)': 'Seattle code records, same address text',
            "excluded firms or special entities whose name equals the owner's or agent's organization name (SAM Number)": 'Excluded firms, same name',
            "nature-of-suit 443 court records whose first defendant's name equals the owner's or agent's organization name (FJC row IDs)": '443 records, same defendant name'}
+    for c_ in sd_cols:
+        if ' parcels at the same street text and ZIP' in c_:
+            SDH[c_] = c_.split(' parcels at ')[0] + f' parcels (county {CFIPS}), same address text'
     _wts = [8.5, 10, 10.5, 8, 10, 10, 9.5] + ([5] if EXC else []) + [5.5] * len(sd_cols) + [10]   # column widths of the wide table, as shares of the page
     _cg = ('<colgroup>' + ''.join(f"<col style='width:{100 * w / sum(_wts):.2f}%'>" for w in _wts) + '</colgroup>') if (EXC or NAMEC) else ''
     H.append(f"<table class='props{' wide' if (EXC or NAMEC) else ''}'>{_cg}<tr><th>Property ID</th><th>Property, as HUD lists it</th><th>Contracts (assisted units)</th><th>HUD's published score (protocol, date)</th>"
@@ -542,6 +665,10 @@ if CV:
             cc = cv(x, c)
             if cc['field'].startswith('nature-of-suit 443'):
                 tds.append(plural(len(cc['value']), 'record', 'records') if cc['record_ids'] else dash)
+                continue
+            if COUNTY and ' parcels at the same street text and ZIP' in cc['field']:
+                # the header names the county; the cell prints the parcel numbers (sealed as county FIPS + parcel number)
+                tds.append(e(', '.join(str(v).split(':', 1)[-1] for v in cc['value'])) if cc['record_ids'] else dash)
                 continue
             tds.append(e(', '.join(cc['value']) if isinstance(cc['value'], list) else n(cc['value'])) if cc['record_ids'] else dash)
         inf = [SHORT_OF[f] for f in x['finding_ids'] if not (PUB and f in ADMIN_F)]
@@ -572,6 +699,22 @@ syn = (f"This is a collection of public records about the {n(TV.get('T01', ''))}
        "This record names those owners by HUD's own ID and follows the federal money by contract number. "
        "Every fact comes from a government file and points back to it. Nothing here is an opinion, a score or a ranking. "
        "Tenants and people who complained are never named.")
+if COUNTY:
+    # with the county layer the long list of sources would run past the cover's word limit (60 to 140 words), so each source gets a few words
+    _sb = []
+    if 'usaspending_award' in streams: _sb.append('federal award records')
+    if 'lihtc_project' in streams: _sb.append('tax-credit housing')
+    if 'seattle_rental_registration' in streams or 'seattle_code_landlord_tenant' in streams: _sb.append("Seattle's rental and code records")
+    if 'wa_ag_complaint' in streams: _sb.append("the Attorney General's complaints")
+    if 'cfpb_mortgage_complaint' in streams or 'hmda_action_count' in streams: _sb.append('federal mortgage counts')
+    if HAS_SAM or HAS_FJC: _sb.append('federal exclusions and court cases' if HAS_SAM and HAS_FJC else ('federal exclusions' if HAS_SAM else 'federal court cases'))
+    syn = (f"This is a collection of public records about the {n(TV.get('T01', ''))} rental properties in {STNAME} that hold a HUD rent assistance contract, "
+           f"and about {CNAME}'s apartment complexes and mobile home parks as its assessor lists them. "
+           + (('Beside them: ' + ', '.join(_sb[:-1]) + (' and ' if len(_sb) > 1 else '') + _sb[-1] + '. ') if _sb else '') +
+           "This record names HUD's owners by HUD's own ID, follows the federal money by contract number, and ties county land records by parcel number. "
+           "A buyer or seller on a deed is named only when it is an organization. "
+           "Every fact comes from a government file and points back to it. Nothing here is an opinion, a score or a ranking. "
+           "Tenants and people who complained are never named.")
 short = []
 if 'T01' in TV and 'T04' in TV:
     o = TV['T04']
@@ -608,11 +751,20 @@ if _exc:
     _ref = ', '.join(x for x in ('T25', 'T26', 'T27') if x in TV)
     # corrected 2026-12-21: joining with '. The ' printed 'The the federal courts' file' (the second sentence already starts with 'the')
     short.append('. '.join(x[0].upper() + x[1:] for x in _exc) + f' ({_ref}).')
+if COUNTY and all(k in T for k in ('T31', 'T32', 'T34')):
+    short.append(f"The {CNAME} assessor lists {n(TV['T31'])} apartment complexes with {n(T['T31']['split']['units'])} units and {n(TV['T32'])} mobile home park parcels. "
+                 f"The county's sale file holds {n(TV['T34'])} sale records for them, {n(T['T34']['split']['distinct_sales'])} sales. People on deeds are counted, never named (T31, T32, T34).")
 l01 = open(os.path.join(B, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
 src = next((l.strip('_ ') for l in l01 if l.startswith('_')), '')
 src = src.split('. Each count', 1)[0] + '.' if src else ''
 src = re.sub(r'^Housing in [^,]+, [^.]*?\. ', '', src)
+if COUNTY:
+    # the county files have their own read date, stated in the sealed record report under the county's heading
+    _ci = next((i for i, l in enumerate(l01) if l.startswith('## ') and CNAME in l), None)
+    _cl = next((l.strip('_ ') for l in l01[_ci + 1:_ci + 6] if l.startswith('_')), '') if _ci is not None else ''
+    if _cl: src += ' ' + _cl.split('. ', 1)[0].rstrip('.') + '.'
 edname = 'Public edition' if PUB else 'Admin and agency edition'
+_ONE = ('an address or a name that two government files share or that repeats inside one county file' if COUNTY else 'an address or a name two government files share')
 nar, naf = len({r['record_id'] for r in RECS if r.get('visibility') == 'admin'}), len(ADMIN_F)
 if PUB and not (naf or nar):
     edp = ("<p class='edition'><b>Public edition.</b> Nothing in this bundle rests on one piece of evidence alone (an address or a name two government files share, "
@@ -629,7 +781,7 @@ elif PUB and SINGLE_F:
 elif PUB:
     _lo = (f"{plural(naf, 'finding', 'findings')} and the {plural(nar, 'record', 'records')} of that kind, with the grid boxes and address columns that rest on them"
            if naf else f"the {plural(nar, 'record', 'records')} of that kind, with the address columns that rest on them")
-    edp = (f"<p class='edition'><b>Public edition.</b> This edition leaves out anything that rests on one piece of evidence: an address or a name two government files share, "
+    edp = (f"<p class='edition'><b>Public edition.</b> This edition leaves out anything that rests on one piece of evidence: {_ONE}, "
            f"with no official ID tying them. Left out: {_lo}; each place says so. They are kept, labeled shared detail, not identity, in the admin and agency edition. "
            "Everything else is the same in both editions.</p>")
 elif SINGLE_F:
@@ -641,7 +793,7 @@ elif SINGLE_F:
            "The public edition leaves them out and marks their places. Everything else is the same in both editions.</p>")
 else:
     edp = (f"<p class='edition'><b>Admin and agency edition.</b> This edition keeps, labeled shared detail, not identity, the {plural(naf, 'finding', 'findings')} and "
-           f"{plural(nar, 'record', 'records')} that rest on an address or a name two government files share, with no official ID tying them: each a lead to check, "
+           f"{plural(nar, 'record', 'records')} that rest on {_ONE}, with no official ID tying them: each a lead to check, "
            "not proof of the same owner or place. The public edition leaves them out and marks their places. Everything else is the same in both editions.</p>")
 cover = ("<div class='cover'>"
          "<p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
@@ -649,7 +801,8 @@ cover = ("<div class='cover'>"
          f"<p class='sub'>{edname}</p>"
          "<table class='covermeta'>"
          f"<tr><th>Scope</th><td>{e(STNAME)}: the {n(TV.get('T01', ''))} properties on HUD's Section 8 property file, with national counts beside them, "
-         "and the state and city records that could be reached</td></tr>"
+         "and the state and city records that could be reached"
+         + (f"; and {e(CNAME)}'s apartment complexes and mobile home parks (county {e(CFIPS)}), with their tax accounts and sale records" if COUNTY else '') + "</td></tr>"
          f"<tr><th>Data as of</th><td>{e(src)} Each source is listed at the end with its fingerprint.</td></tr>"
          f"<tr><th>This view made</th><td>{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}</td></tr>"
          f"<tr><th>Edition</th><td>{edname}</td></tr>"
@@ -696,6 +849,10 @@ table.syntab { font-size: 6.8pt; } table.syntab td, table.syntab th { padding: 1
 if WIDE:
     css += ("table.props.wide { font-size: 5.6pt; table-layout: fixed; } table.props.wide td, table.props.wide th { overflow-wrap: break-word; }\n"
             ".cover li { font-size: 8.4pt; } .covermeta td, .covermeta th { font-size: 8.4pt; }\n")
+if COUNTY:
+    # one more cover paragraph and bullet: keep the cover on one page
+    css += (".cover li { font-size: 8pt; margin: 0 0 1pt; } .covermeta td, .covermeta th { font-size: 8pt; padding: 1.5pt 5pt; } p.synopsis { font-size: 9.1pt; line-height: 1.33; }\n"
+            ".ctitle { font-size: 15.5pt; } .cover .note { font-size: 8pt; }\n")
 doc = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{e(TITLE)}</title><style>{css}</style></head><body>'
        + '\n'.join(H) + '</body></html>')
 hp = OUT[:-4] + '.html'

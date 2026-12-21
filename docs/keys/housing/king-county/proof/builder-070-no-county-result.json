@@ -1,0 +1,1160 @@
+{
+ "what": "Housing builder 0.7.0 on inputs with no county files: Washington from the fourth version's inputs, and every jurisdiction without a profile",
+ "why": "Rule 1 of the stack: a version carries forward every win. 0.7.0 adds county land records; nothing sealed before it may change.",
+ "builder_0_6_1_sha256": "89b491c4683ccd0157efc9bd55be5dbc82ba06556c5561144f00e11b7f054dc9",
+ "builder_0_7_0_sha256": "46f8f9dd129291c6fdf97983a3be042ec17ce4d425edce505d05ab1bf425bc9e",
+ "profile_fourth_version_sha256": "0503c1811d1ab27819afa5df4d0f8b3e4e4e824973a866045a0438c0c57639b2",
+ "profile_new_sha256": "8179694a08d3d584de5c0acb3aef9c458eb70711ef7a38ffd65841e3a534b627",
+ "county_module_sha256": "5a25def2a4bc846436bd673ae5da486e0d08de7e667b5afa0152de1310315c13",
+ "core_sha256": "88ff591db4a2cbfce6dbb1633689cd36386f811e8b6f301c724d255958a05b2d",
+ "slice_parts_sha256": "1f1cebc9126c592b250c014363fe3314550e1b2d4ea6c476c7aa908cf6675143",
+ "wa_inputs_manifest_sha256": "7effa1d628572f554f61f2d9694abed0b58d4e5ac9aeb20d3b3e7ef97bff7fef",
+ "national_key_sha256": "0dc5093c742d222eaf899babcf4adf73cdae0778855877ec03627f31ebe5a27a",
+ "washington_fourth_version_inputs": {
+  "sealed_seal": "298293e379823001baea1b848149652580e0b3be044fd8f6f73139bc29273387",
+  "sealed_builder_version": "0.6.0",
+  "seal_0_6_1": "4192a0a2b2cf59be3b826910d2c58cf98f52784afc5cffbace2756fbf705d186",
+  "seal_0_7_0": "de97541373af8e9e33feed2b4f413671772e9ecb7df303de9b5a6fbee4163a2d",
+  "files_in_bundle": {
+   "sealed": 21,
+   "0.6.1": 21,
+   "0.7.0": 21
+  },
+  "files_differing_0_6_1_vs_0_7_0": [
+   "SHA256SUMS",
+   "export_meta.json",
+   "manifest.json"
+  ],
+  "manifest_fields_differing_0_6_1_vs_0_7_0": [
+   "/builder/builder_sha256",
+   "/builder/builder_version",
+   "/state_profile/sha256"
+  ],
+  "files_differing_sealed_vs_0_7_0": [
+   "SHA256SUMS",
+   "export_meta.json",
+   "manifest.json"
+  ],
+  "manifest_fields_differing_sealed_vs_0_7_0": [
+   "/builder/builder_sha256",
+   "/builder/builder_version",
+   "/state_profile/sha256"
+  ],
+  "files_differing_sealed_vs_0_6_1": [
+   "SHA256SUMS",
+   "export_meta.json",
+   "manifest.json"
+  ],
+  "manifest_fields_differing_sealed_vs_0_6_1": [
+   "/builder/builder_sha256",
+   "/builder/builder_version"
+  ],
+  "county_layer_in_0_7_0_manifest": false,
+  "last_total_0_7_0": "T30",
+  "totals_0_7_0": 30,
+  "supersedes_0_7_0": "wa-housing-2026-12-v3 (seal 13e080e8912ec9801cb28473d59f62fb8e0e26d6d3688bd38ad67b3e3177df94)",
+  "title_0_7_0": "Housing, Washington: HUD overlay, Seattle and state records, mortgages, federal exclusions and court cases (fourth version)"
+ },
+ "answer_key_given_to_the_slice_builds": "export.key.us-housing-federal-slices-2026-12 v0.6",
+ "jurisdictions_without_a_profile": {
+  "rebuilt": 51,
+  "all_under_the_sealed_root": true,
+  "per_jurisdiction": {
+   "ak": {
+    "sealed_seal": "4bde90298e6befc344c1814edc2009c9fdba042ffa7b6eede22bf07fb66c3ae9",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "cced8fabbfbbb5695f589eb7c1dd6c34ae494ddc4c20db87e353acb5359c8a35",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "al": {
+    "sealed_seal": "b42f582f36d9cd58c251051a0b84d9f0180d0b53840c6264cea9c577ba27a4aa",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "aee7de4557b26b15c6b0990d78e4ab8ad479eaf048a5c57bac55e44c96ad8153",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ar": {
+    "sealed_seal": "b8f96119090b4c683cfdb36e534a6c12459cff93cc94ba27fc821bc2248b25aa",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "acea8a3c1ea42990230073363a5f7639682d19914d7341426c9f6470b11a9418",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "az": {
+    "sealed_seal": "57e457044650d5bd38c8171282a46faab34a78cdac23948d73f17e631da06d41",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "ab7a1d1afbe451302eb30628350af0c826503457f41251cce858e7597e3239a4",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ca": {
+    "sealed_seal": "c5322b7c35ce6a8bda95b39169240a1f57a037e305e40a48ca3927b272992bcf",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "973ff38b7284a955786c269e26bd1ec49e316c260a817a07d01910cb7a78722c",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "co": {
+    "sealed_seal": "ee7e7f6b2c54d09941953ce9fe37953fc12e60d9e0eb47ee557f36416367d9e7",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "4d457d652580cb5f98352adef037b3934f9e991303bc5e177ef7ac3d1439f23b",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ct": {
+    "sealed_seal": "81b855fa5ea99d3399a95331340f7523e4e4663f609f8596cde233aa1d7c9383",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "a372d55b2c541feae0661792467974fa42ac27a3edb511607064456925e8ab1f",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "dc": {
+    "sealed_seal": "db3790310ca21519c169fd8884f82f2c803db4aca6c4714d480408319f2d93bd",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "608e5066f713a9b88a5ad8f73338d603acef00ffdf201b46b5a05ba493e65c19",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "de": {
+    "sealed_seal": "76d66089935a7c6a51bcc141f821ec5095476e4f95223674fc4990bf78bfd44d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "6e4330fa3b133335dc41a7ced2b3d6160c69cceead4b6957231fd4e59e366bed",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "fl": {
+    "sealed_seal": "e167debaba4f7124f8242df94176b75dcfae33827a64c2f5e81925a55d65cbb7",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "6d85f050b45b6b7de6af480efee9456f0dace4da31ed029584cd52fd5e5e12c0",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ga": {
+    "sealed_seal": "6d00104da824ba88656c138c055b441b42669f66a73711abf66b2b2fb2350d53",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "b5cf71e67c22a0da8f84bdad4423e4eeb59c8ef8b1c20d1331cd771bb55f1638",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "hi": {
+    "sealed_seal": "d2064f9df1b8b155b5e089377015d8bc845131ed1ea78f85f37faec5107dfcb8",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "11495812aabf33d60e036ea3dafb8303e07bf5bff85fef9f2f0dd2fa65a72cd9",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ia": {
+    "sealed_seal": "16735970acf375d9ec23c93c13cb248a524c30b25e7be9eb3cf85b0551f67770",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "c946a7e91b5c9e3c38f06bb7fa1472f503804d1df9e50c1a3abf30ac62721ad1",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "id": {
+    "sealed_seal": "dd93ee1f55b98e367a55153acdc0bbf1462812a1c41bebf3697eb25a6d15332d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "2039d55873577362dee543885638a5090d010735299f19e2cde93a62fb61081e",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "il": {
+    "sealed_seal": "71ee996782340b7fb0a0e0ad39940f0e40bb9184a07ce82ff76b4bb417d5edd2",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "760c6c0f56348f846fd4b462fd6f9267f8a04216cc8b59e3d3ad13f5dceccd1f",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "in": {
+    "sealed_seal": "c5b292669551977679707b27bf8315b206aed2abc7c9a3e05e35a58093e7ae42",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "2a8e2dc43fdc3b595c1ae86fd1c834317fce37c2526ba64bb0d309d062cf1bf3",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ks": {
+    "sealed_seal": "e4b8e6ac42e823d62fa8488680fcbb01cf2f5a7aed18938ff43a70069b95bb66",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "9229f0068601f99471253569901cf10689cb615639d583630b02a0db4d405734",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ky": {
+    "sealed_seal": "9ffd5b7871aae7b7fe455b0afb5f0057d772bb7441e2bc195dd311cf6b1c1ce4",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "76e8202c9ad5b365db6bb94fc3a89859aa0259a562c2bf2f965a29b3cc013488",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "la": {
+    "sealed_seal": "42cb218f6a1131f89ddcdc3897910a6a86cc57a2f904e9c51888629f2a63487f",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "21ddb68b6f9d11275cb70b2484f4aecb53a93fd50d73c0bea6ae8b629f6839e4",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ma": {
+    "sealed_seal": "f7ba3820e19c1ca99d107024bff8d0274cac4e71c4c9533799c228027708127a",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "ed4198c68a476a53e1d3b0c37efa8f036079de5ebf3cb5db64d7d948628a23ec",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "md": {
+    "sealed_seal": "bd525085de9f712661beeed9abccce8966bdd4dcb79171623e146b2716f8ca9d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "720125bd0f9d6abe96b12f58d569e235830c485bba016a08b361daf969a8732a",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "me": {
+    "sealed_seal": "316db8c38272e40091cee39e83a55694047e8a92ffb89246e505d7b71db238b7",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "1de0b72a1a1f943c301f97867a80e18f3ce3004ad7afec07203dda8a18f359c8",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "mi": {
+    "sealed_seal": "1eba3902d12ee07c37f107a7c9fe5db467e653d149ba5631bcf8523649b1522d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "19f18c353f32b17f47dbe50d7bf3d3f4b946808e87a9ad041464b851e04a0d3d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "mn": {
+    "sealed_seal": "b7b8c272b41e045062ada92da4609a7d5fdfa134ec6670886444c94c48caa595",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "33b03d8f8e39f2f1359f329108c35e4c1cee0413c982ce238b56afaee408d87b",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "mo": {
+    "sealed_seal": "23dbc31bad00fbe342a8dee95ffb0064ff3cd9e8f3710ad13bccd8f344749d92",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "559b7e29faac47fc9d6ba51d7b36e657c011440522884989bc255bf3530a3a0d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ms": {
+    "sealed_seal": "6584980d0dc131f9b3cb650ff26ec98466db7edf9877d5b98c2f049f1c21212b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "4a358d92e6fa0c1656185a8d8aa967d6bdec0230f951aa0328424b2c7a338eb8",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "mt": {
+    "sealed_seal": "4e6292e1f228d5cacedbec2e7c3c72516fc985097b6bba1801ce196636d04a28",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "854215de9549eeb7302c059ca877a878fea1dda54c2e83ec85fd80739eaca13b",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "nc": {
+    "sealed_seal": "0a8a6051c044c1e6fc4be743e1eb53b4b77809b02b2a9d405e7fc380879ea27b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "6d13f2e2f314c62c44ba848c3c1bc8db6a1d00ba71061506e0d9fb69c4c86b3c",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "nd": {
+    "sealed_seal": "ebdd5ff8fd1180b08cf881bdf968af50c0fc3ee2d2e80c8c623c84134c8f8fc9",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "af9899b62dfd8e0f35afa32a75a9f46f0059f87591f94f08a13ef467bddc9310",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ne": {
+    "sealed_seal": "b2f85726e08e39417b3ecf9c28cd1fc24bd2cb71fc0cc1133f7b4024a8f211b8",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "d6b19cb5f7299dcb4d2e8d08beec384050c6a136fa252226c9ac1a8064cc5e53",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "nh": {
+    "sealed_seal": "909a8a98ac3fd5f9f96214f36ed52cbfd9be958d60515a842320a7e1eda27e1b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "87fb7c17980e7a48414f2d26e21e08ad0779931d14e2f55ca895833db0a82b76",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "nj": {
+    "sealed_seal": "9125f2fc8a748a6faa8866ab777719670e22b65c00e768eac2e00eeaa361a76b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "d558a01ce25620a257e8199fc20f9c05b97a6ff1840d12057c15b2a818db79e8",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "nm": {
+    "sealed_seal": "2501bad5867625a684bc8aad230f63a667e003a0bc56a586ea5eaa1c0cb61475",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "e496ec1fdc5f69b5090fae0a7378b2583606da92f152a050d71021fd64477392",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "nv": {
+    "sealed_seal": "4b369342404db75a08d1629699dcc493629fe333a0575f381b562e80e5e90aec",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "551be716fa74284f9f250a586052c249893922c79add34dd40b3c9804ca458e1",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ny": {
+    "sealed_seal": "dd0e2a7d66bcc807fc6c4caa66ebc518fb284adfc5b78d6cc565e1b4ae525dce",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "ad028fe398c94a108c3fb15b301b0e6e36fa10129cf4beed14585862b5195a6d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "oh": {
+    "sealed_seal": "75783369a2cdb3cb49985377180761cc3f124d8c6791fc1a7bf9cc0ead5f4189",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "631d2bae3eae9840518a5e90d8335ab8989ec0e6eb33c15a253f56716c502009",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ok": {
+    "sealed_seal": "3f38da2e613ebf326a401a47aa37a9923ef204ad27d1adcbd8d93db7465c9463",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "dc1df513f0d1e0b7a0bb6825f41a8a8d6fe3312a20e3e151bc31e54257efd5a4",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "or": {
+    "sealed_seal": "0f4987c27b73e93d439567e5a40f98f167ecaeccaf1f20bf6c01d1b21dca7e75",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "0c1c59372e34a40d2221dad2d306c628992161f2b864ad0fe95c9159c78aec2b",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "pa": {
+    "sealed_seal": "99d9db2bf8c609d916b32051be0f0405e872f341f45f65e3ce582e29e4e10fd2",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "bc9725fbf040838f0066c397e2eba8c655e5b29ca0b4b7c6c2306f06a3fa6190",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "pr": {
+    "sealed_seal": "4dc107f857ecedc9e7869c25a2224fea14c2c4a308f58a7e27f65f0f5598f4b0",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "dfa1ee7997239edbeb1060e739d9868b5e81d3317d988e8d9fb74aadd26700db",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ri": {
+    "sealed_seal": "c38ab222350edebf73214b2d3f6366f5ad34e5df5ed384cb8baaafacc03dfd52",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "4c611c670c74460bafa809f609509941f45249c0c65d0b5f8496e37126677563",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "sc": {
+    "sealed_seal": "51f2dfd4e47ec7f5eeeef77ab76a242c64fee29991acc817c2aa4eed9e9ec25c",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "ae9fda884d01620373b62e9fc569488f54d25e563b6362abaa907332cfe4bd9a",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "sd": {
+    "sealed_seal": "4742046845aab225629e33bb69807e99d2cf52c1dd195a61bb43d1942177e386",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "3c9f4b128ff248a825db839ac91c1b9eab20a4430d840ab83b9476dddb76ed40",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "tn": {
+    "sealed_seal": "d8300e50931a35b530b98ce63b81832a3206238aa4f403ee7bc8ac1c331fa2b4",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "6a1c53815e5d87c5fdd96aa932e7eaae6939c9103b3e32572bf5d0806a6bc8b7",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "tx": {
+    "sealed_seal": "599235098fd76533403e0e1aa46dab23b14cc5b424352971d4bbedb7e87e48c9",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "d5c05dc1c2050714e018c84d7d2e11fe3c662fbd951ec2f031125ff3e675899e",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "ut": {
+    "sealed_seal": "be444fec9a006834504c3a9a1f3405e9b5b4768fd9c6c5fdb0e889c1c479ec8e",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "68646dccb03fc6d6cae35fe4aac535b6f7652a85aad7fe32d24d919b35d8230c",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "va": {
+    "sealed_seal": "02f356452042b5780b1f7bda2f880f1f55e53402ae198b6f81cd96ac4b7b49a8",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "f1aec39bfde24473ae6159e1619cc007480be3e1f9ce75f42f5a46a8cd19e44d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "vt": {
+    "sealed_seal": "9ecba86a3f9ef628eccb77a3f86609c176539ac1cb3dd97fe9b46aa912083c35",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "1ac0b53ea336773c59073cce4e9a2a40b06198e0dd7810f3b97afd813a6b5237",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "wi": {
+    "sealed_seal": "b447d8f8386b56bbd25a18cae459473fbfa123f85cb20f308dfed0583738e195",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "e16783317961632df694ccbf144a50a051a4d9bf1531393a0faa60cf634d512b",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "wv": {
+    "sealed_seal": "54f36d24320173dbdb8cf585d789f8096b9f436798842c9880530f4d9530fefc",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "90f93205b136522961e298ebd3f709582e390c7ff78ed9db93bad3bba27202c9",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   },
+   "wy": {
+    "sealed_seal": "42034e60284077a44adcd70febeddbd77da50f929a8bcd62a4464a45dc2705fc",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_7_0": "f929418c8244856040bd5ec3b11d2f3de250e4bce0f928cf1a2ee36e42179831",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "county_layer_in_0_7_0_manifest": false,
+    "year_pairs_the_rule_would_read": [],
+    "total_fields_named_year_not_read_by_the_rule": [
+     "award_records_by_award_id_year"
+    ]
+   }
+  }
+ },
+ "year_rule": {
+  "rule": "0.7.0 prints a pair whose key ends in _year, inside one of the dicts a total's report line prints, as a year (no thousands comma)",
+  "dicts_read": [
+   "split",
+   "rows",
+   "of",
+   "of_rows",
+   "national",
+   "assisted_units",
+   "business_ids",
+   "dates",
+   "property_ids",
+   "filed_years",
+   "districts"
+  ],
+  "pairs_the_rule_would_read_in_sealed_washington_v4": [],
+  "sealed_bundles_scanned": 52,
+  "sealed_bundles_with_such_a_pair": [],
+  "total_fields_named_year_not_read_by_the_rule": [
+   "award_records_by_award_id_year"
+  ]
+ },
+ "statements_checked": 264,
+ "result": "every statement holds"
+}

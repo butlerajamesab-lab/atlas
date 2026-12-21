@@ -25,13 +25,20 @@ import bundle_core as core
 from bundle_core import Bundle, BuildError, S
 from python_calamine import CalamineWorkbook
 
-VERSION = '0.3.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
+VERSION = '0.4.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
 # 0.2.0 (2026-12-20, national key v0.3): the manifest names the roll-up it supersedes (key rollup.supersedes), the title names the edition,
 # Washington's folder comes from the key, and the synopsis lead says the readable edition prints its codes small and grey (v24 layout)
 # 0.3.0 (2026-12-21, national key v0.6): HUD exclusions (SAM.gov public extract) and nature-of-suit 443 court records (FJC Integrated Database)
 # are counted on the same files every slice pinned; the sums of T25 and T27 over the members must equal the national counts less what lies
 # outside the members, or the build stops. The district table is read from the codebook PDF itself, as the slices read it. The edition word in
 # the title comes from the key's folder. Still no names of any kind: the roll-up carries no exclusion or court rows.
+# 0.4.0 (2026-12-21, national key v0.7; that key was committed before any fourth roll-up was built): Washington's fifth version holds one county's land records
+# (King County). With a key that carries rollup.gaps_must_name_v0_7, the gap about state, county and city records and the two synopsis lines that
+# rest on it say what is held for Washington, for one county only, and for no state; the county is read from the pinned Washington bundle's own
+# manifest (county_layer) and must be the one the key names, or the build stops. The earlier wording said those records "are sourced only for
+# Washington so far", which was more than Washington's bundle holds (the business registry, the manufactured-home community registry and
+# eviction filings are gaps there). With an earlier key nothing changes: every data file and report is what 0.3.0 wrote, byte for byte
+# (0.3.0 is kept beside this file as build_housing_rollup_5d98d0a6.py). No number changes in either case.
 _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
@@ -87,6 +94,8 @@ for st in MEMBERS:
     if not tot['T01']['what'].startswith(st + ' '):
         raise BuildError(f'{st}: the pinned bundle is not this jurisdiction ({tot["T01"]["what"][:40]})')
     MT[st] = tot
+    if st == 'WA':
+        WA_COUNTY = (man.get('county_layer') or {}).get('county')   # 0.4.0: the county whose land records Washington's bundle holds, if any
     if st == 'WA' and sha_b(sums) != KEY['scope']['washington']['seal']:
         raise BuildError(f"WA: the bundle given has seal {sha_b(sums)}, not the edition the key pins ({KEY['scope']['washington']['seal']})")
     pins.append({'jurisdiction': st, 'bundle': folder, 'seal': sha_b(sums)})
@@ -310,10 +319,22 @@ G['awards'] = b.gap('scope_limit', f"Award records no slice holds under the cont
                     'USAspending award records and HUD contract files')
 G['cfpb'] = b.gap('scope_limit', f"CFPB mortgage complaints outside the 52 members (territories, military addresses, blank state): national total minus the 52 slices, {n(cf_tot - cf_in)} complaints",
                   'a slice holds the complaints CFPB lists under its own state code', ['territory and military views of mortgage complaints'], 'the CFPB complaint database')
-G['state'] = b.gap('source_not_yet_sourced', 'State and city records (county parcels and sales, business registries, manufactured-home community registries, attorney general complaints, '
-                   'city rental registries and code records, state housing law, eviction filings) are sourced only for Washington so far; each other slice names them as its own gaps, never as zero',
-                   "the spine is land and owners; the national files cover only the HUD and tax-credit overlay, federal awards and mortgage complaints",
-                   ['market-rate owners and sales', 'manufactured-home communities', 'city registries and code records', 'evictions'], "each state's own offices")
+V07 = bool(KEY['rollup'].get('gaps_must_name_v0_7'))   # 0.4.0
+if V07:
+    _held = [x['county'] for x in KEY['rollup']['county_land_records_held_v0_7']]
+    if _held != [WA_COUNTY]:
+        raise BuildError(f"the key says county land records are held for {_held}; the pinned Washington bundle's manifest says {WA_COUNTY!r}")
+    G['state'] = b.gap('source_not_yet_sourced', "State, county and city records are not yet sourced outside Washington. Held for Washington only: attorney general complaints, "
+                       "state housing law, and Seattle's rental registrations and code records. " + f"Held for one county only, {WA_COUNTY}: county parcels, tax accounts and sales. "
+                       "Held for no state: a business registry, a manufactured-home community registry, eviction filings. Each bundle names what it lacks as its own gaps, never as zero",
+                       "the spine is land and owners; the national files cover only the HUD and tax-credit overlay, federal awards and mortgage complaints",
+                       ['market-rate owners and sales outside ' + WA_COUNTY, 'manufactured-home communities', 'city registries and code records', 'evictions'],
+                       "each state's, county's and city's own offices")
+else:
+    G['state'] = b.gap('source_not_yet_sourced', 'State and city records (county parcels and sales, business registries, manufactured-home community registries, attorney general complaints, '
+                       'city rental registries and code records, state housing law, eviction filings) are sourced only for Washington so far; each other slice names them as its own gaps, never as zero',
+                       "the spine is land and owners; the national files cover only the HUD and tax-credit overlay, federal awards and mortgage complaints",
+                       ['market-rate owners and sales', 'manufactured-home communities', 'city registries and code records', 'evictions'], "each state's own offices")
 G['samout'] = b.gap('scope_limit', "HUD exclusions outside the 52 members: " + ', '.join(f'{s} {v}' for s, v in sam_out.items()) + f" by SAM's state, and {len(sam_blank)} with a blank state "
                      f"(country {', '.join(f'{c} {v}' for c, v in sam_blank_cty.items())})",
                      "a slice holds the HUD exclusions whose record gives its own state; a record with no state is placed in none, even when its country is Puerto Rico",
@@ -331,7 +352,8 @@ r00 = ['# United States housing: what the national files show', '',
        '_A plain-language summary of the roll-up. Every line ends with the code of the document or gap it rests on; the readable edition prints the codes small and grey._', '',
        '## Scope', '',
        f"- This roll-up stands over {len(MEMBERS)} sealed housing bundles: one for each of the 50 states, the District of Columbia and Puerto Rico. Washington's bundle is its own deeper edition "
-       f"with its state and city records; the other {len(SLICES)} are built from national files only. {DI('manifest')}",
+       + (f"with its state and city records and the land records of one county, {WA_COUNTY}" if V07 else "with its state and city records")
+       + f"; the other {len(SLICES)} are built from national files only. {DI('manifest')}",
        f"- It carries no property, owner or complaint rows of its own, so nothing is counted twice beside the slices. It counts what no slice holds. {GI('terr')}", '',
        '## Sources', '',
        f"- The same national files every slice pinned: HUD's Section 8 property and contract files, HUD's published inspection scores, HUD's tax-credit database, "
@@ -360,8 +382,13 @@ r00 = ['# United States housing: what the national files show', '',
        f"public accommodation claims together, in {n(TV['U11']['distinct_dockets_national'])} dockets. {n(TV['U11']['value'][1])} are in the members' districts and {TV['U11']['value'][2]} in the territorial courts. "
        f"A case filed is an allegation until its outcome says otherwise. {DI('fjc')} {DI('fjccode')} {GI('fjcout')}", '',
        '## What these files cannot show', '',
-       f"- For every state but Washington, county parcels and sales, business and manufactured-home registries, attorney general complaints, city rental registries and code records, "
-       f"state housing law and eviction filings are not yet sourced. Each slice lists them as missing, never as zero. {GI('state')}",
+       *([f"- County parcels, tax accounts and sales are held for one county only: {WA_COUNTY}, in Washington's own bundle. For every other county of every state "
+          f"they are not yet sourced. {GI('state')}",
+          f"- For every state but Washington, attorney general complaints, city rental registries and code records and state housing law are not yet sourced. A business registry, "
+          f"a manufactured-home community registry and eviction filings are held for no state, Washington included. Each bundle lists what it lacks as missing, never as zero. {GI('state')}"]
+         if V07 else
+         [f"- For every state but Washington, county parcels and sales, business and manufactured-home registries, attorney general complaints, city rental registries and code records, "
+          f"state housing law and eviction filings are not yet sourced. Each slice lists them as missing, never as zero. {GI('state')}"]),
        f"- The deficiencies behind HUD's published scores and what HUD did after a low score are not in the national files. {DI('mfinsp')}",
        f"- The exclusion list shows only exclusions in force today; ended ones are not on it. The court file cuts party names at 30 characters, and the amount received "
        f"is never read, because the codebook advises against using it. {DI('sam')} {DI('fjccode')}"]
