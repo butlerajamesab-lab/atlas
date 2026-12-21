@@ -12,7 +12,7 @@
  "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.3",
  "key_committed_before_builder": "5824ae5",
  "key_grade": "209 of 209",
- "shared_end_checks": "11 of 12 in the lane's own run (proof/wa-v4-end-checks.txt); check 9 (blocked names) needs the private list held by the exports thread and was not run here",
+ "shared_end_checks": "11 of 12 in the lane's own run (proof/wa-v4-end-checks.txt); check 9 (blocked names) was then run by the exports thread on 2026-12-21 (10:25 UTC), which holds the private list: 0 found in the sealed bundle, all 12 pass, and 0 found in both edition HTML files",
  "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
  "tamper": "46 of 46 altered copies caught",
  "recounts": {
