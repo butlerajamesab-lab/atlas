@@ -1,0 +1,5468 @@
+{
+ "key_id": "US_PHARMACY_STATE_BUNDLES_KEY",
+ "key_version": "0.1",
+ "written": "2026-12-21",
+ "written_before_run": "yes: before the national release builder and the state bundle builder exist; committed first",
+ "status": "answer key for the national pharmacy releases and the 53 state bundles plus the national roll-up",
+ "decided": [
+  {
+   "by": "Alexander",
+   "when": "2026-12-20 03:23 UTC",
+   "what": "every-state rule: WA is the proof set; whatever WA gets, every state gets"
+  },
+  {
+   "by": "Alexander",
+   "when": "2026-12-20 18:31 UTC",
+   "what": "\"All lanes should be like this\" (the WA elder-care v24 packet): every state bundle has the v24 shape"
+  },
+  {
+   "by": "Alexander",
+   "when": "2026-12-20 23:32 UTC",
+   "what": "\"Is this statewide or is this nationwide?\": answered by building every state, key first"
+  },
+  {
+   "by": "Alexander",
+   "when": "2026-12-18 19:41 UTC",
+   "what": "every prescriber named and visible, owner or not, with their own rates beside the median for their specialty"
+  },
+  {
+   "by": "Alexander",
+   "when": "2026-12-20 09:21 UTC (project rule)",
+   "what": "public by default; admin only where an item rests on a single piece of evidence (one row or document, a name-only match, an OCR-only quote)"
+  },
+  {
+   "by": "Claude (pharmacy lane), his call to change",
+   "when": "2026-12-21",
+   "what": "every state's nursing-home inspector words come from CMS's Full Statement of Deficiencies (CMS's own public text, so the public edition prints them); WA keeps its DSHS report copies beside them"
+  },
+  {
+   "by": "Claude (pharmacy lane), his call to change",
+   "when": "2026-12-21",
+   "what": "state dispensing (PMP) findings exist only for WA, the one state that publishes PMP data openly; every other state carries a labeled gap"
+  },
+  {
+   "by": "Claude (pharmacy lane), his call to change",
+   "when": "2026-12-21",
+   "what": "the synopsis names the prescribers in both F04 and F05 inline when there are 50 or fewer; above 50 it gives the count and points to the full list in report 02 (WA: 24, unchanged)"
+  }
+ ],
+ "inputs": {
+  "raw_2026_12": "pharmacy-lane/raw-inputs/2026-12/manifest-sha256.txt (pinned files: Part D by provider 2024 57f3d5dc...; NH Health Citations Nov 2026 3453fd86...; NH Provider Info Nov 2026 7f7cbd6f...; PPEF 2026-09-29 c80bda03...; six owner files and enrollments as pinned in OWNER_PRESCRIBER_ID_BRIDGE_KEY_v0.1)",
+  "raw_2026_12_national": "pharmacy-lane/raw-inputs/2026-12-national/manifest-sha256.txt (CMS FSOD Nov 2026 zip 4c9f0e6c4ebfd6602dd6d891a59efeab7724ce4be5128699074fdb7729001689)",
+  "open_payments_zip_sha256": "6d73c39493ef70ef5655921526cb9f9888101b7543c0d9d807202a9511a7dbd5 (the three .part files put back together)",
+  "hospital_enrollments": "atlas-mental-health/wa-2026-q3-v1/inputs/cms/hospital_enrollments_2026.11.12.csv d7ce302f73195b3ce6018291f3ee82af0ec026e51a3145bb9af41be8fbaa194e",
+  "qcor_xlsx": "atlas-mental-health/qcor-hospital-2567/release-2026-12-16/Hospital_2567s_2010_to_2026YTD.xlsx (sha as pinned in HOSPITAL_DRUG_CITATIONS_KEY_v0.1)",
+  "hospital_drug_provisions": "HOSPITAL_DRUG_CITATIONS_KEY_v0.1 definitions.drug_provisions, unchanged",
+  "medicaid_state_totals": "pharmacy-lane/wa-2026-12-v1/medicaid-sdud/medicaid-sdud-2024-state-totals.csv cfced68fd2b3931a59b3896c6fc1a812d313b9bc8e62a7e0b7793eff72c76913",
+  "wa_v2_bundle": "export-format/bundles/wa-pharmacy-lane-2026-12-v2 (seal 1a668c3fd292a55bc6b892d78beff494799b1b2d77b82872fc0d4f5360f499c6)",
+  "recount": "us_pharmacy_national_recount_v1.py and its output, committed with this key"
+ },
+ "definitions": {
+  "jurisdictions": [
+   "AK",
+   "AL",
+   "AR",
+   "AZ",
+   "CA",
+   "CO",
+   "CT",
+   "DC",
+   "DE",
+   "FL",
+   "GA",
+   "GU",
+   "HI",
+   "IA",
+   "ID",
+   "IL",
+   "IN",
+   "KS",
+   "KY",
+   "LA",
+   "MA",
+   "MD",
+   "ME",
+   "MI",
+   "MN",
+   "MO",
+   "MS",
+   "MT",
+   "NC",
+   "ND",
+   "NE",
+   "NH",
+   "NJ",
+   "NM",
+   "NV",
+   "NY",
+   "OH",
+   "OK",
+   "OR",
+   "PA",
+   "PR",
+   "RI",
+   "SC",
+   "SD",
+   "TN",
+   "TX",
+   "UT",
+   "VA",
+   "VT",
+   "WA",
+   "WI",
+   "WV",
+   "WY"
+  ],
+  "jurisdiction_rule": "one bundle per state code in the CMS Nursing Home Provider Information file (50 states, DC, GU, PR); the same 53 as the elder-care slices",
+  "codes_without_a_bundle": "Part D prescribers in AA, AE, AP, AS, FM, MP, VI, XX, ZZ and QCOR hospitals in MP and VI are carried in the national release and the roll-up, named as a group, with no state bundle",
+  "prescribers": "CMS Medicare Part D Prescribers by Provider 2024, individuals (Prscrbr_Ent_Cd I), state = Prscrbr_State_Abrvtn; names only from here",
+  "measures": {
+   "opioid_prescribing_rate_cms": "Opioid_Prscrbr_Rate as printed",
+   "opioid_claims_per_opioid_patient": "Opioid_Tot_Clms / Opioid_Tot_Benes",
+   "antipsychotic_ge65_claims_per_patient": "Antpsyct_GE65_Tot_Clms / Antpsyct_GE65_Tot_Benes"
+  },
+  "median_rule": "median of the same measure for the same Prscrbr_Type in the same state; printed (2 places, half up) only when 11 or more prescribers have a value; beside the prescriber value, never a difference, ratio, rank or flag",
+  "payments": "CMS Open Payments PY2024 general, research and ownership files, joined by NPI only (Covered_Recipient_NPI; Principal_Investigator_1..5_NPI; Physician_NPI) to a Part D prescriber; the state is the prescriber Part D state; no record means 0 records and blank money, never proof that no money moved",
+  "owner_roles": "six CMS owner files, individual owners (TYPE - OWNER I), owner PAC ID to NPI through the Medicare enrollment extract (PECOS_ASCT_CNTL_ID), NPI a Part D prescriber; the state is the prescriber Part D state; facility anywhere; never by name",
+  "nursing_home_citations": "CMS NH Health Citations Nov 2026, prefix F, tags 0605 and 0755-0761 (printed F605, F755-F761); state = the citations file's State",
+  "cms_statement_text": "CMS FSOD Nov 2026 inspection_text for the same CCN, survey date and tag, carried exactly as CMS publishes it (its bracketed edits, line-break markup and [TRUNCATED] marks kept); one FSOD row per citation",
+  "name_screen": "the lane screen \\b(Mr|Mrs|Ms|Miss|Dr)\\.?\\s+[A-Z][a-z]+ on each statement; a hit holds the text (row kept and counted, text blank, printed nowhere) until a person reads it",
+  "hospital_citations": "QCOR hospital CMS-2567 2010-2026 YTD, tags in the hospital key's drug provisions; state = State/Territory; psychiatric = Hospital Subtype 'Psychiatric'; statement = Parts 1-4 joined; the same name screen",
+  "medicaid": "FFSU + MCOU, quarters 1-4, drug_group all_drugs, from the state totals release; GU has no SDUD rows (a labeled gap)",
+  "findings": {
+   "F01": "nursing-home drug citations CMS graded G to L: [homes, citations]",
+   "F02": "F605 or F758 citations CMS graded A to F: [homes, citations]",
+   "F03": "hospital drug citations: [hospitals, citations]",
+   "F04": "prescribers with an owner role (official ID) and at least one general payment record",
+   "F05": "prescribers with an owner role at a facility that has a nursing-home or hospital drug citation in the same state bundle: [prescribers, roles there, facilities]",
+   "F07_F08": "WA only (the PMP): carried from WA v2 unchanged",
+   "both": "prescribers in F04 and F05"
+  },
+  "visibility": "CMS statement text public (CMS publishes it); held name-screen rows printed nowhere; WA DSHS copy words read by OCR (wholly or partly) admin, as in WA v2",
+  "outputs": {
+   "releases": "pharmacy-lane/national-2026-12-v1/<st>/ for each jurisdiction, plus national files and a lane-result.json",
+   "state_bundles": "<st>-pharmacy-lane-2026-12-v1 for each jurisdiction except WA; WA is wa-pharmacy-lane-2026-12-v3 (supersedes v2 seal 1a668c3f...)",
+   "rollup": "us-pharmacy-lane-2026-12-v1, pinning every state bundle seal"
+  }
+ },
+ "expected": {
+  "fsod_join": {
+   "both": 46227,
+   "citation_keys": 46227,
+   "citations_only": 0,
+   "citations_rows": 46227,
+   "fsod_only": 0,
+   "fsod_rows": 46227,
+   "severity_agrees": 46227,
+   "state_agrees": 46227
+  },
+  "extra_codes_prescribers": {
+   "AA": 36,
+   "AE": 125,
+   "AP": 112,
+   "AS": 2,
+   "FM": 1,
+   "MP": 37,
+   "VI": 180,
+   "XX": 33,
+   "ZZ": 155
+  },
+  "wa_medians_equal_prescriber_v3": true,
+  "wa_equal_to_v2": {
+   "T01": 33339,
+   "T02": [
+    132078,
+    11358,
+    "27872793.17",
+    800
+   ],
+   "T03": [
+    25068,
+    9758,
+    1257
+   ],
+   "T04": [
+    543,
+    139,
+    277
+   ],
+   "T05": [
+    937,
+    184
+   ],
+   "T06": [
+    23,
+    22
+   ],
+   "T08": [
+    242,
+    74,
+    161
+   ],
+   "T09": [
+    27,
+    8
+   ],
+   "T10": [
+    13307487,
+    "1736548023.17"
+   ]
+  },
+  "per_state": {
+   "AK": {
+    "partd": {
+     "M1_shown": 2148,
+     "M2_patients_blanked": 231,
+     "M2_value": 702,
+     "M3_patients_blanked": 317,
+     "M3_value": 55,
+     "median_groups_blank_under_11": 78,
+     "median_groups_printed": 35,
+     "prescribers": 3139
+    },
+    "open_payments": {
+     "general": [
+      16003,
+      1325,
+      "1532862.68",
+      355,
+      11498
+     ],
+     "ownership_rows": 5,
+     "research_investigator_rows": 316,
+     "research_recipient_rows": 13
+    },
+    "owner_roles": [
+     54,
+     22,
+     28
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 2,
+      "0755": 11,
+      "0756": 5,
+      "0757": 7,
+      "0758": 2,
+      "0759": 4,
+      "0760": 6,
+      "0761": 25
+     },
+     "citations": 62,
+     "f605_f758_a_to_f": [
+      4,
+      4
+     ],
+     "f605_f758_all": 4,
+     "fsod_text_chars": 326142,
+     "fsod_text_present": 62,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      4,
+      2
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 2,
+     "g_to_l_f760_j": 0,
+     "homes": 19,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 33,
+     "first_last": [
+      "2010-03-19",
+      "2025-06-09"
+     ],
+     "hospitals": 17,
+     "name_screen_held": 0,
+     "psychiatric": [
+      1,
+      1
+     ],
+     "survey_events": 26
+    },
+    "medicaid": [
+     1284862,
+     "215741492.96"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      2,
+      4
+     ],
+     "F02_homes_citations": [
+      4,
+      4
+     ],
+     "F03_hospitals_citations": [
+      17,
+      33
+     ],
+     "F04_prescribers": 4,
+     "F05_prescribers_roles_facilities": [
+      13,
+      26,
+      12
+     ],
+     "both_F04_F05": 2
+    }
+   },
+   "AL": {
+    "partd": {
+     "M1_shown": 15021,
+     "M2_patients_blanked": 532,
+     "M2_value": 5953,
+     "M3_patients_blanked": 1411,
+     "M3_value": 1283,
+     "median_groups_blank_under_11": 70,
+     "median_groups_printed": 112,
+     "prescribers": 18322
+    },
+    "open_payments": {
+     "general": [
+      305132,
+      11969,
+      "28374311.80",
+      786,
+      246772
+     ],
+     "ownership_rows": 18,
+     "research_investigator_rows": 9885,
+     "research_recipient_rows": 234
+    },
+    "owner_roles": [
+     920,
+     263,
+     448
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 3,
+      "0755": 53,
+      "0756": 4,
+      "0757": 7,
+      "0758": 27,
+      "0759": 12,
+      "0760": 10,
+      "0761": 73
+     },
+     "citations": 189,
+     "f605_f758_a_to_f": [
+      29,
+      29
+     ],
+     "f605_f758_all": 30,
+     "fsod_text_chars": 880534,
+     "fsod_text_present": 189,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      8,
+      7
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 5,
+     "g_to_l_f760_j": 2,
+     "homes": 123,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 234,
+     "first_last": [
+      "2010-06-30",
+      "2025-11-17"
+     ],
+     "hospitals": 53,
+     "name_screen_held": 0,
+     "psychiatric": [
+      28,
+      6
+     ],
+     "survey_events": 131
+    },
+    "medicaid": [
+     6992543,
+     "1055067627.91"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      7,
+      8
+     ],
+     "F02_homes_citations": [
+      29,
+      29
+     ],
+     "F03_hospitals_citations": [
+      53,
+      234
+     ],
+     "F04_prescribers": 197,
+     "F05_prescribers_roles_facilities": [
+      67,
+      144,
+      73
+     ],
+     "both_F04_F05": 51
+    }
+   },
+   "AR": {
+    "partd": {
+     "M1_shown": 9441,
+     "M2_patients_blanked": 482,
+     "M2_value": 4318,
+     "M3_patients_blanked": 1176,
+     "M3_value": 676,
+     "median_groups_blank_under_11": 89,
+     "median_groups_printed": 86,
+     "prescribers": 12160
+    },
+    "open_payments": {
+     "general": [
+      144703,
+      6792,
+      "11245822.51",
+      627,
+      112776
+     ],
+     "ownership_rows": 35,
+     "research_investigator_rows": 5030,
+     "research_recipient_rows": 102
+    },
+    "owner_roles": [
+     933,
+     207,
+     480
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 6,
+      "0755": 44,
+      "0756": 14,
+      "0757": 10,
+      "0758": 23,
+      "0759": 56,
+      "0760": 23,
+      "0761": 163
+     },
+     "citations": 339,
+     "f605_f758_a_to_f": [
+      29,
+      27
+     ],
+     "f605_f758_all": 29,
+     "fsod_text_chars": 1335331,
+     "fsod_text_present": 339,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      4,
+      4
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 4,
+     "g_to_l_f760_j": 2,
+     "homes": 168,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 204,
+     "first_last": [
+      "2010-01-14",
+      "2026-05-06"
+     ],
+     "hospitals": 74,
+     "name_screen_held": 0,
+     "psychiatric": [
+      6,
+      4
+     ],
+     "survey_events": 146
+    },
+    "medicaid": [
+     5381472,
+     "476518348.99"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      4,
+      4
+     ],
+     "F02_homes_citations": [
+      27,
+      29
+     ],
+     "F03_hospitals_citations": [
+      74,
+      204
+     ],
+     "F04_prescribers": 138,
+     "F05_prescribers_roles_facilities": [
+      94,
+      222,
+      133
+     ],
+     "both_F04_F05": 66
+    }
+   },
+   "AZ": {
+    "partd": {
+     "M1_shown": 23007,
+     "M2_patients_blanked": 1296,
+     "M2_value": 8157,
+     "M3_patients_blanked": 2037,
+     "M3_value": 1216,
+     "median_groups_blank_under_11": 97,
+     "median_groups_printed": 110,
+     "prescribers": 30663
+    },
+    "open_payments": {
+     "general": [
+      340527,
+      16213,
+      "45058203.51",
+      936,
+      232908
+     ],
+     "ownership_rows": 112,
+     "research_investigator_rows": 14609,
+     "research_recipient_rows": 460
+    },
+    "owner_roles": [
+     783,
+     284,
+     435
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 6,
+      "0755": 48,
+      "0756": 12,
+      "0757": 66,
+      "0758": 27,
+      "0759": 24,
+      "0760": 18,
+      "0761": 89
+     },
+     "citations": 290,
+     "f605_f758_a_to_f": [
+      33,
+      31
+     ],
+     "f605_f758_all": 33,
+     "fsod_text_chars": 1772602,
+     "fsod_text_present": 290,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      4,
+      4
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 4,
+     "g_to_l_f760_j": 0,
+     "homes": 118,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 116,
+     "first_last": [
+      "2010-01-20",
+      "2026-01-14"
+     ],
+     "hospitals": 53,
+     "name_screen_held": 1,
+     "psychiatric": [
+      27,
+      16
+     ],
+     "survey_events": 83
+    },
+    "medicaid": [
+     15224651,
+     "2055429242.60"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      4,
+      4
+     ],
+     "F02_homes_citations": [
+      31,
+      33
+     ],
+     "F03_hospitals_citations": [
+      53,
+      116
+     ],
+     "F04_prescribers": 161,
+     "F05_prescribers_roles_facilities": [
+      85,
+      254,
+      110
+     ],
+     "both_F04_F05": 47
+    }
+   },
+   "CA": {
+    "partd": {
+     "M1_shown": 107631,
+     "M2_patients_blanked": 7213,
+     "M2_value": 37219,
+     "M3_patients_blanked": 11187,
+     "M3_value": 5437,
+     "median_groups_blank_under_11": 128,
+     "median_groups_printed": 166,
+     "prescribers": 143204
+    },
+    "open_payments": {
+     "general": [
+      1229708,
+      67513,
+      "214853700.93",
+      1246,
+      869146
+     ],
+     "ownership_rows": 278,
+     "research_investigator_rows": 68751,
+     "research_recipient_rows": 3023
+    },
+    "owner_roles": [
+     5355,
+     1593,
+     2819
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 369,
+      "0755": 2069,
+      "0756": 488,
+      "0757": 511,
+      "0758": 722,
+      "0759": 899,
+      "0760": 654,
+      "0761": 1878
+     },
+     "citations": 7590,
+     "f605_f758_a_to_f": [
+      1082,
+      692
+     ],
+     "f605_f758_all": 1091,
+     "fsod_text_chars": 46680471,
+     "fsod_text_present": 7590,
+     "fsod_truncated_mark": 21,
+     "g_to_l": [
+      56,
+      48
+     ],
+     "g_to_l_f758": 7,
+     "g_to_l_f760": 26,
+     "g_to_l_f760_j": 5,
+     "homes": 1147,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 1964,
+     "first_last": [
+      "2010-01-05",
+      "2026-09-01"
+     ],
+     "hospitals": 315,
+     "name_screen_held": 1,
+     "psychiatric": [
+      137,
+      28
+     ],
+     "survey_events": 798
+    },
+    "medicaid": [
+     90310211,
+     "16199595248.29"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      48,
+      56
+     ],
+     "F02_homes_citations": [
+      692,
+      1082
+     ],
+     "F03_hospitals_citations": [
+      315,
+      1964
+     ],
+     "F04_prescribers": 1047,
+     "F05_prescribers_roles_facilities": [
+      670,
+      1987,
+      935
+     ],
+     "both_F04_F05": 464
+    }
+   },
+   "CO": {
+    "partd": {
+     "M1_shown": 17937,
+     "M2_patients_blanked": 1402,
+     "M2_value": 7700,
+     "M3_patients_blanked": 2039,
+     "M3_value": 739,
+     "median_groups_blank_under_11": 81,
+     "median_groups_printed": 111,
+     "prescribers": 24613
+    },
+    "open_payments": {
+     "general": [
+      186815,
+      12302,
+      "37415116.62",
+      868,
+      121609
+     ],
+     "ownership_rows": 54,
+     "research_investigator_rows": 13172,
+     "research_recipient_rows": 488
+    },
+    "owner_roles": [
+     566,
+     164,
+     331
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 26,
+      "0755": 12,
+      "0756": 13,
+      "0757": 12,
+      "0758": 73,
+      "0759": 82,
+      "0760": 115,
+      "0761": 213
+     },
+     "citations": 546,
+     "f605_f758_a_to_f": [
+      97,
+      85
+     ],
+     "f605_f758_all": 99,
+     "fsod_text_chars": 4260407,
+     "fsod_text_present": 546,
+     "fsod_truncated_mark": 6,
+     "g_to_l": [
+      27,
+      24
+     ],
+     "g_to_l_f758": 2,
+     "g_to_l_f760": 24,
+     "g_to_l_f760_j": 11,
+     "homes": 189,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 148,
+     "first_last": [
+      "2010-02-01",
+      "2025-11-25"
+     ],
+     "hospitals": 62,
+     "name_screen_held": 0,
+     "psychiatric": [
+      28,
+      8
+     ],
+     "survey_events": 103
+    },
+    "medicaid": [
+     8043195,
+     "1476952055.61"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      24,
+      27
+     ],
+     "F02_homes_citations": [
+      85,
+      97
+     ],
+     "F03_hospitals_citations": [
+      62,
+      148
+     ],
+     "F04_prescribers": 84,
+     "F05_prescribers_roles_facilities": [
+      70,
+      223,
+      124
+     ],
+     "both_F04_F05": 42
+    }
+   },
+   "CT": {
+    "partd": {
+     "M1_shown": 14948,
+     "M2_patients_blanked": 986,
+     "M2_value": 4549,
+     "M3_patients_blanked": 1586,
+     "M3_value": 799,
+     "median_groups_blank_under_11": 98,
+     "median_groups_printed": 96,
+     "prescribers": 20119
+    },
+    "open_payments": {
+     "general": [
+      191877,
+      9409,
+      "24399258.31",
+      793,
+      150842
+     ],
+     "ownership_rows": 116,
+     "research_investigator_rows": 6770,
+     "research_recipient_rows": 686
+    },
+    "owner_roles": [
+     296,
+     116,
+     175
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 5,
+      "0755": 90,
+      "0756": 81,
+      "0757": 25,
+      "0758": 52,
+      "0759": 29,
+      "0760": 58,
+      "0761": 210
+     },
+     "citations": 550,
+     "f605_f758_a_to_f": [
+      56,
+      50
+     ],
+     "f605_f758_all": 57,
+     "fsod_text_chars": 2863082,
+     "fsod_text_present": 550,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      25,
+      22
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 23,
+     "g_to_l_f760_j": 18,
+     "homes": 172,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 151,
+     "first_last": [
+      "2010-01-26",
+      "2025-09-02"
+     ],
+     "hospitals": 35,
+     "name_screen_held": 0,
+     "psychiatric": [
+      9,
+      4
+     ],
+     "survey_events": 87
+    },
+    "medicaid": [
+     9313954,
+     "1969338544.49"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      22,
+      25
+     ],
+     "F02_homes_citations": [
+      50,
+      56
+     ],
+     "F03_hospitals_citations": [
+      35,
+      151
+     ],
+     "F04_prescribers": 63,
+     "F05_prescribers_roles_facilities": [
+      76,
+      169,
+      92
+     ],
+     "both_F04_F05": 54
+    }
+   },
+   "DC": {
+    "partd": {
+     "M1_shown": 3486,
+     "M2_patients_blanked": 235,
+     "M2_value": 754,
+     "M3_patients_blanked": 260,
+     "M3_value": 99,
+     "median_groups_blank_under_11": 96,
+     "median_groups_printed": 48,
+     "prescribers": 5295
+    },
+    "open_payments": {
+     "general": [
+      37849,
+      2158,
+      "12540462.24",
+      573,
+      25721
+     ],
+     "ownership_rows": 8,
+     "research_investigator_rows": 2127,
+     "research_recipient_rows": 154
+    },
+    "owner_roles": [
+     81,
+     30,
+     56
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 0,
+      "0755": 25,
+      "0756": 22,
+      "0757": 7,
+      "0758": 3,
+      "0759": 3,
+      "0760": 7,
+      "0761": 26
+     },
+     "citations": 93,
+     "f605_f758_a_to_f": [
+      3,
+      3
+     ],
+     "f605_f758_all": 3,
+     "fsod_text_chars": 444155,
+     "fsod_text_present": 93,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      2,
+      1
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 1,
+     "g_to_l_f760_j": 0,
+     "homes": 16,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 50,
+     "first_last": [
+      "2011-01-18",
+      "2021-12-10"
+     ],
+     "hospitals": 11,
+     "name_screen_held": 0,
+     "psychiatric": [
+      17,
+      2
+     ],
+     "survey_events": 20
+    },
+    "medicaid": [
+     2203902,
+     "379633963.29"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      1,
+      2
+     ],
+     "F02_homes_citations": [
+      3,
+      3
+     ],
+     "F03_hospitals_citations": [
+      11,
+      50
+     ],
+     "F04_prescribers": 12,
+     "F05_prescribers_roles_facilities": [
+      13,
+      22,
+      9
+     ],
+     "both_F04_F05": 6
+    }
+   },
+   "DE": {
+    "partd": {
+     "M1_shown": 3276,
+     "M2_patients_blanked": 230,
+     "M2_value": 1124,
+     "M3_patients_blanked": 393,
+     "M3_value": 181,
+     "median_groups_blank_under_11": 74,
+     "median_groups_printed": 56,
+     "prescribers": 4475
+    },
+    "open_payments": {
+     "general": [
+      46363,
+      2490,
+      "2892930.04",
+      527,
+      36078
+     ],
+     "ownership_rows": 9,
+     "research_investigator_rows": 711,
+     "research_recipient_rows": 38
+    },
+    "owner_roles": [
+     84,
+     29,
+     41
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 10,
+      "0755": 19,
+      "0756": 24,
+      "0757": 18,
+      "0758": 17,
+      "0759": 5,
+      "0760": 23,
+      "0761": 23
+     },
+     "citations": 139,
+     "f605_f758_a_to_f": [
+      27,
+      22
+     ],
+     "f605_f758_all": 27,
+     "fsod_text_chars": 536366,
+     "fsod_text_present": 139,
+     "fsod_truncated_mark": 1,
+     "g_to_l": [
+      12,
+      8
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 12,
+     "g_to_l_f760_j": 7,
+     "homes": 41,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 30,
+     "first_last": [
+      "2010-12-13",
+      "2025-02-18"
+     ],
+     "hospitals": 11,
+     "name_screen_held": 0,
+     "psychiatric": [
+      9,
+      3
+     ],
+     "survey_events": 25
+    },
+    "medicaid": [
+     2410128,
+     "275414945.39"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      8,
+      12
+     ],
+     "F02_homes_citations": [
+      22,
+      27
+     ],
+     "F03_hospitals_citations": [
+      11,
+      30
+     ],
+     "F04_prescribers": 15,
+     "F05_prescribers_roles_facilities": [
+      14,
+      29,
+      16
+     ],
+     "both_F04_F05": 8
+    }
+   },
+   "FL": {
+    "partd": {
+     "M1_shown": 76128,
+     "M2_patients_blanked": 3438,
+     "M2_value": 25272,
+     "M3_patients_blanked": 6980,
+     "M3_value": 5137,
+     "median_groups_blank_under_11": 114,
+     "median_groups_printed": 152,
+     "prescribers": 97257
+    },
+    "open_payments": {
+     "general": [
+      1229146,
+      59481,
+      "201287619.32",
+      1204,
+      891600
+     ],
+     "ownership_rows": 438,
+     "research_investigator_rows": 92301,
+     "research_recipient_rows": 1988
+    },
+    "owner_roles": [
+     1612,
+     564,
+     847
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 9,
+      "0755": 247,
+      "0756": 133,
+      "0757": 142,
+      "0758": 111,
+      "0759": 311,
+      "0760": 74,
+      "0761": 596
+     },
+     "citations": 1623,
+     "f605_f758_a_to_f": [
+      120,
+      110
+     ],
+     "f605_f758_all": 120,
+     "fsod_text_chars": 8605747,
+     "fsod_text_present": 1623,
+     "fsod_truncated_mark": 2,
+     "g_to_l": [
+      9,
+      9
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 8,
+     "g_to_l_f760_j": 3,
+     "homes": 566,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 335,
+     "first_last": [
+      "2010-01-07",
+      "2025-12-17"
+     ],
+     "hospitals": 129,
+     "name_screen_held": 1,
+     "psychiatric": [
+      46,
+      14
+     ],
+     "survey_events": 251
+    },
+    "medicaid": [
+     22749556,
+     "3265547869.89"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      9,
+      9
+     ],
+     "F02_homes_citations": [
+      110,
+      120
+     ],
+     "F03_hospitals_citations": [
+      129,
+      335
+     ],
+     "F04_prescribers": 347,
+     "F05_prescribers_roles_facilities": [
+      283,
+      714,
+      381
+     ],
+     "both_F04_F05": 187
+    }
+   },
+   "GA": {
+    "partd": {
+     "M1_shown": 28408,
+     "M2_patients_blanked": 1486,
+     "M2_value": 11592,
+     "M3_patients_blanked": 2680,
+     "M3_value": 2030,
+     "median_groups_blank_under_11": 87,
+     "median_groups_printed": 135,
+     "prescribers": 37951
+    },
+    "open_payments": {
+     "general": [
+      541018,
+      23903,
+      "82316957.13",
+      967,
+      406892
+     ],
+     "ownership_rows": 88,
+     "research_investigator_rows": 18722,
+     "research_recipient_rows": 470
+    },
+    "owner_roles": [
+     1325,
+     419,
+     641
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 17,
+      "0755": 60,
+      "0756": 12,
+      "0757": 12,
+      "0758": 85,
+      "0759": 102,
+      "0760": 43,
+      "0761": 200
+     },
+     "citations": 531,
+     "f605_f758_a_to_f": [
+      102,
+      96
+     ],
+     "f605_f758_all": 102,
+     "fsod_text_chars": 2385422,
+     "fsod_text_present": 531,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      12,
+      9
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 7,
+     "g_to_l_f760_j": 4,
+     "homes": 262,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 45,
+     "first_last": [
+      "2010-02-25",
+      "2026-05-14"
+     ],
+     "hospitals": 36,
+     "name_screen_held": 0,
+     "psychiatric": [
+      9,
+      6
+     ],
+     "survey_events": 41
+    },
+    "medicaid": [
+     14428506,
+     "1332509963.98"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      9,
+      12
+     ],
+     "F02_homes_citations": [
+      96,
+      102
+     ],
+     "F03_hospitals_citations": [
+      36,
+      45
+     ],
+     "F04_prescribers": 312,
+     "F05_prescribers_roles_facilities": [
+      122,
+      356,
+      168
+     ],
+     "both_F04_F05": 93
+    }
+   },
+   "GU": {
+    "partd": {
+     "M1_shown": 122,
+     "M2_patients_blanked": 17,
+     "M2_value": 16,
+     "M3_patients_blanked": 13,
+     "M3_value": 1,
+     "median_groups_blank_under_11": 32,
+     "median_groups_printed": 4,
+     "prescribers": 178
+    },
+    "open_payments": {
+     "general": [
+      576,
+      38,
+      "92675.35",
+      74,
+      473
+     ],
+     "ownership_rows": 0,
+     "research_investigator_rows": 0,
+     "research_recipient_rows": 0
+    },
+    "owner_roles": [
+     3,
+     1,
+     1
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 2,
+      "0755": 1,
+      "0756": 0,
+      "0757": 0,
+      "0758": 1,
+      "0759": 0,
+      "0760": 0,
+      "0761": 1
+     },
+     "citations": 5,
+     "f605_f758_a_to_f": [
+      3,
+      1
+     ],
+     "f605_f758_all": 3,
+     "fsod_text_chars": 20336,
+     "fsod_text_present": 5,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      0,
+      0
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 0,
+     "g_to_l_f760_j": 0,
+     "homes": 1,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 9,
+     "first_last": [
+      "2011-05-27",
+      "2025-08-13"
+     ],
+     "hospitals": 1,
+     "name_screen_held": 0,
+     "psychiatric": [
+      0,
+      0
+     ],
+     "survey_events": 4
+    },
+    "medicaid": null,
+    "findings": {
+     "F01_homes_citations": [
+      0,
+      0
+     ],
+     "F02_homes_citations": [
+      1,
+      3
+     ],
+     "F03_hospitals_citations": [
+      1,
+      9
+     ],
+     "F04_prescribers": 0,
+     "F05_prescribers_roles_facilities": [
+      1,
+      3,
+      1
+     ],
+     "both_F04_F05": 0
+    }
+   },
+   "HI": {
+    "partd": {
+     "M1_shown": 3694,
+     "M2_patients_blanked": 300,
+     "M2_value": 1284,
+     "M3_patients_blanked": 352,
+     "M3_value": 145,
+     "median_groups_blank_under_11": 89,
+     "median_groups_printed": 63,
+     "prescribers": 5044
+    },
+    "open_payments": {
+     "general": [
+      45616,
+      2565,
+      "31088099.84",
+      438,
+      33833
+     ],
+     "ownership_rows": 4,
+     "research_investigator_rows": 581,
+     "research_recipient_rows": 31
+    },
+    "owner_roles": [
+     148,
+     48,
+     84
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 2,
+      "0755": 28,
+      "0756": 17,
+      "0757": 13,
+      "0758": 10,
+      "0759": 9,
+      "0760": 7,
+      "0761": 63
+     },
+     "citations": 149,
+     "f605_f758_a_to_f": [
+      12,
+      10
+     ],
+     "f605_f758_all": 12,
+     "fsod_text_chars": 431188,
+     "fsod_text_present": 149,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      1,
+      1
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 0,
+     "g_to_l_f760_j": 0,
+     "homes": 40,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 14,
+     "first_last": [
+      "2011-09-16",
+      "2024-10-01"
+     ],
+     "hospitals": 8,
+     "name_screen_held": 0,
+     "psychiatric": [
+      0,
+      0
+     ],
+     "survey_events": 11
+    },
+    "medicaid": [
+     2806247,
+     "291293056.42"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      1,
+      1
+     ],
+     "F02_homes_citations": [
+      10,
+      12
+     ],
+     "F03_hospitals_citations": [
+      8,
+      14
+     ],
+     "F04_prescribers": 22,
+     "F05_prescribers_roles_facilities": [
+      13,
+      39,
+      23
+     ],
+     "both_F04_F05": 6
+    }
+   },
+   "IA": {
+    "partd": {
+     "M1_shown": 10698,
+     "M2_patients_blanked": 593,
+     "M2_value": 4435,
+     "M3_patients_blanked": 1362,
+     "M3_value": 626,
+     "median_groups_blank_under_11": 93,
+     "median_groups_printed": 80,
+     "prescribers": 13437
+    },
+    "open_payments": {
+     "general": [
+      77314,
+      6003,
+      "9754640.78",
+      600,
+      51543
+     ],
+     "ownership_rows": 31,
+     "research_investigator_rows": 3374,
+     "research_recipient_rows": 109
+    },
+    "owner_roles": [
+     1394,
+     292,
+     619
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 53,
+      "0755": 92,
+      "0756": 14,
+      "0757": 24,
+      "0758": 75,
+      "0759": 49,
+      "0760": 159,
+      "0761": 97
+     },
+     "citations": 563,
+     "f605_f758_a_to_f": [
+      128,
+      103
+     ],
+     "f605_f758_all": 128,
+     "fsod_text_chars": 3091936,
+     "fsod_text_present": 563,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      33,
+      31
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 27,
+     "g_to_l_f760_j": 7,
+     "homes": 242,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 146,
+     "first_last": [
+      "2010-01-13",
+      "2026-05-14"
+     ],
+     "hospitals": 85,
+     "name_screen_held": 1,
+     "psychiatric": [
+      1,
+      1
+     ],
+     "survey_events": 122
+    },
+    "medicaid": [
+     8282927,
+     "956460425.49"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      31,
+      33
+     ],
+     "F02_homes_citations": [
+      103,
+      128
+     ],
+     "F03_hospitals_citations": [
+      85,
+      146
+     ],
+     "F04_prescribers": 120,
+     "F05_prescribers_roles_facilities": [
+      150,
+      440,
+      214
+     ],
+     "both_F04_F05": 69
+    }
+   },
+   "ID": {
+    "partd": {
+     "M1_shown": 5876,
+     "M2_patients_blanked": 390,
+     "M2_value": 2711,
+     "M3_patients_blanked": 817,
+     "M3_value": 330,
+     "median_groups_blank_under_11": 82,
+     "median_groups_printed": 75,
+     "prescribers": 7713
+    },
+    "open_payments": {
+     "general": [
+      59590,
+      4073,
+      "10826708.97",
+      538,
+      40483
+     ],
+     "ownership_rows": 27,
+     "research_investigator_rows": 2812,
+     "research_recipient_rows": 64
+    },
+    "owner_roles": [
+     448,
+     145,
+     228
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 8,
+      "0755": 35,
+      "0756": 16,
+      "0757": 33,
+      "0758": 23,
+      "0759": 15,
+      "0760": 36,
+      "0761": 101
+     },
+     "citations": 267,
+     "f605_f758_a_to_f": [
+      31,
+      25
+     ],
+     "f605_f758_all": 31,
+     "fsod_text_chars": 682493,
+     "fsod_text_present": 267,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      3,
+      3
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 3,
+     "g_to_l_f760_j": 1,
+     "homes": 78,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 52,
+     "first_last": [
+      "2010-03-15",
+      "2026-02-19"
+     ],
+     "hospitals": 25,
+     "name_screen_held": 0,
+     "psychiatric": [
+      10,
+      3
+     ],
+     "survey_events": 39
+    },
+    "medicaid": [
+     3859669,
+     "569998297.04"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      3,
+      3
+     ],
+     "F02_homes_citations": [
+      25,
+      31
+     ],
+     "F03_hospitals_citations": [
+      25,
+      52
+     ],
+     "F04_prescribers": 86,
+     "F05_prescribers_roles_facilities": [
+      63,
+      179,
+      72
+     ],
+     "both_F04_F05": 41
+    }
+   },
+   "IL": {
+    "partd": {
+     "M1_shown": 39916,
+     "M2_patients_blanked": 2532,
+     "M2_value": 14715,
+     "M3_patients_blanked": 3727,
+     "M3_value": 1895,
+     "median_groups_blank_under_11": 88,
+     "median_groups_printed": 131,
+     "prescribers": 53816
+    },
+    "open_payments": {
+     "general": [
+      471423,
+      27475,
+      "85089116.90",
+      1007,
+      330284
+     ],
+     "ownership_rows": 211,
+     "research_investigator_rows": 15812,
+     "research_recipient_rows": 937
+    },
+    "owner_roles": [
+     3307,
+     770,
+     1020
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 94,
+      "0755": 726,
+      "0756": 61,
+      "0757": 56,
+      "0758": 291,
+      "0759": 283,
+      "0760": 393,
+      "0761": 741
+     },
+     "citations": 2645,
+     "f605_f758_a_to_f": [
+      375,
+      270
+     ],
+     "f605_f758_all": 385,
+     "fsod_text_chars": 11934577,
+     "fsod_text_present": 2645,
+     "fsod_truncated_mark": 1,
+     "g_to_l": [
+      116,
+      98
+     ],
+     "g_to_l_f758": 5,
+     "g_to_l_f760": 81,
+     "g_to_l_f760_j": 11,
+     "homes": 623,
+     "name_screen_held": 2
+    },
+    "hospitals": {
+     "citations": 325,
+     "first_last": [
+      "2010-01-25",
+      "2026-07-08"
+     ],
+     "hospitals": 133,
+     "name_screen_held": 0,
+     "psychiatric": [
+      8,
+      6
+     ],
+     "survey_events": 225
+    },
+    "medicaid": [
+     23799095,
+     "3195698013.41"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      98,
+      116
+     ],
+     "F02_homes_citations": [
+      270,
+      375
+     ],
+     "F03_hospitals_citations": [
+      133,
+      325
+     ],
+     "F04_prescribers": 456,
+     "F05_prescribers_roles_facilities": [
+      263,
+      793,
+      384
+     ],
+     "both_F04_F05": 165
+    }
+   },
+   "IN": {
+    "partd": {
+     "M1_shown": 20906,
+     "M2_patients_blanked": 1225,
+     "M2_value": 9410,
+     "M3_patients_blanked": 2317,
+     "M3_value": 1326,
+     "median_groups_blank_under_11": 77,
+     "median_groups_printed": 117,
+     "prescribers": 26776
+    },
+    "open_payments": {
+     "general": [
+      329984,
+      15951,
+      "32218452.57",
+      836,
+      250046
+     ],
+     "ownership_rows": 74,
+     "research_investigator_rows": 9703,
+     "research_recipient_rows": 225
+    },
+    "owner_roles": [
+     2220,
+     431,
+     944
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 57,
+      "0755": 306,
+      "0756": 71,
+      "0757": 154,
+      "0758": 127,
+      "0759": 89,
+      "0760": 93,
+      "0761": 511
+     },
+     "citations": 1408,
+     "f605_f758_a_to_f": [
+      184,
+      152
+     ],
+     "f605_f758_all": 184,
+     "fsod_text_chars": 5662124,
+     "fsod_text_present": 1408,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      17,
+      17
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 15,
+     "g_to_l_f760_j": 1,
+     "homes": 439,
+     "name_screen_held": 3
+    },
+    "hospitals": {
+     "citations": 95,
+     "first_last": [
+      "2010-01-21",
+      "2026-08-07"
+     ],
+     "hospitals": 58,
+     "name_screen_held": 0,
+     "psychiatric": [
+      34,
+      18
+     ],
+     "survey_events": 83
+    },
+    "medicaid": [
+     19063310,
+     "2834569285.63"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      17,
+      17
+     ],
+     "F02_homes_citations": [
+      152,
+      184
+     ],
+     "F03_hospitals_citations": [
+      58,
+      95
+     ],
+     "F04_prescribers": 309,
+     "F05_prescribers_roles_facilities": [
+      215,
+      1068,
+      386
+     ],
+     "both_F04_F05": 159
+    }
+   },
+   "KS": {
+    "partd": {
+     "M1_shown": 9124,
+     "M2_patients_blanked": 580,
+     "M2_value": 4363,
+     "M3_patients_blanked": 1200,
+     "M3_value": 539,
+     "median_groups_blank_under_11": 86,
+     "median_groups_printed": 83,
+     "prescribers": 11827
+    },
+    "open_payments": {
+     "general": [
+      139959,
+      7110,
+      "31414079.78",
+      676,
+      103849
+     ],
+     "ownership_rows": 33,
+     "research_investigator_rows": 7388,
+     "research_recipient_rows": 128
+    },
+    "owner_roles": [
+     938,
+     353,
+     399
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 72,
+      "0755": 102,
+      "0756": 277,
+      "0757": 241,
+      "0758": 243,
+      "0759": 33,
+      "0760": 72,
+      "0761": 227
+     },
+     "citations": 1267,
+     "f605_f758_a_to_f": [
+      315,
+      204
+     ],
+     "f605_f758_all": 315,
+     "fsod_text_chars": 7550586,
+     "fsod_text_present": 1267,
+     "fsod_truncated_mark": 1,
+     "g_to_l": [
+      12,
+      11
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 10,
+     "g_to_l_f760_j": 6,
+     "homes": 279,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 211,
+     "first_last": [
+      "2010-01-07",
+      "2025-12-10"
+     ],
+     "hospitals": 106,
+     "name_screen_held": 0,
+     "psychiatric": [
+      15,
+      4
+     ],
+     "survey_events": 165
+    },
+    "medicaid": [
+     3736632,
+     "392988074.06"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      11,
+      12
+     ],
+     "F02_homes_citations": [
+      204,
+      315
+     ],
+     "F03_hospitals_citations": [
+      106,
+      211
+     ],
+     "F04_prescribers": 257,
+     "F05_prescribers_roles_facilities": [
+      221,
+      412,
+      158
+     ],
+     "both_F04_F05": 172
+    }
+   },
+   "KY": {
+    "partd": {
+     "M1_shown": 16072,
+     "M2_patients_blanked": 834,
+     "M2_value": 6207,
+     "M3_patients_blanked": 2040,
+     "M3_value": 1330,
+     "median_groups_blank_under_11": 78,
+     "median_groups_printed": 109,
+     "prescribers": 19568
+    },
+    "open_payments": {
+     "general": [
+      303516,
+      12849,
+      "29974480.45",
+      777,
+      239745
+     ],
+     "ownership_rows": 12,
+     "research_investigator_rows": 5698,
+     "research_recipient_rows": 242
+    },
+    "owner_roles": [
+     1670,
+     352,
+     715
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 3,
+      "0755": 48,
+      "0756": 12,
+      "0757": 3,
+      "0758": 13,
+      "0759": 33,
+      "0760": 21,
+      "0761": 200
+     },
+     "citations": 333,
+     "f605_f758_a_to_f": [
+      16,
+      16
+     ],
+     "f605_f758_all": 16,
+     "fsod_text_chars": 1998199,
+     "fsod_text_present": 333,
+     "fsod_truncated_mark": 2,
+     "g_to_l": [
+      5,
+      5
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 4,
+     "g_to_l_f760_j": 4,
+     "homes": 191,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 61,
+     "first_last": [
+      "2010-01-25",
+      "2022-09-23"
+     ],
+     "hospitals": 35,
+     "name_screen_held": 0,
+     "psychiatric": [
+      11,
+      5
+     ],
+     "survey_events": 51
+    },
+    "medicaid": [
+     23997413,
+     "2282465819.32"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      5,
+      5
+     ],
+     "F02_homes_citations": [
+      16,
+      16
+     ],
+     "F03_hospitals_citations": [
+      35,
+      61
+     ],
+     "F04_prescribers": 274,
+     "F05_prescribers_roles_facilities": [
+      87,
+      212,
+      116
+     ],
+     "both_F04_F05": 64
+    }
+   },
+   "LA": {
+    "partd": {
+     "M1_shown": 15264,
+     "M2_patients_blanked": 736,
+     "M2_value": 6632,
+     "M3_patients_blanked": 1678,
+     "M3_value": 1230,
+     "median_groups_blank_under_11": 92,
+     "median_groups_printed": 105,
+     "prescribers": 20790
+    },
+    "open_payments": {
+     "general": [
+      297784,
+      13008,
+      "26280582.13",
+      800,
+      229664
+     ],
+     "ownership_rows": 77,
+     "research_investigator_rows": 10389,
+     "research_recipient_rows": 192
+    },
+    "owner_roles": [
+     1327,
+     426,
+     616
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 41,
+      "0755": 124,
+      "0756": 37,
+      "0757": 74,
+      "0758": 49,
+      "0759": 52,
+      "0760": 22,
+      "0761": 179
+     },
+     "citations": 578,
+     "f605_f758_a_to_f": [
+      90,
+      75
+     ],
+     "f605_f758_all": 90,
+     "fsod_text_chars": 1778086,
+     "fsod_text_present": 578,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      3,
+      3
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 2,
+     "g_to_l_f760_j": 1,
+     "homes": 219,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 754,
+     "first_last": [
+      "2010-01-06",
+      "2026-08-19"
+     ],
+     "hospitals": 174,
+     "name_screen_held": 1,
+     "psychiatric": [
+      205,
+      42
+     ],
+     "survey_events": 433
+    },
+    "medicaid": [
+     18386030,
+     "2507115503.31"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      3,
+      3
+     ],
+     "F02_homes_citations": [
+      75,
+      90
+     ],
+     "F03_hospitals_citations": [
+      174,
+      754
+     ],
+     "F04_prescribers": 362,
+     "F05_prescribers_roles_facilities": [
+      188,
+      380,
+      155
+     ],
+     "both_F04_F05": 165
+    }
+   },
+   "MA": {
+    "partd": {
+     "M1_shown": 29727,
+     "M2_patients_blanked": 2311,
+     "M2_value": 9238,
+     "M3_patients_blanked": 3286,
+     "M3_value": 1538,
+     "median_groups_blank_under_11": 82,
+     "median_groups_printed": 114,
+     "prescribers": 40651
+    },
+    "open_payments": {
+     "general": [
+      186577,
+      14659,
+      "45254074.02",
+      924,
+      128583
+     ],
+     "ownership_rows": 43,
+     "research_investigator_rows": 16048,
+     "research_recipient_rows": 909
+    },
+    "owner_roles": [
+     974,
+     285,
+     474
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 27,
+      "0755": 54,
+      "0756": 137,
+      "0757": 62,
+      "0758": 119,
+      "0759": 128,
+      "0760": 125,
+      "0761": 380
+     },
+     "citations": 1032,
+     "f605_f758_a_to_f": [
+      144,
+      125
+     ],
+     "f605_f758_all": 146,
+     "fsod_text_chars": 4668939,
+     "fsod_text_present": 1032,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      18,
+      16
+     ],
+     "g_to_l_f758": 2,
+     "g_to_l_f760": 13,
+     "g_to_l_f760_j": 1,
+     "homes": 304,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 203,
+     "first_last": [
+      "2010-01-19",
+      "2025-12-17"
+     ],
+     "hospitals": 68,
+     "name_screen_held": 0,
+     "psychiatric": [
+      26,
+      9
+     ],
+     "survey_events": 119
+    },
+    "medicaid": [
+     14887239,
+     "2386449475.12"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      16,
+      18
+     ],
+     "F02_homes_citations": [
+      125,
+      144
+     ],
+     "F03_hospitals_citations": [
+      68,
+      203
+     ],
+     "F04_prescribers": 108,
+     "F05_prescribers_roles_facilities": [
+      172,
+      427,
+      203
+     ],
+     "both_F04_F05": 65
+    }
+   },
+   "MD": {
+    "partd": {
+     "M1_shown": 19623,
+     "M2_patients_blanked": 1421,
+     "M2_value": 6245,
+     "M3_patients_blanked": 2158,
+     "M3_value": 971,
+     "median_groups_blank_under_11": 94,
+     "median_groups_printed": 102,
+     "prescribers": 27112
+    },
+    "open_payments": {
+     "general": [
+      269976,
+      13975,
+      "31609753.13",
+      860,
+      209229
+     ],
+     "ownership_rows": 176,
+     "research_investigator_rows": 12799,
+     "research_recipient_rows": 430
+    },
+    "owner_roles": [
+     443,
+     176,
+     233
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 37,
+      "0755": 146,
+      "0756": 170,
+      "0757": 184,
+      "0758": 96,
+      "0759": 113,
+      "0760": 75,
+      "0761": 290
+     },
+     "citations": 1111,
+     "f605_f758_a_to_f": [
+      133,
+      108
+     ],
+     "f605_f758_all": 133,
+     "fsod_text_chars": 3729348,
+     "fsod_text_present": 1111,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      14,
+      14
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 9,
+     "g_to_l_f760_j": 3,
+     "homes": 211,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 33,
+     "first_last": [
+      "2010-02-18",
+      "2019-05-09"
+     ],
+     "hospitals": 25,
+     "name_screen_held": 0,
+     "psychiatric": [
+      3,
+      3
+     ],
+     "survey_events": 29
+    },
+    "medicaid": [
+     15219980,
+     "1727265940.58"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      14,
+      14
+     ],
+     "F02_homes_citations": [
+      108,
+      133
+     ],
+     "F03_hospitals_citations": [
+      25,
+      33
+     ],
+     "F04_prescribers": 102,
+     "F05_prescribers_roles_facilities": [
+      95,
+      258,
+      129
+     ],
+     "both_F04_F05": 54
+    }
+   },
+   "ME": {
+    "partd": {
+     "M1_shown": 5700,
+     "M2_patients_blanked": 359,
+     "M2_value": 2376,
+     "M3_patients_blanked": 827,
+     "M3_value": 351,
+     "median_groups_blank_under_11": 84,
+     "median_groups_printed": 67,
+     "prescribers": 7378
+    },
+    "open_payments": {
+     "general": [
+      17756,
+      2079,
+      "2405529.99",
+      446,
+      11820
+     ],
+     "ownership_rows": 7,
+     "research_investigator_rows": 773,
+     "research_recipient_rows": 51
+    },
+    "owner_roles": [
+     334,
+     94,
+     147
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 10,
+      "0755": 39,
+      "0756": 19,
+      "0757": 20,
+      "0758": 23,
+      "0759": 6,
+      "0760": 9,
+      "0761": 104
+     },
+     "citations": 230,
+     "f605_f758_a_to_f": [
+      33,
+      28
+     ],
+     "f605_f758_all": 33,
+     "fsod_text_chars": 531949,
+     "fsod_text_present": 230,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      3,
+      3
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 3,
+     "g_to_l_f760_j": 0,
+     "homes": 71,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 78,
+     "first_last": [
+      "2010-07-14",
+      "2025-12-17"
+     ],
+     "hospitals": 26,
+     "name_screen_held": 1,
+     "psychiatric": [
+      1,
+      1
+     ],
+     "survey_events": 48
+    },
+    "medicaid": [
+     3009583,
+     "528346357.34"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      3,
+      3
+     ],
+     "F02_homes_citations": [
+      28,
+      33
+     ],
+     "F03_hospitals_citations": [
+      26,
+      78
+     ],
+     "F04_prescribers": 21,
+     "F05_prescribers_roles_facilities": [
+      51,
+      145,
+      61
+     ],
+     "both_F04_F05": 9
+    }
+   },
+   "MI": {
+    "partd": {
+     "M1_shown": 34368,
+     "M2_patients_blanked": 2203,
+     "M2_value": 15369,
+     "M3_patients_blanked": 4030,
+     "M3_value": 2505,
+     "median_groups_blank_under_11": 86,
+     "median_groups_printed": 129,
+     "prescribers": 47240
+    },
+    "open_payments": {
+     "general": [
+      433235,
+      24836,
+      "53980505.98",
+      933,
+      315163
+     ],
+     "ownership_rows": 104,
+     "research_investigator_rows": 19502,
+     "research_recipient_rows": 1021
+    },
+    "owner_roles": [
+     1685,
+     454,
+     875
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 52,
+      "0755": 162,
+      "0756": 167,
+      "0757": 84,
+      "0758": 144,
+      "0759": 158,
+      "0760": 106,
+      "0761": 449
+     },
+     "citations": 1322,
+     "f605_f758_a_to_f": [
+      194,
+      153
+     ],
+     "f605_f758_all": 196,
+     "fsod_text_chars": 6129550,
+     "fsod_text_present": 1322,
+     "fsod_truncated_mark": 1,
+     "g_to_l": [
+      18,
+      17
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 15,
+     "g_to_l_f760_j": 2,
+     "homes": 362,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 150,
+     "first_last": [
+      "2010-02-11",
+      "2026-04-28"
+     ],
+     "hospitals": 68,
+     "name_screen_held": 0,
+     "psychiatric": [
+      30,
+      9
+     ],
+     "survey_events": 105
+    },
+    "medicaid": [
+     28558562,
+     "3780360569.51"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      17,
+      18
+     ],
+     "F02_homes_citations": [
+      153,
+      194
+     ],
+     "F03_hospitals_citations": [
+      68,
+      150
+     ],
+     "F04_prescribers": 246,
+     "F05_prescribers_roles_facilities": [
+      174,
+      482,
+      231
+     ],
+     "both_F04_F05": 94
+    }
+   },
+   "MN": {
+    "partd": {
+     "M1_shown": 19298,
+     "M2_patients_blanked": 1372,
+     "M2_value": 7990,
+     "M3_patients_blanked": 2449,
+     "M3_value": 974,
+     "median_groups_blank_under_11": 67,
+     "median_groups_printed": 116,
+     "prescribers": 26278
+    },
+    "open_payments": {
+     "general": [
+      54988,
+      7827,
+      "31999230.71",
+      752,
+      16514
+     ],
+     "ownership_rows": 64,
+     "research_investigator_rows": 10219,
+     "research_recipient_rows": 500
+    },
+    "owner_roles": [
+     1378,
+     313,
+     554
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 75,
+      "0755": 147,
+      "0756": 84,
+      "0757": 78,
+      "0758": 119,
+      "0759": 39,
+      "0760": 93,
+      "0761": 139
+     },
+     "citations": 774,
+     "f605_f758_a_to_f": [
+      194,
+      142
+     ],
+     "f605_f758_all": 194,
+     "fsod_text_chars": 4587903,
+     "fsod_text_present": 774,
+     "fsod_truncated_mark": 1,
+     "g_to_l": [
+      41,
+      41
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 39,
+     "g_to_l_f760_j": 17,
+     "homes": 254,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 145,
+     "first_last": [
+      "2010-01-14",
+      "2026-03-31"
+     ],
+     "hospitals": 81,
+     "name_screen_held": 1,
+     "psychiatric": [
+      6,
+      4
+     ],
+     "survey_events": 129
+    },
+    "medicaid": [
+     11176351,
+     "1349029289.09"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      41,
+      41
+     ],
+     "F02_homes_citations": [
+      142,
+      194
+     ],
+     "F03_hospitals_citations": [
+      81,
+      145
+     ],
+     "F04_prescribers": 74,
+     "F05_prescribers_roles_facilities": [
+      150,
+      375,
+      158
+     ],
+     "both_F04_F05": 24
+    }
+   },
+   "MO": {
+    "partd": {
+     "M1_shown": 20742,
+     "M2_patients_blanked": 902,
+     "M2_value": 7771,
+     "M3_patients_blanked": 2066,
+     "M3_value": 1387,
+     "median_groups_blank_under_11": 75,
+     "median_groups_printed": 126,
+     "prescribers": 26154
+    },
+    "open_payments": {
+     "general": [
+      304313,
+      15084,
+      "47681978.80",
+      869,
+      222226
+     ],
+     "ownership_rows": 55,
+     "research_investigator_rows": 12777,
+     "research_recipient_rows": 516
+    },
+    "owner_roles": [
+     1998,
+     412,
+     892
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 43,
+      "0755": 225,
+      "0756": 127,
+      "0757": 27,
+      "0758": 186,
+      "0759": 303,
+      "0760": 255,
+      "0761": 487
+     },
+     "citations": 1653,
+     "f605_f758_a_to_f": [
+      228,
+      177
+     ],
+     "f605_f758_all": 229,
+     "fsod_text_chars": 11863244,
+     "fsod_text_present": 1653,
+     "fsod_truncated_mark": 5,
+     "g_to_l": [
+      39,
+      35
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 36,
+     "g_to_l_f760_j": 14,
+     "homes": 439,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 345,
+     "first_last": [
+      "2010-01-06",
+      "2026-07-07"
+     ],
+     "hospitals": 108,
+     "name_screen_held": 0,
+     "psychiatric": [
+      17,
+      9
+     ],
+     "survey_events": 216
+    },
+    "medicaid": [
+     15471688,
+     "1794580274.42"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      35,
+      39
+     ],
+     "F02_homes_citations": [
+      177,
+      228
+     ],
+     "F03_hospitals_citations": [
+      108,
+      345
+     ],
+     "F04_prescribers": 246,
+     "F05_prescribers_roles_facilities": [
+      194,
+      590,
+      276
+     ],
+     "both_F04_F05": 124
+    }
+   },
+   "MS": {
+    "partd": {
+     "M1_shown": 8066,
+     "M2_patients_blanked": 474,
+     "M2_value": 4006,
+     "M3_patients_blanked": 968,
+     "M3_value": 757,
+     "median_groups_blank_under_11": 83,
+     "median_groups_printed": 78,
+     "prescribers": 10881
+    },
+    "open_payments": {
+     "general": [
+      169498,
+      7637,
+      "11925213.90",
+      630,
+      132123
+     ],
+     "ownership_rows": 32,
+     "research_investigator_rows": 2723,
+     "research_recipient_rows": 101
+    },
+    "owner_roles": [
+     533,
+     159,
+     299
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 15,
+      "0755": 15,
+      "0756": 8,
+      "0757": 19,
+      "0758": 34,
+      "0759": 30,
+      "0760": 33,
+      "0761": 123
+     },
+     "citations": 277,
+     "f605_f758_a_to_f": [
+      47,
+      44
+     ],
+     "f605_f758_all": 49,
+     "fsod_text_chars": 1108793,
+     "fsod_text_present": 277,
+     "fsod_truncated_mark": 1,
+     "g_to_l": [
+      11,
+      8
+     ],
+     "g_to_l_f758": 1,
+     "g_to_l_f760": 6,
+     "g_to_l_f760_j": 1,
+     "homes": 138,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 65,
+     "first_last": [
+      "2010-01-12",
+      "2025-02-20"
+     ],
+     "hospitals": 39,
+     "name_screen_held": 0,
+     "psychiatric": [
+      0,
+      0
+     ],
+     "survey_events": 46
+    },
+    "medicaid": [
+     5194924,
+     "570185617.35"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      8,
+      11
+     ],
+     "F02_homes_citations": [
+      44,
+      47
+     ],
+     "F03_hospitals_citations": [
+      39,
+      65
+     ],
+     "F04_prescribers": 125,
+     "F05_prescribers_roles_facilities": [
+      46,
+      133,
+      79
+     ],
+     "both_F04_F05": 35
+    }
+   },
+   "MT": {
+    "partd": {
+     "M1_shown": 3824,
+     "M2_patients_blanked": 286,
+     "M2_value": 1773,
+     "M3_patients_blanked": 557,
+     "M3_value": 192,
+     "median_groups_blank_under_11": 94,
+     "median_groups_printed": 61,
+     "prescribers": 5025
+    },
+    "open_payments": {
+     "general": [
+      18435,
+      2207,
+      "1786540.09",
+      397,
+      11677
+     ],
+     "ownership_rows": 3,
+     "research_investigator_rows": 1286,
+     "research_recipient_rows": 49
+    },
+    "owner_roles": [
+     448,
+     112,
+     192
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 10,
+      "0755": 25,
+      "0756": 11,
+      "0757": 9,
+      "0758": 22,
+      "0759": 23,
+      "0760": 17,
+      "0761": 33
+     },
+     "citations": 150,
+     "f605_f758_a_to_f": [
+      32,
+      29
+     ],
+     "f605_f758_all": 32,
+     "fsod_text_chars": 506708,
+     "fsod_text_present": 150,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      9,
+      9
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 6,
+     "g_to_l_f760_j": 1,
+     "homes": 51,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 68,
+     "first_last": [
+      "2010-03-31",
+      "2025-05-08"
+     ],
+     "hospitals": 36,
+     "name_screen_held": 1,
+     "psychiatric": [
+      6,
+      2
+     ],
+     "survey_events": 57
+    },
+    "medicaid": [
+     2845168,
+     "381867216.67"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      9,
+      9
+     ],
+     "F02_homes_citations": [
+      29,
+      32
+     ],
+     "F03_hospitals_citations": [
+      36,
+      68
+     ],
+     "F04_prescribers": 43,
+     "F05_prescribers_roles_facilities": [
+      48,
+      106,
+      33
+     ],
+     "both_F04_F05": 20
+    }
+   },
+   "NC": {
+    "partd": {
+     "M1_shown": 33435,
+     "M2_patients_blanked": 2132,
+     "M2_value": 14668,
+     "M3_patients_blanked": 4050,
+     "M3_value": 2074,
+     "median_groups_blank_under_11": 78,
+     "median_groups_printed": 128,
+     "prescribers": 45303
+    },
+    "open_payments": {
+     "general": [
+      500100,
+      25226,
+      "73509135.06",
+      973,
+      371409
+     ],
+     "ownership_rows": 195,
+     "research_investigator_rows": 21815,
+     "research_recipient_rows": 931
+    },
+    "owner_roles": [
+     1219,
+     348,
+     611
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 17,
+      "0755": 113,
+      "0756": 86,
+      "0757": 59,
+      "0758": 55,
+      "0759": 93,
+      "0760": 162,
+      "0761": 339
+     },
+     "citations": 924,
+     "f605_f758_a_to_f": [
+      72,
+      68
+     ],
+     "f605_f758_all": 72,
+     "fsod_text_chars": 6111037,
+     "fsod_text_present": 924,
+     "fsod_truncated_mark": 6,
+     "g_to_l": [
+      53,
+      41
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 40,
+     "g_to_l_f760_j": 23,
+     "homes": 309,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 144,
+     "first_last": [
+      "2010-01-14",
+      "2026-02-07"
+     ],
+     "hospitals": 69,
+     "name_screen_held": 0,
+     "psychiatric": [
+      15,
+      6
+     ],
+     "survey_events": 126
+    },
+    "medicaid": [
+     19824470,
+     "3536599865.96"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      41,
+      53
+     ],
+     "F02_homes_citations": [
+      68,
+      72
+     ],
+     "F03_hospitals_citations": [
+      69,
+      144
+     ],
+     "F04_prescribers": 186,
+     "F05_prescribers_roles_facilities": [
+      160,
+      382,
+      196
+     ],
+     "both_F04_F05": 91
+    }
+   },
+   "ND": {
+    "partd": {
+     "M1_shown": 2725,
+     "M2_patients_blanked": 203,
+     "M2_value": 1224,
+     "M3_patients_blanked": 368,
+     "M3_value": 149,
+     "median_groups_blank_under_11": 78,
+     "median_groups_printed": 51,
+     "prescribers": 3599
+    },
+    "open_payments": {
+     "general": [
+      18637,
+      1774,
+      "1706290.35",
+      385,
+      11775
+     ],
+     "ownership_rows": 0,
+     "research_investigator_rows": 845,
+     "research_recipient_rows": 19
+    },
+    "owner_roles": [
+     284,
+     70,
+     165
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 8,
+      "0755": 2,
+      "0756": 5,
+      "0757": 7,
+      "0758": 12,
+      "0759": 20,
+      "0760": 9,
+      "0761": 51
+     },
+     "citations": 114,
+     "f605_f758_a_to_f": [
+      19,
+      19
+     ],
+     "f605_f758_all": 20,
+     "fsod_text_chars": 225557,
+     "fsod_text_present": 114,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      3,
+      3
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 2,
+     "g_to_l_f760_j": 0,
+     "homes": 51,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 109,
+     "first_last": [
+      "2010-01-28",
+      "2024-01-31"
+     ],
+     "hospitals": 41,
+     "name_screen_held": 0,
+     "psychiatric": [
+      10,
+      3
+     ],
+     "survey_events": 77
+    },
+    "medicaid": [
+     892431,
+     "96442091.53"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      3,
+      3
+     ],
+     "F02_homes_citations": [
+      19,
+      19
+     ],
+     "F03_hospitals_citations": [
+      41,
+      109
+     ],
+     "F04_prescribers": 40,
+     "F05_prescribers_roles_facilities": [
+      42,
+      101,
+      51
+     ],
+     "both_F04_F05": 26
+    }
+   },
+   "NE": {
+    "partd": {
+     "M1_shown": 6206,
+     "M2_patients_blanked": 450,
+     "M2_value": 2713,
+     "M3_patients_blanked": 843,
+     "M3_value": 384,
+     "median_groups_blank_under_11": 73,
+     "median_groups_printed": 76,
+     "prescribers": 8489
+    },
+    "open_payments": {
+     "general": [
+      91269,
+      5225,
+      "7614764.72",
+      572,
+      68184
+     ],
+     "ownership_rows": 14,
+     "research_investigator_rows": 7838,
+     "research_recipient_rows": 311
+    },
+    "owner_roles": [
+     985,
+     243,
+     446
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 48,
+      "0755": 19,
+      "0756": 34,
+      "0757": 62,
+      "0758": 68,
+      "0759": 83,
+      "0760": 60,
+      "0761": 67
+     },
+     "citations": 441,
+     "f605_f758_a_to_f": [
+      116,
+      87
+     ],
+     "f605_f758_all": 116,
+     "fsod_text_chars": 2137071,
+     "fsod_text_present": 441,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      16,
+      13
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 12,
+     "g_to_l_f760_j": 1,
+     "homes": 143,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 50,
+     "first_last": [
+      "2010-07-22",
+      "2025-07-23"
+     ],
+     "hospitals": 35,
+     "name_screen_held": 0,
+     "psychiatric": [
+      0,
+      0
+     ],
+     "survey_events": 45
+    },
+    "medicaid": [
+     4095165,
+     "480430539.14"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      13,
+      16
+     ],
+     "F02_homes_citations": [
+      87,
+      116
+     ],
+     "F03_hospitals_citations": [
+      35,
+      50
+     ],
+     "F04_prescribers": 181,
+     "F05_prescribers_roles_facilities": [
+      87,
+      235,
+      113
+     ],
+     "both_F04_F05": 60
+    }
+   },
+   "NH": {
+    "partd": {
+     "M1_shown": 5398,
+     "M2_patients_blanked": 446,
+     "M2_value": 1847,
+     "M3_patients_blanked": 653,
+     "M3_value": 260,
+     "median_groups_blank_under_11": 77,
+     "median_groups_printed": 69,
+     "prescribers": 7251
+    },
+    "open_payments": {
+     "general": [
+      32898,
+      2979,
+      "6071239.83",
+      487,
+      22555
+     ],
+     "ownership_rows": 4,
+     "research_investigator_rows": 1842,
+     "research_recipient_rows": 90
+    },
+    "owner_roles": [
+     296,
+     123,
+     161
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 10,
+      "0755": 11,
+      "0756": 12,
+      "0757": 4,
+      "0758": 14,
+      "0759": 11,
+      "0760": 10,
+      "0761": 82
+     },
+     "citations": 154,
+     "f605_f758_a_to_f": [
+      24,
+      20
+     ],
+     "f605_f758_all": 24,
+     "fsod_text_chars": 340858,
+     "fsod_text_present": 154,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      5,
+      5
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 5,
+     "g_to_l_f760_j": 1,
+     "homes": 64,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 33,
+     "first_last": [
+      "2011-11-03",
+      "2019-10-10"
+     ],
+     "hospitals": 19,
+     "name_screen_held": 0,
+     "psychiatric": [
+      1,
+      1
+     ],
+     "survey_events": 26
+    },
+    "medicaid": [
+     2031311,
+     "240837670.85"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      5,
+      5
+     ],
+     "F02_homes_citations": [
+      20,
+      24
+     ],
+     "F03_hospitals_citations": [
+      19,
+      33
+     ],
+     "F04_prescribers": 44,
+     "F05_prescribers_roles_facilities": [
+      57,
+      97,
+      49
+     ],
+     "both_F04_F05": 18
+    }
+   },
+   "NJ": {
+    "partd": {
+     "M1_shown": 27444,
+     "M2_patients_blanked": 1947,
+     "M2_value": 7881,
+     "M3_patients_blanked": 2635,
+     "M3_value": 1628,
+     "median_groups_blank_under_11": 83,
+     "median_groups_printed": 120,
+     "prescribers": 37320
+    },
+    "open_payments": {
+     "general": [
+      479008,
+      22802,
+      "48744527.15",
+      935,
+      360275
+     ],
+     "ownership_rows": 188,
+     "research_investigator_rows": 9028,
+     "research_recipient_rows": 287
+    },
+    "owner_roles": [
+     712,
+     254,
+     377
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 28,
+      "0755": 327,
+      "0756": 128,
+      "0757": 45,
+      "0758": 47,
+      "0759": 114,
+      "0760": 71,
+      "0761": 249
+     },
+     "citations": 1009,
+     "f605_f758_a_to_f": [
+      75,
+      71
+     ],
+     "f605_f758_all": 75,
+     "fsod_text_chars": 6811575,
+     "fsod_text_present": 1009,
+     "fsod_truncated_mark": 4,
+     "g_to_l": [
+      17,
+      14
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 12,
+     "g_to_l_f760_j": 7,
+     "homes": 310,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 272,
+     "first_last": [
+      "2010-01-22",
+      "2025-12-22"
+     ],
+     "hospitals": 61,
+     "name_screen_held": 0,
+     "psychiatric": [
+      46,
+      10
+     ],
+     "survey_events": 103
+    },
+    "medicaid": [
+     20571970,
+     "2095626812.27"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      14,
+      17
+     ],
+     "F02_homes_citations": [
+      71,
+      75
+     ],
+     "F03_hospitals_citations": [
+      61,
+      272
+     ],
+     "F04_prescribers": 165,
+     "F05_prescribers_roles_facilities": [
+      146,
+      314,
+      155
+     ],
+     "both_F04_F05": 100
+    }
+   },
+   "NM": {
+    "partd": {
+     "M1_shown": 6332,
+     "M2_patients_blanked": 425,
+     "M2_value": 2331,
+     "M3_patients_blanked": 677,
+     "M3_value": 272,
+     "median_groups_blank_under_11": 96,
+     "median_groups_printed": 65,
+     "prescribers": 8416
+    },
+    "open_payments": {
+     "general": [
+      43382,
+      3649,
+      "4113118.84",
+      525,
+      28135
+     ],
+     "ownership_rows": 3,
+     "research_investigator_rows": 1708,
+     "research_recipient_rows": 83
+    },
+    "owner_roles": [
+     207,
+     64,
+     126
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 28,
+      "0755": 21,
+      "0756": 43,
+      "0757": 24,
+      "0758": 39,
+      "0759": 24,
+      "0760": 41,
+      "0761": 152
+     },
+     "citations": 372,
+     "f605_f758_a_to_f": [
+      67,
+      42
+     ],
+     "f605_f758_all": 67,
+     "fsod_text_chars": 1367057,
+     "fsod_text_present": 372,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      9,
+      7
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 7,
+     "g_to_l_f760_j": 4,
+     "homes": 68,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 54,
+     "first_last": [
+      "2010-12-17",
+      "2026-07-16"
+     ],
+     "hospitals": 24,
+     "name_screen_held": 0,
+     "psychiatric": [
+      8,
+      3
+     ],
+     "survey_events": 45
+    },
+    "medicaid": [
+     5248747,
+     "621743257.82"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      7,
+      9
+     ],
+     "F02_homes_citations": [
+      42,
+      67
+     ],
+     "F03_hospitals_citations": [
+      24,
+      54
+     ],
+     "F04_prescribers": 27,
+     "F05_prescribers_roles_facilities": [
+      17,
+      80,
+      49
+     ],
+     "both_F04_F05": 5
+    }
+   },
+   "NV": {
+    "partd": {
+     "M1_shown": 8265,
+     "M2_patients_blanked": 432,
+     "M2_value": 2973,
+     "M3_patients_blanked": 814,
+     "M3_value": 488,
+     "median_groups_blank_under_11": 84,
+     "median_groups_printed": 82,
+     "prescribers": 10732
+    },
+    "open_payments": {
+     "general": [
+      139706,
+      6476,
+      "15371242.07",
+      682,
+      100416
+     ],
+     "ownership_rows": 11,
+     "research_investigator_rows": 5018,
+     "research_recipient_rows": 171
+    },
+    "owner_roles": [
+     371,
+     135,
+     223
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 6,
+      "0755": 35,
+      "0756": 8,
+      "0757": 25,
+      "0758": 23,
+      "0759": 45,
+      "0760": 10,
+      "0761": 90
+     },
+     "citations": 242,
+     "f605_f758_a_to_f": [
+      29,
+      28
+     ],
+     "f605_f758_all": 29,
+     "fsod_text_chars": 947416,
+     "fsod_text_present": 242,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      3,
+      3
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 3,
+     "g_to_l_f760_j": 0,
+     "homes": 62,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 75,
+     "first_last": [
+      "2010-03-26",
+      "2025-07-10"
+     ],
+     "hospitals": 31,
+     "name_screen_held": 0,
+     "psychiatric": [
+      6,
+      3
+     ],
+     "survey_events": 44
+    },
+    "medicaid": [
+     5682929,
+     "722486776.99"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      3,
+      3
+     ],
+     "F02_homes_citations": [
+      28,
+      29
+     ],
+     "F03_hospitals_citations": [
+      31,
+      75
+     ],
+     "F04_prescribers": 73,
+     "F05_prescribers_roles_facilities": [
+      33,
+      90,
+      46
+     ],
+     "both_F04_F05": 17
+    }
+   },
+   "NY": {
+    "partd": {
+     "M1_shown": 79163,
+     "M2_patients_blanked": 4564,
+     "M2_value": 18707,
+     "M3_patients_blanked": 7600,
+     "M3_value": 4435,
+     "median_groups_blank_under_11": 112,
+     "median_groups_printed": 146,
+     "prescribers": 106124
+    },
+    "open_payments": {
+     "general": [
+      932599,
+      49604,
+      "141561076.24",
+      1160,
+      701406
+     ],
+     "ownership_rows": 183,
+     "research_investigator_rows": 36154,
+     "research_recipient_rows": 1966
+    },
+    "owner_roles": [
+     1683,
+     504,
+     854
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 18,
+      "0755": 134,
+      "0756": 120,
+      "0757": 40,
+      "0758": 104,
+      "0759": 77,
+      "0760": 151,
+      "0761": 435
+     },
+     "citations": 1079,
+     "f605_f758_a_to_f": [
+      121,
+      110
+     ],
+     "f605_f758_all": 122,
+     "fsod_text_chars": 6066851,
+     "fsod_text_present": 1079,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      19,
+      17
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 16,
+     "g_to_l_f760_j": 6,
+     "homes": 459,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 232,
+     "first_last": [
+      "2010-03-29",
+      "2026-06-09"
+     ],
+     "hospitals": 102,
+     "name_screen_held": 1,
+     "psychiatric": [
+      4,
+      4
+     ],
+     "survey_events": 170
+    },
+    "medicaid": [
+     73359418,
+     "11071682289.06"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      17,
+      19
+     ],
+     "F02_homes_citations": [
+      110,
+      121
+     ],
+     "F03_hospitals_citations": [
+      102,
+      232
+     ],
+     "F04_prescribers": 296,
+     "F05_prescribers_roles_facilities": [
+      265,
+      626,
+      286
+     ],
+     "both_F04_F05": 170
+    }
+   },
+   "OH": {
+    "partd": {
+     "M1_shown": 40526,
+     "M2_patients_blanked": 2445,
+     "M2_value": 16420,
+     "M3_patients_blanked": 4262,
+     "M3_value": 2496,
+     "median_groups_blank_under_11": 88,
+     "median_groups_printed": 132,
+     "prescribers": 54590
+    },
+    "open_payments": {
+     "general": [
+      549738,
+      29542,
+      "76078277.48",
+      1023,
+      408015
+     ],
+     "ownership_rows": 116,
+     "research_investigator_rows": 25101,
+     "research_recipient_rows": 734
+    },
+    "owner_roles": [
+     2020,
+     605,
+     1118
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 100,
+      "0755": 524,
+      "0756": 354,
+      "0757": 360,
+      "0758": 332,
+      "0759": 375,
+      "0760": 549,
+      "0761": 782
+     },
+     "citations": 3376,
+     "f605_f758_a_to_f": [
+      431,
+      341
+     ],
+     "f605_f758_all": 432,
+     "fsod_text_chars": 13849255,
+     "fsod_text_present": 3376,
+     "fsod_truncated_mark": 2,
+     "g_to_l": [
+      49,
+      45
+     ],
+     "g_to_l_f758": 1,
+     "g_to_l_f760": 37,
+     "g_to_l_f760_j": 9,
+     "homes": 822,
+     "name_screen_held": 2
+    },
+    "hospitals": {
+     "citations": 151,
+     "first_last": [
+      "2010-01-04",
+      "2026-05-06"
+     ],
+     "hospitals": 82,
+     "name_screen_held": 0,
+     "psychiatric": [
+      23,
+      14
+     ],
+     "survey_events": 115
+    },
+    "medicaid": [
+     38877350,
+     "4398580076.74"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      45,
+      49
+     ],
+     "F02_homes_citations": [
+      341,
+      431
+     ],
+     "F03_hospitals_citations": [
+      82,
+      151
+     ],
+     "F04_prescribers": 394,
+     "F05_prescribers_roles_facilities": [
+      315,
+      882,
+      501
+     ],
+     "both_F04_F05": 212
+    }
+   },
+   "OK": {
+    "partd": {
+     "M1_shown": 10975,
+     "M2_patients_blanked": 679,
+     "M2_value": 4357,
+     "M3_patients_blanked": 1270,
+     "M3_value": 665,
+     "median_groups_blank_under_11": 87,
+     "median_groups_printed": 96,
+     "prescribers": 14439
+    },
+    "open_payments": {
+     "general": [
+      186923,
+      8760,
+      "19431885.40",
+      735,
+      138411
+     ],
+     "ownership_rows": 52,
+     "research_investigator_rows": 6754,
+     "research_recipient_rows": 201
+    },
+    "owner_roles": [
+     922,
+     353,
+     396
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 31,
+      "0755": 224,
+      "0756": 94,
+      "0757": 45,
+      "0758": 127,
+      "0759": 68,
+      "0760": 45,
+      "0761": 158
+     },
+     "citations": 792,
+     "f605_f758_a_to_f": [
+      157,
+      123
+     ],
+     "f605_f758_all": 158,
+     "fsod_text_chars": 2311292,
+     "fsod_text_present": 792,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      14,
+      13
+     ],
+     "g_to_l_f758": 1,
+     "g_to_l_f760": 8,
+     "g_to_l_f760_j": 4,
+     "homes": 247,
+     "name_screen_held": 2
+    },
+    "hospitals": {
+     "citations": 251,
+     "first_last": [
+      "2010-01-26",
+      "2026-05-28"
+     ],
+     "hospitals": 92,
+     "name_screen_held": 1,
+     "psychiatric": [
+      15,
+      8
+     ],
+     "survey_events": 136
+    },
+    "medicaid": [
+     8047562,
+     "1075319542.60"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      13,
+      14
+     ],
+     "F02_homes_citations": [
+      123,
+      157
+     ],
+     "F03_hospitals_citations": [
+      92,
+      251
+     ],
+     "F04_prescribers": 258,
+     "F05_prescribers_roles_facilities": [
+      81,
+      220,
+      122
+     ],
+     "both_F04_F05": 56
+    }
+   },
+   "OR": {
+    "partd": {
+     "M1_shown": 14774,
+     "M2_patients_blanked": 1031,
+     "M2_value": 6930,
+     "M3_patients_blanked": 2157,
+     "M3_value": 884,
+     "median_groups_blank_under_11": 93,
+     "median_groups_printed": 107,
+     "prescribers": 19553
+    },
+    "open_payments": {
+     "general": [
+      69989,
+      6798,
+      "14942489.22",
+      679,
+      39479
+     ],
+     "ownership_rows": 37,
+     "research_investigator_rows": 8376,
+     "research_recipient_rows": 361
+    },
+    "owner_roles": [
+     442,
+     143,
+     240
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 24,
+      "0755": 42,
+      "0756": 54,
+      "0757": 62,
+      "0758": 49,
+      "0759": 54,
+      "0760": 44,
+      "0761": 102
+     },
+     "citations": 431,
+     "f605_f758_a_to_f": [
+      73,
+      63
+     ],
+     "f605_f758_all": 73,
+     "fsod_text_chars": 1128418,
+     "fsod_text_present": 431,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      15,
+      15
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 13,
+     "g_to_l_f760_j": 1,
+     "homes": 119,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 64,
+     "first_last": [
+      "2010-01-05",
+      "2025-02-12"
+     ],
+     "hospitals": 37,
+     "name_screen_held": 0,
+     "psychiatric": [
+      3,
+      2
+     ],
+     "survey_events": 50
+    },
+    "medicaid": [
+     11083134,
+     "950042325.77"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      15,
+      15
+     ],
+     "F02_homes_citations": [
+      63,
+      73
+     ],
+     "F03_hospitals_citations": [
+      37,
+      64
+     ],
+     "F04_prescribers": 48,
+     "F05_prescribers_roles_facilities": [
+      36,
+      156,
+      81
+     ],
+     "both_F04_F05": 13
+    }
+   },
+   "PA": {
+    "partd": {
+     "M1_shown": 50384,
+     "M2_patients_blanked": 2886,
+     "M2_value": 17635,
+     "M3_patients_blanked": 5216,
+     "M3_value": 2868,
+     "median_groups_blank_under_11": 93,
+     "median_groups_printed": 134,
+     "prescribers": 65806
+    },
+    "open_payments": {
+     "general": [
+      615960,
+      33092,
+      "85051695.83",
+      1056,
+      453139
+     ],
+     "ownership_rows": 61,
+     "research_investigator_rows": 20008,
+     "research_recipient_rows": 886
+    },
+    "owner_roles": [
+     2012,
+     686,
+     1054
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 149,
+      "0755": 404,
+      "0756": 259,
+      "0757": 91,
+      "0758": 160,
+      "0759": 107,
+      "0760": 200,
+      "0761": 645
+     },
+     "citations": 2015,
+     "f605_f758_a_to_f": [
+      309,
+      242
+     ],
+     "f605_f758_all": 309,
+     "fsod_text_chars": 6542213,
+     "fsod_text_present": 2015,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      30,
+      29
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 24,
+     "g_to_l_f760_j": 1,
+     "homes": 547,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 183,
+     "first_last": [
+      "2010-02-01",
+      "2026-08-07"
+     ],
+     "hospitals": 100,
+     "name_screen_held": 0,
+     "psychiatric": [
+      29,
+      12
+     ],
+     "survey_events": 148
+    },
+    "medicaid": [
+     34664406,
+     "4871646537.05"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      29,
+      30
+     ],
+     "F02_homes_citations": [
+      242,
+      309
+     ],
+     "F03_hospitals_citations": [
+      100,
+      183
+     ],
+     "F04_prescribers": 383,
+     "F05_prescribers_roles_facilities": [
+      333,
+      776,
+      394
+     ],
+     "both_F04_F05": 184
+    }
+   },
+   "PR": {
+    "partd": {
+     "M1_shown": 8478,
+     "M2_patients_blanked": 596,
+     "M2_value": 1799,
+     "M3_patients_blanked": 985,
+     "M3_value": 844,
+     "median_groups_blank_under_11": 107,
+     "median_groups_printed": 71,
+     "prescribers": 11228
+    },
+    "open_payments": {
+     "general": [
+      55204,
+      5149,
+      "7110045.05",
+      362,
+      39925
+     ],
+     "ownership_rows": 0,
+     "research_investigator_rows": 3485,
+     "research_recipient_rows": 362
+    },
+    "owner_roles": [
+     121,
+     61,
+     63
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 3,
+      "0755": 0,
+      "0756": 4,
+      "0757": 5,
+      "0758": 2,
+      "0759": 0,
+      "0760": 0,
+      "0761": 5
+     },
+     "citations": 19,
+     "f605_f758_a_to_f": [
+      5,
+      5
+     ],
+     "f605_f758_all": 5,
+     "fsod_text_chars": 41088,
+     "fsod_text_present": 19,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      0,
+      0
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 0,
+     "g_to_l_f760_j": 0,
+     "homes": 7,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 95,
+     "first_last": [
+      "2010-02-09",
+      "2026-07-16"
+     ],
+     "hospitals": 30,
+     "name_screen_held": 0,
+     "psychiatric": [
+      3,
+      1
+     ],
+     "survey_events": 35
+    },
+    "medicaid": [
+     13631172,
+     "1206332168.57"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      0,
+      0
+     ],
+     "F02_homes_citations": [
+      5,
+      5
+     ],
+     "F03_hospitals_citations": [
+      30,
+      95
+     ],
+     "F04_prescribers": 32,
+     "F05_prescribers_roles_facilities": [
+      11,
+      21,
+      9
+     ],
+     "both_F04_F05": 7
+    }
+   },
+   "RI": {
+    "partd": {
+     "M1_shown": 4362,
+     "M2_patients_blanked": 388,
+     "M2_value": 1451,
+     "M3_patients_blanked": 543,
+     "M3_value": 235,
+     "median_groups_blank_under_11": 85,
+     "median_groups_printed": 60,
+     "prescribers": 5928
+    },
+    "open_payments": {
+     "general": [
+      45132,
+      2452,
+      "6073509.72",
+      545,
+      34969
+     ],
+     "ownership_rows": 3,
+     "research_investigator_rows": 2539,
+     "research_recipient_rows": 71
+    },
+    "owner_roles": [
+     116,
+     38,
+     72
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 5,
+      "0755": 12,
+      "0756": 24,
+      "0757": 37,
+      "0758": 6,
+      "0759": 18,
+      "0760": 102,
+      "0761": 62
+     },
+     "citations": 266,
+     "f605_f758_a_to_f": [
+      11,
+      11
+     ],
+     "f605_f758_all": 11,
+     "fsod_text_chars": 1037712,
+     "fsod_text_present": 266,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      30,
+      21
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 25,
+     "g_to_l_f760_j": 14,
+     "homes": 67,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 43,
+     "first_last": [
+      "2010-12-08",
+      "2026-08-25"
+     ],
+     "hospitals": 12,
+     "name_screen_held": 0,
+     "psychiatric": [
+      1,
+      1
+     ],
+     "survey_events": 32
+    },
+    "medicaid": [
+     3466765,
+     "300981421.45"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      21,
+      30
+     ],
+     "F02_homes_citations": [
+      11,
+      11
+     ],
+     "F03_hospitals_citations": [
+      12,
+      43
+     ],
+     "F04_prescribers": 16,
+     "F05_prescribers_roles_facilities": [
+      23,
+      61,
+      34
+     ],
+     "both_F04_F05": 13
+    }
+   },
+   "SC": {
+    "partd": {
+     "M1_shown": 17056,
+     "M2_patients_blanked": 1011,
+     "M2_value": 7355,
+     "M3_patients_blanked": 1860,
+     "M3_value": 1200,
+     "median_groups_blank_under_11": 85,
+     "median_groups_printed": 108,
+     "prescribers": 22190
+    },
+    "open_payments": {
+     "general": [
+      294273,
+      13032,
+      "27651860.55",
+      802,
+      214484
+     ],
+     "ownership_rows": 62,
+     "research_investigator_rows": 10120,
+     "research_recipient_rows": 320
+    },
+    "owner_roles": [
+     544,
+     184,
+     250
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 6,
+      "0755": 25,
+      "0756": 10,
+      "0757": 8,
+      "0758": 25,
+      "0759": 64,
+      "0760": 52,
+      "0761": 162
+     },
+     "citations": 352,
+     "f605_f758_a_to_f": [
+      29,
+      28
+     ],
+     "f605_f758_all": 31,
+     "fsod_text_chars": 1439315,
+     "fsod_text_present": 352,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      15,
+      15
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 11,
+     "g_to_l_f760_j": 11,
+     "homes": 146,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 72,
+     "first_last": [
+      "2010-01-07",
+      "2023-09-21"
+     ],
+     "hospitals": 30,
+     "name_screen_held": 0,
+     "psychiatric": [
+      2,
+      1
+     ],
+     "survey_events": 46
+    },
+    "medicaid": [
+     7447250,
+     "888195300.15"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      15,
+      15
+     ],
+     "F02_homes_citations": [
+      28,
+      29
+     ],
+     "F03_hospitals_citations": [
+      30,
+      72
+     ],
+     "F04_prescribers": 141,
+     "F05_prescribers_roles_facilities": [
+      66,
+      162,
+      79
+     ],
+     "both_F04_F05": 52
+    }
+   },
+   "SD": {
+    "partd": {
+     "M1_shown": 3068,
+     "M2_patients_blanked": 219,
+     "M2_value": 1369,
+     "M3_patients_blanked": 437,
+     "M3_value": 164,
+     "median_groups_blank_under_11": 76,
+     "median_groups_printed": 54,
+     "prescribers": 4109
+    },
+    "open_payments": {
+     "general": [
+      26379,
+      2203,
+      "4366169.80",
+      427,
+      17713
+     ],
+     "ownership_rows": 11,
+     "research_investigator_rows": 1479,
+     "research_recipient_rows": 14
+    },
+    "owner_roles": [
+     472,
+     90,
+     220
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 9,
+      "0755": 34,
+      "0756": 4,
+      "0757": 1,
+      "0758": 9,
+      "0759": 12,
+      "0760": 27,
+      "0761": 61
+     },
+     "citations": 157,
+     "f605_f758_a_to_f": [
+      18,
+      17
+     ],
+     "f605_f758_all": 18,
+     "fsod_text_chars": 1132656,
+     "fsod_text_present": 157,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      13,
+      11
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 13,
+     "g_to_l_f760_j": 0,
+     "homes": 70,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 141,
+     "first_last": [
+      "2010-01-06",
+      "2025-05-22"
+     ],
+     "hospitals": 55,
+     "name_screen_held": 0,
+     "psychiatric": [
+      2,
+      1
+     ],
+     "survey_events": 116
+    },
+    "medicaid": [
+     1205848,
+     "264359177.48"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      11,
+      13
+     ],
+     "F02_homes_citations": [
+      17,
+      18
+     ],
+     "F03_hospitals_citations": [
+      55,
+      141
+     ],
+     "F04_prescribers": 40,
+     "F05_prescribers_roles_facilities": [
+      59,
+      162,
+      67
+     ],
+     "both_F04_F05": 26
+    }
+   },
+   "TN": {
+    "partd": {
+     "M1_shown": 22977,
+     "M2_patients_blanked": 1199,
+     "M2_value": 10229,
+     "M3_patients_blanked": 2572,
+     "M3_value": 1794,
+     "median_groups_blank_under_11": 84,
+     "median_groups_printed": 123,
+     "prescribers": 29866
+    },
+    "open_payments": {
+     "general": [
+      469361,
+      18220,
+      "63758234.67",
+      891,
+      366298
+     ],
+     "ownership_rows": 74,
+     "research_investigator_rows": 17218,
+     "research_recipient_rows": 706
+    },
+    "owner_roles": [
+     1249,
+     331,
+     479
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 4,
+      "0755": 45,
+      "0756": 24,
+      "0757": 20,
+      "0758": 38,
+      "0759": 38,
+      "0760": 40,
+      "0761": 219
+     },
+     "citations": 428,
+     "f605_f758_a_to_f": [
+      42,
+      40
+     ],
+     "f605_f758_all": 42,
+     "fsod_text_chars": 1716400,
+     "fsod_text_present": 428,
+     "fsod_truncated_mark": 3,
+     "g_to_l": [
+      10,
+      9
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 8,
+     "g_to_l_f760_j": 1,
+     "homes": 213,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 110,
+     "first_last": [
+      "2010-03-03",
+      "2026-04-14"
+     ],
+     "hospitals": 53,
+     "name_screen_held": 1,
+     "psychiatric": [
+      5,
+      5
+     ],
+     "survey_events": 80
+    },
+    "medicaid": [
+     12880787,
+     "1492228345.25"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      9,
+      10
+     ],
+     "F02_homes_citations": [
+      40,
+      42
+     ],
+     "F03_hospitals_citations": [
+      53,
+      110
+     ],
+     "F04_prescribers": 251,
+     "F05_prescribers_roles_facilities": [
+      85,
+      257,
+      132
+     ],
+     "both_F04_F05": 53
+    }
+   },
+   "TX": {
+    "partd": {
+     "M1_shown": 71747,
+     "M2_patients_blanked": 3980,
+     "M2_value": 26025,
+     "M3_patients_blanked": 6703,
+     "M3_value": 4204,
+     "median_groups_blank_under_11": 89,
+     "median_groups_printed": 152,
+     "prescribers": 95720
+    },
+    "open_payments": {
+     "general": [
+      1305682,
+      59096,
+      "158558688.01",
+      1226,
+      930162
+     ],
+     "ownership_rows": 561,
+     "research_investigator_rows": 81071,
+     "research_recipient_rows": 1963
+    },
+    "owner_roles": [
+     4754,
+     1592,
+     2288
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 80,
+      "0755": 1501,
+      "0756": 88,
+      "0757": 117,
+      "0758": 170,
+      "0759": 378,
+      "0760": 402,
+      "0761": 1568
+     },
+     "citations": 4304,
+     "f605_f758_a_to_f": [
+      249,
+      218
+     ],
+     "f605_f758_all": 250,
+     "fsod_text_chars": 30548174,
+     "fsod_text_present": 4304,
+     "fsod_truncated_mark": 30,
+     "g_to_l": [
+      154,
+      120
+     ],
+     "g_to_l_f758": 1,
+     "g_to_l_f760": 83,
+     "g_to_l_f760_j": 33,
+     "homes": 1104,
+     "name_screen_held": 7
+    },
+    "hospitals": {
+     "citations": 732,
+     "first_last": [
+      "2010-01-08",
+      "2026-07-24"
+     ],
+     "hospitals": 309,
+     "name_screen_held": 6,
+     "psychiatric": [
+      102,
+      45
+     ],
+     "survey_events": 506
+    },
+    "medicaid": [
+     27419867,
+     "3562560262.83"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      120,
+      154
+     ],
+     "F02_homes_citations": [
+      218,
+      249
+     ],
+     "F03_hospitals_citations": [
+      309,
+      732
+     ],
+     "F04_prescribers": 1173,
+     "F05_prescribers_roles_facilities": [
+      473,
+      1372,
+      793
+     ],
+     "both_F04_F05": 324
+    }
+   },
+   "UT": {
+    "partd": {
+     "M1_shown": 8181,
+     "M2_patients_blanked": 653,
+     "M2_value": 3515,
+     "M3_patients_blanked": 987,
+     "M3_value": 450,
+     "median_groups_blank_under_11": 87,
+     "median_groups_printed": 85,
+     "prescribers": 11662
+    },
+    "open_payments": {
+     "general": [
+      116772,
+      6503,
+      "22479467.17",
+      694,
+      83445
+     ],
+     "ownership_rows": 53,
+     "research_investigator_rows": 7921,
+     "research_recipient_rows": 225
+    },
+    "owner_roles": [
+     472,
+     113,
+     237
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 21,
+      "0755": 48,
+      "0756": 31,
+      "0757": 68,
+      "0758": 43,
+      "0759": 18,
+      "0760": 42,
+      "0761": 61
+     },
+     "citations": 332,
+     "f605_f758_a_to_f": [
+      64,
+      50
+     ],
+     "f605_f758_all": 64,
+     "fsod_text_chars": 1713910,
+     "fsod_text_present": 332,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      11,
+      8
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 7,
+     "g_to_l_f760_j": 0,
+     "homes": 91,
+     "name_screen_held": 1
+    },
+    "hospitals": {
+     "citations": 12,
+     "first_last": [
+      "2010-02-25",
+      "2022-10-05"
+     ],
+     "hospitals": 9,
+     "name_screen_held": 0,
+     "psychiatric": [
+      4,
+      2
+     ],
+     "survey_events": 11
+    },
+    "medicaid": [
+     2958350,
+     "428248446.24"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      8,
+      11
+     ],
+     "F02_homes_citations": [
+      50,
+      64
+     ],
+     "F03_hospitals_citations": [
+      9,
+      12
+     ],
+     "F04_prescribers": 61,
+     "F05_prescribers_roles_facilities": [
+      36,
+      175,
+      72
+     ],
+     "both_F04_F05": 19
+    }
+   },
+   "VA": {
+    "partd": {
+     "M1_shown": 24725,
+     "M2_patients_blanked": 1735,
+     "M2_value": 9282,
+     "M3_patients_blanked": 2686,
+     "M3_value": 1535,
+     "median_groups_blank_under_11": 85,
+     "median_groups_printed": 117,
+     "prescribers": 33533
+    },
+    "open_payments": {
+     "general": [
+      349819,
+      17952,
+      "43292355.90",
+      892,
+      264908
+     ],
+     "ownership_rows": 89,
+     "research_investigator_rows": 16574,
+     "research_recipient_rows": 424
+    },
+    "owner_roles": [
+     653,
+     218,
+     405
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 13,
+      "0755": 232,
+      "0756": 135,
+      "0757": 112,
+      "0758": 156,
+      "0759": 99,
+      "0760": 171,
+      "0761": 282
+     },
+     "citations": 1200,
+     "f605_f758_a_to_f": [
+      169,
+      135
+     ],
+     "f605_f758_all": 169,
+     "fsod_text_chars": 6246234,
+     "fsod_text_present": 1200,
+     "fsod_truncated_mark": 2,
+     "g_to_l": [
+      18,
+      18
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 15,
+     "g_to_l_f760_j": 1,
+     "homes": 272,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 150,
+     "first_last": [
+      "2010-11-18",
+      "2026-08-26"
+     ],
+     "hospitals": 53,
+     "name_screen_held": 0,
+     "psychiatric": [
+      2,
+      2
+     ],
+     "survey_events": 114
+    },
+    "medicaid": [
+     22379274,
+     "3630213747.47"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      18,
+      18
+     ],
+     "F02_homes_citations": [
+      135,
+      169
+     ],
+     "F03_hospitals_citations": [
+      53,
+      150
+     ],
+     "F04_prescribers": 109,
+     "F05_prescribers_roles_facilities": [
+      81,
+      191,
+      125
+     ],
+     "both_F04_F05": 45
+    }
+   },
+   "VT": {
+    "partd": {
+     "M1_shown": 2254,
+     "M2_patients_blanked": 172,
+     "M2_value": 811,
+     "M3_patients_blanked": 406,
+     "M3_value": 100,
+     "median_groups_blank_under_11": 72,
+     "median_groups_printed": 40,
+     "prescribers": 3021
+    },
+    "open_payments": {
+     "general": [
+      2589,
+      350,
+      "792441.60",
+      251,
+      1169
+     ],
+     "ownership_rows": 2,
+     "research_investigator_rows": 683,
+     "research_recipient_rows": 8
+    },
+    "owner_roles": [
+     166,
+     53,
+     89
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 6,
+      "0755": 10,
+      "0756": 12,
+      "0757": 2,
+      "0758": 14,
+      "0759": 8,
+      "0760": 14,
+      "0761": 35
+     },
+     "citations": 101,
+     "f605_f758_a_to_f": [
+      19,
+      16
+     ],
+     "f605_f758_all": 20,
+     "fsod_text_chars": 359882,
+     "fsod_text_present": 101,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      8,
+      4
+     ],
+     "g_to_l_f758": 1,
+     "g_to_l_f760": 5,
+     "g_to_l_f760_j": 0,
+     "homes": 29,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 46,
+     "first_last": [
+      "2010-02-04",
+      "2025-01-13"
+     ],
+     "hospitals": 13,
+     "name_screen_held": 0,
+     "psychiatric": [
+      9,
+      1
+     ],
+     "survey_events": 35
+    },
+    "medicaid": [
+     1430220,
+     "177748315.34"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      4,
+      8
+     ],
+     "F02_homes_citations": [
+      16,
+      19
+     ],
+     "F03_hospitals_citations": [
+      13,
+      46
+     ],
+     "F04_prescribers": 4,
+     "F05_prescribers_roles_facilities": [
+      21,
+      41,
+      18
+     ],
+     "both_F04_F05": 1
+    }
+   },
+   "WA": {
+    "partd": {
+     "M1_shown": 25068,
+     "M2_patients_blanked": 1918,
+     "M2_value": 9758,
+     "M3_patients_blanked": 3338,
+     "M3_value": 1257,
+     "median_groups_blank_under_11": 90,
+     "median_groups_printed": 119,
+     "prescribers": 33339
+    },
+    "open_payments": {
+     "general": [
+      132078,
+      11358,
+      "27872793.17",
+      800,
+      85179
+     ],
+     "ownership_rows": 73,
+     "research_investigator_rows": 10980,
+     "research_recipient_rows": 281
+    },
+    "owner_roles": [
+     543,
+     139,
+     277
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 77,
+      "0755": 92,
+      "0756": 66,
+      "0757": 108,
+      "0758": 117,
+      "0759": 75,
+      "0760": 123,
+      "0761": 279
+     },
+     "citations": 937,
+     "f605_f758_a_to_f": [
+      193,
+      127
+     ],
+     "f605_f758_all": 194,
+     "fsod_text_chars": 4473281,
+     "fsod_text_present": 937,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      23,
+      22
+     ],
+     "g_to_l_f758": 1,
+     "g_to_l_f760": 22,
+     "g_to_l_f760_j": 2,
+     "homes": 184,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 242,
+     "first_last": [
+      "2010-01-19",
+      "2026-02-23"
+     ],
+     "hospitals": 74,
+     "name_screen_held": 1,
+     "psychiatric": [
+      27,
+      8
+     ],
+     "survey_events": 161
+    },
+    "medicaid": [
+     13307487,
+     "1736548023.17"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      22,
+      23
+     ],
+     "F02_homes_citations": [
+      127,
+      193
+     ],
+     "F03_hospitals_citations": [
+      74,
+      242
+     ],
+     "F04_prescribers": 47,
+     "F05_prescribers_roles_facilities": [
+      67,
+      251,
+      121
+     ],
+     "both_F04_F05": 24
+    }
+   },
+   "WI": {
+    "partd": {
+     "M1_shown": 19631,
+     "M2_patients_blanked": 1084,
+     "M2_value": 8705,
+     "M3_patients_blanked": 2487,
+     "M3_value": 1057,
+     "median_groups_blank_under_11": 87,
+     "median_groups_printed": 103,
+     "prescribers": 26027
+    },
+    "open_payments": {
+     "general": [
+      88987,
+      8613,
+      "16924469.61",
+      718,
+      52559
+     ],
+     "ownership_rows": 15,
+     "research_investigator_rows": 5416,
+     "research_recipient_rows": 224
+    },
+    "owner_roles": [
+     1415,
+     314,
+     623
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 46,
+      "0755": 309,
+      "0756": 51,
+      "0757": 105,
+      "0758": 117,
+      "0759": 136,
+      "0760": 121,
+      "0761": 187
+     },
+     "citations": 1072,
+     "f605_f758_a_to_f": [
+      161,
+      121
+     ],
+     "f605_f758_all": 163,
+     "fsod_text_chars": 6238951,
+     "fsod_text_present": 1072,
+     "fsod_truncated_mark": 4,
+     "g_to_l": [
+      28,
+      25
+     ],
+     "g_to_l_f758": 1,
+     "g_to_l_f760": 22,
+     "g_to_l_f760_j": 4,
+     "homes": 266,
+     "name_screen_held": 2
+    },
+    "hospitals": {
+     "citations": 215,
+     "first_last": [
+      "2010-01-13",
+      "2026-04-22"
+     ],
+     "hospitals": 90,
+     "name_screen_held": 1,
+     "psychiatric": [
+      34,
+      10
+     ],
+     "survey_events": 149
+    },
+    "medicaid": [
+     12687922,
+     "2015028478.53"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      25,
+      28
+     ],
+     "F02_homes_citations": [
+      121,
+      161
+     ],
+     "F03_hospitals_citations": [
+      90,
+      215
+     ],
+     "F04_prescribers": 79,
+     "F05_prescribers_roles_facilities": [
+      169,
+      469,
+      214
+     ],
+     "both_F04_F05": 39
+    }
+   },
+   "WV": {
+    "partd": {
+     "M1_shown": 6682,
+     "M2_patients_blanked": 482,
+     "M2_value": 2459,
+     "M3_patients_blanked": 752,
+     "M3_value": 451,
+     "median_groups_blank_under_11": 87,
+     "median_groups_printed": 72,
+     "prescribers": 8677
+    },
+    "open_payments": {
+     "general": [
+      91243,
+      4592,
+      "7678356.70",
+      547,
+      66285
+     ],
+     "ownership_rows": 13,
+     "research_investigator_rows": 1072,
+     "research_recipient_rows": 24
+    },
+    "owner_roles": [
+     757,
+     153,
+     398
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 9,
+      "0755": 35,
+      "0756": 77,
+      "0757": 18,
+      "0758": 43,
+      "0759": 13,
+      "0760": 13,
+      "0761": 91
+     },
+     "citations": 299,
+     "f605_f758_a_to_f": [
+      51,
+      45
+     ],
+     "f605_f758_all": 52,
+     "fsod_text_chars": 778531,
+     "fsod_text_present": 299,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      6,
+      6
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 4,
+     "g_to_l_f760_j": 3,
+     "homes": 104,
+     "name_screen_held": 2
+    },
+    "hospitals": {
+     "citations": 38,
+     "first_last": [
+      "2010-01-07",
+      "2024-08-20"
+     ],
+     "hospitals": 24,
+     "name_screen_held": 0,
+     "psychiatric": [
+      6,
+      3
+     ],
+     "survey_events": 34
+    },
+    "medicaid": [
+     7861473,
+     "882368794.06"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      6,
+      6
+     ],
+     "F02_homes_citations": [
+      45,
+      51
+     ],
+     "F03_hospitals_citations": [
+      24,
+      38
+     ],
+     "F04_prescribers": 96,
+     "F05_prescribers_roles_facilities": [
+      68,
+      160,
+      78
+     ],
+     "both_F04_F05": 46
+    }
+   },
+   "WY": {
+    "partd": {
+     "M1_shown": 1653,
+     "M2_patients_blanked": 138,
+     "M2_value": 700,
+     "M3_patients_blanked": 223,
+     "M3_value": 83,
+     "median_groups_blank_under_11": 83,
+     "median_groups_printed": 24,
+     "prescribers": 2212
+    },
+    "open_payments": {
+     "general": [
+      9906,
+      963,
+      "923026.30",
+      339,
+      6862
+     ],
+     "ownership_rows": 0,
+     "research_investigator_rows": 9,
+     "research_recipient_rows": 6
+    },
+    "owner_roles": [
+     110,
+     44,
+     57
+    ],
+    "nursing_homes": {
+     "by_tag": {
+      "0605": 10,
+      "0755": 10,
+      "0756": 7,
+      "0757": 4,
+      "0758": 29,
+      "0759": 2,
+      "0760": 4,
+      "0761": 29
+     },
+     "citations": 95,
+     "f605_f758_a_to_f": [
+      39,
+      25
+     ],
+     "f605_f758_all": 39,
+     "fsod_text_chars": 284090,
+     "fsod_text_present": 95,
+     "fsod_truncated_mark": 0,
+     "g_to_l": [
+      3,
+      2
+     ],
+     "g_to_l_f758": 0,
+     "g_to_l_f760": 2,
+     "g_to_l_f760_j": 0,
+     "homes": 34,
+     "name_screen_held": 0
+    },
+    "hospitals": {
+     "citations": 48,
+     "first_last": [
+      "2010-01-07",
+      "2025-12-04"
+     ],
+     "hospitals": 24,
+     "name_screen_held": 0,
+     "psychiatric": [
+      3,
+      2
+     ],
+     "survey_events": 35
+    },
+    "medicaid": [
+     395325,
+     "42950876.61"
+    ],
+    "findings": {
+     "F01_homes_citations": [
+      2,
+      3
+     ],
+     "F02_homes_citations": [
+      25,
+      39
+     ],
+     "F03_hospitals_citations": [
+      24,
+      48
+     ],
+     "F04_prescribers": 22,
+     "F05_prescribers_roles_facilities": [
+      24,
+      57,
+      22
+     ],
+     "both_F04_F05": 11
+    }
+   }
+  },
+  "hospitals_outside_the_53": {
+   "MP": {
+    "citations": 2,
+    "first_last": [
+     "2022-09-16",
+     "2022-09-16"
+    ],
+    "hospitals": 1,
+    "name_screen_held": 0,
+    "psychiatric": [
+     0,
+     0
+    ],
+    "survey_events": 1
+   },
+   "VI": {
+    "citations": 10,
+    "first_last": [
+     "2011-06-24",
+     "2015-12-11"
+    ],
+    "hospitals": 1,
+    "name_screen_held": 0,
+    "psychiatric": [
+     0,
+     0
+    ],
+    "survey_events": 4
+   }
+  },
+  "wa_findings_v2": {
+   "F01": [
+    22,
+    23
+   ],
+   "F02": [
+    127,
+    193
+   ],
+   "F03": [
+    74,
+    242
+   ],
+   "F04": 47,
+   "F05": [
+    67,
+    251,
+    121
+   ],
+   "F07_quarters": 57,
+   "F08_ndc_quarters": 223,
+   "both": 24
+  }
+ },
+ "traps": [
+  "no rank, score, rating, percentile, ratio-to-median, outlier or flag word anywhere outside verbatim quotes and CMS name columns",
+  "every list in ID order (CCN, NPI, NDC), never by size",
+  "no patient, resident, family, witness or reporter named; CMS report labels (Resident 1, Staff A) never joined to a person",
+  "no median printed from fewer than 11 prescribers",
+  "CMS statement text byte-equal to the FSOD cell (no rewording, no edit removed); held rows blank",
+  "every WA v2 total and finding carried into WA v3 with the same value; WA v3 adds CMS statement text only",
+  "a state without a PMP says so as a gap and states no PMP finding",
+  "two builds of every bundle byte-identical; every bundle passes the shared end checks"
+ ]
+}
