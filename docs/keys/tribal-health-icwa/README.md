@@ -104,3 +104,45 @@ python3 -I compare_key_to_recount_v2_ihs.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.2.json 
 
 Amended the same day, before any builder used v0.2: trap X19 (no join by name or address) contradicted the admin note on F06, which sets the HCA map labels
 beside IHS rows by place name. X19 now allows that one comparison in the admin edition only, labeled name only (admin reason `name_only`), and the F06 note says it is not a join.
+
+## Key v0.3 (2026-12-21): every Washington row of IHS's list is public
+
+Written **before any builder code prints a tribally marked row or a contact field**. v0.2 stays in place; v0.3 carries its items unchanged
+(51 groups, checked by `make_key_v0_3.py`) and makes one change.
+
+Decided by Alexander on 2026-12-21:
+
+- 08:59 UTC (project chat): only the Recognition cards, taken from unrecognized tribes' own home pages, wait for tribal council approval.
+  "The rest of the tribal stuff should remain public view because it's to help people who are in that lane."
+- 09:13 UTC (applies to every lane): "We're not hiding the people's names who are already called out in the government documentation."
+- 09:55 UTC (decision card): "List clinics; findings ask first." All 68 rows are listed publicly, tribal clinics included.
+  A finding about a tribe's own program still comes to him first.
+
+| File | What it is |
+|---|---|
+| `WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json` | v0.2 with T15, F06 (admin note), F08, F09, G07, privacy rules 4, 6, 7 and traps X11, X17, X18, X21 changed; G10, G11 and X22 new. Every replaced text is kept under `changed_from_v0_2.replaced_text`. |
+| `make_key_v0_3.py` | Writes v0.3 from v0.2 and the layer's Esri JSON copy, and checks that every other v0.2 item is carried unchanged. |
+| `tribal_icwa_key_recount_v3_ihs.py` | Independent recount. It reads the GeoJSON copy with its own code and lists the 68 Washington rows as IHS prints them. |
+| `recount_v3_ihs_output.json` | Its output. Two runs were byte-identical. |
+| `compare_key_to_recount_v3_ihs.py` | Key against recount, row by row: **126 of 126 items match**. `compare_key_to_recount_v1.py` on the v0.3 key: 54 of 54 still match. |
+
+What v0.3 sets:
+
+- All 68 active Washington rows are listed in the public edition (55 distinct facility IDs). "Run by" is what IHS's three operator fields all say:
+  IHS 3, tribal 57, urban 4, and 4 rows where the fields disagree, which print all three (F08, F09).
+- 20 fields are printed for each row, as IHS prints them. Only outer spaces and line breaks inside a value are removed; spelling is untouched.
+  The 68 rows have one fingerprint (sha256) that the builder's output must equal.
+- Contacts are printed as IHS prints them: 33 rows carry a contact name (28 distinct), 35 carry a value in the e-mail field, 5 of which are a phone number.
+- The four urban rows belong to two organizations: Seattle Indian Health Board (three clinics) and The Native Project (one).
+- The list is a directory. It is not a finding about any tribe, tribal program or clinic (X17). An operator is never stated from anything but the
+  three fields (X22).
+- Still admin: the HCA map colours read by eye, set beside IHS rows by place name only (F06 admin part).
+- New gaps: officers and board members of the two urban Indian organizations are not pulled yet (G10); no designated ICWA agent is listed by name
+  yet (G11). Both are named in government documents and belong in a later version.
+
+```
+python3 -I tribal_icwa_key_recount_v3_ihs.py <ihs_download_dir> out.json
+python3 -I compare_key_to_recount_v3_ihs.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json out.json
+```
+
+`<ihs_download_dir>` is the whole IHS download (the 25 files of `pinned_inputs_ihs_sha256.txt`).
