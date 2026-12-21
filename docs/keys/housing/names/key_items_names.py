@@ -94,8 +94,8 @@ CHANGED_RECORDS = ("Two fields of existing records change: on the {small_named} 
                    "complex_name is filled and complex_name_withheld_under_5_units reads false ({small_blank} such complexes have no name on the county file). Every "
                    "other record of the fifth version is unchanged.")
 
-# Amended 2026-12-21 about 11:00 UTC, before any build against this key. Two faults in the key as first committed (atlas 5ae3d1e) were found while the builder was
-# being written. Each is restated openly in the key under amended_before_any_build; the first text stays in git history.
+# Amended 2026-12-21, before any build against this key. Two faults in the key as first committed (atlas 5ae3d1e) were found while the builder was
+# being written, and one in its recount by the code review of the pull request. Each is restated openly in the key under amended_before_any_build; the first text stays in git history.
 AMENDED = [
     {'id': 'T31_SPLIT_NAMES_WITHHELD', 'on': '2026-12-21', 'found': 'while writing builder 0.8.0, before any build',
      'fault': ("The key carried T31 from v0.6 unchanged, with complex_name_withheld_under_5_units = {small_named}, while the same key says the sixth version carries those "
@@ -111,6 +111,13 @@ AMENDED = [
                      "individuals_counted_not_named field; its statement and its not-shown line say the individuals are named by SAM Number. Its value (firms and special "
                      "entities), unit, status, domains, law and visibility are unchanged. Because the statement changes, the finding's ID changes; that is the one "
                      "finding of the fifth version restated in the sixth."},
+    {'id': 'RECOUNT_HUD_PAIR_FINGERPRINT', 'on': '2026-12-21', 'found': 'by the code review of atlas PR 185, before any build',
+     'fault': ("names/recount_names_v1.py took the HUD participant-and-name fingerprint over every property occurrence of a pair, while the count beside it and the "
+               "bundle's records are distinct pairs. A state where one pair sits on two or more properties got a fingerprint no set of records could match."),
+     'v0_7_as_first_committed': "recount fingerprint over property occurrences; recount output sha256 caba9619b73eac12, script sha256 8aaa844f68a2711b",
+     'v0_7_amended': "the fingerprint is taken over the distinct pairs it counts. Rerun on the same raw files, the recount output differs from the first one in 14 "
+                     "fingerprint values across 11 states (AZ, CA, IL, KS, ME, MI, MO, NH, NJ, TX, VT) and in nothing else; no count changes. Washington has no "
+                     "such pair, so no expected value of this key changes: only the recount's script and output fingerprints in recount_v0_7."},
 ]
 F9_NOTE = ("Firms and special entities named as SAM lists them, with type, program and dates; individuals HUD excluded are named by SAM Number in "
            "sam_hud_excluded_individual (T47), unless a row's own text marks a tenant or assistance recipient (held back and counted; 0 rows). not_shown must say why "

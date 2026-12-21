@@ -4280,8 +4280,8 @@
  "recount_v0_7": {
   "script": "names/recount_names_v1.py",
   "output": "names/names_recount_v1_output.json",
-  "output_sha256": "caba9619b73eac12bd0fcbea5d9f0d4df14ecdbaa2dfbc4a10010b4c85542ea4",
-  "script_sha256": "8aaa844f68a2711b98d4113ecbf2b5511d4b3d6cd1006816a0aeca6a8becc1fd",
+  "output_sha256": "a731c61d617b13475905447a5f1638068fe823579faae2965e49ca903be12010",
+  "script_sha256": "8614de4e510e074b0d47123c69f216562f513b41e0d8637908dd49f78ee232b2",
   "sources": {
    "king_county": {
     "Apartment Complex": "e289d91a4de7ed198efeaa3a150512e6a89fdb1e63bbc767ec2181c4a441fce6",
@@ -4329,7 +4329,7 @@
  },
  "every_state_note_v0_7": "Washington is the proof set (Alexander, 2026-12-20 03:23 UTC). The HUD, SAM.gov and court parts of the names layer are national files and go to every state's slice next, under a national key written before those builds; the King County and Seattle parts are per-county and per-city work. Board members and officers come after, from sources with an official ID where one exists (SAM.gov entity registrations by UEI) and labeled name-only where none does (IRS Form 990 Part VII).",
  "amended_before_any_build": {
-  "rule": "An answer key is written before the build it grades. This key was first committed in atlas 5ae3d1e. The lines below were corrected after that commit and before any build ran against the key; each fault was found while the builder was being written, none from a build's output. The first text is in git history.",
+  "rule": "An answer key is written before the build it grades. This key was first committed in atlas 5ae3d1e. The lines below were corrected after that commit and before any build ran against the key; each fault was found while the builder was being written or by the code review of the key's pull request, none from a build's output. The first text is in git history.",
   "items": [
    {
     "id": "T31_SPLIT_NAMES_WITHHELD",
@@ -4346,6 +4346,14 @@
     "fault": "The key carried the expected finding on HUD exclusions from v0.5 unchanged, with the field individuals_counted_not_named = 12 and a note that individuals are counted, never named, while decided_names and T47 say the sixth version names them. Both cannot hold.",
     "v0_7_as_first_committed": "expected finding hud_excluded_firms_on_exclusion_list: individuals_counted_not_named = 12",
     "v0_7_amended": "the same finding carries individuals_named = 12 and individuals_held_back_by_the_marker_screen = 0, and no individuals_counted_not_named field; its statement and its not-shown line say the individuals are named by SAM Number. Its value (firms and special entities), unit, status, domains, law and visibility are unchanged. Because the statement changes, the finding's ID changes; that is the one finding of the fifth version restated in the sixth."
+   },
+   {
+    "id": "RECOUNT_HUD_PAIR_FINGERPRINT",
+    "on": "2026-12-21",
+    "found": "by the code review of atlas PR 185, before any build",
+    "fault": "names/recount_names_v1.py took the HUD participant-and-name fingerprint over every property occurrence of a pair, while the count beside it and the bundle's records are distinct pairs. A state where one pair sits on two or more properties got a fingerprint no set of records could match.",
+    "v0_7_as_first_committed": "recount fingerprint over property occurrences; recount output sha256 caba9619b73eac12, script sha256 8aaa844f68a2711b",
+    "v0_7_amended": "the fingerprint is taken over the distinct pairs it counts. Rerun on the same raw files, the recount output differs from the first one in 14 fingerprint values across 11 states (AZ, CA, IL, KS, ME, MI, MO, NH, NJ, TX, VT) and in nothing else; no count changes. Washington has no such pair, so no expected value of this key changes: only the recount's script and output fingerprints in recount_v0_7."
    }
   ]
  }

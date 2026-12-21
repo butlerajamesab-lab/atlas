@@ -148,8 +148,8 @@ f9['individuals_held_back_by_the_marker_screen'] = xs['held_back_by_the_marker_s
 f9['note'] = X.F9_NOTE
 K['amended_before_any_build'] = {
     'rule': ("An answer key is written before the build it grades. This key was first committed in atlas 5ae3d1e. The lines below were corrected after that commit and "
-             "before any build ran against the key; each fault was found while the builder was being written, none from a build's output. The first text is in git "
-             "history."),
+             "before any build ran against the key; each fault was found while the builder was being written or by the code review of the key's pull request, none "
+             "from a build's output. The first text is in git history."),
     'items': [{k: (v.format(**fmt) if isinstance(v, str) else v) for k, v in a.items()} for a in X.AMENDED]}
 
 # carry check: everything of v0.6 is unchanged except the lines restated above, each listed in restated_from_v0_6 or amended_before_any_build

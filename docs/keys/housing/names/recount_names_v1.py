@@ -23,7 +23,11 @@ Rules counted here (each becomes a key item; each rests on the record's own fiel
         tenant or assistance recipient: such a row is held back and counted.
  COURT  The first-listed defendant that is not an organization is NAMED only where the record's own fields agree that the United States
         sued under the Fair Housing Act: JURIS is 1, the first plaintiff reads United States, and the cited section is 3601 to 3631.
-        In every other record such a defendant is COUNTED: a private case's individual defendant can be a tenant."""
+        In every other record such a defendant is COUNTED: a private case's individual defendant can be a tenant.
+
+Corrected 2026-12-21, before any build (code review of atlas PR 185): the HUD participant-and-name fingerprint was taken over every
+property occurrence, while the count beside it and the bundle's records are distinct pairs. It is now taken over the distinct pairs.
+Only the fingerprint of a state where one pair sits on two or more properties changes; no count changes; Washington has no such pair."""
 import collections, csv, hashlib, io, json, re, sys, zipfile
 from python_calamine import CalamineWorkbook
 
@@ -266,7 +270,7 @@ for st in sorted({txt(p.get('state_code')) for p in props if re.fullmatch(r'[A-Z
                      'of_which_individual_only': sum(1 for p in w if not txt(p.get(org))), 'with_a_title': sum(1 for p in w if txt(p.get(title))),
                      'without_a_participant_id': sum(1 for p in w if not ident(p.get(pid))),
                      'distinct_participant_and_name': len({(ident(p.get(pid)), name_key(txt(p.get(full)))) for p in w}),
-                     'participant_and_name_sha256_16': h16(f'{ident(p.get(pid))}|{name_key(txt(p.get(full)))}' for p in w)}
+                     'participant_and_name_sha256_16': h16({f'{ident(p.get(pid))}|{name_key(txt(p.get(full)))}' for p in w})}
     hud_people[st] = blk
 hud_tot = {side: {k: sum(b[side][k] for b in hud_people.values()) for k in ('properties_with_an_individual', 'of_which_beside_an_organization',
                                                                              'of_which_individual_only', 'with_a_title', 'without_a_participant_id')}
