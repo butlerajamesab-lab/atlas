@@ -1,4 +1,4 @@
-# Tribal health and ICWA lane: sealed bundle tools (Washington v3, 2026-12-21)
+# Tribal health and ICWA lane: sealed bundle tools (Washington v4, 2026-12-21)
 
 Builds the Washington tribal health and ICWA packet as one sealed bundle in export format 0.1-DRAFT, in the shape of the
 elder-care v24 packet (cover, cited synopsis, one section per finding with the law, public and admin editions).
@@ -6,6 +6,7 @@ It is built on the shared tools in `export-format/tools/` (`bundle_core.py`, `ch
 
 The key and its separate recount (`docs/keys/tribal-health-icwa/`, PR 178, merged as e42d925) were on main before any of this code was written.
 Key v0.2 (the IHS facility list) and its own recount were committed (0545253, 9e1ef5a; merged in PR 179 as fd3d25f) before the builder read that list.
+Key v0.3 (every Washington row of that list is public, with the contact IHS prints) and its recount were committed (5824ae5) before the builder printed a tribally marked row or a contact field.
 
 ## Tools
 
@@ -13,14 +14,46 @@ Key v0.2 (the IHS facility list) and its own recount were committed (0545253, 9e
   (each checked against its sha256; 22 as before and 10 from the IHS download). Needs poppler and openpyxl. The state is a parameter; only WA has a source table so far.
 - `render_tribal_icwa_readable.py <bundle_dir> <out.pdf> public|admin`: the two readable editions (HTML beside the PDF).
 - `grade_tribal_icwa_key.py <key.json> <bundle_dir> --inputs <pinned> --public <public.html> --admin <admin.html> [--json out]`:
-  grades the bundle and both editions against `WA_TRIBAL_HEALTH_ICWA_KEY_v0.2.json`. It shares no code with the builder, and for the IHS traps it reads the pinned layer itself.
+  grades the bundle and both editions against `WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json`. It shares no code with the builder, and for the IHS items it reads the pinned layer itself and compares every listed row with it, field for field.
 - `tamper_tribal_icwa.py <grader> <key> <bundle_dir> <public.html> <admin.html> <pinned> <work_dir> <results.json>`: alters copies on purpose
-  and records whether the item each change is aimed at fails. Tests 23 onward print a row of the pinned IHS layer into a copy, so delete the work directory after the run.
+  and records whether the item each change is aimed at fails. One test prints a contact of another state's row into a copy, which this lane never carries, so delete the work directory after the run.
 
 The pinned inputs are in the platform archive under `files/tribal-lane/wa-2026-12-v1/inputs/` (placed and read back 2026-12-21, 30 of 30 files) and
 `files/tribal-lane/ihs-2026-12-21/inputs/` (the whole IHS download, 25 files, read back 27 of 27 with its manifest and README; the builder reads 10 of them, laid out as an `ihs/` folder beside the others).
 
-## Washington v3 result (`proof/`), current
+## Washington v4 result (`proof/`), current
+
+v4 changes one thing: every active Washington row of IHS's facility list is carried and printed as IHS prints it, tribally run clinics included, with the contact IHS prints.
+
+Decided by Alexander on 2026-12-21, after v3:
+
+- 08:59 UTC: only the Recognition cards, taken from unrecognized tribes' own home pages, wait for tribal council approval. "The rest of the tribal stuff should remain public view because it's to help people who are in that lane."
+- 09:13 UTC, for every lane: "We're not hiding the people's names who are already called out in the government documentation."
+- 09:55 UTC (decision card): "List clinics; findings ask first." A finding about a tribe's own program still comes to him first.
+
+Result:
+
+- Seal `92ec34e3a0f600a8926362dfab128ab984d8bdb865d90997e9404cc8a8113998`; bundle `wa-tribal-health-icwa-2026-12-v4`; builder 0.4.0. Supersedes v3 (the manifest's `supersedes` is v3's seal). v3 was not wrong: it held 61 rows and every contact under the earlier decision as this lane read it.
+- Key grade: 209 of 209 items against key v0.3, with both editions (`proof/wa-v4-key-grade.json`). v3 under the same grader and key: 161 of 209; every failed item is about the listed rows, the contacts, the two new gaps, the key version or the version replaced (`proof/wa-v3-regrade-with-v4-grader.json`).
+- The 68 rows as printed have one fingerprint, `ebd7da490ee61e196d5ee19c5dcfd7bf7998009f9c44ab9586a73d40f9531d31`. The key holds it (from the layer's Esri JSON copy), the recount reproduces it (from the GeoJSON copy), the builder states it, and the grader recomputes it twice: from the bundle's records and from the pinned layer.
+- Shared end checks: 11 of 12 in the lane's own run (`proof/wa-v4-end-checks.txt`). Check 9 (blocked names) needs the private list held by the exports thread; its result is in the bundle folder's `results.json`.
+- Replay: a second build from the same inputs is byte-identical in every sealed file, and both edition HTML files are byte-identical.
+- Tamper: 46 of 46 altered copies caught, each by the item it was aimed at (`proof/wa-v4-tamper-results.json`). 32 tests are carried from v3 (three of them re-aimed at a reworded item); 7 that tested the old hold were replaced by tests of the new rules; 7 are new.
+- Recounts, run as the packet prints them: `tribal_icwa_key_recount_v1.py` on the 22 files 54 of 54, output byte-identical to the committed one; `tribal_icwa_key_recount_v3_ihs.py` on the 25-file download 126 of 126, row by row, output byte-identical to the committed one.
+- 324 records (263 in v3, plus the 61 rows v3 counted), 11 findings (8 public, 3 admin), 10 gaps, 13 law rows, 32 documents. Public PDF 32 pages, admin PDF 35 pages.
+
+What v4 changes:
+
+- F08 (public) is now the whole directory: 68 rows, 55 facility IDs, 20 fields each, in three tables (who runs each site; where it is and when it is open; how to reach it). "Run by" is what IHS's three operator fields all say: a tribe 57, IHS 3, an urban Indian organization 4, and 4 rows where the fields disagree.
+- F09 (public) shows the 4 Washington rows where the fields disagree, with the three fields as IHS prints them. Nothing is corrected.
+- Contacts are printed as IHS prints them: 33 rows carry a contact name (28 distinct) and 35 a value in the e-mail field, 5 of which are a phone number. No row or contact of another state is carried.
+- The four urban rows belong to two organizations: Seattle Indian Health Board (three clinics) and The Native Project (one).
+- A tribe or a tribally run clinic is named only inside the directory tables. No sentence, finding, gap or total names one, and no finding has one as its duty-holder (trap X17). Who runs a site is never stated from anything but the three fields (X22).
+- F06A (admin) sets the four HCA labels read as IHS-operated beside every Washington row that carries the label's place name: two stand beside rows IHS's fields mark IHS, two beside rows they mark tribal. It stays a candidate and concludes nothing.
+- G07 now says: no finding about a tribal government's own program is made; any such finding goes to Alexander first. New gaps: G10 (officers and board members of the two urban Indian organizations, not pulled) and G11 (no designated ICWA agent listed by name yet).
+- The PDF pages: up to v3 the browser shrank every page to about 70% by itself, because one long address was wider than the page. Long addresses can now break across lines, and the page scale is set on purpose at 80%, so the wide tables fit and stay readable. Table rows are kept whole across pages.
+
+## Washington v3 result, superseded by v4
 
 v3 adds IHS's own facility list, fetched on Alexander's computer on 2026-12-21 (the cloud proxy rejects www.ihs.gov's certificate chain; certificate checking stayed on).
 
@@ -76,21 +109,22 @@ cites an admin record, finding or quote. The grader's probes did not look at the
 | F05 Luminari's own ICWA routing for Washington | F05 | admin, single_record (one read-only snapshot) |
 | F06 Washington has no CMS-certified IHS or tribal hospital | F06 public; F06A (HCA map colours read by eye, candidate) admin | both |
 | F07 exclusions check | no finding; named as a gap (not built) | both |
-| F08 Washington sites in IHS's list run by IHS or an urban Indian organization (key v0.2) | F08 | public |
-| F09 where IHS's list disagrees with itself (key v0.2) | F09 | public |
+| F08 Washington sites in IHS's own facility list: all 68 rows (key v0.3) | F08 | public |
+| F09 where IHS's list disagrees with itself, with the 4 Washington rows shown (key v0.3) | F09 | public |
 
 The key lists nine findings; the bundle splits three of them so that each part with a different evidence footing carries its own edition and status
 (F02A, F04B, F06A). The manifest's `finding_key_map` says which key finding each one belongs to.
 
 ## Decisions carried
 
-- Alexander, 2026-12-21 (card): findings about a tribal government or its 638 program are held until a council-approval route exists.
-  No tribe-operated clinic is listed in either edition; the hold is gap G07 and flag `tribal_run_items_held`.
-  For IHS's list this is read strictly: a row that any of the three operator fields marks as tribal is counted and never carried. Alexander was told this rule is his to change (2026-12-21).
-- No contact name, e-mail, phone or fax from IHS's list is carried anywhere.
+- Alexander, 2026-12-21, 03:27 UTC (card): scope approved; findings about a tribal government or its 638 program held. Up to v3 this lane read that strictly and listed no tribally run clinic.
+- Alexander, 2026-12-21, 08:59, 09:13 and 09:55 UTC: only the Recognition cards wait for a tribal council; names a government document prints are not hidden; "List clinics; findings ask first."
+  From v4 every Washington row of IHS's list is public with its contact. The hold that remains is gap G07 and flag `tribal_program_findings_ask_first`: a finding about a tribe's own program goes to him first.
+- Two rules this lane had kept on its own were dropped on his words: "no contact from IHS's list is carried" and "leader and agent names are not printed". A name is printed only as a government document prints it.
 - IHS's live list and its 2023 Excel file are two sets of counts; the difference is never described as a change in who runs a site.
 - Public federal and state records only. No tribal-internal data, no Recognition Atlas entry, no tribal website capture.
-- No child, parent, family member, reporter, tribal leader or tribal agent is named. DCYF's table of children by tribe is counted (rows, rows of 1 to 3) and never carried.
+- No child, parent, family member or reporter is named. DCYF's table of children by tribe is counted (rows, rows of 1 to 3) and never carried; a tribe's name stands only in a row of IHS's directory, never beside a figure.
+- No tribal leader or designated agent is listed by name yet (gap G11); when one is, it will be as the Federal Register prints it.
 - When one region's figure for a question is a single case, that question's whole regional row is admin, so the single case can't be worked out from the others.
 - No score, rank or rating. DCYF's own 70% grouping is not carried. 2025 results are not compared with earlier reviews (DCYF says they are not comparable).
 - The 24-hour tribal contact is labeled DCYF policy everywhere it is printed; it is in neither chapter 13.38 RCW nor 25 CFR part 23.
@@ -106,8 +140,8 @@ The key lists nine findings; the bundle splits three of them so that each part w
 ## Gaps named in the packet
 
 G01 (IHS facility list not fetched) is closed in v3 and shown as closed. Named: G02 HRSA data for urban Indian health programs, G03 AFCARS ICWA data,
-G04 court records (never pulled), G05 DCYF's five earlier review reports, G06 the 2026 designated-agent list (56 of 58 pages are images), G07 tribal-run items held by decision,
-G08 no public crosswalk from the IHS facility ID to a CCN or NPI, G09 no dated release of IHS's live list.
+G04 court records (never pulled), G05 DCYF's five earlier review reports, G06 the 2026 designated-agent list (56 of 58 pages are images), G07 no finding about a tribal government's own program without Alexander's word,
+G08 no public crosswalk from the IHS facility ID to a CCN or NPI, G09 no dated release of IHS's live list, G10 officers and board members of the two urban Indian organizations, G11 designated ICWA agents by name.
 
 ## Grader corrections, disclosed
 
@@ -136,9 +170,19 @@ The key was not changed.
 
 Key v0.2 was not changed by any of this.
 
-## Not done in v3
+11. v4, first grade against key v0.3: 204 of 206, then 208 of 209. The builder was not changed for any of these; the grader was:
+   - X01 (table of children by tribe): the old test asked that no tribe name from DCYF's Table 1 stand anywhere, as a stand-in for "no figure by tribe". IHS's directory names tribes, so 21 names matched. **Grader rewritten** to say what the trap means: a name from that table may stand in a row of the IHS directory and nowhere else (no other record, quote, finding, gap, total, entity or line), and no directory row carries a count of children or cases. Tamper test 09 still prints such a name outside the directory and is caught.
+   - X18 (contact fields in records): again matched the Lighthouse records' "ICWA Contact Points" field. **Grader fixed**: the test is on records drawn from the IHS list, as in item 8.
+   - X01 (no count field on a directory row): the pattern "count" matched the field "County". **Grader fixed**: whole words.
+   - The items that tested the old hold (X17 names and cities of tribal rows, X18 no contact anywhere, the listing rule, F09 lists no row, X07 "Puyallup" nowhere, X10 no map label word in public, X11 no e-mail anywhere) were replaced by items for key v0.3, written from the key's reworded traps. Each replaced trap text is kept in the key under `changed_from_v0_2.replaced_text`.
 
-- No registry row has been written for this bundle (v2 has none either; one write will mark v2 superseded and v3 current after the read-back and check 9).
+Key v0.3 was not changed by any of this.
+
+## Not done in v4
+
+- The officers and board members of the two urban Indian organizations are not pulled (G10). The Atlas lane's Form 990 pull is the source, joined by EIN; a link from an IHS row to a filing would rest on name and address.
+- No designated ICWA agent is listed by name (G11). The 2025 Federal Register list is text and is pinned; the 2026 list is page images.
+- The labels HCA's map colours as tribe-operated clinics were not read.
 - The exclusions check (key F07) is not built; with no ASUFAC to CCN or NPI crosswalk it has no official ID to join on (G08).
 - No records request has been drafted or sent. Nothing has been sent anywhere.
 - Other states: the builder takes a state code, but only Washington has sources pinned.
