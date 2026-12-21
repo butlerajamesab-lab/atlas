@@ -92,7 +92,8 @@ def text(pdf):
     return subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
 pub = text(f'{ED}/{name}-public.pdf'); adm = text(f'{ED}/{name}-admin.pdf'); flat = lambda t: ' '.join(t.split())
 pubf, admf = flat(pub), flat(adm)
-hp = f'{ED}/render/public.html'; ha = f'{ED}/render/admin.html'
+HD = sys.argv[sys.argv.index('--html-dir') + 1] if '--html-dir' in sys.argv else f'{ED}/render'
+hp = f'{HD}/public.html'; ha = f'{HD}/admin.html'
 hpub = open(hp, encoding='utf-8').read() if os.path.exists(hp) else None; hadm = open(ha, encoding='utf-8').read() if os.path.exists(ha) else None
 cell = lambda h, t, n_: (f'<tr><td>{html.escape(n_)}</td><td>' in h) if h is not None else (n_ in t)
 oid_names = {norm(P[m]['name_as_listed']) for l in oid for m in l['members']}
@@ -116,7 +117,7 @@ okl = True
 for q in lawq:
     t = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', open(f"{law_dir}/{q['file']}", encoding='utf-8').read())).split())
     okl &= norm(q['quote']) in t and norm(q['quote']) in pubf and norm(q['quote']) in admf
-put('OJ-13', okl and J('law.json') == [dict(x, file_sha256=sha(f"{law_dir}/{x['file']}"), point_in_time='2026-12-01') for x in J('law.json')] and len(J('law.json')) == len(lawq))
+put('OJ-13', okl and J('law.json') == [{'cite': q['cite'], 'quote': q['quote'], 'file': q['file'], 'file_sha256': sha(f"{law_dir}/{q['file']}"), 'point_in_time': '2026-12-01'} for q in lawq])
 gtxt = [norm(g['text']) for g in J('gaps.json')]
 put('OJ-14', len(gtxt) == 7 and all(g in pubf and g in admf for g in gtxt) and 'EIN or TIN' in pubf)
 # OJ-15

@@ -1,0 +1,8 @@
+{
+ "row": "wa-owner-join-2026-12-v1",
+ "seal": "967ac7ec1a61cc304573537ae3ea71cf8e1a2139e1e10341b1ecb09f61f5ce6e",
+ "file_count": 14,
+ "total_bytes": 17134220,
+ "read_back_at": "2026-12-21 19:39:00+00",
+ "read_back_note": "Copy-out thread read-back 2026-12-21 19:39 UTC: 14 of 14 files by size and S3 checksum, downloaded back sha256 equal 14 of 14, sha256sum -c 8 of 8, seal equal (ledger archive-readback/wa-owner-join-v1-readback-2026-12-21.tsv). Built on housing wa-housing-2026-12-v6, which is placed and read back but has no registry row yet (the housing lane registers it with the national set)."
+}

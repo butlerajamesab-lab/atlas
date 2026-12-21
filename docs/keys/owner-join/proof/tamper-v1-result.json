@@ -1,0 +1,101 @@
+{
+ "admin_line_in_public_csv": {
+  "caught": true,
+  "failed_items": [
+   "OJ-12"
+  ]
+ },
+ "banned_word_in_public_pdf": {
+  "caught": true,
+  "failed_items": [
+   "OJT-11"
+  ]
+ },
+ "drop_a_party_row": {
+  "caught": true,
+  "failed_items": [
+   "OJ-02",
+   "OJ-16"
+  ]
+ },
+ "file_changed_without_reseal": {
+  "caught": true,
+  "failed_items": [
+   "OJ-15"
+  ]
+ },
+ "gap_removed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-14",
+   "OJ-16"
+  ]
+ },
+ "id_value_zero": {
+  "caught": true,
+  "failed_items": [
+   "OJ-05",
+   "OJ-16",
+   "OJT-05"
+  ]
+ },
+ "input_seal_changed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-01",
+   "OJ-16"
+  ]
+ },
+ "law_quote_changed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-13",
+   "OJ-16"
+  ],
+  "note": "rerun after the OJ-13 check was tightened; first run caught it only on OJ-16"
+ },
+ "name_link_labeled_official": {
+  "caught": true,
+  "failed_items": [
+   "OJ-07",
+   "OJ-16",
+   "OJT-14"
+  ]
+ },
+ "name_link_made_public": {
+  "caught": true,
+  "failed_items": [
+   "OJ-07",
+   "OJ-16"
+  ]
+ },
+ "name_link_name_in_public_pdf": {
+  "caught": true,
+  "failed_items": [
+   "OJ-10",
+   "OJT-01",
+   "OJT-02"
+  ]
+ },
+ "party_name_changed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-04",
+   "OJ-16",
+   "OJT-04"
+  ]
+ },
+ "readme_seal_changed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-16"
+  ]
+ },
+ "totals_count_changed": {
+  "caught": true,
+  "failed_items": [
+   "OJ-02",
+   "OJ-16"
+  ]
+ }
+}
