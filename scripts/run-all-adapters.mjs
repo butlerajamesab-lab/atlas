@@ -33,7 +33,7 @@ const adapters = [
   { name: 'usa_spending', module: '../src/adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingSignals', args: { state: STATE } },
   { name: 'cfpb_complaints', module: '../src/adapters/cfpbComplaintsAdapter.js', fn: 'ingestCfpbSignals', args: { state: STATE } },
   { name: 'epa_echo', module: '../src/adapters/epaEchoAdapter.js', fn: 'ingestEpaSignals', args: { state: STATE } },
-  { name: 'irs_exempt_orgs', module: '../src/adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsExemptSignals', args: { state: STATE } },
+  { name: 'irs_eo_bmf', module: '../src/adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsEoBmf', args: { state: STATE } },
   { name: 'osha_inspections', module: '../src/adapters/oshaInspectionsAdapter.js', fn: 'ingestOshaSignals', args: { state: STATE } },
   { name: 'osha_wa_history', module: '../src/adapters/oshaInspectionsAdapter.js', fn: 'ingestOshaStateHistory', args: { state: STATE } },
   { name: 'osha_violations', module: '../src/adapters/oshaInspectionsAdapter.js', fn: 'ingestOshaCitationHistory', args: { state: STATE } },

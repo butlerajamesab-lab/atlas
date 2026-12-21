@@ -258,6 +258,7 @@ export const NOT_ADMITTED = Object.freeze({
   wa_dshs_alf_directory: 'licensing directory snapshot, not dated events',
   pro_publica: 'source dates were stamped at ingest (Atlas audit 2026-11-01); not admitted until rows carry a real source date',
   irs_exempt_orgs: 'reads ProPublica, not the IRS (Atlas audit 2026-11-01)',
+  irs_eo_bmf: 'IRS exempt-organization master-file listing, one row per EIN (dated by its ruling month); a registry for joining by EIN, not dated events',
   atlas_integrity_observations: 'derived from dol_whd_violations; admitting it would count the same cases twice',
   grants_gov: 'grant opportunities, not events about an entity',
   regulations_gov: 'rulemaking documents, not events about an entity',

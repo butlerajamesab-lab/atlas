@@ -101,7 +101,7 @@ const ADAPTER_REGISTRY = [
   { name: 'fec_campaign_finance', module: '../adapters/fecCampaignFinanceAdapter.js', fn: 'ingestFecOrgReceipts', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'sec_edgar', module: '../adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'usa_spending', module: '../adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'low' },
-  { name: 'irs_exempt_orgs', module: '../adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsExemptSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'low' },
+  { name: 'irs_eo_bmf', module: '../adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsEoBmf', args: { state: STATE }, intervalMs: 7 * 24 * HOUR, priority: 'low' },
   { name: 'opensecrets_lda', module: '../adapters/openSecretsAdapter.js', fn: 'ingestOpenSecretsSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'fara_foreign_agents', module: '../adapters/faraForeignAgentsAdapter.js', fn: 'ingestFaraSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
 ];
@@ -134,7 +134,7 @@ const ADAPTER_STREAM_IDS = Object.freeze({
   fec_campaign_finance: 'fec_schedule_a_receipts',
   sec_edgar: 'sec_edgar',
   usa_spending: 'usa_spending',
-  irs_exempt_orgs: 'irs_exempt_orgs',
+  irs_eo_bmf: 'irs_eo_bmf',
   opensecrets_lda: 'open_secrets',
   fara_foreign_agents: 'fara_foreign_agents',
 });
