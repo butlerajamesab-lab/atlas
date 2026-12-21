@@ -169,3 +169,18 @@ old row's `status` to superseded. Never delete a row.
 - Undo: `UNDO-24-mental-health-national-v10-rows.sql` (saved before the write) removes the 53 v10 rows and sets the 53 v9
   rows back to current.
 - Config: `make_cfg_mental_health_names.py national`. Next free number: 25.
+
+## 2026-12-21 11:1x UTC, mental health WA v20 (file 25)
+
+- v20: the 9 OIG exclusion records carry the four name fields OIG's file prints; UPIN, birth date and address stay out; the
+  NPI is still the only join; an empty bed count prints "blank on the record" (none in Washington today). Key v0.25, builder
+  0.20.0, atlas PR 186. The 9 record ids equal the Washington slice's in national v10.
+- The backup thread read the v20 folder back in the bucket at 11:14 UTC: 50 files, 66,260,505 bytes, 50 of 50 by size and S3
+  ETag, all 50 downloaded back with sha256 equal to project files, seal from the bucket copy 77987416.
+- `dryrun-25-mental-health-wa-v20.sql`: 1 value, 1 matched v19 row, current, 0 already there, fingerprint
+  `0b363c8a7749ef33c814f6e28e812bd4`.
+- `25-insert-mental-health-wa-v20-rows.sql` ran in one transaction with the guard before and after. Read back after: v20
+  current (50 files, 66,260,505 bytes, seal 77987416..., supersedes f88d8648...), v19 superseded with its row otherwise
+  unchanged. Mental health lane totals: 54 current (WA v20 + 53 national v10), 496 superseded. No row deleted.
+- Undo: `UNDO-25-mental-health-wa-v20-rows.sql` (saved before the write) removes the v20 row and sets v19 back to current.
+- Config: `make_cfg_mental_health_names.py wa`. Next free number: 26.
