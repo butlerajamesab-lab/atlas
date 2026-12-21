@@ -1,0 +1,50 @@
+{
+ "directory": {
+  "edition": "us-cross-section-directory-2026-12-v3",
+  "seal": "dc0aeeb62e18d3772220f21016f7647c92fb5deca01ec027361ff1f86e324558"
+ },
+ "exclusions": {
+  "edition": "us-cross-section-exclusions-2026-12-v3",
+  "seal": "d053098d01c99962449e5c556de5ed151540267af015745f00d8f962b043d2f0"
+ },
+ "management_agent": {
+  "edition": "us-cross-section-management-agent-2026-12-v3",
+  "seal": "87113009c7ddb7a455719037cf034ca2a3aa465b0625bf087285a15c58baf268"
+ },
+ "money": {
+  "edition": "us-cross-section-money-2026-12-v3",
+  "seal": "d87cc1b652c6949574c57b6beb18acd53226d425f84a9727e623b7ce65a23b18"
+ },
+ "money_influence": {
+  "edition": "us-cross-section-money-influence-2026-12-v3",
+  "seal": "860eb7f860805c20e3709cfc39be379cceb2522f0341eacad4c41ff32d16cfad"
+ },
+ "ownership": {
+  "edition": "us-cross-section-ownership-2026-12-v3",
+  "seal": "d24d352da38a48390045b7a0050f57b781f9b1907838cceb255133576c5b3039"
+ },
+ "prescriber": {
+  "edition": "us-cross-section-prescriber-2026-12-v3",
+  "seal": "613fa1cee61e86d181505fef1429e8f6775f34145092c496c941711b8ce02c22"
+ },
+ "provider_number": {
+  "edition": "us-cross-section-provider-number-2026-12-v3",
+  "seal": "e9952a9fd91cb55d84cb248772ca0e86e2e748de19f56f626e56dda1ac64da26"
+ },
+ "real_estate": {
+  "edition": "us-cross-section-real-estate-2026-12-v3",
+  "seal": "7ceb3446b4db070de528aa9f366cbfc244a1cbf7eb1f14b622f03a39d623bfca"
+ },
+ "regulator_deadlines": {
+  "edition": "us-cross-section-regulator-deadlines-2026-12-v3",
+  "seal": "8179f75fa4a637dce1299b25cd22acbb5b8e0fe234783e9f11356d497806f004"
+ },
+ "residential_support": {
+  "edition": "us-cross-section-residential-support-2026-12-v3",
+  "seal": "c682b4d8aa1afd6edccffb9cc36cca1bcda7c69f431779c1d0f07bd89ed46dc3"
+ },
+ "shared_address": {
+  "edition": "us-cross-section-shared-address-2026-12-v3",
+  "seal": "a2a46005125b382e10eb2a69ee61831fd35bf5837a431101efe1906e899c22d8"
+ }
+}
