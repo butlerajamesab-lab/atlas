@@ -2,6 +2,7 @@
 """Grade one state pharmacy bundle against US_PHARMACY_STATE_BUNDLES_KEY_v0.2 (and, for WA, against sealed WA v2).
 
 Usage: python3 -I grade_us_pharmacy_state_bundle.py <key json> <st> <bundle dir> <out json> [<WA v2 bundle dir>]
+Exit status: 0 when every check passes, 1 when any check fails (the result file is written either way).
 """
 import json, re, sys
 from decimal import Decimal
@@ -145,8 +146,9 @@ if ST == 'WA' and V2:
     gone = [v['required_item'] for k, v in ga.items() if k not in gb]
     check('W_only_the_133_words_gap_replaced', gone == ['inspector words for 133 nursing-home drug citations'], str(gone))
     rs = {r['stream'] for r in R} - {r['stream'] for r in ids(V2, 'records', 'record_id').values()}
-    check('W_added_streams_only_cms_text_and_arcos', rs == {'nh_cms_drug_citation', 'dea_arcos_zip3_grams', 'dea_arcos_buyer_type'}, str(rs))
+    check('W_added_streams_only_cms_text_and_arcos', rs == {'nh_cms_drug_citation', 'dea_arcos_zip3_grams', 'dea_arcos_buyer_type'}, str(sorted(rs)))
 res = {'state': ST, 'bundle': man['bundle'], 'key': K['key_id'] + ' v' + K['key_version'], 'passed': sum(v['pass'] for v in items.values()), 'of': len(items),
        'failed': {k: v['detail'] for k, v in items.items() if not v['pass']}, 'items': items}
 json.dump(res, open(OUTJ, 'w'), indent=1, sort_keys=True)
 print(ST, res['passed'], '/', res['of'], res['failed'] or '')
+sys.exit(0 if res['passed'] == res['of'] else 1)

@@ -3,6 +3,7 @@
 The key's numbers come from the independent recounts; this grader reads only the sealed roll-up and the member folders.
 
 Usage: python3 -I grade_us_pharmacy_rollup.py <key v0.3 json> <rollup bundle dir> <member dir pattern with {st}> <out json>
+Exit status: 0 when every check passes, 1 when any check fails (the result file is written either way).
 """
 import hashlib, json, os, re, sys
 from decimal import Decimal
@@ -80,7 +81,7 @@ okA = set(al) == want and all(
 chk('R08_dea_national_lines', okA, 'differs from key')
 # traps
 streams = {r['stream'] for r in recs}
-chk('T01_no_person_citation_or_role_rows_no_findings', streams == set(Dn['rollup']['streams']) and finds == [], f'{streams}')
+chk('T01_no_person_citation_or_role_rows_no_findings', streams == set(Dn['rollup']['streams']) and finds == [], str(sorted(streams)))
 txt = {p: open(os.path.join(B, 'report', p), encoding='utf-8').read() for p in sorted(os.listdir(os.path.join(B, 'report')))}
 allt = '\n'.join(txt.values())
 chk('T02_nothing_added_across_companies_facilities_or_drugs',
@@ -109,3 +110,4 @@ chk('M01_manifest_names_key_and_releases', man['key'] == 'US_PHARMACY_STATE_BUND
 out = {'key': f"{K['key_id']} v{K['key_version']}", 'bundle': man['bundle'], 'passed': sum(v['pass'] for v in res.values()), 'of': len(res), 'checks': res}
 json.dump(out, open(OUTJ, 'w'), indent=1)
 print(f"grade rollup {out['passed']} / {out['of']}", '' if out['passed'] == out['of'] else [k for k, v in res.items() if not v['pass']])
+sys.exit(0 if out['passed'] == out['of'] else 1)
