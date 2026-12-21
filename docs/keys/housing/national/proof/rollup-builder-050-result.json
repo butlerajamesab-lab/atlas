@@ -1,0 +1,31 @@
+{
+ "what": "The fourth housing roll-up built again with roll-up builder 0.5.0 from key v0.7, the same inputs, the same 51 third-version slices and Washington v5",
+ "why": "builder 0.5.0 writes the names totals, synopsis section and gaps only when the key asks for them; with key v0.7 it must write what 0.4.0 wrote",
+ "builder_sha256": "4ca0dbb319f98b93c4df94e5488ede594a07d2f9178c607368cfefb80a7dbf5a",
+ "key": "export.key.us-housing-federal-slices-2026-12 v0.7",
+ "key_sha256": "a5c41e1e70e83a0639cdb1ee4781c996ef9bb1c9238e9c7a50be98e74a1144e7",
+ "sealed_seal": "162c7bfb62ce627c7ce55a0f5ed4e216fa3125835d4dc6d9070eef6d06b45c05",
+ "sealed_builder_version": "0.4.0",
+ "rebuilt_seal": "dc26311a9a33002a3c12e9d6517eacd8db8152929c79108c533838d5d0370a36",
+ "rebuilt_builder_version": "0.5.0",
+ "files_in_bundle": [
+  17,
+  17
+ ],
+ "files_differing": [
+  "SHA256SUMS",
+  "export_meta.json",
+  "manifest.json"
+ ],
+ "manifest_fields_differing": [
+  "/builder/builder_sha256",
+  "/builder/builder_version"
+ ],
+ "statements_checked": [
+  "same file names in both bundles",
+  "only SHA256SUMS, export_meta.json and manifest.json differ",
+  "the manifest differs only in the builder's fingerprint and version",
+  "the rebuild names builder 0.5.0"
+ ],
+ "result": "every statement holds"
+}
