@@ -449,3 +449,37 @@ Washington's fifth version, and supersedes the third roll-up by seal. Commands: 
   first run caught 23: a sentence saying a business registry is held for Washington, added to a gap text whose other
   sentence holds the word "not", passed a line-level reading. The grader now reads sentence by sentence; the bundle did
   not change, and both roll-ups were graded again after the correction.
+
+### Names key v0.8, frozen 2026-12-21 (before the sixth Washington version is built for sealing)
+
+`WA_HOUSING_BUNDLE_KEY_v0.8.json` (generator `make_wa_housing_key_v0_8.py`, which reads key v0.7 and
+`names/names_recount_v2_output.json`; the recount is `names/recount_names_v2.py`, which reads only the raw files).
+Frozen on Alexander's word, written in the housing thread at 12:31 UTC ("merge Then freeze your key"): the file does not
+change after the commit that adds it, and a correction is a new key version that names what it restates.
+
+Key v0.7 was written before any build. Scratch builds of the names layer, never sealed or placed, and their first grade
+(195 of 202 against v0.7) then showed seven points of v0.7 to be wrong or incomplete. v0.8 restates each with the old
+text beside the new (`restated_from_v0_7`), and every other line of v0.7 is carried unchanged (the generator's carry
+check lists the only paths allowed to differ). No expected number comes from a build; each comes from the recount.
+
+- The wording fault: the deed and court organization rules read the words of a name and nothing else, so a name a rule
+  does not read as an organization is not thereby shown to be a person. The kind is now
+  `person_or_unrecognized_organization`, the packet must say "No party is called a person on the rule alone", and trap
+  X56 fails any line that calls such a party a person as a fact. Measured on the raw files: of 46,877 such deed entries,
+  3,416 are one word, 308 hold a digit and 238 hold an ampersand. HUD's and SAM.gov's own word "individual" stays, since
+  that is the source's classification.
+- The rule document `names/housing-names-rule-2026-12-21.md` said "a person, a trust or an estate" and "not an
+  organization". It is amended to say what the rules read; Alexander's quoted words in it are untouched. The first text
+  is in git history (5ae3d1e); the key records both fingerprints.
+- T43 now counts the named sellers on distress-marked sales (248 entries on 192 sales). They stay named. Decided by the
+  builder, his to reverse.
+- A HUD individual's entity is the participant ID: 6 records, 5 distinct IDs.
+- The screen list stays complete (every tenant-category name, every refused first-listed court name). Five protected
+  name strings are also text inside a name a county or city file publishes about someone on the system side (1 from the
+  tenant category, 4 court defendants in private cases, 0 plaintiffs). Each is carried as that source writes it, never
+  from the complaint or court file and never tied to a complaint or a case. Decided by the builder, his to reverse.
+- The public edition leaves out the three admin-only counts (T48 to T50).
+
+The builder, reader and grader changes that key v0.8 grades are not in this commit. They follow with the sixth version,
+its replay from another folder, the proof that a build without the rule document gives the fifth version's bytes, and
+the altered-copy tests.
