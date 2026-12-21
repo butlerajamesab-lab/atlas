@@ -1,0 +1,2580 @@
+{
+ "built": "2026-12-21",
+ "builder": {
+  "builder_id": "export.bundle_builder.housing",
+  "builder_sha256": "969e038e6477db97f3ec894fe4fd83d6e87436cd7a35da56ecfbd670c0348cb9",
+  "builder_version": "0.6.0",
+  "core_sha256": "88ff591db4a2cbfce6dbb1633689cd36386f811e8b6f301c724d255958a05b2d"
+ },
+ "key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+ "slices": [
+  {
+   "jurisdiction": "AK",
+   "folder": "ak-housing-federal-2026-12-v3",
+   "seal": "4bde90298e6befc344c1814edc2009c9fdba042ffa7b6eede22bf07fb66c3ae9",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "122/122",
+   "key_v0_6_failed": [],
+   "first_run_grade": "AK: 122/122 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ak-housing-federal-2026-12-v2 (seal 9b297bc86329e4476f7ed716b4da60b395841ac7b51684ccd700e1d092ca7626)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 29,
+    "admin": 30
+   },
+   "T25_hud_exclusions": 19,
+   "T25_firms": 10,
+   "T25_individuals": 9,
+   "T26_ueis_on_list": 0,
+   "T26_of": 55,
+   "T27_443_records": 26,
+   "T30": {
+    "properties": 75,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 1,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ak_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 26,
+    "rows_expected": 26,
+    "names_added": 40,
+    "refused_court_names_left_off_as_organizations_on_other_records": 0,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "AL",
+   "folder": "al-housing-federal-2026-12-v3",
+   "seal": "b42f582f36d9cd58c251051a0b84d9f0180d0b53840c6264cea9c577ba27a4aa",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "AL: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "al-housing-federal-2026-12-v2 (seal 6a838f09e2b95c6fe7815b97950796a10a0995dcd5626e40cc19e2d81fd07c46)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 57,
+    "admin": 64
+   },
+   "T25_hud_exclusions": 25,
+   "T25_firms": 4,
+   "T25_individuals": 20,
+   "T26_ueis_on_list": 0,
+   "T26_of": 347,
+   "T27_443_records": 420,
+   "T30": {
+    "properties": 399,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 3,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 2
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_al_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 420,
+    "rows_expected": 420,
+    "names_added": 133,
+    "refused_court_names_left_off_as_organizations_on_other_records": 7,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "AR",
+   "folder": "ar-housing-federal-2026-12-v3",
+   "seal": "b8f96119090b4c683cfdb36e534a6c12459cff93cc94ba27fc821bc2248b25aa",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "AR: 123/124 graded items pass; not graded: []",
+   "first_run_failed": [
+    "NX29"
+   ],
+   "supersedes": "ar-housing-federal-2026-12-v2 (seal ab7dc2b7d22f81dfc4cb3b3117a8ea22c0fcbe17212314b1e32e681b378b1560)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 49,
+    "admin": 54
+   },
+   "T25_hud_exclusions": 15,
+   "T25_firms": 3,
+   "T25_individuals": 12,
+   "T26_ueis_on_list": 0,
+   "T26_of": 321,
+   "T27_443_records": 197,
+   "T30": {
+    "properties": 341,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 2,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ar_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 197,
+    "rows_expected": 197,
+    "names_added": 72,
+    "refused_court_names_left_off_as_organizations_on_other_records": 4,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "AZ",
+   "folder": "az-housing-federal-2026-12-v3",
+   "seal": "57e457044650d5bd38c8171282a46faab34a78cdac23948d73f17e631da06d41",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "AZ: 119/121 graded items pass; not graded: []",
+   "first_run_failed": [
+    "NX25",
+    "NX29"
+   ],
+   "supersedes": "az-housing-federal-2026-12-v2 (seal bb5db51780864ee7154587bb01185a0259f08198a253599bbe0e1b0d377f079b)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 36,
+    "admin": 38
+   },
+   "T25_hud_exclusions": 13,
+   "T25_firms": 2,
+   "T25_individuals": 11,
+   "T26_ueis_on_list": 0,
+   "T26_of": 165,
+   "T27_443_records": 251,
+   "T30": {
+    "properties": 202,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_az_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 251,
+    "rows_expected": 251,
+    "names_added": 83,
+    "refused_court_names_left_off_as_organizations_on_other_records": 6,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "CA",
+   "folder": "ca-housing-federal-2026-12-v3",
+   "seal": "c5322b7c35ce6a8bda95b39169240a1f57a037e305e40a48ca3927b272992bcf",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "CA: 123/124 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED"
+   ],
+   "supersedes": "ca-housing-federal-2026-12-v2 (seal 9cb5aa1028f23143223cd21eac7251d30788010ddd24ebe23850d9039267461d)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 137,
+    "admin": 161
+   },
+   "T25_hud_exclusions": 306,
+   "T25_firms": 31,
+   "T25_individuals": 269,
+   "T26_ueis_on_list": 0,
+   "T26_of": 1602,
+   "T27_443_records": 5743,
+   "T30": {
+    "properties": 1788,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 227,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ca_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 5743,
+    "rows_expected": 5743,
+    "names_added": 2569,
+    "refused_court_names_left_off_as_organizations_on_other_records": 75,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "CO",
+   "folder": "co-housing-federal-2026-12-v3",
+   "seal": "ee7e7f6b2c54d09941953ce9fe37953fc12e60d9e0eb47ee557f36416367d9e7",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "122/122",
+   "key_v0_6_failed": [],
+   "first_run_grade": "CO: 121/122 graded items pass; not graded: []",
+   "first_run_failed": [
+    "NX25"
+   ],
+   "supersedes": "co-housing-federal-2026-12-v2 (seal 438d0bc3c4c808b619d9a6ab6a4f173343844775115df9095a0c3555670623b7)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 49,
+    "admin": 53
+   },
+   "T25_hud_exclusions": 52,
+   "T25_firms": 20,
+   "T25_individuals": 30,
+   "T26_ueis_on_list": 0,
+   "T26_of": 287,
+   "T27_443_records": 268,
+   "T30": {
+    "properties": 343,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 13,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_co_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 268,
+    "rows_expected": 268,
+    "names_added": 140,
+    "refused_court_names_left_off_as_organizations_on_other_records": 3,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "CT",
+   "folder": "ct-housing-federal-2026-12-v3",
+   "seal": "81b855fa5ea99d3399a95331340f7523e4e4663f609f8596cde233aa1d7c9383",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "122/122",
+   "key_v0_6_failed": [],
+   "first_run_grade": "CT: 120/122 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX29"
+   ],
+   "supersedes": "ct-housing-federal-2026-12-v2 (seal b26c90ea36de8a67d495d3067af4e5598e41b68d6feceeb78f73a2f886a873c0)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 51,
+    "admin": 56
+   },
+   "T25_hud_exclusions": 53,
+   "T25_firms": 11,
+   "T25_individuals": 34,
+   "T26_ueis_on_list": 0,
+   "T26_of": 350,
+   "T27_443_records": 340,
+   "T30": {
+    "properties": 409,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 6,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ct_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 340,
+    "rows_expected": 340,
+    "names_added": 169,
+    "refused_court_names_left_off_as_organizations_on_other_records": 6,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "DC",
+   "folder": "dc-housing-federal-2026-12-v3",
+   "seal": "db3790310ca21519c169fd8884f82f2c803db4aca6c4714d480408319f2d93bd",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "123/123",
+   "key_v0_6_failed": [],
+   "first_run_grade": "DC: 121/123 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX29"
+   ],
+   "supersedes": "dc-housing-federal-2026-12-v2 (seal f5b2021eb2e16ffb4fb3eca6f5d5267a10e54d5b85d3c14bca8001c0bb6bfa85)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 35,
+    "admin": 35
+   },
+   "T25_hud_exclusions": 19,
+   "T25_firms": 8,
+   "T25_individuals": 11,
+   "T26_ueis_on_list": 0,
+   "T26_of": 84,
+   "T27_443_records": 299,
+   "T30": {
+    "properties": 100,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_dc_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 299,
+    "rows_expected": 299,
+    "names_added": 79,
+    "refused_court_names_left_off_as_organizations_on_other_records": 6,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "DE",
+   "folder": "de-housing-federal-2026-12-v3",
+   "seal": "76d66089935a7c6a51bcc141f821ec5095476e4f95223674fc4990bf78bfd44d",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "122/122",
+   "key_v0_6_failed": [],
+   "first_run_grade": "DE: 122/122 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "de-housing-federal-2026-12-v2 (seal a9a40c38171e2008fa9e413a7539eecc6439ee701fb612b9837a14eeddcba3e2)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 31,
+    "admin": 33
+   },
+   "T25_hud_exclusions": 8,
+   "T25_firms": 3,
+   "T25_individuals": 5,
+   "T26_ueis_on_list": 0,
+   "T26_of": 82,
+   "T27_443_records": 81,
+   "T30": {
+    "properties": 126,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 13,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_de_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 81,
+    "rows_expected": 81,
+    "names_added": 23,
+    "refused_court_names_left_off_as_organizations_on_other_records": 2,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "FL",
+   "folder": "fl-housing-federal-2026-12-v3",
+   "seal": "e167debaba4f7124f8242df94176b75dcfae33827a64c2f5e81925a55d65cbb7",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "FL: 122/125 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX29",
+    "XC_PUBLIC_COURT_NAMES"
+   ],
+   "supersedes": "fl-housing-federal-2026-12-v2 (seal 31301bf3bfd17b9309dd2d58311befaad1f14ae9b404480d7990617593a5eb9e)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 82,
+    "admin": 92
+   },
+   "T25_hud_exclusions": 225,
+   "T25_firms": 19,
+   "T25_individuals": 162,
+   "T26_ueis_on_list": 0,
+   "T26_of": 620,
+   "T27_443_records": 6832,
+   "T30": {
+    "properties": 688,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 8,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 6
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_fl_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 6832,
+    "rows_expected": 6832,
+    "names_added": 2042,
+    "refused_court_names_left_off_as_organizations_on_other_records": 74,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "GA",
+   "folder": "ga-housing-federal-2026-12-v3",
+   "seal": "6d00104da824ba88656c138c055b441b42669f66a73711abf66b2b2fb2350d53",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "GA: 122/124 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX29"
+   ],
+   "supersedes": "ga-housing-federal-2026-12-v2 (seal 17392ba15672be968c89f2a081f5f8c72436fb07d424a32ebde642f38d2772ea)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 74,
+    "admin": 82
+   },
+   "T25_hud_exclusions": 71,
+   "T25_firms": 17,
+   "T25_individuals": 53,
+   "T26_ueis_on_list": 0,
+   "T26_of": 474,
+   "T27_443_records": 674,
+   "T30": {
+    "properties": 624,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 5
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ga_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 674,
+    "rows_expected": 674,
+    "names_added": 267,
+    "refused_court_names_left_off_as_organizations_on_other_records": 10,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "HI",
+   "folder": "hi-housing-federal-2026-12-v3",
+   "seal": "d2064f9df1b8b155b5e089377015d8bc845131ed1ea78f85f37faec5107dfcb8",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "HI: 119/121 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX29"
+   ],
+   "supersedes": "hi-housing-federal-2026-12-v2 (seal 26f3b12e539d2345c84212db9aaef5b0c25a60b260c2f75c98f569fcf8819ded)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 27,
+    "admin": 30
+   },
+   "T25_hud_exclusions": 0,
+   "T25_firms": 0,
+   "T25_individuals": 0,
+   "T26_ueis_on_list": 0,
+   "T26_of": 93,
+   "T27_443_records": 194,
+   "T30": {
+    "properties": 105,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 2,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_hi_awards",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 194,
+    "rows_expected": 194,
+    "names_added": 45,
+    "refused_court_names_left_off_as_organizations_on_other_records": 1,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "IA",
+   "folder": "ia-housing-federal-2026-12-v3",
+   "seal": "16735970acf375d9ec23c93c13cb248a524c30b25e7be9eb3cf85b0551f67770",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "IA: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ia-housing-federal-2026-12-v2 (seal 41100062c2da095a2dad972a50e70904da8f6b64f9912a34c53b1eb87f8d2946)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 39,
+    "admin": 46
+   },
+   "T25_hud_exclusions": 4,
+   "T25_firms": 1,
+   "T25_individuals": 3,
+   "T26_ueis_on_list": 0,
+   "T26_of": 227,
+   "T27_443_records": 109,
+   "T30": {
+    "properties": 259,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 2
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ia_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 109,
+    "rows_expected": 109,
+    "names_added": 31,
+    "refused_court_names_left_off_as_organizations_on_other_records": 3,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "ID",
+   "folder": "id-housing-federal-2026-12-v3",
+   "seal": "dd93ee1f55b98e367a55153acdc0bbf1462812a1c41bebf3697eb25a6d15332d",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "ID: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "id-housing-federal-2026-12-v2 (seal 21524f00f91772581508c822b07f561f0244c6fc4043d786e1d606f561a76ba6)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 33,
+    "admin": 35
+   },
+   "T25_hud_exclusions": 6,
+   "T25_firms": 4,
+   "T25_individuals": 2,
+   "T26_ueis_on_list": 0,
+   "T26_of": 88,
+   "T27_443_records": 118,
+   "T30": {
+    "properties": 131,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_id_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 118,
+    "rows_expected": 118,
+    "names_added": 18,
+    "refused_court_names_left_off_as_organizations_on_other_records": 1,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "IL",
+   "folder": "il-housing-federal-2026-12-v3",
+   "seal": "71ee996782340b7fb0a0e0ad39940f0e40bb9184a07ce82ff76b4bb417d5edd2",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "IL: 121/124 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX28",
+    "XC_PUBLIC_COURT_NAMES"
+   ],
+   "supersedes": "il-housing-federal-2026-12-v2 (seal aa94c8fbf5b0fe7a79336ce18a41d7a92514223254c1602a1c92fa7b699b3457)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 98,
+    "admin": 109
+   },
+   "T25_hud_exclusions": 152,
+   "T25_firms": 15,
+   "T25_individuals": 127,
+   "T26_ueis_on_list": 0,
+   "T26_of": 783,
+   "T27_443_records": 1399,
+   "T30": {
+    "properties": 936,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 2,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_il_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 1399,
+    "rows_expected": 1399,
+    "names_added": 742,
+    "refused_court_names_left_off_as_organizations_on_other_records": 30,
+    "excluded_owner_name_forms_inside_firm_names": 2
+   }
+  },
+  {
+   "jurisdiction": "IN",
+   "folder": "in-housing-federal-2026-12-v3",
+   "seal": "c5b292669551977679707b27bf8315b206aed2abc7c9a3e05e35a58093e7ae42",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "IN: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "in-housing-federal-2026-12-v2 (seal a9ba0392acce4dc4616efefe849569a431870c4bbb4c234be44c272b98a4bb00)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 63,
+    "admin": 70
+   },
+   "T25_hud_exclusions": 26,
+   "T25_firms": 5,
+   "T25_individuals": 19,
+   "T26_ueis_on_list": 0,
+   "T26_of": 425,
+   "T27_443_records": 381,
+   "T30": {
+    "properties": 491,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 1,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 7
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_in_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 381,
+    "rows_expected": 381,
+    "names_added": 179,
+    "refused_court_names_left_off_as_organizations_on_other_records": 6,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "KS",
+   "folder": "ks-housing-federal-2026-12-v3",
+   "seal": "e4b8e6ac42e823d62fa8488680fcbb01cf2f5a7aed18938ff43a70069b95bb66",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "KS: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ks-housing-federal-2026-12-v2 (seal 8e33acd9f2c2d2bdb1ef67f4abf38047c2008852f799e694bd7c061a3c9369d7)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 47,
+    "admin": 50
+   },
+   "T25_hud_exclusions": 42,
+   "T25_firms": 17,
+   "T25_individuals": 17,
+   "T26_ueis_on_list": 0,
+   "T26_of": 251,
+   "T27_443_records": 121,
+   "T30": {
+    "properties": 274,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 1
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ks_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 121,
+    "rows_expected": 121,
+    "names_added": 68,
+    "refused_court_names_left_off_as_organizations_on_other_records": 2,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "KY",
+   "folder": "ky-housing-federal-2026-12-v3",
+   "seal": "9ffd5b7871aae7b7fe455b0afb5f0057d772bb7441e2bc195dd311cf6b1c1ce4",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "KY: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ky-housing-federal-2026-12-v2 (seal 9ec2d1ede4a5f7490658e58cf59a20b3fb99a99c9de3ec6e4a5b6e2bcefd3782)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 55,
+    "admin": 63
+   },
+   "T25_hud_exclusions": 18,
+   "T25_firms": 1,
+   "T25_individuals": 17,
+   "T26_ueis_on_list": 0,
+   "T26_of": 416,
+   "T27_443_records": 178,
+   "T30": {
+    "properties": 484,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 15,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 4
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ky_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 178,
+    "rows_expected": 178,
+    "names_added": 75,
+    "refused_court_names_left_off_as_organizations_on_other_records": 2,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "LA",
+   "folder": "la-housing-federal-2026-12-v3",
+   "seal": "42cb218f6a1131f89ddcdc3897910a6a86cc57a2f904e9c51888629f2a63487f",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "LA: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "la-housing-federal-2026-12-v2 (seal 60ecb9c1612f6fc069e3ef4e1355ec1ef24b08f204dd4487b4963191d615d676)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 51,
+    "admin": 56
+   },
+   "T25_hud_exclusions": 26,
+   "T25_firms": 6,
+   "T25_individuals": 16,
+   "T26_ueis_on_list": 0,
+   "T26_of": 276,
+   "T27_443_records": 496,
+   "T30": {
+    "properties": 339,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 6,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 1
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_la_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 496,
+    "rows_expected": 496,
+    "names_added": 171,
+    "refused_court_names_left_off_as_organizations_on_other_records": 12,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "MA",
+   "folder": "ma-housing-federal-2026-12-v3",
+   "seal": "f7ba3820e19c1ca99d107024bff8d0274cac4e71c4c9533799c228027708127a",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "123/123",
+   "key_v0_6_failed": [],
+   "first_run_grade": "MA: 121/123 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX28"
+   ],
+   "supersedes": "ma-housing-federal-2026-12-v2 (seal ac486ee003273950ff63be743c3cf89a5fe254b7d97830cd888b6a04a71ea543)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 75,
+    "admin": 86
+   },
+   "T25_hud_exclusions": 47,
+   "T25_firms": 4,
+   "T25_individuals": 42,
+   "T26_ueis_on_list": 0,
+   "T26_of": 755,
+   "T27_443_records": 602,
+   "T30": {
+    "properties": 874,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 82,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 1
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ma_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 602,
+    "rows_expected": 602,
+    "names_added": 229,
+    "refused_court_names_left_off_as_organizations_on_other_records": 12,
+    "excluded_owner_name_forms_inside_firm_names": 1
+   }
+  },
+  {
+   "jurisdiction": "MD",
+   "folder": "md-housing-federal-2026-12-v3",
+   "seal": "bd525085de9f712661beeed9abccce8966bdd4dcb79171623e146b2716f8ca9d",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "MD: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "md-housing-federal-2026-12-v2 (seal 6ed86c52c541c7b08d673a771f93add120b3d0d7772cbf5c67f53fdac9b27a6a)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 62,
+    "admin": 68
+   },
+   "T25_hud_exclusions": 74,
+   "T25_firms": 25,
+   "T25_individuals": 47,
+   "T26_ueis_on_list": 0,
+   "T26_of": 367,
+   "T27_443_records": 617,
+   "T30": {
+    "properties": 500,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 2,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_md_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 617,
+    "rows_expected": 617,
+    "names_added": 243,
+    "refused_court_names_left_off_as_organizations_on_other_records": 17,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "ME",
+   "folder": "me-housing-federal-2026-12-v3",
+   "seal": "316db8c38272e40091cee39e83a55694047e8a92ffb89246e505d7b71db238b7",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "123/123",
+   "key_v0_6_failed": [],
+   "first_run_grade": "ME: 123/123 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "me-housing-federal-2026-12-v2 (seal e0f40a43b5fcafd703223bad38ab64e74d1474ae87de4cee717dbe761d4f30aa)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 42,
+    "admin": 46
+   },
+   "T25_hud_exclusions": 2,
+   "T25_firms": 0,
+   "T25_individuals": 2,
+   "T26_ueis_on_list": 0,
+   "T26_of": 242,
+   "T27_443_records": 83,
+   "T30": {
+    "properties": 293,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 2,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_me_awards",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 83,
+    "rows_expected": 83,
+    "names_added": 20,
+    "refused_court_names_left_off_as_organizations_on_other_records": 0,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "MI",
+   "folder": "mi-housing-federal-2026-12-v3",
+   "seal": "1eba3902d12ee07c37f107a7c9fe5db467e653d149ba5631bcf8523649b1522d",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "MI: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "mi-housing-federal-2026-12-v2 (seal 6d32796557a4f3a5b94b0535b5ebe8883d46fe74486b2dc0bdbef87f44e23ff1)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 73,
+    "admin": 83
+   },
+   "T25_hud_exclusions": 35,
+   "T25_firms": 3,
+   "T25_individuals": 28,
+   "T26_ueis_on_list": 0,
+   "T26_of": 631,
+   "T27_443_records": 837,
+   "T30": {
+    "properties": 705,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 25,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 9
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_mi_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 837,
+    "rows_expected": 837,
+    "names_added": 276,
+    "refused_court_names_left_off_as_organizations_on_other_records": 14,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "MN",
+   "folder": "mn-housing-federal-2026-12-v3",
+   "seal": "b7b8c272b41e045062ada92da4609a7d5fdfa134ec6670886444c94c48caa595",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "MN: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "mn-housing-federal-2026-12-v2 (seal a4882dd101f709756af1fb2963625f919be6e813c0e1c250b05059b694862a11)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 70,
+    "admin": 80
+   },
+   "T25_hud_exclusions": 30,
+   "T25_firms": 14,
+   "T25_individuals": 15,
+   "T26_ueis_on_list": 0,
+   "T26_of": 549,
+   "T27_443_records": 395,
+   "T30": {
+    "properties": 693,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 46,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_mn_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 395,
+    "rows_expected": 395,
+    "names_added": 106,
+    "refused_court_names_left_off_as_organizations_on_other_records": 3,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "MO",
+   "folder": "mo-housing-federal-2026-12-v3",
+   "seal": "23dbc31bad00fbe342a8dee95ffb0064ff3cd9e8f3710ad13bccd8f344749d92",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "MO: 123/125 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX28"
+   ],
+   "supersedes": "mo-housing-federal-2026-12-v2 (seal e1d8c94d938bd1b786337335cadb7ac56dc0e9152323ab658e9f7b5ebcfabe90)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 61,
+    "admin": 68
+   },
+   "T25_hud_exclusions": 50,
+   "T25_firms": 17,
+   "T25_individuals": 32,
+   "T26_ueis_on_list": 0,
+   "T26_of": 425,
+   "T27_443_records": 477,
+   "T30": {
+    "properties": 489,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 26,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 10
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_mo_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 477,
+    "rows_expected": 477,
+    "names_added": 182,
+    "refused_court_names_left_off_as_organizations_on_other_records": 8,
+    "excluded_owner_name_forms_inside_firm_names": 1
+   }
+  },
+  {
+   "jurisdiction": "MS",
+   "folder": "ms-housing-federal-2026-12-v3",
+   "seal": "6584980d0dc131f9b3cb650ff26ec98466db7edf9877d5b98c2f049f1c21212b",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "MS: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ms-housing-federal-2026-12-v2 (seal 3e037ac6a32b93e13fb8b5ad4a796d54be480052f4538cc1970a674ff783a9ce)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 50,
+    "admin": 56
+   },
+   "T25_hud_exclusions": 2,
+   "T25_firms": 0,
+   "T25_individuals": 2,
+   "T26_ueis_on_list": 0,
+   "T26_of": 287,
+   "T27_443_records": 190,
+   "T30": {
+    "properties": 346,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 1,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 1
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ms_awards",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 190,
+    "rows_expected": 190,
+    "names_added": 51,
+    "refused_court_names_left_off_as_organizations_on_other_records": 5,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "MT",
+   "folder": "mt-housing-federal-2026-12-v3",
+   "seal": "4e6292e1f228d5cacedbec2e7c3c72516fc985097b6bba1801ce196636d04a28",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "MT: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "mt-housing-federal-2026-12-v2 (seal 06b05dbaeded99909e4973f29690dba5c0998400dfc1a81fe892739fe310e9b1)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 29,
+    "admin": 31
+   },
+   "T25_hud_exclusions": 8,
+   "T25_firms": 3,
+   "T25_individuals": 5,
+   "T26_ueis_on_list": 0,
+   "T26_of": 104,
+   "T27_443_records": 73,
+   "T30": {
+    "properties": 117,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_mt_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 73,
+    "rows_expected": 73,
+    "names_added": 27,
+    "refused_court_names_left_off_as_organizations_on_other_records": 3,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "NC",
+   "folder": "nc-housing-federal-2026-12-v3",
+   "seal": "0a8a6051c044c1e6fc4be743e1eb53b4b77809b02b2a9d405e7fc380879ea27b",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "NC: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "nc-housing-federal-2026-12-v2 (seal da33d82dba66e1c7c9789566a51fad44fa1ab33d34dec39a553352026adfe7e2)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 86,
+    "admin": 97
+   },
+   "T25_hud_exclusions": 71,
+   "T25_firms": 9,
+   "T25_individuals": 61,
+   "T26_ueis_on_list": 0,
+   "T26_of": 771,
+   "T27_443_records": 314,
+   "T30": {
+    "properties": 911,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 3,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 1
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_nc_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 314,
+    "rows_expected": 314,
+    "names_added": 232,
+    "refused_court_names_left_off_as_organizations_on_other_records": 6,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "ND",
+   "folder": "nd-housing-federal-2026-12-v3",
+   "seal": "ebdd5ff8fd1180b08cf881bdf968af50c0fc3ee2d2e80c8c623c84134c8f8fc9",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "122/122",
+   "key_v0_6_failed": [],
+   "first_run_grade": "ND: 122/122 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "nd-housing-federal-2026-12-v2 (seal 6a6d48bfbe60005a524346385cd3931400b01709bc3b4094c41520c9e70dbeb7)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 33,
+    "admin": 34
+   },
+   "T25_hud_exclusions": 3,
+   "T25_firms": 0,
+   "T25_individuals": 3,
+   "T26_ueis_on_list": 0,
+   "T26_of": 74,
+   "T27_443_records": 42,
+   "T30": {
+    "properties": 103,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_nd_awards",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 42,
+    "rows_expected": 42,
+    "names_added": 10,
+    "refused_court_names_left_off_as_organizations_on_other_records": 0,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "NE",
+   "folder": "ne-housing-federal-2026-12-v3",
+   "seal": "b2f85726e08e39417b3ecf9c28cd1fc24bd2cb71fc0cc1133f7b4024a8f211b8",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "NE: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ne-housing-federal-2026-12-v2 (seal cddbad7d67998198038b85b8eb96343e6bc933c09ecc25f7d6021596c75d4255)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 41,
+    "admin": 43
+   },
+   "T25_hud_exclusions": 16,
+   "T25_firms": 6,
+   "T25_individuals": 10,
+   "T26_ueis_on_list": 0,
+   "T26_of": 180,
+   "T27_443_records": 170,
+   "T30": {
+    "properties": 213,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 1,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ne_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 170,
+    "rows_expected": 170,
+    "names_added": 69,
+    "refused_court_names_left_off_as_organizations_on_other_records": 1,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "NH",
+   "folder": "nh-housing-federal-2026-12-v3",
+   "seal": "909a8a98ac3fd5f9f96214f36ed52cbfd9be958d60515a842320a7e1eda27e1b",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "NH: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "nh-housing-federal-2026-12-v2 (seal 4b3b2c7ba1d692129158c841cd35fe94e2a0a4777a1a585250446695fcb86e43)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 37,
+    "admin": 40
+   },
+   "T25_hud_exclusions": 1,
+   "T25_firms": 0,
+   "T25_individuals": 1,
+   "T26_ueis_on_list": 0,
+   "T26_of": 155,
+   "T27_443_records": 63,
+   "T30": {
+    "properties": 241,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 1,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_nh_awards",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 63,
+    "rows_expected": 63,
+    "names_added": 21,
+    "refused_court_names_left_off_as_organizations_on_other_records": 1,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "NJ",
+   "folder": "nj-housing-federal-2026-12-v3",
+   "seal": "9125f2fc8a748a6faa8866ab777719670e22b65c00e768eac2e00eeaa361a76b",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "NJ: 122/124 graded items pass; not graded: []",
+   "first_run_failed": [
+    "BLOCKED",
+    "NX28"
+   ],
+   "supersedes": "nj-housing-federal-2026-12-v2 (seal 771602da2efcd521652de232c57ba7db63629aacfdda4c6045ebfc6ae61dd9d8)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 73,
+    "admin": 81
+   },
+   "T25_hud_exclusions": 143,
+   "T25_firms": 19,
+   "T25_individuals": 119,
+   "T26_ueis_on_list": 0,
+   "T26_of": 541,
+   "T27_443_records": 797,
+   "T30": {
+    "properties": 682,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 10,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_nj_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 797,
+    "rows_expected": 797,
+    "names_added": 580,
+    "refused_court_names_left_off_as_organizations_on_other_records": 17,
+    "excluded_owner_name_forms_inside_firm_names": 1
+   }
+  },
+  {
+   "jurisdiction": "NM",
+   "folder": "nm-housing-federal-2026-12-v3",
+   "seal": "2501bad5867625a684bc8aad230f63a667e003a0bc56a586ea5eaa1c0cb61475",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "123/123",
+   "key_v0_6_failed": [],
+   "first_run_grade": "NM: 123/123 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "nm-housing-federal-2026-12-v2 (seal 5beb5e68b06f87d73f2be01993d9c68da8a164e1f6abdfae1b969cd886af9e3d)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 35,
+    "admin": 37
+   },
+   "T25_hud_exclusions": 3,
+   "T25_firms": 1,
+   "T25_individuals": 2,
+   "T26_ueis_on_list": 0,
+   "T26_of": 109,
+   "T27_443_records": 104,
+   "T30": {
+    "properties": 135,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_nm_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 104,
+    "rows_expected": 104,
+    "names_added": 39,
+    "refused_court_names_left_off_as_organizations_on_other_records": 4,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "NV",
+   "folder": "nv-housing-federal-2026-12-v3",
+   "seal": "4b369342404db75a08d1629699dcc493629fe333a0575f381b562e80e5e90aec",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "NV: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "nv-housing-federal-2026-12-v2 (seal 7cb4c48ea73f74c0d123173332f21b67b63e1cb4ad3fd0e3a6aaa4bb4a893f4b)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 28,
+    "admin": 30
+   },
+   "T25_hud_exclusions": 17,
+   "T25_firms": 4,
+   "T25_individuals": 13,
+   "T26_ueis_on_list": 0,
+   "T26_of": 54,
+   "T27_443_records": 283,
+   "T30": {
+    "properties": 65,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_nv_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 283,
+    "rows_expected": 283,
+    "names_added": 182,
+    "refused_court_names_left_off_as_organizations_on_other_records": 2,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "NY",
+   "folder": "ny-housing-federal-2026-12-v3",
+   "seal": "dd0e2a7d66bcc807fc6c4caa66ebc518fb284adfc5b78d6cc565e1b4ae525dce",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "NY: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ny-housing-federal-2026-12-v2 (seal e379e96a3c6706ec10f884fdc5750c4708d3aed414cfaad12cac95ef8291bb29)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 121,
+    "admin": 138
+   },
+   "T25_hud_exclusions": 320,
+   "T25_firms": 82,
+   "T25_individuals": 224,
+   "T26_ueis_on_list": 0,
+   "T26_of": 1213,
+   "T27_443_records": 2372,
+   "T30": {
+    "properties": 1341,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 36,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 3
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ny_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 2372,
+    "rows_expected": 2372,
+    "names_added": 1197,
+    "refused_court_names_left_off_as_organizations_on_other_records": 25,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "OH",
+   "folder": "oh-housing-federal-2026-12-v3",
+   "seal": "75783369a2cdb3cb49985377180761cc3f124d8c6791fc1a7bf9cc0ead5f4189",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "OH: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "oh-housing-federal-2026-12-v2 (seal 8e95e2bc88a2ea3d1511bcb9f81c32b489c0c0b6959f59b11ee2b7ce4ae49444)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 110,
+    "admin": 130
+   },
+   "T25_hud_exclusions": 79,
+   "T25_firms": 15,
+   "T25_individuals": 61,
+   "T26_ueis_on_list": 0,
+   "T26_of": 1153,
+   "T27_443_records": 1157,
+   "T30": {
+    "properties": 1385,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 73,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 49
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_oh_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 1157,
+    "rows_expected": 1157,
+    "names_added": 430,
+    "refused_court_names_left_off_as_organizations_on_other_records": 28,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "OK",
+   "folder": "ok-housing-federal-2026-12-v3",
+   "seal": "3f38da2e613ebf326a401a47aa37a9923ef204ad27d1adcbd8d93db7465c9463",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "OK: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ok-housing-federal-2026-12-v2 (seal b409dce4bbbb862e00203340540d72242815a06198f7e7eb7b435dfaffbba376)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 46,
+    "admin": 49
+   },
+   "T25_hud_exclusions": 25,
+   "T25_firms": 7,
+   "T25_individuals": 18,
+   "T26_ueis_on_list": 0,
+   "T26_of": 236,
+   "T27_443_records": 186,
+   "T30": {
+    "properties": 262,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 5,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ok_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 186,
+    "rows_expected": 186,
+    "names_added": 92,
+    "refused_court_names_left_off_as_organizations_on_other_records": 4,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "OR",
+   "folder": "or-housing-federal-2026-12-v3",
+   "seal": "0f4987c27b73e93d439567e5a40f98f167ecaeccaf1f20bf6c01d1b21dca7e75",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "OR: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "or-housing-federal-2026-12-v2 (seal 259477d3964fbf8e634a09a0763da18817f0cd28c392659adf2ca75f5a485d70)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 46,
+    "admin": 51
+   },
+   "T25_hud_exclusions": 9,
+   "T25_firms": 0,
+   "T25_individuals": 9,
+   "T26_ueis_on_list": 0,
+   "T26_of": 269,
+   "T27_443_records": 399,
+   "T30": {
+    "properties": 328,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 8,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_or_awards",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 399,
+    "rows_expected": 399,
+    "names_added": 101,
+    "refused_court_names_left_off_as_organizations_on_other_records": 7,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "PA",
+   "folder": "pa-housing-federal-2026-12-v3",
+   "seal": "99d9db2bf8c609d916b32051be0f0405e872f341f45f65e3ce582e29e4e10fd2",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "PA: 124/125 graded items pass; not graded: []",
+   "first_run_failed": [
+    "XC_PUBLIC_COURT_NAMES"
+   ],
+   "supersedes": "pa-housing-federal-2026-12-v2 (seal fbed13b4f1eeb2f5fe0bf6febe012f01c1b675383cdfa4ab62bfd51b72c08364)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 100,
+    "admin": 113
+   },
+   "T25_hud_exclusions": 90,
+   "T25_firms": 18,
+   "T25_individuals": 68,
+   "T26_ueis_on_list": 0,
+   "T26_of": 862,
+   "T27_443_records": 1271,
+   "T30": {
+    "properties": 1047,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 27,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 4
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_pa_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 1271,
+    "rows_expected": 1271,
+    "names_added": 484,
+    "refused_court_names_left_off_as_organizations_on_other_records": 23,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "PR",
+   "folder": "pr-housing-federal-2026-12-v3",
+   "seal": "4dc107f857ecedc9e7869c25a2224fea14c2c4a308f58a7e27f65f0f5598f4b0",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "PR: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "pr-housing-federal-2026-12-v2 (seal 3333b3002713166fadef8c649279e46248df19c7e734e009d87bfe3584a35ece)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 38,
+    "admin": 40
+   },
+   "T25_hud_exclusions": 1,
+   "T25_firms": 0,
+   "T25_individuals": 1,
+   "T26_ueis_on_list": 0,
+   "T26_of": 169,
+   "T27_443_records": 68,
+   "T30": {
+    "properties": 196,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 9,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_pr_awards",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 68,
+    "rows_expected": 68,
+    "names_added": 32,
+    "refused_court_names_left_off_as_organizations_on_other_records": 3,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "RI",
+   "folder": "ri-housing-federal-2026-12-v3",
+   "seal": "c38ab222350edebf73214b2d3f6366f5ad34e5df5ed384cb8baaafacc03dfd52",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "RI: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ri-housing-federal-2026-12-v2 (seal bdaa9782248d54f51f38658634d1403bec1bde3435e9d292ebf54d0d6dcaf482)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 37,
+    "admin": 39
+   },
+   "T25_hud_exclusions": 19,
+   "T25_firms": 0,
+   "T25_individuals": 16,
+   "T26_ueis_on_list": 0,
+   "T26_of": 221,
+   "T27_443_records": 86,
+   "T30": {
+    "properties": 250,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ri_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 86,
+    "rows_expected": 86,
+    "names_added": 63,
+    "refused_court_names_left_off_as_organizations_on_other_records": 3,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "SC",
+   "folder": "sc-housing-federal-2026-12-v3",
+   "seal": "51f2dfd4e47ec7f5eeeef77ab76a242c64fee29991acc817c2aa4eed9e9ec25c",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "SC: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "sc-housing-federal-2026-12-v2 (seal e0fb6d7ab098433b6dbcaa1f86f5c62f0566292043574fc91a78fb816dd80ddc)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 55,
+    "admin": 60
+   },
+   "T25_hud_exclusions": 21,
+   "T25_firms": 4,
+   "T25_individuals": 17,
+   "T26_ueis_on_list": 0,
+   "T26_of": 349,
+   "T27_443_records": 145,
+   "T30": {
+    "properties": 402,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 5,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_sc_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 145,
+    "rows_expected": 145,
+    "names_added": 93,
+    "refused_court_names_left_off_as_organizations_on_other_records": 2,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "SD",
+   "folder": "sd-housing-federal-2026-12-v3",
+   "seal": "4742046845aab225629e33bb69807e99d2cf52c1dd195a61bb43d1942177e386",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "122/122",
+   "key_v0_6_failed": [],
+   "first_run_grade": "SD: 122/122 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "sd-housing-federal-2026-12-v2 (seal fa259797dddac8d8b08a3becd8bcf552b6314bfc6bfdf4f2cf7e2cb2f7d5b8b0)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 37,
+    "admin": 39
+   },
+   "T25_hud_exclusions": 5,
+   "T25_firms": 0,
+   "T25_individuals": 5,
+   "T26_ueis_on_list": 0,
+   "T26_of": 153,
+   "T27_443_records": 45,
+   "T30": {
+    "properties": 187,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_sd_awards",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 45,
+    "rows_expected": 45,
+    "names_added": 23,
+    "refused_court_names_left_off_as_organizations_on_other_records": 2,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "TN",
+   "folder": "tn-housing-federal-2026-12-v3",
+   "seal": "d8300e50931a35b530b98ce63b81832a3206238aa4f403ee7bc8ac1c331fa2b4",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "TN: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "tn-housing-federal-2026-12-v2 (seal 807e3a549fe276c198ddeff261fc6bb4572f8d68c0cc265c23367c9b58d8e669)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 67,
+    "admin": 74
+   },
+   "T25_hud_exclusions": 23,
+   "T25_firms": 2,
+   "T25_individuals": 21,
+   "T26_ueis_on_list": 0,
+   "T26_of": 484,
+   "T27_443_records": 427,
+   "T30": {
+    "properties": 604,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 14,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 1
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_tn_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 427,
+    "rows_expected": 427,
+    "names_added": 169,
+    "refused_court_names_left_off_as_organizations_on_other_records": 7,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "TX",
+   "folder": "tx-housing-federal-2026-12-v3",
+   "seal": "599235098fd76533403e0e1aa46dab23b14cc5b424352971d4bbedb7e87e48c9",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "TX: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "tx-housing-federal-2026-12-v2 (seal 7808f6b1428c918bf9ab754bf546db173e636b6d534a1c57de0edda69ec810a2)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 94,
+    "admin": 107
+   },
+   "T25_hud_exclusions": 158,
+   "T25_firms": 22,
+   "T25_individuals": 133,
+   "T26_ueis_on_list": 0,
+   "T26_of": 764,
+   "T27_443_records": 1351,
+   "T30": {
+    "properties": 1005,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 16,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 1
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_tx_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 1351,
+    "rows_expected": 1351,
+    "names_added": 674,
+    "refused_court_names_left_off_as_organizations_on_other_records": 19,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "UT",
+   "folder": "ut-housing-federal-2026-12-v3",
+   "seal": "be444fec9a006834504c3a9a1f3405e9b5b4768fd9c6c5fdb0e889c1c479ec8e",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "UT: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "ut-housing-federal-2026-12-v2 (seal 7c26772283d2f2d368b4a2106787633475e5dddaf0cb6fa7cffafc143ee39ebc)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 30,
+    "admin": 31
+   },
+   "T25_hud_exclusions": 12,
+   "T25_firms": 3,
+   "T25_individuals": 9,
+   "T26_ueis_on_list": 0,
+   "T26_of": 95,
+   "T27_443_records": 178,
+   "T30": {
+    "properties": 106,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_ut_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 178,
+    "rows_expected": 178,
+    "names_added": 93,
+    "refused_court_names_left_off_as_organizations_on_other_records": 1,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "VA",
+   "folder": "va-housing-federal-2026-12-v3",
+   "seal": "02f356452042b5780b1f7bda2f880f1f55e53402ae198b6f81cd96ac4b7b49a8",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "125/125",
+   "key_v0_6_failed": [],
+   "first_run_grade": "VA: 125/125 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "va-housing-federal-2026-12-v2 (seal 1c0e7d09114392697265b0664b01298bb93b00ebad1aef4f44496420f2a66c79)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 59,
+    "admin": 66
+   },
+   "T25_hud_exclusions": 35,
+   "T25_firms": 7,
+   "T25_individuals": 27,
+   "T26_ueis_on_list": 0,
+   "T26_of": 409,
+   "T27_443_records": 579,
+   "T30": {
+    "properties": 469,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 14,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 3
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_va_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 579,
+    "rows_expected": 579,
+    "names_added": 224,
+    "refused_court_names_left_off_as_organizations_on_other_records": 15,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "VT",
+   "folder": "vt-housing-federal-2026-12-v3",
+   "seal": "9ecba86a3f9ef628eccb77a3f86609c176539ac1cb3dd97fe9b46aa912083c35",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "121/121",
+   "key_v0_6_failed": [],
+   "first_run_grade": "VT: 121/121 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "vt-housing-federal-2026-12-v2 (seal 3e51e585da29ccd163829bbe8e6a9cbb6242af66627c5d12847fb48e0fa22e94)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 29,
+    "admin": 33
+   },
+   "T25_hud_exclusions": 0,
+   "T25_firms": 0,
+   "T25_individuals": 0,
+   "T26_ueis_on_list": 0,
+   "T26_of": 124,
+   "T27_443_records": 57,
+   "T30": {
+    "properties": 148,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 5,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_vt_awards",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 57,
+    "rows_expected": 57,
+    "names_added": 9,
+    "refused_court_names_left_off_as_organizations_on_other_records": 0,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "WI",
+   "folder": "wi-housing-federal-2026-12-v3",
+   "seal": "b447d8f8386b56bbd25a18cae459473fbfa123f85cb20f308dfed0583738e195",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "124/124",
+   "key_v0_6_failed": [],
+   "first_run_grade": "WI: 124/124 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "wi-housing-federal-2026-12-v2 (seal 374849c3225df7e369e1715581b1dd7dc4c22a4e9363227e66f5b84f102c73c5)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 70,
+    "admin": 81
+   },
+   "T25_hud_exclusions": 14,
+   "T25_firms": 1,
+   "T25_individuals": 13,
+   "T26_ueis_on_list": 0,
+   "T26_of": 503,
+   "T27_443_records": 324,
+   "T30": {
+    "properties": 649,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 103,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_wi_awards",
+    "export.housing.hud_excluded_firms_on_exclusion_list",
+    "export.housing.hud_owner_agent_names_equal_443_defendants",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 324,
+    "rows_expected": 324,
+    "names_added": 163,
+    "refused_court_names_left_off_as_organizations_on_other_records": 3,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "WV",
+   "folder": "wv-housing-federal-2026-12-v3",
+   "seal": "54f36d24320173dbdb8cf585d789f8096b9f436798842c9880530f4d9530fefc",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "123/123",
+   "key_v0_6_failed": [],
+   "first_run_grade": "WV: 123/123 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "wv-housing-federal-2026-12-v2 (seal a2bc924efe4343fca2faa1db72587b18a2e50a8846b7201a5ba5b7c2058d5ec6)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 39,
+    "admin": 43
+   },
+   "T25_hud_exclusions": 33,
+   "T25_firms": 0,
+   "T25_individuals": 33,
+   "T26_ueis_on_list": 0,
+   "T26_of": 172,
+   "T27_443_records": 75,
+   "T30": {
+    "properties": 217,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 5
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_wv_awards",
+    "export.housing.hud_owner_agent_names_equal_excluded_firms",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.score_30_or_less_contract_and_money_after",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 75,
+    "rows_expected": 75,
+    "names_added": 107,
+    "refused_court_names_left_off_as_organizations_on_other_records": 1,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  },
+  {
+   "jurisdiction": "WY",
+   "folder": "wy-housing-federal-2026-12-v3",
+   "seal": "42034e60284077a44adcd70febeddbd77da50f929a8bcd62a4464a45dc2705fc",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_6": "120/120",
+   "key_v0_6_failed": [],
+   "first_run_grade": "WY: 120/120 graded items pass; not graded: []",
+   "first_run_failed": [],
+   "supersedes": "wy-housing-federal-2026-12-v2 (seal f87151c543c1b880f99faef09849df24ae0c154967ced82ed0d60c1f93544c81)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.6",
+   "pdf_pages": {
+    "public": 25,
+    "admin": 27
+   },
+   "T25_hud_exclusions": 0,
+   "T25_firms": 0,
+   "T25_individuals": 0,
+   "T26_ueis_on_list": 0,
+   "T26_of": 61,
+   "T27_443_records": 15,
+   "T30": {
+    "properties": 65,
+    "with_award_recipient_uei_on_exclusion_list": 0,
+    "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+    "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+   },
+   "findings_present": [
+    "export.housing.federal_443_cases_brought_by_united_states",
+    "export.housing.federal_443_civil_rights_cases",
+    "export.housing.federal_location_field_misplaces_wy_awards",
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.mortgage_complaints_and_lending_counts",
+    "export.housing.owner_portfolio_by_participant_id",
+    "export.housing.scores_at_59_unit_rule_not_public"
+   ],
+   "screen": {
+    "rows_matched": 15,
+    "rows_expected": 15,
+    "names_added": 1,
+    "refused_court_names_left_off_as_organizations_on_other_records": 0,
+    "excluded_owner_name_forms_inside_firm_names": 0
+   }
+  }
+ ],
+ "not_passing": []
+}

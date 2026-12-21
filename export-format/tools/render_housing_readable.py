@@ -15,6 +15,10 @@ Every fact printed is read from the sealed files; nothing is computed here that 
 grouping a finding's own records by the entity they name and counting records per year for complaint findings.
 The earlier renderer (render_housing_readable_c4df2082.py), which printed the four markdown reports, is kept unchanged.
 
+Exclusions and federal court cases (bundle builder 0.6.0, key WA v0.5 packet_format v0_5 and entity tables v0_5): five finding pages
+after the earlier ones (f9 to f13, titles as the key gives them), T30 under T24 in the vectors coverage table, an exclusions column
+in the property table, and two name columns (admin only). A bundle without that layer renders exactly as before.
+
 Editions (Alexander's call, 2026-12-19): 'public' leaves out every item the bundle marks visibility=admin (an address or
 name two files share, with no official ID tying them) and says in each place what it left out and why; 'admin' (the admin
 and agency edition, the default) prints them, labeled shared detail, not identity. Writes the PDF and an .html beside it.
@@ -77,7 +81,12 @@ TITLES = [('score_30_or_less_contract_and_money_after', 'Scored 30 or less: the 
           ('management_agent_reach_by_participant_id', 'Management agents running two or more properties, by HUD agent ID', 'Agents, 2+ properties'),
           ('seattle_landlord_tenant_records_at_hud_addresses', 'Seattle landlord and tenant code records at HUD property addresses (address text only)', 'Seattle code records'),
           ('mh_landlord_complaints_without_community_registry', 'Manufactured-home landlord complaints, with no community registry to tie them to', 'MH complaints'),
-          ('mortgage_complaints_and_lending_counts', 'Mortgage complaints and home loan counts', 'Mortgage counts')]
+          ('mortgage_complaints_and_lending_counts', 'Mortgage complaints and home loan counts', 'Mortgage counts'),
+          ('hud_excluded_firms_on_exclusion_list', 'Firms HUD has excluded, on the federal exclusion list', 'Excluded firms'),
+          ('federal_443_civil_rights_cases', 'Federal civil rights cases over housing or public accommodation (nature of suit 443)', '443 cases'),
+          ('federal_443_cases_brought_by_united_states', 'Nature-of-suit 443 cases the United States brought', '443 cases, US'),
+          ('hud_owner_agent_names_equal_443_defendants', 'HUD owners and agents whose names match a defendant in those cases (name only)', 'Name = 443 defendant'),
+          ('hud_owner_agent_names_equal_excluded_firms', 'HUD owners and agents whose names match an excluded firm (name only)', 'Name = excluded firm')]
 
 
 def tinfo(d):
@@ -165,6 +174,11 @@ if 'usaspending_award' in streams: beside.append('the federal award records tied
 if 'seattle_rental_registration' in streams or 'seattle_code_landlord_tenant' in streams: beside.append("Seattle's rental and code records")
 if 'wa_ag_complaint' in streams: beside.append("the Attorney General's complaints against landlords and lenders")
 if 'cfpb_mortgage_complaint' in streams or 'hmda_action_count' in streams: beside.append('federal mortgage complaint and home loan counts')
+HAS_SAM = any(d_['file_name'].startswith('SAM_Exclusions_Public_Extract') for d_ in D)
+EXC = NAMEC = False
+HAS_FJC = any(d_['file_name'] == 'fjc_idb_civil_nos443.tsv' for d_ in D)
+WIDE = HAS_SAM or HAS_FJC   # the new layer's columns and cover line: a compact property table and cover text, so both fit
+if HAS_SAM or HAS_FJC: beside.append('federal exclusions and court cases' if HAS_SAM and HAS_FJC else ('federal exclusions' if HAS_SAM else 'federal court cases'))
 _bes = (', '.join(beside[:-1]) + (', and ' if len(beside) > 1 else '') + beside[-1]) if beside else 'nothing else yet'
 H.append("<div class='finding'><h2>Summary: what this record shows</h2>"
          f"<p class='lead'>This is the public record on the {n(TV.get('T01', ''))} rental properties in {e(STNAME)} that hold a HUD rent assistance contract, laid side by side with {e(_bes)}. "
@@ -198,7 +212,10 @@ LAB = {'with_contract_rows': "contract rows on HUD's contract file", 'with_inspe
        'with_owner_participant_id': 'an owner participant ID', 'with_agent_participant_id': 'a management agent participant ID',
        'with_award_record_by_contract_number': 'an award record found by contract number (FY2025 search window)',
        'with_tax_credit_address_match_shared_detail': 'a tax-credit project at the same address text (shared detail, not identity)',
-       'with_seattle_landlord_tenant_address_match_shared_detail': 'a Seattle LandLord/Tenant code record at the same address text (shared detail, not identity)'}
+       'with_seattle_landlord_tenant_address_match_shared_detail': 'a Seattle LandLord/Tenant code record at the same address text (shared detail, not identity)',
+       'with_award_recipient_uei_on_exclusion_list': "an award recipient UEI on SAM.gov's current exclusion list",
+       'with_owner_or_agent_name_equal_excluded_firm_shared_detail': "an owner or agent name the same as an excluded firm's (shared detail, not identity)",
+       'with_owner_or_agent_name_equal_court_defendant_shared_detail': "an owner or agent name the same as a 443 court defendant's (shared detail, not identity)"}
 H.append("<h2>The record in numbers</h2><table class='numbers'><tr><th>What</th><th class='num'>Count</th><th>Unit</th><th>Source</th></tr>")
 for t in man['totals']:
     unit = ' / '.join(t['count_unit']) if isinstance(t['count_unit'], list) else t['count_unit']
@@ -332,6 +349,81 @@ def entities(f):
                           f"{plural(len(fl['seattle_code_recordnums']), 'Seattle LandLord/Tenant code record', 'Seattle LandLord/Tenant code records')} at the same address text "
                           f"(shared detail, not identity)"], [r['record_id']]))
         return ent_table(f, 'Addresses', ['Address text', 'HUD properties at it', 'What the record shows'], rows)
+    # ── 0.6.0: exclusions and federal court cases (key WA v0.5 entity tables v0_5) ──
+    if d.startswith('hud_excluded_firms_on_exclusion_list'):
+        rows = []
+        for r in sorted(rs, key=lambda r: r['fields']['SAM Number']):
+            fl = r['fields']
+            rows.append(([e(fl['SAM Number']), f"{e(fl['Name'])}<br><span class='note'>{e(fl['City'])}, {e(fl['State / Province'])}</span>", e(fl['Classification']),
+                          e(fl['Exclusion Type']), e(fl['Exclusion Program']), e(fl['CT Code'] or 'not given'),
+                          f"{e(fl['Active Date'] or 'active date blank')} to {e(fl['Termination Date'] or 'not given')}"], [r['record_id']]))
+        out = ent_table(f, 'Firms and special entities, as SAM lists them', ['SAM Number', 'Name, as SAM lists it (city, state)', 'Classification', 'Exclusion type',
+                                                                               'Program', 'CT code', 'Active to termination'], rows)
+        if f.get('individuals_counted_not_named') is not None:
+            out.append(f"<p class='note'>{plural(f['individuals_counted_not_named'], 'individual', 'individuals')} HUD excluded with a {e(STNAME)} address "
+                       f"{'is' if f['individuals_counted_not_named'] == 1 else 'are'} counted and not named: HUD's rules list subsidized tenants among the persons it can exclude.</p>")
+        return out
+    if d.startswith('federal_443_civil_rights_cases'):
+        out = ["<h3>Summary counts</h3><p class='note'>Counts only, never a row per case: party names are not printed here, and a filing is an allegation.</p>",
+               f"<p data-dockets='{f['distinct_dockets']}'>{n(f['count'])} case records (FJC row) on {n(f['distinct_dockets'])} distinct dockets: "
+               "the court file can hold more than one row for a docket.</p>"]
+        out.append(f"<table class='counts' data-finding='{f['definition_id']}' data-part='year'><tr><th>Records, by year filed</th><th class='num'>Records</th></tr>"
+                   + ''.join(f"<tr><td>{e(y)}</td><td class='num'>{n(c)}</td></tr>" for y, c in sorted(f['by_year_filed'].items()))
+                   + f"<tr><td><b>All years</b></td><td class='num'><b>{n(f['count'])}</b></td></tr></table>")
+        out.append(f"<table class='counts' data-finding='{f['definition_id']}' data-part='disposition'><tr><th>Ended records, by how they ended (the codebook's groups and words)</th>"
+                   "<th class='num'>Records</th></tr>")
+        # group counts from the finding, code counts from sealed total T28, each code's words and group from the finding's own records
+        _w = {r['fields']['DISP']: (r['fields']['disposition_group'], r['fields']['disposition_words']) for r in rs if r['fields']['status'] == 'terminated'}
+        _bc = T['T28']['split']['by_code'] if 'T28' in T else {}
+        for g_, gc in f['by_group'].items():
+            _cs = sorted((c for c in _bc if _w.get(c, ('',))[0] == g_), key=int)
+            out.append(f"<tr><td><b>{e(g_.replace('_', ' '))}</b></td><td class='num'><b>{n(gc)}</b></td></tr>"
+                       + ''.join(f"<tr><td>&nbsp;&nbsp;{e(_w[c][1])} (code {e(c)})</td><td class='num'>{n(_bc[c])}</td></tr>" for c in _cs))
+        out.append('</table>')
+        out.append(f"<table class='counts' data-finding='{f['definition_id']}' data-part='judgment'><tr><th>Judgments of every kind, judgment for</th><th class='num'>Records</th></tr>"
+                   + ''.join(f"<tr><td>{e(k.replace('_', ' '))}</td><td class='num'>{n(c)}</td></tr>" for k, c in f['judgment_for'].items()) + '</table>')
+        return out
+    if d.startswith('federal_443_cases_brought_by_united_states'):
+        pdef = collections.defaultdict(list)
+        if not PUB:
+            for r_ in RECS:
+                if r_['stream'] == 'fjc_443_party_org_name' and r_['fields']['side'] == 'defendant':
+                    pdef[r_['fields']['fjc_row_id']].append(r_)
+        rows = []
+        for r in sorted(rs, key=lambda r: (r['fields']['DISTRICT'], r['fields']['OFFICE'], r['fields']['DOCKET'], r['fields']['filed'], r['fields']['fjc_row_id'])):
+            fl = r['fields']
+            dd = pdef.get(fl['fjc_row_id'], [])
+            cells = [e(f"{fl['district_name']}, office {fl['OFFICE']}"), e(fl['DOCKET'] or 'not carried'), e(fl['filed']),
+                     e(fl['terminated'] or 'pending'), e(fl['disposition_words'] or 'pending'), e(fl['judgment_for'] or '–'),
+                     'yes' if fl['fair_housing_act_section_cited'] else 'no']
+            if not PUB:
+                cells.append(e('; '.join(x['fields']['name_as_filed'] for x in dd)) if dd else "<span class='note'>first defendant not an organization by the rule, so not kept</span>")
+            rows.append((cells, [r['record_id']] + [x['record_id'] for x in dd]))
+        cols = ['District', 'Docket', 'Filed', 'Ended', 'How it ended (codebook words)', 'Judgment for', 'Fair Housing Act section cited']
+        out = ent_table(f, 'Case records', cols + ([] if PUB else ['First defendant, as filed (organizations only; admin edition)']), rows)
+        if PUB:
+            out.append("<p class='nocopy'>The defendant column is left out of this public edition: each name rests on one row of the court file. "
+                       "Organization names are kept in the admin and agency edition; other names are never kept.</p>")
+            HELD_PLACES['defendant names'] += len(rows)
+        return out
+    if d.startswith('hud_owner_agent_names_equal_443_defendants') or d.startswith('hud_owner_agent_names_equal_excluded_firms'):
+        court = '443' in d
+        rows = []
+        for r in sorted(rs, key=lambda r: r['fields']['name_text']):
+            fl = r['fields']
+            ids = ([f"owner {e(x)}" for x in fl['hud_owner_participant_ids']] + [f"agent {e(x)}" for x in fl['hud_agent_participant_ids']])
+            ps = fl['hud_property_ids']
+            if court:
+                other = '<br>'.join(f"{e(c['district_name'])}, filed {e(c['filed'])}" + (f", docket {e(c['DOCKET'])}" if c['DOCKET'] else '')
+                                    + f": {e(c['disposition_words'] or 'pending')}" + (f", judgment for {e(c['judgment_for'])}" if c['judgment_for'] else '')
+                                    for c in fl['court_records'])
+            else:
+                other = '<br>'.join(f"{e(x['name_as_listed'])} ({e(x['sam_number'])}): {e(x['excluding_agency'])}, {e(x['exclusion_type'])}, "
+                                    f"{e(x['active_date'] or 'active date blank')} to {e(x['termination_date'])}" for x in fl['sam_records'])
+            rows.append(([e(fl['name_text']), '; '.join(ids), f"{plural(len(ps), 'property', 'properties')}: " + '; '.join(f"{e(p)} {e(pdesc(p))}" for p in ps), other],
+                         [r['record_id']]))
+        return ent_table(f, 'Names (shared detail, not identity)', ['Name (exact-name rule)', 'HUD participant IDs', 'Properties',
+                                                                    'Court records, with how each ended' if court else 'SAM records'], rows)
     # complaint and count findings: summary counts by source and year, never a row per complaint or complainant
     out = ["<h3>Summary counts</h3><p class='note'>Counts only. The businesses and companies complained about are named in the sealed records; complainants and applicants are never carried.</p>"]
     groups = collections.defaultdict(list)
@@ -387,7 +479,9 @@ if CV:
     t24 = TV.get('T24', {})
     H.append(f"<h3>How many of the {n(t24.get('properties', ''))} properties each source covers</h3><table class='coverage'><tr><th>Source</th><th class='num'>Properties</th></tr>"
              + ''.join(f"<tr data-key='{k}' data-count='{v}'><td>{e(LAB.get(k, k))}</td><td class='num'>{n(v)}</td></tr>" for k, v in t24.items() if k != 'properties')
-             + f"</table><p class='note'>From total T24. {cite(*(code('D', d) for d in T['T24']['doc_ids']))}</p>")
+             + ''.join(f"<tr data-key='{k}' data-count='{v}'><td>{e(LAB.get(k, k))}</td><td class='num'>{n(v)}</td></tr>" for k, v in TV.get('T30', {}).items() if k != 'properties')
+             + (f"</table><p class='note'>From totals T24 and T30. {cite(*(code('D', d) for d in sorted(set(T['T24']['doc_ids']) | set(T['T30']['doc_ids']))))}</p>" if 'T30' in T else
+                f"</table><p class='note'>From total T24. {cite(*(code('D', d) for d in T['T24']['doc_ids']))}</p>"))
     sets = {x['finding_id']: x for x in CV if x['view'] == 'finding_property_set'}
     grid = [f['finding_id'] for f in SHOWN if f['finding_id'] in sets]
     ov = {tuple(sorted(x['finding_ids'])): x['properties_in_both'] for x in CV if x['view'] == 'finding_overlap'}
@@ -409,14 +503,23 @@ if CV:
         H.append(f"<p class='note'>Not in the grid: {e('; '.join(tinfo(d)[1] for d in ns['findings_touching_no_property']))}. Their records carry no HUD property ID.</p>")
     rows = [x for x in CV if x['view'] == 'property']
     sd_cols = [] if (PUB or not rows) else [c['field'] for c in rows[0]['cells'] if c['visibility'] == 'admin']
+    EXC = bool(rows) and any(c['vector'] == 'exclusions' for c in rows[0]['cells'])
+    NAMEC = bool(rows) and any(c['vector'] == 'shared detail (name, not identity)' for c in rows[0]['cells'])
     H.append("<h3 class='newpage'>Property by property</h3><p class='note'>One row per property, in property ID order, never by score. A dash means the source holds nothing for that property; "
              "the reason is in data/cross_vector.json inside the sealed bundle, with the source rows for every cell. Award amounts are obligations, not money paid out."
-             + (" The address columns are shared detail, not identity: an address two files share is not proof they describe the same property." if sd_cols else
-                " The address-only columns are left out of this public edition.") + "</p>")
+             + ((" The address and name columns are shared detail, not identity: an address or a name two files share is not proof they describe the same property or owner." if NAMEC else
+                 " The address columns are shared detail, not identity: an address two files share is not proof they describe the same property.") if sd_cols else
+                (" The address and name columns are left out of this public edition." if NAMEC else " The address-only columns are left out of this public edition."))
+             + (" The exclusions column gives, of the recipient UEIs on the property's award records, how many are on SAM.gov's current exclusion list." if EXC else '') + "</p>")
     SDH = {"tax-credit projects at the same address text (LIHTC hud_id)": 'Tax-credit projects, same address text',
-           'Seattle LandLord/Tenant code records at the same address text (count of recordnum)': 'Seattle code records, same address text'}
-    H.append("<table class='props'><tr><th>Property ID</th><th>Property, as HUD lists it</th><th>Contracts (assisted units)</th><th>HUD's published score (protocol, date)</th>"
+           'Seattle LandLord/Tenant code records at the same address text (count of recordnum)': 'Seattle code records, same address text',
+           "excluded firms or special entities whose name equals the owner's or agent's organization name (SAM Number)": 'Excluded firms, same name',
+           "nature-of-suit 443 court records whose first defendant's name equals the owner's or agent's organization name (FJC row IDs)": '443 records, same defendant name'}
+    _wts = [8.5, 10, 10.5, 8, 10, 10, 9.5] + ([5] if EXC else []) + [5.5] * len(sd_cols) + [10]   # column widths of the wide table, as shares of the page
+    _cg = ('<colgroup>' + ''.join(f"<col style='width:{100 * w / sum(_wts):.2f}%'>" for w in _wts) + '</colgroup>') if (EXC or NAMEC) else ''
+    H.append(f"<table class='props{' wide' if (EXC or NAMEC) else ''}'>{_cg}<tr><th>Property ID</th><th>Property, as HUD lists it</th><th>Contracts (assisted units)</th><th>HUD's published score (protocol, date)</th>"
              "<th>Owner, as HUD lists it</th><th>Management agent, as HUD lists it</th><th>Award records (obligated)</th>"
+             + ("<th>UEIs on the exclusion list</th>" if EXC else '')
              + ''.join(f'<th>{e(SDH.get(c, c))}</th>' for c in sd_cols) + '<th>In findings</th></tr>')
     if PUB and rows:
         HELD_PLACES['address cells'] += sum(1 for x in rows for c in x['cells'] if c['visibility'] == 'admin' and c['record_ids'])
@@ -432,8 +535,14 @@ if CV:
                (e(', '.join(con['value'])) + f" ({n(un['value'])})") if con['record_ids'] else dash,
                e(sc['value']) if sc['record_ids'] else dash, e(ow['value']) if ow['record_ids'] else dash, e(ag['value']) if ag['record_ids'] else dash,
                (f"{len(aw['value'])} ({money(am['value'])})") if aw['record_ids'] else dash]
+        if EXC:
+            ex_ = cv(x, 'recipient UEIs on its award records')
+            tds.append(e(ex_['value']) if ex_['record_ids'] else dash)
         for c in sd_cols:
             cc = cv(x, c)
+            if cc['field'].startswith('nature-of-suit 443'):
+                tds.append(plural(len(cc['value']), 'record', 'records') if cc['record_ids'] else dash)
+                continue
             tds.append(e(', '.join(cc['value']) if isinstance(cc['value'], list) else n(cc['value'])) if cc['record_ids'] else dash)
         inf = [SHORT_OF[f] for f in x['finding_ids'] if not (PUB and f in ADMIN_F)]
         H.append(f"<tr data-pid='{e(x['property_id'])}'>" + ''.join(f'<td>{t}</td>' for t in tds) + f"<td>{e('; '.join(inf))}</td></tr>")
@@ -486,6 +595,19 @@ if 'T20' in TV:
 if 'T22' in TV and 'T23' in TV:
     short.append(f"The federal consumer bureau (CFPB) lists {n(TV['T22'])} mortgage complaints about {STNAME}, and lenders reported {n(TV['T23'])} home loan "
                  "applications there for 2025 (T22, T23).")
+_exc = []
+if 'T25' in TV and 'T26' in T:
+    _s25 = T['T25']['split']
+    _exc.append(f"SAM.gov's current exclusion list holds {n(TV['T25'])} HUD exclusions with a {STNAME} address "
+                f"({plural(_s25['firms'] + _s25['special_entities'], 'firm', 'firms')}, and {plural(_s25['individuals'], 'individual', 'individuals')} counted but not named); "
+                + (f"none of the {n(T['T26']['of'])} award recipient UEIs is on it" if TV['T26'] == 0 else f"{n(TV['T26'])} of the {n(T['T26']['of'])} award recipient UEIs are on it"))
+if 'T27' in TV:
+    _exc.append(f"the federal courts' file lists {n(TV['T27'])} housing and public accommodation cases in {STNAME}'s federal courts, "
+                f"{n(T['T27']['split']['us_plaintiff'])} brought by the United States")
+if _exc:
+    _ref = ', '.join(x for x in ('T25', 'T26', 'T27') if x in TV)
+    # corrected 2026-12-21: joining with '. The ' printed 'The the federal courts' file' (the second sentence already starts with 'the')
+    short.append('. '.join(x[0].upper() + x[1:] for x in _exc) + f' ({_ref}).')
 l01 = open(os.path.join(B, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
 src = next((l.strip('_ ') for l in l01 if l.startswith('_')), '')
 src = src.split('. Each count', 1)[0] + '.' if src else ''
@@ -571,6 +693,9 @@ p.synopsis { font-size: 9.8pt; line-height: 1.38; margin: 0 0 4pt; }
 .breakdown { font-size: 6.8pt; color: #4a5560; }
 table.syntab { font-size: 6.8pt; } table.syntab td, table.syntab th { padding: 1pt 2pt; }
 """
+if WIDE:
+    css += ("table.props.wide { font-size: 5.6pt; table-layout: fixed; } table.props.wide td, table.props.wide th { overflow-wrap: break-word; }\n"
+            ".cover li { font-size: 8.4pt; } .covermeta td, .covermeta th { font-size: 8.4pt; }\n")
 doc = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{e(TITLE)}</title><style>{css}</style></head><body>'
        + '\n'.join(H) + '</body></html>')
 hp = OUT[:-4] + '.html'

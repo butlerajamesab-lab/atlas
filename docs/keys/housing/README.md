@@ -212,3 +212,71 @@ slices and Washington v3): 12 of 12 checks, 41 of 41 items of key v0.5, same sea
 
 The shared checker used was project files' `check_bundle.py` `98d03219` (the pharmacy lane's additive change); atlas's
 `4f1a2f9a` gives byte-identical results on Hawaii, Texas, Ohio and the roll-up.
+
+## Exclusions and federal court cases (2026-12-21)
+
+Alexander, 2026-12-20 23:33 UTC, answering five proposed additions to the lane ("Let's fucking move"). The first two are
+built: HUD's exclusions on SAM.gov's current exclusion list, and the federal courts' own civil case file for nature of
+suit 443 (which the codebook names "Civil Rights Accommodations": housing and public accommodation claims together).
+
+**Sources**, each fingerprinted in the input lists: SAM.gov Exclusions Public Extract V2 (release 26354); the Federal
+Judicial Center's Integrated Data Base, civil cases filed 1988 onward (`cv88on_0.zip`), cut to nature of suit 443 by
+`exclusions-courts/filter_idb_nos_v2.py` (32,365 rows); the FJC civil codebook; 2 CFR parts 180 and 2424 (eCFR,
+2026-12-01); 42 U.S.C. 3613 and 3614 (GPO).
+
+**Keys first.** `WA_HOUSING_BUNDLE_KEY_v0.5.json` (0ef54a0) and `national/US_HOUSING_FEDERAL_SLICE_KEY_v0.6.json`
+(19dc933) were committed before the builder that satisfies them, from the independent recounts in `exclusions-courts/`
+(`recount_exclusions_v2.py`, `recount_courts_v2.py`). They add totals T25 to T30, five findings, five gaps and traps X21 to
+X31 (national NX23 to NX33).
+
+**Decided for this layer** (disclosed in the keys and each README; reversible on Alexander's word):
+
+- Excluded individuals are counted, never named, and their SAM Numbers, UEIs and addresses are not carried. HUD's rules let
+  it exclude the people its programs serve, subsidized tenants among them (2 CFR 2424.995(h), 2424.1017), so an individual
+  record cannot be shown to be a business actor. Firms are named as SAM lists them, including a firm SAM files under its
+  owner's name.
+- Court party names are kept only where the organization rule accepts them, and only in the admin edition (each rests on
+  one row of the court file). A docket number is carried only where the first plaintiff is an organization or the United
+  States is the plaintiff.
+- The court file's amount demanded and amount received are never read (the codebook warns against the amount received).
+- A HUD owner or agent name equal to a court defendant or an excluded firm is a shared name only
+  (`shared_detail_not_identity`), admin edition, never counted as the same organization. No official ID ties a SAM firm or
+  a court party to a HUD participant ID.
+
+**Washington v4** (`wa-housing-2026-12-v4`, seal `298293e379823001...`, builder 0.6.0 `969e038e`, supersedes v3):
+12 of 12 shared checks, 129 of 129 items of key v0.5, same seal on a replay from another folder
+(`exclusions-courts/proof/`). Every v3 record, finding, gap, quote, law row, entity and total is in v4 unchanged
+(`wa-v3-to-v4-carry-forward.json`; the one v3 document replaced is the input list). 20 altered copies each fail the item
+aimed at them (`wa-v4-tamper-results.json`, script `scripts/tamper_wa_v4.py`); that run found one real gap in the grader,
+closed by the new item XC_PUBLIC_COURT_NAMES (a court name in the public edition).
+
+**The 51 slices, v3** (`<st>-housing-federal-2026-12-v3`, each superseding its v2 by seal): all pass 12 of 12 checks and
+every item of key v0.6 (120 to 125), with the same seal on replay (`national/proof/national-v3-results.json`, which also
+keeps each slice's first-run result).
+
+**Roll-up v3** (`us-housing-federal-2026-12-v3`, seal `936cbe43f7b4eb3f...`, builder 0.3.0 `5d98d0a6`, pins the 51 v3 slices
+and Washington v4): the builder stops unless the members' exclusions and court records sum to the national files less what
+lies outside them (GU 1, VI 6 and 9 with no state; GU 11, MP 10, VI 29). 12 of 12 checks, 57 of 57 items, same seal on
+replay; 12 altered copies fail and the unaltered copy passes (`national/proof/rollup-v3-tamper-results.json`).
+
+**What the first runs got wrong.** Fourteen slices failed an item on their first run (AR, AZ, CA, CO, CT, DC, FL, GA, HI,
+IL, MA, MO, NJ, PA; the items are kept in `national/proof/national-v3-results.json`), and NV, OH and NY failed on a later
+pass while the screen was being corrected. Every failure was the name screen or a grader item misreading the bundle, never
+the data, and no seal changed in fixing them. The readings, each marked in `housing_xc_checks.py` or
+`exclusions-courts/scripts/make_screen_060.py` with the slice that first showed it: place names, street addresses and
+"attorney general" read as people's names (CT, DC, DE, GA, HI); an excluded owner's name inside a firm name SAM lists (IL,
+MA); a company's court name that holds a common person's name (NJ); court names cut at 30 characters that are the start of
+a housing authority's name (NV, OH); a council's short court name against the bundle's own "the Fair Housing Act" (PA); the
+builder's own description of a stream, and upper-case court names against ordinary prose (FL); a form that is part of an
+organization or property name another record carries (AR, AZ); a company name holding the word "clean" read as the bundle
+calling a record clean (AZ); a shorter form of an accepted court organization's own name (the Oregon pilot). After the last
+fix every slice was graded again with one checker file.
+
+**A correction of my own.** Two comments in `housing_xc_checks.py` and the screen builder quoted real names as examples.
+They were removed before any commit, and the compiled code of each file is byte for byte the same before and after
+(marshal of `compile()`; checker bytecode sha256 `0861302432b1c61c...`). Washington, all 51 slices and Washington's tamper
+run were then graded again with the cleaned file, so every result names `housing_xc_checks.py` `c47d21cb181e`, the file
+committed here. Rule kept from it: no real name is quoted as an example in code, keys or notes.
+
+The screen lists themselves hold names and are scratch: they are built by `make_screen_060.py` from the raw files at check
+time and are never placed or committed. The shared checker used was project files' `check_bundle.py` `98d03219`.

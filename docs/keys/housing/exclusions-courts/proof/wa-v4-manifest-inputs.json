@@ -1,0 +1,300 @@
+{
+ "files": {
+  "DataDictionary-Multifamily-Assisted-Property-Physical-2026.doc": {
+   "bytes": 40448,
+   "retrieved": "2026-12-20",
+   "sha256": "9cb42ffd66493ca302de5089a23ce1018e8713144dfececc1450fb52be98598e",
+   "source": "linked from https://www.huduser.gov/portal/datasets/pis.html",
+   "what": "HUD data dictionary, multifamily inspection scores"
+  },
+  "DataDictionary-Pub-Hsg-Property-2026.doc": {
+   "bytes": 45056,
+   "retrieved": "2026-12-20",
+   "sha256": "dd70a330f45a45d2a858f9016b13a45fe6c7d51ce1135b97fdee2e4a62a10424",
+   "source": "linked from https://www.huduser.gov/portal/datasets/pis.html",
+   "what": "HUD data dictionary, public housing inspection scores"
+  },
+  "LIHTC Data Dictionary 2024.pdf": {
+   "bytes": 89368,
+   "retrieved": "2026-12-20",
+   "sha256": "24563cd784ae770c16d0483ae8b446a50dfb154fbc4b9af307ec39ab4e39a95f",
+   "source": "inside lihtcpub.zip",
+   "what": "HUD LIHTC data dictionary, inside lihtcpub.zip"
+  },
+  "LIHTCPUB.xlsx": {
+   "bytes": 12975834,
+   "retrieved": "2026-12-20",
+   "sha256": "fd0b1775793be2c9c36e2cc045ee7bc616294754d85c6c3045352e9bc83936cd",
+   "source": "inside lihtcpub.zip",
+   "what": "HUD LIHTC database, spreadsheet inside lihtcpub.zip"
+  },
+  "MF-Assistance-Sec8-Contracts1.xlsx": {
+   "bytes": 7110252,
+   "retrieved": "2026-12-20",
+   "sha256": "7417a7fa9dc26944d126cb5d8534790e79e5a271739df5c9534a0703008da544",
+   "source": "https://www.hud.gov/sites/default/files/Housing/documents/mfassistsec8cont1.zip",
+   "what": "HUD Multifamily Assistance and Section 8 Contracts database: contracts (inside mfassistsec8cont1.zip)"
+  },
+  "MF-Properties-with-Assistance-Sec8-Contracts1.xlsx": {
+   "bytes": 11150577,
+   "retrieved": "2026-12-20",
+   "sha256": "183f0955e6851719b0ff423d850c5be12c46264f2e25971e5f313401e5b5021c",
+   "source": "https://www.hud.gov/sites/default/files/Housing/documents/mfassistsec8cont1.zip",
+   "what": "HUD Multifamily Assistance and Section 8 Contracts database: properties (inside mfassistsec8cont1.zip)"
+  },
+  "SAM_Exclusions_Public_Extract_V2_26354.ZIP": {
+   "bytes": 11938417,
+   "retrieved": "2026-12-20",
+   "sha256": "a9e8eabc3a0905c4ed6d850e8fd863c13b8a7b3814db521a5e32e1000ddf8ced",
+   "source": "https://api.sam.gov/data-services/v1/extracts?fileType=EXCLUSION (SAM.gov public exclusions extract V2, daily file 26354; API key not recorded)",
+   "what": "SAM.gov public exclusions extract: every current (Active) exclusion, all agencies"
+  },
+  "cfpb_wa_mortgage.csv": {
+   "bytes": 2681523,
+   "retrieved": "2026-12-20",
+   "sha256": "3a04d1256be2aa3fd4a940b68f43fb30c2ffeedfd69f0af5ea447c0b04c4e055",
+   "source": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?state=WA&product=Mortgage&format=csv&no_aggs=true&size=20000",
+   "what": "CFPB Consumer Complaint Database, state=WA, product=Mortgage, CSV (no narratives)"
+  },
+  "civil_codebook_1988_forward_10252023.pdf": {
+   "bytes": 172315,
+   "retrieved": "2026-12-20",
+   "sha256": "57c1ab722420e3e680fabf02865fca3d49b3939261f380c04ba7873979c81adf",
+   "source": "https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf",
+   "what": "FJC civil codebook (1988 forward, 10/25/2023): district, disposition and judgment tables"
+  },
+  "filter_idb_nos_v2.py": {
+   "bytes": 1719,
+   "retrieved": "2026-12-21",
+   "sha256": "82fae559bfe727c4238f72683a1e3780768508ea7d8d9ec377bee06f1162588c",
+   "source": "housing lane script, atlas docs/keys/housing/exclusions-courts/filter_idb_nos_v2.py",
+   "what": "cuts the FJC civil file to the lines with given nature-of-suit codes, unchanged"
+  },
+  "fjc_idb_civil_nos443.tsv": {
+   "bytes": 6124893,
+   "retrieved": "2026-12-21",
+   "sha256": "133e41ded52c389854f73c4cf9813e93d169937bdd58456a6404d98d6ed0ff8b",
+   "source": "cut from https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip (sha256 ff1b429a6e7ed1d3bae15e917debff529c6ab1a41fe2b7149286cbc938dd4e33, 332,825,766 bytes, read 2026-12-20 23:59 UTC) by filter_idb_nos_v2.py",
+   "what": "Federal Judicial Center Integrated Database, civil cases SY1988 to present: the 32,365 lines with nature of suit 443 (the codebook's 'Civil Rights Accommodations': housing or public accommodation), written unchanged"
+  },
+  "hmda_agg_wa_2024.json": {
+   "bytes": 524,
+   "retrieved": "2026-12-20",
+   "sha256": "7e9355bd4683c688e4fce2246cf4c505d327ebfa7fb3f11cb493c925acd9a0b3",
+   "source": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?states=WA&years=2024&actions_taken=1,2,3,4,5,6,7,8",
+   "what": "HMDA Data Browser aggregations by action taken, WA 2024"
+  },
+  "hmda_agg_wa_2025.json": {
+   "bytes": 527,
+   "retrieved": "2026-12-20",
+   "sha256": "c033057933fea8aac1c215fcee92558f4dc566580f142f4eabde0fc72059406a",
+   "source": "https://ffiec.cfpb.gov/v2/data-browser-api/view/aggregations?states=WA&years=2025&actions_taken=1,2,3,4,5,6,7,8",
+   "what": "HMDA Data Browser aggregations by action taken, WA 2025"
+  },
+  "hmda_filers_wa_2024.json": {
+   "bytes": 75257,
+   "retrieved": "2026-12-20",
+   "sha256": "c71022a4582b82b2af6b11f7752e399a2a20d9362aa01f07bdc1a6c1914817c2",
+   "source": "https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?states=WA&years=2024",
+   "what": "HMDA Data Browser filers, WA 2024"
+  },
+  "hmda_filers_wa_2025.json": {
+   "bytes": 75866,
+   "retrieved": "2026-12-20",
+   "sha256": "73bb366accaa7e44bff94d3f99ce043460e02486887ee9684752464183ae4373",
+   "source": "https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?states=WA&years=2025",
+   "what": "HMDA Data Browser filers, states=WA, years=2025"
+  },
+  "law/ecfr_24cfr5.711_2026-12-01.xml": {
+   "bytes": 17726,
+   "retrieved": "2026-12-20",
+   "sha256": "4aee5a9f0ac6601b48f368052db24346c08791bb9fa1a7baed73ce7239fdbce6",
+   "source": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-24.xml?part=5&section=5.711",
+   "what": "24 CFR 5.711, eCFR point-in-time 2026-12-01"
+  },
+  "law/ecfr_2cfr180_2026-12-01.xml": {
+   "bytes": 116537,
+   "retrieved": "2026-12-21",
+   "sha256": "99ab02d97644f1cf1152097bdf79693ed622bd0b909c4dd75e238dad8f06b802",
+   "source": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-2.xml?part=180",
+   "what": "2 CFR part 180 (OMB governmentwide debarment and suspension), eCFR point in time 2026-12-01"
+  },
+  "law/ecfr_2cfr2424_2026-12-01.xml": {
+   "bytes": 32425,
+   "retrieved": "2026-12-21",
+   "sha256": "8611db7219b2dc9166494e5272ed40d10b2d6593258d0e930922c612d93e81ad",
+   "source": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-2.xml?part=2424",
+   "what": "2 CFR part 2424 (HUD's nonprocurement debarment and suspension), eCFR point in time 2026-12-01"
+  },
+  "law/govinfo_usc42_3613.htm": {
+   "bytes": 6816,
+   "retrieved": "2026-12-21",
+   "sha256": "d36e5b7f40a633c15652b2424de90aaa176435c4f98ec5ba95742fe73ed7857b",
+   "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3613.htm",
+   "what": "42 U.S.C. 3613, enforcement by private persons (2023 edition)"
+  },
+  "law/govinfo_usc42_3614.htm": {
+   "bytes": 6680,
+   "retrieved": "2026-12-21",
+   "sha256": "ff9f17bd87728199625eccbbddbd51c3008967b135c3ad5becf35abb5fd7376c",
+   "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3614.htm",
+   "what": "42 U.S.C. 3614, enforcement by the Attorney General (2023 edition)"
+  },
+  "law/hudoig_2026-oe-0802.pdf": {
+   "bytes": 1286487,
+   "retrieved": "2026-12-20",
+   "sha256": "d70447e1a948d545211207faf6f837b56c247b54ffd260a7578a63e53d9473f8",
+   "source": "https://www.hudoig.gov/sites/default/files/2026-07/2026-oe-0802_508.pdf",
+   "what": "HUD OIG memorandum 2026-OE-0802 (July 24, 2026)"
+  },
+  "law/rcw_36.22.179_dispositions.html": {
+   "bytes": 108841,
+   "retrieved": "2026-12-20",
+   "sha256": "7e3ed7e3aef387bc29dab74493a931808ab9222cf6ce11d87e6d1450a1859621",
+   "source": "https://app.leg.wa.gov/RCW/dispo.aspx?cite=36.22.179",
+   "what": "Disposition page: RCW 36.22.179 repealed by 2023 c 277 s 13"
+  },
+  "law/rcw_59.18.060.html": {
+   "bytes": 121978,
+   "retrieved": "2026-12-19/20",
+   "sha256": "492cb8929e2e830d6a9bd78228b7d4d067bd4acf1b18c6bd9d66615a721b12ab",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.060",
+   "what": "RCW 59.18.060"
+  },
+  "law/rcw_59.18.070.html": {
+   "bytes": 109684,
+   "retrieved": "2026-12-19/20",
+   "sha256": "0713383010897b13f13ffa7e1d2d729ca1c28233b5f0e98ce688fe72ede4fd2c",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.070",
+   "what": "RCW 59.18.070"
+  },
+  "law/rcw_59.18.115.html": {
+   "bytes": 120769,
+   "retrieved": "2026-12-19/20",
+   "sha256": "109e29617eca04bb0a9b9c361ac0484755e341f3b16bac61f0e75eeb7956eb94",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.115",
+   "what": "RCW 59.18.115"
+  },
+  "law/rcw_59.18.367.html": {
+   "bytes": 108232,
+   "retrieved": "2026-12-19/20",
+   "sha256": "7945a31a49748dba2b07d3ee2f6bcb54df70204f399bb2781f8b4ac85f06bd27",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.367",
+   "what": "RCW 59.18.367"
+  },
+  "law/rcw_59.18.640.html": {
+   "bytes": 109346,
+   "retrieved": "2026-12-19/20",
+   "sha256": "280c4bbb3a534f3a760651a2ef7a65000b3bdac0a12626bd66caba98c4fcf58c",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.640",
+   "what": "RCW 59.18.640"
+  },
+  "law/rcw_59.20.060.html": {
+   "bytes": 121339,
+   "retrieved": "2026-12-19/20",
+   "sha256": "6e8fbdfed47e9ba7b8ca6cb81177a06c42e0d027faf93c8bc9790ca379f7650d",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.20.060",
+   "what": "RCW 59.20.060"
+  },
+  "law/rcw_59.30.050.html": {
+   "bytes": 115120,
+   "retrieved": "2026-12-19/20",
+   "sha256": "9b55c68bdb166fa2320040afcb9dd729a60368f17ee13108df5d23f1d22a04b8",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.30.050",
+   "what": "RCW 59.30.050"
+  },
+  "law/rcw_59.30_chapter.html": {
+   "bytes": 158278,
+   "retrieved": "2026-12-20",
+   "sha256": "0fa857b414c2cdee03cebd589b41d02ebde34b434791e4daa06b7fc475e21a3c",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.30&full=true",
+   "what": "Chapter 59.30 RCW, full text (includes 59.30.020, .030, .050)"
+  },
+  "law/rcw_84.14.020.html": {
+   "bytes": 129778,
+   "retrieved": "2026-12-19/20",
+   "sha256": "07a6f0bac482d719664af8384f4b7198a8bd47447e6ccbf54143af2af0ece279",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=84.14.020",
+   "what": "RCW 84.14.020"
+  },
+  "law/rcw_84.14.100.html": {
+   "bytes": 115161,
+   "retrieved": "2026-12-19/20",
+   "sha256": "e9465596443278a59f06990e6af3f7722bef44cae9b9e0b9fddffeb74f87a40c",
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=84.14.100",
+   "what": "RCW 84.14.100"
+  },
+  "lihtcpub.zip": {
+   "bytes": 29421665,
+   "retrieved": "2026-12-20",
+   "sha256": "e07acee706174b276f89596d614ac5699efa9848659e5834fdfb5198fa0a7288",
+   "source": "https://www.huduser.gov/portal/datasets/lihtcpub.zip (linked from lihtc.html)",
+   "what": "HUD LIHTC database zip as downloaded"
+  },
+  "mfassistsec8cont1.zip": {
+   "bytes": 23920700,
+   "retrieved": "2026-12-20",
+   "sha256": "4268396c3292c61204508ffbc9106cceb0daf79540d6006998cc03b1a0dfa218",
+   "source": "https://www.hud.gov/sites/default/files/Housing/documents/mfassistsec8cont1.zip",
+   "what": "HUD MF assistance and Section 8 contracts zip as downloaded"
+  },
+  "multifamily_physical_inspection_scores_04082026.xlsx": {
+   "bytes": 4528370,
+   "retrieved": "2026-12-20",
+   "sha256": "5fa36f980805dfbc66f8d401afb76b87f22c4f690568d9eb30149fcf8f871b73",
+   "source": "linked from https://www.huduser.gov/portal/datasets/pis.html",
+   "what": "HUD multifamily physical inspection scores, file dated 04/08/2026"
+  },
+  "public_housing_physical_inspection_scores_04082026.xlsx": {
+   "bytes": 1075068,
+   "retrieved": "2026-12-20",
+   "sha256": "408775610cd7f7ea097782896ce0d402201527893d7aa82b264b9bf6bfe2c6df",
+   "source": "linked from https://www.huduser.gov/portal/datasets/pis.html",
+   "what": "HUD public housing physical inspection scores, file dated 04/08/2026"
+  },
+  "seattle_code.csv": {
+   "bytes": 117996274,
+   "retrieved": "2026-12-20",
+   "sha256": "def0959312d4732b972a0f243e13ca13a7515f3071aa07c62301f085996a013b",
+   "source": "https://data.seattle.gov/resource/ez4a-iug7.csv",
+   "what": "Seattle Code Complaints and Violations (dataset ez4a-iug7), all rows via the SODA endpoint, paged by :id"
+  },
+  "seattle_rrio.csv": {
+   "bytes": 9640359,
+   "retrieved": "2026-12-20",
+   "sha256": "a3f48a094dcdabb26a86c924a8fc537dfb3c48e9b51455590049806851d26143",
+   "source": "https://data.seattle.gov/resource/j2xh-c7vt.csv",
+   "what": "Seattle Rental Property Registration (dataset j2xh-c7vt), all rows via the SODA endpoint, paged by :id"
+  },
+  "usa_WA19Q001002_all_years.json": {
+   "bytes": 11745,
+   "retrieved": "2026-12-20",
+   "sha256": "b5e71cdbc8ac57c5fd74e3f75e0179d86c22918b5fd60dce5e672ce995f139b8",
+   "source": "https://api.usaspending.gov/api/v2/search/spending_by_award/ + /api/v2/transactions/",
+   "what": "USAspending awards for contract WA19Q001002, all years, and each award's transactions"
+  },
+  "usa_contracts_pull.py": {
+   "bytes": 1450,
+   "retrieved": "2026-12-20",
+   "sha256": "9a425bc0276c06743d60b6ad4a7e7455567f2fcd7a3d9efe352b75089eff7480",
+   "source": "(this folder)",
+   "what": "The script that made usa_wa_contract_awards.jsonl"
+  },
+  "usa_wa_contract_awards.jsonl": {
+   "bytes": 185234,
+   "retrieved": "2026-12-20",
+   "sha256": "0b68bdbd9bc69889f568554fc40784d6cd77bc77af2e5a4a89ed7f8a6721c4b3",
+   "source": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+   "what": "USAspending spending_by_award results: keyword = each of the 446 WA contract numbers, award types 06/10 and 02-05, time period 2024-10-01..2025-09-30 (made by usa_contracts_pull.py)"
+  },
+  "wa_ag_all.csv": {
+   "bytes": 61152305,
+   "retrieved": "2026-12-20",
+   "sha256": "bb1df3c210fe0d0e68ce674de33239c8e996fb35109e3d51982fc3c2c99a4337",
+   "source": "https://data.wa.gov/resource/gpri-47xz.csv",
+   "what": "WA Attorney General Consumer Complaints (dataset gpri-47xz), all 290,937 rows, paged by :id"
+  }
+ },
+ "folder": "housing-lane/wa-2026-12-v1/inputs (34 files) and housing-lane/exclusions-courts-2026-12/inputs (8 files)",
+ "note": "seattle_code.csv and wa_ag_all.csv are stored gzipped (.gz); sha256 is of the uncompressed file. Gunzip before running the recount. The 8 files added for the exclusions and federal-court layer (2026-12-21) are stored in housing-lane/exclusions-courts-2026-12/inputs; the full court file cv88on_0.zip is not stored (333 MB): its address, sha256 and the cut script are given, so the cut can be made again."
+}

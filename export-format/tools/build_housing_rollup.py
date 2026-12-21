@@ -18,16 +18,20 @@ What it does:
   - carries no property, owner or complaint rows, so nothing is counted twice beside the slices; runs no finding definition.
 Nothing here is a score or a ranking; nothing is put in order by its count. Unknown is never written as zero.
 """
-import collections, hashlib, json, os, re, sys
+import collections, csv, hashlib, io, json, os, re, subprocess, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bundle_core as core
 from bundle_core import Bundle, BuildError, S
 from python_calamine import CalamineWorkbook
 
-VERSION = '0.2.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
+VERSION = '0.3.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
 # 0.2.0 (2026-12-20, national key v0.3): the manifest names the roll-up it supersedes (key rollup.supersedes), the title names the edition,
 # Washington's folder comes from the key, and the synopsis lead says the readable edition prints its codes small and grey (v24 layout)
+# 0.3.0 (2026-12-21, national key v0.6): HUD exclusions (SAM.gov public extract) and nature-of-suit 443 court records (FJC Integrated Database)
+# are counted on the same files every slice pinned; the sums of T25 and T27 over the members must equal the national counts less what lies
+# outside the members, or the build stops. The district table is read from the codebook PDF itself, as the slices read it. The edition word in
+# the title comes from the key's folder. Still no names of any kind: the roll-up carries no exclusion or court rows.
 _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
@@ -92,13 +96,19 @@ summ = lambda tid, f=lambda x: x['value']: sum(f(MT[s][tid]) for s in MEMBERS)
 SUP = KEY['rollup'].get('supersedes')
 if SUP and not re.fullmatch(r'us-housing-federal-2026-12-v\d+ \(seal [0-9a-f]{64}\)', SUP):
     raise BuildError('rollup.supersedes in the key is not "<folder> (seal <sha256>)"')
-ED = ', second version' if SUP else ''
-b = Bundle(f'Housing, United States roll-up of the federal slices{ED} (HUD, USAspending, CFPB national files)', os.path.abspath(__file__),
+_ed = re.fullmatch(r'us-housing-federal-2026-12-v(\d+)', KEY['rollup']['folder'])
+if not _ed:
+    raise BuildError('rollup.folder in the key is not us-housing-federal-2026-12-v<n>')
+ED = {1: '', 2: ', second version', 3: ', third version', 4: ', fourth version'}[int(_ed.group(1))]
+if bool(SUP) != (int(_ed.group(1)) > 1):
+    raise BuildError('the key names a superseded roll-up for a first edition, or none for a later one')
+b = Bundle(f'Housing, United States roll-up of the federal slices{ED} (HUD, USAspending, CFPB, SAM.gov, federal courts national files)', os.path.abspath(__file__),
            'export.bundle_builder.housing_federal_rollup', VERSION,
            {'domain': 'housing', 'files': 'national federal files only', 'pins': "one sealed slice per jurisdiction, and Washington's own bundle for Washington",
             'answer_key': ANSWER_KEY_ARG})
 PARTY = {'hud': 'U.S. Department of Housing and Urban Development', 'huduser': 'U.S. Department of Housing and Urban Development (HUD User)',
-         'usa': 'U.S. Department of the Treasury, USAspending.gov API', 'cfpb': 'Consumer Financial Protection Bureau', 'lane': 'Housing lane (this project)'}
+         'usa': 'U.S. Department of the Treasury, USAspending.gov API', 'cfpb': 'Consumer Financial Protection Bureau', 'lane': 'Housing lane (this project)',
+         'gsa': 'U.S. General Services Administration (SAM.gov)', 'fjc': 'Federal Judicial Center'}
 DOCS = [('mfprops', 'MF-Properties-with-Assistance-Sec8-Contracts1.xlsx', 'hud_release_file', 'hud'),
         ('mfcons', 'MF-Assistance-Sec8-Contracts1.xlsx', 'hud_release_file', 'hud'),
         ('mfinsp', 'multifamily_physical_inspection_scores_04082026.xlsx', 'hud_release_file', 'huduser'),
@@ -106,7 +116,10 @@ DOCS = [('mfprops', 'MF-Properties-with-Assistance-Sec8-Contracts1.xlsx', 'hud_r
         ('lihtc', 'LIHTCPUB.xlsx', 'hud_release_file', 'huduser'),
         ('usa', 'usa_fy25_pbra_programs.jsonl', 'api_read', 'usa'),
         ('usapull', 'pull_usa_programs.py', 'lane_pull_script', 'lane'),
-        ('cfpb', 'cfpb_mortgage_aggs.json', 'api_read', 'cfpb')]
+        ('cfpb', 'cfpb_mortgage_aggs.json', 'api_read', 'cfpb'),
+        ('sam', 'SAM_Exclusions_Public_Extract_V2_26354.ZIP', 'federal_release_file', 'gsa'),
+        ('fjc', 'fjc_idb_civil_nos443.tsv', 'federal_release_file', 'fjc'), ('fjccut', 'filter_idb_nos_v2.py', 'lane_pull_script', 'lane'),
+        ('fjccode', 'civil_codebook_1988_forward_10252023.pdf', 'fjc_data_dictionary', 'fjc')]
 if sorted(f for _, f, _, _ in DOCS) != sorted(M):
     raise BuildError('documents differ from the inputs manifest: ' + str(sorted(set(M) ^ {f for _, f, _, _ in DOCS})))
 for key, f, dt, party in DOCS:
@@ -174,15 +187,66 @@ cf_out = {s: v for s, v in sorted(cf_b.items()) if s not in MEMBERS}
 cf_blank = cf_tot - sum(cf_b.values())
 cf_updated = cf['_meta']['last_updated']
 
+# HUD exclusions on SAM.gov's public extract, placed by the record's own State / Province, as each slice places them (T25)
+with zipfile.ZipFile(P('SAM_Exclusions_Public_Extract_V2_26354.ZIP')) as _z:
+    if len(_z.namelist()) != 1:
+        raise BuildError('the SAM extract zip should hold one file')
+    sam_rows = list(csv.DictReader(io.StringIO(_z.read(_z.namelist()[0]).decode('utf-8'), newline='')))
+if any(r['Record Status'] != 'Active' for r in sam_rows):
+    raise BuildError('the SAM public extract holds a row whose Record Status is not Active')
+sam_hud = [r for r in sam_rows if r['Excluding Agency'] == 'HUD']
+sam_in = sum(1 for r in sam_hud if r['State / Province'] in MEMBERS)
+sam_out = dict(sorted(collections.Counter(r['State / Province'] for r in sam_hud if r['State / Province'] and r['State / Province'] not in MEMBERS).items()))
+sam_blank = [r for r in sam_hud if not r['State / Province']]
+sam_blank_cty = dict(sorted(collections.Counter(r['Country'] or '(blank)' for r in sam_blank).items()))
+# nature-of-suit 443 records of the FJC Integrated Database, placed by district; the district table is read from the codebook PDF itself (T27)
+_cb_raw = subprocess.run(['pdftotext', '-layout', P('civil_codebook_1988_forward_10252023.pdf'), '-'], capture_output=True, check=True).stdout.decode('utf-8')
+_a = _cb_raw.index('DISTRICT\n(DISTRICT)')
+DIST = {}
+for _ln in _cb_raw[_a:_cb_raw.index('OFFICE\n(OFFICE)', _a)].split('\n'):
+    for _c, _n in re.findall(r'(?:^|\s)([0-9][0-9A-Z]|7-)\s+-\s+(.+?)(?=\s{2,}(?:[0-9][0-9A-Z]|7-)\s+-\s|\s*$)', _ln):
+        DIST[_c] = _n.strip()
+_byname = {v: k for k, v in NAMES.items()}
+_byname.update({'Virgin Islands': 'VI', 'Guam': 'GU', 'Northern Mariana Islands': 'MP'})
+if len(DIST) != 94 or any(v.split(' - ')[0] not in _byname for v in DIST.values()):
+    raise BuildError(f'the codebook district table read {len(DIST)} codes, or a district name maps to no jurisdiction')
+DIST_ST = {c: _byname[v.split(' - ')[0]] for c, v in DIST.items()}
+_lines = open(P('fjc_idb_civil_nos443.tsv'), encoding='utf-8', newline='').read().split('\n')
+_h = _lines[0].rstrip('\r').split('\t')
+fjc_by, fjc_dk, fjc_ids = collections.Counter(), set(), set()
+for _ln in _lines[1:]:
+    if not _ln:
+        continue
+    _raw = _ln.rstrip('\r')
+    _p = _raw.split('\t')
+    if len(_p) != len(_h):   # a few names hold a tab inside double quotes
+        _p = next(csv.reader([_raw], delimiter='\t', quotechar='"'))
+    if len(_p) != len(_h):
+        raise BuildError('a court file line does not split into the header columns')
+    r = dict(zip(_h, _p))
+    if r['NOS'] != '443' or r['DISTRICT'] not in DIST_ST:
+        raise BuildError('a court file line is not a 443 record with a known district')
+    fjc_ids.add(hashlib.sha256(_raw.encode('utf-8')).hexdigest()[:16])
+    fjc_by[DIST_ST[r['DISTRICT']]] += 1
+    fjc_dk.add((r['DISTRICT'], r['OFFICE'], r['DOCKET']))
+fjc_nat = sum(fjc_by.values())
+if len(fjc_ids) != fjc_nat:
+    raise BuildError('two court file lines are identical')
+fjc_in = sum(v for s, v in fjc_by.items() if s in MEMBERS)
+fjc_out = {s: v for s, v in sorted(fjc_by.items()) if s not in MEMBERS}
+
 # ── every sum over the members must equal the same count on the national file ──────────────────────
 checks = [('T01 properties', summ('T01'), len(p_in)), ('T03 contracts', summ('T03'), len(c_in)), ('T07 multifamily inspections', summ('T07'), mf_in),
           ('T10 public housing inspections', summ('T10'), ph_in), ('T15 tax-credit projects', summ('T15'), li_in),
-          ('T11 award records', summ('T11', lambda x: x['split']['award_records']), cls['in']), ('T22 CFPB complaints', summ('T22'), cf_in)]
+          ('T11 award records', summ('T11', lambda x: x['split']['award_records']), cls['in']), ('T22 CFPB complaints', summ('T22'), cf_in),
+          ('T25 HUD exclusions', summ('T25'), sam_in), ('T27 443 court records', summ('T27'), fjc_in)]
 bad = [f'{w}: members {a} vs national file {c}' for w, a, c in checks if a != c]
 if bad:
     raise BuildError('sum over the members differs from the national file: ' + '; '.join(bad))
 if len(p_in) + sum(p_out.values()) != len(pstate) or len(c_in) + sum(c_out.values()) != len(cstate):
     raise BuildError('properties or contracts do not add up to the national file')
+if sam_in + sum(sam_out.values()) + len(sam_blank) != len(sam_hud) or fjc_in + sum(fjc_out.values()) != fjc_nat:
+    raise BuildError('HUD exclusions or court records do not add up to the national file')
 l30 = {s: MT[s]['T13']['value'] for s in MEMBERS if MT[s]['T13']['value']}
 
 # ── totals ─────────────────────────────────────────────────────────────────────────────────────
@@ -218,6 +282,17 @@ b.totals[-1]['index_last_updated'] = cf_updated
 T('U09', "Member properties with a Section 8 contract whose HUD published score is 30 or less: in all / jurisdictions with one", [sum(l30.values()), len(l30)],
   'properties (HUD property_id); jurisdictions', 'sum of T13 over the members; each slice lists its own, with the federal money dated after the inspection', ['mfinsp', 'mfprops'])
 b.totals[-1]['by_jurisdiction'] = l30
+T('U10', "HUD exclusions on SAM.gov's current exclusion list: national / in the members / outside the members / with no state",
+  [len(sam_hud), sam_in, sum(sam_out.values()), len(sam_blank)], 'exclusion records (SAM Number)',
+  "rows of the SAM public extract where Excluding Agency is HUD, placed by the record's own State / Province (the address on the record, not where any conduct "
+  "took place); counted only, never named here", ['sam'])
+b.totals[-1]['outside_by_sam_state'] = sam_out
+b.totals[-1]['no_state_by_country'] = sam_blank_cty
+T('U11', "Federal civil case records coded nature of suit 443 (the codebook's 'Civil Rights Accommodations'): national / in the members' districts / in districts outside the members",
+  [fjc_nat, fjc_in, sum(fjc_out.values())], 'case records (FJC row)',
+  "DISTRICT of the line, read against the codebook's own district table; a reopened case is a second record", ['fjc', 'fjccut', 'fjccode'])
+b.totals[-1]['outside_by_district_state'] = fjc_out
+b.totals[-1]['distinct_dockets_national'] = len(fjc_dk)
 
 # ── gaps ───────────────────────────────────────────────────────────────────────────────────────
 G = {}
@@ -239,6 +314,13 @@ G['state'] = b.gap('source_not_yet_sourced', 'State and city records (county par
                    'city rental registries and code records, state housing law, eviction filings) are sourced only for Washington so far; each other slice names them as its own gaps, never as zero',
                    "the spine is land and owners; the national files cover only the HUD and tax-credit overlay, federal awards and mortgage complaints",
                    ['market-rate owners and sales', 'manufactured-home communities', 'city registries and code records', 'evictions'], "each state's own offices")
+G['samout'] = b.gap('scope_limit', "HUD exclusions outside the 52 members: " + ', '.join(f'{s} {v}' for s, v in sam_out.items()) + f" by SAM's state, and {len(sam_blank)} with a blank state "
+                     f"(country {', '.join(f'{c} {v}' for c, v in sam_blank_cty.items())})",
+                     "a slice holds the HUD exclusions whose record gives its own state; a record with no state is placed in none, even when its country is Puerto Rico",
+                     ['territory views of HUD exclusions', 'exclusions whose record gives no state'], 'the SAM.gov public exclusions extract')
+G['fjcout'] = b.gap('scope_limit', "443 court records in districts outside the 52 members: " + ', '.join(f'{s} {v}' for s, v in fjc_out.items()),
+                    "a slice holds the records of its own federal districts; the territorial courts are not yet a slice",
+                    ['territory views of federal civil rights accommodation cases'], 'the FJC Integrated Database civil file')
 GI = lambda k: f'[G:{S(G[k])}]'
 
 # ── reports ────────────────────────────────────────────────────────────────────────────────────
@@ -253,7 +335,9 @@ r00 = ['# United States housing: what the national files show', '',
        f"- It carries no property, owner or complaint rows of its own, so nothing is counted twice beside the slices. It counts what no slice holds. {GI('terr')}", '',
        '## Sources', '',
        f"- The same national files every slice pinned: HUD's Section 8 property and contract files, HUD's published inspection scores, HUD's tax-credit database, "
-       f"USAspending award records for four HUD rent assistance programs, and the CFPB complaint database. {DI('mfprops')} {DI('usa')} {DI('cfpb')}", '',
+       f"USAspending award records for four HUD rent assistance programs, and the CFPB complaint database. {DI('mfprops')} {DI('usa')} {DI('cfpb')}",
+       f"- SAM.gov's public list of current exclusions, and the federal courts' own case database (the Federal Judicial Center's civil file, cut to nature of suit 443, "
+       f"with the codebook that names its districts). {DI('sam')} {DI('fjc')} {DI('fjccode')}", '',
        '## Method', '',
        f"- Each bundle is pinned by its seal, and a bundle's totals are read only when its own fingerprint list matches. Every sum over the {len(MEMBERS)} bundles was checked against the same count "
        f"on the national file, and they agree. {DI('mfprops')} {DI('mfcons')}",
@@ -269,11 +353,18 @@ r00 = ['# United States housing: what the national files show', '',
        f"- USAspending lists {n(TV['U07']['value'][0])} award records for the four programs with an action dated between October 1, 2024 and September 30, 2025. {n(TV['U07']['value'][1])} tie to a contract at a member property by contract number; "
        f"{n(sum(TV['U07']['held_by_no_slice'].values()))} tie to no HUD contract by that rule and stay out of every slice. {DI('usa')} {GI('awards')}",
        f"- The CFPB lists {n(TV['U08']['value'][0])} mortgage complaints. {n(TV['U08']['value'][1])} are about the {len(MEMBERS)} members; the other {n(TV['U08']['value'][2])} are from territories, "
-       f"military addresses or have no state. {DI('cfpb')} {GI('cfpb')}", '',
+       f"military addresses or have no state. {DI('cfpb')} {GI('cfpb')}",
+       f"- SAM.gov lists {n(TV['U10']['value'][0])} current exclusions made by HUD. {n(TV['U10']['value'][1])} give one of the {len(MEMBERS)} members as their state; "
+       f"{TV['U10']['value'][2]} give a territory and {TV['U10']['value'][3]} give no state. Each slice counts its own and names only firms; people are counted, never named. {DI('sam')} {GI('samout')}",
+       f"- The federal courts' file holds {n(TV['U11']['value'][0])} civil case records coded 443, civil rights accommodations, which holds housing and "
+       f"public accommodation claims together, in {n(TV['U11']['distinct_dockets_national'])} dockets. {n(TV['U11']['value'][1])} are in the members' districts and {TV['U11']['value'][2]} in the territorial courts. "
+       f"A case filed is an allegation until its outcome says otherwise. {DI('fjc')} {DI('fjccode')} {GI('fjcout')}", '',
        '## What these files cannot show', '',
        f"- For every state but Washington, county parcels and sales, business and manufactured-home registries, attorney general complaints, city rental registries and code records, "
        f"state housing law and eviction filings are not yet sourced. Each slice lists them as missing, never as zero. {GI('state')}",
-       f"- The deficiencies behind HUD's published scores and what HUD did after a low score are not in the national files. {DI('mfinsp')}"]
+       f"- The deficiencies behind HUD's published scores and what HUD did after a low score are not in the national files. {DI('mfinsp')}",
+       f"- The exclusion list shows only exclusions in force today; ended ones are not on it. The court file cuts party names at 30 characters, and the amount received "
+       f"is never read, because the codebook advises against using it. {DI('sam')} {DI('fjccode')}"]
 tline = lambda x: (f"- {x['id']}. {x['what']}: {core.fmtv(x['value'])} {x['count_unit']}. Rule: {x['rule']}. "
                    + ''.join(f" {k.replace('_', ' ')}: {json.dumps(x[k], ensure_ascii=False, sort_keys=True)}." for k in sorted(x) if k not in ('id', 'what', 'value', 'count_unit', 'rule', 'doc_ids'))
                    + ' ' + ' '.join(f'[D:{S(d)}]' for d in x['doc_ids']))
