@@ -1,0 +1,16 @@
+Tamper test, version 2 editions, key v0.3.1, 2026-12-21. Six copies altered on purpose and resealed; the other six are the real builds.
+1 prescriber: one row's key value edited. 2 exclusions: one row dropped. 3 provider-number: one row replaced by a duplicate of another.
+4 ownership: carry_forward.json changed to claim no row was dropped. 5 money: one word removed from the slice reading (first attempt changed nothing because the word was not in the text; redone). 6 real-estate: supersedes seal changed.
+Grader output:
+us-cross-section-directory-2026-12-v2 PASS []
+us-cross-section-exclusions-2026-12-v2 FAIL ['T07_rows_identical', 'T10_each_source_row_once', '03_rows_recomputed', '04_visibility_recomputed', 'cover_seal', '10_carry_forward']
+us-cross-section-management-agent-2026-12-v2 PASS []
+us-cross-section-money-2026-12-v2 FAIL ['cover_seal', '09_readings']
+us-cross-section-money-influence-2026-12-v2 PASS []
+us-cross-section-ownership-2026-12-v2 FAIL ['cover_seal', '10_carry_forward']
+us-cross-section-prescriber-2026-12-v2 FAIL ['T07_rows_identical', 'cover_seal', '10_carry_forward']
+us-cross-section-provider-number-2026-12-v2 FAIL ['T10_each_source_row_once', 'cover_seal', '10_carry_forward']
+us-cross-section-real-estate-2026-12-v2 FAIL ['cover_seal', '11_supersedes']
+us-cross-section-regulator-deadlines-2026-12-v2 PASS []
+us-cross-section-residential-support-2026-12-v2 PASS []
+us-cross-section-shared-address-2026-12-v2 PASS []
