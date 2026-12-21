@@ -1,9 +1,9 @@
 {
  "date": "2026-12-21",
  "key": "US_CROSS_SECTION_EDITIONS_KEY v0.4",
- "caught": 8,
- "of": 8,
- "note": "Test 3 first stopped the grader with an error (an index entry the slices do not support) instead of failing its checks; the grader was corrected to fail cleanly, and the test rerun. 'cover_seal' fails in the re-sealed copies because the PDFs still print the original seal.",
+ "caught": 10,
+ "of": 10,
+ "note": "Test 3 first stopped the grader with an error (an index entry the slices do not support) instead of failing its checks; the grader was corrected to fail cleanly, and the test rerun. 'cover_seal' fails in the re-sealed copies because the PDFs still print the original seal. After review of PR 187 (two findings, both reproduced on real editions as tests 9 and 10, which the checker passed before the fix): the checker now reads each index entry's names and values from that entry's own text only, and matches the admin spreadsheet's public rows to the index one for one. All ten tests were rerun with the corrected checker; these are those results. No key item changed and no edition file changed.",
  "tests": [
   {
    "test": 1,
@@ -25,6 +25,7 @@
    "caught": true,
    "failed_checks": [
     "12_index_is_the_public_party_rows",
+    "14_every_entry_printed",
     "15_admin_spreadsheet",
     "15_public_spreadsheet",
     "cover_seal"
@@ -94,11 +95,32 @@
    "failed_checks": [
     "12_index_is_the_public_party_rows",
     "13_counts_equal_key",
+    "14_every_entry_printed",
     "15_admin_spreadsheet",
     "15_public_spreadsheet",
     "T13_section_B_one_line_per_row",
     "cover_seal"
    ]
+  },
+  {
+   "test": 9,
+   "altered": "prescriber: PDFs printed without one value of one entry (CMS record type \"Reassignment\" of NPI 1679821334); the next entry prints the same value (bundle untouched)",
+   "edition": "us-cross-section-prescriber-2026-12-v3",
+   "caught": true,
+   "failed_checks": [
+    "14_every_entry_printed"
+   ],
+   "passed_the_checker_before_the_review_fix": true
+  },
+  {
+   "test": 10,
+   "altered": "exclusions: the admin spreadsheet repeats one public row and leaves another out",
+   "edition": "us-cross-section-exclusions-2026-12-v3",
+   "caught": true,
+   "failed_checks": [
+    "15_admin_spreadsheet"
+   ],
+   "passed_the_checker_before_the_review_fix": true
   }
  ]
 }

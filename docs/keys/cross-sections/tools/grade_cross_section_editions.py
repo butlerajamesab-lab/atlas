@@ -192,27 +192,38 @@ for sp, ed in sorted(key['editions'].items()):
         R['13_counts_equal_key'] = (len(A), sum(len(v) for _, v in A), len(Bs), len(C), sum(len(v) for _, v in C)) == tuple((want_s.get(k) or 0) for k in ('section_A_ids', 'section_A_rows', 'section_B_rows', 'section_C_ids', 'section_C_rows')) \
             and (not exp or (idl(A), idl(C)) == (want_s['section_A_ids_sha256'], want_s['section_C_ids_sha256']))
         R['T13_section_B_one_line_per_row'] = all(len(v) == 1 for _, v in Bs)
-        # -14, T15, T16: every entry is printed, in order, with its names before its ID and its values after it
+        # -14, T15, T16: every entry is printed, in order, with its names before its ID and its values after it.
+        # Each check reads that entry's own text only: the heading is the text that ends at the entry's ID, exactly as long as
+        # the entry's own names, and the values are read from the ID to the start of the next entry's heading (review of PR 187).
         def walk(text):
-            N_ = ns(text); pos = []; cur = 0; missing = 0
+            N_ = ns(text); pos = []; toks = []; cur = 0; missing = 0
             for k, v in ents:
-                tok = ns(f"[{v[0]['key_system']}:{v[0]['key_value']}]"); i = N_.find(tok, cur)
+                tok = ns(f"[{v[0]['key_system']}:{v[0]['key_value']}]"); i = N_.find(tok, cur); toks.append(tok)
                 if i < 0: missing += 1; pos.append(None); continue
                 pos.append(i); cur = i + len(tok)
-            bad = 0; prev_end = 0
+            heads = []
+            for k, v in ents:
+                nm_ = sorted({x['name_as_listed'] for x in v if x['name_as_listed']})
+                if k[0] == 'B': hb = [ns(v[0]['name_as_listed']), ns('named in the record of'), ns(v[0]['entity_name_as_listed'] or '(no name in slice)')]; hl = sum(map(len, hb))
+                elif nm_: hb = [ns(t) for t in nm_]; hl = sum(map(len, hb)) + len(hb) - 1     # the names of one ID are printed with one mark between them
+                else: hb = [ns('the rows list no name for this ID')]; hl = len(hb[0])
+                heads.append((hb, hl, bool(nm_)))
+            nxt = [None] * len(ents); j = None
+            for n_ in range(len(ents) - 1, -1, -1):
+                nxt[n_] = j
+                if pos[n_] is not None: j = n_
+            bad = 0
             for n_, (k, v) in enumerate(ents):
                 if pos[n_] is None: continue
-                nxt = next((p_ for p_ in pos[n_ + 1:n_ + 50] if p_ is not None), len(N_))
-                before = N_[prev_end:pos[n_]]; after = N_[pos[n_]:nxt + 2000]
-                nm_ = {x['name_as_listed'] for x in v if x['name_as_listed']}
-                want_b = {ns(t) for t in nm_} if nm_ else {ns('the rows list no name for this ID')}
+                hb, hl, named = heads[n_]; a0 = pos[n_] + len(toks[n_])
                 want_a = {ns(dd[1] if dd[0] == 'CMS flag' else dd[3]) for x in v for dd in x['details'] if dd[2] == 'pdf'}
-                fac = {ns(x['entity_name_as_listed'] or '') for x in v}
-                if k[0] == 'B': want_b |= fac      # a Section B line names the facility before the facility's own number
-                else: want_a |= fac                # Sections A and C list each facility under the ID
-                if not nm_: want_a |= {ns(val) for x in v for val in x['source_name_fields'].values()}
-                if not all(t in before for t in want_b) or not all(t in after for t in want_a): bad += 1
-                prev_end = pos[n_]
+                if k[0] != 'B': want_a |= {ns(x['entity_name_as_listed'] or '') for x in v}     # Sections A and C list each facility under the ID
+                if not named: want_a |= {ns(val) for x in v for val in x['source_name_fields'].values()}
+                if nxt[n_] is not None: end = pos[nxt[n_]] - heads[nxt[n_]][1]
+                else:   # the last entry: no later heading bounds it, so read no further than its own text can run
+                    end = a0 + 2 * sum(len(ns(' '.join(str(c) for dd in x['details'] for c in dd))) + len(ns(x['entity_name_as_listed'] or '')) + len(ns(' '.join(x['source_name_fields'].values()))) + 80 for x in v)
+                before = N_[max(0, pos[n_] - hl):pos[n_]]; after = N_[a0:max(a0, end)]
+                if not all(t in before for t in hb) or not all(t in after for t in want_a): bad += 1
             return missing, bad
         if IDX:
             wp = walk(pub); wa = walk(adm) if not vol_files else wp
@@ -237,7 +248,8 @@ for sp, ed in sorted(key['editions'].items()):
             R['15_public_spreadsheet'] = len(cp) == len(IDX) and collections.Counter((c['slice_folder'], c['spine_row_id']) for c in cp) == got and all(row_ok(c, by[(c['slice_folder'], c['spine_row_id'])]) for c in cp)
             adm_rows = {(x['folder'], x['row']['spine_row_id']): x['row'] for x in rows if x['row']['visibility'] == 'admin'}
             ca_pub = [c for c in ca if c['visibility'] == 'public']; ca_adm = [c for c in ca if c['visibility'] == 'admin']
-            R['15_admin_spreadsheet'] = len(ca_pub) == len(IDX) and all(row_ok(c, by[(c['slice_folder'], c['spine_row_id'])]) for c in ca_pub) \
+            R['15_admin_spreadsheet'] = len(ca_pub) == len(IDX) and collections.Counter((c['slice_folder'], c['spine_row_id']) for c in ca_pub) == got \
+                and all(row_ok(c, by[(c['slice_folder'], c['spine_row_id'])]) for c in ca_pub) \
                 and collections.Counter((c['slice_folder'], c['spine_row_id']) for c in ca_adm) == collections.Counter(adm_rows.keys()) \
                 and all(c['name_as_listed'] == (adm_rows[(c['slice_folder'], c['spine_row_id'])].get('name_as_listed') or '') and c['section'] == 'admin' for c in ca_adm)
             R['T14_public_spreadsheet_has_no_admin_row'] = not any((c['slice_folder'], c['spine_row_id']) in adm_rows for c in cp)

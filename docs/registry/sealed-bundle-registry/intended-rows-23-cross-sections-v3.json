@@ -1,0 +1,130 @@
+{
+ "v3_rows": [
+  {
+   "bundle_name": "us-cross-section-directory-2026-12-v3",
+   "seal": "dc0aeeb62e18d3772220f21016f7647c92fb5deca01ec027361ff1f86e324558",
+   "file_count": 18,
+   "total_bytes": 1793709,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-directory-2026-12-v2",
+   "supersedes_seal": "7cb9f9ef61d9cb909f5a8fdc02e53be54bb90fea169bfcf8c8b1a50a544dd0ad"
+  },
+  {
+   "bundle_name": "us-cross-section-exclusions-2026-12-v3",
+   "seal": "d053098d01c99962449e5c556de5ed151540267af015745f00d8f962b043d2f0",
+   "file_count": 20,
+   "total_bytes": 1519205,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-exclusions-2026-12-v2",
+   "supersedes_seal": "79a7d638cb9f41ee1503e1d334aec394decfbbeb725de2073d42c4a58c450655"
+  },
+  {
+   "bundle_name": "us-cross-section-management-agent-2026-12-v3",
+   "seal": "87113009c7ddb7a455719037cf034ca2a3aa465b0625bf087285a15c58baf268",
+   "file_count": 21,
+   "total_bytes": 27718901,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-management-agent-2026-12-v2",
+   "supersedes_seal": "8a874d21e18962dd58869d6712208bc0791940e581f465892f875d363e2c0907"
+  },
+  {
+   "bundle_name": "us-cross-section-money-2026-12-v3",
+   "seal": "d87cc1b652c6949574c57b6beb18acd53226d425f84a9727e623b7ce65a23b18",
+   "file_count": 18,
+   "total_bytes": 4884560,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-money-2026-12-v2",
+   "supersedes_seal": "7987baf193fbece270fc60bb1efe9a2da7ebe2244360385efa0c5a6e9db93a9e"
+  },
+  {
+   "bundle_name": "us-cross-section-money-influence-2026-12-v3",
+   "seal": "860eb7f860805c20e3709cfc39be379cceb2522f0341eacad4c41ff32d16cfad",
+   "file_count": 20,
+   "total_bytes": 2696440,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-money-influence-2026-12-v2",
+   "supersedes_seal": "8edcf0700c3052db7c79c23575971c4c1aeb575d219ecef4ef3b3c9cf6cc911f"
+  },
+  {
+   "bundle_name": "us-cross-section-ownership-2026-12-v3",
+   "seal": "d24d352da38a48390045b7a0050f57b781f9b1907838cceb255133576c5b3039",
+   "file_count": 32,
+   "total_bytes": 205245844,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-ownership-2026-12-v2",
+   "supersedes_seal": "e95a7ab6c4c67c8fb078ba662e70db7b7914b32641fdf138d42160ce57709c84"
+  },
+  {
+   "bundle_name": "us-cross-section-prescriber-2026-12-v3",
+   "seal": "613fa1cee61e86d181505fef1429e8f6775f34145092c496c941711b8ce02c22",
+   "file_count": 20,
+   "total_bytes": 1966401,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-prescriber-2026-12-v2",
+   "supersedes_seal": "116947f7acecf87551917f9bcd50a5c690a43353e33d07d34951d9a46122e5a0"
+  },
+  {
+   "bundle_name": "us-cross-section-provider-number-2026-12-v3",
+   "seal": "e9952a9fd91cb55d84cb248772ca0e86e2e748de19f56f626e56dda1ac64da26",
+   "file_count": 20,
+   "total_bytes": 3873995,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-provider-number-2026-12-v2",
+   "supersedes_seal": "a9f41a7fcc19b0933c516e9a257c82af40a342d79640aec3bf6dd46c3d5ebb5d"
+  },
+  {
+   "bundle_name": "us-cross-section-real-estate-2026-12-v3",
+   "seal": "7ceb3446b4db070de528aa9f366cbfc244a1cbf7eb1f14b622f03a39d623bfca",
+   "file_count": 21,
+   "total_bytes": 13878439,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-real-estate-2026-12-v2",
+   "supersedes_seal": "468501eddad97a35c028ee10e28eb94b2b9d1aeaaa50c1715a8c59244ae009a1"
+  },
+  {
+   "bundle_name": "us-cross-section-regulator-deadlines-2026-12-v3",
+   "seal": "8179f75fa4a637dce1299b25cd22acbb5b8e0fe234783e9f11356d497806f004",
+   "file_count": 18,
+   "total_bytes": 3814743,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "supersedes_seal": "21c466b86c8724c36d542b45b6b454550ef702b76597d9afbea9388ca46024fc"
+  },
+  {
+   "bundle_name": "us-cross-section-residential-support-2026-12-v3",
+   "seal": "c682b4d8aa1afd6edccffb9cc36cca1bcda7c69f431779c1d0f07bd89ed46dc3",
+   "file_count": 18,
+   "total_bytes": 385143,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-residential-support-2026-12-v2",
+   "supersedes_seal": "0de72068a77773211d3cd662665b4d0b38e3bf32a73bba0c580b9c7f655c458a"
+  },
+  {
+   "bundle_name": "us-cross-section-shared-address-2026-12-v3",
+   "seal": "a2a46005125b382e10eb2a69ee61831fd35bf5837a431101efe1906e899c22d8",
+   "file_count": 18,
+   "total_bytes": 1418137,
+   "builder8": "5bb1d9da",
+   "supersedes_bundle": "us-cross-section-shared-address-2026-12-v2",
+   "supersedes_seal": "8074127abda6965298c17869ea54d0bacc323d62c7aeb6d7217541400a01ea7b"
+  }
+ ],
+ "v2_rows_marked_superseded": [
+  "us-cross-section-directory-2026-12-v2",
+  "us-cross-section-exclusions-2026-12-v2",
+  "us-cross-section-management-agent-2026-12-v2",
+  "us-cross-section-money-2026-12-v2",
+  "us-cross-section-money-influence-2026-12-v2",
+  "us-cross-section-ownership-2026-12-v2",
+  "us-cross-section-prescriber-2026-12-v2",
+  "us-cross-section-provider-number-2026-12-v2",
+  "us-cross-section-real-estate-2026-12-v2",
+  "us-cross-section-regulator-deadlines-2026-12-v2",
+  "us-cross-section-residential-support-2026-12-v2",
+  "us-cross-section-shared-address-2026-12-v2"
+ ],
+ "read_back_at": "2026-12-21 10:49:00+00",
+ "read_back_note": "Copy-out thread read-back 2026-12-21 10:49 UTC: 244 of 244 files proven in the bucket by size and checksum, all downloaded back with sha256 equal to project files, 12 of 12 seals equal, sha256sum -c 13 of 13 in every bundle, diff -r identical; ledger archive-readback/cross-sections-v3-readback-2026-12-21.tsv",
+ "v3_files": 244,
+ "v3_bytes": 269195517
+}

@@ -59,3 +59,29 @@ open(f'{d}/{e}-names-public.csv', 'wb').write(('\ufeff' + bio.getvalue()).encode
 d = copy('real-estate', 8); L = idx(d); Bi = [i for i, x in enumerate(L) if x['section'] == 'B']
 L[Bi[1]]['spine_row_id'] = L[Bi[0]]['spine_row_id']; L[Bi[1]]['folder'] = L[Bi[0]]['folder']
 put(d, L); print('t8 real estate: two Section B lines folded into one entry')
+# 9 a PDF that leaves out one value of one entry, where the next entry prints the same value (bundle untouched; review of PR 187)
+d = copy('prescriber', 9); L = idx(d); keep = open(f'{d}/bundle/data/name_index.jsonl.gz', 'rb').read()
+ent = []
+for i, x in enumerate(L):
+    if ent and k(L[ent[-1][0]]) == k(x): ent[-1].append(i)
+    else: ent.append([i])
+pick = None
+for a, b in zip(ent, ent[1:]):
+    if len(a) == 1 and len(b) == 1 and L[a[0]]['section'] == L[b[0]]['section'] == 'A':
+        va = {(dd[1], dd[3]) for dd in L[a[0]]['details'] if dd[2] == 'pdf' and dd[0] != 'CMS flag' and len(dd[3]) > 6}; vb = {(dd[1], dd[3]) for dd in L[b[0]]['details'] if dd[2] == 'pdf'}
+        other = ' '.join(str(dd[3]) for dd in L[a[0]]['details']) + (L[a[0]]['entity_name_as_listed'] or '')
+        both = [t for t in va & vb if other.count(t[1]) == 1]
+        if both: pick = (a[0], sorted(both)[0]); break
+i, (fld, val) = pick
+L2 = [dict(x) for x in L]; L2[i] = {**L[i], 'details': [dd for dd in L[i]['details'] if dd[1] != fld]}
+open(f'{d}/bundle/data/name_index.jsonl.gz', 'wb').write(gz(''.join(json.dumps(x, sort_keys=True, ensure_ascii=False) + '\n' for x in L2).encode()))
+subprocess.run(['python3', '-I', '/mnt/project-files/cross-sections/tools/render_cross_section_edition.py', d], check=True, capture_output=True)
+open(f'{d}/bundle/data/name_index.jsonl.gz', 'wb').write(keep)
+for kind in ('public', 'admin'): shutil.copy(f"{G}/{os.path.basename(d)}/{os.path.basename(d)}-names-{kind}.csv", d)
+print('t9 prescriber: PDFs printed without one value of one entry; the next entry prints the same value', k(L[i]), fld, val)
+# 10 the admin spreadsheet repeats one public row and leaves another out (review of PR 187)
+d = copy('exclusions', 10); e = os.path.basename(d)
+rows = list(csv.reader(io.StringIO(open(f'{d}/{e}-names-admin.csv', 'rb').read().decode('utf-8-sig'), newline=''))); v_ = rows[0].index('visibility')
+pubi = [n for n, r in enumerate(rows) if n and r[v_] == 'public']; rows[pubi[1]] = list(rows[pubi[0]])
+bio = io.StringIO(newline=''); csv.writer(bio, lineterminator='\r\n').writerows(rows)
+open(f'{d}/{e}-names-admin.csv', 'wb').write(('\ufeff' + bio.getvalue()).encode()); print('t10 exclusions: the admin spreadsheet repeats one public row and leaves another out')
