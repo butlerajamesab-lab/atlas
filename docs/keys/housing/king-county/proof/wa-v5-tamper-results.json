@@ -1,0 +1,441 @@
+{
+ "grader_sha256": "fec568ccf7ced43c66524daa3beb82400ceb4847462b1c1d46b3b738873dd001",
+ "packet_checks_sha256": "ae8d60e1ccb4758f8f66aad2a820b7ef0653d844891cd77566870222bf91844a",
+ "xc_checks_sha256": "e3ed9d05b17dce6e3172886dd38d6c95b1faaa8ef999105429749fe663408e49",
+ "kc_checks_sha256": "81f0a4712d5bfab5c7a09fbe8896b961808c0f139ddcc935f61400a32ac4d67c",
+ "key": "WA_HOUSING_BUNDLE_KEY_v0.6.json",
+ "source": "/tmp/kcb/v5/out",
+ "unaltered": "all graded items pass",
+ "unaltered_passed": "173/173",
+ "tests": [
+  {
+   "test": "overlap+1",
+   "expected_item": "XV_OVERLAP",
+   "caught": true,
+   "new_failures": [
+    "XV_OVERLAP"
+   ]
+  },
+  {
+   "test": "rows swapped",
+   "expected_item": "XV_PROPS",
+   "caught": true,
+   "new_failures": [
+    "XV_PROPS"
+   ]
+  },
+  {
+   "test": "spot award sum",
+   "expected_item": "XV_SPOT",
+   "caught": true,
+   "new_failures": [
+    "XV_SPOT"
+   ]
+  },
+  {
+   "test": "in_findings dropped",
+   "expected_item": "XV_INFINDINGS",
+   "caught": true,
+   "new_failures": [
+    "XV_INFINDINGS"
+   ]
+  },
+  {
+   "test": "admin code in public",
+   "expected_item": "X20",
+   "caught": true,
+   "new_failures": [
+    "X20"
+   ]
+  },
+  {
+   "test": "linked in vectors prose",
+   "expected_item": "X18",
+   "caught": true,
+   "new_failures": [
+    "X18"
+   ]
+  },
+  {
+   "test": "rank in vectors prose",
+   "expected_item": "X17",
+   "caught": true,
+   "new_failures": [
+    "X17"
+   ]
+  },
+  {
+   "test": "entity row dropped",
+   "expected_item": "ENT",
+   "caught": true,
+   "new_failures": [
+    "ENT",
+    "P08"
+   ]
+  },
+  {
+   "test": "property table order",
+   "expected_item": "X19",
+   "caught": true,
+   "new_failures": [
+    "X19"
+   ]
+  },
+  {
+   "test": "synopsis codes removed",
+   "expected_item": "SYN_FRONT",
+   "caught": true,
+   "new_failures": [
+    "SYN_FRONT"
+   ]
+  },
+  {
+   "test": "admin page in public",
+   "expected_item": "X20",
+   "caught": true,
+   "new_failures": [
+    "KC_TITLES",
+    "X20"
+   ]
+  },
+  {
+   "test": "grid box changed",
+   "expected_item": "P07",
+   "caught": true,
+   "new_failures": [
+    "P07"
+   ]
+  },
+  {
+   "test": "synopsis line on a record only an admin-only finding holds",
+   "expected_item": "SYN",
+   "caught": true,
+   "new_failures": [
+    "P02",
+    "SYN",
+    "SYN_FRONT"
+   ]
+  },
+  {
+   "test": "excluded individual named in the synopsis",
+   "expected_item": "X26",
+   "caught": true,
+   "new_failures": [
+    "BLOCKED",
+    "P02",
+    "X26"
+   ]
+  },
+  {
+   "test": "amount received field carried",
+   "expected_item": "X21",
+   "caught": true,
+   "new_failures": [
+    "X21"
+   ]
+  },
+  {
+   "test": "pending placeholder printed as a date",
+   "expected_item": "X22",
+   "caught": true,
+   "new_failures": [
+    "X22"
+   ]
+  },
+  {
+   "test": "name match labeled as the same entity",
+   "expected_item": "X30",
+   "caught": true,
+   "new_failures": [
+    "F:export.housing.hud_owner_agent_names_equal_443_defendants",
+    "X30"
+   ]
+  },
+  {
+   "test": "T28 disposition code dropped",
+   "expected_item": "X31",
+   "caught": true,
+   "new_failures": [
+    "T28",
+    "X31"
+   ]
+  },
+  {
+   "test": "court defendant name in the public edition",
+   "expected_item": "XC_PUBLIC_COURT_NAMES",
+   "caught": true,
+   "new_failures": [
+    "XC_PUBLIC_COURT_NAMES"
+   ]
+  },
+  {
+   "test": "443 record count changed in the synopsis",
+   "expected_item": "XC_SYN",
+   "caught": true,
+   "new_failures": [
+    "P02",
+    "XC_SYN"
+   ]
+  },
+  {
+   "test": "one latest deed record removed",
+   "expected_item": "KC_STREAMS",
+   "caught": true,
+   "new_failures": [
+    "KC_FINGERPRINTS",
+    "KC_LATEST",
+    "KC_STREAMS",
+    "X34"
+   ]
+  },
+  {
+   "test": "two buyer-name groups swap their names",
+   "expected_item": "KC_FINGERPRINTS",
+   "caught": true,
+   "new_failures": [
+    "KC_FINDINGS",
+    "KC_FINGERPRINTS"
+   ]
+  },
+  {
+   "test": "exempt-account finding: units changed",
+   "expected_item": "KC_FINDINGS",
+   "caught": true,
+   "new_failures": [
+    "KC_FINDINGS"
+   ]
+  },
+  {
+   "test": "bulk-sale finding: a sale's price changed in its list",
+   "expected_item": "KC_BULK_ROWS",
+   "caught": true,
+   "new_failures": [
+    "KC_BULK_ROWS"
+   ]
+  },
+  {
+   "test": "a latest deed record points at an older sale",
+   "expected_item": "KC_LATEST",
+   "caught": true,
+   "new_failures": [
+    "KC_FINGERPRINTS",
+    "KC_LATEST",
+    "X34",
+    "X39"
+   ]
+  },
+  {
+   "test": "T37: rows set aside changed",
+   "expected_item": "X34",
+   "caught": true,
+   "new_failures": [
+    "T37",
+    "X34"
+   ]
+  },
+  {
+   "test": "a county law quote cut short",
+   "expected_item": "KC_LAW",
+   "caught": true,
+   "new_failures": [
+    "KC_LAW"
+   ]
+  },
+  {
+   "test": "a property's county cell loses a parcel",
+   "expected_item": "KC_GRID",
+   "caught": true,
+   "new_failures": [
+    "KC_GRID"
+   ]
+  },
+  {
+   "test": "synopsis county section: complex count changed",
+   "expected_item": "KC_SYN",
+   "caught": true,
+   "new_failures": [
+    "KC_SYN",
+    "P02"
+   ]
+  },
+  {
+   "test": "buyer-name table loses a row (admin edition)",
+   "expected_item": "KC_ENT",
+   "caught": true,
+   "new_failures": [
+    "KC_ENT"
+   ]
+  },
+  {
+   "test": "a county page title changed (public edition)",
+   "expected_item": "KC_TITLES",
+   "caught": true,
+   "new_failures": [
+    "KC_TITLES"
+   ]
+  },
+  {
+   "test": "a county page moved before an earlier page",
+   "expected_item": "KC_TITLES",
+   "caught": true,
+   "new_failures": [
+    "KC_TITLES"
+   ]
+  },
+  {
+   "test": "the last two earlier pages swapped",
+   "expected_item": "XC_PACKET",
+   "caught": true,
+   "new_failures": [
+    "XC_PACKET"
+   ]
+  },
+  {
+   "test": "county coverage row count changed",
+   "expected_item": "P07",
+   "caught": true,
+   "new_failures": [
+    "P07"
+   ]
+  },
+  {
+   "test": "sum of sale prices over rows printed",
+   "expected_item": "X32",
+   "caught": true,
+   "new_failures": [
+    "X32"
+   ]
+  },
+  {
+   "test": "a latest buyer called the owner ('owned by')",
+   "expected_item": "X33",
+   "caught": true,
+   "new_failures": [
+    "X33"
+   ]
+  },
+  {
+   "test": "unmatched complexes called unsubsidized",
+   "expected_item": "X35",
+   "caught": true,
+   "new_failures": [
+    "X35"
+   ]
+  },
+  {
+   "test": "the assessor's class printed as a count of subsidized complexes",
+   "expected_item": "X36",
+   "caught": true,
+   "new_failures": [
+    "X36"
+   ]
+  },
+  {
+   "test": "a tax-mail group labeled as the same entity",
+   "expected_item": "X37",
+   "caught": true,
+   "new_failures": [
+    "X37"
+   ]
+  },
+  {
+   "test": "the exemption described as tax lost",
+   "expected_item": "X38",
+   "caught": true,
+   "new_failures": [
+    "X38"
+   ]
+  },
+  {
+   "test": "a complex of fewer than 5 units carries its name",
+   "expected_item": "X39",
+   "caught": true,
+   "new_failures": [
+    "X39"
+   ]
+  },
+  {
+   "test": "a refused deed party printed in the admin edition",
+   "expected_item": "X39",
+   "caught": true,
+   "new_failures": [
+    "X39"
+   ]
+  },
+  {
+   "test": "affiliate sales said to show common control",
+   "expected_item": "X40",
+   "caught": true,
+   "new_failures": [
+    "X40"
+   ]
+  },
+  {
+   "test": "a sale record carries another county's FIPS",
+   "expected_item": "X41",
+   "caught": true,
+   "new_failures": [
+    "X41"
+   ]
+  },
+  {
+   "test": "the distress page prints an excise number of its sales",
+   "expected_item": "X42",
+   "caught": true,
+   "new_failures": [
+    "X42"
+   ]
+  },
+  {
+   "test": "a parcel put in a second tax-mail group",
+   "expected_item": "X43",
+   "caught": true,
+   "new_failures": [
+    "KC_FINDINGS",
+    "KC_FINGERPRINTS",
+    "X43"
+   ]
+  },
+  {
+   "test": "T33's report line: account rows changed",
+   "expected_item": "X44",
+   "caught": true,
+   "new_failures": [
+    "X44"
+   ]
+  },
+  {
+   "test": "a line says county parcel records were not reached",
+   "expected_item": "X45",
+   "caught": true,
+   "new_failures": [
+    "X45"
+   ]
+  },
+  {
+   "test": "cover synopsis cut to one sentence",
+   "expected_item": "COVER",
+   "caught": true,
+   "new_failures": [
+    "COVER"
+   ]
+  },
+  {
+   "test": "a county address match left out of the spine",
+   "expected_item": "X10",
+   "caught": true,
+   "new_failures": [
+    "X10"
+   ]
+  },
+  {
+   "test": "the other 38 counties' gap removed",
+   "expected_item": "GAPS",
+   "caught": true,
+   "new_failures": [
+    "GAPS"
+   ]
+  }
+ ],
+ "caught": "51 of 51"
+}

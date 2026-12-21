@@ -385,7 +385,9 @@ What was run, and the result of each (files under `king-county/proof/`):
   `scripts/prove_v4_reads_the_same.py`): both editions render to the same bytes, and the grade is 129 of 129 with every
   item's detail unchanged.
 - Altered copies: `scripts/tamper_wa_v5.py` holds 51 tests (the 20 of the fourth version and 31 for the county layer).
-  The run was still going when this section was written; its result file is added when it ends.
+  Result (`wa-v5-tamper-results.json`, run ended 2026-12-21 10:18 UTC): the unaltered copy passes every graded item
+  (173 of 173; the run grades without the second build, so the replay item is not among them) and all 51 altered
+  copies fail the item each was written to trip.
 
 Readings of the grader corrected on runs before the final grade, each stated in the code beside its check with the run
 that showed it: X10, X37, X39 (twice), XC_PACKET and the two gap lists. None changed a value in the bundle. The first
