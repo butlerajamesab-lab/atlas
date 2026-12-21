@@ -1,0 +1,64 @@
+{
+ "ownership": [
+  {
+   "cite": "42 CFR 420.206(a)(1)",
+   "file": "t42-420.206.xml",
+   "quote": "The name and address of each person with an ownership or control interest in the entity"
+  },
+  {
+   "cite": "24 CFR 200.216(a)(1)",
+   "file": "t24-200.216.xml",
+   "quote": "An owner of a Covered Project"
+  }
+ ],
+ "management_agent": [
+  {
+   "cite": "24 CFR 200.216(a)(3)",
+   "file": "t24-200.216.xml",
+   "quote": "A management agent"
+  }
+ ],
+ "exclusions": [
+  {
+   "cite": "42 CFR 1001.1901(b)(1)",
+   "file": "t42-1001.1901.xml",
+   "quote": "no payment will be made by Medicare, including Medicare Advantage and Prescription Drug Plans, Medicaid, or any other Federal health care program for any item or service furnished, on or after the effective date specified in the notice"
+  }
+ ],
+ "prescriber": [
+  {
+   "cite": "42 CFR 424.80(b)(1)",
+   "file": "t42-424.80.xml",
+   "quote": "Medicare may pay the supplier's employer if the supplier is required, as a condition of employment, to turn over to the employer the fees for his or her services."
+  },
+  {
+   "cite": "42 CFR 424.80(b)(2)",
+   "file": "t42-424.80.xml",
+   "quote": "Medicare may pay an entity enrolled in the Medicare program if there is a contractual arrangement between the entity and the supplier under which the entity bills for the supplier"
+  }
+ ],
+ "money": [
+  {
+   "cite": "42 CFR 413.20(b)",
+   "file": "t42-413.20.xml",
+   "quote": "Cost reports are required from providers on an annual basis with reporting periods based on the provider's accounting year."
+  }
+ ],
+ "real_estate": [
+  {
+   "cite": "42 CFR 413.17(a)",
+   "file": "t42-413.17.xml",
+   "quote": "costs applicable to services, facilities, and supplies furnished to the provider by organizations related to the provider by common ownership or control are includable in the allowable cost of the provider at the cost to the related organization"
+  }
+ ],
+ "provider_number": [
+  {
+   "cite": "45 CFR 162.410(a)(1)",
+   "file": "t45-162.410.xml",
+   "quote": "Obtain, by application if necessary, an NPI from the National Provider System (NPS) for itself"
+  }
+ ],
+ "directory": [],
+ "residential_support": [],
+ "shared_address": []
+}

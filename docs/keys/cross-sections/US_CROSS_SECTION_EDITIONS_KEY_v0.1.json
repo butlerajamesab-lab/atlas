@@ -1,0 +1,581 @@
+{
+ "key_id": "US_CROSS_SECTION_EDITIONS_KEY",
+ "version": "0.1",
+ "written": "2026-12-21",
+ "written_before": "any cross-section edition builder or renderer",
+ "basis": "Alexander 2026-12-21 00:41 UTC: \"Yes, it's imperative that I have all of the architecture. These are all things that are going to be inside of our Explorer, so we have to be able to have the cross sections, right?\" Each horizontal cross-section (spine) gets its own sealed, labeled edition, public and admin, in the v24 packet shape.",
+ "not_redefined": "Spines and their rules belong to the Prism lane (prism docs/keys explorer-*). These editions carry spine rows exactly as the slices sealed them and restate nothing about how a row is made.",
+ "slice_list": {
+  "file": "cross-sections/slices-2026-12-21-v1.json",
+  "sha256": "48b2981b4b9e7d0dafb75c97adf0cbd3769bd3060e5c8d9dd5a66c4fdb4e2ca2",
+  "rule": "Slice list for the cross-section editions: newest sealed slice per lane per jurisdiction.\nMH + housing: the folders atlas.sealed_bundle_registry marks current (checked by SQL after).\nElder care (no registry rows yet): the 52 state slices the national roll-up v3 pins (SLICES.json),\nand WA = the newest WA deep slice (v25, which supersedes the v24 the roll-up pins).\nRoll-ups carry no spine rows and are listed apart. Usage: python3 -I make_slice_list.py <out.json>"
+ },
+ "editions": {
+  "directory": "us-cross-section-directory-2026-12-v1",
+  "exclusions": "us-cross-section-exclusions-2026-12-v1",
+  "management_agent": "us-cross-section-management-agent-2026-12-v1",
+  "money": "us-cross-section-money-2026-12-v1",
+  "ownership": "us-cross-section-ownership-2026-12-v1",
+  "prescriber": "us-cross-section-prescriber-2026-12-v1",
+  "provider_number": "us-cross-section-provider-number-2026-12-v1",
+  "real_estate": "us-cross-section-real-estate-2026-12-v1",
+  "residential_support": "us-cross-section-residential-support-2026-12-v1",
+  "shared_address": "us-cross-section-shared-address-2026-12-v1"
+ },
+ "pending_no_sealed_rows": {
+  "regulator_deadlines": "prism key explorer-regulator-deadlines-spine v0.1 (5afe12a); rows come with EC WA v26 + national v5",
+  "money_influence": "prism key explorer-money-influence-spine v0.1 (5e7abf7); rows come with EC WA v26 + national v5; visibility line waits on Alexander"
+ },
+ "wa_proof": {
+  "ec:money": {
+   "entities": 189,
+   "official_ids": 189,
+   "rows": 550
+  },
+  "ec:ownership": {
+   "entities": 185,
+   "official_ids": 1482,
+   "rows": 4741
+  },
+  "ec:prescriber": {
+   "entities": 3,
+   "official_ids": 633,
+   "rows": 633
+  },
+  "ec:real_estate": {
+   "entities": 111,
+   "official_ids": 121,
+   "rows": 389
+  },
+  "ho:management_agent": {
+   "entities": 431,
+   "official_ids": 126,
+   "rows": 431
+  },
+  "ho:ownership": {
+   "entities": 431,
+   "official_ids": 375,
+   "rows": 642
+  },
+  "ho:shared_address": {
+   "entities": 76,
+   "official_ids": 0,
+   "rows": 85
+  },
+  "mh:directory": {
+   "entities": 6,
+   "official_ids": 0,
+   "rows": 6
+  },
+  "mh:exclusions": {
+   "entities": 9,
+   "official_ids": 9,
+   "rows": 18
+  },
+  "mh:money": {
+   "entities": 33,
+   "official_ids": 33,
+   "rows": 34
+  },
+  "mh:ownership": {
+   "entities": 78,
+   "official_ids": 88,
+   "rows": 208
+  },
+  "mh:prescriber": {
+   "entities": 8,
+   "official_ids": 270,
+   "rows": 296
+  },
+  "mh:provider_number": {
+   "entities": 16,
+   "official_ids": 16,
+   "rows": 16
+  },
+  "prescriber_npis_in_both_wa_lanes": [
+   "1669855409"
+  ]
+ },
+ "wa_proof_restates_prism_keys": {
+  "P02": "ec:prescriber 633 NPIs at 3 homes",
+  "P03": "mh:prescriber 270 NPIs at 8 hospitals",
+  "P04": "NPI 1669855409 in both",
+  "X02/X03": "mh:exclusions 9 NPIs (18 rows: a row per listing)",
+  "M04": "money population stays the roster; no record = not in these sources"
+ },
+ "items": [
+  {
+   "id": "DIR-01",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "reads the 52 slices that carry or declare spine 'directory', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "DIR-02",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "52 slices declare it, in 51 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "DIR-03",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "rows carried: 632 (0 official ID, 632 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "DIR-04",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "public edition carries the 0 public rows and shows the 632 admin rows as a count only; admin edition carries all 632"
+  },
+  {
+   "id": "DIR-05",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "DIR-06",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "DIR-07",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "DIR-08",
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "EXC-01",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "reads the 106 slices that carry or declare spine 'exclusions', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "EXC-02",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "106 slices declare it, in 53 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "EXC-03",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "rows carried: 735 (685 official ID, 50 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "EXC-04",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "public edition carries the 685 public rows and shows the 50 admin rows as a count only; admin edition carries all 735"
+  },
+  {
+   "id": "EXC-05",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "332 distinct official IDs"
+  },
+  {
+   "id": "EXC-06",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "EXC-07",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "EXC-08",
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 1001.1901(b)(1) \"no payment will be made by Medicare, including Medicare Advantage and Prescription Drug Plans, Medicaid, or any other Federal health care program for any item or service furnished, on or after the effective date specified in the notice\""
+  },
+  {
+   "id": "MAN-01",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "reads the 52 slices that carry or declare spine 'management_agent', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "MAN-02",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "52 slices declare it, in 52 jurisdictions, lanes ['ho']; lanes not declaring it ['ec', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "MAN-03",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "rows carried: 23573 (23573 official ID, 0 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "MAN-04",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "public edition carries the 23573 public rows and shows the 0 admin rows as a count only; admin edition carries all 23573"
+  },
+  {
+   "id": "MAN-05",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "5199 distinct official IDs"
+  },
+  {
+   "id": "MAN-06",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MAN-07",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "539 official IDs appear in more than one jurisdiction; sorted list sha256 5962f65ff616fd37977bdcc24ffa2ef183c3ddb74ae63a7e61a4109e31aaec0a",
+   "first": [
+    "hud_mgmt_agent_participant_id:0",
+    "hud_mgmt_agent_participant_id:10364",
+    "hud_mgmt_agent_participant_id:103656"
+   ]
+  },
+  {
+   "id": "MAN-08",
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 24 CFR 200.216(a)(3) \"A management agent\""
+  },
+  {
+   "id": "MON-01",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "reads the 106 slices that carry or declare spine 'money', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "MON-02",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "106 slices declare it, in 53 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "MON-03",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "rows carried: 28238 (28238 official ID, 0 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "MON-04",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "public edition carries the 28238 public rows and shows the 0 admin rows as a count only; admin edition carries all 28238"
+  },
+  {
+   "id": "MON-05",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "16047 distinct official IDs"
+  },
+  {
+   "id": "MON-06",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MON-07",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MON-08",
+   "edition": "us-cross-section-money-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 413.20(b) \"Cost reports are required from providers on an annual basis with reporting periods based on the provider's accounting year.\""
+  },
+  {
+   "id": "OWN-01",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "reads the 158 slices that carry or declare spine 'ownership', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "OWN-02",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "158 slices declare it, in 53 jurisdictions, lanes ['ec', 'ho', 'mh']; lanes not declaring it [] read 'not in this source', never 0"
+  },
+  {
+   "id": "OWN-03",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "rows carried: 340944 (330162 official ID, 10782 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "OWN-04",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "public edition carries the 330162 public rows and shows the 10782 admin rows as a count only; admin edition carries all 340944"
+  },
+  {
+   "id": "OWN-05",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "115716 distinct official IDs"
+  },
+  {
+   "id": "OWN-06",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "365 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 1bd7aac272f48d2a5e24a5e28e9d72836e1417c7891d0f1aefedf837f0762881",
+   "first": [
+    "cms_pecos_associate_id_owner:0042433294",
+    "cms_pecos_associate_id_owner:0042492340",
+    "cms_pecos_associate_id_owner:0042644866"
+   ]
+  },
+  {
+   "id": "OWN-07",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "4515 official IDs appear in more than one jurisdiction; sorted list sha256 1165e3c98456031f396f975c4c80e3d11453531e47ec243eb0ef65f2dccbdcee",
+   "first": [
+    "cms_pecos_associate_id_owner:0042121345",
+    "cms_pecos_associate_id_owner:0042122830",
+    "cms_pecos_associate_id_owner:0042123242"
+   ]
+  },
+  {
+   "id": "OWN-08",
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 420.206(a)(1) \"The name and address of each person with an ownership or control interest in the entity\"; 24 CFR 200.216(a)(1) \"An owner of a Covered Project\""
+  },
+  {
+   "id": "PRE-01",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "reads the 2 slices that carry or declare spine 'prescriber', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "PRE-02",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "2 slices declare it, in 1 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "PRE-03",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "rows carried: 929 (929 official ID, 0 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "PRE-04",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "public edition carries the 929 public rows and shows the 0 admin rows as a count only; admin edition carries all 929"
+  },
+  {
+   "id": "PRE-05",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "902 distinct official IDs"
+  },
+  {
+   "id": "PRE-06",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "1 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 71d506274afaf1901f437cdbdf06f2d698613355635b174cf4fc51cf40572130",
+   "first": [
+    "npi:1669855409"
+   ]
+  },
+  {
+   "id": "PRE-07",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRE-08",
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 424.80(b)(1) \"Medicare may pay the supplier's employer if the supplier is required, as a condition of employment, to turn over to the employer the fees for his or her services.\"; 42 CFR 424.80(b)(2) \"Medicare may pay an entity enrolled in the Medicare program if there is a contractual arrangement between the entity and the supplier under which the entity bills for the supplier\""
+  },
+  {
+   "id": "PRO-01",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "reads the 53 slices that carry or declare spine 'provider_number', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "PRO-02",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "53 slices declare it, in 52 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "PRO-03",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "rows carried: 855 (855 official ID, 0 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "PRO-04",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "public edition carries the 855 public rows and shows the 0 admin rows as a count only; admin edition carries all 855"
+  },
+  {
+   "id": "PRO-05",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "837 distinct official IDs"
+  },
+  {
+   "id": "PRO-06",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRO-07",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRO-08",
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 45 CFR 162.410(a)(1) \"Obtain, by application if necessary, an NPI from the National Provider System (NPS) for itself\""
+  },
+  {
+   "id": "REA-01",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "reads the 1 slices that carry or declare spine 'real_estate', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "REA-02",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "1 slices declare it, in 1 jurisdictions, lanes ['ec']; lanes not declaring it ['ho', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "REA-03",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "rows carried: 389 (327 official ID, 62 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "REA-04",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "public edition carries the 327 public rows and shows the 62 admin rows as a count only; admin edition carries all 389"
+  },
+  {
+   "id": "REA-05",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "121 distinct official IDs"
+  },
+  {
+   "id": "REA-06",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REA-07",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REA-08",
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 413.17(a) \"costs applicable to services, facilities, and supplies furnished to the provider by organizations related to the provider by common ownership or control are includable in the allowable cost of the provider at the cost to the related organization\""
+  },
+  {
+   "id": "RES-01",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "reads the 1 slices that carry or declare spine 'residential_support', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "RES-02",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "1 slices declare it, in 1 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "RES-03",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "rows carried: 0 (0 official ID, 0 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "RES-04",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "public edition carries the 0 public rows and shows the 0 admin rows as a count only; admin edition carries all 0"
+  },
+  {
+   "id": "RES-05",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "RES-06",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "RES-07",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "RES-08",
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "SHA-01",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "reads the 52 slices that carry or declare spine 'shared_address', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "SHA-02",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "52 slices declare it, in 52 jurisdictions, lanes ['ho']; lanes not declaring it ['ec', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "SHA-03",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "rows carried: 2042 (0 official ID, 2042 name-only); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "SHA-04",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "public edition carries the 0 public rows and shows the 2042 admin rows as a count only; admin edition carries all 2042"
+  },
+  {
+   "id": "SHA-05",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "SHA-06",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "SHA-07",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "SHA-08",
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  }
+ ],
+ "traps": [
+  {
+   "id": "T01",
+   "expect": "a name-only row (shared_detail_not_identity) never enters a cross-lane or cross-state list"
+  },
+  {
+   "id": "T02",
+   "expect": "IDs join only within one key system: a HUD participant ID is never matched to a CMS associate ID, an NPI never to a CCN, even when the digits are equal"
+  },
+  {
+   "id": "T03",
+   "expect": "WA mental health has two sealed slices (federal v9 and the deep v19); an ID in both is one lane, never a cross-lane join"
+  },
+  {
+   "id": "T04",
+   "expect": "no dollar sums, no ranks, no score words; lists ordered by key, never by count"
+  },
+  {
+   "id": "T05",
+   "expect": "a declared spine with 0 rows reads 0 with its population (residential support: 3,206 settings, 0 joins); an undeclared one reads 'not in this source'"
+  },
+  {
+   "id": "T06",
+   "expect": "regulator deadlines and money and influence get no sealed edition until a sealed slice carries their rows; the list of editions says what each waits on"
+  },
+  {
+   "id": "T07",
+   "expect": "every carried row keeps folder, seal, spine_row_id, record_id and doc_id; re-deriving each row from its slice by spine_row_id matches 100%"
+  },
+  {
+   "id": "T08",
+   "expect": "elder care WA is the v25 slice (real estate), not the v24 the national roll-up v3 pins; the cover says so"
+  },
+  {
+   "id": "T09",
+   "expect": "an edition is done only once placed on the platform, read back file by file, and given a registry row"
+  }
+ ],
+ "undo": "Editions are new folders; removing them and their registry rows (status left as written, never deleted, superseded by a later version) restores the prior state. Nothing in any slice changes."
+}
