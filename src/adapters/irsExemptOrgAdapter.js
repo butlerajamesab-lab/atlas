@@ -1,6 +1,8 @@
 import axios from 'axios';
+import crypto from 'node:crypto';
 import dotenv from 'dotenv';
-import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
+import { parseCsvText } from '../reference/referenceTables.js';
 import { SourceFetchError } from './sourceFetchError.js';
 dotenv.config();
 
@@ -172,9 +174,169 @@ export async function ingestIrsExemptSignals({ state = 'WA', apiBaseUrl } = {}) 
   });
 }
 
+// ---------------------------------------------------------------------------
+// IRS Exempt Organizations Business Master File extract (Atlas data-pulls plan,
+// Dec 20 2026): the IRS's own list, one row per EIN, published monthly per
+// state at https://www.irs.gov/pub/irs-soi/eo_<state>.csv. Replaces the
+// ProPublica sample above as the scheduled pull; stored rows of the old pull
+// stay as they are. The record is the IRS listing as published. The ICO
+// ("in care of") column names a person and is never read into the record.
+// The file's release (Last-Modified) is reported in the run summary, not in
+// the record, so an unchanged listing is recognized as already stored.
+// ---------------------------------------------------------------------------
+export const IRS_BMF_SOURCE_ID = 'irs_eo_bmf';
+export const IRS_BMF_COLUMNS = ['EIN', 'NAME', 'ICO', 'STREET', 'CITY', 'STATE', 'ZIP', 'GROUP', 'SUBSECTION', 'AFFILIATION', 'CLASSIFICATION', 'RULING', 'DEDUCTIBILITY', 'FOUNDATION', 'ACTIVITY', 'ORGANIZATION', 'STATUS', 'TAX_PERIOD', 'ASSET_CD', 'INCOME_CD', 'FILING_REQ_CD', 'PF_FILING_REQ_CD', 'ACCT_PD', 'ASSET_AMT', 'INCOME_AMT', 'REVENUE_AMT', 'NTEE_CD', 'SORT_NAME'];
+
+export function irsBmfUrl(state) {
+  if (!/^[A-Za-z]{2}$/.test(state)) throw new Error(`irs_bmf_state_invalid: ${state}`);
+  return `https://www.irs.gov/pub/irs-soi/eo_${state.toLowerCase()}.csv`;
+}
+
+// RULING is the month the IRS ruling or determination letter was issued,
+// written YYYYMM; 000000 means the file gives none.
+export function irsBmfRulingHold(row) {
+  const r = String(row.RULING || '').trim();
+  if (!r || /^0+$/.test(r)) return 'source_date_missing';
+  if (!/^\d{6}$/.test(r)) return 'source_date_invalid';
+  const m = Number(r.slice(4));
+  if (m < 1 || m > 12) return 'source_date_invalid';
+  return null;
+}
+
+const num = (v) => (v === undefined || v === null || String(v).trim() === '' ? null : Number(v));
+const txt = (v) => { const t = String(v ?? '').trim(); return t === '' ? null : t; };
+
+export function normalizeIrsBmfRow(row, { state }) {
+  const ein = String(row.EIN).trim();
+  const ruling = String(row.RULING).trim();
+  const url = irsBmfUrl(state);
+  return {
+    signal_type: 'irs_exempt_org_listing',
+    timestamp: toIsoTimestamp(`${ruling.slice(0, 4)}-${ruling.slice(4)}-01T00:00:00Z`),
+    spacetime: {
+      region: `us_state_${txt(row.STATE) || state}`,
+      jurisdiction: 'us_federal',
+      state: txt(row.STATE),
+      city: txt(row.CITY),
+      zip: txt(row.ZIP),
+    },
+    provenance: {
+      channel: 'irs_eo_bmf',
+      source_system: 'irs_exempt_organizations_business_master_file',
+      source_url: url,
+    },
+    payload: {
+      external_id: `irs_bmf_${ein}`,
+      record_id: ein,
+      ein,
+      name: txt(row.NAME),
+      sort_name: txt(row.SORT_NAME),
+      street: txt(row.STREET),
+      city: txt(row.CITY),
+      state: txt(row.STATE),
+      zip: txt(row.ZIP),
+      group_exemption_number: txt(row.GROUP),
+      subsection_code: txt(row.SUBSECTION),
+      affiliation_code: txt(row.AFFILIATION),
+      classification_code: txt(row.CLASSIFICATION),
+      ruling_month: ruling,
+      event_date: `${ruling.slice(0, 4)}-${ruling.slice(4)}`,
+      date_precision: 'month',
+      date_meaning: 'month the IRS ruling or determination letter was issued (RULING)',
+      deductibility_code: txt(row.DEDUCTIBILITY),
+      foundation_code: txt(row.FOUNDATION),
+      activity_codes: txt(row.ACTIVITY),
+      organization_code: txt(row.ORGANIZATION),
+      exempt_status_code: txt(row.STATUS),
+      tax_period: txt(row.TAX_PERIOD),
+      asset_code: txt(row.ASSET_CD),
+      income_code: txt(row.INCOME_CD),
+      filing_requirement_code: txt(row.FILING_REQ_CD),
+      pf_filing_requirement_code: txt(row.PF_FILING_REQ_CD),
+      accounting_period: txt(row.ACCT_PD),
+      asset_amount: num(row.ASSET_AMT),
+      income_amount: num(row.INCOME_AMT),
+      revenue_amount: num(row.REVENUE_AMT),
+      ntee_code: txt(row.NTEE_CD),
+      codes_meaning: 'IRS codes as published; see the IRS EO BMF data dictionary (Publication 78 / eo_info.pdf)',
+      source_url: url,
+    },
+  };
+}
+
+export async function fetchIrsBmfFile(state, {
+  httpGet = async (url) => {
+    const res = await axios.get(url, { responseType: 'arraybuffer', timeout: 180000 });
+    return { bytes: Buffer.from(res.data), lastModified: res.headers['last-modified'] || null };
+  },
+} = {}) {
+  const url = irsBmfUrl(state);
+  try {
+    return { url, ...(await httpGet(url)) };
+  } catch (e) {
+    throw new SourceFetchError('irs_eo_bmf', e);
+  }
+}
+
+export function parseIrsBmf(bytes) {
+  const rows = parseCsvText(Buffer.from(bytes).toString('latin1'));
+  if (!rows.length) throw new Error('irs_bmf_empty');
+  const missing = IRS_BMF_COLUMNS.filter((c) => !(c in rows[0]));
+  if (missing.length) throw new Error(`irs_bmf_column_missing: ${missing.join(',')}`);
+  return rows;
+}
+
+export async function ingestIrsEoBmf({
+  state = 'WA',
+  fetchFile = fetchIrsBmfFile,
+  post = (signals) => postSignalsToAtlas({ sourceId: IRS_BMF_SOURCE_ID, jurisdictionId: 'us_federal', moduleHint: 'nonprofit_registry', signals }),
+  dryRun = false,
+} = {}) {
+  const file = await fetchFile(state);
+  const rows = parseIrsBmf(file.bytes);
+  const sha256 = crypto.createHash('sha256').update(file.bytes).digest('hex');
+  const seen = new Set();
+  const signals = [];
+  const held = [];
+  const duplicate = [];
+  for (const row of rows) {
+    const ein = String(row.EIN || '').trim();
+    if (!/^\d{9}$/.test(ein)) { held.push({ record_id: ein || null, reason: 'ein_invalid' }); continue; }
+    if (seen.has(ein)) { duplicate.push(ein); continue; }
+    seen.add(ein);
+    const reason = irsBmfRulingHold(row);
+    if (reason) { held.push({ record_id: ein, reason, ruling: row.RULING ?? null }); continue; }
+    signals.push(normalizeIrsBmfRow(row, { state }));
+  }
+  const summary = {
+    state,
+    source_url: file.url,
+    source_last_modified: file.lastModified,
+    source_sha256: sha256,
+    rows_read: rows.length,
+    listings: signals.length,
+    duplicate_ein_rows: duplicate.length,
+    held_count: held.length,
+    held,
+  };
+  if (dryRun) return { ...summary, dry_run: true, sample: signals.slice(0, 2) };
+  if (!signals.length) return { ...combineIngestReceipts([]), status: 'source_empty', ...summary };
+  const result = await post(signals);
+  return { ...combineIngestReceipts([result]), ...summary };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const state = process.argv[2] || 'WA';
-  console.log(`Fetching IRS 527/501(c)(4) dark money orgs for ${state}...`);
-  const result = await ingestIrsExemptSignals({ state });
-  console.log(JSON.stringify({ ok: true, source: 'irs_exempt_orgs', state, result }, null, 2));
+  // node src/adapters/irsExemptOrgAdapter.js --bmf [STATE] [--dry-run]
+  const argv = process.argv.slice(2);
+  if (argv.includes('--bmf')) {
+    const state = argv.find((a) => /^[A-Za-z]{2}$/.test(a)) || 'WA';
+    const result = await ingestIrsEoBmf({ state, dryRun: argv.includes('--dry-run') });
+    const { held, ...rest } = result;
+    console.log(JSON.stringify({ ok: true, source: IRS_BMF_SOURCE_ID, ...rest, held_reasons: (held || []).reduce((m, h) => ({ ...m, [h.reason]: (m[h.reason] || 0) + 1 }), {}) }, null, 2));
+  } else {
+    const state = argv[0] || 'WA';
+    console.log(`Fetching IRS 527/501(c)(4) dark money orgs for ${state}...`);
+    const result = await ingestIrsExemptSignals({ state });
+    console.log(JSON.stringify({ ok: true, source: 'irs_exempt_orgs', state, result }, null, 2));
+  }
 }

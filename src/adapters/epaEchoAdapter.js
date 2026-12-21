@@ -188,8 +188,9 @@ export function normalizeViolation(facility) {
   const lastInspection = facility.CWALastInspDate || facility.last_inspection || null;
   const programAreas = facility.ObjectiveName || facility.program || '';
 
-  const isRepeatOffender = violationCount > 3;
-  const signalType = isRepeatOffender ? 'repeat_environmental_violator' : 'environmental_violation';
+  // One signal type for every facility: Atlas records EPA's counts and does not
+  // judge them (the old "repeat offender" label was dropped, plan 2026-12-20).
+  const signalType = 'environmental_violation';
 
   return {
     signal_type: signalType,
@@ -219,7 +220,6 @@ export function normalizeViolation(facility) {
       federal_penalty: penaltyAmount,
       last_inspection: lastInspection,
       program_areas: programAreas,
-      is_repeat_offender: isRepeatOffender,
       in_significant_noncompliance: facility.CWASNCFlag === 'Y' || facility.snc === true,
       last_violation_date: facility.lastViolationDate || null,
       npdes_permit_numbers: facility.npdesPermitNumbers || [],
@@ -233,7 +233,7 @@ function maxDate(values) {
   return valid.length ? valid[valid.length - 1] : null;
 }
 
-export async function fetchViolators({ state = 'WA', minViolations = 1, limit = 100, dmapQuery = dmapGraphql } = {}) {
+export async function fetchViolators({ state = 'WA', minViolations = 1, limit = Infinity, dmapQuery = dmapGraphql, held = [] } = {}) {
   const stateCode = assertStateCode(state);
 
   // 1) Page the state's NPDES permits and roll up violations per permit
@@ -267,7 +267,6 @@ export async function fetchViolators({ state = 'WA', minViolations = 1, limit = 
         if (existing) existing.sncOpen = Number(row.snc_open_count) || 0;
       }
     }
-    if (permitStats.size >= limit * 2) break; // enough candidates; facilities dedupe below
   }
   if (!permitStats.size) return [];
 
@@ -306,9 +305,10 @@ export async function fetchViolators({ state = 'WA', minViolations = 1, limit = 
     console.warn(`EPA DMAP: ${unlinkedPermits} violating permits had no ICIS facility link and were skipped`);
   }
 
-  // 4) Strongest facilities first, capped at the requested limit.
+  // 4) Every facility found, in ICIS facility-interest id order (no ranking).
+  // An optional limit keeps the first N in that order, for tests and one-off runs.
   const selected = [...facilities.values()]
-    .sort((a, b) => b.violation_count - a.violation_count)
+    .sort((a, b) => Number(a.icis_facility_interest_id) - Number(b.icis_facility_interest_id))
     .slice(0, limit);
   if (!selected.length) return [];
   const selectedIds = selected.map((f) => f.icis_facility_interest_id);
@@ -375,21 +375,33 @@ export async function fetchViolators({ state = 'WA', minViolations = 1, limit = 
     }
   }
 
-  return selected.map((facility) => normalizeViolation(mapDmapFacilityToEchoRecord(facility)));
+  // A facility with neither an inspection date nor a violation date has no
+  // source date to stand on: it is held and listed, never dated by Atlas.
+  const signals = [];
+  for (const facility of selected) {
+    if (!facility.last_inspection_date && !facility.last_violation_date) {
+      held.push({ registry_id: facility.facility_uin || null, icis_facility_interest_id: facility.icis_facility_interest_id, reason: 'source_date_missing' });
+      continue;
+    }
+    signals.push(normalizeViolation(mapDmapFacilityToEchoRecord(facility)));
+  }
+  return signals;
 }
 
 export async function ingestEpaSignals({ state = 'WA', apiBaseUrl } = {}) {
-  const signals = await fetchViolators({ state });
+  const held = [];
+  const signals = await fetchViolators({ state, held });
   if (!signals.length) {
-    return { accepted: true, ingested_count: 0, note: 'No EPA violations returned' };
+    return { accepted: true, status: 'source_empty', ingested_count: 0, held_count: held.length, held, note: 'No dated EPA violation records returned' };
   }
-  return postSignalsToAtlas({
+  const result = await postSignalsToAtlas({
     sourceId: 'epa_echo',
     jurisdictionId: `us_state_${state}`,
     moduleHint: 'environmental_enforcement',
     signals,
     apiBaseUrl,
   });
+  return { ...result, held_count: held.length, held };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

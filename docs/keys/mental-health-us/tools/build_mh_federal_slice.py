@@ -67,8 +67,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.8.0'  # 0.8.0: the hospital-by-hospital view (data/cross_vector.json, 11 cells per roster hospital, every blank saying why) in every slice and its sums in the roll-up, key v0.11; 0.7.0 kept beside this file. Before: 0.7.0: one gap per slice and one in the roll-up naming the residential care settings a state contracts with for behavior support (WA bundle v18's layer; no federal file lists them), key v0.10; 0.6.0 kept beside this file. Before: 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.11 (atlas 8e7ab42; v0.10 at 66dae34; v0.9 at 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.9.0'  # 0.9.0: a blank bed count prints "blank on the record" in report 01's psychiatric hospital table, never 0, key v0.12; 0.8.0 kept beside this file as build_mh_federal_slice_0.8.0.py. 0.8.0: the hospital-by-hospital view (data/cross_vector.json, 11 cells per roster hospital, every blank saying why) in every slice and its sums in the roll-up, key v0.11; 0.7.0 kept beside this file. Before: 0.7.0: one gap per slice and one in the roll-up naming the residential care settings a state contracts with for behavior support (WA bundle v18's layer; no federal file lists them), key v0.10; 0.6.0 kept beside this file. Before: 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.12 (atlas e279b87; v0.11 at 8e7ab42; v0.10 at 66dae34; v0.9 at 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -1310,8 +1310,20 @@ def build_state(st, QC, PDB, key_rec):
         f = POS[c]
         recs_ = [R_pos[c]] + ([R_ipf[c]] if c in R_ipf else [])
         r01.append(f"| {c} | {f['FAC_NAME']} | {f['CITY_NAME']} | {f['PRVDR_CTGRY_SBTYP_CD']} {PSY[f['PRVDR_CTGRY_SBTYP_CD']]} | {f['PGM_TRMNTN_CD']} {TERM.get(f['PGM_TRMNTN_CD'], 'code as printed')}"
-                   f"{' (' + iso(f['TRMNTN_EXPRTN_DT']) + ')' if f['PGM_TRMNTN_CD'] != '00' and f['TRMNTN_EXPRTN_DT'] else ''} | {num(f['BED_CNT'])} | {'row' if c in R_ipf else 'no row'} | {q_at.get(c, 0)} | "
+                   f"{' (' + iso(f['TRMNTN_EXPRTN_DT']) + ')' if f['PGM_TRMNTN_CD'] != '00' and f['TRMNTN_EXPRTN_DT'] else ''} | {num(f['BED_CNT']) if (f['BED_CNT'] or '').strip().isdigit() else 'blank on the record'} | {'row' if c in R_ipf else 'no row'} | {q_at.get(c, 0)} | "
                    f"{owner_rows_at.get(c, 0) if c in act else 'not carried (not active)'} | {' '.join(RI(x) for x in recs_)} |")
+    # 0.9.0 (key v0.12): name each hospital whose POS record leaves BED_CNT empty, once, right after the table; no total changes
+    blank_beds = [c for c in ps_all if not (POS[c]['BED_CNT'] or '').strip().isdigit()]
+    BB = key_rec['blank_beds_v0.12']
+    if blank_beds != BB['ccns']:
+        raise core.BuildError(f'{st}: hospitals with an empty bed count differ from the key: {blank_beds}')
+    if blank_beds:
+        nl = ('- Beds listed reads "blank on the record" where the CMS POS record leaves the bed count empty: it is never printed as 0, '
+              f"and N02 adds nothing for it: {'; '.join(c + ' ' + POS[c]['FAC_NAME'] for c in blank_beds)}.")
+        cites = [DI('pos')] + [RI(R_pos[c]) for c in blank_beds]
+        if nl != BB['note_line'] or [x[1:-1] for x in cites] != BB['note_cites']:
+            raise core.BuildError(f'{st}: the empty bed count note differs from the key')
+        r01 += ['', nl + ' ' + ' '.join(cites)]
     r01 += ['', '## General hospitals with psychiatric unit beds (active)', '',
             f"- The psychiatric unit bed field is the POS layout's own: {QI(C['psyunit'])}",
             f"- QCOR citations here are counted over the whole hospital: the file does not say which ward a citation concerns. {DI('qcor')} {GI(GP['unitwhole'])}", '']
@@ -1539,8 +1551,8 @@ def build_state(st, QC, PDB, key_rec):
         raise core.BuildError('provider_number spine rows differ from N47')
     parts['data/cross_vector.json'] = cv_file(CV)   # 0.8.0 (key v0.11)
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    # 0.8.0 (key v0.11): a -v8 slice supersedes the -v7 slice the key pins in unchanged_from_v7
-    PV = key_rec['unchanged_from_v7']
+    # 0.9.0 (key v0.12): a -v9 slice supersedes the -v8 slice the key pins in unchanged_from_v8
+    PV = key_rec['unchanged_from_v8']
     prev = PV['bundle']
     import hashlib
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
@@ -1763,7 +1775,7 @@ def build_rollup(slices_parent, PDB, KEY):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
-    PV = RU['unchanged_from_v7']   # 0.8.0 (key v0.11): -v8 supersedes the pinned -v7 roll-up
+    PV = RU['unchanged_from_v8']   # 0.9.0 (key v0.12): -v9 supersedes the pinned -v8 roll-up
     prev = PV['bundle']
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
     if prev_seal != PV['seal']:
@@ -1777,8 +1789,8 @@ def build_rollup(slices_parent, PDB, KEY):
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.11':
-        raise core.BuildError('builder 0.8.0 runs against key v0.11 only')
+    if KEY['version'] != '0.12':
+        raise core.BuildError('builder 0.9.0 runs against key v0.12 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)

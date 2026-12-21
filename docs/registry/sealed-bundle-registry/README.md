@@ -88,3 +88,51 @@ old row's `status` to superseded. Never delete a row.
 - `07-insert-mental-health-wa-v17-rows.sql` ran in one transaction with its guard: WA v17 `current` (seal 4cf59a5c...),
   v16 `superseded`. Checked after: 1 current WA facilities row, v17.
 - Undo: `UNDO-07-mental-health-wa-v17-rows.sql` (saved before the write) removes the v17 row and sets v16 back to current.
+
+## 2026-12-21 00:26 UTC, mental health WA v19 read-back note (file 14)
+
+- The backup thread re-read WA v19 at 21:00 UTC Dec 20, after the readable PDFs were re-rendered (Codex P2 on atlas PR 166;
+  seal f88d8648 unchanged). The bucket's main prefix still holds the first read-back's copies (49 files, 66,131,833 bytes,
+  equal to the row), and the new README.md and both PDFs (3 files, 3,774,402 bytes) sit under `updates/20261220T2100Z/`.
+  So `file_count` and `total_bytes` stay as they were, and only `read_back_note` gains one sentence.
+- `dryrun-14-mental-health-wa-v19-note.sql` (begin..rollback) gave note md5 `b283ecf9f439ef692b5698c68557acdb`, as intended.
+  `14-update-mental-health-wa-v19-note.sql` ran in one transaction, guarded on the old note md5 `a8863fd0...` before and the
+  new md5 after. Read back after the write: note md5 `b283ecf9...`, 49 files, 66,131,833 bytes.
+- Undo: `UNDO-14-mental-health-wa-v19-note.sql` (saved before the write) restores the old note text.
+
+## 2026-12-21 00:3x UTC, mental health national v9 (file 15)
+
+- v9: a bed count that the CMS POS record leaves empty reads "blank on the record" in report 01, never 0 (AR, FL, PR and TX
+  slices and the roll-up; key US v0.12, builder 0.9.0, atlas PR 171).
+- The backup thread read all 53 v9 folders back in the bucket at about 00:29 UTC: 1,428 files, 1,894,474,603 bytes, every file
+  HEAD size + multipart-MD5 ETag against the project files copy, 0 mismatches; the roll-up's SHA256SUMS hashes to 7fce1a9f.
+  The per-folder counts in `archive-readback/mh-national-v9-readback-2026-12-21.tsv` equal the local ones for all 53 folders.
+- `dryrun-15-mental-health-national-v9.sql`: 53 values, 53 matched v8 rows, all 53 current, 0 already there, fingerprint
+  `70303c1f390139eecaf98a6c243b7512`.
+- `15-insert-mental-health-national-v9-rows.sql` ran in one transaction: a guard first (0 v9 rows, 53 current v8 rows), the
+  53 v8 rows marked superseded, the 53 v9 rows inserted (joined on the v8 name and seal), and a guard after on the same
+  fingerprint. Read back after: 53 v9 current, fingerprint `70303c1f...`, 1,428 files / 1,894,474,603 bytes, 53 v8
+  superseded. Mental health lane totals: 54 current (WA v19 + 53 national v9), 442 superseded. No row deleted.
+- Undo: `UNDO-15-mental-health-national-v9-rows.sql` (saved before the write) removes the 53 v9 rows and sets the 53 v8
+  rows back to current.
+
+- 16 (cross-section editions, 2026-12-21 ~02:04 UTC): 10 rows, lane other, jurisdiction US, status current; fingerprint a04c580ee0ac2ca98ca0ce73137221f1; files 16-insert-cross-section-editions-v1-rows.sql, dryrun-16-cross-section-editions-v1.sql, UNDO-16-cross-section-editions-v1-rows.sql (undo marks them withdrawn, never deletes), intended-rows-16-cross-sections.json, make_registry_sql_16_cross_sections.py. Next free number: 17.
+
+## 2026-12-21 02:1x UTC, pharmacy, every state (file 17)
+
+- These are the first pharmacy rows in the table: 56 in all. 54 are current: the 52 `<st>-pharmacy-lane-2026-12-v1`, `wa-pharmacy-lane-2026-12-v3` (supersedes v2) and the roll-up `us-pharmacy-lane-2026-12-v1` (pins the 53 member seals). 2 are superseded: `wa-pharmacy-lane-2026-12-v1` and `-v2`, recorded so that v3's lineage resolves (v3 → v2 → v1).
+- The seals were recomputed from each folder's `bundle/SHA256SUMS`. For the 54 current rows, the file counts and bytes are the bucket's. My storage.objects recheck at about 02:10 UTC found 54 folders, 1,328 files and 3,763,194,767 bytes, with fingerprint `f90ca6c0852829b2d6e10ece4dc279de`. That equals the placed folders, check 9 README notes included, and agrees with the backup thread's 01:52 UTC read-back. WA v1 and v2 use their main-prefix copies in the bucket (23 files each).
+- `dryrun-17-pharmacy-every-state.sql` (begin..rollback) returned 56 rows, 54 current, with md5 `14911ab76d721f5d66e0117f31bb293e`, as intended. It rolled back to 0 pharmacy rows.
+- `17-pharmacy-every-state-rows.sql` ran in one transaction, with a guard before (0 pharmacy rows) and a guard after (56 rows, 54 current, the same md5, which also covers the md5 of each row's key, builder, read-back and notes text). Read back after the write: 56 rows, 54 current, 1,328 files / 3,763,194,767 bytes current, md5 `14911ab7…`. Other lanes were untouched: housing 107, mental health 496, other 10.
+- Undo: `UNDO-17-pharmacy-every-state-rows.sql` was saved before the write. It marks the 56 rows withdrawn and never deletes them. Generator: `make_registry_sql_17_pharmacy.py`. Intended rows: `intended-rows-17-pharmacy.json`. Rows before: `pharmacy-rows-before-17.json` (none).
+- Next free number: 18.
+
+## 2026-12-21 05:58 UTC, cross-section editions version 2 (file 18)
+
+- 12 new rows, lane other, jurisdiction US, version v2, status current: `us-cross-section-<spine>-2026-12-v2` for directory, exclusions, management-agent, money, money-influence, ownership, prescriber, provider-number, real-estate, regulator-deadlines, residential-support and shared-address. Ten name the v1 edition and seal they supersede; regulator-deadlines and money-influence are first editions.
+- The ten v1 rows from file 16 are now status superseded, with a note naming the v2 edition. Nothing was deleted.
+- File counts and bytes are the bucket's: the copy-out thread read back 12 folders, 192 files, 90,411,854 bytes at 05:54 UTC (`archive-readback/cross-sections-v2-readback-2026-12-21.tsv`), equal to the placed folders.
+- `dryrun-18-cross-section-editions-v2.sql` ran the same statements and reported through an exception, which rolled everything back: current 12, superseded 10, 22 rows, 192 files, 90,411,854 bytes, fingerprint `27582d6122b752cc907c517cbb4e8264`, equal to the fingerprint computed from the intended rows. A check after it showed the ten v1 rows still current and no v2 row.
+- `18-cross-section-editions-v2-rows.sql` ran in one transaction with a guard before (no v2 row, ten v1 rows current with their seals) and a guard after (the same fingerprint). Read back after the write: other 12 current and 10 superseded, 192 files / 90,411,854 bytes current, the same fingerprint. Other lanes untouched: housing 53 current / 54 superseded, mental health 54 / 442, pharmacy 54 / 2.
+- Undo: `UNDO-18-cross-section-editions-v2-rows.sql`, saved before the write. It marks the 12 v2 rows withdrawn and the ten v1 rows current again, and deletes nothing. Generator: `make_registry_sql_18_cross_sections_v2.py`. Intended rows: `intended-rows-18-cross-sections-v2.json`.
+- Next free number: 19.
