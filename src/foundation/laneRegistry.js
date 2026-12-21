@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.7.0';
+export const LANE_REGISTRY_VERSION = '1.8.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -113,6 +113,18 @@ export const LANES = Object.freeze([
     key_fields: ['record_id'],
     joinable_ids: [],
     coverage_note: 'Only dockets listed in src/reference/regsDocketCommentIndex.json (closed comment periods; first: CMS-2023-0144, the nursing-home minimum staffing rule, 46,720 comments), read one daily slice at a time; only comments whose filer typed an organization are stored, never comment text or personal fields. The organization is what the filer typed, so a join to a CMS owner is by name only, labeled shared_detail_not_identity: never a finding until an official ID ties them',
+  },
+  {
+    lane_id: 'federal_award',
+    label: 'Federal awards (contracts, grants, loans, direct payments) to recipients whose name matched an ownership-stack organization name (USAspending)',
+    streams: ['usaspending_stack_awards'],
+    date_field: 'event_date',
+    date_meaning: 'award start date (period of performance or action start) as USAspending publishes it',
+    place_constant: 'us_federal',
+    place_meaning: 'federal award; the awarding agency is in awarding_agency',
+    key_fields: ['record_id'],
+    joinable_ids: ['recipient_uei'],
+    coverage_note: 'Only awards to recipients found by searching USAspending for ownership-stack organization names (src/reference/fecStackOrgNames.json, one slice a day), FY2008 on, every award group; a UEI with more than 10 pages in a group is reported truncated; not all federal money. The award joins to other records by recipient_uei (an official ID); the recipient joins to a CMS owner by name only, labeled shared_detail_not_identity: never a finding until an official ID ties them',
   },
   {
     lane_id: 'wa_pdc_contribution',
@@ -270,7 +282,7 @@ export const NOT_ADMITTED = Object.freeze({
   bls_employment: 'statistics, not events',
   hud_housing: 'statistics, not events',
   usda_snap: 'statistics, not events',
-  usa_spending: 'latest pulls failed (Atlas audit 2026-11-01); 50 historical rows only',
+  usa_spending: 'latest pulls failed (Atlas audit 2026-11-01); 50 historical rows only; replaced by usaspending_stack_awards (2026-12-21)',
   civic_genome_legislative_versions: 'bill-version structure owned by Civic Genome and Docket, not an event lane',
   eeoc_filings: 'rows carry no record key and no source date',
 });

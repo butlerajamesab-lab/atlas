@@ -1,0 +1,263 @@
+{
+ "_note": "Real USAspending API responses fetched 2026-12-21: /api/v2/recipient/ keyword \"PROVIDENCE HEALTH & SERVICES - WASHINGTON\" (first 12 results) and /api/v2/search/spending_by_award/ for UEI WB37MHU2NZD3, grants group. Also /api/v2/recipient/ keyword \"PROVIDENCE HEALTH & SERVICES\" (first 20 results).",
+ "recipient_search": {
+  "page_metadata": {
+   "page": 1,
+   "total": 5,
+   "limit": 100,
+   "next": null,
+   "previous": null,
+   "hasNext": false,
+   "hasPrevious": false
+  },
+  "results": [
+   {
+    "id": "596fafab-9aeb-e554-1320-247879a5b893-C",
+    "duns": "118971027",
+    "uei": "GBJEBJT1KCC7",
+    "name": "PROVIDENCE HEALTH & SERVICES - WASHINGTON",
+    "recipient_level": "C",
+    "amount": 0.0
+   },
+   {
+    "id": "de4bc823-bb9d-785c-faba-8c074dc9e50e-R",
+    "duns": null,
+    "uei": "TWPNCSP4N699",
+    "name": "PROVIDENCE HEALTH & SERVICES - WASHINGTON",
+    "recipient_level": "R",
+    "amount": 0.0
+   },
+   {
+    "id": "596fafab-9aeb-e554-1320-247879a5b893-P",
+    "duns": "118971027",
+    "uei": "GBJEBJT1KCC7",
+    "name": "PROVIDENCE HEALTH & SERVICES - WASHINGTON",
+    "recipient_level": "P",
+    "amount": 0.0
+   },
+   {
+    "id": "5a9ecde6-4d3b-6374-5441-99d35d816b42-C",
+    "duns": "083350751",
+    "uei": "T94DFVJH63C5",
+    "name": "PROVIDENCE HEALTH & SERVICES - WASHINGTON",
+    "recipient_level": "C",
+    "amount": 0.0
+   },
+   {
+    "id": "5a9ecde6-4d3b-6374-5441-99d35d816b42-R",
+    "duns": "083350751",
+    "uei": "T94DFVJH63C5",
+    "name": "PROVIDENCE HEALTH & SERVICES - WASHINGTON",
+    "recipient_level": "R",
+    "amount": -78060.85
+   }
+  ]
+ },
+ "grant_awards": {
+  "spending_level": "awards",
+  "limit": 100,
+  "results": [
+   {
+    "internal_id": 102178827,
+    "Award ID": "R34DK094016",
+    "Recipient Name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "Recipient UEI": "WB37MHU2NZD3",
+    "recipient_id": "dc4a26ba-2c46-f766-3214-e26337db2d2c-C",
+    "Award Amount": 621355.0,
+    "Loan Value": null,
+    "Total Outlays": null,
+    "Start Date": "2011-09-30",
+    "End Date": "2013-08-31",
+    "Awarding Agency": "Department of Health and Human Services",
+    "Awarding Sub Agency": "National Institutes of Health",
+    "Funding Agency": null,
+    "Description": "MEDICATION INTERVENTION IN TRANSITIONAL CARE TO OPTIMIZE CKD OUTCOMES & COSTS",
+    "generated_internal_id": "ASST_NON_R34DK094016_075",
+    "awarding_agency_id": 806,
+    "agency_slug": "department-of-health-and-human-services"
+   }
+  ],
+  "page_metadata": {
+   "page": 1,
+   "hasNext": false,
+   "last_record_unique_id": null,
+   "last_record_sort_value": "None"
+  },
+  "messages": [
+   "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+  ]
+ },
+ "recipient_search_broad": {
+  "page_metadata": {
+   "page": 1,
+   "total": 45,
+   "limit": 20,
+   "next": 2,
+   "previous": null,
+   "hasNext": true,
+   "hasPrevious": false
+  },
+  "results": [
+   {
+    "id": "61e866b9-e497-5dbe-ea69-a5c3b72daa71-P",
+    "duns": null,
+    "uei": "SB1QMW62T3G9",
+    "name": "PROVIDENCE HEALTH & SERVICES",
+    "recipient_level": "P",
+    "amount": 9276493.27
+   },
+   {
+    "id": "aa697cb9-cf17-f443-4e6f-609a9d9c73fe-C",
+    "duns": "079611840",
+    "uei": "H3R1MLL2VLT7",
+    "name": "PROVIDENCE HEALTH & SERVICES - OREGON",
+    "recipient_level": "C",
+    "amount": 2126016.25
+   },
+   {
+    "id": "dc4a26ba-2c46-f766-3214-e26337db2d2c-C",
+    "duns": "151473808",
+    "uei": "WB37MHU2NZD3",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 1615384.0
+   },
+   {
+    "id": "354a4c4b-17e5-a2e5-a9ae-81a06c6f446c-C",
+    "duns": "078781588",
+    "uei": "N16JHYXBFCF8",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 1607188.48
+   },
+   {
+    "id": "3e436c80-24ac-0aec-538d-7735ad2cc220-P",
+    "duns": "102888997",
+    "uei": "E453B7SHHZ55",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "P",
+    "amount": 789003.28
+   },
+   {
+    "id": "3e436c80-24ac-0aec-538d-7735ad2cc220-C",
+    "duns": "102888997",
+    "uei": "E453B7SHHZ55",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 789003.28
+   },
+   {
+    "id": "8090a7cc-a5d1-4ded-b367-adf3facadba7-C",
+    "duns": "118175948",
+    "uei": "RQ16QWDNAMP3",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 500664.0
+   },
+   {
+    "id": "aa697cb9-cf17-f443-4e6f-609a9d9c73fe-P",
+    "duns": "079611840",
+    "uei": "H3R1MLL2VLT7",
+    "name": "PROVIDENCE HEALTH & SERVICES - OREGON",
+    "recipient_level": "P",
+    "amount": 242967.0
+   },
+   {
+    "id": "61d00915-3392-388e-d109-d0cc9ae0f8f0-C",
+    "duns": "794044248",
+    "uei": "MPJMU3DHSVN5",
+    "name": "PROVIDENCE HEALTH & SERVICES - MONTANA",
+    "recipient_level": "C",
+    "amount": 55500.26
+   },
+   {
+    "id": "c0dfaecb-aab8-5b76-3d06-cbd47abd93be-C",
+    "duns": "089235878",
+    "uei": "XYCMC7DJ8VN5",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 6750.0
+   },
+   {
+    "id": "c0dfaecb-aab8-5b76-3d06-cbd47abd93be-P",
+    "duns": "089235878",
+    "uei": "XYCMC7DJ8VN5",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "P",
+    "amount": 6750.0
+   },
+   {
+    "id": "5c06964b-0e67-44f7-14ed-151a844239f1-C",
+    "duns": "078491648",
+    "uei": "UQ4BG3LEFNU7",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 0.0
+   },
+   {
+    "id": "0783c93f-2994-d569-b281-1cb47733b1ca-C",
+    "duns": "180873226",
+    "uei": "DNETVMEFR3X1",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 0.0
+   },
+   {
+    "id": "8090a7cc-a5d1-4ded-b367-adf3facadba7-R",
+    "duns": "118175948",
+    "uei": "RQ16QWDNAMP3",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "R",
+    "amount": 0.0
+   },
+   {
+    "id": "0484edb7-62d3-d8ee-ef46-52dd231c44fc-R",
+    "duns": "362111150",
+    "uei": "EXC7R7UKHLY9",
+    "name": "PROVIDENCE HEALTH & SERVICES FOUNDATION/SAN FERNANDO AND SANTA CLARITAVALLEYS SERVICE AREA",
+    "recipient_level": "R",
+    "amount": 0.0
+   },
+   {
+    "id": "5ef4b81f-b537-d392-133f-55ad9f14e51e-C",
+    "duns": "826185907",
+    "uei": "K8L2AFN5JQL8",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "C",
+    "amount": 0.0
+   },
+   {
+    "id": "b824bcd4-d0fc-e04d-0d98-5a25607e5f0a-R",
+    "duns": "057072407",
+    "uei": "TE17NA6UJ3F9",
+    "name": "PROVIDENCE HEALTH & SERVICES - OREGON",
+    "recipient_level": "R",
+    "amount": 0.0
+   },
+   {
+    "id": "de0bdde6-14af-acf5-fb90-e50c30b7ad7d-P",
+    "duns": "054261417",
+    "uei": "MZNTEK94AEF8",
+    "name": "PROVIDENCE HEALTH & SERVICES-OREGON",
+    "recipient_level": "P",
+    "amount": 0.0
+   },
+   {
+    "id": "de0bdde6-14af-acf5-fb90-e50c30b7ad7d-C",
+    "duns": "054261417",
+    "uei": "MZNTEK94AEF8",
+    "name": "PROVIDENCE HEALTH & SERVICES-OREGON",
+    "recipient_level": "C",
+    "amount": 0.0
+   },
+   {
+    "id": "703b5c59-929a-f03a-1881-0f097cf06323-P",
+    "duns": "118176137",
+    "uei": "WGE5EL2D8KE6",
+    "name": "PROVIDENCE HEALTH & SERVICES-WASHINGTON",
+    "recipient_level": "P",
+    "amount": 0.0
+   }
+  ]
+ }
+}
