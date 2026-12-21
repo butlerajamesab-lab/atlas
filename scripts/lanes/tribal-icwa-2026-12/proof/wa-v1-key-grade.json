@@ -1,0 +1,604 @@
+{
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.1",
+ "bundle": "wa-tribal-health-icwa-2026-12-v1",
+ "seal": "2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501",
+ "passed": 119,
+ "items": 119,
+ "rows": [
+  {
+   "item": "T01 statewide sample",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 regions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 regions add up to statewide",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 review window",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 table of children by tribe: rows, rows of 1-3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 question count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 Q18 is N/A in every cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 statewide cells, every question",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 single-case cells",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 source inconsistencies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 printed percentage follows the regions sum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 every other question adds up (recomputed from the records)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 law cited by DCYF, per question",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 DCYF policy only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 review years",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 review-year records",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 longest gap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 DCYF says not comparable (quoted in F04)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 DCYF cites RCW 13.38.190",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 CMS counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 in POS only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 in HGI only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 no Washington row among the records",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 copy office and address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 the quoted rule names the states, office and address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 registered or certified mail (23.11(a) quoted)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 IHS-operated by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 urban by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 PRC only by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 form number named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T08 Lighthouse counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 agent list pages",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 citations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 law rows quoted for each key law item",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 every law quote was checked against its source",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 '24 hours' absent from RCW 13.38 and 25 CFR 23",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 RCW certified date named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T12 13.39.130 count, chapter check, guide date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 related policy-only measures (Q1-Q5) printed and labeled policy",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 must say: Q19-Q21 against RCW 13.38.070; Q22 policy; Q20 rests on 3 cases",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 admin part: Q26 single case is its own admin finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 must say: guide prints 'RCW 13.39.130' three times; no chapter 13.39; the section is 13.38.130; shown as printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 the bundle's own federal references are labeled as its own",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 must say: Q27 is the tribe's own order; law reference labeled as the bundle's own",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 review years, gap and DCYF statement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 must say: RCW 13.38.190 sets no review frequency; a record fact, not a missed deadline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 must say: Q6 and Q14 do not add up; shown as printed, not corrected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 law cited and public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F05 facts: 0 in WA/OR/ID, 0 naming Portland, the office the rule names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F05 is admin and says going live is Alexander's call",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 facts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 must say: the roster is clinics; 17 vs 18 is a seam (CCN 372023 in POS only), not an error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 is public; the HCA colour read is its own admin finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 tribe-operated clinics: none listed in either edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F07 exclusions check is not built and is named as a gap, with no finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.070 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.130 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.180 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.190 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 U.S.C. 1912(a) quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 U.S.C. 1915(c) quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 CFR 23.11 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: the 24-hour contact is labeled DCYF policy wherever it is printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G01 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G02 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G03 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G04 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G05 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G06 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G07 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 no row of the table of children by tribe is carried anywhere (bundle files and both editions)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 the table was read for this check",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X02 the 24-hour rule is never presented as law (public)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X03 no comparison of 2025 results with earlier reviews",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 no single-case cell in the public edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 the whole regional row is held for each question with a single-case cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 the regional rows that are public are all there",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 single-case records are marked admin with reason single_record",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X05 17 against 18 is called a seam, never an error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 no name search used as a join (ID systems of every entity)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 no NPPES stream",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X07 the Lighthouse site label that calls a tribal clinic IHS is not used",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X08 no Recognition Atlas entry or tribal website capture among the sources",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X09 'RCW 13.39.130' is always shown as DCYF's printing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X09 no law row cites chapter 13.39",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X10 no finding about a tribally run program, and no HCA map label, in the public edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X10 every HCA map record is admin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 no record or quote is drawn from the agent or tribal lists (no leader or agent name can be carried)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 no e-mail address or phone number in the reports or editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X12 no OCR-read entry anywhere (no quote marked ocr_only; agent list not quoted)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X13 no score, grade, rank or rating word (outside the sentence that says none is given)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X13 DCYF's 70% grouping is not carried",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X14 nothing unchecked is shown as zero: no exclusions figure exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X15 Q6 and Q14 statewide cells are printed as DCYF printed them",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X16 the review gap is never called a missed deadline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: five rules in the key, each covered by a check above (X01, X04, X11) or below",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: agencies named as the source names them; no person named (no \"Director\", \"Chair\", \"Secretary\" followed by a name)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: no person named in the editions (the DCYF report footer names its approver; it must not be carried)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: title and both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: the decision holding tribal-run findings is shown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: the gaps are named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: the recount command is printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "sources: every document printed with bytes and sha256 in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: every pinned input is a document of the bundle, and nothing else is",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: every sealed file matches SHA256SUMS and the seal recomputes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: both editions print this seal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: the admin edition holds what the public edition leaves out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: the public edition says what it leaves out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "key named in the manifest; key written before the run",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

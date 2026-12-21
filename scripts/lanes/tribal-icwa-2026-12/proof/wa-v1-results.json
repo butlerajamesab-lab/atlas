@@ -1,0 +1,25 @@
+{
+ "bundle": "wa-tribal-health-icwa-2026-12-v1",
+ "seal": "2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501",
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.1",
+ "key_grade": "119 of 119",
+ "shared_end_checks": "11 of 12 (check 9 needs the private blocked-names list held by the exports thread)",
+ "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
+ "tamper": "21 of 21 altered copies caught",
+ "editions": {
+  "public": {
+   "html_sha256": "bf7d269144baaf189c9223cac83f33ec159b17dededce850434a31c055c9a660",
+   "pdf_sha256": "4b7ea9b371810729faaa303d1519600182c1de745fdb5627079d1959a55ca9f7"
+  },
+  "admin": {
+   "html_sha256": "d68d950246ab0f7af7be527831376bf1ebd5547f14ee368e1bb7243abdd1937e",
+   "pdf_sha256": "4d8935c703849246adc265c3e50d78ce9b46c911a6fa98a37caa49cf1780791a"
+  }
+ },
+ "tools": {
+  "build_tribal_icwa_bundle.py": "4d1dcbd0a35ebc68f7db7fdff678d8af6f534f2c7818275403bf1101776b06ec",
+  "grade_tribal_icwa_key.py": "592b026a829a27a29b2ca639562470de3fad9320e3020e9c5f1fffb6b6c00d77",
+  "render_tribal_icwa_readable.py": "1d3ff4eae2030eb4036ad2314c6d4f5c63be5cc52d4f36ccd77b848a47ad570d",
+  "tamper_tribal_icwa.py": "ff57c70bb2fd0b3cb788e5edd492bf79d52606df7563ad1611f61440dbd8d875"
+ }
+}

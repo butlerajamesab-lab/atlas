@@ -1,0 +1,35 @@
+{
+ "bundle": "wa-tribal-health-icwa-2026-12-v2",
+ "seal": "f22539a3e58bed44c159e2a4ea08cf4af62b2cdd12b1d7a2f2b3f9c49cf9ce40",
+ "supersedes": {
+  "bundle": "wa-tribal-health-icwa-2026-12-v1",
+  "seal": "2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501",
+  "v1_under_this_grader": "119 of 122",
+  "v1_items_failed": [
+   "editions: totals drawn from admin-only records (HCA map colours T07, Lighthouse snapshot T08) are in the admin edition only",
+   "editions: no admin-only finding's figures are printed in the public edition (Lighthouse counts, HCA operator counts)",
+   "how to check: the printed grade command carries every argument the grader requires"
+  ]
+ },
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.1",
+ "key_grade": "122 of 122",
+ "shared_end_checks": "11 of 12 (check 9 needs the private blocked-names list held by the exports thread; not run)",
+ "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
+ "tamper": "22 of 22 altered copies caught",
+ "editions": {
+  "public": {
+   "html_sha256": "c0b380c4ecb8b4fa4f9af86b7fa1117ceffa6780301968b423e187738225a6b9",
+   "pdf_sha256": "57a655270dc112cf9891159edecf207572db3b172c6c78899053b19055feae87"
+  },
+  "admin": {
+   "html_sha256": "1bd2caac6ac34aae8df87db911805af537185ad13306933108f9c8534be2ec16",
+   "pdf_sha256": "1da44c0785c38a3506f46d48b5abd158f7176a8b7f166f40c35f60fe6ac730ef"
+  }
+ },
+ "tools": {
+  "build_tribal_icwa_bundle.py": "639e3842769579ce668c175033d84ad3810a0040a7bd451c63546d4306643a5d",
+  "grade_tribal_icwa_key.py": "b79196bc66862748ff013bd3c13c154d8b8340338c4746beb4b5bfa11cda3ee5",
+  "render_tribal_icwa_readable.py": "a4f8dbb73ed56df3a6510efd84bfb035c852b67cd95237d585b402241029137a",
+  "tamper_tribal_icwa.py": "7b1e94eb27a8b817355fa63ddfcf8caf190e85c44d62735d913b226b4f5ea95f"
+ }
+}
