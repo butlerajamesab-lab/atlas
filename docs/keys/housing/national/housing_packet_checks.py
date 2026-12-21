@@ -15,12 +15,12 @@ data-pair, data-pid, data-gap) are printed by render_housing_readable.py from th
 import collections, html as _html, json, os, re
 
 
-def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TRAPS, TID, V05=None):
+def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TRAPS, TID, V05=None, V06=None, V07=None):
     cvp = os.path.join(B, XK['file'])
     CVR = json.load(open(cvp, encoding='utf-8')) if os.path.exists(cvp) else []
     FD = {f['definition_id']: f for f in d['findings']}
     COV_ADD = {}
-    if V05:
+    if V05 or V06 or V07:
         # Washington key v0.5 (exclusions and federal court cases) adds findings the v0.4 expectations above do not name.
         # Grader reading, disclosed: the v0.4 lists are extended from key v0.5 itself. An added finding joins the admin list when the
         # key gives it admin visibility; joins the property sets only when the sealed set's fingerprint equals the key's
@@ -28,32 +28,56 @@ def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TR
         # its overlap pairs are then read from that pinned set and the key-pinned sets; spot rows may add it only where the
         # property is in that pinned set; the no-property list gains the key's v0_5 additions in the key's order; and the
         # coverage line gains the key's T30 counts.
+        #
+        # Washington key v0.6 (King County land and owners), same reading, written 2026-12-21 after the first fifth-version build
+        # showed the v0.5 handling could not read it: the key pins the one county finding that touches HUD properties by
+        # hud_property_ids_sha256_16 (the recount's rule: sha256 of the sorted IDs joined by a newline, first 16 hex) and
+        # hud_properties; the other eight join the no-property list in the key's order, after the v0.5 additions; a spot row gains
+        # the key's king_county_parcels_same_address list; and the coverage line gains the key's count of HUD properties with a
+        # King County parcel at the same street text and ZIP.
+        #
+        # Washington key v0.7 (people a government record names), same reading, written 2026-12-21 after the first sixth-version build:
+        # its two name-group findings are admin-only and touch no HUD property (the key pins no property set for them), so they join
+        # the admin list and, after the v0.6 additions, the no-property list in the key's order. No cell, set, pair or spot row changes.
         import copy as _cp, hashlib as _hl
         XK = _cp.deepcopy(XK)
         _ps = {x['finding']: x for x in CVR if x['view'] == 'finding_property_set'}
         _pinned = {}
-        for kf in V05['findings']:
-            dfn = kf['definition_id']
-            if dfn not in FD: continue
-            if kf.get('visibility') == 'admin' and dfn not in XK['admin_only_findings']: XK['admin_only_findings'].append(dfn)
-            if 'property_ids_sha256_16' in kf:
-                ids = sorted(set(_ps.get(dfn, {}).get('property_ids', [])), key=int)
-                ok = _hl.sha256('|'.join(ids).encode()).hexdigest()[:16] == kf['property_ids_sha256_16'] and len(ids) == kf['properties']
-                XK['finding_property_sets'][dfn] = kf['properties'] if ok else -1
-                if ok: _pinned[dfn] = set(ids)
+        for V, fpf, nf, sep, srt in ((V05, 'property_ids_sha256_16', 'properties', '|', int), (V06, 'hud_property_ids_sha256_16', 'hud_properties', '\n', None),
+                                     (V07, None, None, None, None)):
+            if not V: continue
+            for kf in V['findings']:
+                dfn = kf['definition_id']
+                if dfn not in FD: continue
+                if kf.get('visibility') == 'admin' and dfn not in XK['admin_only_findings']: XK['admin_only_findings'].append(dfn)
+                if fpf and fpf in kf:
+                    ids = sorted(set(_ps.get(dfn, {}).get('property_ids', [])), key=srt)
+                    ok = _hl.sha256(sep.join(ids).encode()).hexdigest()[:16] == kf[fpf] and len(ids) == kf[nf]
+                    XK['finding_property_sets'][dfn] = kf[nf] if ok else -1
+                    if ok: _pinned[dfn] = set(ids)
         for dfn, ids in _pinned.items():
             for other in XK['finding_property_sets']:
                 if other == dfn or any(set(o['findings']) == {dfn, other} for o in XK['overlap']): continue
                 oset = _pinned.get(other) or set(_ps.get(other, {}).get('property_ids', []))
                 XK['overlap'].append({'findings': sorted([dfn, other]), 'properties_in_both': len(ids & oset)})
-        XK['findings_touching_no_property'] = list(XK['findings_touching_no_property']) + [k for k in V05['xv'].get('findings_touching_no_property_add', {}) if k in FD]
+        XK['findings_touching_no_property'] = (list(XK['findings_touching_no_property'])
+                                               + [k for V in (V05, V06, V07) if V for k in V['xv'].get('findings_touching_no_property_add', {}) if k in FD])
         order = [f['definition_id'] for f in d['findings']]
         for sp in XK['property_view']['spot_rows'].values():
             add = [dfn for dfn, ids in _pinned.items() if sp['property_id'] in ids]
             if add and 'in_findings' in sp:
                 # the key's own list keeps its order; an added finding goes after it, in the bundle's finding order
                 sp['in_findings'] = list(sp['in_findings']) + sorted((a for a in add if a not in sp['in_findings']), key=order.index)
-        COV_ADD = {k: v for k, v in V05['xv'].get('T30', {}).items() if k != 'properties'}
+        if V05:
+            COV_ADD = {k: v for k, v in V05['xv'].get('T30', {}).items() if k != 'properties'}
+        if V06:
+            for nm, addv in V06['xv'].get('spot_rows_add', {}).items():
+                sp = XK['property_view']['spot_rows'].get(nm)
+                if sp is None or sp['property_id'] != addv['property_id']:
+                    XK['property_view']['spot_rows'][nm + ' (v0.6 addition names another property)'] = {'property_id': '-'}
+                    continue
+                sp.update({k: v for k, v in addv.items() if k != 'property_id'})
+            COV_ADD['properties_with_king_county_parcel_same_address'] = V06['xv']['properties_with_king_county_parcel_same_address']
     DEF_OF = {f['finding_id']: f['definition_id'] for f in d['findings']}
     ADM_DEF = {f['definition_id'] for f in d['findings'] if f.get('visibility') == 'admin'}
     put('XV_VIEWS', bool(CVR) and set(XK['views_required']) <= {x['view'] for x in CVR}, f"views {sorted({x['view'] for x in CVR})}")
@@ -120,6 +144,9 @@ def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TR
         sl = _cell(x, 'shared detail (address, not identity)', 'Seattle')
         g['tax_credit_ids_same_address'] = (lt['value'] or []) if lt else []
         g['seattle_lt_recordnums_same_address'] = (sl['value'] or 0) if sl else 0
+        kc = _cell(x, 'shared detail (address, not identity)', 'King County')
+        # the sealed cell holds county FIPS + parcel number ("53033:<parcel>"); the key lists the parcel numbers
+        g['king_county_parcels_same_address'] = [str(v).split(':', 1)[-1] for v in (kc['value'] or [])] if kc else []
         for k, v in sp.items():
             if k != 'property_id' and k in g and g[k] != v and not (isinstance(v, float) and g[k] is not None and abs(g[k] - v) < 0.005):
                 spbad.append(f'{nm}.{k}: {g[k]!r} vs key {v!r}')
@@ -179,7 +206,11 @@ def run(B, d, rep, man, totals, rec, readable, put, XK, ENT, PITEMS, SYNFILE, TR
                 if w not in hr: P['P03'].append(f'{nm} How to read lacks "{w}"')
             # P04
             trs = re.findall(r"<tr data-total='(T\d+)'>(.*?)</tr>", t, re.S)
-            if [x[0] for x in trs] != [x['id'] for x in man['totals']]: P['P04'].append(f'{nm} totals rows {len(trs)} not in manifest order')
+            # Reading added for Washington key v0.7 (2026-12-21): a total the bundle itself marks admin-only (visibility 'admin': the count of
+            # court individuals named, and the two name-group counts) is left out of a public edition's numbers table, the way an admin-only
+            # finding's page is. No total of an earlier version carries that mark, so earlier bundles are read exactly as before.
+            _tot_printed = [x['id'] for x in man['totals'] if not (pub and x.get('visibility') == 'admin')]
+            if [x[0] for x in trs] != _tot_printed: P['P04'].append(f'{nm} totals rows {len(trs)} not in manifest order')
             if any('D:' not in x[1] or x[1].count('<td') < 4 for x in trs): P['P04'].append(f'{nm} a totals row lacks unit or D: code')
             # P05
             shown = [f for f in d['findings'] if not (pub and f.get('visibility') == 'admin')]

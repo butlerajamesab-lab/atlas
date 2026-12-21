@@ -16,7 +16,7 @@ itself is never edited to fit a bundle.
 import collections, json, os, re, sys, zipfile
 
 args = sys.argv[1:]
-opts = {'--blocked': None, '--json': None, '--state': None, '--sam': None, '--courts': None}
+opts = {'--blocked': None, '--json': None, '--state': None, '--sam': None, '--courts': None, '--props': None, '--blocked-base': None}
 readable = []
 while '--readable' in args:
     i = args.index('--readable'); readable.append(args[i + 1]); del args[i:i + 2]
@@ -173,6 +173,12 @@ gmiss = [K['expected_gaps_must_name'][GAPKW.index(kws)][:60] for kws in need if 
 dec_extra = (not J['dec_gap_expected']) and any('departmental enforcement center' in t and 'referred' in t for t in gtext)
 pull_gaps = [g['required_item'][:60] for g in d['gaps'] if g.get('gap_type') == 'per_state_pull_missing' or g.get('flag') == 'per_state_pull_missing'
              or 'not yet pulled' in g['required_item']]
+if 'names_v0_8' in K:
+    # key v0.8 (the names layer): the key's names gaps must be named too; its board-members gap says its two reachable sources are 'not yet
+    # pulled', which is a named gap of the key, not a per-state pull left out, so it is not counted as one
+    _nk = K['names_v0_8']['gap_keywords']['keywords']
+    gmiss += ['names gap: ' + ' / '.join(kws)[:50] for kws in _nk if not any(all(k in t for k in kws) for t in gtext)]
+    pull_gaps = [g['required_item'][:60] for g, t in zip(d['gaps'], gtext) if g['required_item'][:60] in pull_gaps and not any(all(k in t for k in kws) for kws in _nk)]
 put('GAPS', not gmiss and not dec_extra and not pull_gaps, f'not named: {gmiss}; referral gap without a T13 property: {dec_extra}; pull gaps: {pull_gaps}')
 
 # ---------------------------------------------------------------- privacy and names screen
@@ -195,7 +201,9 @@ BANF = {'owner_main_phone_number_text', 'owner_main_fax_number_text', 'owner_con
 pf = sorted(fields & BANF)
 sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
 put('PRIVACY', not pf, f'banned fields {pf} ({len(fields)} field names read across every data file and the manifest)')
-if opts['--blocked']:
+if 'names_v0_8' in K:
+    pass   # key v0.8: BLOCKED is put by housing_names_slice_checks.py, which reads the screen list against the names the slice carries
+elif opts['--blocked']:
     names = [n.strip().lower() for n in open(opts['--blocked'], encoding='utf-8') if n.strip() and not n.startswith('#')]
     low = sealed.lower()
     hits = [n for n in names if n in low and re.search(r'(?<![a-z])' + re.escape(n) + r'(?![a-z])', low)]   # substring first: speed only, same result
@@ -433,8 +441,31 @@ if 'decided_exclusions_courts' in K:
           'expected_cross_vector': J['expected_cross_vector'], 'expected_entity_tables': J['expected_entity_tables'],
           'packet_format': K['packet_format'], 'privacy_rules': K['privacy_rules'], 'scope': {'state': ST}, 'synopsis': K['synopsis'],
           'traps_must_not_appear': [{**x, 'id': _back[x['id']]} for x in K['traps_must_not_appear'] if x['id'] in _back]}
+    if 'names_v0_8' in K:
+        # key v0.8: the shared module reads NX28, NX29 and the exclusion finding as the Washington key v0.7 writes them when the key it is
+        # handed holds 'decided_names'; the national key's names block is handed over in that shape
+        _n8 = K['names_v0_8']
+        KJ.update({'decided_names': K['decided_names'], 'streams_v0_7': {'streams': _n8['streams'], 'fields_kept': _n8['fields_kept']}, 'rules_v0_7': _n8['rules']})
     XC.run(B, d, rep, man, totals, readable, lambda item, ok, detail='': put(_ren.get(item, item), ok, detail), KJ,
            {'sam': opts['--sam'], 'courts': opts['--courts']})
+
+# ---------------------------------------------------------------- key v0.8: the names layer (housing_names_slice_checks.py, beside this file)
+NM_SHA = None
+if 'names_v0_8' in K:
+    import hashlib, importlib.util
+    _np = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_names_slice_checks.py')
+    NM_SHA = hashlib.sha256(open(_np, 'rb').read()).hexdigest()
+    _nsp = importlib.util.spec_from_file_location('housing_names_slice_checks', _np)
+    NMC = importlib.util.module_from_spec(_nsp)
+    _nsp.loader.exec_module(NMC)
+    # NX40: the third version's numbers are unchanged by the names layer: every item graded before this point passes on the fourth version
+    _before = {k: v[0] for k, v in R.items() if v[0] is not None}
+    _nx = NMC.run(B, d, rep, man, totals, readable, K, J, ST, {'courts': opts['--courts'], 'props': opts['--props'], 'blocked': opts['--blocked'],
+                                                              'blocked_base': opts['--blocked-base']}, put)
+    _nx['NX40'] = all(_before.values())
+    _tr8 = {t['id']: t['trap'] for t in K['traps_must_not_appear']}
+    for k in sorted(_nx):
+        put(k, _nx[k], _tr8[k] + ('' if k != 'NX40' else f" [{sum(1 for v in _before.values() if not v)} of the {len(_before)} items graded before the names checks fail]"))
 
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
@@ -462,7 +493,7 @@ for k in sorted(R):
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
 if opts['--json']:
     with open(opts['--json'], 'w', encoding='utf-8') as fh:
-        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'state': ST, 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'state': ST, 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'names_checks_sha256': NM_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
                    'not_graded': sorted(k for k, v in R.items() if v[0] is None),
                    'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
         fh.write('\n')

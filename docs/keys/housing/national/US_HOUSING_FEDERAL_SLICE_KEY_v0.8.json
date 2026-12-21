@@ -49153,6 +49153,12 @@
    "sam_hud_exclusion_notes": "one record per HUD-excluded firm or special entity with a <ST> address whose row has cross-reference or comment text; entity = the SAM Number; public",
    "fjc_443_individual_defendant_named": "admin (each rests on one row of the court file): one record per <ST> 443 record whose first-listed defendant is named under the court rule; entity = the court record"
   },
+  "fields_kept": {
+   "hud_participant_individual": "the participant ID, the side (owner or management agent), the individual's full name and title as HUD lists them, the organization name listed beside it where there is one, and the HUD property IDs. Left out: address, phone, fax and email.",
+   "sam_hud_excluded_individual": "SAM Number, Classification, Name, Prefix, First, Middle, Last, Suffix, City, State / Province, Country, Excluding Agency, Exclusion Program, Exclusion Type, CT Code, Active Date, Termination Date, Record Status, Creation_Date, Cross-Reference and Additional Comments, as listed. Left out: Address 1 to 4, Zip Code, Unique Entity ID, CAGE and NPI.",
+   "sam_hud_exclusion_notes": "SAM Number, Cross-Reference and Additional Comments as listed (the firm's other columns stay in sam_hud_exclusion, unchanged)",
+   "fjc_443_individual_defendant_named": "the court record's row fingerprint, the first-listed defendant as filed (the file cuts names at 30 characters), its court name key, and the three fields the rule read (JURIS, the plaintiff reading, the cited section). The docket number is on the case record already (United States plaintiff)."
+  },
   "streams_never_in_a_slice": [
    "county_deed_party_named",
    "county_tax_account_attention_line",

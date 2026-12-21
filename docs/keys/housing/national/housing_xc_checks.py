@@ -7,6 +7,24 @@ no number of its own. The raw SAM extract and the court cut are optional: with t
 themselves; without them those two items are graded on the record structure only, and say so.
 
 run(B, d, rep, man, totals, readable, put, K, raw) adds items XC_*, X21-X31 to the grader's results through put().
+
+Key WA v0.7 (people a government record names, 2026-12-21) restates X26 and X27 and one field of the exclusion finding. Where the key
+given holds 'decided_names', those items are read as v0.7 writes them; with any earlier key every line below reads as it did. The v0.7
+readings were written after the first sixth-version build, which the v0.5 readings could not grade: X26 failed because the people the key
+now names were found, and X27 passed only because the named defendants' own stream counted as 'another source'.
+  * exclusion finding: individuals_named and individuals_held_back_by_the_marker_screen as the key gives them, and no
+    individuals_counted_not_named field.
+  * X23: a name a names stream publishes (a Seattle contact, a deed party) is published text, not the bundle calling anything clean;
+    such values are taken out of the text before the words are looked for, as entity names already are.
+  * X26: an individual HUD excluded is carried only in sam_hud_excluded_individual; no Address 1 to 4, Zip Code or NPI key is in any
+    sealed data file; no individual record carries a Unique Entity ID or CAGE key; First, Middle and Last are keys of that stream alone
+    and Cross-Reference of that stream and sam_hud_exclusion_notes. With the raw extract: the records are exactly the HUD individual rows
+    of the state the marker screen does not match, with the row's own values in every kept column; the SAM Number of a row the screen
+    matches, and of an individual another agency excluded with that state, is in no sealed file or edition; and no such individual's
+    Address 1 or Unique Entity ID (6 or more characters) is.
+  * X27: the first-listed defendants the court rule names (stream fjc_443_individual_defendant_named) are taken out of the refused names
+    looked for; that stream counts as a court stream, so it can no longer explain a refused name found elsewhere; and no other court
+    record carries a refused name. Whether each named row meets the court rule on the raw file is X53's check (housing_names_checks.py).
 """
 import collections, csv, hashlib, io, json, os, re, zipfile
 
@@ -42,6 +60,106 @@ def org_rule_from_key(K):
 
 GROUP = {**{c: 'transferred_or_remanded' for c in ('0', '1', '10', '11')}, **{c: 'dismissal' for c in ('2', '3', '12', '13', '14')},
          **{c: 'judgment' for c in ('4', '5', '6', '7', '8', '9', '15', '16', '17', '18', '19', '20')}}
+
+
+def _leaves(o):
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from _leaves(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _leaves(v)
+    else:
+        yield o
+
+
+def _kv_leaves(o, key=None):
+    """(field name, value) for every text or number at any depth; a value inside a list or dict keeps the name of the field that holds it."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from _kv_leaves(v, key if key is not None else k)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _kv_leaves(v, key)
+    else:
+        yield key, o
+
+
+MARK_FIELDS = ('Additional Comments', 'Cross-Reference', 'Exclusion Type', 'Exclusion Program')
+
+
+_REC_NO = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+_REC_NO_MID = re.compile(r'-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-')
+
+
+def _found(values, text):
+    """The values that occur in the text as a plain substring: the same answer as {x for x in values if x in text}.
+    A value with the shape of SAM.gov's record number (8-4-4-4-12 hexadecimal) can only begin 8 characters before a place where the text has that shape's
+    three inner hyphens, so those values are looked up at each such place and the text is read once, not once per value. (Two such places cannot overlap
+    for a value of that shape: the 8 characters before the later one would hold a hyphen of the earlier one.) Any other value is searched for directly."""
+    values = set(values)
+    shaped = {x for x in values if _REC_NO.fullmatch(x)}
+    hit = {x for x in values - shaped if x in text}
+    if shaped:
+        for m in _REC_NO_MID.finditer(text):
+            c = text[m.start() - 8:m.start() + 28] if m.start() >= 8 else ''
+            if c in shaped:
+                hit.add(c)
+    return hit
+
+
+def _x26_v07(K, d, by, keys, everything, raw, st):
+    """X26 as key v0.7 restates it. Returns (pass, detail). Nothing found is printed: counts only."""
+    sam = by.get('sam_hud_exclusion', [])
+    ind = by.get('sam_hud_excluded_individual', [])
+    notes = by.get('sam_hud_exclusion_notes', [])
+    kept = [c.strip() for c in K['streams_v0_7']['fields_kept']['sam_hud_excluded_individual'].split('. Left out')[0].replace(' and ', ', ').split(', ')]
+    kept = [c for c in kept if c and c != 'as listed']   # the key's sentence ends '... and Additional Comments, as listed'
+    probs = []
+    if any(r['fields']['Classification'] == 'Individual' for r in sam):
+        probs.append('an individual in the firm stream')
+    if {'Address 1', 'Address 2', 'Address 3', 'Address 4', 'Zip Code', 'NPI'} & keys:
+        probs.append('an address, ZIP or NPI key in a sealed data file')
+    if any({'Unique Entity ID', 'CAGE'} & set(r['fields']) for r in ind):
+        probs.append('an individual record with a UEI or CAGE key')
+    for k_, allowed in (('First', {'sam_hud_excluded_individual'}), ('Middle', {'sam_hud_excluded_individual'}), ('Last', {'sam_hud_excluded_individual'}),
+                        ('Cross-Reference', {'sam_hud_excluded_individual', 'sam_hud_exclusion_notes'})):
+        if any(k_ in r['fields'] for r in d['records'] if r['stream'] not in allowed):
+            probs.append(f'{k_} is a field outside its stream')
+    if any(sorted(r['fields']) != sorted(kept) for r in ind):
+        probs.append('an individual record does not hold exactly the columns the key lists')
+    if any(r['fields']['Classification'] != 'Individual' or r['fields']['Excluding Agency'] != 'HUD' or r['fields']['State / Province'] != st
+           or r['entity_id'] != 'sam_exclusion:' + r['fields']['SAM Number'] for r in ind):
+        probs.append('an individual record is not a HUD individual row of the state, keyed by its SAM Number')
+    if any(set(r['fields']) != {'SAM Number', 'Cross-Reference', 'Additional Comments'} for r in notes):
+        probs.append('a notes record holds another column')
+    det = 'structure only (no raw extract given)'
+    if raw.get('sam'):
+        mark = re.compile(K['rules_v0_7']['marker_screen'].split('ignoring case: ', 1)[1], re.I)
+        with zipfile.ZipFile(raw['sam']) as z:
+            rows = list(csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode('utf-8', errors='replace'), newline='')))
+        st_ind = [r for r in rows if r['Classification'] == 'Individual' and r['State / Province'] == st]
+        hud = [r for r in st_ind if r['Excluding Agency'] == 'HUD']
+        held = [r for r in hud if mark.search(' '.join((r.get(c) or '') for c in MARK_FIELDS))]
+        named = {r['SAM Number'].strip(): r for r in hud if r not in held}
+        got = {r['fields']['SAM Number']: r['fields'] for r in ind}
+        if set(got) != set(named):
+            probs.append(f'{len(set(got) ^ set(named))} SAM Numbers differ from the rows the rule names')
+        diff = sum(1 for n, f in got.items() if n in named and any(' '.join(str(f[c]).split()) != ' '.join((named[n].get(c) or '').split()) for c in kept))
+        if diff:
+            probs.append(f'{diff} individual records differ from their SAM row in a kept column')
+        other = {r['SAM Number'].strip().lower() for r in st_ind if r['Excluding Agency'] != 'HUD'} | {r['SAM Number'].strip().lower() for r in held}
+        other -= {n.lower() for n in named}
+        o_hit = sorted(_found({x for x in other if len(x) >= 6}, everything))
+        look = {r[k_].strip().lower() for r in hud for k_ in ('Unique Entity ID', 'Address 1') if len(r[k_].strip()) >= 6}
+        a_hit = [x for x in look if x in everything and re.search(r'(?<![a-z0-9])' + re.escape(x) + r'(?![a-z0-9])', everything)]
+        if o_hit:
+            probs.append(f'{len(o_hit)} SAM Numbers of rows held back or excluded by another agency are in a sealed file or edition')
+        if a_hit:
+            probs.append(f'{len(a_hit)} street address or UEI values of an individual are in a sealed file or edition')
+        det = (f'{len(hud)} HUD individual rows with {st}: {len(named)} named, {len(held)} held back by the marker screen; {len(other)} SAM Numbers of held-back rows and '
+               f'other agencies\' individuals and {len(look)} address or UEI values looked for, {len(o_hit) + len(a_hit)} found (not printed)')
+    return not probs, det + ('; ' + '; '.join(probs) if probs else '')
 
 
 def run(B, d, rep, man, totals, readable, put, K, raw):
@@ -102,7 +220,14 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
     probs = []
     e9 = EF.get('export.housing.hud_excluded_firms_on_exclusion_list')
     f9 = fd.get('export.housing.hud_excluded_firms_on_exclusion_list')
-    if e9 and f9 and f9.get('individuals_counted_not_named') != e9.get('individuals_counted_not_named'):
+    V07 = 'decided_names' in K
+    if e9 and f9 and V07:
+        for k_ in ('individuals_named', 'individuals_held_back_by_the_marker_screen'):
+            if f9.get(k_) != e9.get(k_):
+                probs.append(f"f9 {k_} {f9.get(k_)}")
+        if 'individuals_counted_not_named' in f9:
+            probs.append('f9 still carries individuals_counted_not_named')
+    elif e9 and f9 and f9.get('individuals_counted_not_named') != e9.get('individuals_counted_not_named'):
         probs.append(f"f9 individuals {f9.get('individuals_counted_not_named')}")
     e12 = EF.get('export.housing.hud_owner_agent_names_equal_443_defendants')
     f12 = fd.get('export.housing.hud_owner_agent_names_equal_443_defendants')
@@ -119,7 +244,7 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
     f13 = fd.get('export.housing.hud_owner_agent_names_equal_excluded_firms')
     if bool(e13) != bool(f13):
         probs.append('f13 present in bundle but not in key, or the other way round')
-    put('XC_FINDINGS', not probs, '; '.join(probs) or 'individuals counted, court records, name and property fingerprints as the key gives them')
+    put('XC_FINDINGS', not probs, '; '.join(probs) or (('individuals named and held back' if V07 else 'individuals counted') + ', court records, name and property fingerprints as the key gives them'))
 
     # ── traps X21 to X31 ──
     X = {}
@@ -154,6 +279,13 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
     for _nm in sorted({str(e.get('name_as_listed') or '').lower() for e in d['entities']}, key=len, reverse=True):
         if len(_nm) >= 4 and re.search(r'\b(clean|cleared)\b|no excluded party', _nm):
             _ev23 = _ev23.replace(_nm, ' ')
+    if V07:
+        import html as _h23
+        _pub23 = {str(v_).lower() for s_ in K['streams_v0_7']['streams'] for r in by.get(s_, []) for v_ in _leaves(r['fields'])
+                  if isinstance(v_, str) and re.search(r'\b(clean|cleared)\b|no excluded party', v_.lower())}
+        for _nm in sorted(_pub23, key=len, reverse=True):
+            if len(_nm) >= 4:
+                _ev23 = _ev23.replace(_nm, ' ').replace(_h23.escape(_nm, quote=True), ' ').replace(_h23.escape(_nm, quote=False), ' ')
     X['X23'] = (not re.search(r'\b(clean|cleared)\b|no excluded party', _ev23)
                 and (t26.get('value') != 0 or re.search(r'none of the ' + re.escape(f"{t26.get('of', 0):,}") + r' recipient UEIs', syn) is not None)
                 and 'exclusions that have ended' in syn.lower())
@@ -167,7 +299,9 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
     # X26: no excluded individual's name, SAM Number, UEI or address; with the raw extract, the people themselves are looked for
     x26_raw = 'structure only (no raw extract given)'
     ok26 = all(r['fields']['Classification'] != 'Individual' for r in sam) and not ({'First', 'Last', 'Middle', 'Address 1', 'Zip Code', 'NPI', 'Cross-Reference'} & keys)
-    if raw.get('sam'):
+    if V07:
+        ok26, x26_raw = _x26_v07(K, d, by, keys, everything, raw, st)
+    elif raw.get('sam'):
         with zipfile.ZipFile(raw['sam']) as z:
             rows = list(csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode('utf-8'), newline='')))
         ind = [r for r in rows if r['Excluding Agency'] == 'HUD' and r['State / Province'] == st and r['Classification'] == 'Individual']
@@ -223,6 +357,10 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
                 k = court_key(v)
                 if k and not is_org(v) and len(k.split()) >= 2 and len(k) >= 8:
                     refused.add(k.lower())
+        _n27 = by.get('fjc_443_individual_defendant_named', []) if V07 else []
+        _named27 = {court_key(r['fields']['first_defendant_as_filed']).lower() for r in _n27} | {r['fields']['court_name_key'].lower() for r in _n27}
+        _refused_all = set(refused)
+        refused -= _named27
         # an occurrence inside an organization name that another government record in the bundle carries (a HUD owner, a lender ...) is not a person
         sysn = sorted({str(e.get('name_as_listed') or '').lower() for e in d['entities']
                        if not e['entity_id'].startswith(('fjc_443_record:', 'sam_exclusion:', 'shared_name_'))}, key=len, reverse=True)
@@ -234,7 +372,7 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
         # and (CT, DC, DE, GA, HI slices) the same widening as the screen list: accepted court organization keys count as organization names, and a
         # refused form carried by a source other than the court file (a SAM firm's city, a tax-credit address, words in a gap) did not come from it
         _ckeys = [e['entity_id'].split(':', 1)[1].lower() for e in d['entities'] if e['entity_id'].startswith('court_party_org_name:')]
-        _cst = ('fjc_443_case_record', 'fjc_443_party_org_name', 'hud_court_name_match')
+        _cst = ('fjc_443_case_record', 'fjc_443_party_org_name', 'hud_court_name_match') + (('fjc_443_individual_defendant_named',) if V07 else ())
         _oth = [json.dumps(r['fields'], ensure_ascii=False) for r in d['records'] if r['stream'] not in _cst]
         _oth += [json.dumps(x_, ensure_ascii=False) for k_ in ('documents', 'gaps', 'law', 'quotes') for x_ in d.get(k_, [])]
         _oth += [json.dumps(e, ensure_ascii=False) for e in d['entities'] if not e['entity_id'].startswith(('fjc_443_record:', 'court_party_org_name:', 'shared_name_'))]
@@ -251,13 +389,23 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
         hits = [x for x in refused - _set_aside if x in blob and re.search(r'(?<![a-z0-9])' + re.escape(x) + r'(?![a-z0-9])', blob)]   # substring first: speed only, same result
         ok27 = ok27 and not hits
         x27_raw = f'{len(refused) - len(_set_aside)} refused names looked for ({len(_set_aside)} set aside: part of an organization or property name, or carried by a source other than the court file), {len(hits)} found (not printed)'
+        if V07:
+            # the only court-stream field that may hold a refused name is the named defendant's own (as filed, and its court name key);
+            # every other text value of every court-stream record is read for every refused name, the named ones included
+            _crt = ' \n '.join(str(v_) for r in d['records'] if r['stream'] in _cst for k_, v_ in _kv_leaves(r['fields'])
+                               if not (r['stream'] == 'fjc_443_individual_defendant_named' and k_ in ('first_defendant_as_filed', 'court_name_key'))).lower()
+            _in_court = [x for x in _refused_all if x in _crt and re.search(r'(?<![a-z0-9])' + re.escape(x) + r'(?![a-z0-9])', _crt)]
+            # an accepted organization name can hold a refused form (the same rule as above); those are not a person carried
+            _in_court = [x for x in _in_court if not any(len(nm) >= 8 and x in nm for nm in _ckeys)]
+            ok27 = ok27 and not _in_court and len(_n27) == totals.get('T48', {}).get('value')
+            x27_raw += f'; {len(_n27)} first-listed defendants named under the court rule are taken out of that list, and {len(_in_court)} refused names sit in another field of a court record'
     X['X27'] = ok27
     # Court organization names stay in the admin edition (key privacy_rules.admin_only_v0_5). Added 2026-12-21 after a tamper test printed
     # one in the public edition and no item failed. A court name the bundle also carries outside the court records (a HUD owner, a
     # public housing agency, a data source, a county named in a gap) is printed in that other role and is not a court party there; only
     # names found nowhere but the court records are looked for in the public edition.
     import html as _h
-    _court_streams = ('fjc_443_case_record', 'fjc_443_party_org_name', 'hud_court_name_match')
+    _court_streams = ('fjc_443_case_record', 'fjc_443_party_org_name', 'hud_court_name_match', 'fjc_443_individual_defendant_named')
     _cn = set()
     for r in d['records']:
         if r['stream'] == 'fjc_443_party_org_name':
@@ -410,6 +558,11 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
                     probs.append(f"{nm}: {did.split('.')[-1]} rows {m.group(1) if m else None} != {spec['rows']}")
             if pf5:
                 order = re.findall(r"<div class='finding' data-definition='([^']+)'>", t)
+                # Washington key v0.6 (2026-12-21) puts its own pages after these ("the new finding pages follow the v0.5 pages"), so the
+                # pages a later key version adds are set aside before the order is read. Seen on the first fifth-version render, where
+                # this check, written when v0.5 was the newest layer, read the county pages as out of place.
+                _later = set((K['packet_format'].get('v0_6') or {}).get('finding_titles', {})) | set((K['packet_format'].get('v0_7') or {}).get('finding_titles', {}))
+                order = [x for x in order if x not in _later]
                 new = [x for x in pf5['finding_titles'] if x in fd and not (pub and fd[x].get('visibility') == 'admin')]
                 if order[-len(new):] != new:
                     probs.append(f'{nm}: the new finding pages are not last, in the order f9 to f13')

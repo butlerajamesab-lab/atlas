@@ -133,6 +133,8 @@ k['names_v0_8'] = {
     'rules': {a: wk['rules_v0_7'][a] for a in ('hud_individual', 'marker_screen', 'court_named', 'name_group')},
     'streams': {a: wk['streams_v0_7']['streams'][a].replace(' WA ', ' <ST> ') for a in ('hud_participant_individual', 'sam_hud_excluded_individual', 'sam_hud_exclusion_notes',
                                                                                     'fjc_443_individual_defendant_named')},
+    'fields_kept': {a: wk['streams_v0_7']['fields_kept'][a] for a in ('hud_participant_individual', 'sam_hud_excluded_individual', 'sam_hud_exclusion_notes',
+                                                                         'fjc_443_individual_defendant_named')},
     'streams_never_in_a_slice': ['county_deed_party_named', 'county_tax_account_attention_line', 'county_buyer_person_name_group', 'seattle_registration_contact_name',
                                  'seattle_contact_name_group'],
     'kind': {'limitation_line_must_contain': wk['kind_v0_8']['limitation_line_must_contain'],
