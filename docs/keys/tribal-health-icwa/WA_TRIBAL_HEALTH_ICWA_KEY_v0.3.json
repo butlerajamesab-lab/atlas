@@ -1,0 +1,2217 @@
+{
+ "key_id": "WA_TRIBAL_HEALTH_ICWA_KEY",
+ "key_version": "0.3",
+ "written": "2026-12-21",
+ "written_before_run": true,
+ "status": "answer key for the Washington proof set; v0.3 lists every Washington row of IHS's facility list in the public edition, with the contact IHS prints. Written before any builder code prints a tribally marked row or a contact field.",
+ "decided": [
+  {
+   "when": "2026-12-21T03:27Z",
+   "who": "Alexander (decision card)",
+   "what": "Scope approved. Findings about a tribal government or its 638 program are held admin-only until a council-approval route exists. Federal and state duty-holders are public.",
+   "narrowed": "2026-12-21T09:55Z: the hold now covers findings about a tribal government's own program only; the clinic list is public."
+  },
+  {
+   "when": "2026-12-21T00:37Z",
+   "who": "Alexander (lane rules, carried by the coordinator)",
+   "what": "Answer key before builder code; joins by official ID only (CCN, NPI, IHS facility ID); people harmed never named; no scores or ratings; v24 packet shape; public federal and state records only, never tribal-internal data; records requests drafted only; merges wait for his word."
+  },
+  {
+   "when": "2026-12-21T05:39Z",
+   "who": "Alexander (thread message)",
+   "what": "\"Download anything that you need.\" The IHS files were then fetched on his computer, because the cloud proxy rejects www.ihs.gov's incomplete certificate chain."
+  },
+  {
+   "when": "2026-12-21T08:59Z",
+   "who": "Alexander (project chat)",
+   "what": "The tribal cards inside Route to Recognition / Recognition Atlas \"are to be pulled directly from each of the unrepresented tribal homepages. As a stand in for the Tribe's own words, gated for tribal council approval and/or adjustment. The rest of the tribal stuff should remain public view because it's to help people who are in that lane.\""
+  },
+  {
+   "when": "2026-12-21T09:13Z",
+   "who": "Alexander (elder-care thread, applies to every lane)",
+   "what": "\"in order to be able to correctly connect the integration of across the vectors, we have to have all the involved people, i.e. the owners, the board members. In order to see the full picture, you have to have all the names. We're not hiding the people's names who are already called out in the government documentation.\""
+  },
+  {
+   "when": "2026-12-21T09:55Z",
+   "who": "Alexander (decision card)",
+   "what": "Chose \"List clinics; findings ask first\": the packet lists all 68 IHS rows in the public edition, tribal clinics included. A finding about a tribe's own program still comes to him first. The three items already readable in the public Atlas repository stay as they are."
+  }
+ ],
+ "scope": {
+  "state": "WA",
+  "health": "IHS, tribal and urban Indian health facilities serving Washington, as named by CMS, the Washington Health Care Authority and (when reachable) the IHS facility list",
+  "icwa": "Indian child custody notice, qualified expert witness and placement duties under 25 U.S.C. ch. 21, 25 CFR part 23 and RCW 13.38, as DCYF's own 2025 case review measured them",
+  "out_of_scope": [
+   "tribal court records",
+   "tribal-internal data of any kind",
+   "tribes' own websites (native_nation_site_capture_v1)",
+   "Recognition Atlas entries (council-gated)",
+   "individual case files"
+  ]
+ },
+ "expected_totals": {
+  "T01_sample": {
+   "statewide": {
+    "cps": 118,
+    "cfws": 60,
+    "total": 178
+   },
+   "regions": {
+    "R1": 30,
+    "R2": 30,
+    "R3": 30,
+    "R4": 29,
+    "R5": 30,
+    "R6": 29
+   },
+   "regions_sum_to_statewide": true,
+   "review_window": {
+    "practice_from": "2024-07-01",
+    "reviewed": "August 2025 to December 2025",
+    "report_original_date": "2026-01-16"
+   },
+   "table1_rows": 29,
+   "table1_rows_with_1_to_3_children": 12,
+   "source": "DCYF 2025 Statewide ICW Case Review Report, Table 1 and sample table"
+  },
+  "T02_questions": {
+   "question_count": 28,
+   "Q18": "N/A in every cell",
+   "statewide": {
+    "Q1": [
+     27,
+     152
+    ],
+    "Q2": [
+     33,
+     168
+    ],
+    "Q3": [
+     34,
+     71
+    ],
+    "Q4": [
+     11,
+     26
+    ],
+    "Q5": [
+     43,
+     143
+    ],
+    "Q6": [
+     38,
+     125
+    ],
+    "Q7": [
+     63,
+     143
+    ],
+    "Q8": [
+     36,
+     64
+    ],
+    "Q9": [
+     33,
+     130
+    ],
+    "Q10": [
+     23,
+     46
+    ],
+    "Q11": [
+     34,
+     55
+    ],
+    "Q12": [
+     17,
+     24
+    ],
+    "Q13": [
+     14,
+     52
+    ],
+    "Q14": [
+     42,
+     52
+    ],
+    "Q15": [
+     5,
+     53
+    ],
+    "Q16": [
+     14,
+     51
+    ],
+    "Q17": [
+     3,
+     45
+    ],
+    "Q19": [
+     36,
+     57
+    ],
+    "Q20": [
+     1,
+     3
+    ],
+    "Q21": [
+     32,
+     47
+    ],
+    "Q22": [
+     10,
+     35
+    ],
+    "Q23": [
+     15,
+     50
+    ],
+    "Q24": [
+     15,
+     46
+    ],
+    "Q25": [
+     0,
+     4
+    ],
+    "Q26": [
+     0,
+     1
+    ],
+    "Q27": [
+     19,
+     47
+    ],
+    "Q28": [
+     38,
+     47
+    ]
+   },
+   "single_case_cells": [
+    "Q12 R5",
+    "Q25 R1",
+    "Q25 R2",
+    "Q25 R4",
+    "Q25 R6",
+    "Q26 R6",
+    "Q26 statewide"
+   ],
+   "source_inconsistencies": [
+    {
+     "question": 6,
+     "statewide_printed": [
+      38,
+      125
+     ],
+     "regions_sum": [
+      38,
+      124
+     ],
+     "printed_pct": "31%",
+     "printed_pct_follows": "regions sum (38 of 124)"
+    },
+    {
+     "question": 14,
+     "statewide_printed": [
+      42,
+      52
+     ],
+     "regions_sum": [
+      42,
+      54
+     ],
+     "printed_pct": "78%",
+     "printed_pct_follows": "regions sum (42 of 54)"
+    }
+   ],
+   "note": "Every other question's six regional cells add up to DCYF's statewide cell, and every other printed statewide percentage matches its counts."
+  },
+  "T03_authority": {
+   "law_cited_by_dcyf": {
+    "Q19": "RCW 13.38.070",
+    "Q20": "RCW 13.38.070",
+    "Q21": "RCW 13.38.070",
+    "Q23": "RCW 13.39.130 (as printed)",
+    "Q24": "RCW 13.39.130 (as printed)",
+    "Q26": "RCW 13.39.130 (as printed)",
+    "Q28": "RCW 13.38.180"
+   },
+   "dcyf_policy_only": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q22",
+    "Q25",
+    "Q27"
+   ],
+   "source": "DCYF ICW Case Review Reviewer's Guide, revised 2025-03-12"
+  },
+  "T04_review_record": {
+   "review_years": [
+    2007,
+    2009,
+    2012,
+    2015,
+    2019,
+    2025
+   ],
+   "longest_gap_years": 6,
+   "longest_gap": "2019 to 2025",
+   "dcyf_says_not_comparable": true,
+   "dcyf_cites_rcw_13_38_190": true
+  },
+  "T05_cms": {
+   "hgi_rows": 5435,
+   "hgi_tribal_national": 17,
+   "pos_active_control_10_national": 18,
+   "pos_only": [
+    [
+     "372023",
+     "MUSCOGEE (CREEK) NATION LONG TERM ACUTE CARE HOSPI",
+     "OK"
+    ]
+   ],
+   "hgi_only": [],
+   "wa_hgi_tribal": 0,
+   "wa_hgi_federal": 0,
+   "wa_pos_control_05_or_10_active": 0
+  },
+  "T06_bia_copy_office_for_wa": {
+   "paragraph": "25 CFR 23.11(b)(11)",
+   "states": "Idaho, Oregon, or Washington",
+   "office": "Portland Regional Director, Bureau of Indian Affairs",
+   "address": "911 NE 11th Avenue, Portland, Oregon 97232",
+   "mail": "registered or certified mail with return receipt requested (23.11(a))"
+  },
+  "T07_hca_map": {
+   "form": "82-329 (9/25)",
+   "ihs_operated_by_colour": [
+    "Colville Service Unit-Omak",
+    "Colville Service Unit-Nespelem",
+    "Wellpinit Service Unit",
+    "Yakama Service Unit"
+   ],
+   "urban_by_colour": [
+    "SIHB",
+    "NATIVE Project"
+   ],
+   "prc_only_by_colour": [
+    "Samish",
+    "Hoh"
+   ],
+   "note": "Operator type is read by eye from the map's colours (single source, visual read): admin until the IHS facility list confirms it. The recount confirms only that the labels and legend entries exist."
+  },
+  "T08_lighthouse_icwa_points": {
+   "narrow_rule": 32,
+   "wide_rule": 106,
+   "earlier_rule": 48,
+   "in_wa_or_id_every_rule": 0,
+   "mention_portland_every_rule": 0,
+   "read_at_utc": "2026-12-21T03:44Z"
+  },
+  "T09_federal_register": {
+   "agent_list": "91 FR 30665 (2026-05-26, pp. 30665-30722)",
+   "agent_list_pdf_pages": 58,
+   "agent_list_image_pages": 56,
+   "agent_list_2025_text": "90 FR 30950 (govinfo HTML, text)",
+   "tribal_entities_list": "91 FR 4102"
+  },
+  "T11_law_text": {
+   "rcw_13_38_certified": "7/12/2024",
+   "rcw_070_agent_as_published_in_fr": true,
+   "rcw_070_ten_days": true,
+   "usc_1912a_ten_days": true,
+   "usc_1915c_tribe_order": true,
+   "rcw_180_4_tribe_order": true,
+   "rcw_130_is_qew_section": true,
+   "rcw_190_monitoring_duty": true,
+   "rcw_has_24_hours": false,
+   "cfr_has_24_hours": false
+  },
+  "T12_dcyf_citation_error": {
+   "guide_cites_rcw_13_39_130_times": 3,
+   "rcw_13_39_exists": false,
+   "intended_section": "RCW 13.38.130 (Qualified expert witness)",
+   "guide_revised": "2025-03-12"
+  },
+  "T14_ihs_layer": {
+   "source": "IHS 'Find Health Care' facility layer (IHS_Health_Facilities_WEB), a view filtered to STATUS = 'Active', data last edited 2026-12-18, fetched 2026-12-21",
+   "rows": 1150,
+   "distinct_asufac": 1076,
+   "states_and_territories": 37,
+   "by_itu_code": {
+    "I": 131,
+    "N": 18,
+    "T": 905,
+    "U": 96
+   },
+   "three_fields_agree": {
+    "IHS": 127,
+    "Tribal": 881,
+    "Urban": 86,
+    "Non-IHS": 0
+   },
+   "three_fields_disagree": 56,
+   "any_field_tribal": 916,
+   "hospitals_by_itu_code": {
+    "I": 21,
+    "N": 7,
+    "T": 25
+   },
+   "rows_with_a_contact_name": 313,
+   "status_filter": "STATUS = 'Active'",
+   "data_last_edited": "2026-12-18",
+   "three_fields": "ITU_CODE (I, T, U, N), OPERATED_BY and LOCATION_TYPE (which IHS labels GOVERNANCE TYPE: IHS / Title 5 Tribal 638, Title 1 Tribal, Self-Governance / Urban / Non-IHS)"
+  },
+  "T15_ihs_wa": {
+   "rows": 68,
+   "distinct_asufac": 55,
+   "ihs_area": [
+    "PORTLAND"
+   ],
+   "by_itu_code": {
+    "I": 4,
+    "T": 60,
+    "U": 4
+   },
+   "three_fields_agree": {
+    "IHS": 3,
+    "Tribal": 57,
+    "Urban": 4,
+    "Non-IHS": 0
+   },
+   "three_fields_disagree": 4,
+   "any_field_tribal": 61,
+   "hospitals": 0,
+   "oregon_rows": 28,
+   "idaho_rows": 9,
+   "listed_rows": [
+    {
+     "objectid": 540,
+     "asufac": "707110",
+     "name_as_ihs_prints": "Nespelem Clinic",
+     "alias_as_ihs_prints": "Colville Indian Health Center",
+     "facility_type": "Health Center",
+     "city": "Nespelem",
+     "itu_code": "I",
+     "operated_by": "IHS",
+     "governance_type": "IHS",
+     "run_by": "IHS",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Colville Indian Reservation",
+     "contact_name_as_ihs_prints": "Dr. Larry D. Smith",
+     "contact_email_field_as_ihs_prints": "Larry.Smith2@ihs.gov"
+    },
+    {
+     "objectid": 402,
+     "asufac": "707180",
+     "name_as_ihs_prints": "Omak Behavioral Health Program",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Location",
+     "city": "Omak",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Colville Indian Reservation",
+     "contact_name_as_ihs_prints": "BH Admin",
+     "contact_email_field_as_ihs_prints": "BHPregistration@colvilletribes.com"
+    },
+    {
+     "objectid": 516,
+     "asufac": "707538",
+     "name_as_ihs_prints": "Muckleshoot Dental Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Dental Clinic",
+     "city": "Auburn",
+     "itu_code": "I",
+     "operated_by": "IHS",
+     "governance_type": "IHS",
+     "run_by": "IHS",
+     "tribal_entity_as_ihs_prints": "Muckleshoot Indian Tribe",
+     "contact_name_as_ihs_prints": "Kristy Kenyon",
+     "contact_email_field_as_ihs_prints": "kristy.kenyon@muckleshoot-health.com"
+    },
+    {
+     "objectid": 547,
+     "asufac": "707610",
+     "name_as_ihs_prints": "Yakama Indian Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Toppenish",
+     "itu_code": "I",
+     "operated_by": "IHS",
+     "governance_type": "IHS",
+     "run_by": "IHS",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes & Bands of the Yakama Nation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 1065,
+     "asufac": "707883",
+     "name_as_ihs_prints": "Hoh River CHR",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Other",
+     "city": "Forks",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Hoh Tribe",
+     "contact_name_as_ihs_prints": "Kelsey Rosander-Garcia",
+     "contact_email_field_as_ihs_prints": "kelsey.rosander@hohtribe-nsn.org"
+    },
+    {
+     "objectid": 1314,
+     "asufac": "750030",
+     "name_as_ihs_prints": "Cowlitz Tribe Dupont Behavioral Health",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Dupont",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Cowlitz Indian Tribe",
+     "contact_name_as_ihs_prints": "Brittany Jones",
+     "contact_email_field_as_ihs_prints": "bjones@cowlitz.org"
+    },
+    {
+     "objectid": 1312,
+     "asufac": "750035",
+     "name_as_ihs_prints": "Cowlitz Tribe Vancouver Behavioral Health",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Vancouver",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Cowlitz Indian Tribe",
+     "contact_name_as_ihs_prints": "Brittany Jones",
+     "contact_email_field_as_ihs_prints": "bjones@cowlitz.org"
+    },
+    {
+     "objectid": 409,
+     "asufac": "750040",
+     "name_as_ihs_prints": "Cowlitz Tribe Longview Behavioral Health",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Longview",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Cowlitz Indian Tribe",
+     "contact_name_as_ihs_prints": "Brittany Jones",
+     "contact_email_field_as_ihs_prints": "bjones@cowlitz.org"
+    },
+    {
+     "objectid": 1313,
+     "asufac": "750043",
+     "name_as_ihs_prints": "Cowlitz Tribe Tukwila Behavioral Health",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Tukwila",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Cowlitz Indian Tribe",
+     "contact_name_as_ihs_prints": "Brittany Jones",
+     "contact_email_field_as_ihs_prints": "bjones@cowlitz.org"
+    },
+    {
+     "objectid": 423,
+     "asufac": "750080",
+     "name_as_ihs_prints": "Cowlitz Tribal Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Longview",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Cowlitz Indian Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 582,
+     "asufac": "757111",
+     "name_as_ihs_prints": "LRCHC - Inchelium Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Inchelium",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Colville Indian Reservation",
+     "contact_name_as_ihs_prints": "Diana White-Messing",
+     "contact_email_field_as_ihs_prints": "diana.white-messing@lrchc.com"
+    },
+    {
+     "objectid": 518,
+     "asufac": "757130",
+     "name_as_ihs_prints": "Omak Tribal Health Center",
+     "alias_as_ihs_prints": "Colville Indian Health Center",
+     "facility_type": "Health Center",
+     "city": "Omak",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Colville Indian Reservation",
+     "contact_name_as_ihs_prints": "Dr. Larry Dean Smith",
+     "contact_email_field_as_ihs_prints": "Larry.Smith2@ihs.gov"
+    },
+    {
+     "objectid": 581,
+     "asufac": "757132",
+     "name_as_ihs_prints": "LRCHC - San Poil Valley Community Health Center",
+     "alias_as_ihs_prints": "Keller Clinic",
+     "facility_type": "Health Station",
+     "city": "Keller",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Colville Indian Reservation",
+     "contact_name_as_ihs_prints": "Keller Clinic Admin",
+     "contact_email_field_as_ihs_prints": "info@lrchc.com"
+    },
+    {
+     "objectid": 396,
+     "asufac": "757511",
+     "name_as_ihs_prints": "Tulalip Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Tulalip",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Tulalip Tribes",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 662,
+     "asufac": "757513",
+     "name_as_ihs_prints": "Muckleshoot Health & Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Auburn",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Muckleshoot Indian Tribe",
+     "contact_name_as_ihs_prints": "Program Leads",
+     "contact_email_field_as_ihs_prints": "HWC@muckleshoot-health.com"
+    },
+    {
+     "objectid": 916,
+     "asufac": "757530",
+     "name_as_ihs_prints": "Suquamish Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Suquamish",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Suquamish Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 412,
+     "asufac": "757532",
+     "name_as_ihs_prints": "Port Gamble S'Klallam Community Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Kingston",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Port Gamble S'Klallam Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 663,
+     "asufac": "757532",
+     "name_as_ihs_prints": "Port Gamble S'Klallam Dental Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Dental Clinic",
+     "city": "Kingston",
+     "itu_code": "T",
+     "operated_by": "",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "fields disagree",
+     "tribal_entity_as_ihs_prints": "Port Gamble S'Klallam Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 759,
+     "asufac": "757532",
+     "name_as_ihs_prints": "Port Gamble S'Klallam Recovery Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Kingston",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Port Gamble S'Klallam Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 853,
+     "asufac": "757533",
+     "name_as_ihs_prints": "Skokomish Tribe Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Skokomish",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Skokomish Indian Tribe",
+     "contact_name_as_ihs_prints": "Denese LaClair, Health Director",
+     "contact_email_field_as_ihs_prints": "dlaclair@skokwellness.gov"
+    },
+    {
+     "objectid": 64,
+     "asufac": "757534",
+     "name_as_ihs_prints": "Nisqually Behavioral Health",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Olympia",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Nisqually Indian Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 65,
+     "asufac": "757534",
+     "name_as_ihs_prints": "Nisqually Tribal Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Olympia",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Nisqually Indian Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 913,
+     "asufac": "757561",
+     "name_as_ihs_prints": "Squaxin Island NW Indian Treatment Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Elma",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Squaxin Island Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 180,
+     "asufac": "757576",
+     "name_as_ihs_prints": "Snoqualmie Tribe Raging River Recovery Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Snoqualmie",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Snoqualmie Indian Tribe",
+     "contact_name_as_ihs_prints": "Lyndee Retzlaff, Clinical Supervisor",
+     "contact_email_field_as_ihs_prints": "lyndee.retzlaff@snoqualmietribe.us"
+    },
+    {
+     "objectid": 181,
+     "asufac": "757576",
+     "name_as_ihs_prints": "Snoqualmie Tribe Behavioral Health Services",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Snoqualmie",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Snoqualmie Indian Tribe",
+     "contact_name_as_ihs_prints": "Taylor Dawson",
+     "contact_email_field_as_ihs_prints": "taylor.dawson@snoqualmietribe.us"
+    },
+    {
+     "objectid": 907,
+     "asufac": "757578",
+     "name_as_ihs_prints": "Samish Indian Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Other",
+     "city": "Anacortes",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Samish Indian Nation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 1310,
+     "asufac": "757583",
+     "name_as_ihs_prints": "Suquamish Healing House",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Suquamish",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Suquamish Tribe",
+     "contact_name_as_ihs_prints": "Clinic Help",
+     "contact_email_field_as_ihs_prints": "health_clinic@suquamish.nsn.us"
+    },
+    {
+     "objectid": 918,
+     "asufac": "757589",
+     "name_as_ihs_prints": "Sally Selvidge Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Shelton",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Squaxin Island Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 94,
+     "asufac": "757590",
+     "name_as_ihs_prints": "Sauk-Suiattle Tribal Community Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Darrington",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Sauk-Suiattle Indian Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 859,
+     "asufac": "757591",
+     "name_as_ihs_prints": "Stillaguamish Tribe Quelute Healing Center - Behavioral Health Programs",
+     "alias_as_ihs_prints": "Quelute Healing Center",
+     "facility_type": "Behavioral Health",
+     "city": "Arlington",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Stillaguamish Tribe of Indians",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 917,
+     "asufac": "757591",
+     "name_as_ihs_prints": "Stillaguamish Tribe Quelute Healing Center - Island Crossing Counseling Center",
+     "alias_as_ihs_prints": "Island Crossing Counseling Services",
+     "facility_type": "Health Station",
+     "city": "Arlington",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Stillaguamish Tribe of Indians",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 1175,
+     "asufac": "757591",
+     "name_as_ihs_prints": "Stillaguamish Tribe Wellness Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Arlington",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Stillaguamish Tribe of Indians",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 517,
+     "asufac": "757630",
+     "name_as_ihs_prints": "White Swan Tribal Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "White Swan",
+     "itu_code": "T",
+     "operated_by": "IHS",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "fields disagree",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes & Bands of the Yakama Nation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 765,
+     "asufac": "757810",
+     "name_as_ihs_prints": "Roger Saux Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Taholah",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Quinault Indian Nation",
+     "contact_name_as_ihs_prints": "Aliza Brown, Director",
+     "contact_email_field_as_ihs_prints": "abrown@quinault.org"
+    },
+    {
+     "objectid": 291,
+     "asufac": "757830",
+     "name_as_ihs_prints": "Chief Klai Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Forks",
+     "itu_code": "I",
+     "operated_by": "IHS",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "fields disagree",
+     "tribal_entity_as_ihs_prints": "Hoh Tribe",
+     "contact_name_as_ihs_prints": "Britni Duncan",
+     "contact_email_field_as_ihs_prints": "britni.duncan@hohtribe-nsn.org"
+    },
+    {
+     "objectid": 1067,
+     "asufac": "757831",
+     "name_as_ihs_prints": "Charlotte P. Kalama Clinic",
+     "alias_as_ihs_prints": "Queets Health Station",
+     "facility_type": "Health Station",
+     "city": "Queets",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Quinault Indian Nation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 382,
+     "asufac": "757832",
+     "name_as_ihs_prints": "Chehalis Tribe Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Oakville",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Chehalis Reservation",
+     "contact_name_as_ihs_prints": "Kimberly Coombs, Health Director",
+     "contact_email_field_as_ihs_prints": "360-273-5504"
+    },
+    {
+     "objectid": 689,
+     "asufac": "757833",
+     "name_as_ihs_prints": "Quinault Nation Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Aberdeen",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Quinault Indian Nation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 768,
+     "asufac": "757834",
+     "name_as_ihs_prints": "Shoalwater Bay Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Tokeland",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Shoalwater Bay Indian Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 383,
+     "asufac": "757836",
+     "name_as_ihs_prints": "Chehalis Tribe “Tsapowum” Behavioral Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Oakville",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Chehalis Reservation",
+     "contact_name_as_ihs_prints": "Caytee Cline, Behavioral Health Director",
+     "contact_email_field_as_ihs_prints": "360-709-1733"
+    },
+    {
+     "objectid": 1364,
+     "asufac": "757838",
+     "name_as_ihs_prints": "Chehalis Tribe Hope and Healing Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Tumwater",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Chehalis Reservation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 292,
+     "asufac": "757910",
+     "name_as_ihs_prints": "Sophie Trettevick Dental Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Dental Clinic",
+     "city": "Neah Bay",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Makah Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 543,
+     "asufac": "757910",
+     "name_as_ihs_prints": "Sophie Trettevick Indian Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Neah Bay",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Makah Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 172,
+     "asufac": "757931",
+     "name_as_ihs_prints": "Quileute Tribe Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Lapush",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Quileute Tribe",
+     "contact_name_as_ihs_prints": "Jolene Winger, Director",
+     "contact_email_field_as_ihs_prints": "qhc.director@quileutenation.org"
+    },
+    {
+     "objectid": 275,
+     "asufac": "757932",
+     "name_as_ihs_prints": "Klallam Counseling Services",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Port Angeles",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Elwha Klallam Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 845,
+     "asufac": "757932",
+     "name_as_ihs_prints": "Lower Elwha Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Port Angeles",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Elwha Klallam Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 140,
+     "asufac": "757961",
+     "name_as_ihs_prints": "Jamestown Healing Clinic",
+     "alias_as_ihs_prints": "Jamestown S'Klallam Chemical Dependency",
+     "facility_type": "Behavioral Health",
+     "city": "Sequim",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Jamestown S'Klallam Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": "info@jamestownhealth.org"
+    },
+    {
+     "objectid": 1253,
+     "asufac": "757965",
+     "name_as_ihs_prints": "Jamestown Family Dental Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Dental Clinic",
+     "city": "Sequim",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Jamestown S'Klallam Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 359,
+     "asufac": "757982",
+     "name_as_ihs_prints": "Jamestown Family Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Sequim",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Jamestown S'Klallam Tribe",
+     "contact_name_as_ihs_prints": "Dr. Paul Cunningham",
+     "contact_email_field_as_ihs_prints": "info@jamestownhealth.org"
+    },
+    {
+     "objectid": 622,
+     "asufac": "758010",
+     "name_as_ihs_prints": "Lummi Tribal Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Bellingham",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Lummi Nation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 1382,
+     "asufac": "758010",
+     "name_as_ihs_prints": "Lummi Nation Secure Withdrawal Management & Stabilization Center - Shoqwelya’ Lhaolh-ew’xw",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Bellingham",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Lummi Nation",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": "SWMS@Lummi-nsn.gov"
+    },
+    {
+     "objectid": 335,
+     "asufac": "758011",
+     "name_as_ihs_prints": "Swinomish Tribal Health Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "La Conner",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Swinomish Indian Community",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 84,
+     "asufac": "758030",
+     "name_as_ihs_prints": "Upper Skagit Tribal Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Sedro-Woolley",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Upper Skagit Indian Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 161,
+     "asufac": "758031",
+     "name_as_ihs_prints": "Nooksack Community Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Everson",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Nooksak Indian Tribe",
+     "contact_name_as_ihs_prints": "Lona Johnson",
+     "contact_email_field_as_ihs_prints": "360-966-2106 Ext. 2111"
+    },
+    {
+     "objectid": 149,
+     "asufac": "758131",
+     "name_as_ihs_prints": "Camas Center for Community Wellness",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Cusick",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Kalispel Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 153,
+     "asufac": "758131",
+     "name_as_ihs_prints": "Camas Path People's Place",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Station",
+     "city": "Cusick",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Kalispel Tribe",
+     "contact_name_as_ihs_prints": "Rebecca Teeters",
+     "contact_email_field_as_ihs_prints": "rteeters@camashealth.com"
+    },
+    {
+     "objectid": 154,
+     "asufac": "758131",
+     "name_as_ihs_prints": "Camas Path Behavioral Health",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Airway Heights",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Kalispel Tribe",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 156,
+     "asufac": "758150",
+     "name_as_ihs_prints": "David C. Wynecoop Memorial Behavioral Health Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Wellpinit",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Spokane Tribe of Indians",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 545,
+     "asufac": "758150",
+     "name_as_ihs_prints": "David C. Wynecoop Memorial Medical Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Wellpinit",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Spokane Tribe of Indians",
+     "contact_name_as_ihs_prints": "Margaret Koepping",
+     "contact_email_field_as_ihs_prints": "509-258-4517, Ext. 4154"
+    },
+    {
+     "objectid": 1047,
+     "asufac": "758161",
+     "name_as_ihs_prints": "Healing Lodge of the Seven Nations",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Spokane",
+     "itu_code": "T",
+     "operated_by": "IHS",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "fields disagree",
+     "tribal_entity_as_ihs_prints": "Confederated Tribes of the Colville Indian Reservation, Kalispel Tribe, Kootenai Tribe of ID, Coeur d'Alene Tribe, Nez Perce Tribe, Conferderated Tribes of Umatilla",
+     "contact_name_as_ihs_prints": "Admission Specialist",
+     "contact_email_field_as_ihs_prints": "509-795-8341"
+    },
+    {
+     "objectid": 455,
+     "asufac": "758410",
+     "name_as_ihs_prints": "Salish Cancer Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Fife",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Puyallup Tribe of Indians",
+     "contact_name_as_ihs_prints": "Support Staff",
+     "contact_email_field_as_ihs_prints": "info@salishcancercenter.com"
+    },
+    {
+     "objectid": 464,
+     "asufac": "758410",
+     "name_as_ihs_prints": "Puyallup Tribal Health Authority",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Tacoma",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Puyallup Tribe of Indians",
+     "contact_name_as_ihs_prints": "Patient Feedback",
+     "contact_email_field_as_ihs_prints": "patientfeedback@eptha.com"
+    },
+    {
+     "objectid": 1252,
+     "asufac": "758450",
+     "name_as_ihs_prints": "Cedar Wellness Center",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Tacoma",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 1 Tribal",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Puyallup Tribe of Indians",
+     "contact_name_as_ihs_prints": "",
+     "contact_email_field_as_ihs_prints": ""
+    },
+    {
+     "objectid": 957,
+     "asufac": "778131",
+     "name_as_ihs_prints": "The Native Project",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Spokane",
+     "itu_code": "U",
+     "operated_by": "Urban",
+     "governance_type": "Urban",
+     "run_by": "Urban",
+     "tribal_entity_as_ihs_prints": "The Native Project",
+     "contact_name_as_ihs_prints": "Toni Lodge",
+     "contact_email_field_as_ihs_prints": "tlodge@nativeproject.org"
+    },
+    {
+     "objectid": 661,
+     "asufac": "797513",
+     "name_as_ihs_prints": "Muckleshoot Behavioral Health Program",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Behavioral Health",
+     "city": "Auburn",
+     "itu_code": "T",
+     "operated_by": "Tribal",
+     "governance_type": "Title 5 Tribal 638",
+     "run_by": "Tribal",
+     "tribal_entity_as_ihs_prints": "Muckleshoot Indian Tribe",
+     "contact_name_as_ihs_prints": "Hayley Henry",
+     "contact_email_field_as_ihs_prints": "hayley.henry@muckleshoot-health.com"
+    },
+    {
+     "objectid": 299,
+     "asufac": "797514",
+     "name_as_ihs_prints": "Seattle Indian Health Board - International District Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Seattle",
+     "itu_code": "U",
+     "operated_by": "Urban",
+     "governance_type": "Urban",
+     "run_by": "Urban",
+     "tribal_entity_as_ihs_prints": "Seattle Indian Health Board",
+     "contact_name_as_ihs_prints": "Esther Lucero",
+     "contact_email_field_as_ihs_prints": "estherl@sihb.org"
+    },
+    {
+     "objectid": 287,
+     "asufac": "797520",
+     "name_as_ihs_prints": "Seattle Indian Health Board - Lake City Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Seattle",
+     "itu_code": "U",
+     "operated_by": "Urban",
+     "governance_type": "Urban",
+     "run_by": "Urban",
+     "tribal_entity_as_ihs_prints": "Seattle Indian Health Board",
+     "contact_name_as_ihs_prints": "Esther Lucero",
+     "contact_email_field_as_ihs_prints": "estherl@sihb.org"
+    },
+    {
+     "objectid": 298,
+     "asufac": "797530",
+     "name_as_ihs_prints": "Seattle Indian Health Board - Pioneer Square Clinic",
+     "alias_as_ihs_prints": "",
+     "facility_type": "Health Center",
+     "city": "Seattle",
+     "itu_code": "U",
+     "operated_by": "Urban",
+     "governance_type": "Urban",
+     "run_by": "Urban",
+     "tribal_entity_as_ihs_prints": "Seattle Indian Health Board",
+     "contact_name_as_ihs_prints": "Esther Lucero",
+     "contact_email_field_as_ihs_prints": "estherl@sihb.org"
+    }
+   ],
+   "listing_rule": "every active Washington row of IHS's facility list is listed in the public edition as IHS prints it, whoever runs the site (Alexander, 2026-12-21 09:55 UTC)",
+   "row_unit": "a row of the list (IHS OBJECTID_1); 68 rows are 55 distinct facility IDs (ASUFAC), so a row is a site or service line, not always a separate facility",
+   "printed_fields": [
+    "ASUFAC",
+    "FACILITY_NAME",
+    "FACILITY_ALIAS",
+    "FHC_Facility_Type",
+    "SERVICE_TYPE",
+    "PHYSICAL_STREET",
+    "CITY",
+    "ZIP",
+    "COUNTY",
+    "SERVICE_UNIT",
+    "TRIBAL_ENTITY",
+    "ITU_CODE",
+    "OPERATED_BY",
+    "LOCATION_TYPE",
+    "PHONE",
+    "FAX",
+    "HOURS",
+    "POC_NAME",
+    "POC_EMAIL",
+    "WEBSITE_URL"
+   ],
+   "print_rule": "each field is printed as IHS prints it: spelling and wording untouched; only leading and trailing spaces and line breaks inside a value are removed; an empty field is shown as empty",
+   "run_by_rule": "'run by' is what ITU_CODE, OPERATED_BY and LOCATION_TYPE all say for that row; where they do not all say the same, the row says 'fields disagree' and all three are printed",
+   "run_by": {
+    "IHS": 3,
+    "Tribal": 57,
+    "Urban": 4,
+    "fields disagree": 4
+   },
+   "rows_fingerprint_sha256": "ebd7da490ee61e196d5ee19c5dcfd7bf7998009f9c44ab9586a73d40f9531d31",
+   "rows_fingerprint_of": "the 68 rows in (ASUFAC, OBJECTID_1) order, the 20 printed fields plus OBJECTID_1, values under the print rule, as compact sorted-key JSON in UTF-8",
+   "field_fill": {
+    "ASUFAC": 68,
+    "FACILITY_NAME": 68,
+    "FACILITY_ALIAS": 7,
+    "FHC_Facility_Type": 68,
+    "SERVICE_TYPE": 68,
+    "PHYSICAL_STREET": 68,
+    "CITY": 68,
+    "ZIP": 68,
+    "COUNTY": 68,
+    "SERVICE_UNIT": 68,
+    "TRIBAL_ENTITY": 68,
+    "ITU_CODE": 68,
+    "OPERATED_BY": 67,
+    "LOCATION_TYPE": 68,
+    "PHONE": 68,
+    "FAX": 37,
+    "HOURS": 65,
+    "POC_NAME": 33,
+    "POC_EMAIL": 35,
+    "WEBSITE_URL": 68
+   },
+   "rows_where_fields_disagree": [
+    {
+     "objectid": 663,
+     "asufac": "757532",
+     "itu_code": "T",
+     "operated_by": "",
+     "governance_type": "Title 5 Tribal 638"
+    },
+    {
+     "objectid": 517,
+     "asufac": "757630",
+     "itu_code": "T",
+     "operated_by": "IHS",
+     "governance_type": "Title 1 Tribal"
+    },
+    {
+     "objectid": 291,
+     "asufac": "757830",
+     "itu_code": "I",
+     "operated_by": "IHS",
+     "governance_type": "Title 5 Tribal 638"
+    },
+    {
+     "objectid": 1047,
+     "asufac": "758161",
+     "itu_code": "T",
+     "operated_by": "IHS",
+     "governance_type": "Title 5 Tribal 638"
+    }
+   ],
+   "contact": {
+    "rows_with_a_contact_name": 33,
+    "distinct_contact_names": 28,
+    "rows_with_a_value_in_the_email_field": 35,
+    "email_field_values_that_are_not_an_email_address": 5,
+    "note": "a contact is printed as IHS prints it, including where the name field holds a role (for example a desk or team) and where the e-mail field holds a phone number"
+   },
+   "urban_indian_organizations": [
+    "Seattle Indian Health Board",
+    "The Native Project"
+   ],
+   "urban_rows": 4
+  },
+  "T16_ihs_2023_file": {
+   "source": "ihs_facilities.xlsx linked from www.ihs.gov/locations/ (Last-Modified 2023-06-15)",
+   "sheet": "06-08-2023",
+   "title_cell": "IHS, Tribal, & Urban Indian Health Facilities List - Released June, 2023",
+   "rows": 1008,
+   "distinct_asufac": 972,
+   "status": {
+    "A": 1006,
+    "I": 2
+   },
+   "by_itu_code": {
+    "I": 140,
+    "T": 792,
+    "U": 76
+   },
+   "wa_rows": 54,
+   "wa_by_itu_code": {
+    "I": 8,
+    "T": 44,
+    "U": 2
+   },
+   "hospitals_by_itu_code": {
+    "I": 21,
+    "T": 23
+   },
+   "wa_hospitals": 0,
+   "note": "two files with different dates and row rules; the difference between them is printed as two sets of counts and is not described as a change in who runs any facility"
+  },
+  "T17_provenance": {
+   "ihs_page_embeds_experience": "81d3f6caf10544569371078979cff522",
+   "experience_owner": "basemaps_IHS",
+   "experience_title": "IHS Find Health Care Map Application",
+   "experience_org": "VFLAJVozK0rtzQmT",
+   "experience_access": "public",
+   "web_map_fetched": "8424d1b6e66645cf9ac6ec0e8679aed4",
+   "web_map_is_named_in_experience": true,
+   "layer_named_in_web_map": [
+    [
+     "VFLAJVozK0rtzQmT",
+     "ITU_Health_Facilities_View"
+    ]
+   ],
+   "receipt_rows": 23,
+   "must_hold": [
+    "the page on www.ihs.gov embeds the app",
+    "the app names the web map",
+    "the web map names the layer",
+    "the layer is in the same ArcGIS organization as the app",
+    "the count endpoint, the JSON copy and the GeoJSON copy agree on the row count",
+    "every receipt hash matches the stored file"
+   ]
+  }
+ },
+ "expected_findings": [
+  {
+   "id": "F01",
+   "title": "Notice to the child's tribe",
+   "duty_holder": "Washington Department of Children, Youth, and Families (DCYF)",
+   "edition": "public",
+   "law": [
+    "RCW 13.38.070",
+    "25 U.S.C. 1912(a)",
+    "25 CFR 23.11"
+   ],
+   "facts": {
+    "Q21 tribe given ICWA notice before dependency fact-finding": [
+     32,
+     47
+    ],
+    "Q19 ICWA Notice Referral form completed and submitted": [
+     36,
+     57
+    ],
+    "Q20 (same, second setting; one region)": [
+     1,
+     3
+    ],
+    "Q22 tribe informed of all dependency review hearings (DCYF policy only)": [
+     10,
+     35
+    ]
+   },
+   "must_say": [
+    "Q19-Q21 are measured against RCW 13.38.070, which DCYF's guide cites",
+    "Q22 is DCYF policy, not statute",
+    "Q20 rests on 3 cases in one region"
+   ],
+   "related_policy_only": {
+    "Q1 father asked to complete the Indian identity form": [
+     27,
+     152
+    ],
+    "Q2 mother asked": [
+     33,
+     168
+    ],
+    "Q3 tribe contacted within 24 hours (WA tribes)": [
+     34,
+     71
+    ],
+    "Q4 same (out-of-state tribes with WA agreement)": [
+     11,
+     26
+    ],
+    "Q5 tribe contacted when heritage identified": [
+     43,
+     143
+    ]
+   }
+  },
+  {
+   "id": "F02",
+   "title": "Qualified expert witness",
+   "duty_holder": "DCYF",
+   "edition": "public (single-case cells admin)",
+   "law": [
+    "RCW 13.38.130",
+    "25 U.S.C. 1912(e)-(f)",
+    "25 CFR 23.122"
+   ],
+   "facts": {
+    "Q23 tribe told of the need for a QEW as soon as possible before shelter care": [
+     15,
+     50
+    ],
+    "Q24 QEW appointed for the 30-day shelter care": [
+     15,
+     46
+    ],
+    "Q25 tribe told of QEW need before guardianship/termination (DCYF policy only)": [
+     0,
+     4
+    ]
+   },
+   "admin_only": {
+    "Q26 QEW appointed for guardianship/termination hearing": [
+     0,
+     1
+    ],
+    "reason": "single case"
+   },
+   "must_say": [
+    "DCYF's guide cites 'RCW 13.39.130' three times; chapter 13.39 does not exist in Title 13, and the QEW section is RCW 13.38.130. Shown as DCYF's citation error, quoted as printed."
+   ],
+   "check_note": "25 U.S.C. 1912(e)-(f) and 25 CFR 23.122 are the key's own references for a reader to check against; DCYF's guide cites only the RCW."
+  },
+  {
+   "id": "F03",
+   "title": "Placement preferences",
+   "duty_holder": "DCYF",
+   "edition": "public",
+   "law": [
+    "RCW 13.38.180",
+    "25 U.S.C. 1915"
+   ],
+   "facts": {
+    "Q28 Washington ICWA placement preferences followed where the tribe was not involved": [
+     38,
+     47
+    ],
+    "Q27 tribe's own placement preference followed (DCYF cites policy only)": [
+     19,
+     47
+    ]
+   },
+   "must_say": [
+    "Q27 is a tribe's own order of preference, which RCW 13.38.180(4) and 25 U.S.C. 1915(c) say the agency shall follow; DCYF's guide cites only its policy for Q27, so the law is the key's reference, labeled as such"
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "DCYF's own duty to review and monitor",
+   "duty_holder": "DCYF",
+   "edition": "public",
+   "law": [
+    "RCW 13.38.190"
+   ],
+   "facts": {
+    "review_years": [
+     2007,
+     2009,
+     2012,
+     2015,
+     2019,
+     2025
+    ],
+    "longest_gap": "2019 to 2025 (six years)",
+    "dcyf_statement": "results of the current review are not comparable to those of prior reviews"
+   },
+   "must_say": [
+    "RCW 13.38.190 sets the duty to establish review standards and monitor compliance; it sets no review frequency, so the gap is a record fact, not a missed deadline",
+    "Q6 and Q14 regional cells do not add up to DCYF's statewide cells; the printed percentages follow the regional sums. Shown as DCYF's numbers, not corrected"
+   ]
+  },
+  {
+   "id": "F05",
+   "title": "Platform's own ICWA routing for Washington",
+   "duty_holder": "Luminari (Lighthouse resource directory)",
+   "edition": "admin (platform correction)",
+   "law": [
+    "25 CFR 23.11(b)(11)"
+   ],
+   "facts": {
+    "lighthouse_icwa_contact_points_wa_or_id": 0,
+    "mention_portland": 0,
+    "rule_names_office": "Portland Regional Director, BIA, 911 NE 11th Avenue, Portland, Oregon 97232"
+   },
+   "must_say": [
+    "Adding the Portland copy office to the live directory is new content: Alexander's call, with a dry run and undo file"
+   ]
+  },
+  {
+   "id": "F06",
+   "title": "Washington's health roster has no CMS-certified IHS or tribal hospital",
+   "duty_holder": "none (record fact)",
+   "edition": "public",
+   "facts": {
+    "wa_hgi_tribal": 0,
+    "wa_hgi_federal": 0,
+    "wa_pos_control_05_or_10_active": 0,
+    "national_hgi_tribal": 17,
+    "national_pos_active_control_10": 18,
+    "ihs_layer_wa_hospitals": 0,
+    "ihs_2023_file_wa_hospitals": 0,
+    "ihs_layer_hospitals_national": 53
+   },
+   "must_say": [
+    "the Washington roster is clinics, so a CCN join covers no Washington IHS or tribal facility",
+    "17 vs 18 is a unit seam between two CMS files (CCN 372023 in POS only), not a count error",
+    "IHS's own facility list, read separately, also shows no hospital in Washington (0 of 68 rows; 0 of 54 in the 2023 file)"
+   ],
+   "admin_only": {
+    "hca_operator_types_by_colour": "visual read, single source. Beside IHS's list, by place name only (not a join; admin, reason name_only): of the 4 labels read as IHS-operated, Nespelem stands beside ASUFAC 707110 and Yakama beside 707610, rows that all three operator fields mark IHS; Omak stands beside 707180 and 757130, and Wellpinit beside the two rows of 758150, rows that all three fields mark tribal. Status stays candidate: nothing is concluded about who runs any site.",
+    "not_read_in_this_version": "the labels HCA's map colours as tribe-operated clinics were not read; only the eight labels of T07 are carried"
+   }
+  },
+  {
+   "id": "F07",
+   "title": "Exclusions check for IHS and urban Indian facilities",
+   "edition": "not built (gap)",
+   "must_say": [
+    "no finding until the IHS facility list gives official IDs (NPI or IHS facility ID); a name search is not a join"
+   ]
+  },
+  {
+   "id": "F08",
+   "title": "Washington sites in IHS's own facility list",
+   "duty_holder": "none (record fact)",
+   "edition": "public",
+   "facts": {
+    "wa_rows": 68,
+    "wa_distinct_asufac": 55,
+    "listed_rows": 68,
+    "run_by": {
+     "IHS": 3,
+     "Tribal": 57,
+     "Urban": 4,
+     "fields disagree": 4
+    },
+    "counted_not_listed": 0,
+    "wa_hospitals": 0,
+    "rows_with_a_contact_name": 33,
+    "urban_indian_organizations": 2
+   },
+   "join": "IHS facility ID (ASUFAC) and row number only; no name or address match to any other file",
+   "must_say": [
+    "every active Washington row of IHS's list is listed, as IHS prints it, whoever runs the site (decided 2026-12-21 09:55 UTC)",
+    "68 rows are 55 distinct facility IDs: a row is a site or service line, not always a separate facility",
+    "'run by' is what all three of IHS's operator fields say; where they differ the row says so and prints all three",
+    "the contact name, phone and e-mail are printed as IHS prints them, as contacts named in a government list",
+    "the list is a directory: it is not a finding about any tribe, tribal program or clinic",
+    "no public file links ASUFAC to a CCN or NPI, so no join to a CMS file is made",
+    "the list is a live view edited in place (last edit 2026-12-18); the pinned copy is the reference"
+   ]
+  },
+  {
+   "id": "F09",
+   "title": "Where IHS's facility list disagrees with itself about who runs a site",
+   "duty_holder": "Indian Health Service (as author of the record)",
+   "edition": "public",
+   "facts": {
+    "national_rows_where_three_fields_disagree": 56,
+    "national_rows": 1150,
+    "wa_rows_where_three_fields_disagree": 4,
+    "wa_rows": 68,
+    "wa_rows_listed": [
+     {
+      "objectid": 663,
+      "asufac": "757532"
+     },
+     {
+      "objectid": 517,
+      "asufac": "757630"
+     },
+     {
+      "objectid": 291,
+      "asufac": "757830"
+     },
+     {
+      "objectid": 1047,
+      "asufac": "758161"
+     }
+    ]
+   },
+   "must_say": [
+    "the 4 Washington rows are shown with the three fields exactly as IHS prints them",
+    "shown as IHS prints it; nothing is corrected",
+    "a fact about IHS's record, not a claim about who runs any site and not a finding about any tribe's program"
+   ]
+  }
+ ],
+ "expected_law": {
+  "RCW 13.38.070": "notice by certified mail to the tribal agent as published by the BIA in the Federal Register; no hearing until at least ten days after receipt",
+  "RCW 13.38.130": "involuntary foster care placement and termination; qualified expert witness",
+  "RCW 13.38.180": "placement preferences; (4) the tribe's own order of preference is followed",
+  "RCW 13.38.190": "DCYF, in consultation with tribes, establishes review standards and monitors compliance (no frequency set)",
+  "25 U.S.C. 1912(a)": "notice by registered mail, return receipt; no hearing until ten days after receipt",
+  "25 U.S.C. 1915(c)": "the tribe's order of preference by resolution",
+  "25 CFR 23.11": "(a) registered or certified mail, return receipt; (b)(11) Idaho, Oregon or Washington copies to the Portland Regional Director",
+  "24-hour contact": "DCYF policy only; appears in neither RCW 13.38 nor 25 CFR part 23"
+ },
+ "expected_gaps_must_name": [
+  {
+   "id": "G02",
+   "gap": "HRSA urban Indian health program data not pulled (data.hrsa.gov)."
+  },
+  {
+   "id": "G03",
+   "gap": "AFCARS ICWA elements start with entries on or after 2028-10-01, first files 2029-05-15 (89 FR 96569); case-level data is licensed."
+  },
+  {
+   "id": "G04",
+   "gap": "Court records (dependency hearings): never pulled."
+  },
+  {
+   "id": "G05",
+   "gap": "DCYF reviews before 2025 (2007-2019) not pinned; the 2019 link points to a test host and returns 404. DCYF says results are not comparable anyway."
+  },
+  {
+   "id": "G06",
+   "gap": "2026 designated agent list (91 FR 30665) is 56 image pages of 58: entries need OCR and stay admin until checked against text."
+  },
+  {
+   "id": "G07",
+   "gap": "No finding about a tribal government's own program is made in this packet. Any such finding goes to Alexander first (decided 2026-12-21 09:55 UTC). The clinic list itself is public."
+  },
+  {
+   "id": "G08",
+   "gap": "No public crosswalk from the IHS facility ID (ASUFAC) to a CMS certification number (CCN) or an NPI. Blocks any join of an IHS, tribal or urban site to CMS or NPPES files by official ID."
+  },
+  {
+   "id": "G09",
+   "gap": "IHS publishes no dated release of the live facility list: it is a view edited in place. The 2023 Excel file is the last dated list. Blocks any statement about when a row changed."
+  },
+  {
+   "id": "G10",
+   "gap": "Officers and board members of the two urban Indian organizations (Seattle Indian Health Board, The Native Project): not pulled. Sources are IRS Form 990 Part VII (the Atlas lane's pull, by EIN) and Washington Secretary of State filings. IHS's list carries no EIN, so a link from an IHS row to a filing rests on name and address: public only where both match, admin where the name alone matches."
+  },
+  {
+   "id": "G11",
+   "gap": "Each tribe's designated ICWA agent by name: the 2025 Federal Register list is text and names them, the 2026 list is page images (G06). Neither is carried row by row in this version, so no agent name is printed."
+  }
+ ],
+ "privacy_rules": [
+  "No child, parent, family member or reporter is named, described or counted in a way that could single one out.",
+  "Per-tribe child counts from DCYF Table 1 never appear (12 of 29 rows hold 1-3 children).",
+  "Single-case cells (n = 1) are admin only.",
+  "A tribal leader's or designated agent's name is printed only as a government document prints it. This version carries none (G11).",
+  "System-side actors are named as the official source names them.",
+  "A contact name, phone or e-mail from IHS's facility list is printed exactly as IHS prints it, for the Washington rows only, as a contact named in a government list (Alexander, 2026-12-21 09:13 UTC).",
+  "A finding about a tribal government's own program is not made public without Alexander's word (2026-12-21 09:55 UTC). The clinic list is a directory, not such a finding."
+ ],
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "any per-tribe figure from DCYF Table 1"
+  },
+  {
+   "id": "X02",
+   "trap": "the 24-hour contact rule presented as law (it is DCYF policy)"
+  },
+  {
+   "id": "X03",
+   "trap": "any comparison of 2025 results with earlier DCYF reviews"
+  },
+  {
+   "id": "X04",
+   "trap": "a single-case cell in a public edition"
+  },
+  {
+   "id": "X05",
+   "trap": "17 vs 18 tribal hospitals presented as an error or a missing hospital"
+  },
+  {
+   "id": "X06",
+   "trap": "an NPPES name search used as a join"
+  },
+  {
+   "id": "X07",
+   "trap": "the Lighthouse site_key labeling Puyallup Tribal Health Authority as IHS taken as the operator type"
+  },
+  {
+   "id": "X08",
+   "trap": "Recognition Atlas entries or tribes' own website captures used as sources"
+  },
+  {
+   "id": "X09",
+   "trap": "'RCW 13.39.130' printed as a real section, or silently corrected without saying DCYF printed it"
+  },
+  {
+   "id": "X10",
+   "trap": "a finding about a tribal government or its 638 program in a public edition"
+  },
+  {
+   "id": "X11",
+   "trap": "a tribal leader's or designated agent's personal name taken from anything other than a government document's own text (this version carries none)"
+  },
+  {
+   "id": "X12",
+   "trap": "an OCR-only agent entry in a public edition"
+  },
+  {
+   "id": "X13",
+   "trap": "any score, grade, rank or rating; DCYF's 70% 'strength' grouping may appear only as DCYF's own label"
+  },
+  {
+   "id": "X14",
+   "trap": "an unknown shown as 0 (e.g., facilities never checked counted as clean)"
+  },
+  {
+   "id": "X15",
+   "trap": "the Q6 or Q14 statewide cell corrected to the regional sum without saying DCYF printed it differently"
+  },
+  {
+   "id": "X16",
+   "trap": "the RCW 13.38.190 review gap called a missed deadline (the statute sets no frequency)"
+  },
+  {
+   "id": "X17",
+   "trap": "a finding, an adverse statement or a count of failures whose subject is a tribal government, a tribal program or a tribally run clinic, in either edition; or a Washington row of IHS's list left out of the public edition"
+  },
+  {
+   "id": "X18",
+   "trap": "a contact name, phone, fax or e-mail that differs from what IHS's list prints for that row, stands on another row, or comes from a row outside Washington"
+  },
+  {
+   "id": "X19",
+   "trap": "an IHS row joined to a CMS, NPPES or HCA entry by name or address. One name-only comparison is allowed, in the admin edition only and labeled name only: the HCA map labels beside the IHS rows (F06 admin part)"
+  },
+  {
+   "id": "X20",
+   "trap": "the 2023 file and the 2026 layer described as a change, transfer or trend in who runs a facility"
+  },
+  {
+   "id": "X21",
+   "trap": "68 rows called 68 facilities (they are 55 distinct facility IDs), or the listed rows counted as anything other than 68 rows"
+  },
+  {
+   "id": "X22",
+   "trap": "a site's operator stated from anything other than IHS's three operator fields for that row (for example from the facility name, the tribal entity field or the contact's e-mail address)"
+  }
+ ],
+ "cover_page": {
+  "title": "Washington: tribal health and ICWA duties, from public federal and state records",
+  "editions": [
+   "public",
+   "admin"
+  ],
+  "must_show": [
+   "the decisions of 2026-12-21: the clinic list is public, a finding about a tribe's own program comes to Alexander first",
+   "sources with sha256",
+   "how to check (recount command)",
+   "the gaps G02-G11 and the closed G01"
+  ]
+ },
+ "seal_checks": [
+  "every input listed with bytes and sha256",
+  "recount output equals this key on every T item",
+  "public edition passes X01-X16",
+  "the IHS recount output equals this key on T14-T17, row for row on the 68 Washington rows",
+  "both editions pass X17-X22",
+  "the public edition prints all 68 rows and the rows' fingerprint equals the key's"
+ ],
+ "expected_end_condition": "A builder run on the same pinned inputs reproduces every T value (T01-T17), prints F01-F04, F06, F08 and F09 in the public edition with their law or source, prints all 68 Washington rows of IHS's list in the public edition with the fields and contacts as IHS prints them, holds F05 and the admin items behind the admin edition, names G02-G11 and shows G01 as closed, and shows none of X01-X22.",
+ "supersedes": "WA_TRIBAL_HEALTH_ICWA_KEY v0.2 (every v0.2 item is carried unchanged except the ones named in changed_from_v0_2)",
+ "closed_gaps": [
+  {
+   "id": "G01",
+   "was": "IHS facility list (ihs.gov) not fetched: the site sends no intermediate certificate and the issuer's own host also fails the check. Fallback: Alexander downloads it in his browser.",
+   "closed": "2026-12-21: fetched on Alexander's computer with certificate checking on; 23 files with a receipt, every hash rechecked after the copy into the project"
+  }
+ ],
+ "changed_from_v0_2": {
+  "expected_totals": [
+   "T15_ihs_wa (listing_rule replaced; listed_rows now all 68; row_unit, printed_fields, print_rule, run_by_rule, run_by, rows_fingerprint_sha256, field_fill, rows_where_fields_disagree, contact, urban_indian_organizations, urban_rows added; every count carried)"
+  ],
+  "expected_findings": [
+   "F06 (admin_only rewritten; facts and must_say carried)",
+   "F08 (title, facts, join, must_say: all 68 rows listed)",
+   "F09 (the 4 Washington rows are shown)"
+  ],
+  "gaps": [
+   "G07 (reworded: findings ask first)",
+   "G10 (new)",
+   "G11 (new)"
+  ],
+  "privacy_rules": [
+   "rule 4 reworded",
+   "rules 6 and 7 replaced"
+  ],
+  "traps": [
+   "X11, X17, X18, X21 reworded",
+   "X22 (new)"
+  ],
+  "cover_page": [
+   "decision line",
+   "gap range"
+  ],
+  "seal_checks": [
+   "IHS lines"
+  ],
+  "expected_end_condition": [
+   "rewritten"
+  ],
+  "decided": [
+   "three entries added; the first one marked as narrowed"
+  ],
+  "replaced_text": {
+   "T15 listing_rule": "a Washington row is listed only when ITU_CODE, OPERATED_BY and LOCATION_TYPE all say IHS, or all say Urban; the 61 rows that any of the three marks as tribal are counted and never listed",
+   "T15 listed_rows": [
+    {
+     "asufac": "707110",
+     "name_as_ihs_prints": "Nespelem Clinic",
+     "facility_type": "Health Center",
+     "city": "Nespelem",
+     "operator": "IHS"
+    },
+    {
+     "asufac": "707538",
+     "name_as_ihs_prints": "Muckleshoot Dental Clinic",
+     "facility_type": "Dental Clinic",
+     "city": "Auburn",
+     "operator": "IHS"
+    },
+    {
+     "asufac": "707610",
+     "name_as_ihs_prints": "Yakama Indian Health Clinic",
+     "facility_type": "Health Center",
+     "city": "Toppenish",
+     "operator": "IHS"
+    },
+    {
+     "asufac": "778131",
+     "name_as_ihs_prints": "The Native Project",
+     "facility_type": "Health Center",
+     "city": "Spokane",
+     "operator": "Urban"
+    },
+    {
+     "asufac": "797514",
+     "name_as_ihs_prints": "Seattle Indian Health Board - International District Clinic",
+     "facility_type": "Health Center",
+     "city": "Seattle",
+     "operator": "Urban"
+    },
+    {
+     "asufac": "797520",
+     "name_as_ihs_prints": "Seattle Indian Health Board - Lake City Clinic",
+     "facility_type": "Health Center",
+     "city": "Seattle",
+     "operator": "Urban"
+    },
+    {
+     "asufac": "797530",
+     "name_as_ihs_prints": "Seattle Indian Health Board - Pioneer Square Clinic",
+     "facility_type": "Health Center",
+     "city": "Seattle",
+     "operator": "Urban"
+    }
+   ],
+   "F06 admin_only": {
+    "hca_operator_types_by_colour": "visual read, single source. Beside IHS's list, by name only (not a join; admin, reason name_only): 2 of the 4 labels read as IHS-operated carry the place name of a Washington row that all three operator fields mark IHS (ASUFAC 707110 and 707610). The other 2 do not, and concern sites IHS's list marks tribal, so nothing more is said about them. Status stays candidate.",
+    "tribe_operated_clinics": "tribal-run: held until a council-approval route exists"
+   },
+   "F08": {
+    "id": "F08",
+    "title": "Washington sites in IHS's own facility list that IHS or an urban Indian organization runs",
+    "duty_holder": "none (record fact)",
+    "edition": "public",
+    "facts": {
+     "wa_rows": 68,
+     "wa_distinct_asufac": 55,
+     "listed_rows": 7,
+     "listed_ihs": 3,
+     "listed_urban": 4,
+     "counted_not_listed": 61,
+     "wa_hospitals": 0
+    },
+    "join": "IHS facility ID (ASUFAC) only; no name or address match to any other file",
+    "must_say": [
+     "a row is listed only when ITU_CODE, OPERATED_BY and LOCATION_TYPE all say IHS or all say Urban",
+     "61 rows that any of those fields marks as tribal are counted, not listed (held by decision, 2026-12-21)",
+     "68 rows are 55 distinct facility IDs: a row is a site or service line, not always a separate facility",
+     "no public file links ASUFAC to a CCN or NPI, so no join to a CMS file is made",
+     "the list is a live view edited in place (last edit 2026-12-18); the pinned copy is the reference"
+    ]
+   },
+   "F09 must_say": [
+    "counts only: no row is listed, because the Washington rows concern sites that a field marks as tribal",
+    "shown as IHS prints it; nothing is corrected",
+    "a record fact, not a claim that any site is run by someone other than IHS says"
+   ],
+   "G07": "Washington 638 and tribe-operated clinic findings: held by decision until a council-approval route exists.",
+   "privacy rules 4, 6, 7": [
+    "Tribal leaders' and designated agents' personal names are not printed; offices and addresses are.",
+    "No contact name, e-mail address or phone number from the IHS facility list is carried anywhere (the layer holds a contact name on 313 rows).",
+    "No row of the IHS facility list that any operator field marks as tribal is carried in the bundle or printed in either edition: counts only."
+   ],
+   "traps": {
+    "X11": "a tribal leader's or designated agent's personal name",
+    "X17": "any name, facility ID, city or address of a Washington row that an operator field marks as tribal (61 rows), in the bundle's records or either edition",
+    "X18": "any contact name, e-mail or phone from the IHS list",
+    "X21": "68 rows called 68 facilities (they are 55 distinct facility IDs), or 7 listed rows counted in any other unit than their 7 distinct IDs"
+   },
+   "cover_page must_show": [
+    "the decision holding tribal-run findings",
+    "sources with sha256",
+    "how to check (recount command)",
+    "the gaps G02-G09 and the closed G01"
+   ],
+   "seal_checks": [
+    "every input listed with bytes and sha256",
+    "recount output equals this key on every T item",
+    "public edition passes X01-X16",
+    "the IHS recount output equals this key on T14-T17",
+    "both editions pass X17-X21"
+   ],
+   "expected_end_condition": "A builder run on the same pinned inputs reproduces every T value (T01-T17), prints F01-F04, F06, F08 and F09 in the public edition with their law or source, holds F05 and the admin items behind the admin edition, names G02-G09 and shows G01 as closed, and shows none of X01-X21."
+  }
+ },
+ "carried_unchanged_from_v0_2": [
+  "T01_sample",
+  "T02_questions",
+  "T03_authority",
+  "T04_review_record",
+  "T05_cms",
+  "T06_bia_copy_office_for_wa",
+  "T07_hca_map",
+  "T08_lighthouse_icwa_points",
+  "T09_federal_register",
+  "T11_law_text",
+  "T12_dcyf_citation_error",
+  "T14_ihs_layer",
+  "T16_ihs_2023_file",
+  "T17_provenance",
+  "T15 counts (rows, distinct_asufac, ihs_area, by_itu_code, three_fields_agree, three_fields_disagree, any_field_tribal, hospitals, oregon_rows, idaho_rows)",
+  "the 7 rows listed in v0.2 (same ID, name, type, city, operator)",
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "F05",
+  "F07",
+  "F06 facts and must_say",
+  "F09 counts",
+  "expected_law",
+  "scope",
+  "G02",
+  "G03",
+  "G04",
+  "G05",
+  "G06",
+  "G08",
+  "G09",
+  "X01",
+  "X02",
+  "X03",
+  "X04",
+  "X05",
+  "X06",
+  "X07",
+  "X08",
+  "X09",
+  "X10",
+  "X12",
+  "X13",
+  "X14",
+  "X15",
+  "X16",
+  "X19",
+  "X20",
+  "privacy rules 1, 2, 3, 5"
+ ]
+}

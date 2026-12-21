@@ -67,8 +67,8 @@ from bundle_core import Bundle, S, fmtv, norm
 from slice_parts import slice_parts
 
 csv.field_size_limit(10 ** 9)
-VERSION = '0.9.0'  # 0.9.0: a blank bed count prints "blank on the record" in report 01's psychiatric hospital table, never 0, key v0.12; 0.8.0 kept beside this file as build_mh_federal_slice_0.8.0.py. 0.8.0: the hospital-by-hospital view (data/cross_vector.json, 11 cells per roster hospital, every blank saying why) in every slice and its sums in the roll-up, key v0.11; 0.7.0 kept beside this file. Before: 0.7.0: one gap per slice and one in the roll-up naming the residential care settings a state contracts with for behavior support (WA bundle v18's layer; no federal file lists them), key v0.10; 0.6.0 kept beside this file. Before: 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
-KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.12 (atlas e279b87; v0.11 at 8e7ab42; v0.10 at 66dae34; v0.9 at 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
+VERSION = '0.10.0'  # 0.10.0: each OIG exclusion (LEIE) record carries the four name fields the OIG file prints (LASTNAME, FIRSTNAME, MIDNAME, BUSNAME); report 01's exclusion table prints the name in its own column, the exclusions spine row carries it, the NPI stays the only join, UPIN, birth date and address stay out, key v0.13; 0.9.0 kept beside this file as build_mh_federal_slice_0.9.0.py. Before: 0.9.0: a blank bed count prints "blank on the record" in report 01's psychiatric hospital table, never 0, key v0.12; 0.8.0 kept beside this file as build_mh_federal_slice_0.8.0.py. 0.8.0: the hospital-by-hospital view (data/cross_vector.json, 11 cells per roster hospital, every blank saying why) in every slice and its sums in the roll-up, key v0.11; 0.7.0 kept beside this file. Before: 0.7.0: one gap per slice and one in the roll-up naming the residential care settings a state contracts with for behavior support (WA bundle v18's layer; no federal file lists them), key v0.10; 0.6.0 kept beside this file. Before: 0.6.0: NPPES organization provider numbers as each slice's own population (spine 'provider_number'), keys v0.7 to v0.9; 0.5.2 kept beside this file. Before: 0.5.2: the unit-hospital money line says H of the U hospitals filed R reports (key v0.6; 0.5.1 used the roster N35[2] for H); 0.5.1 kept beside this file. Before: 0.5.1: the roll-up synopsis says "13,447 listings" as key v0.5 requires (0.5.0 wrote "SAMHSA directory listings" and failed X38); 0.5.0 kept beside this file. Before: 0.5.0: a plain-language synopsis (report/00-synopsis.md) at the front of every slice and the roll-up, key v0.5. 0.4.0 kept beside this file. Before: 0.4.0: SAMHSA FindTreatment listings as each slice's own directory population, key v0.4. 0.3.0 kept beside this file. Before: 0.3.0: public money spine (HCRIS FY2024 cost reports) in every slice, key v0.3. 0.2.0 kept beside this file. Before: 0.2.0: N19 counts LEIE rows + NPIs (the key's rule; 0.1.x counted 2 x NPIs); slim index lists only roster CCNs and spine-pointed entities. 0.1.0 and 0.1.1 kept beside this file.
+KEY_NOTE = 'US_MENTAL_HEALTH_FEDERAL_SLICE_KEY v0.13 (atlas f164a0b; v0.12 at e279b87; v0.11 at 8e7ab42; v0.10 at 66dae34; v0.9 at 08d7413; v0.8 at af2817c; v0.7 at 4dadbf9; v0.6 at d21237b; v0.5 at def3f20; v0.4 at 1a92f46; v0.3 at 27188f0; v0.2 at ff4730a; v0.1 at 0f49d16), each written and pushed before the builder version that follows it'
 INP = json.load(open(sys.argv[1])); PRIV = sys.argv[2]; OUTP = sys.argv[3]
 ROLLUP = '--rollup' in sys.argv
 CMS = 'Centers for Medicare & Medicaid Services'
@@ -130,7 +130,14 @@ UQ_KEEP = ['CCN', 'Citations, whole hospital', 'Restraint or seclusion citations
 PD_KEEP = ['Prscrbr_NPI', 'Prscrbr_Last_Org_Name', 'Prscrbr_First_Name', 'Prscrbr_Crdntls', 'Prscrbr_Type', 'Prscrbr_City', 'Prscrbr_Zip5', 'Tot_Clms', 'Tot_Benes',
            'Opioid_Tot_Clms', 'Opioid_Tot_Benes', 'Opioid_LA_Tot_Clms', 'Antpsyct_GE65_Sprsn_Flag', 'Antpsyct_GE65_Tot_Clms', 'Antpsyct_GE65_Bene_Suprsn_Flag',
            'Antpsyct_GE65_Tot_Benes']
-LEIE_KEEP = ['NPI', 'GENERAL', 'SPECIALTY', 'EXCLTYPE', 'EXCLDATE', 'REINDATE', 'WAIVERDATE', 'WVRSTATE', 'STATE']
+LEIE_NAMES = ['LASTNAME', 'FIRSTNAME', 'MIDNAME', 'BUSNAME']   # 0.10.0 (key v0.13): the name fields as the OIG file prints them
+LEIE_KEEP = LEIE_NAMES + ['NPI', 'GENERAL', 'SPECIALTY', 'EXCLTYPE', 'EXCLDATE', 'REINDATE', 'WAIVERDATE', 'WVRSTATE', 'STATE']
+def leie_name(f):
+    """key v0.13 name_as_listed_rule: the business name when the OIG list prints one; else LASTNAME, then FIRSTNAME and MIDNAME, a blank part dropped"""
+    if f['BUSNAME'].strip():
+        return f['BUSNAME'].strip()
+    rest = ' '.join(x for x in (f['FIRSTNAME'].strip(), f['MIDNAME'].strip()) if x)
+    return f['LASTNAME'].strip() + (', ' + rest if rest else '')
 OWNER_STREAMS = ('cms_hospital_owner_individual', 'cms_hospital_owner_org')
 PD_RELEASE = 'Part D Prescribers by Provider, data year 2024 (release 2026)'
 LEIE_RELEASE = 'LEIE UPDATED.csv (file modified 2026-12-10)'
@@ -1031,7 +1038,7 @@ def build_state(st, QC, PDB, key_rec):
                      ('qcor_psych_citation', Q_KEEP + [QROW, TXT + ' (only for the three tag groups; withheld when the name screen holds the row)']),
                      ('qcor_unit_hospital_counts', UQ_KEEP + ['(counts over the whole hospital: the QCOR file does not separate the psychiatric unit)']),
                      ('partd_prescriber_2024', PD_KEEP + ['(read from the CMS file as published; the same 16 columns the pharmacy lane published for WA; no street lines)']),
-                     ('oig_leie_exclusion_prescriber', LEIE_KEEP + ['(names, UPIN, birth date and address left out)'])):
+                     ('oig_leie_exclusion_prescriber', LEIE_KEEP + ['(UPIN, birth date and address left out)'])):
         b.columns_kept[s_] = cols
     b.columns_kept['cms_ipf_quality_area'] = 'State plus every HBIPS-2 and HBIPS-3 column'
 
@@ -1380,12 +1387,16 @@ def build_state(st, QC, PDB, key_rec):
     if reinw:
         r01.append(f"- {len(reinw)} of these rows prints a reinstatement or waiver date; each is carried as printed and the date is shown in the table. {DI('leie')}")
     if lx:
-        r01 += ['', f"| NPI | Prescriber, as CMS Part D lists it | Part D year | LEIE exclusion type | LEIE exclusion date | Reinstatement or waiver date printed | Records ({DI('partd')} {DI('leie')}) |",
-                '|---|---|---|---|---|---|---|']
+        # 0.10.0 (key v0.13): one note line, then the table with the OIG name in its own column
+        r01 += [f"- Each row's name is printed as the OIG list gives it: last name, then first and middle name, or the business name when the list prints one. The join is still the NPI alone, never the name. {DI('leie')}",
+                '', f"| NPI | Prescriber, as CMS Part D lists it | Name, as the OIG list prints it | Part D year | LEIE exclusion type | LEIE exclusion date | Reinstatement or waiver date printed | Records ({DI('partd')} {DI('leie')}) |",
+                '|---|---|---|---|---|---|---|---|']
         for f, rid in zip(lx, R_lx):
             pf = b.rec_by_id[R_pd[f['NPI']]]['fields']
             rw = ', '.join(x for x in ((iso(f['REINDATE']) if f['REINDATE'].strip('0') else ''), (iso(f['WAIVERDATE']) + ' waiver' if f['WAIVERDATE'].strip('0') else '')) if x) or 'none'
-            r01.append(f"| {f['NPI']} | {pname(pf['Prscrbr_First_Name'], pf['Prscrbr_Last_Org_Name'])} | 2024 | {f['EXCLTYPE']} | {iso(f['EXCLDATE'])} | {rw} | {RI(R_pd[f['NPI']])} {RI(rid)} |")
+            if '|' in leie_name(f):
+                raise core.BuildError('an OIG name holds a table bar')
+            r01.append(f"| {f['NPI']} | {pname(pf['Prscrbr_First_Name'], pf['Prscrbr_Last_Org_Name'])} | {leie_name(f)} | 2024 | {f['EXCLTYPE']} | {iso(f['EXCLDATE'])} | {rw} | {RI(R_pd[f['NPI']])} {RI(rid)} |")
     qtext = {q['quote_id']: q['quote_text'] for q in b.quotes}
     n35 = tv['N35']; n36 = tv['N36']
     rows_ps = sum(1 for f, rid in R_hc if rid in money_ids)
@@ -1495,7 +1506,7 @@ def build_state(st, QC, PDB, key_rec):
     lx_ids = set(R_lx); excl_npis = {f['NPI'] for f in lx}
     def excl_links(r):
         if r['record_id'] in lx_ids:
-            return [('npi', r['fields']['NPI'], r['entity_id'], '', 'official_id', None)]
+            return [('npi', r['fields']['NPI'], r['entity_id'], leie_name(r['fields']), 'official_id', None)]   # 0.10.0 (key v0.13): the name as the OIG list prints it
         if r['stream'] == 'partd_prescriber_2024' and r['entity_id'] in excl_npis:
             return [('npi', r['fields']['Prscrbr_NPI'], r['entity_id'], pname(r['fields']['Prscrbr_First_Name'], r['fields']['Prscrbr_Last_Org_Name']), 'official_id', None)]
         return []
@@ -1551,8 +1562,8 @@ def build_state(st, QC, PDB, key_rec):
         raise core.BuildError('provider_number spine rows differ from N47')
     parts['data/cross_vector.json'] = cv_file(CV)   # 0.8.0 (key v0.11)
     out = os.path.join(OUTP, key_rec['bundle_name'], 'bundle')
-    # 0.9.0 (key v0.12): a -v9 slice supersedes the -v8 slice the key pins in unchanged_from_v8
-    PV = key_rec['unchanged_from_v8']
+    # 0.10.0 (key v0.13): a -v10 slice supersedes the -v9 slice the key pins in unchanged_from_v9
+    PV = key_rec['unchanged_from_v9']
     prev = PV['bundle']
     import hashlib
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
@@ -1567,7 +1578,7 @@ def build_state(st, QC, PDB, key_rec):
                                                'and a roster hospital, shared detail, not identity, with the listings as their own population; provider_number by NPI: an NPPES organization provider number tied to a roster '
                                                'hospital by a CMS enrollment row that carries both numbers, with the provider numbers as their own population), data/records_spine.json.',
                                  'individuals_note': 'Individual owners of the active psychiatric hospitals are carried as CMS lists them, without street address or ZIP.',
-                                 'prescribers_note': 'Every prescriber with Part D claims in 2024 whose Part D state is this jurisdiction is carried, named as CMS publishes the row; prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'},
+                                 'prescribers_note': 'Every prescriber with Part D claims in 2024 whose Part D state is this jurisdiction is carried, named as CMS publishes the row; prescribers on the current federal exclusion list are joined to it by NPI only; each LEIE row carries the name as the OIG list prints it (LASTNAME, FIRSTNAME, MIDNAME, BUSNAME), without UPIN, birth date or address.'},
                   extra_files=parts)
     return res
 
@@ -1775,7 +1786,7 @@ def build_rollup(slices_parent, PDB, KEY):
         r03.append(f"- {g['gap_type']}: {g['required_item']}. Blocks: {'; '.join(g['blocks'])}. Usually from: {g['where_it_usually_comes_from']}. {GI(g['gap_id'])}")
     r04 = ['# 04. Findings packet', '', f"- No findings in the roll-up. {GI(GP['state'])}"]
     out = os.path.join(OUTP, RU['bundle_name'], 'bundle')
-    PV = RU['unchanged_from_v8']   # 0.9.0 (key v0.12): -v9 supersedes the pinned -v8 roll-up
+    PV = RU['unchanged_from_v9']   # 0.10.0 (key v0.13): -v10 supersedes the pinned -v9 roll-up
     prev = PV['bundle']
     prev_seal = hashlib.sha256(open(os.path.join(INP['prev_parent'], prev, 'bundle', 'SHA256SUMS'), 'rb').read()).hexdigest()
     if prev_seal != PV['seal']:
@@ -1789,8 +1800,8 @@ def build_rollup(slices_parent, PDB, KEY):
 
 if __name__ == '__main__':
     KEY = json.load(open(INP['key']))
-    if KEY['version'] != '0.12':
-        raise core.BuildError('builder 0.9.0 runs against key v0.12 only')
+    if KEY['version'] != '0.13':
+        raise core.BuildError('builder 0.10.0 runs against key v0.13 only')
     if KEY['template']['jurisdictions'] != JURIS:
         raise core.BuildError('jurisdictions differ from the key')
     PDB = read_partd(INP['partd'], JURIS)

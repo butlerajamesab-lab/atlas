@@ -8,10 +8,14 @@ name-only rows never join). No spine rule is made here: the Prism lane's keys ow
 From builder 0.2.0 an edition also carries: the reading each slice declares for the spine (word for word),
 what it supersedes, and a carry-forward count against the sealed earlier edition.
 
-Usage: python3 -I build_cross_section_edition.py <spine_id> <slices.json> <key.json> <law-quotes.json> <law_dir> <out_dir> [<earlier editions parent dir>]
+From builder 0.3.0 an edition also carries the name index (data/name_index.jsonl.gz): every public row that
+names a party, with the role, title and other fields the field list names, word for word from the slice's
+sealed data/records_spine.json. No row's visibility is changed: only rows the slice seals public enter it.
+
+Usage: python3 -I build_cross_section_edition.py <spine_id> <slices.json> <key.json> <law-quotes.json> <law_dir> <out_dir> <earlier editions parent dir> <name-index-fields.json>
 """
 import collections, gzip, hashlib, io, json, os, re, html, sys, zipfile
-BUILDER_VERSION = '0.2.0'
+BUILDER_VERSION = '0.3.0'
 B = '/mnt/project-files/export-format/bundles'
 sha_b = lambda b: hashlib.sha256(b).hexdigest()
 LANE = {'ec': 'Elder care (nursing homes)', 'mh': 'Mental health (psychiatric hospitals and listings)', 'ho': 'Housing (HUD Section 8 properties)'}
@@ -40,8 +44,22 @@ class Slice:
         return b
     def js(self, name): return json.loads(self.read(name))
 
-def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root=None):
+def details(FM, rec):
+    m = FM['streams'].get(rec['stream'])
+    if m is None: raise SystemExit('a party row comes from a stream the field list does not name: ' + str(rec['stream']))
+    f = rec['fields']; out = []
+    for label, field, kind in m['print']:
+        v = f.get(field)
+        if v not in (None, ''): out.append([label, field, kind, v if isinstance(v, str) else json.dumps(v)])
+    for field in m['flags']:
+        if f.get(field) == 'Y': out.append(['CMS flag', field, 'pdf', 'Y'])
+    return out, {nf: f[nf] for nf in m['name_fields'] if f.get(nf)}
+
+def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root, fm_path):
     SL = json.load(open(slices_path)); key = json.load(open(key_path)); LQ = json.load(open(lawq_path)); lawq = LQ.get(spine, [])
+    FM = json.load(open(fm_path)); OWN = set(FM['own_record_key_systems'])
+    if sha_b(open(fm_path, 'rb').read()) != key['name_index_fields']['sha256']: raise SystemExit('field list is not the one the key pins')
+    party = []; non_party = 0
     not_quoted = LQ.get('_not_quoted', {}).get(spine)
     sup = key.get('supersedes_editions', {}).get(spine)
     if spine not in key['editions']: raise SystemExit('spine not in key')
@@ -62,11 +80,22 @@ def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root=None):
         if decl and isinstance(decl.get('reading'), str): readings[decl['reading']].append(s['folder'])
         lists = {k: v for k, v in (decl or {}).items() if isinstance(v, list)}
         if lists: pops.append({'folder': s['folder'], 'lane': s['lane'], 'jurisdiction': s['jurisdiction'], 'seal': s['seal'], 'lists': lists})
+        rec = None
         for r in sorted(rows, key=lambda r: r['spine_row_id']):
             rows_out.append({'folder': s['folder'], 'seal': s['seal'], 'lane': s['lane'], 'jurisdiction': s['jurisdiction'],
                              'role': s['role'], 'entity_name_as_listed': names.get(r['entity_id']), 'row': r})
             if r['label'] == 'official_id':
                 ids[(r['key_system'], r['key_value'])].append(rows_out[-1])
+            if r['visibility'] == 'public' and r['label'] == 'official_id':   # the name index: public rows only
+                if r['key_system'] in OWN and not r.get('name_as_listed'): non_party += 1; continue
+                if rec is None:
+                    rs = sl.js('data/records_spine.json'); it = rs if isinstance(rs, list) else rs.get('records', list(rs.values()))
+                    rec = {x['record_id']: x for x in it}
+                x = rec[r['record_id']]; det, src_names = details(FM, x)
+                party.append({'key_system': r['key_system'], 'key_value': r['key_value'], 'name_as_listed': r.get('name_as_listed') or '',
+                              'lane': s['lane'], 'jurisdiction': s['jurisdiction'], 'role': s['role'], 'folder': s['folder'],
+                              'entity_id': r['entity_id'], 'entity_name_as_listed': names.get(r['entity_id']), 'stream': x['stream'],
+                              'spine_row_id': r['spine_row_id'], 'details': det, 'source_name_fields': src_names})   # seal and record_id: in data/rows.jsonl.gz under the same folder and spine_row_id
     def group(pred):
         g = []
         for (ks, kv), rr in sorted(ids.items()):
@@ -112,6 +141,33 @@ def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root=None):
         'data/totals.json': canon({**totals, 'wa_proof': wa}).encode(),
         'data/readings.json': canon([{'sha256': sha_b(t.encode()), 'text': t, 'declared_by_slices': len(f), 'first_slice': sorted(f)[0]} for t, f in sorted(readings.items(), key=lambda kv: sha_b(kv[0].encode()))]).encode(),
     }
+    # name index: sections A (ID with a name), B (name in the facility's own record, no ID), C (ID, no name listed)
+    by_id = collections.defaultdict(list)
+    for x in party:
+        if x['key_system'] not in OWN: by_id[(x['key_system'], x['key_value'])].append(x)
+    named = {k: sorted({x['name_as_listed'] for x in v if x['name_as_listed']}, key=lambda t: (t.casefold(), t)) for k, v in by_id.items()}
+    within = lambda x: (x['lane'], x['jurisdiction'], x['entity_id'], x['folder'], x['spine_row_id'])
+    index = []
+    for k in sorted((k for k in by_id if named[k]), key=lambda k: (named[k][0].casefold(), named[k][0], k)):
+        index += [{'section': 'A', **x} for x in sorted(by_id[k], key=within)]
+    index += [{'section': 'B', **x} for x in sorted((x for x in party if x['key_system'] in OWN), key=within)]
+    for k in sorted(k for k in by_id if not named[k]):
+        index += [{'section': 'C', **x} for x in sorted(by_id[k], key=within)]
+    assert len(index) == len(party)
+    sec = collections.Counter(x['section'] for x in index)
+    used = sorted({x['stream'] for x in index})
+    legend = {st: {'labels': [[l, f, kd] for l, f, kd in FM['streams'][st]['print']], 'flags': FM['streams'][st]['flags'],
+                   'printed_once': {f: sorted({d[3] for x in index if x['stream'] == st for d in x['details'] if d[1] == f}) for l, f, kd in FM['streams'][st]['print'] if kd == 'legend'}} for st in used}
+    roles = collections.Counter(d[3] for x in index for d in x['details'] if d[1] == 'ROLE TEXT - OWNER')
+    nsum = {'party_rows': len(index), 'non_party_rows': non_party,
+            'section_A_ids': sum(1 for k in by_id if named[k]), 'section_A_rows': sec['A'], 'section_B_rows': sec['B'],
+            'section_C_ids': sum(1 for k in by_id if not named[k]), 'section_C_rows': sec['C'],
+            'section_C_ids_with_a_name_field_in_the_source_record': sum(1 for k, v in by_id.items() if not named[k] and any(x['source_name_fields'] for x in v)),
+            'detail_values': sum(len(x['details']) for x in index), 'streams': dict(sorted(collections.Counter(x['stream'] for x in index).items())),
+            'role_text_owner_values': dict(sorted(roles.items())), 'legend': legend,
+            'field_list': {'file': 'cross-sections/' + os.path.basename(fm_path), 'sha256': sha_b(open(fm_path, 'rb').read()), 'party_row_rule': FM['party_row_rule'], 'sections': FM['sections'], 'kinds': FM['kinds'], 'value_rule': FM['value_rule'], 'left_out_on_purpose': FM['left_out_on_purpose']}}
+    files['data/name_index.jsonl.gz'] = gz(''.join(json.dumps(x, sort_keys=True, ensure_ascii=False) + '\n' for x in index).encode())
+    files['data/name_index_summary.json'] = canon(nsum).encode()
     carry = None
     if sup:
         if not prev_root: raise SystemExit('this edition supersedes one: name the earlier editions parent dir')
@@ -135,7 +191,7 @@ def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root=None):
     ec = [s for s in SL['slices'] if s['lane'] == 'ec']; ru = next((r for r in SL.get('rollups_not_read_for_rows', []) if 'elder-care' in r['folder']), None)
     wa_deep = next((s['folder'] for s in ec if s['role'] == 'wa_proof'), None)
     cover_note = f"Elder care is read from the {len(ec)} slices that the national roll-up {ru['folder']} (seal {ru['seal']}) pins" + (f", Washington's deep slice {wa_deep} among them." if wa_deep else '.')
-    syn = synopsis(spine, edition, totals, wa, key, law, sup, carry, readings, not_quoted)
+    syn = synopsis(spine, edition, totals, wa, key, law, sup, carry, readings, not_quoted, nsum)
     files['report/00-synopsis.md'] = syn.encode()
     builder_sha = sha_b(open(__file__, 'rb').read())
     manifest = {'edition': edition, 'spine_id': spine, 'title': f'Cross-section: {TITLE[spine]}', 'format_version': '0.1-DRAFT',
@@ -143,6 +199,7 @@ def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root=None):
                 'answer_key': {'id': key['key_id'], 'version': key['version'], 'sha256': sha_b(open(key_path, 'rb').read())},
                 'slice_list': {'file': 'cross-sections/' + os.path.basename(slices_path), 'sha256': sha_b(open(slices_path, 'rb').read())},
                 'law_pins': [{'cite': l['cite'], 'file': l['file'], 'sha256': l['file_sha256']} for l in law],
+                'name_index_fields': nsum['field_list']['file'] + ' sha256 ' + nsum['field_list']['sha256'],
                 'supersedes': sup, 'cover_note': cover_note, 'law_not_quoted': not_quoted, 'spine_rules_owned_by': 'Prism lane (prism docs/keys/explorer-*.key.json)',
                 'seal_rule': 'seal = sha256 of SHA256SUMS; PDFs and README sit outside the bundle and outside the seal',
                 'files': {k: sha_b(v) for k, v in sorted(files.items())}}
@@ -154,7 +211,7 @@ def main(spine, slices_path, key_path, lawq_path, law_dir, out, prev_root=None):
     open(f'{bd}/SHA256SUMS', 'w').write(sums)
     print(edition, 'seal', sha_b(sums.encode()), totals['rows'], 'rows')
 
-def synopsis(spine, edition, t, wa, key, law, sup, carry, readings, not_quoted):
+def synopsis(spine, edition, t, wa, key, law, sup, carry, readings, not_quoted, ns):
     n = lambda v: f'{v:,}'
     L = [f'# Cross-section: {TITLE[spine]}', '', f'Edition `{edition}`. Every line below names the file inside this sealed bundle that it comes from.', '']
     L.append(f"- Read {n(t['slices_read'])} current sealed slices; {n(t['slices_declaring'])} of them carr{'ies' if t['slices_declaring'] == 1 else 'y'} this cross-section, in {n(len(t['jurisdictions_declaring']))} jurisdiction{'' if len(t['jurisdictions_declaring']) == 1 else 's'}. [data/slices.json]")
@@ -163,6 +220,16 @@ def synopsis(spine, edition, t, wa, key, law, sup, carry, readings, not_quoted):
         L.append(f"- Not in this source (the lane's slices do not declare it, so it reads 'not in this source', never 0): {', '.join(LANE[l] for l in t['lanes_not_declaring'])}. [data/slices.json]")
     L.append(f"- Rows carried exactly as sealed: {n(t['rows'])} ({n(t['official_id_rows'])} joined by an official ID, {n(t['name_only_rows'])} labeled shared detail, not identity). [data/rows.jsonl.gz]")
     L.append(f"- Public rows {n(t['public_rows'])}; rows behind the admin gate {n(t['admin_rows'])} (the public edition shows them as this count only). [data/rows.jsonl.gz]")
+    if ns['party_rows']:
+        L.append(f"- Name index: {n(ns['party_rows'])} public rows name a party, and every one is printed with the role and title in the source's own words ({n(ns['detail_values'])} field values). Section A: {n(ns['section_A_ids'])} official IDs with a name. Section B: {n(ns['section_B_rows'])} names printed in a facility's own record, where the source gives the named party no ID. Section C: {n(ns['section_C_ids'])} official IDs whose rows list no name. [data/name_index.jsonl.gz]")
+        if ns['non_party_rows']: L.append(f"- {n(ns['non_party_rows'])} public rows are keyed by the facility's own number and name no other party; they are counted here and stay in data/rows.jsonl.gz. [data/name_index_summary.json]")
+        if ns['role_text_owner_values']:
+            L.append('- Roles as the CMS owner files word them, in alphabetical order, with the rows that carry each: ' + '; '.join(f'{k} ({n(v)})' for k, v in ns['role_text_owner_values'].items()) + '. [data/name_index_summary.json]')
+        L.append('- Being named in the index is not a finding against anyone: it is what the government record lists. Two entries are the same party only when the key system and the ID are the same. [data/name_index_summary.json]')
+    else:
+        L.append(f"- Name index: no public row of this cross-section names a party ({n(ns['non_party_rows'])} public rows are keyed by the facility's own number with no name; {n(t['admin_rows'])} rows are behind the admin gate). This does not mean no one is involved. [data/name_index_summary.json]")
+    L.append("- No row's visibility is changed here. The link rule decided on 2026-12-21 (a name plus an address or PO box is public; a name printed in the entity's own record is public; a name-only match across filings stays behind the admin gate) is the Prism lane's key, and it reaches this edition when the slices are sealed again under it. [manifest.json]")
+    if spine == 'ownership': L.append('- Not in this source yet: board members of nonprofit owners as IRS Form 990 lists them. No sealed slice carries them (Washington has 260 rows matched by name, behind the admin gate). This is a gap, not a finding that there are none. [data/name_index_summary.json]')
     L.append(f"- Distinct official IDs: {n(t['distinct_official_ids'])}. [data/rows.jsonl.gz]")
     L.append(f"- The same official ID in more than one lane: {n(t['cross_lane_ids'])}. [data/cross_lane.json]")
     L.append(f"- The same official ID in more than one jurisdiction: {n(t['cross_state_ids'])}. [data/cross_state.json]")
@@ -180,7 +247,7 @@ def synopsis(spine, edition, t, wa, key, law, sup, carry, readings, not_quoted):
         L.append(f"- Carried forward: of the {n(carry['previous_rows'])} rows in that edition, {n(carry['kept_identical'])} are here with an identical row object{g}; {n(carry['added'])} rows are new. [data/carry_forward.json]")
     else:
         L.append('- First edition of this cross-section: nothing earlier to carry forward. [manifest.json]')
-    L.append('- Nothing is added up and nothing is put in order of size: lists are ordered by ID. [data/cross_state.json]')
+    L.append('- Nothing is added up and nothing is put in order of size: the cross lists are ordered by ID, and the name index by name as listed, then ID. [data/cross_state.json]')
     return '\n'.join(L) + '\n'
 
 if __name__ == '__main__':

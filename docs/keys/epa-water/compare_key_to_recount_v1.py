@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Compare an EPA water answer key with the independent recount, item by item, and check that every law
+quote, EPA definition and reference figure THE KEY STATES is present in the pinned source files.
+
+The quotes and rule names checked are read from the key file given, never from this script. A key entry
+that offers no exact quote cannot be checked against its source and is reported as a difference.
+(Until 2026-12-21 this script searched for sentences typed into the script itself and compared drinking
+water rule counts without their rule codes; an automated review of pull request 183 caught both.)
+
+Run:  python3 -I compare_key_to_recount_v1.py <key.json> <recount_out.json> <pinned_dir>
+      (<pinned_dir> holds law/, dict/ and ref/; pdftotext from poppler is needed for ref/)
+Exits 1 if any item differs.
+"""
+import hashlib
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+
+KEY = json.load(open(sys.argv[1]))
+K = KEY["expected_totals"]
+V = json.load(open(sys.argv[2]))["values"]
+PIN = sys.argv[3]
+rows = []
+
+
+def eq(item, key_val, recount_val):
+    rows.append((item, key_val == recount_val, key_val, recount_val))
+
+
+def text_of(rel):
+    p = os.path.join(PIN, rel)
+    if rel.endswith(".pdf"):
+        t = subprocess.run(["pdftotext", "-layout", p, "-"], capture_output=True, text=True, check=True).stdout
+    else:
+        t = open(p, encoding="utf-8", errors="replace").read()
+        t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", t, flags=re.S)
+        t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"\s+", " ", t).replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
+
+
+def has(item, rel, needles):
+    t = text_of(rel)
+    for n in needles:
+        found = re.sub(r"\s+", " ", n).strip() in t
+        rows.append((f"{item}: {n[:60]}", found, "present in " + rel, "present" if found else "ABSENT"))
+
+
+# where each cited source is pinned, used when a key entry does not name its own source file
+SOURCE_OF = {
+    "33 U.S.C. 1342(b)(1)(B)": "law/usc-33-1342.htm",
+    "40 CFR 122.46(a)": "law/t40-122.46-2026-12-17.xml",
+    "40 CFR 122.6(a)": "law/t40-122.6-2026-12-17.xml",
+    "40 CFR 122.6(d)": "law/t40-122.6-2026-12-17.xml",
+    "40 CFR 122.21(d)": "law/t40-122.21-2026-12-17.xml",
+    "WAC 173-220-180(5)": "law/wac-173-220-180.html",
+    "42 U.S.C. 300g-3(a)(1)": "law/usc-42-300g-3.htm",
+    "42 U.S.C. 300g-3(a)(2)": "law/usc-42-300g-3.htm",
+    "40 CFR 141.203(b)": "law/t40-141.203-2026-12-17.xml",
+    "VERSION_NMBR": "dict/icis-npdes-download-summary.html",
+    "PERMIT_STATUS_CODE": "dict/icis-npdes-download-summary.html",
+    "VIOLATION_STATUS": "dict/sdwa-download-summary.html",
+    "backlog": "ref/permit-status-reports.html",
+}
+
+
+def quotes_in(entry):
+    """The exact quotes a key entry offers. v0.2 entries list them; v0.1 entries are one string, and
+    only the parts inside quotation marks are exact."""
+    if isinstance(entry, dict):
+        return list(entry.get("quotes", []))
+    e = entry.strip()
+    if len(e) > 2 and e[0] == '"' and e[-1] == '"':
+        return [e[1:-1]]
+    return re.findall(r'"([^"]{8,})"', e)
+
+
+def check_sources(kind, section):
+    for cite, entry in section.items():
+        rel = (entry.get("source") if isinstance(entry, dict) else None) or SOURCE_OF.get(cite)
+        qs = quotes_in(entry)
+        if not rel or not os.path.exists(os.path.join(PIN, rel)):
+            rows.append((f"{kind} {cite}: pinned source", False, rel, "no pinned file"))
+        elif not qs:
+            rows.append((f"{kind} {cite}: exact quote", False, "an exact quote in the key", "none: paraphrase only, cannot be checked"))
+        else:
+            has(f"{kind} {cite}", rel, qs)
+
+
+def rules_by_code(by_rule):
+    """{"Lead and Copper Rule (350)": 6} -> ({"350": 6}, {"350": "Lead and Copper Rule"})"""
+    counts, names = {}, {}
+    for label, n in by_rule.items():
+        m = re.fullmatch(r"(.+?) \((\w+)\)", label)
+        code, name = (m.group(2), m.group(1)) if m else (label, None)
+        counts[code], names[code] = n, name
+    return counts, names
+
+
+p = K["P01_permit_records"]
+eq("P01 rows", p["rows"], V["P01_rows"])
+eq("P01 permit numbers", p["permit_numbers"], V["P01_permit_numbers"])
+eq("P01 current rows", p["current_version_rows"], V["P01_current_version_rows"])
+eq("P01 one current version each", p["one_current_version_per_number"], V["P01_one_current_version_per_number"])
+eq("P01 by type", p["current_by_type"], V["P01_current_by_type"])
+p = K["P02_individual_permits"]
+eq("P02 count", p["count"], V["P02_individual_permits"])
+eq("P02 by status", p["by_status"], V["P02_by_status"])
+eq("P02 majors", p["majors_by_status"], V["P02_majors_by_status"])
+p = K["P03_in_force"]
+eq("P03 in force", p["in_force"], V["P03_in_force"])
+eq("P03 continued", p["continued"], V["P03_continued"])
+eq("P03 share", p["continued_share_pct"], V["P03_continued_share_pct_1dp"])
+eq("P03 no end date", p["continued_without_end_date"], V["P03_continued_without_end_date"])
+p = K["P04_continued_by_years_past_end_date"]
+eq("P04 buckets", p["all"], V["P04_continued_by_years_past_end"])
+eq("P04 major buckets", p["majors"], V["P04_continued_majors_by_years_past_end"])
+eq("P04 five or more", p["five_years_or_more"], V["P04_continued_5_years_or_more"])
+eq("P04 majors five or more", p["majors_five_years_or_more"], V["P04_continued_majors_5_years_or_more"])
+eq("P04 buckets add to continued", sum(p["all"].values()), K["P03_in_force"]["continued"])
+p = K["P05_continued_by_issuer"]
+eq("P05 issuer", p["by_issuer_code"], V["P05_continued_by_issuer_code"])
+eq("P05 facility indicator", p["by_facility_type_indicator"], V["P05_continued_by_facility_type_indicator"])
+eq("P05 tribal", p["tribal_facility_type"], V["P05_continued_tribal_facility_type"])
+eq("P05 tribal issuer", p["tribal_by_issuer_code"], V["P05_continued_tribal_by_issuer_code"])
+keys = ("permit", "end_date", "major", "issuer_code", "facility_type_indicator", "permit_name")
+eq("P06 two oldest", K["P06_oldest_continued"], [{k: r[k] for k in keys} for r in V["P06_oldest_continued"][:2]])
+p = K["P07_epa_backlog_definition"]
+eq("P07 over 180 days", p["continued_more_than_180_days"], V["P07_continued_more_than_180_days"])
+eq("P07 by issuer", p["by_issuer_code"], V["P07_continued_more_than_180_days_by_issuer_code"])
+eq("P07 in force by issuer", p["in_force_by_issuer_code"], V["P07_in_force_by_issuer_code"])
+p = K["P08_terms"]
+eq("P08 effective past end", p["effective_with_end_date_before_as_of"], V["P08_effective_with_end_date_before_as_of"])
+eq("P08 both dates", p["individual_with_both_dates"], V["P08_individual_with_both_dates"])
+eq("P08 long terms", p["term_longer_than_5_years"], V["P08_individual_term_longer_than_5_years"])
+p = K["P09_facility_link"]
+eq("P09 facility row", p["individual_with_facility_row"], V["P09_individual_with_facility_row"])
+eq("P09 registry id", p["individual_with_registry_id"], V["P09_individual_with_registry_id"])
+eq("P09 individual state", p["individual_facility_state"], V["P09_individual_facility_state"])
+eq("P09 all types state", p["all_types_facility_state"], V["P09_all_types_facility_state"])
+eq("P09 no facility row", p["current_without_facility_row"], V["P09_current_without_facility_row"])
+eq("X01 trap value", 342, V["P10_wrong_count_if_highest_version_taken"])
+
+d = K["D01_water_systems"]
+eq("D01 systems", d["systems"], V["D01_systems"])
+eq("D01 quarter", {d["submission_quarter"]: d["systems"]}, V["D01_submission_quarter"])
+eq("D01 primacy", {"10|Tribal": d["epa_region_10_primacy"], "WA|State": d["state_primacy"]}, V["D01_by_primacy_code_and_type"])
+d = K["D02_state_systems"]
+eq("D02 activity", {"A": d["active"], "I": d["inactive"]}, V["D02_state_by_activity"])
+eq("D02 type", d["active_by_type"], V["D02_state_active_by_type"])
+eq("D02 owner", d["active_by_owner_type"], V["D02_state_active_by_owner_type"])
+eq("D02 population", d["active_population_estimates_summed"], V["D02_state_active_population_estimates_summed"])
+eq("D02 mailing state", d["active_with_mailing_state_not_wa"], V["D02_state_active_mailing_state_not_state"])
+eq("D02 owner N", d["owner_type_native_american"], V["D02_state_owner_type_native_american"])
+d = K["D03_violation_file"]
+eq("D03 rows", d["rows"], V["D03_file_rows"])
+eq("D03 enforcement-only", d["enforcement_only_rows"], V["D03_enforcement_only_rows"])
+eq("D03 distinct", d["distinct_violations_all_kept_systems"], V["D03_distinct_violations_all_kept_systems"])
+d = K["D04_state_violations"]
+eq("D04 distinct", d["distinct"], V["D04_state_violations"])
+eq("D04 health-based", d["health_based"], V["D04_state_health_based"])
+got = V["D04_state_by_health_and_status"]
+eq("D04 health by status", d["health_based_by_status"], {k[2:]: v for k, v in got.items() if k.startswith("Y|")})
+eq("D04 other by status", d["not_health_based_by_status"], {k[2:]: v for k, v in got.items() if k.startswith("N|")})
+eq("D04 active health by status", d["health_based_on_active_systems_by_status"],
+   {k[2:]: v for k, v in V["D04_state_active_systems_by_health_and_status"].items() if k.startswith("Y|")})
+eq("D04 parts add up", sum(d["health_based_by_status"].values()) + sum(d["not_health_based_by_status"].values()), d["distinct"])
+for name, kk, vv in (("D05", "D05_unaddressed_health_based_active", "D05_unaddressed_health_based_active"),
+                     ("D06", "D06_addressed_health_based_active", "D06_addressed_health_based_active")):
+    d, g = K[kk], V[vv]
+    eq(f"{name} violations", d["violations"], g["violations"])
+    eq(f"{name} systems", d["systems"], g["systems"])
+    eq(f"{name} system ids", d["system_ids"], g["system_ids"])
+    eq(f"{name} population", d["population_estimates_summed"], g["population_estimates_summed"])
+    counts, names = rules_by_code(d["by_rule"])
+    eq(f"{name} rules by code", counts, g["by_rule_code"])
+    eq(f"{name} rule names as EPA's code file gives them", names, {c: V["D10_code_meanings"]["rule"].get(c) for c in counts})
+    eq(f"{name} violation codes", d["by_violation_code"], g["by_violation_code"])
+    eq(f"{name} tier 2", {"2": d["tier_2"]}, g["by_public_notification_tier"])
+    eq(f"{name} earliest", d["earliest_period_begin"], g["earliest_period_begin"])
+d, g = K["D05_unaddressed_health_based_active"], V["D05_unaddressed_health_based_active"]
+eq("D05 linked enforcement", d["with_any_linked_enforcement"], g["with_any_linked_enforcement"])
+eq("D05 linked PN", d["with_linked_public_notice_violation"], g["with_linked_public_notice_violation"])
+eq("D05 types", d["systems_by_type"], g["systems_by_type"])
+eq("D05 owners", d["systems_by_owner_type"], g["systems_by_owner_type"])
+d, g = K["D06_addressed_health_based_active"], V["D06_addressed_health_based_active"]
+eq("D06 formal", d["with_formal_enforcement"], g["with_formal_enforcement"])
+eq("D06 order before violation", d["every_formal_action_dated_before_period_began"], g["every_formal_action_dated_before_period_began"])
+eq("D06 both groups", d["systems_in_both_groups"], V["D06_systems_in_both_groups"])
+d = K["D07_archived_health_based"]
+eq("D07 all", d["all_state_systems"], V["D07_archived_health_based_all_state_systems"])
+eq("D07 active", d["active_systems"], V["D07_archived_health_based_active_systems"])
+d = K["D08_public_notice"]
+eq("D08 rows", d["pn_assoc_rows"], V["D08_pn_assoc_rows"])
+eq("D08 linked", d["of_the_26_with_linked_public_notice_violation"],
+   V["D05_unaddressed_health_based_active"]["with_linked_public_notice_violation"] + V["D06_addressed_health_based_active"]["with_linked_public_notice_violation"])
+d = K["D09_epa_region_10_systems"]
+eq("D09 systems", d["systems"], V["D09_regional_primacy_systems"])
+eq("D09 all tribal type", {"Tribal": d["systems"]}, V["D09_regional_primacy_types"])
+eq("D09 active", d["active"], V["D09_regional_active"])
+eq("D09 population", d["active_population_estimates_summed"], V["D09_regional_active_population_estimates_summed"])
+eq("D09 health by status", d["active_health_based_by_status"], V["D09_regional_active_health_based_by_status"])
+eq("D09 systems unaddressed", d["active_unaddressed_health_based_systems"], V["D09_regional_active_unaddressed_health_based_systems"])
+
+# listed items (key v0.2 on): permits at tribal facility type and the systems under EPA regional primacy,
+# named as EPA's file prints them. A v0.1 key has none of these and is not asked for them.
+if "tribal_facility_permits" in K["P05_continued_by_issuer"]:
+    eq("P05 tribal facility permits listed", K["P05_continued_by_issuer"]["tribal_facility_permits"], V["P05_continued_tribal_facility_permits"])
+    eq("P05 listed permits = count", len(K["P05_continued_by_issuer"]["tribal_facility_permits"]), K["P05_continued_by_issuer"]["tribal_facility_type"])
+d = K["D09_epa_region_10_systems"]
+if "listed_systems_file" in d:
+    raw = open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), d["listed_systems_file"]), "rb").read()
+    lines = raw.decode("utf-8").split("\n")
+    eq("D09 list file sha256 = key", hashlib.sha256(raw).hexdigest(), d["listed_systems_sha256"])
+    eq("D09 list file sha256 = recount", hashlib.sha256(raw).hexdigest(), V["D09_regional_systems_listed_sha256"])
+    eq("D09 list columns", lines[0].split("\t"), d["listed_systems_columns"])
+    eq("D09 list rows = recount", [ln.split("\t") for ln in lines[1:] if ln], V["D09_regional_systems_listed"])
+    eq("D09 list rows = systems", d["listed_systems_rows"], d["systems"])
+    eq("D09 owner types", d["by_owner_type"], V["D09_regional_by_owner_type"])
+    eq("D09 owner types add up", sum(d["by_owner_type"].values()), d["systems"])
+
+# findings repeat totals: check the repeats agree inside the key
+F = {f["id"]: f["facts"] for f in KEY["expected_findings"]}
+eq("F01 repeats", [F["F01"]["in_force"], F["F01"]["continued_past_end_date"], F["F01"]["share_pct"], F["F01"]["major_facilities_continued"], F["F01"]["major_facilities_in_force"]],
+   [V["P03_in_force"], V["P03_continued"], V["P03_continued_share_pct_1dp"], V["P02_majors_by_status"]["ADC"], V["P02_majors_by_status"]["ADC"] + V["P02_majors_by_status"]["EFF"]])
+eq("F02 repeats", [F["F02"]["five_to_ten_years"], F["F02"]["over_ten_years"], F["F02"]["majors_five_years_or_more"]],
+   [V["P04_continued_by_years_past_end"]["5_to_10"], V["P04_continued_by_years_past_end"]["over_10"], V["P04_continued_majors_5_years_or_more"]])
+eq("F03 repeats", [F["F03"]["epa_issued_in_force"], F["F03"]["epa_issued_continued"], F["F03"]["of_which_tribal_facility_type"], F["F03"]["oldest_end_date"], F["F03"]["second_oldest_end_date"]],
+   [V["P07_in_force_by_issuer_code"]["EP6"], V["P05_continued_by_issuer_code"]["EP6"], V["P05_continued_tribal_facility_type"], V["P06_oldest_continued"][0]["end_date"], V["P06_oldest_continued"][1]["end_date"]])
+eq("F05 repeats", [F["F05"]["violations"], F["F05"]["systems"], F["F05"]["population_estimates_summed"], F["F05"]["lead_and_copper_rule"], F["F05"]["surface_water_treatment_rule"]],
+   [g5 := V["D05_unaddressed_health_based_active"]["violations"], V["D05_unaddressed_health_based_active"]["systems"], V["D05_unaddressed_health_based_active"]["population_estimates_summed"], V["D05_unaddressed_health_based_active"]["by_rule_code"]["350"], V["D05_unaddressed_health_based_active"]["by_rule_code"]["121"]])
+eq("F06 repeats", [F["F06"]["violations"], F["F06"]["systems"], F["F06"]["population_estimates_summed"], F["F06"]["every_formal_action_dated_before_period_began"]],
+   [V["D06_addressed_health_based_active"][k] for k in ("violations", "systems", "population_estimates_summed", "every_formal_action_dated_before_period_began")])
+eq("F07 repeats", [F["F07"]["archived_health_based_active_systems"], F["F07"]["archived_health_based_all_state_systems"], F["F07"]["resolved_health_based_active_systems"]],
+   [V["D07_archived_health_based_active_systems"], V["D07_archived_health_based_all_state_systems"], V["D04_state_active_systems_by_health_and_status"]["Y|Resolved"]])
+eq("F08 repeats", [F["F08"]["systems"], F["F08"]["active"], F["F08"]["active_unaddressed_health_based"], F["F08"]["at_systems"], F["F08"]["active_addressed_health_based"]],
+   [V["D09_regional_primacy_systems"], V["D09_regional_active"], V["D09_regional_active_health_based_by_status"]["Unaddressed"], V["D09_regional_active_unaddressed_health_based_systems"], V["D09_regional_active_health_based_by_status"]["Addressed"]])
+
+# law, definitions and references against the pinned files: the quotes come from the key
+check_sources("law", KEY["expected_law"])
+check_sources("def", KEY["expected_definitions_from_epa"])
+t = text_of("ref/npdes-state-individual-permit-backlog_0.pdf")
+r1 = KEY["references_checked"][0]["washington"]
+rows.append(("R01 WA line in EPA state report", bool(re.search(r"10 WA %d %d %s" % (r1["universe"], r1["backlogged"], re.escape(r1["percent"])), t)), r1, "see pdf"))
+rows.append(("R01 report date", "as of October 1, 2025" in t, "2025-10-01", "see pdf"))
+t = text_of("ref/npdes-epa-existing-individual-permit-backlog.pdf")
+r2 = KEY["references_checked"][1]["washington"]
+rows.append(("R02 WA line in EPA report", bool(re.search(r"10 WA %d %d %s" % (r2["universe"], r2["backlogged"], re.escape(r2["percent"])), t)), r2, "see pdf"))
+
+bad = [r for r in rows if not r[1]]
+for item, ok, a, b in rows:
+    print(("ok   " if ok else "DIFF ") + item + ("" if ok else f"\n      key:     {a}\n      recount: {b}"))
+print(f"\n{len(rows) - len(bad)} of {len(rows)} items match")
+sys.exit(1 if bad else 0)

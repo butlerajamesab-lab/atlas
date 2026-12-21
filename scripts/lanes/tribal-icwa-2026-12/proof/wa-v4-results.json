@@ -1,0 +1,67 @@
+{
+ "bundle": "wa-tribal-health-icwa-2026-12-v4",
+ "seal": "92ec34e3a0f600a8926362dfab128ab984d8bdb865d90997e9404cc8a8113998",
+ "builder": "0.4.0",
+ "supersedes": {
+  "bundle": "wa-tribal-health-icwa-2026-12-v3",
+  "seal": "a85bdcd8f50e478291dccf62ff1227e548ed99e1a38d6c650c8f7aae62cfad12",
+  "why": "v4 lists every active Washington row of IHS's facility list in the public edition, tribally run clinics included, with the contact IHS prints (key v0.3; Alexander's decisions of 2026-12-21). v3 was not wrong under the rule it was built to.",
+  "v3_under_this_grader_and_key_v0_3": "161 of 209",
+  "v3_items_failed": "every one of the 48 is an item about the listed rows, their contacts, who runs each site, the new gaps, the key version, the version replaced or the cover's decision text (proof/wa-v3-regrade-with-v4-grader.json)"
+ },
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.3",
+ "key_committed_before_builder": "5824ae5",
+ "key_grade": "209 of 209",
+ "shared_end_checks": "11 of 12 in the lane's own run (proof/wa-v4-end-checks.txt); check 9 (blocked names) was then run by the exports thread on 2026-12-21 (10:25 UTC), which holds the private list: 0 found in the sealed bundle, all 12 pass, and 0 found in both edition HTML files",
+ "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
+ "tamper": "46 of 46 altered copies caught",
+ "recounts": {
+  "tribal_icwa_key_recount_v1.py on the 22 files": "54 of 54 against key v0.3; output byte-identical to the committed one",
+  "tribal_icwa_key_recount_v3_ihs.py on the 25-file IHS download": "126 of 126 against key v0.3, row by row; output byte-identical to the committed recount_v3_ihs_output.json"
+ },
+ "ihs_list": {
+  "washington_rows": 68,
+  "facility_ids": 55,
+  "run_by": {
+   "IHS": 3,
+   "Tribal": 57,
+   "Urban": 4,
+   "fields disagree": 4
+  },
+  "rows_fingerprint_sha256": "ebd7da490ee61e196d5ee19c5dcfd7bf7998009f9c44ab9586a73d40f9531d31",
+  "contact": "33 rows carry a contact name (28 distinct); 35 rows carry a value in the e-mail field, 5 of them not an address; each printed as IHS prints it"
+ },
+ "counts": {
+  "documents": 32,
+  "records": 324,
+  "quotes": 13,
+  "findings": 11,
+  "findings_public": 8,
+  "findings_admin": 3,
+  "gaps": 10,
+  "law_rows": 13
+ },
+ "named_gaps_new": {
+  "G10": "officers and board members of the two urban Indian organizations are not pulled yet",
+  "G11": "designated ICWA agents by name are not carried yet"
+ },
+ "editions": {
+  "public": {
+   "html_sha256": "9afefa1117a160260e516c5fb16dbdabaa9555b29bb494b3111fecdc93663ab3",
+   "pdf_sha256": "25fd00689bd6e22db7394e036001666bdf7ce35770dd9c32933e44b54904fe48",
+   "pdf_pages": 32
+  },
+  "admin": {
+   "html_sha256": "4785c4e9640541ccaedcbf065816c14c10e883dd7a048a7d17e2733075ee5562",
+   "pdf_sha256": "3f6c9a6c420cf94604235bfc67fdbd2dec8338482719f1e63663c59d047cc97d",
+   "pdf_pages": 35
+  },
+  "presentation_change": "the PDF print scale is now set on purpose at 80 percent. Through v3 one long address overflowed the page and the browser shrank every page to about 70 percent without being asked. The sealed bundle is not affected."
+ },
+ "tools": {
+  "build_tribal_icwa_bundle.py": "d61db5c35e6a24ed33efb0c72c04550163171b474fcc8a37b93a2283f32c98d5",
+  "grade_tribal_icwa_key.py": "485ae53cd492e6240ae01003899de27fbbc54163a790c3cbaf1d301e01ecf198",
+  "render_tribal_icwa_readable.py": "fb8d3f6563ea97e56e3db181481ec8c54d0eb1c615e0cf64fce2dece450473ac",
+  "tamper_tribal_icwa.py": "edcb41aabaf106a60fa5185d547f3a6caf3d975e8b1ba00d86a24057cd25156c"
+ }
+}
