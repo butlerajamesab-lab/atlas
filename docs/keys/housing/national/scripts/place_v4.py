@@ -55,7 +55,7 @@ def same_seal(b, zp):
 WAF = K['scope']['washington']['folder']
 assert sha(os.path.join(DEST, WAF, 'bundle', 'SHA256SUMS')) == K['scope']['washington']['seal'], "Washington's sixth version is not placed with the seal the key pins"
 st_t = json.load(open(f'{N}/proof/slice-v4-tamper-results.json'))
-assert all(t['caught'] for t in st_t['tests']) and st_t['unaltered'].split(';')[0].split('/')[0] == st_t['unaltered'].split(';')[0].split('/')[1], 'the slice altered-copy run missed a test'
+assert all(t['caught_by_the_aimed_item'] for t in st_t['tests']) and st_t['unaltered'].split(';')[0].split('/')[0] == st_t['unaltered'].split(';')[0].split('/')[1], 'the slice altered-copy run missed a test'
 
 WHO = ['- Named, as each government record writes them: the individual HUD lists as or beside an owner or a management agent (by participant ID); individuals HUD '
        'excluded (by SAM Number); and, in the admin edition only, the first-listed defendant in a Fair Housing Act case the United States brought.',
