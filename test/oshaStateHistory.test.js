@@ -4,6 +4,7 @@
 // copy holds both; the payloads normalizeInspection builds from these rows
 // match the stored payloads byte for byte (checked against the live table
 // the same day), so a full-state draw re-posts them under the same identity.
+import { assertCompleteAdapterReceipt } from '../src/services/adapterReceiptAcceptance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -59,6 +60,18 @@ test('the history draw pages to an empty page and posts every row in batches', a
   assert.deepEqual(asked.map((a) => a.offset), [0, 1, 2]);
   assert.deepEqual(asked[0].filter, { field: 'site_state', operator: 'eq', value: 'WA' });
   assert.equal(asked[0].sortBy, 'activity_nr');
+  assert.equal(assertCompleteAdapterReceipt(result).accepted, true);
+});
+
+test('a refused batch makes the history receipt fail the runner check', async () => {
+  const pages = [[CLOSED], [OPEN], []];
+  let i = 0;
+  const result = await ingestOshaStateHistory({
+    fetchPage: async () => pages[i++], batchSize: 1,
+    post: async () => (i === 1 ? { accepted: true } : { accepted: false, status: 'failed' }),
+  });
+  assert.equal(result.accepted, false);
+  assert.throws(() => assertCompleteAdapterReceipt(result));
 });
 
 test('a dry run draws and builds but posts nothing', async () => {

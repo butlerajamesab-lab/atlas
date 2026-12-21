@@ -1,6 +1,7 @@
 // Three real DOL OSHA_violation rows, read from the live v4 API on Dec 20,
 // 2026: the citation items of WA inspection 346939150 (PRO TEK INC, opened
 // 2023-08-25), issued 2023-10-06 with no penalty.
+import { assertCompleteAdapterReceipt } from '../src/services/adapterReceiptAcceptance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -62,6 +63,7 @@ test('the citation history posts to its own stream', async () => {
   assert.equal(r.signals_posted, 3);
   assert.equal(posts[0].sourceId, 'osha_violations');
   assert.equal(posts[0].jurisdictionId, 'us_state_WA');
+  assert.equal(assertCompleteAdapterReceipt(r).accepted, true);
 });
 
 test('the foundation registry admits the citation stream with its date and place fields', () => {

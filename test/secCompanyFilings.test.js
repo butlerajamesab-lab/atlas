@@ -1,5 +1,6 @@
 // A real slice of EDGAR's submissions index for Ensign Group (CIK 1125376),
 // read from data.sec.gov on Dec 21, 2026: two 8-K filings and one Form 4.
+import { assertCompleteAdapterReceipt } from '../src/services/adapterReceiptAcceptance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -54,6 +55,7 @@ test('the company draw reads the submissions index and posts to sec_edgar', asyn
   assert.match(urls[0][1], /@/);
   assert.equal(r.signals_posted, 3);
   assert.equal(posts[0].sourceId, 'sec_edgar');
+  assert.equal(assertCompleteAdapterReceipt(r).accepted, true);
 });
 
 test("the SEC lane admits the stream on the record's own date and place fields", () => {

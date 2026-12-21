@@ -2,7 +2,7 @@ import axios from 'axios';
 import crypto from 'crypto';
 import { readFileSync } from 'node:fs';
 import dotenv from 'dotenv';
-import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 dotenv.config();
 
 const FEC_API_BASE = 'https://api.open.fec.gov/v1';
@@ -398,9 +398,10 @@ export async function ingestFecOrgReceipts({
     held_count: held.length,
     held,
   };
-  if (dryRun || !signals.length) return { ...summary, dry_run: dryRun, record_ids: [...bySubId.keys()].sort(), queries };
+  if (dryRun) return { ...summary, dry_run: true, record_ids: [...bySubId.keys()].sort(), queries };
+  if (!signals.length) return { ...combineIngestReceipts([]), status: 'source_empty', ...summary };
   const result = await post(signals);
-  return { ...summary, result };
+  return { ...combineIngestReceipts([result]), ...summary };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

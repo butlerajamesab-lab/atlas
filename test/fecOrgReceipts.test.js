@@ -1,6 +1,7 @@
 // FEC Schedule A receipts by organization name. Real FEC rows only:
 // the NAIR LLC query as FEC returned it on 2026-12-21, and the Baker
 // Tilly name pair from the filed v2 money file (record 4011520221388624239).
+import { assertCompleteAdapterReceipt } from '../src/services/adapterReceiptAcceptance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -94,6 +95,17 @@ test('ingest de-duplicates by FEC record id and posts only kept rows', async () 
   assert.equal(out.receipts, 1);
   assert.equal(posted.length, 1);
   assert.equal(posted[0].payload.record_id, '4012020261302797823');
+  assert.equal(assertCompleteAdapterReceipt(out).accepted, true);
+});
+
+test('a run with no kept receipts is an accepted empty run, not a failure', async () => {
+  const out = await ingestFecOrgReceipts({
+    names: ['NAIR LLC'],
+    fetchForName: async () => ({ rows: [rows[1]], count: 1, pages: 1, truncated: false }),
+    post: async () => { throw new Error('must not post'); },
+  });
+  assert.equal(out.status, 'source_empty');
+  assert.equal(assertCompleteAdapterReceipt(out).accepted, true);
 });
 
 test('the query list is the pinned national stack run, organizations only, and the slice rotates', () => {
