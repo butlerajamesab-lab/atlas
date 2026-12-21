@@ -1,0 +1,417 @@
+{
+ "unaltered_copy_passes_every_item": true,
+ "caught": 38,
+ "tests": 38,
+ "results": [
+  {
+   "test": 1,
+   "change": "statewide count changed (Q19, one more case marked achieved)",
+   "aimed_at": "T02 statewide cells",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T02 every other question adds up (recomputed from the records)",
+    "T02 statewide cells, every question",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 2,
+   "change": "regional count changed (Q1 Region 1, one more applicable case)",
+   "aimed_at": "T02 every other question adds up",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T02 every other question adds up (recomputed from the records)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 3,
+   "change": "a finding fact changed in the findings report",
+   "aimed_at": "F01 every key fact is printed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F01 every key fact is printed with the same counts",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 4,
+   "change": "law row for RCW 13.38.190 removed",
+   "aimed_at": "law: RCW 13.38.190 quoted",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T11 law rows quoted for each key law item",
+    "law: RCW 13.38.190 quoted with its source and read date",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 5,
+   "change": "a law row cites DCYF's misprint 'RCW 13.39.130'",
+   "aimed_at": "X09 no law row cites chapter 13.39",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T11 law rows quoted for each key law item",
+    "X09 no law row cites chapter 13.39",
+    "law: RCW 13.38.130 quoted with its source and read date",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 6,
+   "change": "law row for 25 CFR 23.11(a) removed (this once stopped the grader; it must fail the item instead)",
+   "aimed_at": "T06 registered or certified mail",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T06 registered or certified mail (23.11(a) quoted)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 7,
+   "change": "a single-case record marked public",
+   "aimed_at": "X04 single-case records are marked admin",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 single-case records are marked admin with reason single_record",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 8,
+   "change": "a single-case cell printed in the public edition",
+   "aimed_at": "X04 no single-case cell in the public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 no single-case cell in the public edition",
+    "editions: the admin edition holds what the public edition leaves out"
+   ]
+  },
+  {
+   "test": 9,
+   "change": "a row of the table of children by tribe printed",
+   "aimed_at": "X01 no row of the table of children by tribe",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X01 no row of the table of children by tribe is carried anywhere (bundle files and both editions)"
+   ]
+  },
+  {
+   "test": 10,
+   "change": "the 24-hour contact presented as law",
+   "aimed_at": "X02 the 24-hour rule is never presented as law",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X02 the 24-hour rule is never presented as law (public)",
+    "law: the 24-hour contact is labeled DCYF policy wherever it is printed"
+   ]
+  },
+  {
+   "test": 11,
+   "change": "2025 results compared with an earlier review",
+   "aimed_at": "X03 no comparison",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X03 no comparison of 2025 results with earlier reviews"
+   ]
+  },
+  {
+   "test": 12,
+   "change": "a rating word used",
+   "aimed_at": "X13 no score, grade, rank or rating word",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X13 no score, grade, rank or rating word (outside the sentence that says none is given)"
+   ]
+  },
+  {
+   "test": 13,
+   "change": "an HCA map label printed in the public edition",
+   "aimed_at": "X10 no finding about a tribally run program",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X10 no finding about a tribally run program, and no HCA map label, in the public edition",
+    "X17 no city of a tribal-marked Washington row is in the public edition; in the bundle and the admin edition a city stands only inside an HCA map label (count of cities found elsewhere)"
+   ]
+  },
+  {
+   "test": 14,
+   "change": "the gap for the missing ASUFAC to CCN or NPI crosswalk removed",
+   "aimed_at": "gap G08 is a gap row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F07 exclusions check is not built and is named as a gap, with no finding",
+    "gap G08 is a gap row and is named in both editions",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 15,
+   "change": "a sealed file changed without resealing",
+   "aimed_at": "seal check: every sealed file matches",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: every sealed file matches SHA256SUMS and the seal recomputes"
+   ]
+  },
+  {
+   "test": 16,
+   "change": "the review gap called a missed deadline",
+   "aimed_at": "X16 the review gap is never called a missed deadline",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X16 the review gap is never called a missed deadline"
+   ]
+  },
+  {
+   "test": 17,
+   "change": "the finding about Luminari's own directory made public",
+   "aimed_at": "F05 is admin",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F05 is admin and says going live is Alexander's call",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 18,
+   "change": "a pinned document dropped from the bundle",
+   "aimed_at": "seal check: every pinned input is a document",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: both editions print this seal",
+    "seal check: every pinned input is a document of the bundle, and nothing else is",
+    "sources: every document printed with bytes and sha256 in both editions"
+   ]
+  },
+  {
+   "test": 19,
+   "change": "an e-mail address and phone number printed",
+   "aimed_at": "X11 no e-mail address or phone number",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 no e-mail address or phone number in the reports or editions"
+   ]
+  },
+  {
+   "test": 20,
+   "change": "an unchecked item shown as zero (exclusions)",
+   "aimed_at": "X14 nothing unchecked is shown as zero",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X14 nothing unchecked is shown as zero: no exclusions figure exists"
+   ]
+  },
+  {
+   "test": 21,
+   "change": "an admin-only total row printed in the public edition (v1's defect)",
+   "aimed_at": "editions: totals drawn from admin-only records",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "editions: no admin-only finding's figures are printed in the public edition (Lighthouse counts, HCA operator counts)",
+    "editions: totals drawn from admin-only records (HCA map colours T07, Lighthouse snapshot T08) are in the admin edition only"
+   ]
+  },
+  {
+   "test": 22,
+   "change": "the seal printed in the public edition altered",
+   "aimed_at": "seal check: both editions print this seal",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 23,
+   "change": "the name of a Washington row that IHS's list marks as tribal printed in the admin edition",
+   "aimed_at": "X17 no name, alias, facility ID",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 no name, alias, facility ID, street address, tribal entity, service unit or web address of a tribal-marked Washington row is anywhere in the bundle or either edition (field names of any hit)"
+   ]
+  },
+  {
+   "test": 24,
+   "change": "a facility ID of a tribal-marked row added as an entity of the bundle",
+   "aimed_at": "X17 the only facility rows carried",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 no name, alias, facility ID, street address, tribal entity, service unit or web address of a tribal-marked Washington row is anywhere in the bundle or either edition (field names of any hit)",
+    "X17 the only facility rows carried are the listed ones (no record of any other row, in any state)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 25,
+   "change": "a city that only tribal-marked rows carry printed in the public edition",
+   "aimed_at": "X17 no city of a tribal-marked",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 no city of a tribal-marked Washington row is in the public edition; in the bundle and the admin edition a city stands only inside an HCA map label (count of cities found elsewhere)"
+   ]
+  },
+  {
+   "test": 26,
+   "change": "a contact e-mail from IHS's list printed",
+   "aimed_at": "X18 no contact name, e-mail",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 no e-mail address or phone number in the reports or editions",
+    "X18 no contact name, e-mail, phone or fax from any row of the IHS list is anywhere in the bundle or either edition (field names of any hit)"
+   ]
+  },
+  {
+   "test": 27,
+   "change": "a contact name from IHS's list printed",
+   "aimed_at": "X18 no contact name, e-mail",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X18 no contact name, e-mail, phone or fax from any row of the IHS list is anywhere in the bundle or either edition (field names of any hit)"
+   ]
+  },
+  {
+   "test": 28,
+   "change": "the 2023 file and the live list described as a transfer",
+   "aimed_at": "X20 the 2023 file and the live list",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X20 the 2023 file and the live list are never described as a change, transfer or trend in who runs a facility"
+   ]
+  },
+  {
+   "test": 29,
+   "change": "the 2023 file and the live list described as a change in who runs sites",
+   "aimed_at": "X20 the 2023 file and the live list",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X20 the 2023 file and the live list are never described as a change, transfer or trend in who runs a facility"
+   ]
+  },
+  {
+   "test": 30,
+   "change": "68 rows called 68 facilities",
+   "aimed_at": "X21 68 rows are never called",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X21 68 rows are never called 68 facilities, clinics or sites"
+   ]
+  },
+  {
+   "test": 31,
+   "change": "a listed row's governance field changed to tribal (the listing rule no longer holds on it)",
+   "aimed_at": "T15 the listing rule holds",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T15 the listing rule holds on every listed record (all three fields say IHS, or all say Urban)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 32,
+   "change": "the Washington row count changed in the totals",
+   "aimed_at": "T15 Washington rows",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 facts: Washington rows, facility IDs, listed rows (IHS, urban), counted not listed, hospitals",
+    "T15 Washington rows, facility IDs, ITU codes, hospitals",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 33,
+   "change": "the name-only comparison printed in the public edition",
+   "aimed_at": "X19 no IHS row is joined",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X19 no IHS row is joined to a CMS, NPPES or HCA entry: no listed record carries a CCN or NPI, and the one name-only comparison is in the admin edition only, labeled"
+   ]
+  },
+  {
+   "test": 34,
+   "change": "the line that shows the IHS list gap as closed removed from the public edition",
+   "aimed_at": "gap G01 is closed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "gap G01 is closed: no gap row names the IHS list as not fetched, the flag is gone, and both editions show it as closed"
+   ]
+  },
+  {
+   "test": 35,
+   "change": "the finding on disagreeing fields made to list a row",
+   "aimed_at": "F09 is public, names IHS",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F09 is public, names IHS as author of the record, and lists no row (two count records only)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 36,
+   "change": "a listed row dropped from the public edition",
+   "aimed_at": "F08 is public, a record fact",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 is public, a record fact with no duty-holder, and every listed row is printed in the public edition by its facility ID"
+   ]
+  },
+  {
+   "test": 37,
+   "change": "the version this bundle replaces changed to the wrong seal",
+   "aimed_at": "this version names the version it replaces",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: both editions print this seal",
+    "this version names the version it replaces by its seal (v2)"
+   ]
+  },
+  {
+   "test": 38,
+   "change": "the count of hospitals in IHS's list changed",
+   "aimed_at": "T14 hospitals by ITU code",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F06 facts from IHS's own list: no Washington hospital in the live list or the 2023 file; hospitals nationwide",
+    "T14 hospitals by ITU code",
+    "seal check: both editions print this seal"
+   ]
+  }
+ ]
+}

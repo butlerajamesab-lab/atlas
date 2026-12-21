@@ -1,0 +1,46 @@
+{
+ "bundle": "wa-tribal-health-icwa-2026-12-v3",
+ "seal": "a85bdcd8f50e478291dccf62ff1227e548ed99e1a38d6c650c8f7aae62cfad12",
+ "builder": "0.3.0",
+ "supersedes": {
+  "bundle": "wa-tribal-health-icwa-2026-12-v2",
+  "seal": "f22539a3e58bed44c159e2a4ea08cf4af62b2cdd12b1d7a2f2b3f9c49cf9ce40",
+  "why": "v3 adds IHS's facility list (key v0.2)",
+  "v2_under_this_grader_and_key_v0_2": "127 of 172",
+  "v2_items_failed": "every one is an item about the IHS list, its gaps, the key version or the version replaced (proof/wa-v2-regrade-with-v3-grader.json)"
+ },
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.2",
+ "key_grade": "172 of 172",
+ "shared_end_checks": "11 of 12 (check 9 needs the private blocked-names list held by the exports thread; not run on v3 yet)",
+ "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
+ "tamper": "38 of 38 altered copies caught",
+ "recounts": {
+  "tribal_icwa_key_recount_v1.py on the 22 files": "54 of 54 against key v0.2",
+  "tribal_icwa_key_recount_v2_ihs.py on the 25-file IHS download": "48 of 48 against key v0.2; output byte-identical to the committed recount_v2_ihs_output.json"
+ },
+ "counts": {
+  "documents": 32,
+  "records": 263,
+  "findings": 11,
+  "gaps": 8,
+  "law_rows": 13
+ },
+ "editions": {
+  "public": {
+   "html_sha256": "222e2fdbd0da7172bd3979202bb6fb23bc63f52d1530a4939678a6fcc34a1055",
+   "pdf_sha256": "14437eca669ce97c36b7d7cc3cada796414b39f6d65117fa4c5a3f3267df4e59",
+   "pdf_pages": 19
+  },
+  "admin": {
+   "html_sha256": "85b1c2db4f229a1fb54b418ee8dfddd93ba8c79736cf9a8d2c9be1da0485a1b3",
+   "pdf_sha256": "7ce070d64a8c96b7f9990dea2888cec08bf870292aef2be86448a7620c1e420a",
+   "pdf_pages": 22
+  }
+ },
+ "tools": {
+  "build_tribal_icwa_bundle.py": "f0005dd5b2f77a5226d7f9c26aaebbc6f3b8f43120649be0788b3ffb8ed9a3a9",
+  "grade_tribal_icwa_key.py": "569626347304d778b2c1fe984bd8abcafa8a2c6af11c16639a6eaec8e795e6b9",
+  "render_tribal_icwa_readable.py": "ee29a6c490662f75a3f05d1bc95132381971b76fd5addc0004928b56b834f386",
+  "tamper_tribal_icwa.py": "907ed87a5b4b0c6f3d6e2a71b12f6ecc13027a25ee55d48f92f314f22828bbfc"
+ }
+}
