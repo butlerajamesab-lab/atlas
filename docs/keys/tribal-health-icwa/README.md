@@ -183,3 +183,33 @@ python3 -I compare_key_to_recount_v4_agents.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.4.js
 ```
 
 `<2025-13018.pdf>` is GPO's PDF, sha256 `2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7`, kept in project files under `tribal-lane/fr-2025-13018-pdf/inputs/` with a receipt.
+
+## Key v0.5 (2026-12-21): Washington rows of BIA's own current listing of designated ICWA agents
+
+Written **before any builder code reads the listing**. v0.4 stays in place; v0.5 carries its items unchanged (checked by `make_key_v0_5.py`) and makes one addition.
+
+Alexander allowed the two hosts on 2026-12-21, and the listing was fetched the same hour: 15 public files with a receipt
+(`pinned_inputs_bia_agents_sha256.txt`; kept in project files under `tribal-lane/bia-icwa-agents-2026-12-21/`).
+The chain from bia.gov's "Find Agent" link to the layer is read from the saved files and checked by both scripts.
+
+| File | What it is |
+|---|---|
+| `WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json` | v0.4 with T19 (the 29 Washington rows, each field as BIA prints it), F11 (public, a directory), G13 and traps X28 to X30 new; G12 closed; G11, privacy rule 4 and X25 reworded. Every replaced text is kept under `changed_from_v0_4.replaced_text`. |
+| `make_key_v0_5.py` | Writes v0.5 from v0.4 and the layer's Esri JSON copy, and checks that every other v0.4 item is carried unchanged. |
+| `tribal_icwa_key_recount_v5_bia_agents.py` | Second reading, with its own code: the GeoJSON copy of the layer and BIA's companion table. |
+| `recount_v5_bia_agents_output.json` | Its output. Two runs were byte-identical. |
+| `compare_key_to_recount_v5_bia_agents.py` | Key against recount, row by row: **53 of 53 items match**. On the v0.5 key the earlier compares still give 54 of 54, 126 of 126 and 212 of 212. |
+
+What v0.5 sets:
+
+- The listing has 585 rows, data last edited 2026-10-28 15:53 UTC. 29 rows have a Washington address state; BIA's own State_Full field says Washington on the same 29 rows and no other.
+- 14 fields are printed for each row, as BIA prints them: tribe name, agent, title, two phones, fax, two e-mail addresses, the address fields and the affiliation field. All 29 rows carry an agent, a title, a first phone and a first e-mail; 26 carry a fax.
+- BIA's companion table holds the same 29 rows, field for field.
+- It is a live view edited in place, with no dated release (G13). Every row must be printed with the last-edit date and the date it was read (X28).
+- Washington's law sends notice to the agent "as published by the bureau of Indian affairs in the federal register" (RCW 13.38.070). The Federal Register list in force is page images and is not read, so nothing may say the listing and that list agree (G11, X28).
+- The listing and the 2025 list are two tables. They are not matched row to row, and no change between them is stated (X25, X29, G13).
+
+```
+python3 -I tribal_icwa_key_recount_v5_bia_agents.py <bia_download_dir> > out.json
+python3 -I compare_key_to_recount_v5_bia_agents.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json out.json
+```
