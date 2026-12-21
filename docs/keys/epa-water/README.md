@@ -1,4 +1,4 @@
-# Washington EPA water answer key (v0.1)
+# Washington EPA water answer key (v0.2, supersedes v0.1)
 
 Written 2026-12-21, **before any builder code exists** (Alexander's rule: the key comes first).
 Lane: EPA water (discharge permits and drinking water). Washington is the proof set; every state
@@ -8,9 +8,17 @@ follows with the same extract and recount, which already take the state as an ar
 
 - 2026-12-21 10:06 UTC, Alexander (decision card): the first EPA set leads with water, meaning discharge
   permits and drinking water.
-- Lane reading of the tribal lane decision of 2026-12-21 03:27 UTC (his to change): systems and facilities
-  EPA marks as tribal are counted and never listed; violation findings on them are admin-only; the
-  duty-holder for them is EPA Region 10.
+- 2026-12-21 08:59 UTC, Alexander (project chat): only the Recognition cards wait for tribal council
+  approval. "The rest of the tribal stuff should remain public view because it's to help people who are
+  in that lane." So v0.2 lists the systems and permits EPA marks as tribal, by ID and name as EPA's file
+  prints them. v0.1 had counted them and never listed them; that was this lane's reading of an earlier
+  decision and it was wrong against his later words.
+- 2026-12-21 09:13 UTC, Alexander (every lane): names a government document prints are not hidden. A water
+  system's administrative contact name is carried as EPA's file prints it. E-mail, phone, fax and street
+  address are still left out (lane choice, his to change).
+- 2026-12-21 09:55 UTC, Alexander (decision card, tribal health lane): list publicly; a finding about a
+  tribe's own program comes to him first. Applied here: which of the 143 Region 10 systems carry the
+  Unaddressed violations is **not in this key** and waits for his answer.
 - Lane rules: joins by official ID only (permit number, EPA registry ID, PWSID); no scores or rankings;
   an unknown is never zero; system-side names from an official record are named, people harmed never;
   v24 packet shape; merges wait for his word.
@@ -19,11 +27,28 @@ follows with the same extract and recount, which already take the state as an ar
 
 | File | What it is |
 |---|---|
-| `WA_EPA_WATER_KEY_v0.1.json` | The key: totals P01-P09 and D01-D09, references R01-R03, findings F01-F08, law, EPA's own definitions, gaps G01-G09, privacy rules, traps X01-X18, cover page, end condition. |
+| `WA_EPA_WATER_KEY_v0.2.json` | **The current key**: totals P01-P09 and D01-D09, references R01-R03, findings F01-F08, law and EPA's definitions (each with a word-for-word quote and its pinned file), gaps G01-G10, privacy rules, traps X01-X18, cover page, end condition. Its `changes_from_v0.1` section lists every change. Every v0.1 total is unchanged. |
+| `WA_EPA_WATER_KEY_v0.2_annex_region10_systems.tsv` | The 143 water systems under EPA Region 10 primacy, as EPA's file names them (ID, name, activity, type, owner type, population estimate). The key holds its sha256. |
+| `WA_EPA_WATER_KEY_v0.1.json` | The first key, kept unchanged. Superseded before any builder existed. |
 | `extract_state_inputs_v1.py` | Cuts one state's rows out of EPA's two dated bulk zips and writes a manifest with checksums. |
 | `epa_water_key_recount_v1.py` | Independent recount from the pinned extracts. Shares no code with any builder. Never reads the clock. |
-| `recount_v1_output.json` | Its output on the pinned inputs (every input's bytes and sha256 inside). Two runs were byte-identical. |
-| `compare_key_to_recount_v1.py` | Compares the key with the recount, and checks every law quote, EPA definition and reference figure against the pinned files. Result: **111 of 111 items match**. Five altered copies of the key were each caught. |
+| `recount_v1_output.json` | Its output on the pinned inputs (every input's bytes and sha256 inside). Two runs were byte-identical. For v0.2 the recount gained four values (the listed permits and systems); the 64 earlier values are unchanged. |
+| `compare_key_to_recount_v1.py` | Compares a key with the recount, and checks every law quote, EPA definition and reference figure **the key states** against the pinned files. Result for v0.2: **129 of 129 items match**. Fifteen altered copies were each caught. |
+
+### Correction to the checker (2026-12-21, from automated review of pull request 183)
+
+The first checker reported 111 of 111 for v0.1, and two of its checks were weaker than that number said:
+
+1. It looked for law and definition sentences typed into the checker itself, not for what the key says.
+   A key that said "50 years" would still have passed.
+2. It compared drinking water rule counts without their rule codes. A count moved to another rule
+   would still have passed.
+
+Both are fixed: quotes and rule names are now read from the key. Under the fixed checker **v0.1 scores
+103 of 109**. The six misses are law and definition entries that paraphrase and offer no exact quote, so
+they cannot be checked. v0.2 gives every entry a word-for-word quote. Altered copies now caught include
+"5 years" changed to "50", version "0" changed to "99", a rule relabelled with the same count, a listed
+permit dropped or renamed, and a row removed from the systems list.
 | `pinned_inputs_sha256.txt` | sha256 of the 22 pinned inputs. |
 | `source_zips_sha256.txt` | sha256 of EPA's two bulk zips as downloaded 2026-12-21 (not stored: 362 MB and 558 MB). |
 
@@ -36,7 +61,7 @@ builder to, not a second measurement.
 ```
 python3 -I extract_state_inputs_v1.py WA npdes_downloads.zip SDWA_latest_downloads.zip pinned/WA
 python3 -I epa_water_key_recount_v1.py WA pinned/WA 2026-12-20 out.json
-python3 -I compare_key_to_recount_v1.py WA_EPA_WATER_KEY_v0.1.json out.json pinned     # needs poppler (pdftotext)
+python3 -I compare_key_to_recount_v1.py WA_EPA_WATER_KEY_v0.2.json out.json pinned     # needs poppler (pdftotext)
 ```
 
 The pinned inputs are stored outside git (126 MB unzipped): project files `epa-lane/wa-2026-12-v1/inputs/`
@@ -73,11 +98,20 @@ Check them against `pinned_inputs_sha256.txt`.
   that as a fact about the record's links and gives no reason (trap X17).
 - **8,513 health-based violations on active systems are Archived**, which EPA defines as not Resolved and
   more than five years old. Not the same as resolved (trap X15).
-- **Systems under EPA Region 10 primacy: 143, all primacy type Tribal.** 35 Unaddressed health-based
-  violations at 16 active systems. Counted, never listed; the finding is admin-only (F08, gap G09).
+- **Systems under EPA Region 10 primacy: 143, all primacy type Tribal.** EPA's owner type is Native
+  American for 108 of them; 35 are private, federal, local or state owned, so the key never calls all 143
+  "tribal systems". All 143 are listed in the annex. 35 Unaddressed health-based violations stand at 16
+  active systems in EPA's own record (F08, public as counts). Which systems is not in the key (gap G09).
+- **Nine continued permits sit at tribal facility type, all EPA-issued**, end dates from 2014 to 2026. They
+  are listed in the key by permit number and name. A continued permit is in effect and enforceable
+  (40 CFR 122.6(b)); reissuing these is EPA's duty.
+- **One law reading is not pinned.** 42 U.S.C. 300g-3(a)(2) speaks of a period in which "a State" lacks
+  primary enforcement responsibility. That EPA acts under that paragraph for systems in Indian country is
+  not pinned to an EPA source, so the key quotes the text and asserts nothing more (gap G10).
 - **Four WA-numbered individual permits sit in Oregon** in EPA's facility file (trap X12).
 
 ## Not checked (named gaps)
 
 Ecology's PARIS (G01); application dates, so timeliness of renewals (G02); whether public notice was
-given (G03); Washington Health's Sentry (G05); monitoring reports and enforcement under the permits (G06).
+given (G03); Washington Health's Sentry (G05); monitoring reports and enforcement under the permits (G06);
+which Region 10 systems carry the Unaddressed violations (G09); the Indian country reading of 300g-3 (G10).

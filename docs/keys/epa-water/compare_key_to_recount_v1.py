@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Compare WA_EPA_WATER_KEY v0.1 with the independent recount, item by item, and check that every law
-quote, EPA definition and reference figure in the key is present in the pinned source files.
+"""Compare an EPA water answer key with the independent recount, item by item, and check that every law
+quote, EPA definition and reference figure THE KEY STATES is present in the pinned source files.
+
+The quotes and rule names checked are read from the key file given, never from this script. A key entry
+that offers no exact quote cannot be checked against its source and is reported as a difference.
+(Until 2026-12-21 this script searched for sentences typed into the script itself and compared drinking
+water rule counts without their rule codes; an automated review of pull request 183 caught both.)
 
 Run:  python3 -I compare_key_to_recount_v1.py <key.json> <recount_out.json> <pinned_dir>
       (<pinned_dir> holds law/, dict/ and ref/; pdftotext from poppler is needed for ref/)
 Exits 1 if any item differs.
 """
+import hashlib
 import html
 import json
 import os
@@ -35,10 +41,62 @@ def text_of(rel):
     return re.sub(r"\s+", " ", t).replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
 
 
-def has(item, rel, *needles):
+def has(item, rel, needles):
     t = text_of(rel)
     for n in needles:
-        rows.append((f"{item}: {n[:60]}", re.sub(r"\s+", " ", n) in t, "present", "present" if n in t else "ABSENT"))
+        found = re.sub(r"\s+", " ", n).strip() in t
+        rows.append((f"{item}: {n[:60]}", found, "present in " + rel, "present" if found else "ABSENT"))
+
+
+# where each cited source is pinned, used when a key entry does not name its own source file
+SOURCE_OF = {
+    "33 U.S.C. 1342(b)(1)(B)": "law/usc-33-1342.htm",
+    "40 CFR 122.46(a)": "law/t40-122.46-2026-12-17.xml",
+    "40 CFR 122.6(a)": "law/t40-122.6-2026-12-17.xml",
+    "40 CFR 122.6(d)": "law/t40-122.6-2026-12-17.xml",
+    "40 CFR 122.21(d)": "law/t40-122.21-2026-12-17.xml",
+    "WAC 173-220-180(5)": "law/wac-173-220-180.html",
+    "42 U.S.C. 300g-3(a)(1)": "law/usc-42-300g-3.htm",
+    "42 U.S.C. 300g-3(a)(2)": "law/usc-42-300g-3.htm",
+    "40 CFR 141.203(b)": "law/t40-141.203-2026-12-17.xml",
+    "VERSION_NMBR": "dict/icis-npdes-download-summary.html",
+    "PERMIT_STATUS_CODE": "dict/icis-npdes-download-summary.html",
+    "VIOLATION_STATUS": "dict/sdwa-download-summary.html",
+    "backlog": "ref/permit-status-reports.html",
+}
+
+
+def quotes_in(entry):
+    """The exact quotes a key entry offers. v0.2 entries list them; v0.1 entries are one string, and
+    only the parts inside quotation marks are exact."""
+    if isinstance(entry, dict):
+        return list(entry.get("quotes", []))
+    e = entry.strip()
+    if len(e) > 2 and e[0] == '"' and e[-1] == '"':
+        return [e[1:-1]]
+    return re.findall(r'"([^"]{8,})"', e)
+
+
+def check_sources(kind, section):
+    for cite, entry in section.items():
+        rel = (entry.get("source") if isinstance(entry, dict) else None) or SOURCE_OF.get(cite)
+        qs = quotes_in(entry)
+        if not rel or not os.path.exists(os.path.join(PIN, rel)):
+            rows.append((f"{kind} {cite}: pinned source", False, rel, "no pinned file"))
+        elif not qs:
+            rows.append((f"{kind} {cite}: exact quote", False, "an exact quote in the key", "none: paraphrase only, cannot be checked"))
+        else:
+            has(f"{kind} {cite}", rel, qs)
+
+
+def rules_by_code(by_rule):
+    """{"Lead and Copper Rule (350)": 6} -> ({"350": 6}, {"350": "Lead and Copper Rule"})"""
+    counts, names = {}, {}
+    for label, n in by_rule.items():
+        m = re.fullmatch(r"(.+?) \((\w+)\)", label)
+        code, name = (m.group(2), m.group(1)) if m else (label, None)
+        counts[code], names[code] = n, name
+    return counts, names
 
 
 p = K["P01_permit_records"]
@@ -116,7 +174,9 @@ for name, kk, vv in (("D05", "D05_unaddressed_health_based_active", "D05_unaddre
     eq(f"{name} systems", d["systems"], g["systems"])
     eq(f"{name} system ids", d["system_ids"], g["system_ids"])
     eq(f"{name} population", d["population_estimates_summed"], g["population_estimates_summed"])
-    eq(f"{name} rules", sorted(d["by_rule"].values()), sorted(g["by_rule_code"].values()))
+    counts, names = rules_by_code(d["by_rule"])
+    eq(f"{name} rules by code", counts, g["by_rule_code"])
+    eq(f"{name} rule names as EPA's code file gives them", names, {c: V["D10_code_meanings"]["rule"].get(c) for c in counts})
     eq(f"{name} violation codes", d["by_violation_code"], g["by_violation_code"])
     eq(f"{name} tier 2", {"2": d["tier_2"]}, g["by_public_notification_tier"])
     eq(f"{name} earliest", d["earliest_period_begin"], g["earliest_period_begin"])
@@ -143,7 +203,23 @@ eq("D09 active", d["active"], V["D09_regional_active"])
 eq("D09 population", d["active_population_estimates_summed"], V["D09_regional_active_population_estimates_summed"])
 eq("D09 health by status", d["active_health_based_by_status"], V["D09_regional_active_health_based_by_status"])
 eq("D09 systems unaddressed", d["active_unaddressed_health_based_systems"], V["D09_regional_active_unaddressed_health_based_systems"])
-eq("code meanings: rules", {"121": "Surface Water Treatment Rule", "350": "Lead and Copper Rule"}, V["D10_code_meanings"]["rule"])
+
+# listed items (key v0.2 on): permits at tribal facility type and the systems under EPA regional primacy,
+# named as EPA's file prints them. A v0.1 key has none of these and is not asked for them.
+if "tribal_facility_permits" in K["P05_continued_by_issuer"]:
+    eq("P05 tribal facility permits listed", K["P05_continued_by_issuer"]["tribal_facility_permits"], V["P05_continued_tribal_facility_permits"])
+    eq("P05 listed permits = count", len(K["P05_continued_by_issuer"]["tribal_facility_permits"]), K["P05_continued_by_issuer"]["tribal_facility_type"])
+d = K["D09_epa_region_10_systems"]
+if "listed_systems_file" in d:
+    raw = open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), d["listed_systems_file"]), "rb").read()
+    lines = raw.decode("utf-8").split("\n")
+    eq("D09 list file sha256 = key", hashlib.sha256(raw).hexdigest(), d["listed_systems_sha256"])
+    eq("D09 list file sha256 = recount", hashlib.sha256(raw).hexdigest(), V["D09_regional_systems_listed_sha256"])
+    eq("D09 list columns", lines[0].split("\t"), d["listed_systems_columns"])
+    eq("D09 list rows = recount", [ln.split("\t") for ln in lines[1:] if ln], V["D09_regional_systems_listed"])
+    eq("D09 list rows = systems", d["listed_systems_rows"], d["systems"])
+    eq("D09 owner types", d["by_owner_type"], V["D09_regional_by_owner_type"])
+    eq("D09 owner types add up", sum(d["by_owner_type"].values()), d["systems"])
 
 # findings repeat totals: check the repeats agree inside the key
 F = {f["id"]: f["facts"] for f in KEY["expected_findings"]}
@@ -162,20 +238,9 @@ eq("F07 repeats", [F["F07"]["archived_health_based_active_systems"], F["F07"]["a
 eq("F08 repeats", [F["F08"]["systems"], F["F08"]["active"], F["F08"]["active_unaddressed_health_based"], F["F08"]["at_systems"], F["F08"]["active_addressed_health_based"]],
    [V["D09_regional_primacy_systems"], V["D09_regional_active"], V["D09_regional_active_health_based_by_status"]["Unaddressed"], V["D09_regional_active_unaddressed_health_based_systems"], V["D09_regional_active_health_based_by_status"]["Addressed"]])
 
-# law, definitions and references against the pinned files
-has("law 33 USC 1342", "law/usc-33-1342.htm", "are for fixed terms not exceeding five years")
-has("law 122.46", "law/t40-122.46-2026-12-17.xml", "NPDES permits shall be effective for a fixed term not to exceed 5 years.")
-has("law 122.6", "law/t40-122.6-2026-12-17.xml", "the conditions of an expired permit continue in force", "if State law allows",
-    "operating without a permit from the time of expiration")
-has("law 122.21", "law/t40-122.21-2026-12-17.xml", "shall submit a new application 180 days before the existing permit expires")
-has("law WAC", "law/wac-173-220-180.html", "When a permittee has made timely and sufficient application for the renewal of a permit, an expiring permit remains in effect and enforceable until the application has been denied or a replacement permit has been issued by the department.")
-has("law 300g-3", "law/usc-42-300g-3.htm", "the State has not commenced appropriate enforcement action, the Administrator shall issue an order")
-has("law 141.203", "law/t40-141.203-2026-12-17.xml", "as soon as practical, but no later than 30 days after the system learns of the violation")
-has("def version", "dict/icis-npdes-download-summary.html", 'A "0" indicates the most recent or current permit version.')
-has("def status", "dict/icis-npdes-download-summary.html", "Effective (EFF), Administratively Continued (ADC), Expired (EXP), Not Needed (NON), Pending (PND), Retired (RET), or Terminated (TRM)")
-has("def violation status", "dict/sdwa-download-summary.html", "has not been addressed by formal enforcement", "more than five years past its noncompliance period end date",
-    "addressed by one or more formal enforcement actions")
-has("def backlog", "ref/permit-status-reports.html", "does not reissue the permit by or before 180 days after the expiration date")
+# law, definitions and references against the pinned files: the quotes come from the key
+check_sources("law", KEY["expected_law"])
+check_sources("def", KEY["expected_definitions_from_epa"])
 t = text_of("ref/npdes-state-individual-permit-backlog_0.pdf")
 r1 = KEY["references_checked"][0]["washington"]
 rows.append(("R01 WA line in EPA state report", bool(re.search(r"10 WA %d %d %s" % (r1["universe"], r1["backlogged"], re.escape(r1["percent"])), t)), r1, "see pdf"))

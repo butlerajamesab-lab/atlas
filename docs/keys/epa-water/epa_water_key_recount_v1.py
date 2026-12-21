@@ -12,7 +12,13 @@ Counting rules (each is a trap in the key if broken):
   * A drinking water violation is one distinct (PWSID, VIOLATION_ID). The file repeats a violation once per
     linked enforcement action, and holds enforcement-only rows with no VIOLATION_ID: neither is a violation.
   * A state's water systems are those with PRIMACY_AGENCY_CODE = the state. STATE_CODE is a mailing address.
-  * Systems under EPA regional primacy (PRIMACY_TYPE Tribal) are counted here and never listed.
+  * Systems under EPA regional primacy (PRIMACY_TYPE Tribal) and permits at tribal facility type (TRB) are
+    listed by ID and name as EPA's file prints them, like every other system and permit (Alexander,
+    2026-12-21 08:59 UTC: only the Recognition cards wait for council approval; the rest is public).
+    Which of those systems carry the Unaddressed violations is counted here, not listed (see the key, F08).
+
+Added 2026-12-21 for key v0.2, nothing removed or changed: P05_continued_tribal_facility_permits,
+D09_regional_by_owner_type, D09_regional_systems_listed, D09_regional_systems_listed_sha256.
 """
 import collections
 import csv
@@ -100,6 +106,10 @@ V["P05_continued_by_facility_type_indicator"] = counter(r["FACILITY_TYPE_INDICAT
 V["P05_continued_by_facility_type_code"] = counter(F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"] for r in adc)
 V["P05_continued_tribal_facility_type"] = sum(1 for r in adc if F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"] == "TRB")
 V["P05_continued_tribal_by_issuer_code"] = counter(r["AGENCY_TYPE_CODE"] for r in adc if F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"] == "TRB")
+V["P05_continued_tribal_facility_permits"] = sorted(
+    ({"permit": r["EXTERNAL_PERMIT_NMBR"], "permit_name": r["PERMIT_NAME"], "end_date": mdy(r["EXPIRATION_DATE"]).isoformat(),
+      "major": r["MAJOR_MINOR_STATUS_FLAG"] == "M", "issuer_code": r["AGENCY_TYPE_CODE"]}
+     for r in adc if F[r["EXTERNAL_PERMIT_NMBR"]]["FACILITY_TYPE_CODE"] == "TRB"), key=lambda x: x["permit"])
 oldest = sorted(adc, key=lambda r: (mdy(r["EXPIRATION_DATE"]), r["EXTERNAL_PERMIT_NMBR"]))
 V["P06_oldest_continued"] = [{"permit": r["EXTERNAL_PERMIT_NMBR"], "end_date": mdy(r["EXPIRATION_DATE"]).isoformat(),
                               "major": r["MAJOR_MINOR_STATUS_FLAG"] == "M", "issuer_code": r["AGENCY_TYPE_CODE"],
@@ -201,7 +211,7 @@ V["D06_systems_in_both_groups"] = len(set(V["D05_unaddressed_health_based_active
 V["D07_archived_health_based_active_systems"] = sum(1 for v in A.values() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Archived")
 V["D07_archived_health_based_all_state_systems"] = sum(1 for v in W.values() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Archived")
 
-# EPA regional primacy (tribal): counts only, never a list
+# EPA regional primacy (primacy type Tribal): counts, and the systems listed as EPA's file names them
 reg = {p for p, r in S.items() if r["PRIMACY_AGENCY_CODE"] != STATE}
 reg_active = {p for p in reg if S[p]["PWS_ACTIVITY_CODE"] == "A"}
 T = {k: v for k, v in vio.items() if k[0] in reg_active}
@@ -211,6 +221,11 @@ V["D09_regional_active"] = len(reg_active)
 V["D09_regional_active_population_estimates_summed"] = sum(int(S[p]["POPULATION_SERVED_COUNT"] or 0) for p in reg_active)
 V["D09_regional_active_health_based_by_status"] = counter(v["VIOLATION_STATUS"] for v in T.values() if v["IS_HEALTH_BASED_IND"] == "Y")
 V["D09_regional_active_unaddressed_health_based_systems"] = len({k[0] for k, v in T.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Unaddressed"})
+V["D09_regional_by_owner_type"] = counter(S[p]["OWNER_TYPE_CODE"] for p in reg)
+LISTED = ("PWSID", "PWS_NAME", "PWS_ACTIVITY_CODE", "PWS_TYPE_CODE", "OWNER_TYPE_CODE", "POPULATION_SERVED_COUNT")
+V["D09_regional_systems_listed"] = [[S[p][c] for c in LISTED] for p in sorted(reg)]
+V["D09_regional_systems_listed_sha256"] = hashlib.sha256(
+    ("\t".join(LISTED) + "\n" + "".join("\t".join(row) + "\n" for row in V["D09_regional_systems_listed"])).encode("utf-8")).hexdigest()
 
 ref = collections.defaultdict(dict)
 for r in read("SDWA_REF_CODE_VALUES.csv"):
