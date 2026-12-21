@@ -1,0 +1,457 @@
+{
+ "key_from": "v0.11",
+ "from_version": "v8",
+ "pos_file": "pos_qies_hospital_and_other_Q3_2026.csv",
+ "pos_sha256": "8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c",
+ "rule": "psychiatric hospital rows of the POS file (PRVDR_CTGRY_CD 01, subtype 04, 24 or 25, any status); a bed count is empty when BED_CNT is not a whole number",
+ "per_jurisdiction": {
+  "AK": {
+   "bundle_v8": "ak-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 4,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 48
+  },
+  "AL": {
+   "bundle_v8": "al-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 20,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 64
+  },
+  "AR": {
+   "bundle_v8": "ar-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 22,
+   "blank_bed_ccns": [
+    "044025"
+   ],
+   "v8_printed_for_blank": {
+    "044025": "0"
+   },
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 66
+  },
+  "AZ": {
+   "bundle_v8": "az-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 42,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 86
+  },
+  "CA": {
+   "bundle_v8": "ca-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 118,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 162
+  },
+  "CO": {
+   "bundle_v8": "co-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 27,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 71
+  },
+  "CT": {
+   "bundle_v8": "ct-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 17,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 61
+  },
+  "DC": {
+   "bundle_v8": "dc-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 3,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 47
+  },
+  "DE": {
+   "bundle_v8": "de-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 5,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 49
+  },
+  "FL": {
+   "bundle_v8": "fl-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 76,
+   "blank_bed_ccns": [
+    "104088"
+   ],
+   "v8_printed_for_blank": {
+    "104088": "0"
+   },
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 120
+  },
+  "GA": {
+   "bundle_v8": "ga-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 35,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 79
+  },
+  "HI": {
+   "bundle_v8": "hi-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 2,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 46
+  },
+  "IA": {
+   "bundle_v8": "ia-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 6,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 50
+  },
+  "ID": {
+   "bundle_v8": "id-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 18,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 62
+  },
+  "IL": {
+   "bundle_v8": "il-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 30,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 74
+  },
+  "IN": {
+   "bundle_v8": "in-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 65,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 109
+  },
+  "KS": {
+   "bundle_v8": "ks-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 24,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 68
+  },
+  "KY": {
+   "bundle_v8": "ky-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 16,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 60
+  },
+  "LA": {
+   "bundle_v8": "la-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 115,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 159
+  },
+  "MA": {
+   "bundle_v8": "ma-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 35,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 79
+  },
+  "MD": {
+   "bundle_v8": "md-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 17,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 61
+  },
+  "ME": {
+   "bundle_v8": "me-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 6,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 50
+  },
+  "MI": {
+   "bundle_v8": "mi-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 35,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 79
+  },
+  "MN": {
+   "bundle_v8": "mn-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 17,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 61
+  },
+  "MO": {
+   "bundle_v8": "mo-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 32,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 76
+  },
+  "MS": {
+   "bundle_v8": "ms-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 14,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 58
+  },
+  "MT": {
+   "bundle_v8": "mt-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 5,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 49
+  },
+  "NC": {
+   "bundle_v8": "nc-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 35,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 79
+  },
+  "ND": {
+   "bundle_v8": "nd-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 4,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 48
+  },
+  "NE": {
+   "bundle_v8": "ne-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 8,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 52
+  },
+  "NH": {
+   "bundle_v8": "nh-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 4,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 48
+  },
+  "NJ": {
+   "bundle_v8": "nj-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 21,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 65
+  },
+  "NM": {
+   "bundle_v8": "nm-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 14,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 58
+  },
+  "NV": {
+   "bundle_v8": "nv-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 15,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 59
+  },
+  "NY": {
+   "bundle_v8": "ny-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 55,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 99
+  },
+  "OH": {
+   "bundle_v8": "oh-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 59,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 103
+  },
+  "OK": {
+   "bundle_v8": "ok-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 26,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 70
+  },
+  "OR": {
+   "bundle_v8": "or-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 11,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 55
+  },
+  "PA": {
+   "bundle_v8": "pa-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 54,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 98
+  },
+  "PR": {
+   "bundle_v8": "pr-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 8,
+   "blank_bed_ccns": [
+    "404010"
+   ],
+   "v8_printed_for_blank": {
+    "404010": "0"
+   },
+   "table_first_row_index_in_report_01": 43,
+   "table_last_row_index_in_report_01": 50
+  },
+  "RI": {
+   "bundle_v8": "ri-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 4,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 48
+  },
+  "SC": {
+   "bundle_v8": "sc-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 15,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 59
+  },
+  "SD": {
+   "bundle_v8": "sd-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 3,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 47
+  },
+  "TN": {
+   "bundle_v8": "tn-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 34,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 78
+  },
+  "TX": {
+   "bundle_v8": "tx-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 151,
+   "blank_bed_ccns": [
+    "454162"
+   ],
+   "v8_printed_for_blank": {
+    "454162": "0"
+   },
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 195
+  },
+  "UT": {
+   "bundle_v8": "ut-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 15,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 59
+  },
+  "VA": {
+   "bundle_v8": "va-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 28,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 72
+  },
+  "VT": {
+   "bundle_v8": "vt-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 5,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 49
+  },
+  "WA": {
+   "bundle_v8": "wa-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 12,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 56
+  },
+  "WI": {
+   "bundle_v8": "wi-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 37,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 81
+  },
+  "WV": {
+   "bundle_v8": "wv-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 8,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 52
+  },
+  "WY": {
+   "bundle_v8": "wy-mental-health-federal-cms-2026q3-v8",
+   "table_rows": 4,
+   "blank_bed_ccns": [],
+   "v8_printed_for_blank": {},
+   "table_first_row_index_in_report_01": 45,
+   "table_last_row_index_in_report_01": 48
+  }
+ },
+ "psychiatric_hospital_rows_in_the_52_tables": 1436,
+ "empty_bed_counts": 4,
+ "empty_bed_counts_by_jurisdiction": {
+  "AR": [
+   "044025"
+  ],
+  "FL": [
+   "104088"
+  ],
+  "PR": [
+   "404010"
+  ],
+  "TX": [
+   "454162"
+  ]
+ }
+}

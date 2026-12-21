@@ -7,6 +7,9 @@ Key v0.7/v0.8 add X43 to X55 (NPPES organization provider numbers as their own p
 under v0.8 and later X40 and X42 (pinned to v3 and v4) are not run (the key's not_run_from_v0.8). X40's report 01 pin-line comparison still runs for the roll-up, as X17d. Key v0.9 restates X31.
 Key v0.11 adds X60 to X70 (the hospital-by-hospital view in every slice, its sums in the roll-up); under v0.11 and later X31, X49, X50, X53, X54,
 X57 and X59 (pinned to v2, v5 and v6) are not run (the key's not_run_from_v0.11): each passed on v7, and X68 and X70 pin v8 to v7.
+Key v0.12 adds X71 (slice) and X72 (roll-up): a bed count the CMS POS record leaves empty reads "blank on the record" in
+report 01's hospital table, never 0, with one cited note line after the table; everything else is pinned to v8. Under v0.12
+X68 and X70 (pinned to v7) are not run as well (the key's not_run_from_v0.12): each passed on v8.
 Usage:
   python3 -I grade_mh_federal_key.py slice <key.json> <bundle_dir> <JURISDICTION> [<replay_bundle_dir>] [--json out.json]
   python3 -I grade_mh_federal_key.py rollup <key.json> <rollup_bundle_dir> <bundles_parent_dir> [<replay_bundle_dir>] [--json out.json]
@@ -885,8 +888,70 @@ def grade_v011_rollup(g, K, b, parent, pins, man):
            'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
     g.ok('X70 roll-up unchanged from v7', all(c70.values()), {k_: v_ for k_, v_ in c70.items() if not v_})
 
+def grade_v012_slice(g, K, b, st, man):
+    """Key v0.12: X71 for a slice (a blank bed count prints "blank on the record", never 0; nothing else moved since v8)."""
+    T = K['template']['blank_beds_v0.12']; E = K['per_jurisdiction'][st]; BB = E['blank_beds_v0.12']; U = E['unchanged_from_v8']
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    sums = _sums_of(b)
+    r01 = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
+    hdr = [i_ for i_, l_ in enumerate(r01) if l_ == T['table_header']]
+    rows, first = [], (hdr[0] + 2 if len(hdr) == 1 else None)
+    if first is not None:
+        for l_ in r01[first:]:
+            if not l_.startswith('| '):
+                break
+            rows.append(l_)
+    last = (first + len(rows) - 1) if rows else None
+    cell = lambda l_: l_.split(' | ')[5] if l_.count(' | ') >= 5 else None
+    blank_rows = [l_.split(' | ')[0][2:] for l_ in rows if cell(l_) == T['cell_text']]
+    full_note = (BB['note_line'] + ' ' + ' '.join(f'[{c_}]' for c_ in BB['note_cites'])) if BB['ccns'] else None
+    back = list(r01)
+    if rows and BB['ccns']:
+        for i_ in range(first, last + 1):
+            pr = back[i_].split(' | ')
+            if pr[0][2:] in BB['ccns'] and pr[5] == T['cell_text']:
+                pr[5] = '0'; back[i_] = ' | '.join(pr)
+        if back[last + 1:last + 3] == ['', full_note]:
+            del back[last + 1:last + 3]
+    c71 = {'one table': len(hdr) == 1 and bool(rows),
+           'rows as keyed': all(sum(1 for l_ in rows if l_.startswith(f'| {c_} | ')) == 1 and f"{BB['rows_v9'][c_]}" in rows for c_ in BB['ccns']),
+           'blank cells are exactly the empty counts': blank_rows == BB['ccns'],
+           'no empty count printed as 0': all(cell(l_) != '0' for l_ in rows if l_.split(' | ')[0][2:] in BB['ccns']),
+           'note after the table': (r01[last + 1:last + 4] == ['', full_note, ''] if BB['ccns'] else (last is not None and r01[last + 1] == '')),
+           'report 01 rest equals v8': _sha('\n'.join(back)) == U['report_01_sha256'],
+           'files listed': set(sums) == set(U['file_sha256']) | {'manifest.json', 'report/01-record.md'},
+           'sealed files': all(fsha(os.path.join(b, p_)) == h_ for p_, h_ in U['file_sha256'].items()),
+           'manifest rest': _sha(json.dumps({k_: v_ for k_, v_ in man.items() if k_ not in U['manifest_moves']}, sort_keys=True, ensure_ascii=False)) == U['manifest_rest_sha256'],
+           'manifest scope rest': _sha(json.dumps({k_: v_ for k_, v_ in (man.get('scope') or {}).items() if k_ != 'answer_key'}, sort_keys=True, ensure_ascii=False)) == U['manifest_scope_rest_sha256'],
+           'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
+    g.ok('X71 blank bed counts; slice unchanged from v8', all(c71.values()), {k_: v_ for k_, v_ in c71.items() if not v_} | {'blank rows': blank_rows[:5]})
+
+def grade_v012_rollup(g, K, b, parent, pins, man):
+    """Key v0.12: X72 for the roll-up (the 52 v9 slices pinned; nothing else moved since v8)."""
+    U = K['rollup']['unchanged_from_v8']
+    fsha = lambda p_: hashlib.sha256(open(p_, 'rb').read()).hexdigest()
+    sums = _sums_of(b)
+    r01t = open(os.path.join(b, 'report', '01-record.md'), encoding='utf-8').read()
+    want = sorted(K['per_jurisdiction'][s_]['bundle_name'] for s_ in K['per_jurisdiction'])
+    seals_ok = all(os.path.exists(os.path.join(parent, p_['bundle'], 'bundle', 'SHA256SUMS')) and seal_of(os.path.join(parent, p_['bundle'], 'bundle')) == p_['seal'] for p_ in pins)
+    pin_lines = {(m.group(0).split(': ', 1)[1].split(', seal ')[0], m.group(0).split(', seal ')[1].strip()) for m in PIN_LINE_.finditer(r01t)}
+    c72 = {'pins name the 52 v9 slices': [p_['bundle'] for p_ in pins] == want and len(pins) == 52,
+           'pin seals': seals_ok,
+           'report 01 pin lines': pin_lines == {(p_['bundle'], p_['seal']) for p_ in pins},
+           'report 01 rest (pins aside) equals v8': _sha(PIN_LINE_.sub(lambda m: f'_{m.group(1)} {m.group(2)}: PIN ', r01t)) == U['report_01_pin_normal_sha256'],
+           'files listed': set(sums) == set(U['file_sha256']) | {'manifest.json', 'report/01-record.md'},
+           'sealed files': all(fsha(os.path.join(b, p_)) == h_ for p_, h_ in U['file_sha256'].items()),
+           'manifest rest': _sha(json.dumps({k_: v_ for k_, v_ in man.items() if k_ not in U['manifest_moves']}, sort_keys=True, ensure_ascii=False)) == U['manifest_rest_sha256'],
+           'manifest scope rest': _sha(json.dumps({k_: v_ for k_, v_ in (man.get('scope') or {}).items() if k_ != 'answer_key'}, sort_keys=True, ensure_ascii=False)) == U['manifest_scope_rest_sha256'],
+           'supersedes': man.get('supersedes') == f"{U['bundle']} (seal {U['seal']})"}
+    g.ok('X72 roll-up unchanged from v8, v9 slices pinned', all(c72.values()), {k_: v_ for k_, v_ in c72.items() if not v_})
+
+def _not_run(K):
+    """checks a key sets aside: not_run_from_v0.11 and, from key v0.12, not_run_from_v0.12"""
+    return {k_ for v_ in ('not_run_from_v0.11', 'not_run_from_v0.12') for k_ in (K.get(v_) or {}) if k_.startswith('X')}
+
 def grade_slice(K, b, st, replay=None):
-    NOT_RUN.clear(); NOT_RUN.update(k_ for k_ in (K.get('not_run_from_v0.11') or {}) if k_.startswith('X'))
+    NOT_RUN.clear(); NOT_RUN.update(_not_run(K))
     g = G(); E = K['per_jurisdiction'][st]; T = K['template']
     recs = load(b, 'data/records.json'); spine = load(b, 'data/spine.json'); rsp = load(b, 'data/records_spine.json')
     si = load(b, 'data/slim_index.json'); man = load(b, 'manifest.json'); docs = load(b, 'data/documents.json'); gaps = load(b, 'data/gaps.json')
@@ -1023,6 +1088,8 @@ def grade_slice(K, b, st, replay=None):
         grade_v010(g, K, b, E['residential_support_v0.10'], E['unchanged_from_v6'], True)
     if 'cross_vector_v0.11' in E:   # key v0.11: X60 to X68
         grade_v011_slice(g, K, b, st, recs, si, man, gaps)
+    if 'blank_beds_v0.12' in E:   # key v0.12: X71
+        grade_v012_slice(g, K, b, st, man)
     # seal and replay
     meta = load(b, 'export_meta.json')
     fb = files_match(b)
@@ -1032,7 +1099,7 @@ def grade_slice(K, b, st, replay=None):
     return g
 
 def grade_rollup(K, b, parent, replay=None):
-    NOT_RUN.clear(); NOT_RUN.update(k_ for k_ in (K.get('not_run_from_v0.11') or {}) if k_.startswith('X'))
+    NOT_RUN.clear(); NOT_RUN.update(_not_run(K))
     g = G(); RU = K['rollup']; J = K['template']['jurisdictions']
     man = load(b, 'manifest.json'); recs = load(b, 'data/records.json')
     pins = man.get('pins') or load(b, 'data/pins.json')
@@ -1097,6 +1164,8 @@ def grade_rollup(K, b, parent, replay=None):
         grade_v010(g, K, b, RU['residential_support_v0.10'], RU['unchanged_from_v6'], False)
     if 'cross_vector_v0.11' in RU:   # key v0.11: X69, X70
         grade_v011_rollup(g, K, b, parent, pins, man)
+    if 'unchanged_from_v8' in RU:   # key v0.12: X72
+        grade_v012_rollup(g, K, b, parent, pins, man)
     txt = report_text(b)
     h1 = builder_hits(RANK, txt, recs)
     g.ok('X01 no ranking words', not h1, h1[:3])
