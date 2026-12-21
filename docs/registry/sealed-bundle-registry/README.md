@@ -88,3 +88,30 @@ old row's `status` to superseded. Never delete a row.
 - `07-insert-mental-health-wa-v17-rows.sql` ran in one transaction with its guard: WA v17 `current` (seal 4cf59a5c...),
   v16 `superseded`. Checked after: 1 current WA facilities row, v17.
 - Undo: `UNDO-07-mental-health-wa-v17-rows.sql` (saved before the write) removes the v17 row and sets v16 back to current.
+
+## 2026-12-21 00:26 UTC, mental health WA v19 read-back note (file 14)
+
+- The backup thread re-read WA v19 at 21:00 UTC Dec 20, after the readable PDFs were re-rendered (Codex P2 on atlas PR 166;
+  seal f88d8648 unchanged). The bucket's main prefix still holds the first read-back's copies (49 files, 66,131,833 bytes,
+  equal to the row), and the new README.md and both PDFs (3 files, 3,774,402 bytes) sit under `updates/20261220T2100Z/`.
+  So `file_count` and `total_bytes` stay as they were, and only `read_back_note` gains one sentence.
+- `dryrun-14-mental-health-wa-v19-note.sql` (begin..rollback) gave note md5 `b283ecf9f439ef692b5698c68557acdb`, as intended.
+  `14-update-mental-health-wa-v19-note.sql` ran in one transaction, guarded on the old note md5 `a8863fd0...` before and the
+  new md5 after. Read back after the write: note md5 `b283ecf9...`, 49 files, 66,131,833 bytes.
+- Undo: `UNDO-14-mental-health-wa-v19-note.sql` (saved before the write) restores the old note text.
+
+## 2026-12-21 00:3x UTC, mental health national v9 (file 15)
+
+- v9: a bed count that the CMS POS record leaves empty reads "blank on the record" in report 01, never 0 (AR, FL, PR and TX
+  slices and the roll-up; key US v0.12, builder 0.9.0, atlas PR 171).
+- The backup thread read all 53 v9 folders back in the bucket at about 00:29 UTC: 1,428 files, 1,894,474,603 bytes, every file
+  HEAD size + multipart-MD5 ETag against the project files copy, 0 mismatches; the roll-up's SHA256SUMS hashes to 7fce1a9f.
+  The per-folder counts in `archive-readback/mh-national-v9-readback-2026-12-21.tsv` equal the local ones for all 53 folders.
+- `dryrun-15-mental-health-national-v9.sql`: 53 values, 53 matched v8 rows, all 53 current, 0 already there, fingerprint
+  `70303c1f390139eecaf98a6c243b7512`.
+- `15-insert-mental-health-national-v9-rows.sql` ran in one transaction: a guard first (0 v9 rows, 53 current v8 rows), the
+  53 v8 rows marked superseded, the 53 v9 rows inserted (joined on the v8 name and seal), and a guard after on the same
+  fingerprint. Read back after: 53 v9 current, fingerprint `70303c1f...`, 1,428 files / 1,894,474,603 bytes, 53 v8
+  superseded. Mental health lane totals: 54 current (WA v19 + 53 national v9), 442 superseded. No row deleted.
+- Undo: `UNDO-15-mental-health-national-v9-rows.sql` (saved before the write) removes the 53 v9 rows and sets the 53 v8
+  rows back to current.
