@@ -113,6 +113,11 @@ Tenants, residents, complainants, applicants and reporters are never named. Line
 restated where the layer carries it (NW below); f9's statement is restated, so its finding ID changes. A build whose inputs hold no
 rule document writes every data file and report byte for byte as 0.7.0 wrote them; only this builder's own version and fingerprint
 in manifest.json differ (proof: prove_builder_080.py). 0.7.0 is kept beside this file as build_housing_bundle_46f8f9dd.py.
+0.8.1 (2026-12-21, before any sixth Washington version or fourth-version slice was placed): two not-shown lines of the court findings said
+"an individual is named" of a first-listed court defendant. The court organization rule reads a name's words only, so a defendant it does not
+read as an organization is not shown to be a person (the key's trap X56 / NX41). Both lines now say "a first-listed defendant the organization
+rule does not read as an organization". They are written only with the names layer on; without the rule document the 0.7.0 lines stand, as
+before. No record, total, finding count or gap changes. 0.8.0 is kept beside this file as build_housing_bundle_32f40d2c.py.
 """
 import collections, csv, datetime, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -253,7 +258,7 @@ if HAS_FJC and 'civil_codebook_1988_forward_10252023.pdf' not in M:
 if HAS_SAM and not HAS_USA:
     raise SystemExit('the exclusion check reads the award records: pull USAspending for the state first')
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.8.0',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.8.1',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -1216,8 +1221,8 @@ if HAS_FJC and fjc_rows:
          'Housing and public accommodation cases are not told apart: nature of suit 443 holds both, and the Fair Housing Act count is a floor',
          "Housing cases in state courts and before HUD's administrative law judges are not held",
          NW('Who the parties are: party names are kept only for organizations, and only in the admin edition',
-            'Who the parties are: organization names are kept in the admin edition; an individual is named only as the first-listed defendant of a case the '
-            'United States brought under the Fair Housing Act, also in the admin edition')],
+            'Who the parties are: organization names are kept in the admin edition; a first-listed defendant the organization rule does not read as an '
+            'organization is named only in a case the United States brought under the Fair Housing Act, also in the admin edition')],
         extra={'distinct_dockets': _t27['split']['distinct_dockets'], 'by_year_filed': dict(sorted(_yrs.items())), 'by_group': _t28['split']['by_group'],
                'judgment_for': _jf, 'guidance_quote_ids': [GQ['fjc_443'], GQ['fjc_amount']]})
     if _gov:
@@ -1233,8 +1238,8 @@ if HAS_FJC and fjc_rows:
             [LQ['42 U.S.C. 3614(a)']], [case_rec[r['_row_id']] for r in _gov], len(_gov), 'case records (FJC row)',
             ['What each case alleged: the court file carries codes, not complaints',
              NW('Defendants: named only when the organization rule accepts the name, and only in the admin edition',
-                'Defendants: an organization is named when the organization rule accepts the name, and an individual when the case cites a Fair Housing Act '
-                'section and its first plaintiff reads United States; both only in the admin edition'),
+                'Defendants: a name the organization rule accepts is named; a first-listed defendant the rule does not read as an organization is named '
+                'when the case cites a Fair Housing Act section and its first plaintiff reads United States; both only in the admin edition'),
              "Amounts paid: the court file's amount received is not used, on the codebook's own advice",
              'Housing and public accommodation cases are not told apart: nature of suit 443 holds both'],
             extra={'by_code': _t28['split']['us_plaintiff_by_code'], 'judgment_for': _gj})

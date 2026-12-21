@@ -72,10 +72,10 @@
   ],
   "washington": {
    "folder": "wa-housing-2026-12-v6",
-   "seal": "ed4c443e667d7af98747198a94fad16fee287eaf0fc71cbe3b90c70887cc98f3",
+   "seal": "a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693",
    "graded_by": "export.key.wa-housing-2026-12 v0.8, frozen (atlas docs/keys/housing/WA_HOUSING_BUNDLE_KEY_v0.8.json, sha256 dccf64ea73a0acc66ed82e083df99d8c4f024ea01551d3f9cb5add357d3b24d4)",
    "supersedes": "wa-housing-2026-12-v5 (seal 547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0)",
-   "note": "Built with builder 0.8.0 and the names rule document. Washington's totals T01 to T42 are unchanged in its sixth version (WA key v0.8 trap X55 and names/proof/wa-v5-to-v6-carry-result.json), so every earlier sum over the members is unchanged."
+   "note": "Built with builder 0.8.1 and the names rule document. Washington's totals T01 to T42 are unchanged in its sixth version (WA key v0.8 trap X55 and names/proof/wa-v5-to-v6-carry-result.json), so every earlier sum over the members is unchanged."
   },
   "held_in_each_slice": [
    "HUD multifamily properties with Section 8 or PRAC contracts where state_code is the jurisdiction (owner and management agent participant IDs)",
@@ -49134,7 +49134,7 @@
    "doc_type": "decision_record",
    "use": "its presence in the inputs manifest switches the names layer on; report lines that say who is named cite it"
   },
-  "switch": "The names layer is on only when the inputs manifest holds the rule document; the builder refuses an input whose hash differs from the manifest's. Builder 0.8.0 without it writes each third-version slice as sealed, apart from builder fields (builder_080_proof).",
+  "switch": "The names layer is on only when the inputs manifest holds the rule document; the builder refuses an input whose hash differs from the manifest's. Builder 0.8.1 without it writes each third-version slice as sealed, apart from builder fields (builder_proof).",
   "ids": {
    "hud_individual": "hud_participant:<participant ID>, HUD's own ID for an owner or a management agent",
    "excluded_individual": "sam_exclusion:<SAM Number>",
@@ -49366,17 +49366,19 @@
    "why": "Alexander's names decision (2026-12-21 09:13 UTC) taken to every state (2026-12-20 03:23 UTC)"
   },
   {
-   "id": "builder_080_proof",
+   "id": "builder_proof",
    "on": "2026-12-21",
    "why": "Alexander's names decision (2026-12-21 09:13 UTC) taken to every state (2026-12-20 03:23 UTC)"
   }
  ],
- "builder_080_proof": {
-  "file": "docs/keys/housing/names/proof/builder-080-no-names-rule-result.json",
-  "file_sha256": "d36cb5a31809252166f3e954bd902c97aadf3506d49eab366c1859608bb93071",
+ "builder_proof": {
+  "file": "docs/keys/housing/names/proof/builder-081-no-names-rule-result.json",
+  "file_sha256": "b535bcb0aaae9560a6322d86c0183fab2a5256649423bf003e94aaa4d52447bc",
   "slices_rebuilt_and_as_sealed": 51,
-  "builder_0_8_0_sha256": "32f40d2c88b872aefd148e62b0bc603cf8468247d0fc28d04bf533c0966db57e",
+  "builder_version": "0.8.1",
+  "builder_sha256": "e8085a3b27e2c95b7b0899448cb605f07bd00f53fcb952730751219fcec57b80",
   "names_module_sha256": "d864e3a090a0bb8150877af787a98310144bd20d2ea5a70d7e450b53e97bdde2",
-  "washington_fifth_version_seal": "547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0"
+  "washington_fifth_version_seal": "547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0",
+  "restated_before_any_slice_was_sealed": "As first committed (atlas 014d2b6) this key named builder 0.8.0 and pinned Washington's sixth version by the seal ed4c443e667d7af98747198a94fad16fee287eaf0fc71cbe3b90c70887cc98f3. Before anything was placed, two not-shown lines of the court findings were found to say 'an individual is named' of a first-listed court defendant, which the court organization rule cannot show (trap NX41, WA key v0.8 trap X56). Builder 0.8.1 restates those two lines and changes nothing else; Washington's sixth version was built again (the seal under scope.washington) and differs from the first build only in those two lines of two findings and the files that carry them. The 27 slices built in scratch with 0.8.0 were set aside, none sealed for use or placed. The readings of NX41 and X56 were widened to every report line, finding, gap and edition, and the first build fails the widened reading. No count in this key changes."
  }
 }

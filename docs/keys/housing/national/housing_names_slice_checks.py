@@ -52,6 +52,24 @@ SIDES = {'owner': ('owner_participant_id', 'owner_individual_full_name', 'owner_
 MARK_FIELDS = ('Additional Comments', 'Cross-Reference', 'Exclusion Type', 'Exclusion Program')
 
 
+_CP_DEF = re.compile(r'\b(defendants?|sued)\b', re.I)
+_CP_PERSON = re.compile(r'\b(individuals?|persons?|people)\b', re.I)
+_CP_OK = re.compile(r'called a person|person or (an )?(unrecognized )?organi|person_or_unrecognized', re.I)
+
+
+def court_person_lines(lines):
+    """Sentences of the bundle's own writing that speak of a court defendant, or of whom the United States sued, as an individual, a person or
+    people (the same reading as housing_names_checks.court_person_lines, which grades Washington). The section title People the records name
+    and the stream's own ID are not read as such wording."""
+    out = []
+    for l in lines:
+        for s_ in re.split(r'(?<=[.;])\s+', l):
+            s2 = re.sub(r'people the records name|fjc_443_individual_defendant_named', ' ', s_, flags=re.I)
+            if _CP_DEF.search(s2) and _CP_PERSON.search(s2) and not _CP_OK.search(s2):
+                out.append(s_)
+    return out
+
+
 def name_key(s):
     s = (s or '').strip().upper()
     s = re.sub(r'\b([A-Z])\.(?=[A-Z]\.)', r'\1', s)
@@ -432,7 +450,16 @@ def run(B, d, rep, man, totals, readable, K, J, ST, raw, put):
                                                                                          - {n for n in crt_names if n in other_blob or any(n in v for v in vals['hud_individuals'] | vals['sam_hud_excluded_individuals'])})
     X['NX39'] = not re.search(r'\b(guilty|fraud\w*|convicted)\b', own_low)
     lim_ok = lim in ' '.join(sec.lower().split()) and all(lim in ' '.join(_html.unescape(re.sub(r'<[^>]+>', ' ', section(t))).lower().split()) for t in eds.values()) and len(eds) == 2
-    X['NX41'] = None if len(eds) != 2 else (lim_ok and not re.search(r'individuals? the united states sued|defendants? (who|that) (is|are) (a |an )?(person|people|individuals?)\b', own_low)
+    # Reading widened 2026-12-21, before any fourth-version slice was sealed: every report line outside a table row, every finding's statement
+    # and not-shown lines, every gap and both whole editions (tables left out) are read for a court defendant spoken of as an individual or a
+    # person. The first reading looked at the names section only, and a trial slice whose court findings said "an individual is named" passed.
+    wide = [l for t in rep.values() for l in t.splitlines() if not l.startswith('|')]
+    wide += [x for f in d['findings'] for x in [f.get('statement', '')] + list(f.get('not_shown', []))]
+    wide += [g['required_item'] + '. ' + g.get('why_required', '') for g in d['gaps']]
+    for t in eds.values():
+        wide += _html.unescape(re.sub(r'<[^>]+>', '\n', re.sub(r'<table.*?</table>', ' ', t, flags=re.S))).split('\n')
+    w41 = sorted(set(court_person_lines(wide)))
+    X['NX41'] = None if len(eds) != 2 else (lim_ok and not w41 and not re.search(r'individuals? the united states sued|defendants? (who|that) (is|are) (a |an )?(person|people|individuals?)\b', own_low)
                                             and not any(re.match(r'individuals? ', h.lower()) and 'defendant' in h.lower() for t in eds.values() for h in heads(section(t))))
     X['NX42'] = (not any(re.search(r'address|phone|fax|email', k_, re.I) for r in hudi for k_ in r['fields']) and not never)
     return X

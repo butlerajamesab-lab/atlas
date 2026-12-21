@@ -560,7 +560,8 @@ def entities(f):
         if PUB:
             out.append("<p class='nocopy'>The defendant column is left out of this public edition: each name rests on one row of the court file. "
                        + NW("Organization names are kept in the admin and agency edition; other names are never kept.</p>",
-                            "Organization names, and an individual the United States sued under the Fair Housing Act, are kept in the admin and agency edition; "
+                            "Organization names, and a first-listed defendant not read as an organization where the United States sued under the Fair Housing Act, are kept in the admin and "
+                            "agency edition; "
                             "no other party name is kept.</p>"))
             HELD_PLACES['defendant names'] += len(rows)
         return out
@@ -725,7 +726,8 @@ def names_section():
     cd = by.get('fjc_443_individual_defendant_named', [])
     if cd and PUB:
         HELD_PLACES['named court defendants (table)'] += 1
-        out.append("<p class='nocopy'>A table of individuals the United States sued under the Fair Housing Act is left out of this public edition: each row rests on one row of the "
+        out.append("<p class='nocopy'>A table of first-listed defendants not read as organizations, in cases the United States brought under the Fair Housing Act, is left out of this "
+                   "public edition: each row rests on one row of the "
                    "court file. It is kept in the admin and agency edition.</p>")
     elif cd:
         case = {r['entity_id']: r for r in by.get('fjc_443_case_record', [])}
@@ -734,10 +736,10 @@ def names_section():
             c = fd(case[r['entity_id']])
             rows.append(([e(f"{c['district_name']}, office {c['OFFICE']}"), e(c['DOCKET'] or 'not carried'), e(c['filed']), e(fd(r)['first_defendant_as_filed']), e(fd(r)['SECTION']),
                           e(c['disposition_words'] or 'pending')], [r['record_id'], case[r['entity_id']]['record_id']]))
-        out += table('fjc_443_individual_defendant_named', 'Individuals the United States sued under the Fair Housing Act, first-listed defendant, by filing date (admin edition)',
+        out += table('fjc_443_individual_defendant_named', 'First-listed defendants not read as organizations, in cases the United States brought under the Fair Housing Act, by filing date (admin edition)',
                      ['District', 'Docket', 'Filed', 'First defendant, as filed', 'Section cited', 'Recorded outcome (codebook words)'], rows)
         out.append("<p class='note'>Named only where the record's own fields agree: the United States is the plaintiff and the cited section is in the Fair Housing Act. "
-                   "A case is a filing; the recorded outcome is printed as the court file gives it. An individual first-listed defendant in any other case is counted, not named.</p>")
+                   "A case is a filing; the recorded outcome is printed as the court file gives it. A first-listed defendant not read as an organization in any other case is counted, not named.</p>")
     return out + ['</div>']
 
 

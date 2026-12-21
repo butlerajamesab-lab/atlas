@@ -2,7 +2,7 @@
 """Write US_HOUSING_FEDERAL_SLICE_KEY_v0.8.json from v0.7, before any fourth-version slice or the fifth roll-up is built.
 
 Usage: python3 -I make_us_housing_key_v0_8.py <v0.7.json> <WA key v0.8.json> <names_recount_v2_output.json>
-           <names_recount_us_v1_output.json> <national-v3-results.json> <builder-080 proof.json>
+           <names_recount_us_v1_output.json> <national-v3-results.json> <builder-081 proof.json>
            <wa_v6_seal> <rollup_v4_seal> <out v0.8.json>
 
 Why an eighth version (2026-12-21). Alexander, 09:13 UTC: "We're not hiding the people's names who are already called out
@@ -37,7 +37,10 @@ assert wk['recount_v0_8']['output_sha256'] == sha(RCP), 'not the recount the fro
 SL = k7['scope']['slices_built_from_this_key']
 assert rus['sources']['sam_exclusions_zip'] == wk['recount_v0_8']['sources']['sam_exclusions_zip'] and rus['sources']['fjc_443'] == wk['recount_v0_8']['sources']['fjc_443'] \
     and rus['sources']['hud_mf_properties'] == wk['recount_v0_8']['sources']['hud_mf_properties'], 'the two recounts read different raw files'
-# the builder proof: 0.8.0 without the rule document writes every third-version slice as sealed, apart from builder fields
+# the builder proof: the builder without the rule document writes every third-version slice as sealed, apart from builder fields
+BV = next(a for a in proof if a.startswith('builder_0_8_') and a.endswith('_sha256'))   # e.g. builder_0_8_1_sha256
+BVER = BV[len('builder_'):-len('_sha256')].replace('_', '.')
+assert BVER == '0.8.1', 'this key is written for builder 0.8.1'
 PJ = proof['jurisdictions_without_a_profile']
 assert proof['result'] == 'every statement holds' and PJ['all_under_the_sealed_root'] and PJ['rebuilt'] == len(SL) and sorted(x.upper() for x in PJ['per_jurisdiction']) == sorted(SL)
 V3 = {s['jurisdiction']: s for s in v3['slices']}
@@ -128,7 +131,7 @@ k['decided_names'] = {
 k['names_v0_8'] = {
     'rule_document': {a: wk['rule_document_v0_7'][a] for a in ('file', 'kept_at', 'sha256', 'doc_type', 'use')},
     'switch': "The names layer is on only when the inputs manifest holds the rule document; the builder refuses an input whose hash differs from the manifest's. Builder "
-              "0.8.0 without it writes each third-version slice as sealed, apart from builder fields (builder_080_proof).",
+              "0.8.1 without it writes each third-version slice as sealed, apart from builder fields (builder_proof).",
     'ids': {a: wk['ids_v0_7'][a] for a in ('hud_individual', 'excluded_individual', 'court_individual', 'no_person_id')},
     'rules': {a: wk['rules_v0_7'][a] for a in ('hud_individual', 'marker_screen', 'court_named', 'name_group')},
     'streams': {a: wk['streams_v0_7']['streams'][a].replace(' WA ', ' <ST> ') for a in ('hud_participant_individual', 'sam_hud_excluded_individual', 'sam_hud_exclusion_notes',
@@ -271,7 +274,7 @@ k['scope']['washington'] = {
     'folder': 'wa-housing-2026-12-v6', 'seal': WA6_SEAL,
     'graded_by': 'export.key.wa-housing-2026-12 v0.8, frozen (atlas docs/keys/housing/WA_HOUSING_BUNDLE_KEY_v0.8.json, sha256 ' + sha(WAKP) + ')',
     'supersedes': f"{WA5['folder']} (seal {WA5['seal']})",
-    'note': "Built with builder 0.8.0 and the names rule document. Washington's totals T01 to T42 are unchanged in its sixth version (WA key v0.8 trap X55 and "
+    'note': "Built with builder 0.8.1 and the names rule document. Washington's totals T01 to T42 are unchanged in its sixth version (WA key v0.8 trap X55 and "
             "names/proof/wa-v5-to-v6-carry-result.json), so every earlier sum over the members is unchanged."}
 MEM = set(SL) | {'WA'}
 out_hud = {st: [b['owner']['distinct_participant_and_name'], b['management_agent']['distinct_participant_and_name']] for st, b in sorted(HUD['by_state'].items()) if st not in MEM}
@@ -319,10 +322,17 @@ k['restated_from_v0_7'] = [
      'v0_8': {'washington': 'wa-housing-2026-12-v6', 'rollup': r['folder'], 'rollup_pins': r['pins']}}]
 k['added_in_v0_8'] = [{'id': x, 'on': '2026-12-21', 'why': "Alexander's names decision (2026-12-21 09:13 UTC) taken to every state (2026-12-20 03:23 UTC)"}
                       for x in ['decided_names', 'names_v0_8', 'totals_defined_v0_8 (T46 to T48)', 'synopsis_v0_8', 'packet_format_v0_8', 'traps NX34 to NX42',
-                                'per_jurisdiction T46 to T48, expected_streams_v0_8, screen_v0_8', 'rollup v0_8 items', 'builder_080_proof']]
-k['builder_080_proof'] = {'file': 'docs/keys/housing/names/proof/builder-080-no-names-rule-result.json', 'file_sha256': sha(PROOFP), 'slices_rebuilt_and_as_sealed': PJ['rebuilt'],
-                          'builder_0_8_0_sha256': proof['builder_0_8_0_sha256'], 'names_module_sha256': proof['names_module_sha256'],
-                          'washington_fifth_version_seal': WA5['seal']}
+                                'per_jurisdiction T46 to T48, expected_streams_v0_8, screen_v0_8', 'rollup v0_8 items', 'builder_proof']]
+k['builder_proof'] = {'file': 'docs/keys/housing/names/proof/builder-081-no-names-rule-result.json', 'file_sha256': sha(PROOFP), 'slices_rebuilt_and_as_sealed': PJ['rebuilt'],
+                      'builder_version': BVER, 'builder_sha256': proof[BV], 'names_module_sha256': proof['names_module_sha256'],
+                      'washington_fifth_version_seal': WA5['seal'],
+                      'restated_before_any_slice_was_sealed': "As first committed (atlas 014d2b6) this key named builder 0.8.0 and pinned Washington's sixth version by the seal "
+                      "ed4c443e667d7af98747198a94fad16fee287eaf0fc71cbe3b90c70887cc98f3. Before anything was placed, two not-shown lines of the court findings were found "
+                      "to say 'an individual is named' of a first-listed court defendant, which the court organization rule cannot show (trap NX41, WA key v0.8 trap X56). "
+                      "Builder 0.8.1 restates those two lines and changes nothing else; Washington's sixth version was built again (the seal under scope.washington) and "
+                      "differs from the first build only in those two lines of two findings and the files that carry them. The 27 slices built in scratch with 0.8.0 "
+                      "were set aside, none sealed for use or placed. The readings of NX41 and X56 were widened to every report line, finding, gap and edition, and "
+                      "the first build fails the widened reading. No count in this key changes."}
 json.dump(k, open(OUT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 open(OUT, 'a').write('\n')
 

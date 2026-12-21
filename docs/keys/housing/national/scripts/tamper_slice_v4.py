@@ -116,6 +116,12 @@ TESTS = [
     ('the T48 row printed in the public edition', 'NM_PACKET', lambda w: text(w, pub, lambda t: t.replace("<tr data-total='T47'>", "<tr data-total='T48'><td>T48</td></tr><tr data-total='T47'>", 1))),
     ('the court table headed as individuals', 'NM_PACKET', lambda w: text(w, adm, lambda t: t.replace(NEW_HEAD, OLD_HEAD))),
     ('the court table headed as individuals (trap)', 'NX41', lambda w: text(w, adm, lambda t: t.replace(NEW_HEAD, OLD_HEAD))),
+    # added 2026-12-21 with the widened reading of NX41 (court_person_lines): a trial slice whose court findings said these things passed
+    ("a court finding's not-shown line calls a defendant an individual", 'NX41', lambda w: W(w, 'data/findings.json', [
+        dict(f, not_shown=list(f.get('not_shown', [])) + ['Defendants: an individual is named when the United States sued']) if f['definition_id'].endswith('federal_443_civil_rights_cases') else f
+        for f in J(w, 'data/findings.json')])),
+    ('a report line speaks of an individual first-listed defendant', 'NX41', lambda w: text(w, 'bundle/report/02-findings.md', lambda t: t + '\n- An individual first-listed defendant in any other case is counted.\n')),
+    ('an edition note speaks of individuals the United States sued', 'NX41', lambda w: text(w, pub, lambda t: t.replace('</body>', '<p>A table of individuals the United States sued is left out.</p></body>'))),
     ('one refused court name taken off the screen list', 'SCREEN', 'screen'),
     ('a screened court name written into a gap', 'BLOCKED', blocked_into_gap),
     ('the synopsis says two records are the same person', 'NX35', lambda w: syn_line(w, 'The excluded individual and the agent are the same person.')),

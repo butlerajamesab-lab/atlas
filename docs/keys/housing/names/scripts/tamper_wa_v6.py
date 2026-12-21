@@ -300,6 +300,27 @@ def t_kind_person(w):
     save_recs(w, r)
 
 
+def t_court_heading(w):
+    edit_html(w, ADM, lambda t: t.replace('First-listed defendants not read as organizations, in cases the United States brought', 'Individuals the United States sued'))
+
+
+def t_court_not_shown(w):
+    f = jload(w, 'findings.json')
+    hit = 0
+    for x in f:
+        for i, l in enumerate(x.get('not_shown', [])):
+            if l.startswith('Defendants: a name the organization rule accepts is named'):
+                x['not_shown'][i] = 'Defendants: an organization is named when the organization rule accepts the name, and an individual when the United States sued'
+                hit += 1
+    assert hit, 'no court finding carries the not-shown line'
+    jsave(w, 'findings.json', f)
+
+
+def t_court_report_line(w):
+    p = os.path.join(w, 'bundle', 'report', '02-findings.md')
+    open(p, 'a', encoding='utf-8').write('\n- An individual first-listed defendant in any other case is counted.\n')
+
+
 NAMES_TESTS = [
     ("the manifest names another rule document", 'NM_RULEDOC', t_ruledoc),
     ('one attention line record removed', 'NM_STREAMS', t_stream_record),
@@ -332,6 +353,10 @@ NAMES_TESTS = [
     ("T36: the fifth version's parties-not-kept count changed", 'X55', t_fifth_number),
     ('deed parties called people as a fact', 'X56', add_names_line('These parties are people.')),
     ("a deed party record's kind set to person", 'X56', t_kind_person),
+    # Added 2026-12-21 with the widened reading of X56: the first sixth-version build said these things of court defendants and passed.
+    ('the admin court table headed as individuals the United States sued', 'X56', t_court_heading),
+    ("a court finding's not-shown line calls a defendant an individual", 'X56', t_court_not_shown),
+    ('a report line speaks of an individual first-listed defendant', 'X56', t_court_report_line),
     ('the screen list given lacks a tenant-category name', 'SCREEN', t_screen_short),
     ('a refused court name printed in the admin edition', 'BLOCKED', t_refused_court_name_printed),
 ]

@@ -26,7 +26,8 @@ run(B, d, rep, man, totals, readable, put, K, raw) adds, through put():
   BLOCKED      (key v0.8 on; put here, not by grade_housing_key.py) every line of the screen list read by plain substring in every sealed file
                and edition: none occurs outside a name value a names stream carries from its own source
   X56          (key v0.8 on) no line of the bundle's own writing calls a party the organization rule could not read a person as a fact; the
-               kind is the key's; the limitation line is in the synopsis and both editions
+               kind is the key's; the limitation line is in the synopsis and both editions. Read over every report line, finding, gap and
+               edition for a court defendant spoken of as an individual or a person (court_person_lines)
 
 Raw files (options of grade_housing_key.py): --kc <folder with the county's zip files>, --sam <SAM extract zip>, --courts <443 cut>,
 --inputs <the bundle's raw inputs folder> (read here: seattle_rrio.csv, wa_ag_all.csv and
@@ -109,6 +110,24 @@ def _block_text(h):
 
 def _sentences(t):
     return [x for x in re.split(r'(?<=[.!?;])\s+|\n+', t) if x.strip()]
+
+
+_CP_DEF = re.compile(r'\b(defendants?|sued)\b', re.I)
+_CP_PERSON = re.compile(r'\b(individuals?|persons?|people)\b', re.I)
+_CP_OK = re.compile(r'called a person|person or (an )?(unrecognized )?organi|person_or_unrecognized', re.I)
+
+
+def court_person_lines(lines):
+    """Sentences of the bundle's own writing that speak of a court defendant, or of whom the United States sued, as an individual, a person or
+    people. The court organization rule reads a name's words only, so a first-listed defendant it does not read as an organization is not shown
+    to be a person. The section title People the records name and the stream's own ID are not read as such wording."""
+    out = []
+    for l in lines:
+        for s_ in _sentences(l):
+            s2 = re.sub(r'people the records name|fjc_443_individual_defendant_named', ' ', s_, flags=re.I)
+            if _CP_DEF.search(s2) and _CP_PERSON.search(s2) and not _CP_OK.search(s2):
+                out.append(s_)
+    return out
 
 
 def _wb(n, t):
@@ -787,6 +806,17 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
         kinds = collections.Counter(fl(r)['kind'] for r in deed)
         h56 = [s_ for s_ in sents if re.search(r"\b(part(y|ies)|buyers?|sellers?|entr(y|ies)|names?|defendants?)\b[^.;:]{0,90}\b(is|are|was|were)\s+(a\s+|an\s+|all\s+)?(natural\s+)?(person|persons|people|individuals?)\b", s_, re.I)
                and not NEG.search(s_)]
+        # Reading widened 2026-12-21, before the sixth version was placed: the first reading looked only at the names sections, and passed a
+        # bundle whose court findings said "an individual is named only as the first-listed defendant ..." and whose admin edition headed the
+        # court table "Individuals the United States sued ...". The key's check covers every line of the bundle's own writing about names,
+        # so every report line outside a table row, every finding's statement and not-shown lines, every gap and both editions (tables
+        # left out: their cells quote records) are read for a court defendant spoken of as an individual, a person or people.
+        wide = [l for t in rep.values() for l in t.splitlines() if not l.startswith('|')]
+        wide += [x for f in d['findings'] for x in [f.get('statement', '')] + list(f.get('not_shown', []))]
+        wide += [g['required_item'] + '. ' + g['why_required'] for g in d['gaps']]
+        for ed, (nm, t) in eds.items():
+            wide += _block_text(re.sub(r"<table.*?</table>", ' ', t, flags=re.S)).split('\n')
+        w56 = sorted(set(court_person_lines(wide)))
         lim = ' '.join(k8['limitation_line_must_contain'].lower().split())
         places = {'synopsis': ' '.join(syn.lower().split()), **{nm: ' '.join(_block_text(t).lower().split()) for nm, t in eds.values()}}
         lacking = sorted(k_ for k_, t in places.items() if lim not in t)
@@ -794,6 +824,7 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
         if set(kinds) - set(ET['T43']['split']['by_kind']) or 'person' in kinds: bad56.append('a deed party record has a kind the key does not list')
         if k8['kind'] not in kinds or KIND_OTHER != k8['kind']: bad56.append("the key's kind for a name the rule does not read is not the records' kind")
         if h56: bad56.append(f'{len(h56)} lines of the bundle\'s own writing call a party, a name or a defendant a person as a fact')
+        if w56: bad56.append(f'{len(w56)} sentences of the reports, findings, gaps or editions speak of a court defendant as an individual or a person: ' + ' | '.join(x[:110] for x in w56[:3]))
         if lacking: bad56.append(f'the limitation line is not in: {lacking}')
         X['X56'] = (not bad56 if len(eds) == 2 else (False if bad56 else None),
                     '; '.join(bad56) or f"{kinds[k8['kind']]:,} deed entries carry the kind {k8['kind']}; no line calls one a person as a fact; the limitation line is in the synopsis"
