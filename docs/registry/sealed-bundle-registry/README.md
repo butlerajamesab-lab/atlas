@@ -115,3 +115,5 @@ old row's `status` to superseded. Never delete a row.
   superseded. Mental health lane totals: 54 current (WA v19 + 53 national v9), 442 superseded. No row deleted.
 - Undo: `UNDO-15-mental-health-national-v9-rows.sql` (saved before the write) removes the 53 v9 rows and sets the 53 v8
   rows back to current.
+
+- 16 (cross-section editions, 2026-12-21 ~02:04 UTC): 10 rows, lane other, jurisdiction US, status current; fingerprint a04c580ee0ac2ca98ca0ce73137221f1; files 16-insert-cross-section-editions-v1-rows.sql, dryrun-16-cross-section-editions-v1.sql, UNDO-16-cross-section-editions-v1-rows.sql (undo marks them withdrawn, never deletes), intended-rows-16-cross-sections.json, make_registry_sql_16_cross_sections.py. Next free number: 17.
