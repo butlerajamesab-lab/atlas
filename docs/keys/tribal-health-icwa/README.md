@@ -146,3 +146,40 @@ python3 -I compare_key_to_recount_v3_ihs.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json 
 ```
 
 `<ihs_download_dir>` is the whole IHS download (the 25 files of `pinned_inputs_ihs_sha256.txt`).
+
+## Key v0.4 (2026-12-21): Washington entries of BIA's 2025 list of designated tribal agents
+
+Written **before any builder code reads the list**. v0.3 stays in place; v0.4 carries its items unchanged (checked by `make_key_v0_4.py`) and makes one addition.
+
+What reading the two notices showed, before anything was written:
+
+- The list printed as text is the **2025** one (90 FR 30950, July 11, 2025). It is **no longer in force**: 91 FR 30665 says "The notice is effective May 26, 2026 and supersedes the list published on July 11, 2025."
+- The list in force prints its entries as page images (56 of 58 PDF pages), and GPO's text copy of it omits them. Nothing in it is read here.
+- BIA also keeps its own listing ("Find Agent" on bia.gov), which the 2026 notice says is updated every three months. It is a map application whose host this workspace cannot reach. Not fetched (G12).
+
+So v0.4 carries the 2025 entries as a labeled, superseded directory. Nothing in it says who a tribe's designated agent is today.
+
+| File | What it is |
+|---|---|
+| `WA_TRIBAL_HEALTH_ICWA_KEY_v0.4.json` | v0.3 with T18 (the 29 Washington entries, each cell as printed), F10 (public, a directory), G12 and traps X23 to X27 new; T09 (two lines added), G06, G11, privacy rule 4 and X11 reworded. Every replaced text is kept under `changed_from_v0_3.replaced_text`. |
+| `make_key_v0_4.py` | Writes v0.4 from v0.3 and GPO's text copy of the notice (`fr_2025-13018.htm`, read by fixed column positions), and checks that every other v0.3 item is carried unchanged. |
+| `tribal_icwa_key_recount_v4_agents.py` | Second reading, with its own code: GPO's PDF of the same notice, read by word positions on the page. |
+| `recount_v4_agents_output.json` | Its output. Two runs were byte-identical. |
+| `compare_key_to_recount_v4_agents.py` | Key against recount, cell by cell: **212 of 212 items match**. On the v0.4 key, `compare_key_to_recount_v1.py` still gives 54 of 54 and `compare_key_to_recount_v3_ihs.py` 126 of 126. |
+
+What v0.4 sets:
+
+- The Northwest Region table has 45 entries. 29 have a printed mailing address in Washington (8 on page 30965, 21 on page 30966); that is the only test for a Washington entry.
+- Six cells are printed for each entry, as the Federal Register prints them: tribe, ICWA agent, mailing address, phone, fax, e-mail. The agent cell is printed whole; this lane does not split it into a name and a title. 3 entries print no fax number.
+- The print rule is written out in T18: wrapped lines are joined, the dot leader and the cell's closing period are dropped, spelling is untouched. The 29 entries have one fingerprint (sha256) that the builder's output must equal.
+- In the saved text copy, 19 of the 29 e-mail addresses stand in the page's own encoded form and 1 inside broken link markup. They are decoded by the page's own rule and compared with the PDF.
+- **What the recount found:** GPO's two copies agree on 173 of 174 cells. For one entry the PDF prints only the first part of the e-mail address (`stephanie_`), and the text copy carries the whole address. The key records both (`copies_differ`), the packet must show both, and neither is called right (X27).
+- The list has no ID. No entry is matched by tribe name or address to any other record (X25).
+- No entry may be presented as a current agent, or printed without the statement that the list was superseded on 2026-05-26 (X23). No reading of the 2026 page images, by eye or by OCR, may appear in a public edition (X26).
+
+```
+python3 -I tribal_icwa_key_recount_v4_agents.py <2025-13018.pdf> > out.json      # needs poppler (pdftotext)
+python3 -I compare_key_to_recount_v4_agents.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.4.json out.json
+```
+
+`<2025-13018.pdf>` is GPO's PDF, sha256 `2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7`, kept in project files under `tribal-lane/fr-2025-13018-pdf/inputs/` with a receipt.
