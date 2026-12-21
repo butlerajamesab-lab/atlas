@@ -114,6 +114,14 @@ rests on (a blank says why: a known zero, or a source not carried for the genera
 pair of findings shares. Psychiatric hospitals and general hospitals with psychiatric unit beds are counted apart. Totals T78 to
 T80, one report 01 section and synopsis section 6. Every v18 record, quote, finding, gap, law row, document, spine row and total
 T01 to T77 stays as sealed.
+v20 (0.20.0): written after key v0.25 was pushed (atlas 85adef3), on Alexander's names rule (a system actor that a government file
+names is named; only people harmed by the system are protected) and the Prism lane's names check of 2026-12-21. One change: each of
+the 9 OIG exclusion (LEIE) records carries the four name fields the OIG file prints (LASTNAME, FIRSTNAME, MIDNAME, BUSNAME), so its
+record id is new; report 01's exclusion table prints that name in its own column and the line about what each row carries says so;
+the LEIE row of the exclusions spine carries the name. UPIN, birth date and address stay out, and the NPI stays the only join. The
+builder also takes the national slices' rule for a bed count the POS record leaves empty: the cell reads "blank on the record",
+never 0 (no WA row has one, so no WA line changes). Every other v19 record, quote, finding, gap, law row, document, spine row,
+total and report line stays as sealed. 0.19.0 is kept beside this file as build_mh_bundle_0.19.0.py.
 
 Usage: python3 -I build_mh_bundle.py <inputs_dir> <private_dir> <out_dir>
   inputs_dir  : lane inputs (cms/, pdc/, law/, guidance/, api/)
@@ -148,7 +156,7 @@ K4 = {'drug_flag_rule': ('A Part D row is antipsychotic or opioid when its brand
                       'with FIRST to TWENTIETH written as 1ST to 20TH. City tokens with MT written MOUNT. Key = house number | street core | city. A match is a shared address, '
                       'labeled shared_detail, and is not proof that the person works there.')}
 b = Bundle('Mental health facilities, WA with national counts, CMS Q3 2026, with every reachable WA list', os.path.abspath(__file__),
-           'export.bundle_builder.mental_health_facilities', '0.19.0',
+           'export.bundle_builder.mental_health_facilities', '0.20.0',
            {'state': 'WA', 'national_beside': True, 'facility_kinds': ['psychiatric hospital (POS subtypes 04, 24, 25)', 'psychiatric residential treatment facility (iQIES provider type 4)'],
             'facility_kinds_v3': ['general and critical access hospitals with psychiatric unit beds (POS PSYCH_UNIT_BED_CNT above 0)', 'QCOR hospital CMS-2567 citations',
                                   'SAMHSA FindTreatment.gov records (self-reported)', 'WA DOH open-data facility credential rows (counts only)',
@@ -159,7 +167,7 @@ b = Bundle('Mental health facilities, WA with national counts, CMS Q3 2026, with
                                   'official-ID link records, address link records (shared_detail) and CMS-flagged Part D by-drug records for linked prescribers'],
             'facility_kinds_v6': ['individuals in the CMS owner file for the active WA psychiatric hospitals, named as CMS lists them (Alexander, 2026-12-18 19:40 UTC)',
                                   'owner-to-prescriber links by official ID (owner PAC ID to NPI through the Medicare provider enrollment file); same-name leads labeled shared_detail_not_identity'],
-            'answer_key': 'export.key.wa-mental-health-facilities-cms-2026q3 v0.23 (written and pushed before this builder version, atlas 106f9ec; older keys stay frozen; until v17 this field still named v0.6)'})
+            'answer_key': 'export.key.wa-mental-health-facilities-cms-2026q3 v0.25 (written and pushed before this builder version, atlas 85adef3; older keys stay frozen; v19 was built under key v0.24, atlas fc0c3a8, though this field still named v0.23 there; until v17 it still named v0.6)'})
 V4LABEL = {'label': 'facility_self_reported_unverified'}
 
 # ── documents ────────────────────────────────────────────────────────────
@@ -880,7 +888,15 @@ for x in sorted(pflag, key=lambda x: (x['Prscrbr_NPI'], x['Brnd_Name'], x['Gnrc_
 num = lambda v: float(v) if v else 0.0
 
 # ── v9: the exclusions spine. LEIE rows whose NPI equals a WA Part D prescriber's NPI, as records (by NPI only, never a name) ──
-LEIE_KEEP = ['NPI', 'GENERAL', 'SPECIALTY', 'EXCLTYPE', 'EXCLDATE', 'REINDATE', 'WAIVERDATE', 'WVRSTATE', 'STATE']
+LEIE_NAMES = ['LASTNAME', 'FIRSTNAME', 'MIDNAME', 'BUSNAME']   # v20 (key v0.25): the name fields as the OIG file prints them
+LEIE_KEEP = LEIE_NAMES + ['NPI', 'GENERAL', 'SPECIALTY', 'EXCLTYPE', 'EXCLDATE', 'REINDATE', 'WAIVERDATE', 'WVRSTATE', 'STATE']
+b.columns_kept['oig_leie_exclusion_prescriber'] = LEIE_KEEP + ['(UPIN, birth date and address left out)']
+def leie_name(f):
+    """key v0.25 name_as_listed_rule: the business name when the OIG list prints one; else LASTNAME, then FIRSTNAME and MIDNAME, a blank part dropped"""
+    if f['BUSNAME'].strip():
+        return f['BUSNAME'].strip()
+    rest = ' '.join(x for x in (f['FIRSTNAME'].strip(), f['MIDNAME'].strip()) if x)
+    return f['LASTNAME'].strip() + (', ' + rest if rest else '')
 LEIE_TYPES = ['1128b4', '1128a1', '1128a3']
 _pd_npis = {x['Prscrbr_NPI'] for x in pd_lane}
 _pd_rid = {r['entity_id']: r['record_id'] for r in b.records if r['stream'] == 'partd_prescriber_2024'}
@@ -1717,7 +1733,12 @@ def r01():
         f, rid = wa_all[c]
         st = 'active' if c in wa else f"terminated {f['TRMNTN_EXPRTN_DT'][:4]}-{f['TRMNTN_EXPRTN_DT'][4:6]}-{f['TRMNTN_EXPRTN_DT'][6:]}, code {f['PGM_TRMNTN_CD']} ({TERM[f['PGM_TRMNTN_CD']]})"
         q = ('yes ' + RI(ipf[c][1])) if c in ipf else 'no row'
-        out.append(f"| {c} | {f['FAC_NAME']} | {f['CITY_NAME']} | {CTRL.get(f['GNRL_CNTL_TYPE_CD'], f['GNRL_CNTL_TYPE_CD'])} | {int(f['BED_CNT'] or 0):,} | {AO.get(f['ACRDTN_TYPE_CD'], f['ACRDTN_TYPE_CD'])} | {st} | {q} | {q_per_psy.get(c, 0):,} | {RI(rid)} |")
+        out.append(f"| {c} | {f['FAC_NAME']} | {f['CITY_NAME']} | {CTRL.get(f['GNRL_CNTL_TYPE_CD'], f['GNRL_CNTL_TYPE_CD'])} | {format(int(f['BED_CNT']), ',') if (f['BED_CNT'] or '').strip().isdigit() else 'blank on the record'} | {AO.get(f['ACRDTN_TYPE_CD'], f['ACRDTN_TYPE_CD'])} | {st} | {q} | {q_per_psy.get(c, 0):,} | {RI(rid)} |")
+    # v20 (key v0.25): name each hospital whose POS record leaves BED_CNT empty, once, right after the table; never printed as 0. No WA row has one.
+    _blank_beds = [c for c in sorted(wa_all) if not (wa_all[c][0]['BED_CNT'] or '').strip().isdigit()]
+    if _blank_beds:
+        out += ['', '- Beds listed reads "blank on the record" where the CMS POS record leaves the bed count empty: it is never printed as 0, and T03 adds nothing for it: '
+                + '; '.join(c + ' ' + wa_all[c][0]['FAC_NAME'] for c in _blank_beds) + '. ' + ' '.join([DI('pos')] + [RI(wa_all[c][1]) for c in _blank_beds])]
     # v12 (key v0.13): who runs the two state hospitals, from law; the statutes name hospitals, not CCNs
     fw, rw = wa_all['504003']; fe, re_ = wa_all['504004']
     if not (fw['GNRL_CNTL_TYPE_CD'] == fe['GNRL_CNTL_TYPE_CD'] == '06' and fw['FAC_NAME'] == 'WESTERN STATE HOSPITAL' and fe['FAC_NAME'] == 'EASTERN STATE HOSPITAL'):
@@ -1874,13 +1895,15 @@ def r01():
             + f" [G:{S(GP['rxafter'])}]",
             '- This is the current list (UPDATED.csv). People who were reinstated are not on it, so a prescriber who is not on it is not currently excluded, which is not the same as never excluded. None of these rows shows a reinstatement or waiver date.'
             + f" {DI('leie')} [G:{S(GP['pastexcl'])}]",
-            "- Each LEIE row is carried with the NPI, the general and specialty fields as the list gives them, the exclusion type and date, the reinstatement and waiver fields and the state on the row. Names, UPIN, birth date and address are left out; the name below is the prescriber's name as CMS Part D lists it."
+            "- Each LEIE row is carried with the name as the OIG list prints it (last name, first name, middle name, business name), the NPI, the general and specialty fields as the list gives them, the exclusion type and date, the reinstatement and waiver fields and the state on the row. UPIN, birth date and address are left out. The table prints two names for each row: the prescriber's name as CMS Part D lists it, and the name as the OIG list prints it (last name, then first and middle name, or the business name when the list prints one). The join is still the NPI alone, never the name."
             + f" {DI('leie')}",
             '- Each exclusion type is printed as the list prints it; what each code means is not quoted here.' + f" [G:{S(GP['excltype'])}]",
-            '', f"| NPI | Prescriber, as CMS Part D lists it | Part D year | LEIE exclusion type | LEIE exclusion date | Records ({DI('pprescr')} {DI('leie')}) |", '|---|---|---|---|---|---|']
+            '', f"| NPI | Prescriber, as CMS Part D lists it | Name, as the OIG list prints it | Part D year | LEIE exclusion type | LEIE exclusion date | Records ({DI('pprescr')} {DI('leie')}) |", '|---|---|---|---|---|---|---|']
     for rid_ in leie_rx_recs:
         f_ = b.rec_by_id[rid_]['fields']
-        out.append(f"| {f_['NPI']} | {b.entities[f_['NPI']]['name_as_listed']} | 2024 | {f_['EXCLTYPE']} | {_iso(f_['EXCLDATE'])} | {RI(_pd_rid[f_['NPI']])} {RI(rid_)} |")
+        if '|' in leie_name(f_):
+            raise core.BuildError('an OIG name holds a table bar')
+        out.append(f"| {f_['NPI']} | {b.entities[f_['NPI']]['name_as_listed']} | {leie_name(f_)} | 2024 | {f_['EXCLTYPE']} | {_iso(f_['EXCLDATE'])} | {RI(_pd_rid[f_['NPI']])} {RI(rid_)} |")
     _t63 = [t_ for t_ in b.totals if t_['id'] == 'T63'][0]['value']
     out += ['', '## Prescriber spine, joined by official ID (T50, T63)', '',
             f"- Each official-ID link record that lands on a roster hospital (T50) is also a row of the prescriber spine in the explorer files: keyed by the prescriber's NPI, pointing at the hospital's CCN, public and labeled official_id. "
@@ -2171,9 +2194,9 @@ assert len(set(wa) | set(unit)) == _t29 and not (set(wa) & set(unit)), 'facility
 _leie_ids = set(leie_rx_recs)
 _excl_npis = {b.rec_by_id[r_]['fields']['NPI'] for r_ in leie_rx_recs}
 def _excl_links(r):
-    # one public row per LEIE record, keyed by the NPI; name_as_listed is empty because the LEIE record as carried holds no name
+    # one public row per LEIE record, keyed by the NPI; v20 (key v0.25): name_as_listed is the name the OIG list prints, from the record's own fields
     if r['record_id'] in _leie_ids:
-        return [('npi', r['fields']['NPI'], r['entity_id'], '', 'official_id', None)]
+        return [('npi', r['fields']['NPI'], r['entity_id'], leie_name(r['fields']), 'official_id', None)]
     # v10: the Part D record of each excluded prescriber, keyed by the same NPI, named as that record lists the prescriber
     if r['stream'] == 'partd_prescriber_2024' and r['entity_id'] in _excl_npis:
         return [('npi', r['fields']['Prscrbr_NPI'], r['entity_id'], pname(r['fields']['Prscrbr_First_Name'], r['fields']['Prscrbr_Last_Org_Name']), 'official_id', None)]
@@ -2224,13 +2247,13 @@ _parts = slice_parts(b.name, _t29, 'hospitals (CCN) with Medicare-certified inpa
                                                           'population_ids': _rs_ids,
                                                           'population_id_basis': 'the DSHS license number as listed, dshs:<esf|afh|alf>:<license>; one enhanced services facility shows no license number, so its id is dshs:esf:unnumbered: and the first 12 hex of the sha256 of its name, street and city as listed',
                                                           'population_by_type': _rs_by}},
-                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v18, seal 5c176382e1b382f8387c3ecd9b4e257d5427d92055e2c17b5174e7fe5a9f5370',
+                     extra_index={'format_version': core.FORMAT_VERSION, 'supersedes': 'wa-mental-health-facilities-cms-2026q3-v19, seal f88d86484dc35f0bb827e50220af8c3215f8df680b6f93a68f13903949b8ef88',
                                   'facility_entity_ids': sorted(set(wa) | set(unit)),
                                   'totals': b.totals, 'gaps': [{k_: g_[k_] for k_ in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g_ in sorted(b.gaps, key=lambda x: x['gap_id'])]})
 _parts['data/cross_vector.json'] = _cross
 res = b.write(OUT, reports, {'cross_vector_note': 'data/cross_vector.json (v19, key v0.24): one row per roster hospital with 11 cells side by side, each citing its records; the hospitals each pair of findings shares; what the view cannot show. Psychiatric hospitals and general hospitals are counted apart (T78, T79).',
-                             'supersedes': 'wa-mental-health-facilities-cms-2026q3-v18, seal 5c176382e1b382f8387c3ecd9b4e257d5427d92055e2c17b5174e7fe5a9f5370',
+                             'supersedes': 'wa-mental-health-facilities-cms-2026q3-v19, seal f88d86484dc35f0bb827e50220af8c3215f8df680b6f93a68f13903949b8ef88',
                              'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json, data/spine.json, data/records_spine.json. Records are the v6 records unchanged plus the LEIE rows of the exclusions spine. The slim index declares facility_entity_ids, the hospitals facility_total counts, and the population of each spine (ownership: the hospitals; exclusions: the WA Part D prescribers). The exclusions spine holds the LEIE record and the Part D record of each excluded prescriber; records_spine carries the release of each record. The prescriber spine holds one row per official-ID link record at a roster hospital (T50, T63), keyed by NPI; its population is the roster. The money spine holds one row per FY2024 hospital cost report record (T26, T65, T64), keyed by CCN; the reports of the general hospitals cover the whole hospital, not the psychiatric unit alone; its population is the roster. The provider_number spine (v17) holds one row per CMS enrollment record that carries both an NPI of the T68 provider numbers and a roster CCN (T69), keyed by NPI; its population is the T68 provider numbers, never added to the roster. The residential_support spine (v18) is its own population, the settings that DSHS lists with a behavior support contract or as an enhanced services facility (T72), one record per license; it has no link rows (T77).', 'record_columns_note': 'No star rating, overall rating, readmission category or comparison column is carried: exports carry facts, not scores.',
                              'individuals_note': 'Individual owners of the active WA psychiatric hospitals are carried as CMS lists them, without street address or ZIP. Other owner-file individuals appear only when linked to a WA prescriber by official ID or kept as a labeled same-name lead. The owner-name screen runs outside the bundle.',
-                             'prescribers_note': 'Every WA prescriber with Part D claims in 2024 is carried, named as CMS publishes the row; a prescriber is linked to an owner-file individual only by official ID. Prescribers on the current federal exclusion list are joined to it by NPI only; the LEIE rows carry no name.'}, extra_files=_parts)
+                             'prescribers_note': 'Every WA prescriber with Part D claims in 2024 is carried, named as CMS publishes the row; a prescriber is linked to an owner-file individual only by official ID. Prescribers on the current federal exclusion list are joined to it by NPI only; each LEIE row carries the name as the OIG list prints it (LASTNAME, FIRSTNAME, MIDNAME, BUSNAME), without UPIN, birth date or address.'}, extra_files=_parts)
 print(json.dumps(res, indent=1))

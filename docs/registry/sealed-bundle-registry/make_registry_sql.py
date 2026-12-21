@@ -1,5 +1,5 @@
 """Make dry-run, live and undo SQL for new sealed-bundle registry rows that supersede current rows.
-Usage: python3 -I make_registry_sql.py <cfg.json> <out_dir> <nn> <slug>
+Usage: python3 -I make_registry_sql.py <cfg.json> <out_dir> <nn> <slug> [--compact <new name suffix> <previous name suffix>]
 cfg: {"rows": [[name, seal, sup, sup_seal, files, bytes], ...], "version_label": "v5", "answer_key": "...", "builder_slice": "...",
       "builder_rollup": "...", "read_back_at": "ISO", "read_back_note": "..."}
 """
@@ -37,6 +37,26 @@ undo = ("begin;\n"
         f"delete from atlas.sealed_bundle_registry where bundle_name in ({names});\n"
         f"update atlas.sealed_bundle_registry set status='current' where bundle_name in ({sups}) and status='superseded';\n"
         "commit;\n")
+if len(sys.argv) > 5 and sys.argv[5] == '--compact':
+    # Same rows, same guards, same fingerprint, in a form short enough to send in one call: each row gives its
+    # two-letter prefix once, and both names are rebuilt from it. Refuses rows that do not fit that pattern.
+    new_sfx, prev_sfx = sys.argv[6], sys.argv[7]
+    assert all(n == n[:2] + new_sfx and p == n[:2] + prev_sfx for n, s, p, ps, f, b in rows), 'rows do not fit prefix + suffix'
+    cvals = ',\n'.join(f"({q(n[:2])},{q(s)},{q(ps)},{f},{b})" for n, s, p, ps, f, b in rows)
+    cte = (f"with c(st,seal,sup_seal,files,bytes) as (values\n{cvals}),\n"
+           f"v as (select st||{q(new_sfx)} as name, seal, st||{q(prev_sfx)} as sup, sup_seal, files, bytes from c)\n")
+    new_like, prev_like = q('__' + new_sfx), q('__' + prev_sfx)
+    dry = cte + dry.split('\n', 1 + len(rows))[-1]
+    head, rest = live.split('update atlas.sealed_bundle_registry', 1)
+    ins_head = rest.split('with v(name,seal,sup,sup_seal,files,bytes) as (values', 1)[0]
+    ins_tail = rest.split(vals + ')\n', 1)[1]
+    live = ("begin;\ndo $$ begin\n"
+            f"  if (select count(*) from atlas.sealed_bundle_registry where bundle_name like {new_like}) <> 0\n"
+            f"     or (select count(*) from atlas.sealed_bundle_registry where bundle_name like {prev_like} and status='current') <> {len(rows)}\n"
+            "  then raise exception 'registry is not in the state the dry run saw (new rows already there, or a predecessor not current); nothing written'; end if;\nend $$;\n"
+            "update atlas.sealed_bundle_registry" + ins_head.replace(f"in ({sups})", f"like {prev_like}") + cte
+            + ins_tail.replace(f"in ({names})", f"like {new_like}").replace(f"in ({sups})", f"like {prev_like}"))
+    assert names not in live and sups not in live
 open(os.path.join(OUT, f'dryrun-{NN}-{SLUG}.sql'), 'w').write(dry)
 open(os.path.join(OUT, f'{NN}-insert-{SLUG}-rows.sql'), 'w').write(live)
 open(os.path.join(OUT, f'UNDO-{NN}-{SLUG}-rows.sql'), 'w').write(undo)
