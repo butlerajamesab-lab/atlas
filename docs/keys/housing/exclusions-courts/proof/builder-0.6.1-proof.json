@@ -1,0 +1,140 @@
+{
+ "what": "Housing builder 0.6.1 against 0.6.0 on the real Washington inputs: both inputs, federal courts only, federal exclusions only",
+ "why": "Code review of atlas PR 181: with one of the two inputs absent, 0.6.0 wrote the absent check into totals T30 and T29 as 0",
+ "builder_0_6_0_sha256": "969e038e6477db97f3ec894fe4fd83d6e87436cd7a35da56ecfbd670c0348cb9",
+ "builder_0_6_1_sha256": "89b491c4683ccd0157efc9bd55be5dbc82ba06556c5561144f00e11b7f054dc9",
+ "inputs_manifest_sha256": "7effa1d628572f554f61f2d9694abed0b58d4e5ac9aeb20d3b3e7ef97bff7fef",
+ "check_bundle_sha256": "98d03219ab3320034003fe056eaddca293f2d33b1b1e6f7b8bee4be3d1047425",
+ "both_inputs": {
+  "seal_0_6_0": "298293e379823001baea1b848149652580e0b3be044fd8f6f73139bc29273387",
+  "sealed_wa_v4_seal": "298293e379823001baea1b848149652580e0b3be044fd8f6f73139bc29273387",
+  "seal_0_6_1": "4192a0a2b2cf59be3b826910d2c58cf98f52784afc5cffbace2756fbf705d186",
+  "files_in_bundle": 21,
+  "files_differing": [
+   "SHA256SUMS",
+   "export_meta.json",
+   "manifest.json"
+  ],
+  "manifest_fields_differing": [
+   "/builder/builder_sha256",
+   "/builder/builder_version"
+  ]
+ },
+ "neither_input": {
+  "left_out_of_the_manifest": [
+   "SAM_Exclusions_Public_Extract_V2_26354.ZIP",
+   "law/ecfr_2cfr180_2026-12-01.xml",
+   "law/ecfr_2cfr2424_2026-12-01.xml",
+   "fjc_idb_civil_nos443.tsv",
+   "civil_codebook_1988_forward_10252023.pdf",
+   "filter_idb_nos_v2.py",
+   "law/govinfo_usc42_3613.htm",
+   "law/govinfo_usc42_3614.htm"
+  ],
+  "files_in_bundle": 21,
+  "files_differing": [
+   "SHA256SUMS",
+   "export_meta.json",
+   "manifest.json"
+  ],
+  "manifest_fields_differing": [
+   "/builder/builder_sha256",
+   "/builder/builder_version"
+  ],
+  "totals_T25_to_T30_present": [],
+  "gaps_input_not_read": []
+ },
+ "courts_only": {
+  "left_out_of_the_manifest": [
+   "SAM_Exclusions_Public_Extract_V2_26354.ZIP",
+   "law/ecfr_2cfr180_2026-12-01.xml",
+   "law/ecfr_2cfr2424_2026-12-01.xml"
+  ],
+  "T30_value_0_6_0": {
+   "properties": 431,
+   "with_award_recipient_uei_on_exclusion_list": 0,
+   "with_owner_or_agent_name_equal_court_defendant_shared_detail": 58,
+   "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+  },
+  "T30_value_0_6_1": {
+   "properties": 431,
+   "with_owner_or_agent_name_equal_court_defendant_shared_detail": 58
+  },
+  "T29_excluded_name_hits_0_6_0": {
+   "court_records": 0,
+   "names": 0
+  },
+  "T29_excluded_name_hits_0_6_1": "left out",
+  "T30_rule_end_0_6_1": "M.gov's exclusion extract was not read for this bundle, so the two exclusion kinds are not listed (not checked, never 0)",
+  "gaps_input_not_read_0_6_0": [],
+  "gaps_input_not_read_0_6_1": [
+   "SAM.gov's exclusion extract is not among this bundle's inputs: no exclusion check was run for Washington"
+  ],
+  "synopsis_headings_0_6_1": [
+   "5. Federal court cases"
+  ],
+  "report_01_headings_0_6_1": [
+   "Federal court cases"
+  ],
+  "not_read_sentences_in_synopsis_0_6_1": [
+   "- SAM.gov's exclusion list was not read for this bundle, so no exclusion check was run for Washington. That is a gap, not a finding of none. [G:5cd0e8377ff2]"
+  ],
+  "check_bundle_0_6_1": {
+   "status": "complete",
+   "passed": 12,
+   "of": 12,
+   "flags_raised": [
+    "input_not_read",
+    "source_not_reached:county_assessor_parcels",
+    "source_refuses_scripted_read"
+   ]
+  }
+ },
+ "exclusions_only": {
+  "left_out_of_the_manifest": [
+   "fjc_idb_civil_nos443.tsv",
+   "civil_codebook_1988_forward_10252023.pdf",
+   "filter_idb_nos_v2.py",
+   "law/govinfo_usc42_3613.htm",
+   "law/govinfo_usc42_3614.htm"
+  ],
+  "T30_value_0_6_0": {
+   "properties": 431,
+   "with_award_recipient_uei_on_exclusion_list": 0,
+   "with_owner_or_agent_name_equal_court_defendant_shared_detail": 0,
+   "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+  },
+  "T30_value_0_6_1": {
+   "properties": 431,
+   "with_award_recipient_uei_on_exclusion_list": 0,
+   "with_owner_or_agent_name_equal_excluded_firm_shared_detail": 0
+  },
+  "T29_excluded_name_hits_0_6_0": "no T29",
+  "T29_excluded_name_hits_0_6_1": "no T29",
+  "T30_rule_end_0_6_1": " of a value; the federal court file was not read for this bundle, so the court kind is not listed (not checked, never 0)",
+  "gaps_input_not_read_0_6_0": [],
+  "gaps_input_not_read_0_6_1": [
+   "The federal court file (FJC Integrated Database, nature of suit 443) is not among this bundle's inputs: no court check was run for Washington"
+  ],
+  "synopsis_headings_0_6_1": [
+   "5. Federal exclusions"
+  ],
+  "report_01_headings_0_6_1": [
+   "Federal exclusions"
+  ],
+  "not_read_sentences_in_synopsis_0_6_1": [
+   "- The federal court file was not read for this bundle, so no court check was run for Washington. That is a gap, not a finding of none. [G:e0400bf37f3e]"
+  ],
+  "check_bundle_0_6_1": {
+   "status": "complete",
+   "passed": 12,
+   "of": 12,
+   "flags_raised": [
+    "input_not_read",
+    "source_not_reached:county_assessor_parcels",
+    "source_refuses_scripted_read"
+   ]
+  }
+ },
+ "result": "every statement holds"
+}

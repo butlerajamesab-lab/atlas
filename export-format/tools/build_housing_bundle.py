@@ -77,6 +77,16 @@ accepts them, and only in admin records; docket numbers only where the first pla
 The court file's amount, county, pro se and in forma pauperis fields are never read into the bundle. Totals T25 to T30, findings f9
 to f13, five law rows, five gaps, a synopsis section and three cells per property in the vectors view. Earlier totals and findings
 are built as 0.5.0 built them.
+
+0.6.1 (2026-12-21, from the code review of atlas PR 181): a check that was not run is no longer written as 0. With only one of the
+two new inputs in the manifest, 0.6.0 still wrote all three kinds into T30 (and the excluded-firm name hits into T29) with the value
+0, which reads as "checked, none found". Now T30 lists a kind only when its input was read, T29 carries excluded_name_hits only when
+the exclusion extract was read, and each total's wording says which input was not read. In that one-input case the input that was not
+read is also a named gap (type input_not_read), the synopsis and report 01 say so in a cited line, their headings name only what was
+read, and the synopsis's method line describes only the check that ran. With both inputs present every data file
+and report is byte for byte what 0.6.0 wrote; only this builder's own version and fingerprint in manifest.json differ. No sealed
+bundle was built from one input alone, so no sealed bundle carried the defect. 0.6.0 is kept beside this file as
+build_housing_bundle_969e038e.py, the builder the fourth Washington version and the third state versions name.
 """
 import collections, csv, datetime, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -208,7 +218,7 @@ if HAS_FJC and 'civil_codebook_1988_forward_10252023.pdf' not in M:
 if HAS_SAM and not HAS_USA:
     raise SystemExit('the exclusion check reads the award records: pull USAspending for the state first')
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.6.0',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.6.1',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -971,8 +981,10 @@ if HAS_FJC and fjc_rows:
     _exd = sorted(k for k in org_def if k in org_ex) if HAS_SAM else []
     total('T29', f"First-listed party names on the {ST} 443 records: defendants the organization rule accepts and refuses; plaintiffs the same; records whose docket "
           f"number is carried; distinct organization defendants; organization defendants spelled the same as a HUD owner or agent organization name of a {ST} Section 8 "
-          "property (shared detail, not identity): names, as owner, as agent, properties, court records; organization defendants spelled the same as an excluded "
-          "firm's name (shared detail): names, court records", len(org_def), 'names (court name key)',
+          "property (shared detail, not identity): names, as owner, as agent, properties, court records"
+          + ("; organization defendants spelled the same as an excluded firm's name (shared detail): names, court records" if HAS_SAM else
+             "; the exclusion extract was not read for this bundle, so defendants are not compared with excluded firms (not checked, never 0)"),
+          len(org_def), 'names (court name key)',
           ORG_RULE + ' A docket number is carried only where the first plaintiff passes the organization rule or JURIS is 1 (United States plaintiff). Court name key: '
           + COURT_KEY_RULE, ['fjc', 'mfprops'] + (['sam'] if HAS_SAM else []),
           split={'defendants_org': sum(1 for r in fjc_rows if (r['_row_id'], 'defendant') in party_rec),
@@ -982,16 +994,26 @@ if HAS_FJC and fjc_rows:
                  'records_with_docket_carried': sum(1 for r in fjc_rows if _cf(r)['docket_carried']),
                  'hud_name_hits': {'names': len(cm_rec), 'as_owner_name': len(set(own_org) & set(org_def)), 'as_agent_name': len(set(agt_org) & set(org_def)),
                                    'properties': len(cm_props), 'court_records': len({x for n in cm_rec for x in org_def[n]})},
-                 'excluded_name_hits': {'names': len(_exd), 'court_records': len({x for n in _exd for x in org_def[n]})}})
+                 # 0.6.1: only when the exclusion extract was read; an unread list is not "0 names"
+                 **({'excluded_name_hits': {'names': len(_exd), 'court_records': len({x for n in _exd for x in org_def[n]})}} if HAS_SAM else {})})
 if HAS_SAM or HAS_FJC:
-    _uei_props = {b.rec_by_id[r]['fields']['property_id'] for r in aw_by_id.values() if b.rec_by_id[r]['fields']['Recipient UEI'] in ueis_on}
-    total('T30', f"{ST} properties on HUD's Section 8 property file, and how many carry each new linked record: an award recipient UEI on the exclusion list; an owner or "
-          "agent organization name spelled the same as an excluded firm's (shared detail, not identity); an owner or agent organization name spelled the same as a 443 "
-          "court record's first defendant (shared detail, not identity)",
-          {'properties': len(st_pids), 'with_award_recipient_uei_on_exclusion_list': len(_uei_props),
-           'with_owner_or_agent_name_equal_excluded_firm_shared_detail': len(ex_props),
-           'with_owner_or_agent_name_equal_court_defendant_shared_detail': len(cm_props)}, 'properties (HUD property_id)',
-          'each property counted once per kind; a property with none of a kind is counted out of that kind, never as 0 of a value',
+    # 0.6.1: a kind is listed only when its input was read. 0.6.0 wrote 0 for the kinds of an input that was absent, which reads as "checked, none"
+    _v30, _k30, _n30 = {'properties': len(st_pids)}, [], []
+    if HAS_SAM:
+        _uei_props = {b.rec_by_id[r]['fields']['property_id'] for r in aw_by_id.values() if b.rec_by_id[r]['fields']['Recipient UEI'] in ueis_on}
+        _v30['with_award_recipient_uei_on_exclusion_list'] = len(_uei_props)
+        _v30['with_owner_or_agent_name_equal_excluded_firm_shared_detail'] = len(ex_props)
+        _k30 += ['an award recipient UEI on the exclusion list',
+                 "an owner or agent organization name spelled the same as an excluded firm's (shared detail, not identity)"]
+    else:
+        _n30.append("SAM.gov's exclusion extract was not read for this bundle, so the two exclusion kinds are not listed (not checked, never 0)")
+    if HAS_FJC:
+        _v30['with_owner_or_agent_name_equal_court_defendant_shared_detail'] = len(cm_props)
+        _k30.append("an owner or agent organization name spelled the same as a 443 court record's first defendant (shared detail, not identity)")
+    else:
+        _n30.append('the federal court file was not read for this bundle, so the court kind is not listed (not checked, never 0)')
+    total('T30', f"{ST} properties on HUD's Section 8 property file, and how many carry each new linked record: " + '; '.join(_k30), _v30, 'properties (HUD property_id)',
+          'each property counted once per kind; a property with none of a kind is counted out of that kind, never as 0 of a value' + ''.join('; ' + x for x in _n30),
           ['mfprops'] + (['usa', 'sam'] if HAS_SAM else []) + (['fjc'] if HAS_FJC else []))
 
 # ── findings ─────────────────────────────────────────────────────────────
@@ -1210,6 +1232,25 @@ if HAS_FJC:
         'fair housing claims brought outside the federal district courts', [F.get('f10', 'T27')], "state court records and HUD's Office of Administrative Law Judges")
     gap('courtid', 'no_official_id', 'Party identity in federal court records: the file carries names only, cut at 30 characters, so a court party is joined to a HUD owner or agent by name only',
         'joining court cases to HUD owners and agents by an official ID', [F.get('f12', 'T29')], 'the docket and its filings (PACER), read case by case')
+# 0.6.1: with one of the two inputs read and the other not, the one not read is a named gap (not checked, never 0)
+if HAS_FJC and not HAS_SAM:
+    gap('nosam', 'input_not_read', f"SAM.gov's exclusion extract is not among this bundle's inputs: no exclusion check was run for {STNAME}",
+        'whether a firm HUD excluded, or an award recipient on the exclusion list, is among the owners, agents and recipients here', ['T30'],
+        "SAM.gov's public exclusions extract, the national file read for Washington", 'input_not_read')
+if HAS_SAM and not HAS_FJC:
+    gap('nofjc', 'input_not_read', f"The federal court file (FJC Integrated Database, nature of suit 443) is not among this bundle's inputs: no court check was run for {STNAME}",
+        'housing cases in the federal district courts, and owner or agent names spelled the same as a first defendant', ['T30'],
+        "the Federal Judicial Center's civil Integrated Database, the national file read for Washington", 'input_not_read')
+
+
+def G_NOT_READ_LINE():
+    """0.6.1: the sentence for the one input that was not read, cited to its gap. Used only when exactly one of the two was read."""
+    if HAS_FJC and not HAS_SAM:
+        return (f"SAM.gov's exclusion list was not read for this bundle, so no exclusion check was run for {STNAME}. That is a gap, not a finding of none. "
+                f"[G:{S(G['nosam'])}]")
+    return (f"The federal court file was not read for this bundle, so no court check was run for {STNAME}. That is a gap, not a finding of none. "
+            f"[G:{S(G['nofjc'])}]")
+
 
 # ── reports ──────────────────────────────────────────────────────────────
 qtext = {q['quote_id']: q for q in b.quotes}
@@ -1242,7 +1283,9 @@ def r01_exclusions_courts():
     out = []
     if not (HAS_SAM or HAS_FJC):
         return out
-    out += ['', '## Federal exclusions and federal court cases', '']
+    out += ['', '## ' + ('Federal exclusions and federal court cases' if HAS_SAM and HAS_FJC else 'Federal exclusions' if HAS_SAM else 'Federal court cases'), '']
+    if not (HAS_SAM and HAS_FJC):   # 0.6.1: name the input that was not read
+        out += [f"- {G_NOT_READ_LINE()}", '']
     if HAS_SAM:
         t25, t26 = tot['T25'], tot['T26']
         out += [f"- {t25['value']:,} HUD exclusions on SAM.gov's current exclusion list give {ST} as the record's address (the state is the address on the record, not where "
@@ -1499,6 +1542,8 @@ def syn_section_060(TV, FI, GI, n, _single):
                    f"and a settlement is not an admission. " + (FI('f10') if 'f10' in F and not _single('f10') else DI('fjc')))
         if 'f11' in F and not _single('f11'):
             out.append(f"- The United States brought {n(t27['split']['us_plaintiff'])} of them; each is listed with its docket, dates and outcome. {FI('f11')}")
+    if HAS_SAM != HAS_FJC:   # 0.6.1: name the input that was not read
+        out.append(f"- {G_NOT_READ_LINE()}")
     return out
 
 
@@ -1535,9 +1580,10 @@ def r00():
            + (GI('uei') if 'uei' in G else f"{DI('mfprops')} {DI('lihtc')}"),   # the UEI gap exists only with a USAspending pull (code review on PR 161)
            f"- A source that could not be reached is listed as missing, never counted as zero. Tenants, applicants and people who complained are never named. {GI('parcels')}"]
     if HAS_SAM or HAS_FJC:   # 0.6.0
-        out.append("- The exclusion check uses the federal Unique Entity ID (UEI) on each award record. Court records carry no business ID, so a court party is "
-                   "compared with HUD owners and agents by name only, as shared detail shown in the admin edition. "
-                   + ' '.join(DI(k) for k in ('sam', 'fjc') if k in b.doc_by_key))
+        out.append('- ' + ' '.join((['The exclusion check uses the federal Unique Entity ID (UEI) on each award record.'] if HAS_SAM else [])   # 0.6.1: each sentence only when its input was read
+                                   + (['Court records carry no business ID, so a court party is compared with HUD owners and agents by name only, as shared detail '
+                                       'shown in the admin edition.'] if HAS_FJC else []))
+                   + ' ' + ' '.join(DI(k) for k in ('sam', 'fjc') if k in b.doc_by_key))
     out += ['',
            '## At a glance: the core numbers', '',
            f"- {n(t01)} properties with {n(t02)} homes hold a HUD rent assistance contract in {STNAME}, under {n(t03)} contracts. {DI('mfprops')} {DI('mfcons')}",
@@ -1618,7 +1664,7 @@ def r00():
         k += 1
     _sx = syn_section_060(TV, FI, GI, n, _single)
     if _sx:
-        out += ['', f"## {k}. Exclusions and federal court cases", ''] + _sx
+        out += ['', f"## {k}. " + ('Exclusions and federal court cases' if HAS_SAM and HAS_FJC else 'Federal exclusions' if HAS_SAM else 'Federal court cases'), ''] + _sx
         k += 1
     if 'f8' in F:
         mv = [f for f in b.findings if f['finding_id'] == F['f8']][0]['values']

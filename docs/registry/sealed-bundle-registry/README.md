@@ -136,3 +136,13 @@ old row's `status` to superseded. Never delete a row.
 - `18-cross-section-editions-v2-rows.sql` ran in one transaction with a guard before (no v2 row, ten v1 rows current with their seals) and a guard after (the same fingerprint). Read back after the write: other 12 current and 10 superseded, 192 files / 90,411,854 bytes current, the same fingerprint. Other lanes untouched: housing 53 current / 54 superseded, mental health 54 / 442, pharmacy 54 / 2.
 - Undo: `UNDO-18-cross-section-editions-v2-rows.sql`, saved before the write. It marks the 12 v2 rows withdrawn and the ten v1 rows current again, and deletes nothing. Generator: `make_registry_sql_18_cross_sections_v2.py`. Intended rows: `intended-rows-18-cross-sections-v2.json`.
 - Next free number: 19.
+
+## 2026-12-21 06:2x UTC, housing exclusions and federal court layer (file 19)
+
+- 53 new rows, lane housing, status current: `wa-housing-2026-12-v4`, the 51 `<st>-housing-federal-2026-12-v3` and `us-housing-federal-2026-12-v3` (pins the 52 member seals). Each names the edition it supersedes by name and seal. The 53 earlier editions (51 slices v2, `wa-housing-2026-12-v3`, `us-housing-federal-2026-12-v2`) are now status superseded. Nothing was deleted.
+- File counts and bytes are the bucket's: the backup thread read back 53 folders, 409 files, 347,072,738 bytes between 06:11 and 06:17 UTC (size and S3 ETag on a signed HEAD, then all 409 downloaded and compared by sha256 with `housing-lane/national-2026-12-v3/placement-record.json`). The housing lane's own storage.objects recheck at 06:17 UTC found the same 409 names and sizes (md5 `b68120b35149980c102765e0d14b26f3`).
+- Rows before: 107 housing rows, 53 current, fingerprint `073df2cfdc5375099f5063353066b127` (`housing-rows-before-19.json`), checked live.
+- `dryrun-19-housing-exclusions-courts.sql` (begin..rollback) returned 160 rows with fingerprint `8675d1a412a8a38088c056b54b7ad22f`, as intended, and left the table at 107 rows with the old fingerprint.
+- `19-housing-exclusions-courts-rows.sql` ran in one transaction with a guard after (160 rows, 53 current, the same fingerprint). Read back after the write: 160 housing rows, 53 current, 107 superseded, the same fingerprint; current rows 409 files / 347,072,738 bytes; the answer-key, builder, notes and read-back text match the file by md5. Other lanes untouched: 574 rows, 120 current, the same fingerprint before and after.
+- Undo: `UNDO-19-housing-exclusions-courts-rows.sql`, saved before the write. It marks the 53 new rows withdrawn and the 53 earlier rows current again, and deletes nothing. Generator: `make_registry_sql_19_housing.py`. Intended rows: `intended-rows-19-housing.json`.
+- Next free number: 20.

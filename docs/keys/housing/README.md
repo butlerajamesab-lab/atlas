@@ -280,3 +280,48 @@ committed here. Rule kept from it: no real name is quoted as an example in code,
 
 The screen lists themselves hold names and are scratch: they are built by `make_screen_060.py` from the raw files at check
 time and are never placed or committed. The shared checker used was project files' `check_bundle.py` `98d03219`.
+
+### Code review on PR 181 (Codex, 2026-12-21): a check that was not run must not read as 0
+
+The finding was real. Builder 0.6.0 wrote all three kinds into total T30 whenever either new input was present, so a
+bundle built with the court file but without the exclusion extract carried "award recipient UEI on the exclusion list: 0"
+and "owner or agent name equal to an excluded firm: 0", and T29 carried `excluded_name_hits` as 0 names; a bundle with the
+extract but without the court file carried the court kind as 0. Neither check had run. That breaks the lane's own rule
+that unknown is never written as zero. No sealed bundle took that path: all 53 current housing bundles were built with
+both inputs.
+
+**Builder 0.6.1** (`export-format/tools/build_housing_bundle.py`, sha256 `89b491c4683ccd01...`; 0.6.0 is kept beside it as
+`build_housing_bundle_969e038e.py`, the builder Washington v4 and the 51 v3 slices name). With one of the two inputs
+read and the other not: T30 lists a kind only when its input was read and its rule says which input was not read; T29
+carries `excluded_name_hits` only when the extract was read; the input not read is a named gap (type `input_not_read`,
+flag raised); the synopsis and report 01 say so in a cited line, their headings name only what was read, and the
+synopsis's method line describes only the check that ran. In the per-property view 0.6.0 was already right: the
+exclusions cell says "not checked" without the extract, and the court cell is not written without the court file.
+
+**Proof on the real Washington inputs** (`exclusions-courts/scripts/prove_builder_061.py`, result
+`exclusions-courts/proof/builder-0.6.1-proof.json`; eight builds, nothing made up, the one-input cases made by taking the
+other input out of the input list):
+
+- Both inputs: 0.6.0 reproduces the sealed Washington v4 seal `298293e379823001...`. 0.6.1 writes the same 21 files; only
+  `manifest.json` differs, in `builder_sha256` and `builder_version` alone (and so `SHA256SUMS` and the seal note). Every
+  data file and report is byte for byte the same. The sealed bundles therefore stand as built, and are not rebuilt.
+- Neither input: the same, byte for byte apart from the builder fields; no total, gap or line of the new layer appears.
+- Courts only and exclusions only: 0.6.0 shows the defect (the absent kinds as 0); 0.6.1 leaves them out, keeps every kind
+  that was read at the same value, changes no other total, lists the one named gap, and passes 12 of 12 shared checks with
+  the flag `input_not_read` raised. The one-input bundles are test builds: never placed, never registered.
+
+The grader has no item for a one-input bundle yet, because no key describes one: both current keys require both inputs.
+The first key that allows a state to lack one of them must carry the item before that state is built (key first).
+
+### Where the superseded housing folders are (2026-12-21)
+
+Alexander, 2026-12-21 03:27 UTC: project files keep only the most current data. The backup thread removed the 53
+superseded housing folders (the 51 v2 slices, `us-housing-federal-2026-12-v2`, `wa-housing-2026-12-v3`) from project files
+at 06:30 UTC, after proving each of the 409 files in the bucket `luminari-project-archive` by size and ETag; nothing was
+deleted from the bucket (record: project files `storage-cleanup/SUPERSEDED-REMOVED-2026-12-21.tsv`). Two finished proof
+scripts read `export-format/bundles/wa-housing-2026-12-v3/bundle` from project files: `national/scripts/tamper_rollup_v3.py`
+(two of its twelve altered copies) and `exclusions-courts/scripts/compare_wa_v3_v4.py` (the carry-forward proof, which
+takes the folder as an argument). Their results are kept here. To run either again, restore that folder first from the
+bucket prefix `files/export-format/bundles/wa-housing-2026-12-v3/`.
+
+The registry record of this layer's rows is `docs/registry/sealed-bundle-registry/` file 19 (160 housing rows, 53 current).
