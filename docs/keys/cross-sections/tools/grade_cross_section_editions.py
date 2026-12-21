@@ -1,4 +1,4 @@
-"""Grades cross-section editions against US_CROSS_SECTION_EDITIONS_KEY v0.1 and its recount.
+"""Grades cross-section editions against US_CROSS_SECTION_EDITIONS_KEY (v0.2 restates the -04 wording of v0.1; numbers unchanged) and its recount.
 Independent of the builder: re-reads every source slice. Usage:
 python3 -I grade_cross_section_editions.py <key.json> <recount.json> <slices.json> <editions_parent_dir> <out.json>"""
 import collections, gzip, hashlib, json, os, re, subprocess, sys, zipfile
@@ -38,6 +38,12 @@ for sp, ed in sorted(key['editions'].items()):
     bad = sum(1 for x in rows if SRC[x['folder']].get(x['row']['spine_row_id']) != x['row'] or x['seal'] != SEAL[x['folder']])
     want = sum(1 for f, m in SRC.items() for v in m.values() if v['spine_id'] == sp)
     R['T07_rows_identical'] = bad == 0 and want == len(rows)
+    got_ids = collections.Counter((x['folder'], x['row']['spine_row_id']) for x in rows)
+    want_ids = collections.Counter((f, k) for f, m in SRC.items() for k, v in m.items() if v['spine_id'] == sp)
+    R['T10_each_source_row_once'] = got_ids == want_ids
+    vis = collections.Counter(x['row']['visibility'] for x in rows); lab = collections.Counter(x['row']['label'] for x in rows)
+    R['03_rows_recomputed'] = (len(rows), lab['official_id'], lab['shared_detail_not_identity']) == (r['totals']['counted_rows'], r['totals']['official_id_rows'], r['totals']['name_only_rows'])
+    R['04_visibility_recomputed'] = (vis['public'], vis['admin']) == (r['totals']['public_rows'], r['totals']['admin_rows'])
     joined = {(g['key_system'], g['key_value']) for g in cl + cs}
     name_only_keys = {(x['row']['key_system'], x['row']['key_value']) for x in rows if x['row']['label'] != 'official_id'}
     R['T01_name_only_never_joined'] = not (joined & name_only_keys) and all(x['row']['label'] == 'official_id' for x in rows if (x['row']['key_system'], x['row']['key_value']) in joined)

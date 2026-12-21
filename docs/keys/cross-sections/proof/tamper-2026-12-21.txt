@@ -3,3 +3,5 @@ edited_row_resealed (one carried row changed, SHA256SUMS rewritten to match) -> 
 cross_lane_dropped (cross_lane.json emptied)                                 -> FAIL sha256sum_c, 06_cross_lane
 row_dropped (one row removed, SHA256SUMS untouched)                          -> FAIL sha256sum_c, T07_rows_identical
 3 of 3 caught.
+duplicate_substituted (row 2 replaced by a copy of row 1, SHA256SUMS rewritten) -> FAIL T10_each_source_row_once, cover_seal
+  (T07 alone still passed on this copy, which is the gap Codex found on PR 176; T10 closes it.) 4 of 4 caught.
