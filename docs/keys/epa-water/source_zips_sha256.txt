@@ -1,0 +1,2 @@
+94df194dfbae07e18a5e448b984b1a3cd7fcc7bdcbd1cebffb9955e1fd4b0c5e  npdes_downloads.zip
+4d92d5f46b423742d5fd608257dc63ef666a832d9211199c28434cd8f41dccb0  SDWA_latest_downloads.zip

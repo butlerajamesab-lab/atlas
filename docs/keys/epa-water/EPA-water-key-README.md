@@ -1,0 +1,117 @@
+# Washington EPA water answer key (v0.2, supersedes v0.1)
+
+Written 2026-12-21, **before any builder code exists** (Alexander's rule: the key comes first).
+Lane: EPA water (discharge permits and drinking water). Washington is the proof set; every state
+follows with the same extract and recount, which already take the state as an argument.
+
+## Decided
+
+- 2026-12-21 10:06 UTC, Alexander (decision card): the first EPA set leads with water, meaning discharge
+  permits and drinking water.
+- 2026-12-21 08:59 UTC, Alexander (project chat): only the Recognition cards wait for tribal council
+  approval. "The rest of the tribal stuff should remain public view because it's to help people who are
+  in that lane." So v0.2 lists the systems and permits EPA marks as tribal, by ID and name as EPA's file
+  prints them. v0.1 had counted them and never listed them; that was this lane's reading of an earlier
+  decision and it was wrong against his later words.
+- 2026-12-21 09:13 UTC, Alexander (every lane): names a government document prints are not hidden. A water
+  system's administrative contact name is carried as EPA's file prints it. E-mail, phone, fax and street
+  address are still left out (lane choice, his to change).
+- 2026-12-21 09:55 UTC, Alexander (decision card, tribal health lane): list publicly; a finding about a
+  tribe's own program comes to him first. Applied here: which of the 143 Region 10 systems carry the
+  Unaddressed violations is **not in this key** and waits for his answer.
+- Lane rules: joins by official ID only (permit number, EPA registry ID, PWSID); no scores or rankings;
+  an unknown is never zero; system-side names from an official record are named, people harmed never;
+  v24 packet shape; merges wait for his word.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `WA_EPA_WATER_KEY_v0.2.json` | **The current key**: totals P01-P09 and D01-D09, references R01-R03, findings F01-F08, law and EPA's definitions (each with a word-for-word quote and its pinned file), gaps G01-G10, privacy rules, traps X01-X18, cover page, end condition. Its `changes_from_v0.1` section lists every change. Every v0.1 total is unchanged. |
+| `WA_EPA_WATER_KEY_v0.2_annex_region10_systems.tsv` | The 143 water systems under EPA Region 10 primacy, as EPA's file names them (ID, name, activity, type, owner type, population estimate). The key holds its sha256. |
+| `WA_EPA_WATER_KEY_v0.1.json` | The first key, kept unchanged. Superseded before any builder existed. |
+| `extract_state_inputs_v1.py` | Cuts one state's rows out of EPA's two dated bulk zips and writes a manifest with checksums. |
+| `epa_water_key_recount_v1.py` | Independent recount from the pinned extracts. Shares no code with any builder. Never reads the clock. |
+| `recount_v1_output.json` | Its output on the pinned inputs (every input's bytes and sha256 inside). Two runs were byte-identical. For v0.2 the recount gained four values (the listed permits and systems); the 64 earlier values are unchanged. |
+| `compare_key_to_recount_v1.py` | Compares a key with the recount, and checks every law quote, EPA definition and reference figure **the key states** against the pinned files. Result for v0.2: **129 of 129 items match**. Fifteen altered copies were each caught. |
+
+### Correction to the checker (2026-12-21, from automated review of pull request 183)
+
+The first checker reported 111 of 111 for v0.1, and two of its checks were weaker than that number said:
+
+1. It looked for law and definition sentences typed into the checker itself, not for what the key says.
+   A key that said "50 years" would still have passed.
+2. It compared drinking water rule counts without their rule codes. A count moved to another rule
+   would still have passed.
+
+Both are fixed: quotes and rule names are now read from the key. Under the fixed checker **v0.1 scores
+103 of 109**. The six misses are law and definition entries that paraphrase and offer no exact quote, so
+they cannot be checked. v0.2 gives every entry a word-for-word quote. Altered copies now caught include
+"5 years" changed to "50", version "0" changed to "99", a rule relabelled with the same count, a listed
+permit dropped or renamed, and a row removed from the systems list.
+| `pinned_inputs_sha256.txt` | sha256 of the 22 pinned inputs. |
+| `source_zips_sha256.txt` | sha256 of EPA's two bulk zips as downloaded 2026-12-21 (not stored: 362 MB and 558 MB). |
+
+How the key's values were set: typed from the recount's first run and from the Dec 21 first look taken
+through a different EPA service, then compared by the script. The key is the agreement to hold the
+builder to, not a second measurement.
+
+## How to check
+
+```
+python3 -I extract_state_inputs_v1.py WA npdes_downloads.zip SDWA_latest_downloads.zip pinned/WA
+python3 -I epa_water_key_recount_v1.py WA pinned/WA 2026-12-20 out.json
+python3 -I compare_key_to_recount_v1.py WA_EPA_WATER_KEY_v0.2.json out.json pinned     # needs poppler (pdftotext)
+```
+
+The pinned inputs are stored outside git (126 MB unzipped): project files `epa-lane/wa-2026-12-v1/inputs/`
+(the violations extract is gzipped there; its sha256 in `pinned_inputs_sha256.txt` is of the unzipped file).
+Check them against `pinned_inputs_sha256.txt`.
+
+## Pinned inputs (22)
+
+| Folder | Files | Where from |
+|---|---|---|
+| `WA/` | Washington rows of ICIS_PERMITS, ICIS_FACILITIES (file dated 2026-12-20); SDWA_PUB_WATER_SYSTEMS, SDWA_VIOLATIONS_ENFORCEMENT, SDWA_SERVICE_AREAS, SDWA_GEOGRAPHIC_AREAS, SDWA_PN_VIOLATION_ASSOC (2026 third quarter); SDWA_REF_CODE_VALUES whole; the extract manifest | echo.epa.gov/files/echodownloads (npdes_downloads.zip, SDWA_latest_downloads.zip) |
+| `law/` | 40 CFR 122.46, 122.6, 122.21, 141.203 (eCFR as of 2026-12-17); 33 U.S.C. 1342 and 42 U.S.C. 300g-3 (U.S. Code 2024 edition); WAC 173-220-180 | ecfr.gov, govinfo.gov, app.leg.wa.gov |
+| `dict/` | EPA's ICIS-NPDES and SDWA download summaries (field and code definitions) | echo.epa.gov/tools/data-downloads |
+| `ref/` | EPA's NPDES Permit Status Reports page and three FY 2025 backlog reports (state-issued, EPA-issued, tribal), based on ICIS data as of 2025-10-01 | www.epa.gov/npdes |
+
+## What the recount found that the key had to record
+
+- **277 of the 436 individual discharge permits in force are administratively continued** (63.5%), 68 of
+  them major facilities. 143 are five years or more past their end date; 52 are more than ten.
+  A continued permit is in effect and enforceable (40 CFR 122.6, WAC 173-220-180(5)). These are a record
+  of how long the terms have stood, not breaches (trap X05).
+- **EPA's own published report agrees in size.** As of 2025-10-01 EPA counted 268 of 382 state-issued
+  Washington permits backlogged (70.2%). The key keeps the two dates apart (trap X11).
+- **Two EPA services gave identical permit figures**, the dated bulk file and the live Envirofacts service.
+- **Version 0 is the current permit version.** Taking the highest version number gives 342 (trap X01).
+- **The drinking water first look did not carry into the key.** It came from Envirofacts, whose status
+  codes are undefined in EPA's pages and whose table holds 48,218 rows for Washington. The dated file holds
+  173,188 distinct violations and uses a status field EPA defines. One figure ties the two together:
+  Envirofacts' code O (26 violations, 13 systems) equals Addressed plus Unaddressed here.
+- **The violation file is not one row per violation.** It repeats a violation once per linked enforcement
+  action and holds 7,466 enforcement-only rows (traps X02, X03).
+- **8 health-based violations at 8 active systems are Unaddressed, 18 at 5 systems are Addressed.** For 7
+  of the 18, every linked formal action is dated before the violation's own period began. The key states
+  that as a fact about the record's links and gives no reason (trap X17).
+- **8,513 health-based violations on active systems are Archived**, which EPA defines as not Resolved and
+  more than five years old. Not the same as resolved (trap X15).
+- **Systems under EPA Region 10 primacy: 143, all primacy type Tribal.** EPA's owner type is Native
+  American for 108 of them; 35 are private, federal, local or state owned, so the key never calls all 143
+  "tribal systems". All 143 are listed in the annex. 35 Unaddressed health-based violations stand at 16
+  active systems in EPA's own record (F08, public as counts). Which systems is not in the key (gap G09).
+- **Nine continued permits sit at tribal facility type, all EPA-issued**, end dates from 2014 to 2026. They
+  are listed in the key by permit number and name. A continued permit is in effect and enforceable
+  (40 CFR 122.6(b)); reissuing these is EPA's duty.
+- **One law reading is not pinned.** 42 U.S.C. 300g-3(a)(2) speaks of a period in which "a State" lacks
+  primary enforcement responsibility. That EPA acts under that paragraph for systems in Indian country is
+  not pinned to an EPA source, so the key quotes the text and asserts nothing more (gap G10).
+- **Four WA-numbered individual permits sit in Oregon** in EPA's facility file (trap X12).
+
+## Not checked (named gaps)
+
+Ecology's PARIS (G01); application dates, so timeliness of renewals (G02); whether public notice was
+given (G03); Washington Health's Sentry (G05); monitoring reports and enforcement under the permits (G06);
+which Region 10 systems carry the Unaddressed violations (G09); the Indian country reading of 300g-3 (G10).
