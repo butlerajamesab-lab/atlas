@@ -1,14 +1,23 @@
 """Grades cross-section editions against US_CROSS_SECTION_EDITIONS_KEY (v0.2 restates the -04 wording of v0.1; numbers unchanged;
 v0.3 adds -09 readings, -10 carry-forward, -11 supersedes, T08 roll-up on the cover, T12 words) and its recount.
-Independent of the builder: re-reads every source slice and, for -10, the sealed earlier editions. Usage:
-python3 -I grade_cross_section_editions.py <key.json> <recount.json> <slices.json> <editions_parent_dir> <out.json> [<earlier editions parent dir>]"""
-import collections, gzip, hashlib, json, os, re, subprocess, sys, zipfile
+Independent of the builder: re-reads every source slice and, for -10, the sealed earlier editions.
+Key v0.4 adds -12 to -15 and T13 to T18 (the name index): the index is recomputed here from the slices' own
+spine rows and records, compared line by line with the sealed index, then looked for in the PDFs and the spreadsheets.
+Usage:
+python3 -I grade_cross_section_editions.py <key.json> <recount.json> <slices.json> <editions_parent_dir> <out.json> [<earlier editions parent dir> [<name-index-fields.json> [<spine> ...]]]"""
+import collections, csv, glob, gzip, hashlib, io, json, os, re, subprocess, sys, zipfile
+csv.field_size_limit(10 ** 9)
 B = '/mnt/project-files/export-format/bundles'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 BAN = re.compile(r'\b(score|scores|confidence|grade|rank|ranked|ranking|risk|likelihood|probability)\b', re.I)
 key, rc, SL, root, outp = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])), json.load(open(sys.argv[3])), sys.argv[4], sys.argv[5]
 prev_root = sys.argv[6] if len(sys.argv) > 6 else None
 V3 = 'supersedes_editions' in key  # key v0.3 and later
+V4 = 'name_index_fields' in key    # key v0.4 and later
+ONLY = set(sys.argv[8:])
+if V4:
+    FM = json.load(open(sys.argv[7])); OWN = set(FM['own_record_key_systems'])
+    assert sha(open(sys.argv[7], 'rb').read()) == key['name_index_fields']['sha256'], 'field list is not the one the key pins'
 BAN12 = re.compile(r'\b(overdue|breach\w*|violat\w*|wrongdoing|illegal\w*|corrupt\w*|brib\w*)\b', re.I)
 def slice_rows(s):
     d = f"{B}/{s['folder']}"
@@ -20,9 +29,32 @@ def slice_rows(s):
     assert dict((l.split('  ', 1)[1], l.split('  ', 1)[0]) for l in sums.decode().splitlines())['data/spine.json'] == sha(b), s['folder']
     return {r['spine_row_id']: r for r in json.loads(b)}
 SRC = {s['folder']: slice_rows(s) for s in SL['slices']}
+def slice_records(s):
+    d = f"{B}/{s['folder']}"
+    if os.path.isdir(d + '/bundle/data'):
+        sums = open(d + '/bundle/SHA256SUMS', 'rb').read(); b = open(d + '/bundle/data/records_spine.json', 'rb').read()
+    else:
+        z = zipfile.ZipFile(d + '/bundle.zip'); sums = z.read('SHA256SUMS'); b = z.read('data/records_spine.json')
+    assert sha(sums) == s['seal'] and dict((l.split('  ', 1)[1], l.split('  ', 1)[0]) for l in sums.decode().splitlines())['data/records_spine.json'] == sha(b), s['folder']
+    rs = json.loads(b); it = rs if isinstance(rs, list) else rs.get('records', list(rs.values()))
+    return {r['record_id']: r for r in it}
+EXP = collections.defaultdict(dict); NONP = collections.Counter()   # the name index as this grader derives it
+if V4:
+    for s in SL['slices']:
+        rec = None
+        for rid, r in SRC[s['folder']].items():
+            if ONLY and r['spine_id'] not in ONLY: continue
+            if r['visibility'] != 'public' or r['label'] != 'official_id': continue
+            if r['key_system'] in OWN and not r.get('name_as_listed'): NONP[r['spine_id']] += 1; continue
+            if rec is None: rec = slice_records(s)
+            x = rec[r['record_id']]; m = FM['streams'][x['stream']]; f = x['fields']
+            det = [[l, fd, kd, f[fd] if isinstance(f[fd], str) else json.dumps(f[fd])] for l, fd, kd in m['print'] if f.get(fd) not in (None, '')] + [['CMS flag', fd, 'pdf', 'Y'] for fd in m['flags'] if f.get(fd) == 'Y']
+            EXP[r['spine_id']][(s['folder'], rid)] = {'row': r, 'details': det, 'src': {nf: f[nf] for nf in m['name_fields'] if f.get(nf)}, 'stream': x['stream'], 'lane': s['lane'], 'jurisdiction': s['jurisdiction']}
 res = {}
-def pdftext(p): return subprocess.run(['pdftotext', '-raw', p, '-'], capture_output=True, text=True).stdout
+FOOT = re.compile(r'^Draft, not a notice\..*page \d+ of \d+\s*$', re.M)
+def pdftext(p): return FOOT.sub('', subprocess.run(['pdftotext', '-raw', p, '-'], capture_output=True, text=True).stdout)
 for sp, ed in sorted(key['editions'].items()):
+    if ONLY and sp not in ONLY: continue
     d = f'{root}/{ed}/bundle'; R = {}; r = rc['spines'][sp]
     sums = open(d + '/SHA256SUMS', 'rb').read(); seal = sha(sums)
     R['sha256sum_c'] = all(sha(open(f'{d}/{l.split("  ",1)[1]}', 'rb').read()) == l.split('  ', 1)[0] for l in sums.decode().splitlines())
@@ -54,13 +86,19 @@ for sp, ed in sorted(key['editions'].items()):
     R['T03_no_same_lane_cross'] = all(len(g['lanes']) > 1 for g in cl)
     R['T04_ordered_by_key'] = [(g['key_system'], g['key_value']) for g in cs] == sorted((g['key_system'], g['key_value']) for g in cs)
     pub = pdftext(f'{root}/{ed}/{ed}-public.pdf'); adm = pdftext(f'{root}/{ed}/{ed}-admin.pdf')
+    pub_main, adm_main = pub, adm
+    vol_files = sorted(glob.glob(f'{root}/{ed}/{ed}-names-*-of-*.pdf')) if V4 else []
+    vol_text = ''.join(pdftext(v) for v in vol_files)
+    pub, adm = pub + vol_text, adm + vol_text     # the name volumes hold public rows only and belong to both editions
+    IDX = [json.loads(l) for l in gzip.open(d + '/data/name_index.jsonl.gz', 'rt', encoding='utf-8')] if V4 else []
+    src_text = {dd[3] for x in IDX for dd in x['details']} | {v for x in IDX for v in x['source_name_fields'].values()}
     RD = json.load(open(d + '/data/readings.json')) if os.path.exists(d + '/data/readings.json') else []
     RDN = [''.join(x['text'].split()) for x in RD]
-    names = sorted({x['row'].get('name_as_listed') or '' for x in rows} | {x['entity_name_as_listed'] or '' for x in rows} | {x['row']['key_value'] for x in rows}, key=len, reverse=True)
+    names = sorted({x['row'].get('name_as_listed') or '' for x in rows} | {x['entity_name_as_listed'] or '' for x in rows} | {x['row']['key_value'] for x in rows} | src_text, key=len, reverse=True)
     def strip_names(txt):
         f = ' '.join(txt.split())
         for nm in names:
-            if nm and BAN.search(nm): f = f.replace(' '.join(nm.split()), ' ')
+            if nm and (BAN.search(nm) or BAN12.search(nm)): f = f.replace(' '.join(nm.split()), ' ')
         for x in RD: f = f.replace(' '.join(x['text'].split()), ' ')  # key v0.3.1 T04: a sealed slice reading (-09) is not scanned
         return f
     hits = BAN.findall(strip_names(pub)) + BAN.findall(strip_names(adm))
@@ -72,7 +110,7 @@ for sp, ed in sorted(key['editions'].items()):
     ns = lambda s: ''.join(s.split())  # pdftotext can drop or add a space inside a cell; compare without spaces
     NP, NA = ns(pub), ns(adm)
     R['08_law_in_pdfs'] = all(flat(l['quote'])[:60] in FP and flat(l['quote'])[:60] in FA for l in law) if law else ('No rule is claimed' in FP)
-    pub_names = {(x['row'].get('name_as_listed') or '') for x in rows if x['row']['visibility'] == 'public'} | {(x['entity_name_as_listed'] or '') for x in rows}
+    pub_names = {(x['row'].get('name_as_listed') or '') for x in rows if x['row']['visibility'] == 'public'} | {(x['entity_name_as_listed'] or '') for x in rows} | src_text
     admin_only = {(x['row'].get('name_as_listed') or x['row']['key_value']) for x in rows if x['row']['visibility'] == 'admin'} - pub_names
     pub_blob = '\n'.join(' '.join(p.split()) for p in pub_names if p)
     found = [s for s in admin_only if len(s) >= 8 and ns(s) in NP]
@@ -119,6 +157,107 @@ for sp, ed in sorted(key['editions'].items()):
         hits12 = BAN12.findall(strip12(pub)) + BAN12.findall(strip12(adm))
         R['T12_no_blame_words'] = not hits12
         if hits12: hits = hits + hits12
+    if V4:
+        item = lambda n_: next(i for i in key['items'] if i['edition'] == ed and i['id'].endswith(n_))
+        exp = EXP[sp]; want_n = item('-12')['names']; want_s = item('-13')['sections']; nsum = json.load(open(d + '/data/name_index_summary.json'))
+        # -12, T14, T15: the sealed index is exactly the public party rows, each once, values equal to the slice's record
+        got = collections.Counter((x['folder'], x['spine_row_id']) for x in IDX)
+        same = lambda x, e: all(x[k] == e['row'][k] for k in ('key_system', 'key_value', 'entity_id')) and x['name_as_listed'] == (e['row'].get('name_as_listed') or '') \
+            and x['details'] == e['details'] and x['source_name_fields'] == e['src'] and x['stream'] == e['stream'] and x['lane'] == e['lane'] and x['jurisdiction'] == e['jurisdiction']
+        R['12_index_is_the_public_party_rows'] = got == collections.Counter(exp.keys()) and all(same(x, exp[(x['folder'], x['spine_row_id'])]) for x in IDX if (x['folder'], x['spine_row_id']) in exp)
+        line = lambda f, rid: f'{f}|{rid}'
+        mine = {'party_rows': len(exp), 'non_party_rows': NONP[sp], 'detail_values': sum(len(e['details']) for e in exp.values()),
+                'party_rows_sha256': sha('\n'.join(sorted(line(*k) for k in exp)).encode()),
+                'details_sha256': sha('\n'.join(sorted(line(*k) + '|' + '|'.join(f'{dd[1]}={dd[3]}' for dd in e['details']) for k, e in exp.items())).encode())}
+        R['12_counts_equal_key'] = all((want_n.get(k) or 0) == v for k, v in mine.items() if not k.endswith('sha256')) and (not exp or all(want_n[k] == v for k, v in mine.items() if k.endswith('sha256'))) \
+            and nsum['party_rows'] == mine['party_rows'] and nsum['non_party_rows'] == mine['non_party_rows'] and nsum['detail_values'] == mine['detail_values']
+        R['T14_no_admin_row_in_index'] = all(SRC[x['folder']][x['spine_row_id']]['visibility'] == 'public' and SRC[x['folder']][x['spine_row_id']]['label'] == 'official_id' for x in IDX)
+        # -13, T13: sections and order, recomputed
+        byid = collections.defaultdict(set)
+        for e in exp.values():
+            if e['row']['key_system'] not in OWN: byid[(e['row']['key_system'], e['row']['key_value'])].add(e['row'].get('name_as_listed') or '')
+        secof = lambda x: 'B' if x['key_system'] in OWN else ('A' if any(byid.get((x['key_system'], x['key_value']), ())) else 'C')
+        R['13_sections'] = all(x['section'] == secof(x) for x in IDX)
+        ents = []
+        for x in IDX:
+            k = (x['section'], x['key_system'], x['key_value']) if x['section'] != 'B' else ('B', x['folder'], x['spine_row_id'])
+            if ents and ents[-1][0] == k: ents[-1][1].append(x)
+            else: ents.append((k, [x]))
+        A = [e for e in ents if e[0][0] == 'A']; Bs = [e for e in ents if e[0][0] == 'B']; C = [e for e in ents if e[0][0] == 'C']
+        first = lambda k: min(((nm_.casefold(), nm_) for nm_ in byid.get((k[1], k[2]), ()) if nm_), default=('', ''))   # an entry the slices do not support must fail the checks, not stop the grader
+        okA = [(first(k), (k[1], k[2])) for k, _ in A]; okB = [(v[0]['lane'], v[0]['jurisdiction'], v[0]['entity_id'], v[0]['folder'], v[0]['spine_row_id']) for _, v in Bs]; okC = [(k[1], k[2]) for k, _ in C]
+        R['13_order'] = okA == sorted(okA) and okB == sorted(okB) and okC == sorted(okC) and [e[0][0] for e in ents] == ['A'] * len(A) + ['B'] * len(Bs) + ['C'] * len(C) \
+            and len({k for k, _ in ents}) == len(ents)
+        idl = lambda E_: sha('\n'.join(sorted(f'{k[1]}:{k[2]}' for k, _ in E_)).encode())
+        R['13_counts_equal_key'] = (len(A), sum(len(v) for _, v in A), len(Bs), len(C), sum(len(v) for _, v in C)) == tuple((want_s.get(k) or 0) for k in ('section_A_ids', 'section_A_rows', 'section_B_rows', 'section_C_ids', 'section_C_rows')) \
+            and (not exp or (idl(A), idl(C)) == (want_s['section_A_ids_sha256'], want_s['section_C_ids_sha256']))
+        R['T13_section_B_one_line_per_row'] = all(len(v) == 1 for _, v in Bs)
+        # -14, T15, T16: every entry is printed, in order, with its names before its ID and its values after it.
+        # Each check reads that entry's own text only: the heading is the text that ends at the entry's ID, exactly as long as
+        # the entry's own names, and the values are read from the ID to the start of the next entry's heading (review of PR 187).
+        def walk(text):
+            N_ = ns(text); pos = []; toks = []; cur = 0; missing = 0
+            for k, v in ents:
+                tok = ns(f"[{v[0]['key_system']}:{v[0]['key_value']}]"); i = N_.find(tok, cur); toks.append(tok)
+                if i < 0: missing += 1; pos.append(None); continue
+                pos.append(i); cur = i + len(tok)
+            heads = []
+            for k, v in ents:
+                nm_ = sorted({x['name_as_listed'] for x in v if x['name_as_listed']})
+                if k[0] == 'B': hb = [ns(v[0]['name_as_listed']), ns('named in the record of'), ns(v[0]['entity_name_as_listed'] or '(no name in slice)')]; hl = sum(map(len, hb))
+                elif nm_: hb = [ns(t) for t in nm_]; hl = sum(map(len, hb)) + len(hb) - 1     # the names of one ID are printed with one mark between them
+                else: hb = [ns('the rows list no name for this ID')]; hl = len(hb[0])
+                heads.append((hb, hl, bool(nm_)))
+            nxt = [None] * len(ents); j = None
+            for n_ in range(len(ents) - 1, -1, -1):
+                nxt[n_] = j
+                if pos[n_] is not None: j = n_
+            bad = 0
+            for n_, (k, v) in enumerate(ents):
+                if pos[n_] is None: continue
+                hb, hl, named = heads[n_]; a0 = pos[n_] + len(toks[n_])
+                want_a = {ns(dd[1] if dd[0] == 'CMS flag' else dd[3]) for x in v for dd in x['details'] if dd[2] == 'pdf'}
+                if k[0] != 'B': want_a |= {ns(x['entity_name_as_listed'] or '') for x in v}     # Sections A and C list each facility under the ID
+                if not named: want_a |= {ns(val) for x in v for val in x['source_name_fields'].values()}
+                if nxt[n_] is not None: end = pos[nxt[n_]] - heads[nxt[n_]][1]
+                else:   # the last entry: no later heading bounds it, so read no further than its own text can run
+                    end = a0 + 2 * sum(len(ns(' '.join(str(c) for dd in x['details'] for c in dd))) + len(ns(x['entity_name_as_listed'] or '')) + len(ns(' '.join(x['source_name_fields'].values()))) + 80 for x in v)
+                before = N_[max(0, pos[n_] - hl):pos[n_]]; after = N_[a0:max(a0, end)]
+                if not all(t in before for t in hb) or not all(t in after for t in want_a): bad += 1
+            return missing, bad
+        if IDX:
+            wp = walk(pub); wa = walk(adm) if not vol_files else wp
+            R['14_every_entry_printed'] = wp == (0, 0) and wa == (0, 0)
+            leg_ok = all(ns(fd) in ns(t_) for t_ in (pub_main, adm_main) for st, m in nsum['legend'].items() for l, fd, kd in m['labels']) \
+                and all(ns(v_) in ns(t_) for t_ in (pub_main, adm_main) for m in nsum['legend'].values() for vals in m['printed_once'].values() for v_ in vals)
+            R['14_legend_and_words'] = leg_ok and all('not a finding against anyone' in ' '.join(t_.split()) for t_ in (pub_main, adm_main)) \
+                and all(ns(os.path.basename(v_)) in ns(t_) for v_ in vol_files for t_ in (pub_main, adm_main))
+            # -15: the spreadsheets
+            def read_csv(kind):
+                p_ = f'{root}/{ed}/{ed}-names-{kind}.csv'
+                raw = open(p_, 'rb').read() if os.path.exists(p_) else zipfile.ZipFile(p_ + '.zip').read(f'{ed}-names-{kind}.csv')
+                return list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'), newline='')))
+            cp, ca = read_csv('public'), read_csv('admin')
+            def row_ok(c, x):
+                dd = {a[0]: a[3] for a in x['details'] if a[0] != 'CMS flag'}
+                return c['section'] == x['section'] and c['name_as_listed'] == x['name_as_listed'] and c['key_system'] == x['key_system'] and c['key_value'] == x['key_value'] and c['facility_id'] == x['entity_id'] \
+                    and c['jurisdiction'] == x['jurisdiction'] and c['visibility'] == 'public' and all(c.get(l) == v_ for l, v_ in dd.items()) and sum(1 for l in c if l in dd or (c[l] and l not in FIXED)) == len(dd) \
+                    and c['cms_flags_y'] == '; '.join(a[1] for a in x['details'] if a[0] == 'CMS flag')
+            FIXED = {'section', 'name_as_listed', 'key_system', 'key_value', 'lane', 'jurisdiction', 'facility_id', 'facility_name_as_listed', 'record_stream', 'cms_flags_y', 'source_name_fields', 'visibility', 'visibility_reason', 'slice_folder', 'spine_row_id'}
+            by = {(x['folder'], x['spine_row_id']): x for x in IDX}
+            R['15_public_spreadsheet'] = len(cp) == len(IDX) and collections.Counter((c['slice_folder'], c['spine_row_id']) for c in cp) == got and all(row_ok(c, by[(c['slice_folder'], c['spine_row_id'])]) for c in cp)
+            adm_rows = {(x['folder'], x['row']['spine_row_id']): x['row'] for x in rows if x['row']['visibility'] == 'admin'}
+            ca_pub = [c for c in ca if c['visibility'] == 'public']; ca_adm = [c for c in ca if c['visibility'] == 'admin']
+            R['15_admin_spreadsheet'] = len(ca_pub) == len(IDX) and collections.Counter((c['slice_folder'], c['spine_row_id']) for c in ca_pub) == got \
+                and all(row_ok(c, by[(c['slice_folder'], c['spine_row_id'])]) for c in ca_pub) \
+                and collections.Counter((c['slice_folder'], c['spine_row_id']) for c in ca_adm) == collections.Counter(adm_rows.keys()) \
+                and all(c['name_as_listed'] == (adm_rows[(c['slice_folder'], c['spine_row_id'])].get('name_as_listed') or '') and c['section'] == 'admin' for c in ca_adm)
+            R['T14_public_spreadsheet_has_no_admin_row'] = not any((c['slice_folder'], c['spine_row_id']) in adm_rows for c in cp)
+        else:
+            R['14_empty_index_says_why'] = all('names a party' in ' '.join(t_.split()) and 'does not mean no one is involved' in ' '.join(t_.split()).lower() for t_ in (pub_main, adm_main)) and not vol_files
+            R['15_no_spreadsheet_for_an_empty_index'] = not glob.glob(f'{root}/{ed}/{ed}-names-*')
+        if sp == 'ownership': R['T17_board_gap_named'] = all('Form 990' in ' '.join(t_.split()) and 'not a finding that there are none' in ' '.join(t_.split()) for t_ in (pub_main, adm_main))
+        R['T18_streams_are_listed_ones'] = all(x['stream'] in FM['streams'] for x in IDX)
     res[ed] = {'seal': seal, 'checks': R, 'pass': all(R.values()), 'leaks_first': leaks[:5], 'admin_missing_first': miss[:5] if 'miss' in dir() else [], 'score_hits': hits[:5]}
     print(ed, 'PASS' if all(R.values()) else 'FAIL', [k for k, v in R.items() if not v])
 json.dump(res, open(outp, 'w'), indent=1, sort_keys=True)
