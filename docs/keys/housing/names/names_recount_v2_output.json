@@ -1,0 +1,2862 @@
+{
+ "recount": "housing names layer v2",
+ "county_fips": "53033",
+ "attorney_general_file": "bb1df3c210fe0d0e68ce674de33239c8e996fb35109e3d51982fc3c2c99a4337",
+ "screen_list_and_shared_name_strings": {
+  "attorney_general_tenant_category": "MHU Use Only - MH Tenant",
+  "rows_in_that_category": 138,
+  "distinct_names_in_it": 19,
+  "of_which_also_the_business_in_a_carried_category": 8,
+  "names_found_only_there": 11,
+  "names_found_only_there_sha256_16": "e99687694f8a492a",
+  "strings_a_names_source_also_publishes": {
+   "value": 1,
+   "by_source": {
+    "king_county_deed_parties_named": 0,
+    "king_county_attention_lines": 0,
+    "seattle_registered_property_contacts": 1,
+    "hud_individuals": 0,
+    "sam_hud_excluded_individuals": 0,
+    "federal_court_named_defendants": 0
+   },
+   "seattle_registrations_with_such_a_contact_name": 1
+  },
+  "screen_strings_inside_a_name_a_names_source_publishes": {
+   "rule": "case ignored and runs of spaces read as one, the string occurs anywhere inside a name the source publishes: as whole words, or only as part of a longer word (another name). The shared name check reads the same way, so each of these is an occurrence it must set aside by the field it is in.",
+   "sources_read": [
+    "federal_court_named_defendants",
+    "hud_individuals",
+    "king_county_attention_lines",
+    "king_county_deed_parties_named",
+    "sam_hud_excluded_individuals",
+    "seattle_registered_property_contacts"
+   ],
+   "attorney_general_tenant_category": {
+    "strings": 11,
+    "inside_a_name": 1,
+    "as_whole_words": 1,
+    "only_inside_a_longer_word": 0,
+    "by_source": {
+     "king_county_deed_parties_named": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     },
+     "king_county_attention_lines": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     },
+     "seattle_registered_property_contacts": {
+      "as_whole_words": 1,
+      "only_inside_a_longer_word": 0
+     },
+     "hud_individuals": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     },
+     "sam_hud_excluded_individuals": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     },
+     "federal_court_named_defendants": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     }
+    }
+   },
+   "federal_court_refused_first_listed_names": {
+    "state": "WA",
+    "refused_first_listed_fields": {
+     "defendant_of_2_or_more_tokens_and_8_or_more_characters": 66,
+     "defendant_shorter": 117,
+     "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 17,
+     "plaintiff_shorter": 334
+    },
+    "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 82,
+    "of_which_first_listed_defendants_the_court_rule_names": 2,
+    "named_defendant_name_keys": 22,
+    "strings": 80,
+    "inside_a_name": 4,
+    "as_whole_words": 1,
+    "only_inside_a_longer_word": 3,
+    "inside_a_name_by_side": {
+     "plaintiff": 0,
+     "defendant": 4
+    },
+    "as_whole_words_by_side": {
+     "plaintiff": 0,
+     "defendant": 1
+    },
+    "by_source": {
+     "king_county_deed_parties_named": {
+      "as_whole_words": 1,
+      "only_inside_a_longer_word": 2
+     },
+     "king_county_attention_lines": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     },
+     "seattle_registered_property_contacts": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 1
+     },
+     "hud_individuals": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     },
+     "sam_hud_excluded_individuals": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     },
+     "federal_court_named_defendants": {
+      "as_whole_words": 0,
+      "only_inside_a_longer_word": 0
+     }
+    }
+   }
+  },
+  "rule": "for strings_a_names_source_also_publishes, a name string counts where it occurs as whole words, case ignored, inside a name the source publishes"
+ },
+ "sources": {
+  "king_county": {
+   "Apartment Complex": "e289d91a4de7ed198efeaa3a150512e6a89fdb1e63bbc767ec2181c4a441fce6",
+   "Parcel": "e9d15472bdf9d6bb4a93ad583831652c2d93e9ec7972bb965e383a40161ec94e",
+   "Real Property Account": "75ff1923ebc8ca293d3769a304f660ec3764b02bbcd701bb19eb9c661235ab93",
+   "Real Property Sales": "19e4fd179fc83e054f4e54ee9db7eae3d4edf4dd77900ffb1e7f2f12c6ebcdb3",
+   "Lookup": "c55dd89ca4781cdb2657f752d87eb3838ff0745a4b9de5b2be11d9060e938c82"
+  },
+  "hud_mf_properties": "183f0955e6851719b0ff423d850c5be12c46264f2e25971e5f313401e5b5021c",
+  "seattle_rrio": "a3f48a094dcdabb26a86c924a8fc537dfb3c48e9b51455590049806851d26143",
+  "sam_exclusions_zip": "a9e8eabc3a0905c4ed6d850e8fd863c13b8a7b3814db521a5e32e1000ddf8ced",
+  "fjc_443": "133e41ded52c389854f73c4cf9813e93d169937bdd58456a6404d98d6ed0ff8b"
+ },
+ "king_county_deeds": {
+  "roster_sale_rows": 34383,
+  "roster_sales": 31723,
+  "party_entries": {
+   "organization": 30379,
+   "person_or_unrecognized_organization": 55566,
+   "trust": 1909,
+   "estate": 98
+  },
+  "non_organization_entries": 57573,
+  "named": {
+   "value": 48640,
+   "by_clause": {
+    "a_mobile_home_park_parcel": 999,
+    "b_sale_in_or_after_year_built": 46655,
+    "c_sale_principal_use_apartments": 401,
+    "d_buyer_on_last_deed_record_before_year_built": 585
+   },
+   "by_kind": {
+    "person_or_unrecognized_organization": 46877,
+    "trust": 1686,
+    "estate": 77
+   },
+   "buyers": 21606,
+   "sellers": 27034,
+   "distinct_name_keys": 24303,
+   "distinct_buyer_name_keys": 13869,
+   "distinct_seller_name_keys": 17137,
+   "name_keys_sha256_16": "4e17cf10cbf79c29",
+   "shapes_of_person_or_unrecognized_organization": {
+    "entries": 46877,
+    "one_word": 3416,
+    "with_a_digit": 308,
+    "with_an_ampersand": 238,
+    "reading": "one_word: the name is one token; with_a_digit: any digit in the name; with_an_ampersand: an & in the name. Counts of entries; an entry can be in more than one"
+   }
+  },
+  "counted_not_named": {
+   "value": 8933,
+   "by_kind": {
+    "person_or_unrecognized_organization": 8689,
+    "trust": 223,
+    "estate": 21
+   },
+   "buyers": 3330,
+   "sellers": 5603,
+   "of_which_the_sale_principal_use_reads_residential": 3165
+  },
+  "rows": {
+   "rows_with_every_party_shown": 30016,
+   "rows_with_a_party_counted_not_named": 4367
+  },
+  "sale_rows_with_a_named_party": 21446,
+  "named_by_decade_of_document_date": {
+   "1960s": 4,
+   "1970s": 25,
+   "1980s": 2546,
+   "1990s": 17573,
+   "2000s": 15434,
+   "2010s": 8526,
+   "2020s": 4532
+  },
+  "named_cut_at_50_characters_rows": 908,
+  "last_deed_records_before_year_built": 2002,
+  "latest_buyer_people_on_two_or_more_parcels": {
+   "value": 276,
+   "parcels": 669,
+   "names_on_one_parcel_only": 2174,
+   "by_group_size": {
+    "2 to 4": 253,
+    "25 or more": 2,
+    "10 to 24": 5,
+    "5 to 9": 16
+   },
+   "names_sha256_16": "e74ffdb0a89bce15",
+   "group_members_sha256_16": "8dc5d2c11bd5c3a3"
+  },
+  "complexes_under_5_units": {
+   "value": 1208,
+   "with_a_name": 1045,
+   "blank": 163,
+   "parcels_with_a_name_sha256_16": "7ff26ad74052c460"
+  },
+  "latest_deed_record": {
+   "parcels": 8518,
+   "buyer_shown": 8517,
+   "buyer_shown_in_full": 8517,
+   "buyer_blank": 1,
+   "names_on_two_or_more_parcels": 823,
+   "parcels_in_those_groups": 2298,
+   "group_names_sha256_16": "dac15385d8aee136"
+  },
+  "named_sellers_on_distress_marked_sales": {
+   "value": 248,
+   "by_kind": {
+    "person_or_unrecognized_organization": 235,
+    "trust": 9,
+    "estate": 4
+   },
+   "sales": 192,
+   "by_parcel": {
+    "complex_of_5_or_more_units": 200,
+    "complex_under_5_units": 44,
+    "mobile_home_park_parcel": 4
+   },
+   "named_buyers_on_those_marks": 260,
+   "marks": "sale warnings 13, 14, 23, 60 or sale reason 4 (key v0.6, finding on distress sales)"
+  }
+ },
+ "king_county_attention_lines": {
+  "file_member": "EXTR_RPAcct_NoName.csv",
+  "roster_account_rows": 9514,
+  "rows_with_an_attention_line": 1490,
+  "rows_blank": 8024,
+  "parcels_with_an_attention_line": 1412,
+  "distinct_line_keys": 596,
+  "line_keys_sha256_16": "ef680b61a3b8c57f",
+  "by_lead": {
+   "begins_care_of": 861,
+   "other": 560,
+   "begins_attn": 69
+  }
+ },
+ "seattle_property_contacts": {
+  "registrations": 29920,
+  "with_a_contact_name": 28829,
+  "blank": 1091,
+  "distinct_name_keys": 15660,
+  "name_keys_sha256_16": "0ab54b0575aab61c",
+  "names_on_two_or_more_registrations": 2635,
+  "registrations_under_those_names": 15804,
+  "with_a_contact_name_by_status": {
+   "Active Registration": 28829
+  }
+ },
+ "hud_individuals": {
+  "all_states": {
+   "owner": {
+    "properties_with_an_individual": 81,
+    "of_which_beside_an_organization": 57,
+    "of_which_individual_only": 24,
+    "with_a_title": 24,
+    "without_a_participant_id": 0
+   },
+   "management_agent": {
+    "properties_with_an_individual": 96,
+    "of_which_beside_an_organization": 47,
+    "of_which_individual_only": 49,
+    "with_a_title": 23,
+    "without_a_participant_id": 0
+   }
+  },
+  "by_state": {
+   "AK": {
+    "properties": 75,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "AL": {
+    "properties": 399,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 2,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "7ee5c8d2bbf3aa60"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "AR": {
+    "properties": 341,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "AZ": {
+    "properties": 202,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 3,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "b46a3c4e2bbc59e9"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "CA": {
+    "properties": 1788,
+    "owner": {
+     "properties_with_an_individual": 18,
+     "of_which_beside_an_organization": 11,
+     "of_which_individual_only": 7,
+     "with_a_title": 2,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 11,
+     "participant_and_name_sha256_16": "027bf0a2fbfe63dd"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 8,
+     "of_which_beside_an_organization": 6,
+     "of_which_individual_only": 2,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "261e4b4ba7952841"
+    },
+    "distinct_participant_ids_both_sides": 11
+   },
+   "CO": {
+    "properties": 343,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "905831baf757c34a"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "905831baf757c34a"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "CT": {
+    "properties": 409,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 2,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "dcbec2cba30e32c6"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 2,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "dcbec2cba30e32c6"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "DC": {
+    "properties": 100,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "DE": {
+    "properties": 126,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "FL": {
+    "properties": 688,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 1,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "7f0d0e2aad3ec7a0"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "GA": {
+    "properties": 624,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 2,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "2ee56577a4e8f15c"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "GU": {
+    "properties": 1,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "HI": {
+    "properties": 105,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "IA": {
+    "properties": 259,
+    "owner": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "6344341998279f6e"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "ad4893744e79cd6d"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "ID": {
+    "properties": 131,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "faa6dbc30eb7ab63"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "b96675483b247116"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "IL": {
+    "properties": 936,
+    "owner": {
+     "properties_with_an_individual": 8,
+     "of_which_beside_an_organization": 5,
+     "of_which_individual_only": 3,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 6,
+     "participant_and_name_sha256_16": "4e786d66e7cbe4d0"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 8,
+     "of_which_beside_an_organization": 4,
+     "of_which_individual_only": 4,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 6,
+     "participant_and_name_sha256_16": "81a01256bc5fa4b6"
+    },
+    "distinct_participant_ids_both_sides": 9
+   },
+   "IN": {
+    "properties": 491,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "b84f36bec9fe3ae0"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 1,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "79979b68561838ee"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "KS": {
+    "properties": 274,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "6a9a0a6c7bfeb01d"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 3,
+     "of_which_individual_only": 0,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "3a98d254bf41c9e3"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "KY": {
+    "properties": 484,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 2,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "bd8bd2f31013678b"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "LA": {
+    "properties": 339,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "f85067d3191ee1ac"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "MA": {
+    "properties": 874,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "MD": {
+    "properties": 500,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "488a40fac3b25151"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "ME": {
+    "properties": 293,
+    "owner": {
+     "properties_with_an_individual": 12,
+     "of_which_beside_an_organization": 11,
+     "of_which_individual_only": 1,
+     "with_a_title": 10,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 5,
+     "participant_and_name_sha256_16": "35e9ccd143a5423f"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 5,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 3,
+     "with_a_title": 3,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 4,
+     "participant_and_name_sha256_16": "a1fd140bf3148acd"
+    },
+    "distinct_participant_ids_both_sides": 6
+   },
+   "MI": {
+    "properties": 705,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "1c0fed36ac1434cb"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 4,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 3,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "70122c40e4cbf3d7"
+    },
+    "distinct_participant_ids_both_sides": 4
+   },
+   "MN": {
+    "properties": 693,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "d329e4a33cd46396"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "c87cf041685c5be1"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "MO": {
+    "properties": 489,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 2,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "b9cfba72468dd4c2"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "MP": {
+    "properties": 4,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "MS": {
+    "properties": 346,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "MT": {
+    "properties": 117,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "1a9924c2554524ed"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "NC": {
+    "properties": 911,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 2,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "4969dfa2d24bf6e6"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "ND": {
+    "properties": 103,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "38e6364a067f5df4"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "b4e62ae17ca3a481"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "NE": {
+    "properties": 213,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "a79ae673ec847724"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "cee83c252b731969"
+    },
+    "distinct_participant_ids_both_sides": 4
+   },
+   "NH": {
+    "properties": 241,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 2,
+     "with_a_title": 2,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "77e80479da7f7b71"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "NJ": {
+    "properties": 682,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 1,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "e4adbcc3fe03facf"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 4,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 4,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "f0e0c56aa72ec6b4"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "NM": {
+    "properties": 135,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "NV": {
+    "properties": 65,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "NY": {
+    "properties": 1341,
+    "owner": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 3,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "38f91114d97a3c53"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 5,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 3,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 5,
+     "participant_and_name_sha256_16": "2d4b6c55ed0ab6b6"
+    },
+    "distinct_participant_ids_both_sides": 7
+   },
+   "OH": {
+    "properties": 1385,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "1168e2c3cb59cf90"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "OK": {
+    "properties": 262,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 3,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "e290d10d675d04a4"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "OR": {
+    "properties": 328,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "fb9fc8e2a5ae07da"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "PA": {
+    "properties": 1047,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "7d78387587061164"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "0bd75f8231aa529d"
+    },
+    "distinct_participant_ids_both_sides": 3
+   },
+   "PR": {
+    "properties": 196,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "RI": {
+    "properties": 250,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "a1aeeeeff2efe9e6"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "SC": {
+    "properties": 402,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "751d31be21c6cd15"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "SD": {
+    "properties": 187,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "ec8f081a3ed15155"
+    },
+    "distinct_participant_ids_both_sides": 2
+   },
+   "TN": {
+    "properties": 604,
+    "owner": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "9482a4d56d04bad7"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "TX": {
+    "properties": 1005,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 1,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "c23aebd27eb43e94"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 6,
+     "of_which_beside_an_organization": 3,
+     "of_which_individual_only": 3,
+     "with_a_title": 2,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 4,
+     "participant_and_name_sha256_16": "c7111c562451aa89"
+    },
+    "distinct_participant_ids_both_sides": 6
+   },
+   "UT": {
+    "properties": 106,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 1,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 1,
+     "participant_and_name_sha256_16": "1086fa2d7796247f"
+    },
+    "distinct_participant_ids_both_sides": 1
+   },
+   "VA": {
+    "properties": 469,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "VI": {
+    "properties": 20,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   },
+   "VT": {
+    "properties": 148,
+    "owner": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 2,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "49cffc199020a6ba"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 3,
+     "of_which_individual_only": 0,
+     "with_a_title": 3,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "c8a9ad220fadd404"
+    },
+    "distinct_participant_ids_both_sides": 4
+   },
+   "WA": {
+    "properties": 431,
+    "owner": {
+     "properties_with_an_individual": 4,
+     "of_which_beside_an_organization": 3,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 4,
+     "participant_and_name_sha256_16": "3aabb4149a8b84c3"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 2,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 0,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 2,
+     "participant_and_name_sha256_16": "ce31677d33346811"
+    },
+    "distinct_participant_ids_both_sides": 5
+   },
+   "WI": {
+    "properties": 649,
+    "owner": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 3,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "55426617303b736b"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 4,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 3,
+     "with_a_title": 1,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 4,
+     "participant_and_name_sha256_16": "132566a68b6aa17c"
+    },
+    "distinct_participant_ids_both_sides": 5
+   },
+   "WV": {
+    "properties": 217,
+    "owner": {
+     "properties_with_an_individual": 3,
+     "of_which_beside_an_organization": 2,
+     "of_which_individual_only": 1,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 3,
+     "participant_and_name_sha256_16": "136ca7b9e9cdf391"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 4,
+     "of_which_beside_an_organization": 1,
+     "of_which_individual_only": 3,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 4,
+     "participant_and_name_sha256_16": "6895d9a54149e872"
+    },
+    "distinct_participant_ids_both_sides": 7
+   },
+   "WY": {
+    "properties": 65,
+    "owner": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "management_agent": {
+     "properties_with_an_individual": 0,
+     "of_which_beside_an_organization": 0,
+     "of_which_individual_only": 0,
+     "with_a_title": 0,
+     "without_a_participant_id": 0,
+     "distinct_participant_and_name": 0,
+     "participant_and_name_sha256_16": "e3b0c44298fc1c14"
+    },
+    "distinct_participant_ids_both_sides": 0
+   }
+  }
+ },
+ "sam_hud_excluded_individuals": {
+  "firm_and_special_entity_notes_by_state": {
+   "AK": {
+    "firm_and_special_entity_rows": 10,
+    "with_a_cross_reference": 10,
+    "with_a_comment": 0,
+    "with_either": 10,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "34f6a8b58d8168e0"
+   },
+   "AL": {
+    "firm_and_special_entity_rows": 5,
+    "with_a_cross_reference": 5,
+    "with_a_comment": 0,
+    "with_either": 5,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "08681c1486e0a676"
+   },
+   "AR": {
+    "firm_and_special_entity_rows": 3,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_either": 3,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "282b9fd26cfe7ec7"
+   },
+   "AZ": {
+    "firm_and_special_entity_rows": 2,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_either": 1,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "b9b7321288cf65e2"
+   },
+   "CA": {
+    "firm_and_special_entity_rows": 37,
+    "with_a_cross_reference": 34,
+    "with_a_comment": 0,
+    "with_either": 34,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "150a0762cfb93ada"
+   },
+   "CO": {
+    "firm_and_special_entity_rows": 22,
+    "with_a_cross_reference": 19,
+    "with_a_comment": 0,
+    "with_either": 19,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "feeca4ba420b2efc"
+   },
+   "CT": {
+    "firm_and_special_entity_rows": 19,
+    "with_a_cross_reference": 18,
+    "with_a_comment": 0,
+    "with_either": 18,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "eb2bb5eb8d0fae22"
+   },
+   "DC": {
+    "firm_and_special_entity_rows": 8,
+    "with_a_cross_reference": 8,
+    "with_a_comment": 1,
+    "with_either": 8,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "2ac5036b12f85ff2"
+   },
+   "DE": {
+    "firm_and_special_entity_rows": 3,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_either": 3,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "0589492649d83942"
+   },
+   "FL": {
+    "firm_and_special_entity_rows": 63,
+    "with_a_cross_reference": 61,
+    "with_a_comment": 0,
+    "with_either": 61,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "0162f0180c902352"
+   },
+   "GA": {
+    "firm_and_special_entity_rows": 18,
+    "with_a_cross_reference": 14,
+    "with_a_comment": 0,
+    "with_either": 14,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "816fc36849a7c746"
+   },
+   "IA": {
+    "firm_and_special_entity_rows": 1,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_either": 1,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "8a8fadab3cc80c74"
+   },
+   "ID": {
+    "firm_and_special_entity_rows": 4,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_either": 4,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "a61a2f293a3cea5a"
+   },
+   "IL": {
+    "firm_and_special_entity_rows": 25,
+    "with_a_cross_reference": 20,
+    "with_a_comment": 1,
+    "with_either": 21,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "a0786db87342b34f"
+   },
+   "IN": {
+    "firm_and_special_entity_rows": 7,
+    "with_a_cross_reference": 6,
+    "with_a_comment": 0,
+    "with_either": 6,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "bb9c423d5e44f971"
+   },
+   "KS": {
+    "firm_and_special_entity_rows": 25,
+    "with_a_cross_reference": 25,
+    "with_a_comment": 2,
+    "with_either": 25,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "d8262e14d42e8d6a"
+   },
+   "KY": {
+    "firm_and_special_entity_rows": 1,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_either": 0,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "e3b0c44298fc1c14"
+   },
+   "LA": {
+    "firm_and_special_entity_rows": 10,
+    "with_a_cross_reference": 9,
+    "with_a_comment": 0,
+    "with_either": 9,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "7e86201456f0e6c1"
+   },
+   "MA": {
+    "firm_and_special_entity_rows": 5,
+    "with_a_cross_reference": 5,
+    "with_a_comment": 0,
+    "with_either": 5,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "c15e49805dd7d7d4"
+   },
+   "MD": {
+    "firm_and_special_entity_rows": 27,
+    "with_a_cross_reference": 25,
+    "with_a_comment": 0,
+    "with_either": 25,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "f1f507c143961e44"
+   },
+   "MI": {
+    "firm_and_special_entity_rows": 7,
+    "with_a_cross_reference": 7,
+    "with_a_comment": 3,
+    "with_either": 7,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "50fb6fbc828a712c"
+   },
+   "MN": {
+    "firm_and_special_entity_rows": 15,
+    "with_a_cross_reference": 11,
+    "with_a_comment": 0,
+    "with_either": 11,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "e4d47404c8672be7"
+   },
+   "MO": {
+    "firm_and_special_entity_rows": 18,
+    "with_a_cross_reference": 17,
+    "with_a_comment": 0,
+    "with_either": 17,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "3d11795bd0c30054"
+   },
+   "MT": {
+    "firm_and_special_entity_rows": 3,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_either": 3,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "6b8e2885ee01ec7c"
+   },
+   "NC": {
+    "firm_and_special_entity_rows": 10,
+    "with_a_cross_reference": 8,
+    "with_a_comment": 0,
+    "with_either": 8,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "a0ba69736ff40a8a"
+   },
+   "NE": {
+    "firm_and_special_entity_rows": 6,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_either": 4,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "0f3d109fd1279cd9"
+   },
+   "NJ": {
+    "firm_and_special_entity_rows": 24,
+    "with_a_cross_reference": 22,
+    "with_a_comment": 0,
+    "with_either": 22,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "782de239d219e22c"
+   },
+   "NM": {
+    "firm_and_special_entity_rows": 1,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_either": 1,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "5e2bc64b53d1915e"
+   },
+   "NV": {
+    "firm_and_special_entity_rows": 4,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_either": 4,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "1f306364765e4f96"
+   },
+   "NY": {
+    "firm_and_special_entity_rows": 96,
+    "with_a_cross_reference": 73,
+    "with_a_comment": 1,
+    "with_either": 73,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "3240b7ade2be1c1c"
+   },
+   "OH": {
+    "firm_and_special_entity_rows": 18,
+    "with_a_cross_reference": 17,
+    "with_a_comment": 0,
+    "with_either": 17,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "ae37f94c2f758056"
+   },
+   "OK": {
+    "firm_and_special_entity_rows": 7,
+    "with_a_cross_reference": 6,
+    "with_a_comment": 0,
+    "with_either": 6,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "64b4b8fe8600db49"
+   },
+   "PA": {
+    "firm_and_special_entity_rows": 22,
+    "with_a_cross_reference": 19,
+    "with_a_comment": 1,
+    "with_either": 19,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "2116361d1cab595d"
+   },
+   "RI": {
+    "firm_and_special_entity_rows": 3,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_either": 3,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "b45187ca4ac3ad57"
+   },
+   "SC": {
+    "firm_and_special_entity_rows": 4,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_either": 3,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "28db8961d4c38707"
+   },
+   "TN": {
+    "firm_and_special_entity_rows": 2,
+    "with_a_cross_reference": 2,
+    "with_a_comment": 0,
+    "with_either": 2,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "fe2eeb4494da26aa"
+   },
+   "TX": {
+    "firm_and_special_entity_rows": 25,
+    "with_a_cross_reference": 23,
+    "with_a_comment": 0,
+    "with_either": 23,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "936891ccbfff365f"
+   },
+   "UT": {
+    "firm_and_special_entity_rows": 3,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_either": 3,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "06f13b3a1ee101ab"
+   },
+   "VA": {
+    "firm_and_special_entity_rows": 8,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_either": 4,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "7ce65ef36a56a1c7"
+   },
+   "VI": {
+    "firm_and_special_entity_rows": 3,
+    "with_a_cross_reference": 2,
+    "with_a_comment": 0,
+    "with_either": 2,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "57afb1d9e144364a"
+   },
+   "WA": {
+    "firm_and_special_entity_rows": 5,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_either": 4,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "e3e23783e5e5d1d4"
+   },
+   "WI": {
+    "firm_and_special_entity_rows": 1,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_either": 1,
+    "marked_by_the_screen": 0,
+    "sam_numbers_with_either_sha256_16": "83b35a032acee200"
+   }
+  },
+  "hud_individual_rows": 1876,
+  "rows_with_a_two_letter_state": 1870,
+  "rows_without_one": 6,
+  "held_back_by_the_marker_screen": 0,
+  "marker_screen": "\\b(tenants?|residents?|section\\s*8|vouchers?|public housing|assisted household|program participants?|applicants?|assistance recipients?|recipients? of (housing )?assistance|beneficiar(y|ies))\\b",
+  "marker_screen_reads": "Additional Comments, Cross-Reference, Exclusion Type, Exclusion Program",
+  "rows_with_a_blank_name": 0,
+  "distinct_sam_numbers": 1876,
+  "by_state": {
+   "AK": {
+    "rows": 9,
+    "held_back_by_the_marker_screen": 0,
+    "named": 9,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 6,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "57e10ad91dcb191e"
+   },
+   "AL": {
+    "rows": 20,
+    "held_back_by_the_marker_screen": 0,
+    "named": 20,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 7,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "06e03ed28fb3519e"
+   },
+   "AR": {
+    "rows": 12,
+    "held_back_by_the_marker_screen": 0,
+    "named": 12,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 5,
+    "with_a_comment": 1,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "dc980899156abf1f"
+   },
+   "AZ": {
+    "rows": 11,
+    "held_back_by_the_marker_screen": 0,
+    "named": 11,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 5,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "ee430f595d42a735"
+   },
+   "CA": {
+    "rows": 269,
+    "held_back_by_the_marker_screen": 0,
+    "named": 269,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 167,
+    "with_a_comment": 3,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "4201ec36bae4a1a6"
+   },
+   "CO": {
+    "rows": 30,
+    "held_back_by_the_marker_screen": 0,
+    "named": 30,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 16,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "9d263a9a2783b03b"
+   },
+   "CT": {
+    "rows": 34,
+    "held_back_by_the_marker_screen": 0,
+    "named": 34,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 18,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "5d84ecd40b850c05"
+   },
+   "DC": {
+    "rows": 11,
+    "held_back_by_the_marker_screen": 0,
+    "named": 11,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 2,
+    "with_a_comment": 1,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "fcc0efa30e4e1d6f"
+   },
+   "DE": {
+    "rows": 5,
+    "held_back_by_the_marker_screen": 0,
+    "named": 5,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "b27d61247536417c"
+   },
+   "FL": {
+    "rows": 162,
+    "held_back_by_the_marker_screen": 0,
+    "named": 162,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 65,
+    "with_a_comment": 7,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "9da4113997578f4d"
+   },
+   "GA": {
+    "rows": 53,
+    "held_back_by_the_marker_screen": 0,
+    "named": 53,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 20,
+    "with_a_comment": 1,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "e7189488e8fcee2c"
+   },
+   "GU": {
+    "rows": 1,
+    "held_back_by_the_marker_screen": 0,
+    "named": 1,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "8d57230086744aa2"
+   },
+   "IA": {
+    "rows": 3,
+    "held_back_by_the_marker_screen": 0,
+    "named": 3,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "38fed2bf01fba1bf"
+   },
+   "ID": {
+    "rows": 2,
+    "held_back_by_the_marker_screen": 0,
+    "named": 2,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "9cb538e6d6cd4100"
+   },
+   "IL": {
+    "rows": 127,
+    "held_back_by_the_marker_screen": 0,
+    "named": 127,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 49,
+    "with_a_comment": 1,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "624073d9af28d6cc"
+   },
+   "IN": {
+    "rows": 19,
+    "held_back_by_the_marker_screen": 0,
+    "named": 19,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "2fbc04dd6d745994"
+   },
+   "KS": {
+    "rows": 17,
+    "held_back_by_the_marker_screen": 0,
+    "named": 17,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 7,
+    "with_a_comment": 5,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "dfc38636538bc478"
+   },
+   "KY": {
+    "rows": 17,
+    "held_back_by_the_marker_screen": 0,
+    "named": 17,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "014bd6ae637243a5"
+   },
+   "LA": {
+    "rows": 16,
+    "held_back_by_the_marker_screen": 0,
+    "named": 16,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 2,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "387869f4a234f787"
+   },
+   "MA": {
+    "rows": 42,
+    "held_back_by_the_marker_screen": 0,
+    "named": 42,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 14,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "080b539b16a7beb3"
+   },
+   "MD": {
+    "rows": 47,
+    "held_back_by_the_marker_screen": 0,
+    "named": 47,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 22,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "db98eb3f7ff259e6"
+   },
+   "ME": {
+    "rows": 2,
+    "held_back_by_the_marker_screen": 0,
+    "named": 2,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "4ae9fa5b0ade1de2"
+   },
+   "MI": {
+    "rows": 28,
+    "held_back_by_the_marker_screen": 0,
+    "named": 28,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 12,
+    "with_a_comment": 1,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "5ad29bd985ce0d01"
+   },
+   "MN": {
+    "rows": 15,
+    "held_back_by_the_marker_screen": 0,
+    "named": 15,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "7ee5ba879abd0074"
+   },
+   "MO": {
+    "rows": 32,
+    "held_back_by_the_marker_screen": 0,
+    "named": 32,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 20,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "1a128b56eda612fb"
+   },
+   "MS": {
+    "rows": 2,
+    "held_back_by_the_marker_screen": 0,
+    "named": 2,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "a92f72690a8047b0"
+   },
+   "MT": {
+    "rows": 5,
+    "held_back_by_the_marker_screen": 0,
+    "named": 5,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "351aaa1641333293"
+   },
+   "NC": {
+    "rows": 61,
+    "held_back_by_the_marker_screen": 0,
+    "named": 61,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 19,
+    "with_a_comment": 1,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "07c58d29013587e1"
+   },
+   "ND": {
+    "rows": 3,
+    "held_back_by_the_marker_screen": 0,
+    "named": 3,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "96f8df00f24697e5"
+   },
+   "NE": {
+    "rows": 10,
+    "held_back_by_the_marker_screen": 0,
+    "named": 10,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "ea74de701603d2e0"
+   },
+   "NH": {
+    "rows": 1,
+    "held_back_by_the_marker_screen": 0,
+    "named": 1,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "77ad46a7775e04b0"
+   },
+   "NJ": {
+    "rows": 119,
+    "held_back_by_the_marker_screen": 0,
+    "named": 119,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 31,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "105bdd6aa0c41e04"
+   },
+   "NM": {
+    "rows": 2,
+    "held_back_by_the_marker_screen": 0,
+    "named": 2,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "5b0e29467451ff57"
+   },
+   "NV": {
+    "rows": 13,
+    "held_back_by_the_marker_screen": 0,
+    "named": 13,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 3,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "8ed97e26df242a75"
+   },
+   "NY": {
+    "rows": 224,
+    "held_back_by_the_marker_screen": 0,
+    "named": 224,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 63,
+    "with_a_comment": 3,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "44558d9a0f156f22"
+   },
+   "OH": {
+    "rows": 61,
+    "held_back_by_the_marker_screen": 0,
+    "named": 61,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 17,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "d9aebb80b6332c27"
+   },
+   "OK": {
+    "rows": 18,
+    "held_back_by_the_marker_screen": 0,
+    "named": 18,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "efc87f427571b900"
+   },
+   "OR": {
+    "rows": 9,
+    "held_back_by_the_marker_screen": 0,
+    "named": 9,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 6,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "ed10ab11c58e5ea7"
+   },
+   "PA": {
+    "rows": 68,
+    "held_back_by_the_marker_screen": 0,
+    "named": 68,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 25,
+    "with_a_comment": 4,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "ad2584f7ab795193"
+   },
+   "PR": {
+    "rows": 1,
+    "held_back_by_the_marker_screen": 0,
+    "named": 1,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 0,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "6a406e996e685355"
+   },
+   "RI": {
+    "rows": 16,
+    "held_back_by_the_marker_screen": 0,
+    "named": 16,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 11,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "e0c3d46515c5836b"
+   },
+   "SC": {
+    "rows": 17,
+    "held_back_by_the_marker_screen": 0,
+    "named": 17,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 8,
+    "with_a_comment": 2,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "527db6eb50ff0097"
+   },
+   "SD": {
+    "rows": 5,
+    "held_back_by_the_marker_screen": 0,
+    "named": 5,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "687dfe53ba04824d"
+   },
+   "TN": {
+    "rows": 21,
+    "held_back_by_the_marker_screen": 0,
+    "named": 21,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 2,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "caba1e75cb84f71a"
+   },
+   "TX": {
+    "rows": 133,
+    "held_back_by_the_marker_screen": 0,
+    "named": 133,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 35,
+    "with_a_comment": 10,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "6594d7350bbe7a13"
+   },
+   "UT": {
+    "rows": 9,
+    "held_back_by_the_marker_screen": 0,
+    "named": 9,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 5,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "1ea3350b3856773c"
+   },
+   "VA": {
+    "rows": 27,
+    "held_back_by_the_marker_screen": 0,
+    "named": 27,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 5,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "db19aa707743a055"
+   },
+   "VI": {
+    "rows": 3,
+    "held_back_by_the_marker_screen": 0,
+    "named": 3,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 1,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "35250b5aaea26d28"
+   },
+   "WA": {
+    "rows": 12,
+    "held_back_by_the_marker_screen": 0,
+    "named": 12,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 5,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "bc96673dfd538955"
+   },
+   "WI": {
+    "rows": 13,
+    "held_back_by_the_marker_screen": 0,
+    "named": 13,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 4,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "ebc0cd5ce8c55f9e"
+   },
+   "WV": {
+    "rows": 33,
+    "held_back_by_the_marker_screen": 0,
+    "named": 33,
+    "without_a_sam_number": 0,
+    "with_a_cross_reference": 9,
+    "with_a_comment": 0,
+    "with_a_unique_entity_id": 0,
+    "sam_numbers_sha256_16": "655bd3bd91df2074"
+   }
+  }
+ },
+ "federal_court_individual_defendants": {
+  "all_states": {
+   "records": 32365,
+   "first_defendant_organization": 17851,
+   "first_defendant_not_an_organization": 14514,
+   "first_defendant_blank": 0,
+   "named": 723,
+   "counted_juris_1_but_plaintiff_does_not_read_united_states": 71,
+   "counted_united_states_plaintiff_other_or_no_statute_cited": 171,
+   "counted_private_or_other_case": 13549
+  },
+  "by_state": {
+   "AK": {
+    "records": 26,
+    "first_defendant_not_an_organization": 12,
+    "counted_private_or_other_case": 11,
+    "first_defendant_organization": 14,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named_row_ids_sha256_16": "e3b0c44298fc1c14"
+   },
+   "AL": {
+    "records": 420,
+    "first_defendant_organization": 251,
+    "first_defendant_not_an_organization": 169,
+    "counted_private_or_other_case": 156,
+    "named": 10,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "named_row_ids_sha256_16": "619acad08dc60cd5"
+   },
+   "AR": {
+    "records": 197,
+    "first_defendant_organization": 94,
+    "first_defendant_not_an_organization": 103,
+    "counted_private_or_other_case": 84,
+    "named": 13,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 6,
+    "named_row_ids_sha256_16": "e28fe59f1ee854d5"
+   },
+   "AZ": {
+    "records": 251,
+    "first_defendant_not_an_organization": 125,
+    "counted_private_or_other_case": 118,
+    "first_defendant_organization": 126,
+    "named": 5,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named_row_ids_sha256_16": "c6951b7d84df08a9"
+   },
+   "CA": {
+    "records": 5743,
+    "first_defendant_organization": 2999,
+    "first_defendant_not_an_organization": 2744,
+    "counted_private_or_other_case": 2619,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 33,
+    "named": 80,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 12,
+    "named_row_ids_sha256_16": "dda805cc1bd57d46"
+   },
+   "CO": {
+    "records": 268,
+    "first_defendant_not_an_organization": 110,
+    "counted_private_or_other_case": 96,
+    "first_defendant_organization": 158,
+    "named": 14,
+    "named_row_ids_sha256_16": "569fc878a2486eb7"
+   },
+   "CT": {
+    "records": 340,
+    "first_defendant_not_an_organization": 153,
+    "counted_private_or_other_case": 147,
+    "first_defendant_organization": 187,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named": 5,
+    "named_row_ids_sha256_16": "eb2b737ea5a5474d"
+   },
+   "DC": {
+    "records": 299,
+    "first_defendant_not_an_organization": 130,
+    "counted_private_or_other_case": 128,
+    "first_defendant_organization": 169,
+    "named": 2,
+    "named_row_ids_sha256_16": "8260809616053697"
+   },
+   "DE": {
+    "records": 81,
+    "first_defendant_organization": 62,
+    "first_defendant_not_an_organization": 19,
+    "counted_private_or_other_case": 18,
+    "named": 1,
+    "named_row_ids_sha256_16": "419c1155b94fa067"
+   },
+   "FL": {
+    "records": 6832,
+    "first_defendant_not_an_organization": 2781,
+    "counted_private_or_other_case": 2709,
+    "first_defendant_organization": 4051,
+    "named": 48,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 8,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 16,
+    "named_row_ids_sha256_16": "05b3a86f36d1a1d8"
+   },
+   "GA": {
+    "records": 674,
+    "first_defendant_not_an_organization": 268,
+    "counted_private_or_other_case": 252,
+    "first_defendant_organization": 406,
+    "named": 11,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 2,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "named_row_ids_sha256_16": "c7651a90c4477678"
+   },
+   "GU": {
+    "records": 11,
+    "first_defendant_not_an_organization": 1,
+    "counted_private_or_other_case": 1,
+    "first_defendant_organization": 10,
+    "named_row_ids_sha256_16": "e3b0c44298fc1c14"
+   },
+   "HI": {
+    "records": 194,
+    "first_defendant_not_an_organization": 84,
+    "counted_private_or_other_case": 80,
+    "first_defendant_organization": 110,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named": 1,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 1,
+    "named_row_ids_sha256_16": "139aef2ab15ce2ad"
+   },
+   "IA": {
+    "records": 109,
+    "first_defendant_organization": 62,
+    "first_defendant_not_an_organization": 47,
+    "counted_private_or_other_case": 44,
+    "named": 3,
+    "named_row_ids_sha256_16": "bc09099792a49b9e"
+   },
+   "ID": {
+    "records": 118,
+    "first_defendant_organization": 78,
+    "first_defendant_not_an_organization": 40,
+    "counted_private_or_other_case": 27,
+    "named": 13,
+    "named_row_ids_sha256_16": "df0f683b9624efe9"
+   },
+   "IL": {
+    "records": 1399,
+    "first_defendant_not_an_organization": 762,
+    "counted_private_or_other_case": 675,
+    "first_defendant_organization": 637,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 15,
+    "named": 62,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 10,
+    "named_row_ids_sha256_16": "08af7cab521af71a"
+   },
+   "IN": {
+    "records": 381,
+    "first_defendant_not_an_organization": 145,
+    "counted_private_or_other_case": 135,
+    "first_defendant_organization": 236,
+    "named": 8,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named_row_ids_sha256_16": "ebaa82d67749a001"
+   },
+   "KS": {
+    "records": 121,
+    "first_defendant_not_an_organization": 55,
+    "counted_private_or_other_case": 45,
+    "first_defendant_organization": 66,
+    "named": 8,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named_row_ids_sha256_16": "c6389c588c533886"
+   },
+   "KY": {
+    "records": 178,
+    "first_defendant_organization": 102,
+    "first_defendant_not_an_organization": 76,
+    "counted_private_or_other_case": 66,
+    "named": 8,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named_row_ids_sha256_16": "7227965b13ca4cb5"
+   },
+   "LA": {
+    "records": 496,
+    "first_defendant_not_an_organization": 276,
+    "counted_private_or_other_case": 261,
+    "first_defendant_organization": 220,
+    "named": 11,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 4,
+    "named_row_ids_sha256_16": "75e6cc522720b8c0"
+   },
+   "MA": {
+    "records": 602,
+    "first_defendant_not_an_organization": 271,
+    "counted_private_or_other_case": 250,
+    "first_defendant_organization": 331,
+    "named": 13,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 6,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 2,
+    "named_row_ids_sha256_16": "a2beda9beba7bc8b"
+   },
+   "MD": {
+    "records": 617,
+    "first_defendant_organization": 337,
+    "first_defendant_not_an_organization": 280,
+    "counted_private_or_other_case": 269,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "named": 6,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 2,
+    "named_row_ids_sha256_16": "3f802d03d8032bf5"
+   },
+   "ME": {
+    "records": 83,
+    "first_defendant_not_an_organization": 32,
+    "counted_private_or_other_case": 28,
+    "first_defendant_organization": 51,
+    "named": 3,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 1,
+    "named_row_ids_sha256_16": "f45d1d1f4d52d3bb"
+   },
+   "MI": {
+    "records": 837,
+    "first_defendant_not_an_organization": 356,
+    "counted_private_or_other_case": 344,
+    "first_defendant_organization": 481,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 6,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 1,
+    "named": 5,
+    "named_row_ids_sha256_16": "04793dc7b7451866"
+   },
+   "MN": {
+    "records": 395,
+    "first_defendant_not_an_organization": 201,
+    "counted_private_or_other_case": 174,
+    "first_defendant_organization": 194,
+    "named": 26,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named_row_ids_sha256_16": "0fcd63bb20c2fb9f"
+   },
+   "MO": {
+    "records": 477,
+    "first_defendant_organization": 287,
+    "first_defendant_not_an_organization": 190,
+    "counted_private_or_other_case": 162,
+    "named": 27,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named_row_ids_sha256_16": "070cf0ddf8c6b037"
+   },
+   "MP": {
+    "records": 10,
+    "first_defendant_organization": 6,
+    "first_defendant_not_an_organization": 4,
+    "counted_private_or_other_case": 4,
+    "named_row_ids_sha256_16": "e3b0c44298fc1c14"
+   },
+   "MS": {
+    "records": 190,
+    "first_defendant_not_an_organization": 94,
+    "counted_private_or_other_case": 79,
+    "first_defendant_organization": 96,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named": 14,
+    "named_row_ids_sha256_16": "1a16813530e4a062"
+   },
+   "MT": {
+    "records": 73,
+    "first_defendant_not_an_organization": 41,
+    "counted_private_or_other_case": 33,
+    "first_defendant_organization": 32,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named": 6,
+    "named_row_ids_sha256_16": "3dacd5a30507301d"
+   },
+   "NC": {
+    "records": 314,
+    "first_defendant_not_an_organization": 116,
+    "named": 8,
+    "counted_private_or_other_case": 108,
+    "first_defendant_organization": 198,
+    "named_row_ids_sha256_16": "b34a6fbfa48d5586"
+   },
+   "ND": {
+    "records": 42,
+    "first_defendant_organization": 19,
+    "first_defendant_not_an_organization": 23,
+    "counted_private_or_other_case": 16,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named": 6,
+    "named_row_ids_sha256_16": "5873352ffd2a813f"
+   },
+   "NE": {
+    "records": 170,
+    "first_defendant_not_an_organization": 81,
+    "counted_private_or_other_case": 77,
+    "first_defendant_organization": 89,
+    "named": 4,
+    "named_row_ids_sha256_16": "5f26cdf78a8b3ca1"
+   },
+   "NH": {
+    "records": 63,
+    "first_defendant_not_an_organization": 37,
+    "counted_private_or_other_case": 29,
+    "first_defendant_organization": 26,
+    "named": 8,
+    "named_row_ids_sha256_16": "d6509aa8874c4a46"
+   },
+   "NJ": {
+    "records": 797,
+    "first_defendant_not_an_organization": 351,
+    "counted_private_or_other_case": 328,
+    "first_defendant_organization": 446,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 5,
+    "named": 18,
+    "named_row_ids_sha256_16": "9afcf72b3b73ef6a"
+   },
+   "NM": {
+    "records": 104,
+    "first_defendant_organization": 38,
+    "first_defendant_not_an_organization": 66,
+    "counted_private_or_other_case": 50,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "named": 13,
+    "named_row_ids_sha256_16": "03f6554e20be433c"
+   },
+   "NV": {
+    "records": 283,
+    "first_defendant_organization": 157,
+    "first_defendant_not_an_organization": 126,
+    "counted_private_or_other_case": 104,
+    "named": 17,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 2,
+    "named_row_ids_sha256_16": "ca61cc8c8091589e"
+   },
+   "NY": {
+    "records": 2372,
+    "first_defendant_organization": 1399,
+    "first_defendant_not_an_organization": 973,
+    "counted_private_or_other_case": 915,
+    "named": 36,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 15,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 7,
+    "named_row_ids_sha256_16": "6f46e8aa3645b369"
+   },
+   "OH": {
+    "records": 1157,
+    "first_defendant_organization": 524,
+    "first_defendant_not_an_organization": 633,
+    "counted_private_or_other_case": 588,
+    "named": 39,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 4,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named_row_ids_sha256_16": "52a1787ea1715d49"
+   },
+   "OK": {
+    "records": 186,
+    "first_defendant_organization": 94,
+    "first_defendant_not_an_organization": 92,
+    "counted_private_or_other_case": 78,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 3,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named": 9,
+    "named_row_ids_sha256_16": "d76a01ef689945f9"
+   },
+   "OR": {
+    "records": 399,
+    "first_defendant_not_an_organization": 235,
+    "counted_private_or_other_case": 205,
+    "first_defendant_organization": 164,
+    "named": 23,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 5,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 2,
+    "named_row_ids_sha256_16": "1cb220b801af0d42"
+   },
+   "PA": {
+    "records": 1271,
+    "first_defendant_organization": 715,
+    "first_defendant_not_an_organization": 556,
+    "counted_private_or_other_case": 520,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "named": 29,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 4,
+    "named_row_ids_sha256_16": "3be71063c0fc63c8"
+   },
+   "PR": {
+    "records": 68,
+    "first_defendant_not_an_organization": 35,
+    "counted_private_or_other_case": 32,
+    "first_defendant_organization": 33,
+    "named": 3,
+    "named_row_ids_sha256_16": "2fbdd344be8753bb"
+   },
+   "RI": {
+    "records": 86,
+    "first_defendant_organization": 51,
+    "first_defendant_not_an_organization": 35,
+    "counted_private_or_other_case": 32,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "named_row_ids_sha256_16": "e3b0c44298fc1c14"
+   },
+   "SC": {
+    "records": 145,
+    "first_defendant_not_an_organization": 70,
+    "counted_private_or_other_case": 65,
+    "first_defendant_organization": 75,
+    "named": 5,
+    "named_row_ids_sha256_16": "e252cb17ceb5562b"
+   },
+   "SD": {
+    "records": 45,
+    "first_defendant_not_an_organization": 24,
+    "counted_private_or_other_case": 12,
+    "first_defendant_organization": 21,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named": 11,
+    "named_row_ids_sha256_16": "f16b2e65925c8273"
+   },
+   "TN": {
+    "records": 427,
+    "first_defendant_not_an_organization": 187,
+    "counted_private_or_other_case": 178,
+    "first_defendant_organization": 240,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named": 8,
+    "named_row_ids_sha256_16": "4af3cbce6b86d0ec"
+   },
+   "TX": {
+    "records": 1351,
+    "first_defendant_not_an_organization": 500,
+    "counted_private_or_other_case": 480,
+    "first_defendant_organization": 851,
+    "named": 17,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 3,
+    "named_row_ids_sha256_16": "286e39ab3eed1ae4"
+   },
+   "UT": {
+    "records": 178,
+    "first_defendant_organization": 86,
+    "first_defendant_not_an_organization": 92,
+    "counted_private_or_other_case": 90,
+    "named": 2,
+    "named_row_ids_sha256_16": "654a381e16daaccd"
+   },
+   "VA": {
+    "records": 579,
+    "first_defendant_not_an_organization": 267,
+    "counted_private_or_other_case": 259,
+    "first_defendant_organization": 312,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 2,
+    "named": 6,
+    "named_row_ids_sha256_16": "ff9adfc2d5dcdb10"
+   },
+   "VI": {
+    "records": 29,
+    "first_defendant_not_an_organization": 14,
+    "counted_private_or_other_case": 13,
+    "first_defendant_organization": 15,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 1,
+    "named_row_ids_sha256_16": "e3b0c44298fc1c14"
+   },
+   "VT": {
+    "records": 57,
+    "first_defendant_organization": 28,
+    "first_defendant_not_an_organization": 29,
+    "counted_private_or_other_case": 27,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named": 1,
+    "named_row_ids_sha256_16": "148923a0ec1d1b80"
+   },
+   "WA": {
+    "records": 406,
+    "first_defendant_organization": 223,
+    "first_defendant_not_an_organization": 183,
+    "counted_private_or_other_case": 156,
+    "named": 25,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "counted_juris_1_but_plaintiff_does_not_read_united_states": 1,
+    "named_row_ids_sha256_16": "31fc4d1216b9ee52"
+   },
+   "WI": {
+    "records": 324,
+    "first_defendant_organization": 144,
+    "first_defendant_not_an_organization": 180,
+    "counted_private_or_other_case": 138,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 15,
+    "named": 27,
+    "named_row_ids_sha256_16": "65c664ccfab1e434"
+   },
+   "WV": {
+    "records": 75,
+    "first_defendant_organization": 39,
+    "first_defendant_not_an_organization": 36,
+    "counted_private_or_other_case": 31,
+    "counted_united_states_plaintiff_other_or_no_statute_cited": 1,
+    "named": 4,
+    "named_row_ids_sha256_16": "73d00a1a24565c71"
+   },
+   "WY": {
+    "records": 15,
+    "first_defendant_organization": 11,
+    "first_defendant_not_an_organization": 4,
+    "named": 1,
+    "counted_private_or_other_case": 3,
+    "named_row_ids_sha256_16": "3a6f3e2d95050ea3"
+   }
+  }
+ }
+}
