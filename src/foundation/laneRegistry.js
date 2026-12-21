@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.6.0';
+export const LANE_REGISTRY_VERSION = '1.7.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -101,6 +101,18 @@ export const LANES = Object.freeze([
     key_fields: ['record_id'],
     joinable_ids: ['committee_id'],
     coverage_note: 'Only receipts found by querying FEC for ownership-stack organization names, 2022-2026 cycles: the filed WA file (523 WA-stack names and listed variants) and the live pull (every organization in the national stack run, src/reference/fecStackOrgNames.json, one slice a day); a name with more than 20 result pages is reported truncated; not all FEC money. The receipt joins to a CMS owner ONLY through the money name-match reference table, labeled shared_detail_not_identity: never a finding until an official ID ties them',
+  },
+  {
+    lane_id: 'regulations_gov_comment',
+    label: 'Public comments on federal rule dockets filed under an organization name (Regulations.gov)',
+    streams: ['regulations_gov_comments'],
+    date_field: 'event_date',
+    date_meaning: 'date Regulations.gov posted the comment (postedDate), not the date it was written or received',
+    place_constant: 'us_federal',
+    place_meaning: 'federal rulemaking docket; the state the filer typed, if any, is in state_province_region',
+    key_fields: ['record_id'],
+    joinable_ids: [],
+    coverage_note: 'Only dockets listed in src/reference/regsDocketCommentIndex.json (closed comment periods; first: CMS-2023-0144, the nursing-home minimum staffing rule, 46,720 comments), read one daily slice at a time; only comments whose filer typed an organization are stored, never comment text or personal fields. The organization is what the filer typed, so a join to a CMS owner is by name only, labeled shared_detail_not_identity: never a finding until an official ID ties them',
   },
   {
     lane_id: 'wa_pdc_contribution',

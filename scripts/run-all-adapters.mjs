@@ -27,6 +27,7 @@ const adapters = [
   { name: 'hud_fmr', module: '../src/adapters/hudHousingAdapter.js', fn: 'ingestHudSignals', args: { stateCode: STATE === 'WA' ? '53' : STATE } },
   { name: 'bls_employment', module: '../src/adapters/blsEmploymentAdapter.js', fn: 'ingestBlsSignals' },
   { name: 'regulations_gov', module: '../src/adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsSignals' },
+  { name: 'regulations_gov_comments', module: '../src/adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsDocketComments', args: {} },
   { name: 'fec_campaign_finance', module: '../src/adapters/fecCampaignFinanceAdapter.js', fn: 'ingestFecOrgReceipts', args: {} },
   { name: 'sec_edgar', module: '../src/adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings' },
   { name: 'usa_spending', module: '../src/adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingSignals', args: { state: STATE } },

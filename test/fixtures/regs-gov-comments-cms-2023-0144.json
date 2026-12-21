@@ -1,0 +1,61 @@
+{
+ "_note": "Real Regulations.gov v4 /comments/{id} responses fetched 2026-12-21, trimmed to the attributes Atlas reads (comment text, names, email, phone and address removed).",
+ "responses": [
+  {
+   "data": {
+    "id": "CMS-2023-0144-3732",
+    "type": "comments",
+    "attributes": {
+     "agencyId": "CMS",
+     "category": null,
+     "commentOnDocumentId": "CMS-2023-0144-0001",
+     "country": null,
+     "docketId": "CMS-2023-0144",
+     "documentType": "Public Submission",
+     "duplicateComments": 0,
+     "govAgency": null,
+     "govAgencyType": null,
+     "modifyDate": "2023-09-29T11:24:03Z",
+     "objectId": "090000648600999d",
+     "organization": "Ensign Services, Inc.",
+     "pageCount": 1,
+     "postedDate": "2023-09-29T04:00:00Z",
+     "receiveDate": "2023-09-28T04:00:00Z",
+     "stateProvinceRegion": null,
+     "subtype": "Public Comment",
+     "trackingNbr": "ln3-esyf-9yvq",
+     "withdrawn": false,
+     "reasonWithdrawn": null
+    }
+   }
+  },
+  {
+   "data": {
+    "id": "CMS-2023-0144-0424",
+    "type": "comments",
+    "attributes": {
+     "agencyId": "CMS",
+     "category": null,
+     "commentOnDocumentId": "CMS-2023-0144-0001",
+     "country": null,
+     "docketId": "CMS-2023-0144",
+     "documentType": "Public Submission",
+     "duplicateComments": 0,
+     "govAgency": null,
+     "govAgencyType": null,
+     "modifyDate": "2023-09-19T13:07:24Z",
+     "objectId": "0900006485fcb2c6",
+     "organization": null,
+     "pageCount": 1,
+     "postedDate": "2023-09-19T04:00:00Z",
+     "receiveDate": "2023-09-18T04:00:00Z",
+     "stateProvinceRegion": null,
+     "subtype": "Public Comment",
+     "trackingNbr": "lmp-eewg-xfhq",
+     "withdrawn": false,
+     "reasonWithdrawn": null
+    }
+   }
+  }
+ ]
+}
