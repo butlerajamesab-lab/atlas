@@ -1,0 +1,1194 @@
+{
+ "key_id": "US_CROSS_SECTION_EDITIONS_KEY",
+ "version": "0.3",
+ "written": "2026-12-21",
+ "written_before": "any change to the builder, renderer or grader for version 2 of the editions",
+ "basis": "Alexander 2026-12-21 00:41 UTC: \"Yes, it's imperative that I have all of the architecture. These are all things that are going to be inside of our Explorer, so we have to be able to have the cross sections, right?\" Each horizontal cross-section (spine) gets its own sealed, labeled edition, public and admin, in the v24 packet shape. Version 2: the Prism lane reported (2026-12-21 05:17 UTC) that elder care WA v26 and every-state v5 are sealed with the real estate (every state), regulator deadlines and money and influence spines; the v0.1 key named exactly this as the point to cut new versions.",
+ "not_redefined": "Spines and their rules belong to the Prism lane (prism docs/keys explorer-*). These editions carry spine rows exactly as the slices sealed them and restate nothing about how a row is made.",
+ "supersedes": {
+  "key": "US_CROSS_SECTION_EDITIONS_KEY v0.2",
+  "sha256": "dececb218bc7b42bf0ae1cbcc8349623a0f244ce25ec392b034652fd7500201d"
+ },
+ "slice_list": {
+  "file": "cross-sections/slices-2026-12-21-v2.json",
+  "sha256": "40ea042586b0bc4a282abc616f2a760184b3bfd7d052bd8e90417811f0b4dba4",
+  "rule": "Slice list for the cross-section editions: newest sealed slice per lane per jurisdiction.\nMH + housing: the folders atlas.sealed_bundle_registry marks current (checked by SQL after).\nElder care (no registry rows yet): every slice the named national roll-up pins in its SLICES.json.\nA roll-up that pins the WA deep slice itself (v5 pins wa-elder-care-cms-2026-11-v26) gives WA its\nproof-set role from that pin. (The v1 list was cut from roll-up v3, which pinned WA v24; v1 swapped in\nv25 by hand. That list is kept as cut: slices-2026-12-21-v1.json.)\nRoll-ups carry no spine rows and are listed apart.\nUsage: python3 -I make_slice_list.py <out.json> <elder-care roll-up folder>"
+ },
+ "editions": {
+  "directory": "us-cross-section-directory-2026-12-v2",
+  "exclusions": "us-cross-section-exclusions-2026-12-v2",
+  "management_agent": "us-cross-section-management-agent-2026-12-v2",
+  "money": "us-cross-section-money-2026-12-v2",
+  "money_influence": "us-cross-section-money-influence-2026-12-v2",
+  "ownership": "us-cross-section-ownership-2026-12-v2",
+  "prescriber": "us-cross-section-prescriber-2026-12-v2",
+  "provider_number": "us-cross-section-provider-number-2026-12-v2",
+  "real_estate": "us-cross-section-real-estate-2026-12-v2",
+  "regulator_deadlines": "us-cross-section-regulator-deadlines-2026-12-v2",
+  "residential_support": "us-cross-section-residential-support-2026-12-v2",
+  "shared_address": "us-cross-section-shared-address-2026-12-v2"
+ },
+ "supersedes_editions": {
+  "directory": {
+   "edition": "us-cross-section-directory-2026-12-v1",
+   "seal": "39c5f5ab388140f9c4b5fa44c9ea6da1527f1c013852c5078d9341e59f2a855e"
+  },
+  "exclusions": {
+   "edition": "us-cross-section-exclusions-2026-12-v1",
+   "seal": "e7d76a941b139a51ca16402f8e83a8961cb8ae582fb0d3bed4a0f2b62e191439"
+  },
+  "management_agent": {
+   "edition": "us-cross-section-management-agent-2026-12-v1",
+   "seal": "0471ca8a40407dc14d7a930afc23e6c1ec918907818dc0426888ca327174fec7"
+  },
+  "money": {
+   "edition": "us-cross-section-money-2026-12-v1",
+   "seal": "e308a9b35ea93e5a4256507069039dadae640bf73cc105f57b7fc5220dec75e4"
+  },
+  "money_influence": null,
+  "ownership": {
+   "edition": "us-cross-section-ownership-2026-12-v1",
+   "seal": "c5ed8ad7d4299469026bc57596a3b4d6a21de6440a166b586b52ea339f472832"
+  },
+  "prescriber": {
+   "edition": "us-cross-section-prescriber-2026-12-v1",
+   "seal": "9408a7cd6d7ad3cb8080ef6b59b81f9237f4fedd9af4d8316530146db92a12ef"
+  },
+  "provider_number": {
+   "edition": "us-cross-section-provider-number-2026-12-v1",
+   "seal": "e7df042f4c99bff34ef40c0f9fe1198d72d5d943b37c4e7dc18a6276fc31bc0a"
+  },
+  "real_estate": {
+   "edition": "us-cross-section-real-estate-2026-12-v1",
+   "seal": "576b3291ed771eaf218bc3fa2849c525f05ddcde38f0d46f06cced880a3e87c6"
+  },
+  "regulator_deadlines": null,
+  "residential_support": {
+   "edition": "us-cross-section-residential-support-2026-12-v1",
+   "seal": "b3c0ccc8b359846399384a1d50d7028c11008186a1f060e18ee4af487c3fcadf"
+  },
+  "shared_address": {
+   "edition": "us-cross-section-shared-address-2026-12-v1",
+   "seal": "0830a70cdd87b59a1d322febe63d9b1b63f882a468019e36f6b8c7be8cf51fdf"
+  }
+ },
+ "still_pending": {
+  "money_influence_outside_wa": "the elder care lane adds it to the other slices once the national ownership stack is in (roll-up v5 README); a later version of this edition follows"
+ },
+ "wa_proof": {
+  "ec:money": {
+   "entities": 189,
+   "official_ids": 189,
+   "rows": 550
+  },
+  "ec:money_influence": {
+   "entities": 141,
+   "official_ids": 6,
+   "rows": 3099
+  },
+  "ec:ownership": {
+   "entities": 189,
+   "official_ids": 1543,
+   "rows": 4857
+  },
+  "ec:prescriber": {
+   "entities": 3,
+   "official_ids": 633,
+   "rows": 633
+  },
+  "ec:real_estate": {
+   "entities": 111,
+   "official_ids": 121,
+   "rows": 389
+  },
+  "ec:regulator_deadlines": {
+   "entities": 193,
+   "official_ids": 193,
+   "rows": 399
+  },
+  "ho:management_agent": {
+   "entities": 431,
+   "official_ids": 126,
+   "rows": 431
+  },
+  "ho:ownership": {
+   "entities": 431,
+   "official_ids": 375,
+   "rows": 642
+  },
+  "ho:shared_address": {
+   "entities": 76,
+   "official_ids": 0,
+   "rows": 85
+  },
+  "mh:directory": {
+   "entities": 6,
+   "official_ids": 0,
+   "rows": 6
+  },
+  "mh:exclusions": {
+   "entities": 9,
+   "official_ids": 9,
+   "rows": 18
+  },
+  "mh:money": {
+   "entities": 33,
+   "official_ids": 33,
+   "rows": 34
+  },
+  "mh:ownership": {
+   "entities": 78,
+   "official_ids": 88,
+   "rows": 208
+  },
+  "mh:prescriber": {
+   "entities": 8,
+   "official_ids": 270,
+   "rows": 296
+  },
+  "mh:provider_number": {
+   "entities": 16,
+   "official_ids": 16,
+   "rows": 16
+  },
+  "prescriber_npis_in_both_wa_lanes": [
+   "1669855409"
+  ]
+ },
+ "wa_proof_restates_prism_keys": {
+  "P02": "ec:prescriber 633 NPIs at 3 homes",
+  "P03": "mh:prescriber 270 NPIs at 8 hospitals",
+  "P04": "NPI 1669855409 in both",
+  "X02/X03": "mh:exclusions 9 NPIs (18 rows: a row per listing)",
+  "M04": "money population stays the roster; no record = not in these sources",
+  "D01+D03": "ec:regulator_deadlines 399 rows at 193 homes (384 interval records + 15 homes with no later standard survey in the file)",
+  "I06": "ec:money_influence 3,099 rows reach 141 homes; 62 public rows (prism key v0.2 restated)",
+  "real estate v0.3": "ec:real_estate 389 rows in WA, unchanged from v25"
+ },
+ "items": [
+  {
+   "id": "DIR-01",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "reads the 52 slices that carry or declare spine 'directory', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "DIR-02",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "52 slices declare it, in 51 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "DIR-03",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "rows carried: 632 (0 official ID, 632 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "DIR-04",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "the sealed bundle carries all 632 rows (0 public, 632 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 632 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "DIR-05",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "DIR-06",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "DIR-07",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "DIR-08",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "DIR-09",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "DIR-10",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-directory-2026-12-v1 (seal 39c5f5ab388140f9c4b5fa44c9ea6da1527f1c013852c5078d9341e59f2a855e): of its 632 rows, 632 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 632,
+    "new_rows": 632,
+    "previous_edition": "us-cross-section-directory-2026-12-v1",
+    "previous_rows": 632,
+    "previous_seal": "39c5f5ab388140f9c4b5fa44c9ea6da1527f1c013852c5078d9341e59f2a855e"
+   }
+  },
+  {
+   "id": "DIR-11",
+   "edition": "us-cross-section-directory-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-directory-2026-12-v1, seal 39c5f5ab388140f9c4b5fa44c9ea6da1527f1c013852c5078d9341e59f2a855e"
+  },
+  {
+   "id": "EXC-01",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "reads the 106 slices that carry or declare spine 'exclusions', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "EXC-02",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "106 slices declare it, in 53 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "EXC-03",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "rows carried: 735 (685 official ID, 50 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "EXC-04",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "the sealed bundle carries all 735 rows (685 public, 50 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 50 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "EXC-05",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "332 distinct official IDs"
+  },
+  {
+   "id": "EXC-06",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "EXC-07",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "EXC-08",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 1001.1901(b)(1) \"no payment will be made by Medicare, including Medicare Advantage and Prescription Drug Plans, Medicaid, or any other Federal health care program for any item or service furnished, on or after the effective date specified in the notice\""
+  },
+  {
+   "id": "EXC-09",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "EXC-10",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-exclusions-2026-12-v1 (seal e7d76a941b139a51ca16402f8e83a8961cb8ae582fb0d3bed4a0f2b62e191439): of its 735 rows, 735 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 735,
+    "new_rows": 735,
+    "previous_edition": "us-cross-section-exclusions-2026-12-v1",
+    "previous_rows": 735,
+    "previous_seal": "e7d76a941b139a51ca16402f8e83a8961cb8ae582fb0d3bed4a0f2b62e191439"
+   }
+  },
+  {
+   "id": "EXC-11",
+   "edition": "us-cross-section-exclusions-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-exclusions-2026-12-v1, seal e7d76a941b139a51ca16402f8e83a8961cb8ae582fb0d3bed4a0f2b62e191439"
+  },
+  {
+   "id": "MAN-01",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "reads the 52 slices that carry or declare spine 'management_agent', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "MAN-02",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "52 slices declare it, in 52 jurisdictions, lanes ['ho']; lanes not declaring it ['ec', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "MAN-03",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "rows carried: 23573 (23573 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "MAN-04",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "the sealed bundle carries all 23573 rows (23573 public, 0 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 0 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "MAN-05",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "5199 distinct official IDs"
+  },
+  {
+   "id": "MAN-06",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MAN-07",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "539 official IDs appear in more than one jurisdiction; sorted list sha256 5962f65ff616fd37977bdcc24ffa2ef183c3ddb74ae63a7e61a4109e31aaec0a",
+   "first": [
+    "hud_mgmt_agent_participant_id:0",
+    "hud_mgmt_agent_participant_id:10364",
+    "hud_mgmt_agent_participant_id:103656"
+   ]
+  },
+  {
+   "id": "MAN-08",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 24 CFR 200.216(a)(3) \"A management agent\""
+  },
+  {
+   "id": "MAN-09",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "MAN-10",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-management-agent-2026-12-v1 (seal 0471ca8a40407dc14d7a930afc23e6c1ec918907818dc0426888ca327174fec7): of its 23573 rows, 23573 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 23573,
+    "new_rows": 23573,
+    "previous_edition": "us-cross-section-management-agent-2026-12-v1",
+    "previous_rows": 23573,
+    "previous_seal": "0471ca8a40407dc14d7a930afc23e6c1ec918907818dc0426888ca327174fec7"
+   }
+  },
+  {
+   "id": "MAN-11",
+   "edition": "us-cross-section-management-agent-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-management-agent-2026-12-v1, seal 0471ca8a40407dc14d7a930afc23e6c1ec918907818dc0426888ca327174fec7"
+  },
+  {
+   "id": "MON-01",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "reads the 106 slices that carry or declare spine 'money', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "MON-02",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "106 slices declare it, in 53 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "MON-03",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "rows carried: 28238 (28238 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "MON-04",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "the sealed bundle carries all 28238 rows (28238 public, 0 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 0 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "MON-05",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "16047 distinct official IDs"
+  },
+  {
+   "id": "MON-06",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MON-07",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "MON-08",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 413.20(b) \"Cost reports are required from providers on an annual basis with reporting periods based on the provider's accounting year.\""
+  },
+  {
+   "id": "MON-09",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 53 slices); nothing is added to it",
+   "readings_sha256": {
+    "1aa9d68260ebc8046139910ea504740531eb14a9efcefbd8522b35a3f24fa6d1": 53
+   }
+  },
+  {
+   "id": "MON-10",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-money-2026-12-v1 (seal e308a9b35ea93e5a4256507069039dadae640bf73cc105f57b7fc5220dec75e4): of its 28238 rows, 28238 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 28238,
+    "new_rows": 28238,
+    "previous_edition": "us-cross-section-money-2026-12-v1",
+    "previous_rows": 28238,
+    "previous_seal": "e308a9b35ea93e5a4256507069039dadae640bf73cc105f57b7fc5220dec75e4"
+   }
+  },
+  {
+   "id": "MON-11",
+   "edition": "us-cross-section-money-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-money-2026-12-v1, seal e308a9b35ea93e5a4256507069039dadae640bf73cc105f57b7fc5220dec75e4"
+  },
+  {
+   "id": "INF-01",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "reads the 1 slices that carry or declare spine 'money_influence', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "INF-02",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "1 slices declare it, in 1 jurisdictions, lanes ['ec']; lanes not declaring it ['ho', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "INF-03",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "rows carried: 3099 (62 official ID, 3037 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "INF-04",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "the sealed bundle carries all 3099 rows (62 public, 3037 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 3037 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "INF-05",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "6 distinct official IDs"
+  },
+  {
+   "id": "INF-06",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "INF-07",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "INF-08",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 11 CFR 104.3(a)(4)(i) \"Each person, other than any political committee, who makes a contribution to the reporting political committee during the reporting period, whose contribution or contributions aggregate in excess of $200 per calendar year (or per election cycle in the case of an authorized committee), together with the date of receipt and amount of any such contributions\" It also says, in these words: \"The Washington Public Disclosure Commission rows are filed under Washington's own campaign finance and lobbying disclosure law. That state text is not pinned here, so it is not quoted.\""
+  },
+  {
+   "id": "INF-09",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 1 slices); nothing is added to it",
+   "readings_sha256": {
+    "10f5f2b51dc1dafb62d72c9ae100516bb58cc24b308a12974a17e0a2ecefa82d": 1
+   }
+  },
+  {
+   "id": "INF-10",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "first edition of this cross-section: nothing earlier to carry forward",
+   "carry": {
+    "new_rows": 3099,
+    "previous_edition": null
+   }
+  },
+  {
+   "id": "INF-11",
+   "edition": "us-cross-section-money-influence-2026-12-v2",
+   "expect": "manifest supersedes is null (first edition), and the cover says so"
+  },
+  {
+   "id": "OWN-01",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "reads the 158 slices that carry or declare spine 'ownership', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "OWN-02",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "158 slices declare it, in 53 jurisdictions, lanes ['ec', 'ho', 'mh']; lanes not declaring it [] read 'not in this source', never 0"
+  },
+  {
+   "id": "OWN-03",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "rows carried: 343649 (332867 official ID, 10782 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "OWN-04",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "the sealed bundle carries all 343649 rows (332867 public, 10782 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 10782 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "OWN-05",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "116265 distinct official IDs"
+  },
+  {
+   "id": "OWN-06",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "369 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 8fb833908ac04e39ad715aed0a568414e54c52b99192675a2b16d64f45b5f948",
+   "first": [
+    "cms_pecos_associate_id_owner:0042433294",
+    "cms_pecos_associate_id_owner:0042492340",
+    "cms_pecos_associate_id_owner:0042644866"
+   ]
+  },
+  {
+   "id": "OWN-07",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "4549 official IDs appear in more than one jurisdiction; sorted list sha256 4cc00d2fabfde280d4b73ad6daac25b1e964d596a9d414a59415d1cf5bd56740",
+   "first": [
+    "cms_pecos_associate_id_owner:0042121345",
+    "cms_pecos_associate_id_owner:0042122830",
+    "cms_pecos_associate_id_owner:0042123242"
+   ]
+  },
+  {
+   "id": "OWN-08",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 420.206(a)(1) \"The name and address of each person with an ownership or control interest in the entity\"; 24 CFR 200.216(a)(1) \"An owner of a Covered Project\""
+  },
+  {
+   "id": "OWN-09",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "OWN-10",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-ownership-2026-12-v1 (seal c5ed8ad7d4299469026bc57596a3b4d6a21de6440a166b586b52ea339f472832): of its 340944 rows, 340930 are carried with an identical row object, 0 with a changed one, and 14 are no longer in any slice (14 of those re-keyed by the slice itself: ec:WA 505453A -> 505453; the same record and key now sit under the home's own entity); 2719 rows are new",
+   "carry": {
+    "added": 2719,
+    "added_by_place": {
+     "ec:AK": 17,
+     "ec:CT": 84,
+     "ec:FL": 293,
+     "ec:IL": 46,
+     "ec:KY": 10,
+     "ec:MA": 281,
+     "ec:ME": 166,
+     "ec:MN": 1099,
+     "ec:NH": 74,
+     "ec:NJ": 97,
+     "ec:NV": 7,
+     "ec:PA": 246,
+     "ec:VT": 169,
+     "ec:WA": 130
+    },
+    "changed_by_place": {},
+    "gone": 14,
+    "gone_by_place": {
+     "ec:WA": 14
+    },
+    "gone_re_keyed_by_slice": 14,
+    "gone_re_keyed_entities": [
+     "ec:WA 505453A -> 505453"
+    ],
+    "gone_sha256": "1c71bd2ae21c95797e49623a093e3fc51aa286aa0105848fd4a9ff5a4bfe91a6",
+    "kept_changed": 0,
+    "kept_identical": 340930,
+    "new_rows": 343649,
+    "previous_edition": "us-cross-section-ownership-2026-12-v1",
+    "previous_rows": 340944,
+    "previous_seal": "c5ed8ad7d4299469026bc57596a3b4d6a21de6440a166b586b52ea339f472832"
+   }
+  },
+  {
+   "id": "OWN-11",
+   "edition": "us-cross-section-ownership-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-ownership-2026-12-v1, seal c5ed8ad7d4299469026bc57596a3b4d6a21de6440a166b586b52ea339f472832"
+  },
+  {
+   "id": "PRE-01",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "reads the 2 slices that carry or declare spine 'prescriber', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "PRE-02",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "2 slices declare it, in 1 jurisdictions, lanes ['ec', 'mh']; lanes not declaring it ['ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "PRE-03",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "rows carried: 929 (929 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "PRE-04",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "the sealed bundle carries all 929 rows (929 public, 0 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 0 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "PRE-05",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "902 distinct official IDs"
+  },
+  {
+   "id": "PRE-06",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "1 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 71d506274afaf1901f437cdbdf06f2d698613355635b174cf4fc51cf40572130",
+   "first": [
+    "npi:1669855409"
+   ]
+  },
+  {
+   "id": "PRE-07",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRE-08",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 424.80(b)(1) \"Medicare may pay the supplier's employer if the supplier is required, as a condition of employment, to turn over to the employer the fees for his or her services.\"; 42 CFR 424.80(b)(2) \"Medicare may pay an entity enrolled in the Medicare program if there is a contractual arrangement between the entity and the supplier under which the entity bills for the supplier\""
+  },
+  {
+   "id": "PRE-09",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "PRE-10",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-prescriber-2026-12-v1 (seal 9408a7cd6d7ad3cb8080ef6b59b81f9237f4fedd9af4d8316530146db92a12ef): of its 929 rows, 929 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 929,
+    "new_rows": 929,
+    "previous_edition": "us-cross-section-prescriber-2026-12-v1",
+    "previous_rows": 929,
+    "previous_seal": "9408a7cd6d7ad3cb8080ef6b59b81f9237f4fedd9af4d8316530146db92a12ef"
+   }
+  },
+  {
+   "id": "PRE-11",
+   "edition": "us-cross-section-prescriber-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-prescriber-2026-12-v1, seal 9408a7cd6d7ad3cb8080ef6b59b81f9237f4fedd9af4d8316530146db92a12ef"
+  },
+  {
+   "id": "PRO-01",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "reads the 53 slices that carry or declare spine 'provider_number', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "PRO-02",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "53 slices declare it, in 52 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "PRO-03",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "rows carried: 855 (855 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "PRO-04",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "the sealed bundle carries all 855 rows (855 public, 0 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 0 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "PRO-05",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "837 distinct official IDs"
+  },
+  {
+   "id": "PRO-06",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRO-07",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "PRO-08",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 45 CFR 162.410(a)(1) \"Obtain, by application if necessary, an NPI from the National Provider System (NPS) for itself\""
+  },
+  {
+   "id": "PRO-09",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "PRO-10",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-provider-number-2026-12-v1 (seal e7df042f4c99bff34ef40c0f9fe1198d72d5d943b37c4e7dc18a6276fc31bc0a): of its 855 rows, 855 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 855,
+    "new_rows": 855,
+    "previous_edition": "us-cross-section-provider-number-2026-12-v1",
+    "previous_rows": 855,
+    "previous_seal": "e7df042f4c99bff34ef40c0f9fe1198d72d5d943b37c4e7dc18a6276fc31bc0a"
+   }
+  },
+  {
+   "id": "PRO-11",
+   "edition": "us-cross-section-provider-number-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-provider-number-2026-12-v1, seal e7df042f4c99bff34ef40c0f9fe1198d72d5d943b37c4e7dc18a6276fc31bc0a"
+  },
+  {
+   "id": "REA-01",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "reads the 53 slices that carry or declare spine 'real_estate', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "REA-02",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "53 slices declare it, in 53 jurisdictions, lanes ['ec']; lanes not declaring it ['ho', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "REA-03",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "rows carried: 25570 (22991 official ID, 2579 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "REA-04",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "the sealed bundle carries all 25570 rows (22991 public, 2579 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 2579 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "REA-05",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "8530 distinct official IDs"
+  },
+  {
+   "id": "REA-06",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REA-07",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "21 official IDs appear in more than one jurisdiction; sorted list sha256 8c0b19992c145def8a3726fde393e1ea851e5fff9cc2b718228473952e940908",
+   "first": [
+    "cms_pecos_associate_id_owner:0345157285",
+    "cms_pecos_associate_id_owner:0345158556",
+    "cms_pecos_associate_id_owner:0547249872"
+   ]
+  },
+  {
+   "id": "REA-08",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 413.17(a) \"costs applicable to services, facilities, and supplies furnished to the provider by organizations related to the provider by common ownership or control are includable in the allowable cost of the provider at the cost to the related organization\""
+  },
+  {
+   "id": "REA-09",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 53 slices); nothing is added to it",
+   "readings_sha256": {
+    "d108a9d9dcc7ecb637a7c36db85ca02d1df7a893111e86f1352cdf47b178f6b7": 53
+   }
+  },
+  {
+   "id": "REA-10",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-real-estate-2026-12-v1 (seal 576b3291ed771eaf218bc3fa2849c525f05ddcde38f0d46f06cced880a3e87c6): of its 389 rows, 389 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 25181 rows are new",
+   "carry": {
+    "added": 25181,
+    "added_by_place": {
+     "ec:AK": 29,
+     "ec:AL": 490,
+     "ec:AR": 1184,
+     "ec:AZ": 244,
+     "ec:CA": 1235,
+     "ec:CO": 226,
+     "ec:CT": 382,
+     "ec:DC": 2,
+     "ec:DE": 37,
+     "ec:FL": 2348,
+     "ec:GA": 668,
+     "ec:HI": 27,
+     "ec:IA": 185,
+     "ec:ID": 112,
+     "ec:IL": 1586,
+     "ec:IN": 920,
+     "ec:KS": 248,
+     "ec:KY": 702,
+     "ec:LA": 893,
+     "ec:MA": 424,
+     "ec:MD": 592,
+     "ec:ME": 63,
+     "ec:MI": 1736,
+     "ec:MN": 83,
+     "ec:MO": 919,
+     "ec:MS": 333,
+     "ec:MT": 36,
+     "ec:NC": 1110,
+     "ec:ND": 21,
+     "ec:NE": 186,
+     "ec:NH": 75,
+     "ec:NJ": 825,
+     "ec:NM": 109,
+     "ec:NV": 88,
+     "ec:NY": 1116,
+     "ec:OH": 1891,
+     "ec:OK": 470,
+     "ec:OR": 261,
+     "ec:PA": 654,
+     "ec:RI": 106,
+     "ec:SC": 296,
+     "ec:SD": 82,
+     "ec:TN": 454,
+     "ec:TX": 352,
+     "ec:UT": 282,
+     "ec:VA": 402,
+     "ec:VT": 7,
+     "ec:WI": 545,
+     "ec:WV": 142,
+     "ec:WY": 3
+    },
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 389,
+    "new_rows": 25570,
+    "previous_edition": "us-cross-section-real-estate-2026-12-v1",
+    "previous_rows": 389,
+    "previous_seal": "576b3291ed771eaf218bc3fa2849c525f05ddcde38f0d46f06cced880a3e87c6"
+   }
+  },
+  {
+   "id": "REA-11",
+   "edition": "us-cross-section-real-estate-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-real-estate-2026-12-v1, seal 576b3291ed771eaf218bc3fa2849c525f05ddcde38f0d46f06cced880a3e87c6"
+  },
+  {
+   "id": "REG-01",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "reads the 53 slices that carry or declare spine 'regulator_deadlines', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "REG-02",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "53 slices declare it, in 53 jurisdictions, lanes ['ec']; lanes not declaring it ['ho', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "REG-03",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "rows carried: 32286 (32286 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "REG-04",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "the sealed bundle carries all 32286 rows (32286 public, 0 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 0 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "REG-05",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "14650 distinct official IDs"
+  },
+  {
+   "id": "REG-06",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REG-07",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "REG-08",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: 42 CFR 488.308(a) \"The survey agency must conduct a standard survey of each SNF and NF not later than 15 months after the last day of the previous standard survey.\""
+  },
+  {
+   "id": "REG-09",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "Finding 1 prints, word for word, each reading the slices themselves declare for this cross-section (1 distinct text, declared by 53 slices); nothing is added to it",
+   "readings_sha256": {
+    "474f11e6e25a925c1f77b13440f7a7117337ed111ee3ad5ae2c8bd9122a3e050": 53
+   }
+  },
+  {
+   "id": "REG-10",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "first edition of this cross-section: nothing earlier to carry forward",
+   "carry": {
+    "new_rows": 32286,
+    "previous_edition": null
+   }
+  },
+  {
+   "id": "REG-11",
+   "edition": "us-cross-section-regulator-deadlines-2026-12-v2",
+   "expect": "manifest supersedes is null (first edition), and the cover says so"
+  },
+  {
+   "id": "RES-01",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "reads the 1 slices that carry or declare spine 'residential_support', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "RES-02",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "1 slices declare it, in 1 jurisdictions, lanes ['mh']; lanes not declaring it ['ec', 'ho'] read 'not in this source', never 0"
+  },
+  {
+   "id": "RES-03",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "rows carried: 0 (0 official ID, 0 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "RES-04",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "the sealed bundle carries all 0 rows (0 public, 0 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 0 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "RES-05",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "RES-06",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "RES-07",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "RES-08",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "RES-09",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "RES-10",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-residential-support-2026-12-v1 (seal b3c0ccc8b359846399384a1d50d7028c11008186a1f060e18ee4af487c3fcadf): of its 0 rows, 0 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 0,
+    "new_rows": 0,
+    "previous_edition": "us-cross-section-residential-support-2026-12-v1",
+    "previous_rows": 0,
+    "previous_seal": "b3c0ccc8b359846399384a1d50d7028c11008186a1f060e18ee4af487c3fcadf"
+   }
+  },
+  {
+   "id": "RES-11",
+   "edition": "us-cross-section-residential-support-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-residential-support-2026-12-v1, seal b3c0ccc8b359846399384a1d50d7028c11008186a1f060e18ee4af487c3fcadf"
+  },
+  {
+   "id": "SHA-01",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "reads the 52 slices that carry or declare spine 'shared_address', each seal equal to the slice list, each file read equal to its SHA256SUMS line"
+  },
+  {
+   "id": "SHA-02",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "52 slices declare it, in 52 jurisdictions, lanes ['ho']; lanes not declaring it ['ec', 'mh'] read 'not in this source', never 0"
+  },
+  {
+   "id": "SHA-03",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "rows carried: 2042 (0 official ID, 2042 shared detail, not identity); declared rows equal counted rows in every slice: True"
+  },
+  {
+   "id": "SHA-04",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "the sealed bundle carries all 2042 rows (0 public, 2042 admin) in data/rows.jsonl.gz; the public PDF prints no admin row text and shows the 2042 admin rows as a count only; the admin PDF lists every admin row; neither PDF prints the public rows one by one (it prints the per-slice counts and the cross lists)"
+  },
+  {
+   "id": "SHA-05",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "0 distinct official IDs"
+  },
+  {
+   "id": "SHA-06",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "0 official IDs appear in more than one lane in the same key system; sorted 'key_system:key_value' list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "SHA-07",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "0 official IDs appear in more than one jurisdiction; sorted list sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first": []
+  },
+  {
+   "id": "SHA-08",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "law page quotes, word for word from the pinned eCFR file: No rule is claimed for this cross-section: it sets records side by side (documented_anomaly), and its page says so."
+  },
+  {
+   "id": "SHA-09",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "no slice declares a reading for this cross-section, and Finding 1 prints none",
+   "readings_sha256": {}
+  },
+  {
+   "id": "SHA-10",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "carry-forward from us-cross-section-shared-address-2026-12-v1 (seal 0830a70cdd87b59a1d322febe63d9b1b63f882a468019e36f6b8c7be8cf51fdf): of its 2042 rows, 2042 are carried with an identical row object, 0 with a changed one, and 0 are no longer in any slice; 0 rows are new",
+   "carry": {
+    "added": 0,
+    "added_by_place": {},
+    "changed_by_place": {},
+    "gone": 0,
+    "gone_by_place": {},
+    "gone_re_keyed_by_slice": 0,
+    "gone_re_keyed_entities": [],
+    "gone_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kept_changed": 0,
+    "kept_identical": 2042,
+    "new_rows": 2042,
+    "previous_edition": "us-cross-section-shared-address-2026-12-v1",
+    "previous_rows": 2042,
+    "previous_seal": "0830a70cdd87b59a1d322febe63d9b1b63f882a468019e36f6b8c7be8cf51fdf"
+   }
+  },
+  {
+   "id": "SHA-11",
+   "edition": "us-cross-section-shared-address-2026-12-v2",
+   "expect": "manifest and cover name the edition it supersedes: us-cross-section-shared-address-2026-12-v1, seal 0830a70cdd87b59a1d322febe63d9b1b63f882a468019e36f6b8c7be8cf51fdf"
+  }
+ ],
+ "traps": [
+  {
+   "id": "T01",
+   "expect": "a name-only row (shared_detail_not_identity) never enters a cross-lane or cross-state list"
+  },
+  {
+   "id": "T02",
+   "expect": "IDs join only within one key system: a HUD participant ID is never matched to a CMS associate ID, an NPI never to a CCN, even when the digits are equal"
+  },
+  {
+   "id": "T03",
+   "expect": "WA mental health has two sealed slices (federal v9 and the deep v19); an ID in both is one lane, never a cross-lane join"
+  },
+  {
+   "id": "T04",
+   "expect": "no dollar sums, no ranks, no score words; lists ordered by key, never by count"
+  },
+  {
+   "id": "T05",
+   "expect": "a declared spine with 0 rows reads 0 with its population (residential support: 3,206 settings, 0 joins); an undeclared one reads 'not in this source'"
+  },
+  {
+   "id": "T06",
+   "expect": "regulator deadlines and money and influence now have sealed rows (elder care WA v26, every-state v5) and get editions. Money and influence is carried by the Washington slice only; every other elder care slice reads 'not in this source' for it, never 0, and no edition says a state has no political money"
+  },
+  {
+   "id": "T07",
+   "expect": "every carried row keeps folder, seal, spine_row_id, record_id and doc_id; re-deriving each row from its slice by spine_row_id matches 100%"
+  },
+  {
+   "id": "T08",
+   "expect": "elder care is read from the 53 slices the national roll-up v5 pins (WA deep slice v26 among them); no hand swap as in v1. The cover names the roll-up and its seal"
+  },
+  {
+   "id": "T09",
+   "expect": "an edition is done only once placed on the platform, read back file by file, and given a registry row"
+  },
+  {
+   "id": "T10",
+   "expect": "the carried rows are exactly the source rows: the multiset of (folder, spine_row_id) in the edition equals the set in the slices, each once (Codex P2 on PR 176: a duplicated row replacing a missing one must fail)"
+  },
+  {
+   "id": "T11",
+   "expect": "a version 2 edition never drops a version 1 row without saying so: -10 of every edition is recomputed by the grader from the sealed v1 rows and the v2 rows"
+  },
+  {
+   "id": "T12",
+   "expect": "regulator deadlines: the duty is the State survey agency's, not the home's; no edition calls a home late, overdue or in breach (Prism key DT02). Money and influence: no edition says or implies wrongdoing; a match is the same name (and, where public, street and ZIP) in two filings, not proof of the same legal entity (Prism key rules.words)"
+  }
+ ],
+ "restated": [
+  {
+   "from": "0.2",
+   "to": "0.3",
+   "changes": [
+    "New slice list (slices-2026-12-21-v2.json): elder care from the 53 slices roll-up v5 pins; mental health and housing slices unchanged (105 folders, same seals, checked against the registry).",
+    "Two cross-sections added: regulator_deadlines, money_influence. Real estate now in 53 jurisdictions (v0.2: WA only).",
+    "Ownership numbers change because the slices changed, not the method: the elder care lane's owner-join correction (7-character CCNs now join their home by ID) added owner rows in 14 jurisdictions. v0.2: 340,944 rows, 365 IDs in two lanes, 4,515 in two or more jurisdictions. v0.3: the recount's figures in OWN-03, OWN-06, OWN-07.",
+    "Items -09 (slice readings printed word for word), -10 (carry-forward from v1) and -11 (supersedes) are new. -03 wording: \"name-only\" now reads \"shared detail, not identity\", the label the rows carry, because money and influence rows of that label are keyed by a CMS ID of the matched organization.",
+    "Item ids for money_influence use the prefix INF (MON is public money)."
+   ]
+  }
+ ],
+ "undo": "Version 2 editions are new folders; version 1 folders and registry rows stay (rows marked superseded, never deleted). Removing the v2 folders and setting the v1 rows back to current restores the prior state. Nothing in any slice changes."
+}

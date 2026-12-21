@@ -1,0 +1,1125 @@
+{
+ "rule": "Slice list for the cross-section editions: newest sealed slice per lane per jurisdiction.\nMH + housing: the folders atlas.sealed_bundle_registry marks current (checked by SQL after).\nElder care (no registry rows yet): every slice the named national roll-up pins in its SLICES.json.\nA roll-up that pins the WA deep slice itself (v5 pins wa-elder-care-cms-2026-11-v26) gives WA its\nproof-set role from that pin. (The v1 list was cut from roll-up v3, which pinned WA v24; v1 swapped in\nv25 by hand. That list is kept as cut: slices-2026-12-21-v1.json.)\nRoll-ups carry no spine rows and are listed apart.\nUsage: python3 -I make_slice_list.py <out.json> <elder-care roll-up folder>",
+ "slices": [
+  {
+   "folder": "ak-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "AK",
+   "role": "national",
+   "seal": "a7902a291661e98f74ebfa78a83b80582678b5ce6de44ea93408a566085e3d00"
+  },
+  {
+   "folder": "al-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "AL",
+   "role": "national",
+   "seal": "6f1e0f10e807128954471966b6a256900fd6937fcf41e25e17c872ecae8256ca"
+  },
+  {
+   "folder": "ar-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "AR",
+   "role": "national",
+   "seal": "20be83c1ec6114ce25ad79aff99d84c0bd902af99988a93e6d977b4fca49682f"
+  },
+  {
+   "folder": "az-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "AZ",
+   "role": "national",
+   "seal": "2b056e50f29c7493b51b7ddf40f84d1484dc78bfb12680e7c984b16e340f45c1"
+  },
+  {
+   "folder": "ca-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "CA",
+   "role": "national",
+   "seal": "bb716690425a788d57ee4ef50c57ab6afe7f29814dacf15a5c74dc10c7ac0bff"
+  },
+  {
+   "folder": "co-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "CO",
+   "role": "national",
+   "seal": "9414ba260b13dd1299893a3c813a709018b28e81a1b57d9c41157e37d097849b"
+  },
+  {
+   "folder": "ct-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "CT",
+   "role": "national",
+   "seal": "e9d19d5ac0ac86ec56c547556c37a4ebf70d2396c5d97f2fd861e59c8962f941"
+  },
+  {
+   "folder": "dc-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "DC",
+   "role": "national",
+   "seal": "300539f931f26f2c1c2bdb688275812015533440b0065b4451e5141d541a31d2"
+  },
+  {
+   "folder": "de-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "DE",
+   "role": "national",
+   "seal": "f4f955052b7966dc9ba55518e4f9c62b002ee7d0d3330f6329c8371a9eb1211b"
+  },
+  {
+   "folder": "fl-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "FL",
+   "role": "national",
+   "seal": "742c2160b5adcaa5a455203f527ba08ffb206130e5f5e0f771fcfdc4a9a8fa13"
+  },
+  {
+   "folder": "ga-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "GA",
+   "role": "national",
+   "seal": "38734eb6089dd243e966d82402e4ce9f3035fa89af08fa5993f1817e701a8107"
+  },
+  {
+   "folder": "gu-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "GU",
+   "role": "national",
+   "seal": "f2a60d23fdde0f546458219dd370de5128069f2727fa592db9b00652f10cd22b"
+  },
+  {
+   "folder": "hi-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "HI",
+   "role": "national",
+   "seal": "00ed89b9797231f0c291b74ef105fd15304eb3272dc0dcaf61f356522b771593"
+  },
+  {
+   "folder": "ia-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "IA",
+   "role": "national",
+   "seal": "a2a58a2da62be4408efdfd32ed0922a4189913e747724389be212eabf3b234a3"
+  },
+  {
+   "folder": "id-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "ID",
+   "role": "national",
+   "seal": "4c6fd5dd83aaac99357289b687a613ef982880c70e4d90e84fc925ae020fa809"
+  },
+  {
+   "folder": "il-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "IL",
+   "role": "national",
+   "seal": "877e1e910cdb36eaa6ccf3f79ae8d85f99df4546f5e2ef01931429028a1ec6b0"
+  },
+  {
+   "folder": "in-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "IN",
+   "role": "national",
+   "seal": "abf79ffa6c11ef3050e22abd1e5a548e99a0e3d548320757e004444734396d05"
+  },
+  {
+   "folder": "ks-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "KS",
+   "role": "national",
+   "seal": "dbf405815a953f4077c327d1c0a60db9a94548509d32178a90ee85e164d687fe"
+  },
+  {
+   "folder": "ky-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "KY",
+   "role": "national",
+   "seal": "099356254225e66f3cdc6815cb6d98df4c2f9416df85e14e28dc3d5209ec8350"
+  },
+  {
+   "folder": "la-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "LA",
+   "role": "national",
+   "seal": "d118b8a8e96db510643315d0339b2eefb11a19fa96c637848f7ee693befcf1e1"
+  },
+  {
+   "folder": "ma-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "MA",
+   "role": "national",
+   "seal": "fdfb80455077d74b37cc4fbb138517d33960ecf3d6604a8c7684c8f36e0fcc08"
+  },
+  {
+   "folder": "md-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "MD",
+   "role": "national",
+   "seal": "3b9d46cc02a52793d45d5a94be8fffd78837ec29b31af23f655a684c13189121"
+  },
+  {
+   "folder": "me-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "ME",
+   "role": "national",
+   "seal": "4d06bf4290ac72887291adda2465e614ab95e33b3ebe6d7605e057f6fe4ddbe8"
+  },
+  {
+   "folder": "mi-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "MI",
+   "role": "national",
+   "seal": "4e4a09e47ca4a4326178528938931e57440523e5865c839f68303f96afc9d66d"
+  },
+  {
+   "folder": "mn-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "MN",
+   "role": "national",
+   "seal": "e7ec0181e487c12fa325cf1458004f53184466b250c6c1f5165f824ee0410283"
+  },
+  {
+   "folder": "mo-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "MO",
+   "role": "national",
+   "seal": "12ceb1f81493322891f2d42a170c0e36b6dd5030b5621ffa3e97287aaf37d10d"
+  },
+  {
+   "folder": "ms-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "MS",
+   "role": "national",
+   "seal": "4fc0a764470cf3260ba1ee1cf79e44c4390ad5ba3d6bf153b05ff26b5fcf1bda"
+  },
+  {
+   "folder": "mt-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "MT",
+   "role": "national",
+   "seal": "f7aa0e03a4d491823db838d9fa7fa5c0698ded438ebd25010c5fa692da4692c3"
+  },
+  {
+   "folder": "nc-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "NC",
+   "role": "national",
+   "seal": "46320e29e69d35698de69edf199a19d9070be1c6601700e7a70f446ab5a6e961"
+  },
+  {
+   "folder": "nd-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "ND",
+   "role": "national",
+   "seal": "6b877b6d26d127c03c4220ac899a331dc47e02a0163e7b07c9d322fcd5086481"
+  },
+  {
+   "folder": "ne-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "NE",
+   "role": "national",
+   "seal": "d779d93c5b0513b1816b3c2997a4d787e7ecadd6cc7704cbfa5417fc54994bdb"
+  },
+  {
+   "folder": "nh-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "NH",
+   "role": "national",
+   "seal": "3b159c9b200cb8eecc11dba6b8ac11532b8e4fc7c917182961fe9bec00ad3957"
+  },
+  {
+   "folder": "nj-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "NJ",
+   "role": "national",
+   "seal": "2ea58d0ab358ddbc7b525c55f83c28cfb06259c15fff2d9dd7431e4312b39cfc"
+  },
+  {
+   "folder": "nm-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "NM",
+   "role": "national",
+   "seal": "883e25ff38b58525a52e44352321295c578a3aea44ccecd32a4b8e20b7847c33"
+  },
+  {
+   "folder": "nv-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "NV",
+   "role": "national",
+   "seal": "28baf3e2e057720235438a0558c1921a2e55d5f910478598f9788e4571b388d8"
+  },
+  {
+   "folder": "ny-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "NY",
+   "role": "national",
+   "seal": "71aa797552b844078d5c7da3df0280ccaa5f12edf9b738e41a4402a84fb397f8"
+  },
+  {
+   "folder": "oh-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "OH",
+   "role": "national",
+   "seal": "3a97b8bacb792535ef8e00ba7ac4cbd0c39f6f5b29d60c19e55cdc8fca86ff47"
+  },
+  {
+   "folder": "ok-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "OK",
+   "role": "national",
+   "seal": "c8979e8fed9dfcd6932ad3271672aa774bff425a5082df48197401cc9b88f7e9"
+  },
+  {
+   "folder": "or-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "OR",
+   "role": "national",
+   "seal": "c8056bcd5d2b33078e9896f8ca2b2b3a4b21725e7cc7fb4d278608b5de27c940"
+  },
+  {
+   "folder": "pa-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "PA",
+   "role": "national",
+   "seal": "f4c796b6d0aaa1511c25cb741c12fc632e1ebaa95b3cb21a0abe5d17cd054ea9"
+  },
+  {
+   "folder": "pr-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "PR",
+   "role": "national",
+   "seal": "ffccce3cd0587558c771d7186ba34c64b0c4fada7e985ccd2ce6af48f2bf9609"
+  },
+  {
+   "folder": "ri-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "RI",
+   "role": "national",
+   "seal": "22b5763c70389d0bff07ef73f12b3799e1b5c6db7086fc9a7b7a109382b2bdff"
+  },
+  {
+   "folder": "sc-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "SC",
+   "role": "national",
+   "seal": "2e1f63aa5dc00529c8761aeae00ccc7b45cadaf909d7904e96a26dc5225ad924"
+  },
+  {
+   "folder": "sd-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "SD",
+   "role": "national",
+   "seal": "08b8330527555f71cbd155c20e07d99a1a23e151ab9f84b2c0569e56e4183aaa"
+  },
+  {
+   "folder": "tn-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "TN",
+   "role": "national",
+   "seal": "56be3714814e1c9e0b7f57c55d727310a300bae085258071d7d010e447a99e31"
+  },
+  {
+   "folder": "tx-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "TX",
+   "role": "national",
+   "seal": "5cecbd9242e8cf8732a0f8dd97605da1fdda46617b7d8b6f0073afee82424e77"
+  },
+  {
+   "folder": "ut-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "UT",
+   "role": "national",
+   "seal": "4c31a2e8465b657be35a4666dc2d365eb0994bc86541a6bd7b4ea85edd3fc5f3"
+  },
+  {
+   "folder": "va-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "VA",
+   "role": "national",
+   "seal": "1493fe2db305e4b6ee04192d1d9782e6af80ca99bb6aa01fc198460d9bc013d8"
+  },
+  {
+   "folder": "vt-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "VT",
+   "role": "national",
+   "seal": "586e4cef999dd579c065734e4d3db56a4980fc47f64bbfcbcee25282d4454ac1"
+  },
+  {
+   "folder": "wa-elder-care-cms-2026-11-v26",
+   "lane": "ec",
+   "jurisdiction": "WA",
+   "role": "wa_proof",
+   "seal": "a4edfc1b49ec068f2f2f94237b2b8729bfe156b0abe54b2bf5b89dc926411571"
+  },
+  {
+   "folder": "wi-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "WI",
+   "role": "national",
+   "seal": "ccd12807d039486358c521f61062caf4886ff3714b76ee888f49e97afbdb0b86"
+  },
+  {
+   "folder": "wv-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "WV",
+   "role": "national",
+   "seal": "1fcea6b0d4241c090930660917788cf2a6a04d72a9404a929b65f22984e2836b"
+  },
+  {
+   "folder": "wy-elder-care-federal-cms-2026-11-v5",
+   "lane": "ec",
+   "jurisdiction": "WY",
+   "role": "national",
+   "seal": "faace5a0007f1eb3e083b1c9a7f6be5e0129b129a374945470d5dfd2387974bc"
+  },
+  {
+   "folder": "ak-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "AK",
+   "role": "national",
+   "seal": "9b297bc86329e4476f7ed716b4da60b395841ac7b51684ccd700e1d092ca7626"
+  },
+  {
+   "folder": "al-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "AL",
+   "role": "national",
+   "seal": "6a838f09e2b95c6fe7815b97950796a10a0995dcd5626e40cc19e2d81fd07c46"
+  },
+  {
+   "folder": "ar-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "AR",
+   "role": "national",
+   "seal": "ab7dc2b7d22f81dfc4cb3b3117a8ea22c0fcbe17212314b1e32e681b378b1560"
+  },
+  {
+   "folder": "az-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "AZ",
+   "role": "national",
+   "seal": "bb5db51780864ee7154587bb01185a0259f08198a253599bbe0e1b0d377f079b"
+  },
+  {
+   "folder": "ca-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "CA",
+   "role": "national",
+   "seal": "9cb5aa1028f23143223cd21eac7251d30788010ddd24ebe23850d9039267461d"
+  },
+  {
+   "folder": "co-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "CO",
+   "role": "national",
+   "seal": "438d0bc3c4c808b619d9a6ab6a4f173343844775115df9095a0c3555670623b7"
+  },
+  {
+   "folder": "ct-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "CT",
+   "role": "national",
+   "seal": "b26c90ea36de8a67d495d3067af4e5598e41b68d6feceeb78f73a2f886a873c0"
+  },
+  {
+   "folder": "dc-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "DC",
+   "role": "national",
+   "seal": "f5b2021eb2e16ffb4fb3eca6f5d5267a10e54d5b85d3c14bca8001c0bb6bfa85"
+  },
+  {
+   "folder": "de-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "DE",
+   "role": "national",
+   "seal": "a9a40c38171e2008fa9e413a7539eecc6439ee701fb612b9837a14eeddcba3e2"
+  },
+  {
+   "folder": "fl-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "FL",
+   "role": "national",
+   "seal": "31301bf3bfd17b9309dd2d58311befaad1f14ae9b404480d7990617593a5eb9e"
+  },
+  {
+   "folder": "ga-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "GA",
+   "role": "national",
+   "seal": "17392ba15672be968c89f2a081f5f8c72436fb07d424a32ebde642f38d2772ea"
+  },
+  {
+   "folder": "hi-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "HI",
+   "role": "national",
+   "seal": "26f3b12e539d2345c84212db9aaef5b0c25a60b260c2f75c98f569fcf8819ded"
+  },
+  {
+   "folder": "ia-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "IA",
+   "role": "national",
+   "seal": "41100062c2da095a2dad972a50e70904da8f6b64f9912a34c53b1eb87f8d2946"
+  },
+  {
+   "folder": "id-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "ID",
+   "role": "national",
+   "seal": "21524f00f91772581508c822b07f561f0244c6fc4043d786e1d606f561a76ba6"
+  },
+  {
+   "folder": "il-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "IL",
+   "role": "national",
+   "seal": "aa94c8fbf5b0fe7a79336ce18a41d7a92514223254c1602a1c92fa7b699b3457"
+  },
+  {
+   "folder": "in-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "IN",
+   "role": "national",
+   "seal": "a9ba0392acce4dc4616efefe849569a431870c4bbb4c234be44c272b98a4bb00"
+  },
+  {
+   "folder": "ks-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "KS",
+   "role": "national",
+   "seal": "8e33acd9f2c2d2bdb1ef67f4abf38047c2008852f799e694bd7c061a3c9369d7"
+  },
+  {
+   "folder": "ky-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "KY",
+   "role": "national",
+   "seal": "9ec2d1ede4a5f7490658e58cf59a20b3fb99a99c9de3ec6e4a5b6e2bcefd3782"
+  },
+  {
+   "folder": "la-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "LA",
+   "role": "national",
+   "seal": "60ecb9c1612f6fc069e3ef4e1355ec1ef24b08f204dd4487b4963191d615d676"
+  },
+  {
+   "folder": "ma-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "MA",
+   "role": "national",
+   "seal": "ac486ee003273950ff63be743c3cf89a5fe254b7d97830cd888b6a04a71ea543"
+  },
+  {
+   "folder": "md-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "MD",
+   "role": "national",
+   "seal": "6ed86c52c541c7b08d673a771f93add120b3d0d7772cbf5c67f53fdac9b27a6a"
+  },
+  {
+   "folder": "me-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "ME",
+   "role": "national",
+   "seal": "e0f40a43b5fcafd703223bad38ab64e74d1474ae87de4cee717dbe761d4f30aa"
+  },
+  {
+   "folder": "mi-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "MI",
+   "role": "national",
+   "seal": "6d32796557a4f3a5b94b0535b5ebe8883d46fe74486b2dc0bdbef87f44e23ff1"
+  },
+  {
+   "folder": "mn-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "MN",
+   "role": "national",
+   "seal": "a4882dd101f709756af1fb2963625f919be6e813c0e1c250b05059b694862a11"
+  },
+  {
+   "folder": "mo-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "MO",
+   "role": "national",
+   "seal": "e1d8c94d938bd1b786337335cadb7ac56dc0e9152323ab658e9f7b5ebcfabe90"
+  },
+  {
+   "folder": "ms-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "MS",
+   "role": "national",
+   "seal": "3e037ac6a32b93e13fb8b5ad4a796d54be480052f4538cc1970a674ff783a9ce"
+  },
+  {
+   "folder": "mt-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "MT",
+   "role": "national",
+   "seal": "06b05dbaeded99909e4973f29690dba5c0998400dfc1a81fe892739fe310e9b1"
+  },
+  {
+   "folder": "nc-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "NC",
+   "role": "national",
+   "seal": "da33d82dba66e1c7c9789566a51fad44fa1ab33d34dec39a553352026adfe7e2"
+  },
+  {
+   "folder": "nd-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "ND",
+   "role": "national",
+   "seal": "6a6d48bfbe60005a524346385cd3931400b01709bc3b4094c41520c9e70dbeb7"
+  },
+  {
+   "folder": "ne-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "NE",
+   "role": "national",
+   "seal": "cddbad7d67998198038b85b8eb96343e6bc933c09ecc25f7d6021596c75d4255"
+  },
+  {
+   "folder": "nh-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "NH",
+   "role": "national",
+   "seal": "4b3b2c7ba1d692129158c841cd35fe94e2a0a4777a1a585250446695fcb86e43"
+  },
+  {
+   "folder": "nj-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "NJ",
+   "role": "national",
+   "seal": "771602da2efcd521652de232c57ba7db63629aacfdda4c6045ebfc6ae61dd9d8"
+  },
+  {
+   "folder": "nm-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "NM",
+   "role": "national",
+   "seal": "5beb5e68b06f87d73f2be01993d9c68da8a164e1f6abdfae1b969cd886af9e3d"
+  },
+  {
+   "folder": "nv-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "NV",
+   "role": "national",
+   "seal": "7cb4c48ea73f74c0d123173332f21b67b63e1cb4ad3fd0e3a6aaa4bb4a893f4b"
+  },
+  {
+   "folder": "ny-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "NY",
+   "role": "national",
+   "seal": "e379e96a3c6706ec10f884fdc5750c4708d3aed414cfaad12cac95ef8291bb29"
+  },
+  {
+   "folder": "oh-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "OH",
+   "role": "national",
+   "seal": "8e95e2bc88a2ea3d1511bcb9f81c32b489c0c0b6959f59b11ee2b7ce4ae49444"
+  },
+  {
+   "folder": "ok-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "OK",
+   "role": "national",
+   "seal": "b409dce4bbbb862e00203340540d72242815a06198f7e7eb7b435dfaffbba376"
+  },
+  {
+   "folder": "or-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "OR",
+   "role": "national",
+   "seal": "259477d3964fbf8e634a09a0763da18817f0cd28c392659adf2ca75f5a485d70"
+  },
+  {
+   "folder": "pa-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "PA",
+   "role": "national",
+   "seal": "fbed13b4f1eeb2f5fe0bf6febe012f01c1b675383cdfa4ab62bfd51b72c08364"
+  },
+  {
+   "folder": "pr-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "PR",
+   "role": "national",
+   "seal": "3333b3002713166fadef8c649279e46248df19c7e734e009d87bfe3584a35ece"
+  },
+  {
+   "folder": "ri-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "RI",
+   "role": "national",
+   "seal": "bdaa9782248d54f51f38658634d1403bec1bde3435e9d292ebf54d0d6dcaf482"
+  },
+  {
+   "folder": "sc-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "SC",
+   "role": "national",
+   "seal": "e0fb6d7ab098433b6dbcaa1f86f5c62f0566292043574fc91a78fb816dd80ddc"
+  },
+  {
+   "folder": "sd-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "SD",
+   "role": "national",
+   "seal": "fa259797dddac8d8b08a3becd8bcf552b6314bfc6bfdf4f2cf7e2cb2f7d5b8b0"
+  },
+  {
+   "folder": "tn-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "TN",
+   "role": "national",
+   "seal": "807e3a549fe276c198ddeff261fc6bb4572f8d68c0cc265c23367c9b58d8e669"
+  },
+  {
+   "folder": "tx-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "TX",
+   "role": "national",
+   "seal": "7808f6b1428c918bf9ab754bf546db173e636b6d534a1c57de0edda69ec810a2"
+  },
+  {
+   "folder": "ut-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "UT",
+   "role": "national",
+   "seal": "7c26772283d2f2d368b4a2106787633475e5dddaf0cb6fa7cffafc143ee39ebc"
+  },
+  {
+   "folder": "va-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "VA",
+   "role": "national",
+   "seal": "1c0e7d09114392697265b0664b01298bb93b00ebad1aef4f44496420f2a66c79"
+  },
+  {
+   "folder": "vt-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "VT",
+   "role": "national",
+   "seal": "3e51e585da29ccd163829bbe8e6a9cbb6242af66627c5d12847fb48e0fa22e94"
+  },
+  {
+   "folder": "wa-housing-2026-12-v3",
+   "lane": "ho",
+   "jurisdiction": "WA",
+   "role": "wa_proof",
+   "seal": "13e080e8912ec9801cb28473d59f62fb8e0e26d6d3688bd38ad67b3e3177df94"
+  },
+  {
+   "folder": "wi-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "WI",
+   "role": "national",
+   "seal": "374849c3225df7e369e1715581b1dd7dc4c22a4e9363227e66f5b84f102c73c5"
+  },
+  {
+   "folder": "wv-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "WV",
+   "role": "national",
+   "seal": "a2bc924efe4343fca2faa1db72587b18a2e50a8846b7201a5ba5b7c2058d5ec6"
+  },
+  {
+   "folder": "wy-housing-federal-2026-12-v2",
+   "lane": "ho",
+   "jurisdiction": "WY",
+   "role": "national",
+   "seal": "f87151c543c1b880f99faef09849df24ae0c154967ced82ed0d60c1f93544c81"
+  },
+  {
+   "folder": "ak-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "AK",
+   "role": "national",
+   "seal": "00b5cdd16af335d4b38cf57f6e5e2b97f7cccf36c76e907b2d313929d0e5ccc7"
+  },
+  {
+   "folder": "al-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "AL",
+   "role": "national",
+   "seal": "212cd272bb289c7506ad5555c9fdadf5d341a747b730170652da654defe623dd"
+  },
+  {
+   "folder": "ar-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "AR",
+   "role": "national",
+   "seal": "c8fb1b31b03a92531ac50f9b6feb052760cdcfadb93696edb65f583ead59a8ec"
+  },
+  {
+   "folder": "az-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "AZ",
+   "role": "national",
+   "seal": "c36fc66117a98ea62bff68f9dd5b50b08fcefe2643356c5687aa916a8f56a863"
+  },
+  {
+   "folder": "ca-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "CA",
+   "role": "national",
+   "seal": "9ccf4ebbba88f62414c5e1787a13a8be18d540c32019f4e43c30c5d8b9bd60e3"
+  },
+  {
+   "folder": "co-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "CO",
+   "role": "national",
+   "seal": "11cf6c4266545762c0ac0c87aea2693cff012c448b4d7ba436c2df99663689eb"
+  },
+  {
+   "folder": "ct-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "CT",
+   "role": "national",
+   "seal": "dc9402b81cb2fdb95bfb0e2f160a971bde7e5b9edcf5d07221902d59504b8329"
+  },
+  {
+   "folder": "dc-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "DC",
+   "role": "national",
+   "seal": "ae0e0904a549bd4bbd5b25a8b4e70fc69f4f85fdaeafcd9163d04f0c9dd24834"
+  },
+  {
+   "folder": "de-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "DE",
+   "role": "national",
+   "seal": "abe36bbb69603acd7ed859ea3da796980bbb767259bee11788485c3b21712c8a"
+  },
+  {
+   "folder": "fl-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "FL",
+   "role": "national",
+   "seal": "b116e2643f956c0f930d964ecc4432cfb1de8a40709f0166d1572ac56289e3f2"
+  },
+  {
+   "folder": "ga-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "GA",
+   "role": "national",
+   "seal": "926816b360d2a5864a7c7a3de37677aa237365359ead80130deda87069ce8247"
+  },
+  {
+   "folder": "hi-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "HI",
+   "role": "national",
+   "seal": "603046f603d25ff53412a0de523cd4b667dabd1b75a7b3b218ae2da5f5087bd2"
+  },
+  {
+   "folder": "ia-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "IA",
+   "role": "national",
+   "seal": "23c92365c4c0c49a9775f24331737dcc7a8fab3e976b796a30c3a2ea46b58124"
+  },
+  {
+   "folder": "id-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "ID",
+   "role": "national",
+   "seal": "40662c2ec18d2e53f6abe55bde7450ac8d2516c227c60331d732147f466828aa"
+  },
+  {
+   "folder": "il-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "IL",
+   "role": "national",
+   "seal": "8f53f7e2853b296a1e7c4fa6e76264b72c9b3ab3131a36a1006c5563bc78fdff"
+  },
+  {
+   "folder": "in-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "IN",
+   "role": "national",
+   "seal": "c51578bbe414fd8b84c90a371c358ee40ff22d86c19f3ccc93281ad8df0b77ab"
+  },
+  {
+   "folder": "ks-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "KS",
+   "role": "national",
+   "seal": "dc81d83b17f486c09e74cb9947cabb717eede0e353bc39278fd1cbad1054681b"
+  },
+  {
+   "folder": "ky-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "KY",
+   "role": "national",
+   "seal": "613cafe802217b3ac5c3f956cbc040cb5b96915e8b3246a650f266a0279b3104"
+  },
+  {
+   "folder": "la-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "LA",
+   "role": "national",
+   "seal": "d16082696174fd788e8556b06fd4032def0ec9ee5ed44f4bfa742cd3a6e2d968"
+  },
+  {
+   "folder": "ma-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "MA",
+   "role": "national",
+   "seal": "2cf3cca298aacc895a704e5e11b2cc1f08d0687c772a4305f5053ecc28379043"
+  },
+  {
+   "folder": "md-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "MD",
+   "role": "national",
+   "seal": "237a198270024d07857174e1a13c27cdce33aa42cfd97132c612c05a235454aa"
+  },
+  {
+   "folder": "me-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "ME",
+   "role": "national",
+   "seal": "012701d57fafba2c5d9d8c580529e0d93518eb6ba4d4c97d40115a3f0219b825"
+  },
+  {
+   "folder": "mi-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "MI",
+   "role": "national",
+   "seal": "1e047c38a710ec62d6f6529b16372097123c234a4ab1fa1844db411f96886cdc"
+  },
+  {
+   "folder": "mn-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "MN",
+   "role": "national",
+   "seal": "f5a3e911ba8e004aecb2e105012973ee8caa1b0a2e8115ec16a425148f244f65"
+  },
+  {
+   "folder": "mo-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "MO",
+   "role": "national",
+   "seal": "392cc4517dd5ea92307639438a5c541ed7168d45b8833b7a4b99edf48e5d1a04"
+  },
+  {
+   "folder": "ms-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "MS",
+   "role": "national",
+   "seal": "7fbb1acf99596894e5696f5334931c20627dbdba43046dbd0633897362f5ad73"
+  },
+  {
+   "folder": "mt-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "MT",
+   "role": "national",
+   "seal": "2e7d8b3b88e78426a3d207a6f40e4b65519d3e7a61d1e837bec346c2ed90ecfa"
+  },
+  {
+   "folder": "nc-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "NC",
+   "role": "national",
+   "seal": "961d26c0a6850f6fd844892c00c4d3e7a873de2b64564044bae3fff7cbb4247d"
+  },
+  {
+   "folder": "nd-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "ND",
+   "role": "national",
+   "seal": "3688440d2fe69432cc2b19d13294100839a0026f704b50da4356cf70a5a7f22f"
+  },
+  {
+   "folder": "ne-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "NE",
+   "role": "national",
+   "seal": "bfb7d21aa8a80bfec5864c9391a1f7f14eca9ba7e2c93c0514c311b3abb75e8d"
+  },
+  {
+   "folder": "nh-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "NH",
+   "role": "national",
+   "seal": "b13569a4239feb3c7597e09456348e0c543eb80c9902066629c4ff7444c1ec9b"
+  },
+  {
+   "folder": "nj-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "NJ",
+   "role": "national",
+   "seal": "bdd94b55c8fd2660fb1277ddd303b1e4edef3abdcc944776b7fed4c443a44645"
+  },
+  {
+   "folder": "nm-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "NM",
+   "role": "national",
+   "seal": "0dd8a9d1f34ce467b4aa04438bb2157836a14b14df652ee4b9bbfcc025b1b151"
+  },
+  {
+   "folder": "nv-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "NV",
+   "role": "national",
+   "seal": "c43286915b73c58d04e220d65728be7a69acf45928857e15f984ccfa758dcb3b"
+  },
+  {
+   "folder": "ny-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "NY",
+   "role": "national",
+   "seal": "8e13e6bd583f378e0cda2c10cab4c9cf1daea463d49659e638d03a2215565f14"
+  },
+  {
+   "folder": "oh-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "OH",
+   "role": "national",
+   "seal": "b96ae8e95430f9f078c21ee8914ec241013e9d8b2aa77f3ceda60cf9ef48e2e6"
+  },
+  {
+   "folder": "ok-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "OK",
+   "role": "national",
+   "seal": "651e72a50b3d5e38f3e4c04ec7e0e558e19f748e8eb0defe5f622b4c2d2b22b1"
+  },
+  {
+   "folder": "or-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "OR",
+   "role": "national",
+   "seal": "6f858d43abf1d85ed4242b211cece72f7d2bcaa759a8766bac6346344a199175"
+  },
+  {
+   "folder": "pa-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "PA",
+   "role": "national",
+   "seal": "659e8cbd3d16750794a71d82db0aa42470d1564fdad7723ca74ebaa5071b460c"
+  },
+  {
+   "folder": "pr-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "PR",
+   "role": "national",
+   "seal": "bb7f5cb9e9cbfa6e185d01111a2cc4dd7c433e2b1e1064010ddfcb77027d83ac"
+  },
+  {
+   "folder": "ri-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "RI",
+   "role": "national",
+   "seal": "a81392308c4caf92dd3afcc5f49ce2f0d6f8c272a4687d26d02f1e02490b4bcc"
+  },
+  {
+   "folder": "sc-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "SC",
+   "role": "national",
+   "seal": "53ecaea6a38e61b8c5b504f771ab455a36d8807ff6e6553629f1aef866b8ed4a"
+  },
+  {
+   "folder": "sd-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "SD",
+   "role": "national",
+   "seal": "57101273c8a9fccb891cc1b59ebaff75c30174322e035ccc597bbd7f37065406"
+  },
+  {
+   "folder": "tn-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "TN",
+   "role": "national",
+   "seal": "1a26d24e40780b1ba8348163408627ac4ce4651ea8e9731ea64c697b7e8cce0c"
+  },
+  {
+   "folder": "tx-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "TX",
+   "role": "national",
+   "seal": "ab2c500f33883e55b0b7eea2ecdec97a55d8bcf27edc678688900d8d0393b0ec"
+  },
+  {
+   "folder": "ut-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "UT",
+   "role": "national",
+   "seal": "56bd693ecb41017d38dee761d210ffe6129301f300695589b7cabc63a832c4c6"
+  },
+  {
+   "folder": "va-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "VA",
+   "role": "national",
+   "seal": "9388f649971ad78b0186d26410ec9333f0ded670a3818bc9548561843596ae1d"
+  },
+  {
+   "folder": "vt-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "VT",
+   "role": "national",
+   "seal": "8783ad904e207cad726a9bdb4bd3b2517a6346f628b67366af0968f13e7951a4"
+  },
+  {
+   "folder": "wa-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "WA",
+   "role": "national",
+   "seal": "84bf0880684779f9c96126dabd58e7173bf0ba7ecb3678910f8a16d6f7b71603"
+  },
+  {
+   "folder": "wa-mental-health-facilities-cms-2026q3-v19",
+   "lane": "mh",
+   "jurisdiction": "WA",
+   "role": "wa_proof",
+   "seal": "f88d86484dc35f0bb827e50220af8c3215f8df680b6f93a68f13903949b8ef88"
+  },
+  {
+   "folder": "wi-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "WI",
+   "role": "national",
+   "seal": "571f8dfaf39fc0a106d830dfd81135d997339828399635d32df7ed519a17a8d4"
+  },
+  {
+   "folder": "wv-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "WV",
+   "role": "national",
+   "seal": "30dda5612dd68c2df8b16014e953528c2a040c93ee4b7ca6e1b0a70f5f38770b"
+  },
+  {
+   "folder": "wy-mental-health-federal-cms-2026q3-v9",
+   "lane": "mh",
+   "jurisdiction": "WY",
+   "role": "national",
+   "seal": "c5f910d0d32886e1a29ccc6b286f81cba165f684bdfacb428b3762026c48e1f0"
+  }
+ ],
+ "rollups_not_read_for_rows": [
+  {
+   "folder": "us-elder-care-federal-cms-2026-11-v5",
+   "seal": "82e3254237f8a7bd050106651224a1a1100f3029a39c1f4dfcabaedbdc1fdd78"
+  },
+  {
+   "folder": "us-mental-health-federal-cms-2026q3-v9",
+   "seal": "7fce1a9f06406afcfe47759bded847bde8f76d1e55f1f29a74b62138151a7bfc"
+  },
+  {
+   "folder": "us-housing-federal-2026-12-v2",
+   "seal": "2a9522f65a83c3e7544c71569a6358421b4f487f7a7720cb47adf2ed71dd5157"
+  }
+ ]
+}

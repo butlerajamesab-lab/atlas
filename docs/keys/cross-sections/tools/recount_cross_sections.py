@@ -30,6 +30,7 @@ def main(slices_path, out_path):
     per = collections.defaultdict(list)         # spine -> slice blocks
     ids = collections.defaultdict(lambda: collections.defaultdict(set))  # (spine,ks,kv) -> (lane,jur) -> entities
     missing = collections.defaultdict(list)
+    readings = collections.defaultdict(collections.Counter)  # spine -> sha256(reading text) -> slices declaring it
     names = {}
     for s in L['slices']:
         sl = Slice(s)
@@ -51,6 +52,7 @@ def main(slices_path, out_path):
                    'population_total': d.get('population_total'), 'population_unit': d.get('population_unit'),
                    'declared': sp in decl}
             per[sp].append(blk)
+            if isinstance(d.get('reading'), str): readings[sp][sha(d['reading'].encode())] += 1
     lanes_all = sorted({s['lane'] for s in L['slices']})
     out = {'slice_list_sha256': sha(open(slices_path, 'rb').read()), 'spines': {}}
     for sp, blks in sorted(per.items()):
@@ -72,6 +74,7 @@ def main(slices_path, out_path):
             'distinct_official_ids': len({(ks, kv) for (s2, ks, kv) in ids if s2 == sp}),
             'cross_lane_ids': len(cross_lane), 'cross_lane_sha256': sha('\n'.join(cross_lane).encode()), 'cross_lane_first': cross_lane[:3],
             'cross_state_ids': len(cross_state), 'cross_state_sha256': sha('\n'.join(cross_state).encode()), 'cross_state_first': cross_state[:3],
+            'readings_declared': dict(sorted(readings[sp].items())),
             'per_slice': blks}
     # WA proof (deep slices only)
     wa = {}
