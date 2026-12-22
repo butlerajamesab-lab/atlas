@@ -1,0 +1,184 @@
+{
+ "unaltered_passes": true,
+ "caught": 18,
+ "altered_copies": 18,
+ "results": [
+  {
+   "n": 0,
+   "change": "unaltered",
+   "checker": false,
+   "second_count": false,
+   "said": []
+  },
+  {
+   "n": 1,
+   "change": "Wisconsin: Expired permits folded into Continued",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT WI permits | second count: [1396, 184, 162, 3, 0, 5, 138, 16, 7, 1, 0] | key: [1396, 1257, 1235, 77, 84, 663, 395, 16, 7, 1, 0]",
+    "DIFFERENT WI permits status | second count: {'ADC': 162, 'PND': 8, 'NON': 2, 'TRM': 129, 'EFF': 22, 'EXP': 1073} | key: {'ADC': 1235, 'EFF': 22, 'NON': 2, 'PND': 8, 'TRM'"
+   ]
+  },
+  {
+   "n": 2,
+   "change": "Ohio: one permit moved to the over-ten-years group",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT OH permits | second count: [4306, 3000, 171, 122, 28, 16, 2, 3, 38, 0, 1] | key: [4306, 3000, 171, 121, 28, 16, 2, 4, 38, 0, 1]"
+   ]
+  },
+  {
+   "n": 3,
+   "change": "Oregon: ID-number ties called tribe-code ties",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT OR tied by | second count: {'ID number only': 11, 'tribe code': 1} | key: {'tribe code': 12}",
+    "DIFFERENT OR active tied by | second count: {'ID number only': 4} | key: {'tribe code': 4}"
+   ]
+  },
+  {
+   "n": 4,
+   "change": "Louisiana: later orders moved to the earlier group",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET LA own_program rows in the lists: (706, 241, 122, 22) != (706, 241, 144, 0)",
+    "DIFFERENT LA own_program orders | second count: (100, 143, 144, 122, 22, 1, 6, 17) | key: (100, 143, 144, 144, 0, 1, 6, 17)"
+   ]
+  },
+  {
+   "n": 5,
+   "change": "Texas: one more Unaddressed system",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT TX own_program Unaddressed | second count: (408, 363, '2010-04-22', 398, 0, 0, 326) | key: (408, 364, '2010-04-22', 398, 0, 0, 326)",
+    "DIFFERENT TX own_program systems checked for orders | second count: 364 | key: 363"
+   ]
+  },
+  {
+   "n": 6,
+   "change": "Montana: one more violation at the tied systems",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET MT epa_tied Unaddressed: (9, 9, 9) != (10, 10, 10)",
+    "NOT MET MT epa_tied rows in the lists: (9, 4, 22, 0) != (10, 4, 22, 0)"
+   ]
+  },
+  {
+   "n": 7,
+   "change": "Georgia: a permit counted under another issuer",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT GA permits continued issuer | second count: {'ST6': 289} | key: {'ST6': 288, 'EP6': 1}"
+   ]
+  },
+  {
+   "n": 8,
+   "change": "Iowa: earliest Continued end date moved",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT IA permits earliest | second count: 2002-07-27 | key: 1990-01-01"
+   ]
+  },
+  {
+   "n": 9,
+   "change": "Utah: population estimate changed",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT UT own_program systems | second count: (2205, 1060, 3913588) | key: (2205, 1060, 3913589)"
+   ]
+  },
+  {
+   "n": 10,
+   "change": "Colorado: EPA's report figure changed",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET CO EPA report: ([353, 223], [27, 8]) != ([353, 323], [27, 8])"
+   ]
+  },
+  {
+   "n": 11,
+   "change": "Pennsylvania: the flag that the file differs from the report is dropped",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET PA differs from the report: False != True"
+   ]
+  },
+  {
+   "n": 12,
+   "change": "Wyoming: drinking water said to be run by the state",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET who runs drinking water: ['DC'] != ['DC', 'WY']"
+   ]
+  },
+  {
+   "n": 13,
+   "change": "New Mexico: said to have an authorized permit program",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET NM has a date beside it in EPA's table: False != True"
+   ]
+  },
+  {
+   "n": 14,
+   "change": "a law quote reworded",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET quote Q04: False != True"
+   ]
+  },
+  {
+   "n": 15,
+   "change": "Washington: one more tied system than its own key",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET WA tied by: (50, 11) != (51, 11)",
+    "NOT MET WA epa_tied systems in the list: 50 != 51"
+   ]
+  },
+  {
+   "n": 16,
+   "change": "a violation left out of the list, list re-fingerprinted",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET AK own_program rows in the lists: (147, 5, 3, 0) != (148, 5, 3, 0)",
+    "NOT MET Unaddressed violations, each once: 5982 != 5983"
+   ]
+  },
+  {
+   "n": 17,
+   "change": "an order's date changed in the list, list re-fingerprinted",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT list of orders | second count: {('WA', 'epa_listed', '105300058', '10-2023-0023', '2023-02-16', 'before'), ('PR', 'own_program', 'PR0272292', '02-1999-8024', '1"
+   ]
+  },
+  {
+   "n": 18,
+   "change": "the EPA-run systems not placed are left out",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET EPA-run systems, each once, with the ones not placed: 1739 != 1779",
+    "DIFFERENT US not placed | second count: ['020000002', '020000003', '020000006', '020000009', '020000010', '020000013', '020000014', '020010464', '020011103', '020019100',"
+   ]
+  }
+ ]
+}
