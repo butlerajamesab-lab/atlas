@@ -403,6 +403,68 @@ eq("F09 the Washington rows shown are the key's rows", f['facts']['wa_rows_liste
 dis_want = lambda r: squash(cellrow([PIN[r['OBJECTID_1']]['ASUFAC'], str(r['OBJECTID_1'])] + [PIN[r['OBJECTID_1']][c] for c in ('FACILITY_NAME', 'ITU_CODE', 'OPERATED_BY', 'LOCATION_TYPE')])) + ' |'
 eq('F09 each of those rows is printed in both editions with the three fields as the pinned layer prints them (row numbers missing)', [],
    [r['OBJECTID_1'] for r in wa_l if run_by(r) == 'fields disagree' and not all(any(squash(l).startswith(dis_want(r)) for l in lines_) for lines_ in (PUB_L, ADM_L))])
+# ---- the two directories of designated agents (keys v0.4 and v0.5): BIA's own listing first, the superseded 2025 list after it
+t19, t18 = kt['T19_bia_agent_listing_wa'], kt['T18_agent_list_2025_wa']
+EDITED, READ_ON = t19['data_last_edited'][:10], t19['fetched']
+STATUS25 = 'superseded 2026-05-26'
+noq = lambda x: x.replace('"', '')
+PUBQ, ADMQ = noq(PUB), noq(ADM)
+f = kf['F11']
+f11 = FX['F11']
+eq("F11 facts: rows of BIA's listing, Washington rows, last edit, rows with a fax, rows with a second e-mail",
+   [f['facts'][k_] for k_ in ('rows', 'washington_rows', 'data_last_edited', 'rows_with_a_fax', 'rows_with_a_second_email')],
+   [(T['T19'] or [None] * 5)[0], len(BREC), (T['T19'] or [None] * 5)[3], sum(1 for r in BREC if r['fields'].get('Fax')), sum(1 for r in BREC if r['fields'].get('E-mail 2'))])
+eq('F11 the statement carries the same counts, the last-edit date and the read date', True,
+   all(s_ in f11['statement'] for s_ in (f"has {f['facts']['rows']} rows", f"{f['facts']['washington_rows']} of them give a Washington mailing address",
+                                         f'last edited on {EDITED}', f'read on {READ_ON}', 'as BIA prints it')))
+for ms in f['must_say']:
+    eq(f'F11 must say, in the finding and in both editions: {ms[:70]}', True, any(ms in x for x in f11['not_shown']) and noq(ms) in PUBQ and noq(ms) in ADMQ)
+eq('F11 is public and a record fact with no duty-holder', True, f11.get('visibility') != 'admin' and 'Duty-holder: none: a fact about the record' in SEC['F11'])
+eq("F11 join: each row stands on BIA's row number only, and the finding binds exactly the 29 rows", [['bia_icwa_designated_agents_objectid'], True, f['facts']['washington_rows']],
+   [sorted({e['id_system'] for e in ents if e['entity_id'].startswith('bia-icwa-agents-row:')}), sorted(f11['record_ids']) == sorted(r['record_id'] for r in BREC), f11['count']])
+eq('F11 the pinned listing was read for the table checks: Washington rows', t19['washington_rows'], len(BPIN))
+BTAB = {'the designated agent of each row': ('Name', 'ICWA_Designated_Agent', 'ICWA_Contact_Title', 'Tribe_Affiliations'),
+        'the mailing address': ('Name', 'ICWA_Street_1', 'ICWA_Street_2', 'ICWA_City', 'ICWA_State', 'ICWA_Zip_Code'),
+        'the phones, fax and e-mail addresses': ('Name', 'ICWA_Phone_1', 'ICWA_Phone_2', 'ICWA_Fax', 'ICWA_Email_1', 'ICWA_Email_2')}
+for tname, cols in BTAB.items():
+    for ed_name, lines_ in (('public', PUB_L), ('admin', ADM_L)):
+        have_ = {squash(l) for l in lines_}
+        miss = [k_ for k_ in sorted(BPIN) if not any(h.startswith(squash(cellrow([str(k_)] + [BPIN[k_][c] for c in cols])) + ' |') for h in have_)]
+        eq(f"F11 the {ed_name} edition prints every Washington row in the table '{tname}', each cell as the pinned listing prints it (row numbers missing or different)", [], miss)
+eq('F11 all 14 printed fields are covered by the three tables', sorted(BL), sorted({c for cols in BTAB.values() for c in cols}))
+def heading_at(lines_, starts):
+    """Where the section heading stands: the line that starts with these words and is a heading, not a row of the summary table or a label line."""
+    return next((i for i, l in enumerate(lines_) if l.lstrip('# ').startswith(starts) and ' | ' not in l and '[F:' not in l), -1)
+
+
+eq('F11 the listing comes before the 2025 list in report 02 and in both editions (the section headings, in order)', [True] * 3,
+   [0 <= heading_at(ls_, "Washington rows in BIA's own current listing") < heading_at(ls_, 'Washington entries in the 2025 Federal Register list') for ls_ in (R2.split('\n'), PUB_L, ADM_L)])
+f = kf['F10']
+f10 = FX['F10']
+eq('F10 facts: Northwest entries, Washington entries, entries with no fax, status, publication and supersession dates, cells that differ between the copies',
+   [f['facts'][k_] for k_ in ('northwest_region_entries', 'washington_entries', 'entries_with_no_fax_printed', 'list_status', 'list_published', 'superseded_on', 'cells_that_differ_between_gpo_copies')],
+   [(T['T18'] or [None] * 5)[0], len(FRREC), sum(1 for r in FRREC if not r['fields'].get('Fax')), (A25.get('status') or '').split(' ')[0],
+    next(iter({r['fields'].get('List', '').split('published ')[-1] for r in FRREC}), None), (A25.get('status') or '').split(' on ')[-1].split(' by ')[0], len(A25.get('copies_differ') or [])])
+eq('F10 the statement carries the same counts and says the list was superseded', True,
+   all(s_ in f10['statement'] for s_ in (f"has {f['facts']['northwest_region_entries']} entries in its Northwest Region table", f"{f['facts']['washington_entries']} of them give a Washington mailing address",
+                                         '90 FR 30950, July 11, 2025', f"superseded on {f['facts']['superseded_on']} by 91 FR 30665", "nothing in it says who a tribe's designated agent is today")))
+for ms in f['must_say']:
+    eq(f'F10 must say, in the finding and in both editions: {ms[:70]}', True, any(ms in x for x in f10['not_shown']) and noq(ms) in PUBQ and noq(ms) in ADMQ)
+eq('F10 is public and a record fact with no duty-holder', True, f10.get('visibility') != 'admin' and 'Duty-holder: none: a fact about the record' in SEC['F10'])
+eq('F10 join: none. Each entry is named by its page and printed tribe name, an ID system labeled as not official, and the finding binds exactly the 29 entries',
+   [['federal_register_page_and_printed_tribe_name (not an official ID)'], True, f['facts']['washington_entries']],
+   [sorted({e['id_system'] for e in ents if e['entity_id'].startswith('90fr30950:')}), sorted(f10['record_ids']) == sorted(r['record_id'] for r in FRREC), f10['count']])
+PDF_EMAIL = {x['tribe_as_printed']: x['pdf_prints'] for x in t18['copies_differ'] if x['cell'] == 'e-mail'}
+FTAB = {'the agent cell of each entry': lambda e: [e['tribe_as_printed'], e['agent_as_printed'], str(e['fr_page']), STATUS25],
+        'the mailing address, phone, fax and e-mail of each entry': lambda e: [e['tribe_as_printed'], e['mailing_address_as_printed'], e['phone_as_printed'], e['fax_as_printed'], e['email_as_printed'],
+                                                                              PDF_EMAIL.get(e['tribe_as_printed'], e['email_as_printed']), STATUS25]}
+for tname, cells_of in FTAB.items():
+    for ed_name, lines_ in (('public', PUB_L), ('admin', ADM_L)):
+        have_ = {squash(l) for l in lines_}
+        miss = [e['tribe_as_printed'] for e in FRK if not any(h.startswith(squash(cellrow(cells_of(e))) + ' |') for h in have_)]
+        eq(f"F10 the {ed_name} edition prints every Washington entry in the table '{tname}', each cell as the key's print of the Federal Register, with its status (entries missing or different)", [], miss)
+eq("F10 the e-mail each record carries from GPO's PDF is the text copy's, except the one cell the key names", [],
+   [e['tribe_as_printed'] for e, r in zip(FR_GOT, sorted(FRREC, key=lambda r: FR_GOT.index(fr_of(r)))) if r['fields'].get("E-mail In GPO's PDF") != PDF_EMAIL.get(e['tribe_as_printed'], e['email_as_printed'])])
 eq('F07 exclusions check is not built and is named as a gap, with no finding', True,
    not any('exclusion' in f_['definition_id'] for f_ in finds) and any('exclusions check' in g['blocks'] and 'not built' in g['blocks'] for g in gaps))
 
@@ -412,7 +474,7 @@ for k_, want in (('RCW 13.38.070', 'RCW 13.38.070(1)'), ('RCW 13.38.130', 'RCW 1
     eq(f'law: {k_} quoted with its source and read date', True, k_ in K['expected_law'] and any(x['cite'] == want and x['read_on'] and x['source'] == 'verified_by_hand' for x in law))
 eq('law: the 24-hour contact is labeled DCYF policy wherever it is printed', True,
    all('policy' in l for l in PUB_L + ADM_L if re.search(r'24[- ]hour', l)))
-GK = {'G02': 'HRSA', 'G03': 'AFCARS', 'G04': 'court records', 'G05': 'earlier reviews', 'G06': 'designated ICWA agent', 'G07': "tribal government's own program", 'G08': 'crosswalk', 'G09': "dated release of IHS's live facility list", 'G10': 'officers and board members', 'G11': 'designated ICWA agent, by name'}
+GK = {'G02': 'HRSA', 'G03': 'AFCARS', 'G04': 'court records', 'G05': 'earlier reviews', 'G06': 'designated-agent list in force', 'G07': "tribal government's own program", 'G08': 'crosswalk', 'G09': "dated release of IHS's live facility list", 'G10': 'officers and board members', 'G11': 'as the Federal Register list in force', 'G13': "dated release of BIA's listing"}
 for g in K['expected_gaps_must_name']:
     hit = [x for x in gaps if GK[g['id']].lower() in (x['required_item'] + ' ' + x['blocks']).lower()]
     if g['id'] == 'G08':
@@ -425,6 +487,13 @@ eq('gap G01 is closed: no gap row names the IHS list as not fetched, the flag is
     'ihs_facility_list_not_fetched' in json.dumps(man), any(c.get('id') == 'G01' for c in man.get('closed_gaps', [])),
     all('Closed since version 2' in tx and "fetched on 2026-12-21 on Alexander's computer with certificate checking on" in tx for tx in (PUB, ADM))])
 
+eq("gap G12 is closed: no gap row names BIA's listing as not fetched, and both editions show it as closed, with how it was fetched", [0, True, True],
+   [sum(1 for x in gaps if re.search(r"not reachable from this workspace|listing[^.]*not fetched", x['required_item'] + ' ' + x['blocks'] + ' ' + x['why_required'])),
+    any(c.get('id') == 'G12' for c in man.get('closed_gaps', [])),
+    all('Closed since version 4' in tx and 'fetched on 2026-12-21 from the cloud workspace with certificate checking on' in tx and 'after Alexander allowed' in tx for tx in (PUB, ADM))])
+eq('gaps: the gap rows are the ones the key names, and no other', sorted(g['id'] for g in K['expected_gaps_must_name']),
+   sorted(k_ for k_, w_ in GK.items() if any(w_.lower() in (x['required_item'] + ' ' + x['blocks']).lower() for x in gaps)) if len(gaps) == len(K['expected_gaps_must_name']) else f'{len(gaps)} gap rows')
+
 # ---------------------------------------------------------------- privacy and traps
 st = subprocess.run(['pdftotext', '-layout', os.path.join(a.inputs, 'dcyf', '2025-Statewide-ICWCaseReviewReport.pdf'), '-'], check=True, capture_output=True, text=True).stdout.split('\n')
 i0 = next(i for i, l in enumerate(st) if 'Tribe/Nation/Bands' in l)
@@ -434,17 +503,28 @@ blob = '\n'.join(open(os.path.join(root, f), encoding='utf-8', errors='replace')
 ALL = blob + PUB + ADM
 # Table 1 names tribes, and so does IHS's directory. A name from Table 1 may stand in a row of IHS's list and nowhere else, so that no figure by tribe can be carried.
 t1 = [n for n in tribes if n]
-dir_ids = {r['record_id'] for r in LISTED}
+dir_ids = {r['record_id'] for r in LISTED} | {r['record_id'] for r in BREC} | {r['record_id'] for r in FRREC}
 ROWLINE = re.compile(r'^(\| )?\d{6} \| \d+ \| ')
-eq('X01 no record outside the IHS directory, no quote, finding, gap or total carries a name from the table of children by tribe', [0, 0, 0],
+# a row of one of the three directories: IHS's list (facility ID and row number), BIA's listing (row number and tribe, read from the pinned file),
+# the 2025 list (tribe as the key prints it, with the row's own status cell)
+BIA_PRE = [f"{k_} | {BPIN[k_]['Name']} | " for k_ in sorted(BPIN)]
+FR_TRIBES = [e['tribe_as_printed'] for e in FRK]
+bare = lambda l: squash(l)[2:] if squash(l).startswith('| ') else squash(l)
+is_bia_row = lambda l: any(bare(l).startswith(p_) for p_ in BIA_PRE)
+starts_fr = lambda l: any(bare(l).startswith(t_ + ' | ') for t_ in FR_TRIBES)
+is_fr_row = lambda l: starts_fr(l) and f'| {STATUS25} |' in bare(l)
+in_dir_row = lambda l: bool(ROWLINE.match(squash(l))) or is_bia_row(l) or is_fr_row(l)
+REP_L = [x for tx in REP.values() for x in tx.split('\n')]
+eq('X01 no record outside the three directories, no quote, finding, gap or total carries a name from the table of children by tribe', [0, 0, 0],
    [sum(1 for r in recs if r['record_id'] not in dir_ids and any(n in json.dumps(r['fields'], ensure_ascii=False) for n in t1)),
     sum(1 for q in quotes if any(n in json.dumps(q, ensure_ascii=False) for n in t1)),
     sum(1 for n in t1 if n in json.dumps([[f_['statement'], f_['not_shown']] for f_ in finds] + [gaps] + [man['totals']], ensure_ascii=False))])
-eq('X01 in the reports and both editions a name from that table stands only in a row of the IHS directory (lines elsewhere that carry one)', [],
-   [l[:90] for l in PUB_L + ADM_L + [x for tx in REP.values() for x in tx.split('\n')] if any(n in l for n in t1) and not ROWLINE.match(squash(l))])
-eq('X01 no entity other than an IHS facility ID is named with a name from that table', [], sorted(e['entity_id'] for e in ents if not e['entity_id'].startswith('asufac:') and any(n in json.dumps(e, ensure_ascii=False) for n in t1)))
-eq("X01 no row of the IHS directory carries a count of children or cases (its field names)", [],
-   sorted({k_ for r in LISTED for k_ in r['fields'] if re.search(r'\bchild|\bcases?\b|\bcounts?\b|number of', k_, re.I)}))
+eq("X01 in the reports and both editions a name from that table stands only in a row of IHS's directory, BIA's listing or the 2025 list (lines elsewhere that carry one)", [],
+   [l[:90] for l in PUB_L + ADM_L + REP_L if any(n in l for n in t1) and not in_dir_row(l)])
+eq("X01 no entity other than an IHS facility ID, a row of BIA's listing or an entry of the 2025 list is named with a name from that table", [],
+   sorted(e['entity_id'] for e in ents if not e['entity_id'].startswith(('asufac:', 'bia-icwa-agents-row:', '90fr30950:')) and any(n in json.dumps(e, ensure_ascii=False) for n in t1)))
+eq("X01 no row of any of the three directories carries a count of children or cases (its field names)", [],
+   sorted({k_ for r in LISTED + BREC + FRREC for k_ in r['fields'] if re.search(r'\bchild|\bcases?\b|\bcounts?\b|number of', k_, re.I)}))
 eq('X01 the table was read for this check', kt['T01_sample']['table1_rows'], len(tribes))
 eq('X02 the 24-hour rule is never presented as law (public)', True, all('policy' in l for l in PUB_L if re.search(r'24[- ]hour', l)))
 CMP = re.compile(r'compared (with|to) (20\d\d|prior|earlier|previous)|\bup from\b|\bdown from\b|\bimprov|\bdeclin|\bworse than\b|\bbetter than\b|\bincreas|\bdecreas', re.I)
@@ -458,7 +538,11 @@ eq('X04 single-case records are marked admin with reason single_record', True,
    all(SP[r['record_id']].get('visibility') == 'admin' and SP[r['record_id']].get('visibility_reason') == 'single_record'
        for r in list(QRG.values()) + list(QSW.values()) if (cell(r['fields']) or [0, 0])[1] == 1))
 eq('X05 17 against 18 is called a seam, never an error', True, 'a seam between two CMS files' in PUB and not re.search(r'CMS (error|mistake)|undercount|miscount', PUB + ADM, re.I))
-eq('X06 no name search used as a join (ID systems of every entity)', [], sorted({e['id_system'] for e in ents} - {'asufac', 'ihs_layer_scope', 'ccn', 'dcyf_icw_review_question', 'dcyf_icw_review_area', 'dcyf_icw_review_year', 'lighthouse_matching_rule', 'hca_map_label (not an official ID)'}))
+eq('X06 no name search used as a join (ID systems of every entity)', [], sorted({e['id_system'] for e in ents} - {'asufac', 'ihs_layer_scope', 'ccn', 'dcyf_icw_review_question', 'dcyf_icw_review_area', 'dcyf_icw_review_year', 'lighthouse_matching_rule', 'hca_map_label (not an official ID)',
+                                                                                                           'bia_icwa_designated_agents_objectid', 'federal_register_page_and_printed_tribe_name (not an official ID)'}))
+eq('X06 the two ID systems that are not official IDs say so in their own name, and neither is used to join two records: each of those entities has records of one stream only', [True, []],
+   [all('not an official ID' in e['id_system'] for e in ents if e['entity_id'].startswith(('90fr30950:', 'hca'))),
+    sorted(e_ for e_ in {r['entity_id'] for r in BREC + FRREC} if len({r['stream'] for r in recs if r['entity_id'] == e_}) != 1)])
 eq('X06 no NPPES stream', [], [s for s in by_stream if 'nppes' in s.lower() or 'npi' in s.lower()])
 eq("X07 the Lighthouse site label that calls a tribal clinic IHS is not used: no Lighthouse record names the clinic, and its operator is read from IHS's three fields only", [0, ['Tribal', 'Tribal']],
    [sum(1 for r in recs if 'lighthouse' in r['stream'].lower() and 'puyallup' in json.dumps(r['fields']).lower()), [r['fields'].get('Run By') for r in LISTED if 'Puyallup' in r['fields'].get('Facility Name', '') + r['fields'].get('Tribal Entity', '') and r['fields'].get('ASUFAC') == '758410']])
@@ -469,13 +553,37 @@ hca_ids = [r['record_id'] for r in by_stream['hca_map_label_visual_read']]
 eq('X10 no HCA map record, and no operator type read from the map, in the public edition', [[], False, False],
    [[i[:12] for i in hca_ids if i[:12] in PUB], 'by eye against the legend' in PUB, bool(re.search(r'\b(Service Unit-(Omak|Nespelem)|Wellpinit Service Unit|Yakama Service Unit|SIHB|NATIVE Project)\b', PUB))])
 eq('X10 every HCA map record is admin', True, all(SP[r['record_id']].get('visibility') == 'admin' for r in by_stream['hca_map_label_visual_read']))
-fr_ids = {d['doc_id'] for d in docs if d['file_name'].startswith('fr_')}
-eq('X11 no record or quote is drawn from the agent or tribal lists (no leader or agent name can be carried)', 0, sum(1 for r in recs if r['doc_id'] in fr_ids) + sum(1 for q in quotes if q['doc_id'] in fr_ids))
+fr_ids = {d['doc_id'] for d in docs if d['file_name'].startswith('fr_') or '/pkg/FR-' in d['source_url']}
+fr25_ids = {t18['source_file'].split('sha256 ')[1], t18['second_copy_sha256']}
+bia_ids = {d['doc_id'] for d in docs if t19['provenance']['web_map_names_layer'][0] in d['source_url'] or d['file_name'].startswith(('bia_', 'agents_'))}
+eq("X11 the only records drawn from a Federal Register document are the 2025 list's Washington entries, from GPO's own copies of that notice; no record is drawn from the list of tribal leaders or from the 2026 notice, and no quote from any of them",
+   [['fr_2025_designated_agent_list_state_entries_superseded'], True, 0],
+   [sorted({r['stream'] for r in recs if r['doc_id'] in fr_ids}), {r['doc_id'] for r in recs if r['doc_id'] in fr_ids} <= fr25_ids, sum(1 for q in quotes if q['doc_id'] in fr_ids)])
+eq("X11 the only records drawn from BIA's files are the Washington rows of its listing, from the layer file the key names", [['bia_icwa_designated_agent_listing_state_rows'], [t19['source_file'].split('sha256 ')[1]]],
+   [sorted({r['stream'] for r in recs if r['doc_id'] in bia_ids}), sorted({r['doc_id'] for r in recs if r['doc_id'] in bia_ids})])
+# a designated agent's name may stand in a row of its own directory and nowhere else: no sentence is written about a named agent
+name_like = lambda p_: len(p_) >= 8 and re.fullmatch(r"[A-Z][\w.'`-]+(?: [A-Z`'(][\w.'`()-]*)+", p_)
+AGENT_NAMES = sorted({p_.strip() for k_ in BPIN for p_ in re.split(r' & | and |/|,', BPIN[k_]['ICWA_Designated_Agent']) if name_like(p_.strip())}
+                     | {p_.strip() for e in FRK for p_ in re.split(r' & | and ', e['agent_as_printed'].split(',')[0]) if name_like(p_.strip())}, key=len, reverse=True)
+eq('X11 the agent names were read for this check (names found in the pinned listing and in the key\'s print of the 2025 list)', True, len(AGENT_NAMES) >= 29)
+eq("X11 a designated agent is named only inside a row of a directory (BIA's listing, the 2025 list, or a row of IHS's list where IHS itself prints the same name as its contact): no sentence carries an agent's name", [],
+   sorted({n_ for l in PUB_L + ADM_L + REP_L if not in_dir_row(l) for n_ in AGENT_NAMES if n_ in l}))
+both_lists = sorted(n_ for n_ in AGENT_NAMES if any(n_ in norm(r.get('POC_NAME')) for r in wa_l))
+eq("X11 where a name stands both in an agent directory and as a contact in IHS's list, the bundle does not connect the two: no record, entity, finding or line holds an agent row and an IHS row together", [],
+   [l[:90] for l in PUB_L + ADM_L + REP_L if any(n_ in l for n_ in both_lists) and ROWLINE.match(squash(l)) and (STATUS25 in l or len(re.findall(r'\[R:[0-9a-f]+\]', l)) != 1)]
+   + sorted(f_['definition_id'] for f_ in finds if set(f_['record_ids']) & {r['record_id'] for r in LISTED} and set(f_['record_ids']) & {r['record_id'] for r in BREC + FRREC}))
+eq("X11 no finding statement, not-shown line, gap, total or manifest line carries an agent's name", [],
+   sorted({n_ for n_ in AGENT_NAMES if n_ in json.dumps([[f_['statement'], f_['not_shown'], f_.get('count_unit')] for f_ in finds] + [gaps] + [man], ensure_ascii=False)}))
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 ihs_wa_emails = {m for r in wa_l for m in EMAIL.findall(norm(r['POC_EMAIL']))}
-eq("X11 every e-mail address in the reports and editions is one IHS's list prints on a Washington row (none from an agent list or a leader directory)", [],
-   sorted(set(EMAIL.findall('\n'.join(REP.values()) + PUB + ADM)) - ihs_wa_emails))
-eq('X12 no OCR-read entry anywhere (no quote marked ocr_only; agent list not quoted)', 0, sum(1 for q in quotes if q.get('visibility_reason') == 'ocr_only'))
+bia_wa_emails = {m for k_ in BPIN for f_ in ('ICWA_Email_1', 'ICWA_Email_2') for m in EMAIL.findall(BPIN[k_][f_])}
+fr25_wa_emails = {m for e in FRK for m in EMAIL.findall(e['email_as_printed'])}
+eq("X11 every e-mail address in the reports and editions is one a government list prints on a Washington row: IHS's list, BIA's listing (pinned file) or the 2025 list (the key's print); none from any other row or from a leader directory", [],
+   sorted(set(EMAIL.findall('\n'.join(REP.values()) + PUB + ADM)) - ihs_wa_emails - bia_wa_emails - fr25_wa_emails))
+eq("X11 an agent's e-mail address stands only inside a row of its directory, or in the one sentence on the cell GPO's two copies print differently", [],
+   sorted({m for l in PUB_L + ADM_L + REP_L if not in_dir_row(l) and "GPO's two copies print one e-mail cell differently" not in l for m in EMAIL.findall(l) if m in (bia_wa_emails | fr25_wa_emails) - ihs_wa_emails}))
+eq('X12 no OCR-read entry anywhere: no quote or record marked ocr_only, and no agent record rests on a reading by eye', [0, 0],
+   [sum(1 for q in quotes if q.get('visibility_reason') == 'ocr_only'), sum(1 for r in BREC + FRREC if r['record_id'] not in SP or SP[r['record_id']].get('visibility') == 'admin' or SP[r['record_id']].get('visibility_reason'))])
 DISCLAIM = re.compile(r"No score, rank or rating is given[^.]*\.|no scores or ratings", re.I)
 x13 = [l[:90] for l in PUB_L + ADM_L if re.search(r'\b(scor(e|es|ed|ing)|grad(e|es|ed|ing)|rank(s|ed|ing)?|rat(ing|ings|ed))\b', DISCLAIM.sub('', l), re.I)]
 eq('X13 no score, grade, rank or rating word (outside the sentence that says none is given)', [], x13)
@@ -490,9 +598,10 @@ eq('X17 the pinned layer was read for this check: Washington rows an operator fi
 eq('X17 no Washington row of IHS\'s list is left out of the public edition (row numbers with no line in the first table)', [],
    [r['OBJECTID_1'] for r in wa_l if not any(squash(l).startswith(f"{r['ASUFAC']} | {r['OBJECTID_1']} | {PIN[r['OBJECTID_1']]['FACILITY_NAME']} |") for l in PUB_L)])
 # a tribe or a tribally run clinic may stand in the directory tables and nowhere else: no sentence is written about one
-tr_names = sorted({v for r in wa_tr for v in (PIN[r['OBJECTID_1']]['FACILITY_NAME'], PIN[r['OBJECTID_1']]['FACILITY_ALIAS'], PIN[r['OBJECTID_1']]['TRIBAL_ENTITY']) if len(v) >= 8}, key=len, reverse=True)
-prose = [l for l in PUB_L + ADM_L if not ROWLINE.match(squash(l)) and any(v in l for v in tr_names)]
-eq('X17 a tribe or a tribally run clinic is named only inside the directory tables: no sentence of either edition names one', [], [l[:90] for l in prose])
+tr_names = sorted({v for r in wa_tr for v in (PIN[r['OBJECTID_1']]['FACILITY_NAME'], PIN[r['OBJECTID_1']]['FACILITY_ALIAS'], PIN[r['OBJECTID_1']]['TRIBAL_ENTITY']) if len(v) >= 8}
+                  | {BPIN[k_]['Name'] for k_ in BPIN} | set(FR_TRIBES), key=len, reverse=True)
+prose = [l for l in PUB_L + ADM_L + REP_L if not in_dir_row(l) and any(v in l for v in tr_names)]
+eq("X17 a tribe or a tribally run clinic is named only inside a row of the three directories (IHS's list, BIA's listing, the 2025 list): no sentence of the reports or of either edition names one", [], [l[:90] for l in prose])
 eq('X17 no finding statement, not-shown line, gap or total names a tribe or a tribally run clinic', [],
    sorted({v for v in tr_names if v in json.dumps([[f_['statement'], f_['not_shown'], f_.get('count_unit')] for f_ in finds] + [gaps] + [[t_['what'], t_['rule'], t_['count_unit']] for t_ in man['totals']], ensure_ascii=False)}))
 eq('X17 no finding has a tribal government, a tribal program or a tribally run clinic as its duty-holder, and the directory says it is not a finding', [[], True],
@@ -501,8 +610,15 @@ eq("X17 the only findings that bind a row of IHS's list are the directory (F08) 
    ['tribal.ihs_list_operator_fields_disagree', 'tribal.ihs_list_state_sites'],
    sorted({f_['definition_id'] for f_ in finds if set(f_['record_ids']) & {r['record_id'] for r in LISTED}}))
 ADVERSE = re.compile(r'\b(fail(s|ed|ure|ures|ing)?|violat\w*|deficien\w*|non-?complian\w*|neglect\w*|misconduct|unlicensed|substandard|did not meet|not met)\b', re.I)
-eq("X17 no adverse word stands in the IHS directory section or in the section on the list's disagreement", [],
-   [l[:90] for k_ in ('F08', 'F09') for l in SEC[k_].split('\n') if ADVERSE.search(l)])
+eq("X17 no adverse word stands in the IHS directory section, in the section on the list's disagreement or in either agent directory", [],
+   [l[:90] for k_ in ('F08', 'F09', 'F10', 'F11') for l in SEC[k_].split('\n') if ADVERSE.search(l)])
+eq('X17 the four directory sections were found in report 02', [True] * 4, [len(SEC[k_]) > 400 for k_ in ('F08', 'F09', 'F10', 'F11')])
+eq('X17 both agent directories say they are not a finding about any tribe, tribal program or person', True,
+   all('This is a directory, not a finding about any tribe, tribal program or person' in SEC[k_] for k_ in ('F10', 'F11')))
+eq("X17 the only findings that bind a row of BIA's listing or an entry of the 2025 list are the two directories (F11, F10), and neither binds anything else",
+   [['tribal.bia_designated_agent_listing_state_rows'], ['tribal.fr_2025_designated_agent_list_state_entries'], True],
+   [sorted({f_['definition_id'] for f_ in finds if set(f_['record_ids']) & {r['record_id'] for r in BREC}}), sorted({f_['definition_id'] for f_ in finds if set(f_['record_ids']) & {r['record_id'] for r in FRREC}}),
+    set(FX['F11']['record_ids']) <= {r['record_id'] for r in BREC} and set(FX['F10']['record_ids']) <= {r['record_id'] for r in FRREC}])
 eq('X17 the only facility IDs carried are the Washington ones (no record of a row of any other state)', sorted({r['ASUFAC'] for r in wa_l}),
    sorted(e['entity_id'].split(':', 1)[1] for e in ents if e['entity_id'].startswith('asufac:')))
 # contacts: as printed, on their own row, Washington only
@@ -542,8 +658,107 @@ eq('X21 68 rows are never called 68 facilities, clinics or sites', [], [l[:90] f
 eq('X21 the listed rows are counted as 68 rows and 55 distinct facility IDs', [55, 55, 68, True], [f8['count'], len({r['entity_id'] for r in LISTED}), len(LISTED), 'ASUFAC' in (f8.get('count_unit') or '') and 'in 68 rows' in (f8.get('count_unit') or '')])
 pr = K['privacy_rules']
 eq('privacy: seven rules in the key, each covered by a check above (X01, X04, X11, X17, X18, X22) or below', 7, len(pr))
-eq('privacy: agencies named as the source names them; outside the contacts IHS prints, no person is named (no "Director", "Chair", "Secretary" followed by a name)', [],
-   re.findall(r'\b(?:Director|Chair(?:man|woman)?|Secretary|President),? [A-Z][a-z]+ [A-Z][a-z]+', '\n'.join(REP.values())))
+eq('privacy: agencies named as the source names them; outside the rows of the three directories, no person is named (no "Director", "Chair", "Secretary" followed by a name)', [],
+   re.findall(r'\b(?:Director|Chair(?:man|woman)?|Secretary|President),? [A-Z][a-z]+ [A-Z][a-z]+', '\n'.join(l for l in REP_L + PUB_L + ADM_L if not in_dir_row(l))))
+eq("privacy rule 4: an agent's name and title are printed for the Washington rows only, each row labeled with its source and date (the record's own fields)", [True, True],
+   [all(r['fields'].get('Listing Data Last Edited') == EDITED and r['fields'].get('Listing Read On') == READ_ON for r in BREC),
+    all(r['fields'].get('List Status', '').startswith('superseded on 2026-05-26') and r['fields'].get('List', '').startswith('90 FR 30950') for r in FRREC)])
+
+# ---- the agent-list traps (keys v0.4 and v0.5)
+def under_caption(lines_, is_row, header_start, caption_words):
+    """Row lines that do not sit under a header row whose own caption carries every one of the words.
+    The caption is the nearest line above the header row that is a heading: the notes between it and the table end in a citation token, a heading has none.
+    A note that carries the words does not stand in for the caption."""
+    bad, cap_ok = [], False
+    for i, l in enumerate(lines_):
+        if bare(l).startswith(header_start):
+            cap = next((c_ for c_ in reversed(lines_[max(0, i - 6):i]) if not re.search(r'\[[DFRGQL]:', c_)), '')
+            cap_ok = all(w_ in cap for w_ in caption_words)
+        elif is_row(l) and not cap_ok:
+            bad.append(l[:70])
+        elif not (is_row(l) or ' | ' in l):
+            cap_ok = False
+    return bad
+
+
+fr_lines = [(n_, l) for n_, ls_ in (('public', PUB_L), ('admin', ADM_L), ('reports', REP_L)) for l in ls_ if starts_fr(l) and not is_bia_row(l)]
+eq('X23 the 2025 rows were found for this check (two tables of 29 entries in each edition and in the reports)', [58, 58, 58], [sum(1 for n_, l in fr_lines if n_ == k_) for k_ in ('public', 'admin', 'reports')])
+eq("X23 every row of the 2025 list, in every table, carries its own status cell 'superseded 2026-05-26'", [], [l[:70] for n_, l in fr_lines if f'| {STATUS25} |' not in bare(l)])
+eq('X23 every table of the 2025 list stands under a caption that says the list was superseded on 2026-05-26 by 91 FR 30665', [[], [], []],
+   [under_caption(ls_, is_fr_row, 'Tribe | ', ('superseded on 2026-05-26', '91 FR 30665')) for ls_ in (PUB_L, ADM_L, [x.lstrip('# ') for x in REP_L if x.strip() and not re.fullmatch(r'[|: -]+', x.strip())])])
+fr25_vals = {v_ for e in FRK for v_ in (e['phone_as_printed'], e['fax_as_printed'], e['email_as_printed']) if v_} - {v_ for k_ in BPIN for v_ in BPIN[k_].values() if isinstance(v_, str)} - wa_contact_vals
+eq('X23 a sentence that prints a value of a 2025 entry outside the tables says the list is superseded', [],
+   [l[:90] for l in PUB_L + ADM_L + REP_L if not in_dir_row(l) and any(v_ in l for v_ in fr25_vals) and 'supersed' not in l])
+NOW = re.compile(r"\b(current|present|today'?s?) (designated )?agent|agents? (is|are) (now|currently|today)\b|agent of record|is the (designated )?agent (for|of)|who to (send|serve|notify)", re.I)
+eq("X23 no line presents an entry or a row as a tribe's designated agent today (outside the sentences that say nothing here says so)", [],
+   [l[:90] for l in PUB_L + ADM_L + REP_L if not in_dir_row(l) and NOW.search(re.sub(r"nothing in (this table|it) says who a tribe's designated agent is today|who a tribe's designated agent is today", '', l))])
+eq('X23 every record of the 2025 list, its stream name and the finding built on it say superseded', [True, True, True],
+   [all(r['fields'].get('List Status', '').startswith('superseded') and 'superseded' in r['release'] for r in FRREC), all('superseded' in r['stream'] for r in FRREC), 'superseded' in (FX['F10'].get('count_unit') or '')])
+eq("X24 every carried entry of the 2025 list prints a Washington mailing address (state code WA and a ZIP code)", [], [r['fields'].get('Tribe (as printed)') for r in FRREC if not re.search(r'\bWA \d{5}', r['fields'].get('Mailing Address', ''))])
+wa_phones = {re.sub(r'\s+', '', v_) for e in FRK for v_ in (e['phone_as_printed'], e['fax_as_printed']) if v_} | {re.sub(r'\s+', '', BPIN[k_][f_]) for k_ in BPIN for f_ in ('ICWA_Phone_1', 'ICWA_Phone_2', 'ICWA_Fax')}
+office = set(re.findall(r'\(\d{3}\)\d{3}-\d{4}', re.sub(r'\s+', '', t18['regional_director_line_as_printed'])))
+other_phones = sorted(PDF_PHONES - wa_phones - office - {re.sub(r'\s+', '', v_) for v_ in wa_contact_vals})
+eq("X24 the PDF's Northwest table was read for this check: phone and fax numbers that belong to no Washington entry", True, len(other_phones) >= t18['northwest_region_entries'] - t18['washington_entries'])
+ALL_FLAT = re.sub(r'\s+', '', ALL).replace('\u2013', '-')   # the PDF prints these numbers with an en dash and the text copy with a hyphen: either spelling counts, with or without the space
+eq('X24 no phone or fax number of a Northwest entry outside Washington is anywhere in the bundle or either edition', [], [p_ for p_ in other_phones if p_ in ALL_FLAT])
+eq('X25 no record of one agent directory carries a field of the other, and no other record carries an agent field', [[], [], []],
+   [sorted(k_ for r in BREC for k_ in r['fields'] if re.search(r'federal register|list status|as printed|GPO', k_, re.I)), sorted(k_ for r in FRREC for k_ in r['fields'] if re.search(r'objectid|row number|listing|title|street', k_, re.I)),
+    sorted({r['stream'] for r in recs if r not in BREC and r not in FRREC and any(re.search(r'\bagent\b', k_, re.I) for k_ in r['fields'])})])
+eq("X25 no table row holds both a row of BIA's listing and the 2025 list's status, a facility ID, or a count from DCYF's review", [],
+   [l[:90] for l in PUB_L + ADM_L + REP_L if (is_bia_row(l) and (STATUS25 in l or re.search(r'\| \d{6} \||\b\d+ of \d+\b', bare(l))))
+    or (is_fr_row(l) and re.search(r'\| \d{6} \||\b\d+ of \d+\b|\[R:[0-9a-f]+\] \[R:', bare(l)))])
+eq('X25 each agent row cites exactly one record, its own: no row sets two records side by side', [], [l[:70] for l in PUB_L + ADM_L + REP_L if (is_bia_row(l) or is_fr_row(l)) and len(re.findall(r'\[R:[0-9a-f]+\]', l)) != 1])
+eq('X25 both editions say the two tables are not matched to each other or to anything else', True,
+   all('The two tables are not matched to each other or to anything else' in tx and 'is matched to no other record' in tx for tx in (PUB, ADM)))
+d26 = {d['doc_id'] for d in docs if '2026-10420' in d['file_name']}
+eq('X26 the documents of the 2026 notice were found for this check (its PDF, GPO\'s text copy, the API record)', 3, len(d26))
+eq('X26 no record or quote is drawn from the 2026 notice, the manifest says its entries were not read, and no stream or field is a reading of its page images', [0, True, []],
+   [sum(1 for x in recs + quotes if x['doc_id'] in d26), AINF.get('read') is False, sorted(s_ for s_ in by_stream if re.search(r'2026|in_force|ocr|image', s_))])
+eq('X26 both editions say the list in force is page images and is not read', True, all('prints its entries as page images' in tx and 'It is not read here' in tx for tx in (PUB, ADM)))
+dif = t18['copies_differ'][0]
+both_cells = f"| {dif['text_copy_prints']} | {dif['pdf_prints']} | {STATUS25} |"
+eq("X27 the one cell GPO's two copies print differently is shown with both values, in the entry's own row, in both editions and the report", [1, 1, 1],
+   [sum(1 for l in ls_ if bare(l).startswith(dif['tribe_as_printed'] + ' | ') and both_cells in bare(l)) for ls_ in (PUB_L, ADM_L, REP_L)])
+dif_lines = [l for l in PUB_L + ADM_L + REP_L if not in_dir_row(l) and re.search(r"two copies|text copy and (its|the) PDF|both ways", l)]
+eq("X27 neither value is called the right one: the sentences on that cell carry no word that picks one", [[], True],
+   [[l[:90] for l in dif_lines if re.search(r'\b(correct|wrong|error|typo|mistake|truncat\w*|cut off|should (read|be)|misprint|the right one is|is right)\b', l.replace('neither is called the right one', ''), re.I)],
+    all('neither is called the right one' in tx for tx in (PUB, ADM))])
+bia_lines = [(n_, l) for n_, ls_ in (('public', PUB_L), ('admin', ADM_L), ('reports', REP_L)) for l in ls_ if is_bia_row(l)]
+eq("X28 the rows of BIA's listing were found for this check (three tables of 29 rows in each edition and in the reports)", [87, 87, 87], [sum(1 for n_, l in bia_lines if n_ == k_) for k_ in ('public', 'admin', 'reports')])
+eq("X28 every table of BIA's listing stands under a caption that carries the date its data was last edited and the date it was read", [[], [], []],
+   [under_caption(ls_, is_bia_row, 'Row | Tribe | ', (f'data last edited {EDITED}', f'read {READ_ON}')) for ls_ in (PUB_L, ADM_L, [x.lstrip('# ') for x in REP_L if x.strip() and not re.fullmatch(r'[|: -]+', x.strip())])])
+eq("X28 every record of the listing carries both dates, and so does its release line", True,
+   all(r['fields'].get('Listing Data Last Edited') == EDITED and r['fields'].get('Listing Read On') == READ_ON and EDITED in r['release'] and READ_ON in r['release'] for r in BREC) and len(BREC) == t19['washington_rows'])
+SAME = re.compile(r"listing (is|equals|matches|agrees with|is the same as|reflects|reproduces) (the |that )?(Federal Register )?list|(is|are) what the Federal Register list in force prints|as published in the Federal Register list in force|"
+                  r"listing and (that|the) list agree|official list in force says", re.I)
+eq('X28 no line presents the listing as what the Federal Register list in force prints (outside the sentences that say nothing here says so)', [[], True],
+   [[l[:90] for l in PUB_L + ADM_L + REP_L if SAME.search(re.sub(r"nothing here says (the|this) listing and that list agree|any statement that a row of the listing is what the Federal Register list in force prints", '', l))],
+    all('nothing here says the listing and that list agree' in tx for tx in (PUB, ADM))])
+CHG = re.compile(r"\bagents? (has |have |was |were )?(changed|been replaced|replaced|stayed|left|remained)\b|\b(replaced|succeeded) by\b|\bno longer (the|listed|an agent|its agent)|\bnew agent|\bformer agent|\bprevious agent|"
+                 r"\bstill (the|listed as|its) |\bsame agent|\bdifferent agent|\b(added|removed|dropped) since\b|\bchanged (since|from|between)\b|\bdiffers? from the (2025|listing)|\b(both|neither) (list|table)s? (name|show)|"
+                 r"\bkept (its|the same) agent|\b\d+ (of the )?(tribes|rows|entries) (have|show|name) (a |the )?(new|same|different)", re.I)
+NO_CHG = re.compile(r"no change between them is stated|any statement of change between the 2025 list and the listing|any statement about when a row changed|the listing may have changed since|"
+                    r"nothing is said about any difference between them|no difference is stated|Nothing else in the record changed", re.I)
+agent_talk = [l for l in PUB_L + ADM_L + REP_L if not in_dir_row(l) and re.search(r'agent|listing|2025 list|2025 Federal Register', l)]
+eq('X29 no statement that an agent changed, stayed, left or was replaced, drawn from the two tables', [], [l[:90] for l in agent_talk if CHG.search(NO_CHG.sub('', l))])
+eq('X29 the lines that set the two sources apart are there to be checked, and both editions say no difference between them is stated', [True, True],
+   [len(agent_talk) >= 20, all('nothing is said about any difference between them' in tx and 'no difference is stated' in tx for tx in (PUB, ADM))])
+eq("X29 nothing in the bundle counts or flags a difference between the two tables: no field or manifest key compares them (keys about GPO's two copies of the one 2025 notice are not that)", [],
+   sorted(k_ for k_ in set(AGL) | {k2 for v_ in AGL.values() if isinstance(v_, dict) for k2 in v_} | {k2 for r in BREC + FRREC for k2 in r['fields']}
+          if re.search(r'chang|same_as|differ|match|compar|versus|_vs_', k_, re.I) and not re.search(r'cop(y|ies)|pdf', k_, re.I)))
+eq("X30 every carried row of BIA's listing has address state WA", [], [brow(r) for r in BREC if r['fields'].get('State') != man['scope']['state']])
+eq("X30 every carried row equals the pinned row, field for field, under the print rule (row numbers that differ)", [], [brow(r) for r in BREC if b_of(r) != BPIN.get(brow(r))])
+wa_bia_vals = {v_ for k_ in BPIN for v_ in BPIN[k_].values() if isinstance(v_, str) and v_} | {v_ for e in FRK for v_ in e.values() if isinstance(v_, str) and v_} | wa_contact_vals
+x30 = set()
+for r in BLAYER:
+    if nrm(r['ICWA_State']) == man['scope']['state']:
+        continue
+    for k in ('ICWA_Designated_Agent', 'ICWA_Email_1', 'ICWA_Email_2', 'ICWA_Phone_1', 'ICWA_Phone_2', 'ICWA_Fax'):
+        v = nrm(r.get(k))
+        if len(v) >= 7 and re.search(r'[ @\d]', v) and v not in wa_bia_vals and v in ALL and re.search(r'(?<![0-9A-Za-z])' + re.escape(v) + r'(?![0-9A-Za-z])', ALL):
+            x30.add(k)
+eq("X30 no agent name, e-mail, phone or fax of a row of BIA's listing outside Washington is anywhere in the bundle or either edition (field names of any hit)", [], sorted(x30))
+eq('X30 the pinned listing was read for this check: rows outside Washington', t19['rows'] - t19['washington_rows'], sum(1 for r in BLAYER if nrm(r['ICWA_State']) != man['scope']['state']))
 eq('privacy: no person named in the editions (the DCYF report footer names its approver; it must not be carried)', False, 'Cassie' in ALL)
 
 # ---------------------------------------------------------------- cover, seal, end condition
@@ -555,7 +770,15 @@ eq("cover: the decisions of 2026-12-21 are shown: the clinic list is public, and
 eq('cover: the gaps are named', True, all(g['required_item'] in c for g in gaps for c in (cov_p, cov_a)))
 eq('how to check: the IHS recount command names the whole IHS download as its folder, and says where its file list is', True,
    all('tribal_icwa_key_recount_v3_ihs.py <ihs_download_dir> out_ihs.json' in tx and '<ihs_download_dir> holds the 25 files listed in pinned_inputs_ihs_sha256.txt' in tx for tx in (PUB, ADM)))
-eq('how to check: both recount commands are printed, with the key file', True, all(all(s_ in tx for s_ in ('tribal_icwa_key_recount_v1.py', 'compare_key_to_recount_v1.py', 'tribal_icwa_key_recount_v3_ihs.py', 'compare_key_to_recount_v3_ihs.py', os.path.basename(a.key))) for tx in (PUB, ADM)))
+eq('how to check: all four recount commands are printed, with the key file', True,
+   all(all(s_ in tx for s_ in ('tribal_icwa_key_recount_v1.py', 'compare_key_to_recount_v1.py', 'tribal_icwa_key_recount_v3_ihs.py', 'compare_key_to_recount_v3_ihs.py',
+                               'tribal_icwa_key_recount_v4_agents.py <pinned_inputs_dir>/fr/2025-13018.pdf', 'compare_key_to_recount_v4_agents.py',
+                               'tribal_icwa_key_recount_v5_bia_agents.py <bia_download_dir>', 'compare_key_to_recount_v5_bia_agents.py', os.path.basename(a.key))) for tx in (PUB, ADM)))
+kdir = os.path.dirname(os.path.abspath(a.key))
+eq('how to check: every script the editions name is in the key folder', [], sorted(n_ for n_ in set(re.findall(r'\b((?:tribal_icwa_key_recount|compare_key_to_recount)_\w+\.py)', PUB + ADM)) if not os.path.exists(os.path.join(kdir, n_))))
+plist = os.path.join(kdir, 'pinned_inputs_packet_v5_sha256.txt')
+eq('how to check: the file list the editions name (pinned_inputs_packet_v5_sha256.txt) is in the key folder and lists exactly the documents of the bundle', [True, sorted(d['doc_id'] for d in docs)],
+   [all('pinned_inputs_packet_v5_sha256.txt' in tx for tx in (PUB, ADM)), sorted(l.split()[0] for l in open(plist, encoding='utf-8').read().splitlines() if l.strip()) if os.path.exists(plist) else 'file not found'])
 eq('sources: every document printed with bytes and sha256 in both editions', True, all(d['doc_id'] in tx for d in docs for tx in (PUB, ADM)) and REP['01-record.md'].count(' bytes; sha256 ') == len(docs))
 pins = {}
 for root, _, fs in os.walk(a.inputs):
@@ -575,9 +798,11 @@ eq("editions: no admin-only finding's figures are printed in the public edition 
    [l[:90] for l in PUB_L if re.search(r'ICWA contact points Lighthouse serves|by operator type, read from its colours|Naming Portland', l)])
 eq('how to check: the printed grade command carries every argument the grader requires', True, all('--inputs' in tx and '--public' in tx and '--admin' in tx for tx in (PUB, ADM)))
 eq('editions: the public edition says what it leaves out', True, 'left out of this public edition' in PUB and 'left out of th' not in ADM.split('Admin edition.')[1].split('What is missing')[1])
-eq('key named in the manifest; key written before the run', True, man['key'] == f"WA_TRIBAL_HEALTH_ICWA_KEY_v{K['key_version']}.json" and K['key_version'] == '0.3' and K['written_before_run'] is True)
-eq('this version names the version it replaces by its seal (v3)', 'a85bdcd8f50e478291dccf62ff1227e548ed99e1a38d6c650c8f7aae62cfad12', man.get('supersedes'))
-eq('this version says what changed since v3, in both editions', True, all('Changed since version 3' in tx and 'every row is now listed with its contact' in tx for tx in (PUB, ADM)))
+eq('key named in the manifest; key written before the run', True, man['key'] == f"WA_TRIBAL_HEALTH_ICWA_KEY_v{K['key_version']}.json" and K['key_version'] == '0.5' and K['written_before_run'] is True)
+eq('this version names the version it replaces by its seal (v4)', '92ec34e3a0f600a8926362dfab128ab984d8bdb865d90997e9404cc8a8113998', man.get('supersedes'))
+eq('this version says what changed since v4, in both editions: the agents are carried from two sources, and nothing else in the record changed', True,
+   all('Changed since version 4' in tx and "This version carries the 29 Washington rows of BIA's own listing" in tx and 'labeled superseded. Nothing else in the record changed' in tx for tx in (PUB, ADM)))
+eq('this version still says what changed since v3, in both editions', True, all('Changed since version 3' in tx and 'the list is now printed in full' in tx for tx in (PUB, ADM)))
 
 n_ok = len(rows) - fails
 for r in rows:

@@ -213,3 +213,11 @@ What v0.5 sets:
 python3 -I tribal_icwa_key_recount_v5_bia_agents.py <bia_download_dir> > out.json
 python3 -I compare_key_to_recount_v5_bia_agents.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json out.json
 ```
+
+## The file list of packet v5 (2026-12-22)
+
+`pinned_inputs_packet_v5_sha256.txt` lists the 50 files packet v5 reads, with the path each has under the pinned inputs folder: the 22 of `pinned_inputs_sha256.txt`,
+10 of the 25 of `pinned_inputs_ihs_sha256.txt`, GPO's PDF of the 2025 notice and its text copy of the 2026 notice, and the 15 BIA files with their receipt (stored as `bia/bia_agents_RECEIPT.tsv`,
+because the IHS download has a `RECEIPT.tsv` of its own). The grader checks that the list names exactly the documents of the bundle.
+
+Not restated in v0.4 or v0.5: the key's one-sentence `expected_end_condition` still reads as in v0.3 (T01 to T17, X01 to X22). The items themselves are complete, and the grader checks every one of them. To be restated in the next key version.

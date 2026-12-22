@@ -1,4 +1,4 @@
-# Tribal health and ICWA lane: sealed bundle tools (Washington v4, 2026-12-21)
+# Tribal health and ICWA lane: sealed bundle tools (Washington v5, 2026-12-22)
 
 Builds the Washington tribal health and ICWA packet as one sealed bundle in export format 0.1-DRAFT, in the shape of the
 elder-care v24 packet (cover, cited synopsis, one section per finding with the law, public and admin editions).
@@ -7,21 +7,71 @@ It is built on the shared tools in `export-format/tools/` (`bundle_core.py`, `ch
 The key and its separate recount (`docs/keys/tribal-health-icwa/`, PR 178, merged as e42d925) were on main before any of this code was written.
 Key v0.2 (the IHS facility list) and its own recount were committed (0545253, 9e1ef5a; merged in PR 179 as fd3d25f) before the builder read that list.
 Key v0.3 (every Washington row of that list is public, with the contact IHS prints) and its recount were committed (5824ae5) before the builder printed a tribally marked row or a contact field.
+Key v0.4 (the Washington entries of the superseded 2025 Federal Register list of designated agents) and key v0.5 (the Washington rows of BIA's own current listing),
+each with its own recount, were committed (1e6dcd2, a74aab7) before the builder read either list.
 
 ## Tools
 
-- `build_tribal_icwa_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <bundle_dir>`: builds from the 32 pinned public files
-  (each checked against its sha256; 22 as before and 10 from the IHS download). Needs poppler and openpyxl. The state is a parameter; only WA has a source table so far.
+- `build_tribal_icwa_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <bundle_dir>`: builds from the 50 pinned public files
+  (each checked against its sha256; 22 as at first, 10 from the IHS download, GPO's PDF of the 2025 notice and its text copy of the 2026 notice, and the 15 BIA files with their receipt).
+  All 50 are listed in `docs/keys/tribal-health-icwa/pinned_inputs_packet_v5_sha256.txt`. Needs poppler and openpyxl. The state is a parameter; only WA has a source table so far.
 - `render_tribal_icwa_readable.py <bundle_dir> <out.pdf> public|admin`: the two readable editions (HTML beside the PDF).
 - `grade_tribal_icwa_key.py <key.json> <bundle_dir> --inputs <pinned> --public <public.html> --admin <admin.html> [--json out]`:
-  grades the bundle and both editions against `WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json`. It shares no code with the builder, and for the IHS items it reads the pinned layer itself and compares every listed row with it, field for field.
+  grades the bundle and both editions against `WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json`. It shares no code with the builder. For the IHS items it reads the pinned layer itself and compares every listed row with it, field for field;
+  for BIA's listing it reads the pinned layer file, the count endpoint, the GeoJSON copy, the companion table and the receipt; for the 2025 list it compares every entry with the key's print and looks the phones and e-mails up in GPO's PDF.
 - `tamper_tribal_icwa.py <grader> <key> <bundle_dir> <public.html> <admin.html> <pinned> <work_dir> <results.json>`: alters copies on purpose
-  and records whether the item each change is aimed at fails. One test prints a contact of another state's row into a copy, which this lane never carries, so delete the work directory after the run.
+  and records whether the item each change is aimed at fails. It runs four tests at a time (`TAMPER_WORKERS` changes that). Some tests print a value of a row outside Washington into a copy, or write a sentence about a named agent,
+  which this lane never does, so delete the work directory after the run.
 
 The pinned inputs are in the platform archive under `files/tribal-lane/wa-2026-12-v1/inputs/` (placed and read back 2026-12-21, 30 of 30 files) and
 `files/tribal-lane/ihs-2026-12-21/inputs/` (the whole IHS download, 25 files, read back 27 of 27 with its manifest and README; the builder reads 10 of them, laid out as an `ihs/` folder beside the others).
 
-## Washington v4 result (`proof/`), current
+## Washington v5 result (`proof/`), current
+
+v5 changes one thing: the designated ICWA agents are named, from two government sources, each as its source prints it. Nothing else in the record changed.
+
+What turned up on the way, and what was decided (2026-12-21):
+
+- The last designated-agent list the Federal Register printed as text is the 2025 one (90 FR 30950), and it is superseded: 91 FR 30665 "is effective May 26, 2026 and supersedes the list published on July 11, 2025".
+  The list in force prints its entries as page images (56 of its 58 pages), and GPO's text copy leaves them out.
+- The 2026 notice says BIA keeps the list on bia.gov and updates it every three months. That listing is a public map application. Alexander allowed its two hosts (about 11:58 and 12:00 UTC), and 15 files were saved with a receipt.
+- Three rules this lane set for itself, his to strike: the listing and the 2025 list are two tables, never matched row to row; no statement of change between them; nothing says the listing is what the Federal Register list in force prints
+  (RCW 13.38.070 points to the Federal Register list). No reading of the 2026 page images is in either edition.
+
+Result:
+
+- Seal `d8332f7242f377eb38b7235c37da7bc6ab4acbd6ba1fc70d72f7fe2b2bdebb0e`; bundle `wa-tribal-health-icwa-2026-12-v5`; builder 0.5.0. Supersedes v4 (the manifest's `supersedes` is v4's seal). v4 was not wrong: it named no agent and said so (gap G11).
+- Key grade: 314 of 314 items against key v0.5, with both editions (`proof/wa-v5-key-grade.json`). v4 under the same grader and key: 235 of 314; every one of the 79 failed items is about the two agent tables, the list in force, the gaps that changed,
+  the key version, the version replaced or the file lists (`proof/wa-v4-regrade-with-v5-grader.json`).
+  Of the 209 items v4 was graded on, 196 stand under the same name and v5 passes each; the other 13 were reworded for key v0.5 (X01, X11, X12, X17, one privacy line, the recount commands and the two version lines) and v5 passes the reworded items.
+- BIA's listing: 585 rows, data last edited 2026-10-28 15:53 UTC, read 2026-12-21; 29 rows with a Washington address, 14 fields each, fingerprint `9399637a4c6ea1ab8bcaed98d29fd353c383aa494e8ba68ad46f0f3ad7ac8443`.
+  The key holds it (Esri JSON copy), the recount reproduces it (GeoJSON copy and the companion table), the builder states it, and the grader recomputes it from the bundle's records and from the pinned layer file.
+- The 2025 list: 45 entries in the Northwest Region table, 29 with a Washington mailing address (8 on page 30965, 21 on page 30966), fingerprint `56c15c424d2942ced11f6b254d0f4110474afb7040170244d3e143b4c6f69a31`.
+  The key read GPO's text copy, the recount read GPO's PDF by word positions, the builder reads the text copy by its own column cuts and the PDF's e-mail cells, and the grader looks every phone and e-mail up in the PDF.
+  GPO's two copies print one e-mail cell differently (the PDF prints only the first part of the address). Both are shown; neither is called the right one.
+- Shared end checks: 11 of 12 in the lane's own run (`proof/wa-v5-end-checks.txt`). Check 9 (blocked names) was run by the exports thread, which holds the private list, on 2026-12-22 (11:44 to 11:46 UTC), with the two agent name fields declared as official system-side name fields (`--system-name-streams`): 0 found for any protected person in the sealed bundle and in both edition HTML files; all 12 pass.
+- Replay: a second build from the same inputs is byte-identical in every sealed file, and both edition HTML files are byte-identical.
+- Tamper: 82 of 82 altered copies caught, each by the item it was aimed at (`proof/wa-v5-tamper-results.json`). 46 tests are carried from v4 (one re-aimed at a reworded item); 36 are new, for the two agent tables.
+- Recounts, run as the packet prints them, against key v0.5: 54 of 54 (22 files), 126 of 126 (IHS download), 212 of 212 (GPO's PDF of the 2025 notice), 53 of 53 (BIA download); each output byte-identical to the committed one.
+- 382 records (324 in v4, plus 29 rows of BIA's listing and 29 entries of the 2025 list), 13 findings (10 public, 3 admin), 11 gaps, 13 law rows, 50 documents. Public PDF 44 pages, admin PDF 49 pages.
+
+What v5 changes:
+
+- F11 (public) is BIA's own listing for Washington: 29 rows in three tables (agent and title; mailing address; phones, fax and e-mail), each table under a caption with the date the data was last edited and the date it was read.
+  A row stands on BIA's row number only.
+- F10 (public) is the Washington part of the 2025 Federal Register list, printed after the listing in two tables. Every row carries its own status cell, "superseded 2026-05-26", and every caption says so.
+  The agent cell is printed whole; it is not split into a name and a title.
+- Both are directories: neither is a finding about any tribe, tribal program or person, and neither has a duty-holder. An agent, a tribe or an agent's e-mail address stands only inside a row; no sentence is written about one.
+- G12 (the listing not fetched) is closed. G06 now says the list in force is not read. G11 now says what is carried instead. G13 is new: BIA publishes no dated release of its listing, so nothing can say when a row changed.
+- The cover's decision note adds that he allowed the two sites the listing is read from.
+
+Seen and not acted on:
+
+- Three names that BIA's listing prints as agents are also printed by IHS's list as a clinic contact. Each stands in its own row and the packet does not connect them. Under the link rule a link by name alone would be an admin candidate; none is made here.
+- The key's one-sentence `expected_end_condition` was not restated in v0.4 or v0.5 and still reads as in v0.3 (T01 to T17, X01 to X22). The key's items are complete, and the grader checks all of them; the sentence is to be restated in the next key version.
+- In the second table of the 2025 list the phone and fax columns are narrow in the PDF and the numbers wrap. Readable; a layout change would not touch the seal.
+
+## Washington v4 result, superseded by v5
 
 v4 changes one thing: every active Washington row of IHS's facility list is carried and printed as IHS prints it, tribally run clinics included, with the contact IHS prints.
 
@@ -120,6 +170,7 @@ The key lists nine findings; the bundle splits three of them so that each part w
 - Alexander, 2026-12-21, 03:27 UTC (card): scope approved; findings about a tribal government or its 638 program held. Up to v3 this lane read that strictly and listed no tribally run clinic.
 - Alexander, 2026-12-21, 08:59, 09:13 and 09:55 UTC: only the Recognition cards wait for a tribal council; names a government document prints are not hidden; "List clinics; findings ask first."
   From v4 every Washington row of IHS's list is public with its contact. The hold that remains is gap G07 and flag `tribal_program_findings_ask_first`: a finding about a tribe's own program goes to him first.
+- Alexander, 2026-12-21, about 11:58 and 12:00 UTC (network cards): www.arcgis.com and services1.arcgis.com allowed, so that BIA's listing of designated agents could be read.
 - Two rules this lane had kept on its own were dropped on his words: "no contact from IHS's list is carried" and "leader and agent names are not printed". A name is printed only as a government document prints it.
 - IHS's live list and its 2023 Excel file are two sets of counts; the difference is never described as a change in who runs a site.
 - Public federal and state records only. No tribal-internal data, no Recognition Atlas entry, no tribal website capture.
@@ -178,10 +229,27 @@ Key v0.2 was not changed by any of this.
 
 Key v0.3 was not changed by any of this.
 
-## Not done in v4
+12. v5, first grade against key v0.5: 308 of 313, then 314 of 314. The builder was not changed for any of these; the grader was:
+   - X11 (records from BIA's files): the test for "a BIA file" matched any ArcGIS address, and IHS's layer is on ArcGIS too. **Grader fixed**: BIA's organization ID, from the key.
+   - X11 (an agent named only in a row): three agents' names also stand in IHS's list, as the contact IHS prints for a clinic. **Grader restated**: a name may stand in a row of any of the three directories, and a new item checks that no record, finding or line sets an agent row and an IHS row together.
+   - X23 (nothing presented as today's agent): the pattern matched the packet's own sentence "a designated agent is named only as ... prints the name". **Grader fixed**.
+   - X29 (nothing compares the two tables): the pattern matched a manifest key about GPO's two copies of the one 2025 notice. **Grader fixed**: keys about the copies are not a comparison of the two tables.
+   - The file list `pinned_inputs_packet_v5_sha256.txt`, which the editions name, had not been written yet. **Written**, and the grader checks that it lists exactly the bundle's documents.
+13. v5, first tamper run: 3 of the first 60 altered copies were missed, and one new test stopped with a fault of its own.
+   - A record of a row outside Washington stopped the grader (it looked the record up in the spine with no fallback). **Grader fixed**: a missing spine row fails the item; the grader goes on.
+   - Removing the dates from one table's caption, or "superseded" from another's, was not noticed, because the note under the caption says the same. **Grader fixed**: the caption is the heading itself; a note does not stand in for it.
+   - The faulty test looked for a fax number that only the 2025 list prints; there is none (every 2025 fax is also in BIA's listing). **Test fixed**: it takes a phone, fax or e-mail that only the 2025 list prints.
+   - A later run missed one more: moving the 2025 list ahead of BIA's listing in report 02 was not noticed, because the order check found both titles in the summary table first. **Grader fixed**: it reads the section headings.
+   - The test that prints a phone number of a Northwest entry outside Washington found none, because GPO's PDF prints phone numbers with an en dash. **Test fixed**, and the grader's check now counts either spelling, with or without the space.
+   - The tool now runs four tests at a time, goes on past a test that cannot make its change (counted as not caught), and can re-run chosen tests (`TAMPER_ONLY`); a result from a partial run says so.
+   The bundle and both editions were not changed by any of this (same seal). Final run: 82 of 82.
 
+Keys v0.4 and v0.5 were not changed by any of this.
+
+## Not done in v5
+
+- The list in force (91 FR 30665) is not read. A text reader for page images was installed in the workspace on 2026-12-22 and reads a page in about 9 seconds, but nothing from it is in this packet: a reading would need its own key items first and would stay in the admin edition until checked against text.
 - The officers and board members of the two urban Indian organizations are not pulled (G10). The Atlas lane's Form 990 pull is the source, joined by EIN; a link from an IHS row to a filing would rest on name and address.
-- No designated ICWA agent is listed by name (G11). The 2025 Federal Register list is text and is pinned; the 2026 list is page images.
 - The labels HCA's map colours as tribe-operated clinics were not read.
 - The exclusions check (key F07) is not built; with no ASUFAC to CCN or NPI crosswalk it has no official ID to join on (G08).
 - No records request has been drafted or sent. Nothing has been sent anywhere.

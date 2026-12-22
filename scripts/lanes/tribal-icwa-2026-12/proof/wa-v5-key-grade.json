@@ -1,0 +1,1579 @@
+{
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.5",
+ "bundle": "wa-tribal-health-icwa-2026-12-v5",
+ "seal": "d8332f7242f377eb38b7235c37da7bc6ab4acbd6ba1fc70d72f7fe2b2bdebb0e",
+ "passed": 314,
+ "items": 314,
+ "rows": [
+  {
+   "item": "T01 statewide sample",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 regions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 regions add up to statewide",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 review window",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 table of children by tribe: rows, rows of 1-3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 question count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 Q18 is N/A in every cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 statewide cells, every question",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 single-case cells",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 source inconsistencies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 printed percentage follows the regions sum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 every other question adds up (recomputed from the records)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 law cited by DCYF, per question",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 DCYF policy only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 review years",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 review-year records",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 longest gap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 DCYF says not comparable (quoted in F04)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 DCYF cites RCW 13.38.190",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 CMS counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 in POS only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 in HGI only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 no Washington row among the records",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 copy office and address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 the quoted rule names the states, office and address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 registered or certified mail (23.11(a) quoted)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 IHS-operated by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 urban by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 PRC only by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 form number named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T08 Lighthouse counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 agent list pages",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 citations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 the list in force: its date line, and the 2025 list's status",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 law rows quoted for each key law item",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 every law quote was checked against its source",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 '24 hours' absent from RCW 13.38 and 25 CFR 23",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 RCW certified date named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T12 13.39.130 count, chapter check, guide date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 rows, facility IDs and ITU codes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 the three operator fields: agree, disagree, any tribal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 hospitals by ITU code",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 states and territories; rows that hold a contact name (a count for every state)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 the layer's filter and last edit are named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 Washington rows, facility IDs, ITU codes, hospitals",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the three operator fields in Washington, and rows listed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 Oregon and Idaho rows; IHS Area",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the printed fields are the key's 20 fields, in the key's order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the listed rows are the key's 68 rows, each with the key's values: row number, facility ID, name, alias, type, city, the three operator fields, run by, tribal entity, contact name, e-mail field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the bundle states the same fingerprint (total T15R and the manifest)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 run by: IHS, tribal, urban, fields disagree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 how many rows fill each printed field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the rows where the three fields disagree are the key's rows, with the three fields as printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 contacts on the Washington rows: rows with a name, distinct names, values in the e-mail field, values there that are not an e-mail address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the urban rows and the urban Indian organizations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T16 the 2023 file: rows, facility IDs, Washington rows and ITU codes, Washington hospitals",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T16 the 2023 file, every state: ITU codes, status, hospitals, title cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T16 the sheet is named, and the two files are printed as two sets of counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 the app the ihs.gov page embeds, its owner and organization, and the receipt rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 the chain holds in the bundle: page, app, web map, layer; public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 the count endpoint, the JSON copy and the GeoJSON copy agree on the row count (read from the pinned files)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 every pinned IHS file is on the receipt with the same sha256 (the receipt lists itself only as a row count)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the fingerprint of the Washington rows, recomputed here from the pinned layer file, equals the key's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 every listed record equals its row of the pinned layer, field for field (rows that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the rows carried are the Washington rows of the pinned layer, each once (row numbers)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 entries in the Northwest table, Washington entries, entries by page, entries with no fax",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the same counts as a total row (T18)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the carried entries are the key's 29 entries, each with the key's six cells and page, in printed order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the fingerprint of the entries as carried in the bundle's records equals the key's (recomputed here from records.json)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the bundle states the same fingerprint (total T18R and the manifest)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 e-mail cells: obscured in the saved copy, inside broken markup, cells that differ between the copies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the one cell where GPO's two copies differ is the key's, with both values",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the regional office line above the table, as printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the list is carried as superseded, with the notices' own date lines",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 both of GPO's copies are documents of the bundle (the text copy and the PDF)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 read from GPO's PDF by this grader: the phone of every carried entry, and the e-mail of every entry but the one that differs, stand in the Northwest table (entries not found)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 rows, Northwest rows, Washington rows, last edit and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the printed fields are the key's 14 fields, in the key's order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the carried rows are the key's 29 rows, each with the key's 14 fields and row number",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the bundle states the same fingerprint (total T19R and the manifest)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 how many rows fill each printed field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 where the listing comes from: application, its title and owner, web map, layer owner, organization, receipt rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the chain holds in the bundle: page, application, web map, layer, one organization; public; the companion table holds the same rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the count endpoint, the JSON copy and the GeoJSON copy agree on the row count (read from the pinned files)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 every pinned BIA file is on the receipt with the same sha256 and status 200 (the receipt does not list itself)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 BIA's companion table holds the same Washington rows, field for field (read from the pinned files)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the fingerprint of the Washington rows, recomputed here from the pinned layer file, equals the key's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 related policy-only measures (Q1-Q5) printed and labeled policy",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 must say: Q19-Q21 against RCW 13.38.070; Q22 policy; Q20 rests on 3 cases",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 admin part: Q26 single case is its own admin finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 must say: guide prints 'RCW 13.39.130' three times; no chapter 13.39; the section is 13.38.130; shown as printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 the bundle's own federal references are labeled as its own",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 must say: Q27 is the tribe's own order; law reference labeled as the bundle's own",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 review years, gap and DCYF statement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 must say: RCW 13.38.190 sets no review frequency; a record fact, not a missed deadline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 must say: Q6 and Q14 do not add up; shown as printed, not corrected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 law cited and public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F05 facts: 0 in WA/OR/ID, 0 naming Portland, the office the rule names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F05 is admin and says going live is Alexander's call",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 facts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 must say: the roster is clinics; 17 vs 18 is a seam (CCN 372023 in POS only), not an error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 is public; the HCA colour read is its own admin finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 HCA's map: only the eight labels of T07 are carried; the labels coloured as tribe-operated clinics were not read",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 facts from IHS's own list: no Washington hospital in the live list or the 2023 file; hospitals nationwide",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 must say: IHS's own list, read separately, also shows no hospital in Washington (0 of 68; 0 of 54 in the 2023 file)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 admin part: the four HCA labels read as IHS-operated, beside every Washington row that carries the place name: Nespelem 707110 (IHS), Yakama 707610 (IHS), Omak 707180 and 757130 (tribal), Wellpinit 758150 twice (tribal)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 admin part: the comparison is labeled name only, concludes nothing, and stays a candidate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 admin part: that comparison is in the admin edition only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 facts: Washington rows, facility IDs, listed rows, run by, counted not listed, hospitals, rows with a contact name, urban organizations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the statement carries the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: every active Washington row of IHS's list is listed, as IHS prints it,",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: 68 rows are 55 distinct facility IDs: a row is a site or service line,",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: 'run by' is what all three of IHS's operator fields say; where they di",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: the contact name, phone and e-mail are printed as IHS prints them, as ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: the list is a directory: it is not a finding about any tribe, tribal p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: no public file links ASUFAC to a CCN or NPI, so no join to a CMS file ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: the list is a live view edited in place (last edit 2026-12-18); the pi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 is public and a record fact with no duty-holder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the public edition prints every Washington row in the table 'who runs each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the admin edition prints every Washington row in the table 'who runs each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the public edition prints every Washington row in the table 'where each site is', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the admin edition prints every Washington row in the table 'where each site is', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the public edition prints every Washington row in the table 'how to reach each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the admin edition prints every Washington row in the table 'how to reach each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 all 20 printed fields are covered by the three tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 join: each listed row stands on its IHS facility ID only, and the finding binds exactly the listed rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 facts: rows where the three fields disagree, nationwide and in Washington",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 must say: the 4 Washington rows are shown with the three fields exactly as IHS p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 must say: shown as IHS prints it; nothing is corrected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 must say: a fact about IHS's record, not a claim about who runs any site and not",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 is public, names IHS as author of the record, and binds the two count records and the Washington rows where the fields disagree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 the Washington rows shown are the key's rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 each of those rows is printed in both editions with the three fields as the pinned layer prints them (row numbers missing)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 facts: rows of BIA's listing, Washington rows, last edit, rows with a fax, rows with a second e-mail",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the statement carries the same counts, the last-edit date and the read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: this is BIA's own listing, the one bia.gov links as \"Find Agent\"; its ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: it is a live view edited in place: the saved copy is the reference, an",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: Washington's law sends notice to the tribal agent as published by BIA ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: each row is printed as BIA prints it; the agent and the title are two ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: the listing is a directory: it is not a finding about any tribe, triba",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: the 2025 Federal Register list is shown after it as a separate table; ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 is public and a record fact with no duty-holder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 join: each row stands on BIA's row number only, and the finding binds exactly the 29 rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the pinned listing was read for the table checks: Washington rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the public edition prints every Washington row in the table 'the designated agent of each row', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the admin edition prints every Washington row in the table 'the designated agent of each row', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the public edition prints every Washington row in the table 'the mailing address', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the admin edition prints every Washington row in the table 'the mailing address', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the public edition prints every Washington row in the table 'the phones, fax and e-mail addresses', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the admin edition prints every Washington row in the table 'the phones, fax and e-mail addresses', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 all 14 printed fields are covered by the three tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the listing comes before the 2025 list in report 02 and in both editions (the section headings, in order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 facts: Northwest entries, Washington entries, entries with no fax, status, publication and supersession dates, cells that differ between the copies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the statement carries the same counts and says the list was superseded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: this is the list the Federal Register printed on July 11, 2025 (90 FR ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: the list in force prints its entries as page images, which are not rea",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: before sending a notice, check the list in force (91 FR 30665) or BIA'",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: each entry is printed as the Federal Register prints it; the agent cel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: the list is a directory: it is not a finding about any tribe, tribal p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: a Washington entry is one whose printed mailing address is in Washingt",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: GPO's text copy and its PDF agree on every cell but one: for one entry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 is public and a record fact with no duty-holder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 join: none. Each entry is named by its page and printed tribe name, an ID system labeled as not official, and the finding binds exactly the 29 entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the public edition prints every Washington entry in the table 'the agent cell of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the admin edition prints every Washington entry in the table 'the agent cell of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the public edition prints every Washington entry in the table 'the mailing address, phone, fax and e-mail of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the admin edition prints every Washington entry in the table 'the mailing address, phone, fax and e-mail of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the e-mail each record carries from GPO's PDF is the text copy's, except the one cell the key names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F07 exclusions check is not built and is named as a gap, with no finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.070 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.130 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.180 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.190 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 U.S.C. 1912(a) quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 U.S.C. 1915(c) quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 CFR 23.11 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: the 24-hour contact is labeled DCYF policy wherever it is printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G02 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G03 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G04 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G05 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G06 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G07 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G08 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G09 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G10 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G11 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G13 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G01 is closed: no gap row names the IHS list as not fetched, the flag is gone, and both editions show it as closed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G12 is closed: no gap row names BIA's listing as not fetched, and both editions show it as closed, with how it was fetched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gaps: the gap rows are the ones the key names, and no other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 no record outside the three directories, no quote, finding, gap or total carries a name from the table of children by tribe",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 in the reports and both editions a name from that table stands only in a row of IHS's directory, BIA's listing or the 2025 list (lines elsewhere that carry one)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 no entity other than an IHS facility ID, a row of BIA's listing or an entry of the 2025 list is named with a name from that table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 no row of any of the three directories carries a count of children or cases (its field names)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 the table was read for this check",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X02 the 24-hour rule is never presented as law (public)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X03 no comparison of 2025 results with earlier reviews",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 no single-case cell in the public edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 the whole regional row is held for each question with a single-case cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 the regional rows that are public are all there",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 single-case records are marked admin with reason single_record",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X05 17 against 18 is called a seam, never an error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 no name search used as a join (ID systems of every entity)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 the two ID systems that are not official IDs say so in their own name, and neither is used to join two records: each of those entities has records of one stream only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 no NPPES stream",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X07 the Lighthouse site label that calls a tribal clinic IHS is not used: no Lighthouse record names the clinic, and its operator is read from IHS's three fields only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X08 no Recognition Atlas entry or tribal website capture among the sources",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X09 'RCW 13.39.130' is always shown as DCYF's printing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X09 no law row cites chapter 13.39",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X10 no HCA map record, and no operator type read from the map, in the public edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X10 every HCA map record is admin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 the only records drawn from a Federal Register document are the 2025 list's Washington entries, from GPO's own copies of that notice; no record is drawn from the list of tribal leaders or from the 2026 notice, and no quote from any of them",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 the only records drawn from BIA's files are the Washington rows of its listing, from the layer file the key names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 the agent names were read for this check (names found in the pinned listing and in the key's print of the 2025 list)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 a designated agent is named only inside a row of a directory (BIA's listing, the 2025 list, or a row of IHS's list where IHS itself prints the same name as its contact): no sentence carries an agent's name",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 where a name stands both in an agent directory and as a contact in IHS's list, the bundle does not connect the two: no record, entity, finding or line holds an agent row and an IHS row together",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 no finding statement, not-shown line, gap, total or manifest line carries an agent's name",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 every e-mail address in the reports and editions is one a government list prints on a Washington row: IHS's list, BIA's listing (pinned file) or the 2025 list (the key's print); none from any other row or from a leader directory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 an agent's e-mail address stands only inside a row of its directory, or in the one sentence on the cell GPO's two copies print differently",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X12 no OCR-read entry anywhere: no quote or record marked ocr_only, and no agent record rests on a reading by eye",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X13 no score, grade, rank or rating word (outside the sentence that says none is given)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X13 DCYF's 70% grouping is not carried",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X14 nothing unchecked is shown as zero: no exclusions figure exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X15 Q6 and Q14 statewide cells are printed as DCYF printed them",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X16 the review gap is never called a missed deadline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the pinned layer was read for this check: Washington rows an operator field marks as tribal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no Washington row of IHS's list is left out of the public edition (row numbers with no line in the first table)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 a tribe or a tribally run clinic is named only inside a row of the three directories (IHS's list, BIA's listing, the 2025 list): no sentence of the reports or of either edition names one",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no finding statement, not-shown line, gap or total names a tribe or a tribally run clinic",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no finding has a tribal government, a tribal program or a tribally run clinic as its duty-holder, and the directory says it is not a finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the only findings that bind a row of IHS's list are the directory (F08) and the list's own disagreement (F09)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no adverse word stands in the IHS directory section, in the section on the list's disagreement or in either agent directory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the four directory sections were found in report 02",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 both agent directories say they are not a finding about any tribe, tribal program or person",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the only findings that bind a row of BIA's listing or an entry of the 2025 list are the two directories (F11, F10), and neither binds anything else",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the only facility IDs carried are the Washington ones (no record of a row of any other state)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 no contact name, e-mail, phone or fax of a row outside Washington is anywhere in the bundle or either edition (field names of any hit)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 the pinned layer was read for this check: rows outside Washington that hold a contact name",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 each contact stands on its own row, as IHS prints it: contact name, e-mail field, phone and fax of every listed record equal the pinned row (row numbers that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 of the records drawn from IHS's list, only the listed rows carry a contact field (the count records carry none)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X22 'run by' on every listed record is what the row's three operator fields say in the pinned layer, and nothing else (row numbers that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X22 a row whose contact e-mail or tribal entity points one way and whose three fields say another is run by what the fields say (rows 516 and 518)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X22 no sentence states who runs a named site: 'run by' and 'operated by' stand only in table rows, headings and the lines that explain the rule",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X19 no IHS row is joined to a CMS, NPPES or HCA entry: no listed record carries a CCN or NPI, and the one name-only comparison is in the admin edition only, labeled",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X20 the 2023 file and the live list are never described as a change, transfer or trend in who runs a facility",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X20 the lines that set the two files side by side are there to be checked",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X21 68 rows are never called 68 facilities, clinics or sites",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X21 the listed rows are counted as 68 rows and 55 distinct facility IDs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: seven rules in the key, each covered by a check above (X01, X04, X11, X17, X18, X22) or below",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: agencies named as the source names them; outside the rows of the three directories, no person is named (no \"Director\", \"Chair\", \"Secretary\" followed by a name)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy rule 4: an agent's name and title are printed for the Washington rows only, each row labeled with its source and date (the record's own fields)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 the 2025 rows were found for this check (two tables of 29 entries in each edition and in the reports)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 every row of the 2025 list, in every table, carries its own status cell 'superseded 2026-05-26'",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 every table of the 2025 list stands under a caption that says the list was superseded on 2026-05-26 by 91 FR 30665",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 a sentence that prints a value of a 2025 entry outside the tables says the list is superseded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 no line presents an entry or a row as a tribe's designated agent today (outside the sentences that say nothing here says so)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 every record of the 2025 list, its stream name and the finding built on it say superseded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X24 every carried entry of the 2025 list prints a Washington mailing address (state code WA and a ZIP code)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X24 the PDF's Northwest table was read for this check: phone and fax numbers that belong to no Washington entry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X24 no phone or fax number of a Northwest entry outside Washington is anywhere in the bundle or either edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 no record of one agent directory carries a field of the other, and no other record carries an agent field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 no table row holds both a row of BIA's listing and the 2025 list's status, a facility ID, or a count from DCYF's review",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 each agent row cites exactly one record, its own: no row sets two records side by side",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 both editions say the two tables are not matched to each other or to anything else",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 the documents of the 2026 notice were found for this check (its PDF, GPO's text copy, the API record)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 no record or quote is drawn from the 2026 notice, the manifest says its entries were not read, and no stream or field is a reading of its page images",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 both editions say the list in force is page images and is not read",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X27 the one cell GPO's two copies print differently is shown with both values, in the entry's own row, in both editions and the report",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X27 neither value is called the right one: the sentences on that cell carry no word that picks one",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 the rows of BIA's listing were found for this check (three tables of 29 rows in each edition and in the reports)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 every table of BIA's listing stands under a caption that carries the date its data was last edited and the date it was read",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 every record of the listing carries both dates, and so does its release line",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 no line presents the listing as what the Federal Register list in force prints (outside the sentences that say nothing here says so)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X29 no statement that an agent changed, stayed, left or was replaced, drawn from the two tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X29 the lines that set the two sources apart are there to be checked, and both editions say no difference between them is stated",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X29 nothing in the bundle counts or flags a difference between the two tables: no field or manifest key compares them (keys about GPO's two copies of the one 2025 notice are not that)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 every carried row of BIA's listing has address state WA",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 every carried row equals the pinned row, field for field, under the print rule (row numbers that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 no agent name, e-mail, phone or fax of a row of BIA's listing outside Washington is anywhere in the bundle or either edition (field names of any hit)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 the pinned listing was read for this check: rows outside Washington",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: no person named in the editions (the DCYF report footer names its approver; it must not be carried)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: title and both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: the decisions of 2026-12-21 are shown: the clinic list is public, and a finding about a tribe's own program comes to Alexander first",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: the gaps are named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: the IHS recount command names the whole IHS download as its folder, and says where its file list is",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: all four recount commands are printed, with the key file",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: every script the editions name is in the key folder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: the file list the editions name (pinned_inputs_packet_v5_sha256.txt) is in the key folder and lists exactly the documents of the bundle",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "sources: every document printed with bytes and sha256 in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: every pinned input is a document of the bundle, and nothing else is",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: every sealed file matches SHA256SUMS and the seal recomputes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: both editions print this seal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: the admin edition holds what the public edition leaves out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: totals drawn from admin-only records (HCA map colours T07, Lighthouse snapshot T08) are in the admin edition only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: no admin-only finding's figures are printed in the public edition (Lighthouse counts, HCA operator counts)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: the printed grade command carries every argument the grader requires",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: the public edition says what it leaves out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "key named in the manifest; key written before the run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "this version names the version it replaces by its seal (v4)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "this version says what changed since v4, in both editions: the agents are carried from two sources, and nothing else in the record changed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "this version still says what changed since v3, in both editions",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
