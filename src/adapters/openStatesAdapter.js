@@ -53,11 +53,12 @@ export function normalizeToStatute(bill, jurisdiction = 'us_states') {
   return normalizeOpenStatesBill(bill, { jurisdiction });
 }
 
-export async function fetchStatutes(jurisdiction = 'ca', apiKey = OPENSTATES_API_KEY, session = undefined, page = 1, pageSize = 20) {
+export async function fetchStatutes(jurisdiction = 'ca', apiKey = OPENSTATES_API_KEY, session = undefined, page = 1, pageSize = 20, updatedSince = undefined) {
   if (!apiKey) throw new Error('OPENSTATES_API_KEY is required for live OpenStates API fetches.');
 
   const params = { jurisdiction, page, per_page: pageSize, include: ['abstracts', 'versions'] };
   if (session) params.session = session;
+  if (updatedSince) params.updated_since = updatedSince;
 
   const response = await axios.get(`${OPENSTATES_API_BASE_URL}/bills`, {
     params,
@@ -78,13 +79,33 @@ export async function fetchStatutes(jurisdiction = 'ca', apiKey = OPENSTATES_API
   };
 }
 
-export async function ingestOpenStatesSignals({ bills, jurisdiction = 'us_states', apiBaseUrl, apiKey = OPENSTATES_API_KEY, fetchPage = fetchStatutes, postSignals = postSignalsToAtlas } = {}) {
+// Open States answers 20 bills a page. A run used to read page 1 and, finding
+// more pages, hold the whole window (fail-closed), so nothing was stored.
+// Now: read every page of the window (bills updated since `updatedSince`),
+// pausing between pages for the API's rate limit; if the window has more
+// pages than maxPages, hold it rather than store part of it.
+export const OPENSTATES_LOOKBACK_DAYS = Number(process.env.OPENSTATES_LOOKBACK_DAYS || 3);
+export const OPENSTATES_MAX_PAGES = Number(process.env.OPENSTATES_MAX_PAGES || 60);
+
+export function openStatesUpdatedSince(now = new Date(), days = OPENSTATES_LOOKBACK_DAYS) {
+  return new Date(now.getTime() - days * 86400000).toISOString().slice(0, 10);
+}
+
+export async function ingestOpenStatesSignals({ bills, jurisdiction = 'us_states', apiBaseUrl, apiKey = OPENSTATES_API_KEY, fetchPage = fetchStatutes, postSignals = postSignalsToAtlas, updatedSince, maxPages = OPENSTATES_MAX_PAGES, pauseMs = Number(process.env.OPENSTATES_PAGE_PAUSE_MS ?? 6500), sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   let sourceBills = bills;
   if (sourceBills === undefined) {
-    const page = await fetchPage(jurisdiction, apiKey);
-    if (!Array.isArray(page?.results) || page.next === undefined) throw new Error('openstates_unverifiable_pagination_response');
-    if (page.next !== null) return heldSourceWindow('open_states', page.results.length);
-    sourceBills = page.results;
+    sourceBills = [];
+    if (!updatedSince) updatedSince = openStatesUpdatedSince();
+    let page = 1;
+    for (;;) {
+      const res = await fetchPage(jurisdiction, apiKey, undefined, page, 20, updatedSince);
+      if (!Array.isArray(res?.results) || res.next === undefined) throw new Error('openstates_unverifiable_pagination_response');
+      sourceBills.push(...res.results);
+      if (res.next === null) break;
+      if (page >= maxPages) return heldSourceWindow('open_states', sourceBills.length);
+      page = res.next;
+      if (pauseMs > 0) await sleep(pauseMs);
+    }
   }
   const signals = sourceBills.map((bill) => normalizeOpenStatesBill(bill, { jurisdiction }));
   return postSignals({
@@ -97,7 +118,7 @@ export async function ingestOpenStatesSignals({ bills, jurisdiction = 'us_states
 }
 
 export async function runIngestOpenStatesWA(_supabase = null, apiKey = OPENSTATES_API_KEY, fetchPage = fetchStatutes, postSignals = postSignalsToAtlas) {
-  return ingestOpenStatesSignals({ jurisdiction: 'wa', apiKey, fetchPage, postSignals });
+  return ingestOpenStatesSignals({ jurisdiction: 'wa', apiKey, fetchPage, postSignals, updatedSince: openStatesUpdatedSince() });
 }
 
 function sampleBills() {

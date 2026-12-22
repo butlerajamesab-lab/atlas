@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runIngestCourtListener, ingestCourtListenerSignals } from '../src/adapters/courtListenerAdapter.js';
-import { runIngestOpenStatesWA } from '../src/adapters/openStatesAdapter.js';
+import { runIngestOpenStatesWA, ingestOpenStatesSignals } from '../src/adapters/openStatesAdapter.js';
 import { assertCompleteAdapterReceipt } from '../src/services/adapterReceiptAcceptance.js';
 
 // The fixture shapes are grounded in the November 1 Atlas read-only inventory of
@@ -19,12 +19,25 @@ const openBill = {
   openstates_url: 'https://openstates.org/wa/bills/2025-2026/SB1111/',
 };
 
-test('CourtListener refuses pagination-incomplete page without posting an observation', async () => {
-  let requests = 0, writes = 0;
+test('CourtListener follows every cursor page of the dated window, then stores once', async () => {
+  const calls = []; let emitted;
+  const second = { ...courtOpinion, id: 10204 };
   const result = await runIngestCourtListener(null, 'fixture-token', 'us_federal',
-    async () => { requests++; return {results: [courtOpinion], next: 'https://www.courtlistener.com/api/rest/v3/opinions/?cursor=more'}; },
-    async () => { writes++; throw new Error('unexpected Atlas write'); });
-  assert.equal(requests, 1);
+    async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]);
+      return nextUrl ? {results:[second], next:null} : {results:[courtOpinion], next:'https://www.courtlistener.com/api/rest/v4/opinions/?cursor=more'}; },
+    async (input) => { emitted = input; return {accepted:true,status:'completed',ingested_count:2,records_failed:0}; },
+    { now: new Date('2026-12-22T12:00:00Z') });
+  assert.deepEqual(calls, [[null,'2026-12-20'],['https://www.courtlistener.com/api/rest/v4/opinions/?cursor=more','2026-12-20']]);
+  assert.equal(emitted.signals.length, 2);
+  assert.equal(result.status, 'completed');
+});
+
+test('CourtListener holds the whole window past the page cap without posting', async () => {
+  let writes = 0;
+  const result = await runIngestCourtListener(null, 'fixture-token', 'us_federal',
+    async () => ({results: [courtOpinion], next: 'https://www.courtlistener.com/api/rest/v4/opinions/?cursor=more'}),
+    async () => { writes++; throw new Error('unexpected Atlas write'); },
+    { maxPages: 3 });
   assert.equal(writes, 0);
   assert.equal(result.accepted, false);
   assert.equal(result.source_hold.reason, 'source_window_incomplete');
@@ -59,12 +72,28 @@ test('CourtListener live-fetch path preserves caller signal type and Atlas endpo
   assert.equal(emitted.signals[0].signal_type, 'custom_opinion_type');
 });
 
-test('OpenStates refuses page 1 when declared pagination continues', async () => {
-  let requests = 0, writes = 0;
+test('OpenStates reads every page of the window before storing (no partial window)', async () => {
+  process.env.OPENSTATES_PAGE_PAUSE_MS = '0';
+  const pages = [];
+  let emitted;
+  const second = { ...openBill, id: 'ocd-bill/example-2' };
   const result = await runIngestOpenStatesWA(null, 'fixture-key',
-    async () => { requests++; return {results:[openBill],next:2,pagination:{page:1,max_page:2}}; },
-    async () => { writes++; throw new Error('unexpected Atlas write'); });
-  assert.equal(requests, 1);
+    async (_j, _k, _s, page, _n, since) => { pages.push([page, since]);
+      return page === 1 ? {results:[openBill],next:2,pagination:{page:1,max_page:2}}
+                        : {results:[second],next:null,pagination:{page:2,max_page:2}}; },
+    async (input) => { emitted = input; return {accepted:true,status:'completed',ingested_count:2,records_failed:0}; });
+  assert.deepEqual(pages.map((p) => p[0]), [1, 2]);
+  assert.match(pages[0][1], /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(emitted.signals.length, 2);
+  assert.equal(result.status, 'completed');
+});
+
+test('OpenStates holds the whole window when it runs past the page cap', async () => {
+  process.env.OPENSTATES_PAGE_PAUSE_MS = '0';
+  let writes = 0;
+  const result = await ingestOpenStatesSignals({ jurisdiction: 'wa', apiKey: 'fixture-key', maxPages: 2,
+    fetchPage: async (_j, _k, _s, page) => ({results:[openBill],next:page+1,pagination:{page,max_page:9}}),
+    postSignals: async () => { writes++; throw new Error('unexpected Atlas write'); } });
   assert.equal(writes, 0);
   assert.equal(result.source_hold.reason, 'source_window_incomplete');
   assert.throws(() => assertCompleteAdapterReceipt(result), /atlas_adapter_missing_receipt/);

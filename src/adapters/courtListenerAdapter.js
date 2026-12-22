@@ -6,7 +6,7 @@ import { evaluateAdapterCliReceipt } from '../services/adapterReceiptAcceptance.
 
 dotenv.config();
 
-const COURTLISTENER_API_BASE_URL = process.env.COURTLISTENER_API_BASE_URL || 'https://www.courtlistener.com/api/rest/v3';
+const COURTLISTENER_API_BASE_URL = process.env.COURTLISTENER_API_BASE_URL || 'https://www.courtlistener.com/api/rest/v4';
 // Name history matters here: the legacy (pre-2026-05-09) adapter
 // documented COURT_LISTENER_TOKEN, and the production environment
 // carries the value under COURTLISTENER_API_TOKEN — a name this
@@ -98,26 +98,19 @@ export function normalizeToCase(opinion, jurisdiction = 'us_federal') {
   return normalizeCourtListenerOpinion(opinion, { jurisdiction, signalType: 'court_activity' });
 }
 
-export async function fetchOpinions(jurisdiction = 'us_federal', token = COURTLISTENER_API_KEY, page = 1, pageSize = 20) {
-  // CourtListener's ordering parameter is `order_by`, not DRF's
-  // default `ordering` (FLP REST API v3 docs: "you can order
-  // using any of these fields in conjunction with the order_by
-  // parameter"). This adapter sent `ordering` from its 2026-05-09
-  // rewrite onward; the pre-rewrite adapter sent no ordering
-  // parameter and fetched successfully in April 2026. With the
-  // credential fault repaired on 2026-10-31, the authenticated
-  // request failed HTTP 400 — this parameter is the one delta
-  // from the last request shape known to have worked.
-  const params = { format: 'json', page, page_size: pageSize, order_by: '-date_created' };
+// CourtListener refuses REST v3 for new accounts (live log, 2026-12-22:
+// "As a new user, you don't have permission to access V3 of the API. Please
+// use V4 instead."). v4 pages by cursor: `next` is a full URL to follow.
+export async function fetchOpinions(jurisdiction = 'us_federal', token = COURTLISTENER_API_KEY, nextUrl = null, createdSince = undefined) {
+  const params = { format: 'json', order_by: '-date_created' };
+  if (createdSince) params.date_created__gte = createdSince;
   if (jurisdiction && jurisdiction !== 'us_federal') params.cluster__docket__court__jurisdiction = jurisdiction;
 
   let response;
   try {
-    response = await axios.get(`${COURTLISTENER_API_BASE_URL}/opinions/`, {
-      params,
-      headers: authHeaders(token),
-      timeout: 20000,
-    });
+    response = nextUrl
+      ? await axios.get(nextUrl, { headers: authHeaders(token), timeout: 20000 })
+      : await axios.get(`${COURTLISTENER_API_BASE_URL}/opinions/`, { params, headers: authHeaders(token), timeout: 20000 });
   } catch (e) {
     throw courtListenerError(e, 'opinions');
   }
@@ -165,14 +158,28 @@ export async function ingestCourtListenerSignals({ opinions, jurisdiction = 'us_
   });
 }
 
-export async function runIngestCourtListener(_supabase = null, token = COURTLISTENER_API_KEY, jurisdiction = 'us_federal', fetchPage = fetchOpinions, postSignals = postSignalsToAtlas, { signalType = 'new_court_opinion', apiBaseUrl } = {}) {
-  const { results, next } = await fetchPage(jurisdiction, token);
-  if (!Array.isArray(results) || next === undefined) throw new Error('courtlistener_unverifiable_pagination_response');
-  // No second API call or publication from an incomplete first-page window.
-  if (next !== null) return heldSourceWindow('court_listener', results.length);
+// A run used to read the newest 20 opinions and, since more always exist,
+// hold the whole window, so nothing was ever stored. Now: a dated window
+// (opinions created since `createdSince`), every page followed; past the
+// page cap the whole window is held rather than stored in part.
+export const COURTLISTENER_LOOKBACK_DAYS = Number(process.env.COURTLISTENER_LOOKBACK_DAYS || 2);
+export const COURTLISTENER_MAX_PAGES = Number(process.env.COURTLISTENER_MAX_PAGES || 150);
+
+export async function runIngestCourtListener(_supabase = null, token = COURTLISTENER_API_KEY, jurisdiction = 'us_federal', fetchPage = fetchOpinions, postSignals = postSignalsToAtlas, { signalType = 'new_court_opinion', apiBaseUrl, createdSince, maxPages = COURTLISTENER_MAX_PAGES, now = new Date() } = {}) {
+  const since = createdSince ?? new Date(now.getTime() - COURTLISTENER_LOOKBACK_DAYS * 86400000).toISOString().slice(0, 10);
+  const all = [];
+  let nextUrl = null;
+  for (let page = 1; ; page++) {
+    const { results, next } = await fetchPage(jurisdiction, token, nextUrl, since);
+    if (!Array.isArray(results) || next === undefined) throw new Error('courtlistener_unverifiable_pagination_response');
+    all.push(...results);
+    if (next === null) break;
+    if (page >= maxPages) return heldSourceWindow('court_listener', all.length);
+    nextUrl = next;
+  }
   // Forward the caller's options: a custom Atlas endpoint or signal type
   // must survive the live-fetch path (Codex P2 on PR #122).
-  return ingestCourtListenerSignals({ opinions: results, jurisdiction, signalType, apiBaseUrl, postSignals });
+  return ingestCourtListenerSignals({ opinions: all, jurisdiction, signalType, apiBaseUrl, postSignals });
 }
 
 function sampleOpinions() {
