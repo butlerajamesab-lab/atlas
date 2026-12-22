@@ -9,7 +9,7 @@ sections, the Atlas inversions report). Never reads the clock: everything
 that changes between runs goes in export_meta.json, outside the seal.
 Never writes to any database. No score, confidence, rank or weight field.
 """
-import csv, hashlib, json, os, re, sys, zipfile, collections, html
+import csv, hashlib, io, json, os, re, sys, zipfile, collections, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -168,7 +168,7 @@ for fn, d0, party, rel, lay in [
     (os.path.join(MI3_DIR, 'sources', 'name-queries-v3.csv'), 'mi3_q', 'Atlas money-and-influence lane v3: every PDC and FEC name request and its result count', 'read 2026-12-18', 'L3'),
     (os.path.join(MI3_DIR, 'sources', 'fec-line-12-17-direction-records.json'), 'mi3_dir', 'Atlas money-and-influence lane v3: FEC line 12 and line 17 records re-read from api.open.fec.gov (direction, receipt type, committee type)', 'read 2026-12-18', 'L3'),
     (os.path.join(NCTX_DIR, 'wa-nors-beside-cms-f600-f609-by-ffy.csv'), 'nctx', 'Atlas ombudsman context table v2 (corrected: runs to the last federal fiscal year in the CMS file): WA NORS nursing-facility complaints beside WA F600/F609 citation counts by federal fiscal year, side by side only; columns renamed at intake: cms_year_coverage -> cms_years_held_note, nors_coverage -> nors_publication_status, values unchanged', 'read 2026-12-18', 'L3'),
-    (os.path.join(NP990_DIR, 'wa-stack-nonprofit-990-filings.csv'), 'np990', 'Atlas nonprofit lane v1: IRS Form 990 e-file figures (ProPublica Nonprofit Explorer API v2) for WA-stack organizations CMS marks nonprofit, exact names only; no officer names', 'read 2026-12-18', 'L3'),
+    (os.path.join(NP990_DIR, 'wa-stack-nonprofit-990-filings.csv'), 'np990', 'Atlas nonprofit lane v1: IRS Form 990 e-file figures (ProPublica Nonprofit Explorer API v2) for WA-stack organizations CMS marks nonprofit, exact names only; filing totals, the officers and board members each filing lists are not held yet', 'read 2026-12-18', 'L3'),
     (os.path.join(NP990_DIR, 'name-queries.csv'), 'np990_q', 'Atlas nonprofit lane v1: every name search and its result', 'read 2026-12-18', 'L3'),
     (os.path.join(NP990_DIR, 'CORRECTION-2026-12-18-same-name-rows.md'), 'np990_corr', 'Atlas nonprofit lane v1 correction: same-name filers outside WA are not tied to the WA home where CMS gives no state (EIN 221546163 NJ; EIN 911659735 CA)', 'read 2026-12-18', 'L3'),
     (os.path.join(NP990_DIR, 'README.md'), 'np990_readme', 'Atlas nonprofit lane v1 README (source, method, result, not kept)', 'read 2026-12-18', 'L3'),
@@ -187,11 +187,28 @@ for fn, d0, party, rel, lay in [
     documents.append({'doc_id': h, 'doc_type': 'atlas_engine_output' if lay == 'L3' else ('cms_posting_pdf' if d0 == 'sff_pdf' else 'federal_data_service_output'), 'file_name': os.path.basename(fn),
                       'source_party': party, 'source_url': 'https://agid.acl.gov/' if d0.startswith('nors') else ('https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv' if d0 == 'leie' else ('https://www.cms.gov/medicare/health-safety-standards/certification-compliance/nursing-homes' if d0 == 'sff_pdf' else None)),
                       'release': rel, 'read_at_date': '2026-12-18' if d0.startswith(('mi3', 'nctx', 'np990', 'mi2_corr', 'leie', 'sff')) else '2026-12-17', 'page_count': None, 'layer': lay})
+# v29: the name-plus-address rule (Alexander 2026-12-21 09:19 UTC; Prism link key v0.2): the address each source lists, and personal contributions that carry a tie
+C1_PATH = os.path.join(HERE, 'usps_pub28_c1_suffixes.json')
+MI4_DIR = '/mnt/project-files/atlas-money-influence/v4'
+NP990V2_DIR = '/mnt/project-files/atlas-nonprofit-990/v2'
+PD_DIR = '/mnt/project-files/atlas-owner-individual-donations/wa-v1'
+if WA_ONLY:
+    for fn, d0, party in [
+        (os.path.join(MI4_DIR, 'wa-stack-org-pdc-and-variant-matches-with-address.csv'), 'mi4', 'Atlas money-and-influence lane v4: the v3 records with the address each source lists (WA PDC contributor and employer addresses, re-read by record id)'),
+        (os.path.join(MI4_DIR, 'README.md'), 'mi4_readme', 'Atlas money-and-influence lane v4 README (what was added, counts, limits)'),
+        (os.path.join(NP990V2_DIR, 'wa-stack-nonprofit-990-filings-with-address.csv'), 'np990v2', 'Atlas nonprofit lane v2: the v1 filings with each organization\'s mailing address from the IRS Exempt Organizations Business Master File, joined by EIN'),
+        (os.path.join(NP990V2_DIR, 'README.md'), 'np990v2_readme', 'Atlas nonprofit lane v2 README (the address, its limits, what is still missing)'),
+        (os.path.join(PD_DIR, 'wa-pdc-all-name-matches.csv'), 'pd_pdc', 'Atlas lane: WA Public Disclosure Commission contributions (data.wa.gov kv7h-kjye, category Individual) filed under the same name as a person CMS lists at a WA nursing home, each row weighed by employer, street and ZIP'),
+        (os.path.join(PD_DIR, 'fec-matches-with-employer-or-zip-tie.csv'), 'pd_fec', 'Atlas lane: FEC individual contributions (bulk files, cycles 2022, 2024, 2026) filed under the same name as a person CMS lists at a WA nursing home, rows that carry an employer or ZIP tie'),
+        (os.path.join(PD_DIR, 'README.md'), 'pd_readme', 'Atlas lane README: donations by people CMS lists on Washington nursing homes (what was read, how each row is weighed, counts, limits)')]:
+        h = sha_f(fn); doc_by_key[d0] = h
+        documents.append({'doc_id': h, 'doc_type': 'atlas_engine_output', 'file_name': os.path.basename(fn), 'source_party': party, 'source_url': None,
+                          'release': 'read 2026-12-21', 'read_at_date': '2026-12-21', 'page_count': None, 'layer': 'L3'})
 # v20: the raw HHS OIG LEIE current list, read only for exact NPI equality (exclusions spine); its rows are not copied into the bundle
 LEIE_CSV = os.environ.get('LEIE_CSV', '/tmp/leie/UPDATED.csv')
 _h = sha_f(LEIE_CSV); doc_by_key['leie_csv'] = _h
 documents.append({'doc_id': _h, 'doc_type': 'federal_data_service_output', 'file_name': os.path.basename(LEIE_CSV),
-                  'source_party': 'HHS Office of Inspector General: List of Excluded Individuals/Entities (LEIE), current exclusions; read only for exact NPI equality, rows not copied (it names individuals)',
+                  'source_party': 'HHS Office of Inspector General: List of Excluded Individuals/Entities (LEIE), current exclusions; read for exact NPI equality and, from v28, for a same-name check of the people CMS lists (name, state, exclusion type and date carried for those leads only; no date of birth or address)',
                   'source_url': 'https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv', 'release': 'read 2026-12-18', 'read_at_date': '2026-12-18', 'page_count': None, 'layer': 'L1'})
 LEIE_NPIS = {row['NPI'] for row in csv.DictReader(open(LEIE_CSV, newline='', encoding='latin-1')) if row.get('NPI') and row['NPI'] != '0000000000'}
 SQC_DIR = '/mnt/project-files/atlas-sqc-488414/v1'
@@ -204,6 +221,12 @@ h = sha_f(SD_FILE); doc_by_key['sd'] = h
 documents.append({'doc_id': h, 'doc_type': 'cms_release_file', 'file_name': 'NH_SurveyDates_Nov2026.csv', 'source_party': 'Centers for Medicare & Medicaid Services',
                   'source_url': 'https://data.cms.gov/provider-data/sites/default/files/resources/aaebfd54e949dcca32d38317ef20a416_1795025723/NH_SurveyDates_Nov2026.csv',
                   'release': 'Inspection Dates (svdt-c123), modified 2026-11-01', 'read_at_date': '2026-12-17', 'page_count': None, 'layer': 'L1'})
+# Medicare payments per home (v27, key v0.34; prism money-spine key v0.2 M07-M11): CMS Post-Acute Care Utilization PUF, SNF, FY2024
+PAC_FILE = os.environ.get('PAC_PUF_FILE', '/mnt/project-files/export-format/inputs/cms-pac-puf/RY26_PACPUF_SNF_2024_main_S.csv')
+h = sha_f(PAC_FILE); doc_by_key['pac'] = h
+documents.append({'doc_id': h, 'doc_type': 'cms_release_file', 'file_name': 'RY26_PACPUF_SNF_2024_main_S.csv', 'source_party': 'Centers for Medicare & Medicaid Services',
+                  'source_url': 'https://data.cms.gov/sites/default/files/2026-07/aef4ec54-f674-41a1-9abb-b10e084910ab/RY26_PACPUF_SNF_2024_main_S.csv',
+                  'release': 'Medicare Post-Acute Care Utilization, Skilled Nursing Facility by Geography and Provider, 2024 (RY26)', 'read_at_date': '2026-12-21', 'page_count': None, 'layer': 'L1'})
 for fn, d0, party, lay, url in [
     (os.path.join(SQC_DIR, 'sqc-last-three-standard-surveys.csv'), 'sqc', 'Atlas SQC lane v1 (sqc.py): substandard quality of care on each of the last three standard health surveys, 42 CFR 488.414 / 488.417(b)(2); every WA home plus the national homes with SQC on all three', 'L3', None),
     (os.path.join(SQC_DIR, 'README.md'), 'sqc_readme', 'Atlas SQC lane v1 README (law, tag list, method, limits)', 'L3', None),
@@ -284,6 +307,29 @@ def load(key, stream, keep=None):
         out.append(rec); records.append(rec); rec_index[(stream, rec['entity_id'])].append(rec)
     return out
 prov = load('prov', 'cms_provider_info', PROV_KEEP)
+# one record per roster home with a PROVIDER row, joined on PRVDR_ID exactly; only the ten money-and-use fields, each exactly as CMS lists it
+# (no age, sex, race, condition or diagnosis column; no STATE or NATION row; a CCN outside the roster gets no record)
+PAC_FIELDS = ['YEAR', 'YEAR_TYPE', 'PRVDR_ID', 'BENE_DSTNCT_CNT', 'TOT_EPSD_STAY_CNT', 'TOT_SRVC_DAYS', 'TOT_CHRG_AMT', 'TOT_ALOWD_AMT', 'TOT_MDCR_PYMT_AMT', 'TOT_MDCR_STDZD_PYMT_AMT']
+_pac_ros = {p_['entity_id'] for p_ in prov}
+pac, _pac_state_rows = [], []
+for r in csv.DictReader(open(PAC_FILE, newline='', encoding='utf-8-sig')):
+    if r['SMRY_CTGRY'] != 'PROVIDER': continue
+    if r['STATE'] == STATE: _pac_state_rows.append(r['PRVDR_ID'])
+    if r['PRVDR_ID'] not in _pac_ros: continue
+    f_ = {k_: r[k_] for k_ in PAC_FIELDS}
+    rec = {'record_id': sha_s('cms_pac_puf_snf|' + json.dumps(f_, sort_keys=True)), 'stream': 'cms_pac_puf_snf', 'release': 'RY26 (fiscal year 2024)',
+           'entity_id': r['PRVDR_ID'], 'fields': f_, 'doc_id': doc_by_key['pac'], 'layer': 'L1'}
+    pac.append(rec); records.append(rec); rec_index[('cms_pac_puf_snf', rec['entity_id'])].append(rec)
+_pac_missing = sorted(_pac_ros - {r['entity_id'] for r in pac})
+# 7-character enrollment CCNs (v26 correction, key v0.32 X107): CMS's SNF enrollment file gives some enrollments a 6-character provider CCN
+# plus a letter. Such a CCN joins to its stem only when the stem is a CMS provider-file CCN with no 6-character enrollment of its own.
+# CMS IDs only, never names; the enrollment record keeps CCN exactly as published, only entity_id carries the stem.
+_PROV_CCNS = {r['CMS Certification Number (CCN)'] for r in csv.DictReader(open(os.path.join(CMS_DIR, next(f['file_name'] for f in SOURCES if f['key'] == 'prov')), newline='', encoding='utf-8-sig'))}
+_ENR_SIX = {r['CCN'] for r in csv.DictReader(open(os.path.join(CMS_DIR, next(f['file_name'] for f in SOURCES if f['key'] == 'enr')), newline='', encoding='utf-8-sig')) if len(r['CCN']) == 6}
+def _stem(c):
+    c = (c or '').strip()
+    return c[:6] if len(c) == 7 and c[:6] in _PROV_CCNS and c[:6] not in _ENR_SIX else c
+def _wac(s): return [_stem(x) for x in (s or '').split(';') if x]
 health = load('health', 'cms_health_citations')
 fire = load('fire', 'cms_fire_safety_citations')
 pen = load('pen', 'cms_penalties')
@@ -317,13 +363,10 @@ def load_qm(src, atlas, stream):
     return out
 qm_mds = load_qm('NH_QualityMsr_MDS_Nov2026.csv', 'wa-qm-mds-2025Q3-2026Q2.csv', 'cms_qm_mds')
 qm_clm = load_qm('NH_QualityMsr_Claims_Nov2026.csv', 'wa-qm-claims-20250401-20260331.csv', 'cms_qm_claims')
-# ownership stack links (Atlas L3). Individuals' names are left out here; the links keep CMS associate IDs, and the names sit in cms_snf_owner_individuals (v18), reached by that ID.
+# ownership stack links (Atlas L3). v28 (Alexander 2026-12-21 09:13 UTC): individual owners keep the name CMS lists, as the Atlas stack file carries it; nothing is removed.
 stack = []
 for line in open(os.path.join(STACK_DIR, 'links.jsonl') if WA_ONLY else os.path.join(DER, 'stack', PFX + '-links.jsonl'), encoding='utf-8'):
     l = json.loads(line); a = dict(l['attributes'])
-    if a.get('owner_type') == 'I':
-        for kx in ('owner_name', 'owner_doing_business_as'): a.pop(kx, None)
-        a['individual_name_left_out'] = True
     fields = {'from': l['from'], 'to': l['to'], 'link_type': l['link_type'], 'basis': l['basis'], 'attributes': a,
               'source_dataset': l['source']['dataset'], 'source_record_key': l['source'].get('record_key'), 'atlas_link_hash': l['link_hash']}
     rec = {'record_id': sha_s('atlas_ownership_stack|' + l['link_hash']), 'stream': 'atlas_ownership_stack', 'release': '2026-11-12',
@@ -382,7 +425,7 @@ if WA_ONLY:
         fecdir.append(rec); records.append(rec)
     _m3c = [r for r in mi3 if r['fields']['dataset'] == 'contributions']
     _ccn3 = set()
-    for r in mi3: _ccn3.update(x for x in r['fields']['wa_ccns'].split(';') if x)
+    for r in mi3: _ccn3.update(_wac(r['fields']['wa_ccns']))
     t60 = [len(mi3), len(_m3c), round(sum(float(r['fields']['amount'] or 0) for r in _m3c), 2), sum(1 for r in _m3c if 'WASHINGTON HEALTH CARE ASSOCIATION' in r['fields']['recipient'].upper()),
            sum(1 for r in mi3 if r['fields']['dataset'] == 'lobby_employer_summary'), sum(1 for r in mi3 if r['fields']['dataset'] == 'lobby_agent_employers'),
            sum(1 for r in mi3 if r['fields']['source'] == 'fec.gov'), len({r['fields']['name_as_cms_lists'] for r in mi3 if r['fields']['match_basis'] == 'exact_name'}),
@@ -412,7 +455,7 @@ if WA_ONLY:
         np990.append(rec); records.append(rec)
     _n9k = [r for r in np990 if not r['fields']['held_off_wa_homes']]; _n9h = [r for r in np990 if r['fields']['held_off_wa_homes']]
     _n9c = set()
-    for r in _n9k: _n9c.update(x for x in r['fields']['wa_ccns'].split(';') if x)
+    for r in _n9k: _n9c.update(_wac(r['fields']['wa_ccns']))
     t62 = [len(np990), len({r['fields']['ein'] for r in np990}), min(int(r['fields']['tax_year']) for r in np990), max(int(r['fields']['tax_year']) for r in np990),
            len(_n9k), len(_n9h), len({r['fields']['ein'] for r in _n9h}), len({r['fields']['ein'] for r in _n9k}), len(_n9c)]
 # OIG exclusion list: checked by NPI and exact business name (Atlas), result re-derived here from the same files at intake
@@ -503,16 +546,93 @@ for fn, stream in (('wa-hcris-fy2024-reports.csv', 'atlas_hcris_report'), ('wa-a
                'entity_id': r['ccn'], 'fields': dict(r), 'doc_id': doc_by_key[key], 'layer': 'L3'}
         hcris.append(rec); records.append(rec)
 if any('column_2' in k.lower() or 'person' in k.lower() for r in hcris for k in r['fields']): flags.append('person_field_in_hcris')
+# real estate spine names, as filed (prism explorer-real-estate-spine 0.2): built here so the records and the document are in the sealed lists
+_LANDLORD = {'LESSOR', 'LANDLORD', 'LEASE', 'REAL ESTATE', 'REAL ESTATE HOLDING', 'PROPERTY COMPANY', 'BUILDING LESSOR', 'BUILDING OWNER', 'BUILDING OWNER/LESSOR', 'BUILDING OWNER / LESSOR'}
+_renorm = lambda x: re.sub(r'[^A-Z0-9]+', ' ', (x or '').upper()).strip()
+HCRIS_ZIP = os.environ.get('HCRIS_ZIP', '/mnt/project-files/pharmacy-lane/raw-inputs/2026-12/cms-cost-reports/SNF10FY2024.ZIP')
+_hz = sha_f(HCRIS_ZIP); doc_by_key['hcris_raw'] = _hz
+documents.append({'doc_id': _hz, 'doc_type': 'federal_data_service_output', 'file_name': os.path.basename(HCRIS_ZIP),
+                  'source_party': 'CMS HCRIS skilled nursing facility cost reports, form 2540-10, FY2024 (SNF10_2024_alpha.csv worksheet A810002: related organizations and interest holders, names as filed)',
+                  'source_url': 'https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year', 'release': 'HCRIS SNF FY2024 (file modified 2026-10-05)', 'read_at_date': '2026-12-20', 'page_count': None, 'layer': 'L1'})
+_ll_atlas = [r for r in hcris if r['stream'] == 'atlas_hcris_a81_relationship' and (r['fields'].get('type_of_business') or '').strip().upper() in _LANDLORD]
+_ll_keys = {(r['fields']['rpt_rec_num'], r['fields']['line']) for r in _ll_atlas}
+_rp_atlas = [r for r in hcris if r['stream'] == 'atlas_hcris_a81_relationship']
+_rp_keys = {(r['fields']['rpt_rec_num'], r['fields']['line']) for r in _rp_atlas}
+_alpha = collections.defaultdict(dict)
+with zipfile.ZipFile(HCRIS_ZIP) as _z:
+    with _z.open('SNF10_2024_alpha.csv') as _fh:
+        for _ln in io.TextIOWrapper(_fh, encoding='latin-1', newline=''):
+            if ',A810002,' not in _ln: continue
+            _rr, _w, _li, _col, _txt = next(csv.reader([_ln]))
+            if (_rr, _li) in _rp_keys: _alpha[(_rr, _li)][_col] = _txt
+landlords = []
+for r in _ll_atlas:
+    f, a = r['fields'], _alpha.get((r['fields']['rpt_rec_num'], r['fields']['line']), {})
+    fl = {'ccn': f['ccn'], 'rpt_rec_num': f['rpt_rec_num'], 'line': f['line'], 'fy_begin': f['fy_begin'], 'fy_end': f['fy_end'], 'report_status': f['report_status'],
+          'symbol_as_filed': a.get('00100', ''), 'interest_holder_as_filed': a.get('00200', ''), 'related_org_as_filed': a.get('00400', ''), 'type_of_business_as_filed': a.get('00600', ''),
+          'pct_ownership_in_provider': f.get('pct_ownership_in_provider', ''), 'pct_ownership_in_related_org': f.get('pct_ownership_in_related_org', ''), 'atlas_record_id': r['record_id']}
+    if fl['type_of_business_as_filed'].strip().upper() != f['type_of_business'].strip().upper(): flags.append('landlord_type_mismatch:' + f['rpt_rec_num'] + ':' + f['line'])
+    rec = {'record_id': sha_s('hcris_a81_landlord_as_filed|' + json.dumps(fl, sort_keys=True, ensure_ascii=False)), 'stream': 'hcris_a81_landlord_as_filed', 'release': 'HCRIS SNF FY2024 (file modified 2026-10-05)',
+           'entity_id': f['ccn'], 'fields': fl, 'doc_id': _hz, 'layer': 'L1'}
+    landlords.append(rec); records.append(rec)
+# v28: every Part B row, names as filed (the landlord stream above stays as it was)
+related_parties = []
+for r in _rp_atlas:
+    f, a = r['fields'], _alpha.get((r['fields']['rpt_rec_num'], r['fields']['line']), {})
+    fl = {'ccn': f['ccn'], 'rpt_rec_num': f['rpt_rec_num'], 'line': f['line'], 'fy_begin': f['fy_begin'], 'fy_end': f['fy_end'], 'report_status': f['report_status'],
+          'symbol_as_filed': a.get('00100', ''), 'interest_holder_as_filed': a.get('00200', ''), 'related_org_as_filed': a.get('00400', ''), 'type_of_business_as_filed': a.get('00600', ''),
+          'pct_ownership_in_provider': f.get('pct_ownership_in_provider', ''), 'pct_ownership_in_related_org': f.get('pct_ownership_in_related_org', ''), 'atlas_record_id': r['record_id']}
+    rec = {'record_id': sha_s('hcris_a81_related_party_as_filed|' + json.dumps(fl, sort_keys=True, ensure_ascii=False)), 'stream': 'hcris_a81_related_party_as_filed', 'release': 'HCRIS SNF FY2024 (file modified 2026-10-05)',
+           'entity_id': f['ccn'], 'fields': fl, 'doc_id': _hz, 'layer': 'L1'}
+    related_parties.append(rec); records.append(rec)
+if len({r['record_id'] for r in related_parties}) != len(related_parties): flags.append('duplicate_source_rows_not_indexed:related_parties')
 def src_path(key): return os.path.join(CMS_DIR, next(f['file_name'] for f in SOURCES if f['key'] == key))
+# regulator deadlines (v26; prism explorer-regulator-deadlines-spine 0.1, 5afe12a; Alexander's card 2026-12-21 00:36 UTC):
+# 42 CFR 488.308(a) against CMS's own Inspection Dates file, Health Standard rows only; the duty is the State survey agency's, not the home's
+import calendar as _cal, datetime as _dt
+def _d(s_): return _dt.date.fromisoformat(s_)
+def _plus15(d_):
+    m_ = d_.month - 1 + 15; y_ = d_.year + m_ // 12; m_ = m_ % 12 + 1
+    return _dt.date(y_, m_, min(d_.day, _cal.monthrange(y_, m_)[1]))
+RD_PROC = _dt.date(2026, 11, 1)
+RD_QUOTE = 'c634a818b55e3825f04a60a9dd4e83456194d68e26a1c7cdbc000775c6e8f317'
+RD_DUTY = 'State survey agency, acting for CMS (in Washington, DSHS Residential Care Services)' if WA_ONLY else 'State survey agency, acting for CMS'
+_rdd = collections.defaultdict(set)
+for r in csv.DictReader(open(SD_FILE, newline='', encoding='utf-8-sig')):
+    if r['Type of Survey'] == 'Health Standard' and r['CMS Certification Number (CCN)'] in {p_['entity_id'] for p_ in prov}:
+        _rdd[r['CMS Certification Number (CCN)']].add(r['Survey Date'])
+rd_int, rd_open, rd_gap = [], [], []
+for c_ in sorted(_rdd):
+    ds_ = sorted(_rdd[c_], key=_d)
+    for a_, b_ in zip(ds_, ds_[1:]):
+        lim_ = _plus15(_d(a_)); later_ = _d(b_) > lim_
+        f_ = {'ccn': c_, 'earlier_health_standard_date': a_, 'later_health_standard_date': b_, 'limit_date_15_calendar_months': lim_.isoformat(),
+              'days_between': (_d(b_) - _d(a_)).days,
+              'reading': 'later than the 15 months 42 CFR 488.308(a) allows' if later_ else 'within 15 months',
+              'clause': '42 CFR 488.308(a)', 'quote_id': RD_QUOTE, 'duty_holder': RD_DUTY, 'file_processing_date': RD_PROC.isoformat(),
+              'note': "CMS's file does not say whether Survey Date is a survey's first or last day; 488.308 counts from the last day"}
+        rec = {'record_id': sha_s('cms_standard_survey_interval|' + json.dumps(f_, sort_keys=True)), 'stream': 'cms_standard_survey_interval', 'release': '2026-11-01',
+               'entity_id': c_, 'fields': f_, 'doc_id': doc_by_key['sd'], 'layer': 'L2'}
+        rd_int.append(rec); records.append(rec)
+    lim_ = _plus15(_d(ds_[-1]))
+    if lim_ < RD_PROC:
+        f_ = {'ccn': c_, 'latest_health_standard_date': ds_[-1], 'limit_date_15_calendar_months': lim_.isoformat(),
+              'reading': "no later standard survey in CMS's file processed 2026-11-01", 'clause': '42 CFR 488.308(a)', 'quote_id': RD_QUOTE,
+              'duty_holder': RD_DUTY, 'file_processing_date': RD_PROC.isoformat(), 'note': 'the file can lag; a survey done but not yet published would not show'}
+        rec = {'record_id': sha_s('cms_standard_survey_open|' + json.dumps(f_, sort_keys=True)), 'stream': 'cms_standard_survey_open', 'release': '2026-11-01',
+               'entity_id': c_, 'fields': f_, 'doc_id': doc_by_key['sd'], 'layer': 'L2'}
+        rd_open.append(rec); records.append(rec)
+    if len(ds_) >= 2: rd_gap.append((_d(ds_[-1]) - _d(ds_[-2])).days)
 WA_CCN = {r['entity_id'] for r in prov}
 E2C = {}
 enr = []
 for r in csv.DictReader(open(src_path('enr'), newline='', encoding='utf-8-sig')):
-    if r['CCN'] not in WA_CCN: continue
-    E2C[r['ENROLLMENT ID']] = r['CCN']
+    _c = _stem(r['CCN'])
+    if _c not in WA_CCN: continue
+    E2C[r['ENROLLMENT ID']] = _c
     rid = sha_s('cms_snf_enrollments|' + json.dumps(r, sort_keys=True, ensure_ascii=False))
-    rec = {'record_id': rid, 'stream': 'cms_snf_enrollments', 'release': '2026-11-12', 'entity_id': r['CCN'], 'fields': dict(r), 'doc_id': doc_by_key['enr'], 'layer': 'L1'}
-    enr.append(rec); records.append(rec); rec_index[('cms_snf_enrollments', r['CCN'])].append(rec)
+    rec = {'record_id': rid, 'stream': 'cms_snf_enrollments', 'release': '2026-11-12', 'entity_id': _c, 'fields': dict(r), 'doc_id': doc_by_key['enr'], 'layer': 'L1'}
+    enr.append(rec); records.append(rec); rec_index[('cms_snf_enrollments', _c)].append(rec)
 dshs_rates = []
 if WA_ONLY:
     # DSHS rates: two tabs, joined only by DSHS's own federal provider number (= CCN)
@@ -572,6 +692,30 @@ for r in csv.DictReader(open(src_path('own'), newline='', encoding='utf-8-sig'))
     _ind_seen.add(rid)
     rec = {'record_id': rid, 'stream': 'cms_snf_owner_individuals', 'release': '2026-11-12', 'entity_id': c, 'fields': fields, 'doc_id': doc_by_key['own'], 'layer': 'L1'}
     own_ind.append(rec); records.append(rec); rec_index[('cms_snf_owner_individuals', c)].append(rec)
+# v28: people CMS lists, checked by name against the LEIE current list. A shared name is a lead, never identity (Alexander 2026-12-21 09:13 UTC: all the names; his 2026-12-19 rule: one piece of evidence stays admin).
+_nn = lambda x: re.sub(r'[^A-Z]+', ' ', (x or '').upper()).strip()
+_lei_p = collections.defaultdict(list)
+for _row in csv.DictReader(open(LEIE_CSV, newline='', encoding='latin-1')):
+    if _row['LASTNAME'].strip(): _lei_p[(_nn(_row['LASTNAME']), _nn(_row['FIRSTNAME']))].append(_row)
+_ppl = {}
+for r in own_ind: _ppl.setdefault(r['fields']['ASSOCIATE ID - OWNER'], r)
+leie_leads = []
+for _aid in sorted(_ppl):
+    f = _ppl[_aid]['fields']; l_, f_, m_ = _nn(f.get('LAST NAME - OWNER')), _nn(f.get('FIRST NAME - OWNER')), _nn(f.get('MIDDLE NAME - OWNER'))
+    if not l_ or not f_: continue
+    for _row in _lei_p.get((l_, f_), []):
+        lm = _nn(_row['MIDNAME'])
+        if m_ and lm and m_[0] != lm[0]: continue
+        fl = {'cms_associate_id_owner': _aid, 'cms_last_name': f.get('LAST NAME - OWNER', ''), 'cms_first_name': f.get('FIRST NAME - OWNER', ''), 'cms_middle_name': f.get('MIDDLE NAME - OWNER', ''),
+              'cms_homes': ';'.join(sorted({x['entity_id'] for x in own_ind if x['fields']['ASSOCIATE ID - OWNER'] == _aid})),
+              'list_last_name': _row['LASTNAME'], 'list_first_name': _row['FIRSTNAME'], 'list_middle_name': _row['MIDNAME'], 'list_state': _row['STATE'], 'list_exclusion_type': _row['EXCLTYPE'], 'list_exclusion_date': _row['EXCLDATE'],
+              'list_general': _row['GENERAL'], 'list_specialty': _row['SPECIALTY'], 'middle_name_compared': bool(m_ and lm),
+              'match_rule': 'same last and first name; middle initials not in conflict', 'label': 'shared_detail_not_identity', 'visibility': 'admin', 'visibility_reason': 'name_only',
+              'reading': 'A shared name is not the same person. CMS publishes no birth date or address for the people it lists, so this cannot be confirmed from these files.'}
+        rec = {'record_id': sha_s('leie_person_name_lead|' + json.dumps(fl, sort_keys=True, ensure_ascii=False)), 'stream': 'leie_person_name_lead', 'release': 'LEIE as read 2026-12-18',
+               'entity_id': 'person:' + _aid, 'fields': fl, 'doc_id': doc_by_key['leie_csv'], 'layer': 'L3'}
+        leie_leads.append(rec); records.append(rec)
+if len({r['record_id'] for r in leie_leads}) != len(leie_leads): flags.append('duplicate_source_rows_not_indexed:leie_leads')
 _IR = ('34', '35', '85', '86')
 t65 = [len(own_ind), len({r['fields']['ASSOCIATE ID - OWNER'] for r in own_ind}), len({r['entity_id'] for r in own_ind}),
        sum(r['fields']['ROLE CODE - OWNER'] in _IR for r in own_ind), len({r['fields']['ASSOCIATE ID - OWNER'] for r in own_ind if r['fields']['ROLE CODE - OWNER'] in _IR}),
@@ -906,17 +1050,16 @@ add_finding('export.staffing.rn_under_8_hours_with_residents', '1.0.0', ['law', 
 no_pbj = sorted({e['entity_id'] for e in entities} - set(pbj_by))
 
 # ownership, from the Atlas ownership lane's nonprofit list, bound to the raw enrollment and owner rows
+# v26: recomputed here from the bundle's own enrollment and owner records (which carry the 7-character CCN correction);
+# the Atlas ownership lane's list is read and compared, and any difference is flagged, never silently taken
 npc = list(csv.DictReader(open(OWN_OUT[PFX + '-nonprofit-homes-control-orgs-2026-11.csv'], newline='')))
-npc_homes = sorted({x['ccn'] for x in npc})
-nd_homes = sorted({x['ccn'] for x in npc if x['org_declares_non_profit'] == 'not declared'})
-oidx = collections.defaultdict(list)
-for r in own: oidx[(r['entity_id'], r['fields']['ASSOCIATE ID - OWNER'], r['fields']['ROLE CODE - OWNER'])].append(r['record_id'])
-np_ids = []
-for x in npc:
-    if x['ccn'] in nd_homes:
-        hit = oidx.get((x['ccn'], x['org_associate_id'], '43'), [])
-        if not hit: flags.append('record_binding_empty')
-        np_ids += hit
+_npo = {p_['entity_id'] for p_ in prov if 'non profit' in p_['fields']['Ownership Type'].lower()}
+_ctl = [r for r in own if r['entity_id'] in _npo and r['fields']['ROLE CODE - OWNER'] == '43']
+npc_homes = sorted({r['entity_id'] for r in _ctl})
+nd_homes = sorted({r['entity_id'] for r in _ctl if r['fields'].get('NON PROFIT - OWNER') != 'Y'})
+if set(npc_homes) != {x['ccn'] for x in npc} or set(nd_homes) != {x['ccn'] for x in npc if x['org_declares_non_profit'] == 'not declared'}:
+    flags.append('upstream_rows_differ:atlas_nonprofit_control_list')
+np_ids = [r['record_id'] for r in _ctl if r['entity_id'] in nd_homes and r['fields'].get('NON PROFIT - OWNER') != 'Y']
 np_ids += [x for c in nd_homes for x in pv_row(c)] + [r['record_id'] for c in nd_homes for r in rec_index[('cms_snf_enrollments', c)]]
 add_finding('export.ownership.nonprofit_home_control_org_not_declared_nonprofit', '1.0.0', ['record'], [], np_ids, len(nd_homes), 'homes',
             f"In {STATE}, {len(npc_homes)} homes listed by CMS as nonprofit declare an organization in operational or managerial control; at {len(nd_homes)} of them, that organization has not declared itself nonprofit in CMS's owner file (the box is blank).",
@@ -992,7 +1135,7 @@ for c in sorted(WA_CCN):
         v = rows[0]['fields'][vk] if rows else ''
         cells.append(cell('care outcomes', f'{code} {desc}', v if v != '' else None, [rows[0]['record_id']] if rows and v != '' else [],
                           (FOOT.get(rows[0]['fields'][fk], 'CMS footnote ' + rows[0]['fields'][fk]) if rows else 'no row for this measure')))
-    _mh = [m for m in mi if c in m['fields']['wa_ccns'].split(';')]
+    _mh = [m for m in mi if c in _wac(m['fields']['wa_ccns'])]
     cells.append(cell('influence (name match, not identity)', "Regulations.gov comments on CMS-2023-0144 filed under the name of an organization in this home's stack",
                       (sorted({m['fields']['name_as_source_lists'] for m in _mh if m['fields']['source'] == 'regulations.gov'}) if WA_ONLY else None), [m['record_id'] for m in _mh if m['fields']['source'] == 'regulations.gov'], 'no exact organization-name match among the filers' if WA_ONLY else 'not searched for ' + STATE + ': no name searches have been run for this state\'s stack organizations'))
     cells.append(cell('influence (name match, not identity)', "FEC Schedule A records under the name of an organization in this home's stack",
@@ -1084,7 +1227,7 @@ nat56 = [len(_NP), len(_NH), _NF, len(_NN), len(_NG), len({r[_CC] for r in _NG})
          sum(int(float(r['Fine Amount'] or 0)) for r in _Nfi), len({r[_CC] for r in _Nfi}), len(_Nde), len({r[_CC] for r in _Nde}),
          sum(1 for r in _NH if r['Deficiency Tag Number'] == '0600'), sum(1 for r in _NP if r['Chain ID'])]
 # owners self-declared as private equity / REIT (CMS owner file flags), joined by enrollment ID to CCN
-_E2C = {r['ENROLLMENT ID']: r['CCN'] for r in csv.DictReader(open(src_path('enr'), newline='', encoding='utf-8-sig'))}
+_E2C = {r['ENROLLMENT ID']: _stem(r['CCN']) for r in csv.DictReader(open(src_path('enr'), newline='', encoding='utf-8-sig'))}
 _npe, _nre = set(), set()
 for r in csv.DictReader(open(src_path('own'), newline='', encoding='utf-8-sig')):
     c = _E2C.get(r['ENROLLMENT ID'])
@@ -1156,13 +1299,13 @@ totals = [
  total('T45', 'Pairs of home-level findings / homes in both: abuse graded no harm AND below case-mix expected staffing; RN under 8 hours AND harm without penalty; abuse+failure-to-report same survey AND immediate jeopardy still certified', t45, 'pairs / homes', 'distinct CCN in both record sets', 'health'),
  total('T46', 'Measure 410 (long-stay falls with major injury) and measure 479 (long-stay pressure ulcers), four-quarter average, beside the abuse-graded-no-harm set: homes in the set with a value, median; other homes with a value, median', t46, 'homes, percent of residents', 'median over homes with a value; blanks left out', 'NH_QualityMsr_MDS_Nov2026.csv'),
  total('T47', 'Ownership stack links: total / facility_enrollment / enrollment_organization / affiliated_with / disclosed_party / listed_at_address',
-       [len(stack)] + [sum(1 for r in stack if r['fields']['link_type'] == t) for t in ('facility_enrollment', 'enrollment_organization', 'affiliated_with', 'disclosed_party', 'listed_at_address')], 'links', "one record per Atlas link_hash; individuals' names left out", 'stack'),
+       [len(stack)] + [sum(1 for r in stack if r['fields']['link_type'] == t) for t in ('facility_enrollment', 'enrollment_organization', 'affiliated_with', 'disclosed_party', 'listed_at_address')], 'links', "one record per Atlas link_hash; every owner, person or organization, is named as CMS lists it", 'stack'),
  *([total('T48', 'NORS figures: rows / blank as published / geographies / federal fiscal years / data elements',
        [len(nors), sum(1 for r in nors if r['fields']['value'] == ''), len({r['entity_id'] for r in nors}), len({r['fields']['federal_fiscal_year'] for r in nors}), len({r['fields']['attribute_name'] for r in nors})], 'rows', 'rows as published; blanks kept blank', 'nors')] if WA_ONLY else []),
  *([total('T49', f'{STATE_NAME} ombudsman complaints in nursing facilities, FFY 2016 to 2024, as ACL publishes them (state level, not joined to any home)',
        [int(r['fields']['value']) for r in sorted((r for r in nors if r['fields']['geography'] == f'{STATE_NAME}' and r['fields']['attribute_name'] == 'NF_TotalComplaints'), key=lambda r: r['fields']['federal_fiscal_year'])], 'complaints per year', f'attribute NF_TotalComplaints, geography {STATE_NAME}', 'nors')] if WA_ONLY else []),
  *([total('T50', f'Organization-name matches (shared detail, not identity): records / organizations / FEC Schedule A records / Regulations.gov comments on CMS-2023-0144 / {STATE} homes reached through the stack',
-       [len(mi), len({r['entity_id'] for r in mi}), sum(1 for r in mi if r['fields']['source'] == 'fec.gov'), sum(1 for r in mi if r['fields']['source'] == 'regulations.gov'), len({c for r in mi for c in r['fields']['wa_ccns'].split(';') if c})],
+       [len(mi), len({r['entity_id'] for r in mi}), sum(1 for r in mi if r['fields']['source'] == 'fec.gov'), sum(1 for r in mi if r['fields']['source'] == 'regulations.gov'), len({c for r in mi for c in _wac(r['fields']['wa_ccns'])})],
        'records / organizations / records / comments / homes', 'exact organization name (punctuation ignored for one); label shared_detail_not_identity', 'mi')] if WA_ONLY else []),
  *([total('T51', 'FEC name-match records: all / under the names of two banks (TRUIST BANK, U.S. BANK) / other organizations / on FEC line 12 (may be memo or joint-fundraising attribution) / with street and ZIP also shared with a CMS-listed address',
        [sum(1 for r in mi if r['fields']['source'] == 'fec.gov'), sum(1 for r in mi if r['fields']['source'] == 'fec.gov' and r['fields']['name_as_cms_lists'] in BANKS),
@@ -1192,12 +1335,12 @@ totals = [
        t60, 'as listed', 'records of the Atlas v3 file as delivered, each re-read at its source before intake; an exact name is shared detail, never identity', 'mi3')] if WA_ONLY else []),
  total('T61', f'{STATE} F600 and F609 citations by federal fiscal year of survey date (October to September), set beside the NORS state figures, side by side only: [federal fiscal year, F600, F609]',
        t61, 'citations', f'every {STATE} F600/F609 row of the CMS health citations file, grouped by the federal fiscal year of its survey date; no rate, ratio or benchmark', 'health'),
- *([total('T62', f'IRS Form 990 filings by exact name for {STATE}-stack organizations CMS marks nonprofit (shared detail, not identity; the organization\'s own filing; no officer names): filings / EINs / earliest tax year / latest tax year / filings tied to {STATE} homes / filings held off {STATE} homes (IRS state differs from CMS, or outside {STATE} where CMS lists none) / EINs held / EINs tied / {STATE} homes reached by tied filings',
+ *([total('T62', f'IRS Form 990 filings by exact name for {STATE}-stack organizations CMS marks nonprofit (shared detail, not identity; the organization\'s own filing; totals only, the board members and officers each filing lists are not held yet: see the gaps): filings / EINs / earliest tax year / latest tax year / filings tied to {STATE} homes / filings held off {STATE} homes (IRS state differs from CMS, or outside {STATE} where CMS lists none) / EINs held / EINs tied / {STATE} homes reached by tied filings',
        t62, 'as listed', 'records of the Atlas file as delivered, each re-read at ProPublica Nonprofit Explorer API v2 before intake; held rows stay in the bundle with their reason', 'np990')] if WA_ONLY else []),
  total('T65', f"People CMS lists for {STATE} homes (owner type I), named as CMS publishes them, tied by CMS associate ID and enrollment ID: rows / people (associate IDs) / homes / rows with an ownership-interest role (34, 35, 85, 86) / people with such a role / homes with such a role / rows where CMS gives no name",
        t65, 'as listed', f"CMS owner file rows with TYPE - OWNER = I whose ENROLLMENT ID belongs to a {STATE} home; CMS's own name, role, date and percentage fields only; a disclosure, not a finding about any person", 'own'),
  total('T63', f'HHS OIG exclusion list (LEIE, current exclusions only) checked against CMS nursing-home enrollments and owners, national: enrollment NPIs checked / NPI matches / exact business names shared (all in states other than the excluded party) / rows with a shared name / {STATE_NAME} rows',
-       t63, 'as listed', 'NPI equality, then exact business-name equality (shared detail, not identity); individuals not name-matched; reinstated parties are not on the current list', 'leie'),
+       t63, 'as listed', 'NPI equality, then exact business-name equality (shared detail, not identity); people CMS lists are checked by name separately (T77); reinstated parties are not on the current list', 'leie'),
  total('T64', f'CMS Special Focus Facility posting, November 2026 (selection status as CMS posts it, not a finding about any home): {STATE} current SFF / {STATE} graduated / {STATE} no longer participating / {STATE} candidates / national current / graduated / no longer participating / candidates',
        t64, 'homes', 'rows of tables A to D of the CMS posting PDF, parsed by column layout; the PDF is the record', 'sff'),
  total('T11', 'F600 citations graded no actual harm', len(nh), 'citations (' + ', '.join(f'{g} {by_grade[g]}' for g in sorted(by_grade)) + ')', 'T10 with Scope Severity Code in A..F', 'health'),
@@ -1249,6 +1392,13 @@ FLAG_WHY = {'upstream_coverage_stale': 'The Atlas verbatim set (v2) has inspecto
             'upstream_readme_line_list_incomplete': 'The Atlas FEC v2 README says the bank-name rows sit on FEC lines 13, 14, 15, 17 and 19A; 5 of them sit on contribution lines (4 on 11AI, 1 on 11C). The bundle keeps FEC\'s own line label on every row; the README sentence needs correcting in the Atlas lane',
             'harm_without_penalty_count_differs': 'The Atlas definition starts its window three years before the release date (2023-11-01); the bundle counts from the earliest penalty date in the penalty file (2023-11-18), the first date a penalty could be on file. Surveys between the two dates make the counts differ; the finding states the bundle\'s count and rule, and the Atlas items are listed as delivered.',
             'upstream_quote_cut_short': 'The Atlas definition quotes this sentence cut short, with a period added where the source sentence goes on. The bundle quotes the whole source sentence; the Atlas definition quote needs correcting in the Atlas lane'}
+gaps.append(gap('data_not_held', 'Board members, officers and trustees of the nonprofit homes and control organizations, as each IRS Form 990 (Part VII) names them',
+                "the government's own filings name these people, and they are needed to tie one organization to another; only each filing's totals are held so far",
+                ['cross_vector.ownership'], 'IRS Form 990 e-file data, by EIN (asked of the Atlas lane)'))
+if not WA_ONLY:
+    gaps.append(gap('data_not_held', 'Political contributions made in their own names by the people CMS lists as owners, officers and controllers',
+                'only contributions filed under organization names are held; a personal contribution would be matched by name, so each would be a lead until an address or employer ties it',
+                ['cross_vector.ownership'], 'FEC individual contribution records (pulled for Washington first)'))
 gaps.append(gap('data_not_held', 'Long-term care ombudsman complaint data per home (the sixth vector)',
                 'the only stream that starts with residents and families rather than with the system grading itself; ' + ('the rule is quoted: 45 CFR 1324.11(e)(3)(i) [Q:' + q1324[:12] + ']' if q1324 else 'rule not quoted'),
                 ['cross_vector.ombudsman'], 'Washington State Long-Term Care Ombudsman Program, by records request (drafted, not sent; sending needs Alexander\'s word)' if WA_ONLY else STATE_NAME + ' Long-Term Care Ombudsman Program, by records request (none made)'))
@@ -1263,6 +1413,194 @@ if not WA_ONLY:
         ('FEC, Regulations.gov and IRS Form 990 name searches for this state\'s stack organizations', 'no name searches have been run for this state\'s stack organizations; a name match would in any case stay a shared detail, not identity', 'api.open.fec.gov, api.regulations.gov, ProPublica Nonprofit Explorer'),
         ('Statewide ombudsman (NORS) figures for ' + STATE_NAME, 'the Atlas NORS file does not hold ' + STATE_NAME + '\'s figures', 'ACL AGID (agid.acl.gov)')] + ([('Findings not raised: ' + ', '.join(not_raised), 'nothing in this state\'s records meets these definitions; they are listed here instead of shown as zero findings', 'the same CMS files')] if not_raised else []):
         gaps.append(gap('not_pulled_for_this_state' if not _it.startswith('Findings') else 'not_raised', _it, _why, ['national build: source not pulled for this state' if not _it.startswith('Findings') else 'findings'], _where))
+# ── v29: name-plus-address rule (Alexander 2026-12-21 09:19 UTC: "if a name and an address links, then show it in the public. If a name links only,
+#    then show in an admin gate."; 12:15 UTC: "Yes, standardize streets"; Prism link key v0.5, rules V02 and V02b). Source records are not changed:
+#    each name link gets one derived match record that carries both names and both addresses as listed, so anyone can recheck it from the record alone. ──
+_MI_KS = {'cms_associate': 'cms_pecos_associate_id', 'cms_enrollment': 'cms_pecos_enrollment_id', 'cms_affiliation': 'cms_affiliation_entity_id'}
+def _mi_bank(r): return bool(re.search(r'TRUIST|U\.?S\.? BANK', (r['fields'].get('name_as_source_lists') or '').upper()))
+def _mi_in(r):
+    f_ = r['fields']
+    if r['stream'] == 'atlas_org_name_match': return f_.get('source') == 'fec.gov' and not _mi_bank(r) and f_.get('fec_line') not in ('13', '14', '15', '19A')
+    if r['stream'] == 'atlas_money_v3': return not (f_.get('source') == 'fec.gov' and _mi_bank(r))
+    return False
+def _mi_pub(r): return r['stream'] == 'atlas_org_name_match' and r['fields'].get('also_shared') == 'street_and_zip'
+link_matches, donation_leads, _lm_by_src = [], [], {}
+SAYS = {'street_and_zip': 'same name and same address in both records; not an official ID', 'po_box_and_zip': 'same name and same address in both records; not an official ID',
+        'street_and_zip_standardized': 'same name; same address after postal standardizing; not an official ID'}
+_t78rec, _t78n9 = collections.Counter(), collections.Counter()
+if WA_ONLY:
+    _ros29 = {p['entity_id'] for p in prov}
+    _C1 = json.load(open(C1_PATH, encoding='utf-8'))['suffixes']
+    _UNITW = ('SUITE', 'STE', 'APT', 'UNIT', 'BLDG', 'FL', 'FLOOR', 'RM', 'ROOM', 'DEPT', '#')
+    _DIRW = {'NORTH': 'N', 'SOUTH': 'S', 'EAST': 'E', 'WEST': 'W', 'NORTHEAST': 'NE', 'NORTHWEST': 'NW', 'SOUTHEAST': 'SE', 'SOUTHWEST': 'SW'}
+    _ORDW = {'FIRST': '1ST', 'SECOND': '2ND', 'THIRD': '3RD', 'FOURTH': '4TH', 'FIFTH': '5TH', 'SIXTH': '6TH', 'SEVENTH': '7TH', 'EIGHTH': '8TH', 'NINTH': '9TH', 'TENTH': '10TH'}
+    def _ns(x): return re.sub(r'\s+', ' ', re.sub(r'[^A-Z0-9]+', ' ', (x or '').upper())).strip()
+    def _z5(z):
+        z = re.sub(r'\D', '', z or ''); return z[:5] if len(z) >= 5 else ''
+    def _pob(x):
+        m_ = re.search(r'\bP\s*O\s*BOX\s*(\d+)\b|\bPOST OFFICE BOX\s*(\d+)\b|^BOX\s*(\d+)\b', _ns(x)); return next((g_ for g_ in m_.groups() if g_), '') if m_ else ''
+    def _std(x):
+        # Prism link key V02b, these steps and nothing else: the leading number stays as written; a secondary unit and its value are dropped once the street has begun;
+        # directional words become letters; FIRST..TENTH become 1ST..10TH; the word in suffix position becomes its USPS Pub 28 C1 abbreviation. Word order never changes.
+        w = re.sub(r'[^A-Z0-9#]+', ' ', (x or '').upper()).replace('#', ' # ').split()
+        if not w or not w[0][0].isdigit(): return None
+        num, body, keep = w[0], w[1:], []
+        pos = 0
+        while pos < len(body):
+            tok = body[pos]
+            if tok in _UNITW and keep:
+                pos += 1
+                if tok != '#' and pos < len(body) and body[pos] == '#': pos += 1
+                pos += 1
+            elif tok == '#': pos += 1
+            else:
+                keep.append(_DIRW.get(tok) or _ORDW.get(tok) or tok); pos += 1
+        sfx = len(keep) - 1
+        if sfx >= 1 and keep[sfx] in _DIRW.values(): sfx -= 1
+        if sfx >= 1: keep[sfx] = _C1.get(keep[sfx], keep[sfx])
+        return (num, ' '.join(keep)) if keep else None
+    def _same_addr(a_st, a_zip, b_st, b_zip, standardize):
+        # ZIP alone is not an address. As written: street line and 5-digit ZIP equal after normalizing, or PO box number and ZIP equal. Standardized: V02b.
+        if not _z5(a_zip) or _z5(a_zip) != _z5(b_zip): return ''
+        pa, pb = _pob(a_st), _pob(b_st)
+        if pa and pa == pb: return 'po_box_and_zip'
+        if pa or pb: return ''
+        if _ns(a_st) and _ns(a_st) == _ns(b_st): return 'street_and_zip'
+        if standardize:
+            sa, sb = _std(a_st), _std(b_st)
+            if sa and sb and sa == sb: return 'street_and_zip_standardized'
+        return ''
+    # the addresses CMS lists for each node, from the same CMS files the bundle is built on
+    _cms_addr, _enr_ccn29, _pe29, _oe29 = collections.defaultdict(set), {}, collections.defaultdict(set), collections.defaultdict(set)
+    for r in csv.DictReader(open(src_path('enr'), newline='', encoding='utf-8-sig')):
+        _cms_addr['cms_enrollment:' + r['ENROLLMENT ID']].add((r['ADDRESS LINE 1'], r['ZIP CODE'], 'SNF enrollment file, ADDRESS LINE 1 / ZIP CODE'))
+        _cms_addr['cms_associate:' + r['ASSOCIATE ID']].add((r['ADDRESS LINE 1'], r['ZIP CODE'], 'SNF enrollment file, ADDRESS LINE 1 / ZIP CODE (the enrollment of this associate ID)'))
+        _enr_ccn29[r['ENROLLMENT ID']] = r['CCN']
+    for r in csv.DictReader(open(src_path('own'), newline='', encoding='utf-8-sig')):
+        if r['TYPE - OWNER'] == 'I': _pe29[r['ASSOCIATE ID - OWNER']].add(r['ENROLLMENT ID'])
+        else: _oe29[r['ENROLLMENT ID']].add(r['ASSOCIATE ID - OWNER'])
+        if r['ADDRESS LINE 1 - OWNER'].strip():
+            _cms_addr['cms_associate:' + r['ASSOCIATE ID - OWNER']].add((r['ADDRESS LINE 1 - OWNER'], r['ZIP CODE - OWNER'], 'SNF all-owners file, ADDRESS LINE 1 - OWNER / ZIP CODE - OWNER'))
+    _pa29 = {r['CMS Certification Number (CCN)']: (r['Provider Address'], r['ZIP Code']) for r in csv.DictReader(open(src_path('prov'), newline='', encoding='utf-8-sig'))}
+    for e_, c_ in _enr_ccn29.items():
+        if c_[:6] in _pa29: _cms_addr['cms_enrollment:' + e_].add(_pa29[c_[:6]] + ('provider information file, Provider Address / ZIP Code (the home on this enrollment)',))
+    def _weigh(st_, zp_, nodes_):
+        # as written first, across every address CMS lists for these nodes; the standardized comparison only if none is equal as written
+        if not (st_ or '').strip(): return '', None, ''
+        for standardize in (False, True):
+            for n_ in nodes_:
+                for a_ in sorted(_cms_addr.get(n_, ())):
+                    k_ = _same_addr(st_, zp_, a_[0], a_[1], standardize)
+                    if k_: return k_, a_, n_
+        return '', None, ''
+    _m4 = {(r['source'], r['dataset'], r['record_id'], r['name_as_cms_lists']): r for r in csv.DictReader(open(os.path.join(MI4_DIR, 'wa-stack-org-pdc-and-variant-matches-with-address.csv'), newline='', encoding='utf-8'))}
+    _n2 = {(r['ein'], r['tax_period'], r['cms_name']): r for r in csv.DictReader(open(os.path.join(NP990V2_DIR, 'wa-stack-nonprofit-990-filings-with-address.csv'), newline='', encoding='utf-8'))}
+    _NDS = lambda f_: [x for x in (f_.get('cms_nodes') or '').split(';') if x]
+    def _mk_match(spine_id, r, ks, kv, ent, src_name, cms_name, st_, zp_, as_listed, fld, note, nodes_, doc, fixed=None):
+        cands = sorted({a_ for n_ in nodes_ for a_ in _cms_addr.get(n_, ())})
+        also, hit, node = _weigh(st_, zp_, nodes_)
+        by = {'': 'this build: street line and 5-digit ZIP compared after uppercasing and turning punctuation into spaces (or PO box number and ZIP), then after postal standardizing; neither is equal',
+              'street_and_zip': 'this build: street line and 5-digit ZIP equal after uppercasing and turning punctuation into spaces', 'po_box_and_zip': 'this build: PO box number and 5-digit ZIP equal',
+              'street_and_zip_standardized': 'this build: ZIP and street number equal as written; street equal after postal standardizing only (unit and its value dropped, suffix to its USPS abbreviation, directional word to letters, FIRST to TENTH as 1ST to 10TH)'}[also]
+        if fixed is not None:
+            also, hit, node, by = fixed, None, '', "Atlas at pull time, with the unit or suite dropped (its also_shared column); the FEC street is not held, so it cannot be rechecked from this record"
+        ne = _ns(src_name) == _ns(cms_name)
+        pub = bool(also) and ne
+        shown = hit or (cands[0] if cands else ('', '', ''))
+        fl = {'source_stream': r['stream'], 'source_record_id': r['record_id'], 'spine_id': spine_id, 'key_system': ks, 'key_value': kv,
+              'name_as_source_lists': src_name, 'name_as_cms_lists': cms_name, 'name_equal': ne,
+              'source_street_as_listed': st_, 'source_zip_as_listed': zp_, 'source_address_as_listed': as_listed, 'source_address_field': fld, 'source_address_note': note,
+              'cms_street_as_listed': shown[0], 'cms_zip_as_listed': shown[1], 'cms_address_listed_in': shown[2], 'cms_node_matched': node,
+              'cms_addresses_as_listed': [' | '.join(a_) for a_ in cands], 'also_shared': also, 'address_compared_by': by,
+              'label': 'name_and_address_as_listed' if pub else 'shared_detail_not_identity', 'visibility': 'public' if pub else 'admin', 'visibility_reason': None if pub else 'name_only',
+              'reading': SAYS[also] if pub else 'same name in both records; the addresses listed are not equal, or one is not listed; a shared name is not proof of the same organization'}
+        rec = {'record_id': sha_s('name_address_link_match|' + r['record_id'] + '|' + ks + '|' + kv + '|' + ent), 'stream': 'name_address_link_match', 'release': r.get('release') or '',
+               'entity_id': ent, 'fields': fl, 'doc_id': doc, 'layer': 'L3'}
+        link_matches.append(rec); records.append(rec); _lm_by_src[(r['record_id'], ks, kv, ent)] = rec
+    for r in mi + mi3:
+        f_ = r['fields']
+        if r['stream'] == 'atlas_money_v3':
+            # T78, per record: the source address against every node the record names
+            a4 = _m4[(f_['source'], f_['dataset'], f_['record_id'], f_['name_as_cms_lists'])]
+            if a4['dataset'] == 'lobby_agent_employers': _t78rec['firm'] += 1
+            elif not a4['source_address_street'].strip(): _t78rec['none'] += 1
+            else: _t78rec[(_weigh(a4['source_address_street'], a4['source_address_zip'], _NDS(f_))[0] if _ns(f_.get('name_as_source_lists')) == _ns(f_['name_as_cms_lists']) else '') or 'name_only'] += 1
+        if not _mi_in(r): continue
+        for nd_ in _NDS(f_):
+            kind_, _, val_ = nd_.partition(':')
+            for c_ in sorted(set(_wac(f_['wa_ccns'])) & _ros29):
+                if r['stream'] == 'atlas_money_v3':
+                    firm = a4['dataset'] == 'lobby_agent_employers'
+                    _mk_match('money_influence', r, _MI_KS[kind_], val_, c_, f_.get('name_as_source_lists', ''), f_['name_as_cms_lists'],
+                              '' if firm else a4['source_address_street'], '' if firm else a4['source_address_zip'], a4['source_address_as_listed'], a4['source_address_field'],
+                              a4['address_note'], [nd_], doc_by_key['mi4'])
+                else:
+                    _mk_match('money_influence', r, _MI_KS[kind_], val_, c_, f_.get('name_as_source_lists', ''), f_['name_as_cms_lists'], '', '', f_.get('contributor_city_state', ''),
+                              'FEC contributor city and state (the street is not in the Atlas file)', 'FEC street not held', [nd_], r['doc_id'], fixed=f_.get('also_shared') or '')
+    for r in np990:
+        f_ = r['fields']
+        a2 = _n2[(f_['ein'], f_['tax_period'], f_['cms_name'])]
+        _t78n9[(_weigh(a2['irs_bmf_street'], a2['irs_bmf_zip'], _NDS(f_))[0] if _ns(f_['irs_name']) == _ns(f_['cms_name']) else '') or 'name_only'] += 1
+        if f_.get('held_off_wa_homes'): continue
+        for c_ in sorted(set(_wac(f_['wa_ccns']))):
+            _mk_match('ownership', r, 'ein', f_['ein'], c_, f_['irs_name'], f_['cms_name'], a2['irs_bmf_street'], a2['irs_bmf_zip'],
+                      ', '.join(x for x in (a2['irs_bmf_street'], a2['irs_bmf_city'], a2['irs_bmf_state'], a2['irs_bmf_zip']) if x), 'IRS Exempt Organizations Business Master File: STREET, CITY, STATE, ZIP (by EIN)',
+                      a2['address_note'], _NDS(f_), doc_by_key['np990v2'])
+    if len({x['record_id'] for x in link_matches}) != len(link_matches): flags.append('duplicate_record_id:name_address_link_match')
+    # personal contributions filed under the name of a person CMS lists: only rows Atlas tied by employer, street or ZIP are carried (name-only rows are mostly other people),
+    # plus any row whose street and ZIP equal an address CMS lists, whatever Atlas's tie column says
+    def _pnodes(aid_):
+        out_ = []
+        for e_ in sorted(_pe29.get(aid_, ())): out_ += ['cms_enrollment:' + e_] + ['cms_associate:' + o_ for o_ in sorted(_oe29.get(e_, ()))]
+        return out_
+    def _tie_kind(t_):
+        for k_, lab_ in (('street_and_zip_equal', 'street_and_zip'), ('employer_equals', 'employer_equals'), ('employer_contains', 'employer_contains'), ('zip_equals', 'zip_only')):
+            if k_ in t_: return lab_
+        return 'name_only'
+    def _lead(src_, rid_, url_, recip_, extra_, date_, amt_, nm_, st_, city_, state_, zp_, emp_, occ_, r, doc):
+        aid_ = r['cms_associate_id_owner']
+        also, hit, node = _weigh(st_, zp_, _pnodes(aid_))
+        ne = _ns(nm_).startswith(_ns(r['cms_last'] + ' ' + r['cms_first']))
+        pub = bool(also) and ne
+        if _tie_kind(r['tie']) == 'name_only' and not pub: return False
+        fl = {'source': src_, 'source_record_id': rid_, 'record_url': url_, 'recipient': recip_, **extra_, 'date': date_, 'amount': amt_,
+              'contributor_name_as_listed': nm_, 'contributor_city': city_, 'contributor_state': state_, 'contributor_zip': zp_,
+              'contributor_street_as_listed': st_ if pub else '', 'street_note': '' if pub else 'a street is carried only where it equals an address CMS lists; otherwise it is left in the source',
+              'contributor_employer_as_listed': emp_, 'contributor_occupation_as_listed': occ_,
+              'cms_associate_id_owner': aid_, 'cms_last_name': r['cms_last'], 'cms_first_name': r['cms_first'], 'cms_same_name_person_count': r['cms_same_name_person_count'],
+              'atlas_tie': r['tie'], 'atlas_tie_kind': _tie_kind(r['tie']), 'atlas_tie_detail': r['tie_detail'], 'tie_ccn': r['tie_ccn'], 'name_equal': ne, 'also_shared': also if pub else '',
+              'cms_street_as_listed': hit[0] if pub else '', 'cms_zip_as_listed': hit[1] if pub else '', 'cms_address_listed_in': hit[2] if pub else '', 'cms_node_matched': node if pub else '',
+              'label': 'name_and_address_as_listed' if pub else 'shared_detail_not_identity', 'visibility': 'public' if pub else 'admin', 'visibility_reason': None if pub else 'name_only',
+              'reading': (SAYS[also] + '. The address is one CMS lists for a home or owner organization this person is listed on; CMS lists no address for the person.') if pub else
+                         'A shared name is not the same person. An employer or ZIP in common is a lead, not an address match; nothing here ties this contribution to the person CMS lists by an official ID.'}
+        rec = {'record_id': sha_s('owner_person_donation_lead|' + src_ + '|' + rid_ + '|' + aid_), 'stream': 'owner_person_donation_lead', 'release': date_,
+               'entity_id': 'person:' + aid_, 'fields': fl, 'doc_id': doc, 'layer': 'L3'}
+        donation_leads.append(rec); records.append(rec); return True
+    _pd_all = list(csv.DictReader(open(os.path.join(PD_DIR, 'wa-pdc-all-name-matches.csv'), newline='', encoding='utf-8')))
+    _pd_carried = 0
+    for r in _pd_all:
+        if r['label'] != 'shared_detail_not_identity': flags.append('name_match_label_missing')
+        _pd_carried += _lead('pdc.wa.gov (data.wa.gov kv7h-kjye)', r['record_id'], r['record_url'], r['filer_name'], {'committee_id': r['committee_id'], 'office': r['office'], 'party': r['party'], 'jurisdiction': r['jurisdiction'], 'election_year_or_cycle': r['election_year']},
+              r['receipt_date'], r['amount'], r['contributor_name'], r['contributor_address'], r['contributor_city'], r['contributor_state'], r['contributor_zip'], r['contributor_employer_name'], r['contributor_occupation'], r, doc_by_key['pd_pdc'])
+    _pd_fec = list(csv.DictReader(open(os.path.join(PD_DIR, 'fec-matches-with-employer-or-zip-tie.csv'), newline='', encoding='utf-8')))
+    for r in _pd_fec:
+        _lead('fec.gov (bulk individual contributions)', r['sub_id'], r['fec_image_url'], r['committee_name'], {'committee_id': r['committee_id'], 'office': '', 'party': '', 'jurisdiction': '', 'election_year_or_cycle': r['cycle']},
+              r['transaction_date'], r['amount'], r['contributor_name'], '', r['contributor_city'], r['contributor_state'], r['contributor_zip'], r['employer'], r['occupation'], r, doc_by_key['pd_fec'])
+    if len({x['record_id'] for x in donation_leads}) != len(donation_leads): flags.append('duplicate_record_id:owner_person_donation_lead')
+    if any(_stem(x['fields']['tie_ccn']) not in _ros29 for x in donation_leads): flags.append('donation_lead_home_outside_roster')
+    _fec_read = int(re.search(r'FEC: ([\d,]+) name-match rows', open(os.path.join(PD_DIR, 'README.md'), encoding='utf-8').read()).group(1).replace(',', ''))
+    _pd_not_carried = len(_pd_all) - _pd_carried + _fec_read - len(_pd_fec)
+    gaps.append(gap('coverage', f"Political contributions filed under the same name as a person CMS lists, with nothing else tying them ({_pd_not_carried:,} rows)",
+                    'a shared name alone is mostly other people: these rows are counted and left in the Atlas file, not carried here; only rows tied by employer, street or ZIP are carried, as leads',
+                    ['stream owner_person_donation_lead'], 'Atlas lane files atlas-owner-individual-donations/wa-v1 (fec-all-name-matches.csv.gz, wa-pdc-all-name-matches.csv); an address or official ID would be needed to tie any of them'))
+    gaps.append(gap('field_not_held', 'The street on FEC records (the 7 public FEC organization records, and every FEC personal contribution)',
+                    "the FEC bulk files and the Atlas FEC file carry city, state and ZIP but no street, so the name-plus-address check cannot be rechecked from this bundle for FEC rows; the 7 organization records are public on Atlas's own street-and-ZIP comparison made at pull time",
+                    ['stream name_address_link_match', 'stream owner_person_donation_lead'], 'FEC filing images (record_url) or the FEC lookup service'))
+    gaps.append(gap('data_not_held', 'Personal contributions by people CMS lists in other states, and FEC cycles before 2022',
+                    'the personal-contribution pull covers the people CMS lists at Washington homes, FEC cycles 2022 to 2026 and all years of Washington PDC', ['stream owner_person_donation_lead'], "FEC bulk files; each state's campaign-finance agency"))
+    gaps.append(gap('source_not_read_first_hand', 'The Postal Service street-suffix table (USPS Publication 28, Appendix C1) read from the Postal Service itself',
+                    'pe.usps.com could not be reached when this was built, so the suffix table is the transcription in the open-source package usaddress-scourgify 0.7.1 (tools/usps_pub28_c1_suffixes.json); the only suffix pairs that decided a match here are AVENUE/AVE, COURT/CT, DRIVE/DR and STREET/ST',
+                    ['stream name_address_link_match'], 'https://pe.usps.com/text/pub28/28apc_002.htm'))
 for fl in sorted(set(flags)):
     gaps.append(gap('failure_flag', fl, FLAG_WHY.get(fl.split(':')[0], 'Raised during the build'),
                     ['Atlas definition text' if fl.startswith('upstream_') else 'bundle completeness'],
@@ -1281,8 +1619,16 @@ for k in data: data[k] = sorted(data[k], key=lambda r: r[ID[k]])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slice_parts import slice_parts
 def _n990(r):
-    if r['stream'] != 'atlas_990' or r['fields'].get('held_off_wa_homes'): return []
-    return [('ein', r['fields']['ein'], c, r['fields']['irs_name']) for c in sorted({x for x in r['fields']['wa_ccns'].split(';') if x})]
+    # v29: an EIN row is public only where its match record shows the same name and the same address; each match record gets a row of its own
+    f_ = r['fields']
+    if r['stream'] == 'name_address_link_match':
+        return [('ein', f_['key_value'], r['entity_id'], f_['name_as_source_lists'], f_['label'], f_['visibility_reason'])] if f_['spine_id'] == 'ownership' else []
+    if r['stream'] != 'atlas_990' or f_.get('held_off_wa_homes'): return []
+    out = []
+    for c in sorted(set(_wac(f_['wa_ccns']))):
+        m_ = _lm_by_src[(r['record_id'], 'ein', f_['ein'], c)]['fields']
+        out.append(('ein', f_['ein'], c, f_['irs_name'], m_['label'], m_['visibility_reason']))
+    return out
 # exclusions spine (v20; Prism key prism.explorer.exclusions-spine 0.1.0): exact NPI equality with the LEIE current list;
 # Atlas's business-name matches ride along as admin name_only rows and are never counted as matches
 _NPI_FIELDS = {('cms_snf_enrollments', 'NPI'), ('dshs_nf_rates', 'NPI'), ('dshs_nf_facilities', 'NPI')}
@@ -1295,22 +1641,113 @@ def _excl(r):
 def _presc(r):
     if r['stream'] != 'pharmacy_prescriber_facility_link': return []
     return [('npi', r['fields']['prescriber_npi'], r['entity_id'], r['fields']['prescriber_name'], 'official_id', None)]
-_MONEY_STREAMS = ('dshs_nf_rates', 'atlas_hcris_report', 'atlas_hcris_a81_total')
+_MONEY_STREAMS = ('dshs_nf_rates', 'atlas_hcris_report', 'atlas_hcris_a81_total', 'cms_pac_puf_snf')
 _roster_ids = {p['entity_id'] for p in prov}
 _money_out = sorted({r['entity_id'] for r in records if r['stream'] in _MONEY_STREAMS} - _roster_ids)
 def _money(r):
     # official ID only: the home's CCN as the source lists it; no amount is carried or computed here (prism money spine MT01)
     if r['stream'] not in _MONEY_STREAMS or r['entity_id'] not in _roster_ids: return []
     return [('ccn', r['entity_id'], r['entity_id'], '', 'official_id', None)]
+# real estate spine (prism explorer-real-estate-spine 0.2, 1d1c72f; his 2026-12-20 23:48 UTC words: name landlords and the people behind them)
+def _re_kind(r):
+    if r['stream'] == 'hcris_a81_landlord_as_filed': return 'landlord'
+    if r['stream'] == 'atlas_hcris_a81_cost' and (r['fields'].get('cost_center') or '').strip().upper() == 'CAP REL COSTS - BLDGS & FIXTURES': return 'building_capital'
+    return None
+_re_all = [r for r in records if _re_kind(r)]
+_re_out = sorted({r['entity_id'] for r in _re_all} - _roster_ids)
+_ll_in = [r for r in landlords if r['entity_id'] in _roster_ids]
+_ownby = collections.defaultdict(list)   # CCN -> (normalized owner name, associate id, owner record)
+for r in records:
+    if r['stream'] == 'cms_snf_owners' and _renorm(r['fields'].get('ORGANIZATION NAME - OWNER')):
+        _ownby[r['entity_id']].append((_renorm(r['fields']['ORGANIZATION NAME - OWNER']), r['fields']['ASSOCIATE ID - OWNER'], r))
+    elif r['stream'] == 'cms_snf_owner_individuals':
+        _fi, _mi, _la = (_renorm(r['fields'].get(k)) for k in ('FIRST NAME - OWNER', 'MIDDLE NAME - OWNER', 'LAST NAME - OWNER'))
+        for _n in sorted({f'{_fi} {_la}'.strip(), (f'{_fi} {_mi} {_la}'.strip() if _mi else '')} - {''}):
+            _ownby[r['entity_id']].append((_n, r['fields']['ASSOCIATE ID - OWNER'], r))
+_ll_match, _own_match = collections.defaultdict(dict), collections.defaultdict(dict)   # record_id -> {associate id: name}
+_match_by = collections.Counter()
+for r in _ll_in:
+    for col, fld in (('holder', 'interest_holder_as_filed'), ('org', 'related_org_as_filed')):
+        nm = r['fields'][fld]
+        if not nm.strip(): continue
+        hits = [(aid, orc) for n, aid, orc in _ownby[r['entity_id']] if n == _renorm(nm)]
+        if hits: _match_by[(r['record_id'], col)] = 1
+        for aid, orc in hits:
+            _ll_match[r['record_id']].setdefault(aid, nm)
+            _own_match[orc['record_id']][aid] = nm
+_re_namehomes = collections.defaultdict(set)
+for r in _ll_in:
+    for fld in ('interest_holder_as_filed', 'related_org_as_filed'):
+        if r['fields'][fld].strip(): _re_namehomes[_renorm(r['fields'][fld])].add(r['entity_id'])
+_re_shared = {n for n, h in _re_namehomes.items() if len(h) > 1}
+def _realestate(r):
+    if r['entity_id'] not in _roster_ids: return []
+    out = []
+    k = _re_kind(r)
+    if k == 'building_capital': out.append(('ccn', r['entity_id'], r['entity_id'], '', 'official_id', None))
+    if k == 'landlord':
+        out.append(('ccn', r['entity_id'], r['entity_id'], r['fields']['related_org_as_filed'], 'official_id', None))
+        for aid, nm in sorted(_ll_match.get(r['record_id'], {}).items()):
+            out.append(('cms_pecos_associate_id_owner', aid, r['entity_id'], nm, 'official_id', None))
+        _seen = set()
+        for fld in ('interest_holder_as_filed', 'related_org_as_filed'):
+            nm = r['fields'][fld]
+            if nm.strip() and _renorm(nm) in _re_shared and _renorm(nm) not in _seen:
+                _seen.add(_renorm(nm)); out.append(('landlord_name', nm, r['entity_id'], nm, 'shared_detail_not_identity', 'name_only'))
+    for aid, nm in sorted(_own_match.get(r['record_id'], {}).items()):
+        out.append(('cms_pecos_associate_id_owner', aid, r['entity_id'], nm, 'official_id', None))
+    return out
+# regulator deadlines spine (v26): key ccn, entity the home; public (official dates as published)
+_RD_STREAMS = ('cms_standard_survey_interval', 'cms_standard_survey_open')
+def _rdl(r):
+    if r['stream'] not in _RD_STREAMS or r['entity_id'] not in _roster_ids: return []
+    return [('ccn', r['entity_id'], r['entity_id'], '', 'official_id', None)]
+# money & influence spine (v26; prism explorer-money-influence-spine 0.1, 5e7abf7). v29: each row takes its label and visibility from its
+# name-and-address match record (built above); the match records and the personal-donation leads get rows of their own.
+def _mil(r):
+    f_ = r['fields']
+    if r['stream'] == 'name_address_link_match':
+        return [(f_['key_system'], f_['key_value'], r['entity_id'], f_['name_as_source_lists'], f_['label'], f_['visibility_reason'])] if f_['spine_id'] == 'money_influence' else []
+    if r['stream'] == 'owner_person_donation_lead':
+        return [('cms_pecos_associate_id_owner', f_['cms_associate_id_owner'], _stem(f_['tie_ccn']), f_['contributor_name_as_listed'], f_['label'], f_['visibility_reason'])]
+    if not _mi_in(r): return []
+    out = []
+    for nd_ in [x for x in (f_.get('cms_nodes') or '').split(';') if x]:
+        kind_, _, val_ = nd_.partition(':')
+        for c_ in sorted(set(_wac(f_['wa_ccns'])) & _roster_ids):
+            m_ = _lm_by_src[(r['record_id'], _MI_KS[kind_], val_, c_)]['fields']
+            out.append((_MI_KS[kind_], val_, c_, f_.get('name_as_source_lists', ''), m_['label'], m_['visibility_reason']))
+    return out
+# related parties spine (v29; prism explorer-related-parties-spine 0.1, 28b55ef): one public row per A-8-1 Part B line at a roster home, keyed by the filing home's CCN
+def _rpl(r):
+    if r['stream'] != 'hcris_a81_related_party_as_filed' or r['entity_id'] not in _roster_ids: return []
+    return [('ccn', r['entity_id'], r['entity_id'], r['fields']['related_org_as_filed'], 'official_id', None)]
 _parts = slice_parts(f'Elder care, {STATE}, CMS release 2026-11-01', len(prov), 'homes', records, data['findings'], data['quotes'], data['entities'],
                      ('cms_snf_owners', 'cms_snf_owner_individuals'), name_only=_n990, domain='elder_care', jurisdiction=STATE,
-                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl}] + ([{'spine_id': 'prescriber', 'links': _presc}] if WA_ONLY else []) + [{'spine_id': 'money', 'links': _money}],
+                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl}] + ([{'spine_id': 'prescriber', 'links': _presc}] if WA_ONLY else []) + [{'spine_id': 'money', 'links': _money}, {'spine_id': 'real_estate', 'links': _realestate}, {'spine_id': 'regulator_deadlines', 'links': _rdl}] + ([{'spine_id': 'money_influence', 'links': _mil}] if WA_ONLY else []) + [{'spine_id': 'related_parties', 'links': _rpl}],
                      populations={'exclusions': {'population_total': len(_npis_held), 'population_unit': 'npis', 'population_ids': _npis_held}}
                                  | ({'prescriber': {'population_total': len(prov), 'population_unit': 'homes',
                                                     'prescribers': [{'npi': n, 'name_as_listed': nm} for n, nm in sorted({(r['fields']['prescriber_npi'], r['fields']['prescriber_name']) for r in presc})]}} if WA_ONLY else {})
                                  | {'money': {'population_total': len(prov), 'population_unit': 'homes', 'streams': list(_MONEY_STREAMS),
-                                              'reading': 'No money record here means not in these sources, not that no public money is paid. A cost report is what the home reported to CMS, not a payment record. Amounts are shown only as each source lists them.',
-                                              'not_held': ['federal grants and contracts (UEI join not held)', 'Medicaid payments by provider (records request drafted, not sent)', 'Medicare fee-for-service payments by facility (not published per facility as payments)'] + ([] if WA_ONLY else ['state Medicaid daily rates (Washington only so far)'])}},
+                                              'reading': 'No money record here means not in these sources, not that no public money is paid. A cost report is what the home reported to CMS, not a payment record. The Medicare payments record (cms_pac_puf_snf) is fiscal year 2024, Original Medicare (fee-for-service) claims, as CMS\'s file lists: not Medicare Advantage, not Medicaid, and a different record from the cost report beside it. Amounts are shown only as each source lists them.',
+                                              'cms_pac_puf_snf': {'homes_with_row': len(pac), 'not_in_this_file': _pac_missing, 'reading': 'not in this file', 'suppression_mark': 'an asterisk is CMS\'s mark for ten or fewer beneficiaries; it is kept as an asterisk'},
+                                              'not_held': ['federal grants and contracts (UEI join not held)', 'Medicaid payments by provider (records request drafted, not sent)', 'Medicare Advantage payments by facility (not published)'] + ([] if WA_ONLY else ['state Medicaid daily rates (Washington only so far)'])}}
+                                 | {'real_estate': {'population_total': len(prov), 'population_unit': 'homes', 'streams': ['hcris_a81_landlord_as_filed', 'atlas_hcris_a81_cost', 'cms_snf_owners', 'cms_snf_owner_individuals'],
+                                                    'rules': {'landlord': 'Part B type_of_business, trimmed and uppercased, exactly one of: ' + ', '.join(sorted(_LANDLORD)), 'building_capital': 'Part A cost_center exactly CAP REL COSTS - BLDGS & FIXTURES', 'same_home_match': 'interest holder or related organization, normalized (uppercase, runs of characters other than A-Z and 0-9 to one space, trimmed), equals an owner CMS lists for the same CCN (organization name, or first last / first middle last)'},
+                                                    'reading': 'As each home reported it to CMS on its FY2024 cost report (Worksheet A-8-1): a related-party landlord and the person or entity holding the interest, named as filed, or building costs paid to a related organization. It does not show who owns the building. A same-home match means the same name appears as this home\'s landlord (or the landlord\'s interest holder) in its cost report and as an owner of this home in CMS\'s owner file; the owner\'s CMS associate ID follows that owner to every home it is listed at. Two different homes are never joined because a name matches. Amounts stay in each record as reported, never added up.',
+                                                    'not_held': ['county parcel, deed owner, assessed value, mortgage or REIT holder (no assessor or recorder file held; parcels join later on county + APN + normalized address)', 'state business registry and registered agent (not held)', 'leases of homes outside Medicare certification']}}
+                                 | {'regulator_deadlines': {'population_total': len(prov), 'population_unit': 'homes', 'streams': list(_RD_STREAMS),
+                                                            'rules': {'kind': 'Type of Survey exactly Health Standard', 'exceeded': 'the later date is after the earlier date plus 15 calendar months (same day of month; if that month is shorter, its last day); equal to the limit is within it', 'open': "latest Health Standard date plus 15 months before the file's processing date 2026-11-01, with no later standard survey in the file"},
+                                                            'reading': "42 CFR 488.308(a): the State survey agency must survey each nursing home within 15 months of the last day of its previous standard survey. Each record is a pair of consecutive standard survey dates from CMS's own file, or a home whose latest one plus 15 months passed before the file was processed. The duty is the survey agency's, not the home's. The statewide average shown is computed here from CMS's dates, not CMS's fiscal-year figure under 488.308(d).",
+                                                            'not_held': ["whether CMS's Survey Date is a survey's first or last day", 'standard surveys older than the last three cycles in the file', 'complaint investigation timeframes (State Operations Manual chapter 5; not held)']}}
+                                 | ({'money_influence': {'population_total': len(prov), 'population_unit': 'homes', 'streams': ['atlas_org_name_match', 'atlas_money_v3', 'name_address_link_match', 'owner_person_donation_lead'],
+                                                         'rules': {'political_money': 'FEC rows whose contributor is not a bank (no TRUIST or U.S. BANK name) and whose line is not 13, 14, 15 or 19A', 'public': "a row is public only where the name is equal and the address is equal too: street and 5-digit ZIP as written, a PO box number and ZIP, or the street after postal standardizing (Prism link key V02, V02b); its label is name_and_address_as_listed, never official_id; every other row is admin, shared detail, not identity", 'match_record': 'each name link has one name_address_link_match record carrying both names and both addresses as listed, so the comparison can be redone from the record alone', 'personal_leads': 'owner_person_donation_lead rows are contributions filed under the name of a person CMS lists, carried only where Atlas found an employer, street or ZIP in common; a shared name is not the same person', 'key': 'the CMS node the name matched: associate, enrollment or affiliation ID as CMS lists it', 'line_12': 'memo or joint-fundraising attribution entries, shown as FEC lists them, never added to another amount'},
+                                                         'reading': "Records of political giving and lobbying filed under the name of an organization in a home's ownership stack, as FEC and the Washington Public Disclosure Commission list them. A match means the same name (and, where public, the same street and ZIP) appears in both filings; it is not proof of the same legal entity. A lawful contribution is a record, not wrongdoing. Amounts stay in each record as filed, never added up or ranked. A contribution filed under a person's name is a lead by name, never an identification.",
+                                                         'not_held': ['personal contributions with nothing but a name in common (counted, not carried)', 'the street on FEC records', 'state campaign finance outside Washington', 'lobbying disclosures under the federal LDA (not pulled)']}} if WA_ONLY else {})
+                                 | {'related_parties': {'population_total': len(prov), 'population_unit': 'homes', 'streams': ['hcris_a81_related_party_as_filed'],
+                                                        'rules': {'row': 'one row per line the home filed on Worksheet A-8-1 Part B', 'key': "the filing home's CCN, which is also the row's entity", 'name': 'the related organization exactly as filed; blank stays blank', 'never': 'no row joins two homes by a name'},
+                                                        'reading': 'Related organizations and interest holders as each home named them on its own FY2024 Medicare cost report. A related party is a disclosure the form asks for, not a finding. The same name at two homes is not shown as one organization here.',
+                                                        'not_held': ['related parties of homes that filed no FY2024 cost report', 'the ownership percentage behind a blank cell']}},
                      extra_index={'facility_entity_ids': sorted(_roster_ids), 'format_version': FORMAT_VERSION, 'supersedes': (sys.argv[3] if len(sys.argv) > 3 else None), 'totals': totals,
                                   'gaps': [{k: g[k] for k in ('gap_id', 'gap_type', 'required_item', 'blocks')} for g in data['gaps']]})
 _spall, _rsall = _parts['data/spine.json'], _parts['data/records_spine.json']
@@ -1319,7 +1756,7 @@ _sp = [x for x in _spall if x['spine_id'] == 'ownership']
 _rs = [x for x in _rsall if x['record_id'] in {y['record_id'] for y in _sp}]
 _ow = [x for x in _sp if x['key_system'] == 'cms_pecos_associate_id_owner']
 _rx = {r['record_id']: r for r in records}
-totals.append(total('T66', 'Explorer pieces: spine rows total / owner rows (cms_pecos_associate_id_owner) from organizations / from people / EIN rows by exact name (admin, name_only) / records_spine rows / records_spine admin / findings public / findings admin / quotes public / quotes admin (ocr_only)',
+totals.append(total('T66', 'Explorer pieces, ownership spine: spine rows total / owner rows (cms_pecos_associate_id_owner) from organizations / from people / EIN rows (990 filings by exact name: one row to the filing and one to its name-and-address match record) / records_spine rows / records_spine admin / findings public / findings admin / quotes public / quotes admin (ocr_only)',
     [len(_sp), sum(1 for x in _ow if _rx[x['record_id']]['stream'] == 'cms_snf_owners'), sum(1 for x in _ow if _rx[x['record_id']]['stream'] == 'cms_snf_owner_individuals'), sum(1 for x in _sp if x['key_system'] == 'ein'),
      len(_rs), sum(1 for x in _rs if x['visibility'] == 'admin'), sum(1 for f in data['findings'] if f['visibility'] == 'public'), sum(1 for f in data['findings'] if f['visibility'] == 'admin'),
      sum(1 for q in data['quotes'] if q['visibility'] == 'public'), sum(1 for q in data['quotes'] if q['visibility'] == 'admin')],
@@ -1345,6 +1782,84 @@ totals.append(total('T70', 'Money spine (key_system ccn, key = the home\'s CCN a
      len(_ms('atlas_hcris_a81_total')), len({x['entity_id'] for x in _ms('atlas_hcris_a81_total')}), len(_money_out), len(prov)],
     'as listed', 'pointers only: amounts stay in each record exactly as the source lists them, never multiplied or summed; a cost report is what the home reported to CMS, not a payment record; no record here means not in these sources', 'dshs' if WA_ONLY else 'hc_rep'))
 
+_re = [x for x in _spall if x['spine_id'] == 'real_estate']
+_rel = [x for x in _re if x['key_system'] == 'ccn' and _rx[x['record_id']]['stream'] == 'hcris_a81_landlord_as_filed']
+_rec = [x for x in _re if _rx[x['record_id']]['stream'] == 'atlas_hcris_a81_cost']
+_rem = [x for x in _re if x['key_system'] == 'cms_pecos_associate_id_owner']
+_reml = [x for x in _rem if _rx[x['record_id']]['stream'] == 'hcris_a81_landlord_as_filed']
+_rmids = {x['key_value'] for x in _rem}
+_ll_m = [r for r in _ll_in if r['record_id'] in _ll_match]
+totals.append(total('T72', 'Real estate spine (HCRIS FY2024 Worksheet A-8-1 as each home filed it; names as filed): landlord rows at roster homes / roster homes with one / building-capital rows at roster homes / roster homes with one / roster homes with either / landlord rows naming the related organization / naming an interest holder / distinct names (normalized) / landlord names withheld / landlord rows matching an owner CMS lists for the same home / homes with such a row / matched by interest holder / matched by related organization / distinct CMS associate IDs matched / roster homes where those associate IDs are listed / landlord-side match rows / owner-side match rows / names filed at two or more roster homes / admin name-only rows / A-8-1 CCNs outside the roster with a matching row / homes in the roster',
+    [len(_rel), len({x['entity_id'] for x in _rel}), len(_rec), len({x['entity_id'] for x in _rec}), len({x['entity_id'] for x in _rel + _rec}),
+     sum(1 for r in _ll_in if r['fields']['related_org_as_filed'].strip()), sum(1 for r in _ll_in if r['fields']['interest_holder_as_filed'].strip()), len(_re_namehomes),
+     sum(1 for x in _rel if 'withheld' in (x['name_as_listed'] or '').lower()),
+     len(_ll_m), len({r['entity_id'] for r in _ll_m}), sum(1 for r in _ll_m if _match_by.get((r['record_id'], 'holder'))), sum(1 for r in _ll_m if _match_by.get((r['record_id'], 'org'))),
+     len(_rmids), len({r['entity_id'] for r in records if r['stream'] in ('cms_snf_owners', 'cms_snf_owner_individuals') and r['fields'].get('ASSOCIATE ID - OWNER') in _rmids}),
+     len(_reml), len(_rem) - len(_reml), len(_re_shared), sum(1 for x in _re if x['label'] == 'shared_detail_not_identity'), len(_re_out), len(prov)],
+    'as listed', 'reported to CMS by the home itself, mostly settled without audit; names exactly as filed (HCRIS cuts some at 36 characters); it does not show who owns the building; no parcel or deed file is held; amounts stay in each record as reported, never added up; two different homes are never joined by a matching name', 'hcris_raw'))
+
+_rdp = [x for x in _spall if x['spine_id'] == 'regulator_deadlines']
+_rdi = [r for r in rd_int if r['entity_id'] in _roster_ids]; _rdo = [r for r in rd_open if r['entity_id'] in _roster_ids]
+_rdn = collections.Counter(len(_rdd[c]) for c in _roster_ids if _rdd.get(c))
+_rdx = [r for r in _rdi if r['fields']['reading'].startswith('later')]
+totals.append(total('T73', 'Regulator deadlines spine (42 CFR 488.308, CMS Inspection Dates file processed 2026-11-01, Health Standard rows only): roster homes with Health Standard dates / with three / with two / with one / consecutive-pair interval records / intervals later than the 15 months 488.308(a) allows / homes with such an interval / homes whose latest standard survey plus 15 months is before 2026-11-01 with no later one in the file / roster homes / statewide average computed here, days / same in months of 30.4375 days / homes in that average',
+    [sum(1 for c in _roster_ids if _rdd.get(c)), _rdn[3], _rdn[2], _rdn[1], len(_rdi), len(_rdx), len({r['entity_id'] for r in _rdx}), len(_rdo), len(prov),
+     round(sum(rd_gap) / len(rd_gap), 1) if rd_gap else 'none', round(sum(rd_gap) / len(rd_gap) / 30.4375, 1) if rd_gap else 'none', len(rd_gap)],
+    'as listed', "computed here from CMS's own dates; the duty is the State survey agency's, not the home's; the average is not CMS's fiscal-year 488.308(d) figure; CMS's file does not say whether a Survey Date is a survey's first or last day", 'sd'))
+if len(_rdp) != len(_rdi) + len(_rdo): flags.append('regulator_deadlines_spine_rows_differ')
+if WA_ONLY:
+    _mipall = [x for x in _spall if x['spine_id'] == 'money_influence']
+    _mip = [x for x in _mipall if _rx[x['record_id']]['stream'] in ('atlas_org_name_match', 'atlas_money_v3')]   # T74 counts the rows that point at the FEC and PDC records themselves
+    _mrec = [r for r in records if _mi_in(r)]
+    _f2 = [r for r in _mrec if r['stream'] == 'atlas_org_name_match']; _f3 = [r for r in _mrec if r['stream'] == 'atlas_money_v3' and r['fields']['source'] == 'fec.gov']
+    _pc = [r for r in _mrec if r['stream'] == 'atlas_money_v3' and r['fields'].get('dataset') == 'contributions']
+    _pl = [r for r in _mrec if r['stream'] == 'atlas_money_v3' and r['fields'].get('dataset') in ('lobby_employer_summary', 'lobby_agent_employers')]
+    _hh = lambda R: len({c for r in R for c in set(_wac(r['fields']['wa_ccns'])) & _roster_ids})
+    _pub = [r for r in _f2 if _mi_pub(r)]
+    _nbank = sum(1 for r in records if r['stream'] in ('atlas_org_name_match', 'atlas_money_v3') and r['fields'].get('source') == 'fec.gov' and _mi_bank(r))
+    totals.append(total('T74', 'Money & influence spine (FEC and WA PDC records of WA ownership-stack organizations; key = the matched CMS node; entity = each roster CCN the node reaches): FEC political rows by stack name / public (name + street and ZIP) / admin / FEC rows by listed variant (admin) / PDC contribution rows / by stack name / by listed variant / PDC lobbying rows / employer summaries / lobbying firms / roster homes reached by public rows / by all spine rows / by FEC rows / bank rows left out / spine rows pointing at the FEC and PDC records themselves / of those public (name + street and ZIP) / admin (name only) / included records reaching no roster home / homes in the roster',
+        [len(_f2), len(_pub), len(_f2) - len(_pub), len(_f3), len(_pc), sum(1 for r in _pc if r['fields']['match_basis'] == 'exact_name'), sum(1 for r in _pc if r['fields']['match_basis'] != 'exact_name'),
+         len(_pl), sum(1 for r in _pl if r['fields']['dataset'] == 'lobby_employer_summary'), sum(1 for r in _pl if r['fields']['dataset'] == 'lobby_agent_employers'),
+         len({x['entity_id'] for x in _mip if x['visibility'] == 'public'}), len({x['entity_id'] for x in _mip}), _hh(_f2 + _f3), _nbank, len(_mip), sum(1 for x in _mip if x['visibility'] == 'public'), sum(1 for x in _mip if x['visibility'] == 'admin'),
+         sum(1 for r in _mrec if not set(_wac(r['fields']['wa_ccns'])) & _roster_ids), len(prov)],
+        'as listed', 'pointers only; no amount is added, compared or ranked; a name match is shared detail, not identity; banks paying interest and FEC lines 13, 14, 15 and 19A (loans, offsets, refunds, interest) are left out of the spine but stay in the records', 'mi'))
+
+totals.append(total('T75', 'Medicare payments stream (cms_pac_puf_snf; CMS Post-Acute Care Utilization file, fiscal year 2024, Original Medicare (fee-for-service) claims; joined by CCN exactly): homes in the roster / roster homes with a PROVIDER row / roster homes not in this file / the file\'s PROVIDER rows for ' + STATE + ' / of those, CCNs outside the roster (no record) / roster rows with CMS\'s suppression mark in a carried field',
+    [len(prov), len(pac), len(_pac_missing), len(_pac_state_rows), sum(1 for c_ in _pac_state_rows if c_ not in _pac_ros), sum(1 for r in pac if any(r['fields'][k_].strip() in ('*', '') for k_ in PAC_FIELDS))],
+    'as listed', 'each amount stays in its record exactly as CMS lists it; nothing is added across homes, owners or chains, or set against a cost report or a Medicaid rate; not in this file is not zero; this is not Medicare Advantage and not Medicaid', 'pac'))
+_rpa = {x['record_id']: x for x in _rp_atlas}
+_wh = [r for r in related_parties if r['entity_id'] in _roster_ids and 'withheld' in (_rpa[r['fields']['atlas_record_id']]['fields'].get('related_org_name_status') or '')]
+_rpin = [r for r in related_parties if r['entity_id'] in _roster_ids]
+totals.append(total('T76', 'Related parties as each home filed them (HCRIS FY2024 Worksheet A-8-1 Part B, names as filed): rows at roster homes / roster homes with one / rows naming an interest holder / rows naming a related organization / rows naming neither / rows Atlas marked withheld / of those with the related organization named here / of those with an interest holder named here',
+    [len(_rpin), len({r['entity_id'] for r in _rpin}), sum(1 for r in _rpin if r['fields']['interest_holder_as_filed'].strip()), sum(1 for r in _rpin if r['fields']['related_org_as_filed'].strip()),
+     sum(1 for r in _rpin if not r['fields']['interest_holder_as_filed'].strip() and not r['fields']['related_org_as_filed'].strip()), len(_wh), sum(1 for r in _wh if r['fields']['related_org_as_filed'].strip()), sum(1 for r in _wh if r['fields']['interest_holder_as_filed'].strip())],
+    'as listed', "each name is what the home wrote on its own cost report, kept as filed; a related party is a disclosure the form asks for, not a finding; joined to the home by CCN only", 'hcris_raw'))
+totals.append(total('T77', f'People CMS lists at {STATE} homes checked by name against the HHS OIG exclusion list (current exclusions; shared name = lead, not identity): people (CMS associate IDs) / with a first and last name / name-lead rows / people with a lead / rows where the list gives {STATE} / rows where a middle name could be compared',
+    [len(_ppl), sum(1 for r in _ppl.values() if _nn(r['fields'].get('LAST NAME - OWNER')) and _nn(r['fields'].get('FIRST NAME - OWNER'))), len(leie_leads), len({r['fields']['cms_associate_id_owner'] for r in leie_leads}),
+     sum(1 for r in leie_leads if r['fields']['list_state'] == STATE), sum(1 for r in leie_leads if r['fields']['middle_name_compared'])],
+    'as listed', 'same last and first name, middle initials not in conflict; a shared name is not the same person and is never counted as an exclusion; held for the admin and agency view until an official ID ties it', 'leie_csv'))
+if WA_ONLY:
+    _srow = [x for x in _spall if _rx[x['record_id']]['stream'] in ('atlas_org_name_match', 'atlas_money_v3', 'atlas_990')]
+    _v28pub = sum(1 for x in _srow if _rx[x['record_id']]['stream'] == 'atlas_org_name_match' and _mi_pub(_rx[x['record_id']]))
+    _lmp = [r for r in link_matches if r['fields']['visibility'] == 'public']
+    totals.append(total('T78', "Name-plus-address check of every name-matched organization record (Alexander 2026-12-21 09:19 UTC, and 12:15 UTC 'Yes, standardize streets'; as written = street and 5-digit ZIP equal after uppercase and punctuation-to-space, or PO box number and ZIP equal; standardized = Prism link key v0.4 rule V02b): WA PDC and lobbying records / public as written / public after postal standardizing / name only / only the lobbying firm's address listed / no address at the source / 990 filings / public as written (IRS master-file address) / public after standardizing / name only / FEC organization records on the spine / of those public (Atlas's street-and-ZIP note; the FEC street is not held) / spine rows moved from admin to public / spine rows staying admin, name only / match records / public / admin / public match records that rest on a standardized street",
+        [sum(_t78rec.values()), _t78rec['street_and_zip'] + _t78rec['po_box_and_zip'], _t78rec['street_and_zip_standardized'], _t78rec['name_only'], _t78rec['firm'], _t78rec['none'],
+         sum(_t78n9.values()), _t78n9['street_and_zip'] + _t78n9['po_box_and_zip'], _t78n9['street_and_zip_standardized'], _t78n9['name_only'],
+         len(_f2), len(_pub), sum(1 for x in _srow if x['visibility'] == 'public') - _v28pub, sum(1 for x in _srow if x['visibility'] == 'admin'),
+         len(link_matches), len(_lmp), len(link_matches) - len(_lmp), sum(1 for r in _lmp if r['fields']['also_shared'] == 'street_and_zip_standardized')],
+        'as listed', 'a name is never standardized; a ZIP alone, a city and state, or an employer name is not an address; each match record carries both names and both addresses as listed so the comparison can be redone from the record; public rows say name_and_address_as_listed, never official_id', 'mi4'))
+    _dlp = [r for r in donation_leads if r['fields']['visibility'] == 'public']
+    _tk = collections.Counter(r['fields']['atlas_tie_kind'] for r in donation_leads)
+    totals.append(total('T79', 'Political contributions filed under the name of a person CMS lists at a WA home (shared name = lead, not identity; only rows with a tie are carried): WA PDC name-match rows read / carried / FEC name-match rows read (2022-2026 cycles) / carried / lead records / people (CMS associate IDs) / homes / rows public (contributor street and ZIP equal an address CMS lists for a home or owner organization the person is listed on) / of those after postal standardizing / people on public rows / rows Atlas tied by employer equal to a CMS organization name / employer contains / ZIP only (4 of them public by the standardized street) / name-only rows counted and not carried / lead spine rows',
+        [len(_pd_all), _pd_carried, _fec_read, len(_pd_fec), len(donation_leads), len({r['fields']['cms_associate_id_owner'] for r in donation_leads}), len({_stem(r['fields']['tie_ccn']) for r in donation_leads}),
+         len(_dlp), sum(1 for r in _dlp if r['fields']['also_shared'] == 'street_and_zip_standardized'), len({r['fields']['cms_associate_id_owner'] for r in _dlp}),
+         _tk['employer_equals'], _tk['employer_contains'], _tk['zip_only'], _pd_not_carried, sum(1 for x in _mipall if _rx[x['record_id']]['stream'] == 'owner_person_donation_lead')],
+        'as listed', 'a shared name is not the same person; an employer or ZIP in common is a lead, not an address match; no amount is added per person; a contributor street is carried only where it equals an address CMS lists', 'pd_pdc'))
+_rpsp = [x for x in _spall if x['spine_id'] == 'related_parties']
+totals.append(total('T80', "Related parties spine (spine_id related_parties; HCRIS FY2024 Worksheet A-8-1 Part B, one row per line the home filed; key_system ccn, key = entity = the filing home's CCN; public, a name printed in the home's own record): spine rows / roster homes with a row / rows whose name_as_listed (the related organization as filed) is not blank / rows whose record names an interest holder / public rows / rows in the stream at a CCN outside the roster (no spine row) / homes in the roster",
+    [len(_rpsp), len({x['entity_id'] for x in _rpsp}), sum(1 for x in _rpsp if x['name_as_listed'].strip()), sum(1 for x in _rpsp if _rx[x['record_id']]['fields']['interest_holder_as_filed'].strip()),
+     sum(1 for x in _rpsp if x['visibility'] == 'public'), sum(1 for r in related_parties if r['entity_id'] not in _roster_ids), len(prov)],
+    'as listed', "each name is what the home wrote on its own cost report; joined to the home by CCN only; never joined across homes by name", 'hcris_raw'))
 totals.append(total('T71', 'Explorer cut for Prism: data/explorer_index.json.gz rows / facility_entity_ids / entities / data/records_spine.json.gz records (both gz files in SHA256SUMS; rows equal spine.json; records equal records_spine.json)',
     [len(_spall), len(_roster_ids), len(_parts['data/slim_index.json']['entities']), len(_rsall)], 'as listed', 'compressed copies of the sealed explorer files, for the explorer to load; nothing new in them', 'own'))
 
@@ -1448,7 +1963,110 @@ def r04():
     for d in sorted(documents, key=lambda d: d['doc_id']):
         L.append(f"- {d['file_name']} ({d['doc_type']}, {d['release']}), sha256 {d['doc_id']}. [D:{S(d['doc_id'])}]")
     return L
-reports = {'report/01-record.md': r01(), 'report/02-findings.md': r02(), 'report/03-gaps-and-conflicts.md': r03(),
+def r00():
+    """Synopsis (Alexander 2026-12-20: every vertical lane carries an easily readable synopsis at the front). Sealed totals and findings only; every fact line cited; candidates keep their missing piece on the same line."""
+    TT = {t['id']: t for t in totals}; V = lambda i: TT[i]['value']; D = lambda *ids: ' '.join(dict.fromkeys(f"[D:{S(TT[i]['doc_id'])}]" for i in ids if i in TT))
+    FD = {f['definition_id']: f for f in findings}; FC = lambda d: f"[F:{S(FD[d]['finding_id'])}]"
+    pc = lambda a, b: f'{round(100 * a / b)}%' if b else ''
+    def den(d, rx):
+        m = re.search(rx, FD[d]['statement']); return m.group(1) if m else 'none'
+    MISS = {'atlas.inversion.immediate_jeopardy_still_certified': 'no public field shows a temporary manager, or a termination imposed and later lifted',
+            'atlas.inversion.repeat_grouping_then_lower_fine': "the file gives total fines, not per-day amounts, and CMS's deficiency category only stands in for the law's grouping",
+            'atlas.inversion.standard_survey_gap_over_15_months': "CMS gives one date per survey, while the law counts from the survey's last day",
+            'atlas.inversion.standard_survey_overdue': 'CMS gives one date per survey, and a later survey may not be in this release',
+            'export.staffing.rn_under_8_hours_with_residents': 'RN waivers are not in public files, and 8 hours in total may not be 8 in a row'}
+    lab = lambda d: '' if FD[d]['status'] == 'found' else f" (candidate: {MISS.get(d, 'a field the law needs is not in public files')})"
+    N = V('T01')
+    def wk():
+        d = 'export.staffing.weekend_hours_lower'; n, m = FD[d]['count'], den(d, r' of (\d+) homes that filed')
+        return f'all {n}' if str(n) == str(m) else f'{n} of {m}'
+    pub = sorted({r['stream'] for r in records if not r['stream'].startswith('atlas_')})
+    L = [f'# 00. Synopsis: {STATE_NAME} nursing homes, what public records show', '',
+         f'_Scope: all {N} federally certified nursing homes in {STATE_NAME}. Sources: {len(pub)} public ' + ('federal and Washington state' if WA_ONLY else 'federal') + ' record streams, CMS release 2026-11-01. Method: official records laid side by side on official IDs; facts only, nothing added and nothing put in order._', '',
+         '## At a glance', '']
+    L.append(f"- {pc(V('T06'), N)} of homes ({V('T06')} of {N}) were cited for actual harm to a resident or worse: {V('T05'):,} citations, {V('T07')} of them immediate jeopardy, where a resident's life or safety was in immediate danger. {D('T05', 'T06', 'T07')}")
+    da = 'atlas.first_count.abuse_and_failure_to_report_same_survey'
+    if da in FD: L.append(f"- {FD[da]['count']} homes were cited for abuse and for failing to report it, on the same inspection. {FC(da)}")
+    if 'export.staffing.weekend_hours_lower' in FD: L.append(f"- {wk()[0].upper() + wk()[1:]} homes that filed payroll hours staffed fewer nurse hours per resident on weekends than on weekdays. {FC('export.staffing.weekend_hours_lower')}")
+    t55 = V('T55') if 'T55' in TT else None
+    L.append(f"- ${V('T08'):,} in federal fines over about three years" + (f", beside ${t55[5]:,} the homes reported to CMS as paid to their own related companies and home offices in one year" if t55 and t55[4] else '') + f". {D('T08', 'T55')}")
+    L += ['', '## 1. Harm and abuse', '']
+    v = V('T53'); L.append(f"- Harm with no penalty on record: of the {v[0]} homes cited for harm, {v[1]} have no federal fine or payment denial on record at all; for {v[2]} of them, the harm citation falls inside the years the penalty file covers. {D('T53')}")
+    if 'T11' in TT and 'atlas.first_count.abuse_graded_no_actual_harm' in FD:
+        L.append(f"- Abuse graded \"no actual harm\": of {V('T10')} abuse citations, CMS graded {V('T11')} ({pc(V('T11'), V('T10'))}) as no actual harm, at {FD['atlas.first_count.abuse_graded_no_actual_harm']['count']} homes. {D('T10', 'T11')}")
+    if da in FD and 'T27' in TT:
+        L.append(f"- Abuse and failure to report, together: {V('T27')} inspections at {FD[da]['count']} homes cited both. The citation shows that reporting was cited; when the suspicion arose is not in the file, so the reporting clock itself can't be measured. {D('T27')} {FC(da)}")
+    elif da in FD:
+        L.append(f"- Abuse and failure to report, together: {FD[da]['count']} homes. The citation shows that reporting was cited; when the suspicion arose is not in the file. {FC(da)}")
+    L += ['', '## 2. Staffing', '']
+    if 'export.staffing.weekend_hours_lower' in FD: L.append(f"- Weekends: {wk()} homes that filed daily payroll hours (April to June 2026) had fewer nurse hours per resident on weekends. {FC('export.staffing.weekend_hours_lower')}")
+    d = 'export.staffing.rn_under_8_hours_with_residents'
+    if d in FD: L.append(f"- Days under 8 registered-nurse hours: federal rules call for a registered nurse on duty 8 hours a day; on {den(d, r'PBJ shows (\d+) days')} days at {FD[d]['count']} homes, residents were present with fewer{lab(d)}. {FC(d)}")
+    d = 'export.staffing.below_case_mix_expected'
+    if d in FD: L.append(f"- Below CMS's own expected hours: {FD[d]['count']} of {den(d, r' of (\d+) homes report')} homes reported fewer nurse hours than CMS's figure for their residents' needs. {FC(d)}")
+    L += ['', '## 3. Enforcement and oversight', '']
+    for d, txt in (('atlas.inversion.immediate_jeopardy_still_certified', 'homes cited for immediate jeopardy are still certified; the rule is termination within 23 days or a temporary manager'),
+                   ('atlas.inversion.high_performing_icon_with_harm', "homes carry CMS's \"High Performing\" icon while a harm-level citation is on file"),
+                   ('atlas.inversion.repeat_grouping_then_lower_fine', 'homes were cited in the same category on two standard surveys in a row and fined less the second time'),
+                   ('atlas.inversion.standard_survey_gap_over_15_months', 'homes went more than 15 months between their last two standard inspections'),
+                   ('atlas.inversion.standard_survey_overdue', 'homes are overdue for a standard inspection as of this release'),
+                   ('atlas.inversion.citation_without_plan_of_correction', 'homes have a citation CMS lists as having no plan of correction')):
+        if d in FD: L.append(f"- {FD[d]['count']} {txt}{lab(d)}. {FC(d)}")
+    L += ['', '## 4. Ownership and money', '']
+    if 'T52' in TT:
+        v = V('T52'); L.append(f"- Chains: {v[0]} of {v[1]} homes ({pc(v[0], v[1])}) belong to a CMS-listed chain; they hold {v[2]} of {v[3]} harm-level citations ({pc(v[2], v[3])}) and ${v[4]:,} of ${v[5]:,} in fines ({pc(v[4], v[5])}), roughly in proportion. {D('T52')}")
+    if 'T65' in TT: L.append(f"- Who owns them: CMS names {V('T65')[1]:,} people as owners, officers or controllers of {V('T65')[2]} homes; they are named in the readable view as CMS lists them. {D('T65')}")
+    if t55 and t55[4]: L.append(f"- Related companies: {t55[4]} cost reports list ${t55[5]:,} paid to related organizations and home offices (reported by the homes, allowed at cost; median ${t55[6]:,.0f}). {D('T55')}")
+    if 'T57' in TT:
+        v = V('T57'); L.append(f"- Private equity and REITs, self-declared in CMS's owner file (the flags may be under-reported): {v[0]} homes declare a private-equity owner ({v[1]} of them have a harm-level citation); {v[2]} declare a REIT owner ({v[3]} with harm). {D('T57')}")
+    if 'T72' in TT and (V('T72')[1] or V('T72')[3]):
+        v = V('T72'); L.append(f"- Buildings: on their FY2024 cost reports, {v[1]} homes reported to CMS a related-party landlord and {v[3]} reported building costs paid to a related organization ({v[4]} homes either way). In {v[10]} homes the same name appears as the home's landlord (or the landlord's interest holder) in its cost report and as an owner of that home in CMS's owner file; landlords and interest holders are named as filed. This does not show who owns the building. {D('T72')}")
+    if 'T73' in TT:
+        v = V('T73'); L.append(f"- Inspection deadlines: federal law (42 CFR 488.308(a)) requires the State survey agency to inspect each home within 15 months of its previous standard inspection. In CMS's own dates file, {v[5]} of {v[4]} gaps between consecutive standard inspections were longer than that, at {v[6]} homes, and for {v[7]} homes the 15 months had passed with no later inspection in the file (processed 2026-11-01; the file can lag). The deadline is the agency's, not the home's. {D('T73')}")
+    if 'T74' in TT:
+        v = V('T74'); a = V('T78') if 'T78' in TT else None
+        L.append(f"- Political money and lobbying: {v[0]} federal (FEC) contribution records and {v[4]} Washington (PDC) contribution records, plus {v[7]} lobbying records, are filed under the names of organizations in these homes' ownership stacks. "
+                 + (f"Of the {a[0]:,} Washington records, {a[1] + a[2]:,} also list the same address CMS lists for that organization ({a[1]:,} as written, {a[2]:,} after postal standardizing) and {a[3]:,} share the name only; {v[1]} FEC records share the street and ZIP as well. Rows with the same name and the same address are shown publicly as a name and address match, not an official ID; a name alone stays in the admin and agency edition. " if a else f"{v[1]} FEC records also share the street and ZIP CMS lists, and reach {v[10]} homes. ")
+                 + f"A same-name match is not proof of the same company, and a lawful contribution is not wrongdoing. Amounts are kept as filed, never added up. {D('T74', 'T78')}")
+    if 'T79' in TT:
+        v = V('T79'); L.append(f"- Contributions under a person's name: {v[4]:,} contribution rows are filed under the name of a person CMS lists at these homes and also share an employer, street or ZIP with something CMS lists ({v[5]} people, {v[6]} homes). {v[7]} of them share a street and ZIP with an address CMS lists for a home or owner organization that person is listed on, and are shown as a name and address match, not an official ID. A shared name is not the same person: the other {v[13]:,} rows that share only a name are counted and not carried, and nothing is added up per person. {D('T79')}")
+    if 'T80' in TT:
+        v = V('T80'); L.append(f"- Related parties, searchable: the {v[0]} related-party lines at {v[1]} homes are on a spine of their own in the explorer files, each tied to the home that filed it by its CMS number, as each home filed them on its cost report. The same name at two homes is not joined. {D('T80')}")
+    if 'T75' in TT:
+        v = V('T75'); L.append(f"- Medicare payments: CMS's file of Original Medicare (fee-for-service) claims for fiscal year 2024 has a row for {v[1]} of these {v[0]} homes, giving what Medicare paid each one that year; {v[2]} homes are not in this file, which is not the same as zero. This is not Medicare Advantage and not Medicaid, and it is a different record from the cost report each home files. Each amount is kept per home as CMS lists it, never added up. {D('T75')}")
+    if 'T76' in TT:
+        v = V('T76'); L.append(f"- Names: the people and companies the government's own files name are named here as filed. That covers the owners, officers and controllers CMS lists, and the {v[0]} related-party rows at {v[1]} homes that the homes wrote on their own cost reports ({v[3]} name a related organization, {v[2]} name who holds the interest). A name on a disclosure is not a finding about that person. Residents, families and staff who reported are never named. {D('T76')}")
+    d = 'export.ownership.nonprofit_home_control_org_not_declared_nonprofit'
+    if d in FD: L.append(f"- Nonprofit homes: {FD[d]['statement']} A blank box does not prove for-profit. {FC(d)}")
+    if 'T58' in TT:
+        v = V('T58'); L.append(f"- Special Focus Facilities: {v[0]} home{'' if v[0] == 1 else 's'} in the program and {v[1]} candidate{'' if v[1] == 1 else 's'}, as CMS posts them. {D('T58')}")
+    db = 'atlas.inversion.immediate_jeopardy_still_certified'
+    if da in FD and db in FD:
+        both = sorted({rec_by_id[r]['entity_id'] for r in FD[da]['record_ids']} & {rec_by_id[r]['entity_id'] for r in FD[db]['record_ids']}, key=lambda c: names.get(c, '').lower())
+        if both:
+            g, j, fn, own, city = collections.Counter(), collections.Counter(), collections.Counter(), {}, {}
+            for r in records:
+                c = r['entity_id']
+                if c not in both: continue
+                fd = r['fields']
+                if r['stream'] == 'cms_health_citations' and fd.get('Scope Severity Code', '') in tuple('GHIJKL'):
+                    g[c] += 1; j[c] += fd['Scope Severity Code'] in ('J', 'K', 'L')
+                elif r['stream'] == 'cms_penalties':
+                    try: fn[c] += int(float(fd.get('Fine Amount') or 0))
+                    except ValueError: pass
+                elif r['stream'] == 'cms_provider_info':
+                    own[c] = fd.get('Ownership Type', ''); city[c] = fd.get('City/Town', '')
+            L += ['', '## Homes in more than one finding', '',
+                  f"- {len(both)} homes are in both \"abuse and failure to report on the same inspection\" and \"immediate jeopardy, still certified\"; their names follow as CMS lists them, and being in both is a fact about the record, not a judgment of the home. {FC(da)} {FC(db)}" + (f" {D('T45')}" if 'T45' in TT else '')]
+            for c in both:
+                L.append(f"- {names.get(c, c)} ({city.get(c, '').title()}{', ' + own[c] if own.get(c, '').lower().startswith('government') else ''}, CCN {c}): {g[c]} harm-level citation{'' if g[c] == 1 else 's'} ({j[c]} immediate jeopardy), ${fn[c]:,} in fines on record. [R:{S(pv_row(c)[0])}] {FC(da)} {FC(db)}")
+    L += ['', "## What public files can't show", '',
+          f"- A missing fine or correction date may reflect an appeal, a survey still being processed, or a state action that federal tables don't hold. {D('T08')}",
+          *([f"- Ombudsman complaints about individual homes are confidential under federal law. [G:{S(_og['gap_id'])}]" for _og in sorted((g for g in gaps if 'mbudsman' in g['required_item']), key=lambda g: g['gap_id'])[:1]]),
+          f"- {len(gaps)} gaps in all are listed in report 03, each with what it holds back. [G:{S(sorted(gaps, key=lambda g: g['gap_id'])[0]['gap_id'])}]",
+          f"- Records tied to a home or owner only by a shared name, with no official ID" + (" and no equal address" if 'T78' in TT else "") + f", are kept out of public totals and marked admin in the explorer files. {D('T66')}", '']
+    return L
+reports = {'report/00-synopsis.md': r00(), 'report/01-record.md': r01(), 'report/02-findings.md': r02(), 'report/03-gaps-and-conflicts.md': r03(),
            'report/04-findings-packet.md': r04()}
 
 # ── manifest, sums, seal ─────────────────────────────────────────────────
