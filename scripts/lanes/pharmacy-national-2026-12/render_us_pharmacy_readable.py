@@ -9,6 +9,7 @@ What it writes, for one bundle and one edition:
       reports 01 to 04 (each finding on its own page) -> Appendix C, owner and control roles by official ID ->
       Appendix D, DEA ARCOS grams by 3-digit ZIP -> Appendix E (0.2.0), the roles at this state's facilities held by
       prescribers whose Part D record is under another state, in facility ID order, the two states side by side.
+      Appendix E prints only for a bundle built from the prescriber spine release; an earlier bundle gets none.
   <ST>-pharmacy-lane-inspectors-words-DRAFT-<v>-<edition>-part<k>-of-<n>.pdf
       every inspector statement the bundle carries, printed exactly as carried: Appendix A, CMS's own statement text
       for each nursing-home drug citation; Appendix A2 (WA only), the DSHS copies of the reports the lane read;
@@ -436,6 +437,9 @@ parts.append('\n'.join(w))
 
 # Appendix E (0.2.0): roles at this state's facilities held by prescribers whose Part D record is under another state.
 # Facility ID order, then NPI, then role code: never by count. Two states side by side, each named by its file.
+# Printed only for a bundle that names the prescriber spine release it was built from. An earlier bundle (WA v3, another state's
+# v1) has neither stream; that is "not in this bundle", never "no roles", so no appendix and no statement is made for it.
+HAS_SPINE = bool(man.get('prescriber_spine_release'))
 sroles = stream('prescriber_owner_role_by_facility_state')
 npop = len(stream('cms_facility_enrollment'))
 xs_ = sorted((r for r in sroles if r['fields']['prescriber_part_d_state_2024'] != ST),
@@ -464,7 +468,8 @@ if xs_:
     w.append('</table>')
 elif sroles:
     w.append(f"<p class='note'>Every one of those roles is held by a prescriber whose Part D record is under {html.escape(ST)}; they are printed in Appendix C.</p>")
-parts.append('\n'.join(w))
+if HAS_SPINE:
+    parts.append('\n'.join(w))
 
 JS = """const { chromium } = require('playwright');
 (async () => { const [hp, out, footer] = process.argv.slice(1);
