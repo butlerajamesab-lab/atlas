@@ -17,6 +17,7 @@ _rs = os.path.join(B, 'data', 'records_spine.json')
 ADM_REC = {r['record_id'] for r in json.load(open(_rs, encoding='utf-8')) if r.get('visibility') == 'admin'} if os.path.exists(_rs) else set()
 HELD_REC = []
 HELD_NM = []
+HELD_PP = []   # v30: Form 990 people rows whose organization is tied to a home by a name alone, or held off
 HELD_LD = []   # v29: personal-donation leads that rest on a name alone
 PUB_REC = {r['record_id'] for r in json.load(open(_rs, encoding='utf-8')) if r.get('visibility') == 'public'} if os.path.exists(_rs) else set()
 SHOWN_ADMIN = set()
@@ -582,10 +583,38 @@ if CV:
             rows.append(f"<tr><td>{e(last['irs_name'])}<br><span class='cite'>EIN {e(ein)}; IRS address {e(last['irs_city'])}, {e(last['irs_state'])}</span></td><td>{e(held) if held else e(last['wa_facilities']) + ' WA home(s) via the ownership stack'}</td><td class='num'>{min(f['tax_year'] for f in fs)}–{max(f['tax_year'] for f in fs)}</td><td class='num'>{last['tax_year']}</td><td class='num'>${int(last['total_revenue'] or 0):,}</td><td class='num'>${int(last['total_functional_expenses'] or 0):,}</td><td class='num'>${int(last['officer_compensation_total'] or 0):,}</td></tr>")
         H.append("<h3>Nonprofit owners' own IRS filings (Form 990)</h3><p class='note'>For organizations CMS marks nonprofit in a Washington home's ownership stack: the figures each organization reported to the IRS, as ProPublica's Nonprofit Explorer republishes them, matched by exact name. CMS publishes no EIN, so no row is tied by an official ID. " + ("Where the mailing address the IRS master file lists for the EIN also equals an address CMS lists for the organization, the filing is shown as a name and address match, which is still not an official ID; the rest are shared detail, not identity. " if 'T78' in _tt else "Every row is shared detail, not identity. ") +
                  f"{v[0]} filings for {v[1]} EINs, tax years {v[2]}–{v[3]}. {v[5]} filings ({v[6]} EINs) are held off Washington homes: the IRS state differs from the state CMS lists, or CMS lists none and the IRS address is outside Washington; they stay listed below with the reason. "
-                 "Officer compensation is the single total on the 990; no names are kept. Listed alphabetically; no ranking, and nothing here is a finding.</p>"
+                 + ("Officer compensation is the single total on the 990; the people each organization's latest filing names are listed in the next section. " if 'T81' in _tt else "Officer compensation is the single total on the 990; no names are kept. ") + "Listed alphabetically; no ranking, and nothing here is a finding.</p>"
                  + (f"<p class='nocopy'>{len(HELD_REC):,} of these filings rest only on a shared name (no official ID and no equal address ties the IRS filer to the CMS-listed organization), or are held off Washington homes, so they are held back from this public edition. They are kept in the admin and agency edition, and move here once an official ID or an equal address ties them.</p>" if EDITION == 'public' and HELD_REC else '') +
                  ("<table class='small'><tr><th>Organization, as the IRS lists it</th><th>Tied to</th><th style='white-space:normal;text-align:right'>Tax years held</th><th style='white-space:normal;text-align:right'>Latest year</th><th style='white-space:normal;text-align:right'>Revenue</th><th style='white-space:normal;text-align:right'>Functional expenses</th><th style='white-space:normal;text-align:right'>Officer compensation total</th></tr>" + ''.join(rows) + "</table>" if rows else
                   f"<table class='small'><tr><th>Held back in this edition</th><th class='num'>Filings</th></tr><tr><td>IRS filings matched to an owner by exact name</td><td class='num'>{len(HELD_REC):,}</td></tr></table>"))
+    if 'T81' in _tt:
+        v = _tt['T81']; PP = sorted((x for x in R.values() if x['stream'] == 'irs_990_person_as_filed'), key=lambda x: (x['fields']['ein'], x['fields']['part'], int(x['fields']['line'])))
+        _sprows = collections.defaultdict(list)
+        for x in J('spine'):
+            if x['record_id'] in R and R[x['record_id']]['stream'] == 'irs_990_person_as_filed': _sprows[R[x['record_id']]['fields']['ein']].append(x)
+        _heldpp = [x for x in PP if x['record_id'] not in PUB_REC] if EDITION == 'public' else []
+        HELD_PP.extend(x['record_id'] for x in _heldpp)
+        if EDITION == 'public': PP = [x for x in PP if x['record_id'] in PUB_REC]
+        byorg = collections.defaultdict(list)
+        for x in PP: byorg[x['fields']['ein']].append(x['fields'])
+        def _amt(a): return ('$' + format(int(float(a)), ',')) if (a or '').strip() not in ('', '0', '0.0') else '0'
+        blocks = []
+        for ein, fs in sorted(byorg.items(), key=lambda kv: kv[1][0]['organization'].upper()):
+            f0 = fs[0]
+            pub_h = sorted({x['entity_id'] for x in _sprows[ein] if x['visibility'] == 'public'}); adm_h = sorted({x['entity_id'] for x in _sprows[ein] if x['visibility'] == 'admin'})
+            tie = ('Held off Washington homes: ' + e(f0['held_off_wa_homes'])) if f0['held_off_wa_homes'] else \
+                  '; '.join(t_ for t_ in (('By name and address (not an official ID): ' + ', '.join(e(E.get(c, c)) + ' (' + c + ')' for c in pub_h)) if pub_h else '',
+                                           ('By name only: ' + ', '.join(e(E.get(c, c)) + ' (' + c + ')' for c in adm_h)) if adm_h and EDITION == 'admin' else '') if t_)
+            blocks.append(f"<h4>{e(f0['organization'])}</h4><p class='cite'>EIN {e(ein)}; IRS Form {e(f0['form'])}, {e(f0['part'])}; tax period ending {e(f0['tax_period_end'])}; IRS e-file object {e(f0['irs_object_id'])}. The organization's tie to homes: {tie}.</p>"
+                          "<table class='small'><tr><th>Name, as filed</th><th>Title, as filed</th><th style='white-space:normal;text-align:right'>Hours a week</th><th style='white-space:normal;text-align:right'>Pay from the organization</th><th style='white-space:normal;text-align:right'>Pay from related organizations</th><th style='white-space:normal;text-align:right'>Other pay</th></tr>" +
+                          ''.join(f"<tr><td>{e(f['name_as_filed'])}</td><td>{e(f['title_as_filed'])}</td><td class='num'>{e(f['hours_per_week'])}</td><td class='num'>{_amt(f['D_reportable_comp_org'])}</td><td class='num'>{_amt(f['E_reportable_comp_related'])}</td><td class='num'>{_amt(f['F_other_comp'])}</td></tr>" for f in fs) + "</table>")
+        H.append("<h3>Board members and officers, as each nonprofit owner's Form 990 names them</h3><p class='note'>The officers, directors, trustees and key employees each organization listed on its latest Form 990 (Part VII; Part IV on a 990-EZ), read from the IRS's own electronic filing. "
+                 f"{v[0]} people rows at {v[1]} organizations. The filing itself ties each person to the organization. The organization is tied to a home only by its name, or by its name and address, never by an official ID, so a person here is tied to a home no more firmly than the organization is. "
+                 f"{v[9]} rows reach {v[13]} homes through a name and address match; {v[10]} rest on a name alone; {v[6]} people at {v[7]} organizations are held off Washington homes. "
+                 "Each amount is what the filing reports for that person for that year, as filed; nothing is added up and no one is ranked. People are listed in the order the filing lists them. Being listed is not a finding about anyone. "
+                 f"On {v[14]} occasions a name here contains the first and last name of a person CMS lists at the same home; those pairs are counted and not joined, because a shared name is not the same person.</p>"
+                 + (f"<p class='nocopy'>{len(_heldpp):,} of these people rows belong to organizations tied to a home only by a shared name, or held off Washington homes, so they are held back from this public edition. They are kept in the admin and agency edition, and move here once an official ID or an equal address ties the organization.</p>" if _heldpp else '')
+                 + ''.join(blocks))
     if 'T63' in _tt:
         v = _tt['T63']; LN = sorted({x['fields']['name'] for x in R.values() if x['stream'] == 'atlas_leie_name_match'})
         H.append(f"<h3>Federal exclusion list (HHS OIG)</h3><p class='note'>The HHS Inspector General's list of people and businesses barred from Medicare and Medicaid (LEIE, current exclusions only), checked against every CMS nursing-home enrollment and owner in the country. "
@@ -766,7 +795,7 @@ if EDITION == 'public' and not HELD and not (HELD_REC or HELD_NM or HELD_LD):
 elif EDITION == 'public':
     _ed = (f"<p class='edition'><b>Public edition.</b> This edition leaves out anything that rests on a single piece of evidence, and marks each place with a count and the reason. "
            f"Left out: {len(set(HELD)):,} inspector passages read only by OCR (machine reading of a scanned image), in {len(HELD):,} places (a passage can sit under two findings), because OCR text can't be checked word for word against its source; "
-           f"and {len(HELD_REC) + len(HELD_NM):,} records that match an owner only by exact name ({len(HELD_REC):,} IRS filings, {len(HELD_NM):,} federal filing records), because no official ID ties them" + (f", and {len(HELD_LD):,} contribution leads that share a person's name plus an employer or ZIP, not an address" if HELD_LD else '') + ". "
+           f"and {len(HELD_REC) + len(HELD_NM):,} records that match an owner only by exact name ({len(HELD_REC):,} IRS filings, {len(HELD_NM):,} federal filing records), because no official ID ties them" + (f", and {len(HELD_LD):,} contribution leads that share a person's name plus an employer or ZIP, not an address" if HELD_LD else '') + (f", and {len(HELD_PP):,} Form 990 people rows whose organization is tied to a home only by a shared name or is held off Washington homes" if HELD_PP else '') + ". "
            "All of them are kept, labeled, in the admin and agency edition. A passage moves into this edition once its text is read from a checkable copy, and a record once an official ID, or a name together with an address, ties it. Everything else in the record is the same in both editions.</p>")
 elif not SHOWN_ADMIN and not _nadm:
     _ed = ("<p class='edition'><b>Admin and agency edition.</b> This edition keeps, labeled, anything that rests on a single piece of evidence. "

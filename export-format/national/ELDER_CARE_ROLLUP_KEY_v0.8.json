@@ -1,0 +1,326 @@
+{
+ "key_id": "elder-care.national.rollup",
+ "key_version": "0.8",
+ "written": "2026-12-22 about 20:50 UTC, before roll-up v8 is built and before Washington v30 is placed",
+ "why": "The Prism lane cannot install a newer Washington bundle while the national roll-up pins Washington v28 by seal (its note, 2026-12-22 19:38 UTC). Roll-up v8 pins Washington v30 and leaves the other 52 members at their v7 seals. No state slice is rebuilt. States v8 are a later, separate step.",
+ "items": [
+  {
+   "id": "R01",
+   "expect": "53 pins, one per jurisdiction"
+  },
+  {
+   "id": "R02",
+   "expect": "the 52 pins other than WA are equal, folder and seal, to roll-up v7 (seal 1543fe926696a74e10011d62fa2d234e6c506dbe8f90af33ff2067767dff2d05)",
+   "pins_v7_other": [
+    {
+     "bundle": "ak-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "AK",
+     "seal": "3583a74f822bba66c8ed4df3403a52f58e0a0a3eb4150774c79a50dfeb3374e7"
+    },
+    {
+     "bundle": "al-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "AL",
+     "seal": "14ea0e66a8352687388073197524043e07d03bfd437a836ab63b5b33ae53549e"
+    },
+    {
+     "bundle": "ar-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "AR",
+     "seal": "cc645559c1e8d3295bf8a10c585dc2fa541dcf04888c9e55c521f424f5b05ec7"
+    },
+    {
+     "bundle": "az-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "AZ",
+     "seal": "452eda17c6fb665109da2fabb7297491fad9ee5927f8b6db97195d7e3947b531"
+    },
+    {
+     "bundle": "ca-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "CA",
+     "seal": "be1651426d8a722a9fe4c3636f657c929e69ca2721c39d4476474ccbc6e24920"
+    },
+    {
+     "bundle": "co-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "CO",
+     "seal": "e4cb5db26b25f047d66dadb7859f86e4dd45051d067932b54809c3aecbc559e8"
+    },
+    {
+     "bundle": "ct-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "CT",
+     "seal": "8b38ca837be91ec591b4014cf00b61304ee0ad1ab7a6611c330e05719a989f9a"
+    },
+    {
+     "bundle": "dc-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "DC",
+     "seal": "c347943c683b17929f8d28e1a06859591914c8bb2639f3b426ffc43b17894168"
+    },
+    {
+     "bundle": "de-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "DE",
+     "seal": "cd5add7ba019fdbc0d69551a08ca2971706ed331be1dd4691a1cd9a62fbdc3f7"
+    },
+    {
+     "bundle": "fl-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "FL",
+     "seal": "6de4c4f0c34cfdda4b4700dce34179a6a34b21c0a7a06d0e8d58a23a159b98d8"
+    },
+    {
+     "bundle": "ga-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "GA",
+     "seal": "4153dcded1bfbb1238e013d091ebc430eeb947fc21f0c8231272d61886a3494a"
+    },
+    {
+     "bundle": "gu-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "GU",
+     "seal": "6a695203d99c5cf8abc3feeaa131b4bd759c9c5c0694effdf5065292d5d2cab7"
+    },
+    {
+     "bundle": "hi-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "HI",
+     "seal": "4e8684c8f1af8c98665aac36202fb92c8c27067f626e4472e245ec35966c9069"
+    },
+    {
+     "bundle": "ia-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "IA",
+     "seal": "116e7fbab3518e049e829eeb21fa8927a767775acb7138ed46fcf47a68de26a9"
+    },
+    {
+     "bundle": "id-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "ID",
+     "seal": "cbbce6e0083fd5344d1eae3a36c4c3c056eba34699db61ebfe683ea4726bba3d"
+    },
+    {
+     "bundle": "il-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "IL",
+     "seal": "e1f5b35c72c5c73cc9ea6848cd1d1981d996da67c4589a89359d89f76b6f6783"
+    },
+    {
+     "bundle": "in-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "IN",
+     "seal": "0f4d3241cf2285ca58e1feddd22951715e6d6993b748e2e5f81cb2cb3e3b99fd"
+    },
+    {
+     "bundle": "ks-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "KS",
+     "seal": "c79332a0ea7da1bad5e4a6543a88b7b17412aeb35f10cf2a22c6ccf92f3dbdc2"
+    },
+    {
+     "bundle": "ky-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "KY",
+     "seal": "63e9ce6d7172daf36c8b3551c71dad0f8b8727713856d85303f691584b4c0fbe"
+    },
+    {
+     "bundle": "la-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "LA",
+     "seal": "14ef8ca5b3ae18cc10967c9038e916a437ed420426c8ecef238f15ea54727616"
+    },
+    {
+     "bundle": "ma-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "MA",
+     "seal": "39ff25a65dcea5fb0385e1a55d414651e3bf9a2a15374d7c2c9b0f25568767bc"
+    },
+    {
+     "bundle": "md-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "MD",
+     "seal": "6f6dfb0cdb1f100b646269cf3e1b41f32e5fb5f99c8614798aad260ce5a0c66c"
+    },
+    {
+     "bundle": "me-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "ME",
+     "seal": "6060043d283eb3c6bce211dceb16df837efffde0b46539cb54d800b7af2794f6"
+    },
+    {
+     "bundle": "mi-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "MI",
+     "seal": "b2b85b161604882f7b9931ca6caa5693915e92117067f152b385322fbe486f32"
+    },
+    {
+     "bundle": "mn-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "MN",
+     "seal": "fc241a0cc2220393df079db8c108eb42ca743cae73abc619fa4fa306d0e13a8b"
+    },
+    {
+     "bundle": "mo-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "MO",
+     "seal": "06cf575b058d8e3385ae196b4a98c37fa1bcb3c81b853c8db42ab23bafbf4aaa"
+    },
+    {
+     "bundle": "ms-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "MS",
+     "seal": "41664a4898c15c7311bad9a3e0d399072e14a71a8c677a60a356fcb7611a2df5"
+    },
+    {
+     "bundle": "mt-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "MT",
+     "seal": "0a1ece67cd379443e5173204a1c13c500e570e88a2de85998691ad7ce1937083"
+    },
+    {
+     "bundle": "nc-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "NC",
+     "seal": "e2a64ebf23e9a5243fce05caca423f1c54f2c222c75d62389a3d7cf87d8494c1"
+    },
+    {
+     "bundle": "nd-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "ND",
+     "seal": "57db22d843b27be84a63f1e36f23174d112106b0e3f9001e1b12b1e8f78621d5"
+    },
+    {
+     "bundle": "ne-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "NE",
+     "seal": "b232b57392e5e9f9d60c5da89aa2907df1a68e25bd6b518c5c43f45ea468e101"
+    },
+    {
+     "bundle": "nh-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "NH",
+     "seal": "f5f15b1a0a2161780acd0f1518c054cd000a4d9ff56dbd6bf311ce5bacaaa01e"
+    },
+    {
+     "bundle": "nj-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "NJ",
+     "seal": "a25812396268d8afd815503f8ac9dfbc64a91d90a64c19f6e9b3b9540f6bc763"
+    },
+    {
+     "bundle": "nm-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "NM",
+     "seal": "87e652593192e6f67d5e57dce1d926f81607418eea28ddf6f9c857c6da9617c5"
+    },
+    {
+     "bundle": "nv-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "NV",
+     "seal": "483e3910cef191492c81718777c80034f69168abf42927545b5b78d80aef8d50"
+    },
+    {
+     "bundle": "ny-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "NY",
+     "seal": "922456ae00f6bc4ef7422ed67aa4ad78a18582d8dc95e47b47d853e5f1023049"
+    },
+    {
+     "bundle": "oh-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "OH",
+     "seal": "f441b514744c12a459b5eb0be834760dfce47574289cdc3f4b8bbd922c87bacf"
+    },
+    {
+     "bundle": "ok-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "OK",
+     "seal": "22b6e9a826f3871a9799d00448e6e42241a8026de5892cd489fdc1fddb0b088f"
+    },
+    {
+     "bundle": "or-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "OR",
+     "seal": "b363321105832eddb878bf13a515dab7ac1e09c2c5379b821d30e24672ff4fd9"
+    },
+    {
+     "bundle": "pa-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "PA",
+     "seal": "dbf2e3f4da48fc2c3bb578b9ad776fc0669dc7c1f7f0b57a884013a77988bdea"
+    },
+    {
+     "bundle": "pr-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "PR",
+     "seal": "b7d9ff6eaa7291862edd88a3d3a6edc6f7793858600c6dfdb68a0ebf5c498e63"
+    },
+    {
+     "bundle": "ri-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "RI",
+     "seal": "afd317bbbb11214eda9be3a92855315b18b959c4809c39b1cd2f84fa29bb7c6d"
+    },
+    {
+     "bundle": "sc-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "SC",
+     "seal": "886ae66379b8cdf0173194f7553a88e11bbce4cb8eb80222c0bf5269edbb8a68"
+    },
+    {
+     "bundle": "sd-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "SD",
+     "seal": "ba2980a2466da226e6065a3b278dfb7190458c9e4aed39a94d67e242ec8f6d4a"
+    },
+    {
+     "bundle": "tn-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "TN",
+     "seal": "93bfb180316e992482f8324c96f247f39cb863e6ec0246bc3f8977057fd0be37"
+    },
+    {
+     "bundle": "tx-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "TX",
+     "seal": "abcd70652b074ffbbd65b3dee7d7715bbdd2976697986dea1d65f70e55770e2c"
+    },
+    {
+     "bundle": "ut-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "UT",
+     "seal": "c78e902939f25aaf3c25535746fe2a45f475d0a7bde2499ae7a87cde0b8b071f"
+    },
+    {
+     "bundle": "va-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "VA",
+     "seal": "91062d6153ff1b6732a425cd61f6bd6f05ef86f33480f8fcbf3c26d56e7fde58"
+    },
+    {
+     "bundle": "vt-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "VT",
+     "seal": "a939ab4a7b74d3890a01d88cbe5efe09263443ca762df3f3c71fc4cb505dfc26"
+    },
+    {
+     "bundle": "wi-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "WI",
+     "seal": "ff61d64000dbbaa17230c812190d18d3feceb6f9b5a91f8c2fc0cd119c5ec5b0"
+    },
+    {
+     "bundle": "wv-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "WV",
+     "seal": "72dc6de5abd49727264ebdf76c5eb317cf4cb7654a8859f8e418f79dc0ef233c"
+    },
+    {
+     "bundle": "wy-elder-care-federal-cms-2026-11-v7",
+     "jurisdiction": "WY",
+     "seal": "ed667998976a1d9853034219acae9808d9c608093e0b5de1fc458821c3c7aeb5"
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "expect": "the WA pin is folder wa-elder-care-cms-2026-11-v30 and its seal equals sha256 of that placed folder's bundle/SHA256SUMS and the seal SEAL_REGISTRY lists for it"
+  },
+  {
+   "id": "R04",
+   "expect": "national_core_totals equal roll-up v7 exactly (Washington v30 changes none of T01-T16)",
+   "national_core_totals": {
+    "T01": 14681,
+    "T02": 418221,
+    "T03": 200112,
+    "T04": 14540,
+    "T05": 22026,
+    "T06": 8154,
+    "T07": 8872,
+    "T08": 440121487,
+    "T09": 2327,
+    "T10": 8736,
+    "T11": 5535,
+    "T12": 1317134,
+    "T13": 14474,
+    "T15": 10277,
+    "T16": 1338
+   }
+  },
+  {
+   "id": "R05",
+   "expect": "manifest supersedes is the roll-up v7 seal in full"
+  },
+  {
+   "id": "R06",
+   "expect": "built twice, byte-identical; end checks pass as for roll-up v7; every pinned folder exists in export-format/bundles and its seal recomputes"
+  }
+ ],
+ "traps": [
+  {
+   "id": "RT01",
+   "must_not": "pin Washington v28 or v29"
+  },
+  {
+   "id": "RT02",
+   "must_not": "change a state pin or a national sum"
+  },
+  {
+   "id": "RT03",
+   "must_not": "say or imply that the 52 states carry what only Washington v30 carries (name and address links, personal contributions, Form 990 people); the README states that plainly"
+  }
+ ],
+ "undo": "delete the roll-up v8 folder; roll-up v7 stays as it is"
+}

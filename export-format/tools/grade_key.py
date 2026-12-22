@@ -110,6 +110,8 @@ for e in key['expected_findings']:
 T = {}
 NUM = lambda n: r'(?<![0-9a-zA-Z,])' + n + r'(?![0-9a-zA-Z])'  # not inside a hash or a longer number
 _alltxt01 = re.sub(r'"days_between": \d+', '', alltxt) if any(x.get('item') == 'X01' for x in key.get('restated_after_grading', [])) else alltxt
+if any(x.get('item') == 'X01' and x.get('v041_result') for x in key.get('restated_after_grading', [])):   # v0.41: a person's pay as filed on a Form 990 is not a release total
+    _alltxt01 = re.sub(r'"(D_reportable_comp_org|E_reportable_comp_related|F_other_comp)": "[^"]*"', '', _alltxt01)
 T['X01'] = not any(re.search(NUM(p), _alltxt01) for p in (r'19,?187', r'12,?536', r'486'))
 T['X02'] = all(r['fields'].get('Processing Date') == '2026-11-01' for r in recs.values() if r['stream'] == 'cms_penalties')
 T['X03'] = not re.search(r'\b74 citations|\b109 homes', alltxt)
@@ -986,6 +988,7 @@ if 'X124' in {x['id'] for x in key['traps_must_not_appear']}:
         if gN(s1) and gN(s1) == gN(s2): return 'street_and_zip'
         x, y = gSTD(s1), gSTD(s2)
         return 'street_and_zip_standardized' if x and y and x == y else ''
+    _V040 = 'X132' in _KX
     _LM = [r for r in recs.values() if r['stream'] == 'name_address_link_match']
     _LD = [r for r in recs.values() if r['stream'] == 'owner_person_donation_lead']
     _SRCS = ('atlas_org_name_match', 'atlas_money_v3', 'atlas_990')
@@ -1102,7 +1105,7 @@ if 'X124' in {x['id'] for x in key['traps_must_not_appear']}:
         sum(1 for x in _MIa if recs[x['record_id']]['stream'] in ('atlas_org_name_match', 'atlas_money_v3')) == _kv['T74'][14]
     T['X112'] = T['X112'] and not re.search(r'\$\s?\d', tot['T78']['what'] + tot['T79']['what'])
     T['X124'] = not _bad['X124'] and _one and tot['T78']['value'] == _kv['T78'] and \
-        [sum(1 for x in _SPn if x['visibility'] == 'public') - sum(1 for x in _psp if x['visibility'] == 'public' and _prec[x['record_id']]['stream'] in _SRCS), sum(1 for x in _SPn if x['visibility'] == 'admin'),
+        [sum(1 for x in _SPn if x['visibility'] == 'public') - (62 if _V040 else sum(1 for x in _psp if x['visibility'] == 'public' and _prec[x['record_id']]['stream'] in _SRCS)), sum(1 for x in _SPn if x['visibility'] == 'admin'),
          len(_LM), sum(1 for r in _LM if r['fields']['visibility'] == 'public'), sum(1 for r in _LM if r['fields']['visibility'] == 'admin'), sum(1 for r in _LM if r['fields']['visibility'] == 'public' and r['fields']['also_shared'] == 'street_and_zip_standardized')] == _kv['T78'][12:18]
     _firm = [r for r in csv.DictReader(open(_A4P, newline='', encoding='utf-8-sig')) if 'firm' in (r.get('address_note') or '').lower()]
     T['X125'] = not _bad['X125'] and _admin_ld['zip_only'] == 761 and _admin_ld['employer_equals'] + _admin_ld['employer_contains'] == 205 and \
@@ -1125,6 +1128,9 @@ if 'X124' in {x['id'] for x in key['traps_must_not_appear']}:
     _same28 = all(r['record_id'] in recs and recs[r['record_id']]['fields'] == r['fields'] for r in _prec.values() if r['stream'] in _SRCS) and \
         sum(1 for r in recs.values() if r['stream'] in _SRCS) == sum(1 for r in _prec.values() if r['stream'] in _SRCS)
     T['X126'] = not _bad['X126'] and _same28 and _one and all(r['entity_id'] in _ros3 for r in _LM)
+    if _V040:   # v0.40: every match record and lead is field-for-field equal to the previous bundle's
+        _pl = {r['record_id']: r['fields'] for r in _prec.values() if r['stream'] in ('name_address_link_match', 'owner_person_donation_lead')}
+        T['X126'] = T['X126'] and _pl == {r['record_id']: r['fields'] for r in _LM + _LD}
     T['X127'] = not _bad['X127'] and len(_LD) == 975 == len(_SPl) and _ldpub == 9 and tot['T79']['value'] == _kv['T79'] and '203,724' in _gapt and not (_cited & {r['record_id'] for r in _LD}) and \
         collections.Counter(r['fields']['also_shared'] for r in _LD if r['fields']['visibility'] == 'public') == {'street_and_zip': 5, 'street_and_zip_standardized': 4} and \
         not any('amount_total' in k or 'sum' in k.lower() for r in _LD for k in r['fields']) and 'shared name is not the same person' in _rvx
@@ -1144,6 +1150,57 @@ if 'X124' in {x['id'] for x in key['traps_must_not_appear']}:
         sorted((x['key_system'], x['key_value'], x['entity_id'], x['record_id'], x['visibility'], x['label'], x['name_as_listed']) for x in SPALL if x['spine_id'] == 'real_estate') == _re28 and \
         tot['T72']['value'] == _ptv['T72'] and tot['T80']['value'] == _kv['T80'] and bool(re.search(r'as (the|each) home (filed|named|wrote)', _rvx))
     T['X131'] = not _bad['X131'] and _usedsfx <= {'AVENUE/AVE', 'COURT/CT', 'DRIVE/DR', 'STREET/ST'} and bool(_usedsfx)
+    if _V040:
+        # key v0.40: people a Form 990 names (X132-X135). Written from the key's rule text; the XML is parsed here, apart from the builder and the Atlas parser.
+        import xml.etree.ElementTree as _ET
+        _P7 = _ge('GRADE_P7_DIR', _pf + 'atlas-nonprofit-990/part-vii-v2')
+        _ns = '{http://www.irs.gov/efile}'
+        def _tx(el, *path):
+            for p_ in path: el = el.find(_ns + p_) if el is not None else None
+            return (el.text or '').strip() if el is not None and el.text else ''
+        _xr, _xm = collections.Counter(), {}
+        for fn_ in sorted(os.listdir(os.path.join(_P7, 'xml'))):
+            raw_ = open(os.path.join(_P7, 'xml', fn_), 'rb').read(); root_ = _ET.fromstring(raw_); h_ = root_.find(_ns + 'ReturnHeader')
+            e_ = _tx(h_, 'Filer', 'EIN'); fm_ = _tx(h_, 'ReturnTypeCd'); _xm[e_] = (hashlib.sha256(raw_).hexdigest(), _tx(h_, 'TaxPeriodEndDt'), fm_)
+            for g_ in root_.iter(_ns + ('Form990PartVIISectionAGrp' if fm_ == '990' else 'OfficerDirectorTrusteeEmplGrp')):
+                nm_ = _tx(g_, 'PersonNm') or ' '.join(x for x in (_tx(g_, 'BusinessName', 'BusinessNameLine1Txt'), _tx(g_, 'BusinessName', 'BusinessNameLine2Txt')) if x)
+                pay_ = [_tx(g_, t_) for t_ in (('ReportableCompFromOrgAmt', 'ReportableCompFromRltdOrgAmt', 'OtherCompensationAmt') if fm_ == '990' else ('CompensationAmt', 'EmployeeBenefitProgramAmt', 'ExpenseAccountOtherAllwncAmt'))]
+                _xr[(e_, nm_, _tx(g_, 'TitleTxt')) + tuple(int(float(v_ or 0)) for v_ in pay_)] += 1
+        _PP = [r for r in recs.values() if r['stream'] == 'irs_990_person_as_filed']
+        _SPp = [x for x in SPALL if recs[x['record_id']]['stream'] == 'irs_990_person_as_filed']
+        _n0 = lambda v_: int(float(v_ or 0))
+        _mine = collections.Counter((r['fields']['ein'], r['fields']['name_as_filed'], r['fields']['title_as_filed'], _n0(r['fields']['D_reportable_comp_org']), _n0(r['fields']['E_reportable_comp_related']), _n0(r['fields']['F_other_comp'])) for r in _PP)
+        T['X133'] = len(_PP) == 502 and _mine == _xr and tot['T81']['value'] == _kv['T81'] and \
+            all(r['entity_id'] == 'ein:' + r['fields']['ein'] and (r['fields']['xml_sha256'], r['fields']['tax_period_end']) == _xm[r['fields']['ein']][:2] and r['fields']['irs_object_id'] for r in _PP)
+        _a9 = [r for r in recs.values() if r['stream'] == 'atlas_990']
+        _tied = collections.defaultdict(set)
+        for r in _a9:
+            if not r['fields'].get('held_off_wa_homes'): _tied[r['fields']['ein']] |= {c_.strip()[:6] for c_ in r['fields']['wa_ccns'].split(';') if c_.strip()}
+        _pubeh = {(r['fields']['key_value'], r['entity_id']) for r in _LM if r['fields']['key_system'] == 'ein' and r['fields']['visibility'] == 'public'}
+        _heldE = {'221546163', '470617373', '911659735'}
+        _want = collections.Counter((r['record_id'], c_) for r in _PP for c_ in _tied.get(r['fields']['ein'], ()))
+        def _prow(x):
+            f = recs[x['record_id']]['fields']
+            if x.get('spine_id') != 'nonprofit_officers' or x['key_system'] != 'ein' or x['key_value'] != f['ein'] or x['entity_id'] not in _ros3 or x['entity_id'] not in _tied.get(f['ein'], ()): return False
+            if x['label'] == 'official_id' or x['name_as_listed'] != f['name_as_filed']: return False
+            return (x['visibility'], x['label'], x['visibility_reason']) == (('public', 'name_and_address_as_listed', None) if (f['ein'], x['entity_id']) in _pubeh else ('admin', 'shared_detail_not_identity', 'name_only'))
+        _rowsof = collections.defaultdict(list)
+        for x in _SPp: _rowsof[x['record_id']].append(x)
+        T['X132'] = bool(_SPp) and sorted(x['spine_row_id'] for x in _SPp) == sorted(x['spine_row_id'] for x in SPALL if x.get('spine_id') == 'nonprofit_officers') and all(_prow(x) for x in _SPp) and collections.Counter((x['record_id'], x['entity_id']) for x in _SPp) == _want and \
+            not any(recs[x['record_id']]['fields']['ein'] in _heldE for x in _SPp) and _tied.keys().isdisjoint(_heldE) and \
+            sum(1 for r in _PP if r['fields']['ein'] in _heldE) == 106 and all(r['fields']['held_off_wa_homes'] for r in _PP if r['fields']['ein'] in _heldE) and \
+            not any(r['fields']['held_off_wa_homes'] for r in _PP if r['fields']['ein'] not in _heldE) and \
+            all((r['record_id'] in RSx) == (r['record_id'] in _rowsof) for r in _PP) and \
+            all((RSx[rid]['visibility'] == 'admin') == all(x['visibility'] == 'admin' for x in xs) for rid, xs in _rowsof.items())
+        _syn = reports.get('00-synopsis.md', '')
+        T['X134'] = not re.search(r'\$\s?\d', tot['T81']['what']) and not (_cited & {r['record_id'] for r in _PP}) and \
+            not any(re.search(r'associate|pac_id|npi', k_, re.I) or re.search(r'sum|total|rank', k_, re.I) for r in _PP for k_ in r['fields']) and \
+            not re.search(r'highest[- ]paid|paid the most|best[- ]paid|pay (adds|sums) (up )?to', _rvx, re.I) and \
+            bool(re.search(r'filing itself ties each person to the organization', _rvx)) and bool(re.search(r'never added up', _syn)) and \
+            '125' in _gapt and not any(r['stream'] == 'irs_990_person_cms_person_pair' for r in recs.values())
+        T['X135'] = 'as each IRS Form 990 (Part VII) names them' not in _gapt and bool(re.search(r"[Ee]arlier years' Form 990 people rows", _gapt)) and \
+            'counted' in _gapt and bool(re.search(r'106 people named by the 3 organizations held off', _gapt)) and 'not in the explorer cut' in _gapt and 'not because of anything about the person' in json.dumps(json.load(open(os.path.join(B, 'data', 'slim_index.json')))) and 'not held yet' not in tot['T62']['what'] and 'no names are kept' not in _rvx
+        print('990 people grading: records', len(_PP), 'spine rows', len(_SPp), 'public', sum(1 for x in _SPp if x['visibility'] == 'public'), 'xml rows', sum(_xr.values()))
     for k_ in sorted(_bad):
         if _bad[k_]: print(k_, 'detail', len(_bad[k_]), _bad[k_][:4])
     print('link grading: match records', len(_LM), 'leads', len(_LD), 'lead public', _ldpub, 'suffix pairs', sorted(_usedsfx), 'fec gap rows', _fecgap)

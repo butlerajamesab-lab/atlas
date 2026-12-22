@@ -458,6 +458,31 @@ if WA_ONLY:
     for r in _n9k: _n9c.update(_wac(r['fields']['wa_ccns']))
     t62 = [len(np990), len({r['fields']['ein'] for r in np990}), min(int(r['fields']['tax_year']) for r in np990), max(int(r['fields']['tax_year']) for r in np990),
            len(_n9k), len(_n9h), len({r['fields']['ein'] for r in _n9h}), len({r['fields']['ein'] for r in _n9k}), len(_n9c)]
+# v30: the people each nonprofit owner's Form 990 names (Part VII Section A; Part IV on a 990-EZ), from the IRS's own e-file XML, latest return per EIN
+# (Alexander 2026-12-21 09:13 UTC: owners and board members named as the government's documents name them). One record per row as filed; pay is never added up.
+P7_DIR = '/mnt/project-files/atlas-nonprofit-990/part-vii-v2'
+p990 = []
+if WA_ONLY:
+    for fn, d0, party in [
+        (os.path.join(P7_DIR, 'wa-nonprofit-990-officers-directors.csv'), 'p7', 'Atlas nonprofit lane, Part VII v2: officers, directors, trustees, key employees and highest compensated employees as each organization\'s latest IRS Form 990 (Part VII Section A) or 990-EZ (Part IV) lists them, parsed from the IRS e-file XML; one row per person as filed'),
+        (os.path.join(P7_DIR, 'README.md'), 'p7_readme', 'Atlas nonprofit lane, Part VII v2 README (source, what was read, checks, limits)'),
+        (os.path.join(P7_DIR, 'xml-sha256.txt'), 'p7_xmlsha', 'Atlas nonprofit lane, Part VII v2: sha256 of each IRS e-file XML return read')]:
+        h = sha_f(fn); doc_by_key[d0] = h
+        documents.append({'doc_id': h, 'doc_type': 'atlas_engine_output', 'file_name': os.path.basename(fn), 'source_party': party, 'source_url': None,
+                          'release': 'read 2026-12-22', 'read_at_date': '2026-12-22', 'page_count': None, 'layer': 'L3'})
+    _p7_tied, _p7_heldwhy = collections.defaultdict(set), collections.defaultdict(set)
+    for r in np990:
+        if r['fields']['held_off_wa_homes']: _p7_heldwhy[r['fields']['ein']].add(r['fields']['held_off_wa_homes'])
+        else: _p7_tied[r['fields']['ein']].update(_wac(r['fields']['wa_ccns']))
+    for i, r in enumerate(csv.DictReader(open(os.path.join(P7_DIR, 'wa-nonprofit-990-officers-directors.csv'), newline='', encoding='utf-8'))):
+        f = dict(r)
+        if r['ein'] not in _p7_tied and r['ein'] not in _p7_heldwhy: flags.append('form_990_person_ein_not_in_filings')
+        f['held_off_wa_homes'] = '' if _p7_tied.get(r['ein']) else '; '.join(sorted(_p7_heldwhy.get(r['ein'], ['no filing of this EIN is tied to a home'])))
+        f['link_to_organization'] = "the organization's own filing names this person (IRS Form " + r['form'] + ', ' + r['part'] + ')'
+        f['link_to_home'] = "through the organization only: its EIN is tied to a home by its name, or by its name and address; this person is not tied to a home by any ID" if not f['held_off_wa_homes'] else 'none: this organization is held off Washington homes'
+        rec = {'record_id': sha_s('irs_990_person|' + r['ein'] + '|' + r['irs_object_id'] + '|' + r['part'] + '|' + r['line'] + '|' + str(i + 1)), 'stream': 'irs_990_person_as_filed',
+               'release': 'tax period ending ' + r['tax_period_end'], 'entity_id': 'ein:' + r['ein'], 'fields': f, 'doc_id': doc_by_key['p7'], 'layer': 'L3'}
+        p990.append(rec); records.append(rec)
 # OIG exclusion list: checked by NPI and exact business name (Atlas), result re-derived here from the same files at intake
 leie_sum = json.load(open(os.path.join(LEIE_DIR, 'summary.json'), encoding='utf-8'))
 leie_nm, _leie_read = [], 0
@@ -1335,7 +1360,7 @@ totals = [
        t60, 'as listed', 'records of the Atlas v3 file as delivered, each re-read at its source before intake; an exact name is shared detail, never identity', 'mi3')] if WA_ONLY else []),
  total('T61', f'{STATE} F600 and F609 citations by federal fiscal year of survey date (October to September), set beside the NORS state figures, side by side only: [federal fiscal year, F600, F609]',
        t61, 'citations', f'every {STATE} F600/F609 row of the CMS health citations file, grouped by the federal fiscal year of its survey date; no rate, ratio or benchmark', 'health'),
- *([total('T62', f'IRS Form 990 filings by exact name for {STATE}-stack organizations CMS marks nonprofit (shared detail, not identity; the organization\'s own filing; totals only, the board members and officers each filing lists are not held yet: see the gaps): filings / EINs / earliest tax year / latest tax year / filings tied to {STATE} homes / filings held off {STATE} homes (IRS state differs from CMS, or outside {STATE} where CMS lists none) / EINs held / EINs tied / {STATE} homes reached by tied filings',
+ *([total('T62', f'IRS Form 990 filings by exact name for {STATE}-stack organizations CMS marks nonprofit (shared detail, not identity; the organization\'s own filing; the people each organization\'s latest filing names are records of their own: see T81): filings / EINs / earliest tax year / latest tax year / filings tied to {STATE} homes / filings held off {STATE} homes (IRS state differs from CMS, or outside {STATE} where CMS lists none) / EINs held / EINs tied / {STATE} homes reached by tied filings',
        t62, 'as listed', 'records of the Atlas file as delivered, each re-read at ProPublica Nonprofit Explorer API v2 before intake; held rows stay in the bundle with their reason', 'np990')] if WA_ONLY else []),
  total('T65', f"People CMS lists for {STATE} homes (owner type I), named as CMS publishes them, tied by CMS associate ID and enrollment ID: rows / people (associate IDs) / homes / rows with an ownership-interest role (34, 35, 85, 86) / people with such a role / homes with such a role / rows where CMS gives no name",
        t65, 'as listed', f"CMS owner file rows with TYPE - OWNER = I whose ENROLLMENT ID belongs to a {STATE} home; CMS's own name, role, date and percentage fields only; a disclosure, not a finding about any person", 'own'),
@@ -1392,9 +1417,26 @@ FLAG_WHY = {'upstream_coverage_stale': 'The Atlas verbatim set (v2) has inspecto
             'upstream_readme_line_list_incomplete': 'The Atlas FEC v2 README says the bank-name rows sit on FEC lines 13, 14, 15, 17 and 19A; 5 of them sit on contribution lines (4 on 11AI, 1 on 11C). The bundle keeps FEC\'s own line label on every row; the README sentence needs correcting in the Atlas lane',
             'harm_without_penalty_count_differs': 'The Atlas definition starts its window three years before the release date (2023-11-01); the bundle counts from the earliest penalty date in the penalty file (2023-11-18), the first date a penalty could be on file. Surveys between the two dates make the counts differ; the finding states the bundle\'s count and rule, and the Atlas items are listed as delivered.',
             'upstream_quote_cut_short': 'The Atlas definition quotes this sentence cut short, with a period added where the source sentence goes on. The bundle quotes the whole source sentence; the Atlas definition quote needs correcting in the Atlas lane'}
-gaps.append(gap('data_not_held', 'Board members, officers and trustees of the nonprofit homes and control organizations, as each IRS Form 990 (Part VII) names them',
-                "the government's own filings name these people, and they are needed to tie one organization to another; only each filing's totals are held so far",
-                ['cross_vector.ownership'], 'IRS Form 990 e-file data, by EIN (asked of the Atlas lane)'))
+_p7same = set()
+if WA_ONLY:
+    _gn = lambda s_: ' '.join(''.join(ch if ch.isalnum() else ' ' for ch in (s_ or '').upper()).split())
+    _cmsp = collections.defaultdict(set)
+    for r in records:
+        if r['stream'] == 'cms_snf_owner_individuals':
+            _cmsp[r['entity_id']].add((_gn(r['fields'].get('FIRST NAME - OWNER', '') + ' ' + r['fields'].get('LAST NAME - OWNER', '')), r['fields']['ASSOCIATE ID - OWNER']))
+    _p7same = set()
+    for r in p990:
+        _tk = _gn(r['fields']['name_as_filed']).split()
+        for c in _p7_tied.get(r['fields']['ein'], ()):
+            for nm, aid in _cmsp.get(c, ()):
+                ct = nm.split()
+                if len(ct) >= 2 and ct[0] in _tk and ct[-1] in _tk: _p7same.add((r['fields']['ein'], r['fields']['line'], c, aid))
+    gaps.append(gap('identifier_not_held', "A tie to a Washington home for the " + str(sum(1 for r in p990 if r['fields']['held_off_wa_homes'])) + " people named by the " + str(len({r['fields']['ein'] for r in p990 if r['fields']['held_off_wa_homes']})) + " organizations held off Washington homes",
+                    "these people records are in data/records.json and are not in the explorer cut (no row on any spine, not in records_spine): each organization is held off Washington homes because the IRS state differs from the state CMS lists, or CMS lists none and the IRS address is outside Washington, so nothing here ties its people to a home; each record states the reason",
+                    ['cross_vector.ownership'], "an official ID, or an equal address, tying the organization to a home CMS lists"))
+gaps.append(gap('data_not_held', "Earlier years' Form 990 people rows, and whether a person a Form 990 names is the same person CMS lists at that home",
+                "only each organization's latest e-filed return is carried as people rows; earlier returns are held only as filing totals. Where a name on a Form 990 contains the first and last name of a person CMS lists at the same home, the pair is counted and not carried (" + str(len(_p7same)) + " such pairs at " + str(len({x[2] for x in _p7same})) + " homes; see T81): a shared name is not the same person, and how such a pair is labeled is not settled",
+                ['cross_vector.ownership'], "IRS Form 990 e-file data for earlier tax years, by EIN; an official ID shared by the IRS and CMS records does not exist"))
 if not WA_ONLY:
     gaps.append(gap('data_not_held', 'Political contributions made in their own names by the people CMS lists as owners, officers and controllers',
                 'only contributions filed under organization names are held; a personal contribution would be matched by name, so each would be a lead until an address or employer ties it',
@@ -1618,6 +1660,7 @@ for k in data: data[k] = sorted(data[k], key=lambda r: r[ID[k]])
 # ── explorer pieces (v19; Prism lane plan, Alexander's yes 2026-12-19): shared module, same code as every slice ──
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slice_parts import slice_parts
+_p7_pub = {(m['fields']['key_value'], m['entity_id']) for m in link_matches if m['fields']['key_system'] == 'ein' and m['fields']['visibility'] == 'public'}
 def _n990(r):
     # v29: an EIN row is public only where its match record shows the same name and the same address; each match record gets a row of its own
     f_ = r['fields']
@@ -1722,9 +1765,16 @@ def _mil(r):
 def _rpl(r):
     if r['stream'] != 'hcris_a81_related_party_as_filed' or r['entity_id'] not in _roster_ids: return []
     return [('ccn', r['entity_id'], r['entity_id'], r['fields']['related_org_as_filed'], 'official_id', None)]
+# nonprofit officers spine (v30; prism explorer-nonprofit-officers-spine 0.1, dfbf7e9): a cross-section of its own, not ownership. The ID is the organization's EIN;
+# the names under it are the people that organization's return lists. A row takes the label and visibility of the link between that EIN and that home; never more firmly than the organization.
+def _npo(r):
+    f_ = r['fields']
+    if r['stream'] != 'irs_990_person_as_filed' or f_['held_off_wa_homes']: return []
+    return [('ein', f_['ein'], c, f_['name_as_filed'], 'name_and_address_as_listed', None) if (f_['ein'], c) in _p7_pub else ('ein', f_['ein'], c, f_['name_as_filed'], 'shared_detail_not_identity', 'name_only')
+            for c in sorted(_p7_tied.get(f_['ein'], ()))]
 _parts = slice_parts(f'Elder care, {STATE}, CMS release 2026-11-01', len(prov), 'homes', records, data['findings'], data['quotes'], data['entities'],
                      ('cms_snf_owners', 'cms_snf_owner_individuals'), name_only=_n990, domain='elder_care', jurisdiction=STATE,
-                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl}] + ([{'spine_id': 'prescriber', 'links': _presc}] if WA_ONLY else []) + [{'spine_id': 'money', 'links': _money}, {'spine_id': 'real_estate', 'links': _realestate}, {'spine_id': 'regulator_deadlines', 'links': _rdl}] + ([{'spine_id': 'money_influence', 'links': _mil}] if WA_ONLY else []) + [{'spine_id': 'related_parties', 'links': _rpl}],
+                     extra_spines=[{'spine_id': 'exclusions', 'links': _excl}] + ([{'spine_id': 'prescriber', 'links': _presc}] if WA_ONLY else []) + [{'spine_id': 'money', 'links': _money}, {'spine_id': 'real_estate', 'links': _realestate}, {'spine_id': 'regulator_deadlines', 'links': _rdl}] + ([{'spine_id': 'money_influence', 'links': _mil}] if WA_ONLY else []) + [{'spine_id': 'related_parties', 'links': _rpl}] + ([{'spine_id': 'nonprofit_officers', 'links': _npo}] if WA_ONLY else []),
                      populations={'exclusions': {'population_total': len(_npis_held), 'population_unit': 'npis', 'population_ids': _npis_held}}
                                  | ({'prescriber': {'population_total': len(prov), 'population_unit': 'homes',
                                                     'prescribers': [{'npi': n, 'name_as_listed': nm} for n, nm in sorted({(r['fields']['prescriber_npi'], r['fields']['prescriber_name']) for r in presc})]}} if WA_ONLY else {})
@@ -1744,6 +1794,8 @@ _parts = slice_parts(f'Elder care, {STATE}, CMS release 2026-11-01', len(prov), 
                                                          'rules': {'political_money': 'FEC rows whose contributor is not a bank (no TRUIST or U.S. BANK name) and whose line is not 13, 14, 15 or 19A', 'public': "a row is public only where the name is equal and the address is equal too: street and 5-digit ZIP as written, a PO box number and ZIP, or the street after postal standardizing (Prism link key V02, V02b); its label is name_and_address_as_listed, never official_id; every other row is admin, shared detail, not identity", 'match_record': 'each name link has one name_address_link_match record carrying both names and both addresses as listed, so the comparison can be redone from the record alone', 'personal_leads': 'owner_person_donation_lead rows are contributions filed under the name of a person CMS lists, carried only where Atlas found an employer, street or ZIP in common; a shared name is not the same person', 'key': 'the CMS node the name matched: associate, enrollment or affiliation ID as CMS lists it', 'line_12': 'memo or joint-fundraising attribution entries, shown as FEC lists them, never added to another amount'},
                                                          'reading': "Records of political giving and lobbying filed under the name of an organization in a home's ownership stack, as FEC and the Washington Public Disclosure Commission list them. A match means the same name (and, where public, the same street and ZIP) appears in both filings; it is not proof of the same legal entity. A lawful contribution is a record, not wrongdoing. Amounts stay in each record as filed, never added up or ranked. A contribution filed under a person's name is a lead by name, never an identification.",
                                                          'not_held': ['personal contributions with nothing but a name in common (counted, not carried)', 'the street on FEC records', 'state campaign finance outside Washington', 'lobbying disclosures under the federal LDA (not pulled)']}} if WA_ONLY else {})
+                                 | ({'nonprofit_officers': {'population_total': len(prov), 'population_unit': 'homes', 'streams': ['irs_990_person_as_filed'],
+                                                            'reading': "Nonprofit officers and directors, as filed with the IRS. The ID on a row is the organization's EIN; the names under it are the people that organization's latest Form 990 lists (Part VII; Part IV on a 990-EZ). A person has no ID in this source, and the same name under two EINs is not said to be the same person. The return ties the person to the organization. The organization is tied to a home only by its name, or its name and address, never an official ID, and each row carries that tie's label. A person's row or record is admin only because the organization's tie to the home rests on a name alone, not because of anything about the person. No row for a home means not in this source: CMS publishes no EIN, so only nonprofit owners matched by name appear. Being listed does not mean a person owns or controls a home. Pay is shown per person as filed, with its column, form and tax period, and is never added up or compared."}} if WA_ONLY else {})
                                  | {'related_parties': {'population_total': len(prov), 'population_unit': 'homes', 'streams': ['hcris_a81_related_party_as_filed'],
                                                         'rules': {'row': 'one row per line the home filed on Worksheet A-8-1 Part B', 'key': "the filing home's CCN, which is also the row's entity", 'name': 'the related organization exactly as filed; blank stays blank', 'never': 'no row joins two homes by a name'},
                                                         'reading': 'Related organizations and interest holders as each home named them on its own FY2024 Medicare cost report. A related party is a disclosure the form asks for, not a finding. The same name at two homes is not shown as one organization here.',
@@ -1860,6 +1912,15 @@ totals.append(total('T80', "Related parties spine (spine_id related_parties; HCR
     [len(_rpsp), len({x['entity_id'] for x in _rpsp}), sum(1 for x in _rpsp if x['name_as_listed'].strip()), sum(1 for x in _rpsp if _rx[x['record_id']]['fields']['interest_holder_as_filed'].strip()),
      sum(1 for x in _rpsp if x['visibility'] == 'public'), sum(1 for r in related_parties if r['entity_id'] not in _roster_ids), len(prov)],
     'as listed', "each name is what the home wrote on its own cost report; joined to the home by CCN only; never joined across homes by name", 'hcris_raw'))
+if WA_ONLY:
+    _p7sp = [x for x in _spall if x['spine_id'] == 'nonprofit_officers']
+    _p7pay = lambda f: any((f[k] or '0').replace('.', '').replace('-', '').strip('0') for k in ('D_reportable_comp_org', 'E_reportable_comp_related', 'F_other_comp'))
+    totals.append(total('T81', "People each nonprofit owner's Form 990 names (Part VII Section A; Part IV on a 990-EZ), from the IRS's own e-file XML, latest return per EIN: people rows / EINs / Form 990 returns / Form 990-EZ returns / rows reporting any pay in columns D, E or F / rows at EINs tied to a WA home / rows at EINs held off WA homes / EINs held off / rows on the nonprofit officers spine (spine_id nonprofit_officers, key_system ein; one per person per home the EIN is tied to) / public (the EIN-to-home link is a name and address match) / admin (that link is a name only) / EINs tied to a home / homes reached / homes reached by public rows / same-home pairs where the 990 name contains the first and last name of a person CMS lists at that home (counted, not carried)",
+        [len(p990), len({r['fields']['ein'] for r in p990}), len({r['fields']['ein'] for r in p990 if r['fields']['form'] == '990'}), len({r['fields']['ein'] for r in p990 if r['fields']['form'] != '990'}),
+         sum(1 for r in p990 if _p7pay(r['fields'])), sum(1 for r in p990 if not r['fields']['held_off_wa_homes']), sum(1 for r in p990 if r['fields']['held_off_wa_homes']),
+         len({r['fields']['ein'] for r in p990 if r['fields']['held_off_wa_homes']}), len(_p7sp), sum(1 for x in _p7sp if x['visibility'] == 'public'), sum(1 for x in _p7sp if x['visibility'] == 'admin'),
+         len({x['key_value'] for x in _p7sp}), len({x['entity_id'] for x in _p7sp}), len({x['entity_id'] for x in _p7sp if x['visibility'] == 'public'}), len(_p7same)],
+        'as listed', "each row is what the organization filed with the IRS; the filing ties the person to the organization; the organization is tied to a home by its name, or its name and address, never by an ID, and the person's row takes that tie's label; pay columns are kept per person as filed and never added up; no person here is joined to any other record by name", 'p7'))
 totals.append(total('T71', 'Explorer cut for Prism: data/explorer_index.json.gz rows / facility_entity_ids / entities / data/records_spine.json.gz records (both gz files in SHA256SUMS; rows equal spine.json; records equal records_spine.json)',
     [len(_spall), len(_roster_ids), len(_parts['data/slim_index.json']['entities']), len(_rsall)], 'as listed', 'compressed copies of the sealed explorer files, for the explorer to load; nothing new in them', 'own'))
 
@@ -2030,6 +2091,8 @@ def r00():
                  + f"A same-name match is not proof of the same company, and a lawful contribution is not wrongdoing. Amounts are kept as filed, never added up. {D('T74', 'T78')}")
     if 'T79' in TT:
         v = V('T79'); L.append(f"- Contributions under a person's name: {v[4]:,} contribution rows are filed under the name of a person CMS lists at these homes and also share an employer, street or ZIP with something CMS lists ({v[5]} people, {v[6]} homes). {v[7]} of them share a street and ZIP with an address CMS lists for a home or owner organization that person is listed on, and are shown as a name and address match, not an official ID. A shared name is not the same person: the other {v[13]:,} rows that share only a name are counted and not carried, and nothing is added up per person. {D('T79')}")
+    if 'T81' in TT:
+        v = V('T81'); L.append(f"- Board members and officers: the latest Form 990 of each of {v[1]} nonprofit organizations in these homes' ownership stacks names {v[0]} officers, directors, trustees and key employees, read from the IRS's own electronic filings. The filing itself ties each person to the organization. The organization is tied to a home only by its name, or by its name and address, so each person's row carries that same label: {v[9]} rows reach {v[13]} homes through a name and address match and are shown publicly; {v[10]} rest on a name alone and stay in the admin and agency edition. {v[6]} people at {v[7]} organizations held off Washington homes are kept as records with no tie to a home. Pay is kept per person as filed and never added up. {D('T81')}")
     if 'T80' in TT:
         v = V('T80'); L.append(f"- Related parties, searchable: the {v[0]} related-party lines at {v[1]} homes are on a spine of their own in the explorer files, each tied to the home that filed it by its CMS number, as each home filed them on its cost report. The same name at two homes is not joined. {D('T80')}")
     if 'T75' in TT:

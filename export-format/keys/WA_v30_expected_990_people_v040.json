@@ -1,0 +1,332 @@
+{
+ "xml_returns": 22,
+ "xml_people_rows": 502,
+ "csv_rows": 502,
+ "csv_sha256": "99fb9013d240047f1deb5a28db77f7afc37fd9e1b9d782e276d12c422b539d18",
+ "rows_equal_name_title_pay": true,
+ "only_in_xml": [],
+ "only_in_csv": [],
+ "xml_sha_equal_csv": true,
+ "tax_period_equal_csv": true,
+ "forms": {
+  "990": 21,
+  "990EZ": 1
+ },
+ "rows_by_form": {
+  "990": 490,
+  "990EZ": 12
+ },
+ "rows_with_no_name": 0,
+ "rows_with_any_pay": 286,
+ "distinct_names_within_ein": 502,
+ "per_ein": {
+  "221546163": {
+   "filer": "CHRISTIAN HEALTH CARE CENTER",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 27,
+   "in_bundle_as_atlas_990": true,
+   "homes": [],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": [
+    "CMS lists no state; IRS address is in NJ, not WA"
+   ]
+  },
+  "311558961": {
+   "filer": "HUMANGOOD",
+   "form": "990EZ",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 12,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505409",
+    "505455"
+   ],
+   "homes_public_by_name_and_address": [
+    "505409",
+    "505455"
+   ],
+   "held_off_wa_homes": []
+  },
+  "462710915": {
+   "filer": "HERON'S KEY",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 21,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505531"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "470617373": {
+   "filer": "COMMONSPIRIT HEALTH",
+   "form": "990",
+   "tax_period_end": "2025-06-30",
+   "people_rows": 42,
+   "in_bundle_as_atlas_990": true,
+   "homes": [],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": [
+    "IRS state AZ differs from the state CMS lists"
+   ]
+  },
+  "510216586": {
+   "filer": "PROVIDENCE HEALTH & SERVICES -",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 50,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505182"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "680530227": {
+   "filer": "EMERALD CARE",
+   "form": "990",
+   "tax_period_end": "2024-12-31",
+   "people_rows": 7,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505265"
+   ],
+   "homes_public_by_name_and_address": [
+    "505265"
+   ],
+   "held_off_wa_homes": []
+  },
+  "811244422": {
+   "filer": "PROVIDENCE ST JOSEPH HEALTH",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 25,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505182"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "882748740": {
+   "filer": "FUTURA AGE",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 13,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505435"
+   ],
+   "homes_public_by_name_and_address": [
+    "505435"
+   ],
+   "held_off_wa_homes": []
+  },
+  "910565539": {
+   "filer": "VIRGINIA MASON MEDICAL CENTER",
+   "form": "990",
+   "tax_period_end": "2025-06-30",
+   "people_rows": 32,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505476"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "910567263": {
+   "filer": "YAKIMA VALLEY MEMORIAL HOSPITAL",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 20,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505010"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "910570840": {
+   "filer": "COLUMBIA LUTHERAN MINISTRIES",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 16,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505470"
+   ],
+   "homes_public_by_name_and_address": [
+    "505470"
+   ],
+   "held_off_wa_homes": []
+  },
+  "910583380": {
+   "filer": "WESLEY HOMES",
+   "form": "990",
+   "tax_period_end": "2024-12-31",
+   "people_rows": 27,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505528"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "910645439": {
+   "filer": "Christian Health Care Center",
+   "form": "990",
+   "tax_period_end": "2024-12-31",
+   "people_rows": 15,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505406"
+   ],
+   "homes_public_by_name_and_address": [
+    "505406"
+   ],
+   "held_off_wa_homes": []
+  },
+  "910715658": {
+   "filer": "SPOKANE UNITED METHODIST HOMES",
+   "form": "990",
+   "tax_period_end": "2025-05-31",
+   "people_rows": 22,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505033"
+   ],
+   "homes_public_by_name_and_address": [
+    "505033"
+   ],
+   "held_off_wa_homes": []
+  },
+  "910973978": {
+   "filer": "Cheney Care Community",
+   "form": "990",
+   "tax_period_end": "2025-09-30",
+   "people_rows": 10,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505346"
+   ],
+   "homes_public_by_name_and_address": [
+    "505346"
+   ],
+   "held_off_wa_homes": []
+  },
+  "911261904": {
+   "filer": "EASTSIDE RETIREMENT ASSOCIATION",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 21,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505478"
+   ],
+   "homes_public_by_name_and_address": [
+    "505478"
+   ],
+   "held_off_wa_homes": []
+  },
+  "911620786": {
+   "filer": "KIN ON HEALTH CARE CENTER",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 32,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505453"
+   ],
+   "homes_public_by_name_and_address": [
+    "505453"
+   ],
+   "held_off_wa_homes": []
+  },
+  "911659735": {
+   "filer": "HUMANGOOD WASHINGTON",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 37,
+   "in_bundle_as_atlas_990": true,
+   "homes": [],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": [
+    "CMS lists no state; IRS address is in CA, not WA"
+   ]
+  },
+  "912090034": {
+   "filer": "Garden Village",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 14,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505010"
+   ],
+   "homes_public_by_name_and_address": [
+    "505010"
+   ],
+   "held_off_wa_homes": []
+  },
+  "931067253": {
+   "filer": "PACIFIC RETIREMENT SERVICES INC",
+   "form": "990",
+   "tax_period_end": "2025-09-30",
+   "people_rows": 28,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505520"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "943080307": {
+   "filer": "ASHLEY HOUSE",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 24,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505535"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  },
+  "943264605": {
+   "filer": "EVERETT TRANSITIONAL CARE SERVICES",
+   "form": "990",
+   "tax_period_end": "2025-12-31",
+   "people_rows": 7,
+   "in_bundle_as_atlas_990": true,
+   "homes": [
+    "505533"
+   ],
+   "homes_public_by_name_and_address": [],
+   "held_off_wa_homes": []
+  }
+ },
+ "eins_in_bundle": 22,
+ "eins_held_off_wa_homes": [
+  "221546163",
+  "470617373",
+  "911659735"
+ ],
+ "eins_with_a_wa_home": 19,
+ "people_rows_at_eins_with_a_wa_home": 396,
+ "people_rows_at_held_off_eins": 106,
+ "person_home_links": 408,
+ "person_home_links_public": 174,
+ "person_home_links_admin_name_only": 234,
+ "homes_reached": 18,
+ "homes_reached_public": 11,
+ "eins_public_for_at_least_one_home": 10,
+ "same_home_990_person_also_cms_listed_person": {
+  "pairs": 125,
+  "people_rows": 117,
+  "cms_person_ids": 102,
+  "homes": 16,
+  "rule": "first and last name CMS lists both appear as words in the name the 990 files, at a home tied to that EIN; a lead by name, same home only"
+ }
+}

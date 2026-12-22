@@ -2451,6 +2451,19 @@
    "supersedes_is_listed": false
   },
   {
+   "folder": "bundles/us-elder-care-federal-cms-2026-11-v8",
+   "bundle": "Elder care, United States roll-up of the federal slices, CMS release 2026-11-01",
+   "seal": "ff0b3d4ebeaca2e6ce7b13157b3c30454dbbaf0d15da5cb3e1482f4327016270",
+   "supersedes": "1543fe926696a74e10011d62fa2d234e6c506dbe8f90af33ff2067767dff2d05",
+   "format_version": "0.1-DRAFT",
+   "sources": 53,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": "not recorded in this bundle (before v13)",
+   "superseded_folder_name": false,
+   "supersedes_is_listed": true
+  },
+  {
    "folder": "bundles/va-elder-care-federal-cms-2026-11-v7",
    "bundle": "Elder care, VA, CMS release 2026-11-01",
    "seal": "91062d6153ff1b6732a425cd61f6bd6f05ef86f33480f8fcbf3c26d56e7fde58",
@@ -2597,6 +2610,52 @@
    "engine": {
     "builder_file": "export-format/tools/build_wa_bundle.py",
     "builder_sha256": "57fa090dc7a2e662141054f2c7d84afd6cfaa184ca398ecd49db8c8a17b3c6fa",
+    "definitions": [
+     "atlas.first_count.abuse_and_failure_to_report_same_survey 1.0.0",
+     "atlas.first_count.abuse_graded_no_actual_harm 1.0.0",
+     "atlas.inversion.citation_without_plan_of_correction 1.1.0",
+     "atlas.inversion.harm_without_penalty_in_window 1.1.0",
+     "atlas.inversion.high_performing_icon_with_harm 1.1.0",
+     "atlas.inversion.immediate_jeopardy_still_certified 1.1.0",
+     "atlas.inversion.repeat_grouping_then_lower_fine 1.1.0",
+     "atlas.inversion.standard_survey_gap_over_15_months 1.1.0",
+     "atlas.inversion.standard_survey_overdue 1.1.0",
+     "atlas.inversion.state_average_interval_over_12_months 1.1.0",
+     "export.ownership.nonprofit_home_control_org_not_declared_nonprofit 1.0.0",
+     "export.staffing.below_case_mix_expected 1.0.0",
+     "export.staffing.rn_under_8_hours_with_residents 1.0.0",
+     "export.staffing.weekend_hours_lower 1.0.0"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": true
+  },
+  {
+   "folder": "bundles/wa-elder-care-cms-2026-11-v30",
+   "bundle": "Elder care, WA, CMS release 2026-11-01",
+   "seal": "727842f68f34ad29d20ae5281181c3a07095f3df54277a101f3b2f4fb0c32e8f",
+   "supersedes": "75107a8144938a26604e673207cd60f02c6f5d9b74acbc65125df54326fd6b4d",
+   "format_version": "0.1-DRAFT",
+   "sources": 129,
+   "flags_raised": [
+    "upstream_rows_differ:atlas_nonprofit_control_list"
+   ],
+   "key_grade_beside_it": "292/292",
+   "engine": {
+    "builder_file": "export-format/tools/build_wa_bundle.py",
+    "builder_sha256": "ce0715d0766b2f34195974cb7ed7cc42583d41bbd4e13e23272ae8edc7a29239",
     "definitions": [
      "atlas.first_count.abuse_and_failure_to_report_same_survey 1.0.0",
      "atlas.first_count.abuse_graded_no_actual_harm 1.0.0",
@@ -4456,6 +4515,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ak-epa-water-2026-12-v2",
+   "bundle": "ak-epa-water-2026-12-v2",
+   "seal": "7bb6830034313a0b466a6c3194038a7ac66a2799c901ba106a398aeb0c939a5a",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ak-pharmacy-lane-2026-12-v1",
    "bundle": "ak-pharmacy-lane-2026-12-v1",
    "seal": "d7c2cf6d24734fc0d76c6d388a2b7d760edcd419c01f9896f163047b000207bc",
@@ -4536,6 +4634,44 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/al-epa-water-2026-12-v2",
+   "bundle": "al-epa-water-2026-12-v2",
+   "seal": "962622f1f9a3f8921f95c4dec0bcc83e3c8434e2023ada8b5447b14aadd150d7",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -4659,6 +4795,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ar-epa-water-2026-12-v2",
+   "bundle": "ar-epa-water-2026-12-v2",
+   "seal": "726671436a2b33e8b5377117bb81ed8cedeb49da448e69c94bfb3c195e87282a",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ar-pharmacy-lane-2026-12-v1",
    "bundle": "ar-pharmacy-lane-2026-12-v1",
    "seal": "6ac149779ccee4c79601a479824c0eb6f3752730508fde5d82ac2d0000f11b95",
@@ -4758,6 +4933,42 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/as-epa-water-2026-12-v2",
+   "bundle": "as-epa-water-2026-12-v2",
+   "seal": "9745b3ec2e150e03b314a4377097c0c1248d292768a2920105a5f1591f5913fd",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/az-epa-water-2026-12-v1",
    "bundle": "az-epa-water-2026-12-v1",
    "seal": "5735a96da2ad6c472cb909aeb17ffb1eb7e33156d68f5a86c8f9adbc299b6816",
@@ -4772,6 +4983,46 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/az-epa-water-2026-12-v2",
+   "bundle": "az-epa-water-2026-12-v2",
+   "seal": "75ccfeb353e6950d87ca00d7e35a12bd08bf772adb8ace73be073c0647b5b11f",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_listed 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
@@ -4902,6 +5153,46 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ca-epa-water-2026-12-v2",
+   "bundle": "ca-epa-water-2026-12-v2",
+   "seal": "84fc7f60c1453fd71272fa879a1d987674cdc8e8a835a0fbe5f6804ae3d59b57",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ca-pharmacy-lane-2026-12-v1",
    "bundle": "ca-pharmacy-lane-2026-12-v1",
    "seal": "2a77e178371746af540f403d9d798e5158fa9b90312f8ca5478f56257b4d3627",
@@ -4987,6 +5278,44 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/co-epa-water-2026-12-v2",
+   "bundle": "co-epa-water-2026-12-v2",
+   "seal": "dd6f0f6c962b03f970ad34c81754b8c2eec32350c9997c6b7db003fccadf6fdb",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -5111,6 +5440,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ct-epa-water-2026-12-v2",
+   "bundle": "ct-epa-water-2026-12-v2",
+   "seal": "e6ef5de6a2c9f894f0fe4882ed0798a1c860c8beb8ecb9925749e3315db58924",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ct-pharmacy-lane-2026-12-v1",
    "bundle": "ct-pharmacy-lane-2026-12-v1",
    "seal": "a22178bd5da9ad65b5cf09ad6df7e68f1fd128fd130acbf2476d2ce571f3888b",
@@ -5190,6 +5558,42 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/dc-epa-water-2026-12-v2",
+   "bundle": "dc-epa-water-2026-12-v2",
+   "seal": "711a197e9b2619c30c5cb15d5635e87bf16aa1e1b20e56ed3663fbb231a78351",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1"
     ],
@@ -5310,6 +5714,43 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/de-epa-water-2026-12-v2",
+   "bundle": "de-epa-water-2026-12-v2",
+   "seal": "a125ec10202bff6f4998e44fbc954950bc20de15edae31571a0557844980227f",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/de-pharmacy-lane-2026-12-v1",
    "bundle": "de-pharmacy-lane-2026-12-v1",
    "seal": "c181253cf60b3a293ab5546be9eafd0fc3f46e7641cbe059011235a8801d1dca",
@@ -5393,6 +5834,42 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/fl-epa-water-2026-12-v2",
+   "bundle": "fl-epa-water-2026-12-v2",
+   "seal": "269ae5dda80746e1ad9293edd0c46366fc21c573bd3262a565c13527fa0561ce",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_archived_own_program 1"
     ],
@@ -5518,6 +5995,42 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ga-epa-water-2026-12-v2",
+   "bundle": "ga-epa-water-2026-12-v2",
+   "seal": "b39c9f5607955c52a7e3fbf894e399a654ff1780fdcdf6bebefea087b39d5fc6",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ga-pharmacy-lane-2026-12-v1",
    "bundle": "ga-pharmacy-lane-2026-12-v1",
    "seal": "c1efed1fba52c48e837d46acd1f85107658d7bcbddaba3a4b4d5d9acacbce99e",
@@ -5597,6 +6110,41 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_archived_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/gu-epa-water-2026-12-v2",
+   "bundle": "gu-epa-water-2026-12-v2",
+   "seal": "e569945a1ee2f9ba6da0687ac9b695db80b3a8b798061813695caa5a9705bf51",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_archived_own_program 1"
     ],
     "label_rules": {
@@ -5710,6 +6258,41 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/hi-epa-water-2026-12-v2",
+   "bundle": "hi-epa-water-2026-12-v2",
+   "seal": "ed82c47b439e9d827e58617a43e728a195b1d2c6d1fde2de3186d51c96e8c938",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_archived_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/hi-pharmacy-lane-2026-12-v1",
    "bundle": "hi-pharmacy-lane-2026-12-v1",
    "seal": "290ef7c6691e2c030926c95ad702146cf7d4babb85b736c70868651ba774802b",
@@ -5789,6 +6372,43 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/ia-epa-water-2026-12-v2",
+   "bundle": "ia-epa-water-2026-12-v2",
+   "seal": "568473766903b47b1e805d751202a29fd66ac022eb28a87a953697d470d3db87",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -5918,6 +6538,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/id-epa-water-2026-12-v2",
+   "bundle": "id-epa-water-2026-12-v2",
+   "seal": "89d0e3dd9e0698e5e5a2261c1ca7da48d1423191f29e13b7339d6ac749011ffc",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/id-pharmacy-lane-2026-12-v1",
    "bundle": "id-pharmacy-lane-2026-12-v1",
    "seal": "d8948ad8bb5fcf5dd7337f9b7044d72463557a51bab9ae189ae08b27b34e327d",
@@ -5998,6 +6657,43 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/il-epa-water-2026-12-v2",
+   "bundle": "il-epa-water-2026-12-v2",
+   "seal": "0e47e278f29130cf22a7dc2110ad9f1e42ca8dbd42f6ddfbb3bae2c4bdd33996",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
     ],
@@ -6102,6 +6798,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/in-epa-water-2026-12-v2",
+   "bundle": "in-epa-water-2026-12-v2",
+   "seal": "096e0f1e52188fc3ba33f5d1bbd184be5ba8e09fc7f48257d3cf68535818d193",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -6229,6 +6964,44 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ks-epa-water-2026-12-v2",
+   "bundle": "ks-epa-water-2026-12-v2",
+   "seal": "9ebe615b4fa1c8de62e348d36f1498fc3430cc49cd8772b78ad435a740909950",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ks-pharmacy-lane-2026-12-v1",
    "bundle": "ks-pharmacy-lane-2026-12-v1",
    "seal": "7fe2d40cf0827718c6d6f65723bd81fd982cb0e7a299c9179ce4fd04b1604694",
@@ -6308,6 +7081,42 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/ky-epa-water-2026-12-v2",
+   "bundle": "ky-epa-water-2026-12-v2",
+   "seal": "891232cacfb31a6cfa9a7f9621658af574eb54a5b049f38a860005d7f5f4e296",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
     ],
@@ -6412,6 +7221,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/la-epa-water-2026-12-v2",
+   "bundle": "la-epa-water-2026-12-v2",
+   "seal": "7c2c62f595299cd3f0566c86dcd965b24f63221610322f9a416d396883ac5b4b",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -6540,6 +7388,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ma-epa-water-2026-12-v2",
+   "bundle": "ma-epa-water-2026-12-v2",
+   "seal": "f919956886e35db3d068dd6e672f2ead9c44d28deef4dce9223b635e0c302759",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ma-pharmacy-lane-2026-12-v1",
    "bundle": "ma-pharmacy-lane-2026-12-v1",
    "seal": "70a31c955548fd2da351a574787a3c12762132db42fde26f8a573a84ef865c44",
@@ -6640,6 +7527,43 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/md-epa-water-2026-12-v2",
+   "bundle": "md-epa-water-2026-12-v2",
+   "seal": "505c53154984d8e88412df5dfff1289ea21d18c4ae52cf0f0f9a9c6f6eb223a3",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/md-pharmacy-lane-2026-12-v1",
    "bundle": "md-pharmacy-lane-2026-12-v1",
    "seal": "74ce3aa255b1d0c6d0e967a9b7df7e1af576fd7184222f25cad2f63eec6d04f0",
@@ -6719,6 +7643,43 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/me-epa-water-2026-12-v2",
+   "bundle": "me-epa-water-2026-12-v2",
+   "seal": "655f3359c761c7daf4c7250ed60d3ed6e9b42887cecdcbcafb4dc7f61aca136b",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -6846,6 +7807,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/mi-epa-water-2026-12-v2",
+   "bundle": "mi-epa-water-2026-12-v2",
+   "seal": "326e05b96e02f2055769525af1815246f5ba802cca18cc2be750f275e99e7301",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/mi-pharmacy-lane-2026-12-v1",
    "bundle": "mi-pharmacy-lane-2026-12-v1",
    "seal": "34fe108ca7d1f2cba6aefeb51e98aac6bfab21c4df2aae1355dbe0e9fbfa6a26",
@@ -6930,6 +7930,46 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/mn-epa-water-2026-12-v2",
+   "bundle": "mn-epa-water-2026-12-v2",
+   "seal": "58cea98a14ff5a75e90a1607980e25f4b58b7af38fe3d879891d98d8e50a368a",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_listed 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
@@ -7061,6 +8101,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/mo-epa-water-2026-12-v2",
+   "bundle": "mo-epa-water-2026-12-v2",
+   "seal": "76d6f998a542970953563f6d7bf250c9c7815f2ff030082764475666b578af28",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/mo-pharmacy-lane-2026-12-v1",
    "bundle": "mo-pharmacy-lane-2026-12-v1",
    "seal": "b6425cb66536c7009b053f4d01ee5de3d1d35edcb278ec68a3f176e0736463fa",
@@ -7159,6 +8238,41 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/mp-epa-water-2026-12-v2",
+   "bundle": "mp-epa-water-2026-12-v2",
+   "seal": "6acc503c96804bcc6c17cee62fa5372fc0a8c8441f7507f03ae9d01a79399488",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ms-epa-water-2026-12-v1",
    "bundle": "ms-epa-water-2026-12-v1",
    "seal": "6b9854fe8b9c1156a255caa10e633e6111a9c2f1430aac4d768b9e5adaa72f44",
@@ -7173,6 +8287,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/ms-epa-water-2026-12-v2",
+   "bundle": "ms-epa-water-2026-12-v2",
+   "seal": "144910d7e72c617549fc25dcc9375e8667abfd46adf2f1ba1e32ec00a1f9d657",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -7275,6 +8428,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/mt-epa-water-2026-12-v2",
+   "bundle": "mt-epa-water-2026-12-v2",
+   "seal": "96e2ac40cdc8f2ece73d05429f74d32f8ccfcea9f6daea846adb50a0e0659820",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -7404,6 +8596,46 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/nc-epa-water-2026-12-v2",
+   "bundle": "nc-epa-water-2026-12-v2",
+   "seal": "28c368b3d43e95d6c200df688d782681f9a28bb3924f9afb8767ba2c9855a89d",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/nc-pharmacy-lane-2026-12-v1",
    "bundle": "nc-pharmacy-lane-2026-12-v1",
    "seal": "a8ff487638ea76d6a600dc0148664f69b15c2d0ee51b1a18b8f6dafa0fdccbac",
@@ -7483,6 +8715,44 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/nd-epa-water-2026-12-v2",
+   "bundle": "nd-epa-water-2026-12-v2",
+   "seal": "d81708991cd8db70fdfc0a4827c1efc333d86ec2bfa61105a7e016f675cd06ad",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_listed 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -7585,6 +8855,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/ne-epa-water-2026-12-v2",
+   "bundle": "ne-epa-water-2026-12-v2",
+   "seal": "46e1edfe97f5cbe9c0068233da985e229ce8e187a61ec633a151e74135c100c7",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_listed 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -7711,6 +9020,43 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/nh-epa-water-2026-12-v2",
+   "bundle": "nh-epa-water-2026-12-v2",
+   "seal": "88a3ff12774ece5aab88d29ced345abd4823b9d8771488bab2cc1672b32c8883",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/nh-pharmacy-lane-2026-12-v1",
    "bundle": "nh-pharmacy-lane-2026-12-v1",
    "seal": "df6dcdd3edbfcf74f32a45809baa7c684b1d54845bf0d4e31128f7a76fa6c6db",
@@ -7791,6 +9137,44 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/nj-epa-water-2026-12-v2",
+   "bundle": "nj-epa-water-2026-12-v2",
+   "seal": "75f282f76c380e7dbea9e770d3235b37d5210c0b977bee5584a150b2c37f0ccd",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -7915,6 +9299,46 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/nm-epa-water-2026-12-v2",
+   "bundle": "nm-epa-water-2026-12-v2",
+   "seal": "28d6ee02f924642973d6211cf139a46dc6ebd7eefb5a8a843f3d22ea0cc8dafc",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/nm-pharmacy-lane-2026-12-v1",
    "bundle": "nm-pharmacy-lane-2026-12-v1",
    "seal": "9b6b81ddd7ac235a3947b727d7b24a2640a08b1cbf831b5da54ef14808a5ba2f",
@@ -8014,6 +9438,42 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/nn-epa-water-2026-12-v2",
+   "bundle": "nn-epa-water-2026-12-v2",
+   "seal": "9b4a42592254ea53f516032600713b476c16f41702e651e3a07e4d7a8c926110",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/nv-epa-water-2026-12-v1",
    "bundle": "nv-epa-water-2026-12-v1",
    "seal": "10928db1473304556c4fa61b1ba86bfaf1522ab006ec3d1b87dd16b06b5dd003",
@@ -8028,6 +9488,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/nv-epa-water-2026-12-v2",
+   "bundle": "nv-epa-water-2026-12-v2",
+   "seal": "7e595adda4b4e5f51143f3f5500848e58db5c2fde73612b228a6960642616379",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_listed 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -8156,6 +9655,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/ny-epa-water-2026-12-v2",
+   "bundle": "ny-epa-water-2026-12-v2",
+   "seal": "95157e78b1f87b32616ddfe3fcd8bce1e22c294de496b6480c57a99d162f546e",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/ny-pharmacy-lane-2026-12-v1",
    "bundle": "ny-pharmacy-lane-2026-12-v1",
    "seal": "84ff4c952c06c60f7a7a69eeca94a1915fa0f3ac96f03f4e399783e7ae6a0db2",
@@ -8261,6 +9799,44 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/oh-epa-water-2026-12-v2",
+   "bundle": "oh-epa-water-2026-12-v2",
+   "seal": "688d4778a3570918235e08dc9e2aa965474f44c07fed6fa985032a3e2c6873e6",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/oh-pharmacy-lane-2026-12-v1",
    "bundle": "oh-pharmacy-lane-2026-12-v1",
    "seal": "a860ce7fae144b20a9a602849fa7e499cf30d635c3af57dd31b15fd49bab4255",
@@ -8345,6 +9921,46 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/ok-epa-water-2026-12-v2",
+   "bundle": "ok-epa-water-2026-12-v2",
+   "seal": "02be972a7ad2740cb3197e665653ca9b5cef3b80a01951bcb62ee527a4ba938b",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_listed 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
@@ -8477,6 +10093,46 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/or-epa-water-2026-12-v2",
+   "bundle": "or-epa-water-2026-12-v2",
+   "seal": "80ca5126ef7c7184cd4cdf82f7187931e86515a644d1c6ce778f74f26eda8170",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/or-pharmacy-lane-2026-12-v1",
    "bundle": "or-pharmacy-lane-2026-12-v1",
    "seal": "0c14cc5320acd2096cd353d07869902ce05f9477a7e253c2967c26111c249c6a",
@@ -8557,6 +10213,44 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/pa-epa-water-2026-12-v2",
+   "bundle": "pa-epa-water-2026-12-v2",
+   "seal": "7e3c2d43d861a6611539816fa1c04f102fcfa38404f9268ba5ed8d942b8347ef",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -8678,6 +10372,43 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/pr-epa-water-2026-12-v2",
+   "bundle": "pr-epa-water-2026-12-v2",
+   "seal": "c3632befe81cde7ab9ef22203ba85cffae6bc751a912c645787f4c8f83825813",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/pr-pharmacy-lane-2026-12-v1",
    "bundle": "pr-pharmacy-lane-2026-12-v1",
    "seal": "cfb6e16e926ce47ac8cab82a328ddd4490ac4066e600cfe908a5b6e80380c80d",
@@ -8754,6 +10485,42 @@
     "definitions": [
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/ri-epa-water-2026-12-v2",
+   "bundle": "ri-epa-water-2026-12-v2",
+   "seal": "859ac9fb026d777f7f5fc75afead808069df4c4d061bd60c30fd7bca0eb6f354",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -8854,6 +10621,42 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/sc-epa-water-2026-12-v2",
+   "bundle": "sc-epa-water-2026-12-v2",
+   "seal": "11bae1b8b024540835a7bbe39a234e3902b3eb5a0dfdf322f67afe071c69628d",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
     ],
@@ -8980,6 +10783,45 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/sd-epa-water-2026-12-v2",
+   "bundle": "sd-epa-water-2026-12-v2",
+   "seal": "19bbbcafb850f3b7c902e213d1536cf2a3b181bca3881c0025ec6f17dd2618ae",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/sd-pharmacy-lane-2026-12-v1",
    "bundle": "sd-pharmacy-lane-2026-12-v1",
    "seal": "49fa459a0a7cb7dff3e598d21c46f9c37da75b2cfffe439a69f938c8f9b26c6c",
@@ -9059,6 +10901,43 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/tn-epa-water-2026-12-v2",
+   "bundle": "tn-epa-water-2026-12-v2",
+   "seal": "ab982b9b2363a80d9f98e09da13489e5d77c49e244ca45e067deffe0408201ab",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -9164,6 +11043,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/tx-epa-water-2026-12-v2",
+   "bundle": "tx-epa-water-2026-12-v2",
+   "seal": "4da85452e9ae2125a0358bb7a7d447557a7f9489afedf95e5c0ae8c5ec1f9299",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
@@ -9293,6 +11211,44 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/us-epa-water-2026-12-v2",
+   "bundle": "us-epa-water-2026-12-v2",
+   "seal": "63880e3d4af4d1683fbaf2607feb1fc26e7c88eb30974c0ef32b2a5510df731d",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 66,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_by_place 1",
+     "epa.npdes_continued_by_place 1",
+     "epa.npdes_expired_by_place 1",
+     "epa.npdes_report_and_file_far_apart 1",
+     "epa.npdes_visits_and_actions_after_end_date_by_place 1",
+     "epa.npdes_visits_at_majors_by_place 1",
+     "epa.sdwis_archived_by_place 1",
+     "epa.sdwis_epa_run_by_place 1",
+     "epa.sdwis_surveys_by_place 1",
+     "epa.sdwis_unaddressed_by_place 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/us-pharmacy-lane-2026-12-v1",
    "bundle": "us-pharmacy-lane-2026-12-v1",
    "seal": "3ce26c4ab3cf748ac0dc5c5edb5a91a2115f09d91663eca9582e78e9a49bf754",
@@ -9361,6 +11317,46 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/ut-epa-water-2026-12-v2",
+   "bundle": "ut-epa-water-2026-12-v2",
+   "seal": "a63cb12aa2a96f742119377a1eaa84daade0498320a7353e5b9f3a8ce04e457d",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_listed 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
@@ -9489,6 +11485,44 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/va-epa-water-2026-12-v2",
+   "bundle": "va-epa-water-2026-12-v2",
+   "seal": "200480c35c7fd70accde434f16b0fc7cf83a24c9ae13699cb7358b1ff610d22e",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/va-pharmacy-lane-2026-12-v1",
    "bundle": "va-pharmacy-lane-2026-12-v1",
    "seal": "9c6674671851f2943d7bb0568a92c6fcd35e45d230db650f401d626404cc80f0",
@@ -9590,6 +11624,44 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/vi-epa-water-2026-12-v2",
+   "bundle": "vi-epa-water-2026-12-v2",
+   "seal": "e2567def701ce6a70758b203e93eff3070e193c4d66730606a8e23532d342039",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/vt-epa-water-2026-12-v1",
    "bundle": "vt-epa-water-2026-12-v1",
    "seal": "5840980d67e81ef7c8d6b095dcaa7c633e43dad77b6da40c43aff6e9ce9ccdad",
@@ -9603,6 +11675,43 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/vt-epa-water-2026-12-v2",
+   "bundle": "vt-epa-water-2026-12-v2",
+   "seal": "87b51ac2d1dc48072c7fd89a8df6f4b4662c6b47d527b903977ffd730241429d",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",
      "epa.sdwis_health_based_unaddressed_own_program 1"
@@ -10083,6 +12192,46 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/wi-epa-water-2026-12-v2",
+   "bundle": "wi-epa-water-2026-12-v2",
+   "seal": "3b29749095b33f41dcca8010e592281626b13f90dbb0fde97e739ba30c2b0b77",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_epa_run_listed 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/wi-pharmacy-lane-2026-12-v1",
    "bundle": "wi-pharmacy-lane-2026-12-v1",
    "seal": "739691bbcd124f098f37b1f02e36812726b3d77c43a62d4a0cd773f0a0ccdc36",
@@ -10190,6 +12339,44 @@
    "supersedes_is_listed": null
   },
   {
+   "folder": "bundles/wv-epa-water-2026-12-v2",
+   "bundle": "wv-epa-water-2026-12-v2",
+   "seal": "6cd330ab4e3d74ff6aebcf5a4a3023ec1145e916b46dbdeae68091337a7c1d79",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
    "folder": "bundles/wv-pharmacy-lane-2026-12-v1",
    "bundle": "wv-pharmacy-lane-2026-12-v1",
    "seal": "0a763aad9d74c83d78af252c1bbfcee3625efb53d901f885671ba24a35174040",
@@ -10274,6 +12461,45 @@
      "epa.npdes_backlog_report_beside_dated_file 1",
      "epa.npdes_individual_permits_continued_past_end_date 1",
      "epa.npdes_individual_permits_marked_expired 1",
+     "epa.sdwis_epa_run_not_listed 1",
+     "epa.sdwis_health_based_addressed_own_program 1",
+     "epa.sdwis_health_based_archived_own_program 1",
+     "epa.sdwis_health_based_unaddressed_own_program 1"
+    ],
+    "label_rules": {
+     "kind": {
+      "accountability_gap": "a rule or process names a step (a remedy, a plan, a fine level) and the files show no sign of it",
+      "documented_anomaly": "two or more records set side by side; no rule is claimed to be broken",
+      "documented_contradiction": "the record conflicts with a rule whose text is quoted in the bundle",
+      "legislative_gap": "the law itself leaves the matter open, or closes it to the public"
+     },
+     "status": {
+      "candidate": "computed from the files, but a stand-in or a missing field is involved",
+      "found": "every field the definition needs is in the files, and the count was recomputed from the records"
+     }
+    }
+   },
+   "superseded_folder_name": false,
+   "supersedes_is_listed": null
+  },
+  {
+   "folder": "bundles/wy-epa-water-2026-12-v2",
+   "bundle": "wy-epa-water-2026-12-v2",
+   "seal": "ef8a88b62d75d56d7cceda07ed99b48187ca4d296035831fe62503a159ebb399",
+   "supersedes": null,
+   "format_version": "0.1-DRAFT",
+   "sources": 32,
+   "flags_raised": [],
+   "key_grade_beside_it": null,
+   "engine": {
+    "definitions": [
+     "epa.federal_drinking_water_orders_at_systems_with_unaddressed 1",
+     "epa.npdes_backlog_report_beside_dated_file 1",
+     "epa.npdes_individual_permits_continued_past_end_date 1",
+     "epa.npdes_individual_permits_marked_expired 1",
+     "epa.npdes_major_permits_visits_on_record 1",
+     "epa.npdes_permits_past_end_date_visits_and_actions_since 1",
+     "epa.sdwis_community_systems_sanitary_surveys_on_record 1",
      "epa.sdwis_epa_run_not_listed 1",
      "epa.sdwis_health_based_addressed_own_program 1",
      "epa.sdwis_health_based_archived_own_program 1",

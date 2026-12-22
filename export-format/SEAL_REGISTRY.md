@@ -74,10 +74,12 @@ Present the seal. The bundle folder whose SHA256SUMS hashes to that seal is the 
 | bundles/us-elder-care-federal-cms-2026-11-v4 | `4ba013535c686655…` | `da051b76297ce3fd…` | 53 | — | — |
 | bundles/us-elder-care-federal-cms-2026-11-v5 | `82e3254237f8a7bd…` | `4ba013535c686655…` | 53 | — | — |
 | bundles/us-elder-care-federal-cms-2026-11-v7 | `1543fe926696a74e…` | `46913b4a059fec07…` | 53 | — | — |
+| bundles/us-elder-care-federal-cms-2026-11-v8 | `ff0b3d4ebeaca2e6…` | `1543fe926696a74e…` | 53 | — | — |
 | bundles/va-elder-care-federal-cms-2026-11-v7 | `91062d6153ff1b67…` | `8619daddeed9b17c…` | 48 | — | duplicate_source_rows_not_indexed:leie_leads |
 | bundles/vt-elder-care-federal-cms-2026-11-v7 | `a939ab4a7b74d389…` | `88aeff9d07b62e54…` | 48 | — | — |
 | bundles/wa-elder-care-cms-2026-11-v28 | `121983821e8b9732…` | `36bfa0452aa5ff3d…` | 119 | 276/276 | upstream_rows_differ:atlas_nonprofit_control_list |
 | bundles/wa-elder-care-cms-2026-11-v29 | `75107a8144938a26…` | `121983821e8b9732…` | 126 | 287/287 | upstream_rows_differ:atlas_nonprofit_control_list |
+| bundles/wa-elder-care-cms-2026-11-v30 | `727842f68f34ad29…` | `75107a8144938a26…` | 129 | 292/292 | upstream_rows_differ:atlas_nonprofit_control_list |
 | bundles/wi-elder-care-federal-cms-2026-11-v7 | `ff61d64000dbbaa1…` | `8e86c9355b175b20…` | 48 | — | harm_without_penalty_count_differs |
 | bundles/wv-elder-care-federal-cms-2026-11-v7 | `72dc6de5abd49727…` | `a56f602440b81e98…` | 48 | — | harm_without_penalty_count_differs |
 | bundles/wy-elder-care-federal-cms-2026-11-v7 | `ed667998976a1d98…` | `471f42b19eaf8b9b…` | 48 | — | — |
@@ -140,157 +142,211 @@ Present the seal. The bundle folder whose SHA256SUMS hashes to that seal is the 
 | bundles/wi-mental-health-federal-cms-2026q3-v10 | `30602e6c6b8a1779…` | `wi-mental-health…` | 19 | 91/91 (key v0.13) | — |
 | bundles/wy-mental-health-federal-cms-2026q3-v10 | `2c7f5a638ae91b25…` | `wy-mental-health…` | 19 | 91/91 (key v0.13) | — |
 | bundles/ak-epa-water-2026-12-v1 | `c7bfb49850a53f95…` | — | 25 | — | — |
+| bundles/ak-epa-water-2026-12-v2 | `7bb6830034313a0b…` | — | 32 | — | — |
 | bundles/ak-pharmacy-lane-2026-12-v1 | `d7c2cf6d24734fc0…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ak-pharmacy-lane-2026-12-v2 | `5396c355f38e9e7a…` | `d7c2cf6d24734fc0…` | 25 | 68/68 (key v0.5) | — |
 | bundles/al-epa-water-2026-12-v1 | `6b6e58fff05b0ee2…` | — | 25 | — | — |
+| bundles/al-epa-water-2026-12-v2 | `962622f1f9a3f892…` | — | 32 | — | — |
 | bundles/al-pharmacy-lane-2026-12-v1 | `56a056ada463a855…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/al-pharmacy-lane-2026-12-v2 | `07a050b0cb450dcb…` | `56a056ada463a855…` | 25 | 68/68 (key v0.5) | — |
 | bundles/ar-epa-water-2026-12-v1 | `090fdcd32d8d833b…` | — | 25 | — | — |
+| bundles/ar-epa-water-2026-12-v2 | `726671436a2b33e8…` | — | 32 | — | — |
 | bundles/ar-pharmacy-lane-2026-12-v1 | `6ac149779ccee4c7…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ar-pharmacy-lane-2026-12-v2 | `77298d3acc8a50db…` | `6ac149779ccee4c7…` | 25 | 68/68 (key v0.5) | — |
 | bundles/as-epa-water-2026-12-v1 | `ee11bf2111f2e8e4…` | — | 25 | — | — |
+| bundles/as-epa-water-2026-12-v2 | `9745b3ec2e150e03…` | — | 32 | — | — |
 | bundles/az-epa-water-2026-12-v1 | `5735a96da2ad6c47…` | — | 25 | — | — |
+| bundles/az-epa-water-2026-12-v2 | `75ccfeb353e6950d…` | — | 32 | — | — |
 | bundles/az-pharmacy-lane-2026-12-v1 | `54c5d32fdb777206…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held |
 | bundles/az-pharmacy-lane-2026-12-v2 | `351a3857f9652007…` | `54c5d32fdb777206…` | 25 | 68/68 (key v0.5) | hospital_statement_held |
 | bundles/ca-epa-water-2026-12-v1 | `b20d7167ca626fd6…` | — | 25 | — | — |
+| bundles/ca-epa-water-2026-12-v2 | `84fc7f60c1453fd7…` | — | 32 | — | — |
 | bundles/ca-pharmacy-lane-2026-12-v1 | `2a77e178371746af…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held, nh_statement_held |
 | bundles/ca-pharmacy-lane-2026-12-v2 | `79a6ac5dc3bc9dd4…` | `2a77e178371746af…` | 25 | 68/68 (key v0.5) | hospital_statement_held, nh_statement_held |
 | bundles/co-epa-water-2026-12-v1 | `296927c9bdca461a…` | — | 25 | — | — |
+| bundles/co-epa-water-2026-12-v2 | `dd6f0f6c962b03f9…` | — | 32 | — | — |
 | bundles/co-pharmacy-lane-2026-12-v1 | `76daf17e98931afe…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/co-pharmacy-lane-2026-12-v2 | `285b732c458ee7cb…` | `76daf17e98931afe…` | 25 | 68/68 (key v0.5) | — |
 | bundles/ct-epa-water-2026-12-v1 | `b44bfb947d1945d1…` | — | 25 | — | — |
+| bundles/ct-epa-water-2026-12-v2 | `e6ef5de6a2c9f894…` | — | 32 | — | — |
 | bundles/ct-pharmacy-lane-2026-12-v1 | `a22178bd5da9ad65…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ct-pharmacy-lane-2026-12-v2 | `3ada2f85f956c868…` | `a22178bd5da9ad65…` | 25 | 68/68 (key v0.5) | — |
 | bundles/dc-epa-water-2026-12-v1 | `3affca4983bd3090…` | — | 25 | — | — |
+| bundles/dc-epa-water-2026-12-v2 | `711a197e9b2619c3…` | — | 32 | — | — |
 | bundles/dc-pharmacy-lane-2026-12-v1 | `79407a1381883687…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/dc-pharmacy-lane-2026-12-v2 | `3da5aed3f3c48e59…` | `79407a1381883687…` | 25 | 68/68 (key v0.5) | — |
 | bundles/de-epa-water-2026-12-v1 | `4a338f516de65c07…` | — | 25 | — | — |
+| bundles/de-epa-water-2026-12-v2 | `a125ec10202bff6f…` | — | 32 | — | — |
 | bundles/de-pharmacy-lane-2026-12-v1 | `c181253cf60b3a29…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/de-pharmacy-lane-2026-12-v2 | `c558cc42bfe363aa…` | `c181253cf60b3a29…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/fl-epa-water-2026-12-v1 | `ee680d19469c6f13…` | — | 25 | — | — |
+| bundles/fl-epa-water-2026-12-v2 | `269ae5dda80746e1…` | — | 32 | — | — |
 | bundles/fl-pharmacy-lane-2026-12-v1 | `9d671055befb5374…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held, nh_statement_held |
 | bundles/fl-pharmacy-lane-2026-12-v2 | `52a783ddf827a519…` | `9d671055befb5374…` | 25 | 68/68 (key v0.5) | hospital_statement_held, nh_statement_held |
 | bundles/ga-epa-water-2026-12-v1 | `3e0d48ba47dcae00…` | — | 25 | — | — |
+| bundles/ga-epa-water-2026-12-v2 | `b39c9f5607955c52…` | — | 32 | — | — |
 | bundles/ga-pharmacy-lane-2026-12-v1 | `c1efed1fba52c48e…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ga-pharmacy-lane-2026-12-v2 | `85f53c0be5d7ba17…` | `c1efed1fba52c48e…` | 25 | 68/68 (key v0.5) | — |
 | bundles/gu-epa-water-2026-12-v1 | `0d7bfe8a590034c9…` | — | 25 | — | — |
+| bundles/gu-epa-water-2026-12-v2 | `e569945a1ee2f9ba…` | — | 32 | — | — |
 | bundles/gu-pharmacy-lane-2026-12-v1 | `3b7756b3b3cc4204…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/gu-pharmacy-lane-2026-12-v2 | `2ab0940be8573a0a…` | `3b7756b3b3cc4204…` | 25 | 68/68 (key v0.5) | — |
 | bundles/hi-epa-water-2026-12-v1 | `f794416514ad5cec…` | — | 25 | — | — |
+| bundles/hi-epa-water-2026-12-v2 | `ed82c47b439e9d82…` | — | 32 | — | — |
 | bundles/hi-pharmacy-lane-2026-12-v1 | `290ef7c6691e2c03…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/hi-pharmacy-lane-2026-12-v2 | `965e997eb045f17e…` | `290ef7c6691e2c03…` | 25 | 68/68 (key v0.5) | — |
 | bundles/ia-epa-water-2026-12-v1 | `011bc900b4432e68…` | — | 25 | — | — |
+| bundles/ia-epa-water-2026-12-v2 | `568473766903b47b…` | — | 32 | — | — |
 | bundles/ia-pharmacy-lane-2026-12-v1 | `3302bf6db736090a…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held, nh_statement_held |
 | bundles/ia-pharmacy-lane-2026-12-v2 | `af1375ecba9c6e17…` | `3302bf6db736090a…` | 25 | 68/68 (key v0.5) | hospital_statement_held, nh_statement_held |
 | bundles/id-epa-water-2026-12-v1 | `013c556376f3af15…` | — | 25 | — | — |
+| bundles/id-epa-water-2026-12-v2 | `89d0e3dd9e0698e5…` | — | 32 | — | — |
 | bundles/id-pharmacy-lane-2026-12-v1 | `d8948ad8bb5fcf5d…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/id-pharmacy-lane-2026-12-v2 | `9d36fdfc8144ade0…` | `d8948ad8bb5fcf5d…` | 25 | 68/68 (key v0.5) | — |
 | bundles/il-epa-water-2026-12-v1 | `c08d0b0bd8a8df5d…` | — | 25 | — | — |
+| bundles/il-epa-water-2026-12-v2 | `0e47e278f29130cf…` | — | 32 | — | — |
 | bundles/il-pharmacy-lane-2026-12-v1 | `65c7624cb80e4524…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/il-pharmacy-lane-2026-12-v2 | `b013486d74eeaff4…` | `65c7624cb80e4524…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/in-epa-water-2026-12-v1 | `770e2fc359e55c0d…` | — | 25 | — | — |
+| bundles/in-epa-water-2026-12-v2 | `096e0f1e52188fc3…` | — | 32 | — | — |
 | bundles/in-pharmacy-lane-2026-12-v1 | `ac4ab94ab7f24cbf…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/in-pharmacy-lane-2026-12-v2 | `353b67dc26033c3a…` | `ac4ab94ab7f24cbf…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/ks-epa-water-2026-12-v1 | `b7a7276ab27e0a7e…` | — | 25 | — | — |
+| bundles/ks-epa-water-2026-12-v2 | `9ebe615b4fa1c8de…` | — | 32 | — | — |
 | bundles/ks-pharmacy-lane-2026-12-v1 | `7fe2d40cf0827718…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ks-pharmacy-lane-2026-12-v2 | `f5f7dcb07cb8a71b…` | `7fe2d40cf0827718…` | 25 | 68/68 (key v0.5) | — |
 | bundles/ky-epa-water-2026-12-v1 | `2286b35a277c80ad…` | — | 25 | — | — |
+| bundles/ky-epa-water-2026-12-v2 | `891232cacfb31a6c…` | — | 32 | — | — |
 | bundles/ky-pharmacy-lane-2026-12-v1 | `63af09e4629a00e9…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/ky-pharmacy-lane-2026-12-v2 | `7c161b8a89adcbb7…` | `63af09e4629a00e9…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/la-epa-water-2026-12-v1 | `d33285468131c275…` | — | 25 | — | — |
+| bundles/la-epa-water-2026-12-v2 | `7c2c62f595299cd3…` | — | 32 | — | — |
 | bundles/la-pharmacy-lane-2026-12-v1 | `38815caed6a3a246…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held |
 | bundles/la-pharmacy-lane-2026-12-v2 | `d295199ca1f06390…` | `38815caed6a3a246…` | 25 | 68/68 (key v0.5) | hospital_statement_held |
 | bundles/ma-epa-water-2026-12-v1 | `7874443099570bba…` | — | 25 | — | — |
+| bundles/ma-epa-water-2026-12-v2 | `f919956886e35db3…` | — | 32 | — | — |
 | bundles/ma-pharmacy-lane-2026-12-v1 | `70a31c955548fd2d…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ma-pharmacy-lane-2026-12-v2 | `2a5692e1d0d3df8e…` | `70a31c955548fd2d…` | 25 | 68/68 (key v0.5) | — |
 | bundles/md-epa-water-2026-12-v1 | `b02e0f19c21d5090…` | — | 25 | — | — |
+| bundles/md-epa-water-2026-12-v2 | `505c53154984d8e8…` | — | 32 | — | — |
 | bundles/md-pharmacy-lane-2026-12-v1 | `74ce3aa255b1d0c6…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/md-pharmacy-lane-2026-12-v2 | `06c5627dca206a50…` | `74ce3aa255b1d0c6…` | 25 | 68/68 (key v0.5) | — |
 | bundles/me-epa-water-2026-12-v1 | `86686fb509a99bac…` | — | 25 | — | — |
+| bundles/me-epa-water-2026-12-v2 | `655f3359c761c7da…` | — | 32 | — | — |
 | bundles/me-pharmacy-lane-2026-12-v1 | `dd2921cab56608a0…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held |
 | bundles/me-pharmacy-lane-2026-12-v2 | `03488d5003e94359…` | `dd2921cab56608a0…` | 25 | 68/68 (key v0.5) | hospital_statement_held |
 | bundles/mi-epa-water-2026-12-v1 | `53eb65ab9e21869f…` | — | 25 | — | — |
+| bundles/mi-epa-water-2026-12-v2 | `326e05b96e02f205…` | — | 32 | — | — |
 | bundles/mi-pharmacy-lane-2026-12-v1 | `34fe108ca7d1f2cb…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/mi-pharmacy-lane-2026-12-v2 | `fc26d019771b352c…` | `34fe108ca7d1f2cb…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/mn-epa-water-2026-12-v1 | `c7416a5bfbefce41…` | — | 25 | — | — |
+| bundles/mn-epa-water-2026-12-v2 | `58cea98a14ff5a75…` | — | 32 | — | — |
 | bundles/mn-pharmacy-lane-2026-12-v1 | `44ca5b184541f518…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held, nh_statement_held |
 | bundles/mn-pharmacy-lane-2026-12-v2 | `7b36725698efdfad…` | `44ca5b184541f518…` | 25 | 68/68 (key v0.5) | hospital_statement_held, nh_statement_held |
 | bundles/mo-epa-water-2026-12-v1 | `5b5bfb7eb03a1ea2…` | — | 25 | — | — |
+| bundles/mo-epa-water-2026-12-v2 | `76d6f998a5429709…` | — | 32 | — | — |
 | bundles/mo-pharmacy-lane-2026-12-v1 | `b6425cb66536c700…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/mo-pharmacy-lane-2026-12-v2 | `bfe10a883786c2c6…` | `b6425cb66536c700…` | 25 | 68/68 (key v0.5) | — |
 | bundles/mp-epa-water-2026-12-v1 | `4a7e4a6426f7dfe2…` | — | 25 | — | — |
+| bundles/mp-epa-water-2026-12-v2 | `6acc503c96804bcc…` | — | 32 | — | — |
 | bundles/ms-epa-water-2026-12-v1 | `6b9854fe8b9c1156…` | — | 25 | — | — |
+| bundles/ms-epa-water-2026-12-v2 | `144910d7e72c6175…` | — | 32 | — | — |
 | bundles/ms-pharmacy-lane-2026-12-v1 | `93b363df3db4eeb0…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ms-pharmacy-lane-2026-12-v2 | `6dcfa4e443a3a1b2…` | `93b363df3db4eeb0…` | 25 | 68/68 (key v0.5) | — |
 | bundles/mt-epa-water-2026-12-v1 | `67f685f3868d3d66…` | — | 25 | — | — |
+| bundles/mt-epa-water-2026-12-v2 | `96e2ac40cdc8f2ec…` | — | 32 | — | — |
 | bundles/mt-pharmacy-lane-2026-12-v1 | `cfdec4e000f96d93…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held |
 | bundles/mt-pharmacy-lane-2026-12-v2 | `ed3d7883580ae0b4…` | `cfdec4e000f96d93…` | 25 | 68/68 (key v0.5) | hospital_statement_held |
 | bundles/nc-epa-water-2026-12-v1 | `12ff013367ebc0cf…` | — | 25 | — | — |
+| bundles/nc-epa-water-2026-12-v2 | `28c368b3d43e95d6…` | — | 32 | — | — |
 | bundles/nc-pharmacy-lane-2026-12-v1 | `a8ff487638ea76d6…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/nc-pharmacy-lane-2026-12-v2 | `61ee0904933bc935…` | `a8ff487638ea76d6…` | 25 | 68/68 (key v0.5) | — |
 | bundles/nd-epa-water-2026-12-v1 | `72283b33f6e0b8b6…` | — | 25 | — | — |
+| bundles/nd-epa-water-2026-12-v2 | `d81708991cd8db70…` | — | 32 | — | — |
 | bundles/nd-pharmacy-lane-2026-12-v1 | `931e92bf5c6be407…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/nd-pharmacy-lane-2026-12-v2 | `b3aa3a9a6346fba2…` | `931e92bf5c6be407…` | 25 | 68/68 (key v0.5) | — |
 | bundles/ne-epa-water-2026-12-v1 | `0ffdcabf6454b080…` | — | 25 | — | — |
+| bundles/ne-epa-water-2026-12-v2 | `46e1edfe97f5cbe9…` | — | 32 | — | — |
 | bundles/ne-pharmacy-lane-2026-12-v1 | `4bd23f1f2d83a1eb…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/ne-pharmacy-lane-2026-12-v2 | `764a536ef34b67f2…` | `4bd23f1f2d83a1eb…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/nh-epa-water-2026-12-v1 | `3f510d181d4fcf55…` | — | 25 | — | — |
+| bundles/nh-epa-water-2026-12-v2 | `88a3ff12774ece5a…` | — | 32 | — | — |
 | bundles/nh-pharmacy-lane-2026-12-v1 | `df6dcdd3edbfcf74…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/nh-pharmacy-lane-2026-12-v2 | `0d516b882d031753…` | `df6dcdd3edbfcf74…` | 25 | 68/68 (key v0.5) | — |
 | bundles/nj-epa-water-2026-12-v1 | `47d86f5ae0e0961d…` | — | 25 | — | — |
+| bundles/nj-epa-water-2026-12-v2 | `75f282f76c380e7d…` | — | 32 | — | — |
 | bundles/nj-pharmacy-lane-2026-12-v1 | `909f8d042866fafc…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/nj-pharmacy-lane-2026-12-v2 | `cbb6ace879dca9f4…` | `909f8d042866fafc…` | 25 | 68/68 (key v0.5) | — |
 | bundles/nm-epa-water-2026-12-v1 | `d2a54badb2d07b10…` | — | 25 | — | — |
+| bundles/nm-epa-water-2026-12-v2 | `28d6ee02f9246429…` | — | 32 | — | — |
 | bundles/nm-pharmacy-lane-2026-12-v1 | `9b6b81ddd7ac235a…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/nm-pharmacy-lane-2026-12-v2 | `f91eb03ee75b781d…` | `9b6b81ddd7ac235a…` | 25 | 68/68 (key v0.5) | — |
 | bundles/nn-epa-water-2026-12-v1 | `247bf5c0749c0b77…` | — | 25 | — | — |
+| bundles/nn-epa-water-2026-12-v2 | `9b4a42592254ea53…` | — | 32 | — | — |
 | bundles/nv-epa-water-2026-12-v1 | `10928db147330455…` | — | 25 | — | — |
+| bundles/nv-epa-water-2026-12-v2 | `7e595adda4b4e5f5…` | — | 32 | — | — |
 | bundles/nv-pharmacy-lane-2026-12-v1 | `2c19107fc19718c2…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/nv-pharmacy-lane-2026-12-v2 | `eb67a17d881eadb1…` | `2c19107fc19718c2…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/ny-epa-water-2026-12-v1 | `2d096f5e315d18aa…` | — | 25 | — | — |
+| bundles/ny-epa-water-2026-12-v2 | `95157e78b1f87b32…` | — | 32 | — | — |
 | bundles/ny-pharmacy-lane-2026-12-v1 | `84ff4c952c06c60f…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held |
 | bundles/ny-pharmacy-lane-2026-12-v2 | `a241b5606d9ce6ad…` | `84ff4c952c06c60f…` | 25 | 68/68 (key v0.5) | hospital_statement_held |
 | bundles/oh-epa-water-2026-12-v1 | `c1f58b1e80738c7d…` | — | 25 | — | — |
+| bundles/oh-epa-water-2026-12-v2 | `688d4778a3570918…` | — | 32 | — | — |
 | bundles/oh-pharmacy-lane-2026-12-v1 | `a860ce7fae144b20…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/oh-pharmacy-lane-2026-12-v2 | `f56a8749db551ac2…` | `a860ce7fae144b20…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/ok-epa-water-2026-12-v1 | `84f5f8a4c33f149f…` | — | 25 | — | — |
+| bundles/ok-epa-water-2026-12-v2 | `02be972a7ad2740c…` | — | 32 | — | — |
 | bundles/ok-pharmacy-lane-2026-12-v1 | `03580dec54d9d709…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held, nh_statement_held |
 | bundles/ok-pharmacy-lane-2026-12-v2 | `423e9d378cd0c5c7…` | `03580dec54d9d709…` | 25 | 68/68 (key v0.5) | hospital_statement_held, nh_statement_held |
 | bundles/or-epa-water-2026-12-v1 | `a3e9e0430ec796ef…` | — | 25 | — | — |
+| bundles/or-epa-water-2026-12-v2 | `80ca5126ef7c7184…` | — | 32 | — | — |
 | bundles/or-pharmacy-lane-2026-12-v1 | `0c14cc5320acd209…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/or-pharmacy-lane-2026-12-v2 | `0619ab56caa88a8d…` | `0c14cc5320acd209…` | 25 | 68/68 (key v0.5) | — |
 | bundles/pa-epa-water-2026-12-v1 | `cf23e96977db5f7b…` | — | 25 | — | — |
+| bundles/pa-epa-water-2026-12-v2 | `7e3c2d43d861a661…` | — | 32 | — | — |
 | bundles/pa-pharmacy-lane-2026-12-v1 | `54da5cc78c284ace…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/pa-pharmacy-lane-2026-12-v2 | `91beb07210452c59…` | `54da5cc78c284ace…` | 25 | 68/68 (key v0.5) | — |
 | bundles/pr-epa-water-2026-12-v1 | `26ab59e8df90cd95…` | — | 25 | — | — |
+| bundles/pr-epa-water-2026-12-v2 | `c3632befe81cde7a…` | — | 32 | — | — |
 | bundles/pr-pharmacy-lane-2026-12-v1 | `cfb6e16e926ce47a…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/pr-pharmacy-lane-2026-12-v2 | `531e867001f18c7f…` | `cfb6e16e926ce47a…` | 25 | 68/68 (key v0.5) | — |
 | bundles/ri-epa-water-2026-12-v1 | `bdda918139bd7ffa…` | — | 25 | — | — |
+| bundles/ri-epa-water-2026-12-v2 | `859ac9fb026d777f…` | — | 32 | — | — |
 | bundles/ri-pharmacy-lane-2026-12-v1 | `45cb1413b34174f3…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/ri-pharmacy-lane-2026-12-v2 | `5cd7b83cae6b2cf9…` | `45cb1413b34174f3…` | 25 | 68/68 (key v0.5) | — |
 | bundles/sc-epa-water-2026-12-v1 | `919e8e373146cd7d…` | — | 25 | — | — |
+| bundles/sc-epa-water-2026-12-v2 | `11bae1b8b0245408…` | — | 32 | — | — |
 | bundles/sc-pharmacy-lane-2026-12-v1 | `c4ff4362b0a50923…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/sc-pharmacy-lane-2026-12-v2 | `d3616abc8f5118b2…` | `c4ff4362b0a50923…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/sd-epa-water-2026-12-v1 | `096d8bb024d4f5ae…` | — | 25 | — | — |
+| bundles/sd-epa-water-2026-12-v2 | `19bbbcafb850f3b7…` | — | 32 | — | — |
 | bundles/sd-pharmacy-lane-2026-12-v1 | `49fa459a0a7cb7df…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/sd-pharmacy-lane-2026-12-v2 | `bbfca43a83e4d63e…` | `49fa459a0a7cb7df…` | 25 | 68/68 (key v0.5) | — |
 | bundles/tn-epa-water-2026-12-v1 | `f99cfc8bbf1cc7fe…` | — | 25 | — | — |
+| bundles/tn-epa-water-2026-12-v2 | `ab982b9b2363a80d…` | — | 32 | — | — |
 | bundles/tn-pharmacy-lane-2026-12-v1 | `f91b97e270e4810a…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held |
 | bundles/tn-pharmacy-lane-2026-12-v2 | `2b10c8289b82d970…` | `f91b97e270e4810a…` | 25 | 68/68 (key v0.5) | hospital_statement_held |
 | bundles/tx-epa-water-2026-12-v1 | `0b3d3090822e79ca…` | — | 25 | — | — |
+| bundles/tx-epa-water-2026-12-v2 | `4da85452e9ae2125…` | — | 32 | — | — |
 | bundles/tx-pharmacy-lane-2026-12-v1 | `7892cb66d6c3b13c…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held, nh_statement_held |
 | bundles/tx-pharmacy-lane-2026-12-v2 | `4ea3e2d4cfffe7b4…` | `7892cb66d6c3b13c…` | 25 | 68/68 (key v0.5) | hospital_statement_held, nh_statement_held |
 | bundles/us-epa-water-2026-12-v1 | `5d575f3011e67264…` | — | 64 | — | — |
+| bundles/us-epa-water-2026-12-v2 | `63880e3d4af4d168…` | — | 66 | — | — |
 | bundles/us-pharmacy-lane-2026-12-v1 | `3ce26c4ab3cf748a…` | — | 64 | 16/16 (key v0.3) | — |
 | bundles/us-pharmacy-lane-2026-12-v2 | `7023571f98341846…` | `3ce26c4ab3cf748a…` | 70 | 30/30 (key v0.7) | — |
 | bundles/ut-epa-water-2026-12-v1 | `ba39b8bb7dd51214…` | — | 25 | — | — |
+| bundles/ut-epa-water-2026-12-v2 | `a63cb12aa2a96f74…` | — | 32 | — | — |
 | bundles/ut-pharmacy-lane-2026-12-v1 | `acea54ac342dc819…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/ut-pharmacy-lane-2026-12-v2 | `e7b13eb8979d543a…` | `acea54ac342dc819…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/va-epa-water-2026-12-v1 | `109f0c633c1529ff…` | — | 25 | — | — |
+| bundles/va-epa-water-2026-12-v2 | `200480c35c7fd70a…` | — | 32 | — | — |
 | bundles/va-pharmacy-lane-2026-12-v1 | `9c6674671851f294…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/va-pharmacy-lane-2026-12-v2 | `c418659cf851d476…` | `9c6674671851f294…` | 25 | 68/68 (key v0.5) | — |
 | bundles/vi-epa-water-2026-12-v1 | `3b18d5df28fdb4cc…` | — | 25 | — | — |
+| bundles/vi-epa-water-2026-12-v2 | `e2567def701ce6a7…` | — | 32 | — | — |
 | bundles/vt-epa-water-2026-12-v1 | `5840980d67e81ef7…` | — | 25 | — | — |
+| bundles/vt-epa-water-2026-12-v2 | `87b51ac2d1dc4807…` | — | 32 | — | — |
 | bundles/vt-pharmacy-lane-2026-12-v1 | `b275716c70dc2e37…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/vt-pharmacy-lane-2026-12-v2 | `c84b269b1002c952…` | `b275716c70dc2e37…` | 25 | 68/68 (key v0.5) | — |
 | bundles/wa-epa-water-2026-12-v1 | `55755c8852e392a8…` | — | 28 | None/287 (key v0.4) | — |
@@ -303,11 +359,14 @@ Present the seal. The bundle folder whose SHA256SUMS hashes to that seal is the 
 | bundles/wa-tribal-health-icwa-2026-12-v5 | `d8332f7242f377eb…` | `92ec34e3a0f600a8…` | 50 | 314/314 (key v0.5) | tribal_program_findings_ask_first |
 | bundles/wa-tribal-health-icwa-2026-12-v6 | `d4ead8aad59200a3…` | `d8332f7242f377eb…` | 53 | 377/377 (key v0.6) | tribal_program_findings_ask_first |
 | bundles/wi-epa-water-2026-12-v1 | `c34b8b4d2a6d807d…` | — | 25 | — | — |
+| bundles/wi-epa-water-2026-12-v2 | `3b29749095b33f41…` | — | 32 | — | — |
 | bundles/wi-pharmacy-lane-2026-12-v1 | `739691bbcd124f09…` | — | 21 | 34/34 (key v0.2) | hospital_statement_held, nh_statement_held |
 | bundles/wi-pharmacy-lane-2026-12-v2 | `bb1ea91dae34f898…` | `739691bbcd124f09…` | 25 | 68/68 (key v0.5) | hospital_statement_held, nh_statement_held |
 | bundles/wv-epa-water-2026-12-v1 | `d8559deab6d382c6…` | — | 25 | — | — |
+| bundles/wv-epa-water-2026-12-v2 | `6cd330ab4e3d74ff…` | — | 32 | — | — |
 | bundles/wv-pharmacy-lane-2026-12-v1 | `0a763aad9d74c83d…` | — | 21 | 34/34 (key v0.2) | nh_statement_held |
 | bundles/wv-pharmacy-lane-2026-12-v2 | `f1220a4ad3fe8af0…` | `0a763aad9d74c83d…` | 25 | 68/68 (key v0.5) | nh_statement_held |
 | bundles/wy-epa-water-2026-12-v1 | `9e56260edd3b00a9…` | — | 25 | — | — |
+| bundles/wy-epa-water-2026-12-v2 | `ef8a88b62d75d56d…` | — | 32 | — | — |
 | bundles/wy-pharmacy-lane-2026-12-v1 | `729f0530ce406494…` | — | 21 | 34/34 (key v0.2) | — |
 | bundles/wy-pharmacy-lane-2026-12-v2 | `923c11e31d0fa976…` | `729f0530ce406494…` | 25 | 68/68 (key v0.5) | — |
