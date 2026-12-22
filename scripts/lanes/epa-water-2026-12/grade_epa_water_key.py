@@ -435,7 +435,8 @@ if p11k:
     want = sorted([p, ends[p], iso(r['SETTLEMENT_ENTERED_DATE']), r['ENF_TYPE_DESC'], r['AGENCY'], usd(r['FED_PENALTY_ASSESSED_AMT']), usd(r['STATE_LOCAL_PENALTY_AMT'])] for p in since for r in since[p])
     put("formal actions: F11's page prints every action dated after the end date, with EPA's date, words and amounts", got == want and len(want) == len(p12k['actions_since_end_date']), f'{len(got)} rows')
     rows_f11 = [l for l in SEC['F11'].split('\n') if re.match(r'\| ' + STATE, l)]
-    bad = [l[:60] for l in rows_f11 if A_REC[l.split('|')[1].strip()]['record_id'][:12] not in l or ((l.split('|')[3].strip() in ('ST6', 'EP6')) != (W_REC[l.split('|')[1].strip()]['record_id'][:12] in l))]
+    cites = lambda recs, l: l.split('|')[1].strip() in recs and recs[l.split('|')[1].strip()]['record_id'][:12] in l
+    bad = [l[:60] for l in rows_f11 if not cites(A_REC, l) or (l.split('|')[3].strip() in ('ST6', 'EP6')) != cites(W_REC, l)]
     put("F11's page: each row points to the record its figures come from", not bad and len(rows_f11) == len(f11), bad[:3])
     q5, q3 = ago(d13k['window_end'], 5), ago(d13k['window_end'], 3)
     cws = sorted(p for p in ST_ACTIVE if SYSF[p]['PWS_TYPE_CODE'] == 'CWS')

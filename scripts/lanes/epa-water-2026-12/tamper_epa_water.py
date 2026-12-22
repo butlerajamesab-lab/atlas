@@ -310,6 +310,7 @@ TESTS = [
     ('69', 'the sentence that a blank is not proof is taken off the cover', cover_blank_out, 'cover: a blank in EPA'),
     ('70', "a permit's record of formal actions names the inspection file as its source", wrong_source, 'formal actions: each record names the file'),
     ('71', "a formal action's row on the page points to the record of visits", wrong_pointer, "F11's page: each row points to the record"),
+    ('72', "a permit's record of formal actions is left out", lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == ACTIONS and r['fields']['NPDES_ID'] == 'WA0000361')]), 'formal actions: one record per permit in force'),
     ('28', 'a file is changed and the seal is not', unsealed, 'sealed: every listed file matches'),
 ]
 
