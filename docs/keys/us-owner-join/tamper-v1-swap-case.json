@@ -1,0 +1,20 @@
+{
+ "edition": "us-owner-join-2026-12-v1",
+ "cases": [
+  {
+   "case": "members swapped between two links",
+   "failed_checks": [
+    "UJ-05",
+    "UJ-09",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-05"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  }
+ ],
+ "caught": 1,
+ "total": 1
+}

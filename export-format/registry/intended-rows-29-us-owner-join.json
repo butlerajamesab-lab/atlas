@@ -1,0 +1,8 @@
+{
+ "row": "us-owner-join-2026-12-v1",
+ "seal": "a10c34fa4172e3c5f7cbb641618d2852249154c54b2fa50347ff1a338bbda68e",
+ "file_count": 13,
+ "total_bytes": 34563219,
+ "read_back_at": "2026-12-22 12:44:00+00",
+ "read_back_note": "Read back by the copy-out thread 12:44 UTC Dec 22: 13 of 13 size and checksum, 13 of 13 downloaded sha256 equal, sha256sum -c 8 of 8, diff -r identical."
+}

@@ -1,0 +1,8482 @@
+{
+ "npis": {
+  "1003078684": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1003242314": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128b4",
+     "state": "AZ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AZ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1003248733": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1003896523": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1003918558": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "MD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MD": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1013036706": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1013090877": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b4",
+     "state": "OR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1013180355": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1013975846": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128b1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1013986629": {
+   "exclusion_records": [
+    {
+     "excldate": "20250306",
+     "excltype": "BRCH SA",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1023506763": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "MD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CT": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1023642162": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128a4",
+     "state": "IA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1033161120": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "MO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1033185848": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1033223037": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1033422357": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a1",
+     "state": "IL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1033472386": {
+   "exclusion_records": [
+    {
+     "excldate": "20260219",
+     "excltype": "1128a1",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1033534292": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b1",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1043270143": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1043275761": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128a1",
+     "state": "IN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1043292956": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1043361546": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1053336206": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128b4",
+     "state": "ME",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "ME": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1053555029": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1053669473": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a1",
+     "state": "CT",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1063073757": {
+   "exclusion_records": [
+    {
+     "excldate": "20250918",
+     "excltype": "1128b4",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1063428415": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "AL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1063436947": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1073576435": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128a4",
+     "state": "AR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1073615118": {
+   "exclusion_records": [
+    {
+     "excldate": "20240418",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1073804944": {
+   "exclusion_records": [
+    {
+     "excldate": "20250220",
+     "excltype": "1128a4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1083673180": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128b4",
+     "state": "SC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1083680003": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128a3",
+     "state": "MA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1083716682": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1093810137": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "AZ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AZ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1104210582": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128a1",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1104968684": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1114077468": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a1",
+     "state": "ID",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AK": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1114911773": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128a1",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1114968856": {
+   "exclusion_records": [
+    {
+     "excldate": "20240418",
+     "excltype": "1128a4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1114989092": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1124049861": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1124109830": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1134216633": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1134691173": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128b4",
+     "state": "AZ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AZ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1144218454": {
+   "exclusion_records": [
+    {
+     "excldate": "20240919",
+     "excltype": "1128b4",
+     "state": "OR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1144293267": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1144380114": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1144473208": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128b4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1144603721": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128a1",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1154321891": {
+   "exclusion_records": [
+    {
+     "excldate": "20241020",
+     "excltype": "1128a1",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1154336907": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1154392892": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1154418580": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128b4",
+     "state": "WA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1154552305": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1164450573": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128a2",
+     "state": "OK",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OK": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1174548499": {
+   "exclusion_records": [
+    {
+     "excldate": "20240820",
+     "excltype": "1128b3",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1174588891": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1174592455": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a4",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1184635484": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128a1",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1184663445": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128b4",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1184685281": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1184983066": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1194712976": {
+   "exclusion_records": [
+    {
+     "excldate": "20250918",
+     "excltype": "1128a2",
+     "state": "IA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1194721431": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128a1",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1194778852": {
+   "exclusion_records": [
+    {
+     "excldate": "20260430",
+     "excltype": "1128b7",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1194796169": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128a4",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1194831164": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1194871277": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a1",
+     "state": "PR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1205800257": {
+   "exclusion_records": [
+    {
+     "excldate": "20240520",
+     "excltype": "1128a3",
+     "state": "MO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1205890886": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1205919115": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1215431861": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1215901517": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1225011885": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1225110075": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128b4",
+     "state": "MD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MD": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1225349053": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1235142894": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1235146002": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128a3",
+     "state": "WV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1235186255": {
+   "exclusion_records": [
+    {
+     "excldate": "20240118",
+     "excltype": "1128a1",
+     "state": "CT",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CT": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1245329325": {
+   "exclusion_records": [
+    {
+     "excldate": "20240820",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1245363761": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128a4",
+     "state": "NH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1245371814": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1255725602": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1255979613": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1265518567": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128a1",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1275580748": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128a1",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1275643116": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128b4",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NJ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1275721649": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128b1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1275760100": {
+   "exclusion_records": [
+    {
+     "excldate": "20241020",
+     "excltype": "1128a1",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1285673012": {
+   "exclusion_records": [
+    {
+     "excldate": "20150618",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": "TX"
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1285674333": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1285699595": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1285701185": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1285816868": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1295721876": {
+   "exclusion_records": [
+    {
+     "excldate": "20241007",
+     "excltype": "1128b7",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1295896041": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1295902484": {
+   "exclusion_records": [
+    {
+     "excldate": "20240418",
+     "excltype": "1128a1",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1306014667": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "LA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1306865746": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128b4",
+     "state": "IN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1326037771": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1326046616": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128a2",
+     "state": "TX",
+     "wvrstate": ""
+    },
+    {
+     "excldate": "20250220",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 2,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1326121872": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NJ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1326423435": {
+   "exclusion_records": [
+    {
+     "excldate": "20250120",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1326681024": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1336131481": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1336193598": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "ID": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1336228022": {
+   "exclusion_records": [
+    {
+     "excldate": "20241020",
+     "excltype": "1128a1",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1336324656": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1336338458": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1336496330": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "WA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1346248481": {
+   "exclusion_records": [
+    {
+     "excldate": "20250220",
+     "excltype": "1128a1",
+     "state": "IL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1346268323": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1346342920": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "IN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1346354917": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128b4",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NV": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1346403177": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1346444296": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "WA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1356342786": {
+   "exclusion_records": [
+    {
+     "excldate": "20241020",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1356556021": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1356788616": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "NE",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1356798607": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "AL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1366404592": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128a1",
+     "state": "OR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1366448359": {
+   "exclusion_records": [
+    {
+     "excldate": "20240320",
+     "excltype": "1128b4",
+     "state": "WA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1366592768": {
+   "exclusion_records": [
+    {
+     "excldate": "20241020",
+     "excltype": "1128a1",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1366999633": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "NM",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NM": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1376538496": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128a1",
+     "state": "AZ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AZ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1376631663": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1376723684": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128a1",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1376905901": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1386060549": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1386063618": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NV": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1386684868": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128a4",
+     "state": "ME",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "ME": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1396067682": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128a3",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1396247292": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1407449234": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1417034083": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1417042417": {
+   "exclusion_records": [
+    {
+     "excldate": "20240820",
+     "excltype": "1128a2",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1417212739": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1417927229": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a4",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1417928516": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1417996117": {
+   "exclusion_records": [
+    {
+     "excldate": "20250918",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1427060011": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1427128073": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1427427178": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128a1",
+     "state": "WY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1437107406": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1437149242": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1437169034": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128a1",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1437198074": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128a1",
+     "state": "MO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MT": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1437568383": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1447362488": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1447411459": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1447418918": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128a4",
+     "state": "MD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MD": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1457306128": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128b4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1457413734": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128a4",
+     "state": "MD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MD": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1457442659": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1457658338": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1457670903": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "MN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1477531283": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "AL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1477540953": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1477552206": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128a1",
+     "state": "MO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1477570802": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1477579456": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1477594455": {
+   "exclusion_records": [
+    {
+     "excldate": "20240919",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1487719597": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128b4",
+     "state": "WA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1497863468": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a4",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NJ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1508527847": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128a3",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1518160514": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128a4",
+     "state": "CT",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CT": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1518907435": {
+   "exclusion_records": [
+    {
+     "excldate": "20250220",
+     "excltype": "1128b4",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NV": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1528019452": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1528164092": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128b4",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1538100078": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128b4",
+     "state": "LA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1538222658": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128b4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1538229497": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a3",
+     "state": "VA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "VA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1538260179": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MT": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1538528286": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1548263627": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "MS",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MS": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1548444631": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1548798309": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128a4",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1558314716": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1568605269": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1568690014": {
+   "exclusion_records": [
+    {
+     "excldate": "20250120",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1578561593": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128b4",
+     "state": "AL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1578596235": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128a1",
+     "state": "IN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1588377915": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1588604797": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128b4",
+     "state": "AZ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AZ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1588633143": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NV": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1588649859": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1588671853": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1588715015": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1588784508": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609113463": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609237239": {
+   "exclusion_records": [
+    {
+     "excldate": "20250220",
+     "excltype": "1128a4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609291079": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a4",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609306737": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609808500": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609854470": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128b4",
+     "state": "DE",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "DE": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609857747": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128a4",
+     "state": "NH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609955350": {
+   "exclusion_records": [
+    {
+     "excldate": "20260205",
+     "excltype": "BRCH SA",
+     "state": "TX",
+     "wvrstate": ""
+    },
+    {
+     "excldate": "20251120",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 2,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1609985852": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1619069739": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "VA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1619170701": {
+   "exclusion_records": [
+    {
+     "excldate": "20240220",
+     "excltype": "1128a1",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1619226438": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "VA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1639220064": {
+   "exclusion_records": [
+    {
+     "excldate": "20240919",
+     "excltype": "1128a1",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1639260573": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1639292329": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128a1",
+     "state": "KS",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649201153": {
+   "exclusion_records": [
+    {
+     "excldate": "20250220",
+     "excltype": "1128b4",
+     "state": "ME",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649213463": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128a1",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649249483": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a3",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AK": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649270745": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "OR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649289935": {
+   "exclusion_records": [
+    {
+     "excldate": "20240820",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649291451": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649376351": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649521774": {
+   "exclusion_records": [
+    {
+     "excldate": "20240919",
+     "excltype": "1128a1",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1649597055": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "ID",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "ID": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1659348548": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1659423796": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128b4",
+     "state": "SD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1669429908": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128a1",
+     "state": "MO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1679643639": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a1",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1689625436": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128b4",
+     "state": "WI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1699149492": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128b4",
+     "state": "MD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MD": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1699784652": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1700174141": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128a4",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NJ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1700270873": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NM": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1700351301": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128a4",
+     "state": "MN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1700821709": {
+   "exclusion_records": [
+    {
+     "excldate": "20250120",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1700970670": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128a1",
+     "state": "IL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1710083977": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128a1",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1710090915": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1710381082": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128a1",
+     "state": "AR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1720024029": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a3",
+     "state": "NM",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1720031503": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a1",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1720135726": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1720139959": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1720181779": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1720475247": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1730102450": {
+   "exclusion_records": [
+    {
+     "excldate": "20240820",
+     "excltype": "1128a4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1730474040": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128a1",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1740238757": {
+   "exclusion_records": [
+    {
+     "excldate": "20250120",
+     "excltype": "1128a2",
+     "state": "IL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1740321413": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1740440155": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a1",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1740584747": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "CO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1750362554": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b4",
+     "state": "OR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1760436091": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "VA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1760445936": {
+   "exclusion_records": [
+    {
+     "excldate": "20250120",
+     "excltype": "1128a4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1760723092": {
+   "exclusion_records": [
+    {
+     "excldate": "20240919",
+     "excltype": "1128a1",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NV": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1770556060": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1770607665": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1780044115": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "NM",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "VA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1780674218": {
+   "exclusion_records": [
+    {
+     "excldate": "20260219",
+     "excltype": "1128a3",
+     "state": "WV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1780768861": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128a3",
+     "state": "SD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1790069490": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "MD",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MD": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1790199982": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OK": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1790795383": {
+   "exclusion_records": [
+    {
+     "excldate": "20251218",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1790880698": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "AL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1790937407": {
+   "exclusion_records": [
+    {
+     "excldate": "20241020",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1801064050": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a3",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1801070313": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128b4",
+     "state": "VA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "VA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1801839063": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1801839444": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128b4",
+     "state": "IA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1801847587": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "AZ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1801848478": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128a4",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1801968011": {
+   "exclusion_records": [
+    {
+     "excldate": "20240220",
+     "excltype": "1128a1",
+     "state": "MS",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MS": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1811085038": {
+   "exclusion_records": [
+    {
+     "excldate": "20260820",
+     "excltype": "1128a1",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1811930357": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b3",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1811989650": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a1",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1811991284": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NJ": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1821020587": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1821134495": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128b4",
+     "state": "MO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1821160193": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128b4",
+     "state": "MN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1821181215": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1821188483": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128b4",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1821591546": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "ND",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "ND": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1831250489": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1831547868": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1831596428": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128a1",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1841060027": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1841257508": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1841258738": {
+   "exclusion_records": [
+    {
+     "excldate": "20251020",
+     "excltype": "1128a2",
+     "state": "AR",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1841385119": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128b4",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1841415601": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1851301204": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1851831556": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1861408205": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1861415374": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1861815011": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a3",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1871708180": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "AR": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1871859090": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1881339182": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128b4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1881677409": {
+   "exclusion_records": [
+    {
+     "excldate": "20250619",
+     "excltype": "1128a3",
+     "state": "NJ",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1881953156": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128a4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1891185948": {
+   "exclusion_records": [
+    {
+     "excldate": "20241219",
+     "excltype": "1128b1",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "LA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1891769709": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128a1",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1891854873": {
+   "exclusion_records": [
+    {
+     "excldate": "20240320",
+     "excltype": "1128a4",
+     "state": "SC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "SC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1891944476": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128a1",
+     "state": "DC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "DC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1891964904": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128b1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1902196777": {
+   "exclusion_records": [
+    {
+     "excldate": "20250520",
+     "excltype": "1128b4",
+     "state": "LA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "VT": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1902819352": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1902819550": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128b4",
+     "state": "NM",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NM": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1902965841": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1912145285": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "LA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1912941873": {
+   "exclusion_records": [
+    {
+     "excldate": "20260720",
+     "excltype": "1128b4",
+     "state": "TX",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TX": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1912999087": {
+   "exclusion_records": [
+    {
+     "excldate": "20241020",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1922059831": {
+   "exclusion_records": [
+    {
+     "excldate": "20240119",
+     "excltype": "1128b6",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1922095264": {
+   "exclusion_records": [
+    {
+     "excldate": "20260920",
+     "excltype": "1128b4",
+     "state": "OH",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "OH": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1922096221": {
+   "exclusion_records": [
+    {
+     "excldate": "20240620",
+     "excltype": "1128a3",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1922158849": {
+   "exclusion_records": [
+    {
+     "excldate": "20261119",
+     "excltype": "1128a4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1922246594": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a3",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1922256130": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128a3",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1932157062": {
+   "exclusion_records": [
+    {
+     "excldate": "20260420",
+     "excltype": "1128b4",
+     "state": "MS",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1932241007": {
+   "exclusion_records": [
+    {
+     "excldate": "20250918",
+     "excltype": "1128a1",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NV": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1942208715": {
+   "exclusion_records": [
+    {
+     "excldate": "20260120",
+     "excltype": "1128a1",
+     "state": "MO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1942217526": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128a4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1942318134": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a3",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1942375837": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128a1",
+     "state": "MI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "MI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1942470422": {
+   "exclusion_records": [
+    {
+     "excldate": "20240320",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "FL": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1952370173": {
+   "exclusion_records": [
+    {
+     "excldate": "20260520",
+     "excltype": "1128a3",
+     "state": "NY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1952399222": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128a4",
+     "state": "NC",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "SC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1952407694": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1952593725": {
+   "exclusion_records": [
+    {
+     "excldate": "20250820",
+     "excltype": "1128a1",
+     "state": "WI",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WI": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1962623165": {
+   "exclusion_records": [
+    {
+     "excldate": "20261013",
+     "excltype": "1128b7",
+     "state": "CT",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CT": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1962651836": {
+   "exclusion_records": [
+    {
+     "excldate": "20240820",
+     "excltype": "1128a1",
+     "state": "CT",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1962718684": {
+   "exclusion_records": [
+    {
+     "excldate": "20260319",
+     "excltype": "1128a4",
+     "state": "IA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "IA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1962896415": {
+   "exclusion_records": [
+    {
+     "excldate": "20250120",
+     "excltype": "1128b4",
+     "state": "NV",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "WA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1972530418": {
+   "exclusion_records": [
+    {
+     "excldate": "20241120",
+     "excltype": "1128b4",
+     "state": "CA",
+     "wvrstate": ""
+    },
+    {
+     "excldate": "20260319",
+     "excltype": "1128a1",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 2,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1972563989": {
+   "exclusion_records": [
+    {
+     "excldate": "20261020",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "NC": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1972776854": {
+   "exclusion_records": [
+    {
+     "excldate": "20261220",
+     "excltype": "1128b4",
+     "state": "TN",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "TN": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1982099297": {
+   "exclusion_records": [
+    {
+     "excldate": "20250720",
+     "excltype": "1128b4",
+     "state": "CO",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CO": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1982647756": {
+   "exclusion_records": [
+    {
+     "excldate": "20250320",
+     "excltype": "1128b4",
+     "state": "PA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "PA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1982892865": {
+   "exclusion_records": [
+    {
+     "excldate": "20251120",
+     "excltype": "1128a3",
+     "state": "CA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "CA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1992148100": {
+   "exclusion_records": [
+    {
+     "excldate": "20250120",
+     "excltype": "1128b4",
+     "state": "FL",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "VA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1992883201": {
+   "exclusion_records": [
+    {
+     "excldate": "20250420",
+     "excltype": "1128b4",
+     "state": "GA",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "GA": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  },
+  "1992988257": {
+   "exclusion_records": [
+    {
+     "excldate": "20260618",
+     "excltype": "1128a1",
+     "state": "KY",
+     "wvrstate": ""
+    }
+   ],
+   "held_in": {
+    "KY": [
+     "mh",
+     "ph"
+    ]
+   },
+   "where": {
+    "entity:npi": 2,
+    "oig_leie_exclusion_prescriber.NPI": 1,
+    "partd_prescriber_2024.Prscrbr_NPI": 2
+   }
+  }
+ },
+ "per_slice": [
+  {
+   "folder": "ak-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "AK",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 4385
+  },
+  {
+   "folder": "al-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "AL",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 50952
+  },
+  {
+   "folder": "ar-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "AR",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 46287
+  },
+  {
+   "folder": "az-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "AZ",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 33001
+  },
+  {
+   "folder": "ca-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "CA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 293517
+  },
+  {
+   "folder": "co-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "CO",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 52897
+  },
+  {
+   "folder": "ct-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "CT",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 43614
+  },
+  {
+   "folder": "dc-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "DC",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 4560
+  },
+  {
+   "folder": "de-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "DE",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 12403
+  },
+  {
+   "folder": "fl-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "FL",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 151092
+  },
+  {
+   "folder": "ga-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "GA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 84813
+  },
+  {
+   "folder": "gu-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "GU",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 806
+  },
+  {
+   "folder": "hi-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "HI",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 14949
+  },
+  {
+   "folder": "ia-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "IA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 94276
+  },
+  {
+   "folder": "id-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "ID",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 19156
+  },
+  {
+   "folder": "il-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "IL",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 162972
+  },
+  {
+   "folder": "in-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "IN",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 131341
+  },
+  {
+   "folder": "ks-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "KS",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 74094
+  },
+  {
+   "folder": "ky-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "KY",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 61960
+  },
+  {
+   "folder": "la-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "LA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 59206
+  },
+  {
+   "folder": "ma-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "MA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 77266
+  },
+  {
+   "folder": "md-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "MD",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 59023
+  },
+  {
+   "folder": "me-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "ME",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 19181
+  },
+  {
+   "folder": "mi-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "MI",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 98784
+  },
+  {
+   "folder": "mn-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "MN",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 77860
+  },
+  {
+   "folder": "mo-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "MO",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 118598
+  },
+  {
+   "folder": "ms-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "MS",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 40495
+  },
+  {
+   "folder": "mt-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "MT",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 14071
+  },
+  {
+   "folder": "nc-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "NC",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 95072
+  },
+  {
+   "folder": "nd-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "ND",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 18899
+  },
+  {
+   "folder": "ne-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "NE",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 43171
+  },
+  {
+   "folder": "nh-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "NH",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 15862
+  },
+  {
+   "folder": "nj-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "NJ",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 77634
+  },
+  {
+   "folder": "nm-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "NM",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 18712
+  },
+  {
+   "folder": "nv-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "NV",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 16726
+  },
+  {
+   "folder": "ny-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "NY",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 122000
+  },
+  {
+   "folder": "oh-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "OH",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 217234
+  },
+  {
+   "folder": "ok-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "OK",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 55621
+  },
+  {
+   "folder": "or-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "OR",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 31722
+  },
+  {
+   "folder": "pa-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "PA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 156346
+  },
+  {
+   "folder": "pr-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "PR",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 2630
+  },
+  {
+   "folder": "ri-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "RI",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 17480
+  },
+  {
+   "folder": "sc-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "SC",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 39273
+  },
+  {
+   "folder": "sd-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "SD",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 23205
+  },
+  {
+   "folder": "tn-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "TN",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 66748
+  },
+  {
+   "folder": "tx-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "TX",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 239394
+  },
+  {
+   "folder": "ut-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "UT",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 22484
+  },
+  {
+   "folder": "va-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "VA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 70111
+  },
+  {
+   "folder": "vt-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "VT",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 7862
+  },
+  {
+   "folder": "wa-elder-care-cms-2026-11-v28",
+   "jurisdiction": "WA",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 60966
+  },
+  {
+   "folder": "wi-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "WI",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 73649
+  },
+  {
+   "folder": "wv-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "WV",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 31507
+  },
+  {
+   "folder": "wy-elder-care-federal-cms-2026-11-v7",
+   "jurisdiction": "WY",
+   "lane": "ec",
+   "npis_matched": 0,
+   "records": 8886
+  },
+  {
+   "folder": "ak-housing-federal-2026-12-v3",
+   "jurisdiction": "AK",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 1845
+  },
+  {
+   "folder": "al-housing-federal-2026-12-v3",
+   "jurisdiction": "AL",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 11485
+  },
+  {
+   "folder": "ar-housing-federal-2026-12-v3",
+   "jurisdiction": "AR",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 7285
+  },
+  {
+   "folder": "az-housing-federal-2026-12-v3",
+   "jurisdiction": "AZ",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 15321
+  },
+  {
+   "folder": "ca-housing-federal-2026-12-v3",
+   "jurisdiction": "CA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 102325
+  },
+  {
+   "folder": "co-housing-federal-2026-12-v3",
+   "jurisdiction": "CO",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 14968
+  },
+  {
+   "folder": "ct-housing-federal-2026-12-v3",
+   "jurisdiction": "CT",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 11312
+  },
+  {
+   "folder": "dc-housing-federal-2026-12-v3",
+   "jurisdiction": "DC",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 5153
+  },
+  {
+   "folder": "de-housing-federal-2026-12-v3",
+   "jurisdiction": "DE",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 4523
+  },
+  {
+   "folder": "fl-housing-federal-2026-12-v3",
+   "jurisdiction": "FL",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 71872
+  },
+  {
+   "folder": "ga-housing-federal-2026-12-v3",
+   "jurisdiction": "GA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 34148
+  },
+  {
+   "folder": "hi-housing-federal-2026-12-v3",
+   "jurisdiction": "HI",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 3587
+  },
+  {
+   "folder": "ia-housing-federal-2026-12-v3",
+   "jurisdiction": "IA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 5891
+  },
+  {
+   "folder": "id-housing-federal-2026-12-v3",
+   "jurisdiction": "ID",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 4132
+  },
+  {
+   "folder": "il-housing-federal-2026-12-v3",
+   "jurisdiction": "IL",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 29809
+  },
+  {
+   "folder": "in-housing-federal-2026-12-v3",
+   "jurisdiction": "IN",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 12603
+  },
+  {
+   "folder": "ks-housing-federal-2026-12-v3",
+   "jurisdiction": "KS",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 6599
+  },
+  {
+   "folder": "ky-housing-federal-2026-12-v3",
+   "jurisdiction": "KY",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 9480
+  },
+  {
+   "folder": "la-housing-federal-2026-12-v3",
+   "jurisdiction": "LA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 11078
+  },
+  {
+   "folder": "ma-housing-federal-2026-12-v3",
+   "jurisdiction": "MA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 19574
+  },
+  {
+   "folder": "md-housing-federal-2026-12-v3",
+   "jurisdiction": "MD",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 24815
+  },
+  {
+   "folder": "me-housing-federal-2026-12-v3",
+   "jurisdiction": "ME",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 5106
+  },
+  {
+   "folder": "mi-housing-federal-2026-12-v3",
+   "jurisdiction": "MI",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 21990
+  },
+  {
+   "folder": "mn-housing-federal-2026-12-v3",
+   "jurisdiction": "MN",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 13902
+  },
+  {
+   "folder": "mo-housing-federal-2026-12-v3",
+   "jurisdiction": "MO",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 14667
+  },
+  {
+   "folder": "ms-housing-federal-2026-12-v3",
+   "jurisdiction": "MS",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 7463
+  },
+  {
+   "folder": "mt-housing-federal-2026-12-v3",
+   "jurisdiction": "MT",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 3118
+  },
+  {
+   "folder": "nc-housing-federal-2026-12-v3",
+   "jurisdiction": "NC",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 26696
+  },
+  {
+   "folder": "nd-housing-federal-2026-12-v3",
+   "jurisdiction": "ND",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 2162
+  },
+  {
+   "folder": "ne-housing-federal-2026-12-v3",
+   "jurisdiction": "NE",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 4921
+  },
+  {
+   "folder": "nh-housing-federal-2026-12-v3",
+   "jurisdiction": "NH",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 5440
+  },
+  {
+   "folder": "nj-housing-federal-2026-12-v3",
+   "jurisdiction": "NJ",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 30287
+  },
+  {
+   "folder": "nm-housing-federal-2026-12-v3",
+   "jurisdiction": "NM",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 4670
+  },
+  {
+   "folder": "nv-housing-federal-2026-12-v3",
+   "jurisdiction": "NV",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 8065
+  },
+  {
+   "folder": "ny-housing-federal-2026-12-v3",
+   "jurisdiction": "NY",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 47559
+  },
+  {
+   "folder": "oh-housing-federal-2026-12-v3",
+   "jurisdiction": "OH",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 28019
+  },
+  {
+   "folder": "ok-housing-federal-2026-12-v3",
+   "jurisdiction": "OK",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 7610
+  },
+  {
+   "folder": "or-housing-federal-2026-12-v3",
+   "jurisdiction": "OR",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 10494
+  },
+  {
+   "folder": "pa-housing-federal-2026-12-v3",
+   "jurisdiction": "PA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 30583
+  },
+  {
+   "folder": "pr-housing-federal-2026-12-v3",
+   "jurisdiction": "PR",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 3031
+  },
+  {
+   "folder": "ri-housing-federal-2026-12-v3",
+   "jurisdiction": "RI",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 4635
+  },
+  {
+   "folder": "sc-housing-federal-2026-12-v3",
+   "jurisdiction": "SC",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 12804
+  },
+  {
+   "folder": "sd-housing-federal-2026-12-v3",
+   "jurisdiction": "SD",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 3006
+  },
+  {
+   "folder": "tn-housing-federal-2026-12-v3",
+   "jurisdiction": "TN",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 15921
+  },
+  {
+   "folder": "tx-housing-federal-2026-12-v3",
+   "jurisdiction": "TX",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 46463
+  },
+  {
+   "folder": "ut-housing-federal-2026-12-v3",
+   "jurisdiction": "UT",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 5805
+  },
+  {
+   "folder": "va-housing-federal-2026-12-v3",
+   "jurisdiction": "VA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 22781
+  },
+  {
+   "folder": "vt-housing-federal-2026-12-v3",
+   "jurisdiction": "VT",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 2853
+  },
+  {
+   "folder": "wi-housing-federal-2026-12-v3",
+   "jurisdiction": "WI",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 13154
+  },
+  {
+   "folder": "wv-housing-federal-2026-12-v3",
+   "jurisdiction": "WV",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 4241
+  },
+  {
+   "folder": "wy-housing-federal-2026-12-v3",
+   "jurisdiction": "WY",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 1916
+  },
+  {
+   "folder": "ak-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AK",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 3796
+  },
+  {
+   "folder": "al-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AL",
+   "lane": "mh",
+   "npis_matched": 6,
+   "records": 20273
+  },
+  {
+   "folder": "ar-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AR",
+   "lane": "mh",
+   "npis_matched": 3,
+   "records": 13643
+  },
+  {
+   "folder": "az-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AZ",
+   "lane": "mh",
+   "npis_matched": 5,
+   "records": 36440
+  },
+  {
+   "folder": "ca-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "CA",
+   "lane": "mh",
+   "npis_matched": 57,
+   "records": 155366
+  },
+  {
+   "folder": "co-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "CO",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 27800
+  },
+  {
+   "folder": "ct-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "CT",
+   "lane": "mh",
+   "npis_matched": 4,
+   "records": 21876
+  },
+  {
+   "folder": "dc-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "DC",
+   "lane": "mh",
+   "npis_matched": 1,
+   "records": 5963
+  },
+  {
+   "folder": "de-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "DE",
+   "lane": "mh",
+   "npis_matched": 1,
+   "records": 5220
+  },
+  {
+   "folder": "fl-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "FL",
+   "lane": "mh",
+   "npis_matched": 27,
+   "records": 104038
+  },
+  {
+   "folder": "ga-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "GA",
+   "lane": "mh",
+   "npis_matched": 9,
+   "records": 40565
+  },
+  {
+   "folder": "hi-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "HI",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 5409
+  },
+  {
+   "folder": "ia-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "IA",
+   "lane": "mh",
+   "npis_matched": 5,
+   "records": 14560
+  },
+  {
+   "folder": "id-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "ID",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 9087
+  },
+  {
+   "folder": "il-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "IL",
+   "lane": "mh",
+   "npis_matched": 3,
+   "records": 59969
+  },
+  {
+   "folder": "in-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "IN",
+   "lane": "mh",
+   "npis_matched": 3,
+   "records": 31044
+  },
+  {
+   "folder": "ks-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "KS",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 12908
+  },
+  {
+   "folder": "ky-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "KY",
+   "lane": "mh",
+   "npis_matched": 9,
+   "records": 21229
+  },
+  {
+   "folder": "la-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "LA",
+   "lane": "mh",
+   "npis_matched": 8,
+   "records": 27161
+  },
+  {
+   "folder": "ma-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MA",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 43749
+  },
+  {
+   "folder": "md-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MD",
+   "lane": "mh",
+   "npis_matched": 6,
+   "records": 31852
+  },
+  {
+   "folder": "me-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "ME",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 7996
+  },
+  {
+   "folder": "mi-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MI",
+   "lane": "mh",
+   "npis_matched": 12,
+   "records": 51346
+  },
+  {
+   "folder": "mn-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MN",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 28886
+  },
+  {
+   "folder": "mo-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MO",
+   "lane": "mh",
+   "npis_matched": 11,
+   "records": 28143
+  },
+  {
+   "folder": "ms-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MS",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 11867
+  },
+  {
+   "folder": "mt-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MT",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 5609
+  },
+  {
+   "folder": "nc-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NC",
+   "lane": "mh",
+   "npis_matched": 10,
+   "records": 50580
+  },
+  {
+   "folder": "nd-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "ND",
+   "lane": "mh",
+   "npis_matched": 1,
+   "records": 4052
+  },
+  {
+   "folder": "ne-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NE",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 9198
+  },
+  {
+   "folder": "nh-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NH",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 7746
+  },
+  {
+   "folder": "nj-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NJ",
+   "lane": "mh",
+   "npis_matched": 5,
+   "records": 41079
+  },
+  {
+   "folder": "nm-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NM",
+   "lane": "mh",
+   "npis_matched": 3,
+   "records": 9364
+  },
+  {
+   "folder": "nv-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NV",
+   "lane": "mh",
+   "npis_matched": 6,
+   "records": 12450
+  },
+  {
+   "folder": "ny-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NY",
+   "lane": "mh",
+   "npis_matched": 21,
+   "records": 110272
+  },
+  {
+   "folder": "oh-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "OH",
+   "lane": "mh",
+   "npis_matched": 11,
+   "records": 59112
+  },
+  {
+   "folder": "ok-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "OK",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 16608
+  },
+  {
+   "folder": "or-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "OR",
+   "lane": "mh",
+   "npis_matched": 4,
+   "records": 21582
+  },
+  {
+   "folder": "pa-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "PA",
+   "lane": "mh",
+   "npis_matched": 16,
+   "records": 71516
+  },
+  {
+   "folder": "pr-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "PR",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 11978
+  },
+  {
+   "folder": "ri-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "RI",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 6322
+  },
+  {
+   "folder": "sc-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "SC",
+   "lane": "mh",
+   "npis_matched": 2,
+   "records": 23360
+  },
+  {
+   "folder": "sd-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "SD",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 4382
+  },
+  {
+   "folder": "tn-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "TN",
+   "lane": "mh",
+   "npis_matched": 14,
+   "records": 32002
+  },
+  {
+   "folder": "tx-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "TX",
+   "lane": "mh",
+   "npis_matched": 29,
+   "records": 105356
+  },
+  {
+   "folder": "ut-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "UT",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 13387
+  },
+  {
+   "folder": "va-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "VA",
+   "lane": "mh",
+   "npis_matched": 5,
+   "records": 36159
+  },
+  {
+   "folder": "vt-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "VT",
+   "lane": "mh",
+   "npis_matched": 1,
+   "records": 3486
+  },
+  {
+   "folder": "wa-mental-health-facilities-cms-2026q3-v20",
+   "jurisdiction": "WA",
+   "lane": "mh",
+   "npis_matched": 9,
+   "records": 46098
+  },
+  {
+   "folder": "wi-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "WI",
+   "lane": "mh",
+   "npis_matched": 3,
+   "records": 29017
+  },
+  {
+   "folder": "wv-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "WV",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 9832
+  },
+  {
+   "folder": "wy-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "WY",
+   "lane": "mh",
+   "npis_matched": 0,
+   "records": 2712
+  },
+  {
+   "folder": "wa-housing-2026-12-v6",
+   "jurisdiction": "WA",
+   "lane": "ho",
+   "npis_matched": 0,
+   "records": 243064
+  },
+  {
+   "folder": "ak-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AK",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 3500
+  },
+  {
+   "folder": "al-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AL",
+   "lane": "ph",
+   "npis_matched": 6,
+   "records": 20257
+  },
+  {
+   "folder": "ar-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AR",
+   "lane": "ph",
+   "npis_matched": 3,
+   "records": 14074
+  },
+  {
+   "folder": "az-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AZ",
+   "lane": "ph",
+   "npis_matched": 5,
+   "records": 32266
+  },
+  {
+   "folder": "ca-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "CA",
+   "lane": "ph",
+   "npis_matched": 57,
+   "records": 159740
+  },
+  {
+   "folder": "co-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "CO",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 26432
+  },
+  {
+   "folder": "ct-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "CT",
+   "lane": "ph",
+   "npis_matched": 4,
+   "records": 21476
+  },
+  {
+   "folder": "dc-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "DC",
+   "lane": "ph",
+   "npis_matched": 1,
+   "records": 5677
+  },
+  {
+   "folder": "de-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "DE",
+   "lane": "ph",
+   "npis_matched": 1,
+   "records": 4896
+  },
+  {
+   "folder": "fl-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "FL",
+   "lane": "ph",
+   "npis_matched": 27,
+   "records": 101617
+  },
+  {
+   "folder": "ga-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "GA",
+   "lane": "ph",
+   "npis_matched": 9,
+   "records": 40471
+  },
+  {
+   "folder": "gu-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "GU",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 271
+  },
+  {
+   "folder": "hi-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "HI",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 5502
+  },
+  {
+   "folder": "ia-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "IA",
+   "lane": "ph",
+   "npis_matched": 5,
+   "records": 16270
+  },
+  {
+   "folder": "id-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "ID",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 8766
+  },
+  {
+   "folder": "il-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "IL",
+   "lane": "ph",
+   "npis_matched": 3,
+   "records": 60935
+  },
+  {
+   "folder": "in-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "IN",
+   "lane": "ph",
+   "npis_matched": 3,
+   "records": 31128
+  },
+  {
+   "folder": "ks-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "KS",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 14829
+  },
+  {
+   "folder": "ky-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "KY",
+   "lane": "ph",
+   "npis_matched": 9,
+   "records": 22409
+  },
+  {
+   "folder": "la-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "LA",
+   "lane": "ph",
+   "npis_matched": 8,
+   "records": 23875
+  },
+  {
+   "folder": "ma-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MA",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 43426
+  },
+  {
+   "folder": "md-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MD",
+   "lane": "ph",
+   "npis_matched": 6,
+   "records": 29146
+  },
+  {
+   "folder": "me-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "ME",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 8386
+  },
+  {
+   "folder": "mi-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MI",
+   "lane": "ph",
+   "npis_matched": 12,
+   "records": 51025
+  },
+  {
+   "folder": "mn-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MN",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 29081
+  },
+  {
+   "folder": "mo-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MO",
+   "lane": "ph",
+   "npis_matched": 11,
+   "records": 30909
+  },
+  {
+   "folder": "ms-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MS",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 12159
+  },
+  {
+   "folder": "mt-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MT",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 6031
+  },
+  {
+   "folder": "nc-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NC",
+   "lane": "ph",
+   "npis_matched": 10,
+   "records": 48234
+  },
+  {
+   "folder": "nd-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "ND",
+   "lane": "ph",
+   "npis_matched": 1,
+   "records": 4427
+  },
+  {
+   "folder": "ne-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NE",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 10391
+  },
+  {
+   "folder": "nh-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NH",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 8059
+  },
+  {
+   "folder": "nj-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NJ",
+   "lane": "ph",
+   "npis_matched": 5,
+   "records": 39936
+  },
+  {
+   "folder": "nm-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NM",
+   "lane": "ph",
+   "npis_matched": 3,
+   "records": 9471
+  },
+  {
+   "folder": "nv-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NV",
+   "lane": "ph",
+   "npis_matched": 6,
+   "records": 11697
+  },
+  {
+   "folder": "ny-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NY",
+   "lane": "ph",
+   "npis_matched": 21,
+   "records": 110546
+  },
+  {
+   "folder": "oh-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "OH",
+   "lane": "ph",
+   "npis_matched": 11,
+   "records": 61012
+  },
+  {
+   "folder": "ok-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "OK",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 16941
+  },
+  {
+   "folder": "or-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "OR",
+   "lane": "ph",
+   "npis_matched": 4,
+   "records": 20862
+  },
+  {
+   "folder": "pa-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "PA",
+   "lane": "ph",
+   "npis_matched": 16,
+   "records": 71346
+  },
+  {
+   "folder": "pr-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "PR",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 11608
+  },
+  {
+   "folder": "ri-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "RI",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 6492
+  },
+  {
+   "folder": "sc-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "SC",
+   "lane": "ph",
+   "npis_matched": 2,
+   "records": 23522
+  },
+  {
+   "folder": "sd-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "SD",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 5171
+  },
+  {
+   "folder": "tn-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "TN",
+   "lane": "ph",
+   "npis_matched": 14,
+   "records": 32156
+  },
+  {
+   "folder": "tx-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "TX",
+   "lane": "ph",
+   "npis_matched": 29,
+   "records": 106904
+  },
+  {
+   "folder": "ut-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "UT",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 12765
+  },
+  {
+   "folder": "va-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "VA",
+   "lane": "ph",
+   "npis_matched": 5,
+   "records": 36390
+  },
+  {
+   "folder": "vt-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "VT",
+   "lane": "ph",
+   "npis_matched": 1,
+   "records": 3616
+  },
+  {
+   "folder": "wi-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "WI",
+   "lane": "ph",
+   "npis_matched": 3,
+   "records": 29292
+  },
+  {
+   "folder": "wv-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "WV",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 10393
+  },
+  {
+   "folder": "wy-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "WY",
+   "lane": "ph",
+   "npis_matched": 0,
+   "records": 2838
+  },
+  {
+   "folder": "wa-pharmacy-lane-2026-12-v3",
+   "jurisdiction": "WA",
+   "lane": "ph",
+   "npis_matched": 9,
+   "records": 37877
+  }
+ ],
+ "summary": {
+  "distinct_npis_not_reinstated": 8186,
+  "leie_rows": 84316,
+  "matched_by_lane": {
+   "mh": 332,
+   "ph": 332
+  },
+  "matched_npis_by_lane_set": {
+   "mh+ph": 332
+  },
+  "npis_exclusion_state_differs_from_a_slice_state": 76,
+  "npis_in_two_or_more_slice_states": 0,
+  "npis_matched_nationally": 332,
+  "npis_with_a_second_state_x11": 76,
+  "slices": 210
+ }
+}
