@@ -248,7 +248,21 @@ check('X01_no_works_at_wording', not [l for l in new_lines if WORK.search(l)], s
 check('X02_no_move_wording', not [l for l in new_lines if MOVE.search(l)], str([l[:90] for l in new_lines if MOVE.search(l)][:2]))
 check('X03_no_rank_or_rate_in_the_spine', not any(BAN.search(k) for f in rf[:1] for k in f) and not any(BAN.search(k) for r in popr[:1] for k in r['fields'])
       and not any(k in x for x in sp_rows[:1] for k in ('rank', 'score', 'rate', 'count')))
-check('X04_the_two_filings_are_never_added', not any(str(T['T04'][0] + T['T20'][0]) in re.sub(r'(?<=\d),(?=\d{3})', '', l) for l in new_lines) if T['T04'][0] and T['T20'][0] else True)
+# X04 (corrected 2026-12-22, the check and not the key): the first form looked for the sum as a run of digits anywhere in a line, so it
+# matched inside document codes and file fingerprints (Guam: "7"; Maine: "707" inside a sha256). The sum is now looked for as a whole
+# number, after citation codes, fingerprints and dates are taken out of the line.
+
+
+def whole_numbers(line):
+    line = re.sub(r'\[[A-Z]:[0-9a-f]+\]', ' ', line)
+    line = re.sub(r'\b[0-9a-f]{12,64}\b', ' ', line)
+    line = re.sub(r'\b\d{4}-\d{2}-\d{2}\b', ' ', line)
+    return {int(n.replace(',', '')) for n in re.findall(r'(?<![\w.\-])\d[\d,]*(?![\w\-])', line)}
+
+
+two_filings = T['T04'][0] + T['T20'][0]
+added = [l for l in new_lines if two_filings in whole_numbers(l)] if T['T04'][0] and T['T20'][0] else []
+check('X04_the_two_filings_are_never_added', not added, str([l[:90] for l in added][:2]))
 res = {'state': ST, 'bundle': man['bundle'], 'key': K['key_id'] + ' v' + K['key_version'], 'passed': sum(v['pass'] for v in items.values()), 'of': len(items),
        'failed': {k: v['detail'] for k, v in items.items() if not v['pass']}, 'items': items}
 json.dump(res, open(OUTJ, 'w'), indent=1, sort_keys=True)

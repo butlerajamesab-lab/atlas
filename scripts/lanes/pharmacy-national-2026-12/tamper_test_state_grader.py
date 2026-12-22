@@ -62,6 +62,12 @@ def t_move_wording(d):
     open(p, 'a', encoding='utf-8').write('\n- This prescriber moved from one state to another.\n')
 
 
+def t_two_filings_added(d):
+    tv = {t['id']: t['value'] for t in J(d, 'manifest.json')['totals']}
+    p = f'{d}/report/01-record.md'
+    open(p, 'a', encoding='utf-8').write(f"\n- In all, {tv['T04'][0] + tv['T20'][0]:,} owner or control roles are in this record. [D:000000000000]\n")
+
+
 def t_rename_population_entity(d):
     x = J(d, 'data/slim_index.json'); x['entities'][0]['name_as_listed'] += ' X'; W(d, 'data/slim_index.json', x)
 
@@ -103,7 +109,7 @@ CASES = [('drop_spine_row', t_drop_spine_row, 'P06'), ('change_part_d_state_on_a
          ('works_at_wording', t_works_at_wording, 'X01'), ('move_wording', t_move_wording, 'X02'), ('rename_a_population_facility_in_the_index', t_rename_population_entity, 'P09'),
          ('drop_a_population_facility_from_the_index', t_drop_population_facility, 'P08'), ('compact_index_row_differs_from_spine', t_compact_index_row_differs, 'P12'),
          ('spine_row_marked_admin', t_spine_row_admin, 'P06'), ('wrong_supersedes_seal', t_wrong_supersedes, 'M02'), ('T20_changed', t_total_changed, 'P01'),
-         ('finding_rests_on_a_spine_record', t_finding_on_the_spine, 'P15')]
+         ('finding_rests_on_a_spine_record', t_finding_on_the_spine, 'P15'), ('the_two_filings_added_in_a_line', t_two_filings_added, 'X04')]
 
 
 def grade(d, name):

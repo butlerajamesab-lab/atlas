@@ -22,6 +22,10 @@ lane read wholly or partly by OCR (records_spine visibility admin, reason ocr_on
 the public edition and its count and reason print where it would be. CMS's own statement text is published by CMS and
 prints in every edition. A statement held by the lane's name screen prints in no edition. A bundle with no admin
 item has one edition, public; asking for its admin edition is refused.
+0.2.0 also reads the bundle's own explorer index (data/slim_index.json, when the bundle has one): a finding the index
+marks admin (reason single_record: it rests on one record) is held from the public edition like any admin finding,
+its lines replaced by the usual note. The official record it rests on still prints in both editions. Of the 53
+state bundles of 2026-12-22 this applies to one finding, in Hawaii.
 
 Usage: python3 -I render_us_pharmacy_readable.py <bundle_dir> <out_dir> public|admin [words_budget_chars]
 The bundle is not changed; its seal prints on every cover and in every footer. Needs node with the playwright package.
@@ -53,6 +57,10 @@ NM = STATE_NAMES[ST]
 ADJ = NM[4:] if NM.startswith('the ') else NM
 ADMIN_Q = {q['quote_id'] for q in quotes if q.get('visibility') == 'admin'}
 ADMIN_F = {f['finding_id'] for f in finds if f.get('visibility') == 'admin'}
+SINGLE_F = set()
+if os.path.exists(os.path.join(B, 'data', 'slim_index.json')):
+    SINGLE_F = {f['finding_id'] for f in J('data/slim_index.json').get('findings', []) if f.get('visibility') == 'admin'} - ADMIN_F
+    ADMIN_F |= SINGLE_F
 ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in spine if r.get('visibility') == 'admin'}
 if EDITION == 'admin' and not (ADMIN_Q or ADMIN_F or ADMIN_R):
     sys.exit(f'{NAME} has no admin item, so it has one edition (public); no admin edition is made')
@@ -231,6 +239,13 @@ if WA:
         ed_note = (f"<p class='edition'><b>Admin and agency edition.</b> This edition also prints the {len(d_adm)} passages from the DSHS copies read wholly or partly by "
                    "OCR, each labeled with how it was read. OCR text can't be checked word for word against a text layer; treat each as a lead to check against the "
                    "scanned page it names, or against CMS's own statement text, which prints in both editions. Everything else in the record is the same in both editions.</p>")
+elif SINGLE_F:
+    n_ = pl(len(SINGLE_F), 'finding rests', 'findings rest')
+    ed_note = ((f"<p class='edition'><b>Public edition.</b> {n_} on a single record, so the lines that state it are left out here and their places are marked. The record "
+                "itself is CMS's own and prints in both editions, with CMS's statement text in the companion volumes. The lines are kept in the admin and agency edition. "
+                "Everything else is the same in both editions.</p>") if EDITION == 'public' else
+               (f"<p class='edition'><b>Admin and agency edition.</b> This edition also prints the lines for {pl(len(SINGLE_F), 'finding that rests', 'findings that rest')} on a single "
+                "record. One record is one piece of evidence: treat the finding as a lead to check against the record it names. Everything else is the same in both editions.</p>"))
 else:
     ed_note = ("<p class='edition'><b>One edition.</b> Every item in this bundle prints here: CMS publishes the statement text itself, and no item rests on a single "
                "piece of evidence. " + (f"{pl(len(c_held) + h_held, 'statement is', 'statements are')} held by the lane's name screen and print in no edition; "
