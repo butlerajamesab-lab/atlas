@@ -39,4 +39,4 @@ for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
         if c=='nyc' and l!='assisted': O[f'{c}|{l}']['nycha_file']={'rows':sum(nb.values()),'rows_at_tied_building_ids':sum(nb[k] for k in {k for h in x['hits'].values() for k in h['keys']})}
         print(c,l,x['total'],O[f'{c}|{l}']['classes'],'A',O[f'{c}|{l}']['two_detail']['records'],'B',O[f'{c}|{l}']['address_only']['records'],'shared',O[f'{c}|{l}']['city_places_shared_by_more_than_one_hud_unit'],O[f'{c}|{l}'].get('nycha_file',''))
 F={os.path.basename(f):dict(bytes=os.path.getsize(f),sha256=hashlib.sha256(open(f,'rb').read()).hexdigest()) for f in sorted(glob.glob(CV+'/raw/*')) if 'meta' not in f and 'info' not in f}
-json.dump(dict(pulled='2026-12-22',inputs=F,counts=O),open(CV+'/city_code_recount_v3_output.json','w'),indent=1,sort_keys=True)
+json.dump(dict(pulled=os.environ.get('CV_PULLED','2026-12-22'),source_rows=json.load(open(CV+'/raw/lookup_source_rows.json')),inputs=F,counts=O),open(CV+'/city_code_recount_v3_output.json','w'),indent=1,sort_keys=True)

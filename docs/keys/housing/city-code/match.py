@@ -87,7 +87,7 @@ def find(c,addr,zp):
     if c=='nyc': a=re.sub(r'^(\d+)-(\d{2}[A-Z]?)\s',r'\1\2 ',a)
     lo,hi,s=split(a)
     if not lo: return 'no street number',[]
-    lo=int(lo); E=I[c].get(s,[]); ok=lambda z:(not z or not zp or z==zp)
+    lo=int(lo); E=I[c].get(s,[]); ok=lambda z:(not z or z==zp)   # where the city prints a ZIP, HUD's must be present and equal
     ex=[k for l,h,z,k in E if l==lo and ok(z)]
     if ex: return 'same address',sorted(set(ex))
     rg=[k for l,h,z,k in E if l<lo<=h and (l-lo)%2==0 and ok(z)]

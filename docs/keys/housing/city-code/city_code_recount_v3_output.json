@@ -644,6 +644,10 @@
    "bytes": 25166462,
    "sha256": "f8d0e75a2ba21968c9d406c8a9db10672224f331f82c981b89c5d34d7593fa13"
   },
+  "lookup_source_rows.json": {
+   "bytes": 252,
+   "sha256": "adb0188b010366bd4409b0f57db13e1c859433f3c74b6d6314927b79f36b1e8f"
+  },
   "lookup_tied_rows.json": {
    "bytes": 906473,
    "sha256": "f18f8a0a16db8e72a0bc76a35080e505d82006d8065665208ef07e8e251feb3a"
@@ -665,5 +669,20 @@
    "sha256": "d9254fdca7cfe640a36e98864fe14c5cc54a748501089cb0dc0ccd0905814912"
   }
  },
- "pulled": "2026-12-22"
+ "pulled": "2026-12-22",
+ "source_rows": {
+  "aus_cases": 82600,
+  "aus_rop": 3168,
+  "bos": 17558,
+  "chi": 2041402,
+  "cin": 774879,
+  "la_closed": 830904,
+  "la_lahd": 94399,
+  "la_open": 28710,
+  "nyc_buildings": 382666,
+  "nyc_violations": 11542939,
+  "nycha": 7115,
+  "phl": 2050166,
+  "sf": 521616
+ }
 }
