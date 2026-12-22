@@ -33,7 +33,7 @@ The pinned inputs are in the platform archive under `files/tribal-lane/wa-2026-1
 `files/tribal-lane/ihs-2026-12-21/inputs/` (the whole IHS download, 25 files, read back 27 of 27 with its manifest and README; the builder reads 10 of them, laid out as an `ihs/` folder beside the others).
 The three reading files are in project files under `tribal-lane/fr-2026-10420-reading/` with a receipt, and are pinned as an `fr26reading/` folder. They are not in this repository.
 
-**Replaying a seal from main (measured 2026-12-22, 13:40 UTC).** The shared `export-format/tools/bundle_core.py` changed on main (a7bc54d, the housing lane) after v6 was built, and main keeps the earlier one as `bundle_core_88ff591d.py`.
+**Replaying a seal from main (measured 2026-12-22, 13:38 UTC).** The shared `export-format/tools/bundle_core.py` changed on main (a7bc54d, the housing lane) after v6 was built, and main keeps the earlier one as `bundle_core_88ff591d.py`.
 The manifest records the core's sha256, so the core is part of the seal:
 
 - Built with a tools folder in which `bundle_core.py` is that pinned copy, v6 reproduces its seal (`d4ead8aa...c189`), byte for byte.
