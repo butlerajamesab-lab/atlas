@@ -221,3 +221,50 @@ python3 -I compare_key_to_recount_v5_bia_agents.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.
 because the IHS download has a `RECEIPT.tsv` of its own). The grader checks that the list names exactly the documents of the bundle.
 
 Not restated in v0.4 or v0.5: the key's one-sentence `expected_end_condition` still reads as in v0.3 (T01 to T17, X01 to X22). The items themselves are complete, and the grader checks every one of them. To be restated in the next key version.
+
+## Key v0.6 (2026-12-22): Washington entries of the list in force, read from its page pictures (admin only)
+
+Written **before any builder code reads the reading**. v0.5 stays in place; v0.6 carries its items unchanged (checked by `make_key_v0_6.py`) and makes one addition.
+
+The designated-agent list in force is 91 FR 30665 (effective 2026-05-26). The Federal Register prints its tables as page pictures, and GPO's text copy leaves them out,
+so there is no text to read. What v0.6 adds is a **reading of the pictures**: the 29 Washington entries of the Northwest Region table, typed by Claude (an AI) line by line
+while looking at the pictures, and laid cell by cell against a machine reading. **No person has checked it.** It goes into the admin edition only.
+
+Decided 2026-12-22 12:35 UTC by the coordinator under Alexander's rule for reversible steps; Alexander was told at 12:37 UTC and can reverse it.
+
+**This repository is public, so the cells are not here.** The key holds counts, each row's place on the page (pixel boxes) and a fingerprint of the reading.
+The three reading files are kept in the project with the pinned inputs (`tribal-lane/fr-2026-10420-reading/`), named with their sha256 in `pinned_inputs_packet_v6_sha256.txt`.
+
+| File | What it is |
+|---|---|
+| `WA_TRIBAL_HEALTH_ICWA_KEY_v0.6.json` | v0.5 with T20 (the reading's counts, positions, how each cell was read, fingerprint), F12 (admin, a directory) and traps X31 to X34 new; F10 line 2, F11 line 3, G06, G11, privacy rule 4 and X25 reworded; the one-sentence end condition restated. Every replaced text is kept under `changed_from_v0_5.replaced_text`. |
+| `make_key_v0_6.py` | Writes v0.6 from v0.5, the PDF and the two reading files. It recomputes the table grid from the PDF's own pictures, checks the reading against it, and checks that every other v0.5 item is carried unchanged. Two runs were byte-identical. |
+| `read_2026_list_grid.py` | Finds the ruled grid of the table by counting black pixels. It reads no letters. |
+| `read_2026_list_machine.py` | Makes the two machine readings (cell by cell at 300 dpi; whole pages at 200 dpi). Needs `rapidocr-onnxruntime` 1.2.3. A second run of the cell reading gave the same text in all 50 table rows. |
+| `tribal_icwa_key_recount_v6_list_in_force.py` | Second count, by other means: the whole-page machine reading, no grid, no typing. |
+| `recount_v6_list_in_force_output.json` | Its output: counts and positions only. |
+| `compare_key_to_recount_v6_list_in_force.py` | Key against the second count: **10 of 10 items match**. On the v0.6 key the earlier compares still give 54 of 54, 126 of 126, 212 of 212 and 53 of 53. |
+| `pinned_inputs_packet_v6_sha256.txt` | The 53 files packet v6 reads: the 50 of packet v5 and the three reading files. |
+
+What v0.6 sets:
+
+- Each PDF page holds one embedded picture (300 dpi, one bit a pixel). The Northwest Region table is on PDF pages 33 to 37 (Federal Register pages 30697 to 30701): a header row and 45 entries. 29 entries have a Washington address (3, 4, 7, 10 and 5 a page). 3 of them print no fax number.
+- 174 cells were typed. The machine's cell reading has the same characters in 133. The other 41 (4 tribe, 15 agent, 17 address, 5 e-mail; no phone, no fax) were looked at again, enlarged, and the typed reading was kept in all 41. The packet must show both readings for those 41 (X32).
+- Each cell is kept as its printed lines. Lines are never joined.
+- The reading is a third, separate table. No entry is matched by tribe name or address to BIA's listing or the 2025 list, and nothing says they agree, differ or changed (X25, X33).
+- Nothing of the reading may appear in a public edition (X26, kept from v0.4).
+
+What the checks can and cannot show:
+
+- The second count agrees on how many Washington entries there are, where they sit and how many print no fax. It does not check one letter of the typed reading.
+- Its report (not a pass mark): of 29 entries, the whole-page machine reading has the same phone digits as the typed reading in 27, the same fax digits in 26 and the same e-mail in 24. A difference is a reading fault of one of the two; the script cannot say which.
+- Both machine readings come from the same engine. A second engine could not be installed in the workspace (its download host is not allowed).
+- The key and the builder take the cells from the same reading file. So the grader can prove that the packet carries the reading unchanged. It cannot prove the reading is right. Only a person reading the Federal Register pages can.
+
+```
+python3 -I read_2026_list_machine.py cells <fr_2026-10420.pdf> <work dir> cells.json      # needs rapidocr-onnxruntime
+python3 -I read_2026_list_machine.py pages <fr_2026-10420.pdf> <work dir> pages.json
+python3 -I make_key_v0_6.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json <fr_2026-10420.pdf> <work dir> <reading_by_claude.json> cells.json WA_TRIBAL_HEALTH_ICWA_KEY_v0.6.json
+python3 -I tribal_icwa_key_recount_v6_list_in_force.py pages.json <reading_by_claude.json> out.json
+python3 -I compare_key_to_recount_v6_list_in_force.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.6.json out.json
+```

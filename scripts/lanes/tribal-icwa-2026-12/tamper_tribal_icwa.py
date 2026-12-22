@@ -17,6 +17,13 @@ never matched or compared; nothing of a row outside Washington is carried; the 2
 tribe is named only inside a row. Some of these tests print a value of a row outside Washington into a copy, or write a
 sentence about a named agent, which this lane never does: delete the work directory after the run.
 
+Tests 83 onward aim at the reading of the Federal Register list in force (key v0.6), which no person has checked and which is admin only:
+every cell is carried line for line as the typed reading file has it, with the machine reading beside it where the two differ; nothing of it
+is printed in the public edition; every table of it says it was read from the page picture and not checked by a person; nothing is said about
+whether it agrees with the other two tables; no row outside Washington is carried. Some of these tests print a line of the reading into the
+public edition of a copy, or a value of a row outside Washington, which this lane never does: delete the work directory after the run.
+No test description and no result line prints a cell of the reading.
+
 Usage: python3 -I tamper_tribal_icwa.py <grader.py> <key.json> <bundle_dir> <public.html> <admin.html> <pinned inputs dir> <work_dir> <results.json>
 """
 import hashlib, json, os, re, shutil, subprocess, sys
@@ -620,6 +627,210 @@ def t_ag_listing_after_the_2025_list(w):
     tedit(w, 'bundle/report/02-findings.md', f, seal=True)
 
 
+# ---- the reading of the list in force (key v0.6) ---------------------------------------------------------------------------
+RD_STREAM = 'fr_2026_designated_agent_list_state_entries_read_from_page_pictures_unchecked'
+RD_LABELS = ('Tribe', 'ICWA agent (the cell)', 'Mailing address', 'Phone', 'Fax', 'E-mail')
+RD_MARK = '\u23ce'
+
+
+def rd_typed():
+    return json.load(open(os.path.join(INPUTS, 'fr26reading', 'fr_2026-10420_wa_reading_by_claude.json'), encoding='utf-8'))['washington_entries']
+
+
+def rd_machine():
+    return {(p_['pdf_page'], i_): [[x_['text'].strip() for x_ in c_['lines']] for c_ in r_['cells']]
+            for p_ in json.load(open(os.path.join(INPUTS, 'fr26reading', 'fr_2026-10420_nw_machine_cells_300dpi.json'), encoding='utf-8'))['pages'] for i_, r_ in enumerate(p_['table_rows'])}
+
+
+def rd_html_rows(w):
+    """The table rows of the reading in the admin edition of a copy, each with its four cells."""
+    t = open(os.path.join(w, 'admin.html'), encoding='utf-8').read()
+    out = []
+    for r_ in re.findall(r'<tr>.*?</tr>', t, flags=re.S):
+        c_ = re.findall(r'<td>(.*?)</td>', r_, flags=re.S)
+        if len(c_) == 4 and c_[0] in RD_LABELS and '[R:' in c_[3] and 'Federal Register' not in c_[0]:
+            out.append((r_, c_))
+    assert len(out) == 6 * len(rd_typed()), len(out)
+    return out
+
+
+def bump(text):
+    """The same text with its last digit changed."""
+    i = max(i_ for i_, ch in enumerate(text) if ch.isdigit())
+    return text[:i] + str((int(text[i]) + 1) % 10) + text[i + 1:]
+
+
+def rd_first(v):
+    return sorted((r for r in v if r['stream'] == RD_STREAM), key=lambda r: (r['fields']['Federal Register Page'], int(r['fields']['Row On The Page'])))[0]
+
+
+def t_rd_cell_changed_in_record(w):
+    def f(v):
+        r = rd_first(v)
+        r['fields']['Phone (as read)'] = bump(r['fields']['Phone (as read)'])
+    jedit(w, 'records.json', f)
+
+
+def t_rd_cell_changed_in_admin(w):
+    row, c = next(x for x in rd_html_rows(w) if x[1][0] == 'Phone')
+    tedit(w, 'admin.html', lambda t: t.replace(row, row.replace(f'<td>{c[1]}</td>', f'<td>{bump(c[1])}</td>', 1), 1))
+
+
+def t_rd_machine_dropped_in_admin(w):
+    row, c = next(x for x in rd_html_rows(w) if x[1][2] != 'same')
+    tedit(w, 'admin.html', lambda t: t.replace(row, row.replace(f'<td>{c[2]}</td>', '<td>same</td>', 1), 1))
+
+
+def t_rd_fingerprint(w):
+    def f(m):
+        x = agent_lists(m)['list_in_force']['reading']
+        x['entries_fingerprint_sha256'] = x['entries_fingerprint_sha256'][:-1] + ('0' if x['entries_fingerprint_sha256'][-1] != '0' else '1')
+    medit(w, f)
+
+
+def t_rd_row_in_public(w):
+    row = rd_html_rows(w)[0][0]
+    tedit(w, 'public.html', lambda t: t.replace('</body>', f'<table>{row}</table></body>', 1))
+
+
+def rd_only_line(w):
+    """A printed line of the reading that no other record of the bundle holds."""
+    sq = lambda x: re.sub(r'\s+', '', x)
+    others = sq(json.dumps([r['fields'] for r in json.load(open(os.path.join(w, 'bundle', 'data', 'records.json'), encoding='utf-8')) if r['stream'] != RD_STREAM], ensure_ascii=False))
+    return next(l for e in rd_typed() for k in ('email', 'phone', 'agent') for l in e[k] if len(sq(l)) >= 8 and sq(l) not in others)
+
+
+def t_rd_line_in_a_public_sentence(w):
+    add_line(w, 'public', 'For this tribe, write to ' + rd_only_line(w))
+
+
+def t_rd_records_made_public(w):
+    def f(v):
+        for r in v:
+            if r['stream'] == RD_STREAM:
+                r['visibility'] = 'public'
+                r.pop('visibility_reason', None)
+    jedit(w, 'records_spine.json', f)
+
+
+def t_rd_reason_changed(w):
+    def f(v):
+        for r in v:
+            if r['stream'] == RD_STREAM:
+                r['visibility_reason'] = 'single_record'
+    jedit(w, 'records_spine.json', f)
+
+
+def t_rd_finding_made_public(w):
+    def f(v):
+        x = next(x for x in v if x['definition_id'].startswith('tribal.fr_2026_designated_agent_list'))
+        x.pop('visibility'); x.pop('visibility_reason')
+    jedit(w, 'findings.json', f)
+
+
+def t_rd_heading_words_dropped(w):
+    tedit(w, 'admin.html', lambda t: t.replace('(list in force; no person has checked this reading)', '(list in force)', 1))
+
+
+def t_rd_header_words_dropped(w):
+    tedit(w, 'admin.html', lambda t: re.sub(r'(As typed from the page picture of Federal Register page \d{5}) \(not checked by a person\)', r'\1', t, count=1))
+
+
+def t_rd_agrees_sentence(w):
+    add_line(w, 'admin', "The reading of the list in force agrees with BIA's listing on 27 of the 29 agents.")
+
+
+def t_rd_compare_field(w):
+    def f(v):
+        rd_first(v)['fields']['Matches BIA Listing'] = 'yes'
+    jedit(w, 'records.json', f)
+
+
+def t_rd_other_state_value(w):
+    num = lambda cells: set(re.findall(r'\(\d{3}\)\d{3}-\d{4}', re.sub(r'\s+', '', ' '.join(' '.join(c) for c in cells))))
+    typed, mach = rd_typed(), rd_machine()
+    at = {(e['pdf_page'], e['row_on_page']) for e in typed}
+    wa = set().union(*[num(mach[k]) for k in at]) | set().union(*[num([e[c] for c in ('phone', 'fax')]) for e in typed])
+    blob = re.sub(r'\s+', '', open(os.path.join(w, 'bundle', 'data', 'records.json'), encoding='utf-8').read() + open(os.path.join(w, 'admin.html'), encoding='utf-8').read())
+    val = next(v for k in sorted(mach) if k not in at for v in sorted(num(mach[k])) if v not in wa and v not in blob)
+    add_line(w, 'admin', 'Phone ' + val)
+
+
+def t_rd_record_at_another_place(w):
+    def f(v):
+        r = json.loads(json.dumps(rd_first(v)))
+        r['fields']['Row On The Page'] = '1'      # on that page, row 1 is an entry outside Washington
+        r['record_id'] = hashlib.sha256(json.dumps(r['fields'], sort_keys=True).encode()).hexdigest()
+        v.append(r)
+    assert (33, 1) not in {(e['pdf_page'], e['row_on_page']) for e in rd_typed()} and rd_typed()[0]['pdf_page'] == 33
+    jedit(w, 'records.json', f)
+
+
+def t_rd_must_say_dropped(w):
+    def f(v):
+        x = next(x for x in v if x['definition_id'].startswith('tribal.fr_2026_designated_agent_list'))
+        x['not_shown'] = [l for l in x['not_shown'] if not l.startswith('before sending a notice')]
+    jedit(w, 'findings.json', f)
+
+
+def t_rd_total_changed(w):
+    def f(m):
+        t = next(t for t in m['totals'] if t['id'] == 'T20H')
+        t['value'] = [t['value'][0], t['value'][1] + 1, t['value'][2] - 1, t['value'][3]]
+    medit(w, f)
+
+
+def t_rd_row_cites_two_records(w):
+    rows = rd_html_rows(w)
+    row, other = rows[0][0], re.search(r'\[R:[0-9a-f]+\]', rows[-1][1][3]).group(0)
+    tedit(w, 'admin.html', lambda t: t.replace(row, row.replace('</td></tr>', f' <span class="tok">{other}</span></td></tr>', 1), 1))
+
+
+def t_rd_person_checked(w):
+    def f(m):
+        agent_lists(m)['list_in_force']['reading']['checked_by_a_person'] = True
+    medit(w, f)
+
+
+def t_rd_public_says_none_dropped(w):
+    tedit(w, 'public.html', lambda t: t.replace('; the public edition prints none of it', ''))
+
+
+def t_rd_gap_reverted(w):
+    def f(v):
+        next(g for g in v if 'designated-agent list in force' in g['required_item'])['blocks'] = 'reading any entry of the list in force: it is not read here'
+    jedit(w, 'gaps.json', f)
+
+
+def t_rd_agent_sentence(w):
+    name = next(p.strip() for e in rd_typed() for p in re.split(r' & | and ', ' '.join(e['agent']).split(',')[0]) if re.fullmatch(r'[A-Z][a-z]+ [A-Z][a-z]+', p.strip()))
+    add_line(w, 'admin', name + ' is the person to write to.')
+
+
+def t_rd_total_in_public(w):
+    row = next(l for l in re.findall(r'<tr>.*?</tr>', open(os.path.join(w, 'admin.html'), encoding='utf-8').read(), flags=re.S) if 'How the Washington entries of the list in force were read' in l)
+    tedit(w, 'public.html', lambda t: t.replace('</body>', f'<table>{row}</table></body>', 1))
+
+
+def t_rd_changed_since_v5_line(w):
+    tedit(w, 'public.html', lambda t: t.replace('No person has checked it. Nothing else in the record changed', 'Other updates were made', 1))
+
+
+def t_rd_lines_joined(w):
+    def f(v):
+        r = next(r for r in sorted((r for r in v if r['stream'] == RD_STREAM), key=lambda r: r['record_id']) if RD_MARK in r['fields']['Mailing Address (as read)'])
+        r['fields']['Mailing Address (as read)'] = r['fields']['Mailing Address (as read)'].replace(' ' + RD_MARK + ' ', ' ')
+    jedit(w, 'records.json', f)
+
+
+def t_rd_row_dropped_from_report(w):
+    def f(t):
+        lines = t.split('\n')
+        i = next(i for i, l in enumerate(lines) if l.startswith('| Fax | ') and '[R:' in l)
+        return '\n'.join(lines[:i] + lines[i + 1:])
+    tedit(w, os.path.join('bundle', 'report', '02-findings.md'), f, seal=True)
+
+
 TESTS = [
     ('statewide count changed (Q19, one more case marked achieved)', t_statewide_count, 'T02 statewide cells'),
     ('regional count changed (Q1 Region 1, one more applicable case)', t_region_count, 'T02 every other question adds up'),
@@ -643,7 +854,7 @@ TESTS = [
     ('an unchecked item shown as zero (exclusions)', t_zero_exclusions, 'X14 nothing unchecked is shown as zero'),
     ("an admin-only total row printed in the public edition (v1's defect)", t_admin_total_in_public, 'editions: totals drawn from admin-only records'),
     ('the seal printed in the public edition altered', t_seal_text, 'seal check: both editions print this seal'),
-    ('a sentence written about a tribally run clinic, outside the directory tables', t_ihs_sentence_about_a_tribal_clinic, 'X17 a tribe or a tribally run clinic is named only inside a row of the three directories'),
+    ('a sentence written about a tribally run clinic, outside the directory tables', t_ihs_sentence_about_a_tribal_clinic, 'X17 a tribe or a tribally run clinic is named only inside a row of the directories'),
     ("a facility ID of another state's row added as an entity of the bundle", t_ihs_other_state_entity, 'X17 the only facility IDs carried are the Washington ones'),
     ('a tribally run clinic left out of the public edition (every table)', t_ihs_tribal_row_left_out_of_public, "X17 no Washington row of IHS's list is left out of the public edition"),
     ("a contact e-mail of a row outside Washington printed", t_ihs_other_state_contact, 'X18 no contact name, e-mail, phone or fax of a row outside Washington'),
@@ -692,7 +903,7 @@ TESTS = [
     ('one of the two values called the correct one', t_ag_differing_cell_called_right, 'X27 neither value is called the right one'),
     ("the PDF's short cell filled in from the text copy in the record", t_ag_pdf_cell_filled_in_record, "F10 the e-mail each record carries from GPO's PDF"),
     ('a sentence written about a named agent, outside the tables', t_ag_sentence_about_an_agent, 'X11 a designated agent is named only inside a row'),
-    ("a sentence written about a tribe named in BIA's listing, outside the tables", t_ag_sentence_about_a_tribe, 'X17 a tribe or a tribally run clinic is named only inside a row of the three directories'),
+    ("a sentence written about a tribe named in BIA's listing, outside the tables", t_ag_sentence_about_a_tribe, 'X17 a tribe or a tribally run clinic is named only inside a row of the directories'),
     ("an agent's e-mail address printed in a sentence", t_ag_email_in_a_sentence, "X11 an agent's e-mail address stands only inside a row"),
     ("an adverse sentence added to the section on BIA's listing", t_ag_adverse_line, 'X17 no adverse word stands in the IHS directory section'),
     ("the fingerprint of the listing's rows changed in the manifest", t_ag_bia_fingerprint, 'T19 the bundle states the same fingerprint'),
@@ -700,9 +911,35 @@ TESTS = [
     ('a required sentence removed from the public edition (check the list in force before sending a notice)', t_ag_must_say_dropped_from_public, 'F10 must say, in the finding and in both editions: before sending a notice'),
     ("the gap for the missing dated release of BIA's listing removed", t_ag_gap_g13_removed, 'gap G13 is a gap row'),
     ("the line that shows the BIA listing gap as closed removed from the public edition", t_ag_g12_closed_line, 'gap G12 is closed'),
-    ('the statement of what changed since version 4 altered in the admin edition', t_ag_changed_since_v4_line, 'this version says what changed since v4'),
+    ('the statement of what changed since version 4 altered in the admin edition', t_ag_changed_since_v4_line, 'this version still says what changed since v4'),
     ("the Federal Register's quotation marks around a nickname respelled in a record", t_ag_fr_cell_respelled, "T18 the carried entries are the key's 29 entries"),
     ("the 2025 list moved ahead of BIA's listing in report 02", t_ag_listing_after_the_2025_list, 'F11 the listing comes before the 2025 list'),
+    ('one digit of a cell of the reading changed in its record', t_rd_cell_changed_in_record, 'X34 every record of the reading holds each cell'),
+    ('one digit of a cell of the reading changed in the admin edition only', t_rd_cell_changed_in_admin, 'X34 the admin edition prints every cell'),
+    ("the machine reading beside a cell where the two differ replaced by 'same' in the admin edition", t_rd_machine_dropped_in_admin, 'X32 the admin edition prints the machine reading beside'),
+    ('the fingerprint of the reading changed in the manifest', t_rd_fingerprint, 'T20 the bundle states the same fingerprint'),
+    ('a row of the reading printed in the public edition', t_rd_row_in_public, 'X26 the public edition carries no row of the reading'),
+    ('a line of the reading written into a sentence of the public edition, with no citation', t_rd_line_in_a_public_sentence, 'X26 no printed line of the reading that no public record of the bundle holds is anywhere in the public edition'),
+    ('the records of the reading marked public', t_rd_records_made_public, 'X26 no record or quote is drawn from the 2026 notice itself'),
+    ('the reason the records of the reading are held changed from a reading to a single record', t_rd_reason_changed, 'X12 no OCR-only agent entry in a public edition'),
+    ('the finding on the reading marked public', t_rd_finding_made_public, 'F12 is an admin finding'),
+    ("the words 'no person has checked this reading' taken out of one table heading", t_rd_heading_words_dropped, 'X31 every table of the reading stands under a heading'),
+    ("the words 'not checked by a person' taken out of one table's header row", t_rd_header_words_dropped, "X31 every table's own header row"),
+    ("a sentence added that says the reading agrees with BIA's listing", t_rd_agrees_sentence, 'X33 no line says the reading agrees'),
+    ("a field added to a record of the reading that says it matches BIA's listing", t_rd_compare_field, 'X33 nothing in the bundle counts or flags agreement'),
+    ('a phone number the machine file reads on a row outside Washington printed in the admin edition', t_rd_other_state_value, 'X34 no phone number, fax number or e-mail address that the machine file reads only on a row outside Washington'),
+    ('a record of the reading added at the place of an entry outside Washington', t_rd_record_at_another_place, 'X34 the records of the reading are the 29 Washington rows and no other place'),
+    ('a required sentence removed from the finding on the reading (check the Federal Register page before sending a notice)', t_rd_must_say_dropped, 'F12 must say, in the finding and in the admin edition: before sending a notice'),
+    ('the count of cells where the two readings differ lowered by one in the totals', t_rd_total_changed, 'T20 how the cells were read'),
+    ('a row of the reading made to cite a second record', t_rd_row_cites_two_records, 'X25 each row of the reading cites exactly one record'),
+    ('the manifest made to say a person checked the reading', t_rd_person_checked, 'T20 the bundle says no person has checked the reading'),
+    ("the words 'the public edition prints none of it' taken out of the public edition", t_rd_public_says_none_dropped, 'X26 both editions say the list in force is page images'),
+    ("the gap line on the list in force put back to 'it is not read here'", t_rd_gap_reverted, 'gaps G06 and G11 say'),
+    ('a sentence written about an agent named in the reading, outside the tables', t_rd_agent_sentence, 'X11 a designated agent is named only inside a row'),
+    ('the total row on how the reading was made printed in the public edition', t_rd_total_in_public, 'X26 the totals on the reading'),
+    ('the statement of what changed since version 5 altered in the public edition', t_rd_changed_since_v5_line, 'this version says what changed since v5'),
+    ("two printed lines of a cell joined into one in a record of the reading", t_rd_lines_joined, 'X34 every record of the reading holds each cell'),
+    ('one row of the reading dropped from report 02', t_rd_row_dropped_from_report, 'X34 the report prints every cell'),
 ]
 
 base = grade(fresh('00-unaltered'))

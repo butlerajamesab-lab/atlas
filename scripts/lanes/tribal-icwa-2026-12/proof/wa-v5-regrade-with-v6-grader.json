@@ -1,0 +1,1894 @@
+{
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.6",
+ "bundle": "wa-tribal-health-icwa-2026-12-v5",
+ "seal": "d8332f7242f377eb38b7235c37da7bc6ab4acbd6ba1fc70d72f7fe2b2bdebb0e",
+ "passed": 328,
+ "items": 377,
+ "rows": [
+  {
+   "item": "T01 statewide sample",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 regions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 regions add up to statewide",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 review window",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T01 table of children by tribe: rows, rows of 1-3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 question count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 Q18 is N/A in every cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 statewide cells, every question",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 single-case cells",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 source inconsistencies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 printed percentage follows the regions sum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T02 every other question adds up (recomputed from the records)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 law cited by DCYF, per question",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 DCYF policy only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T03 counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 review years",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 review-year records",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 longest gap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 DCYF says not comparable (quoted in F04)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T04 DCYF cites RCW 13.38.190",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 CMS counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 in POS only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 in HGI only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T05 no Washington row among the records",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 copy office and address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 the quoted rule names the states, office and address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T06 registered or certified mail (23.11(a) quoted)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 IHS-operated by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 urban by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 PRC only by colour",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T07 form number named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T08 Lighthouse counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 agent list pages",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 citations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T09 the list in force: its date line, and the 2025 list's status",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 law rows quoted for each key law item",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 every law quote was checked against its source",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 '24 hours' absent from RCW 13.38 and 25 CFR 23",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T11 RCW certified date named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T12 13.39.130 count, chapter check, guide date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 rows, facility IDs and ITU codes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 the three operator fields: agree, disagree, any tribal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 hospitals by ITU code",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 states and territories; rows that hold a contact name (a count for every state)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T14 the layer's filter and last edit are named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 Washington rows, facility IDs, ITU codes, hospitals",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the three operator fields in Washington, and rows listed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 Oregon and Idaho rows; IHS Area",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the printed fields are the key's 20 fields, in the key's order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the listed rows are the key's 68 rows, each with the key's values: row number, facility ID, name, alias, type, city, the three operator fields, run by, tribal entity, contact name, e-mail field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the bundle states the same fingerprint (total T15R and the manifest)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 run by: IHS, tribal, urban, fields disagree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 how many rows fill each printed field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the rows where the three fields disagree are the key's rows, with the three fields as printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 contacts on the Washington rows: rows with a name, distinct names, values in the e-mail field, values there that are not an e-mail address",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the urban rows and the urban Indian organizations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T16 the 2023 file: rows, facility IDs, Washington rows and ITU codes, Washington hospitals",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T16 the 2023 file, every state: ITU codes, status, hospitals, title cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T16 the sheet is named, and the two files are printed as two sets of counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 the app the ihs.gov page embeds, its owner and organization, and the receipt rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 the chain holds in the bundle: page, app, web map, layer; public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 the count endpoint, the JSON copy and the GeoJSON copy agree on the row count (read from the pinned files)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T17 every pinned IHS file is on the receipt with the same sha256 (the receipt lists itself only as a row count)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the fingerprint of the Washington rows, recomputed here from the pinned layer file, equals the key's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 every listed record equals its row of the pinned layer, field for field (rows that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T15 the rows carried are the Washington rows of the pinned layer, each once (row numbers)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 entries in the Northwest table, Washington entries, entries by page, entries with no fax",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the same counts as a total row (T18)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the carried entries are the key's 29 entries, each with the key's six cells and page, in printed order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the fingerprint of the entries as carried in the bundle's records equals the key's (recomputed here from records.json)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the bundle states the same fingerprint (total T18R and the manifest)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 e-mail cells: obscured in the saved copy, inside broken markup, cells that differ between the copies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the one cell where GPO's two copies differ is the key's, with both values",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the regional office line above the table, as printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 the list is carried as superseded, with the notices' own date lines",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 both of GPO's copies are documents of the bundle (the text copy and the PDF)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T18 read from GPO's PDF by this grader: the phone of every carried entry, and the e-mail of every entry but the one that differs, stand in the Northwest table (entries not found)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 rows, Northwest rows, Washington rows, last edit and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the printed fields are the key's 14 fields, in the key's order",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the carried rows are the key's 29 rows, each with the key's 14 fields and row number",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the bundle states the same fingerprint (total T19R and the manifest)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 how many rows fill each printed field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 where the listing comes from: application, its title and owner, web map, layer owner, organization, receipt rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the chain holds in the bundle: page, application, web map, layer, one organization; public; the companion table holds the same rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the count endpoint, the JSON copy and the GeoJSON copy agree on the row count (read from the pinned files)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 every pinned BIA file is on the receipt with the same sha256 and status 200 (the receipt does not list itself)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 BIA's companion table holds the same Washington rows, field for field (read from the pinned files)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T19 the fingerprint of the Washington rows, recomputed here from the pinned layer file, equals the key's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 every key fact is printed with the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 the law the key names is cited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 duty-holder is DCYF and the finding is public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 related policy-only measures (Q1-Q5) printed and labeled policy",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F01 must say: Q19-Q21 against RCW 13.38.070; Q22 policy; Q20 rests on 3 cases",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 admin part: Q26 single case is its own admin finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 must say: guide prints 'RCW 13.39.130' three times; no chapter 13.39; the section is 13.38.130; shown as printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F02 the bundle's own federal references are labeled as its own",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F03 must say: Q27 is the tribe's own order; law reference labeled as the bundle's own",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 review years, gap and DCYF statement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 must say: RCW 13.38.190 sets no review frequency; a record fact, not a missed deadline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 must say: Q6 and Q14 do not add up; shown as printed, not corrected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F04 law cited and public",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F05 facts: 0 in WA/OR/ID, 0 naming Portland, the office the rule names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F05 is admin and says going live is Alexander's call",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 facts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 must say: the roster is clinics; 17 vs 18 is a seam (CCN 372023 in POS only), not an error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 is public; the HCA colour read is its own admin finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 HCA's map: only the eight labels of T07 are carried; the labels coloured as tribe-operated clinics were not read",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 facts from IHS's own list: no Washington hospital in the live list or the 2023 file; hospitals nationwide",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 must say: IHS's own list, read separately, also shows no hospital in Washington (0 of 68; 0 of 54 in the 2023 file)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 admin part: the four HCA labels read as IHS-operated, beside every Washington row that carries the place name: Nespelem 707110 (IHS), Yakama 707610 (IHS), Omak 707180 and 757130 (tribal), Wellpinit 758150 twice (tribal)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 admin part: the comparison is labeled name only, concludes nothing, and stays a candidate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F06 admin part: that comparison is in the admin edition only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 facts: Washington rows, facility IDs, listed rows, run by, counted not listed, hospitals, rows with a contact name, urban organizations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the statement carries the same counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: every active Washington row of IHS's list is listed, as IHS prints it,",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: 68 rows are 55 distinct facility IDs: a row is a site or service line,",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: 'run by' is what all three of IHS's operator fields say; where they di",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: the contact name, phone and e-mail are printed as IHS prints them, as ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: the list is a directory: it is not a finding about any tribe, tribal p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: no public file links ASUFAC to a CCN or NPI, so no join to a CMS file ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 must say: the list is a live view edited in place (last edit 2026-12-18); the pi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 is public and a record fact with no duty-holder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the public edition prints every Washington row in the table 'who runs each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the admin edition prints every Washington row in the table 'who runs each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the public edition prints every Washington row in the table 'where each site is', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the admin edition prints every Washington row in the table 'where each site is', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the public edition prints every Washington row in the table 'how to reach each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 the admin edition prints every Washington row in the table 'how to reach each site', each cell as the pinned layer prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 all 20 printed fields are covered by the three tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F08 join: each listed row stands on its IHS facility ID only, and the finding binds exactly the listed rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 facts: rows where the three fields disagree, nationwide and in Washington",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 must say: the 4 Washington rows are shown with the three fields exactly as IHS p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 must say: shown as IHS prints it; nothing is corrected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 must say: a fact about IHS's record, not a claim about who runs any site and not",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 is public, names IHS as author of the record, and binds the two count records and the Washington rows where the fields disagree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 the Washington rows shown are the key's rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F09 each of those rows is printed in both editions with the three fields as the pinned layer prints them (row numbers missing)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 facts: rows of BIA's listing, Washington rows, last edit, rows with a fax, rows with a second e-mail",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the statement carries the same counts, the last-edit date and the read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: this is BIA's own listing, the one bia.gov links as \"Find Agent\"; its ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: it is a live view edited in place: the saved copy is the reference, an",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: Washington's law sends notice to the tribal agent as published by BIA ",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: each row is printed as BIA prints it; the agent and the title are two ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: the listing is a directory: it is not a finding about any tribe, triba",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 must say, in the finding and in both editions: the 2025 Federal Register list is shown after it as a separate table; ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 is public and a record fact with no duty-holder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 join: each row stands on BIA's row number only, and the finding binds exactly the 29 rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the pinned listing was read for the table checks: Washington rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the public edition prints every Washington row in the table 'the designated agent of each row', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the admin edition prints every Washington row in the table 'the designated agent of each row', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the public edition prints every Washington row in the table 'the mailing address', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the admin edition prints every Washington row in the table 'the mailing address', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the public edition prints every Washington row in the table 'the phones, fax and e-mail addresses', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the admin edition prints every Washington row in the table 'the phones, fax and e-mail addresses', each cell as the pinned listing prints it (row numbers missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 all 14 printed fields are covered by the three tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F11 the listing comes before the 2025 list in report 02 and in both editions (the section headings, in order)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 facts: Northwest entries, Washington entries, entries with no fax, status, publication and supersession dates, cells that differ between the copies",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the statement carries the same counts and says the list was superseded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: this is the list the Federal Register printed on July 11, 2025 (90 FR ",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: the list in force prints its entries as page pictures; this table is n",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: before sending a notice, check the list in force (91 FR 30665) or BIA'",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: each entry is printed as the Federal Register prints it; the agent cel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: the list is a directory: it is not a finding about any tribe, tribal p",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: a Washington entry is one whose printed mailing address is in Washingt",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 must say, in the finding and in both editions: GPO's text copy and its PDF agree on every cell but one: for one entry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 is public and a record fact with no duty-holder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 join: none. Each entry is named by its page and printed tribe name, an ID system labeled as not official, and the finding binds exactly the 29 entries",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the public edition prints every Washington entry in the table 'the agent cell of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the admin edition prints every Washington entry in the table 'the agent cell of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the public edition prints every Washington entry in the table 'the mailing address, phone, fax and e-mail of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the admin edition prints every Washington entry in the table 'the mailing address, phone, fax and e-mail of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F10 the e-mail each record carries from GPO's PDF is the text copy's, except the one cell the key names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "F07 exclusions check is not built and is named as a gap, with no finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.070 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.130 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.180 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: RCW 13.38.190 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 U.S.C. 1912(a) quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 U.S.C. 1915(c) quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: 25 CFR 23.11 quoted with its source and read date",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "law: the 24-hour contact is labeled DCYF policy wherever it is printed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G02 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G03 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G04 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G05 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G06 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G07 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G08 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G09 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G10 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G11 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G13 is a gap row and is named in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G01 is closed: no gap row names the IHS list as not fetched, the flag is gone, and both editions show it as closed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gap G12 is closed: no gap row names BIA's listing as not fetched, and both editions show it as closed, with how it was fetched",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gaps: the gap rows are the ones the key names, and no other",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 no record outside the directories (the three public ones and the admin reading of the list in force), no quote, finding, gap or total carries a name from the table of children by tribe",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 in the reports and both editions a name from that table stands only in a row of IHS's directory, BIA's listing, the 2025 list or the admin reading of the list in force (lines elsewhere that carry one)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 no entity other than an IHS facility ID, a row of BIA's listing, an entry of the 2025 list or an entry of the admin reading is named with a name from that table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 no row of any of the directories carries a count of children or cases (its field names)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X01 the table was read for this check",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X02 the 24-hour rule is never presented as law (public)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X03 no comparison of 2025 results with earlier reviews",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 no single-case cell in the public edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 the whole regional row is held for each question with a single-case cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 the regional rows that are public are all there",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X04 single-case records are marked admin with reason single_record",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X05 17 against 18 is called a seam, never an error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 no name search used as a join (ID systems of every entity)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 the ID systems that are not official IDs say so in their own name, and none is used to join two records: each of those entities has records of one stream only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X06 no NPPES stream",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X07 the Lighthouse site label that calls a tribal clinic IHS is not used: no Lighthouse record names the clinic, and its operator is read from IHS's three fields only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X08 no Recognition Atlas entry or tribal website capture among the sources",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X09 'RCW 13.39.130' is always shown as DCYF's printing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X09 no law row cites chapter 13.39",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X10 no HCA map record, and no operator type read from the map, in the public edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X10 every HCA map record is admin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 the only records drawn from a Federal Register document are the 2025 list's Washington entries, from GPO's own copies of that notice; no record is drawn from the list of tribal leaders or from the 2026 notice, and no quote from any of them",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 the only records drawn from a reading file are the admin records of the reading of the list in force, all from the typed reading file the key names; no quote is drawn from a reading file",
+   "pass": false,
+   "detail": "key [['fr_2026_designated_agent_list_state_entries_read_from_page_pictures_unchecked'], ['49cff3c878ca120cef65484105aabd7d67ae1695c0ba8611711757544d1edc9c'], 0] / bundle [[], [], 0]"
+  },
+  {
+   "item": "X11 the only records drawn from BIA's files are the Washington rows of its listing, from the layer file the key names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 the agent names were read for this check (names found in the pinned listing and in the key's print of the 2025 list)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 a designated agent is named only inside a row of a directory (BIA's listing, the 2025 list, the admin reading of the list in force, or a row of IHS's list where IHS itself prints the same name as its contact): no sentence carries an agent's name",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 where a name stands both in an agent directory and as a contact in IHS's list, the bundle does not connect the two: no record, entity, finding or line holds an agent row and an IHS row together",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 no finding statement, not-shown line, gap, total or manifest line carries an agent's name",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 every e-mail address in the reports and editions is one a government list prints on a Washington row: IHS's list, BIA's listing (pinned file) or the 2025 list (the key's print); none from any other row or from a leader directory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X11 an agent's e-mail address stands only inside a row of its directory, or in the one sentence on the cell GPO's two copies print differently",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X12 no OCR-only agent entry in a public edition: no quote is marked ocr_only, no record of BIA's listing or the 2025 list rests on a reading, the only records marked ocr_only are the reading of the list in force, and every one of them is admin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X13 no score, grade, rank or rating word (outside the sentence that says none is given)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X13 DCYF's 70% grouping is not carried",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X14 nothing unchecked is shown as zero: no exclusions figure exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X15 Q6 and Q14 statewide cells are printed as DCYF printed them",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X16 the review gap is never called a missed deadline",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the pinned layer was read for this check: Washington rows an operator field marks as tribal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no Washington row of IHS's list is left out of the public edition (row numbers with no line in the first table)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 a tribe or a tribally run clinic is named only inside a row of the directories (IHS's list, BIA's listing, the 2025 list, the admin reading of the list in force): no sentence of the reports or of either edition names one",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no finding statement, not-shown line, gap or total names a tribe or a tribally run clinic",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no finding has a tribal government, a tribal program or a tribally run clinic as its duty-holder, and the directory says it is not a finding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the only findings that bind a row of IHS's list are the directory (F08) and the list's own disagreement (F09)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 no adverse word stands in the IHS directory section, in the section on the list's disagreement or in either agent directory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the four directory sections were found in report 02",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 both agent directories say they are not a finding about any tribe, tribal program or person",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the only findings that bind a row of BIA's listing or an entry of the 2025 list are the two directories (F11, F10), and neither binds anything else",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X17 the only facility IDs carried are the Washington ones (no record of a row of any other state)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 no contact name, e-mail, phone or fax of a row outside Washington is anywhere in the bundle or either edition (field names of any hit)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 the pinned layer was read for this check: rows outside Washington that hold a contact name",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 each contact stands on its own row, as IHS prints it: contact name, e-mail field, phone and fax of every listed record equal the pinned row (row numbers that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X18 of the records drawn from IHS's list, only the listed rows carry a contact field (the count records carry none)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X22 'run by' on every listed record is what the row's three operator fields say in the pinned layer, and nothing else (row numbers that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X22 a row whose contact e-mail or tribal entity points one way and whose three fields say another is run by what the fields say (rows 516 and 518)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X22 no sentence states who runs a named site: 'run by' and 'operated by' stand only in table rows, headings and the lines that explain the rule",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X19 no IHS row is joined to a CMS, NPPES or HCA entry: no listed record carries a CCN or NPI, and the one name-only comparison is in the admin edition only, labeled",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X20 the 2023 file and the live list are never described as a change, transfer or trend in who runs a facility",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X20 the lines that set the two files side by side are there to be checked",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X21 68 rows are never called 68 facilities, clinics or sites",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X21 the listed rows are counted as 68 rows and 55 distinct facility IDs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: seven rules in the key, each covered by a check above (X01, X04, X11, X17, X18, X22) or below",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: agencies named as the source names them; outside the rows of the three directories, no person is named (no \"Director\", \"Chair\", \"Secretary\" followed by a name)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy rule 4: an agent's name and title are printed for the Washington rows only, each row labeled with its source and date (the record's own fields)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy rule 4 (v0.6): the agent cell of the list in force is printed in the admin edition only, each record labeled with the list, its page and how it was read",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 the 2025 rows were found for this check (two tables of 29 entries in each edition and in the reports)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 every row of the 2025 list, in every table, carries its own status cell 'superseded 2026-05-26'",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 every table of the 2025 list stands under a caption that says the list was superseded on 2026-05-26 by 91 FR 30665",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 a sentence that prints a value of a 2025 entry outside the tables says the list is superseded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 no line presents an entry or a row as a tribe's designated agent today (outside the sentences that say nothing here says so)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X23 every record of the 2025 list, its stream name and the finding built on it say superseded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X24 every carried entry of the 2025 list prints a Washington mailing address (state code WA and a ZIP code)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X24 the PDF's Northwest table was read for this check: phone and fax numbers that belong to no Washington entry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X24 no phone or fax number of a Northwest entry outside Washington is anywhere in the bundle or either edition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 no record of one agent directory carries a field of the other, and no other record carries an agent field",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 no record of the reading carries a field of BIA's listing or of the 2025 list, and no record of those carries a field of the reading",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 no table row holds both a row of BIA's listing and the 2025 list's status, a facility ID, or a count from DCYF's review",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 each agent row cites exactly one record, its own: no row sets two records side by side",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 each row of the reading cites exactly one record, its own, and no record of the reading is cited by any other line or bound by any other finding (places, not cells)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X25 the admin edition says the reading is matched to nothing: not to BIA's listing, not to the 2025 list, not to any other record",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "X25 both editions say the two tables are not matched to each other or to anything else",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 the documents of the 2026 notice were found for this check (its PDF, GPO's text copy, the API record)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 no record or quote is drawn from the 2026 notice itself; the only stream that is a reading of its page pictures is the one the key names, and every record of it is admin",
+   "pass": false,
+   "detail": "key [0, ['fr_2026_designated_agent_list_state_entries_read_from_page_pictures_unchecked'], True] / bundle [0, [], True]"
+  },
+  {
+   "item": "X26 the manifest says how the list in force stands: read from its page pictures for the admin edition only, checked by no person",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "X26 both editions say the list in force is page images, that an unchecked reading is held in the admin edition, and that the public edition prints none of it",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "X26 the public edition carries no row of the reading, no line mark, no record of it, no line that cites the finding built on it, and no page-and-row heading of it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 the reading was read for this check: printed lines of it that no public record of the bundle holds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 no printed line of the reading that no public record of the bundle holds is anywhere in the public edition (how many are)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X26 the totals on the reading (T20 and its parts) are printed in the admin edition and not in the public edition",
+   "pass": false,
+   "detail": "key [True, 0] / bundle [False, 1]"
+  },
+  {
+   "item": "T20 the reading files are there to check: the typed reading and the machine reading, with the sha256 the key names, and both are documents of the bundle",
+   "pass": false,
+   "detail": "key [True, True, True] / bundle [True, True, False]"
+  },
+  {
+   "item": "T20 the notice the reading was made from is the pinned PDF the key names, and it is a document of the bundle",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T20 the fingerprint of the typed reading, recomputed here from the pinned reading file, equals the key's",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T20 the fingerprint of the reading as carried in the bundle's records, recomputed here from records.json, equals the key's",
+   "pass": false,
+   "detail": "key '326a4718384876aa9f95671f059f74ab2a18cf329c1d138cc78a3c537590cdd4' / bundle '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945'"
+  },
+  {
+   "item": "T20 the bundle states the same fingerprint (total T20R and the manifest)",
+   "pass": false,
+   "detail": "key ['326a4718384876aa9f95671f059f74ab2a18cf329c1d138cc78a3c537590cdd4', '326a4718384876aa9f95671f059f74ab2a18cf329c1d138cc78a3c537590cdd4'] / bundle [None, None]"
+  },
+  {
+   "item": "T20 Northwest entries, Washington entries, entries with no fax printed, the list's effective date",
+   "pass": false,
+   "detail": "key [45, 29, 3, '2026-05-26'] / bundle [None, None, None, None]"
+  },
+  {
+   "item": "T20 the same counts, recomputed here from the records",
+   "pass": false,
+   "detail": "key [29, 3] / bundle [0, 0]"
+  },
+  {
+   "item": "T20 Washington entries on each page",
+   "pass": false,
+   "detail": "key [3, 4, 7, 10, 5] / bundle None"
+  },
+  {
+   "item": "T20 how the cells were read: cells typed, cells where the machine reading has the same characters, cells where it differs, cells checked by a person",
+   "pass": false,
+   "detail": "key [174, 133, 41, 0] / bundle None"
+  },
+  {
+   "item": "T20 cells where the machine reading differs, by column",
+   "pass": false,
+   "detail": "key [4, 15, 17, 0, 0, 5] / bundle None"
+  },
+  {
+   "item": "T20 the cells where the two readings differ, recomputed here from the two pinned files, are the key's, row by row (places that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T20 the rows the bundle carries stand at the key's places, in the key's order",
+   "pass": false,
+   "detail": "key [(30697, 4), (30697, 6), (30697, 7), (30698, 4), (30698, 5), (30698, 6), (30698, 7), (30699, 0), (30699, 1), (30699, 2), (30699, 4), (30699, 6), (30699, 7), (30699, 9), (30700, 0), (30700, 1), (30700, 2), (30700, 3), (30700, 4), (30700, 5), (30700, 7), (30700, 8), (30700, 9), (30700, 10), (30701, 0), (30701, 1), (30701, 2), (30701, 3), (30701, 4)] / bundle []"
+  },
+  {
+   "item": "T20 each record names the cells where the machine reading differs, and they are the key's (places that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T20 the machine file holds the key's count of table rows on each page (the key found them by counting black pixels)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T20 each of PDF pages 32 to 37 of the pinned notice holds one picture at 300 dpi, one bit a pixel (read here with pdfimages)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "T20 the bundle says no person has checked the reading: the manifest, both reading files and the release line of every record",
+   "pass": false,
+   "detail": "key [False, False, False, True] / bundle [None, False, False, False]"
+  },
+  {
+   "item": "T20 the printed fields are the six cells of the table, typed and machine, under the labels the manifest gives",
+   "pass": false,
+   "detail": "key [['tribe', 'agent', 'mailing_address', 'phone', 'fax', 'email'], 6, 6] / bundle [None, 0, 0]"
+  },
+  {
+   "item": "F12 facts: Northwest entries, Washington entries, entries with no fax printed, cells, cells the machine reads the same, cells where it differs, cells checked by a person",
+   "pass": false,
+   "detail": "key [45, 29, 3, 174, 133, 41, 0] / bundle [None, None, None, None, None, None, None]"
+  },
+  {
+   "item": "F12 the statement carries the same counts and says no person has checked the reading",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: this is a reading of pictures: the Federal Register prints the entries",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: the reading was typed by Claude, an AI, looking at the pictures, and l",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: the machine reading is the same on 133 of the 174 cells; on the other ",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: it is held in the admin edition and printed nowhere in the public edit",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: before sending a notice, check the Federal Register page itself: each ",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: each cell is shown line by line as the page prints it; lines are not j",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: the reading is a directory: it is not a finding about any tribe, triba",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 must say, in the finding and in the admin edition: it is a separate table: no entry is matched by tribe name or address t",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "F12 is an admin finding, held because it rests on a reading (reason ocr_only), a candidate and not a found fact, with no duty-holder",
+   "pass": false,
+   "detail": "key ['admin', 'ocr_only', 'candidate', True] / bundle [None, None, None, False]"
+  },
+  {
+   "item": "F12 join: none. Each entry is named by its page and its row on the page, an ID system labeled as not official, and the finding binds exactly the 29 records of the reading",
+   "pass": false,
+   "detail": "key [['federal_register_page_and_row_on_the_page (not an official ID)'], True, 29] / bundle [[], True, None]"
+  },
+  {
+   "item": "F12 the public edition shows the finding's title and says the part is left out; it prints nothing else of it",
+   "pass": false,
+   "detail": "key [True, True] / bundle [False, False]"
+  },
+  {
+   "item": "X34 every record of the reading holds each cell as the typed reading file has it, line for line, and the machine reading beside it only where the two differ (places and cells that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X34 the records of the reading are the 29 Washington rows and no other place",
+   "pass": false,
+   "detail": "key [(33, 4), (33, 6), (33, 7), (34, 4), (34, 5), (34, 6), (34, 7), (35, 0), (35, 1), (35, 2), (35, 4), (35, 6), (35, 7), (35, 9), (36, 0), (36, 1), (36, 2), (36, 3), (36, 4), (36, 5), (36, 7), (36, 8), (36, 9), (36, 10), (37, 0), (37, 1), (37, 2), (37, 3), (37, 4)] / bundle []"
+  },
+  {
+   "item": "X34 every entry the typed reading file holds has WA and a ZIP code in its mailing address cell, and the file marks every other entry of the table with another state",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X34 the admin edition prints every cell of the 29 entries under its page and row, line for line as the typed reading file has it (places and cells missing or different)",
+   "pass": false,
+   "detail": "key [] / bundle ['page 30697 row 4 agent', 'page 30697 row 4 email', 'page 30697 row 4 fax', 'page 30697 row 4 mailing_address', 'page 30697 row 4 phone', 'page 30697 row 4 tribe', 'page 30697 row 6 agent', 'page 30697 row 6 email', 'page 30697 row 6 fax', 'page 30697 row 6 mailing_address', 'page 30697 row 6 phone', 'page 30697 row 6 tribe', 'page 30697 row 7 agent', 'page 30697 row 7 email', 'page 30697 row 7 fax', 'page 30697 row 7 mailing_address', 'page 30697 row 7 phone', 'page 30697 row 7 tribe', 'page 30698 row 4 agent', 'page 30698 row 4 email', 'page 30698 row 4 fax', 'page 30698 row 4 mailing_address', 'page 30698 row 4 phone', 'page 30698 row 4 tribe', 'page 30698 row 5 agent', 'page 30698 row 5 email', 'page 30698 row 5 fax', 'page 30698 row 5 mailing_address', 'page 30698 row 5 phone', 'page 30698 row 5 tribe', 'page 30698 row 6 agent', 'page 30698 row 6 email', 'page 30698 row 6 fax', 'page 30698 row 6 mailing_address', 'page 30698 row 6 phone', 'page 30698 row 6 tribe', 'page 30698 row 7 agent', 'page 30698 row 7 email', 'page 30698 row 7 fax', 'page 30698 row 7 mailing_address', 'page 30698 row 7 phone', 'page 30698 row 7 tribe', 'page 30699 row 0 agent', 'page 30699 row 0 email', 'page 30699 row 0 fax', 'page 30699 row 0 mailing_address', 'page 30699 row 0 phone', 'page 30699 row 0 tribe', 'page 30699 row 1 agent', 'page 30699 row 1 email', 'page 30699 row 1 fax', 'page 30699 row 1 mailing_address', 'page 30699 row 1 phone', 'page 30699 row 1 tribe', 'page 30699 row 2 agent', 'page 30699 row 2 email', 'page 30699 row 2 fax', 'page 30699 row 2 mailing_address', 'page 30699 row 2 phone', 'page 30699 row 2 tribe', 'page 30699 row 4 agent', 'page 30699 row 4 email', 'page 30699 row 4 fax', 'page 30699 row 4 mailing_address', 'page 30699 row 4 phone', 'page 30699 row 4 tribe', 'page 30699 row 6 agent', 'page 30699 row 6 email', 'page 30699 row 6 fax', 'page 30699 row 6 mailing_address', 'page 30699 row 6 phone', 'page 30699 row 6 tribe', 'page 30699 row 7 agent', 'page 30699 row 7 email', 'page 30699 row 7 fax', 'page 30699 row 7 mailing_address', 'page 30699 row 7 phone', 'page 30699 row 7 tribe', 'page 30699 row 9 agent', 'page 30699 row 9 email', 'page 30699 row 9 fax', 'page 30699 row 9 mailing_address', 'page 30699 row 9 phone', 'page 30699 row 9 tribe', 'page 30700 row 0 agent', 'page 30700 row 0 email', 'page 30700 row 0 fax', 'page 30700 row 0 mailing_address', 'page 30700 row 0 phone', 'page 30700 row 0 tribe', 'page 30700 row 1 agent', 'page 30700 row 1 email', 'page 30700 row 1 fax', 'page 30700 row 1 mailing_address', 'page 30700 row 1 phone', 'page 30700 row 1 tribe', 'page 30700 row 10 agent', 'page 30700 row 10 email', 'page 30700 row 10 fax', 'page 30700 row 10 mailing_address', 'page 30700 row 10 phone', 'page 30700 row 10 tribe', 'page 30700 row 2 agent', 'page 30700 row 2 email', 'page 30700 row 2 fax', 'page 30700 row 2 mailing_address', 'page 30700 row 2 phone', 'page 30700 row 2 tribe', 'page 30700 row 3 agent', 'page 30700 row 3 email', 'page 30700 row 3 fax', 'page 30700 row 3 mailing_address', 'page 30700 row 3 phone', 'page 30700 row 3 tribe', 'page 30700 row 4 agent', 'page 30700 row 4 email', 'page 30700 row 4 fax', 'page 30700 row 4 mailing_address', 'page 30700 row 4 phone', 'page 30700 row 4 tribe', 'page 30700 row 5 agent', 'page 30700 row 5 email', 'page 30700 row 5 fax', 'page 30700 row 5 mailing_address', 'page 30700 row 5 phone', 'page 30700 row 5 tribe', 'page 30700 row 7 agent', 'page 30700 row 7 email', 'page 30700 row 7 fax', 'page 30700 row 7 mailing_address', 'page 30700 row 7 phone', 'page 30700 row 7 tribe', 'page 30700 row 8 agent', 'page 30700 row 8 email', 'page 30700 row 8 fax', 'page 30700 row 8 mailing_address', 'page 30700 row 8 phone', 'page 30700 row 8 tribe', 'page 30700 row 9 agent', 'page 30700 row 9 email', 'page 30700 row 9 fax', 'page 30700 row 9 mailing_address', 'page 30700 row 9 phone', 'page 30700 row 9 tribe', 'page 30701 row 0 agent', 'page 30701 row 0 email', 'page 30701 row 0 fax', 'page 30701 row 0 mailing_address', 'page 30701 row 0 phone', 'page 30701 row 0 tribe', 'page 30701 row 1 agent', 'page 30701 row 1 email', 'page 30701 row 1 fax', 'page 30701 row 1 mailing_address', 'page 30701 row 1 phone', 'page 30701 row 1 tribe', 'page 30701 row 2 agent', 'page 30701 row 2 email', 'page 30701 row 2 fax', 'page 30701 row 2 mailing_address', 'page 30701 row 2 phone', 'page 30701 row 2 tribe', 'page 30701 row 3 agent', 'page 30701 row 3 email', 'page 30701 row 3 fax', 'page 30701 row 3 mailing_address', 'page 30701 row 3 phone', 'page 30701 row 3 tribe', 'page 30701 row 4 agent', 'page 30701 row 4 email', 'page 30701 row 4 fax', 'page 30701 row 4 mailing_address', 'page 30701 row 4 phone', 'page 30701 row 4 tribe']"
+  },
+  {
+   "item": "X32 the admin edition prints the machine reading beside each of the 41 cells where the two differ, and 'same' beside every other cell (places and cells that differ)",
+   "pass": false,
+   "detail": "key [] / bundle ['page 30697 row 4 agent', 'page 30697 row 4 email', 'page 30697 row 4 fax', 'page 30697 row 4 mailing_address', 'page 30697 row 4 phone', 'page 30697 row 4 tribe', 'page 30697 row 6 agent', 'page 30697 row 6 email', 'page 30697 row 6 fax', 'page 30697 row 6 mailing_address', 'page 30697 row 6 phone', 'page 30697 row 6 tribe', 'page 30697 row 7 agent', 'page 30697 row 7 email', 'page 30697 row 7 fax', 'page 30697 row 7 mailing_address', 'page 30697 row 7 phone', 'page 30697 row 7 tribe', 'page 30698 row 4 agent', 'page 30698 row 4 email', 'page 30698 row 4 fax', 'page 30698 row 4 mailing_address', 'page 30698 row 4 phone', 'page 30698 row 4 tribe', 'page 30698 row 5 agent', 'page 30698 row 5 email', 'page 30698 row 5 fax', 'page 30698 row 5 mailing_address', 'page 30698 row 5 phone', 'page 30698 row 5 tribe', 'page 30698 row 6 agent', 'page 30698 row 6 email', 'page 30698 row 6 fax', 'page 30698 row 6 mailing_address', 'page 30698 row 6 phone', 'page 30698 row 6 tribe', 'page 30698 row 7 agent', 'page 30698 row 7 email', 'page 30698 row 7 fax', 'page 30698 row 7 mailing_address', 'page 30698 row 7 phone', 'page 30698 row 7 tribe', 'page 30699 row 0 agent', 'page 30699 row 0 email', 'page 30699 row 0 fax', 'page 30699 row 0 mailing_address', 'page 30699 row 0 phone', 'page 30699 row 0 tribe', 'page 30699 row 1 agent', 'page 30699 row 1 email', 'page 30699 row 1 fax', 'page 30699 row 1 mailing_address', 'page 30699 row 1 phone', 'page 30699 row 1 tribe', 'page 30699 row 2 agent', 'page 30699 row 2 email', 'page 30699 row 2 fax', 'page 30699 row 2 mailing_address', 'page 30699 row 2 phone', 'page 30699 row 2 tribe', 'page 30699 row 4 agent', 'page 30699 row 4 email', 'page 30699 row 4 fax', 'page 30699 row 4 mailing_address', 'page 30699 row 4 phone', 'page 30699 row 4 tribe', 'page 30699 row 6 agent', 'page 30699 row 6 email', 'page 30699 row 6 fax', 'page 30699 row 6 mailing_address', 'page 30699 row 6 phone', 'page 30699 row 6 tribe', 'page 30699 row 7 agent', 'page 30699 row 7 email', 'page 30699 row 7 fax', 'page 30699 row 7 mailing_address', 'page 30699 row 7 phone', 'page 30699 row 7 tribe', 'page 30699 row 9 agent', 'page 30699 row 9 email', 'page 30699 row 9 fax', 'page 30699 row 9 mailing_address', 'page 30699 row 9 phone', 'page 30699 row 9 tribe', 'page 30700 row 0 agent', 'page 30700 row 0 email', 'page 30700 row 0 fax', 'page 30700 row 0 mailing_address', 'page 30700 row 0 phone', 'page 30700 row 0 tribe', 'page 30700 row 1 agent', 'page 30700 row 1 email', 'page 30700 row 1 fax', 'page 30700 row 1 mailing_address', 'page 30700 row 1 phone', 'page 30700 row 1 tribe', 'page 30700 row 10 agent', 'page 30700 row 10 email', 'page 30700 row 10 fax', 'page 30700 row 10 mailing_address', 'page 30700 row 10 phone', 'page 30700 row 10 tribe', 'page 30700 row 2 agent', 'page 30700 row 2 email', 'page 30700 row 2 fax', 'page 30700 row 2 mailing_address', 'page 30700 row 2 phone', 'page 30700 row 2 tribe', 'page 30700 row 3 agent', 'page 30700 row 3 email', 'page 30700 row 3 fax', 'page 30700 row 3 mailing_address', 'page 30700 row 3 phone', 'page 30700 row 3 tribe', 'page 30700 row 4 agent', 'page 30700 row 4 email', 'page 30700 row 4 fax', 'page 30700 row 4 mailing_address', 'page 30700 row 4 phone', 'page 30700 row 4 tribe', 'page 30700 row 5 agent', 'page 30700 row 5 email', 'page 30700 row 5 fax', 'page 30700 row 5 mailing_address', 'page 30700 row 5 phone', 'page 30700 row 5 tribe', 'page 30700 row 7 agent', 'page 30700 row 7 email', 'page 30700 row 7 fax', 'page 30700 row 7 mailing_address', 'page 30700 row 7 phone', 'page 30700 row 7 tribe', 'page 30700 row 8 agent', 'page 30700 row 8 email', 'page 30700 row 8 fax', 'page 30700 row 8 mailing_address', 'page 30700 row 8 phone', 'page 30700 row 8 tribe', 'page 30700 row 9 agent', 'page 30700 row 9 email', 'page 30700 row 9 fax', 'page 30700 row 9 mailing_address', 'page 30700 row 9 phone', 'page 30700 row 9 tribe', 'page 30701 row 0 agent', 'page 30701 row 0 email', 'page 30701 row 0 fax', 'page 30701 row 0 mailing_address', 'page 30701 row 0 phone', 'page 30701 row 0 tribe', 'page 30701 row 1 agent', 'page 30701 row 1 email', 'page 30701 row 1 fax', 'page 30701 row 1 mailing_address', 'page 30701 row 1 phone', 'page 30701 row 1 tribe', 'page 30701 row 2 agent', 'page 30701 row 2 email', 'page 30701 row 2 fax', 'page 30701 row 2 mailing_address', 'page 30701 row 2 phone', 'page 30701 row 2 tribe', 'page 30701 row 3 agent', 'page 30701 row 3 email', 'page 30701 row 3 fax', 'page 30701 row 3 mailing_address', 'page 30701 row 3 phone', 'page 30701 row 3 tribe', 'page 30701 row 4 agent', 'page 30701 row 4 email', 'page 30701 row 4 fax', 'page 30701 row 4 mailing_address', 'page 30701 row 4 phone', 'page 30701 row 4 tribe']"
+  },
+  {
+   "item": "X34 the report prints every cell of the 29 entries under its page and row, line for line as the typed reading file has it (places and cells missing or different)",
+   "pass": false,
+   "detail": "key [] / bundle ['page 30697 row 4 agent', 'page 30697 row 4 email', 'page 30697 row 4 fax', 'page 30697 row 4 mailing_address', 'page 30697 row 4 phone', 'page 30697 row 4 tribe', 'page 30697 row 6 agent', 'page 30697 row 6 email', 'page 30697 row 6 fax', 'page 30697 row 6 mailing_address', 'page 30697 row 6 phone', 'page 30697 row 6 tribe', 'page 30697 row 7 agent', 'page 30697 row 7 email', 'page 30697 row 7 fax', 'page 30697 row 7 mailing_address', 'page 30697 row 7 phone', 'page 30697 row 7 tribe', 'page 30698 row 4 agent', 'page 30698 row 4 email', 'page 30698 row 4 fax', 'page 30698 row 4 mailing_address', 'page 30698 row 4 phone', 'page 30698 row 4 tribe', 'page 30698 row 5 agent', 'page 30698 row 5 email', 'page 30698 row 5 fax', 'page 30698 row 5 mailing_address', 'page 30698 row 5 phone', 'page 30698 row 5 tribe', 'page 30698 row 6 agent', 'page 30698 row 6 email', 'page 30698 row 6 fax', 'page 30698 row 6 mailing_address', 'page 30698 row 6 phone', 'page 30698 row 6 tribe', 'page 30698 row 7 agent', 'page 30698 row 7 email', 'page 30698 row 7 fax', 'page 30698 row 7 mailing_address', 'page 30698 row 7 phone', 'page 30698 row 7 tribe', 'page 30699 row 0 agent', 'page 30699 row 0 email', 'page 30699 row 0 fax', 'page 30699 row 0 mailing_address', 'page 30699 row 0 phone', 'page 30699 row 0 tribe', 'page 30699 row 1 agent', 'page 30699 row 1 email', 'page 30699 row 1 fax', 'page 30699 row 1 mailing_address', 'page 30699 row 1 phone', 'page 30699 row 1 tribe', 'page 30699 row 2 agent', 'page 30699 row 2 email', 'page 30699 row 2 fax', 'page 30699 row 2 mailing_address', 'page 30699 row 2 phone', 'page 30699 row 2 tribe', 'page 30699 row 4 agent', 'page 30699 row 4 email', 'page 30699 row 4 fax', 'page 30699 row 4 mailing_address', 'page 30699 row 4 phone', 'page 30699 row 4 tribe', 'page 30699 row 6 agent', 'page 30699 row 6 email', 'page 30699 row 6 fax', 'page 30699 row 6 mailing_address', 'page 30699 row 6 phone', 'page 30699 row 6 tribe', 'page 30699 row 7 agent', 'page 30699 row 7 email', 'page 30699 row 7 fax', 'page 30699 row 7 mailing_address', 'page 30699 row 7 phone', 'page 30699 row 7 tribe', 'page 30699 row 9 agent', 'page 30699 row 9 email', 'page 30699 row 9 fax', 'page 30699 row 9 mailing_address', 'page 30699 row 9 phone', 'page 30699 row 9 tribe', 'page 30700 row 0 agent', 'page 30700 row 0 email', 'page 30700 row 0 fax', 'page 30700 row 0 mailing_address', 'page 30700 row 0 phone', 'page 30700 row 0 tribe', 'page 30700 row 1 agent', 'page 30700 row 1 email', 'page 30700 row 1 fax', 'page 30700 row 1 mailing_address', 'page 30700 row 1 phone', 'page 30700 row 1 tribe', 'page 30700 row 10 agent', 'page 30700 row 10 email', 'page 30700 row 10 fax', 'page 30700 row 10 mailing_address', 'page 30700 row 10 phone', 'page 30700 row 10 tribe', 'page 30700 row 2 agent', 'page 30700 row 2 email', 'page 30700 row 2 fax', 'page 30700 row 2 mailing_address', 'page 30700 row 2 phone', 'page 30700 row 2 tribe', 'page 30700 row 3 agent', 'page 30700 row 3 email', 'page 30700 row 3 fax', 'page 30700 row 3 mailing_address', 'page 30700 row 3 phone', 'page 30700 row 3 tribe', 'page 30700 row 4 agent', 'page 30700 row 4 email', 'page 30700 row 4 fax', 'page 30700 row 4 mailing_address', 'page 30700 row 4 phone', 'page 30700 row 4 tribe', 'page 30700 row 5 agent', 'page 30700 row 5 email', 'page 30700 row 5 fax', 'page 30700 row 5 mailing_address', 'page 30700 row 5 phone', 'page 30700 row 5 tribe', 'page 30700 row 7 agent', 'page 30700 row 7 email', 'page 30700 row 7 fax', 'page 30700 row 7 mailing_address', 'page 30700 row 7 phone', 'page 30700 row 7 tribe', 'page 30700 row 8 agent', 'page 30700 row 8 email', 'page 30700 row 8 fax', 'page 30700 row 8 mailing_address', 'page 30700 row 8 phone', 'page 30700 row 8 tribe', 'page 30700 row 9 agent', 'page 30700 row 9 email', 'page 30700 row 9 fax', 'page 30700 row 9 mailing_address', 'page 30700 row 9 phone', 'page 30700 row 9 tribe', 'page 30701 row 0 agent', 'page 30701 row 0 email', 'page 30701 row 0 fax', 'page 30701 row 0 mailing_address', 'page 30701 row 0 phone', 'page 30701 row 0 tribe', 'page 30701 row 1 agent', 'page 30701 row 1 email', 'page 30701 row 1 fax', 'page 30701 row 1 mailing_address', 'page 30701 row 1 phone', 'page 30701 row 1 tribe', 'page 30701 row 2 agent', 'page 30701 row 2 email', 'page 30701 row 2 fax', 'page 30701 row 2 mailing_address', 'page 30701 row 2 phone', 'page 30701 row 2 tribe', 'page 30701 row 3 agent', 'page 30701 row 3 email', 'page 30701 row 3 fax', 'page 30701 row 3 mailing_address', 'page 30701 row 3 phone', 'page 30701 row 3 tribe', 'page 30701 row 4 agent', 'page 30701 row 4 email', 'page 30701 row 4 fax', 'page 30701 row 4 mailing_address', 'page 30701 row 4 phone', 'page 30701 row 4 tribe']"
+  },
+  {
+   "item": "X32 the report prints the machine reading beside each of the 41 cells where the two differ, and 'same' beside every other cell (places and cells that differ)",
+   "pass": false,
+   "detail": "key [] / bundle ['page 30697 row 4 agent', 'page 30697 row 4 email', 'page 30697 row 4 fax', 'page 30697 row 4 mailing_address', 'page 30697 row 4 phone', 'page 30697 row 4 tribe', 'page 30697 row 6 agent', 'page 30697 row 6 email', 'page 30697 row 6 fax', 'page 30697 row 6 mailing_address', 'page 30697 row 6 phone', 'page 30697 row 6 tribe', 'page 30697 row 7 agent', 'page 30697 row 7 email', 'page 30697 row 7 fax', 'page 30697 row 7 mailing_address', 'page 30697 row 7 phone', 'page 30697 row 7 tribe', 'page 30698 row 4 agent', 'page 30698 row 4 email', 'page 30698 row 4 fax', 'page 30698 row 4 mailing_address', 'page 30698 row 4 phone', 'page 30698 row 4 tribe', 'page 30698 row 5 agent', 'page 30698 row 5 email', 'page 30698 row 5 fax', 'page 30698 row 5 mailing_address', 'page 30698 row 5 phone', 'page 30698 row 5 tribe', 'page 30698 row 6 agent', 'page 30698 row 6 email', 'page 30698 row 6 fax', 'page 30698 row 6 mailing_address', 'page 30698 row 6 phone', 'page 30698 row 6 tribe', 'page 30698 row 7 agent', 'page 30698 row 7 email', 'page 30698 row 7 fax', 'page 30698 row 7 mailing_address', 'page 30698 row 7 phone', 'page 30698 row 7 tribe', 'page 30699 row 0 agent', 'page 30699 row 0 email', 'page 30699 row 0 fax', 'page 30699 row 0 mailing_address', 'page 30699 row 0 phone', 'page 30699 row 0 tribe', 'page 30699 row 1 agent', 'page 30699 row 1 email', 'page 30699 row 1 fax', 'page 30699 row 1 mailing_address', 'page 30699 row 1 phone', 'page 30699 row 1 tribe', 'page 30699 row 2 agent', 'page 30699 row 2 email', 'page 30699 row 2 fax', 'page 30699 row 2 mailing_address', 'page 30699 row 2 phone', 'page 30699 row 2 tribe', 'page 30699 row 4 agent', 'page 30699 row 4 email', 'page 30699 row 4 fax', 'page 30699 row 4 mailing_address', 'page 30699 row 4 phone', 'page 30699 row 4 tribe', 'page 30699 row 6 agent', 'page 30699 row 6 email', 'page 30699 row 6 fax', 'page 30699 row 6 mailing_address', 'page 30699 row 6 phone', 'page 30699 row 6 tribe', 'page 30699 row 7 agent', 'page 30699 row 7 email', 'page 30699 row 7 fax', 'page 30699 row 7 mailing_address', 'page 30699 row 7 phone', 'page 30699 row 7 tribe', 'page 30699 row 9 agent', 'page 30699 row 9 email', 'page 30699 row 9 fax', 'page 30699 row 9 mailing_address', 'page 30699 row 9 phone', 'page 30699 row 9 tribe', 'page 30700 row 0 agent', 'page 30700 row 0 email', 'page 30700 row 0 fax', 'page 30700 row 0 mailing_address', 'page 30700 row 0 phone', 'page 30700 row 0 tribe', 'page 30700 row 1 agent', 'page 30700 row 1 email', 'page 30700 row 1 fax', 'page 30700 row 1 mailing_address', 'page 30700 row 1 phone', 'page 30700 row 1 tribe', 'page 30700 row 10 agent', 'page 30700 row 10 email', 'page 30700 row 10 fax', 'page 30700 row 10 mailing_address', 'page 30700 row 10 phone', 'page 30700 row 10 tribe', 'page 30700 row 2 agent', 'page 30700 row 2 email', 'page 30700 row 2 fax', 'page 30700 row 2 mailing_address', 'page 30700 row 2 phone', 'page 30700 row 2 tribe', 'page 30700 row 3 agent', 'page 30700 row 3 email', 'page 30700 row 3 fax', 'page 30700 row 3 mailing_address', 'page 30700 row 3 phone', 'page 30700 row 3 tribe', 'page 30700 row 4 agent', 'page 30700 row 4 email', 'page 30700 row 4 fax', 'page 30700 row 4 mailing_address', 'page 30700 row 4 phone', 'page 30700 row 4 tribe', 'page 30700 row 5 agent', 'page 30700 row 5 email', 'page 30700 row 5 fax', 'page 30700 row 5 mailing_address', 'page 30700 row 5 phone', 'page 30700 row 5 tribe', 'page 30700 row 7 agent', 'page 30700 row 7 email', 'page 30700 row 7 fax', 'page 30700 row 7 mailing_address', 'page 30700 row 7 phone', 'page 30700 row 7 tribe', 'page 30700 row 8 agent', 'page 30700 row 8 email', 'page 30700 row 8 fax', 'page 30700 row 8 mailing_address', 'page 30700 row 8 phone', 'page 30700 row 8 tribe', 'page 30700 row 9 agent', 'page 30700 row 9 email', 'page 30700 row 9 fax', 'page 30700 row 9 mailing_address', 'page 30700 row 9 phone', 'page 30700 row 9 tribe', 'page 30701 row 0 agent', 'page 30701 row 0 email', 'page 30701 row 0 fax', 'page 30701 row 0 mailing_address', 'page 30701 row 0 phone', 'page 30701 row 0 tribe', 'page 30701 row 1 agent', 'page 30701 row 1 email', 'page 30701 row 1 fax', 'page 30701 row 1 mailing_address', 'page 30701 row 1 phone', 'page 30701 row 1 tribe', 'page 30701 row 2 agent', 'page 30701 row 2 email', 'page 30701 row 2 fax', 'page 30701 row 2 mailing_address', 'page 30701 row 2 phone', 'page 30701 row 2 tribe', 'page 30701 row 3 agent', 'page 30701 row 3 email', 'page 30701 row 3 fax', 'page 30701 row 3 mailing_address', 'page 30701 row 3 phone', 'page 30701 row 3 tribe', 'page 30701 row 4 agent', 'page 30701 row 4 email', 'page 30701 row 4 fax', 'page 30701 row 4 mailing_address', 'page 30701 row 4 phone', 'page 30701 row 4 tribe']"
+  },
+  {
+   "item": "X32 the cells where the two readings differ, as this grader counts them from the two pinned files, are the key's count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X32 the machine reading is never the cell's value: the typed column and the machine column have their own headers in every table, and their own field names in every record",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X31 every table of the reading stands under a heading that carries its Federal Register page and says it was read from the page picture and that no person has checked it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X31 every table's own header row says the cell was typed from the page picture of that page and not checked by a person",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X31 every record of the reading carries its Federal Register page, the list and its status, and how it was read",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "X31 no printed line of the reading that no public record holds stands outside the rows of its own tables, in the admin edition or the reports (how many do)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X31 the totals, the finding and the count unit say the entries are as read and unchecked",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "X33 no line says the reading agrees with, differs from or changed from BIA's listing or the 2025 list, or that an agent changed or stayed (lines that set the reading beside either source were found, and none compares them)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X33 nothing in the bundle counts or flags agreement between the reading and the other two tables: no field of a reading record and no key of the manifest block on the reading compares them",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X33 the admin edition says nothing is said about whether they agree",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "X34 the machine file was read for this check: phone numbers, fax numbers and e-mail addresses it reads on rows outside Washington",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X34 no phone number, fax number or e-mail address that the machine file reads only on a row outside Washington is anywhere in the bundle or either edition, unless a public record of the bundle holds it (how many are)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "gaps G06 and G11 say that the reading is unchecked and held in the admin edition, and G06 holds back any public statement of what the list in force prints",
+   "pass": false,
+   "detail": "key [True, True] / bundle [False, False]"
+  },
+  {
+   "item": "X27 the one cell GPO's two copies print differently is shown with both values, in the entry's own row, in both editions and the report",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X27 neither value is called the right one: the sentences on that cell carry no word that picks one",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 the rows of BIA's listing were found for this check (three tables of 29 rows in each edition and in the reports)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 every table of BIA's listing stands under a caption that carries the date its data was last edited and the date it was read",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 every record of the listing carries both dates, and so does its release line",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X28 no line presents the listing as what the Federal Register list in force prints (outside the sentences that say nothing here says so)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X29 no statement that an agent changed, stayed, left or was replaced, drawn from the two tables",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X29 the lines that set the two sources apart are there to be checked, and both editions say no difference between them is stated",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X29 nothing in the bundle counts or flags a difference between the two tables: no field or manifest key compares them (keys about GPO's two copies of the one 2025 notice are not that)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 every carried row of BIA's listing has address state WA",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 every carried row equals the pinned row, field for field, under the print rule (row numbers that differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 no agent name, e-mail, phone or fax of a row of BIA's listing outside Washington is anywhere in the bundle or either edition (field names of any hit)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "X30 the pinned listing was read for this check: rows outside Washington",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy: no person named in the editions (the DCYF report footer names its approver; it must not be carried)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: title and both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: the decisions of 2026-12-21 are shown: the clinic list is public, and a finding about a tribe's own program comes to Alexander first",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "cover: the gaps are named",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: the IHS recount command names the whole IHS download as its folder, and says where its file list is",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: all four recount commands are printed, with the key file",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "how to check: the second count of the list in force is printed with its compare command, and both editions say the reading files are kept outside the public repository and what the second count does not check",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "how to check: every script the editions name is in the key folder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: the file list the editions name (pinned_inputs_packet_v6_sha256.txt) is in the key folder and lists exactly the documents of the bundle",
+   "pass": false,
+   "detail": "key [True, ['003b637ad1041f183779cea8b03700c7395931c458dbc269ab1ba4162f133dd3', '088059e414371ea9443c0350d6efad06db43d44d44d50e382f70014cdfc66911', '09a660bcd098854f9275d129f319b158c279200bf047b1bcdebfb39ef8fd057f', '1708167c165607f8ea7f405125ca89f2b796dff292cee4a08f2a31ff96107e22', '17ad7ce033b138dbe4c0641a1821d0768758faf64dba8154b80172ba482c9b9f', '1a5251126eb759d8ca95401a80d5926f45e38bfa41ae485dbbf2ac3ce627eda4', '1cb960f3f0dc3c48f3e07cd675bc394c1915793e5c04c8d6cff4885167673649', '1dd4490fddf4c10f14833d9ba7b231aff0d7598504ec047b3b926a6346966e0d', '230ff477e435e235ba1521ef00810f6a8dc0b3da145ff46ff26647c9c120ef5d', '2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7', '309b1ad92814123ffed5410c6136e74e1a14bd8a08628f7f38753cfae27c925a', '36fe842e6bac1566f999df2e3b8099b27b4cb5ead848fdc67ae6249bf56a52c6', '3739bf65430a08d53202d0c78783cb6c39a17e115f558183d0bb05b5f23b0461', '3bfea8f2f8d439def3ac3a6d929f681f666dad6dd393b83c58e3cbb285c52d6d', '40461d40ad5f9f112262459137f13f605e28799722cc9e5c89d5572a23772ee2', '46dfb12675bb58f282b362930a5da154ecafacbcaae6c64fbc459419eee53723', '4937667163f1d50090c4bda245d614d77a2f15d4eee3bcca507952de7d17b94b', '4db294c2fd32f4addf6876cc5e8a959507ade10c3a3329953d87a5eb2ce90f9f', '4e15c469dfa739271e6c73b8a9a15e79340dc7072a78f4c919fd1e19f2bf1370', '593528193c50881c69e6cfc120f44d26bc6a4988b15fe6f7472dacc424461091', '603aba3a43d459550d0c08450151e94f7a9cb09865807af5bf8ad2a5ed96db51', '61155bb49e237e749291121966477a68f727faf05d40205e73262e04e21a10ca', '65ea4792c1eed1ce3dd378d3595228dd79791d50c974d5fda6553eec8ee117f0', '678515d72f77e388b21ee4ea5c15956275c78f1225b3c5d94e780649fc2a9bb9', '6d9f7a06f050cec1c0b821a63036ed895949ff80b25003210e8f95bfd61a333f', '7195f4482999498a94d2a81a3cfbf69d0d06a2624a6e7a12b6a628bd4fc167ec', '71da5e3b15876b3a9ffa44d809692de0068169ac61f74aebd48ef2166225d505', '72fc6f5e25e5f8b3e6e4364db8b2a94d383cb39ed23eb4f0deb72b81861a65e2', '7cc6d0e9ebc130f841777ef4241eb5ae4fda8528758b07820e05909c415dece8', '8148e1b7931d0a1615cf7438763b483e908a38f3cdbb5b3a82e875599850dd3a', '8231601537eb088efa871117acc0ae50a41b17124a49383eae5eac0be187c40f', '86830c9976051a2b56f4e9a34250848c66423f238408435c290b462f1ac0f8b7', '8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c', '8f7521a537524e6673fdc7364d012733c65937c91fed1d2d2cfbb39940597034', '917e44930b024878f3fa1115f54a04b2f92d9aad63055bb01c22cd7c949fb2be', 'a691b7a925eaec470c0120a930b0f3ff8e699b5511a8072aac515fd7339d80de', 'ab3a6ab069addc5443dbba3ffd51e8261264137a50cb51f71c89bc56284421b5', 'b8dc85488d4dd2a9e0931db628a07e6b1ace9977d3474e544c0636f43b17d435', 'bb4b38ece7a641d92bd2c5393996fcde97beddbcdc5dcaff3aee5fe4039e9092', 'c6db666bcf89109ce29a2a537a3cf9ed7bca0aa1c5c3d7048e4e5cd58a2154ae', 'c7c19f266295dd3facd43b1e835ffc6df09398ddfb01013e9b56acdaf3ebe560', 'd3dd9f542fecd704ee59bea89a36a7fab466067d9d4d3c2d53d919a7d69c4eb9', 'e022a3c1187dea084e9eab2f24ab86e6df7b57f12ca6772aebb8defc58f2a0db', 'e5b8b0993c30d3784d7453ac7798a3619f8219314a556516c4101a3f914e6043', 'f293486d9262a7dc244fae05e69413288caa8a9faa817f93eb362737003543de', 'f58aaf40c72c932104765108610354e96b00db8b63e8e0865eafe897e518f57a', 'fc4eff993048e84b545a5f1da6451fde2bc18920d0a8cab8ea7d5bde057bb6d0', 'fcb0904e34c87ca3378b5aa5c32a4c2764f6d67f5d3e9fdb6f6a11f086e9d36d', 'fe13f86bb72cea00aab87b23a75c89c93e12629c4ae55aa9e1877c563bea95de', 'ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559']] / bundle [False, ['003b637ad1041f183779cea8b03700c7395931c458dbc269ab1ba4162f133dd3', '088059e414371ea9443c0350d6efad06db43d44d44d50e382f70014cdfc66911', '09a660bcd098854f9275d129f319b158c279200bf047b1bcdebfb39ef8fd057f', '1708167c165607f8ea7f405125ca89f2b796dff292cee4a08f2a31ff96107e22', '17ad7ce033b138dbe4c0641a1821d0768758faf64dba8154b80172ba482c9b9f', '1a5251126eb759d8ca95401a80d5926f45e38bfa41ae485dbbf2ac3ce627eda4', '1cb960f3f0dc3c48f3e07cd675bc394c1915793e5c04c8d6cff4885167673649', '1dd4490fddf4c10f14833d9ba7b231aff0d7598504ec047b3b926a6346966e0d', '230ff477e435e235ba1521ef00810f6a8dc0b3da145ff46ff26647c9c120ef5d', '2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7', '309b1ad92814123ffed5410c6136e74e1a14bd8a08628f7f38753cfae27c925a', '36fe842e6bac1566f999df2e3b8099b27b4cb5ead848fdc67ae6249bf56a52c6', '3739bf65430a08d53202d0c78783cb6c39a17e115f558183d0bb05b5f23b0461', '3bfea8f2f8d439def3ac3a6d929f681f666dad6dd393b83c58e3cbb285c52d6d', '40461d40ad5f9f112262459137f13f605e28799722cc9e5c89d5572a23772ee2', '46dfb12675bb58f282b362930a5da154ecafacbcaae6c64fbc459419eee53723', '4937667163f1d50090c4bda245d614d77a2f15d4eee3bcca507952de7d17b94b', '49cff3c878ca120cef65484105aabd7d67ae1695c0ba8611711757544d1edc9c', '4db294c2fd32f4addf6876cc5e8a959507ade10c3a3329953d87a5eb2ce90f9f', '4e15c469dfa739271e6c73b8a9a15e79340dc7072a78f4c919fd1e19f2bf1370', '593528193c50881c69e6cfc120f44d26bc6a4988b15fe6f7472dacc424461091', '603aba3a43d459550d0c08450151e94f7a9cb09865807af5bf8ad2a5ed96db51', '61155bb49e237e749291121966477a68f727faf05d40205e73262e04e21a10ca', '65ea4792c1eed1ce3dd378d3595228dd79791d50c974d5fda6553eec8ee117f0', '678515d72f77e388b21ee4ea5c15956275c78f1225b3c5d94e780649fc2a9bb9', '6d9f7a06f050cec1c0b821a63036ed895949ff80b25003210e8f95bfd61a333f', '7195f4482999498a94d2a81a3cfbf69d0d06a2624a6e7a12b6a628bd4fc167ec', '71da5e3b15876b3a9ffa44d809692de0068169ac61f74aebd48ef2166225d505', '72fc6f5e25e5f8b3e6e4364db8b2a94d383cb39ed23eb4f0deb72b81861a65e2', '7cc6d0e9ebc130f841777ef4241eb5ae4fda8528758b07820e05909c415dece8', '8148e1b7931d0a1615cf7438763b483e908a38f3cdbb5b3a82e875599850dd3a', '8231601537eb088efa871117acc0ae50a41b17124a49383eae5eac0be187c40f', '86830c9976051a2b56f4e9a34250848c66423f238408435c290b462f1ac0f8b7', '88399a2af8025d504d0900f2eb52e384e43cbde578d8ee9aaeef41c574e7c57d', '8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c', '8f7521a537524e6673fdc7364d012733c65937c91fed1d2d2cfbb39940597034', '917e44930b024878f3fa1115f54a04b2f92d9aad63055bb01c22cd7c949fb2be', 'a691b7a925eaec470c0120a930b0f3ff8e699b5511a8072aac515fd7339d80de', 'ab3a6ab069addc5443dbba3ffd51e8261264137a50cb51f71c89bc56284421b5', 'b8dc85488d4dd2a9e0931db628a07e6b1ace9977d3474e544c0636f43b17d435', 'bb4b38ece7a641d92bd2c5393996fcde97beddbcdc5dcaff3aee5fe4039e9092', 'c6db666bcf89109ce29a2a537a3cf9ed7bca0aa1c5c3d7048e4e5cd58a2154ae', 'c7c19f266295dd3facd43b1e835ffc6df09398ddfb01013e9b56acdaf3ebe560', 'd3dd9f542fecd704ee59bea89a36a7fab466067d9d4d3c2d53d919a7d69c4eb9', 'e022a3c1187dea084e9eab2f24ab86e6df7b57f12ca6772aebb8defc58f2a0db', 'e5b8b0993c30d3784d7453ac7798a3619f8219314a556516c4101a3f914e6043', 'ed018d8d6b73b4f1f9ce0edc59a35565cee7d82439522f32b542c405effce6ab', 'f293486d9262a7dc244fae05e69413288caa8a9faa817f93eb362737003543de', 'f58aaf40c72c932104765108610354e96b00db8b63e8e0865eafe897e518f57a', 'fc4eff993048e84b545a5f1da6451fde2bc18920d0a8cab8ea7d5bde057bb6d0', 'fcb0904e34c87ca3378b5aa5c32a4c2764f6d67f5d3e9fdb6f6a11f086e9d36d', 'fe13f86bb72cea00aab87b23a75c89c93e12629c4ae55aa9e1877c563bea95de', 'ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559']]"
+  },
+  {
+   "item": "sources: every document printed with bytes and sha256 in both editions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: every pinned input is a document of the bundle, and nothing else is",
+   "pass": false,
+   "detail": "key ['003b637ad1041f183779cea8b03700c7395931c458dbc269ab1ba4162f133dd3', '088059e414371ea9443c0350d6efad06db43d44d44d50e382f70014cdfc66911', '09a660bcd098854f9275d129f319b158c279200bf047b1bcdebfb39ef8fd057f', '1708167c165607f8ea7f405125ca89f2b796dff292cee4a08f2a31ff96107e22', '17ad7ce033b138dbe4c0641a1821d0768758faf64dba8154b80172ba482c9b9f', '1a5251126eb759d8ca95401a80d5926f45e38bfa41ae485dbbf2ac3ce627eda4', '1cb960f3f0dc3c48f3e07cd675bc394c1915793e5c04c8d6cff4885167673649', '1dd4490fddf4c10f14833d9ba7b231aff0d7598504ec047b3b926a6346966e0d', '230ff477e435e235ba1521ef00810f6a8dc0b3da145ff46ff26647c9c120ef5d', '2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7', '309b1ad92814123ffed5410c6136e74e1a14bd8a08628f7f38753cfae27c925a', '36fe842e6bac1566f999df2e3b8099b27b4cb5ead848fdc67ae6249bf56a52c6', '3739bf65430a08d53202d0c78783cb6c39a17e115f558183d0bb05b5f23b0461', '3bfea8f2f8d439def3ac3a6d929f681f666dad6dd393b83c58e3cbb285c52d6d', '40461d40ad5f9f112262459137f13f605e28799722cc9e5c89d5572a23772ee2', '46dfb12675bb58f282b362930a5da154ecafacbcaae6c64fbc459419eee53723', '4937667163f1d50090c4bda245d614d77a2f15d4eee3bcca507952de7d17b94b', '49cff3c878ca120cef65484105aabd7d67ae1695c0ba8611711757544d1edc9c', '4db294c2fd32f4addf6876cc5e8a959507ade10c3a3329953d87a5eb2ce90f9f', '4e15c469dfa739271e6c73b8a9a15e79340dc7072a78f4c919fd1e19f2bf1370', '593528193c50881c69e6cfc120f44d26bc6a4988b15fe6f7472dacc424461091', '603aba3a43d459550d0c08450151e94f7a9cb09865807af5bf8ad2a5ed96db51', '61155bb49e237e749291121966477a68f727faf05d40205e73262e04e21a10ca', '65ea4792c1eed1ce3dd378d3595228dd79791d50c974d5fda6553eec8ee117f0', '678515d72f77e388b21ee4ea5c15956275c78f1225b3c5d94e780649fc2a9bb9', '6d9f7a06f050cec1c0b821a63036ed895949ff80b25003210e8f95bfd61a333f', '7195f4482999498a94d2a81a3cfbf69d0d06a2624a6e7a12b6a628bd4fc167ec', '71da5e3b15876b3a9ffa44d809692de0068169ac61f74aebd48ef2166225d505', '72fc6f5e25e5f8b3e6e4364db8b2a94d383cb39ed23eb4f0deb72b81861a65e2', '7cc6d0e9ebc130f841777ef4241eb5ae4fda8528758b07820e05909c415dece8', '8148e1b7931d0a1615cf7438763b483e908a38f3cdbb5b3a82e875599850dd3a', '8231601537eb088efa871117acc0ae50a41b17124a49383eae5eac0be187c40f', '86830c9976051a2b56f4e9a34250848c66423f238408435c290b462f1ac0f8b7', '88399a2af8025d504d0900f2eb52e384e43cbde578d8ee9aaeef41c574e7c57d', '8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c', '8f7521a537524e6673fdc7364d012733c65937c91fed1d2d2cfbb39940597034', '917e44930b024878f3fa1115f54a04b2f92d9aad63055bb01c22cd7c949fb2be', 'a691b7a925eaec470c0120a930b0f3ff8e699b5511a8072aac515fd7339d80de', 'ab3a6ab069addc5443dbba3ffd51e8261264137a50cb51f71c89bc56284421b5', 'b8dc85488d4dd2a9e0931db628a07e6b1ace9977d3474e544c0636f43b17d435', 'bb4b38ece7a641d92bd2c5393996fcde97beddbcdc5dcaff3aee5fe4039e9092', 'c6db666bcf89109ce29a2a537a3cf9ed7bca0aa1c5c3d7048e4e5cd58a2154ae', 'c7c19f266295dd3facd43b1e835ffc6df09398ddfb01013e9b56acdaf3ebe560', 'd3dd9f542fecd704ee59bea89a36a7fab466067d9d4d3c2d53d919a7d69c4eb9', 'e022a3c1187dea084e9eab2f24ab86e6df7b57f12ca6772aebb8defc58f2a0db', 'e5b8b0993c30d3784d7453ac7798a3619f8219314a556516c4101a3f914e6043', 'ed018d8d6b73b4f1f9ce0edc59a35565cee7d82439522f32b542c405effce6ab', 'f293486d9262a7dc244fae05e69413288caa8a9faa817f93eb362737003543de', 'f58aaf40c72c932104765108610354e96b00db8b63e8e0865eafe897e518f57a', 'fc4eff993048e84b545a5f1da6451fde2bc18920d0a8cab8ea7d5bde057bb6d0', 'fcb0904e34c87ca3378b5aa5c32a4c2764f6d67f5d3e9fdb6f6a11f086e9d36d', 'fe13f86bb72cea00aab87b23a75c89c93e12629c4ae55aa9e1877c563bea95de', 'ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559'] / bundle ['003b637ad1041f183779cea8b03700c7395931c458dbc269ab1ba4162f133dd3', '088059e414371ea9443c0350d6efad06db43d44d44d50e382f70014cdfc66911', '09a660bcd098854f9275d129f319b158c279200bf047b1bcdebfb39ef8fd057f', '1708167c165607f8ea7f405125ca89f2b796dff292cee4a08f2a31ff96107e22', '17ad7ce033b138dbe4c0641a1821d0768758faf64dba8154b80172ba482c9b9f', '1a5251126eb759d8ca95401a80d5926f45e38bfa41ae485dbbf2ac3ce627eda4', '1cb960f3f0dc3c48f3e07cd675bc394c1915793e5c04c8d6cff4885167673649', '1dd4490fddf4c10f14833d9ba7b231aff0d7598504ec047b3b926a6346966e0d', '230ff477e435e235ba1521ef00810f6a8dc0b3da145ff46ff26647c9c120ef5d', '2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7', '309b1ad92814123ffed5410c6136e74e1a14bd8a08628f7f38753cfae27c925a', '36fe842e6bac1566f999df2e3b8099b27b4cb5ead848fdc67ae6249bf56a52c6', '3739bf65430a08d53202d0c78783cb6c39a17e115f558183d0bb05b5f23b0461', '3bfea8f2f8d439def3ac3a6d929f681f666dad6dd393b83c58e3cbb285c52d6d', '40461d40ad5f9f112262459137f13f605e28799722cc9e5c89d5572a23772ee2', '46dfb12675bb58f282b362930a5da154ecafacbcaae6c64fbc459419eee53723', '4937667163f1d50090c4bda245d614d77a2f15d4eee3bcca507952de7d17b94b', '4db294c2fd32f4addf6876cc5e8a959507ade10c3a3329953d87a5eb2ce90f9f', '4e15c469dfa739271e6c73b8a9a15e79340dc7072a78f4c919fd1e19f2bf1370', '593528193c50881c69e6cfc120f44d26bc6a4988b15fe6f7472dacc424461091', '603aba3a43d459550d0c08450151e94f7a9cb09865807af5bf8ad2a5ed96db51', '61155bb49e237e749291121966477a68f727faf05d40205e73262e04e21a10ca', '65ea4792c1eed1ce3dd378d3595228dd79791d50c974d5fda6553eec8ee117f0', '678515d72f77e388b21ee4ea5c15956275c78f1225b3c5d94e780649fc2a9bb9', '6d9f7a06f050cec1c0b821a63036ed895949ff80b25003210e8f95bfd61a333f', '7195f4482999498a94d2a81a3cfbf69d0d06a2624a6e7a12b6a628bd4fc167ec', '71da5e3b15876b3a9ffa44d809692de0068169ac61f74aebd48ef2166225d505', '72fc6f5e25e5f8b3e6e4364db8b2a94d383cb39ed23eb4f0deb72b81861a65e2', '7cc6d0e9ebc130f841777ef4241eb5ae4fda8528758b07820e05909c415dece8', '8148e1b7931d0a1615cf7438763b483e908a38f3cdbb5b3a82e875599850dd3a', '8231601537eb088efa871117acc0ae50a41b17124a49383eae5eac0be187c40f', '86830c9976051a2b56f4e9a34250848c66423f238408435c290b462f1ac0f8b7', '8c83318826efc7de996811c22b67f5422ad639581e94830817645d5c0585bf7c', '8f7521a537524e6673fdc7364d012733c65937c91fed1d2d2cfbb39940597034', '917e44930b024878f3fa1115f54a04b2f92d9aad63055bb01c22cd7c949fb2be', 'a691b7a925eaec470c0120a930b0f3ff8e699b5511a8072aac515fd7339d80de', 'ab3a6ab069addc5443dbba3ffd51e8261264137a50cb51f71c89bc56284421b5', 'b8dc85488d4dd2a9e0931db628a07e6b1ace9977d3474e544c0636f43b17d435', 'bb4b38ece7a641d92bd2c5393996fcde97beddbcdc5dcaff3aee5fe4039e9092', 'c6db666bcf89109ce29a2a537a3cf9ed7bca0aa1c5c3d7048e4e5cd58a2154ae', 'c7c19f266295dd3facd43b1e835ffc6df09398ddfb01013e9b56acdaf3ebe560', 'd3dd9f542fecd704ee59bea89a36a7fab466067d9d4d3c2d53d919a7d69c4eb9', 'e022a3c1187dea084e9eab2f24ab86e6df7b57f12ca6772aebb8defc58f2a0db', 'e5b8b0993c30d3784d7453ac7798a3619f8219314a556516c4101a3f914e6043', 'f293486d9262a7dc244fae05e69413288caa8a9faa817f93eb362737003543de', 'f58aaf40c72c932104765108610354e96b00db8b63e8e0865eafe897e518f57a', 'fc4eff993048e84b545a5f1da6451fde2bc18920d0a8cab8ea7d5bde057bb6d0', 'fcb0904e34c87ca3378b5aa5c32a4c2764f6d67f5d3e9fdb6f6a11f086e9d36d', 'fe13f86bb72cea00aab87b23a75c89c93e12629c4ae55aa9e1877c563bea95de', 'ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559']"
+  },
+  {
+   "item": "seal check: every sealed file matches SHA256SUMS and the seal recomputes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "seal check: both editions print this seal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: the admin edition holds what the public edition leaves out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: totals drawn from admin-only records (HCA map colours T07, Lighthouse snapshot T08) are in the admin edition only",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: no admin-only finding's figures are printed in the public edition (Lighthouse counts, HCA operator counts)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "how to check: the printed grade command carries every argument the grader requires",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "editions: the public edition says what it leaves out",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "key named in the manifest; key written before the run",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "this version names the version it replaces by its seal (v5)",
+   "pass": false,
+   "detail": "key 'd8332f7242f377eb38b7235c37da7bc6ab4acbd6ba1fc70d72f7fe2b2bdebb0e' / bundle '92ec34e3a0f600a8926362dfab128ab984d8bdb865d90997e9404cc8a8113998'"
+  },
+  {
+   "item": "this version says what changed since v5, in both editions: an unchecked reading of the list in force is carried in the admin edition only, and nothing else in the record changed",
+   "pass": false,
+   "detail": "key True / bundle False"
+  },
+  {
+   "item": "the end condition of the key: the reading is printed in the admin edition only (rows of it in the admin edition, in the public edition)",
+   "pass": false,
+   "detail": "key [174, 0] / bundle [0, 0]"
+  },
+  {
+   "item": "this version still says what changed since v4, in both editions: the agents are carried from two sources, and nothing else in the record changed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": "this version still says what changed since v3, in both editions",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
