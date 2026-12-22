@@ -32,6 +32,7 @@ for ct in('sf','bos','phl','aus'):
     for h in M[f'{ct}|{l}']['hits'].values():
         p=[P[ct][k] for k in h['keys'] if k in P[ct]]
         if not p: D['no city coordinates']+=1;continue
+        if h['lat'] is None or h['lon'] is None: D['no HUD coordinates']+=1;continue
         x=min(math.hypot((h['lat']-a)*111320,(h['lon']-b)*111320*math.cos(math.radians(a))) for a,b in p)
         D['<=100 m' if x<=100 else '<=250 m' if x<=250 else '<=1 km' if x<=1000 else '>1 km']+=1
     print(ct,l,len(M[f'{ct}|{l}']['hits']),dict(D))

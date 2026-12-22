@@ -82,10 +82,16 @@ def loadcity():
         N['bos'][k]+=1
 DIRS=('N','S','E','W')
 CITY={'chi':{'CHICAGO'},'sf':{'SAN FRANCISCO'},'phl':{'PHILADELPHIA'},'aus':{'AUSTIN'},'cin':{'CINCINNATI'}}
-def find(c,addr,zp):
+def hud(c,addr):
     a=re.sub(r'\s+',' ',addr.strip().upper())
     if c=='nyc': a=re.sub(r'^(\d+)-(\d{2}[A-Z]?)\s',r'\1\2 ',a)
-    lo,hi,s=split(a)
+    return split(a)
+def held(c,addr,zp,ks):
+    """Other city places whose range also covers an address that the city already lists exactly. Often a neighbour, so they are held and counted, not tied."""
+    lo,_,s=hud(c,addr); lo=int(lo)
+    return sorted({k for l,h,z,k in I[c].get(s,[]) if l<lo<=h and (l-lo)%2==0 and (not z or z==zp)}-set(ks))
+def find(c,addr,zp):
+    lo,hi,s=hud(c,addr)
     if not lo: return 'no street number',[]
     lo=int(lo); E=I[c].get(s,[]); ok=lambda z:(not z or z==zp)   # where the city prints a ZIP, HUD's must be present and equal
     ex=[k for l,h,z,k in E if l==lo and ok(z)]
@@ -116,7 +122,7 @@ if __name__=='__main__':
                 key=(pid if name=='assisted' else (r['STD_ADDR'] or '').strip()+z)
                 if key in seen: continue
                 seen.add(key); tot+=1; w,ks=find(c,r['STD_ADDR'] or '',z); C[w]+=1
-                if ks: hits[key]=dict(hud_id=pid,how=w,keys=ks,lat=r['LAT'],lon=r['LON'],lvl=r['LVL2KX'],addr=(r['STD_ADDR'] or '').strip())
+                if ks: hits[key]=dict(hud_id=pid,how=w,keys=ks,held=held(c,r['STD_ADDR'],z,ks) if w=='same address' else [],lat=r['LAT'],lon=r['LON'],lvl=r['LVL2KX'],addr=(r['STD_ADDR'] or '').strip())
             rec=sum(N[c][k] for h in hits.values() for k in h['keys']) if c!='nyc' else None
             multi=sum(len(h['keys'])>1 for h in hits.values())
             print(f"{c:4}{name:15} units of match {tot:5} tied {len(hits):5} records at them {rec} | {dict(C)}")

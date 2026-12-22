@@ -33,7 +33,7 @@ for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
             keysB|={k for k in h['keys'] if S[c][k] and k not in near}   # places without the second detail stay address only, even when the property has another place that has it
         keysB-=keysA   # a city place already counted under two details is not counted again
         st=lambda ks:dict(sorted(sum((S[c][k] for k in ks),collections.Counter()).items(),key=lambda x:(-x[1],x[0])))
-        O[f'{c}|{l}']=dict(hud_units_tested=x['total'],tied_with_city_record=A['two details: address and map location']+A['address only'],classes=dict(A),match_ways=x['ways'],
+        O[f'{c}|{l}']=dict(hud_units_tested=x['total'],tied_with_city_record=A['two details: address and map location']+A['address only'],classes=dict(A),match_ways=x['ways'],held_ranges=dict(hud_units=sum(bool(h['held']) for h in x['hits'].values()),city_places=len({k for h in x['hits'].values() for k in h['held']})),
           two_detail=dict(city_places=len(keysA),records=sum(st(keysA).values()),by_city_status=st(keysA)),address_only=dict(city_places=len(keysB),records=sum(st(keysB).values()),by_city_status=st(keysB)),
           city_places_shared_by_more_than_one_hud_unit=sum(v>1 for v in use.values()))
         if c=='nyc' and l!='assisted': O[f'{c}|{l}']['nycha_file']={'rows':sum(nb.values()),'rows_at_tied_building_ids':sum(nb[k] for k in {k for h in x['hits'].values() for k in h['keys']})}

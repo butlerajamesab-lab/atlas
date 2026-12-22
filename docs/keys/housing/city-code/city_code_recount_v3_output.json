@@ -13,6 +13,10 @@
     "address only": 3,
     "two details: address and map location": 52
    },
+   "held_ranges": {
+    "city_places": 1,
+    "hud_units": 1
+   },
    "hud_units_tested": 83,
    "match_ways": {
     "inside a city range": 2,
@@ -42,6 +46,10 @@
    },
    "city_places_shared_by_more_than_one_hud_unit": 0,
    "classes": {},
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
+   },
    "hud_units_tested": 0,
    "match_ways": {
     "outside city": 117
@@ -65,6 +73,10 @@
    "classes": {
     "address only": 3,
     "two details: address and map location": 30
+   },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
    },
    "hud_units_tested": 235,
    "match_ways": {
@@ -98,6 +110,10 @@
     "address only": 1,
     "two details: address and map location": 8
    },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
+   },
    "hud_units_tested": 349,
    "match_ways": {
     "inside a city range": 3,
@@ -129,6 +145,10 @@
    "classes": {
     "address only": 1,
     "two details: address and map location": 271
+   },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
    },
    "hud_units_tested": 329,
    "match_ways": {
@@ -164,6 +184,10 @@
     "address only": 8,
     "two details: address and map location": 819
    },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
+   },
    "hud_units_tested": 2083,
    "match_ways": {
     "no street number": 1,
@@ -192,6 +216,10 @@
    "city_places_shared_by_more_than_one_hud_unit": 1,
    "classes": {
     "two details: address and map location": 61
+   },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
    },
    "hud_units_tested": 128,
    "match_ways": {
@@ -266,6 +294,10 @@
     "address only": 33,
     "two details: address and map location": 321
    },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
+   },
    "hud_units_tested": 935,
    "match_ways": {
     "no street number": 2,
@@ -334,6 +366,10 @@
    "classes": {
     "address only": 166
    },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
+   },
    "hud_units_tested": 403,
    "match_ways": {
     "no street number": 6,
@@ -363,6 +399,10 @@
    "city_places_shared_by_more_than_one_hud_unit": 0,
    "classes": {
     "address only": 240
+   },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
    },
    "hud_units_tested": 1066,
    "match_ways": {
@@ -394,6 +434,10 @@
     "address in the city building list, no violation record": 13,
     "address only": 4,
     "two details: address and map location": 482
+   },
+   "held_ranges": {
+    "city_places": 9,
+    "hud_units": 10
    },
    "hud_units_tested": 570,
    "match_ways": {
@@ -428,6 +472,10 @@
     "address in the city building list, no violation record": 1086,
     "address only": 4,
     "two details: address and map location": 498
+   },
+   "held_ranges": {
+    "city_places": 10,
+    "hud_units": 10
    },
    "hud_units_tested": 1804,
    "match_ways": {
@@ -465,6 +513,10 @@
    "classes": {
     "address only": 2,
     "two details: address and map location": 134
+   },
+   "held_ranges": {
+    "city_places": 2,
+    "hud_units": 2
    },
    "hud_units_tested": 172,
    "match_ways": {
@@ -515,6 +567,10 @@
     "address only": 1,
     "two details: address and map location": 842
    },
+   "held_ranges": {
+    "city_places": 2,
+    "hud_units": 4
+   },
    "hud_units_tested": 3102,
    "match_ways": {
     "inside a city range": 61,
@@ -555,6 +611,10 @@
    "classes": {
     "two details: address and map location": 89
    },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
+   },
    "hud_units_tested": 111,
    "match_ways": {
     "not in the July contracts file": 1,
@@ -581,6 +641,10 @@
    "city_places_shared_by_more_than_one_hud_unit": 0,
    "classes": {
     "two details: address and map location": 13
+   },
+   "held_ranges": {
+    "city_places": 0,
+    "hud_units": 0
    },
    "hud_units_tested": 28,
    "match_ways": {
