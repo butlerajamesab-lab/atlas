@@ -84,6 +84,7 @@ t('a finding counts one place too many', 'N02: the count', lambda c: c.find('N02
 t('a finding title changed', 'N03: the title', lambda c: c.find('N03', lambda f: f.update(title=f['title'].replace('5,983', '5,984'))))
 t('a finding statement changed', 'N05: every number', lambda c: c.find('N05', lambda f: f.update(statement=f['statement'].replace('617', '618'))))
 t('a far-apart place dropped from the list', 'N07: the places', lambda c: c.text(R2, r'Arizona, Colorado, ', 'Arizona, '))
+t('a finding left out of report 04', 'report 04: each finding', lambda c: c.text('report/04-findings-packet.md', r'^- In 10 places[^\n]*\n', ''))
 t('a finding made admin', 'N01: public', lambda c: c.find('N01', lambda f: f.update(visibility='admin')), 'page')
 t("EPA's sentence on Wyoming changed", 'quote:', lambda c: c.js('data/quotes.json', lambda v: v[0].update(quote_text=v[0]['quote_text'].replace('Wyoming, ', ''))))
 t('a ranking sentence', 'traps: none of the words', lambda c: c.say('Wisconsin has the worst record.'))

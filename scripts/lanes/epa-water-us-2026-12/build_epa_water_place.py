@@ -478,6 +478,12 @@ NO_FORMAL = "it does not say that nothing was done, only that EPA's drinking wat
 IC_CAUTION = "The law's words are 'a State does not have primary enforcement responsibility'. That this is the paragraph EPA acts under for systems in Indian country is not pinned to an EPA source, so the text is quoted and nothing is asserted from it"
 
 
+def how_many(k):
+    """The count and its unit in words, singular for one."""
+    c, u = FND[k]['count'], FND[k]['unit']
+    return f'{n(c)} ' + (u.replace('permits', 'permit', 1).replace('systems', 'system', 1) if c == 1 else u)
+
+
 def finding(k, title, definition, duty, domain, statement, laws, words, records, count, unit, notes, not_shown, facts):
     for x in laws: QL(x)
     for x in words: QW_(x)
@@ -697,7 +703,7 @@ size = {b.doc_by_key[k]: os.path.getsize(p) for k, p in b.doc_paths.items()}
 rec += [f"- {x['file_name']}: {x['doc_type']}; {x['source_party']}; {x['release']}; {x['source_url']}; {size[x['doc_id']]:,} bytes; sha256 {x['doc_id']} [D:{S(x['doc_id'])}]" for x in sorted(b.documents, key=lambda x: x['file_name'])]
 
 fin = ['# Report 02: findings', '', '## The findings at a glance', '', f"| Finding | How many | Status | Kind | Duty-holder | Source {D('permits')} {D('violations')} |", '|---|---|---|---|---|---|']
-fin += [f"| {FND[k]['title']} | {n(FND[k]['count'])} {FND[k]['unit']} | found | Documented anomaly | {FND[k]['duty']} | {F(k)} |" for k in ORDER]
+fin += [f"| {FND[k]['title']} | {how_many(k)} | found | Documented anomaly | {FND[k]['duty']} | {F(k)} |" for k in ORDER]
 fin += ['', '## How each label is given', '', f"- Found: {bc.STATUS_RULE['found']}. {D('extract')}", f"- Documented anomaly: {bc.KIND_RULE['documented_anomaly']}. {D('extract')}"]
 if not ORDER:
     fin.append(f"- No count is above zero, so there is no finding. {D('permits')}")
@@ -794,7 +800,7 @@ pk = ['# Report 04: findings packet', '', '## How to check this yourself', '',
       f"- A violation: one distinct (PWSID, VIOLATION_ID) in SDWA_VIOLATIONS_ENFORCEMENT; its linked actions are the other columns of its rows. {D('violations')}",
       f"- An EPA-run system: read STATE_SERVED and TRIBAL_CODE in SDWA_GEOGRAPHIC_AREAS, and the tribe code's words in SDWA_REF_CODE_VALUES. {D('geo')} {D('codes')}",
       f"- An order: take the system's REGISTRY_ID from SDWA_SYSTEM_SEARCH, find it in CASE_FACILITIES, and read the case in CASE_ENFORCEMENTS, its type and its Final Order Issued date. {D('search_ids')} {D('cases')}", '', '## Each finding and its records', '']
-pk += [f"- {FND[k]['title']}: {n(FND[k]['count'])} {FND[k]['unit']}; {n(len(set(next(f for f in b.findings if f['finding_id'] == FND[k]['id'])['record_ids'])))} records. {F(k)}" for k in ORDER] or [f"- None: no count is above zero. {D('permits')}"]
+pk += [f"- {FND[k]['title']}: {how_many(k)}; {n(len(set(next(f for f in b.findings if f['finding_id'] == FND[k]['id'])['record_ids'])))} records. {F(k)}" for k in ORDER] or [f"- None: no count is above zero. {D('permits')}"]
 
 # explorer pieces: EPA's facility ID on each permit's facility row
 unit = f'individual NPDES permits marked Effective, Continued or Expired with permit numbers beginning {PLACE}'

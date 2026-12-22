@@ -297,6 +297,13 @@ for x in FND:
     fin += ['', '### How to read this', ''] + [f'- {cap(s)} {F(x)}' for s in x['notes']] + ['', "### What these files can't show", ''] + [f'- {cap(s)} {F(x)}' for s in x['not_shown']]
 gap = ['# Report 03: gaps and conflicts', '', '## What is missing, and what each gap holds back', ''] + [f"- {g['required_item']} Why it matters: {g['why_required']}. Holds back: {g['blocks']}. Would come from: {g['where_it_usually_comes_from']}. [G:{S(g['gap_id'])}]" for g in sorted(b.gaps, key=lambda g: list(GID.values()).index(g['gap_id']))]
 gap += ['', '## Conflicts between documents', '', f"- In {len(APART)} places EPA's report and EPA's file count very different numbers of state-issued permits. Both are printed, neither is corrected, and no reason is given. {F(FND[-1])}", f"- No other conflict between two documents is recorded here; each packet lists its own. {d0}"]
+M1 = 'm_' + ORDER[0]
+pk = ['# Report 04: findings packet', '', '## How to check this yourself', '',
+      f"- Take any place's packet, recompute its seal from its files, and compare it with the seal in report 01. {D(M1)}",
+      f"- Add the places' figures, then take out what two packets both show: the {len(DOUBLE)} systems listed in report 01 and their violations. {D('systems')} {D('violations')}",
+      f"- Then add what no packet holds: the {len(NOWHERE)} systems that could be given no place, and the {len(OUTSIDE)} permits numbered outside the 57 places. {D('systems')} {D('permits')}",
+      f"- The answer key (US_EPA_WATER_KEY) was counted twice with separate code, and its counts were committed before this builder was written. {D('extract')}", '', '## Each finding and its records', '']
+pk += [f"- {x['title']}: {x['count']} places; {x['count']} records. {F(x)}" for x in FND]
 parts = sp.slice_parts(NAME, 57, 'places', b.records, b.findings, b.quotes, list(b.entities.values()), owner_streams=set(), extra_spines=[], populations={}, domain='environment_water', jurisdiction='US',
                        extra_index={'as_of': {'permits': AS_OF, 'drinking_water': QUARTER}, 'spine_note': "The roll-up has no spine of its own; each place's packet carries epa_registry."})
 if any(f['visibility'] != 'public' for f in b.findings):
@@ -304,7 +311,7 @@ if any(f['visibility'] != 'public' for f in b.findings):
 cover = {'what': "This is a collection of public records about water in 57 places, drawn from files the U.S. Environmental Protection Agency publishes: its record of discharge permits, its record of public drinking water systems and the health-based violations logged against them, and its file of federal enforcement cases. "
                  "Each place has a sealed packet of its own, where every permit, system, violation and order is named. This roll-up adds them up and sets the places side by side in alphabetical order. EPA's files are the national copy, and each state enters its records its own way, so the places are not compared. Nothing here is an opinion.",
          'short': [x['title'] + '.' for x in FND], 'who': ["The permitting authority and the primacy agency are named in each place's packet, from the record itself.", 'EPA, by region, for the permits it issues and the water systems directly under it.'], 'subject_place': 'United States'}
-res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap}, {
+res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}, {
     'key': 'US_EPA_WATER_KEY_v0.2.json', 'form': 'national_roll_up', 'cover': cover, 'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'federal_cases': CASES, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'}, 'order': 'alphabetical by place name',
     'visibility_rule': 'public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on two or more sealed packets.', 'extract': {'script': 'extract_us_inputs_v1.py', 'files': man_in['files']}}, extra_files=parts)
 mp = os.path.join(OUT, 'export_meta.json')

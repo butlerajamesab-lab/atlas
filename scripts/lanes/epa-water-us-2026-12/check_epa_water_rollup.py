@@ -190,12 +190,14 @@ class RollUp(C.Place):
         self.put('N07: the places whose counts are far apart are named', f"- The places are: {', '.join(self.J[c]['name'] for c in apart)}. [" in self.rep['02-findings.md'])
         q = [x['quote_text'] for x in self.Q]
         self.put("quote: EPA's sentence on Wyoming and the District is the only quotation, and is printed", q == [PRIMACY] and f'"{PRIMACY}"' in self.rep['01-record.md'] and PRIMACY in self.S['faq'])
+        packet = [l.split(' [F:')[0][2:] for l in self.rep['04-findings-packet.md'].split('## Each finding and its records')[1].split('\n') if l.startswith('- ')]
+        self.same('report 04: each finding with its places and records', packet, [f"{f['title']}: {f['count']} places; {len(set(f['record_ids']))} records." for f in sorted(self.F, key=lambda f: f['key_item'])])
         glance = [r[:2] for r in self.tables(self.rep['02-findings.md']).get('The findings at a glance', [])]
         self.same('report 02: the glance table', glance, [[f['title'], f"{f['count']} places"] for f in sorted(self.F, key=lambda f: f['key_item'])])
 
     def prose(self):
         N = self.N
-        self.known = {float(x) for x in C.ints(N) | C.ints(self.orders) | {len(N['epa_run_not_placed']), len(N['epa_run_shown_in_more_than_one_jurisdiction']), 57, 50, 10, 14, 180, 122, 40, 2025, 2026} | {f['count'] for f in self.F}
+        self.known = {float(x) for x in C.ints(N) | C.ints(self.orders) | {len(N['epa_run_not_placed']), len(N['epa_run_shown_in_more_than_one_jurisdiction']), len(self.S['permits']), 57, 50, 10, 14, 180, 122, 40, 2025, 2026} | {f['count'] for f in self.F}
                       | {self.orders['system_and_order_pairs'] - self.orders['pairs_dated_before_every_listed_violation_began'], len({r['PWSID'] for r in self.S['runs']})} | {int(x) for f in self.F if f['key_item'] == 'N03' for x in C.numbers(f['statement'])}}
         texts = dict(self.rep); texts['01-record.md'] = texts['01-record.md'].split('\n## Sources')[0]
         self.scan('reports', '\n'.join(texts.values()).split('\n'))

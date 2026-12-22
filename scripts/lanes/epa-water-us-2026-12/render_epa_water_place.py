@@ -33,9 +33,9 @@ q { font-style: italic; color: #333; }
 p.note { color: #555; font-style: italic; }
 table { border-collapse: collapse; width: 100%; font-size: 7.4pt; margin: 4pt 0 8pt; }
 th, td { border: 1px solid #c9d1da; padding: 2pt 3pt; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
-td.nw { white-space: nowrap; } td .tok, th .tok { white-space: normal; overflow-wrap: anywhere; }
+td:first-child { overflow-wrap: normal; } td.nw { white-space: nowrap; } td .tok, th .tok { white-space: normal; overflow-wrap: anywhere; }
 table.wide { font-size: 6.6pt; } table.wide th, table.wide td { padding: 2pt; } table.wide .tok { font-size: 6pt; }
-th { background: #eef2f6; } tr { break-inside: avoid; } thead { display: table-header-group; }
+th { background: #eef2f6; overflow-wrap: normal; } tr { break-inside: avoid; } thead { display: table-header-group; }
 .cover { page-break-after: always; padding-top: 4pt; }
 .ctitle { font-size: 21pt; font-weight: 700; color: #2b4a6f; margin: 6pt 0; line-height: 1.2; }
 .kicker { color: #5b6773; font-size: 10pt; letter-spacing: .5pt; text-transform: uppercase; margin: 0; }
@@ -43,7 +43,7 @@ th { background: #eef2f6; } tr { break-inside: avoid; } thead { display: table-h
 .mono { font-family: monospace; font-size: 9pt; word-break: break-all; }
 .synopsis { font-size: 10.3pt; line-height: 1.45; margin: 0 0 4pt; }
 .edition { border: 1px solid #9a6b1f; background: #fbf8f2; padding: 6pt 8pt; font-size: 8.6pt; margin: 5pt 0; }
-.synopsispage { page-break-after: always; } .synopsispage h1 { page-break-before: avoid; }
+.synopsispage { page-break-after: always; font-size: 9pt; } .synopsispage li { margin-bottom: 2pt; } .synopsispage h1 { page-break-before: avoid; }
 """
 
 
@@ -128,10 +128,10 @@ def page(B, out):
            "- Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The first 12 characters of an ID are printed; the full ID is in the bundle's data files.\n"
            "- Continued and Expired are two of EPA's status words for a permit past its end date. They are counted side by side and never merged. Neither is said to mean that a permit is, or is not, still in force.\n"
            "- Whole years past counts full years from a permit's end date to the date of EPA's file.\n"
-           "- Resolved, Archived, Addressed and Unaddressed are EPA's four status words for a drinking water violation, each quoted from EPA's own definition where it is used. Unaddressed does not say that nothing was done, only that EPA's drinking water file links no formal action to the violation.\n"
+           "- Resolved, Archived, Addressed and Unaddressed are EPA's four status words for a drinking water violation, " + ("each quoted from EPA's own definition in the places' packets" if US else "each quoted from EPA's own definition where it is used") + ". Unaddressed does not say that nothing was done, only that EPA's drinking water file links no formal action to the violation.\n"
            "- A violation is one distinct pair of system ID and violation ID. EPA's file repeats a violation once for each action linked to it, so file rows are not violations.\n"
            "- EPA runs some water systems itself. Those it lists as serving a place, and those tied to the place only by a tribe code or an ID number, are shown apart and never added to the place's own.\n"
-           "- A population figure is EPA's estimate for one system. Where estimates are added up the page says so, and the sum is not a count of people.\n"
+           + ("" if US else "- A population figure is EPA's estimate for one system. Where estimates are added up the page says so, and the sum is not a count of people.\n")
            + ("- Places are in alphabetical order, never by size. Every permit, system, violation and order is named in the place's own packet.\n" if US else "- Lists are in permit number or system ID order, never by size.\n"))
     body = [cover, "<div class='synopsispage'>" + md(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', rep[names[0]])) + '</div>', md(how)] + [md(rep[x], {f['title'] for f in finds}) for x in names[1:]]
     open(out, 'w', encoding='utf-8').write(f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>{html.escape(title)}</title><style>{CSS}</style></head><body>" + '\n'.join(body) + '</body></html>')
