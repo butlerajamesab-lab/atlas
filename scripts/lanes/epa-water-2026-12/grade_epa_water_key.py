@@ -94,7 +94,8 @@ def source_text(rel):
 
 # 1. totals: every field the key states equals the bundle's total; the bundle may hold more ---------------------------
 T = {t['id']: t['value'] for t in man['totals']}
-DESCRIPTIVE = {'note', 'rule', 'definition', 'edition', 'owner_type_note', 'listed_systems_file', 'listed_systems_sha256', 'epa_region_10_primacy_type'}
+DESCRIPTIVE = {'note', 'rule', 'definition', 'edition', 'owner_type_note', 'listed_systems_file', 'listed_systems_sha256', 'epa_region_10_primacy_type',
+               'wrong_counts_if_the_quarter_were_read_as_a_calendar_quarter'}      # the last is a trap value (X28): the bundle must not print it
 
 
 def subset(k, v, path):
@@ -315,8 +316,8 @@ def ascending(sec, pat):
     return seen > 0
 
 
-put('order: permit tables are in permit number order', all(ascending(SEC.get(k, ''), r'\| (' + STATE + r'[0-9A-Z]{7}) \|') for k in ('F01', 'F02', 'F03')), '')
-put('order: system and violation tables are in system ID order', all(ascending(SEC.get(k, ''), r'\| ([0-9A-Z]{9}) \|') for k, *_ in PAGES), '')
+put('order: permit tables are in permit number order', all(ascending(SEC.get(k, ''), r'\| (' + STATE + r'[0-9A-Z]{7}) \|') for k in ('F01', 'F02', 'F03') + (('F10', 'F11') if 'P11_inspections' in KEY['expected_totals'] else ())), '')
+put('order: system and violation tables are in system ID order', all(ascending(SEC.get(k, ''), r'\| ([0-9A-Z]{9}) \|') for k in [x[0] for x in PAGES] + (['F12'] if 'D13_sanitary_surveys' in KEY['expected_totals'] else [])), '')
 
 # 7b. federal orders (key v0.4): recounted here from the pinned case files, then looked for on the page -------------------------
 d11k = KEY['expected_totals'].get('D11_federal_orders')
@@ -362,7 +363,7 @@ if d12k:
                                             or S_REC[p]['fields'].get('TRIBAL_CODE') != [f'{c}: {words[c]}' for c in sorted(tribe_of[p])])]
     put("unlisted: each record gives the state, the tribe code and what ties it to the state, as EPA's file has them", not bad, bad[:3])
     sec1 = REP['01-record.md'].split(f"file does not list as serving {full}\n", 1)[-1].split('\n## ')[0]
-    f09, act_ids = SEC.get('F09', ''), sorted(p for p, r in UNLF.items() if r['PWS_ACTIVITY_CODE'] == 'A')
+    f09, act_ids = SEC.get('F09', '').split('### The latest complete sanitary survey')[0], sorted(p for p, r in UNLF.items() if r['PWS_ACTIVITY_CODE'] == 'A')
     row_of = lambda text, p: [l for l in text.split('\n') if l.startswith(f"| {p} | {UNLF[p]['PWS_NAME']} |")]
     good = lambda l, p: f'| {tie[p]} |' in l and all(words[c] in l for c in tribe_of[p]) and (bool(served_by[p]) or '| (blank) |' in l)
     bad = [p for p in UNLF if len(row_of(sec1, p)) != 1 or not good(row_of(sec1, p)[0], p)]
@@ -373,6 +374,79 @@ if d12k:
     put('unlisted: every one is in the public edition, with what ties it to the state', not bad, bad[:3])
     put("unlisted: none is in the first list, on F08's page or in D09", not any(p in SEC.get('F08', '') for p in UNLF) and not {r[0] for r in d9['listed_systems']} & set(UNLF), '')
     put('unlisted: F09 holds the active ones and no other system', sorted({REC_BY_ID[r]['fields']['PWSID'] for r in held(fid('F09'))}) == act_ids, '')
+
+# 7d. visits, formal actions and sanitary surveys (key v0.6): recounted here from the pinned files, then looked for on the pages ------
+p11k, p12k, d13k = (KEY['expected_totals'].get(x) for x in ('P11_inspections', 'P12_formal_actions', 'D13_sanitary_surveys'))
+if p11k:
+    put('cover: a blank in EPA\'s file is not proof that nobody went', "A blank in EPA's file is not proof that nobody went" in flat(cover), '')
+    put('cover: EPA\'s quarter is a fiscal quarter, April to June 2026', 'fiscal 2026 third quarter' in cover and 'April to June 2026' in flat(cover), '')
+    put('no page prints the quarter without saying it is fiscal', not [l for ls in LINES.values() for l in ls if re.search(r'(?<!fiscal )2026 third quarter', l)], '')
+    FORCE = {r['EXTERNAL_PERMIT_NMBR']: r for r in PERM if r['PERMIT_STATUS_CODE'] in ('ADC', 'EFF')}
+    INSP, ACTS, SURV = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)
+    for r in read(f'NPDES_INSPECTIONS_{STATE}.csv'):
+        INSP[r['NPDES_ID']].append(r)
+    for r in read(f'NPDES_FORMAL_ENFORCEMENT_ACTIONS_{STATE}.csv'):
+        ACTS[r['NPDES_ID']].append(r)
+    site_rows = read(f'SDWA_SITE_VISITS_{STATE}.csv')
+    for r in site_rows:
+        if r['VISIT_REASON_CODE'] == 'SNSV':
+            SURV[r['PWSID']].append(iso(r['VISIT_DATE']))
+    own = lambda p: [iso(r['ACTUAL_END_DATE']) for r in INSP.get(p, []) if '(IU)' not in r['COMP_MONITOR_TYPE_DESC']]
+    latest = {p: max(own(p), default='') for p in FORCE}
+    latest_survey = {p: max(SURV.get(p, []), default='') for p in ALLF}
+    column = lambda f, start: next((v for c, v in f.items() if c.startswith(start)), None)
+    W_REC = {r['fields']['NPDES_ID']: r for r in by_stream['epa_icis_npdes_permit_visits_and_formal_actions']}
+    Y_REC = {r['fields']['PWSID']: r for r in by_stream['epa_sdwis_complete_sanitary_surveys']}
+    put('visits: one record per permit in force', sorted(W_REC) == sorted(FORCE), f'{len(W_REC)} records')
+    bad = [p for p in FORCE if p in W_REC and sorted(map(tuple, column(W_REC[p]['fields'], 'Visits ('))) != sorted((r['ACTUAL_END_DATE'], r['COMP_MONITOR_TYPE_DESC'], r['STATE_EPA_FLAG'], r['ACTIVITY_ID']) for r in INSP.get(p, []))]
+    put("visits: each record holds exactly the visits in EPA's file", not bad, bad[:3])
+    bad = [p for p in FORCE if p in W_REC and sorted(map(tuple, column(W_REC[p]['fields'], 'Formal Enforcement Actions ('))) != sorted((r['SETTLEMENT_ENTERED_DATE'], r['ENF_TYPE_DESC'], r['AGENCY'], r['ENF_IDENTIFIER'], r['ACTIVITY_ID'], r['FED_PENALTY_ASSESSED_AMT'], r['STATE_LOCAL_PENALTY_AMT']) for r in ACTS.get(p, []))]
+    put("formal actions: each record holds exactly the actions in EPA's file, amounts included", not bad, bad[:3])
+    ends = {p: iso(r['EXPIRATION_DATE']) for p, r in FORCE.items() if r['PERMIT_STATUS_CODE'] == 'ADC'}
+    since = {p: [r for r in ACTS.get(p, []) if iso(r['SETTLEMENT_ENTERED_DATE']) > ends[p]] for p in ends}
+    bad = [p for p in FORCE if p in W_REC and (W_REC[p]['fields']['Latest Visit'] != (latest[p] or "none recorded in EPA's file") or (p in ends and (W_REC[p]['fields']['Visit Recorded After The End Date'] != ('yes' if latest[p] > ends[p] else 'no')
+           or W_REC[p]['fields']['Formal Action Recorded After The End Date'] != ('yes' if since[p] else 'no'))))]
+    put("visits: each record's latest visit and its order against the end date are right", not bad, bad[:3])
+    active_all = sorted(p for p, r in ALLF.items() if r['PWS_ACTIVITY_CODE'] == 'A')
+    put('surveys: one record per active system', sorted(Y_REC) == active_all, f'{len(Y_REC)} records')
+    bad = [p for p in active_all if p in Y_REC and (column(Y_REC[p]['fields'], 'Complete Sanitary Surveys') != sorted(SURV.get(p, [])) or Y_REC[p]['fields']['Latest Complete Sanitary Survey'] != (latest_survey[p] or "none recorded in EPA's file"))]
+    put("surveys: each record holds exactly the complete surveys in EPA's file", not bad, bad[:3])
+    page_rows = lambda k, pat: [[c.strip() for c in l.strip().strip('|').split('|')] for l in SEC.get(k, '').split('\n') if re.match(pat, l)]
+    yn = lambda x: 'yes' if x else 'no'
+    majors = sorted(p for p, r in FORCE.items() if r['MAJOR_MINOR_STATUS_FLAG'] == 'M')
+    ago = lambda d_, y: f'{int(d_[:4]) - y}{d_[4:]}'
+    want = [[p, flat(FORCE[p]['PERMIT_NAME']), FORCE[p]['AGENCY_TYPE_CODE'], latest[p], yn(latest[p] >= ago(permits_as_of, 1)), yn(latest[p] >= ago(permits_as_of, 2))] for p in majors]
+    got = [[flat(c) for c in r[:4] + r[5:7]] for r in page_rows('F10', r'\| ' + STATE)]
+    put("visits: F10's page prints every major permit with its latest visit, and no other", got == want and len(want) == p11k['majors']['permits'], f'{len(got)} rows')
+    unseen = sorted(p for p in ends if not latest[p] > ends[p])
+    f11 = page_rows('F11', r'\| ' + STATE)
+    got = [[r[0], r[4], r[6], r[7]] for r in f11 if r[2] in ('ST6', 'EP6')]
+    put("visits: F11's page prints every continued permit with no visit recorded since its end date, and no other", got == [[p, ends[p], latest[p] or 'none recorded', yn(since[p])] for p in unseen] and len(unseen) == p11k['continued']['not_visited_since_end_date'], f'{len(got)} rows')
+    usd = lambda x: ('$' + format(float(x), ',.2f').replace('.00', '')) if x else '(blank)'
+    got = sorted([r[0], r[2], r[3], r[4], r[5], r[6], r[7]] for r in f11 if r[2] not in ('ST6', 'EP6'))
+    want = sorted([p, ends[p], iso(r['SETTLEMENT_ENTERED_DATE']), r['ENF_TYPE_DESC'], r['AGENCY'], usd(r['FED_PENALTY_ASSESSED_AMT']), usd(r['STATE_LOCAL_PENALTY_AMT'])] for p in since for r in since[p])
+    put("formal actions: F11's page prints every action dated after the end date, with EPA's date, words and amounts", got == want and len(want) == len(p12k['actions_since_end_date']), f'{len(got)} rows')
+    q5, q3 = ago(d13k['window_end'], 5), ago(d13k['window_end'], 3)
+    cws = sorted(p for p in ST_ACTIVE if SYSF[p]['PWS_TYPE_CODE'] == 'CWS')
+    not5 = [p for p in cws if latest_survey[p] < q5]
+    got = [[flat(r[0]), flat(r[1]), r[5]] for r in page_rows('F12', r'\| [0-9A-Z]{9} \|')]
+    put("surveys: F12's page prints every community system with none in five years, and no other", got == [[p, flat(SYSF[p]['PWS_NAME']), latest_survey[p] or 'none recorded'] for p in not5] and len(not5) == KEY['expected_findings'][11]['facts']['not_in_five_years'], f'{len(got)} rows')
+    put('surveys: the three-year and five-year counts, again from the pinned file', [sum(latest_survey[p] >= q for p in cws) for q in (q3, q5)] == [T['D13']['state_active']['CWS'][x] for x in ('in_three_years', 'in_five_years')], f'{q3}, {q5}')
+    for k, st, grp_ in PAGES:
+        if k == 'F06':
+            continue
+        first = {}
+        for k_, r in EPA_V.items():
+            if r['VIOLATION_STATUS'] == st and group_of(k_[0]) == grp_:
+                first[k_[0]] = min(first.get(k_[0], '9'), iso(r['COMPL_PER_BEGIN_DATE']))
+        part = SEC.get(k, '').split('### The latest complete sanitary survey at these systems')[-1].split('###')[0]
+        got = [[c.strip() for c in l.strip().strip('|').split('|')][:5] for l in part.split('\n') if re.match(r'\| [0-9A-Z]{9} \|', l)]
+        put(f"surveys: {k}'s page sets the latest survey beside the earliest listed violation", got == [[p, ALLF[p]['PWS_NAME'], latest_survey[p] or "none recorded in EPA's file", first[p], yn(latest_survey[p] > first[p])] for p in sorted(first)], f'{len(got)} rows')
+    pub_rows = [flat(l) for l in LINES['public edition'] if is_row(l)]
+    in_pub = lambda *xs: any(all(x in l for x in xs) for l in pub_rows)
+    bad = [p for p in majors if not in_pub(p, latest[p])] + [p for p in unseen if not in_pub(p, ends[p], latest[p] or 'none recorded')] + [r['ACTIVITY_ID'] for p in since for r in since[p] if not in_pub(p, iso(r['SETTLEMENT_ENTERED_DATE']), r['ENF_TYPE_DESC'], usd(r['STATE_LOCAL_PENALTY_AMT']))] \
+        + [p for p in not5 if not in_pub(p, latest_survey[p] or 'none recorded')]
+    put('visits, actions and surveys: the same rows are in the public edition', not bad, bad[:3])
 
 # 8. privacy -------------------------------------------------------------------------------------------------------------------
 blob_files = []
@@ -547,6 +621,28 @@ if d12k:
             if not is_row(l) and any(x in l.lower() for x in only_id) and re.search(rf'\b(in|serv\w+) {full}\b', own_words(l)):
                 h.append(f'{name}: {flat(l)[:110]}')
     trap('X23 (the two groups added together, or a system tied by ID number only said to be in the state)', not h, h[:3])
+
+if p11k:
+    about = lambda l: re.search(r'\b(permits?|facilit\w+|systems?|inspect\w*|survey\w*|visit\w*|EPA|Ecology|Health)\b', l, re.I)
+    h = lines_with(r"\b(uninspected|unsurveyed|unvisited|overdue|late|missed|neglected|never (been )?(inspected|surveyed|visited))\b|\b(was|were|is|are|been|went|go) (not|un)\W?(been )?(inspected|surveyed|visited)\b|\bfail(s|ed|ure)? to (inspect|survey|visit)\b|\b(nobody|no one|no inspector) (went|came|visited|inspected)\b",
+                   where=about, drop=r"(is not proof|not (show|prove|mean)|does not show|it does not mean|any statement) that nobody went|is not proof that nobody went|doesn't mean nobody went|it does not mean nobody went|does not say EPA missed a duty")
+    trap('X24 (a blank in the file worded as not inspected, not surveyed or overdue)', not h, h[:3])
+    both = round(p12k['federal_penalties_each_action_once'] + p12k['state_local_penalties_each_action_once'], 2)
+    rs = p12k['every_wa_number_federal_penalties']['row_sum']
+    h = [f'{name}: {flat(l)[:110]}' for name, ls in LINES.items() for l in ls if any(f'{x:,.2f}'.replace('.00', '') in l for x in (both, rs))]
+    trap('X25 (penalties added over rows, or federal and state amounts added together)', not h, h[:3])
+    iu = p11k['majors_if_iu_visits_were_counted']['visited_in_last_year']
+    h = lines_with(rf"(?<![\d,.-]){iu} of the {p11k['majors']['permits']}\b")
+    trap('X26 (visits to industrial users counted as visits to the permit holder)', not h and T['P11']['majors']['visited_in_last_year'] == p11k['majors']['visited_in_last_year'] != iu, h[:3])
+    left_out = ('VISIT_COMMENTS', 'SECURITY_EVAL_CODE')
+    h = sorted({k for r in records for k in r['fields'] if any(x in k.upper() for x in left_out + ('COMMENT',))}) + [c for c in left_out if c in site_rows[0]]
+    trap('X27 (an inspector\'s comment or the security evaluation code carried)', not h, h[:3])
+    c3, c5 = (f'{x:,}' for x in d13k['wrong_counts_if_the_quarter_were_read_as_a_calendar_quarter'])
+    h = lines_with(rf'(?<![\d,.-])({c3}|{c5})(?![\d,.-])', where=lambda l: re.search('survey', l, re.I))
+    trap('X28 (survey counts taken from the wrong quarter end)', not h and T['D13']['window_end'] == '2026-06-30', h[:3])
+    h = lines_with(r'\b(caused|prompted|triggered|because of|due to|led to|in response to|as a result of|settled|settles|resolved|cured|corrected)\b', where=lambda l: re.search(r'\b(visit(s|ed)?|survey(s|ed)?|formal (enforcement )?actions?)\b', l, re.I) and not is_row(l),
+                   drop=r"does not show that (a|the) violation was dealt with|the sentence about formal action is corrected|not Resolved( or Archived)?|Resolved, Archived, Addressed and Unaddressed|Formal, Informal and Resolving|neither is corrected( and no reason is offered)?")
+    trap('X29 (a visit, survey or action said to be caused by an end date or a violation, or to have settled one)', not h, h[:3])
 
 # 10. sealed, and replayed ---------------------------------------------------------------------------------------------------------
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
