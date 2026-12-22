@@ -18,7 +18,7 @@ if '--made' in args:
     i = args.index('--made'); made = args[i + 1]; del args[i:i + 2]
 args = [a for a in args if a != '--pdf']
 TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
-NOWRAP = re.compile(r'[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|\d\d-\d{4}-\d{4}|[\d,]+|[A-Z]{2}\d|yes|no')   # IDs, dates, counts and codes stay on one line
+NOWRAP = re.compile(r'[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|\d\d-\d{4}-\d{4}|\$?[\d,]+(?:\.\d\d)?|[A-Z]{2}\d|yes|no')   # IDs, dates, counts, amounts and codes stay on one line
 CSS = """
 @page { size: Letter; margin: 0.6in 0.55in; }
 body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1b1f24; }
@@ -26,8 +26,9 @@ h1 { font-size: 15pt; margin: 18pt 0 6pt; border-bottom: 1.5px solid #2b4a6f; pa
 h2 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #2b4a6f; }
 h2.finding { page-break-before: always; font-size: 13pt; border-bottom: 1px solid #c9d1da; padding-bottom: 2pt; }
 h3 { font-size: 10pt; margin: 9pt 0 3pt; color: #3d4a57; }
-h2, h3 { break-after: avoid; }
-ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 0 0 3pt; overflow-wrap: anywhere; }
+h1, h2, h3 { break-after: avoid; }
+ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 0 0 3pt; overflow-wrap: anywhere; break-inside: avoid; }
+li:nth-last-child(-n+2) { break-before: avoid; }   /* never one leftover line alone on a page */
 .tok { font-size: 7pt; color: #7a8591; white-space: nowrap; }
 q { font-style: italic; color: #333; }
 p.note { color: #555; font-style: italic; }

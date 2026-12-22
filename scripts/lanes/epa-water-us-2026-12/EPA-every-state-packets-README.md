@@ -1,10 +1,13 @@
 # EPA lane: every-state water packets and the national roll-up
 
-56 sealed packets (`xx-epa-water-2026-12-v1`: 49 states, the District of Columbia, five territories, the Navajo Nation) and one roll-up (`us-epa-water-2026-12-v1`).
-Washington keeps its own, longer packet (`wa-epa-water-2026-12-v2`, built by `../epa-water-2026-12/`); the roll-up reads that one. Washington is also built
+56 sealed packets (`xx-epa-water-2026-12-v2`: 49 states, the District of Columbia, five territories, the Navajo Nation) and one roll-up (`us-epa-water-2026-12-v2`).
+Washington keeps its own, longer packet (`wa-epa-water-2026-12-v3`, built by `../epa-water-2026-12/`); the roll-up reads that one. Washington is also built
 here in the every-state form, only as a cross-check, and that build is never placed.
 
-Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.2.json`, counted twice by separate code and committed before these builders.
+Version 2 keeps everything in version 1 and adds three parts: visits EPA's file records at each permit, formal enforcement actions with their penalties, and complete
+sanitary surveys of water systems. Inspectors' free-text comments are left out (Alexander, decision card, 2026-12-22 18:05 UTC).
+
+Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.4.json`, counted twice by separate code and committed before these builders.
 
 | Step | Script | Notes |
 |---|---|---|
@@ -15,9 +18,16 @@ Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.2.json`, counted
 | 5 | `check_epa_water_places.py`, `check_epa_water_rollup.py` | read the key and EPA's national files; import nothing from the builders |
 | 6 | `tamper_epa_water_places.py`, `tamper_epa_water_rollup.py` | one alteration at a time; caught only when the item aimed at fails |
 
-Results of 2026-12-22 are in `results-2026-12-22.json`: 7,244 of 7,244 items at 57 places, 93 of 93 on the roll-up, two builds byte-identical, 49 of 49 and 42 of 42
-altered copies caught, with every seal. The shared bundle check passes everything except the blocked-name list, which another lane holds and runs.
+Results of 2026-12-22 are in `results-2026-12-22.json`: 10,807 of 10,807 items at 57 places, 126 of 126 on the roll-up, two builds byte-identical, 106 of 106 and 72 of 72
+altered copies caught, with every seal. The first run of the places' altered copies caught 97 of 105 and showed two gaps in the checker, both fixed: a finding could carry
+another finding's law sentence unnoticed, and the checker stopped when a cited record was missing. The shared bundle check passes everything except the blocked-name list,
+which another lane holds and runs.
 
-What the packets do not say: what a permit marked Expired means for its facility, whether a state's own law continues a permit (read for Washington only), what an
+Counting rules that matter here: a visit or an action is one activity number, however many rows it has; a penalty is counted once per action; types ending "(IU)" are visits to
+industrial users and are left out; EPA's 2026Q3 is its fiscal quarter, April to June 2026, so survey windows run back from 2026-06-30. Four actions name permits in more than
+one place, so the places add up to more than the national count. Washington's packet carries no visits or actions for its 11 permits marked Expired; the roll-up reads
+those from EPA's file and says so.
+
+What the packets do not say: that a blank means nobody went, that a visit was a comprehensive inspection, that a system is past its own survey limit, what a permit marked Expired means for its facility, whether a state's own law continues a permit (read for Washington only), what an
 order requires or whether it was met, or that one place is better or worse than another. Continued and Expired are never added together. EPA's file puts Wyoming's and the
 District's water systems under WY and DC although EPA has primacy there; the roll-up says so and keeps them out of the "directly under an EPA region" group.

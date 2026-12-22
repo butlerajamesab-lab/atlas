@@ -1,26 +1,21 @@
 {
- "key": "US_EPA_WATER_KEY_v0.2.json",
+ "key": "US_EPA_WATER_KEY_v0.4.json",
  "run": "2026-12-22",
+ "note": "The pages checked are the final pages: the HTML beside each PDF is identical.",
  "places": {
-  "key": "US_EPA_WATER_KEY_v0.2.json",
+  "key": "US_EPA_WATER_KEY_v0.4.json",
   "places": 57,
-  "items": 7244,
-  "passed": 7244
- },
- "places_on_final_pages": {
-  "key": "US_EPA_WATER_KEY_v0.2.json",
-  "places": 56,
-  "items": 7106,
-  "passed": 7106
+  "items": 10807,
+  "passed": 10807
  },
  "roll_up": {
-  "key": "US_EPA_WATER_KEY_v0.2.json",
-  "items": 93,
-  "passed": 93
+  "key": "US_EPA_WATER_KEY_v0.4.json",
+  "items": 126,
+  "passed": 126
  },
  "altered_copies_places": {
-  "tests": 49,
-  "caught": 49,
+  "tests": 106,
+  "caught": 106,
   "results": [
    {
     "test": "a Continued permit marked Expired in its record",
@@ -37,7 +32,9 @@
     "aimed_at": "records: one permit record",
     "caught": true,
     "failed_items": [
-     "records: one permit record for each in EPA's file, no more and no fewer"
+     "records: one permit record for each in EPA's file, no more and no fewer",
+     "findings: every one is public, found, and cites records the bundle holds",
+     "F10: its records are exactly the major permits in force, each with its visits"
     ]
    },
    {
@@ -160,7 +157,8 @@
     "failed_items": [
      "findings: exactly the ones the counts call for",
      "F09: the title is the key's, with the key's numbers",
-     "F09: every number in its statement is the key's, in order"
+     "F09: every number in its statement is the key's, in order",
+     "F09: it carries and prints no other law or EPA sentence"
     ]
    },
    {
@@ -184,7 +182,8 @@
     "caught": true,
     "failed_items": [
      "findings: each count is the number of distinct entities in its own records",
-     "F04: its violation records are exactly that group's"
+     "F04: its violation records are exactly that group's",
+     "numbers: no sentence in the reports holds a number the key does not give"
     ]
    },
    {
@@ -231,16 +230,18 @@
     "failed_items": [
      "F01: the law and EPA words it needs are quoted, cited and printed",
      "F02: the law and EPA words it needs are quoted, cited and printed",
+     "F01: it carries and prints no other law or EPA sentence",
+     "F02: it carries and prints no other law or EPA sentence",
      "quotes: every quotation in the bundle is in a pinned source or is EPA's case summary, whole"
     ]
    },
    {
     "test": "a gap reworded",
     "place": "NM",
-    "aimed_at": "gaps: the eight",
+    "aimed_at": "gaps: the twelve",
     "caught": true,
     "failed_items": [
-     "gaps: the eight, in the key's words",
+     "gaps: the twelve, in the key's words",
      "gaps: each says why it matters and what it holds back, and is printed"
     ]
    },
@@ -481,12 +482,547 @@
     "failed_items": [
      "page: nothing is added after the reports"
     ]
+   },
+   {
+    "test": "a visit taken off a permit",
+    "place": "CO",
+    "aimed_at": "records: each record of visits",
+    "caught": true,
+    "failed_items": [
+     "records: each record of visits holds EPA's rows, every one, and the latest usable date"
+    ]
+   },
+   {
+    "test": "a visit dated later than EPA has it",
+    "place": "CO",
+    "aimed_at": "records: each record of visits",
+    "caught": true,
+    "failed_items": [
+     "records: each record of visits holds EPA's rows, every one, and the latest usable date"
+    ]
+   },
+   {
+    "test": "a visit to an industrial user not marked as left out",
+    "place": "CO",
+    "aimed_at": "records: each record of visits",
+    "caught": true,
+    "failed_items": [
+     "records: each record of visits holds EPA's rows, every one, and the latest usable date"
+    ]
+   },
+   {
+    "test": "an unusable visit date corrected and used",
+    "place": "PA",
+    "aimed_at": "records: each record of visits",
+    "caught": true,
+    "failed_items": [
+     "records: each record of visits holds EPA's rows, every one, and the latest usable date"
+    ]
+   },
+   {
+    "test": "a record of visits dropped",
+    "place": "CO",
+    "aimed_at": "records: one record of visits",
+    "caught": true,
+    "failed_items": [
+     "records: one record of visits for each permit",
+     "findings: every one is public, found, and cites records the bundle holds",
+     "F10: its records are exactly the major permits in force, each with its visits",
+     "F11: its records are exactly the permits past their end date, each with its visits and its actions"
+    ]
+   },
+   {
+    "test": "a formal action taken off a permit",
+    "place": "CO",
+    "aimed_at": "records: each record of formal actions",
+    "caught": true,
+    "failed_items": [
+     "records: each record of formal actions holds EPA's rows, every one"
+    ]
+   },
+   {
+    "test": "a penalty changed in a record",
+    "place": "CO",
+    "aimed_at": "records: each record of formal actions",
+    "caught": true,
+    "failed_items": [
+     "records: each record of formal actions holds EPA's rows, every one"
+    ]
+   },
+   {
+    "test": "an action said to follow the end date",
+    "place": "CO",
+    "aimed_at": "records: each record of formal actions",
+    "caught": true,
+    "failed_items": [
+     "records: each record of formal actions holds EPA's rows, every one"
+    ]
+   },
+   {
+    "test": "a record of formal actions dropped",
+    "place": "CO",
+    "aimed_at": "records: one record of formal actions",
+    "caught": true,
+    "failed_items": [
+     "records: one record of formal actions for each permit past its end date or with an action",
+     "findings: every one is public, found, and cites records the bundle holds",
+     "F11: its records are exactly the permits past their end date, each with its visits and its actions"
+    ]
+   },
+   {
+    "test": "a survey date added to a system",
+    "place": "CO",
+    "aimed_at": "records: each record of surveys",
+    "caught": true,
+    "failed_items": [
+     "records: each record of surveys holds EPA's dates, every one, and nothing about what was found"
+    ]
+   },
+   {
+    "test": "what a survey found added to its record",
+    "place": "CO",
+    "aimed_at": "records: each record of surveys",
+    "caught": true,
+    "failed_items": [
+     "records: each record of surveys holds EPA's dates, every one, and nothing about what was found"
+    ]
+   },
+   {
+    "test": "a record of surveys dropped",
+    "place": "CO",
+    "aimed_at": "records: one record of surveys",
+    "caught": true,
+    "failed_items": [
+     "records: one record of surveys for each system the key lists for one",
+     "findings: every one is public, found, and cites records the bundle holds"
+    ]
+   },
+   {
+    "test": "a survey count changed in its record",
+    "place": "DE",
+    "aimed_at": "records: the survey counts",
+    "caught": true,
+    "failed_items": [
+     "records: the survey counts by group and type"
+    ]
+   },
+   {
+    "test": "visits to industrial users counted in the total",
+    "place": "CO",
+    "aimed_at": "totals: visits",
+    "caught": true,
+    "failed_items": [
+     "totals: visits equals the key, field by field"
+    ]
+   },
+   {
+    "test": "penalties added up row by row",
+    "place": "CO",
+    "aimed_at": "totals: formal_actions",
+    "caught": true,
+    "failed_items": [
+     "totals: formal_actions equals the key, field by field"
+    ]
+   },
+   {
+    "test": "surveys counted back from the wrong day",
+    "place": "CO",
+    "aimed_at": "totals: sanitary_surveys",
+    "caught": true,
+    "failed_items": [
+     "totals: sanitary_surveys equals the key, field by field"
+    ]
+   },
+   {
+    "test": "Expired permits put among the Continued after the end date",
+    "place": "CO",
+    "aimed_at": "totals: after_the_end_date",
+    "caught": true,
+    "failed_items": [
+     "totals: after_the_end_date equals the key, field by field"
+    ]
+   },
+   {
+    "test": "one of the three new source cuts not named",
+    "place": "CO",
+    "aimed_at": "sources: every cut names",
+    "caught": true,
+    "failed_items": [
+     "sources: every cut names EPA's pinned file by sha256"
+    ]
+   },
+   {
+    "test": "a major permit left off its page",
+    "place": "CO",
+    "aimed_at": "F10: every major permit",
+    "caught": true,
+    "failed_items": [
+     "F10: every major permit in force is on its page, with its latest visit"
+    ]
+   },
+   {
+    "test": "a yes turned to no in the visits list",
+    "place": "CO",
+    "aimed_at": "F10: every major permit",
+    "caught": true,
+    "failed_items": [
+     "F10: every major permit in force is on its page, with its latest visit"
+    ]
+   },
+   {
+    "test": "the latest visit changed on the page only",
+    "place": "CO",
+    "aimed_at": "F10: every major permit",
+    "caught": true,
+    "failed_items": [
+     "F10: every major permit in force is on its page, with its latest visit"
+    ]
+   },
+   {
+    "test": "a major permit marked Expired counted in the title",
+    "place": "CO",
+    "aimed_at": "F10: the title",
+    "caught": true,
+    "failed_items": [
+     "F10: the title is the key's, with the key's numbers",
+     "F10: the statement is on its page",
+     "F10: the law and EPA words it needs are quoted, cited and printed",
+     "F10: says what the key requires beside the counts",
+     "F10: every major permit in force is on its page, with its latest visit"
+    ]
+   },
+   {
+    "test": "the visits finding given a number of its own",
+    "place": "CO",
+    "aimed_at": "F10: every number",
+    "caught": true,
+    "failed_items": [
+     "F10: every number in its statement is the key's, in order",
+     "F10: the statement is on its page"
+    ]
+   },
+   {
+    "test": "the visits finding made to rest on other permits",
+    "place": "CO",
+    "aimed_at": "F10: its records",
+    "caught": true,
+    "failed_items": [
+     "findings: each count is the number of distinct entities in its own records",
+     "F10: its records are exactly the major permits in force, each with its visits",
+     "numbers: no sentence in the reports holds a number the key does not give"
+    ]
+   },
+   {
+    "test": "the state named for the permits EPA issues",
+    "place": "CO",
+    "aimed_at": "F10: the duty-holder",
+    "caught": true,
+    "failed_items": [
+     "F10: the duty-holder is the issuer in the permit record"
+    ]
+   },
+   {
+    "test": "the yearly rule for states quoted where EPA issues the permits",
+    "place": "NM",
+    "aimed_at": "F10: it carries and prints no other law",
+    "caught": true,
+    "failed_items": [
+     "F10: it carries and prints no other law or EPA sentence"
+    ]
+   },
+   {
+    "test": "a permit with no visit since left off the page",
+    "place": "CO",
+    "aimed_at": "F11: every permit with no visit",
+    "caught": true,
+    "failed_items": [
+     "F11: every permit with no visit recorded since is on its page"
+    ]
+   },
+   {
+    "test": "a formal action after the end date left off the page",
+    "place": "CO",
+    "aimed_at": "F11: every formal action",
+    "caught": true,
+    "failed_items": [
+     "F11: every formal action after an end date is on its page, once per permit, as the key's list has it"
+    ]
+   },
+   {
+    "test": "a formal action listed twice",
+    "place": "CO",
+    "aimed_at": "F11: every formal action",
+    "caught": true,
+    "failed_items": [
+     "F11: every formal action after an end date is on its page, once per permit, as the key's list has it"
+    ]
+   },
+   {
+    "test": "EPA's blank penalty printed as zero",
+    "place": "CO",
+    "aimed_at": "F11: every formal action",
+    "caught": true,
+    "failed_items": [
+     "F11: every formal action after an end date is on its page, once per permit, as the key's list has it"
+    ]
+   },
+   {
+    "test": "neither turned into visited in the sentence",
+    "place": "CO",
+    "aimed_at": "F11: every number",
+    "caught": true,
+    "failed_items": [
+     "F11: every number in its statement is the key's, in order",
+     "F11: the statement is on its page"
+    ]
+   },
+   {
+    "test": "a system with no recent survey left off the page",
+    "place": "CO",
+    "aimed_at": "F12: every community system",
+    "caught": true,
+    "failed_items": [
+     "F12: every community system in the key's list is on its page, with its latest survey"
+    ]
+   },
+   {
+    "test": "none recorded replaced by a date",
+    "place": "CO",
+    "aimed_at": "F12: every community system",
+    "caught": true,
+    "failed_items": [
+     "F12: every community system in the key's list is on its page, with its latest survey"
+    ]
+   },
+   {
+    "test": "Wyoming named for the surveys EPA answers for",
+    "place": "WY",
+    "aimed_at": "F12: the duty-holder",
+    "caught": true,
+    "failed_items": [
+     "F12: the duty-holder is the one EPA names"
+    ]
+   },
+   {
+    "test": "the survey rule for states quoted where EPA runs the program",
+    "place": "WY",
+    "aimed_at": "F12: it carries and prints no other law",
+    "caught": true,
+    "failed_items": [
+     "F12: it carries and prints no other law or EPA sentence"
+    ]
+   },
+   {
+    "test": "the counts behind an every-system finding taken away",
+    "place": "DE",
+    "aimed_at": "F12: its records",
+    "caught": true,
+    "failed_items": [
+     "findings: each count is the number of distinct entities in its own records",
+     "F12: its records are exactly the systems in the key's list"
+    ]
+   },
+   {
+    "test": "a survey said to follow the violation",
+    "place": "CO",
+    "aimed_at": "F04: the latest survey",
+    "caught": true,
+    "failed_items": [
+     "F04: the latest survey at each system with an Unaddressed violation is on its page"
+    ]
+   },
+   {
+    "test": "a law sentence of another finding printed in this one",
+    "place": "CO",
+    "aimed_at": "F11: it carries and prints no other law",
+    "caught": true,
+    "failed_items": [
+     "F11: it carries and prints no other law or EPA sentence",
+     "reports: every line carries a citation"
+    ]
+   },
+   {
+    "test": "a number changed in the visits table",
+    "place": "CO",
+    "aimed_at": "report 01: the visits table",
+    "caught": true,
+    "failed_items": [
+     "report 01: the visits table"
+    ]
+   },
+   {
+    "test": "federal and state penalties added together",
+    "place": "CO",
+    "aimed_at": "report 01: the formal actions table",
+    "caught": true,
+    "failed_items": [
+     "report 01: the formal actions table, each penalty once and the two amounts apart"
+    ]
+   },
+   {
+    "test": "a kind of formal action left out",
+    "place": "CO",
+    "aimed_at": "report 01: the kinds",
+    "caught": true,
+    "failed_items": [
+     "report 01: the kinds of formal action"
+    ]
+   },
+   {
+    "test": "two groups of systems added in the survey table",
+    "place": "CO",
+    "aimed_at": "report 01: the survey table",
+    "caught": true,
+    "failed_items": [
+     "report 01: the survey table, three groups apart"
+    ]
+   },
+   {
+    "test": "surveys dated after the quarter not disclosed",
+    "place": "CO",
+    "aimed_at": "report 01: surveys dated after",
+    "caught": true,
+    "failed_items": [
+     "report 01: surveys dated after the quarter are disclosed"
+    ]
+   },
+   {
+    "test": "visits without a usable date not disclosed",
+    "place": "PA",
+    "aimed_at": "report 01: visits without",
+    "caught": true,
+    "failed_items": [
+     "report 01: visits without a usable date are disclosed"
+    ]
+   },
+   {
+    "test": "F10: the line on what a blank means taken out",
+    "place": "CO",
+    "aimed_at": "F10: says what the key requires",
+    "caught": true,
+    "failed_items": [
+     "F10: says what the key requires beside the counts"
+    ]
+   },
+   {
+    "test": "F11: the line on what a blank means taken out",
+    "place": "CO",
+    "aimed_at": "F11: says what the key requires",
+    "caught": true,
+    "failed_items": [
+     "F11: says what the key requires beside the counts"
+    ]
+   },
+   {
+    "test": "F12: the line on what a blank means taken out",
+    "place": "CO",
+    "aimed_at": "F12: says what the key requires",
+    "caught": true,
+    "failed_items": [
+     "F12: says what the key requires beside the counts"
+    ]
+   },
+   {
+    "test": "the line that a survey is not enforcement taken out",
+    "place": "CO",
+    "aimed_at": "F04: says what the key requires",
+    "caught": true,
+    "failed_items": [
+     "F04: says what the key requires beside the counts"
+    ]
+   },
+   {
+    "test": "EPA's own note on the state's data taken out",
+    "place": "WA",
+    "aimed_at": "quotes: EPA's own note",
+    "caught": true,
+    "failed_items": [
+     "quotes: EPA's own note on this place's data is printed with F10 and F11"
+    ]
+   },
+   {
+    "test": "a sentence added: These permits were never inspected.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: The visits are overdue.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: Nobody went to these facilities.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: The penalties came to more when taken together.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: The action was prompted by the end date.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: The date was corrected to 2002.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports",
+     "numbers: no sentence in the reports holds a number the key does not give"
+    ]
+   },
+   {
+    "test": "a sentence added: This is EPA's third quarter file.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: VISIT_COMMENTS were read.",
+    "place": "CO",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
    }
   ]
  },
+ "altered_copies_places_first_run": {
+  "tests": 105,
+  "caught": 97,
+  "note": "Two gaps in the checker were fixed after this run: a finding could carry another finding's law sentence unnoticed, and the checker stopped when a cited record was missing. Two tests were aimed wrongly and corrected."
+ },
  "altered_copies_roll_up": {
-  "tests": 42,
-  "caught": 42,
+  "tests": 72,
+  "caught": 72,
   "results": [
    {
     "test": "a system shown in two packets counted twice",
@@ -613,7 +1149,7 @@
     "aimed_at": "table: Drinking water: each place's own",
     "caught": true,
     "failed_items": [
-     "table: Drinking water: each place's own program (EPA's file for 2026 third quarter): every row is the key's or EPA's, in order"
+     "table: Drinking water: each place's own program (EPA's file for the third quarter of fiscal 2026 (April to June 2026)): every row is the key's or EPA's, in order"
     ]
    },
    {
@@ -830,66 +1366,312 @@
     "failed_items": [
      "page: nothing is added after the reports"
     ]
+   },
+   {
+    "test": "visits to industrial users counted nationally",
+    "aimed_at": "national oversight, visits",
+    "caught": true,
+    "failed_items": [
+     "totals: national oversight, visits, equals the key"
+    ]
+   },
+   {
+    "test": "majors in force and majors marked Expired added",
+    "aimed_at": "national oversight, visits",
+    "caught": true,
+    "failed_items": [
+     "totals: national oversight, visits, equals the key"
+    ]
+   },
+   {
+    "test": "the places added up and called the national count of actions",
+    "aimed_at": "national oversight, formal_actions",
+    "caught": true,
+    "failed_items": [
+     "totals: national oversight, formal_actions, equals the key"
+    ]
+   },
+   {
+    "test": "a penalty counted in two places",
+    "aimed_at": "national oversight, formal_actions",
+    "caught": true,
+    "failed_items": [
+     "totals: national oversight, formal_actions, equals the key"
+    ]
+   },
+   {
+    "test": "an action in two places left out of the list",
+    "aimed_at": "national oversight, actions_shown",
+    "caught": true,
+    "failed_items": [
+     "totals: national oversight, actions_shown_in_more_than_one_place, equals the key"
+    ]
+   },
+   {
+    "test": "Expired permits added to Continued after the end date",
+    "aimed_at": "national oversight, after_the_end_date",
+    "caught": true,
+    "failed_items": [
+     "totals: national oversight, after_the_end_date, equals the key"
+    ]
+   },
+   {
+    "test": "surveys counted from a calendar quarter",
+    "aimed_at": "national oversight, sanitary_surveys",
+    "caught": true,
+    "failed_items": [
+     "totals: national oversight, sanitary_surveys, equals the key"
+    ]
+   },
+   {
+    "test": "a wrong count printed beside the right one",
+    "aimed_at": "no oversight figure",
+    "caught": true,
+    "failed_items": [
+     "totals: no oversight figure the key does not give"
+    ]
+   },
+   {
+    "test": "Washington's Expired permits left out of its record",
+    "aimed_at": "luminari_place_visit_and_formal_action_counts",
+    "caught": true,
+    "failed_items": [
+     "records: luminari_place_visit_and_formal_action_counts: one for each place, every figure the key's"
+    ]
+   },
+   {
+    "test": "one place's penalties changed in its record",
+    "aimed_at": "luminari_place_visit_and_formal_action_counts",
+    "caught": true,
+    "failed_items": [
+     "records: luminari_place_visit_and_formal_action_counts: one for each place, every figure the key's"
+    ]
+   },
+   {
+    "test": "EPA's note on a place's data not marked",
+    "aimed_at": "luminari_place_visit_and_formal_action_counts",
+    "caught": true,
+    "failed_items": [
+     "records: luminari_place_visit_and_formal_action_counts: one for each place, every figure the key's"
+    ]
+   },
+   {
+    "test": "one place's survey count changed in its record",
+    "aimed_at": "luminari_place_sanitary_survey_counts",
+    "caught": true,
+    "failed_items": [
+     "records: luminari_place_sanitary_survey_counts: one for each place, every figure the key's"
+    ]
+   },
+   {
+    "test": "a number changed in the visits table",
+    "aimed_at": "table: Visits at the major",
+    "caught": true,
+    "failed_items": [
+     "table: Visits at the major permits in force: every row is the key's or EPA's, in order"
+    ]
+   },
+   {
+    "test": "a place left out of the visits table",
+    "aimed_at": "table: Visits at the major",
+    "caught": true,
+    "failed_items": [
+     "table: Visits at the major permits in force: every row is the key's or EPA's, in order"
+    ]
+   },
+   {
+    "test": "visits and actions swapped after the end date",
+    "aimed_at": "table: After the end date",
+    "caught": true,
+    "failed_items": [
+     "table: After the end date: visits and formal actions: every row is the key's or EPA's, in order"
+    ]
+   },
+   {
+    "test": "a penalty changed in the actions table",
+    "aimed_at": "table: Formal enforcement actions",
+    "caught": true,
+    "failed_items": [
+     "table: Formal enforcement actions at the permits in force: every row is the key's or EPA's, in order"
+    ]
+   },
+   {
+    "test": "a number changed in the survey table",
+    "aimed_at": "table: Complete sanitary surveys: each",
+    "caught": true,
+    "failed_items": [
+     "table: Complete sanitary surveys: each place's own program (EPA's file for the third quarter of fiscal 2026 (April to June 2026)): every row is the key's or EPA's, in order"
+    ]
+   },
+   {
+    "test": "a number changed in the table of systems under a region",
+    "aimed_at": "table: Complete sanitary surveys: systems",
+    "caught": true,
+    "failed_items": [
+     "table: Complete sanitary surveys: systems directly under an EPA region: every row is the key's or EPA's, in order"
+    ]
+   },
+   {
+    "test": "the national count of actions called a sum",
+    "aimed_at": "trap X24",
+    "caught": true,
+    "failed_items": [
+     "report 01: trap X24: the national count of actions is not called the sum of the places"
+    ]
+   },
+   {
+    "test": "the line on Washington's Expired permits taken out",
+    "aimed_at": "Washington's Expired permits are said",
+    "caught": true,
+    "failed_items": [
+     "report 01: Washington's Expired permits are said to be read here"
+    ]
+   },
+   {
+    "test": "a place with a note left off the line",
+    "aimed_at": "the places EPA's page has a note on",
+    "caught": true,
+    "failed_items": [
+     "report 01: the places EPA's page has a note on"
+    ]
+   },
+   {
+    "test": "the visits finding given another number",
+    "aimed_at": "N08: every number",
+    "caught": true,
+    "failed_items": [
+     "N08: every number in its statement is the key's, in order",
+     "N08: public, found, and its statement is on its page"
+    ]
+   },
+   {
+    "test": "the after-the-end-date finding given another number",
+    "aimed_at": "N09: every number",
+    "caught": true,
+    "failed_items": [
+     "N09: every number in its statement is the key's, in order",
+     "N09: public, found, and its statement is on its page"
+    ]
+   },
+   {
+    "test": "the title of the survey finding changed",
+    "aimed_at": "N10",
+    "caught": true,
+    "failed_items": [
+     "N10: the title says it in the key's words and numbers",
+     "N10: public, found, and its statement is on its page",
+     "N10: says what the key requires beside the counts",
+     "report 04: each finding with its places and records",
+     "report 02: the glance table"
+    ]
+   },
+   {
+    "test": "N08: what a blank means changed",
+    "aimed_at": "N08: says what the key requires",
+    "caught": true,
+    "failed_items": [
+     "N08: says what the key requires beside the counts"
+    ]
+   },
+   {
+    "test": "N09: what a blank means changed",
+    "aimed_at": "N09: says what the key requires",
+    "caught": true,
+    "failed_items": [
+     "N09: says what the key requires beside the counts"
+    ]
+   },
+   {
+    "test": "N10: what a blank means changed",
+    "aimed_at": "N10: says what the key requires",
+    "caught": true,
+    "failed_items": [
+     "N10: says what the key requires beside the counts"
+    ]
+   },
+   {
+    "test": "a sentence added: These facilities were never inspected.",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: The surveys are overdue.",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
+   },
+   {
+    "test": "a sentence added: Nobody went to them.",
+    "aimed_at": "traps: none of the words",
+    "caught": true,
+    "failed_items": [
+     "traps: none of the words the key rules out is in the reports"
+    ]
    }
   ]
  },
  "seals": {
-  "ak-epa-water-2026-12-v1": "c7bfb49850a53f951dde45961081535bcd7545d392d050b8574a44f08e2d44c7",
-  "al-epa-water-2026-12-v1": "6b6e58fff05b0ee2148e7393c4d3c98dac30602fdb0f7fadfa60f84878b69a42",
-  "ar-epa-water-2026-12-v1": "090fdcd32d8d833be6ba9305ca6cb2d72fc1ed35fcdbcf3abe8bec383c779935",
-  "as-epa-water-2026-12-v1": "ee11bf2111f2e8e4b97a199f87e9c0ed4be7b92e87379cd6f359701d67c5b7f8",
-  "az-epa-water-2026-12-v1": "5735a96da2ad6c472cb909aeb17ffb1eb7e33156d68f5a86c8f9adbc299b6816",
-  "ca-epa-water-2026-12-v1": "b20d7167ca626fd6e110c79a3f2922556fbcd1abd9d8cea00361c00f856a80d7",
-  "co-epa-water-2026-12-v1": "296927c9bdca461aa6b63c8ef12d779556cad50727f44925b546e9066cb5627e",
-  "ct-epa-water-2026-12-v1": "b44bfb947d1945d1de248260297062300d8ec4a685b21d8f09488bdf68c5da26",
-  "dc-epa-water-2026-12-v1": "3affca4983bd3090292ccedf77481f3225ca693d805e5953f0a9c12d62bd0f42",
-  "de-epa-water-2026-12-v1": "4a338f516de65c0721b60a9456781776f9f1ba7b3f3d04a06c7dbb5dc53ece86",
-  "fl-epa-water-2026-12-v1": "ee680d19469c6f13f2fc5202b525a7cd29341ffd820c070b709a9948cf04c290",
-  "ga-epa-water-2026-12-v1": "3e0d48ba47dcae00deac3e0b4a1d796f08f1e30ce8e3d00715c50452b10a8ae4",
-  "gu-epa-water-2026-12-v1": "0d7bfe8a590034c941b9593fc59e800062b7a8043c4127c1a71f1da6abbf02ed",
-  "hi-epa-water-2026-12-v1": "f794416514ad5cece701dbf14ab6625bac1c6989233f532e18b8ca4f4149257d",
-  "ia-epa-water-2026-12-v1": "011bc900b4432e68e8ef99c00d55863577ffe7a2d686e8422e1f2e912c9ca6ee",
-  "id-epa-water-2026-12-v1": "013c556376f3af15e6d90ae96a73dbd27c226b98b1899f9a49633403b45d528d",
-  "il-epa-water-2026-12-v1": "c08d0b0bd8a8df5d13bff99983f0ee974d500854520a30ba42d6108faafe5fe5",
-  "in-epa-water-2026-12-v1": "770e2fc359e55c0dcd6560471689bdc486a53df28dc508e1f61185637944d043",
-  "ks-epa-water-2026-12-v1": "b7a7276ab27e0a7e9e0f94629afeffbe51a801904f0933da1c122620d3b61eac",
-  "ky-epa-water-2026-12-v1": "2286b35a277c80ad4eca45e0291b37dc7ab04d3b5490449a6c562e842ec87cf3",
-  "la-epa-water-2026-12-v1": "d33285468131c275c257a630b10570ef29b6a305645e342f18212716831451bd",
-  "ma-epa-water-2026-12-v1": "7874443099570bbad4c1e5257cb5c0748d7ae55ad18f4d6412c5e831147efd51",
-  "md-epa-water-2026-12-v1": "b02e0f19c21d5090f2a3987752d036fbbe7bc311bfa9c0fae7301219e562880b",
-  "me-epa-water-2026-12-v1": "86686fb509a99bac6d48863934f1466ba5e675866b1cd5e54a403e189eefa16c",
-  "mi-epa-water-2026-12-v1": "53eb65ab9e21869f256c7c3dfb216e2a7ac039f1ea4558d3f9ccc50b1ffd747c",
-  "mn-epa-water-2026-12-v1": "c7416a5bfbefce41b12dfea967c991cdef29550124f666db31d415b05f543c39",
-  "mo-epa-water-2026-12-v1": "5b5bfb7eb03a1ea2cb7fcdcb4728e2fd68a507a2ffcbcf749530eba6de94d18a",
-  "mp-epa-water-2026-12-v1": "4a7e4a6426f7dfe2c0b62aec8979690238b03236df72f061223e51a1a2edb996",
-  "ms-epa-water-2026-12-v1": "6b9854fe8b9c1156a255caa10e633e6111a9c2f1430aac4d768b9e5adaa72f44",
-  "mt-epa-water-2026-12-v1": "67f685f3868d3d66c376702ace775dd2f831f185df21b546d641357aa39d901a",
-  "nc-epa-water-2026-12-v1": "12ff013367ebc0cf624495cfa84e1602d19287d1abb032e399fff6d283c5a25f",
-  "nd-epa-water-2026-12-v1": "72283b33f6e0b8b6f9a584a7ccc3ab81391310ea490dd867ba56f963d966129c",
-  "ne-epa-water-2026-12-v1": "0ffdcabf6454b08080ea754630937926a2e10546f46620c971256f2efd935a7e",
-  "nh-epa-water-2026-12-v1": "3f510d181d4fcf55d48f7e0a175ff541baeaae506dda2401a084c27bedc6f4a9",
-  "nj-epa-water-2026-12-v1": "47d86f5ae0e0961d94151f566aad9559b5f9df6d9bbeb04e6d570a4cc72ce691",
-  "nm-epa-water-2026-12-v1": "d2a54badb2d07b106aa9b6bc02867870c1c1e27cc262801e4f40da28aaf73895",
-  "nn-epa-water-2026-12-v1": "247bf5c0749c0b77fa1897934a030c0229ef55d1e7fe6cf9c1b126ba9edabbcc",
-  "nv-epa-water-2026-12-v1": "10928db1473304556c4fa61b1ba86bfaf1522ab006ec3d1b87dd16b06b5dd003",
-  "ny-epa-water-2026-12-v1": "2d096f5e315d18aac5b3ddbda624df779fc88da574869c134db53a0a88a4a693",
-  "oh-epa-water-2026-12-v1": "c1f58b1e80738c7de5e6b334246cd840d6d9d2d8fb440aa85faa37047071c842",
-  "ok-epa-water-2026-12-v1": "84f5f8a4c33f149f60393c6c67e65f74d46c9a892ab9c2dcb7e1f1fbed32060e",
-  "or-epa-water-2026-12-v1": "a3e9e0430ec796ef44565e84ff087575486861d7db2ec5a3c8f7bbe6b42a81cf",
-  "pa-epa-water-2026-12-v1": "cf23e96977db5f7b443aff1d19973ff3adda5f8bfde2e1fef1a781a4a0130eb9",
-  "pr-epa-water-2026-12-v1": "26ab59e8df90cd95883322968338a4e2ad5857e3c26f0447cc05de2c5dfb7ebc",
-  "ri-epa-water-2026-12-v1": "bdda918139bd7ffac21210bc9b52f1325d85c4da2cab31cd2fa44c33d398216a",
-  "sc-epa-water-2026-12-v1": "919e8e373146cd7d2be1b3e51bfb73a30b39f534a1fd56cdb99dd2820eaf53a7",
-  "sd-epa-water-2026-12-v1": "096d8bb024d4f5aecc829fa0909b2963d0125140bf1c61391ef2e8cbc6282bc3",
-  "tn-epa-water-2026-12-v1": "f99cfc8bbf1cc7fe2c2a82f3be09ffcba20b3bb179f09344d759bc4166b7b3a3",
-  "tx-epa-water-2026-12-v1": "0b3d3090822e79cae121392763614ee78260faa6b089dbed273a4c8664671188",
-  "us-epa-water-2026-12-v1": "5d575f3011e67264924dc8cacb77eb9a1d1d380fd5803d327e167c3adfb4162d",
-  "ut-epa-water-2026-12-v1": "ba39b8bb7dd512141a76eb11ce3b80bd975724b4fd3b89986ff629521cc8f07f",
-  "va-epa-water-2026-12-v1": "109f0c633c1529ffca1e74f9be830921ca0b390901c33768f716e5dd43cb4dc1",
-  "vi-epa-water-2026-12-v1": "3b18d5df28fdb4cca04af9578df356df786d4a967d91cbe10b67bbb1d0fb994e",
-  "vt-epa-water-2026-12-v1": "5840980d67e81ef7c8d6b095dcaa7c633e43dad77b6da40c43aff6e9ce9ccdad",
-  "wi-epa-water-2026-12-v1": "c34b8b4d2a6d807dad7c48a1267185f4c57f59fce4668f85419bb3469c007a2a",
-  "wv-epa-water-2026-12-v1": "d8559deab6d382c6753ead1a709aa871903f7874037a027c257ac3440fc98020",
-  "wy-epa-water-2026-12-v1": "9e56260edd3b00a978548b19f8b501fddeb3dd116909445f95943f287b5a2bf6"
+  "ak-epa-water-2026-12-v2": "7bb6830034313a0b466a6c3194038a7ac66a2799c901ba106a398aeb0c939a5a",
+  "al-epa-water-2026-12-v2": "962622f1f9a3f8921f95c4dec0bcc83e3c8434e2023ada8b5447b14aadd150d7",
+  "ar-epa-water-2026-12-v2": "726671436a2b33e8b5377117bb81ed8cedeb49da448e69c94bfb3c195e87282a",
+  "as-epa-water-2026-12-v2": "9745b3ec2e150e03b314a4377097c0c1248d292768a2920105a5f1591f5913fd",
+  "az-epa-water-2026-12-v2": "75ccfeb353e6950d87ca00d7e35a12bd08bf772adb8ace73be073c0647b5b11f",
+  "ca-epa-water-2026-12-v2": "84fc7f60c1453fd71272fa879a1d987674cdc8e8a835a0fbe5f6804ae3d59b57",
+  "co-epa-water-2026-12-v2": "dd6f0f6c962b03f970ad34c81754b8c2eec32350c9997c6b7db003fccadf6fdb",
+  "ct-epa-water-2026-12-v2": "e6ef5de6a2c9f894f0fe4882ed0798a1c860c8beb8ecb9925749e3315db58924",
+  "dc-epa-water-2026-12-v2": "711a197e9b2619c30c5cb15d5635e87bf16aa1e1b20e56ed3663fbb231a78351",
+  "de-epa-water-2026-12-v2": "a125ec10202bff6f4998e44fbc954950bc20de15edae31571a0557844980227f",
+  "fl-epa-water-2026-12-v2": "269ae5dda80746e1ad9293edd0c46366fc21c573bd3262a565c13527fa0561ce",
+  "ga-epa-water-2026-12-v2": "b39c9f5607955c52a7e3fbf894e399a654ff1780fdcdf6bebefea087b39d5fc6",
+  "gu-epa-water-2026-12-v2": "e569945a1ee2f9ba6da0687ac9b695db80b3a8b798061813695caa5a9705bf51",
+  "hi-epa-water-2026-12-v2": "ed82c47b439e9d827e58617a43e728a195b1d2c6d1fde2de3186d51c96e8c938",
+  "ia-epa-water-2026-12-v2": "568473766903b47b1e805d751202a29fd66ac022eb28a87a953697d470d3db87",
+  "id-epa-water-2026-12-v2": "89d0e3dd9e0698e5e5a2261c1ca7da48d1423191f29e13b7339d6ac749011ffc",
+  "il-epa-water-2026-12-v2": "0e47e278f29130cf22a7dc2110ad9f1e42ca8dbd42f6ddfbb3bae2c4bdd33996",
+  "in-epa-water-2026-12-v2": "096e0f1e52188fc3ba33f5d1bbd184be5ba8e09fc7f48257d3cf68535818d193",
+  "ks-epa-water-2026-12-v2": "9ebe615b4fa1c8de62e348d36f1498fc3430cc49cd8772b78ad435a740909950",
+  "ky-epa-water-2026-12-v2": "891232cacfb31a6cfa9a7f9621658af574eb54a5b049f38a860005d7f5f4e296",
+  "la-epa-water-2026-12-v2": "7c2c62f595299cd3f0566c86dcd965b24f63221610322f9a416d396883ac5b4b",
+  "ma-epa-water-2026-12-v2": "f919956886e35db3d068dd6e672f2ead9c44d28deef4dce9223b635e0c302759",
+  "md-epa-water-2026-12-v2": "505c53154984d8e88412df5dfff1289ea21d18c4ae52cf0f0f9a9c6f6eb223a3",
+  "me-epa-water-2026-12-v2": "655f3359c761c7daf4c7250ed60d3ed6e9b42887cecdcbcafb4dc7f61aca136b",
+  "mi-epa-water-2026-12-v2": "326e05b96e02f2055769525af1815246f5ba802cca18cc2be750f275e99e7301",
+  "mn-epa-water-2026-12-v2": "58cea98a14ff5a75e90a1607980e25f4b58b7af38fe3d879891d98d8e50a368a",
+  "mo-epa-water-2026-12-v2": "76d6f998a542970953563f6d7bf250c9c7815f2ff030082764475666b578af28",
+  "mp-epa-water-2026-12-v2": "6acc503c96804bcc6c17cee62fa5372fc0a8c8441f7507f03ae9d01a79399488",
+  "ms-epa-water-2026-12-v2": "144910d7e72c617549fc25dcc9375e8667abfd46adf2f1ba1e32ec00a1f9d657",
+  "mt-epa-water-2026-12-v2": "96e2ac40cdc8f2ece73d05429f74d32f8ccfcea9f6daea846adb50a0e0659820",
+  "nc-epa-water-2026-12-v2": "28c368b3d43e95d6c200df688d782681f9a28bb3924f9afb8767ba2c9855a89d",
+  "nd-epa-water-2026-12-v2": "d81708991cd8db70fdfc0a4827c1efc333d86ec2bfa61105a7e016f675cd06ad",
+  "ne-epa-water-2026-12-v2": "46e1edfe97f5cbe9c0068233da985e229ce8e187a61ec633a151e74135c100c7",
+  "nh-epa-water-2026-12-v2": "88a3ff12774ece5aab88d29ced345abd4823b9d8771488bab2cc1672b32c8883",
+  "nj-epa-water-2026-12-v2": "75f282f76c380e7dbea9e770d3235b37d5210c0b977bee5584a150b2c37f0ccd",
+  "nm-epa-water-2026-12-v2": "28d6ee02f924642973d6211cf139a46dc6ebd7eefb5a8a843f3d22ea0cc8dafc",
+  "nn-epa-water-2026-12-v2": "9b4a42592254ea53f516032600713b476c16f41702e651e3a07e4d7a8c926110",
+  "nv-epa-water-2026-12-v2": "7e595adda4b4e5f51143f3f5500848e58db5c2fde73612b228a6960642616379",
+  "ny-epa-water-2026-12-v2": "95157e78b1f87b32616ddfe3fcd8bce1e22c294de496b6480c57a99d162f546e",
+  "oh-epa-water-2026-12-v2": "688d4778a3570918235e08dc9e2aa965474f44c07fed6fa985032a3e2c6873e6",
+  "ok-epa-water-2026-12-v2": "02be972a7ad2740cb3197e665653ca9b5cef3b80a01951bcb62ee527a4ba938b",
+  "or-epa-water-2026-12-v2": "80ca5126ef7c7184cd4cdf82f7187931e86515a644d1c6ce778f74f26eda8170",
+  "pa-epa-water-2026-12-v2": "7e3c2d43d861a6611539816fa1c04f102fcfa38404f9268ba5ed8d942b8347ef",
+  "pr-epa-water-2026-12-v2": "c3632befe81cde7ab9ef22203ba85cffae6bc751a912c645787f4c8f83825813",
+  "ri-epa-water-2026-12-v2": "859ac9fb026d777f7f5fc75afead808069df4c4d061bd60c30fd7bca0eb6f354",
+  "sc-epa-water-2026-12-v2": "11bae1b8b024540835a7bbe39a234e3902b3eb5a0dfdf322f67afe071c69628d",
+  "sd-epa-water-2026-12-v2": "19bbbcafb850f3b7c902e213d1536cf2a3b181bca3881c0025ec6f17dd2618ae",
+  "tn-epa-water-2026-12-v2": "ab982b9b2363a80d9f98e09da13489e5d77c49e244ca45e067deffe0408201ab",
+  "tx-epa-water-2026-12-v2": "4da85452e9ae2125a0358bb7a7d447557a7f9489afedf95e5c0ae8c5ec1f9299",
+  "ut-epa-water-2026-12-v2": "a63cb12aa2a96f742119377a1eaa84daade0498320a7353e5b9f3a8ce04e457d",
+  "va-epa-water-2026-12-v2": "200480c35c7fd70accde434f16b0fc7cf83a24c9ae13699cb7358b1ff610d22e",
+  "vi-epa-water-2026-12-v2": "e2567def701ce6a70758b203e93eff3070e193c4d66730606a8e23532d342039",
+  "vt-epa-water-2026-12-v2": "87b51ac2d1dc48072c7fd89a8df6f4b4662c6b47d527b903977ffd730241429d",
+  "wi-epa-water-2026-12-v2": "3b29749095b33f41dcca8010e592281626b13f90dbb0fde97e739ba30c2b0b77",
+  "wv-epa-water-2026-12-v2": "6cd330ab4e3d74ff6aebcf5a4a3023ec1145e916b46dbdeae68091337a7c1d79",
+  "wy-epa-water-2026-12-v2": "ef8a88b62d75d56d7cceda07ed99b48187ca4d296035831fe62503a159ebb399",
+  "us-epa-water-2026-12-v2": "63880e3d4af4d1683fbaf2607feb1fc26e7c88eb30974c0ef32b2a5510df731d"
  }
 }
