@@ -12,6 +12,10 @@
    "bytes": 68734,
    "sha256": "75581cb8a271b8e43cc4d8f467009eb155d75a61094c95a223172fd2ca6df7de"
   },
+  "CASE_FACILITIES_WA_UNLISTED.csv": {
+   "bytes": 488,
+   "sha256": "ecb70d968b96010ca0a093a9fe6fa4ad9d105fad33932a3e65a5839ef02a6785"
+  },
   "CASE_MILESTONES_WA.csv": {
    "bytes": 74746,
    "sha256": "ba2c5d3ff3e416ec8bfe238c9da38a6a84733f8b17a1a7a12758dceb601018ad"
@@ -28,13 +32,29 @@
    "bytes": 795483,
    "sha256": "2f7de6c451fea25e753e54dfe4449e9733c8242457f382551e00ae4e6eb205ee"
   },
+  "SDWA_GEOGRAPHIC_AREAS_WA_UNLISTED.csv": {
+   "bytes": 4016,
+   "sha256": "05a792056236bc434f3c7bff3c1348b30cf7a02cd139a840681f6b83ed4eaa77"
+  },
   "SDWA_PN_VIOLATION_ASSOC_WA.csv": {
    "bytes": 12742,
    "sha256": "f769f2833d5de73ddf49e4ed1063578d5b42df231bf12e53e20306d9a0460096"
   },
+  "SDWA_PN_VIOLATION_ASSOC_WA_UNLISTED.csv": {
+   "bytes": 811,
+   "sha256": "7d39cf0cce1bae651f36d9b0df3b53655a7df2cd3f671421dd928da66214f1f1"
+  },
   "SDWA_PUB_WATER_SYSTEMS_WA.csv": {
    "bytes": 2983871,
    "sha256": "f77b0c055623e5c5d3f56850e62f37476336992d36892ed5c33fa14994d42dea"
+  },
+  "SDWA_PUB_WATER_SYSTEMS_WA_UNLISTED.csv": {
+   "bytes": 16935,
+   "sha256": "8f30cd4062cf120cd59833c927ee3e77861d08ca2238cd1ea52700c20b2b0ebc"
+  },
+  "SDWA_REF_ANSI_AREAS_WA.csv": {
+   "bytes": 1083,
+   "sha256": "7e4ac031958ffb0bfbe1ec9806c5458cb7796727c14b530af98cace76d435a37"
   },
   "SDWA_REF_CODE_VALUES.csv": {
    "bytes": 125792,
@@ -48,9 +68,21 @@
    "bytes": 506990,
    "sha256": "fa4cc41e1aa3a6cb1a4d1213664fac6b8669f012209b6f837b297d20cd1d0dd2"
   },
+  "SDWA_SYSTEM_SEARCH_IDS_WA_UNLISTED.csv": {
+   "bytes": 2500,
+   "sha256": "01054b4096fe0f687e1b75cb4152968f9fb7a60c95a2341259d0810c65734d09"
+  },
   "SDWA_VIOLATIONS_ENFORCEMENT_WA.csv": {
    "bytes": 110768832,
    "sha256": "f63c5e54004aa408e8f4d9010121a78a27ded251a9be6f11cb776af2e9e17af2"
+  },
+  "SDWA_VIOLATIONS_ENFORCEMENT_WA_UNLISTED.csv": {
+   "bytes": 659802,
+   "sha256": "f9b0112b7cd89adfc8e42fecc6d15fe28d78e3939bcf9b612a248c0ca66d8fee"
+  },
+  "UNLISTED_EXTRACT_MANIFEST.json": {
+   "bytes": 3651,
+   "sha256": "9325f540f240c8977455bbda33ef9589e25d2c312f2ae094ba7d58aa4bfc768d"
   }
  },
  "permits_as_of": "2026-12-20",
@@ -1907,6 +1939,612 @@
    "10-2019-0021": "EPA Region 10 Issued a Unilateral Administrative Compliance Order to a federally owned and operated drinking water system that is in Indian Country for violations of the Safe Drinking Water Act and the National Primary Drinking Water Regulations. The drinking water system of the Fort Simcoe Job Corps Center is located on the Yakama Nation reservation. The system failed to correct significant deficiencies pertaining to the system, did not conduct required monitoring for nitrate, and did not sample at the correct locations for nitrate and coliform.  ",
    "10-2023-0023": "On February 16, 2023, EPA Region 10 issued an administrative order on consent to the Spokane Tribe of Indians to resolve noncompliance with the National Primary Drinking Water Regulations\r\n(''NPDWRs ) at the Ford-Newhouse Lane, Martha Boardman, McCoy Lake, Reservation Road, and Wellpinit community water systems in Wellpinit, WA. The Spokane Tribe of Indians failed to obtain a certified water operator for the five community water systems. Operator certification is an important step in promoting SDWA compliance. It establishes minimum professional standards for the operation and maintenance of public water systems. To return to compliance, the Respondent has agreed to certify at least one water operator by December 31, 2023. The estimated cost of implementing this injunctive relief is $300. All five community water systems are areas with environmental justice concerns. \r\n",
    "10-2026-0048": "On December 30, 2025, Region 10 issued an UAO under Section 1414 of SDWA. The UAOs require the Systems to develop and submit a Lead Service Line Inventory; notify customers served by lead, galvanized, or unknown service lines; and make the Lead Service Line Inventory publicly available. The State of Washington provided the Systems with compliance assistance prior to referring them to the EPA for enforcement action. The EPA, rather than the State of Washington, took this action because Washington has not applied for primary authority to enforce the Lead and Copper Rule Improvements.\r\n"
+  },
+  "D12_code_words": {
+   "rule": {
+    "111": "Revised Total Coliform Rule",
+    "350": "Lead and Copper Rule"
+   },
+   "violation": {
+    "2D": "Treatment Technique Startup Procedures (RTCR)",
+    "57": "OCCT/SOWT Study/Recommendation"
+   }
+  },
+  "D12_not_listed_as_serving_the_state": {
+   "active_health_based_by_status": {
+    "Archived": 3,
+    "Resolved": 20,
+    "Unaddressed": 2
+   },
+   "active_unaddressed": [
+    {
+     "basis": "tribe code",
+     "federal_cases_on_that_registry_id": 0,
+     "linked_enforcement_actions": 0,
+     "name": "FORT OKANOGAN INTERPRETIVE CENTER",
+     "owner_type": "N",
+     "period_begin": "2026-05-02",
+     "population_estimate": 50,
+     "public_notice_violation_linked": false,
+     "pwsid": "105338101",
+     "registry_id": "110050974406",
+     "rule_code": "111",
+     "violation_code": "2D",
+     "violation_id": "26"
+    },
+    {
+     "basis": "tribe code",
+     "federal_cases_on_that_registry_id": 0,
+     "linked_enforcement_actions": 0,
+     "name": "VOSPER PLACE SUBDIVISION",
+     "owner_type": "N",
+     "period_begin": "2026-04-01",
+     "population_estimate": 68,
+     "public_notice_violation_linked": true,
+     "pwsid": "105338111",
+     "registry_id": "110063338151",
+     "rule_code": "350",
+     "violation_code": "57",
+     "violation_id": "26"
+    }
+   ],
+   "another_state_listed": {
+    "105300112": [
+     "ID"
+    ]
+   },
+   "by_activity": {
+    "A": 11,
+    "I": 35,
+    "N": 4
+   },
+   "id_prefix": "1053",
+   "listed_systems": [
+    [
+     "105300004",
+     "Disautel",
+     "I",
+     "N",
+     "101",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300005",
+     "Inchelium Townsite",
+     "I",
+     "N",
+     "101",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300023",
+     "Kamilche/Tribal Housing",
+     "I",
+     "N",
+     "121",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300024",
+     "GEORGEVILLE",
+     "A",
+     "N",
+     "124",
+     "",
+     "039",
+     "tribe code"
+    ],
+    [
+     "105300035",
+     "Inchelium Sub-Agency",
+     "I",
+     "N",
+     "101",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300037",
+     "Sherwood Mine",
+     "I",
+     "N",
+     "",
+     "",
+     "065",
+     "ID number only"
+    ],
+    [
+     "105300038",
+     "Twin Lakes Youth Camp",
+     "I",
+     "N",
+     "",
+     "",
+     "019;047",
+     "ID number only"
+    ],
+    [
+     "105300039",
+     "Makah-AFS Base & Housing",
+     "I",
+     "N",
+     "",
+     "",
+     "009",
+     "ID number only"
+    ],
+    [
+     "105300040",
+     "Makah-AFS Peak WTP",
+     "I",
+     "N",
+     "",
+     "",
+     "009",
+     "ID number only"
+    ],
+    [
+     "105300041",
+     "Makah-Trailer Court",
+     "I",
+     "N",
+     "",
+     "",
+     "009",
+     "ID number only"
+    ],
+    [
+     "105300043",
+     "Camp Chaparral",
+     "I",
+     "N",
+     "",
+     "",
+     "077",
+     "ID number only"
+    ],
+    [
+     "105300046",
+     "WARM SPRINGS TREATMENT PLANT",
+     "I",
+     "N",
+     "",
+     "",
+     "031;065",
+     "ID number only"
+    ],
+    [
+     "105300049",
+     "PORT GAMBLE-LOWER-CWS",
+     "I",
+     "N",
+     "",
+     "",
+     "035",
+     "ID number only"
+    ],
+    [
+     "105300056",
+     "Squaxin Island Tribal Center",
+     "I",
+     "N",
+     "",
+     "",
+     "045",
+     "ID number only"
+    ],
+    [
+     "105300057",
+     "Courville",
+     "I",
+     "N",
+     "",
+     "",
+     "033",
+     "ID number only"
+    ],
+    [
+     "105300082",
+     "Waconi",
+     "I",
+     "N",
+     "",
+     "",
+     "077",
+     "ID number only"
+    ],
+    [
+     "105300093",
+     "Roy Hull",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300097",
+     "Little Creek Casino/Trading Post",
+     "I",
+     "N",
+     "121",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300099",
+     "White Swan (INACTIVE)",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300101",
+     "Squaxin Island KamilcheTrading Post",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300107",
+     "Rebecca Lake",
+     "I",
+     "N",
+     "101",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300110",
+     "CIPV",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300112",
+     "LONGSHORE DRIVE INN",
+     "N",
+     "N",
+     "120",
+     "ID",
+     "045",
+     "tribe code"
+    ],
+    [
+     "105300114",
+     "Coyote Coffee  Drive Thru",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300118",
+     "Swinomish North Satelite",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300124",
+     "Eagle Tree RV",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300125",
+     "Qui/Nai/Elt Village, Moclips Est.",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300128",
+     "Lucky Dog Casino",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300132",
+     "Quinault  Fish Hatchery",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300136",
+     "St. Mary's Center",
+     "I",
+     "N",
+     "132",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300137",
+     "Makah-National Fish Hatchery",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300138",
+     "Meteor HUD CWS",
+     "I",
+     "N",
+     "101",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300143",
+     "Kiles Korner Market",
+     "I",
+     "N",
+     "124",
+     "",
+     "",
+     "tribe code"
+    ],
+    [
+     "105300145",
+     "Hood Canal School Dist. 404",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105300150",
+     "MISSION HIGHLANDS",
+     "N",
+     "N",
+     "123",
+     "",
+     "061",
+     "tribe code"
+    ],
+    [
+     "105300153",
+     "LEGENDS CASINO",
+     "A",
+     "N",
+     "124",
+     "",
+     "077",
+     "tribe code"
+    ],
+    [
+     "105300154",
+     "AGATE PASS BUSINESS PARK",
+     "N",
+     "N",
+     "",
+     "",
+     "035",
+     "ID number only"
+    ],
+    [
+     "105300155",
+     "TULARE ESTATES",
+     "A",
+     "N",
+     "123",
+     "",
+     "061",
+     "tribe code"
+    ],
+    [
+     "105300156",
+     "WELLPINIT SCHOOL",
+     "A",
+     "N",
+     "102",
+     "",
+     "065",
+     "tribe code"
+    ],
+    [
+     "105300157",
+     "SPOKO FUEL AIRWAY HEIGHTS",
+     "I",
+     "N",
+     "102",
+     "",
+     "063",
+     "tribe code"
+    ],
+    [
+     "105338101",
+     "FORT OKANOGAN INTERPRETIVE CENTER",
+     "A",
+     "N",
+     "101",
+     "",
+     "047",
+     "tribe code"
+    ],
+    [
+     "105338102",
+     "PARKER",
+     "A",
+     "N",
+     "124",
+     "",
+     "077",
+     "tribe code"
+    ],
+    [
+     "105338103",
+     "LIL' BROWN SMOKE SHACK",
+     "N",
+     "P",
+     "124",
+     "",
+     "077",
+     "tribe code"
+    ],
+    [
+     "105338104",
+     "SKOKOMISH PARK LOWER LOOP",
+     "A",
+     "N",
+     "120",
+     "",
+     "045",
+     "tribe code"
+    ],
+    [
+     "105338105",
+     "SKOKOMISH PARK UPPER LOOP",
+     "I",
+     "N",
+     "120",
+     "",
+     "045",
+     "tribe code"
+    ],
+    [
+     "105338111",
+     "VOSPER PLACE SUBDIVISION",
+     "A",
+     "N",
+     "105",
+     "",
+     "027",
+     "tribe code"
+    ],
+    [
+     "105338112",
+     "NORTH BONNEVILLE TFAS",
+     "A",
+     "F",
+     "",
+     "",
+     "059",
+     "ID number only"
+    ],
+    [
+     "105338113",
+     "COOKS IN-LIEU TFAS",
+     "A",
+     "F",
+     "",
+     "",
+     "059",
+     "ID number only"
+    ],
+    [
+     "105388891",
+     "TEST PUBLIC WATER SYSTEM",
+     "I",
+     "N",
+     "",
+     "",
+     "",
+     "ID number only"
+    ],
+    [
+     "105388893",
+     "KAYS H2A",
+     "A",
+     "P",
+     "124",
+     "",
+     "077",
+     "tribe code"
+    ]
+   ],
+   "listed_systems_columns": [
+    "PWSID",
+    "PWS_NAME",
+    "PWS_ACTIVITY_CODE",
+    "OWNER_TYPE_CODE",
+    "TRIBAL_CODE",
+    "STATE_SERVED",
+    "county code (ANSI)",
+    "tied by"
+   ],
+   "state_served_blank": 49,
+   "systems": 50,
+   "systems_with_that_id_prefix_by_state_listed": {
+    "ID": 1,
+    "WA": 143
+   },
+   "tied_by_id_number_only": {
+    "active": 2,
+    "by_activity": {
+     "A": 2,
+     "I": 24,
+     "N": 1
+    },
+    "systems": 27
+   },
+   "tied_by_tribe_code": {
+    "active": 9,
+    "by_activity": {
+     "A": 9,
+     "I": 11,
+     "N": 3
+    },
+    "systems": 23
+   }
+  },
+  "D12_tribe_code_words": {
+   "101": "Confederated Tribes of the Colville Reservation,Washington",
+   "102": "Spokane Tribe of the Spokane Reservation,Washington",
+   "105": "Confederate Tribes of the Chehalis Reservation, Washington",
+   "120": "Skokomish Indian Tribe of the Skokomish Reservation, Washington",
+   "121": "Squaxin Island Tribe of the Squaxin Island Reservation, Washington",
+   "123": "Tulalip Tribes of the Tulalip Reservation, Washington",
+   "124": "Confederated Tribes and Bands of the Yakama Nation, Washington",
+   "132": "Cowlitz Indian Tribe, Washington"
   },
   "P01_current_by_type": {
    "APR": 129,

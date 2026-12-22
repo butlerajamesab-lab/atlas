@@ -7,7 +7,9 @@ What it writes, for one bundle and one edition:
   <ST>-pharmacy-lane-readable-DRAFT-<v>-<edition>.pdf
       cover (what this is, in short, edition) -> the sealed synopsis without its codes -> how to read this ->
       reports 01 to 04 (each finding on its own page) -> Appendix C, owner and control roles by official ID ->
-      Appendix D, DEA ARCOS grams by 3-digit ZIP.
+      Appendix D, DEA ARCOS grams by 3-digit ZIP -> Appendix E (0.2.0), the roles at this state's facilities held by
+      prescribers whose Part D record is under another state, in facility ID order, the two states side by side.
+      Appendix E prints only for a bundle built from the prescriber spine release; an earlier bundle gets none.
   <ST>-pharmacy-lane-inspectors-words-DRAFT-<v>-<edition>-part<k>-of-<n>.pdf
       every inspector statement the bundle carries, printed exactly as carried: Appendix A, CMS's own statement text
       for each nursing-home drug citation; Appendix A2 (WA only), the DSHS copies of the reports the lane read;
@@ -21,6 +23,10 @@ lane read wholly or partly by OCR (records_spine visibility admin, reason ocr_on
 the public edition and its count and reason print where it would be. CMS's own statement text is published by CMS and
 prints in every edition. A statement held by the lane's name screen prints in no edition. A bundle with no admin
 item has one edition, public; asking for its admin edition is refused.
+0.2.0 also reads the bundle's own explorer index (data/slim_index.json, when the bundle has one): a finding the index
+marks admin (reason single_record: it rests on one record) is held from the public edition like any admin finding,
+its lines replaced by the usual note. The official record it rests on still prints in both editions. Of the 53
+state bundles of 2026-12-22 this applies to one finding, in Hawaii.
 
 Usage: python3 -I render_us_pharmacy_readable.py <bundle_dir> <out_dir> public|admin [words_budget_chars]
 The bundle is not changed; its seal prints on every cover and in every footer. Needs node with the playwright package.
@@ -28,7 +34,7 @@ The bundle is not changed; its seal prints on every cover and in every footer. N
 import datetime as _dt
 import hashlib, html, json, os, re, subprocess, sys
 
-RENDERER_VERSION = '0.1.0'
+RENDERER_VERSION = '0.2.0'
 B, OUTD, EDITION = sys.argv[1], sys.argv[2], sys.argv[3]
 BUDGET = int(sys.argv[4]) if len(sys.argv) > 4 else 6_000_000
 assert EDITION in ('public', 'admin'), EDITION
@@ -52,6 +58,10 @@ NM = STATE_NAMES[ST]
 ADJ = NM[4:] if NM.startswith('the ') else NM
 ADMIN_Q = {q['quote_id'] for q in quotes if q.get('visibility') == 'admin'}
 ADMIN_F = {f['finding_id'] for f in finds if f.get('visibility') == 'admin'}
+SINGLE_F = set()
+if os.path.exists(os.path.join(B, 'data', 'slim_index.json')):
+    SINGLE_F = {f['finding_id'] for f in J('data/slim_index.json').get('findings', []) if f.get('visibility') == 'admin'} - ADMIN_F
+    ADMIN_F |= SINGLE_F
 ADMIN_R = {r['record_id']: r.get('visibility_reason') for r in spine if r.get('visibility') == 'admin'}
 if EDITION == 'admin' and not (ADMIN_Q or ADMIN_F or ADMIN_R):
     sys.exit(f'{NAME} has no admin item, so it has one edition (public); no admin edition is made')
@@ -230,6 +240,13 @@ if WA:
         ed_note = (f"<p class='edition'><b>Admin and agency edition.</b> This edition also prints the {len(d_adm)} passages from the DSHS copies read wholly or partly by "
                    "OCR, each labeled with how it was read. OCR text can't be checked word for word against a text layer; treat each as a lead to check against the "
                    "scanned page it names, or against CMS's own statement text, which prints in both editions. Everything else in the record is the same in both editions.</p>")
+elif SINGLE_F:
+    n_ = pl(len(SINGLE_F), 'finding rests', 'findings rest')
+    ed_note = ((f"<p class='edition'><b>Public edition.</b> {n_} on a single record, so the lines that state it are left out here and their places are marked. The record "
+                "itself is CMS's own and prints in both editions, with CMS's statement text in the companion volumes. The lines are kept in the admin and agency edition. "
+                "Everything else is the same in both editions.</p>") if EDITION == 'public' else
+               (f"<p class='edition'><b>Admin and agency edition.</b> This edition also prints the lines for {pl(len(SINGLE_F), 'finding that rests', 'findings that rest')} on a single "
+                "record. One record is one piece of evidence: treat the finding as a lead to check against the record it names. Everything else is the same in both editions.</p>"))
 else:
     ed_note = ("<p class='edition'><b>One edition.</b> Every item in this bundle prints here: CMS publishes the statement text itself, and no item rests on a single "
                "piece of evidence. " + (f"{pl(len(c_held) + h_held, 'statement is', 'statements are')} held by the lane's name screen and print in no edition; "
@@ -417,6 +434,42 @@ for r in zs:
              + f"<td><span class='tok'>[R:{r['record_id'][:12]}]</span></td></tr>")
 w.append('</table>')
 parts.append('\n'.join(w))
+
+# Appendix E (0.2.0): roles at this state's facilities held by prescribers whose Part D record is under another state.
+# Facility ID order, then NPI, then role code: never by count. Two states side by side, each named by its file.
+# Printed only for a bundle that names the prescriber spine release it was built from. An earlier bundle (WA v3, another state's
+# v1) has neither stream; that is "not in this bundle", never "no roles", so no appendix and no statement is made for it.
+HAS_SPINE = bool(man.get('prescriber_spine_release'))
+sroles = stream('prescriber_owner_role_by_facility_state')
+npop = len(stream('cms_facility_enrollment'))
+xs_ = sorted((r for r in sroles if r['fields']['prescriber_part_d_state_2024'] != ST),
+             key=lambda r: (r['fields']['facility_entity_id'], r['fields']['prescriber_npi'], r['fields']['role_code'], r['record_id']))
+w = [f"<h1>Appendix E. Roles at {html.escape(ADJ)} facilities held by prescribers whose Part D record is under another state</h1>"]
+if sroles:
+    w.append(f"<p class='note'>{pl(len({r['fields']['prescriber_npi'] for r in sroles}), 'Part D prescriber holds', 'Part D prescribers hold')} {pl(len(sroles), 'owner or control role', 'owner or control roles')} at "
+             f"{pl(len({r['fields']['facility_entity_id'] for r in sroles}), 'facility', 'facilities')} enrolled in {html.escape(NM)}, of {pl(npop, 'facility', 'facilities')} enrolled there in CMS's hospital, "
+             "skilled nursing, home health, hospice, FQHC and rural health clinic Enrollments files. Each is matched by official ID: the owner's PAC ID in the CMS owner file is the PECOS "
+             "associate control ID of the prescriber's NPI. A name alone never makes a match.</p>")
+else:
+    w.append(f"<p class='note'>No Part D prescriber holds an owner or control role, by official ID, at any of the {pl(npop, 'facility', 'facilities')} enrolled in {html.escape(NM)} in CMS's six Enrollments files.</p>")
+if xs_:
+    w.append(f"<p class='note'>This appendix prints the {pl(len(xs_), 'role', 'roles')} of the {pl(len({r['fields']['prescriber_npi'] for r in xs_}), 'prescriber', 'prescribers')} whose Part D record is under another state "
+             f"or code, in facility ID order. The roles of prescribers whose Part D record is under {html.escape(ST)} are in Appendix C. Two states stand side by side on each line: the state CMS's Part D file "
+             "prints for the prescriber (2024 claims) and the state CMS's Enrollments file prints for the facility (2026). The two files have different dates, and neither says why the states differ. "
+             "A role is a listed position of ownership or control. It is not a finding about the person, and it doesn't show care given at the facility.</p>")
+    w.append('<table><tr><th>Facility ID</th><th>Facility (as CMS lists it), city</th><th>Owner file</th><th>NPI</th><th>Prescriber (Part D)</th><th>Specialty</th><th>Part D state 2024</th>'
+             '<th>Facility state</th><th>Role as CMS gives it</th><th>Since</th><th>Record</th></tr>')
+    for r in xs_:
+        f = r['fields']
+        w.append(f"<tr><td>{html.escape(f['facility_entity_id'])}</td><td>{html.escape(f['facility_name_as_published'])}, {html.escape(f['facility_city'])}</td><td>{html.escape(f['owner_file'])}</td>"
+                 f"<td>{html.escape(f['prescriber_npi'])}</td><td>{html.escape(f['prescriber_name'])}</td><td>{html.escape(f['prescriber_type'])}</td><td>{html.escape(f['prescriber_part_d_state_2024'])}</td>"
+                 f"<td>{html.escape(f['facility_enrollment_state'])}</td><td>{html.escape(f['role_text'])}</td><td>{html.escape(f['association_date'])}</td>"
+                 f"<td><span class='tok'>[R:{r['record_id'][:12]}]</span></td></tr>")
+    w.append('</table>')
+elif sroles:
+    w.append(f"<p class='note'>Every one of those roles is held by a prescriber whose Part D record is under {html.escape(ST)}; they are printed in Appendix C.</p>")
+if HAS_SPINE:
+    parts.append('\n'.join(w))
 
 JS = """const { chromium } = require('playwright');
 (async () => { const [hp, out, footer] = process.argv.slice(1);

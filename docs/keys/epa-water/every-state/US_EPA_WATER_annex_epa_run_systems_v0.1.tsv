@@ -1,0 +1,1752 @@
+jurisdiction	group	PWSID	PWS_ACTIVITY_CODE	tied_by
+AK	epa_listed	100211202	A	state served
+AK	epa_tied	050294207	I	ID number only
+AK	epa_tied	100211203	I	ID number only
+AK	epa_tied	100211204	I	ID number only
+AL	epa_tied	010109001	I	ID number only
+AL	epa_tied	040000002	A	tribe code
+AL	epa_tied	040000003	I	tribe code
+AL	epa_tied	040000004	N	tribe code
+AL	epa_tied	040000005	N	tribe code
+AR	epa_tied	010502001	I	ID number only
+AR	epa_tied	050593101	I	ID number only
+AR	epa_tied	050593102	I	ID number only
+AR	epa_tied	050593103	I	ID number only
+AR	epa_tied	050593104	I	ID number only
+AR	epa_tied	050593201	N	ID number only
+AR	epa_tied	050593301	I	ID number only
+AR	epa_tied	050593302	I	ID number only
+AR	epa_tied	050593501	I	ID number only
+AR	epa_tied	050593502	I	ID number only
+AR	epa_tied	050593503	I	ID number only
+AR	epa_tied	050593505	I	ID number only
+AR	epa_tied	050593506	I	ID number only
+AR	epa_tied	050593507	I	ID number only
+AR	epa_tied	050593508	I	ID number only
+AR	epa_tied	050593510	I	ID number only
+AR	epa_tied	050593511	I	ID number only
+AR	epa_tied	050593601	I	ID number only
+AR	epa_tied	050593602	I	ID number only
+AR	epa_tied	050593603	I	ID number only
+AR	epa_tied	050593605	I	ID number only
+AR	epa_tied	050593606	I	ID number only
+AR	epa_tied	050593607	I	ID number only
+AR	epa_tied	050593608	I	ID number only
+AR	epa_tied	050593701	I	ID number only
+AR	epa_tied	050594001	I	ID number only
+AR	epa_tied	050594002	I	ID number only
+AR	epa_tied	050594005	I	ID number only
+AR	epa_tied	050594006	I	ID number only
+AR	epa_tied	050594007	I	ID number only
+AR	epa_tied	050594008	I	ID number only
+AR	epa_tied	050594009	I	ID number only
+AR	epa_tied	050594010	I	ID number only
+AR	epa_tied	050594101	I	ID number only
+AR	epa_tied	050594201	I	ID number only
+AR	epa_tied	050594202	I	ID number only
+AR	epa_tied	050594203	I	ID number only
+AR	epa_tied	050594206	I	ID number only
+AR	epa_tied	050594207	I	ID number only
+AR	epa_tied	050594209	N	ID number only
+AR	epa_tied	050594213	I	ID number only
+AR	epa_tied	050594215	I	ID number only
+AR	epa_tied	050594216	I	ID number only
+AR	epa_tied	050594217	I	ID number only
+AR	epa_tied	050594219	I	ID number only
+AR	epa_tied	050594306	I	ID number only
+AR	epa_tied	050594307	I	ID number only
+AR	epa_tied	050594401	I	ID number only
+AR	epa_tied	050594402	I	ID number only
+AR	epa_tied	050594403	I	ID number only
+AR	epa_tied	050594404	I	ID number only
+AR	epa_tied	050594501	I	ID number only
+AR	epa_tied	050594502	I	ID number only
+AR	epa_tied	050594505	I	ID number only
+AR	epa_tied	050594601	I	ID number only
+AR	epa_tied	050594603	I	ID number only
+AR	epa_tied	050594701	I	ID number only
+AR	epa_tied	050594702	I	ID number only
+AR	epa_tied	050594705	I	ID number only
+AR	epa_tied	050594707	I	ID number only
+AR	epa_tied	050594708	I	ID number only
+AR	epa_tied	050594710	I	ID number only
+AR	epa_tied	050594801	I	ID number only
+AR	epa_tied	050595001	I	ID number only
+AR	epa_tied	050595002	I	ID number only
+AR	epa_tied	050595004	I	ID number only
+AR	epa_tied	050595006	N	ID number only
+AR	epa_tied	050595007	I	ID number only
+AR	epa_tied	050595008	I	ID number only
+AR	epa_tied	050595009	I	ID number only
+AR	epa_tied	050595101	I	ID number only
+AR	epa_tied	050595202	I	ID number only
+AR	epa_tied	050595203	I	ID number only
+AR	epa_tied	050595204	I	ID number only
+AR	epa_tied	050595206	I	ID number only
+AR	epa_tied	050595301	I	ID number only
+AR	epa_tied	050595302	I	ID number only
+AR	epa_tied	050595303	I	ID number only
+AR	epa_tied	050595304	I	ID number only
+AR	epa_tied	050595306	I	ID number only
+AR	epa_tied	050595403	I	ID number only
+AR	epa_tied	050595505	I	ID number only
+AR	epa_tied	050595506	I	ID number only
+AR	epa_tied	050595507	I	ID number only
+AR	epa_tied	050595508	I	ID number only
+AR	epa_tied	050595509	I	ID number only
+AR	epa_tied	050595510	I	ID number only
+AR	epa_tied	050595511	I	ID number only
+AR	epa_tied	050595701	I	ID number only
+AR	epa_tied	050595703	I	ID number only
+AR	epa_tied	050595704	I	ID number only
+AR	epa_tied	050595705	I	ID number only
+AR	epa_tied	050595901	I	ID number only
+AR	epa_tied	050595904	I	ID number only
+AR	epa_tied	050595906	I	ID number only
+AR	epa_tied	050595909	I	ID number only
+AR	epa_tied	050595910	I	ID number only
+AR	epa_tied	050595912	I	ID number only
+AR	epa_tied	050595913	I	ID number only
+AR	epa_tied	050595914	I	ID number only
+AR	epa_tied	050595915	I	ID number only
+AR	epa_tied	050595916	I	ID number only
+AR	epa_tied	050595918	I	ID number only
+AR	epa_tied	090500066	I	ID number only
+AR	epa_tied	090500069	I	ID number only
+AR	epa_tied	090500070	I	ID number only
+AZ	epa_listed	090400001	A	state served
+AZ	epa_listed	090400002	I	state served
+AZ	epa_listed	090400003	A	state served
+AZ	epa_listed	090400004	A	state served
+AZ	epa_listed	090400005	A	state served
+AZ	epa_listed	090400006	A	state served
+AZ	epa_listed	090400008	A	state served
+AZ	epa_listed	090400013	I	state served
+AZ	epa_listed	090400016	A	state served
+AZ	epa_listed	090400018	A	state served
+AZ	epa_listed	090400019	A	state served
+AZ	epa_listed	090400020	A	state served
+AZ	epa_listed	090400022	I	state served
+AZ	epa_listed	090400023	I	state served
+AZ	epa_listed	090400026	I	state served
+AZ	epa_listed	090400027	A	state served
+AZ	epa_listed	090400028	I	state served
+AZ	epa_listed	090400029	A	state served
+AZ	epa_listed	090400030	A	state served
+AZ	epa_listed	090400032	A	state served
+AZ	epa_listed	090400034	I	state served
+AZ	epa_listed	090400035	A	state served
+AZ	epa_listed	090400036	A	state served
+AZ	epa_listed	090400037	A	state served
+AZ	epa_listed	090400038	A	state served
+AZ	epa_listed	090400040	A	state served
+AZ	epa_listed	090400041	A	state served
+AZ	epa_listed	090400042	A	state served
+AZ	epa_listed	090400047	A	state served
+AZ	epa_listed	090400053	I	state served
+AZ	epa_listed	090400054	A	state served
+AZ	epa_listed	090400058	A	state served
+AZ	epa_listed	090400063	A	state served
+AZ	epa_listed	090400090	A	state served
+AZ	epa_listed	090400092	A	state served
+AZ	epa_listed	090400093	I	state served
+AZ	epa_listed	090400095	I	state served
+AZ	epa_listed	090400096	A	state served
+AZ	epa_listed	090400100	I	state served
+AZ	epa_listed	090400102	A	state served
+AZ	epa_listed	090400103	A	state served
+AZ	epa_listed	090400104	A	state served
+AZ	epa_listed	090400105	A	state served
+AZ	epa_listed	090400106	A	state served
+AZ	epa_listed	090400107	A	state served
+AZ	epa_listed	090400108	A	state served
+AZ	epa_listed	090400109	A	state served
+AZ	epa_listed	090400110	A	state served
+AZ	epa_listed	090400116	A	state served
+AZ	epa_listed	090400118	A	state served
+AZ	epa_listed	090400119	A	state served
+AZ	epa_listed	090400120	I	state served
+AZ	epa_listed	090400124	I	state served
+AZ	epa_listed	090400206	I	state served
+AZ	epa_listed	090400207	I	state served
+AZ	epa_listed	090400208	I	state served
+AZ	epa_listed	090400209	I	state served
+AZ	epa_listed	090400217	A	state served
+AZ	epa_listed	090400218	A	state served
+AZ	epa_listed	090400220	A	state served
+AZ	epa_listed	090400226	A	state served
+AZ	epa_listed	090400227	A	state served
+AZ	epa_listed	090400228	A	state served
+AZ	epa_listed	090400231	A	state served
+AZ	epa_listed	090400232	I	state served
+AZ	epa_listed	090400233	A	state served
+AZ	epa_listed	090400243	A	state served
+AZ	epa_listed	090400244	A	state served
+AZ	epa_listed	090400249	I	state served
+AZ	epa_listed	090400259	A	state served
+AZ	epa_listed	090400260	A	state served
+AZ	epa_listed	090400267	I	state served
+AZ	epa_listed	090400274	A	state served
+AZ	epa_listed	090400276	A	state served
+AZ	epa_listed	090400277	A	state served
+AZ	epa_listed	090400316	A	state served
+AZ	epa_listed	090400320	I	state served
+AZ	epa_listed	090400345	A	state served
+AZ	epa_listed	090400346	A	state served
+AZ	epa_listed	090400378	A	state served
+AZ	epa_listed	090400382	I	state served
+AZ	epa_listed	090400393	A	state served
+AZ	epa_listed	090400394	A	state served
+AZ	epa_listed	090400395	A	state served
+AZ	epa_listed	090400400	I	state served
+AZ	epa_listed	090400402	I	state served
+AZ	epa_listed	090400683	I	state served
+AZ	epa_listed	090400684	I	state served
+AZ	epa_listed	090400686	I	state served
+AZ	epa_listed	090400687	A	state served
+AZ	epa_listed	090400688	I	state served
+AZ	epa_listed	090400690	I	state served
+AZ	epa_listed	090400691	A	state served
+AZ	epa_listed	090400692	A	state served
+AZ	epa_listed	090400700	A	state served
+AZ	epa_listed	090400701	A	state served
+AZ	epa_listed	090400707	A	state served
+AZ	epa_listed	090400708	A	state served
+AZ	epa_listed	090401323	A	state served
+AZ	epa_listed	090402015	I	state served
+AZ	epa_listed	090403008	I	state served
+AZ	epa_listed	090403009	I	state served
+AZ	epa_listed	090403010	I	state served
+AZ	epa_listed	090403011	I	state served
+AZ	epa_listed	090403051	I	state served
+AZ	epa_listed	090408027	A	state served
+AZ	epa_listed	093500331	I	state served
+AZ	epa_tied	090400007	I	ID number only
+AZ	epa_tied	090400009	I	tribe code
+AZ	epa_tied	090400010	I	ID number only
+AZ	epa_tied	090400011	I	ID number only
+AZ	epa_tied	090400012	I	ID number only
+AZ	epa_tied	090400014	I	tribe code
+AZ	epa_tied	090400015	I	ID number only
+AZ	epa_tied	090400017	I	ID number only
+AZ	epa_tied	090400021	I	tribe code
+AZ	epa_tied	090400024	I	tribe code
+AZ	epa_tied	090400025	I	ID number only
+AZ	epa_tied	090400031	I	ID number only
+AZ	epa_tied	090400033	I	ID number only
+AZ	epa_tied	090400039	I	ID number only
+AZ	epa_tied	090400043	I	ID number only
+AZ	epa_tied	090400045	I	ID number only
+AZ	epa_tied	090400046	I	ID number only
+AZ	epa_tied	090400048	A	tribe code
+AZ	epa_tied	090400049	A	tribe code
+AZ	epa_tied	090400050	I	ID number only
+AZ	epa_tied	090400051	A	tribe code and ID number
+AZ	epa_tied	090400052	I	tribe code
+AZ	epa_tied	090400055	I	tribe code
+AZ	epa_tied	090400056	A	tribe code
+AZ	epa_tied	090400057	A	tribe code
+AZ	epa_tied	090400059	I	ID number only
+AZ	epa_tied	090400060	A	tribe code
+AZ	epa_tied	090400061	I	tribe code
+AZ	epa_tied	090400064	I	tribe code
+AZ	epa_tied	090400068	I	ID number only
+AZ	epa_tied	090400069	I	ID number only
+AZ	epa_tied	090400070	A	tribe code
+AZ	epa_tied	090400071	A	tribe code
+AZ	epa_tied	090400072	I	ID number only
+AZ	epa_tied	090400073	A	tribe code
+AZ	epa_tied	090400074	I	tribe code
+AZ	epa_tied	090400075	I	ID number only
+AZ	epa_tied	090400076	A	tribe code
+AZ	epa_tied	090400077	I	ID number only
+AZ	epa_tied	090400078	I	ID number only
+AZ	epa_tied	090400079	I	ID number only
+AZ	epa_tied	090400080	I	ID number only
+AZ	epa_tied	090400081	I	ID number only
+AZ	epa_tied	090400082	I	ID number only
+AZ	epa_tied	090400083	A	tribe code
+AZ	epa_tied	090400085	A	tribe code
+AZ	epa_tied	090400086	A	tribe code
+AZ	epa_tied	090400087	I	ID number only
+AZ	epa_tied	090400088	A	tribe code
+AZ	epa_tied	090400091	I	ID number only
+AZ	epa_tied	090400094	A	tribe code
+AZ	epa_tied	090400097	I	ID number only
+AZ	epa_tied	090400098	A	tribe code
+AZ	epa_tied	090400099	I	tribe code
+AZ	epa_tied	090400101	A	tribe code
+AZ	epa_tied	090400111	A	tribe code
+AZ	epa_tied	090400112	A	tribe code
+AZ	epa_tied	090400113	I	tribe code
+AZ	epa_tied	090400114	A	tribe code
+AZ	epa_tied	090400115	I	ID number only
+AZ	epa_tied	090400117	A	tribe code
+AZ	epa_tied	090400122	I	tribe code and ID number
+AZ	epa_tied	090400123	I	tribe code and ID number
+AZ	epa_tied	090400125	I	tribe code and ID number
+AZ	epa_tied	090400126	I	tribe code and ID number
+AZ	epa_tied	090400127	A	tribe code
+AZ	epa_tied	090400128	I	tribe code
+AZ	epa_tied	090400178	I	ID number only
+AZ	epa_tied	090400215	A	tribe code
+AZ	epa_tied	090400216	I	tribe code
+AZ	epa_tied	090400222	I	ID number only
+AZ	epa_tied	090400224	I	ID number only
+AZ	epa_tied	090400229	I	tribe code
+AZ	epa_tied	090400234	A	tribe code
+AZ	epa_tied	090400236	I	tribe code
+AZ	epa_tied	090400237	I	tribe code
+AZ	epa_tied	090400239	A	tribe code
+AZ	epa_tied	090400240	I	ID number only
+AZ	epa_tied	090400242	A	tribe code
+AZ	epa_tied	090400245	I	ID number only
+AZ	epa_tied	090400246	I	ID number only
+AZ	epa_tied	090400248	I	ID number only
+AZ	epa_tied	090400250	I	ID number only
+AZ	epa_tied	090400251	I	tribe code
+AZ	epa_tied	090400252	I	ID number only
+AZ	epa_tied	090400255	I	ID number only
+AZ	epa_tied	090400257	I	ID number only
+AZ	epa_tied	090400264	I	ID number only
+AZ	epa_tied	090400270	I	tribe code
+AZ	epa_tied	090400271	I	ID number only
+AZ	epa_tied	090400273	A	tribe code
+AZ	epa_tied	090400275	I	ID number only
+AZ	epa_tied	090400278	I	tribe code
+AZ	epa_tied	090400284	I	ID number only
+AZ	epa_tied	090400285	I	ID number only
+AZ	epa_tied	090400297	I	ID number only
+AZ	epa_tied	090400298	I	ID number only
+AZ	epa_tied	090400300	A	tribe code and ID number
+AZ	epa_tied	090400301	A	tribe code and ID number
+AZ	epa_tied	090400302	A	tribe code and ID number
+AZ	epa_tied	090400303	I	tribe code and ID number
+AZ	epa_tied	090400304	A	tribe code and ID number
+AZ	epa_tied	090400306	I	ID number only
+AZ	epa_tied	090400310	I	ID number only
+AZ	epa_tied	090400315	A	tribe code
+AZ	epa_tied	090400323	I	ID number only
+AZ	epa_tied	090400327	I	ID number only
+AZ	epa_tied	090400338	I	ID number only
+AZ	epa_tied	090400340	I	ID number only
+AZ	epa_tied	090400343	A	tribe code
+AZ	epa_tied	090400344	I	ID number only
+AZ	epa_tied	090400347	I	ID number only
+AZ	epa_tied	090400349	I	ID number only
+AZ	epa_tied	090400363	I	ID number only
+AZ	epa_tied	090400383	A	tribe code
+AZ	epa_tied	090400384	I	ID number only
+AZ	epa_tied	090400385	A	tribe code
+AZ	epa_tied	090400386	I	ID number only
+AZ	epa_tied	090400387	I	ID number only
+AZ	epa_tied	090400388	I	tribe code
+AZ	epa_tied	090400389	I	ID number only
+AZ	epa_tied	090400390	I	ID number only
+AZ	epa_tied	090400391	I	ID number only
+AZ	epa_tied	090400392	I	ID number only
+AZ	epa_tied	090400470	I	ID number only
+AZ	epa_tied	090400661	I	tribe code
+AZ	epa_tied	090400662	I	tribe code
+AZ	epa_tied	090400667	A	tribe code
+AZ	epa_tied	090400673	A	tribe code
+AZ	epa_tied	090400674	I	tribe code
+AZ	epa_tied	090400675	I	tribe code
+AZ	epa_tied	090400676	A	tribe code
+AZ	epa_tied	090400685	A	tribe code
+AZ	epa_tied	090400689	A	tribe code and ID number
+AZ	epa_tied	090400693	A	tribe code
+AZ	epa_tied	090400694	A	tribe code
+AZ	epa_tied	090400695	A	tribe code
+AZ	epa_tied	090400696	I	ID number only
+AZ	epa_tied	090400697	A	tribe code
+AZ	epa_tied	090400698	A	tribe code
+AZ	epa_tied	090400699	A	tribe code
+AZ	epa_tied	090400702	A	tribe code
+AZ	epa_tied	090400703	A	tribe code
+AZ	epa_tied	090400704	I	ID number only
+AZ	epa_tied	090400705	A	tribe code
+AZ	epa_tied	090400706	A	tribe code
+AZ	epa_tied	090400710	I	tribe code
+AZ	epa_tied	090400740	A	tribe code
+AZ	epa_tied	090400800	I	ID number only
+AZ	epa_tied	090400814	I	ID number only
+AZ	epa_tied	090402014	I	tribe code
+AZ	epa_tied	090402057	A	tribe code
+AZ	epa_tied	090403007	I	ID number only
+AZ	epa_tied	090403017	I	ID number only
+AZ	epa_tied	090403044	I	ID number only
+AZ	epa_tied	090403049	I	ID number only
+AZ	epa_tied	090407149	I	tribe code
+AZ	epa_tied	090411311	I	tribe code
+AZ	epa_tied	090415013	A	tribe code and ID number
+AZ	epa_tied	090433001	I	tribe code and ID number
+AZ	epa_tied	094902226	I	tribe code naming more than one state
+CA	epa_listed	090600057	A	state served
+CA	epa_listed	090600058	A	state served
+CA	epa_listed	090600118	A	state served
+CA	epa_listed	090600119	A	state served
+CA	epa_listed	090600120	A	state served
+CA	epa_listed	090600121	A	state served
+CA	epa_listed	090600122	A	state served
+CA	epa_listed	090600126	A	state served
+CA	epa_listed	090600129	A	state served
+CA	epa_listed	090600130	A	state served
+CA	epa_listed	090600131	A	state served
+CA	epa_listed	090600132	A	state served
+CA	epa_listed	090600138	A	state served
+CA	epa_listed	090600148	A	state served
+CA	epa_listed	090600154	A	state served
+CA	epa_listed	090600156	A	state served
+CA	epa_listed	090600158	A	state served
+CA	epa_listed	090600159	A	state served
+CA	epa_listed	090600160	I	state served
+CA	epa_listed	090600165	I	state served
+CA	epa_listed	090600183	I	state served
+CA	epa_listed	090600226	A	state served
+CA	epa_listed	090600233	I	state served
+CA	epa_listed	090600235	I	state served
+CA	epa_listed	090600362	A	state served
+CA	epa_listed	090600601	A	state served
+CA	epa_listed	090605041	A	state served
+CA	epa_listed	090605055	I	state served
+CA	epa_listed	090605060	A	state served
+CA	epa_listed	090605062	A	state served
+CA	epa_listed	090605077	A	state served
+CA	epa_listed	090605119	A	state served
+CA	epa_listed	090605120	A	state served
+CA	epa_listed	090605126	A	state served
+CA	epa_listed	090605133	I	state served
+CA	epa_listed	090605136	A	state served
+CA	epa_listed	090605150	A	state served
+CA	epa_listed	090605152	I	state served
+CA	epa_listed	090605157	I	state served
+CA	epa_listed	090605163	A	state served
+CA	epa_listed	090605169	A	state served
+CA	epa_tied	090400089	A	tribe code
+CA	epa_tied	090400677	A	tribe code
+CA	epa_tied	090400678	A	tribe code
+CA	epa_tied	090400679	A	tribe code
+CA	epa_tied	090400680	A	tribe code
+CA	epa_tied	090400681	I	tribe code
+CA	epa_tied	090400682	I	tribe code
+CA	epa_tied	090600021	A	tribe code
+CA	epa_tied	090600022	A	tribe code
+CA	epa_tied	090600023	A	tribe code
+CA	epa_tied	090600024	I	ID number only
+CA	epa_tied	090600025	A	tribe code
+CA	epa_tied	090600026	A	tribe code
+CA	epa_tied	090600027	A	tribe code
+CA	epa_tied	090600029	A	tribe code
+CA	epa_tied	090600030	A	tribe code
+CA	epa_tied	090600031	A	tribe code
+CA	epa_tied	090600032	A	tribe code
+CA	epa_tied	090600033	A	tribe code
+CA	epa_tied	090600034	A	tribe code
+CA	epa_tied	090600035	A	tribe code
+CA	epa_tied	090600036	A	tribe code
+CA	epa_tied	090600037	A	tribe code
+CA	epa_tied	090600038	A	tribe code
+CA	epa_tied	090600039	A	tribe code
+CA	epa_tied	090600040	A	tribe code
+CA	epa_tied	090600041	A	tribe code
+CA	epa_tied	090600042	A	tribe code
+CA	epa_tied	090600043	A	tribe code
+CA	epa_tied	090600046	I	tribe code
+CA	epa_tied	090600051	I	ID number only
+CA	epa_tied	090600052	A	tribe code
+CA	epa_tied	090600053	I	tribe code
+CA	epa_tied	090600054	A	tribe code
+CA	epa_tied	090600055	I	ID number only
+CA	epa_tied	090600056	A	tribe code
+CA	epa_tied	090600059	A	tribe code
+CA	epa_tied	090600060	I	ID number only
+CA	epa_tied	090600061	A	tribe code
+CA	epa_tied	090600065	I	ID number only
+CA	epa_tied	090600070	A	tribe code
+CA	epa_tied	090600071	I	tribe code
+CA	epa_tied	090600078	I	tribe code
+CA	epa_tied	090600115	A	tribe code
+CA	epa_tied	090600123	I	ID number only
+CA	epa_tied	090600124	I	tribe code
+CA	epa_tied	090600125	A	tribe code
+CA	epa_tied	090600127	A	tribe code
+CA	epa_tied	090600128	A	tribe code
+CA	epa_tied	090600133	A	tribe code
+CA	epa_tied	090600134	A	tribe code
+CA	epa_tied	090600135	A	tribe code
+CA	epa_tied	090600136	I	ID number only
+CA	epa_tied	090600137	A	tribe code and ID number
+CA	epa_tied	090600139	A	tribe code
+CA	epa_tied	090600140	I	ID number only
+CA	epa_tied	090600141	A	tribe code
+CA	epa_tied	090600142	A	tribe code
+CA	epa_tied	090600144	A	tribe code
+CA	epa_tied	090600145	A	tribe code
+CA	epa_tied	090600146	A	tribe code
+CA	epa_tied	090600147	A	tribe code
+CA	epa_tied	090600150	A	tribe code
+CA	epa_tied	090600151	A	tribe code
+CA	epa_tied	090600152	I	ID number only
+CA	epa_tied	090600161	A	tribe code
+CA	epa_tied	090600163	I	tribe code
+CA	epa_tied	090600166	I	tribe code
+CA	epa_tied	090600167	I	tribe code
+CA	epa_tied	090600168	A	tribe code
+CA	epa_tied	090600170	A	tribe code
+CA	epa_tied	090600180	I	ID number only
+CA	epa_tied	090600181	A	ID number only
+CA	epa_tied	090600184	I	tribe code and ID number
+CA	epa_tied	090600190	I	tribe code and ID number
+CA	epa_tied	090600193	A	tribe code and ID number
+CA	epa_tied	090600194	A	tribe code and ID number
+CA	epa_tied	090600201	A	tribe code
+CA	epa_tied	090600202	A	tribe code
+CA	epa_tied	090600203	A	tribe code
+CA	epa_tied	090600205	I	ID number only
+CA	epa_tied	090600206	I	ID number only
+CA	epa_tied	090600227	A	tribe code and ID number
+CA	epa_tied	090600228	A	tribe code and ID number
+CA	epa_tied	090600236	A	tribe code and ID number
+CA	epa_tied	090600237	A	tribe code and ID number
+CA	epa_tied	090600238	I	tribe code
+CA	epa_tied	090600247	I	tribe code
+CA	epa_tied	090600250	I	ID number only
+CA	epa_tied	090600251	I	ID number only
+CA	epa_tied	090600260	A	tribe code
+CA	epa_tied	090600272	A	tribe code
+CA	epa_tied	090600399	A	tribe code
+CA	epa_tied	090600400	I	ID number only
+CA	epa_tied	090600741	I	tribe code
+CA	epa_tied	090605000	A	tribe code
+CA	epa_tied	090605004	A	tribe code
+CA	epa_tied	090605006	A	tribe code
+CA	epa_tied	090605007	A	tribe code
+CA	epa_tied	090605008	A	tribe code
+CA	epa_tied	090605009	I	ID number only
+CA	epa_tied	090605010	I	ID number only
+CA	epa_tied	090605011	A	tribe code
+CA	epa_tied	090605012	A	tribe code
+CA	epa_tied	090605013	A	tribe code
+CA	epa_tied	090605014	A	tribe code
+CA	epa_tied	090605015	A	tribe code
+CA	epa_tied	090605017	A	tribe code
+CA	epa_tied	090605019	A	tribe code
+CA	epa_tied	090605020	I	tribe code
+CA	epa_tied	090605021	A	tribe code
+CA	epa_tied	090605024	A	tribe code
+CA	epa_tied	090605025	A	tribe code
+CA	epa_tied	090605026	I	ID number only
+CA	epa_tied	090605027	I	ID number only
+CA	epa_tied	090605028	I	ID number only
+CA	epa_tied	090605029	I	tribe code
+CA	epa_tied	090605030	I	ID number only
+CA	epa_tied	090605033	A	tribe code
+CA	epa_tied	090605034	I	ID number only
+CA	epa_tied	090605035	I	ID number only
+CA	epa_tied	090605036	I	ID number only
+CA	epa_tied	090605037	I	ID number only
+CA	epa_tied	090605038	I	ID number only
+CA	epa_tied	090605043	I	ID number only
+CA	epa_tied	090605045	A	tribe code
+CA	epa_tied	090605046	A	tribe code
+CA	epa_tied	090605047	A	tribe code
+CA	epa_tied	090605057	A	tribe code
+CA	epa_tied	090605065	I	ID number only
+CA	epa_tied	090605066	I	ID number only
+CA	epa_tied	090605067	I	ID number only
+CA	epa_tied	090605068	I	ID number only
+CA	epa_tied	090605069	I	ID number only
+CA	epa_tied	090605070	I	ID number only
+CA	epa_tied	090605072	I	tribe code
+CA	epa_tied	090605073	A	tribe code
+CA	epa_tied	090605074	A	tribe code
+CA	epa_tied	090605075	I	ID number only
+CA	epa_tied	090605078	I	ID number only
+CA	epa_tied	090605080	A	tribe code
+CA	epa_tied	090605083	A	tribe code
+CA	epa_tied	090605100	I	tribe code
+CA	epa_tied	090605102	A	tribe code
+CA	epa_tied	090605105	I	tribe code
+CA	epa_tied	090605106	I	tribe code
+CA	epa_tied	090605107	A	tribe code
+CA	epa_tied	090605108	I	ID number only
+CA	epa_tied	090605109	A	tribe code
+CA	epa_tied	090605110	I	ID number only
+CA	epa_tied	090605111	I	ID number only
+CA	epa_tied	090605112	I	ID number only
+CA	epa_tied	090605113	A	tribe code
+CA	epa_tied	090605114	I	ID number only
+CA	epa_tied	090605115	A	tribe code
+CA	epa_tied	090605116	A	tribe code
+CA	epa_tied	090605117	A	tribe code
+CA	epa_tied	090605118	A	tribe code
+CA	epa_tied	090605121	A	tribe code
+CA	epa_tied	090605122	A	tribe code
+CA	epa_tied	090605123	I	tribe code
+CA	epa_tied	090605124	A	tribe code
+CA	epa_tied	090605125	A	tribe code
+CA	epa_tied	090605127	I	ID number only
+CA	epa_tied	090605128	A	tribe code
+CA	epa_tied	090605129	A	tribe code
+CA	epa_tied	090605130	A	tribe code
+CA	epa_tied	090605131	I	tribe code
+CA	epa_tied	090605132	A	tribe code
+CA	epa_tied	090605134	I	ID number only
+CA	epa_tied	090605135	I	tribe code and ID number
+CA	epa_tied	090605137	I	ID number only
+CA	epa_tied	090605138	I	ID number only
+CA	epa_tied	090605139	I	ID number only
+CA	epa_tied	090605140	I	tribe code
+CA	epa_tied	090605141	I	ID number only
+CA	epa_tied	090605142	A	tribe code
+CA	epa_tied	090605143	A	tribe code
+CA	epa_tied	090605144	A	tribe code
+CA	epa_tied	090605145	A	tribe code
+CA	epa_tied	090605146	A	tribe code
+CA	epa_tied	090605147	A	tribe code
+CA	epa_tied	090605148	I	tribe code
+CA	epa_tied	090605149	A	tribe code
+CA	epa_tied	090605151	A	tribe code
+CA	epa_tied	090605153	A	tribe code
+CA	epa_tied	090605154	A	tribe code
+CA	epa_tied	090605155	I	tribe code
+CA	epa_tied	090605156	I	tribe code
+CA	epa_tied	090605158	A	tribe code
+CA	epa_tied	090605159	I	tribe code
+CA	epa_tied	090605160	A	tribe code
+CA	epa_tied	090605161	A	tribe code
+CA	epa_tied	090605162	I	ID number only
+CA	epa_tied	090605164	A	tribe code
+CA	epa_tied	090605165	I	tribe code
+CA	epa_tied	090605166	I	tribe code
+CA	epa_tied	090605167	A	tribe code
+CA	epa_tied	090605168	A	tribe code
+CA	epa_tied	090605170	I	ID number only
+CA	epa_tied	090605171	I	tribe code
+CA	epa_tied	090605172	A	tribe code
+CA	epa_tied	090605173	A	tribe code
+CA	epa_tied	090605174	A	tribe code
+CA	epa_tied	090605175	I	ID number only
+CA	epa_tied	090605177	A	tribe code
+CO	epa_tied	080890001	A	tribe code
+CO	epa_tied	080890002	A	tribe code
+CO	epa_tied	080890010	A	tribe code and ID number
+CO	epa_tied	084990004	A	tribe code naming more than one state
+CT	epa_tied	010106001	A	tribe code
+CT	epa_tied	010109005	A	tribe code
+FL	epa_tied	041200001	A	tribe code
+FL	epa_tied	041200002	A	tribe code
+FL	epa_tied	041200003	A	tribe code
+FL	epa_tied	041200004	A	tribe code
+FL	epa_tied	041200005	N	ID number only
+FL	epa_tied	041210001	A	tribe code
+FL	epa_tied	041210002	I	ID number only
+FL	epa_tied	041210003	N	tribe code
+FL	epa_tied	041210004	A	tribe code
+IA	epa_tied	070000003	A	tribe code
+ID	epa_listed	101600001	A	state served
+ID	epa_listed	101600002	A	state served
+ID	epa_listed	101600003	A	state served
+ID	epa_listed	101600005	A	state served
+ID	epa_listed	101600009	A	state served
+ID	epa_listed	101600010	A	state served
+ID	epa_listed	101600015	A	state served
+ID	epa_listed	101600016	A	state served
+ID	epa_listed	101611104	A	state served
+ID	epa_listed	101611105	A	state served
+ID	epa_listed	101611110	I	state served
+ID	epa_listed	101612108	A	state served
+ID	epa_listed	101612109	A	state served
+ID	epa_listed	101612110	A	state served
+ID	epa_listed	105300112	N	state served
+ID	epa_tied	101600004	I	ID number only
+ID	epa_tied	101600006	I	tribe code
+ID	epa_tied	101600007	I	tribe code
+ID	epa_tied	101600008	I	tribe code
+ID	epa_tied	101600011	N	tribe code
+ID	epa_tied	101612113	A	tribe code
+ID	epa_tied	101612114	I	tribe code
+IN	epa_tied	050593910	I	tribe code naming more than one state
+IN	epa_tied	050593911	A	tribe code naming more than one state
+IN	epa_tied	061870123	I	ID number only
+KS	epa_tied	062000905	A	ID number only
+KS	epa_tied	062000906	A	ID number only
+KS	epa_tied	062001459	I	ID number only
+KS	epa_tied	062004176	I	ID number only
+KS	epa_tied	070000002	A	tribe code
+KS	epa_tied	070000008	A	tribe code naming more than one state
+KS	epa_tied	070000012	N	tribe code
+KS	epa_tied	070000013	A	tribe code naming more than one state
+KS	epa_tied	070000018	N	tribe code
+LA	epa_tied	061800001	A	tribe code
+MA	epa_tied	010307001	A	tribe code
+MI	epa_listed	055293301	I	state served
+MI	epa_tied	050593105	A	tribe code
+MI	epa_tied	050593106	I	tribe code
+MI	epa_tied	050593107	A	tribe code
+MI	epa_tied	050593108	A	tribe code
+MI	epa_tied	050593202	I	tribe code
+MI	epa_tied	050593203	A	tribe code
+MI	epa_tied	050593303	I	tribe code
+MI	epa_tied	050593304	I	tribe code
+MI	epa_tied	050593401	A	tribe code
+MI	epa_tied	050593403	A	tribe code
+MI	epa_tied	050593404	I	tribe code
+MI	epa_tied	050593405	A	tribe code
+MI	epa_tied	050593406	A	tribe code
+MI	epa_tied	050593504	I	tribe code
+MI	epa_tied	050593512	I	tribe code
+MI	epa_tied	050593609	I	tribe code
+MI	epa_tied	050593702	I	tribe code
+MI	epa_tied	050593710	A	tribe code
+MI	epa_tied	050593711	I	tribe code
+MI	epa_tied	050593712	A	tribe code
+MI	epa_tied	050593801	A	tribe code
+MI	epa_tied	050593802	A	tribe code
+MI	epa_tied	050593803	A	tribe code
+MI	epa_tied	050593804	I	tribe code
+MI	epa_tied	050593805	A	tribe code
+MI	epa_tied	050593806	A	tribe code
+MI	epa_tied	050593901	I	tribe code
+MI	epa_tied	050593910	I	tribe code naming more than one state
+MI	epa_tied	050593911	A	tribe code naming more than one state
+MI	epa_tied	055293101	A	tribe code
+MI	epa_tied	055293201	A	tribe code
+MI	epa_tied	055293302	A	tribe code
+MI	epa_tied	055293303	I	tribe code
+MI	epa_tied	055293304	A	tribe code
+MI	epa_tied	055293401	A	tribe code
+MI	epa_tied	055293501	A	tribe code
+MI	epa_tied	055293502	A	tribe code
+MI	epa_tied	055293503	I	tribe code
+MI	epa_tied	055293504	A	tribe code
+MI	epa_tied	055293505	I	tribe code
+MI	epa_tied	055293601	A	tribe code
+MI	epa_tied	055293602	I	tribe code
+MI	epa_tied	055293603	A	tribe code
+MI	epa_tied	055293610	I	tribe code
+MI	epa_tied	055293611	A	tribe code
+MI	epa_tied	055293702	A	tribe code
+MI	epa_tied	055293801	A	tribe code
+MI	epa_tied	055293802	A	tribe code
+MI	epa_tied	055293901	A	tribe code
+MN	epa_listed	055294212	I	state served
+MN	epa_listed	055294303	I	state served
+MN	epa_listed	055294707	I	state served
+MN	epa_tied	050594204	A	tribe code
+MN	epa_tied	050594208	I	tribe code
+MN	epa_tied	050594210	A	tribe code
+MN	epa_tied	050594212	I	tribe code
+MN	epa_tied	050594214	I	tribe code
+MN	epa_tied	050594218	I	tribe code
+MN	epa_tied	050594220	A	tribe code
+MN	epa_tied	050594221	A	tribe code
+MN	epa_tied	050594222	I	tribe code
+MN	epa_tied	050594223	A	tribe code
+MN	epa_tied	050594224	A	tribe code
+MN	epa_tied	050594225	A	tribe code
+MN	epa_tied	050594503	I	tribe code
+MN	epa_tied	050594504	I	tribe code
+MN	epa_tied	050594602	A	tribe code
+MN	epa_tied	050594703	I	tribe code
+MN	epa_tied	050594709	I	tribe code
+MN	epa_tied	055294101	A	tribe code
+MN	epa_tied	055294201	A	tribe code
+MN	epa_tied	055294202	A	tribe code
+MN	epa_tied	055294203	I	tribe code
+MN	epa_tied	055294204	A	tribe code
+MN	epa_tied	055294205	A	tribe code
+MN	epa_tied	055294207	A	tribe code
+MN	epa_tied	055294208	A	tribe code
+MN	epa_tied	055294211	I	tribe code
+MN	epa_tied	055294214	A	tribe code
+MN	epa_tied	055294301	A	tribe code
+MN	epa_tied	055294304	A	tribe code
+MN	epa_tied	055294305	A	tribe code
+MN	epa_tied	055294401	A	tribe code
+MN	epa_tied	055294402	A	tribe code
+MN	epa_tied	055294403	I	tribe code
+MN	epa_tied	055294404	A	tribe code
+MN	epa_tied	055294405	A	tribe code
+MN	epa_tied	055294501	A	tribe code
+MN	epa_tied	055294502	A	tribe code
+MN	epa_tied	055294503	A	tribe code
+MN	epa_tied	055294506	A	tribe code
+MN	epa_tied	055294602	A	tribe code
+MN	epa_tied	055294603	A	tribe code
+MN	epa_tied	055294604	I	tribe code
+MN	epa_tied	055294701	A	tribe code
+MN	epa_tied	055294702	A	tribe code
+MN	epa_tied	055294703	A	tribe code
+MN	epa_tied	055294704	A	tribe code
+MN	epa_tied	055294705	A	tribe code
+MN	epa_tied	055294708	I	tribe code
+MN	epa_tied	055294801	N	tribe code
+MN	epa_tied	055294802	A	tribe code
+MN	epa_tied	055294803	I	tribe code
+MN	epa_tied	055294804	A	tribe code
+MN	epa_tied	055294901	I	tribe code
+MN	epa_tied	055294902	A	tribe code
+MO	epa_tied	092900067	I	ID number only
+MO	epa_tied	092900068	I	ID number only
+MS	epa_tied	042800001	A	tribe code
+MS	epa_tied	042800002	A	tribe code
+MS	epa_tied	042800003	A	tribe code
+MS	epa_tied	042800004	A	tribe code
+MS	epa_tied	042800005	N	tribe code
+MT	epa_tied	063003615	A	ID number only
+MT	epa_tied	083090001	N	tribe code
+MT	epa_tied	083090002	A	tribe code
+MT	epa_tied	083090003	A	tribe code
+MT	epa_tied	083090004	A	tribe code
+MT	epa_tied	083090005	A	tribe code
+MT	epa_tied	083090006	I	ID number only
+MT	epa_tied	083090007	A	tribe code
+MT	epa_tied	083090008	A	tribe code
+MT	epa_tied	083090009	A	tribe code
+MT	epa_tied	083090010	A	tribe code
+MT	epa_tied	083090011	A	tribe code
+MT	epa_tied	083090012	A	tribe code
+MT	epa_tied	083090013	N	tribe code
+MT	epa_tied	083090014	A	tribe code
+MT	epa_tied	083090015	N	tribe code
+MT	epa_tied	083090016	A	tribe code
+MT	epa_tied	083090017	N	tribe code
+MT	epa_tied	083090021	A	tribe code
+MT	epa_tied	083090022	A	tribe code
+MT	epa_tied	083090023	A	tribe code
+MT	epa_tied	083090024	A	tribe code
+MT	epa_tied	083090025	A	tribe code
+MT	epa_tied	083090026	A	tribe code
+MT	epa_tied	083090027	A	tribe code
+MT	epa_tied	083090028	A	tribe code
+MT	epa_tied	083090029	A	tribe code
+MT	epa_tied	083090030	A	tribe code
+MT	epa_tied	083090031	A	tribe code
+MT	epa_tied	083090032	A	tribe code
+MT	epa_tied	083090033	A	tribe code
+MT	epa_tied	083090034	A	tribe code
+MT	epa_tied	083090035	A	tribe code
+MT	epa_tied	083090036	A	tribe code
+MT	epa_tied	083090037	A	tribe code
+MT	epa_tied	083090038	A	tribe code
+MT	epa_tied	083090039	N	tribe code
+MT	epa_tied	083090040	A	tribe code
+MT	epa_tied	083090041	A	tribe code
+MT	epa_tied	083090042	N	tribe code
+MT	epa_tied	083090043	N	tribe code
+MT	epa_tied	083090044	A	tribe code
+MT	epa_tied	083090045	A	tribe code
+MT	epa_tied	083090046	N	tribe code
+MT	epa_tied	083090047	A	tribe code
+MT	epa_tied	083090048	N	tribe code
+MT	epa_tied	083090049	N	tribe code
+MT	epa_tied	083090050	A	tribe code
+MT	epa_tied	083090051	A	tribe code
+MT	epa_tied	083090052	A	tribe code
+MT	epa_tied	083090053	A	tribe code
+MT	epa_tied	083090054	N	ID number only
+MT	epa_tied	083090055	N	tribe code
+MT	epa_tied	083090056	N	tribe code
+MT	epa_tied	083090057	A	tribe code
+MT	epa_tied	083090058	A	tribe code
+MT	epa_tied	083090061	A	tribe code
+MT	epa_tied	083090062	A	tribe code
+MT	epa_tied	083090063	A	tribe code
+MT	epa_tied	083090064	A	tribe code
+MT	epa_tied	083090065	N	tribe code
+MT	epa_tied	083090066	A	tribe code
+MT	epa_tied	083090067	A	tribe code
+MT	epa_tied	083090068	N	tribe code
+MT	epa_tied	083090070	N	tribe code
+MT	epa_tied	083090071	N	ID number only
+MT	epa_tied	083090072	N	tribe code
+MT	epa_tied	083090073	I	ID number only
+MT	epa_tied	083090074	A	tribe code
+MT	epa_tied	083090075	A	tribe code
+MT	epa_tied	083090076	N	tribe code
+MT	epa_tied	083090077	N	ID number only
+MT	epa_tied	083090078	I	ID number only
+MT	epa_tied	083090079	A	tribe code
+MT	epa_tied	083090090	A	tribe code
+MT	epa_tied	083090091	A	tribe code
+MT	epa_tied	083090092	A	tribe code
+MT	epa_tied	083090093	A	tribe code
+MT	epa_tied	083090094	A	tribe code
+MT	epa_tied	083090095	A	tribe code
+MT	epa_tied	083090097	A	tribe code
+MT	epa_tied	083090098	A	tribe code
+MT	epa_tied	083090099	A	tribe code
+MT	epa_tied	083090301	A	tribe code
+MT	epa_tied	083090302	A	tribe code
+MT	epa_tied	083090303	A	tribe code
+MT	epa_tied	083090304	N	ID number only
+MT	epa_tied	083090305	A	tribe code
+MT	epa_tied	083090306	N	tribe code
+MT	epa_tied	083090307	A	tribe code
+MT	epa_tied	083090308	A	tribe code
+MT	epa_tied	083090309	A	tribe code
+MT	epa_tied	083090310	N	tribe code
+MT	epa_tied	083090311	A	tribe code
+MT	epa_tied	083090312	A	tribe code
+MT	epa_tied	083090313	A	tribe code
+MT	epa_tied	083090314	N	ID number only
+MT	epa_tied	083090315	A	tribe code
+MT	epa_tied	083090316	A	tribe code
+MT	epa_tied	083090317	A	tribe code
+MT	epa_tied	083090318	A	tribe code
+MT	epa_tied	083090319	A	tribe code
+MT	epa_tied	083090320	A	tribe code
+MT	epa_tied	083090321	A	tribe code
+NC	epa_listed	043700001	I	state served
+NC	epa_listed	043700002	I	state served
+NC	epa_tied	043700003	I	ID number only
+NC	epa_tied	043700004	I	ID number only
+NC	epa_tied	043700005	I	ID number only
+NC	epa_tied	043700006	I	ID number only
+NC	epa_tied	043700007	I	ID number only
+NC	epa_tied	043700008	N	ID number only
+NC	epa_tied	043700009	N	ID number only
+NC	epa_tied	043700010	I	ID number only
+NC	epa_tied	043700011	N	ID number only
+NC	epa_tied	043700012	I	ID number only
+NC	epa_tied	043700013	N	ID number only
+NC	epa_tied	043700014	I	ID number only
+NC	epa_tied	043700015	I	ID number only
+NC	epa_tied	043700016	I	ID number only
+NC	epa_tied	043700017	I	ID number only
+NC	epa_tied	043700018	I	ID number only
+NC	epa_tied	043700019	I	ID number only
+NC	epa_tied	043700020	I	ID number only
+NC	epa_tied	043700021	I	ID number only
+NC	epa_tied	043700022	I	ID number only
+NC	epa_tied	043700023	I	ID number only
+NC	epa_tied	043700024	I	ID number only
+NC	epa_tied	043700025	I	ID number only
+NC	epa_tied	043700026	I	ID number only
+NC	epa_tied	043700027	I	ID number only
+NC	epa_tied	043700028	I	ID number only
+NC	epa_tied	043700029	I	ID number only
+NC	epa_tied	043700031	I	ID number only
+NC	epa_tied	043700032	N	tribe code
+NC	epa_tied	043700033	I	ID number only
+NC	epa_tied	043700034	I	ID number only
+NC	epa_tied	043700035	I	ID number only
+NC	epa_tied	043700036	I	ID number only
+NC	epa_tied	043700037	I	ID number only
+NC	epa_tied	043700038	I	ID number only
+NC	epa_tied	043700039	I	ID number only
+NC	epa_tied	043700040	I	ID number only
+NC	epa_tied	043700041	I	ID number only
+NC	epa_tied	043700042	I	ID number only
+NC	epa_tied	043700043	I	ID number only
+NC	epa_tied	043700044	I	ID number only
+NC	epa_tied	043700045	I	ID number only
+NC	epa_tied	043700046	I	ID number only
+NC	epa_tied	043700047	I	ID number only
+NC	epa_tied	043700048	I	ID number only
+NC	epa_tied	043700049	I	ID number only
+NC	epa_tied	043700050	I	ID number only
+NC	epa_tied	043700052	I	ID number only
+NC	epa_tied	043700053	I	ID number only
+NC	epa_tied	043700054	I	ID number only
+NC	epa_tied	043700055	I	ID number only
+NC	epa_tied	043700056	A	tribe code
+NC	epa_tied	043700062	I	ID number only
+NC	epa_tied	043740001	I	ID number only
+NC	epa_tied	043740002	I	ID number only
+NC	epa_tied	043740003	I	ID number only
+NC	epa_tied	043740004	I	ID number only
+NC	epa_tied	043740005	I	ID number only
+NC	epa_tied	043740006	I	ID number only
+NC	epa_tied	043740007	I	ID number only
+NC	epa_tied	043740008	A	tribe code
+NC	epa_tied	043740009	I	ID number only
+NC	epa_tied	043740010	I	ID number only
+NC	epa_tied	043740012	A	tribe code
+NC	epa_tied	043740013	A	tribe code
+NC	epa_tied	043740014	N	tribe code
+NC	epa_tied	043740015	I	ID number only
+NC	epa_tied	043740016	I	ID number only
+NC	epa_tied	043740017	A	tribe code
+NC	epa_tied	043740018	N	tribe code
+NC	epa_tied	043740019	I	ID number only
+NC	epa_tied	043740020	A	tribe code
+NC	epa_tied	043740021	N	tribe code
+NC	epa_tied	043740022	N	tribe code
+NC	epa_tied	043740023	I	ID number only
+NC	epa_tied	043740024	I	ID number only
+NC	epa_tied	043740025	I	ID number only
+NC	epa_tied	043740026	I	ID number only
+NC	epa_tied	043740027	I	ID number only
+NC	epa_tied	043740028	I	ID number only
+NC	epa_tied	043740029	I	ID number only
+NC	epa_tied	043740030	I	ID number only
+NC	epa_tied	043740031	A	tribe code
+NC	epa_tied	043740032	I	ID number only
+NC	epa_tied	043740033	A	tribe code
+NC	epa_tied	043740034	I	ID number only
+NC	epa_tied	043740035	I	ID number only
+NC	epa_tied	043740036	I	ID number only
+NC	epa_tied	043740037	I	ID number only
+NC	epa_tied	043740038	N	tribe code
+NC	epa_tied	043740039	A	tribe code
+NC	epa_tied	043740040	A	tribe code
+NC	epa_tied	043740041	A	tribe code
+NC	epa_tied	043740043	A	tribe code
+NC	epa_tied	043740044	I	ID number only
+NC	epa_tied	043740045	A	tribe code
+NC	epa_tied	043740046	A	tribe code
+NC	epa_tied	043740048	A	tribe code
+NC	epa_tied	043740050	A	tribe code
+NC	epa_tied	043740052	A	tribe code
+NC	epa_tied	043740054	A	tribe code
+NC	epa_tied	043740058	A	tribe code
+ND	epa_listed	083890004	I	state served
+ND	epa_listed	083890006	I	state served
+ND	epa_listed	083890019	I	state served
+ND	epa_listed	084690006	I	state served
+ND	epa_tied	083890001	A	tribe code
+ND	epa_tied	083890002	A	tribe code
+ND	epa_tied	083890003	A	tribe code
+ND	epa_tied	083890005	I	ID number only
+ND	epa_tied	083890007	N	tribe code
+ND	epa_tied	083890008	N	ID number only
+ND	epa_tied	083890009	N	ID number only
+ND	epa_tied	083890010	I	ID number only
+ND	epa_tied	083890011	I	ID number only
+ND	epa_tied	083890012	I	ID number only
+ND	epa_tied	083890013	I	ID number only
+ND	epa_tied	083890014	I	ID number only
+ND	epa_tied	083890015	A	tribe code
+ND	epa_tied	083890016	A	tribe code
+ND	epa_tied	083890017	A	tribe code
+ND	epa_tied	083890018	I	ID number only
+ND	epa_tied	083890022	I	ID number only
+ND	epa_tied	083890023	A	tribe code
+ND	epa_tied	083890024	I	ID number only
+ND	epa_tied	083890025	A	tribe code
+ND	epa_tied	083890027	N	tribe code
+ND	epa_tied	083890028	N	ID number only
+ND	epa_tied	083890029	A	tribe code
+ND	epa_tied	083890030	A	tribe code
+ND	epa_tied	083890031	N	ID number only
+ND	epa_tied	083890032	A	tribe code
+ND	epa_tied	083890033	A	tribe code
+ND	epa_tied	083890034	I	ID number only
+ND	epa_tied	083890035	N	ID number only
+ND	epa_tied	083890036	A	tribe code
+ND	epa_tied	083890037	A	tribe code
+ND	epa_tied	083890038	A	tribe code
+ND	epa_tied	083890039	A	tribe code
+ND	epa_tied	083890040	A	tribe code
+ND	epa_tied	083890041	A	tribe code
+ND	epa_tied	083890042	A	tribe code
+ND	epa_tied	084690017	N	tribe code
+ND	epa_tied	084690453	N	tribe code
+ND	epa_tied	084690510	A	tribe code
+NE	epa_listed	070000001	I	state served
+NE	epa_listed	070000009	I	state served
+NE	epa_tied	070000004	A	tribe code
+NE	epa_tied	070000005	A	tribe code
+NE	epa_tied	070000006	A	tribe code
+NE	epa_tied	070000007	A	tribe code
+NE	epa_tied	070000008	A	tribe code naming more than one state
+NE	epa_tied	070000010	A	tribe code
+NE	epa_tied	070000013	A	tribe code naming more than one state
+NE	epa_tied	070000014	A	tribe code
+NE	epa_tied	070000017	A	tribe code
+NE	epa_tied	070000019	N	tribe code
+NE	epa_tied	070000020	N	tribe code
+NE	epa_tied	070000023	I	tribe code
+NE	epa_tied	070000024	I	tribe code
+NE	epa_tied	070000025	A	tribe code
+NE	epa_tied	073104305	A	tribe code
+NE	epa_tied	073117301	A	tribe code
+NE	epa_tied	073117303	A	tribe code
+NE	epa_tied	073117307	A	tribe code
+NE	epa_tied	073117308	A	tribe code
+NE	epa_tied	073120301	A	tribe code
+NE	epa_tied	073120959	A	tribe code
+NE	epa_tied	073121433	I	tribe code
+NE	epa_tied	073121434	I	tribe code
+NM	epa_listed	063500007	A	state served
+NM	epa_listed	063500118	I	state served
+NM	epa_listed	063500880	A	state served
+NM	epa_listed	063501107	I	state served
+NM	epa_listed	063502107	I	state served
+NM	epa_listed	063503008	I	state served
+NM	epa_listed	093500302	A	state served
+NM	epa_listed	093500333	A	state served
+NM	epa_listed	093503036	I	state served
+NM	epa_listed	093503042	A	state served
+NM	epa_listed	093534001	A	state served
+NM	epa_listed	093534002	A	state served
+NM	epa_listed	093534003	A	state served
+NM	epa_listed	093534004	I	state served
+NM	epa_listed	093534005	A	state served
+NM	epa_listed	093534006	A	state served
+NM	epa_listed	093534007	A	state served
+NM	epa_listed	093534010	A	state served
+NM	epa_listed	093534011	A	state served
+NM	epa_listed	093534012	I	state served
+NM	epa_listed	093534013	I	state served
+NM	epa_listed	093534014	A	state served
+NM	epa_listed	093534015	I	state served
+NM	epa_listed	093534016	I	state served
+NM	epa_listed	093534018	A	state served
+NM	epa_listed	093534020	A	state served
+NM	epa_listed	093534021	A	state served
+NM	epa_listed	093534022	A	state served
+NM	epa_listed	093534023	I	state served
+NM	epa_listed	093534024	A	state served
+NM	epa_tied	063500005	I	ID number only
+NM	epa_tied	063500006	A	tribe code
+NM	epa_tied	063500008	A	tribe code
+NM	epa_tied	063500084	I	ID number only
+NM	epa_tied	063500108	A	tribe code
+NM	epa_tied	063500110	A	tribe code
+NM	epa_tied	063500111	A	tribe code
+NM	epa_tied	063500113	A	tribe code
+NM	epa_tied	063500114	A	tribe code
+NM	epa_tied	063500116	A	tribe code
+NM	epa_tied	063500119	A	tribe code
+NM	epa_tied	063500120	A	tribe code
+NM	epa_tied	063500121	I	ID number only
+NM	epa_tied	063500122	A	tribe code
+NM	epa_tied	063500123	A	tribe code
+NM	epa_tied	063500166	A	tribe code
+NM	epa_tied	063500167	A	tribe code
+NM	epa_tied	063500191	A	tribe code
+NM	epa_tied	063500193	I	ID number only
+NM	epa_tied	063500266	I	ID number only
+NM	epa_tied	063501001	A	tribe code
+NM	epa_tied	063501005	I	ID number only
+NM	epa_tied	063501008	I	ID number only
+NM	epa_tied	063501100	A	tribe code
+NM	epa_tied	063501109	A	tribe code
+NM	epa_tied	063501110	I	ID number only
+NM	epa_tied	063501111	A	tribe code
+NM	epa_tied	063501112	I	ID number only
+NM	epa_tied	063501114	I	ID number only
+NM	epa_tied	063501115	I	ID number only
+NM	epa_tied	063501116	I	tribe code
+NM	epa_tied	063501117	A	tribe code
+NM	epa_tied	063501118	I	ID number only
+NM	epa_tied	063501119	A	tribe code
+NM	epa_tied	063501120	I	tribe code
+NM	epa_tied	063501122	A	tribe code
+NM	epa_tied	063501123	I	tribe code
+NM	epa_tied	063501124	A	tribe code
+NM	epa_tied	063501125	I	tribe code
+NM	epa_tied	063501133	A	tribe code
+NM	epa_tied	063501160	A	tribe code
+NM	epa_tied	063501166	I	ID number only
+NM	epa_tied	063501191	I	ID number only
+NM	epa_tied	063501193	I	ID number only
+NM	epa_tied	063501233	A	tribe code
+NM	epa_tied	063501680	I	tribe code
+NM	epa_tied	063502007	I	tribe code
+NM	epa_tied	063502008	I	ID number only
+NM	epa_tied	063502084	A	tribe code
+NM	epa_tied	063502100	I	tribe code
+NM	epa_tied	063502109	I	ID number only
+NM	epa_tied	063502111	A	tribe code
+NM	epa_tied	063502112	I	ID number only
+NM	epa_tied	063502114	I	ID number only
+NM	epa_tied	063502115	I	ID number only
+NM	epa_tied	063502116	A	tribe code
+NM	epa_tied	063502117	I	tribe code
+NM	epa_tied	063502118	I	ID number only
+NM	epa_tied	063502119	I	ID number only
+NM	epa_tied	063502122	I	tribe code
+NM	epa_tied	063502124	I	ID number only
+NM	epa_tied	063502166	I	ID number only
+NM	epa_tied	063502191	I	ID number only
+NM	epa_tied	063502233	A	tribe code
+NM	epa_tied	063503013	A	tribe code
+NM	epa_tied	063503084	N	ID number only
+NM	epa_tied	063503100	I	ID number only
+NM	epa_tied	063503107	A	tribe code
+NM	epa_tied	063503109	A	tribe code
+NM	epa_tied	063503111	A	tribe code
+NM	epa_tied	063503114	I	tribe code
+NM	epa_tied	063503115	A	tribe code
+NM	epa_tied	063503117	A	tribe code
+NM	epa_tied	063503118	A	tribe code
+NM	epa_tied	063503122	I	tribe code
+NM	epa_tied	063503124	I	tribe code
+NM	epa_tied	063503166	I	ID number only
+NM	epa_tied	063503233	A	tribe code
+NM	epa_tied	063504008	I	ID number only
+NM	epa_tied	063504084	I	tribe code
+NM	epa_tied	063504100	I	ID number only
+NM	epa_tied	063504107	A	tribe code
+NM	epa_tied	063504109	I	tribe code
+NM	epa_tied	063504111	I	ID number only
+NM	epa_tied	063504114	I	tribe code
+NM	epa_tied	063504118	A	tribe code
+NM	epa_tied	063504119	A	tribe code
+NM	epa_tied	063504166	I	ID number only
+NM	epa_tied	063504233	I	ID number only
+NM	epa_tied	063505008	I	ID number only
+NM	epa_tied	063505100	I	ID number only
+NM	epa_tied	063505107	I	ID number only
+NM	epa_tied	063505109	I	ID number only
+NM	epa_tied	063505111	I	tribe code
+NM	epa_tied	063505114	I	tribe code
+NM	epa_tied	063505118	A	tribe code
+NM	epa_tied	063505166	I	ID number only
+NM	epa_tied	063505193	I	ID number only
+NM	epa_tied	063505233	I	tribe code
+NM	epa_tied	063506008	A	tribe code
+NM	epa_tied	063506100	N	tribe code
+NM	epa_tied	063506107	A	tribe code
+NM	epa_tied	063506109	I	ID number only
+NM	epa_tied	063506111	A	tribe code
+NM	epa_tied	063506114	A	tribe code
+NM	epa_tied	063506166	A	tribe code
+NM	epa_tied	063506193	A	tribe code
+NM	epa_tied	063506233	A	tribe code
+NM	epa_tied	063507008	A	tribe code
+NM	epa_tied	063507009	A	tribe code
+NM	epa_tied	063507011	A	tribe code
+NM	epa_tied	063507109	I	tribe code
+NM	epa_tied	063507111	A	tribe code
+NM	epa_tied	063507166	I	ID number only
+NM	epa_tied	063507193	I	ID number only
+NM	epa_tied	063507233	I	tribe code
+NM	epa_tied	063508008	I	tribe code
+NM	epa_tied	063508109	A	tribe code
+NM	epa_tied	063508166	A	tribe code
+NM	epa_tied	063509008	A	tribe code
+NM	epa_tied	063509166	A	tribe code
+NM	epa_tied	063568423	A	tribe code
+NM	epa_tied	084990004	A	tribe code naming more than one state
+NM	epa_tied	093500238	I	ID number only
+NM	epa_tied	093500260	I	ID number only
+NM	epa_tied	093500262	I	ID number only
+NM	epa_tied	093500270	I	ID number only
+NM	epa_tied	093500282	I	ID number only
+NM	epa_tied	093500298	I	ID number only
+NM	epa_tied	093500300	I	ID number only
+NM	epa_tied	093500304	I	ID number only
+NM	epa_tied	093500324	I	ID number only
+NM	epa_tied	093500325	I	ID number only
+NM	epa_tied	093500330	I	ID number only
+NM	epa_tied	093500331	I	ID number only
+NM	epa_tied	093503002	I	ID number only
+NM	epa_tied	093503040	I	ID number only
+NM	epa_tied	093503043	I	ID number only
+NM	epa_tied	093503076	I	ID number only
+NM	epa_tied	093508450	I	ID number only
+NM	epa_tied	093534008	I	ID number only
+NM	epa_tied	093534009	A	tribe code and ID number
+NM	epa_tied	093534017	I	ID number only
+NM	epa_tied	093534019	I	tribe code and ID number
+NM	epa_tied	093534025	I	tribe code and ID number
+NM	epa_tied	094902226	I	tribe code naming more than one state
+NV	epa_listed	093200067	A	state served
+NV	epa_listed	093200161	A	state served
+NV	epa_listed	093200163	A	state served
+NV	epa_listed	093200164	A	state served
+NV	epa_listed	093200165	A	state served
+NV	epa_listed	093200166	A	state served
+NV	epa_listed	093200167	A	state served
+NV	epa_listed	093200168	A	state served
+NV	epa_listed	093200169	A	state served
+NV	epa_listed	093200171	A	state served
+NV	epa_listed	093200172	A	state served
+NV	epa_listed	093200173	A	state served
+NV	epa_listed	093200177	A	state served
+NV	epa_listed	093200200	A	state served
+NV	epa_listed	093200360	A	state served
+NV	epa_listed	093200362	A	state served
+NV	epa_listed	093200364	A	state served
+NV	epa_listed	093200366	A	state served
+NV	epa_listed	093200368	I	state served
+NV	epa_listed	093200369	A	state served
+NV	epa_listed	093200372	A	state served
+NV	epa_listed	093200373	A	state served
+NV	epa_listed	093200374	I	state served
+NV	epa_listed	093200376	A	state served
+NV	epa_listed	093200379	A	state served
+NV	epa_listed	093200380	A	state served
+NV	epa_tied	090600362	A	tribe code
+NV	epa_tied	093200160	I	ID number only
+NV	epa_tied	093200162	A	tribe code
+NV	epa_tied	093200170	I	ID number only
+NV	epa_tied	093200174	I	ID number only
+NV	epa_tied	093200175	I	tribe code
+NV	epa_tied	093200178	I	ID number only
+NV	epa_tied	093200266	I	ID number only
+NV	epa_tied	093200293	I	ID number only
+NV	epa_tied	093200359	A	tribe code
+NV	epa_tied	093200363	A	tribe code
+NV	epa_tied	093200365	A	tribe code
+NV	epa_tied	093200367	I	ID number only
+NV	epa_tied	093200370	I	ID number only
+NV	epa_tied	093200371	I	tribe code
+NV	epa_tied	093200375	I	tribe code
+NV	epa_tied	093234010	I	ID number only
+NY	epa_tied	020000001	A	tribe code
+NY	epa_tied	020000004	A	tribe code
+NY	epa_tied	020000005	A	tribe code
+NY	epa_tied	020000007	A	tribe code
+NY	epa_tied	020000008	A	tribe code
+NY	epa_tied	020000012	A	tribe code
+NY	epa_tied	020000015	A	tribe code
+NY	epa_tied	020000016	A	tribe code
+NY	epa_tied	020011102	A	tribe code
+OK	epa_listed	063005728	A	state served
+OK	epa_listed	064000881	A	state served
+OK	epa_tied	061000101	A	tribe code
+OK	epa_tied	061000102	A	tribe code
+OK	epa_tied	061020808	A	tribe code
+OK	epa_tied	062001458	A	tribe code
+OK	epa_tied	062002156	A	tribe code
+OK	epa_tied	062004108	A	tribe code
+OK	epa_tied	062004173	A	tribe code
+OK	epa_tied	062004175	I	tribe code
+OK	epa_tied	062004183	A	tribe code
+OK	epa_tied	062004193	A	tribe code
+OK	epa_tied	062004336	A	tribe code
+OK	epa_tied	062005838	A	tribe code
+OK	epa_tied	062005840	A	tribe code
+OK	epa_tied	062005883	A	tribe code
+OK	epa_tied	062005885	A	tribe code
+OK	epa_tied	063003614	A	tribe code
+OK	epa_tied	063006122	A	tribe code
+OK	epa_tied	063500880	A	tribe code
+OK	epa_tied	064020001	A	tribe code
+OK	epa_tied	064020002	A	tribe code
+OK	epa_tied	064020003	A	tribe code
+OK	epa_tied	064020004	A	tribe code
+OK	epa_tied	064026001	A	tribe code
+OR	epa_listed	104100002	A	state served
+OR	epa_listed	104101100	A	state served
+OR	epa_listed	104101101	A	state served
+OR	epa_listed	104101102	A	state served
+OR	epa_listed	104101124	I	state served
+OR	epa_listed	104101132	A	state served
+OR	epa_listed	104101136	A	state served
+OR	epa_listed	104101247	A	state served
+OR	epa_listed	104111101	A	state served
+OR	epa_listed	104121114	A	state served
+OR	epa_listed	104121115	A	state served
+OR	epa_listed	104121119	I	state served
+OR	epa_listed	104121120	A	state served
+OR	epa_listed	104121121	A	state served
+OR	epa_listed	104121123	A	state served
+OR	epa_listed	104121127	A	state served
+OR	epa_tied	104101027	I	ID number only
+OR	epa_tied	104101131	I	ID number only
+OR	epa_tied	104101133	A	ID number only
+OR	epa_tied	104101135	I	ID number only
+OR	epa_tied	104111111	I	ID number only
+OR	epa_tied	104121116	I	ID number only
+OR	epa_tied	104121117	I	tribe code
+OR	epa_tied	104121118	I	ID number only
+OR	epa_tied	104121122	I	ID number only
+OR	epa_tied	104121124	A	ID number only
+OR	epa_tied	104121125	A	ID number only
+OR	epa_tied	104121126	A	ID number only
+RI	epa_tied	010502002	A	tribe code
+RI	epa_tied	010502003	A	tribe code
+RI	epa_tied	010502004	I	tribe code
+SD	epa_listed	084690443	I	state served
+SD	epa_listed	084690444	I	state served
+SD	epa_listed	084690446	I	state served
+SD	epa_listed	084690447	I	state served
+SD	epa_listed	084690448	I	state served
+SD	epa_listed	084690450	I	state served
+SD	epa_listed	084690459	I	state served
+SD	epa_listed	084690470	I	state served
+SD	epa_listed	084690473	N	state served
+SD	epa_listed	084690477	N	state served
+SD	epa_listed	084690479	N	state served
+SD	epa_listed	084690482	N	state served
+SD	epa_listed	084690487	I	state served
+SD	epa_listed	084690488	I	state served
+SD	epa_listed	084690490	N	state served
+SD	epa_listed	084690493	N	state served
+SD	epa_listed	084690494	N	state served
+SD	epa_listed	084690495	I	state served
+SD	epa_listed	084690496	I	state served
+SD	epa_listed	084690497	I	state served
+SD	epa_listed	084690499	I	state served
+SD	epa_listed	084690507	I	state served
+SD	epa_tied	083890026	A	tribe code
+SD	epa_tied	084690006	I	ID number only
+SD	epa_tied	084690016	N	ID number only
+SD	epa_tied	084690018	N	ID number only
+SD	epa_tied	084690019	N	ID number only
+SD	epa_tied	084690020	A	ID number only
+SD	epa_tied	084690021	A	tribe code
+SD	epa_tied	084690022	A	tribe code
+SD	epa_tied	084690023	N	tribe code
+SD	epa_tied	084690024	N	tribe code
+SD	epa_tied	084690025	A	tribe code
+SD	epa_tied	084690026	A	tribe code
+SD	epa_tied	084690027	A	tribe code
+SD	epa_tied	084690028	N	tribe code
+SD	epa_tied	084690029	A	tribe code
+SD	epa_tied	084690030	A	tribe code
+SD	epa_tied	084690032	A	tribe code
+SD	epa_tied	084690033	A	tribe code
+SD	epa_tied	084690437	A	tribe code
+SD	epa_tied	084690438	A	tribe code
+SD	epa_tied	084690439	A	tribe code
+SD	epa_tied	084690440	A	tribe code
+SD	epa_tied	084690441	A	tribe code
+SD	epa_tied	084690455	I	ID number only
+SD	epa_tied	084690456	A	tribe code
+SD	epa_tied	084690457	A	tribe code
+SD	epa_tied	084690458	A	tribe code
+SD	epa_tied	084690460	A	tribe code
+SD	epa_tied	084690461	A	tribe code
+SD	epa_tied	084690462	A	tribe code
+SD	epa_tied	084690463	A	tribe code
+SD	epa_tied	084690464	N	ID number only
+SD	epa_tied	084690465	A	tribe code
+SD	epa_tied	084690466	A	tribe code
+SD	epa_tied	084690467	A	tribe code
+SD	epa_tied	084690468	A	tribe code
+SD	epa_tied	084690469	N	tribe code
+SD	epa_tied	084690471	A	tribe code
+SD	epa_tied	084690472	A	tribe code
+SD	epa_tied	084690474	A	tribe code
+SD	epa_tied	084690475	A	tribe code
+SD	epa_tied	084690476	N	tribe code
+SD	epa_tied	084690478	A	tribe code
+SD	epa_tied	084690480	A	tribe code
+SD	epa_tied	084690481	A	tribe code
+SD	epa_tied	084690483	A	tribe code
+SD	epa_tied	084690484	A	tribe code
+SD	epa_tied	084690485	A	tribe code
+SD	epa_tied	084690486	N	tribe code
+SD	epa_tied	084690489	N	ID number only
+SD	epa_tied	084690491	N	ID number only
+SD	epa_tied	084690492	N	ID number only
+SD	epa_tied	084690498	A	ID number only
+SD	epa_tied	084690500	I	ID number only
+SD	epa_tied	084690504	I	ID number only
+SD	epa_tied	084690505	I	ID number only
+SD	epa_tied	084690506	I	ID number only
+SD	epa_tied	084690508	I	ID number only
+SD	epa_tied	084690509	I	ID number only
+SD	epa_tied	084690511	I	ID number only
+SD	epa_tied	084690512	A	tribe code
+SD	epa_tied	084690513	I	ID number only
+SD	epa_tied	084690514	N	ID number only
+SD	epa_tied	084690515	I	ID number only
+SD	epa_tied	084690516	A	ID number only
+SD	epa_tied	084690517	I	ID number only
+SD	epa_tied	084690518	I	ID number only
+SD	epa_tied	084690519	I	ID number only
+SD	epa_tied	084690520	I	ID number only
+SD	epa_tied	084690521	A	tribe code
+SD	epa_tied	084690522	N	tribe code
+SD	epa_tied	084690526	A	ID number only
+SD	epa_tied	084690527	I	ID number only
+SD	epa_tied	084690528	A	ID number only
+SD	epa_tied	084690529	N	ID number only
+SD	epa_tied	084690530	N	ID number only
+SD	epa_tied	084690531	N	ID number only
+SD	epa_tied	084690532	A	ID number only
+SD	epa_tied	084690533	A	tribe code
+SD	epa_tied	084690534	A	tribe code
+SD	epa_tied	084690535	A	tribe code
+SD	epa_tied	084690536	A	tribe code
+SD	epa_tied	084690537	N	ID number only
+SD	epa_tied	084690538	A	tribe code
+SD	epa_tied	094600222	I	ID number only
+SD	epa_tied	094600223	I	ID number only
+SD	epa_tied	094600224	I	ID number only
+SD	epa_tied	094600225	I	ID number only
+SD	epa_tied	094632002	I	ID number only
+SD	epa_tied	094633011	I	ID number only
+TX	epa_tied	061620001	A	tribe code
+TX	epa_tied	061620002	I	tribe code
+TX	epa_tied	061870043	A	tribe code
+TX	epa_tied	061870124	A	tribe code
+UT	epa_listed	094902226	I	state served
+UT	epa_tied	084990001	N	tribe code
+UT	epa_tied	084990002	A	tribe code
+UT	epa_tied	084990003	A	tribe code
+UT	epa_tied	084990005	I	ID number only
+UT	epa_tied	084990006	N	tribe code
+UT	epa_tied	084990007	N	tribe code
+UT	epa_tied	084990008	N	tribe code
+UT	epa_tied	084990009	A	tribe code
+UT	epa_tied	084990010	A	tribe code
+VA	epa_tied	055195000	I	ID number only
+WA	epa_listed	105300001	I	state served
+WA	epa_listed	105300002	A	state served
+WA	epa_listed	105300003	A	state served
+WA	epa_listed	105300006	A	state served
+WA	epa_listed	105300007	A	state served
+WA	epa_listed	105300008	A	state served
+WA	epa_listed	105300009	A	state served
+WA	epa_listed	105300010	A	state served
+WA	epa_listed	105300011	A	state served
+WA	epa_listed	105300012	A	state served
+WA	epa_listed	105300013	A	state served
+WA	epa_listed	105300014	A	state served
+WA	epa_listed	105300015	A	state served
+WA	epa_listed	105300016	A	state served
+WA	epa_listed	105300017	A	state served
+WA	epa_listed	105300018	A	state served
+WA	epa_listed	105300019	A	state served
+WA	epa_listed	105300020	A	state served
+WA	epa_listed	105300021	A	state served
+WA	epa_listed	105300022	A	state served
+WA	epa_listed	105300025	A	state served
+WA	epa_listed	105300026	A	state served
+WA	epa_listed	105300027	A	state served
+WA	epa_listed	105300028	A	state served
+WA	epa_listed	105300029	I	state served
+WA	epa_listed	105300030	I	state served
+WA	epa_listed	105300031	A	state served
+WA	epa_listed	105300032	A	state served
+WA	epa_listed	105300033	A	state served
+WA	epa_listed	105300034	I	state served
+WA	epa_listed	105300036	A	state served
+WA	epa_listed	105300042	A	state served
+WA	epa_listed	105300044	I	state served
+WA	epa_listed	105300045	I	state served
+WA	epa_listed	105300047	A	state served
+WA	epa_listed	105300048	A	state served
+WA	epa_listed	105300051	A	state served
+WA	epa_listed	105300052	I	state served
+WA	epa_listed	105300053	I	state served
+WA	epa_listed	105300054	I	state served
+WA	epa_listed	105300055	I	state served
+WA	epa_listed	105300058	A	state served
+WA	epa_listed	105300072	I	state served
+WA	epa_listed	105300073	A	state served
+WA	epa_listed	105300079	I	state served
+WA	epa_listed	105300080	N	state served
+WA	epa_listed	105300081	A	state served
+WA	epa_listed	105300083	A	state served
+WA	epa_listed	105300084	A	state served
+WA	epa_listed	105300085	A	state served
+WA	epa_listed	105300086	A	state served
+WA	epa_listed	105300087	A	state served
+WA	epa_listed	105300088	A	state served
+WA	epa_listed	105300089	A	state served
+WA	epa_listed	105300090	A	state served
+WA	epa_listed	105300091	A	state served
+WA	epa_listed	105300092	A	state served
+WA	epa_listed	105300094	A	state served
+WA	epa_listed	105300095	A	state served
+WA	epa_listed	105300096	N	state served
+WA	epa_listed	105300098	I	state served
+WA	epa_listed	105300102	N	state served
+WA	epa_listed	105300103	N	state served
+WA	epa_listed	105300104	N	state served
+WA	epa_listed	105300105	N	state served
+WA	epa_listed	105300106	N	state served
+WA	epa_listed	105300108	I	state served
+WA	epa_listed	105300109	A	state served
+WA	epa_listed	105300111	A	state served
+WA	epa_listed	105300113	A	state served
+WA	epa_listed	105300115	A	state served
+WA	epa_listed	105300116	A	state served
+WA	epa_listed	105300117	A	state served
+WA	epa_listed	105300119	A	state served
+WA	epa_listed	105300120	A	state served
+WA	epa_listed	105300121	A	state served
+WA	epa_listed	105300122	N	state served
+WA	epa_listed	105300123	A	state served
+WA	epa_listed	105300126	A	state served
+WA	epa_listed	105300127	A	state served
+WA	epa_listed	105300129	N	state served
+WA	epa_listed	105300130	A	state served
+WA	epa_listed	105300133	A	state served
+WA	epa_listed	105300134	A	state served
+WA	epa_listed	105300135	A	state served
+WA	epa_listed	105300139	A	state served
+WA	epa_listed	105300140	I	state served
+WA	epa_listed	105300141	A	state served
+WA	epa_listed	105300142	N	state served
+WA	epa_listed	105300144	A	state served
+WA	epa_listed	105300146	A	state served
+WA	epa_listed	105300147	A	state served
+WA	epa_listed	105300148	A	state served
+WA	epa_listed	105300149	A	state served
+WA	epa_listed	105300151	A	state served
+WA	epa_listed	105301739	A	state served
+WA	epa_listed	105304455	A	state served
+WA	epa_listed	105307402	A	state served
+WA	epa_listed	105311103	A	state served
+WA	epa_listed	105311105	A	state served
+WA	epa_listed	105311106	A	state served
+WA	epa_listed	105311107	A	state served
+WA	epa_listed	105314113	A	state served
+WA	epa_listed	105318112	A	state served
+WA	epa_listed	105322596	I	state served
+WA	epa_listed	105327112	A	state served
+WA	epa_listed	105338100	A	state served
+WA	epa_listed	105338106	N	state served
+WA	epa_listed	105338108	A	state served
+WA	epa_listed	105338109	A	state served
+WA	epa_listed	105338110	A	state served
+WA	epa_listed	105338114	A	state served
+WA	epa_listed	105338115	A	state served
+WA	epa_listed	105338116	A	state served
+WA	epa_listed	105338117	A	state served
+WA	epa_listed	105338118	A	state served
+WA	epa_listed	105338120	A	state served
+WA	epa_listed	105338121	A	state served
+WA	epa_listed	105338122	A	state served
+WA	epa_listed	105338123	A	state served
+WA	epa_listed	105338124	A	state served
+WA	epa_listed	105356390	A	state served
+WA	epa_listed	105388825	A	state served
+WA	epa_listed	105388889	A	state served
+WA	epa_listed	105388890	A	state served
+WA	epa_listed	105388892	A	state served
+WA	epa_listed	105388894	A	state served
+WA	epa_listed	105388895	A	state served
+WA	epa_listed	105388896	A	state served
+WA	epa_listed	105388897	A	state served
+WA	epa_listed	105393061	A	state served
+WA	epa_listed	1053AA941	A	state served
+WA	epa_listed	1053AB363	A	state served
+WA	epa_listed	1053AB680	A	state served
+WA	epa_listed	1053AB826	A	state served
+WA	epa_listed	1053AC974	A	state served
+WA	epa_listed	1053AD010	A	state served
+WA	epa_listed	1053AD161	A	state served
+WA	epa_listed	1053AD295	I	state served
+WA	epa_listed	1053AD544	A	state served
+WA	epa_listed	1053AD754	A	state served
+WA	epa_listed	1053AD787	A	state served
+WA	epa_listed	1053SP300	A	state served
+WA	epa_tied	105300004	I	tribe code
+WA	epa_tied	105300005	I	tribe code
+WA	epa_tied	105300023	I	tribe code
+WA	epa_tied	105300024	A	tribe code
+WA	epa_tied	105300035	I	tribe code
+WA	epa_tied	105300037	I	ID number only
+WA	epa_tied	105300038	I	ID number only
+WA	epa_tied	105300039	I	ID number only
+WA	epa_tied	105300040	I	ID number only
+WA	epa_tied	105300041	I	ID number only
+WA	epa_tied	105300043	I	ID number only
+WA	epa_tied	105300046	I	ID number only
+WA	epa_tied	105300049	I	ID number only
+WA	epa_tied	105300056	I	ID number only
+WA	epa_tied	105300057	I	ID number only
+WA	epa_tied	105300082	I	ID number only
+WA	epa_tied	105300093	I	ID number only
+WA	epa_tied	105300097	I	tribe code
+WA	epa_tied	105300099	I	ID number only
+WA	epa_tied	105300101	I	ID number only
+WA	epa_tied	105300107	I	tribe code
+WA	epa_tied	105300110	I	ID number only
+WA	epa_tied	105300112	N	tribe code
+WA	epa_tied	105300114	I	ID number only
+WA	epa_tied	105300118	I	ID number only
+WA	epa_tied	105300124	I	ID number only
+WA	epa_tied	105300125	I	ID number only
+WA	epa_tied	105300128	I	ID number only
+WA	epa_tied	105300132	I	ID number only
+WA	epa_tied	105300136	I	tribe code
+WA	epa_tied	105300137	I	ID number only
+WA	epa_tied	105300138	I	tribe code
+WA	epa_tied	105300143	I	tribe code
+WA	epa_tied	105300145	I	ID number only
+WA	epa_tied	105300150	N	tribe code
+WA	epa_tied	105300153	A	tribe code
+WA	epa_tied	105300154	N	ID number only
+WA	epa_tied	105300155	A	tribe code
+WA	epa_tied	105300156	A	tribe code
+WA	epa_tied	105300157	I	tribe code
+WA	epa_tied	105338101	A	tribe code
+WA	epa_tied	105338102	A	tribe code
+WA	epa_tied	105338103	N	tribe code
+WA	epa_tied	105338104	A	tribe code
+WA	epa_tied	105338105	I	tribe code
+WA	epa_tied	105338111	A	tribe code
+WA	epa_tied	105338112	A	ID number only
+WA	epa_tied	105338113	A	ID number only
+WA	epa_tied	105388891	I	ID number only
+WA	epa_tied	105388893	A	tribe code
+WI	epa_listed	055295014	I	state served
+WI	epa_tied	050595010	I	tribe code
+WI	epa_tied	050595011	I	tribe code
+WI	epa_tied	050595012	I	tribe code
+WI	epa_tied	050595017	I	tribe code
+WI	epa_tied	050595018	A	tribe code
+WI	epa_tied	050595019	A	tribe code
+WI	epa_tied	050595205	I	tribe code
+WI	epa_tied	050595305	A	tribe code
+WI	epa_tied	050595307	A	tribe code
+WI	epa_tied	050595308	I	tribe code
+WI	epa_tied	050595309	A	tribe code
+WI	epa_tied	050595310	A	tribe code
+WI	epa_tied	050595401	A	tribe code
+WI	epa_tied	050595402	I	tribe code
+WI	epa_tied	050595512	A	tribe code
+WI	epa_tied	050595513	A	tribe code
+WI	epa_tied	050595514	A	tribe code
+WI	epa_tied	050595515	A	tribe code
+WI	epa_tied	050595911	I	tribe code
+WI	epa_tied	050595917	I	tribe code
+WI	epa_tied	050595919	A	tribe code
+WI	epa_tied	050595920	I	tribe code
+WI	epa_tied	055295001	I	tribe code
+WI	epa_tied	055295003	A	tribe code
+WI	epa_tied	055295011	A	tribe code
+WI	epa_tied	055295012	A	tribe code
+WI	epa_tied	055295013	A	tribe code
+WI	epa_tied	055295015	A	tribe code
+WI	epa_tied	055295016	A	tribe code
+WI	epa_tied	055295101	I	tribe code
+WI	epa_tied	055295102	A	tribe code
+WI	epa_tied	055295103	A	tribe code
+WI	epa_tied	055295104	A	tribe code
+WI	epa_tied	055295201	A	tribe code
+WI	epa_tied	055295205	A	tribe code
+WI	epa_tied	055295206	I	tribe code
+WI	epa_tied	055295207	A	tribe code
+WI	epa_tied	055295301	A	tribe code
+WI	epa_tied	055295302	I	tribe code
+WI	epa_tied	055295306	I	tribe code
+WI	epa_tied	055295310	A	tribe code
+WI	epa_tied	055295401	A	tribe code
+WI	epa_tied	055295405	I	tribe code
+WI	epa_tied	055295501	I	tribe code
+WI	epa_tied	055295502	I	tribe code
+WI	epa_tied	055295503	I	tribe code
+WI	epa_tied	055295504	A	tribe code
+WI	epa_tied	055295505	A	tribe code
+WI	epa_tied	055295507	A	tribe code
+WI	epa_tied	055295508	A	tribe code
+WI	epa_tied	055295509	A	tribe code
+WI	epa_tied	055295510	A	tribe code
+WI	epa_tied	055295601	A	tribe code
+WI	epa_tied	055295703	A	tribe code
+WI	epa_tied	055295704	A	tribe code
+WI	epa_tied	055295705	A	tribe code
+WI	epa_tied	055295706	A	tribe code
+WI	epa_tied	055295802	A	tribe code
+WI	epa_tied	055295901	A	tribe code
+WI	epa_tied	055295902	A	tribe code
+WY	epa_tied	085690001	I	ID number only
+WY	epa_tied	085690002	A	tribe code
+WY	epa_tied	085690003	A	tribe code
+WY	epa_tied	085690004	A	tribe code
+WY	epa_tied	085690005	I	ID number only
+WY	epa_tied	085690007	N	tribe code
+WY	epa_tied	085690008	A	tribe code
+WY	epa_tied	085690009	N	tribe code
+WY	epa_tied	085690010	A	tribe code
+WY	epa_tied	085690011	N	tribe code
+WY	epa_tied	085690012	I	ID number only
+WY	epa_tied	085690013	I	ID number only
+WY	epa_tied	085690016	A	tribe code
+WY	epa_tied	085690017	A	tribe code

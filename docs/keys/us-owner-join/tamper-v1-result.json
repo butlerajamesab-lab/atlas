@@ -1,0 +1,199 @@
+{
+ "edition": "us-owner-join-2026-12-v1",
+ "cases": [
+  {
+   "case": "drop one link",
+   "failed_checks": [
+    "UJ-05",
+    "UJ-06",
+    "UJ-07",
+    "UJ-09",
+    "UJ-14",
+    "UJT-11"
+   ],
+   "expected_among": [
+    "UJ-05",
+    "UJ-07"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "rename one member row",
+   "failed_checks": [
+    "UJ-09",
+    "UJ-14",
+    "UJT-11",
+    "UJT-13"
+   ],
+   "expected_among": [
+    "UJT-11"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "add an ID 0 link",
+   "failed_checks": [
+    "UJ-04",
+    "UJ-05",
+    "UJ-06",
+    "UJ-07",
+    "UJ-09",
+    "UJ-14",
+    "UJT-04"
+   ],
+   "expected_among": [
+    "UJT-04"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "flip one kind",
+   "failed_checks": [
+    "UJ-05",
+    "UJ-06",
+    "UJ-09",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-06"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "totals rows +1",
+   "failed_checks": [
+    "UJ-02",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-02"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "remove a spreadsheet line",
+   "failed_checks": [
+    "UJ-09"
+   ],
+   "expected_among": [
+    "UJ-09"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "README seal changed",
+   "failed_checks": [
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-14"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "law quote changed",
+   "failed_checks": [
+    "UJ-11",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-11"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "slice seal zeroed",
+   "failed_checks": [
+    "UJ-01",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-01"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "data file byte flipped, sums not updated",
+   "failed_checks": [
+    "UJ-13"
+   ],
+   "expected_among": [
+    "UJ-13"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false,
+   "first_run": {
+    "failed_checks": [],
+    "crashed": true,
+    "note": "grader crashed reading the altered file; fixed so it stops on the fingerprint mismatch and names UJ-13"
+   }
+  },
+  {
+   "case": "admin edition added",
+   "failed_checks": [
+    "UJ-10",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-10"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "NPI link added",
+   "failed_checks": [
+    "UJ-05",
+    "UJ-06",
+    "UJ-07",
+    "UJ-08",
+    "UJ-09",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-08"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "member listed twice",
+   "failed_checks": [
+    "UJ-05",
+    "UJ-07",
+    "UJ-09",
+    "UJ-14"
+   ],
+   "expected_among": [
+    "UJ-05"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "state listed twice",
+   "failed_checks": [
+    "UJ-05",
+    "UJ-14",
+    "UJT-05"
+   ],
+   "expected_among": [
+    "UJT-05"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  }
+ ],
+ "caught": 14,
+ "total": 14,
+ "note": "14 altered copies; 13 caught on the first run, the 14th crashed the grader (a grader flaw, not a catch), the grader was fixed and the case rerun: caught by UJ-13."
+}

@@ -1,0 +1,843 @@
+{
+ "id": "CROSS_SECTION_NAME_INDEX_FIELDS",
+ "kinds": {
+  "csv": "in the spreadsheet and the sealed index only",
+  "legend": "the distinct values are printed once in the PDF legend; every value is in the spreadsheet and the sealed index",
+  "pdf": "printed in the PDF index and the spreadsheet"
+ },
+ "left_out_on_purpose": "Money amounts and claim counts in the cost-report, payment and Part D records are not role or title words and stay in the slices. An individual's city, where a source lists one, is not printed. Board members of nonprofit owners as IRS Form 990 lists them are not in any sealed slice yet (only 260 Washington rows, matched by name and behind the admin gate): that is a gap, named in the edition.",
+ "own_record_key_systems": [
+  "ccn"
+ ],
+ "party_row_rule": "A spine row enters the name index when the slice seals it visibility 'public' and label 'official_id', and either its key is not the facility's own CCN (the named party has its own official ID), or its key is the facility's CCN and name_as_listed is not empty (a name printed in the facility's own record). A public row keyed by the facility's CCN with an empty name names no party and is counted as such.",
+ "restates": "name-index-fields-v0.1.json (sha256 d7716f4a3531cb43b1ad80f3c263032efd892003ae2cb7c7259afcb348b1b39f). One stream added; every other entry, rule and section is identical to v0.1.",
+ "sections": {
+  "A": "Parties with an official ID and a name: one entry per (key system, key value), every name the rows list for that ID, every facility it is tied to. Ordered by name as listed, then ID.",
+  "B": "Names printed in a facility's own record, where the source gives the named party no ID: one line per row, ordered by lane, jurisdiction, facility ID, row ID. They are never grouped by name: the same text at two facilities is a name-only match, which stays behind the admin gate (Alexander, 2026-12-21 09:19 UTC; Prism key explorer-link-visibility, commit 0def638).",
+  "C": "Official IDs for which no row lists a name: one entry per ID, ordered by key system then ID, with whatever the source record does carry."
+ },
+ "streams": {
+  "atlas_org_name_match": {
+   "flags": [],
+   "name_fields": [
+    "name_as_source_lists",
+    "name_as_cms_lists"
+   ],
+   "print": [
+    [
+     "name as the source lists it",
+     "name_as_source_lists",
+     "pdf"
+    ],
+    [
+     "name as CMS lists it",
+     "name_as_cms_lists",
+     "pdf"
+    ],
+    [
+     "CMS kind",
+     "cms_kind",
+     "pdf"
+    ],
+    [
+     "also shared",
+     "also_shared",
+     "pdf"
+    ],
+    [
+     "recipient",
+     "recipient",
+     "pdf"
+    ],
+    [
+     "amount",
+     "amount",
+     "pdf"
+    ],
+    [
+     "date",
+     "event_date",
+     "pdf"
+    ],
+    [
+     "FEC line",
+     "fec_line_label",
+     "pdf"
+    ],
+    [
+     "receipt type",
+     "receipt_type_desc",
+     "pdf"
+    ],
+    [
+     "contributor city and state",
+     "contributor_city_state",
+     "pdf"
+    ],
+    [
+     "reading note",
+     "reading_note",
+     "pdf"
+    ],
+    [
+     "source",
+     "source",
+     "csv"
+    ],
+    [
+     "record",
+     "record_url",
+     "csv"
+    ]
+   ]
+  },
+  "cms_hospital_enrollment": {
+   "flags": [],
+   "name_fields": [
+    "ORGANIZATION NAME",
+    "DOING BUSINESS AS NAME"
+   ],
+   "print": [
+    [
+     "organization name",
+     "ORGANIZATION NAME",
+     "pdf"
+    ],
+    [
+     "doing business as",
+     "DOING BUSINESS AS NAME",
+     "pdf"
+    ],
+    [
+     "provider type",
+     "PROVIDER TYPE TEXT",
+     "pdf"
+    ],
+    [
+     "organization type",
+     "ORGANIZATION TYPE STRUCTURE",
+     "pdf"
+    ],
+    [
+     "proprietary or nonprofit",
+     "PROPRIETARY NONPROFIT",
+     "pdf"
+    ],
+    [
+     "incorporation date",
+     "INCORPORATION DATE",
+     "pdf"
+    ],
+    [
+     "incorporation state",
+     "INCORPORATION STATE",
+     "pdf"
+    ],
+    [
+     "CCN",
+     "CCN",
+     "csv"
+    ],
+    [
+     "enrollment",
+     "ENROLLMENT ID",
+     "csv"
+    ],
+    [
+     "city",
+     "CITY",
+     "csv"
+    ],
+    [
+     "state",
+     "STATE",
+     "csv"
+    ],
+    [
+     "ZIP",
+     "ZIP CODE",
+     "csv"
+    ]
+   ]
+  },
+  "cms_hospital_owner_individual": {
+   "flags": [],
+   "name_fields": [
+    "FIRST NAME - OWNER",
+    "MIDDLE NAME - OWNER",
+    "LAST NAME - OWNER"
+   ],
+   "print": [
+    [
+     "role",
+     "ROLE TEXT - OWNER",
+     "pdf"
+    ],
+    [
+     "title",
+     "TITLE - OWNER",
+     "pdf"
+    ],
+    [
+     "since",
+     "ASSOCIATION DATE - OWNER",
+     "pdf"
+    ],
+    [
+     "percent",
+     "PERCENTAGE OWNERSHIP",
+     "pdf"
+    ],
+    [
+     "enrolled organization",
+     "ORGANIZATION NAME",
+     "csv"
+    ],
+    [
+     "owner type",
+     "TYPE - OWNER",
+     "csv"
+    ]
+   ]
+  },
+  "cms_hospital_owner_org": {
+   "flags": [
+    "CHAIN HOME OFFICE - OWNER",
+    "CORPORATION - OWNER",
+    "CREATED FOR ACQUISITION - OWNER",
+    "FOR PROFIT - OWNER",
+    "HOLDING COMPANY - OWNER",
+    "INVESTMENT FIRM - OWNER",
+    "LLC - OWNER",
+    "NON PROFIT - OWNER",
+    "OWNED BY ANOTHER ORG OR IND - OWNER",
+    "PRIVATE EQUITY COMPANY - OWNER",
+    "REIT - OWNER"
+   ],
+   "name_fields": [
+    "ORGANIZATION NAME - OWNER",
+    "DOING BUSINESS AS NAME - OWNER"
+   ],
+   "print": [
+    [
+     "role",
+     "ROLE TEXT - OWNER",
+     "pdf"
+    ],
+    [
+     "since",
+     "ASSOCIATION DATE - OWNER",
+     "pdf"
+    ],
+    [
+     "percent",
+     "PERCENTAGE OWNERSHIP",
+     "pdf"
+    ],
+    [
+     "doing business as",
+     "DOING BUSINESS AS NAME - OWNER",
+     "pdf"
+    ],
+    [
+     "city",
+     "CITY - OWNER",
+     "csv"
+    ],
+    [
+     "state",
+     "STATE - OWNER",
+     "csv"
+    ],
+    [
+     "enrolled organization",
+     "ORGANIZATION NAME",
+     "csv"
+    ],
+    [
+     "owner type",
+     "TYPE - OWNER",
+     "csv"
+    ]
+   ]
+  },
+  "cms_snf_owner_individuals": {
+   "flags": [],
+   "name_fields": [
+    "FIRST NAME - OWNER",
+    "MIDDLE NAME - OWNER",
+    "LAST NAME - OWNER"
+   ],
+   "print": [
+    [
+     "role",
+     "ROLE TEXT - OWNER",
+     "pdf"
+    ],
+    [
+     "title",
+     "TITLE - OWNER",
+     "pdf"
+    ],
+    [
+     "since",
+     "ASSOCIATION DATE - OWNER",
+     "pdf"
+    ],
+    [
+     "percent",
+     "PERCENTAGE OWNERSHIP",
+     "pdf"
+    ],
+    [
+     "enrolled organization",
+     "ORGANIZATION NAME",
+     "csv"
+    ],
+    [
+     "owner type",
+     "TYPE - OWNER",
+     "csv"
+    ]
+   ]
+  },
+  "cms_snf_owners": {
+   "flags": [
+    "CHAIN HOME OFFICE - OWNER",
+    "CONSULTING FIRM - OWNER",
+    "CORPORATION - OWNER",
+    "CREATED FOR ACQUISITION - OWNER",
+    "FINANCIAL INSTITUTION - OWNER",
+    "FOR PROFIT - OWNER",
+    "HOLDING COMPANY - OWNER",
+    "INVESTMENT FIRM - OWNER",
+    "LLC - OWNER",
+    "MANAGEMENT SERVICES COMPANY - OWNER",
+    "MEDICAL PROVIDER SUPPLIER - OWNER",
+    "MEDICAL STAFFING COMPANY - OWNER",
+    "NON PROFIT - OWNER",
+    "OTHER TYPE - OWNER",
+    "OWNED BY ANOTHER ORG OR IND - OWNER",
+    "PARENT COMPANY - OWNER",
+    "PRIVATE EQUITY COMPANY - OWNER",
+    "REIT - OWNER",
+    "TRUST OR TRUSTEE - OWNER"
+   ],
+   "name_fields": [
+    "ORGANIZATION NAME - OWNER",
+    "DOING BUSINESS AS NAME - OWNER"
+   ],
+   "print": [
+    [
+     "role",
+     "ROLE TEXT - OWNER",
+     "pdf"
+    ],
+    [
+     "since",
+     "ASSOCIATION DATE - OWNER",
+     "pdf"
+    ],
+    [
+     "percent",
+     "PERCENTAGE OWNERSHIP",
+     "pdf"
+    ],
+    [
+     "doing business as",
+     "DOING BUSINESS AS NAME - OWNER",
+     "pdf"
+    ],
+    [
+     "other type",
+     "OTHER TYPE TEXT - OWNER",
+     "pdf"
+    ],
+    [
+     "address line 1",
+     "ADDRESS LINE 1 - OWNER",
+     "csv"
+    ],
+    [
+     "address line 2",
+     "ADDRESS LINE 2 - OWNER",
+     "csv"
+    ],
+    [
+     "city",
+     "CITY - OWNER",
+     "csv"
+    ],
+    [
+     "state",
+     "STATE - OWNER",
+     "csv"
+    ],
+    [
+     "ZIP",
+     "ZIP CODE - OWNER",
+     "csv"
+    ],
+    [
+     "enrolled organization",
+     "ORGANIZATION NAME",
+     "csv"
+    ],
+    [
+     "owner type",
+     "TYPE - OWNER",
+     "csv"
+    ]
+   ]
+  },
+  "cms_unit_hospital_enrollment": {
+   "flags": [],
+   "name_fields": [
+    "ORGANIZATION NAME",
+    "DOING BUSINESS AS NAME"
+   ],
+   "print": [
+    [
+     "organization name",
+     "ORGANIZATION NAME",
+     "pdf"
+    ],
+    [
+     "doing business as",
+     "DOING BUSINESS AS NAME",
+     "pdf"
+    ],
+    [
+     "provider type",
+     "PROVIDER TYPE TEXT",
+     "pdf"
+    ],
+    [
+     "organization type",
+     "ORGANIZATION TYPE STRUCTURE",
+     "pdf"
+    ],
+    [
+     "proprietary or nonprofit",
+     "PROPRIETARY NONPROFIT",
+     "pdf"
+    ],
+    [
+     "incorporation date",
+     "INCORPORATION DATE",
+     "pdf"
+    ],
+    [
+     "incorporation state",
+     "INCORPORATION STATE",
+     "pdf"
+    ],
+    [
+     "CCN",
+     "CCN",
+     "csv"
+    ],
+    [
+     "enrollment",
+     "ENROLLMENT ID",
+     "csv"
+    ],
+    [
+     "city",
+     "CITY",
+     "csv"
+    ],
+    [
+     "state",
+     "STATE",
+     "csv"
+    ],
+    [
+     "ZIP",
+     "ZIP CODE",
+     "csv"
+    ]
+   ]
+  },
+  "hcris_a81_landlord_as_filed": {
+   "flags": [],
+   "name_fields": [
+    "related_org_as_filed",
+    "interest_holder_as_filed"
+   ],
+   "print": [
+    [
+     "related organization as filed",
+     "related_org_as_filed",
+     "pdf"
+    ],
+    [
+     "interest holder as filed",
+     "interest_holder_as_filed",
+     "pdf"
+    ],
+    [
+     "type of business as filed",
+     "type_of_business_as_filed",
+     "pdf"
+    ],
+    [
+     "symbol as filed",
+     "symbol_as_filed",
+     "pdf"
+    ],
+    [
+     "percent in provider",
+     "pct_ownership_in_provider",
+     "pdf"
+    ],
+    [
+     "percent in related organization",
+     "pct_ownership_in_related_org",
+     "pdf"
+    ],
+    [
+     "fiscal year begin",
+     "fy_begin",
+     "pdf"
+    ],
+    [
+     "fiscal year end",
+     "fy_end",
+     "pdf"
+    ],
+    [
+     "cost report record",
+     "rpt_rec_num",
+     "csv"
+    ],
+    [
+     "worksheet A-8-1 line",
+     "line",
+     "csv"
+    ]
+   ]
+  },
+  "hud_mgmt_agent_participant": {
+   "flags": [],
+   "name_fields": [
+    "mgmt_agent_org_name",
+    "mgmt_agent_full_name"
+   ],
+   "print": [
+    [
+     "company type",
+     "mgmt_agent_company_type",
+     "pdf"
+    ],
+    [
+     "individual named in the record",
+     "mgmt_agent_full_name",
+     "pdf"
+    ],
+    [
+     "that individual's title",
+     "mgmt_agent_indv_title_text",
+     "pdf"
+    ],
+    [
+     "organization name",
+     "mgmt_agent_org_name",
+     "csv"
+    ],
+    [
+     "city",
+     "mgmt_agent_city_name",
+     "csv"
+    ],
+    [
+     "state",
+     "mgmt_agent_state_code",
+     "csv"
+    ]
+   ]
+  },
+  "hud_owner_participant": {
+   "flags": [],
+   "name_fields": [
+    "owner_organization_name",
+    "owner_individual_full_name"
+   ],
+   "print": [
+    [
+     "company type",
+     "owner_company_type",
+     "pdf"
+    ],
+    [
+     "individual named in the record",
+     "owner_individual_full_name",
+     "pdf"
+    ],
+    [
+     "that individual's title",
+     "owner_individual_title_text",
+     "pdf"
+    ],
+    [
+     "since",
+     "ownership_effective_date",
+     "pdf"
+    ],
+    [
+     "organization name",
+     "owner_organization_name",
+     "csv"
+    ],
+    [
+     "city",
+     "owner_city_name",
+     "csv"
+    ],
+    [
+     "state",
+     "owner_state_code",
+     "csv"
+    ]
+   ]
+  },
+  "oig_leie_exclusion_prescriber": {
+   "flags": [],
+   "name_fields": [],
+   "print": [
+    [
+     "exclusion type",
+     "EXCLTYPE",
+     "pdf"
+    ],
+    [
+     "exclusion date",
+     "EXCLDATE",
+     "pdf"
+    ],
+    [
+     "reinstatement date",
+     "REINDATE",
+     "pdf"
+    ],
+    [
+     "waiver date",
+     "WAIVERDATE",
+     "pdf"
+    ],
+    [
+     "waiver state",
+     "WVRSTATE",
+     "pdf"
+    ],
+    [
+     "general",
+     "GENERAL",
+     "pdf"
+    ],
+    [
+     "specialty",
+     "SPECIALTY",
+     "pdf"
+    ],
+    [
+     "state",
+     "STATE",
+     "pdf"
+    ]
+   ]
+  },
+  "partd_prescriber_2024": {
+   "flags": [],
+   "name_fields": [
+    "Prscrbr_First_Name",
+    "Prscrbr_Last_Org_Name"
+   ],
+   "print": [
+    [
+     "prescriber type",
+     "Prscrbr_Type",
+     "pdf"
+    ],
+    [
+     "credentials",
+     "Prscrbr_Crdntls",
+     "pdf"
+    ],
+    [
+     "city",
+     "Prscrbr_City",
+     "csv"
+    ],
+    [
+     "ZIP",
+     "Prscrbr_Zip5",
+     "csv"
+    ]
+   ]
+  },
+  "pharmacy_prescriber_facility_link": {
+   "flags": [],
+   "name_fields": [
+    "prescriber_name"
+   ],
+   "print": [
+    [
+     "prescriber type",
+     "prescriber_type",
+     "pdf"
+    ],
+    [
+     "CMS record type",
+     "cms_record_type",
+     "pdf"
+    ],
+    [
+     "group",
+     "group_legal_business_name",
+     "pdf"
+    ],
+    [
+     "group PAC ID",
+     "group_pac_id",
+     "csv"
+    ],
+    [
+     "group enrollment",
+     "group_enrollment_id",
+     "csv"
+    ],
+    [
+     "facility kind",
+     "facility_kind",
+     "csv"
+    ],
+    [
+     "what the link means",
+     "link",
+     "legend"
+    ]
+   ]
+  },
+  "prescriber_official_id_link": {
+   "flags": [],
+   "name_fields": [
+    "prescriber_name"
+   ],
+   "print": [
+    [
+     "prescriber type",
+     "prescriber_type",
+     "pdf"
+    ],
+    [
+     "CMS record type",
+     "cms_record_type",
+     "pdf"
+    ],
+    [
+     "group",
+     "group_legal_business_name",
+     "pdf"
+    ],
+    [
+     "group PAC ID",
+     "group_pac_id",
+     "csv"
+    ],
+    [
+     "group enrollment",
+     "group_enrollment_id",
+     "csv"
+    ],
+    [
+     "facility kind",
+     "facility_kind",
+     "csv"
+    ],
+    [
+     "what the link means",
+     "link",
+     "legend"
+    ]
+   ]
+  },
+  "prescriber_owner_role_by_facility_state": {
+   "flags": [],
+   "name_fields": [],
+   "print": [
+    [
+     "role",
+     "role_text",
+     "pdf"
+    ],
+    [
+     "title",
+     "title_as_published",
+     "pdf"
+    ],
+    [
+     "since",
+     "association_date",
+     "pdf"
+    ],
+    [
+     "percent",
+     "percentage_ownership",
+     "pdf"
+    ],
+    [
+     "owner file",
+     "owner_file",
+     "pdf"
+    ],
+    [
+     "prescriber state in Part D 2024",
+     "prescriber_part_d_state_2024",
+     "pdf"
+    ],
+    [
+     "facility enrollment state",
+     "facility_enrollment_state",
+     "pdf"
+    ],
+    [
+     "prescriber type",
+     "prescriber_type",
+     "pdf"
+    ],
+    [
+     "name as the owner file prints it",
+     "owner_name_as_published",
+     "pdf"
+    ],
+    [
+     "facility",
+     "facility_name_as_published",
+     "pdf"
+    ],
+    [
+     "names agree",
+     "names_agree",
+     "legend"
+    ],
+    [
+     "facility CCN",
+     "facility_ccn",
+     "csv"
+    ],
+    [
+     "facility city",
+     "facility_city",
+     "csv"
+    ]
+   ]
+  }
+ },
+ "value_rule": "A field is printed when its value in the record is not empty. A flag field is printed, by its source field name, when its value is exactly 'Y'. Nothing is reworded, re-cased, summed or interpreted.",
+ "version": "0.2",
+ "what_this_file_is": "A display list, not a spine rule. For each record stream it names which source fields the name index prints beside a name. Values are printed exactly as the slice's sealed record (data/records_spine.json) carries them. The labels are this lane's short words for the source field; the source field name is printed in the legend. Visibility is never changed here: only rows the slice seals as public enter the public index.",
+ "why": "Alexander, 2026-12-21 09:13 UTC: 'we have to have all the involved people, i.e. the owners, the board members ... We're not hiding the people's names who are already called out in the government documentation.' The editions print every public row that names a party, with the role and title in the source's own words.",
+ "why_v0_2": "Pharmacy lane request, 2026-12-22 13:28 UTC: the next 53 pharmacy bundles (<st>-pharmacy-lane-2026-12-v2, wa-pharmacy-lane-2026-12-v4, us-pharmacy-lane-2026-12-v2) add a prescriber spine under Prism key explorer-prescriber-spine v0.3, with the stream prescriber_owner_role_by_facility_state. Spine row: spine_id prescriber, key_system npi, key_value the NPI, entity_id the facility CCN, label official_id, public, name_as_listed the Part D name. A role is a listed position in a CMS owner file, never works at or prescribes at; the two states (prescriber Part D 2024 state, facility enrollment state) are side by side, each from its own file, never a move.",
+ "written": "2026-12-22"
+}

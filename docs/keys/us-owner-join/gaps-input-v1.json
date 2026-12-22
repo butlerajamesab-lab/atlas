@@ -1,0 +1,30 @@
+[
+ {
+  "id": "a",
+  "text": "Name-only links across states are not built in this version. Under the Prism link key (V04) a shared name across separate filings is the admin kind; it is counted in a later version, and a shared name is never shown to be the same person or entity."
+ },
+ {
+  "id": "b",
+  "text": "The HUD files carry no EIN or TIN, so no official ID joins a HUD owner to a CMS owner. HUD participants are marked unknown because the HUD file does not say whether a participant is a person or a company."
+ },
+ {
+  "id": "c",
+  "text": "A state on a row is the jurisdiction of the slice that holds the record (for pharmacy rows, the Part D state). It labels a slice; it is not where anyone lives or works. Two states side by side are two records, not a move."
+ },
+ {
+  "id": "d",
+  "text": "No IRS Form 990 officer or director stream is sealed, so nonprofit boards are not in."
+ },
+ {
+  "id": "e",
+  "text": "The related parties spine is not installed in the explorer yet."
+ },
+ {
+  "id": "f",
+  "text": "The housing Washington v6 slice has no registry row yet; it is placed and read back."
+ },
+ {
+  "id": "g",
+  "text": "Exclusions matched by NPI across states are their own edition under the Prism exclusions key v0.5; they are not in this one."
+ }
+]

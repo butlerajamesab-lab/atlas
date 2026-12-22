@@ -8,6 +8,9 @@ its codes -> how to read this and how to check it -> reports 01 to 04, each find
 Edition rule (the bundle's manifest, visibility_rule): public by default. In the public edition a line is left out
 when it cites an item the bundle marks admin: an admin finding, an admin quote, or an admin record in
 data/records_spine.json. The place is marked with how many lines were left out. Nothing else differs.
+From packet v6 on, the admin edition holds a reading of the Federal Register list in force, made from its page pictures and
+checked by no person. Every line of it cites the admin finding built on it, so the public edition prints none of it.
+A cell of that reading keeps its printed lines: the line mark the bundle puts between them is printed, and the line breaks there.
 
 Usage: python3 -I render_tribal_icwa_readable.py <bundle_dir> <out.pdf> public|admin
 Writes the PDF and an .html beside it. The bundle is not changed; its seal is printed on the cover and in every footer.
@@ -32,6 +35,8 @@ TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
 LONG = re.compile(r'[^\s<>&;]{24,}')   # a web or e-mail address too long for a table cell gets places where a line may break; its text is unchanged
 FINDING_TITLES = set()
 HELD = {'lines': 0, 'places': 0}
+RD = ((man.get('agent_lists') or {}).get('list_in_force') or {}).get('reading')   # from key v0.6 on: the reading of the list in force (admin only)
+LINE_MARK = RD['line_mark'] if RD else None
 
 
 def breakable(m):
@@ -49,7 +54,8 @@ def inline(s):
             out.append(f'<span class="tok">{html.escape(part)}</span>')
         else:
             out.append(LONG.sub(breakable, re.sub(r'&quot;(.+?)&quot;', r'<q>\1</q>', html.escape(part))))
-    return ''.join(out)
+    s = ''.join(out)
+    return s.replace(LINE_MARK, LINE_MARK.rstrip() + '<br>') if LINE_MARK else s
 
 
 def md(text):
@@ -205,7 +211,12 @@ if AG:
     short.append(f"BIA's own listing of designated ICWA agents has {bl['washington_rows']} rows with a Washington mailing address. Each is listed as BIA prints it, with the agent, title, address, "
                  f"phone and e-mail. Its data was last edited on {bl['data_last_edited'][:10]} and it was read on {bl['read_on']} (T19).")
     short.append(f"The last designated-agent list the Federal Register printed as text ({f25['citation']}, {f25['published']}) was {f25['status']}. Its {f25['washington_entries']} Washington entries "
-                 f"are listed after BIA's listing, labeled superseded. The two tables are not matched to each other, and the list in force is page images and is not read (T18, T09).")
+                 f"are listed after BIA's listing, labeled superseded. The two tables are not matched to each other, and the list in force is page images"
+                 + (" and is not read (T18, T09)." if not RD else ". A reading of its Washington entries, which no person has checked, is held in the admin edition; the public edition prints none of it (T18, T09)."))
+    if RD and EDITION == 'admin':
+        short.append(f"Admin edition only: the {RD['washington_entries']} Washington entries of the list in force ({inf['citation'].split(' (')[0]}), as read from its page pictures. Claude, an AI, typed {RD['cells']} cells and set them "
+                     f"beside a machine reading, which has the same characters in {RD['cells_where_the_machine_reading_has_the_same_characters']}; both readings are printed for the other {RD['cells_where_it_differs']}. "
+                     "No person has checked the reading. Before sending a notice, check the Federal Register page itself (T20).")
 decision = ("<p class='edition'><b>Decided by Alexander, 2026-12-21.</b> Findings about a tribal government or its 638 program are held until a "
             "council-approval route exists, as with Recognition Atlas. This version lists no tribe-operated clinic in either edition: a row of IHS's facility list that "
             "any operator field marks as tribal is counted and never listed. "
@@ -218,12 +229,14 @@ if ALL_ROWS:
                 + (" At 11:58 UTC he allowed the two sites that BIA's listing of designated agents is read from." if AG else '') + "</p>")
 if EDITION == 'public':
     ed_note = (f"<p class='edition'><b>Public edition.</b> {n_admin_f} findings and {len(ADMIN['R'])} records are left out, because each rests on a single piece of "
-               "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye. Their places are marked with a count of the "
+               "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye"
+               + (", or on a reading of page pictures that no person has checked (the Washington entries of the Federal Register list in force)" if RD else '') + ". Their places are marked with a count of the "
                "lines left out. When one region's figure for a question is a single case, that question's whole regional row is left out, so the single case can't be "
                "worked out from the others. They are kept in the admin edition. Everything else is the same in both editions.</p>")
 else:
     ed_note = (f"<p class='edition'><b>Admin edition.</b> This edition also prints the {n_admin_f} findings and {len(ADMIN['R'])} records that rest on a single piece of "
-               "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye. Treat each as a lead to check, not as an "
+               "evidence: a single case, one read-only snapshot of Luminari's own directory, or a map colour read by eye"
+               + (", or on a reading of page pictures that no person has checked (the Washington entries of the Federal Register list in force)" if RD else '') + ". Treat each as a lead to check, not as an "
                "established fact. The public edition leaves them out and marks their places. Everything else is the same in both editions.</p>")
 gap_names = ''.join(f"<li>{html.escape(g['required_item'])}</li>" for g in sorted(gaps, key=lambda g: g['required_item']))
 cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
@@ -245,7 +258,8 @@ cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view 
          "<h2>What is missing</h2><ul>" + gap_names + "</ul>"
          + ("<p class='note'>Agencies, offices and clinics are named as the government names them, and the contact IHS's list gives for a clinic is printed as IHS prints it. "
             "No child, parent, family member or reporter is named, and no figure is given by tribe. "
-            + ("A designated agent is named only as BIA's own listing or the 2025 Federal Register list prints the name, each with its source and date. The seal above" if AG else
+            + ("A designated agent is named only as BIA's own listing or the 2025 Federal Register list prints the name, each with its source and date. "
+               + ("In this admin edition a name also appears as it was read from the page pictures of the list in force, labeled as an unchecked reading. " if RD and EDITION == 'admin' else '') + "The seal above" if AG else
                "No tribal leader or designated agent is listed by name in this version. The seal above") +
             ''
             if ALL_ROWS else
@@ -270,8 +284,11 @@ how = ("# How to read this, and how to check it\n\n"
        "- IHS's live list and its 2023 Excel file are two files with different dates and row rules. They are printed as two sets of counts and nothing is said about when any row differed.\n"
        + ("- A tribe's designated ICWA agent is shown from two sources, one after the other. The first is BIA's own listing, the one bia.gov links as \"Find Agent\": a live view, printed as BIA prints it, with the date its data was last edited and the date it was read. "
           "The second is the last list the Federal Register printed as text (2025), which has been superseded; it is printed as it was printed and labeled superseded on every row.\n"
-          "- The two tables are not matched to each other or to anything else, and nothing is said about any difference between them. The Federal Register list in force (2026) prints its entries as page images and is not read here. "
+          "- The two tables are not matched to each other or to anything else, and nothing is said about any difference between them. The Federal Register list in force (2026) prints its entries as page images" + (" and is not read here. " if not RD else
+          ". A reading of its Washington entries is held in the admin edition: Claude, an AI, typed it from the pictures and set it beside a machine reading, and no person has checked it. The public edition prints none of it. ") +
           "Before sending a notice, check the list in force or BIA's listing itself.\n" if AG else '') +
+       ((f"- In the reading of the list in force, each entry is shown by its Federal Register page and its row on the page, cell by cell. The mark {LINE_MARK.strip()} shows where a printed line ends; lines are not joined. "
+          "The right-hand column shows the machine reading where it differs from the typed one, and 'same' where it does not. The reading is matched to nothing, and nothing is said about whether it agrees with the other two tables.\n") if RD and EDITION == 'admin' else '') +
        "- Lists are in question, year, ID or printed order, never by size.\n")
 parts.append(md(how))
 IHS_RC = 'v3' if ALL_ROWS else 'v2'
@@ -283,13 +300,16 @@ parts.append("<h2>To recount the answer key from the same public files</h2>"
                 f"python3 -I compare_key_to_recount_v4_agents.py {KEYFILE} out_agents_2025.json\n"
                 "python3 -I tribal_icwa_key_recount_v5_bia_agents.py &lt;bia_download_dir&gt; &gt; out_bia_agents.json\n"
                 f"python3 -I compare_key_to_recount_v5_bia_agents.py {KEYFILE} out_bia_agents.json\n" if AG else '') +
+             ("python3 -I tribal_icwa_key_recount_v6_list_in_force.py &lt;pinned_inputs_dir&gt;/fr26reading/fr_2026-10420_nw_machine_pages_200dpi.json &lt;pinned_inputs_dir&gt;/fr26reading/fr_2026-10420_wa_reading_by_claude.json out_list_in_force.json\n"
+              f"python3 -I compare_key_to_recount_v6_list_in_force.py {KEYFILE} out_list_in_force.json\n" if RD else '') +
              f"python3 -I grade_tribal_icwa_key.py {KEYFILE} &lt;bundle_dir&gt; --inputs &lt;pinned_inputs_dir&gt; --public public.html --admin admin.html</pre>"
              "<p class='note'>The key and its recounts are in the Atlas repository under docs/keys/tribal-health-icwa/; the grader is beside the builder under "
              "scripts/lanes/tribal-icwa-2026-12/. The pinned input files are listed in report 01 with their sha256."
              + (" The IHS recount reads the whole IHS download, so that it can check every line of the download receipt: &lt;ihs_download_dir&gt; holds the 25 files "
                 "listed in pinned_inputs_ihs_sha256.txt in the key folder. This bundle reads 10 of them, and those 10 are the ihs folder of &lt;pinned_inputs_dir&gt;." if 'ihs_list' in man else '')
              + (" &lt;bia_download_dir&gt; holds the 15 BIA files listed in pinned_inputs_bia_agents_sha256.txt with their receipt under its own name, RECEIPT.tsv; the bia folder of &lt;pinned_inputs_dir&gt; "
-                "holds the same 15 files and the receipt as bia_agents_RECEIPT.tsv. Every file this bundle reads is listed in pinned_inputs_packet_v5_sha256.txt." if AG else '') + "</p>")
+                "holds the same 15 files and the receipt as bia_agents_RECEIPT.tsv. Every file this bundle reads is listed in " + ("pinned_inputs_packet_v6_sha256.txt. The three reading files of the list in force are not in the repository, which is public: they are kept in the project with the pinned inputs, "
+                "and the key holds their fingerprints. The second count shows how many Washington entries there are and where they sit; it does not check a letter of the reading." if RD else "pinned_inputs_packet_v5_sha256.txt.") if AG else '') + "</p>")
 for r in ('01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md'):
     parts.append(md(report(r)))
 

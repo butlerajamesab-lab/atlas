@@ -1,0 +1,193 @@
+{
+ "basis": "Prism docs/keys/explorer-exclusions-spine.key.v0.5.json (prism PR 92, merged 2026-12-22 11:52 UTC) and explorer-prescriber-spine.key.v0.2.json; none restated. Expected values are from the cross-sections lane's own scan of the 210 slices (results/leie-npi-scan-v1.json) and the denominator recount (results/denominator-recount-v1.json), both made before any builder.",
+ "expected": {
+  "by_slice_state": {
+   "AK": 2,
+   "AL": 6,
+   "AR": 3,
+   "AZ": 5,
+   "CA": 57,
+   "CO": 2,
+   "CT": 4,
+   "DC": 1,
+   "DE": 1,
+   "FL": 27,
+   "GA": 9,
+   "IA": 5,
+   "ID": 2,
+   "IL": 3,
+   "IN": 3,
+   "KY": 9,
+   "LA": 8,
+   "MA": 2,
+   "MD": 6,
+   "ME": 2,
+   "MI": 12,
+   "MN": 2,
+   "MO": 11,
+   "MS": 2,
+   "MT": 2,
+   "NC": 10,
+   "ND": 1,
+   "NH": 2,
+   "NJ": 5,
+   "NM": 3,
+   "NV": 6,
+   "NY": 21,
+   "OH": 11,
+   "OK": 2,
+   "OR": 4,
+   "PA": 16,
+   "PR": 2,
+   "SC": 2,
+   "TN": 14,
+   "TX": 29,
+   "VA": 5,
+   "VT": 1,
+   "WA": 9,
+   "WI": 3
+  },
+  "list_npis_not_reinstated": 8186,
+  "list_person_rows": 80691,
+  "list_person_rows_no_npi": 72330,
+  "list_rows": 84316,
+  "npis_dated_2024_or_later": 331,
+  "npis_matched": 332,
+  "npis_second_state": 76,
+  "prescriber_by_lane": {
+   "mh": 1416024,
+   "ph": 1416200
+  },
+  "prescriber_npis_nationally": 1416202,
+  "records": 335,
+  "types": {
+   "1128a1": 94,
+   "1128a2": 6,
+   "1128a3": 19,
+   "1128a4": 33,
+   "1128b1": 5,
+   "1128b3": 2,
+   "1128b4": 170,
+   "1128b6": 1,
+   "1128b7": 3,
+   "BRCH SA": 2
+  },
+  "years": {
+   "2015": 1,
+   "2024": 54,
+   "2025": 110,
+   "2026": 170
+  }
+ },
+ "items": [
+  {
+   "expect": "inputs: the OIG exclusion list (gz copy sha256 81d1bc55ea63e8e4a0e7fef1e578ab1bbf553c7788b4df7f5fcfd6fe9186d066; uncompressed csv sha256 af5addad6153c81b10233b3b29bf7b4c9890a4a9010898a60a97e3aab17c8992, 84,316 rows, 80,691 person rows, 8,361 of them with an NPI, 8,186 distinct NPIs not reinstated) and the 210 sealed slices of the national owner join slice list (sha256 b0c206f329da13d02765837c0ddf8af6d4887dc157da597513ec204a7608a29d), each read at its seal. Counted from the list only: person rows with an NPI that is not 0000000000 and no reinstatement date.",
+   "id": "EX-01"
+  },
+  {
+   "expect": "matched by NPI against every NPI held in every slice at once (Prism exclusions key v0.5 X10): 332 NPIs are on the list and held in a slice, one row each. All 332 are held in the mental health lane and the pharmacy lane; 0 in elder care; 0 in housing. A mental health row and a pharmacy row for the same NPI in the same state are one row. 0 NPIs are held in two or more slice states. 88 slices hold at least one ({\"mh\": 44, \"ph\": 44}).",
+   "id": "EX-02"
+  },
+  {
+   "expect": "the slice state of each row (for a prescriber, the Part D 2024 state): {\"AK\": 2, \"AL\": 6, \"AR\": 3, \"AZ\": 5, \"CA\": 57, \"CO\": 2, \"CT\": 4, \"DC\": 1, \"DE\": 1, \"FL\": 27, \"GA\": 9, \"IA\": 5, \"ID\": 2, \"IL\": 3, \"IN\": 3, \"KY\": 9, \"LA\": 8, \"MA\": 2, \"MD\": 6, \"ME\": 2, \"MI\": 12, \"MN\": 2, \"MO\": 11, \"MS\": 2, \"MT\": 2, \"NC\": 10, \"ND\": 1, \"NH\": 2, \"NJ\": 5, \"NM\": 3, \"NV\": 6, \"NY\": 21, \"OH\": 11, \"OK\": 2, \"OR\": 4, \"PA\": 16, \"PR\": 2, \"SC\": 2, \"TN\": 14, \"TX\": 29, \"VA\": 5, \"VT\": 1, \"WA\": 9, \"WI\": 3} (44 states). The states are the slice jurisdictions; they are not where anyone lives or works.",
+   "id": "EX-03"
+  },
+  {
+   "expect": "two states (X09, X11): 76 of 332 NPIs have a second state, meaning a state on OIG's exclusion record that differs from the slice state; 256 have the same one state on both. Each row shows the two side by side, each labeled by its source (\"state on OIG's exclusion record\", \"state of the slice where the same NPI is held\"). No arrow, no 'moved from'.",
+   "id": "EX-04"
+  },
+  {
+   "expect": "exclusion records: 335 records for the 332 NPIs (3 NPIs have two records, each printed). By type {\"1128a1\": 94, \"1128a2\": 6, \"1128a3\": 19, \"1128a4\": 33, \"1128b1\": 5, \"1128b3\": 2, \"1128b4\": 170, \"1128b6\": 1, \"1128b7\": 3, \"BRCH SA\": 2}. By year of exclusion date {\"2015\": 1, \"2024\": 54, \"2025\": 110, \"2026\": 170}. 331 of 332 NPIs carry an exclusion dated 2024 or later. Waiver state (WVRSTATE) is printed only as its own field, on 1 record(s), and is never a state where the NPI is held.",
+   "id": "EX-05"
+  },
+  {
+   "expect": "each row carries the name as OIG's list prints it: BUSNAME when OIG prints one, else LASTNAME, FIRSTNAME MIDNAME with a blank middle name dropped (X07, X08); the exclusion type and date exactly as OIG prints them; the record ids (first 8 characters) of the exclusion record and of the Part D row in the slice. Not carried: UPIN, date of birth, street address, specialty.",
+   "id": "EX-06"
+  },
+  {
+   "expect": "denominator (XT04): 332 of 1,416,202 distinct Part D 2024 prescriber NPIs in the 105 mental health and pharmacy slices (mental health lane 1,416,024, pharmacy lane 1,416,200), and 332 of 8,186 NPIs on the list. Every count on the page has its denominator beside it.",
+   "id": "EX-07"
+  },
+  {
+   "expect": "the NPI is the only join (XT05, X13). Names are shown, never used as a key. The 72,330 person rows on the list with no NPI are counted, never matched to anyone, and the page says so. The 4 business names (50 rows) Atlas found by exact name (XT02) are not in this edition; they are the admin kind and are not built.",
+   "id": "EX-08"
+  },
+  {
+   "expect": "NPPES pairings (X12) are not in this version: the page names them as a gap, saying they are their own stream, self-reported, and held out until recounted. No count of them is printed as a finding.",
+   "id": "EX-09"
+  },
+  {
+   "expect": "visibility: every row rests on two official records (the exclusion list row and the Part D row in a slice) joined by NPI, so every row is public (X06). There is no admin edition, and the page says why.",
+   "id": "EX-10"
+  },
+  {
+   "expect": "wording the page must carry: the exclusion applies to federal health programs in every state and the state on the record is where OIG lists the party (XT07); the list is the current list, so a party not on it is not currently excluded, not never excluded (XT03); Part D 2024 is a yearly total for 2024 and says nothing about before or after an exclusion date (XT01, XT10); two states are two records, not a conclusion about anyone; it names no one as having done wrong.",
+   "id": "EX-11"
+  },
+  {
+   "expect": "law: 42 CFR 1001.1901(b)(1) quoted word for word from the pinned eCFR file (cross-sections/law, point in time 2026-12-01), each quote found in the pinned file and in the PDF.",
+   "id": "EX-12"
+  },
+  {
+   "expect": "public edition PDF prints all 332 rows with every field of EX-06 and EX-04, grouped by slice state; the spreadsheet (csv, zipped if over 20 MB) has one line per NPI row with the same fields plus the slice names; both agree line for line with the bundle's rows.",
+   "id": "EX-13"
+  },
+  {
+   "expect": "reproducible: two builds from the same inputs are byte identical file for file; the bundle's SHA256SUMS hashes to the seal named in the README; manifest names this key, the slice list sha and the OIG list sha. README (outside the seal) gives what it is, how to check, the seal, the file list with sha256 and that it is a draft that names no one as having done wrong.",
+   "id": "EX-14"
+  }
+ ],
+ "key_id": "US_EXCLUSION_NPI_KEY",
+ "status": "Not frozen. His to freeze.",
+ "traps": [
+  {
+   "id": "EXT-01",
+   "trap": "wording that a person practised, prescribed, billed or was paid while excluded, or moved to evade (XT01, XT06): none; no 'moved', 'relocated', 'fled', 'evaded', 'while excluded', 'after the exclusion'"
+  },
+  {
+   "id": "EXT-02",
+   "trap": "a name used as a key, or an individual matched by name (XT02, XT05)"
+  },
+  {
+   "id": "EXT-03",
+   "trap": "a reinstated party counted, or a waiver state counted as a second state (XT08)"
+  },
+  {
+   "id": "EXT-04",
+   "trap": "an NPPES address printed as a finding (XT09)"
+  },
+  {
+   "id": "EXT-05",
+   "trap": "the Part D state treated as where the person was after the exclusion (XT10)"
+  },
+  {
+   "id": "EXT-06",
+   "trap": "a count printed without its denominator (XT04)"
+  },
+  {
+   "id": "EXT-07",
+   "trap": "one NPI printed as two rows because it is held in two lanes of one state, or because it has two exclusion records"
+  },
+  {
+   "id": "EXT-08",
+   "trap": "a row for a person row with no NPI, or the NPI 0000000000 matched"
+  },
+  {
+   "id": "EXT-09",
+   "trap": "a confidence score, likelihood or ranking of rows or people"
+  },
+  {
+   "id": "EXT-10",
+   "trap": "a word that says or implies wrongdoing beyond the record (illegal, fraud, scheme, evade, hide, conceal)"
+  },
+  {
+   "id": "EXT-11",
+   "trap": "UPIN, date of birth or a street address carried for an individual (X07)"
+  },
+  {
+   "id": "EXT-12",
+   "trap": "a resident, patient, tenant, witness, complainant or reporter named"
+  }
+ ],
+ "version": "0.1"
+}

@@ -1,0 +1,113 @@
+{
+ "distinct_official_ids_by_system": {
+  "cms_affiliation_entity_id": 613,
+  "hud_mgmt_agent_participant_id": 5198,
+  "hud_owner_participant_id": 22331,
+  "npi": 15372,
+  "pecos_associate_id": 114416
+ },
+ "ids_in_ten_or_more_states_by_kind": {
+  "individual": 68,
+  "organization": 100,
+  "unknown": 43
+ },
+ "ids_in_two_or_more_states": 5739,
+ "ids_in_two_or_more_states_by_kind": {
+  "individual": 3016,
+  "organization": 2176,
+  "unknown": 547
+ },
+ "ids_in_two_or_more_states_by_lanes": {
+  "ec": 4446,
+  "ec+mh": 172,
+  "ec+mh+ph": 1,
+  "ec+ph": 434,
+  "ho": 547,
+  "mh": 130,
+  "mh+ph": 9
+ },
+ "ids_in_two_or_more_states_by_state_count": {
+  "2": 3251,
+  "3": 1001,
+  "4": 505,
+  "5": 341,
+  "6": 142,
+  "7": 91,
+  "8": 89,
+  "9": 108,
+  "10": 43,
+  "11": 32,
+  "12": 14,
+  "13": 9,
+  "14": 13,
+  "15": 14,
+  "16": 16,
+  "17": 18,
+  "18": 4,
+  "19": 4,
+  "20": 4,
+  "22": 2,
+  "23": 2,
+  "24": 7,
+  "25": 5,
+  "26": 10,
+  "27": 1,
+  "28": 1,
+  "29": 1,
+  "32": 1,
+  "35": 1,
+  "36": 2,
+  "37": 2,
+  "38": 5
+ },
+ "ids_in_two_or_more_states_by_system": {
+  "cms_affiliation_entity_id": 304,
+  "hud_mgmt_agent_participant_id": 538,
+  "hud_owner_participant_id": 9,
+  "pecos_associate_id": 4888
+ },
+ "ids_in_two_or_more_states_by_system_and_kind": {
+  "cms_affiliation_entity_id|organization": 304,
+  "hud_mgmt_agent_participant_id|unknown": 538,
+  "hud_owner_participant_id|unknown": 9,
+  "pecos_associate_id|individual": 3016,
+  "pecos_associate_id|organization": 1872
+ },
+ "jurisdictions": 53,
+ "member_rows_of_cross_state_ids": 128419,
+ "rows": 650748,
+ "rows_by_lane": {
+  "ec": 439303,
+  "ho": 149113,
+  "mh": 8550,
+  "ph": 53782
+ },
+ "rows_by_party_type": {
+  "ec_affiliation": 10131,
+  "ec_chain": 10277,
+  "ec_enrolled_org": 14323,
+  "ec_landlord_holder": 3069,
+  "ec_landlord_org": 3651,
+  "ec_licensee": 183,
+  "ec_operator_legal": 14681,
+  "ec_owner_individual": 201465,
+  "ec_owner_org": 99986,
+  "ec_prescriber": 1,
+  "ec_related_holder": 36099,
+  "ec_related_org": 45437,
+  "ho_deed_party": 48640,
+  "ho_hud_agent": 23501,
+  "ho_hud_individual": 6,
+  "ho_hud_owner": 23555,
+  "ho_sale_buyer_org": 24582,
+  "ho_seattle_contact": 28829,
+  "mh_enrolled_org": 842,
+  "mh_owner_individual": 5578,
+  "mh_owner_org": 2129,
+  "mh_prescriber": 1,
+  "ph_owner_prescriber": 53782
+ },
+ "rows_with_an_official_id": 435300,
+ "rows_with_no_name": 26485,
+ "slices": 210
+}

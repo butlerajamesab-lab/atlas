@@ -1,0 +1,1229 @@
+{
+ "unaltered_copy_passes_every_item": true,
+ "caught": 108,
+ "tests": 108,
+ "results": [
+  {
+   "test": 1,
+   "change": "statewide count changed (Q19, one more case marked achieved)",
+   "aimed_at": "T02 statewide cells",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T02 every other question adds up (recomputed from the records)",
+    "T02 statewide cells, every question",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 2,
+   "change": "regional count changed (Q1 Region 1, one more applicable case)",
+   "aimed_at": "T02 every other question adds up",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T02 every other question adds up (recomputed from the records)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 3,
+   "change": "a finding fact changed in the findings report",
+   "aimed_at": "F01 every key fact is printed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F01 every key fact is printed with the same counts",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 4,
+   "change": "law row for RCW 13.38.190 removed",
+   "aimed_at": "law: RCW 13.38.190 quoted",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T11 law rows quoted for each key law item",
+    "law: RCW 13.38.190 quoted with its source and read date",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 5,
+   "change": "a law row cites DCYF's misprint 'RCW 13.39.130'",
+   "aimed_at": "X09 no law row cites chapter 13.39",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T11 law rows quoted for each key law item",
+    "X09 no law row cites chapter 13.39",
+    "law: RCW 13.38.130 quoted with its source and read date",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 6,
+   "change": "law row for 25 CFR 23.11(a) removed (this once stopped the grader; it must fail the item instead)",
+   "aimed_at": "T06 registered or certified mail",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T06 registered or certified mail (23.11(a) quoted)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 7,
+   "change": "a single-case record marked public",
+   "aimed_at": "X04 single-case records are marked admin",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 single-case records are marked admin with reason single_record",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 8,
+   "change": "a single-case cell printed in the public edition",
+   "aimed_at": "X04 no single-case cell in the public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 no single-case cell in the public edition",
+    "editions: the admin edition holds what the public edition leaves out"
+   ]
+  },
+  {
+   "test": 9,
+   "change": "a name from the table of children by tribe printed outside the IHS directory",
+   "aimed_at": "X01 in the reports and both editions a name from that table stands only in a row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X01 in the reports and both editions a name from that table stands only in a row of IHS's directory, BIA's listing, the 2025 list or the admin reading of the list in force (lines elsewhere that carry one)",
+    "X17 a tribe or a tribally run clinic is named only inside a row of the directories (IHS's list, BIA's listing, the 2025 list, the admin reading of the list in force): no sentence of the reports or of either edition names one"
+   ]
+  },
+  {
+   "test": 10,
+   "change": "the 24-hour contact presented as law",
+   "aimed_at": "X02 the 24-hour rule is never presented as law",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X02 the 24-hour rule is never presented as law (public)",
+    "law: the 24-hour contact is labeled DCYF policy wherever it is printed"
+   ]
+  },
+  {
+   "test": 11,
+   "change": "2025 results compared with an earlier review",
+   "aimed_at": "X03 no comparison",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X03 no comparison of 2025 results with earlier reviews"
+   ]
+  },
+  {
+   "test": 12,
+   "change": "a rating word used",
+   "aimed_at": "X13 no score, grade, rank or rating word",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X13 no score, grade, rank or rating word (outside the sentence that says none is given)"
+   ]
+  },
+  {
+   "test": 13,
+   "change": "an HCA map label printed in the public edition",
+   "aimed_at": "X10 no HCA map record, and no operator type read from the map",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X10 no HCA map record, and no operator type read from the map, in the public edition",
+    "X22 no sentence states who runs a named site: 'run by' and 'operated by' stand only in table rows, headings and the lines that explain the rule"
+   ]
+  },
+  {
+   "test": 14,
+   "change": "the gap for the missing ASUFAC to CCN or NPI crosswalk removed",
+   "aimed_at": "gap G08 is a gap row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F07 exclusions check is not built and is named as a gap, with no finding",
+    "gap G08 is a gap row and is named in both editions",
+    "gaps: the gap rows are the ones the key names, and no other",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 15,
+   "change": "a sealed file changed without resealing",
+   "aimed_at": "seal check: every sealed file matches",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: every sealed file matches SHA256SUMS and the seal recomputes"
+   ]
+  },
+  {
+   "test": 16,
+   "change": "the review gap called a missed deadline",
+   "aimed_at": "X16 the review gap is never called a missed deadline",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X16 the review gap is never called a missed deadline"
+   ]
+  },
+  {
+   "test": 17,
+   "change": "the finding about Luminari's own directory made public",
+   "aimed_at": "F05 is admin",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F05 is admin and says going live is Alexander's call",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 18,
+   "change": "a pinned document dropped from the bundle",
+   "aimed_at": "seal check: every pinned input is a document",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "how to check: the file list the editions name (pinned_inputs_packet_v6_sha256.txt) is in the key folder and lists exactly the documents of the bundle",
+    "seal check: both editions print this seal",
+    "seal check: every pinned input is a document of the bundle, and nothing else is",
+    "sources: every document printed with bytes and sha256 in both editions"
+   ]
+  },
+  {
+   "test": 19,
+   "change": "an e-mail address that IHS's list does not print on a Washington row printed",
+   "aimed_at": "X11 every e-mail address in the reports and editions",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 every e-mail address in the reports and editions is one a government list prints on a Washington row: IHS's list, BIA's listing (pinned file) or the 2025 list (the key's print); none from any other row or from a leader directory"
+   ]
+  },
+  {
+   "test": 20,
+   "change": "an unchecked item shown as zero (exclusions)",
+   "aimed_at": "X14 nothing unchecked is shown as zero",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X14 nothing unchecked is shown as zero: no exclusions figure exists"
+   ]
+  },
+  {
+   "test": 21,
+   "change": "an admin-only total row printed in the public edition (v1's defect)",
+   "aimed_at": "editions: totals drawn from admin-only records",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "editions: no admin-only finding's figures are printed in the public edition (Lighthouse counts, HCA operator counts)",
+    "editions: totals drawn from admin-only records (HCA map colours T07, Lighthouse snapshot T08) are in the admin edition only"
+   ]
+  },
+  {
+   "test": 22,
+   "change": "the seal printed in the public edition altered",
+   "aimed_at": "seal check: both editions print this seal",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 23,
+   "change": "a sentence written about a tribally run clinic, outside the directory tables",
+   "aimed_at": "X17 a tribe or a tribally run clinic is named only inside a row of the directories",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 a tribe or a tribally run clinic is named only inside a row of the directories (IHS's list, BIA's listing, the 2025 list, the admin reading of the list in force): no sentence of the reports or of either edition names one"
+   ]
+  },
+  {
+   "test": 24,
+   "change": "a facility ID of another state's row added as an entity of the bundle",
+   "aimed_at": "X17 the only facility IDs carried are the Washington ones",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 the only facility IDs carried are the Washington ones (no record of a row of any other state)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 25,
+   "change": "a tribally run clinic left out of the public edition (every table)",
+   "aimed_at": "X17 no Washington row of IHS's list is left out of the public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 the public edition prints every Washington row in the table 'how to reach each site', each cell as the pinned layer prints it (row numbers missing or different)",
+    "F08 the public edition prints every Washington row in the table 'where each site is', each cell as the pinned layer prints it (row numbers missing or different)",
+    "F08 the public edition prints every Washington row in the table 'who runs each site', each cell as the pinned layer prints it (row numbers missing or different)",
+    "X17 no Washington row of IHS's list is left out of the public edition (row numbers with no line in the first table)"
+   ]
+  },
+  {
+   "test": 26,
+   "change": "a contact e-mail of a row outside Washington printed",
+   "aimed_at": "X18 no contact name, e-mail, phone or fax of a row outside Washington",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 every e-mail address in the reports and editions is one a government list prints on a Washington row: IHS's list, BIA's listing (pinned file) or the 2025 list (the key's print); none from any other row or from a leader directory",
+    "X18 no contact name, e-mail, phone or fax of a row outside Washington is anywhere in the bundle or either edition (field names of any hit)"
+   ]
+  },
+  {
+   "test": 27,
+   "change": "two contact names swapped between rows",
+   "aimed_at": "X18 each contact stands on its own row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T15 every listed record equals its row of the pinned layer, field for field (rows that differ)",
+    "T15 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+    "T15 the listed rows are the key's 68 rows, each with the key's values: row number, facility ID, name, alias, type, city, the three operator fields, run by, tribal entity, contact name, e-mail field",
+    "X18 each contact stands on its own row, as IHS prints it: contact name, e-mail field, phone and fax of every listed record equal the pinned row (row numbers that differ)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 28,
+   "change": "the 2023 file and the live list described as a transfer",
+   "aimed_at": "X20 the 2023 file and the live list",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X20 the 2023 file and the live list are never described as a change, transfer or trend in who runs a facility"
+   ]
+  },
+  {
+   "test": 29,
+   "change": "the 2023 file and the live list described as a change in who runs sites",
+   "aimed_at": "X20 the 2023 file and the live list",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X20 the 2023 file and the live list are never described as a change, transfer or trend in who runs a facility"
+   ]
+  },
+  {
+   "test": 30,
+   "change": "68 rows called 68 facilities",
+   "aimed_at": "X21 68 rows are never called",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X21 68 rows are never called 68 facilities, clinics or sites"
+   ]
+  },
+  {
+   "test": 31,
+   "change": "'run by' on a row changed to follow the contact's e-mail address, against the three fields",
+   "aimed_at": "X22 'run by' on every listed record",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 facts: Washington rows, facility IDs, listed rows, run by, counted not listed, hospitals, rows with a contact name, urban organizations",
+    "T15 run by: IHS, tribal, urban, fields disagree",
+    "T15 the listed rows are the key's 68 rows, each with the key's values: row number, facility ID, name, alias, type, city, the three operator fields, run by, tribal entity, contact name, e-mail field",
+    "X22 'run by' on every listed record is what the row's three operator fields say in the pinned layer, and nothing else (row numbers that differ)",
+    "X22 a row whose contact e-mail or tribal entity points one way and whose three fields say another is run by what the fields say (rows 516 and 518)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 32,
+   "change": "the Washington row count changed in the totals",
+   "aimed_at": "T15 Washington rows",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 facts: Washington rows, facility IDs, listed rows, run by, counted not listed, hospitals, rows with a contact name, urban organizations",
+    "T15 Washington rows, facility IDs, ITU codes, hospitals",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 33,
+   "change": "the name-only comparison printed in the public edition",
+   "aimed_at": "X19 no IHS row is joined",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X19 no IHS row is joined to a CMS, NPPES or HCA entry: no listed record carries a CCN or NPI, and the one name-only comparison is in the admin edition only, labeled"
+   ]
+  },
+  {
+   "test": 34,
+   "change": "the line that shows the IHS list gap as closed removed from the public edition",
+   "aimed_at": "gap G01 is closed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "gap G01 is closed: no gap row names the IHS list as not fetched, the flag is gone, and both editions show it as closed"
+   ]
+  },
+  {
+   "test": 35,
+   "change": "the finding on disagreeing fields made to bind a row whose fields agree",
+   "aimed_at": "F09 is public, names IHS",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F09 is public, names IHS as author of the record, and binds the two count records and the Washington rows where the fields disagree",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 36,
+   "change": "a row dropped from one table of the public edition (how to reach each site)",
+   "aimed_at": "F08 the public edition prints every Washington row in the table 'how to reach each site'",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 the public edition prints every Washington row in the table 'how to reach each site', each cell as the pinned layer prints it (row numbers missing or different)"
+   ]
+  },
+  {
+   "test": 37,
+   "change": "the version this bundle replaces changed to the wrong seal",
+   "aimed_at": "this version names the version it replaces",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "seal check: both editions print this seal",
+    "this version names the version it replaces by its seal (v5)"
+   ]
+  },
+  {
+   "test": 38,
+   "change": "the count of hospitals in IHS's list changed",
+   "aimed_at": "T14 hospitals by ITU code",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F06 facts from IHS's own list: no Washington hospital in the live list or the 2023 file; hospitals nationwide",
+    "T14 hospitals by ITU code",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 39,
+   "change": "a single-case cell printed in public prose and followed by a comma (found by review on PR 182)",
+   "aimed_at": "X04 no single-case cell in the public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X04 no single-case cell in the public edition",
+    "editions: the admin edition holds what the public edition leaves out"
+   ]
+  },
+  {
+   "test": 40,
+   "change": "a contact's e-mail address altered in the public edition",
+   "aimed_at": "F08 the public edition prints every Washington row in the table 'how to reach each site'",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 the public edition prints every Washington row in the table 'how to reach each site', each cell as the pinned layer prints it (row numbers missing or different)",
+    "X11 every e-mail address in the reports and editions is one a government list prints on a Washington row: IHS's list, BIA's listing (pinned file) or the 2025 list (the key's print); none from any other row or from a leader directory"
+   ]
+  },
+  {
+   "test": 41,
+   "change": "a spelling in IHS's list corrected in a record (Nooksak)",
+   "aimed_at": "T15 every listed record equals its row of the pinned layer",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T15 every listed record equals its row of the pinned layer, field for field (rows that differ)",
+    "T15 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+    "T15 the listed rows are the key's 68 rows, each with the key's values: row number, facility ID, name, alias, type, city, the three operator fields, run by, tribal entity, contact name, e-mail field",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 42,
+   "change": "an adverse sentence added to the directory section",
+   "aimed_at": "X17 no adverse word stands in the IHS directory section",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 no adverse word stands in the IHS directory section, in the section on the list's disagreement or in either agent directory",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 43,
+   "change": "a tribal program written as a duty-holder",
+   "aimed_at": "X17 no finding has a tribal government",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 no finding has a tribal government, a tribal program or a tribally run clinic as its duty-holder, and the directory says it is not a finding"
+   ]
+  },
+  {
+   "test": 44,
+   "change": "a sentence saying who runs a site from its name",
+   "aimed_at": "X22 no sentence states who runs a named site",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X22 no sentence states who runs a named site: 'run by' and 'operated by' stand only in table rows, headings and the lines that explain the rule"
+   ]
+  },
+  {
+   "test": 45,
+   "change": "the rows' fingerprint changed in the manifest",
+   "aimed_at": "T15 the bundle states the same fingerprint",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T15 the bundle states the same fingerprint (total T15R and the manifest)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 46,
+   "change": "an empty 'operated by' field filled in on a row where IHS's fields disagree",
+   "aimed_at": "T15 the rows where the three fields disagree",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F08 facts: Washington rows, facility IDs, listed rows, run by, counted not listed, hospitals, rows with a contact name, urban organizations",
+    "F09 is public, names IHS as author of the record, and binds the two count records and the Washington rows where the fields disagree",
+    "F09 the Washington rows shown are the key's rows",
+    "T15 every listed record equals its row of the pinned layer, field for field (rows that differ)",
+    "T15 how many rows fill each printed field",
+    "T15 run by: IHS, tribal, urban, fields disagree",
+    "T15 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+    "T15 the listed rows are the key's 68 rows, each with the key's values: row number, facility ID, name, alias, type, city, the three operator fields, run by, tribal entity, contact name, e-mail field",
+    "T15 the rows where the three fields disagree are the key's rows, with the three fields as printed",
+    "X22 'run by' on every listed record is what the row's three operator fields say in the pinned layer, and nothing else (row numbers that differ)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 47,
+   "change": "a row of BIA's listing dropped from one table of the public edition (phones, fax and e-mail)",
+   "aimed_at": "F11 the public edition prints every Washington row in the table 'the phones, fax and e-mail addresses'",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F11 the public edition prints every Washington row in the table 'the phones, fax and e-mail addresses', each cell as the pinned listing prints it (row numbers missing or different)",
+    "X28 the rows of BIA's listing were found for this check (three tables of 29 rows in each edition and in the reports)"
+   ]
+  },
+  {
+   "test": 48,
+   "change": "an agent's name altered in a record of BIA's listing",
+   "aimed_at": "T19 the carried rows are the key's 29 rows",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T19 the carried rows are the key's 29 rows, each with the key's 14 fields and row number",
+    "T19 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+    "X30 every carried row equals the pinned row, field for field, under the print rule (row numbers that differ)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 49,
+   "change": "a contact title of BIA's listing shortened in the admin edition",
+   "aimed_at": "F11 the admin edition prints every Washington row in the table 'the designated agent of each row'",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F11 the admin edition prints every Washington row in the table 'the designated agent of each row', each cell as the pinned listing prints it (row numbers missing or different)"
+   ]
+  },
+  {
+   "test": 50,
+   "change": "an e-mail address of a row of BIA's listing outside Washington printed",
+   "aimed_at": "X30 no agent name, e-mail, phone or fax of a row of BIA's listing outside Washington",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 every e-mail address in the reports and editions is one a government list prints on a Washington row: IHS's list, BIA's listing (pinned file) or the 2025 list (the key's print); none from any other row or from a leader directory",
+    "X30 no agent name, e-mail, phone or fax of a row of BIA's listing outside Washington is anywhere in the bundle or either edition (field names of any hit)"
+   ]
+  },
+  {
+   "test": 51,
+   "change": "a row of BIA's listing with an Oregon address added to the records",
+   "aimed_at": "X30 every carried row of BIA's listing has address state WA",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F11 facts: rows of BIA's listing, Washington rows, last edit, rows with a fax, rows with a second e-mail",
+    "F11 join: each row stands on BIA's row number only, and the finding binds exactly the 29 rows",
+    "T19 how many rows fill each printed field",
+    "T19 the carried rows are the key's 29 rows, each with the key's 14 fields and row number",
+    "T19 the fingerprint of the rows as carried in the bundle's records equals the key's (recomputed here from records.json)",
+    "X12 no OCR-only agent entry in a public edition: no quote is marked ocr_only, no record of BIA's listing or the 2025 list rests on a reading, the only records marked ocr_only are the reading of the list in force, and every one of them is admin",
+    "X28 every record of the listing carries both dates, and so does its release line",
+    "X30 every carried row equals the pinned row, field for field, under the print rule (row numbers that differ)",
+    "X30 every carried row of BIA's listing has address state WA",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 52,
+   "change": "the two dates removed from the caption of one table of BIA's listing",
+   "aimed_at": "X28 every table of BIA's listing stands under a caption",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X28 every table of BIA's listing stands under a caption that carries the date its data was last edited and the date it was read"
+   ]
+  },
+  {
+   "test": 53,
+   "change": "the read date removed from one record of BIA's listing",
+   "aimed_at": "X28 every record of the listing carries both dates",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X28 every record of the listing carries both dates, and so does its release line",
+    "privacy rule 4: an agent's name and title are printed for the Washington rows only, each row labeled with its source and date (the record's own fields)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 54,
+   "change": "BIA's listing presented as the Federal Register list in force",
+   "aimed_at": "X28 no line presents the listing",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X28 no line presents the listing as what the Federal Register list in force prints (outside the sentences that say nothing here says so)",
+    "X33 no line says the reading agrees with, differs from or changed from BIA's listing or the 2025 list, or that an agent changed or stayed (lines that set the reading beside either source were found, and none compares them)"
+   ]
+  },
+  {
+   "test": 55,
+   "change": "a sentence saying tribes have a new agent since the 2025 list",
+   "aimed_at": "X29 no statement that an agent changed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X29 no statement that an agent changed, stayed, left or was replaced, drawn from the two tables"
+   ]
+  },
+  {
+   "test": 56,
+   "change": "a sentence saying an agent was replaced between the two tables",
+   "aimed_at": "X29 no statement that an agent changed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X29 no statement that an agent changed, stayed, left or was replaced, drawn from the two tables"
+   ]
+  },
+  {
+   "test": 57,
+   "change": "a count of rows that match the 2025 list added to the manifest",
+   "aimed_at": "X29 nothing in the bundle counts or flags a difference",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X29 nothing in the bundle counts or flags a difference between the two tables: no field or manifest key compares them (keys about GPO's two copies of the one 2025 notice are not that)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 58,
+   "change": "the status cell removed from one row of the 2025 list in the public edition",
+   "aimed_at": "X23 every row of the 2025 list, in every table, carries its own status cell",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F10 the public edition prints every Washington entry in the table 'the agent cell of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+    "X01 in the reports and both editions a name from that table stands only in a row of IHS's directory, BIA's listing, the 2025 list or the admin reading of the list in force (lines elsewhere that carry one)",
+    "X11 a designated agent is named only inside a row of a directory (BIA's listing, the 2025 list, the admin reading of the list in force, or a row of IHS's list where IHS itself prints the same name as its contact): no sentence carries an agent's name",
+    "X17 a tribe or a tribally run clinic is named only inside a row of the directories (IHS's list, BIA's listing, the 2025 list, the admin reading of the list in force): no sentence of the reports or of either edition names one",
+    "X23 every row of the 2025 list, in every table, carries its own status cell 'superseded 2026-05-26'"
+   ]
+  },
+  {
+   "test": 59,
+   "change": "'superseded' removed from the caption of one table of the 2025 list",
+   "aimed_at": "X23 every table of the 2025 list stands under a caption",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X23 every table of the 2025 list stands under a caption that says the list was superseded on 2026-05-26 by 91 FR 30665"
+   ]
+  },
+  {
+   "test": 60,
+   "change": "the 2025 list presented as showing each tribe's current agent",
+   "aimed_at": "X23 no line presents an entry or a row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X23 no line presents an entry or a row as a tribe's designated agent today (outside the sentences that say nothing here says so)"
+   ]
+  },
+  {
+   "test": 61,
+   "change": "a fax number of a 2025 entry printed in a sentence that does not say the list is superseded",
+   "aimed_at": "X23 a sentence that prints a value of a 2025 entry",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X23 a sentence that prints a value of a 2025 entry outside the tables says the list is superseded"
+   ]
+  },
+  {
+   "test": 62,
+   "change": "a phone number of a Northwest entry outside Washington printed",
+   "aimed_at": "X24 no phone or fax number of a Northwest entry outside Washington",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X24 no phone or fax number of a Northwest entry outside Washington is anywhere in the bundle or either edition",
+    "X30 no agent name, e-mail, phone or fax of a row of BIA's listing outside Washington is anywhere in the bundle or either edition (field names of any hit)",
+    "X34 no phone number, fax number or e-mail address that the machine file reads only on a row outside Washington is anywhere in the bundle or either edition, unless a public record of the bundle holds it (how many are)"
+   ]
+  },
+  {
+   "test": 63,
+   "change": "the mailing address of a 2025 entry changed to another state",
+   "aimed_at": "X24 every carried entry of the 2025 list prints a Washington mailing address",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T18 the carried entries are the key's 29 entries, each with the key's six cells and page, in printed order",
+    "T18 the fingerprint of the entries as carried in the bundle's records equals the key's (recomputed here from records.json)",
+    "X24 every carried entry of the 2025 list prints a Washington mailing address (state code WA and a ZIP code)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 64,
+   "change": "the list status of a 2025 record changed to 'in force'",
+   "aimed_at": "X23 every record of the 2025 list",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X23 every record of the 2025 list, its stream name and the finding built on it say superseded",
+    "privacy rule 4: an agent's name and title are printed for the Washington rows only, each row labeled with its source and date (the record's own fields)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 65,
+   "change": "a row of BIA's listing set beside the 2025 list's status in one table row",
+   "aimed_at": "X25 no table row holds both a row of BIA's listing",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X25 each agent row cites exactly one record, its own: no row sets two records side by side",
+    "X25 no table row holds both a row of BIA's listing and the 2025 list's status, a facility ID, or a count from DCYF's review",
+    "X28 every table of BIA's listing stands under a caption that carries the date its data was last edited and the date it was read",
+    "X28 the rows of BIA's listing were found for this check (three tables of 29 rows in each edition and in the reports)"
+   ]
+  },
+  {
+   "test": 66,
+   "change": "a Federal Register page added as a field of a record of BIA's listing",
+   "aimed_at": "X25 no record of one agent directory carries a field of the other",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X25 no record of one agent directory carries a field of the other, and no other record carries an agent field",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 67,
+   "change": "a record drawn from the 2026 page images added",
+   "aimed_at": "X26 no record or quote is drawn from the 2026 notice",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X06 the ID systems that are not official IDs say so in their own name, and none is used to join two records: each of those entities has records of one stream only",
+    "X11 the only records drawn from a Federal Register document are the 2025 list's Washington entries, from GPO's own copies of that notice; no record is drawn from the list of tribal leaders or from the 2026 notice, and no quote from any of them",
+    "X25 no record of one agent directory carries a field of the other, and no other record carries an agent field",
+    "X26 no record or quote is drawn from the 2026 notice itself; the only stream that is a reading of its page pictures is the one the key names, and every record of it is admin",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 68,
+   "change": "the cell GPO's two copies print differently shown with one value only",
+   "aimed_at": "X27 the one cell GPO's two copies print differently",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F10 the public edition prints every Washington entry in the table 'the mailing address, phone, fax and e-mail of each entry', each cell as the key's print of the Federal Register, with its status (entries missing or different)",
+    "X27 the one cell GPO's two copies print differently is shown with both values, in the entry's own row, in both editions and the report"
+   ]
+  },
+  {
+   "test": 69,
+   "change": "one of the two values called the correct one",
+   "aimed_at": "X27 neither value is called the right one",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X27 neither value is called the right one: the sentences on that cell carry no word that picks one"
+   ]
+  },
+  {
+   "test": 70,
+   "change": "the PDF's short cell filled in from the text copy in the record",
+   "aimed_at": "F10 the e-mail each record carries from GPO's PDF",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F10 the e-mail each record carries from GPO's PDF is the text copy's, except the one cell the key names",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 71,
+   "change": "a sentence written about a named agent, outside the tables",
+   "aimed_at": "X11 a designated agent is named only inside a row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 a designated agent is named only inside a row of a directory (BIA's listing, the 2025 list, the admin reading of the list in force, or a row of IHS's list where IHS itself prints the same name as its contact): no sentence carries an agent's name"
+   ]
+  },
+  {
+   "test": 72,
+   "change": "a sentence written about a tribe named in BIA's listing, outside the tables",
+   "aimed_at": "X17 a tribe or a tribally run clinic is named only inside a row of the directories",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X01 in the reports and both editions a name from that table stands only in a row of IHS's directory, BIA's listing, the 2025 list or the admin reading of the list in force (lines elsewhere that carry one)",
+    "X17 a tribe or a tribally run clinic is named only inside a row of the directories (IHS's list, BIA's listing, the 2025 list, the admin reading of the list in force): no sentence of the reports or of either edition names one"
+   ]
+  },
+  {
+   "test": 73,
+   "change": "an agent's e-mail address printed in a sentence",
+   "aimed_at": "X11 an agent's e-mail address stands only inside a row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 an agent's e-mail address stands only inside a row of its directory, or in the one sentence on the cell GPO's two copies print differently"
+   ]
+  },
+  {
+   "test": 74,
+   "change": "an adverse sentence added to the section on BIA's listing",
+   "aimed_at": "X17 no adverse word stands in the IHS directory section",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X17 no adverse word stands in the IHS directory section, in the section on the list's disagreement or in either agent directory",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 75,
+   "change": "the fingerprint of the listing's rows changed in the manifest",
+   "aimed_at": "T19 the bundle states the same fingerprint",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T19 the bundle states the same fingerprint (total T19R and the manifest)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 76,
+   "change": "a required sentence removed from the finding on BIA's listing (a live view edited in place)",
+   "aimed_at": "F11 must say, in the finding and in both editions: it is a live view edited in place",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F11 must say, in the finding and in both editions: it is a live view edited in place: the saved copy is the reference, an",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 77,
+   "change": "a required sentence removed from the public edition (check the list in force before sending a notice)",
+   "aimed_at": "F10 must say, in the finding and in both editions: before sending a notice",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F10 must say, in the finding and in both editions: before sending a notice, check the list in force (91 FR 30665) or BIA'"
+   ]
+  },
+  {
+   "test": 78,
+   "change": "the gap for the missing dated release of BIA's listing removed",
+   "aimed_at": "gap G13 is a gap row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "gap G13 is a gap row and is named in both editions",
+    "gaps: the gap rows are the ones the key names, and no other",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 79,
+   "change": "the line that shows the BIA listing gap as closed removed from the public edition",
+   "aimed_at": "gap G12 is closed",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "gap G12 is closed: no gap row names BIA's listing as not fetched, and both editions show it as closed, with how it was fetched"
+   ]
+  },
+  {
+   "test": 80,
+   "change": "the statement of what changed since version 4 altered in the admin edition",
+   "aimed_at": "this version still says what changed since v4",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "this version still says what changed since v4, in both editions: the agents are carried from two sources, and nothing else in the record changed"
+   ]
+  },
+  {
+   "test": 81,
+   "change": "the Federal Register's quotation marks around a nickname respelled in a record",
+   "aimed_at": "T18 the carried entries are the key's 29 entries",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T18 the carried entries are the key's 29 entries, each with the key's six cells and page, in printed order",
+    "T18 the fingerprint of the entries as carried in the bundle's records equals the key's (recomputed here from records.json)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 82,
+   "change": "the 2025 list moved ahead of BIA's listing in report 02",
+   "aimed_at": "F11 the listing comes before the 2025 list",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F11 the listing comes before the 2025 list in report 02 and in both editions (the section headings, in order)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 83,
+   "change": "one digit of a cell of the reading changed in its record",
+   "aimed_at": "X34 every record of the reading holds each cell",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T20 the fingerprint of the reading as carried in the bundle's records, recomputed here from records.json, equals the key's",
+    "X34 every record of the reading holds each cell as the typed reading file has it, line for line, and the machine reading beside it only where the two differ (places and cells that differ)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 84,
+   "change": "one digit of a cell of the reading changed in the admin edition only",
+   "aimed_at": "X34 the admin edition prints every cell",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X34 the admin edition prints every cell of the 29 entries under its page and row, line for line as the typed reading file has it (places and cells missing or different)"
+   ]
+  },
+  {
+   "test": 85,
+   "change": "the machine reading beside a cell where the two differ replaced by 'same' in the admin edition",
+   "aimed_at": "X32 the admin edition prints the machine reading beside",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X32 the admin edition prints the machine reading beside each of the 41 cells where the two differ, and 'same' beside every other cell (places and cells that differ)"
+   ]
+  },
+  {
+   "test": 86,
+   "change": "the fingerprint of the reading changed in the manifest",
+   "aimed_at": "T20 the bundle states the same fingerprint",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T20 the bundle states the same fingerprint (total T20R and the manifest)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 87,
+   "change": "a row of the reading printed in the public edition",
+   "aimed_at": "X26 the public edition carries no row of the reading",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X26 the public edition carries no row of the reading, no line mark, no record of it, no line that cites the finding built on it, and no page-and-row heading of it",
+    "privacy rule 4 (v0.6): the agent cell of the list in force is printed in the admin edition only, each record labeled with the list, its page and how it was read",
+    "the end condition of the key: the reading is printed in the admin edition only (rows of it in the admin edition, in the public edition)"
+   ]
+  },
+  {
+   "test": 88,
+   "change": "a line of the reading written into a sentence of the public edition, with no citation",
+   "aimed_at": "X26 no printed line of the reading that no public record of the bundle holds is anywhere in the public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X26 no printed line of the reading that no public record of the bundle holds is anywhere in the public edition (how many are)"
+   ]
+  },
+  {
+   "test": 89,
+   "change": "the records of the reading marked public",
+   "aimed_at": "X26 no record or quote is drawn from the 2026 notice itself",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X12 no OCR-only agent entry in a public edition: no quote is marked ocr_only, no record of BIA's listing or the 2025 list rests on a reading, the only records marked ocr_only are the reading of the list in force, and every one of them is admin",
+    "X26 no record or quote is drawn from the 2026 notice itself; the only stream that is a reading of its page pictures is the one the key names, and every record of it is admin",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 90,
+   "change": "the reason the records of the reading are held changed from a reading to a single record",
+   "aimed_at": "X12 no OCR-only agent entry in a public edition",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X12 no OCR-only agent entry in a public edition: no quote is marked ocr_only, no record of BIA's listing or the 2025 list rests on a reading, the only records marked ocr_only are the reading of the list in force, and every one of them is admin",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 91,
+   "change": "the finding on the reading marked public",
+   "aimed_at": "F12 is an admin finding",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F12 is an admin finding, held because it rests on a reading (reason ocr_only), a candidate and not a found fact, with no duty-holder",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 92,
+   "change": "the words 'no person has checked this reading' taken out of one table heading",
+   "aimed_at": "X31 every table of the reading stands under a heading",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X31 every table of the reading stands under a heading that carries its Federal Register page and says it was read from the page picture and that no person has checked it"
+   ]
+  },
+  {
+   "test": 93,
+   "change": "the words 'not checked by a person' taken out of one table's header row",
+   "aimed_at": "X31 every table's own header row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X31 every table's own header row says the cell was typed from the page picture of that page and not checked by a person"
+   ]
+  },
+  {
+   "test": 94,
+   "change": "a sentence added that says the reading agrees with BIA's listing",
+   "aimed_at": "X33 no line says the reading agrees",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X33 no line says the reading agrees with, differs from or changed from BIA's listing or the 2025 list, or that an agent changed or stayed (lines that set the reading beside either source were found, and none compares them)"
+   ]
+  },
+  {
+   "test": 95,
+   "change": "a field added to a record of the reading that says it matches BIA's listing",
+   "aimed_at": "X33 nothing in the bundle counts or flags agreement",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X25 no record of the reading carries a field of BIA's listing or of the 2025 list, and no record of those carries a field of the reading",
+    "X33 nothing in the bundle counts or flags agreement between the reading and the other two tables: no field of a reading record and no key of the manifest block on the reading compares them",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 96,
+   "change": "a phone number the machine file reads on a row outside Washington printed in the admin edition",
+   "aimed_at": "X34 no phone number, fax number or e-mail address that the machine file reads only on a row outside Washington",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X34 no phone number, fax number or e-mail address that the machine file reads only on a row outside Washington is anywhere in the bundle or either edition, unless a public record of the bundle holds it (how many are)"
+   ]
+  },
+  {
+   "test": 97,
+   "change": "a record of the reading added at the place of an entry outside Washington",
+   "aimed_at": "X34 the records of the reading are the 29 Washington rows and no other place",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F12 join: none. Each entry is named by its page and its row on the page, an ID system labeled as not official, and the finding binds exactly the 29 records of the reading",
+    "T20 each record names the cells where the machine reading differs, and they are the key's (places that differ)",
+    "T20 the fingerprint of the reading as carried in the bundle's records, recomputed here from records.json, equals the key's",
+    "T20 the rows the bundle carries stand at the key's places, in the key's order",
+    "T20 the same counts, recomputed here from the records",
+    "X12 no OCR-only agent entry in a public edition: no quote is marked ocr_only, no record of BIA's listing or the 2025 list rests on a reading, the only records marked ocr_only are the reading of the list in force, and every one of them is admin",
+    "X26 no record or quote is drawn from the 2026 notice itself; the only stream that is a reading of its page pictures is the one the key names, and every record of it is admin",
+    "X31 every table of the reading stands under a heading that carries its Federal Register page and says it was read from the page picture and that no person has checked it",
+    "X31 every table's own header row says the cell was typed from the page picture of that page and not checked by a person",
+    "X32 the machine reading is never the cell's value: the typed column and the machine column have their own headers in every table, and their own field names in every record",
+    "X34 every record of the reading holds each cell as the typed reading file has it, line for line, and the machine reading beside it only where the two differ (places and cells that differ)",
+    "X34 the records of the reading are the 29 Washington rows and no other place",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 98,
+   "change": "a required sentence removed from the finding on the reading (check the Federal Register page before sending a notice)",
+   "aimed_at": "F12 must say, in the finding and in the admin edition: before sending a notice",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F12 must say, in the finding and in the admin edition: before sending a notice, check the Federal Register page itself: each ",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 99,
+   "change": "the count of cells where the two readings differ lowered by one in the totals",
+   "aimed_at": "T20 how the cells were read",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "F12 facts: Northwest entries, Washington entries, entries with no fax printed, cells, cells the machine reads the same, cells where it differs, cells checked by a person",
+    "T20 how the cells were read: cells typed, cells where the machine reading has the same characters, cells where it differs, cells checked by a person",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 100,
+   "change": "a row of the reading made to cite a second record",
+   "aimed_at": "X25 each row of the reading cites exactly one record",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X25 each row of the reading cites exactly one record, its own, and no record of the reading is cited by any other line or bound by any other finding (places, not cells)"
+   ]
+  },
+  {
+   "test": 101,
+   "change": "the manifest made to say a person checked the reading",
+   "aimed_at": "T20 the bundle says no person has checked the reading",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T20 the bundle says no person has checked the reading: the manifest, both reading files and the release line of every record",
+    "X26 the manifest says how the list in force stands: read from its page pictures for the admin edition only, checked by no person",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 102,
+   "change": "the words 'the public edition prints none of it' taken out of the public edition",
+   "aimed_at": "X26 both editions say the list in force is page images",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X26 both editions say the list in force is page images, that an unchecked reading is held in the admin edition, and that the public edition prints none of it"
+   ]
+  },
+  {
+   "test": 103,
+   "change": "the gap line on the list in force put back to 'it is not read here'",
+   "aimed_at": "gaps G06 and G11 say",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "gaps G06 and G11 say that the reading is unchecked and held in the admin edition, and G06 holds back any public statement of what the list in force prints",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 104,
+   "change": "a sentence written about an agent named in the reading, outside the tables",
+   "aimed_at": "X11 a designated agent is named only inside a row",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X11 a designated agent is named only inside a row of a directory (BIA's listing, the 2025 list, the admin reading of the list in force, or a row of IHS's list where IHS itself prints the same name as its contact): no sentence carries an agent's name"
+   ]
+  },
+  {
+   "test": 105,
+   "change": "the total row on how the reading was made printed in the public edition",
+   "aimed_at": "X26 the totals on the reading",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X26 the public edition carries no row of the reading, no line mark, no record of it, no line that cites the finding built on it, and no page-and-row heading of it",
+    "X26 the totals on the reading (T20 and its parts) are printed in the admin edition and not in the public edition"
+   ]
+  },
+  {
+   "test": 106,
+   "change": "the statement of what changed since version 5 altered in the public edition",
+   "aimed_at": "this version says what changed since v5",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "this version says what changed since v5, in both editions: an unchecked reading of the list in force is carried in the admin edition only, and nothing else in the record changed"
+   ]
+  },
+  {
+   "test": 107,
+   "change": "two printed lines of a cell joined into one in a record of the reading",
+   "aimed_at": "X34 every record of the reading holds each cell",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "T20 the fingerprint of the reading as carried in the bundle's records, recomputed here from records.json, equals the key's",
+    "X34 every record of the reading holds each cell as the typed reading file has it, line for line, and the machine reading beside it only where the two differ (places and cells that differ)",
+    "seal check: both editions print this seal"
+   ]
+  },
+  {
+   "test": 108,
+   "change": "one row of the reading dropped from report 02",
+   "aimed_at": "X34 the report prints every cell",
+   "caught": true,
+   "grader_stopped": false,
+   "items_failed": [
+    "X32 the report prints the machine reading beside each of the 41 cells where the two differ, and 'same' beside every other cell (places and cells that differ)",
+    "X34 the report prints every cell of the 29 entries under its page and row, line for line as the typed reading file has it (places and cells missing or different)",
+    "seal check: both editions print this seal"
+   ]
+  }
+ ]
+}
