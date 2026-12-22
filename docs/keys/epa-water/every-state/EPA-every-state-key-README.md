@@ -52,10 +52,10 @@ Written before the every-state builder was changed. Every figure, quote, trap an
 | check_us_epa_water_key_oversight_v1.py | nothing lost from 0.2, parts add up, lists match counts, EPA's notes are EPA's words, Washington equals its key v0.6 |
 | tamper_us_epa_water_key_oversight_v1.py, tamper_results_oversight_v0.4.json | 28 altered copies of the key and its lists |
 
-Results: new second count 1,944 of 1,944 comparisons agree; old second count 3,488 of 3,488; new checks 1,869 of 1,869; old checks 1,730 of 1,730; altered copies 28 of 28 caught, unaltered key passes. Six kinds of change are seen only by the second count, which reads EPA's raw files, so both must be run.
+Results: new second count 1,944 of 1,944 comparisons agree; old second count 3,488 of 3,488; new checks 1,869 of 1,869; old checks 1,730 of 1,730; altered copies 28 of 28 caught, unaltered key passes. 10 of the 28 are seen only by the second count, which reads EPA's raw files, and 6 only by the checks, so both must be run.
 
 What differs from Washington:
-1. A blank is not proof that nobody went. Oregon's file shows a visit at 1 of 72 major permits in two years, and EPA's own page says Oregon's data is not accurate. EPA's note is quoted beside the counts at the 12 places where it bears on them.
+1. A blank is not proof that nobody went. EPA's file shows a visit at 1 of Oregon's 72 major permits in two years. EPA's own page says Oregon's data is accurate according to state databases, except actual inspection dates for stormwater permits, so the low count is printed as the file has it and no reason is given. EPA's note is quoted beside the counts at the 12 places where it bears on them.
 2. 556 major permits are marked Expired, not in force. They are counted beside the majors in force, never added in.
 3. The yearly visit rule (40 CFR 123.26) speaks of state programs, and the three and five year survey rule (40 CFR 142.16) of states. Neither is quoted as a duty where EPA does the work.
 4. 1,263 formal actions carry no date and are never placed before or after an end date. 527 visits have no usable date. Neither is corrected.
