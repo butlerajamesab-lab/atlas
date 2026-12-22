@@ -1,9 +1,10 @@
 import json,os,subprocess,urllib.parse as u,math,csv,io,collections,re
 from concurrent.futures import ThreadPoolExecutor as T
-A=['-u',os.environ['SOCRATA_KEY_ID']+':'+os.environ['SOCRATA_KEY_SECRET']]
-M=json.load(open('/tmp/cv/match.json')); q=lambda s:"'"+s.replace("'","''")+"'"
+CV=os.environ.get('CV_DIR','/tmp/cv')   # working folder: raw files in CV/raw, results in CV
+A=['-K','-']; AUTH='user = "%s:%s"\n'%(os.environ['SOCRATA_KEY_ID'],os.environ['SOCRATA_KEY_SECRET'])   # the key goes in on stdin, so no error message or process list can show it
+M=json.load(open(CV+'/match.json')); q=lambda s:"'"+s.replace("'","''")+"'"
 def soc(h,i,sel,wh,grp):
-    r=subprocess.run(['curl','-s','-m','90']+A+['-G','https://%s/resource/%s.json'%(h,i)]+sum([['--data-urlencode',f'{a}={b}'] for a,b in(('$select',sel),('$where',wh),('$group',grp),('$limit','50000'))],[]),capture_output=True,text=True).stdout
+    r=subprocess.run(['curl','-sS','--retry','4','--retry-all-errors','--fail','-m','90']+A+['-G','https://%s/resource/%s.json'%(h,i)]+sum([['--data-urlencode',f'{a}={b}'] for a,b in(('$select',sel),('$where',wh),('$group',grp),('$limit','50000'))],[]),input=AUTH,capture_output=True,text=True).stdout
     j=json.loads(r); assert isinstance(j,list),str(j)[:300]; return j
 def chunks(L,n): return [L[i:i+n] for i in range(0,len(L),n)]
 keys=lambda c:sorted({k for l in('assisted','public housing') for h in M[f'{c}|{l}']['hits'].values() for k in h['keys']})
@@ -14,7 +15,7 @@ for x in chunks(keys('cin'),120): jobs.append(('cin','data.cincinnati-oh.gov','c
 R=collections.defaultdict(list)
 with T(5) as e:
     for j,rows in zip(jobs,e.map(lambda j:soc(*j[1:]),jobs)): R[j[0]]+=rows
-json.dump(R,open('/tmp/cv/raw/lookup_tied_rows.json','w'))
+json.dump(R,open(CV+'/raw/lookup_tied_rows.json','w'))
 def dist(a,b,c,d): return math.hypot((a-c)*111320,(b-d)*111320*math.cos(math.radians(a)))
 for c in('nyc','chi','cin'):
     P={};S=collections.defaultdict(collections.Counter)

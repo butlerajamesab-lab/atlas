@@ -1,6 +1,7 @@
 """Exact-address match of HUD properties to city violation files. No fuzzy matching: number, direction, street name and type must all be equal after
 standard abbreviations; ZIP must agree where the city prints one. A city range (low-high) matches a number inside it with the same parity, counted apart."""
-import csv,json,re,collections,sys
+import os,csv,json,re,collections,sys
+CV=os.environ.get('CV_DIR','/tmp/cv')   # working folder: raw files in CV/raw, results in CV
 csv.field_size_limit(10**9)
 SF={'STREET':'ST','AVENUE':'AVE','AV':'AVE','BOULEVARD':'BLVD','ROAD':'RD','DRIVE':'DR','PLACE':'PL','COURT':'CT','LANE':'LN','PARKWAY':'PKWY','PKY':'PKWY','PWKY':'PKWY','TERRACE':'TER','TERR':'TER','CIRCLE':'CIR','SQUARE':'SQ','HIGHWAY':'HWY','HW':'HWY','PLAZA':'PLZ','EXPRESSWAY':'EXPY','WALK':'WALK','TRAIL':'TRL','ALLEY':'ALY','CONCOURSE':'CONCOURSE','HEIGHTS':'HTS','EXTENSION':'EXT','TURNPIKE':'TPKE','COVE':'CV','POINT':'PT','CROSSING':'XING','SAINT':'ST','FORT':'FT','MOUNT':'MT'}
 D={'NORTH':'N','SOUTH':'S','EAST':'E','WEST':'W','NORTHEAST':'NE','NORTHWEST':'NW','SOUTHEAST':'SE','SOUTHWEST':'SW'}
@@ -21,7 +22,7 @@ def split(a):
     a=re.sub(r'\s+',' ',a.strip().upper()); m=re.match(r'(\d+)(?:\s*-\s*(\d+))?([A-Z]|\s1/2)?\s+(.*)',a)
     return (m.group(1),m.group(2),sfx(st(m.group(4)),(m.group(3) or '').strip())) if m else (None,None,None)
 z5=lambda z:(re.match(r'\d{5}',str(z or '').strip()) or [''])[0]
-rd=lambda f:csv.DictReader(open('/tmp/cv/raw/'+f+'.csv',encoding='utf-8',errors='replace'))
+rd=lambda f:csv.DictReader(open(CV+'/raw/'+f+'.csv',encoding='utf-8',errors='replace'))
 isopen=lambda s:s.strip().upper()
 I={}   # city -> street -> list of (lo,hi,zip,key)
 def add(c,lo,hi,street,zp,key):
@@ -74,7 +75,7 @@ def loadcity():
         a,b,s=split(r['full_address']); k=r['full_address']
         if a and k not in N['cin']: add('cin',int(a),int(b) if b else None,s,'',k)
         N['cin'][k]+=int(r['n'])
-    for r in json.load(open('/tmp/cv/raw/bos.json'))['result']['records']:
+    for r in json.load(open(CV+'/raw/bos.json'))['result']['records']:
         s=st((r['violation_street'] or '')+' '+(r['violation_suffix'] or '')); k=(r['violation_stno'] or '')+' '+s+'|'+(r['sam_id'] or '')
         n,x=num(re.sub(r'\s*-.*','',r['violation_stno'] or '')); h,hx=num(r['violation_sthigh'])
         if n is not None and k not in N['bos']: add('bos',n,None if hx else h,sfx(s,x),z5(r['violation_zip']),k)
@@ -100,7 +101,7 @@ def find(c,addr,zp):
         if len(alt)>1: return 'more than one direction fits',[]
     return ('street in file, number not' if E or I[c].get(s.split(' #')[0]) else 'street not in file'),[]
 if __name__=='__main__':
-    loadcity(); G=json.load(open('/tmp/cv/raw/hud_geo.json'))
+    loadcity(); G=json.load(open(CV+'/raw/hud_geo.json'))
     mf={r['id']:r for r in rd('hud_mf')}; out={}
     for c in ('nyc','chi','la','sf','bos','phl','aus','cin'):
         zs=set(z for v in I[c].values() for _,_,z,_ in v if z); 
@@ -119,4 +120,4 @@ if __name__=='__main__':
             multi=sum(len(h['keys'])>1 for h in hits.values())
             print(f"{c:4}{name:15} units of match {tot:5} tied {len(hits):5} records at them {rec} | {dict(C)}")
             out[c+'|'+name]=dict(total=tot,ways=dict(C),hits=hits,records=rec)
-    json.dump(out,open('/tmp/cv/match.json','w'))
+    json.dump(out,open(CV+'/match.json','w'))

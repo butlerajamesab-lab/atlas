@@ -1,7 +1,8 @@
 # address-level counts from each city's own API. No free text, no apartment numbers, no contact fields are requested.
 import os,subprocess,sys,time,urllib.parse as u,json
 from concurrent.futures import ThreadPoolExecutor as T
-A=['-u',os.environ['SOCRATA_KEY_ID']+':'+os.environ['SOCRATA_KEY_SECRET']]
+CV=os.environ.get('CV_DIR','/tmp/cv')   # working folder: raw files in CV/raw, results in CV
+A=['-K','-']; AUTH='user = "%s:%s"\n'%(os.environ['SOCRATA_KEY_ID'],os.environ['SOCRATA_KEY_SECRET'])   # the key goes in on stdin, so no error message or process list can show it
 S=lambda h,i,sel,grp:('https://%s/resource/%s.csv?'%(h,i)+u.urlencode({'$select':sel+',count(*) as n','$group':grp,'$order':grp,'$limit':2000000}),A)
 P=lambda h,i,sel:('https://%s/resource/%s.csv?'%(h,i)+u.urlencode({'$select':sel,'$order':':id','$limit':2000000}),A)
 J={'nyc_buildings':P('data.cityofnewyork.us','kj4p-ruqc','buildingid,boroid,housenumber,lowhousenumber,highhousenumber,streetname,zip,block,lot,bin,recordstatus'),
@@ -17,7 +18,7 @@ J={'nyc_buildings':P('data.cityofnewyork.us','kj4p-ruqc','buildingid,boroid,hous
 'hud_mf_geo_info':('https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services?f=json',[])}
 def go(k):
     t=time.time();url,a=J[k]
-    r=subprocess.run(['curl','-sS','--fail','-m','280','-o',f'raw/{k}.csv','-w','%{http_code} %{size_download}']+a+[url],capture_output=True,text=True).stdout
+    r=subprocess.run(['curl','-sS','--retry','4','--retry-all-errors','--fail','-m','280','-o',CV+f'/raw/{k}.csv','-w','%{http_code} %{size_download}']+a+[url],input=AUTH,capture_output=True,text=True).stdout
     return k,r,round(time.time()-t)
 with T(6) as e:
     for x in e.map(go,J): print(*x,flush=True)

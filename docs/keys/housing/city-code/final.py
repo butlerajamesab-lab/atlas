@@ -1,9 +1,10 @@
 """City code layer recount: ties, their second detail (HUD and city coordinates within 250 m), and the city records at them, by the city's own status word."""
 import json,csv,collections,math,hashlib,glob,os,importlib.util,re
+CV=os.environ.get('CV_DIR','/tmp/cv')   # working folder: raw files in CV/raw, results in CV
 sp=importlib.util.spec_from_file_location('m',os.path.join(os.path.dirname(os.path.abspath(__file__)),'match.py')); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
-M=json.load(open('/tmp/cv/match.json')); P=json.load(open('/tmp/cv/raw/lookup_city_coordinates.json'))
+M=json.load(open(CV+'/match.json')); P=json.load(open(CV+'/raw/lookup_city_coordinates.json'))
 S=collections.defaultdict(lambda:collections.defaultdict(collections.Counter)); W=lambda s:(s or '').strip() or '(blank)'
-R=json.load(open('/tmp/cv/raw/lookup_tied_rows.json'))
+R=json.load(open(CV+'/raw/lookup_tied_rows.json'))
 for c in('nyc','chi','cin'):
     P[c]={}
     for r in R[c]:
@@ -16,7 +17,7 @@ for r in m.rd('sf'): S['sf'][r['street_number']+' '+m.st(r['street_name']+' '+r[
 for r in m.rd('phl'): S['phl'][r['address']+'|'+r['opa_account_num']][W(r['violationstatus'])]+=int(r['n'])
 for r in m.rd('aus_cases'): S['aus']['CASES:'+r['address']+'|'+r['parcelid']][W(r['status'])+' (complaint case)']+=1
 for r in m.rd('aus_rop'): S['aus']['ROP:'+r['registered_address']]['repeat offender violation case']+=1
-for r in json.load(open('/tmp/cv/raw/bos.json'))['result']['records']:
+for r in json.load(open(CV+'/raw/bos.json'))['result']['records']:
     S['bos'][(r['violation_stno'] or '')+' '+m.st((r['violation_street'] or '')+' '+(r['violation_suffix'] or ''))+'|'+(r['sam_id'] or '')][W(r['status'])]+=1
 nb=collections.Counter(r['bldg_id'] for r in m.rd('nycha'))
 O={}
@@ -36,5 +37,5 @@ for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
           city_places_shared_by_more_than_one_hud_unit=sum(v>1 for v in use.values()))
         if c=='nyc' and l!='assisted': O[f'{c}|{l}']['nycha_file']={'rows':sum(nb.values()),'rows_at_tied_building_ids':sum(nb[k] for k in {k for h in x['hits'].values() for k in h['keys']})}
         print(c,l,x['total'],O[f'{c}|{l}']['classes'],'A',O[f'{c}|{l}']['two_detail']['records'],'B',O[f'{c}|{l}']['address_only']['records'],'shared',O[f'{c}|{l}']['city_places_shared_by_more_than_one_hud_unit'],O[f'{c}|{l}'].get('nycha_file',''))
-F={os.path.basename(f):dict(bytes=os.path.getsize(f),sha256=hashlib.sha256(open(f,'rb').read()).hexdigest()) for f in sorted(glob.glob('/tmp/cv/raw/*')) if 'meta' not in f and 'info' not in f}
-json.dump(dict(pulled='2026-12-22',inputs=F,counts=O),open('/tmp/cv/city_code_recount_v3_output.json','w'),indent=1,sort_keys=True)
+F={os.path.basename(f):dict(bytes=os.path.getsize(f),sha256=hashlib.sha256(open(f,'rb').read()).hexdigest()) for f in sorted(glob.glob(CV+'/raw/*')) if 'meta' not in f and 'info' not in f}
+json.dump(dict(pulled='2026-12-22',inputs=F,counts=O),open(CV+'/city_code_recount_v3_output.json','w'),indent=1,sort_keys=True)

@@ -11,12 +11,13 @@
    "pull.py",
    "pull_extra.py",
    "geo.py",
-   "match.py",
+   "check_complete.py",
    "test_match.py",
+   "match.py",
    "coord.py",
    "coord2.py",
-   "check_complete.py",
-   "final.py"
+   "final.py",
+   "run_all.sh"
   ],
   "raw_inputs": "project files housing-lane/city-code-2026-12-22/raw/, sha256 in the recount output"
  },

@@ -1,9 +1,10 @@
 import json,os,subprocess,math,collections,csv,io,importlib.util,urllib.parse as u
-sp=importlib.util.spec_from_file_location('m','/tmp/cv/match.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+sp=importlib.util.spec_from_file_location('m',os.path.join(os.path.dirname(os.path.abspath(__file__)),'match.py')); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 from concurrent.futures import ThreadPoolExecutor as T
-A=['-u',os.environ['SOCRATA_KEY_ID']+':'+os.environ['SOCRATA_KEY_SECRET']]
+CV=os.environ.get('CV_DIR','/tmp/cv')   # working folder: raw files in CV/raw, results in CV
+A=['-K','-']; AUTH='user = "%s:%s"\n'%(os.environ['SOCRATA_KEY_ID'],os.environ['SOCRATA_KEY_SECRET'])   # the key goes in on stdin, so no error message or process list can show it
 def c(url,a=[]):
-    r=subprocess.run(['curl','-sS','--compressed','--fail','-m','280']+a+[url],capture_output=True,text=True); assert r.returncode==0,('download not complete',r.returncode,url[:80]); return r.stdout
+    r=subprocess.run(['curl','-sS','--retry','4','--retry-all-errors','--compressed','--fail','-m','280']+a+[url],input=AUTH,capture_output=True,text=True); assert r.returncode==0,('download not complete',r.returncode,url[:80]); return r.stdout
 S=lambda h,i,sel,grp=None:c('https://%s/resource/%s.csv?'%(h,i)+u.urlencode({'$select':sel,'$limit':2000000,**({'$group':grp} if grp else {})}),A)
 J={'sf':lambda:S('data.sf.gov','nbtm-fbw5','street_number,street_name,street_suffix,block,lot,location,count(*) as n','street_number,street_name,street_suffix,block,lot,location'),
 'aus1':lambda:S('data.austintexas.gov','6wtj-zbtb','address,parcelid,latitude,longitude'),'aus2':lambda:S('data.austintexas.gov','cdze-ufp8','registered_address,latitude,longitude'),
@@ -24,7 +25,7 @@ for r in dr('aus1'): f('aus','CASES:'+r['address']+'|'+r['parcelid'],r['latitude
 for r in dr('aus2'): f('aus','ROP:'+r['registered_address'],r['latitude'],r['longitude'])
 for r in dr('phl'): f('phl',r['address']+'|'+r['opa_account_num'],r['la'],r['lo'])
 for r in json.loads(R['bos'])['result']['records']: f('bos',(r['violation_stno'] or '')+' '+m.st((r['violation_street'] or '')+' '+(r['violation_suffix'] or ''))+'|'+(r['sam_id'] or ''),r['latitude'],r['longitude'])
-M=json.load(open('/tmp/cv/match.json'))
+M=json.load(open(CV+'/match.json'))
 for ct in('sf','bos','phl','aus'):
   for l in('assisted','public housing'):
     D=collections.Counter()
@@ -35,4 +36,4 @@ for ct in('sf','bos','phl','aus'):
         D['<=100 m' if x<=100 else '<=250 m' if x<=250 else '<=1 km' if x<=1000 else '>1 km']+=1
     print(ct,l,len(M[f'{ct}|{l}']['hits']),dict(D))
 
-json.dump(P,open('/tmp/cv/raw/lookup_city_coordinates.json','w'))
+json.dump(P,open(CV+'/raw/lookup_city_coordinates.json','w'))
