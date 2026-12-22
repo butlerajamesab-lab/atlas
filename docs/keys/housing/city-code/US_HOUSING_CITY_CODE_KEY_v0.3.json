@@ -6,7 +6,7 @@
  "written_before_run": true,
  "recount": {
   "file": "city_code_recount_v3_output.json",
-  "sha256": "acd93773e1259cab926f4b48df18c95f74cddc0ff359108a5cae1bb4229ec25f",
+  "sha256": "ba85777e20e65d2e23840751ab41ed3b374df3b21d43f0c7f19c245ee3fc1f71",
   "scripts": [
    "pull.py",
    "pull_extra.py",
@@ -29,7 +29,8 @@
  ],
  "restated_from_v0_2": [
   "House-number suffixes are kept: 12, 12A, 12B and 12 1/2 are different addresses. v0.2 dropped the suffix, which made 11 false ties (4 assisted properties, 7 public housing addresses). They are gone, and no new tie appeared.",
-  "A city place counted under two details is not counted again under address only."
+  "A city place counted under two details is not counted again under address only.",
+  "When a property ties to several city places, the ones without a second detail are counted as address only. v0.2 left them out."
  ],
  "question": "Which HUD-assisted properties and public housing buildings has the city itself cited, for what, when, and is it still open?",
  "scope": {
@@ -52,12 +53,12 @@
   "assisted_tied_two_details": 1119,
   "assisted_tied_address_only": 179,
   "city_records_at_assisted_two_details": 124591,
-  "city_records_at_assisted_address_only": 1264,
+  "city_records_at_assisted_address_only": 1266,
   "public_housing_addresses_tested": 9367,
   "public_housing_tied_two_details": 2501,
   "public_housing_tied_address_only": 287,
   "city_records_at_public_housing_two_details": 19367,
-  "city_records_at_public_housing_address_only": 738
+  "city_records_at_public_housing_address_only": 741
  },
  "cities": {
   "nyc": {
@@ -475,14 +476,16 @@
     "address_only": {
      "by_city_status": {
       "(blank)": 1,
+      "CLOSED": 1,
       "CLOSEDCASE": 1,
       "COMPEXCP": 5,
       "COMPLIED": 36,
       "ERROR": 1,
-      "OPEN": 4
+      "OPEN": 4,
+      "SVN ISSUED": 2
      },
-     "city_places": 1,
-     "records": 48
+     "city_places": 4,
+     "records": 51
     },
     "city_places_shared_by_more_than_one_hud_unit": 23,
     "classes": {
@@ -531,10 +534,10 @@
    "assisted_properties": {
     "address_only": {
      "by_city_status": {
-      "Closed (complaint case)": 9
+      "Closed (complaint case)": 11
      },
-     "city_places": 4,
-     "records": 9
+     "city_places": 6,
+     "records": 11
     },
     "city_places_shared_by_more_than_one_hud_unit": 7,
     "classes": {

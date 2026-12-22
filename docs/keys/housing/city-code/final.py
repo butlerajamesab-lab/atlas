@@ -29,7 +29,8 @@ for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
             has=any(S[c][k] for k in h['keys']); 
             if not has: A['address in the city building list, no violation record']+=1; continue
             if any(S[c][k] for k in near): A['two details: address and map location']+=1; keysA|={k for k in near if S[c][k]}; use.update(k for k in near if S[c][k])
-            else: A['address only']+=1; keysB|=set(k for k in h['keys'] if S[c][k])
+            else: A['address only']+=1
+            keysB|={k for k in h['keys'] if S[c][k] and k not in near}   # places without the second detail stay address only, even when the property has another place that has it
         keysB-=keysA   # a city place already counted under two details is not counted again
         st=lambda ks:dict(sorted(sum((S[c][k] for k in ks),collections.Counter()).items(),key=lambda x:(-x[1],x[0])))
         O[f'{c}|{l}']=dict(hud_units_tested=x['total'],tied_with_city_record=A['two details: address and map location']+A['address only'],classes=dict(A),match_ways=x['ways'],

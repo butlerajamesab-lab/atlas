@@ -3,10 +3,10 @@
   "aus|assisted": {
    "address_only": {
     "by_city_status": {
-     "Closed (complaint case)": 9
+     "Closed (complaint case)": 11
     },
-    "city_places": 4,
-    "records": 9
+    "city_places": 6,
+    "records": 11
    },
    "city_places_shared_by_more_than_one_hud_unit": 7,
    "classes": {
@@ -499,14 +499,16 @@
    "address_only": {
     "by_city_status": {
      "(blank)": 1,
+     "CLOSED": 1,
      "CLOSEDCASE": 1,
      "COMPEXCP": 5,
      "COMPLIED": 36,
      "ERROR": 1,
-     "OPEN": 4
+     "OPEN": 4,
+     "SVN ISSUED": 2
     },
-    "city_places": 1,
-    "records": 48
+    "city_places": 4,
+    "records": 51
    },
    "city_places_shared_by_more_than_one_hud_unit": 23,
    "classes": {
