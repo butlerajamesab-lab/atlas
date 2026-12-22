@@ -28,6 +28,14 @@
    "bytes": 6945534,
    "sha256": "7a8bcb0799b63f1e41c83532aa5a0a98c102f2f7ffb54aafd5ae5fe0475b2e97"
   },
+  "NPDES_FORMAL_ENFORCEMENT_ACTIONS_WA.csv": {
+   "bytes": 172433,
+   "sha256": "5f43bada93b0440233a0ed703b46b3d5964900bcadf6f91ae88e51219d003f9a"
+  },
+  "NPDES_INSPECTIONS_WA.csv": {
+   "bytes": 2952152,
+   "sha256": "6b6828a1e5945dfa688ca89135c936f1675a6de4b7e4e19f4b53a9e9d25c9d13"
+  },
   "SDWA_GEOGRAPHIC_AREAS_WA.csv": {
    "bytes": 795483,
    "sha256": "2f7de6c451fea25e753e54dfe4449e9733c8242457f382551e00ae4e6eb205ee"
@@ -63,6 +71,10 @@
   "SDWA_SERVICE_AREAS_WA.csv": {
    "bytes": 468993,
    "sha256": "5cf36e5d251d2c9cf982fdbeb3d1d5c1b14490d09b953221aabb52891ebe821c"
+  },
+  "SDWA_SITE_VISITS_WA.csv": {
+   "bytes": 1744618,
+   "sha256": "dea1ba80cd58e494bd734671caeeadb8ef63c9f0cfb56bd9b375615cc8ab5bbe"
   },
   "SDWA_SYSTEM_SEARCH_IDS_WA.csv": {
    "bytes": 506990,
@@ -2546,6 +2558,1311 @@
    "124": "Confederated Tribes and Bands of the Yakama Nation, Washington",
    "132": "Cowlitz Indian Tribe, Washington"
   },
+  "D13_sanitary_surveys": {
+   "at_systems_with_an_unaddressed_violation": {
+    "F05": [
+     [
+      "WA5306529",
+      "WOODGLEN PRD WATER SYSTEM",
+      "2021-08-27",
+      "2026-04-01",
+      false
+     ],
+     [
+      "WA5308330",
+      "BRIDGEHAVEN COMMUNITY CLUB",
+      "2025-12-19",
+      "2026-04-02",
+      false
+     ],
+     [
+      "WA5318160",
+      "PARKWOOD APARTMENTS",
+      "2022-08-25",
+      "2025-04-02",
+      false
+     ],
+     [
+      "WA5329441",
+      "KELLEY CREST",
+      "2024-10-31",
+      "2021-03-10",
+      true
+     ],
+     [
+      "WA5364920",
+      "Gig Harbor Academy",
+      "2023-05-10",
+      "2025-10-29",
+      false
+     ],
+     [
+      "WA5386075",
+      "SUNSET DEVELOPMENT COMM CLUB",
+      "2022-05-12",
+      "2026-06-18",
+      false
+     ],
+     [
+      "WA5392023",
+      "Industrial Development Complex",
+      "2026-06-04",
+      "2025-01-01",
+      true
+     ],
+     [
+      "WA5392024",
+      "Columbia Generating Station",
+      "2026-06-04",
+      "2024-09-01",
+      true
+     ]
+    ],
+    "F08": [
+     [
+      "105300002",
+      "LUMMI TRIBAL WATER DISTRICT",
+      "2026-03-04",
+      "2024-10-17",
+      true
+     ],
+     [
+      "105300017",
+      "QUEETS",
+      "2024-05-01",
+      "2024-10-16",
+      false
+     ],
+     [
+      "105300018",
+      "TAHOLAH",
+      "2024-05-22",
+      "2024-11-15",
+      false
+     ],
+     [
+      "105300021",
+      "MCCOY LAKE",
+      "2023-06-27",
+      "2024-10-17",
+      false
+     ],
+     [
+      "105300022",
+      "WELLPINIT",
+      "2023-06-27",
+      "2024-10-17",
+      false
+     ],
+     [
+      "105300058",
+      "RESERVATION ROAD",
+      "2023-06-28",
+      "2025-01-05",
+      false
+     ],
+     [
+      "105300094",
+      "LUCKY EAGLE CASINO",
+      "2022-06-08",
+      "2024-10-17",
+      false
+     ],
+     [
+      "105300123",
+      "TWO RIVERS RESORT",
+      "2025-05-08",
+      "2022-04-20",
+      true
+     ],
+     [
+      "105300127",
+      "FORT SIMCOE JOB CORPS CTR",
+      "2024-11-14",
+      "2025-06-26",
+      false
+     ],
+     [
+      "105311106",
+      "SAUK-SUIATTLE",
+      "2023-06-06",
+      "2021-04-02",
+      true
+     ],
+     [
+      "105388892",
+      "CORNERSTONE RANCHES FARMWORKER HOUSING",
+      "2022-10-25",
+      "2026-06-02",
+      false
+     ],
+     [
+      "105388894",
+      "ROAD WARRIOR",
+      "2025-04-03",
+      "2025-09-15",
+      false
+     ],
+     [
+      "1053AA941",
+      "HERITAGE UNIVERSITY WATER SYSTEM",
+      "2025-01-30",
+      "2024-10-17",
+      true
+     ],
+     [
+      "1053AB826",
+      "GREEN ACRE FARMS INC ISLAND 1",
+      "2023-06-12",
+      "2026-05-02",
+      false
+     ],
+     [
+      "1053AD754",
+      "FORT ROAD HOUSING",
+      "2025-10-23",
+      "2026-05-02",
+      false
+     ],
+     [
+      "1053SP300",
+      "FORT SIMCOE STATE PARK",
+      "2022-10-19",
+      "2026-04-02",
+      false
+     ]
+    ],
+    "F09": [
+     [
+      "105338101",
+      "FORT OKANOGAN INTERPRETIVE CENTER",
+      "2021-09-13",
+      "2026-05-02",
+      false
+     ],
+     [
+      "105338111",
+      "VOSPER PLACE SUBDIVISION",
+      "2025-11-05",
+      "2026-04-01",
+      false
+     ]
+    ]
+   },
+   "by_reason": {
+    "LV1A": 7,
+    "LV2A": 13,
+    "SITE": 1,
+    "SNSP": 3,
+    "SNSV": 14605
+   },
+   "latest_survey": "2026-06-30",
+   "not_listed_as_serving_the_state_active": {
+    "CWS": {
+     "in_five_years": 4,
+     "in_three_years": 4,
+     "latest_is_older_than_five_years": 0,
+     "none_recorded": 0,
+     "systems": 4
+    },
+    "NTNCWS": {
+     "in_five_years": 3,
+     "in_three_years": 1,
+     "latest_is_older_than_five_years": 0,
+     "none_recorded": 0,
+     "systems": 3
+    },
+    "TNCWS": {
+     "in_five_years": 4,
+     "in_three_years": 2,
+     "latest_is_older_than_five_years": 0,
+     "none_recorded": 0,
+     "systems": 4
+    }
+   },
+   "reason_words": {
+    "LV1A": "Level 1 Assessment revised Total Coliform Rule (RTCR)",
+    "LV2A": "Level 2 Assessment revised Total Coliform Rule (RTCR)",
+    "SITE": "Site Inspection",
+    "SNSP": "Sanitary Survey, Partial",
+    "SNSV": "Sanitary Survey, Complete"
+   },
+   "region_10_active": {
+    "CWS": {
+     "in_five_years": 60,
+     "in_three_years": 49,
+     "latest_is_older_than_five_years": 0,
+     "none_recorded": 0,
+     "systems": 60
+    },
+    "NTNCWS": {
+     "in_five_years": 21,
+     "in_three_years": 14,
+     "latest_is_older_than_five_years": 0,
+     "none_recorded": 1,
+     "systems": 22
+    },
+    "TNCWS": {
+     "in_five_years": 33,
+     "in_three_years": 24,
+     "latest_is_older_than_five_years": 0,
+     "none_recorded": 0,
+     "systems": 33
+    }
+   },
+   "site_visit_rows": 14629,
+   "state_active": {
+    "CWS": {
+     "in_five_years": 2105,
+     "in_three_years": 1191,
+     "latest_is_older_than_five_years": 144,
+     "none_recorded": 60,
+     "systems": 2309
+    },
+    "NTNCWS": {
+     "in_five_years": 305,
+     "in_three_years": 194,
+     "latest_is_older_than_five_years": 37,
+     "none_recorded": 31,
+     "systems": 373
+    },
+    "TNCWS": {
+     "in_five_years": 1544,
+     "in_three_years": 1020,
+     "latest_is_older_than_five_years": 169,
+     "none_recorded": 172,
+     "systems": 1885
+    }
+   },
+   "state_community_none_recorded_first_reported_in_three_years": 2,
+   "state_community_without_one_in_five_years": [
+    [
+     "WA5300133",
+     "CORNERSTONE ESTATES 606",
+     "2021-06-09"
+    ],
+    [
+     "WA5300346",
+     "MAPLE VALLEY",
+     ""
+    ],
+    [
+     "WA5300367",
+     "STEVENS CO PUD - ADDY",
+     "2020-11-19"
+    ],
+    [
+     "WA5300489",
+     "ELKHORN WATER DISTRICT",
+     ""
+    ],
+    [
+     "WA5300603",
+     "APPLEWAY TRAILER COURT",
+     "2011-06-21"
+    ],
+    [
+     "WA5300837",
+     "Stavis View Estates",
+     ""
+    ],
+    [
+     "WA5300956",
+     "M & R WATER CO LADY DAWN ESTATES",
+     ""
+    ],
+    [
+     "WA5301338",
+     "ALECK BAY PARK WATER SYSTEM",
+     "2021-05-07"
+    ],
+    [
+     "WA5301429",
+     "CAMANO HILLS WATER COMPANY INC",
+     "2021-04-16"
+    ],
+    [
+     "WA5302052",
+     "ROCKY POINT WATER DISTRICT 12",
+     "2017-05-31"
+    ],
+    [
+     "WA5302211",
+     "SETTLE WATER",
+     ""
+    ],
+    [
+     "WA5302413",
+     "Ski Hill Domestic Water Association",
+     "2021-05-06"
+    ],
+    [
+     "WA5302590",
+     "STEVENS CO PUD - ECHO ESTATES",
+     "2019-05-02"
+    ],
+    [
+     "WA5302632",
+     "HEART O THE HILLS",
+     "2021-06-04"
+    ],
+    [
+     "WA5302715",
+     "DAYTON TRAILS",
+     "2021-05-13"
+    ],
+    [
+     "WA5302777",
+     "COXVILLE WATER ASSN #1",
+     "2021-06-07"
+    ],
+    [
+     "WA5303388",
+     "TAHOMA VALLEY COUNTRY CLUB",
+     ""
+    ],
+    [
+     "WA5303404",
+     "GOOSE GAP WATER ASSOCIATION",
+     ""
+    ],
+    [
+     "WA5303523",
+     "AZWELL ORCHARDS",
+     "2021-05-07"
+    ],
+    [
+     "WA5304569",
+     "MEADOWS",
+     ""
+    ],
+    [
+     "WA5304694",
+     "MT ADAMS COUNTRY CLUB ESTATES",
+     "2012-07-12"
+    ],
+    [
+     "WA5304852",
+     "BAY EAST",
+     "2021-05-13"
+    ],
+    [
+     "WA5305151",
+     "OLYMPIC VIEW",
+     "2021-06-03"
+    ],
+    [
+     "WA5305219",
+     "Jubilee",
+     "2021-05-12"
+    ],
+    [
+     "WA5305795",
+     "COMBINED WATER SYSTEM",
+     "2021-06-28"
+    ],
+    [
+     "WA5305859",
+     "CANTERWOOD WATER SYSTEM",
+     "2021-05-25"
+    ],
+    [
+     "WA5305867",
+     "HAMMA RIDGE",
+     "2021-05-11"
+    ],
+    [
+     "WA5305950",
+     "BETHEL COMMUNITY",
+     ""
+    ],
+    [
+     "WA5306200",
+     "BEVERLY BEACH HOMEOWNERS",
+     "2021-05-12"
+    ],
+    [
+     "WA5306461",
+     "LARCH CORRECTIONS CENTER",
+     "2018-10-25"
+    ],
+    [
+     "WA5306514",
+     "SUNSET WATER & MAINTENANCE ASSOC",
+     "2021-06-08"
+    ],
+    [
+     "WA5307630",
+     "BON AIR COMMUNITY CLUB INC.",
+     "2021-05-11"
+    ],
+    [
+     "WA5307813",
+     "STEVENS CO PUD - RIVER PARK ESTATES",
+     "2020-11-19"
+    ],
+    [
+     "WA5307866",
+     "ROUGK WELL #2",
+     "2018-09-17"
+    ],
+    [
+     "WA5307989",
+     "GRAND MOUND MOTEL",
+     ""
+    ],
+    [
+     "WA5308253",
+     "The Buttes",
+     "2021-05-27"
+    ],
+    [
+     "WA5309131",
+     "ELGERWOOD MAINTENANCE ASSOCIATION",
+     "2021-04-15"
+    ],
+    [
+     "WA5310580",
+     "CAMALOCH ASSOCIATION",
+     "2021-04-16"
+    ],
+    [
+     "WA5310724",
+     "Great Basin Water Kiona",
+     "2020-09-28"
+    ],
+    [
+     "WA5310748",
+     "CAMANO VISTA WATER DISTRICT",
+     "2021-05-13"
+    ],
+    [
+     "WA5310750",
+     "CAMANO WATER ASSOCIATION",
+     "2021-04-01"
+    ],
+    [
+     "WA5311161",
+     "MINI-PEARL WATER SYSTEM",
+     "2015-05-19"
+    ],
+    [
+     "WA5311250",
+     "CARNHOPE IRRIGATION DISTRICT 7",
+     "2021-04-29"
+    ],
+    [
+     "WA5311300",
+     "CARROLLS WATER ASSN",
+     "2021-06-16"
+    ],
+    [
+     "WA5311445",
+     "KZH  FARMS - HIGGY",
+     "2015-10-20"
+    ],
+    [
+     "WA5311901",
+     "RADAR HILL WATER SYSTEM",
+     "2021-06-17"
+    ],
+    [
+     "WA5312232",
+     "BRIDLE TRAILS SOUTH WATER SYSTEM",
+     "2011-04-24"
+    ],
+    [
+     "WA5312630",
+     "CHERRYWOOD MOBILE HOME MANOR",
+     "2021-04-01"
+    ],
+    [
+     "WA5313450",
+     "STEVENS CO PUD - CLAYTON",
+     "2019-04-30"
+    ],
+    [
+     "WA5313679",
+     "RIVENDELL WATER ASSOCIATION",
+     "2017-04-21"
+    ],
+    [
+     "WA5314185",
+     "COLUMBUS PARK",
+     "2021-03-23"
+    ],
+    [
+     "WA5314200",
+     "COLVILLE WATER DEPARTMENT",
+     "2021-05-14"
+    ],
+    [
+     "WA5314600",
+     "CONNELL CITY OF",
+     "2021-05-05"
+    ],
+    [
+     "WA5314691",
+     "LAKE RIDGE HILLS WATER ASSN",
+     ""
+    ],
+    [
+     "WA5315112",
+     "COTTONWOOD GLEN WATER ASSN",
+     "2021-06-29"
+    ],
+    [
+     "WA5315518",
+     "COUNTRY VILLA MOBILE PARK",
+     "2019-11-08"
+    ],
+    [
+     "WA5315864",
+     "CLARK & OWENS WATER SYSTEM",
+     ""
+    ],
+    [
+     "WA5316390",
+     "CRYSTAL LAKE INC",
+     "2021-05-27"
+    ],
+    [
+     "WA5316866",
+     "MAPLE SHORES",
+     "2021-03-24"
+    ],
+    [
+     "WA5317050",
+     "Custer Water Association",
+     "2021-05-13"
+    ],
+    [
+     "WA5317189",
+     "KEPPS ACRES ASSOCIATION",
+     "2021-05-06"
+    ],
+    [
+     "WA5318180",
+     "HOMESTEAD MANUFACTURED HOUSING",
+     "2020-07-17"
+    ],
+    [
+     "WA5318290",
+     "STEVENS CO PUD - RIVERSIDE",
+     "2021-06-10"
+    ],
+    [
+     "WA5318650",
+     "DELPHI DAUBEL",
+     ""
+    ],
+    [
+     "WA5319001",
+     "JOHNSTON, JAMES W",
+     ""
+    ],
+    [
+     "WA5319110",
+     "OLYMPIC VIEW MOBILE PARK",
+     "2021-06-03"
+    ],
+    [
+     "WA5319155",
+     "DOYLE WATER ASSOCIATION",
+     ""
+    ],
+    [
+     "WA5319207",
+     "DIAMOND LAKE WATER & SEWER DISTRICT",
+     "2019-09-19"
+    ],
+    [
+     "WA5319208",
+     "Viking Road Water System",
+     "2021-04-23"
+    ],
+    [
+     "WA5320095",
+     "DRYDEN ORCHARD",
+     ""
+    ],
+    [
+     "WA5320501",
+     "CHIPPEWA WATER DISTRICT",
+     "2020-03-10"
+    ],
+    [
+     "WA5321800",
+     "EAST WENATCHEE WATER DISTRICT",
+     "2021-06-17"
+    ],
+    [
+     "WA5322650",
+     "Elbe Water & Sewer District",
+     "2021-05-07"
+    ],
+    [
+     "WA5322690",
+     "ELDERWOOD WATER ASSOCIATION",
+     "2019-11-12"
+    ],
+    [
+     "WA5323180",
+     "Eloika Pines LLC",
+     "2021-05-18"
+    ],
+    [
+     "WA5324164",
+     "EVERGREEN RETREAT MHP",
+     "2021-04-09"
+    ],
+    [
+     "WA5325241",
+     "165th Ave Water System",
+     ""
+    ],
+    [
+     "WA5326627",
+     "FROG POND",
+     ""
+    ],
+    [
+     "WA5326648",
+     "FROSTAD FARMS WATER ASSN",
+     ""
+    ],
+    [
+     "WA5326649",
+     "RAINIER VIEW",
+     "2013-09-04"
+    ],
+    [
+     "WA5326911",
+     "WILDES GROVE COMMUNITY WATER SYS",
+     "2018-09-26"
+    ],
+    [
+     "WA5327091",
+     "CLOISTER",
+     ""
+    ],
+    [
+     "WA5327450",
+     "GEORGIA MANOR WATER ASSOC",
+     "2021-06-29"
+    ],
+    [
+     "WA5329000",
+     "GRANGER WATER DEPARTMENT",
+     "2021-06-02"
+    ],
+    [
+     "WA5329067",
+     "CIRCLE C RANCH",
+     ""
+    ],
+    [
+     "WA5329597",
+     "GREEN VALLEY ESTATES WATER ASSN",
+     "2014-04-22"
+    ],
+    [
+     "WA5329615",
+     "GREEN VELVET WATER SYSTEM",
+     ""
+    ],
+    [
+     "WA5329629",
+     "BROOKDALE OWNERS ASSOCIATION",
+     ""
+    ],
+    [
+     "WA5330190",
+     "LONGHORN COUNTRY ESTATES 687",
+     "2021-06-02"
+    ],
+    [
+     "WA5330848",
+     "HANGMAN HILLS WATER DIST 15",
+     "2021-05-21"
+    ],
+    [
+     "WA5330850",
+     "HANNAH HEIGHTS OWNERS ASSOCIATION",
+     "2021-05-06"
+    ],
+    [
+     "WA5331005",
+     "HARBOR MOBILE ESTATES",
+     "2017-06-09"
+    ],
+    [
+     "WA5331203",
+     "CASCADE CREST",
+     "2021-06-09"
+    ],
+    [
+     "WA5331790",
+     "TWIN PINES MOBILE HOME PARK",
+     ""
+    ],
+    [
+     "WA5331989",
+     "FOURTH OF JULY CREEK ESTATES",
+     ""
+    ],
+    [
+     "WA5333489",
+     "LAKESIDE PARK",
+     "2020-12-08"
+    ],
+    [
+     "WA5333625",
+     "HOGANS WATER",
+     ""
+    ],
+    [
+     "WA5334005",
+     "HONEYMOON LAKE",
+     "2021-03-23"
+    ],
+    [
+     "WA5334544",
+     "ADMIRAL WATER USERS ASSN",
+     "2021-05-25"
+    ],
+    [
+     "WA5334650",
+     "HUCKLEBERRY ROAD WATER CO",
+     "2021-05-05"
+    ],
+    [
+     "WA5335126",
+     "Lake Alice Water Association",
+     "2021-06-29"
+    ],
+    [
+     "WA5335370",
+     "IDLEWOOD COMMUNITY",
+     "2021-04-15"
+    ],
+    [
+     "WA5335450",
+     "ILLAHEE OYEHUT",
+     ""
+    ],
+    [
+     "WA5335671",
+     "TYEE BEACH 2 WATER ASSOCIATION",
+     ""
+    ],
+    [
+     "WA5336350",
+     "ISSAQUAH WATER SYSTEM",
+     "2021-06-23"
+    ],
+    [
+     "WA5336836",
+     "CEDAR GROVE MOBILE PARK",
+     "2021-06-03"
+    ],
+    [
+     "WA5337165",
+     "STEVENS CO PUD - JUMP OFF JOE",
+     "2020-11-19"
+    ],
+    [
+     "WA5337925",
+     "60TH STREET WATER WORKS",
+     ""
+    ],
+    [
+     "WA5338316",
+     "MOUNTAIN VIEW TERRACE WATER INC",
+     ""
+    ],
+    [
+     "WA5338651",
+     "LOON LAKE ACRES",
+     "2019-04-23"
+    ],
+    [
+     "WA5338950",
+     "KING COUNTY WATER DISTRICT #20",
+     "2021-06-24"
+    ],
+    [
+     "WA5340100",
+     "SOOS CREEK WATER & SEWER DISTRICT",
+     "2021-06-22"
+    ],
+    [
+     "WA5341640",
+     "MARQUEZ MOBILE HOME PARK",
+     ""
+    ],
+    [
+     "WA5342527",
+     "LAKE CASSIDY ESTATES",
+     ""
+    ],
+    [
+     "WA5344052",
+     "FAIRWIND MOBILE HOME PARK",
+     "2021-06-03"
+    ],
+    [
+     "WA5345750",
+     "LANCASTER HEIGHTS #1 WATER SYSTEM",
+     "2010-08-19"
+    ],
+    [
+     "WA5347150",
+     "LIBERTY LAKE SEWER & WATER DISTRICT",
+     "2020-10-13"
+    ],
+    [
+     "WA5347700",
+     "LOGANDALE WATER ASSOC INC.",
+     "2017-09-20"
+    ],
+    [
+     "WA5348160",
+     "LONGWOOD WATER ASSOCIATION",
+     "2012-12-13"
+    ],
+    [
+     "WA5348250",
+     "STEVENS CO PUD - LOON LAKE",
+     "2019-04-30"
+    ],
+    [
+     "WA5348345",
+     "LOST LAKE PROPERTY OWNERS ASSN",
+     "2021-04-16"
+    ],
+    [
+     "WA5351530",
+     "MARBELLO",
+     "2021-05-05"
+    ],
+    [
+     "WA5351750",
+     "MARION WATER CO INC",
+     "2021-05-20"
+    ],
+    [
+     "WA5351875",
+     "MARTIN WAY MOBILE HOME PARK",
+     "2021-05-04"
+    ],
+    [
+     "WA5354100",
+     "MESA WATER DEPARTMENT",
+     "2020-10-12"
+    ],
+    [
+     "WA5354850",
+     "MILLWOOD CITY OF",
+     "2020-07-01"
+    ],
+    [
+     "WA5354950",
+     "MILTON CITY OF",
+     "2021-06-03"
+    ],
+    [
+     "WA5355035",
+     "MINERAL HEIGHTS ASSOCIATION",
+     "2021-06-23"
+    ],
+    [
+     "WA5355205",
+     "OTTERCREST ESTATES WATER SYSTEM",
+     "2021-05-25"
+    ],
+    [
+     "WA5355440",
+     "MOAB IRRIGATION DIST #20",
+     "2020-09-30"
+    ],
+    [
+     "WA5355860",
+     "Majestic Oaks Water System",
+     ""
+    ],
+    [
+     "WA5356344",
+     "SOUTHGATE WATER COMPANY",
+     "2021-04-20"
+    ],
+    [
+     "WA5356830",
+     "MOUNTAIN VIEW ESTATES",
+     "2016-03-28"
+    ],
+    [
+     "WA5356950",
+     "MOUNTAIN VIEW WATER DISTRICT INC",
+     "2021-01-01"
+    ],
+    [
+     "WA5359200",
+     "NEW UTSALADY WATER SYSTEM INC",
+     "2021-03-24"
+    ],
+    [
+     "WA5359350",
+     "NEWPORT CITY OF",
+     "2019-07-23"
+    ],
+    [
+     "WA5361250",
+     "NORTH 16 DOMESTIC WATER ASSN",
+     "2014-06-27"
+    ],
+    [
+     "WA5361390",
+     "AGOTARAS WATER SYSTEM",
+     ""
+    ],
+    [
+     "WA5362100",
+     "NORTHWOODS",
+     ""
+    ],
+    [
+     "WA5363650",
+     "OLYMPIC VIEW WATER ASSOC",
+     ""
+    ],
+    [
+     "WA5364340",
+     "VISTA GLEN",
+     "2021-05-13"
+    ],
+    [
+     "WA5364450",
+     "HOLLINGSWORTH WATER ASSOC INC",
+     ""
+    ],
+    [
+     "WA5366139",
+     "PARK ORCHARD TRACT 40",
+     ""
+    ],
+    [
+     "WA5366300",
+     "PASADENA PARK IRR DIST 17",
+     "2021-05-06"
+    ],
+    [
+     "WA5366734",
+     "PEDERSON PLACE 604",
+     "2021-06-09"
+    ],
+    [
+     "WA5368045",
+     "Plymouth Water District",
+     "2020-08-07"
+    ],
+    [
+     "WA5369900",
+     "PUMP 8 DOMESTIC WATER ASSN",
+     "2013-03-21"
+    ],
+    [
+     "WA5370050",
+     "PUYALLUP CITY OF",
+     "2021-06-08"
+    ],
+    [
+     "WA5370700",
+     "RADAR WATER ASSOCIATION",
+     ""
+    ],
+    [
+     "WA5370910",
+     "RAINIER TRACTS WATER ASSN",
+     "2021-06-09"
+    ],
+    [
+     "WA5372227",
+     "RICH ACRES WATER CORP",
+     ""
+    ],
+    [
+     "WA5372808",
+     "RIVERBEND MOBILE HOME PARK",
+     "2014-05-22"
+    ],
+    [
+     "WA5373401",
+     "Rock Island Water Dept City of",
+     "2021-06-16"
+    ],
+    [
+     "WA5374000",
+     "ROLLING HILLS-GLENCAIRN",
+     "2021-05-28"
+    ],
+    [
+     "WA5374372",
+     "ROSELAND COMMUNITY CLUB ASSOCIATION",
+     "2021-06-23"
+    ],
+    [
+     "WA5374375",
+     "ROSEMOUNT",
+     ""
+    ],
+    [
+     "WA5375340",
+     "MAPLES PLAT WATER SYSTEM",
+     ""
+    ],
+    [
+     "WA5375670",
+     "SAMISH RIVER PARK, INC.",
+     ""
+    ],
+    [
+     "WA5376462",
+     "SAWYERWOOD WATER SYSTEM",
+     "2021-01-01"
+    ],
+    [
+     "WA5376920",
+     "SEA VIEW",
+     ""
+    ],
+    [
+     "WA5377777",
+     "SHADY PINES TRAILER COURT",
+     ""
+    ],
+    [
+     "WA5378398",
+     "SHOAL BAY & SWIFT BAY WATER ASSN.",
+     "2021-05-18"
+    ],
+    [
+     "WA5380210",
+     "SKYLINE WATER SYSTEM INC",
+     "2021-04-23"
+    ],
+    [
+     "WA5381100",
+     "SNOW CREEK WATER SYSTEM",
+     ""
+    ],
+    [
+     "WA5381400",
+     "SOUTH AUBURN WATER ASSOCIATION",
+     "2021-05-06"
+    ],
+    [
+     "WA5382200",
+     "SOUTH OTHELLO WATER USERS",
+     ""
+    ],
+    [
+     "WA5383034",
+     "STEVENS CO PUD - SPOKANE LAKE PARK",
+     "2021-06-10"
+    ],
+    [
+     "WA5383116",
+     "SPORTSMAN TRAILER PARK",
+     "2021-04-06"
+    ],
+    [
+     "WA5384903",
+     "SUMMERLAND",
+     "2021-04-15"
+    ],
+    [
+     "WA5385209",
+     "SUNDANCE IMPROVEMENT ASSOCIATION",
+     "2021-05-19"
+    ],
+    [
+     "WA5385630",
+     "Great Basin Water Sunrise",
+     "2021-06-08"
+    ],
+    [
+     "WA5386158",
+     "SUNSET RIDGE COMMUNITY ASSN",
+     "2021-06-10"
+    ],
+    [
+     "WA5388625",
+     "TOKUL CREEK COMMUNITY",
+     ""
+    ],
+    [
+     "WA5388850",
+     "TOPPENISH WATER DEPARTMENT",
+     "2021-06-02"
+    ],
+    [
+     "WA5389080",
+     "TRAILS WEST SUBDIVISION",
+     ""
+    ],
+    [
+     "WA5389930",
+     "TWIN FIRS MOBILE ESTATES",
+     "2021-05-19"
+    ],
+    [
+     "WA5391130",
+     "STEVENS CO PUD - WAITTS LAKE",
+     "2019-04-30"
+    ],
+    [
+     "WA5391460",
+     "OLYMPIC WATER SYSTEM",
+     ""
+    ],
+    [
+     "WA5391650",
+     "VICTOR WATER ASSOCIATION",
+     "2021-04-30"
+    ],
+    [
+     "WA5392062",
+     "WAGON WHEEL ESTATE",
+     ""
+    ],
+    [
+     "WA5393355",
+     "SPO CO WATER DIST 3 SYS 5",
+     "2020-10-07"
+    ],
+    [
+     "WA5393358",
+     "SPO CO WATER DIST 3 SYS 8",
+     "2021-06-14"
+    ],
+    [
+     "WA5393380",
+     "STEVENS CO PUD - DEER LAKE",
+     "2019-04-30"
+    ],
+    [
+     "WA5394200",
+     "WELLS WATER ASSOCIATION",
+     "2021-06-17"
+    ],
+    [
+     "WA5394830",
+     "WEST MESA DOMESTIC WATER ASSN",
+     "2020-10-13"
+    ],
+    [
+     "WA5395300",
+     "WESTPORT WATER DEPARTMENT",
+     "2021-06-11"
+    ],
+    [
+     "WA5395450",
+     "STEVENS CO PUD - WEST SHORE",
+     "2021-06-10"
+    ],
+    [
+     "WA5396601",
+     "WHITWORTH WATER DISTRICT 2",
+     "2021-04-01"
+    ],
+    [
+     "WA5396891",
+     "WILDROSE VILLAGE",
+     ""
+    ],
+    [
+     "WA5397123",
+     "WILLIAMS LAKE ROAD SUBDIVISION",
+     "2021-05-21"
+    ],
+    [
+     "WA5398128",
+     "WONDERLAND WATER COMPANY",
+     "2021-05-13"
+    ],
+    [
+     "WA5398187",
+     "WOODLAND PARK UTILITY ASSN",
+     ""
+    ],
+    [
+     "WA5398190",
+     "WOODLAND PARK TRAILER COURT",
+     ""
+    ],
+    [
+     "WA53AA101",
+     "SMITHVILLE",
+     "2013-10-24"
+    ],
+    [
+     "WA53AA796",
+     "Lyons Water System",
+     ""
+    ],
+    [
+     "WA53AB569",
+     "PRAIRIE POINT DIVISION 3",
+     ""
+    ],
+    [
+     "WA53AB782",
+     "Ravenwing Ranch",
+     ""
+    ],
+    [
+     "WA53AC941",
+     "Salish Sea Water System",
+     ""
+    ],
+    [
+     "WA53AD198",
+     "SUN VALLEY ORCHARD FARMWORKER",
+     "2015-04-27"
+    ],
+    [
+     "WA53AD238",
+     "Whispering Firs at Firetrail",
+     "2019-12-13"
+    ],
+    [
+     "WA53AD606",
+     "GMP Orchards LLC - Harbo",
+     ""
+    ],
+    [
+     "WA53AD688",
+     "Graystone WS",
+     "2020-09-30"
+    ],
+    [
+     "WA53AD822",
+     "Brocious Water System",
+     "2021-06-28"
+    ],
+    [
+     "WA53AE302",
+     "Richview ",
+     ""
+    ]
+   ],
+   "window_end": "2026-06-30",
+   "wrong_counts_if_the_quarter_were_read_as_a_calendar_quarter": [
+    1053,
+    1980
+   ]
+  },
   "P01_current_by_type": {
    "APR": 129,
    "GPC": 18349,
@@ -2760,6 +4077,1181 @@
   },
   "P09_individual_with_facility_row": 647,
   "P09_individual_with_registry_id": 647,
-  "P10_wrong_count_if_highest_version_taken": 342
+  "P10_wrong_count_if_highest_version_taken": 342,
+  "P11_inspections": {
+   "continued": {
+    "not_visited_and_five_years_or_more_past": [
+     "WA0001091",
+     "WA0002861",
+     "WA0021822",
+     "WA0030911",
+     "WA0037265",
+     "WA0039039",
+     "WA0040878",
+     "WA0045578",
+     "WA0050407",
+     "WA0050482",
+     "WA0052311"
+    ],
+    "not_visited_and_under_one_year_past": 24,
+    "not_visited_since_end_date": 72,
+    "permits": 277,
+    "visited_since_by_issuer_code": {
+     "EP6": 25,
+     "ST6": 180
+    },
+    "visited_since_end_date": 205
+   },
+   "distinct_visits": 6948,
+   "latest_visit": "2026-12-10",
+   "majors": {
+    "no_visit_recorded": 0,
+    "permits": 92,
+    "visited_in_last_2_years": 63,
+    "visited_in_last_5_years": 76,
+    "visited_in_last_year": 43
+   },
+   "majors_by_issuer_code": {
+    "EP6": {
+     "no_visit_recorded": 0,
+     "permits": 5,
+     "visited_in_last_2_years": 4,
+     "visited_in_last_5_years": 5,
+     "visited_in_last_year": 4
+    },
+    "ST6": {
+     "no_visit_recorded": 0,
+     "permits": 87,
+     "visited_in_last_2_years": 59,
+     "visited_in_last_5_years": 71,
+     "visited_in_last_year": 39
+    }
+   },
+   "majors_if_iu_visits_were_counted": {
+    "no_visit_recorded": 0,
+    "permits": 92,
+    "visited_in_last_2_years": 63,
+    "visited_in_last_5_years": 77,
+    "visited_in_last_year": 44
+   },
+   "majors_latest_visit": [
+    [
+     "WA0000078",
+     "WestRock Longview, LLC",
+     "ST6",
+     "2026-11-10"
+    ],
+    [
+     "WA0000124",
+     "Nippon Dynawave Packaging Company Longview",
+     "ST6",
+     "2025-08-07"
+    ],
+    [
+     "WA0000256",
+     "Georgia-Pacific LLC",
+     "ST6",
+     "2026-07-20"
+    ],
+    [
+     "WA0000281",
+     "Unknown",
+     "ST6",
+     "2026-09-29"
+    ],
+    [
+     "WA0000680",
+     "Alcoa Wenatchee LLC",
+     "ST6",
+     "2026-06-30"
+    ],
+    [
+     "WA0000761",
+     "Unknown",
+     "ST6",
+     "2026-11-17"
+    ],
+    [
+     "WA0000809",
+     "Cosmo Specialty Fibers Inc.",
+     "ST6",
+     "2026-02-26"
+    ],
+    [
+     "WA0000825",
+     "Inland Empire Paper Company",
+     "ST6",
+     "2026-04-08"
+    ],
+    [
+     "WA0000892",
+     "Kaiser Aluminum Washington",
+     "ST6",
+     "2026-03-25"
+    ],
+    [
+     "WA0000922",
+     "PORT TOWNSEND PAPER CORPORATION",
+     "ST6",
+     "2026-11-16"
+    ],
+    [
+     "WA0001091",
+     "Port of Bellingham",
+     "ST6",
+     "2018-06-07"
+    ],
+    [
+     "WA0001546",
+     "Transalta Centralia Generation LLC",
+     "ST6",
+     "2021-08-19"
+    ],
+    [
+     "WA0001783",
+     "US OIL AND REFINING CO.",
+     "ST6",
+     "2026-01-07"
+    ],
+    [
+     "WA0002062",
+     "DEFENSE, NAVY",
+     "EP6",
+     "2026-05-21"
+    ],
+    [
+     "WA0002925",
+     "Bio Pappel International Inc",
+     "ST6",
+     "2026-12-10"
+    ],
+    [
+     "WA0002941",
+     "HF Sinclair Puget Sound Refining LLC",
+     "ST6",
+     "2026-04-23"
+    ],
+    [
+     "WA0002950",
+     "INTALCO ALUMINUM CORPORATION",
+     "ST6",
+     "2026-06-10"
+    ],
+    [
+     "WA0002984",
+     "Phillips 66",
+     "ST6",
+     "2026-03-26"
+    ],
+    [
+     "WA0003697",
+     "Packaging Corporation of America - Wallula Mill",
+     "ST6",
+     "2026-09-24"
+    ],
+    [
+     "WA0020150",
+     "BURLINGTON CITY",
+     "ST6",
+     "2025-07-01"
+    ],
+    [
+     "WA0020257",
+     "City of Anacortes",
+     "ST6",
+     "2026-07-15"
+    ],
+    [
+     "WA0020290",
+     "STANWOOD CITY",
+     "ST6",
+     "2025-06-12"
+    ],
+    [
+     "WA0020346",
+     "West Sound Utility District",
+     "ST6",
+     "2025-12-19"
+    ],
+    [
+     "WA0020419",
+     "City of Richland",
+     "ST6",
+     "2026-11-04"
+    ],
+    [
+     "WA0020486",
+     "MONROE CITY",
+     "ST6",
+     "2025-12-23"
+    ],
+    [
+     "WA0020567",
+     "City of Oak Harbor",
+     "ST6",
+     "2024-03-06"
+    ],
+    [
+     "WA0020575",
+     "City of Enumclaw",
+     "ST6",
+     "2026-03-05"
+    ],
+    [
+     "WA0020800",
+     "City of Prosser",
+     "ST6",
+     "2026-06-09"
+    ],
+    [
+     "WA0020826",
+     "Alderwood Water & Wastewater District",
+     "ST6",
+     "2024-04-16"
+    ],
+    [
+     "WA0020842",
+     "CITY OF CHENEY",
+     "ST6",
+     "2026-01-14"
+    ],
+    [
+     "WA0020893",
+     "Lake Stevens Sewer District",
+     "ST6",
+     "2025-07-09"
+    ],
+    [
+     "WA0020907",
+     "City of Bainbridge Island",
+     "ST6",
+     "2025-04-02"
+    ],
+    [
+     "WA0020915",
+     "City of Hoquiam",
+     "ST6",
+     "2026-04-24"
+    ],
+    [
+     "WA0020958",
+     "Midway Sewer District",
+     "ST6",
+     "2025-05-01"
+    ],
+    [
+     "WA0020982",
+     "City of Centralia",
+     "ST6",
+     "2026-03-02"
+    ],
+    [
+     "WA0020991",
+     "City of Sunnyside",
+     "ST6",
+     "2026-06-17"
+    ],
+    [
+     "WA0021067",
+     "City of Quincy",
+     "ST6",
+     "2021-05-06"
+    ],
+    [
+     "WA0021105",
+     "City of Chehalis",
+     "ST6",
+     "2026-08-12"
+    ],
+    [
+     "WA0021954",
+     "AMERICAN WATER MILITARY SERVICES - JBLM",
+     "EP6",
+     "2024-09-30"
+    ],
+    [
+     "WA0022403",
+     "Snoqualmie Wastewater & Water Reclamation Facility",
+     "ST6",
+     "2025-05-22"
+    ],
+    [
+     "WA0022454",
+     "City of Ferndale",
+     "ST6",
+     "2025-07-03"
+    ],
+    [
+     "WA0022497",
+     "City of Marysville",
+     "ST6",
+     "2026-09-16"
+    ],
+    [
+     "WA0022560",
+     "ARLINGTON CITY",
+     "ST6",
+     "2022-11-02"
+    ],
+    [
+     "WA0022578",
+     "LYNDEN CITY OF",
+     "ST6",
+     "2026-10-01"
+    ],
+    [
+     "WA0022624",
+     "Lakehaven Water and Sewer District",
+     "ST6",
+     "2024-06-20"
+    ],
+    [
+     "WA0022641",
+     "BLAINE CITY OF",
+     "ST6",
+     "2024-05-21"
+    ],
+    [
+     "WA0022764",
+     "Southwest Suburban Sewer District",
+     "ST6",
+     "2026-04-22"
+    ],
+    [
+     "WA0022772",
+     "Southwest Suburban Sewer District",
+     "ST6",
+     "2025-05-01"
+    ],
+    [
+     "WA0022900",
+     "BP CHERRY POINT REFINERY",
+     "ST6",
+     "2026-03-25"
+    ],
+    [
+     "WA0023345",
+     "City of Shelton",
+     "ST6",
+     "2026-09-15"
+    ],
+    [
+     "WA0023353",
+     "City of Sumner",
+     "ST6",
+     "2025-07-14"
+    ],
+    [
+     "WA0023396",
+     "MUKILTEO WATER & WASTEWATER DISTRICT",
+     "ST6",
+     "2024-04-16"
+    ],
+    [
+     "WA0023451",
+     "Lakehaven Water and Sewer District",
+     "ST6",
+     "2021-09-28"
+    ],
+    [
+     "WA0023744",
+     "City of Bellingham Public Works",
+     "ST6",
+     "2024-06-18"
+    ],
+    [
+     "WA0023752",
+     "City of Sedro-Woolley",
+     "ST6",
+     "2026-09-17"
+    ],
+    [
+     "WA0023949",
+     "City of Wenatchee",
+     "ST6",
+     "2017-10-25"
+    ],
+    [
+     "WA0023957",
+     "GIG HARBOR CITY",
+     "ST6",
+     "2023-03-16"
+    ],
+    [
+     "WA0023973",
+     "City of Port Angeles",
+     "ST6",
+     "2025-08-11"
+    ],
+    [
+     "WA0024023",
+     "Yakima Regional POTW",
+     "ST6",
+     "2019-05-03"
+    ],
+    [
+     "WA0024031",
+     "City of Lynnwood",
+     "ST6",
+     "2025-05-15"
+    ],
+    [
+     "WA0024058",
+     "City of Edmonds",
+     "ST6",
+     "2026-04-15"
+    ],
+    [
+     "WA0024074",
+     "City of Mount Vernon Public Works",
+     "ST6",
+     "2026-09-17"
+    ],
+    [
+     "WA0024341",
+     "City of Ellensburg",
+     "ST6",
+     "2026-06-18"
+    ],
+    [
+     "WA0024350",
+     "City of Vancouver",
+     "ST6",
+     "2025-01-27"
+    ],
+    [
+     "WA0024473",
+     "City of Spokane",
+     "ST6",
+     "2018-10-25"
+    ],
+    [
+     "WA0024627",
+     "Jacobs",
+     "ST6",
+     "2025-08-12"
+    ],
+    [
+     "WA0025721",
+     "DAWN MINING COMPANY",
+     "EP6",
+     "2026-06-09"
+    ],
+    [
+     "WA0029181",
+     "King County Dept of Natural Resources and Parks",
+     "ST6",
+     "2025-09-26"
+    ],
+    [
+     "WA0029289",
+     "City of Bremerton",
+     "ST6",
+     "2022-10-10"
+    ],
+    [
+     "WA0029351",
+     "City of North Bend",
+     "ST6",
+     "2024-06-24"
+    ],
+    [
+     "WA0029513",
+     "City of Duvall",
+     "ST6",
+     "2025-07-08"
+    ],
+    [
+     "WA0029548",
+     "City of Snohomish",
+     "ST6",
+     "2026-09-15"
+    ],
+    [
+     "WA0029556",
+     "Birch Bay Water & Sewer District",
+     "ST6",
+     "2026-05-07"
+    ],
+    [
+     "WA0029581",
+     "King County Dept of Natural Resources and Parks",
+     "ST6",
+     "2023-01-24"
+    ],
+    [
+     "WA0030520",
+     "Kitsap County Dept Public Works",
+     "ST6",
+     "2019-10-15"
+    ],
+    [
+     "WA0032247",
+     "King County Dept of Natural Resources and Parks",
+     "ST6",
+     "2024-10-30"
+    ],
+    [
+     "WA0037061",
+     "LOTT Clean Water Alliance",
+     "ST6",
+     "2021-06-22"
+    ],
+    [
+     "WA0037087",
+     "City of Tacoma",
+     "ST6",
+     "2019-09-05"
+    ],
+    [
+     "WA0037168",
+     "PUYALLUP STP",
+     "EP6",
+     "2026-09-30"
+    ],
+    [
+     "WA0037192",
+     "City of Aberdeen",
+     "ST6",
+     "2025-08-05"
+    ],
+    [
+     "WA0037214",
+     "City of Tacoma",
+     "ST6",
+     "2014-08-28"
+    ],
+    [
+     "WA0037338",
+     "TransAlta Centralia Mining LLC",
+     "ST6",
+     "2021-08-19"
+    ],
+    [
+     "WA0037788",
+     "Three Rivers Regional Wastewater Authority",
+     "ST6",
+     "2026-09-08"
+    ],
+    [
+     "WA0039624",
+     "Pierce County Public Works",
+     "ST6",
+     "2025-02-05"
+    ],
+    [
+     "WA0040851",
+     "Steelscape Washington LLC",
+     "ST6",
+     "2017-03-29"
+    ],
+    [
+     "WA0044652",
+     "City of Pullman",
+     "ST6",
+     "2019-10-28"
+    ],
+    [
+     "WA0044962",
+     "City of Pasco",
+     "ST6",
+     "2025-07-01"
+    ],
+    [
+     "WA0045144",
+     "Liberty Lake Sewer & Water District",
+     "ST6",
+     "2018-11-29"
+    ],
+    [
+     "WA0045268",
+     "Ponderay Industries",
+     "ST6",
+     "2026-10-01"
+    ],
+    [
+     "WA0050229",
+     "WAPATO, CITY OF",
+     "EP6",
+     "2026-09-30"
+    ],
+    [
+     "WA0052205",
+     "City of Grandview",
+     "ST6",
+     "2026-08-28"
+    ],
+    [
+     "WA0093317",
+     "SCRWRF",
+     "ST6",
+     "2018-09-19"
+    ]
+   ],
+   "not_majors": {
+    "no_visit_recorded": 18,
+    "permits": 344,
+    "visited_in_last_2_years": 190,
+    "visited_in_last_5_years": 260,
+    "visited_in_last_year": 122
+   },
+   "rows_at_permits_in_force": 6977,
+   "rows_by_lead": {
+    "E": 358,
+    "S": 6619
+   },
+   "rows_by_type": {
+    "Audit": 5,
+    "Audit (IU)": 69,
+    "Case Development": 2,
+    "Evaluation": 6727,
+    "Evaluation (IU)": 82,
+    "Follow-Up": 32,
+    "Non-Compliance Rate": 1,
+    "Reconnaissance with Sampling": 1,
+    "Reconnaissance without Sampling": 26,
+    "Sampling": 32
+   }
+  },
+  "P12_formal_actions": {
+   "actions_since_end_date": [
+    [
+     "WA0000361",
+     "3601452335",
+     "2016-09-23",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "2000"
+    ],
+    [
+     "WA0000361",
+     "3602982980",
+     "2022-01-31",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "69348"
+    ],
+    [
+     "WA0000809",
+     "3602941179",
+     "2021-05-04",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "8000"
+    ],
+    [
+     "WA0000809",
+     "3603164914",
+     "2022-05-05",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0000809",
+     "3603256691",
+     "2022-06-13",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "18000"
+    ],
+    [
+     "WA0000809",
+     "3604465307",
+     "2025-07-21",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "677325"
+    ],
+    [
+     "WA0000809",
+     "3605268932",
+     "2026-03-06",
+     "Civil Judicial Action",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0002062",
+     "3200296182",
+     "2000-02-15",
+     "Federal Facility Agreements",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0002062",
+     "56176",
+     "2000-02-15",
+     "Federal Facility Agreements",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0002062",
+     "1400041421",
+     "2009-05-12",
+     "Federal Facility Agreements",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0002062",
+     "3200296185",
+     "2009-05-12",
+     "Federal Facility Agreements",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0002062",
+     "3000082375",
+     "2013-04-04",
+     "Federal Facility Agreements",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0002062",
+     "3602256144",
+     "2020-09-10",
+     "Federal Facility Agreements",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0002232",
+     "3601738144",
+     "2019-02-06",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "2000"
+    ],
+    [
+     "WA0002925",
+     "3605230466",
+     "2026-09-28",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0002941",
+     "3603520077",
+     "2023-02-14",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "1000"
+    ],
+    [
+     "WA0002941",
+     "3604277679",
+     "2025-02-18",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "2000"
+    ],
+    [
+     "WA0003727",
+     "3604747903",
+     "2026-03-03",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "2500"
+    ],
+    [
+     "WA0020281",
+     "3603668476",
+     "2023-09-28",
+     "CWA 309A AO For Compliance",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0020281",
+     "3603668471",
+     "2023-10-24",
+     "CWA 309G2A AO For Class I Penalties",
+     "EPA",
+     "70881",
+     ""
+    ],
+    [
+     "WA0020656",
+     "3604327765",
+     "2024-02-15",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0020656",
+     "3604197349",
+     "2025-02-28",
+     "CWA 309G2E AO For Class I Penalties - Wastewater Expedited Settlement Program",
+     "EPA",
+     "1350",
+     ""
+    ],
+    [
+     "WA0020800",
+     "3604561044",
+     "2025-09-29",
+     "CWA 309G2E AO For Class I Penalties - Biosolids Expedited Settlement Program",
+     "EPA",
+     "1500",
+     ""
+    ],
+    [
+     "WA0020907",
+     "3604058697",
+     "2024-11-12",
+     "CWA 309G2E AO For Class I Penalties - Storm Water Industrial Expedited Settlement Program",
+     "EPA",
+     "675",
+     ""
+    ],
+    [
+     "WA0020958",
+     "3602941231",
+     "2021-04-26",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "21000"
+    ],
+    [
+     "WA0020958",
+     "3602941237",
+     "2021-04-26",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "2000"
+    ],
+    [
+     "WA0021067",
+     "3604507216",
+     "2025-08-15",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0021083",
+     "3603744658",
+     "2023-01-11",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0021148",
+     "3603996584",
+     "2024-09-18",
+     "CWA 309G2E AO For Class I Penalties - Wastewater Expedited Settlement Program",
+     "EPA",
+     "1050",
+     ""
+    ],
+    [
+     "WA0021164",
+     "3603994995",
+     "2024-09-10",
+     "CWA 309G2E AO For Class I Penalties - Wastewater Expedited Settlement Program",
+     "EPA",
+     "901",
+     ""
+    ],
+    [
+     "WA0021229",
+     "3603771671",
+     "2023-10-18",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0021229",
+     "3605123491",
+     "2026-08-20",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0022772",
+     "3604180387",
+     "2024-11-25",
+     "State Administrative Order of Consent",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0023213",
+     "3604024207",
+     "2024-08-14",
+     "CWA 309G2B AO For Class II Penalties",
+     "EPA",
+     "45000",
+     ""
+    ],
+    [
+     "WA0023451",
+     "3603741041",
+     "2023-10-02",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "85200"
+    ],
+    [
+     "WA0023451",
+     "3603741042",
+     "2023-10-02",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0023469",
+     "3604962304",
+     "2026-06-03",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0023981",
+     "3601452298",
+     "2017-08-15",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0023981",
+     "3601452355",
+     "2018-01-10",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0024031",
+     "3604057802",
+     "2024-10-10",
+     "CWA 309G2E AO For Class I Penalties - Wastewater Expedited Settlement Program",
+     "EPA",
+     "4350",
+     ""
+    ],
+    [
+     "WA0024627",
+     "3604446168",
+     "2025-06-30",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0025569",
+     "3604378521",
+     "2025-04-30",
+     "CWA 309A AO For Compliance",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0025666",
+     "3601623969",
+     "2018-12-19",
+     "CWA 309A AO For Compliance",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0029581",
+     "3602941217",
+     "2021-02-02",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "10000"
+    ],
+    [
+     "WA0031968",
+     "3601743397",
+     "2019-02-13",
+     "State CWA Penalty AO",
+     "State",
+     "",
+     "98000"
+    ],
+    [
+     "WA0037214",
+     "3604960915",
+     "2026-05-20",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0040002",
+     "3604125374",
+     "2024-10-03",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0040291",
+     "3604556929",
+     "2025-09-10",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0044687",
+     "3604103605",
+     "2025-01-02",
+     "CWA 309G2E AO For Class I Penalties - Wastewater Expedited Settlement Program",
+     "EPA",
+     "488",
+     ""
+    ],
+    [
+     "WA0044806",
+     "3605316606",
+     "2026-11-30",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0044831",
+     "3604103595",
+     "2024-11-18",
+     "CWA 309G2E AO For Class I Penalties - Wastewater Expedited Settlement Program",
+     "EPA",
+     "2475",
+     ""
+    ],
+    [
+     "WA0044920",
+     "3604453419",
+     "2025-06-30",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0045306",
+     "3604696362",
+     "2025-12-31",
+     "State CWA Non Penalty AO",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0045420",
+     "3601780214",
+     "2006-02-28",
+     "State Administrative Order of Consent",
+     "State",
+     "",
+     ""
+    ],
+    [
+     "WA0050202",
+     "3605014558",
+     "2026-08-04",
+     "CWA 309A AO For Compliance",
+     "EPA",
+     "",
+     ""
+    ],
+    [
+     "WA0050202",
+     "3605014549",
+     "2026-09-22",
+     "CWA 309G2B AO For Class II Penalties",
+     "EPA",
+     "282895",
+     ""
+    ]
+   ],
+   "actions_that_also_name_another_permit_number": 1,
+   "actions_with_both_amounts": 2,
+   "by_agency": {
+    "EPA": 56,
+    "State": 268
+   },
+   "by_type": {
+    "CWA 309A AO For Compliance": 20,
+    "CWA 309G2A AO For Class I Penalties": 2,
+    "CWA 309G2B AO For Class II Penalties": 8,
+    "CWA 309G2E AO For Class I Penalties - Biosolids Expedited Settlement Program": 2,
+    "CWA 309G2E AO For Class I Penalties - Storm Water Industrial Expedited Settlement Program": 1,
+    "CWA 309G2E AO For Class I Penalties - Wastewater Expedited Settlement Program": 7,
+    "Civil Judicial Action": 7,
+    "Federal Facility Agreements": 10,
+    "State Administrative Order of Consent": 35,
+    "State CWA Non Penalty AO": 114,
+    "State CWA Penalty AO": 118
+   },
+   "continued_with_an_action_since_end_date": 38,
+   "continued_with_neither": 69,
+   "distinct_actions": 324,
+   "every_wa_number_federal_penalties": {
+    "each_action_once": 10299707.48,
+    "row_sum": 10541207.48
+   },
+   "federal_penalties_each_action_once": 3119570.0,
+   "of_those_also_visited_since": 35,
+   "permits_with_an_action": 108,
+   "permits_with_an_action_in_last_5_years": 52,
+   "rows_at_permits_in_force": 324,
+   "state_local_penalties_each_action_once": 4950488.03
+  }
  }
 }

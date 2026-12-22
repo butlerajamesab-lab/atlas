@@ -284,7 +284,7 @@ if d12:
     eq("D12 parts add up", d12["tied_by_tribe_code"]["systems"] + d12["tied_by_id_number_only"]["systems"], d12["systems"])
     u12 = r12["active_unaddressed"]
     f9 = {f["id"]: f for f in KEY["expected_findings"]}["F09"]
-    eq("F09 repeats", f9["facts"], {"systems": r12["systems"], "state_served_blank": r12["state_served_blank"], "active": r12["by_activity"]["A"],
+    eq("F09 repeats", {n: x for n, x in f9["facts"].items() if n != "systems_surveyed_since_the_earliest_listed_violation_began"}, {"systems": r12["systems"], "state_served_blank": r12["state_served_blank"], "active": r12["by_activity"]["A"],
         "active_tied_by_tribe_code": r12["tied_by_tribe_code"]["active"], "active_tied_by_id_number_only": r12["tied_by_id_number_only"]["active"],
         "active_unaddressed_health_based": len(u12), "at_systems": len({x["pwsid"] for x in u12}), "with_any_linked_enforcement": sum(1 for x in u12 if x["linked_enforcement_actions"]),
         "linked_to_a_public_notice_violation": sum(1 for x in u12 if x["public_notice_violation_linked"]), "federal_cases_tied_to_the_two_systems": sum(x["federal_cases_on_that_registry_id"] for x in u12)})
@@ -292,6 +292,48 @@ if d12:
     eq("F09 names the systems with an Unaddressed violation and the active ones tied by ID number only", [x for x in [x["name"] for x in u12] + [r[1] for r in r12["listed_systems"] if r[2] == "A" and r[7] == "ID number only"] if x.lower() not in said9], [])
     eq("both systems with an Unaddressed violation are tied by tribe code (F09 says so)", {x["basis"] for x in u12}, {"tribe code"})
     eq("both have an EPA facility ID, so the case lookup was possible", all(x["registry_id"] for x in u12), True)
+
+# key v0.6: permit visits, formal actions under permits, sanitary surveys
+if "P11_inspections" in K:
+    FN = {f["id"]: f for f in KEY["expected_findings"]}
+    for name in ("P11_inspections", "P12_formal_actions", "D13_sanitary_surveys"):
+        for f in V[name]:
+            eq(f"{name[:3]} {f}", K[name].get(f, "<absent>"), V[name][f])
+        eq(f"{name[:3]} no field the recount lacks", sorted(set(K[name]) - set(V[name])), ["rule"])
+    a11, a12, a13 = V["P11_inspections"], V["P12_formal_actions"], V["D13_sanitary_surveys"]
+    eq("P11 permits in force add up", a11["majors"]["permits"] + a11["not_majors"]["permits"], V["P03_in_force"])
+    eq("P11 majors = P02 majors in force", a11["majors"]["permits"], V["P02_majors_by_status"]["ADC"] + V["P02_majors_by_status"]["EFF"])
+    eq("P11 continued = P03 continued", a11["continued"]["permits"], V["P03_continued"])
+    eq("D13 systems by kind = D02 active by type", {k: a13["state_active"][k]["systems"] for k in a13["state_active"]}, V["D02_state_active_by_type"])
+    eq("D13 region systems add up to D09 active", sum(x["systems"] for x in a13["region_10_active"].values()), V["D09_regional_active"])
+    m, st6, ep6, c = a11["majors"], a11["majors_by_issuer_code"]["ST6"], a11["majors_by_issuer_code"]["EP6"], a11["continued"]
+    eq("F10 repeats", FN["F10"]["facts"], {"major_permits_in_force": m["permits"], "visited_in_last_year": m["visited_in_last_year"], "visited_in_last_two_years": m["visited_in_last_2_years"],
+        "visited_in_last_five_years": m["visited_in_last_5_years"], "no_visit_recorded": m["no_visit_recorded"], "state_issued": st6["permits"], "state_issued_visited_in_last_year": st6["visited_in_last_year"],
+        "state_issued_visited_in_last_two_years": st6["visited_in_last_2_years"], "epa_issued": ep6["permits"], "epa_issued_visited_in_last_year": ep6["visited_in_last_year"]})
+    eq("F11 repeats", FN["F11"]["facts"], {"continued": c["permits"], "visited_since_end_date": c["visited_since_end_date"], "not_visited_since_end_date": c["not_visited_since_end_date"],
+        "not_visited_and_under_one_year_past": c["not_visited_and_under_one_year_past"], "not_visited_and_five_years_or_more_past": len(c["not_visited_and_five_years_or_more_past"]),
+        "with_a_formal_action_since_end_date": a12["continued_with_an_action_since_end_date"], "of_those_also_visited_since": a12["of_those_also_visited_since"], "with_neither": a12["continued_with_neither"],
+        "formal_actions_since_end_date": len(a12["actions_since_end_date"])})
+    q, n1, n2 = a13["state_active"]["CWS"], a13["state_active"]["NTNCWS"], a13["state_active"]["TNCWS"]
+    eq("F12 repeats", FN["F12"]["facts"], {"community_systems": q["systems"], "surveyed_in_three_years": q["in_three_years"], "surveyed_in_five_years": q["in_five_years"],
+        "not_in_five_years": len(a13["state_community_without_one_in_five_years"]), "latest_is_older_than_five_years": q["latest_is_older_than_five_years"], "none_recorded": q["none_recorded"],
+        "none_recorded_and_first_reported_in_three_years": a13["state_community_none_recorded_first_reported_in_three_years"], "noncommunity_systems": n1["systems"] + n2["systems"],
+        "noncommunity_surveyed_in_five_years": n1["in_five_years"] + n2["in_five_years"]})
+    for g in ("F05", "F08", "F09"):
+        rows_ = a13["at_systems_with_an_unaddressed_violation"][g]
+        hit = sum(1 for r in rows_ if r[4])
+        eq(f"{g} surveys since the violation", FN[g]["facts"].get("systems_surveyed_since_the_earliest_listed_violation_began"), hit)
+        words = f"at {hit} of these {len(rows_)} systems after" if hit else f"at neither of these {len(rows_)} systems after"
+        rows.append((f"{g} says it", any(words in s for s in FN[g]["must_say"]), words, "see must_say"))
+    said = {i: " ".join([FN[i]["title"], FN[i]["duty_holder"]] + FN[i]["must_say"]) for i in ("F10", "F11", "F12")}
+    for i, nums in (("F10", [f"at {m['visited_in_last_year']} of the {m['permits']} major", f"the {st6['permits']} state-issued", f"the {ep6['permits']} EPA-issued", f"every one of the {m['permits']} has"]),
+                    ("F11", [f"the {c['permits']} continued", f"for {c['not_visited_and_under_one_year_past']} of the {c['not_visited_since_end_date']} with no visit"]),
+                    ("F12", [f"at {len(a13['state_community_without_one_in_five_years'])} of {q['systems']:,} community"])):
+        for w in nums:
+            rows.append((f"{i} words carry the count: {w}", w in said[i], w, "see title and must_say"))
+    eq("X26 trap value", a11["majors_if_iu_visits_were_counted"]["visited_in_last_year"], 44)
+    eq("X28 trap values", a13["wrong_counts_if_the_quarter_were_read_as_a_calendar_quarter"], [1053, 1980])
+    eq("X25 trap value", round(a12["federal_penalties_each_action_once"] + a12["state_local_penalties_each_action_once"], 2), 8070058.03)
 
 # findings repeat totals: check the repeats agree inside the key
 F = {f["id"]: f["facts"] for f in KEY["expected_findings"]}

@@ -28,6 +28,10 @@ case file (extract_federal_case_inputs_v1.py). It joins on EPA's facility ID onl
 Added for key v0.5 (2026-12-22), nothing removed or changed: D12_not_listed_as_serving_the_state, the systems EPA
 runs directly whose rows do not list the state served (extract_unlisted_region_systems_v1.py). They are counted
 on their own and never added into D09.
+Added for key v0.6 (2026-12-22), nothing removed or changed: P11_inspections, P12_formal_actions and D13_sanitary_surveys,
+from extract_oversight_inputs_v1.py. A visit's date is ACTUAL_END_DATE; visits whose type ends "(IU)" are left out and the
+count with them is given beside it. An enforcement action is one ACTIVITY_ID. A survey is a site visit with reason SNSV. The
+survey windows end on 2026-06-30: EPA's quarter is a FISCAL year and quarter, so 2026Q3 is April to June 2026.
 """
 import collections
 import csv
@@ -78,7 +82,8 @@ files = [f"ICIS_PERMITS_{STATE}.csv", f"ICIS_FACILITIES_{STATE}.csv", f"SDWA_PUB
 CASE_FILES = [f"{n}_{STATE}.csv" for n in ("SDWA_SYSTEM_SEARCH_IDS", "CASE_FACILITIES", "CASE_ENFORCEMENTS", "CASE_MILESTONES", "CASE_ENFORCEMENT_TYPE")]
 UNLISTED_FILES = [f"{n}_{STATE}_UNLISTED.csv" for n in ("SDWA_PUB_WATER_SYSTEMS", "SDWA_GEOGRAPHIC_AREAS", "SDWA_VIOLATIONS_ENFORCEMENT", "SDWA_PN_VIOLATION_ASSOC",
                                                      "SDWA_SYSTEM_SEARCH_IDS", "CASE_FACILITIES")] + [f"SDWA_REF_ANSI_AREAS_{STATE}.csv", "UNLISTED_EXTRACT_MANIFEST.json"]
-files += CASE_FILES + UNLISTED_FILES
+OVERSIGHT_FILES = [f"{n}_{STATE}.csv" for n in ("NPDES_INSPECTIONS", "NPDES_FORMAL_ENFORCEMENT_ACTIONS", "SDWA_SITE_VISITS")]
+files += CASE_FILES + UNLISTED_FILES + OVERSIGHT_FILES
 for n in files:
     inputs[n] = {"bytes": os.path.getsize(path(n)), "sha256": sha(path(n))}
 
@@ -366,6 +371,112 @@ V["D12_not_listed_as_serving_the_state"] = {
                         "tribe code" if p in by_code else "ID number only"] for p in sorted(UNL)]}
 V["D12_tribe_code_words"] = {c: ref["TRIBAL_CODE"][c] for c in sorted({c for p in UNL for c in unl_tribe[p]})}
 V["D12_code_words"] = {"rule": {v["RULE_CODE"]: ref["RULE_CODE"].get(v["RULE_CODE"]) for v in unl_open.values()}, "violation": {v["VIOLATION_CODE"]: ref["VIOLATION_CODE"].get(v["VIOLATION_CODE"]) for v in unl_open.values()}}
+
+# key v0.6: permit visits, formal enforcement under the permits, and complete sanitary surveys
+
+
+def years_before(d, n):
+    return datetime.date(d.year - n, d.month, d.day)
+
+
+force = {r["EXTERNAL_PERMIT_NMBR"]: r for r in adc + eff}
+major_ids = sorted(p for p, r in force.items() if r["MAJOR_MINOR_STATUS_FLAG"] == "M")
+other_ids = sorted(set(force) - set(major_ids))
+visits, visits_with_iu, visit_rows = collections.defaultdict(list), collections.defaultdict(list), []
+for r in read(OVERSIGHT_FILES[0]):
+    if r["NPDES_ID"] in force:
+        visit_rows.append(r)
+        when = mdy(r["ACTUAL_END_DATE"])
+        assert when <= as_of
+        visits_with_iu[r["NPDES_ID"]].append(when)
+        if not r["COMP_MONITOR_TYPE_DESC"].endswith("(IU)"):
+            visits[r["NPDES_ID"]].append(when)
+
+
+def visit_counts(ids, table=visits):
+    return {"permits": len(ids), **{f"visited_in_last_{n}_years" if n > 1 else "visited_in_last_year": sum(1 for p in ids if table.get(p) and max(table[p]) >= years_before(as_of, n)) for n in (1, 2, 5)},
+            "no_visit_recorded": sum(1 for p in ids if not table.get(p))}
+
+
+ends = {r["EXTERNAL_PERMIT_NMBR"]: mdy(r["EXPIRATION_DATE"]) for r in adc}
+formal_rows = [r for r in read(OVERSIGHT_FILES[1]) if r["NPDES_ID"] in force]
+formal = collections.defaultdict(list)
+for r in formal_rows:
+    assert mdy(r["SETTLEMENT_ENTERED_DATE"]) <= as_of
+    formal[r["NPDES_ID"]].append(r)
+seen_since = {p for p in ends if visits.get(p) and max(visits[p]) > ends[p]}
+acted_since = {p for p in ends if any(mdy(r["SETTLEMENT_ENTERED_DATE"]) > ends[p] for r in formal.get(p, []))}
+issuer_of = {p: r["AGENCY_TYPE_CODE"] for p, r in force.items()}
+V["P11_inspections"] = {
+    "rows_at_permits_in_force": len(visit_rows), "distinct_visits": len({r["ACTIVITY_ID"] for r in visit_rows}),
+    "rows_by_type": counter(r["COMP_MONITOR_TYPE_DESC"] for r in visit_rows), "rows_by_lead": counter(r["STATE_EPA_FLAG"] for r in visit_rows),
+    "latest_visit": max(mdy(r["ACTUAL_END_DATE"]) for r in visit_rows).isoformat(),
+    "majors": visit_counts(major_ids), "majors_by_issuer_code": {c: visit_counts([p for p in major_ids if issuer_of[p] == c]) for c in sorted(set(issuer_of.values()))},
+    "majors_if_iu_visits_were_counted": visit_counts(major_ids, visits_with_iu), "not_majors": visit_counts(other_ids),
+    "continued": {"permits": len(ends), "visited_since_end_date": len(seen_since), "not_visited_since_end_date": len(ends) - len(seen_since),
+                  "not_visited_and_under_one_year_past": sum(1 for p in ends if p not in seen_since and whole_years(as_of, ends[p]) < 1),
+                  "not_visited_and_five_years_or_more_past": sorted(p for p in ends if p not in seen_since and whole_years(as_of, ends[p]) >= 5),
+                  "visited_since_by_issuer_code": counter(issuer_of[p] for p in seen_since)},
+    "majors_latest_visit": [[p, force[p]["PERMIT_NAME"], issuer_of[p], max(visits[p]).isoformat() if visits.get(p) else ""] for p in major_ids]}
+cents = lambda s: round(float(s or 0) * 100)
+once = {r["ACTIVITY_ID"]: r for r in formal_rows}
+other_file = collections.defaultdict(set)
+all_formal = read(OVERSIGHT_FILES[1])
+for r in all_formal:
+    other_file[r["ACTIVITY_ID"]].add(r["NPDES_ID"])
+once_all = {r["ACTIVITY_ID"]: r for r in all_formal}
+V["P12_formal_actions"] = {
+    "rows_at_permits_in_force": len(formal_rows), "distinct_actions": len(once), "permits_with_an_action": len(formal),
+    "permits_with_an_action_in_last_5_years": sum(1 for v in formal.values() if any(mdy(r["SETTLEMENT_ENTERED_DATE"]) >= years_before(as_of, 5) for r in v)),
+    "by_agency": counter(r["AGENCY"] for r in once.values()), "by_type": counter(r["ENF_TYPE_DESC"] for r in once.values()),
+    "federal_penalties_each_action_once": sum(cents(r["FED_PENALTY_ASSESSED_AMT"]) for r in once.values()) / 100,
+    "state_local_penalties_each_action_once": sum(cents(r["STATE_LOCAL_PENALTY_AMT"]) for r in once.values()) / 100,
+    "actions_with_both_amounts": sum(1 for r in once.values() if cents(r["FED_PENALTY_ASSESSED_AMT"]) and cents(r["STATE_LOCAL_PENALTY_AMT"])),
+    "actions_that_also_name_another_permit_number": sum(1 for a in once if len(other_file[a]) > 1),
+    "continued_with_an_action_since_end_date": len(acted_since), "of_those_also_visited_since": len(acted_since & seen_since),
+    "continued_with_neither": len(set(ends) - acted_since - seen_since),
+    "actions_since_end_date": [[p, r["ACTIVITY_ID"], mdy(r["SETTLEMENT_ENTERED_DATE"]).isoformat(), r["ENF_TYPE_DESC"], r["AGENCY"], r["FED_PENALTY_ASSESSED_AMT"], r["STATE_LOCAL_PENALTY_AMT"]]
+                               for p in sorted(acted_since) for r in sorted(formal[p], key=lambda r: (mdy(r["SETTLEMENT_ENTERED_DATE"]), r["ACTIVITY_ID"])) if mdy(r["SETTLEMENT_ENTERED_DATE"]) > ends[p]],
+    "every_wa_number_federal_penalties": {"row_sum": sum(cents(r["FED_PENALTY_ASSESSED_AMT"]) for r in all_formal) / 100, "each_action_once": sum(cents(r["FED_PENALTY_ASSESSED_AMT"]) for r in once_all.values()) / 100}}
+
+QUARTER_END = datetime.date(2026, 6, 30)
+site = read(OVERSIGHT_FILES[2])
+assert {r["SUBMISSIONYEARQUARTER"] for r in site} == {"2026Q3"}
+survey = collections.defaultdict(list)
+for r in site:
+    if r["VISIT_REASON_CODE"] == "SNSV":
+        survey[r["PWSID"]].append(mdy(r["VISIT_DATE"]))
+
+
+def survey_counts(ids):
+    has = lambda p, n: bool(survey.get(p)) and max(survey[p]) >= years_before(QUARTER_END, n)
+    return {"systems": len(ids), "in_three_years": sum(has(p, 3) for p in ids), "in_five_years": sum(has(p, 5) for p in ids),
+            "latest_is_older_than_five_years": sum(1 for p in ids if survey.get(p) and not has(p, 5)), "none_recorded": sum(1 for p in ids if not survey.get(p))}
+
+
+ALLSYS = {**S, **UNL}
+unl_active = {p for p in UNL if UNL[p]["PWS_ACTIVITY_CODE"] == "A"}
+kinds = ("CWS", "NTNCWS", "TNCWS")
+of_kind = lambda ids: {k: survey_counts(sorted(p for p in ids if ALLSYS[p]["PWS_TYPE_CODE"] == k)) for k in kinds}
+began = collections.defaultdict(list)
+for k, v in list(open_v.items()) + list(unl_open.items()):
+    began[k[0]].append(mdy(v["COMPL_PER_BEGIN_DATE"]))
+
+
+def since(ids):
+    return [[p, ALLSYS[p]["PWS_NAME"], max(survey[p]).isoformat() if survey.get(p) else "", min(began[p]).isoformat(), bool(survey.get(p)) and max(survey[p]) > min(began[p])] for p in sorted(ids)]
+
+
+cws = sorted(p for p in st_active if S[p]["PWS_TYPE_CODE"] == "CWS")
+V["D13_sanitary_surveys"] = {
+    "window_end": QUARTER_END.isoformat(), "site_visit_rows": len(site), "by_reason": counter(r["VISIT_REASON_CODE"] for r in site),
+    "reason_words": {c: ref["VISIT_REASON_CODE"][c] for c in sorted({r["VISIT_REASON_CODE"] for r in site})},
+    "latest_survey": max(max(v) for v in survey.values()).isoformat(),
+    "state_active": of_kind(st_active), "region_10_active": of_kind(reg_active), "not_listed_as_serving_the_state_active": of_kind(unl_active),
+    "state_community_none_recorded_first_reported_in_three_years": sum(1 for p in cws if not survey.get(p) and S[p]["FIRST_REPORTED_DATE"] and mdy(S[p]["FIRST_REPORTED_DATE"]) >= years_before(QUARTER_END, 3)),
+    "state_community_without_one_in_five_years": [[p, S[p]["PWS_NAME"], max(survey[p]).isoformat() if survey.get(p) else ""] for p in cws if not survey.get(p) or max(survey[p]) < years_before(QUARTER_END, 5)],
+    "at_systems_with_an_unaddressed_violation": {"F05": since({k[0] for k in open_v if k[0] in st}), "F08": since({k[0] for k in open_v if k[0] in reg}), "F09": since({k[0] for k in unl_open})},
+    "wrong_counts_if_the_quarter_were_read_as_a_calendar_quarter": [sum(1 for p in cws if survey.get(p) and max(survey[p]) >= datetime.date(2026 - n, 9, 30)) for n in (3, 5)]}
 
 with open(OUT, "w") as f:
     json.dump({"state": STATE, "permits_as_of": AS_OF, "inputs": inputs, "values": V}, f, indent=1, sort_keys=True)
