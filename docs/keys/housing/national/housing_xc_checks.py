@@ -386,6 +386,13 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
         for nm in sysn:
             if len(nm) >= 8 and any(x in nm for x in refused):
                 blob = blob.replace(nm, ' ')
+        # corrected 2026-12-21 on the Illinois slice (fourth version): a refused first-listed form can be the start of a named defendant's own
+        # name (a town sued in a private case and, under a longer form, by the United States). Inside that named defendant's own name, as filed
+        # or as its court name key, the text is the named defendant; every other place is still read
+        for nm in sorted({' '.join(str(r['fields'][k_]).lower().split()) for r in _n27 for k_ in ('first_defendant_as_filed', 'court_name_key')}, key=len, reverse=True):
+            if len(nm) >= 8 and any(x in nm for x in refused):
+                for form in {nm, json.dumps(nm)[1:-1], nm.replace('&', '&amp;')}:
+                    blob = blob.replace(form, ' ')
         hits = [x for x in refused - _set_aside if x in blob and re.search(r'(?<![a-z0-9])' + re.escape(x) + r'(?![a-z0-9])', blob)]   # substring first: speed only, same result
         ok27 = ok27 and not hits
         x27_raw = f'{len(refused) - len(_set_aside)} refused names looked for ({len(_set_aside)} set aside: part of an organization or property name, or carried by a source other than the court file), {len(hits)} found (not printed)'
