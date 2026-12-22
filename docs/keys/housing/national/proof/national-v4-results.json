@@ -1,0 +1,2187 @@
+{
+ "built": "2026-12-21",
+ "builder": {
+  "builder_id": "export.bundle_builder.housing",
+  "builder_sha256": "e8085a3b27e2c95b7b0899448cb605f07bd00f53fcb952730751219fcec57b80",
+  "builder_version": "0.8.1",
+  "core_sha256": "88ff591db4a2cbfce6dbb1633689cd36386f811e8b6f301c724d255958a05b2d"
+ },
+ "key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+ "key_sha256": "fe8c4743e5bfc07dbd23f879a0bec98e161be7fe0e1c9672ef953876e2d0c550",
+ "sums": {
+  "T46": [
+   60,
+   77
+  ],
+  "T47_named": 1854,
+  "T47_held_back": 0,
+  "note": "sums over the 51 slices; Washington is not a slice"
+ },
+ "slices": [
+  {
+   "jurisdiction": "AK",
+   "folder": "ak-housing-federal-2026-12-v4",
+   "seal": "cae1f1c215d5a7bd9485fdc382095bffc2a4bbf2af8a72319246b8d55dd28e4c",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "142/142",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ak-housing-federal-2026-12-v3 (seal 4bde90298e6befc344c1814edc2009c9fdba042ffa7b6eede22bf07fb66c3ae9)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 26,
+    "admin": 27
+   },
+   "records": 1864,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 9,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 10,
+   "T48_named_admin_only": 0,
+   "T48_counted_admin_only": 12,
+   "names_streams": [
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 26,
+    "court_rows_expected": 26,
+    "refused_court_names_of_that_length": 13,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 0,
+    "refused_court_names_on_the_screen": 13
+   }
+  },
+  {
+   "jurisdiction": "AL",
+   "folder": "al-housing-federal-2026-12-v4",
+   "seal": "68d508632b64e8f5bbf33bd22136d6fbf675bfba7d04d84a24cde55be0402f39",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "al-housing-federal-2026-12-v3 (seal b42f582f36d9cd58c251051a0b84d9f0180d0b53840c6264cea9c577ba27a4aa)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 43,
+    "admin": 47
+   },
+   "records": 11523,
+   "T46_owner_agent_pairs": [
+    0,
+    3
+   ],
+   "T47_named": 20,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 5,
+   "T48_named_admin_only": 10,
+   "T48_counted_admin_only": 159,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 420,
+    "court_rows_expected": 420,
+    "refused_court_names_of_that_length": 83,
+    "left_off_named_under_the_court_rule": 2,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 7,
+    "refused_court_names_on_the_screen": 74
+   }
+  },
+  {
+   "jurisdiction": "AR",
+   "folder": "ar-housing-federal-2026-12-v4",
+   "seal": "45a1f21a895c6e5d598fceb887450662a7a3f13590a3779c932e199afdef0a3c",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ar-housing-federal-2026-12-v3 (seal b8f96119090b4c683cfdb36e534a6c12459cff93cc94ba27fc821bc2248b25aa)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 39,
+    "admin": 42
+   },
+   "records": 7313,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 12,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 3,
+   "T48_named_admin_only": 13,
+   "T48_counted_admin_only": 90,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 197,
+    "court_rows_expected": 197,
+    "refused_court_names_of_that_length": 40,
+    "left_off_named_under_the_court_rule": 3,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 34
+   }
+  },
+  {
+   "jurisdiction": "AZ",
+   "folder": "az-housing-federal-2026-12-v4",
+   "seal": "4bfc2a8943b15786dee9f8c5acab238229c73849f9aa0e9eb15989ad70153b51",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "az-housing-federal-2026-12-v3 (seal 57e457044650d5bd38c8171282a46faab34a78cdac23948d73f17e631da06d41)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 31,
+    "admin": 32
+   },
+   "records": 15340,
+   "T46_owner_agent_pairs": [
+    0,
+    2
+   ],
+   "T47_named": 11,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 1,
+   "T48_named_admin_only": 5,
+   "T48_counted_admin_only": 120,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 251,
+    "court_rows_expected": 251,
+    "refused_court_names_of_that_length": 59,
+    "left_off_named_under_the_court_rule": 2,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 6,
+    "refused_court_names_on_the_screen": 51
+   }
+  },
+  {
+   "jurisdiction": "CA",
+   "folder": "ca-housing-federal-2026-12-v4",
+   "seal": "2ac0a840e18ef41b0c2f0089bc73b8144c988c5c19a81f6dd0ef64b0bb0545a3",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ca-housing-federal-2026-12-v3 (seal c5322b7c35ce6a8bda95b39169240a1f57a037e305e40a48ca3927b272992bcf)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 105,
+    "admin": 120
+   },
+   "records": 102721,
+   "T46_owner_agent_pairs": [
+    11,
+    2
+   ],
+   "T47_named": 269,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 34,
+   "T48_named_admin_only": 80,
+   "T48_counted_admin_only": 2664,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 5743,
+    "court_rows_expected": 5743,
+    "refused_court_names_of_that_length": 1882,
+    "left_off_named_under_the_court_rule": 52,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 74,
+    "refused_court_names_on_the_screen": 1756
+   }
+  },
+  {
+   "jurisdiction": "CO",
+   "folder": "co-housing-federal-2026-12-v4",
+   "seal": "af4fa19ff1df2ae10e317488bfc9acf7eba4b1deda3b9404c4cb5fd9f19815cb",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "142/142",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "co-housing-federal-2026-12-v3 (seal ee7e7f6b2c54d09941953ce9fe37953fc12e60d9e0eb47ee557f36416367d9e7)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 38,
+    "admin": 43
+   },
+   "records": 15033,
+   "T46_owner_agent_pairs": [
+    1,
+    1
+   ],
+   "T47_named": 30,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 19,
+   "T48_named_admin_only": 14,
+   "T48_counted_admin_only": 96,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 268,
+    "court_rows_expected": 268,
+    "refused_court_names_of_that_length": 59,
+    "left_off_named_under_the_court_rule": 4,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 52
+   }
+  },
+  {
+   "jurisdiction": "CT",
+   "folder": "ct-housing-federal-2026-12-v4",
+   "seal": "7e2ee4786c2d27163079971ab98ed76e2ab86f137675c8d6b0485814c35a5830",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "142/142",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ct-housing-federal-2026-12-v3 (seal 81b855fa5ea99d3399a95331340f7523e4e4663f609f8596cde233aa1d7c9383)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 41,
+    "admin": 44
+   },
+   "records": 11373,
+   "T46_owner_agent_pairs": [
+    2,
+    2
+   ],
+   "T47_named": 34,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 18,
+   "T48_named_admin_only": 5,
+   "T48_counted_admin_only": 148,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 340,
+    "court_rows_expected": 340,
+    "refused_court_names_of_that_length": 79,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 6,
+    "refused_court_names_on_the_screen": 73
+   }
+  },
+  {
+   "jurisdiction": "DC",
+   "folder": "dc-housing-federal-2026-12-v4",
+   "seal": "fccc9154e1f0d6630aa204c2df9d8b734f720e4ac1d86e8a8a057ed34703fee4",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "143/143",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "dc-housing-federal-2026-12-v3 (seal db3790310ca21519c169fd8884f82f2c803db4aca6c4714d480408319f2d93bd)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 31,
+    "admin": 32
+   },
+   "records": 5174,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 11,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 8,
+   "T48_named_admin_only": 2,
+   "T48_counted_admin_only": 128,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 299,
+    "court_rows_expected": 299,
+    "refused_court_names_of_that_length": 52,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 6,
+    "refused_court_names_on_the_screen": 45
+   }
+  },
+  {
+   "jurisdiction": "DE",
+   "folder": "de-housing-federal-2026-12-v4",
+   "seal": "beee0471a1a5821360646fe6a7d7081778afbcc26c684de19f70dd4cbed92316",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "142/142",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "de-housing-federal-2026-12-v3 (seal 76d66089935a7c6a51bcc141f821ec5095476e4f95223674fc4990bf78bfd44d)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 27,
+    "admin": 28
+   },
+   "records": 4532,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 5,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 3,
+   "T48_named_admin_only": 1,
+   "T48_counted_admin_only": 18,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 81,
+    "court_rows_expected": 81,
+    "refused_court_names_of_that_length": 10,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 2,
+    "refused_court_names_on_the_screen": 7
+   }
+  },
+  {
+   "jurisdiction": "FL",
+   "folder": "fl-housing-federal-2026-12-v4",
+   "seal": "a589b81aa27f9b2c27c1f270096d5fd49f9ba4159e60700ddae61bcd8d94b76b",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "fl-housing-federal-2026-12-v3 (seal e167debaba4f7124f8242df94176b75dcfae33827a64c2f5e81925a55d65cbb7)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 65,
+    "admin": 75
+   },
+   "records": 72146,
+   "T46_owner_agent_pairs": [
+    0,
+    3
+   ],
+   "T47_named": 162,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 61,
+   "T48_named_admin_only": 48,
+   "T48_counted_admin_only": 2733,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 6832,
+    "court_rows_expected": 6832,
+    "refused_court_names_of_that_length": 1654,
+    "left_off_named_under_the_court_rule": 24,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 71,
+    "refused_court_names_on_the_screen": 1559
+   }
+  },
+  {
+   "jurisdiction": "GA",
+   "folder": "ga-housing-federal-2026-12-v4",
+   "seal": "126c176eb69302f472f7e26d842ca44566a97c1c8da9c17cde18674aa970ff8d",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ga-housing-federal-2026-12-v3 (seal 6d00104da824ba88656c138c055b441b42669f66a73711abf66b2b2fb2350d53)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 57,
+    "admin": 62
+   },
+   "records": 34228,
+   "T46_owner_agent_pairs": [
+    0,
+    2
+   ],
+   "T47_named": 53,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 14,
+   "T48_named_admin_only": 11,
+   "T48_counted_admin_only": 257,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 674,
+    "court_rows_expected": 674,
+    "refused_court_names_of_that_length": 133,
+    "left_off_named_under_the_court_rule": 5,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 10,
+    "refused_court_names_on_the_screen": 118
+   }
+  },
+  {
+   "jurisdiction": "HI",
+   "folder": "hi-housing-federal-2026-12-v4",
+   "seal": "f215548881f2c35835c5245ad8967415ef30218234ef4f716f0a0ad3b579c068",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "hi-housing-federal-2026-12-v3 (seal d2064f9df1b8b155b5e089377015d8bc845131ed1ea78f85f37faec5107dfcb8)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 23,
+    "admin": 26
+   },
+   "records": 3588,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 0,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 1,
+   "T48_counted_admin_only": 83,
+   "names_streams": [
+    "fjc_443_individual_defendant_named"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 194,
+    "court_rows_expected": 194,
+    "refused_court_names_of_that_length": 46,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 1,
+    "refused_court_names_on_the_screen": 44
+   }
+  },
+  {
+   "jurisdiction": "IA",
+   "folder": "ia-housing-federal-2026-12-v4",
+   "seal": "f8f1c8f679ccb42c5731cba59d3ade7aaf10aa81b705c9df134f66db894320ec",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ia-housing-federal-2026-12-v3 (seal 16735970acf375d9ec23c93c13cb248a524c30b25e7be9eb3cf85b0551f67770)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 31,
+    "admin": 35
+   },
+   "records": 5902,
+   "T46_owner_agent_pairs": [
+    3,
+    1
+   ],
+   "T47_named": 3,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 1,
+   "T48_named_admin_only": 3,
+   "T48_counted_admin_only": 44,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 109,
+    "court_rows_expected": 109,
+    "refused_court_names_of_that_length": 25,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 21
+   }
+  },
+  {
+   "jurisdiction": "ID",
+   "folder": "id-housing-federal-2026-12-v4",
+   "seal": "508ce8f02cf19dff4f69065451dd9a91921b51ddd82efb581de141d7ad18f8c2",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "id-housing-federal-2026-12-v3 (seal dd93ee1f55b98e367a55153acdc0bbf1462812a1c41bebf3697eb25a6d15332d)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 25,
+    "admin": 28
+   },
+   "records": 4153,
+   "T46_owner_agent_pairs": [
+    1,
+    1
+   ],
+   "T47_named": 2,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 4,
+   "T48_named_admin_only": 13,
+   "T48_counted_admin_only": 27,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 118,
+    "court_rows_expected": 118,
+    "refused_court_names_of_that_length": 13,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 1,
+    "refused_court_names_on_the_screen": 11
+   }
+  },
+  {
+   "jurisdiction": "IL",
+   "folder": "il-housing-federal-2026-12-v4",
+   "seal": "c2a0c6b94bfdc47a43bdf4e5f5640c90c2ccaeb9cd533cd677e556a64c27b11b",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "il-housing-federal-2026-12-v3 (seal 71ee996782340b7fb0a0e0ad39940f0e40bb9184a07ce82ff76b4bb417d5edd2)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 74,
+    "admin": 84
+   },
+   "records": 30031,
+   "T46_owner_agent_pairs": [
+    6,
+    6
+   ],
+   "T47_named": 127,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 21,
+   "T48_named_admin_only": 62,
+   "T48_counted_admin_only": 700,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 1399,
+    "court_rows_expected": 1399,
+    "refused_court_names_of_that_length": 423,
+    "left_off_named_under_the_court_rule": 30,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 29,
+    "refused_court_names_on_the_screen": 364
+   }
+  },
+  {
+   "jurisdiction": "IN",
+   "folder": "in-housing-federal-2026-12-v4",
+   "seal": "b95fde81147e24c1f95d197157231b0a2d2f8c780976f706770c8c175b68da16",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "in-housing-federal-2026-12-v3 (seal c5b292669551977679707b27bf8315b206aed2abc7c9a3e05e35a58093e7ae42)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 46,
+    "admin": 53
+   },
+   "records": 12640,
+   "T46_owner_agent_pairs": [
+    2,
+    2
+   ],
+   "T47_named": 19,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 6,
+   "T48_named_admin_only": 8,
+   "T48_counted_admin_only": 137,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 381,
+    "court_rows_expected": 381,
+    "refused_court_names_of_that_length": 131,
+    "left_off_named_under_the_court_rule": 5,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 5,
+    "refused_court_names_on_the_screen": 121
+   }
+  },
+  {
+   "jurisdiction": "KS",
+   "folder": "ks-housing-federal-2026-12-v4",
+   "seal": "6c4cf1cbd461943d5216282c68d98d497177541778737679b71a22796933babf",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ks-housing-federal-2026-12-v3 (seal e4b8e6ac42e823d62fa8488680fcbb01cf2f5a7aed18938ff43a70069b95bb66)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 39,
+    "admin": 41
+   },
+   "records": 6652,
+   "T46_owner_agent_pairs": [
+    1,
+    2
+   ],
+   "T47_named": 17,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 25,
+   "T48_named_admin_only": 8,
+   "T48_counted_admin_only": 47,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 121,
+    "court_rows_expected": 121,
+    "refused_court_names_of_that_length": 22,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 2,
+    "refused_court_names_on_the_screen": 19
+   }
+  },
+  {
+   "jurisdiction": "KY",
+   "folder": "ky-housing-federal-2026-12-v4",
+   "seal": "29c756d11c6604b6ef989caeab48bb1748c6d6372246100c1904aca92d630d23",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ky-housing-federal-2026-12-v3 (seal 9ffd5b7871aae7b7fe455b0afb5f0057d772bb7441e2bc195dd311cf6b1c1ce4)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 43,
+    "admin": 48
+   },
+   "records": 9507,
+   "T46_owner_agent_pairs": [
+    0,
+    2
+   ],
+   "T47_named": 17,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 8,
+   "T48_counted_admin_only": 68,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 178,
+    "court_rows_expected": 178,
+    "refused_court_names_of_that_length": 29,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 2,
+    "refused_court_names_on_the_screen": 27
+   }
+  },
+  {
+   "jurisdiction": "LA",
+   "folder": "la-housing-federal-2026-12-v4",
+   "seal": "1ea032c97dc6b140357ad9af7f2cd8435deb4b4dc762ab6ac1c787d2a1b82615",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "la-housing-federal-2026-12-v3 (seal 42cb218f6a1131f89ddcdc3897910a6a86cc57a2f904e9c51888629f2a63487f)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 40,
+    "admin": 43
+   },
+   "records": 11115,
+   "T46_owner_agent_pairs": [
+    0,
+    1
+   ],
+   "T47_named": 16,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 9,
+   "T48_named_admin_only": 11,
+   "T48_counted_admin_only": 265,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 496,
+    "court_rows_expected": 496,
+    "refused_court_names_of_that_length": 135,
+    "left_off_named_under_the_court_rule": 2,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 11,
+    "refused_court_names_on_the_screen": 122
+   }
+  },
+  {
+   "jurisdiction": "MA",
+   "folder": "ma-housing-federal-2026-12-v4",
+   "seal": "822807bef9b8f5c8714811a8202e52bebee32bebef09f0db3cbee73fa0d8eb86",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "143/143",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ma-housing-federal-2026-12-v3 (seal f7ba3820e19c1ca99d107024bff8d0274cac4e71c4c9533799c228027708127a)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 55,
+    "admin": 63
+   },
+   "records": 19634,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 42,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 5,
+   "T48_named_admin_only": 13,
+   "T48_counted_admin_only": 258,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 602,
+    "court_rows_expected": 602,
+    "refused_court_names_of_that_length": 128,
+    "left_off_named_under_the_court_rule": 6,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 11,
+    "refused_court_names_on_the_screen": 111
+   }
+  },
+  {
+   "jurisdiction": "MD",
+   "folder": "md-housing-federal-2026-12-v4",
+   "seal": "7fd27a7753ab12f6684b2c6182f8815ce81836cf685139c1877dfd82b887463a",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "md-housing-federal-2026-12-v3 (seal bd525085de9f712661beeed9abccce8966bdd4dcb79171623e146b2716f8ca9d)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 49,
+    "admin": 52
+   },
+   "records": 24894,
+   "T46_owner_agent_pairs": [
+    0,
+    1
+   ],
+   "T47_named": 47,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 25,
+   "T48_named_admin_only": 6,
+   "T48_counted_admin_only": 274,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 617,
+    "court_rows_expected": 617,
+    "refused_court_names_of_that_length": 128,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 17,
+    "refused_court_names_on_the_screen": 110
+   }
+  },
+  {
+   "jurisdiction": "ME",
+   "folder": "me-housing-federal-2026-12-v4",
+   "seal": "785da6e474cc8a9aacdb7bcd965d0607f6c0e0ca206c41d22dfac70189cccefd",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "143/143",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "me-housing-federal-2026-12-v3 (seal 316db8c38272e40091cee39e83a55694047e8a92ffb89246e505d7b71db238b7)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 33,
+    "admin": 36
+   },
+   "records": 5120,
+   "T46_owner_agent_pairs": [
+    5,
+    4
+   ],
+   "T47_named": 2,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 3,
+   "T48_counted_admin_only": 29,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 83,
+    "court_rows_expected": 83,
+    "refused_court_names_of_that_length": 14,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 0,
+    "refused_court_names_on_the_screen": 14
+   }
+  },
+  {
+   "jurisdiction": "MI",
+   "folder": "mi-housing-federal-2026-12-v4",
+   "seal": "735e432dfd56c3418d8cbe87aed942256aee132fd8447437dc34bd10a9995bd1",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "mi-housing-federal-2026-12-v3 (seal 1eba3902d12ee07c37f107a7c9fe5db467e653d149ba5631bcf8523649b1522d)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 54,
+    "admin": 60
+   },
+   "records": 22034,
+   "T46_owner_agent_pairs": [
+    1,
+    3
+   ],
+   "T47_named": 28,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 7,
+   "T48_named_admin_only": 5,
+   "T48_counted_admin_only": 351,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 837,
+    "court_rows_expected": 837,
+    "refused_court_names_of_that_length": 206,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 14,
+    "refused_court_names_on_the_screen": 192
+   }
+  },
+  {
+   "jurisdiction": "MN",
+   "folder": "mn-housing-federal-2026-12-v4",
+   "seal": "4c1322839c047ef8d9b2006242907c58be4519558df427c7faad2acd7e9db091",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "mn-housing-federal-2026-12-v3 (seal b7b8c272b41e045062ada92da4609a7d5fdfa134ec6670886444c94c48caa595)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 52,
+    "admin": 58
+   },
+   "records": 13957,
+   "T46_owner_agent_pairs": [
+    2,
+    1
+   ],
+   "T47_named": 15,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 11,
+   "T48_named_admin_only": 26,
+   "T48_counted_admin_only": 175,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 395,
+    "court_rows_expected": 395,
+    "refused_court_names_of_that_length": 67,
+    "left_off_named_under_the_court_rule": 4,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 60
+   }
+  },
+  {
+   "jurisdiction": "MO",
+   "folder": "mo-housing-federal-2026-12-v4",
+   "seal": "3f0442d79c64cd917a5ede03ffa0355aa3780f51611d16e13f8626bec1ea2f67",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "mo-housing-federal-2026-12-v3 (seal 23dbc31bad00fbe342a8dee95ffb0064ff3cd9e8f3710ad13bccd8f344749d92)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 48,
+    "admin": 54
+   },
+   "records": 14744,
+   "T46_owner_agent_pairs": [
+    0,
+    1
+   ],
+   "T47_named": 32,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 17,
+   "T48_named_admin_only": 27,
+   "T48_counted_admin_only": 163,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 477,
+    "court_rows_expected": 477,
+    "refused_court_names_of_that_length": 98,
+    "left_off_named_under_the_court_rule": 5,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 7,
+    "refused_court_names_on_the_screen": 86
+   }
+  },
+  {
+   "jurisdiction": "MS",
+   "folder": "ms-housing-federal-2026-12-v4",
+   "seal": "5196df447ccde34ef6662b0675b8549d19b7a63db66533ac1d92475861ed9f0d",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ms-housing-federal-2026-12-v3 (seal 6584980d0dc131f9b3cb650ff26ec98466db7edf9877d5b98c2f049f1c21212b)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 39,
+    "admin": 42
+   },
+   "records": 7479,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 2,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 14,
+   "T48_counted_admin_only": 80,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 190,
+    "court_rows_expected": 190,
+    "refused_court_names_of_that_length": 50,
+    "left_off_named_under_the_court_rule": 3,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 4,
+    "refused_court_names_on_the_screen": 43
+   }
+  },
+  {
+   "jurisdiction": "MT",
+   "folder": "mt-housing-federal-2026-12-v4",
+   "seal": "e8f1a631ee1849ad800227f8486c687bc247f0d426a9244fd435c45f3bebdf1d",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "mt-housing-federal-2026-12-v3 (seal 4e6292e1f228d5cacedbec2e7c3c72516fc985097b6bba1801ce196636d04a28)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 25,
+    "admin": 26
+   },
+   "records": 3133,
+   "T46_owner_agent_pairs": [
+    1,
+    0
+   ],
+   "T47_named": 5,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 3,
+   "T48_named_admin_only": 6,
+   "T48_counted_admin_only": 35,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 73,
+    "court_rows_expected": 73,
+    "refused_court_names_of_that_length": 15,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 2,
+    "refused_court_names_on_the_screen": 12
+   }
+  },
+  {
+   "jurisdiction": "NC",
+   "folder": "nc-housing-federal-2026-12-v4",
+   "seal": "57334ae5b2bc3f8cdcb79d0f7ad1b6ae230b7178368239accc00894b1df4b260",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "nc-housing-federal-2026-12-v3 (seal 0a8a6051c044c1e6fc4be743e1eb53b4b77809b02b2a9d405e7fc380879ea27b)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 64,
+    "admin": 70
+   },
+   "records": 26775,
+   "T46_owner_agent_pairs": [
+    0,
+    2
+   ],
+   "T47_named": 61,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 8,
+   "T48_named_admin_only": 8,
+   "T48_counted_admin_only": 108,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 314,
+    "court_rows_expected": 314,
+    "refused_court_names_of_that_length": 61,
+    "left_off_named_under_the_court_rule": 4,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 6,
+    "refused_court_names_on_the_screen": 51
+   }
+  },
+  {
+   "jurisdiction": "ND",
+   "folder": "nd-housing-federal-2026-12-v4",
+   "seal": "9dd3eb6566589e2df2c655c80f0d29bbdcede8bd264814f5c1ea0db9220b4690",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "142/142",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "nd-housing-federal-2026-12-v3 (seal ebdd5ff8fd1180b08cf881bdf968af50c0fc3ee2d2e80c8c623c84134c8f8fc9)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 27,
+    "admin": 27
+   },
+   "records": 2174,
+   "T46_owner_agent_pairs": [
+    2,
+    1
+   ],
+   "T47_named": 3,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 6,
+   "T48_counted_admin_only": 17,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 42,
+    "court_rows_expected": 42,
+    "refused_court_names_of_that_length": 4,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 0,
+    "refused_court_names_on_the_screen": 4
+   }
+  },
+  {
+   "jurisdiction": "NE",
+   "folder": "ne-housing-federal-2026-12-v4",
+   "seal": "9c73090a1572ddfd9b1288a28497157508d8c1d0106b61277b1644dac7598fce",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ne-housing-federal-2026-12-v3 (seal b2f85726e08e39417b3ecf9c28cd1fc24bd2cb71fc0cc1133f7b4024a8f211b8)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 31,
+    "admin": 33
+   },
+   "records": 4943,
+   "T46_owner_agent_pairs": [
+    2,
+    2
+   ],
+   "T47_named": 10,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 4,
+   "T48_named_admin_only": 4,
+   "T48_counted_admin_only": 77,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 170,
+    "court_rows_expected": 170,
+    "refused_court_names_of_that_length": 46,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 1,
+    "refused_court_names_on_the_screen": 44
+   }
+  },
+  {
+   "jurisdiction": "NH",
+   "folder": "nh-housing-federal-2026-12-v4",
+   "seal": "3367db1e3c6183fca60d2ca4009fc3833dc5eefa5309c30767e3828a83c307b1",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "nh-housing-federal-2026-12-v3 (seal 909a8a98ac3fd5f9f96214f36ed52cbfd9be958d60515a842320a7e1eda27e1b)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 29,
+    "admin": 31
+   },
+   "records": 5450,
+   "T46_owner_agent_pairs": [
+    1,
+    0
+   ],
+   "T47_named": 1,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 8,
+   "T48_counted_admin_only": 29,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 63,
+    "court_rows_expected": 63,
+    "refused_court_names_of_that_length": 19,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 1,
+    "refused_court_names_on_the_screen": 17
+   }
+  },
+  {
+   "jurisdiction": "NJ",
+   "folder": "nj-housing-federal-2026-12-v4",
+   "seal": "a9565eaf8211a3c2a55a339321ee50985a05ce408fb61602684f0f54f81fdcbe",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "nj-housing-federal-2026-12-v3 (seal 9125f2fc8a748a6faa8866ab777719670e22b65c00e768eac2e00eeaa361a76b)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 57,
+    "admin": 61
+   },
+   "records": 30450,
+   "T46_owner_agent_pairs": [
+    1,
+    3
+   ],
+   "T47_named": 119,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 22,
+   "T48_named_admin_only": 18,
+   "T48_counted_admin_only": 333,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 797,
+    "court_rows_expected": 797,
+    "refused_court_names_of_that_length": 265,
+    "left_off_named_under_the_court_rule": 6,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 17,
+    "refused_court_names_on_the_screen": 242
+   }
+  },
+  {
+   "jurisdiction": "NM",
+   "folder": "nm-housing-federal-2026-12-v4",
+   "seal": "5e81632cd60f31f7dd554292defe586a5106ecf8100353eb3cafe64cfc4c6a41",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "143/143",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "nm-housing-federal-2026-12-v3 (seal 2501bad5867625a684bc8aad230f63a667e003a0bc56a586ea5eaa1c0cb61475)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 27,
+    "admin": 28
+   },
+   "records": 4686,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 2,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 1,
+   "T48_named_admin_only": 13,
+   "T48_counted_admin_only": 53,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 104,
+    "court_rows_expected": 104,
+    "refused_court_names_of_that_length": 37,
+    "left_off_named_under_the_court_rule": 6,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 4,
+    "refused_court_names_on_the_screen": 27
+   }
+  },
+  {
+   "jurisdiction": "NV",
+   "folder": "nv-housing-federal-2026-12-v4",
+   "seal": "b818810be5d7a1429a9d3caa997d73226477c665d6490bac39092cfa1a8baa97",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "nv-housing-federal-2026-12-v3 (seal 4b369342404db75a08d1629699dcc493629fe333a0575f381b562e80e5e90aec)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 23,
+    "admin": 25
+   },
+   "records": 8099,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 13,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 4,
+   "T48_named_admin_only": 17,
+   "T48_counted_admin_only": 109,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 283,
+    "court_rows_expected": 283,
+    "refused_court_names_of_that_length": 145,
+    "left_off_named_under_the_court_rule": 11,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 2,
+    "refused_court_names_on_the_screen": 132
+   }
+  },
+  {
+   "jurisdiction": "NY",
+   "folder": "ny-housing-federal-2026-12-v4",
+   "seal": "1cb3c85c68833be1676e3a340d53af7c59488c77946dd64f700f6a6a1fd5226b",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ny-housing-federal-2026-12-v3 (seal dd0e2a7d66bcc807fc6c4caa66ebc518fb284adfc5b78d6cc565e1b4ae525dce)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 100,
+    "admin": 110
+   },
+   "records": 47900,
+   "T46_owner_agent_pairs": [
+    3,
+    5
+   ],
+   "T47_named": 224,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 73,
+   "T48_named_admin_only": 36,
+   "T48_counted_admin_only": 937,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 2372,
+    "court_rows_expected": 2372,
+    "refused_court_names_of_that_length": 559,
+    "left_off_named_under_the_court_rule": 20,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 24,
+    "refused_court_names_on_the_screen": 515
+   }
+  },
+  {
+   "jurisdiction": "OH",
+   "folder": "oh-housing-federal-2026-12-v4",
+   "seal": "9f98d507268a36a27c6a3e4d3c9f39941ad1305acbe4bd5735abec76340befe7",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "oh-housing-federal-2026-12-v3 (seal 75783369a2cdb3cb49985377180761cc3f124d8c6791fc1a7bf9cc0ead5f4189)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 83,
+    "admin": 97
+   },
+   "records": 28138,
+   "T46_owner_agent_pairs": [
+    0,
+    2
+   ],
+   "T47_named": 61,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 17,
+   "T48_named_admin_only": 39,
+   "T48_counted_admin_only": 594,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 1157,
+    "court_rows_expected": 1157,
+    "refused_court_names_of_that_length": 278,
+    "left_off_named_under_the_court_rule": 10,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 26,
+    "refused_court_names_on_the_screen": 242
+   }
+  },
+  {
+   "jurisdiction": "OK",
+   "folder": "ok-housing-federal-2026-12-v4",
+   "seal": "69525076c4e0bc2217b315a77916671125330c053f973895169e45e49ac85d23",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ok-housing-federal-2026-12-v3 (seal 3f38da2e613ebf326a401a47aa37a9923ef204ad27d1adcbd8d93db7465c9463)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 35,
+    "admin": 37
+   },
+   "records": 7646,
+   "T46_owner_agent_pairs": [
+    0,
+    3
+   ],
+   "T47_named": 18,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 6,
+   "T48_named_admin_only": 9,
+   "T48_counted_admin_only": 83,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 186,
+    "court_rows_expected": 186,
+    "refused_court_names_of_that_length": 42,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 38
+   }
+  },
+  {
+   "jurisdiction": "OR",
+   "folder": "or-housing-federal-2026-12-v4",
+   "seal": "65a509ab62aeda7fc181b2ed43d6930b058e5ba0ddf2101cd4aba5d157a5e498",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "or-housing-federal-2026-12-v3 (seal 0f4987c27b73e93d439567e5a40f98f167ecaeccaf1f20bf6c01d1b21dca7e75)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 35,
+    "admin": 38
+   },
+   "records": 10527,
+   "T46_owner_agent_pairs": [
+    1,
+    0
+   ],
+   "T47_named": 9,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 23,
+   "T48_counted_admin_only": 212,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 399,
+    "court_rows_expected": 399,
+    "refused_court_names_of_that_length": 84,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 7,
+    "refused_court_names_on_the_screen": 77
+   }
+  },
+  {
+   "jurisdiction": "PA",
+   "folder": "pa-housing-federal-2026-12-v4",
+   "seal": "a1c2bd70e1debfa1204007bf3f0c0752e67fbc5b1b84e8bd001c45cdc7899719",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "pa-housing-federal-2026-12-v3 (seal 99d9db2bf8c609d916b32051be0f0405e872f341f45f65e3ce582e29e4e10fd2)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 77,
+    "admin": 84
+   },
+   "records": 30702,
+   "T46_owner_agent_pairs": [
+    1,
+    2
+   ],
+   "T47_named": 68,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 19,
+   "T48_named_admin_only": 29,
+   "T48_counted_admin_only": 527,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 1271,
+    "court_rows_expected": 1271,
+    "refused_court_names_of_that_length": 309,
+    "left_off_named_under_the_court_rule": 5,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 23,
+    "refused_court_names_on_the_screen": 281
+   }
+  },
+  {
+   "jurisdiction": "PR",
+   "folder": "pr-housing-federal-2026-12-v4",
+   "seal": "45969aef30a6e47a054f4c43adfe63d2e746c7fbf461064796e182cf0f11bce6",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "pr-housing-federal-2026-12-v3 (seal 4dc107f857ecedc9e7869c25a2224fea14c2c4a308f58a7e27f65f0f5598f4b0)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 31,
+    "admin": 32
+   },
+   "records": 3035,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 1,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 3,
+   "T48_counted_admin_only": 32,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 68,
+    "court_rows_expected": 68,
+    "refused_court_names_of_that_length": 32,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 28
+   }
+  },
+  {
+   "jurisdiction": "RI",
+   "folder": "ri-housing-federal-2026-12-v4",
+   "seal": "adf8d88b19dbb8f3d05dee96212a012f0b7344f4610426c9803c999cd81c9f98",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ri-housing-federal-2026-12-v3 (seal c38ab222350edebf73214b2d3f6366f5ad34e5df5ed384cb8baaafacc03dfd52)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 31,
+    "admin": 32
+   },
+   "records": 4655,
+   "T46_owner_agent_pairs": [
+    1,
+    0
+   ],
+   "T47_named": 16,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 3,
+   "T48_named_admin_only": 0,
+   "T48_counted_admin_only": 35,
+   "names_streams": [
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 86,
+    "court_rows_expected": 86,
+    "refused_court_names_of_that_length": 18,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 15
+   }
+  },
+  {
+   "jurisdiction": "SC",
+   "folder": "sc-housing-federal-2026-12-v4",
+   "seal": "cfc7b441417c564bae241354189158ef805cca89138c97dfddb38ff6f7fd053e",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "sc-housing-federal-2026-12-v3 (seal 51f2dfd4e47ec7f5eeeef77ab76a242c64fee29991acc817c2aa4eed9e9ec25c)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 40,
+    "admin": 44
+   },
+   "records": 12830,
+   "T46_owner_agent_pairs": [
+    1,
+    0
+   ],
+   "T47_named": 17,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 3,
+   "T48_named_admin_only": 5,
+   "T48_counted_admin_only": 65,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 145,
+    "court_rows_expected": 145,
+    "refused_court_names_of_that_length": 47,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 2,
+    "refused_court_names_on_the_screen": 45
+   }
+  },
+  {
+   "jurisdiction": "SD",
+   "folder": "sd-housing-federal-2026-12-v4",
+   "seal": "0075becc1bcc531f04d1720ee0d639cee7661f1d6af5cda3aa38676baa66b124",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "142/142",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "sd-housing-federal-2026-12-v3 (seal 4742046845aab225629e33bb69807e99d2cf52c1dd195a61bb43d1942177e386)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 30,
+    "admin": 32
+   },
+   "records": 3024,
+   "T46_owner_agent_pairs": [
+    0,
+    2
+   ],
+   "T47_named": 5,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 11,
+   "T48_counted_admin_only": 13,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 45,
+    "court_rows_expected": 45,
+    "refused_court_names_of_that_length": 10,
+    "left_off_named_under_the_court_rule": 2,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 2,
+    "refused_court_names_on_the_screen": 6
+   }
+  },
+  {
+   "jurisdiction": "TN",
+   "folder": "tn-housing-federal-2026-12-v4",
+   "seal": "7e08178fa7c8bcd909db861b909f2f4e8231ae04ad920310ec21a409495919b4",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "tn-housing-federal-2026-12-v3 (seal d8300e50931a35b530b98ce63b81832a3206238aa4f403ee7bc8ac1c331fa2b4)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 49,
+    "admin": 54
+   },
+   "records": 15953,
+   "T46_owner_agent_pairs": [
+    1,
+    0
+   ],
+   "T47_named": 21,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 2,
+   "T48_named_admin_only": 8,
+   "T48_counted_admin_only": 179,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 427,
+    "court_rows_expected": 427,
+    "refused_court_names_of_that_length": 113,
+    "left_off_named_under_the_court_rule": 3,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 5,
+    "refused_court_names_on_the_screen": 105
+   }
+  },
+  {
+   "jurisdiction": "TX",
+   "folder": "tx-housing-federal-2026-12-v4",
+   "seal": "bbd9a9537593fd8e153aadec049fa74dca4db64bc05411e68702d45ee6541427",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "tx-housing-federal-2026-12-v3 (seal 599235098fd76533403e0e1aa46dab23b14cc5b424352971d4bbedb7e87e48c9)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 71,
+    "admin": 81
+   },
+   "records": 46642,
+   "T46_owner_agent_pairs": [
+    2,
+    4
+   ],
+   "T47_named": 133,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 23,
+   "T48_named_admin_only": 17,
+   "T48_counted_admin_only": 483,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 1351,
+    "court_rows_expected": 1351,
+    "refused_court_names_of_that_length": 303,
+    "left_off_named_under_the_court_rule": 6,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 18,
+    "refused_court_names_on_the_screen": 279
+   }
+  },
+  {
+   "jurisdiction": "UT",
+   "folder": "ut-housing-federal-2026-12-v4",
+   "seal": "8672fde4c7a5d8889e27f15f53e4d5225801a2da657c7e24cd5814d49769c1c0",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "ut-housing-federal-2026-12-v3 (seal be444fec9a006834504c3a9a1f3405e9b5b4768fd9c6c5fdb0e889c1c479ec8e)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 26,
+    "admin": 28
+   },
+   "records": 5820,
+   "T46_owner_agent_pairs": [
+    0,
+    1
+   ],
+   "T47_named": 9,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 3,
+   "T48_named_admin_only": 2,
+   "T48_counted_admin_only": 90,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 178,
+    "court_rows_expected": 178,
+    "refused_court_names_of_that_length": 70,
+    "left_off_named_under_the_court_rule": 1,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 1,
+    "refused_court_names_on_the_screen": 68
+   }
+  },
+  {
+   "jurisdiction": "VA",
+   "folder": "va-housing-federal-2026-12-v4",
+   "seal": "7378c8cfccef7f94096c66697261749e7950b48eb077940879c703b7bcd5e5ed",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "145/145",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "va-housing-federal-2026-12-v3 (seal 02f356452042b5780b1f7bda2f880f1f55e53402ae198b6f81cd96ac4b7b49a8)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 43,
+    "admin": 48
+   },
+   "records": 22818,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 27,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 4,
+   "T48_named_admin_only": 6,
+   "T48_counted_admin_only": 261,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 579,
+    "court_rows_expected": 579,
+    "refused_court_names_of_that_length": 161,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 15,
+    "refused_court_names_on_the_screen": 146
+   }
+  },
+  {
+   "jurisdiction": "VT",
+   "folder": "vt-housing-federal-2026-12-v4",
+   "seal": "3292e80a1d901c6dd55523ba4150a9a1e2c0161f209bcef6f130f9546da2779c",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "141/141",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "vt-housing-federal-2026-12-v3 (seal 9ecba86a3f9ef628eccb77a3f86609c176539ac1cb3dd97fe9b46aa912083c35)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 24,
+    "admin": 27
+   },
+   "records": 2858,
+   "T46_owner_agent_pairs": [
+    2,
+    2
+   ],
+   "T47_named": 0,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 1,
+   "T48_counted_admin_only": 28,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 57,
+    "court_rows_expected": 57,
+    "refused_court_names_of_that_length": 9,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 0,
+    "refused_court_names_on_the_screen": 9
+   }
+  },
+  {
+   "jurisdiction": "WI",
+   "folder": "wi-housing-federal-2026-12-v4",
+   "seal": "bf809be9f590f56c30057aaafa18dc911d53d5d88d7259e8b0c4f74732eef536",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "144/144",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "wi-housing-federal-2026-12-v3 (seal b447d8f8386b56bbd25a18cae459473fbfa123f85cb20f308dfed0583738e195)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 52,
+    "admin": 60
+   },
+   "records": 13202,
+   "T46_owner_agent_pairs": [
+    3,
+    4
+   ],
+   "T47_named": 13,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 1,
+   "T48_named_admin_only": 27,
+   "T48_counted_admin_only": 153,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual",
+    "sam_hud_exclusion_notes"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 324,
+    "court_rows_expected": 324,
+    "refused_court_names_of_that_length": 127,
+    "left_off_named_under_the_court_rule": 5,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 3,
+    "refused_court_names_on_the_screen": 119
+   }
+  },
+  {
+   "jurisdiction": "WV",
+   "folder": "wv-housing-federal-2026-12-v4",
+   "seal": "9f07895d95308da28299518b08575e5a05bb6c43909714f319c6e82b684607bb",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "143/143",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "wv-housing-federal-2026-12-v3 (seal 54f36d24320173dbdb8cf585d789f8096b9f436798842c9880530f4d9530fefc)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 32,
+    "admin": 35
+   },
+   "records": 4285,
+   "T46_owner_agent_pairs": [
+    3,
+    4
+   ],
+   "T47_named": 33,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 4,
+   "T48_counted_admin_only": 32,
+   "names_streams": [
+    "fjc_443_individual_defendant_named",
+    "hud_participant_individual",
+    "sam_hud_excluded_individual"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 75,
+    "court_rows_expected": 75,
+    "refused_court_names_of_that_length": 18,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 1,
+    "refused_court_names_on_the_screen": 17
+   }
+  },
+  {
+   "jurisdiction": "WY",
+   "folder": "wy-housing-federal-2026-12-v4",
+   "seal": "19d5be101d56300c2dd73126194a84d0ba3148d90bfd8222d9654f6248e97f01",
+   "replay_seal_equal": true,
+   "checks_passed": 12,
+   "checks_of": 12,
+   "check_status": "complete",
+   "key_v0_8": "140/140",
+   "key_v0_8_failed": [],
+   "key_v0_8_not_graded": [],
+   "supersedes": "wy-housing-federal-2026-12-v3 (seal 42034e60284077a44adcd70febeddbd77da50f929a8bcd62a4464a45dc2705fc)",
+   "answer_key": "export.key.us-housing-federal-slices-2026-12 v0.8",
+   "pdf_pages": {
+    "public": 21,
+    "admin": 22
+   },
+   "records": 1917,
+   "T46_owner_agent_pairs": [
+    0,
+    0
+   ],
+   "T47_named": 0,
+   "T47_held_back": 0,
+   "T47_firm_rows_with_notes_carried": 0,
+   "T48_named_admin_only": 1,
+   "T48_counted_admin_only": 3,
+   "names_streams": [
+    "fjc_443_individual_defendant_named"
+   ],
+   "screen": {
+    "washington_tenant_screen_lines": 11,
+    "court_rows_matched": 15,
+    "court_rows_expected": 15,
+    "refused_court_names_of_that_length": 1,
+    "left_off_named_under_the_court_rule": 0,
+    "left_off_part_of_an_organization_or_place_name_outside_the_names_streams": 0,
+    "refused_court_names_on_the_screen": 1
+   }
+  }
+ ],
+ "not_passing": []
+}

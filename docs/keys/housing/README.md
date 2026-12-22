@@ -500,3 +500,38 @@ Washington key v0.8, the every-state recount (`names/names_recount_v2_output.jso
   another government record (4 strings, 3 as whole words; 2 are plaintiff-side, 1 of them as whole words). The excluded
   individual is named as SAM.gov lists the row; the court party stays counted and unnamed; no record ties one to the other.
 - The generator's last step checks that every other v0.7 item is carried unchanged.
+
+## The names editions, built and graded (2026-12-21 to 2026-12-22)
+
+| Set | Seal | Shared checks | Key v0.8 | Altered copies |
+| --- | --- | --- | --- | --- |
+| Washington, sixth version | `a79a0cf7e214` | 12 of 12 | 205 of 205 | 81 of 81 caught |
+| 51 slices, fourth version | `national/proof/national-v4-results.json` | 12 of 12 each | every graded item, each slice | 27 of 27 caught (Alabama) |
+| US roll-up, fifth version | `d9bcc229bb29` | 12 of 12 | 79 of 79 | 45 of 45 caught, and the unaltered copy passes |
+
+Every bundle gives the same seal when built again from another folder.
+
+What the runs found. None of it changed a sealed count or name:
+
+- **Our wording, fixed by a rebuild before anything was placed.** The first sixth-version build (builder 0.8.0) and the reader
+  called a first-listed court defendant "an individual". The organization rule cannot show that. Builder 0.8.1 and the reader
+  restate it, and X56 and NX41 now read every report line, finding, gap and edition for it.
+- **Checker readings, corrected with the bundles unchanged.** Florida: a refused court entry is also a phrase of the builder's
+  own stream descriptions in the manifest, so it is left off the screen and counted apart. Illinois: a refused form is the start
+  of a named defendant's own name, so inside that name the text is the named defendant (BLOCKED, NX29, check 9). The two copies
+  of `housing_xc_checks.py` are kept identical. All 51 slices and Washington were graded again with the final files.
+- **Roll-up grader.** U01 cites the roll-up's own input list, which gained the rule document, so that citation is compared by
+  what it is. A gap's "Usually from" tail points at a source and claims nothing held, so it is not read as a claim. An altered copy
+  showed that "held for no state" could be satisfied by the board-members line, so the phrase must now stand in the sentence
+  that names the business registry. The fourth roll-up still grades 64 of 64 with the changed grader.
+- **24 of the 81 Washington tests ran twice.** The machine stopped their graders for lack of memory. They were run again
+  alone with the same grader, and the result marks each one.
+
+### Found before the slices were placed (2026-12-22): participant ID 0 is a placeholder, not an agent or an owner
+
+HUD's property file writes participant ID `0`, with every other field of that owner or agent blank, where it lists none. The
+builder and our own recount both read it as an ID. Measured on the sealed v4 slices and Washington v6: 72 properties in 35
+jurisdictions carry agent ID 0 (3 in Washington) and 18 properties in 12 carry owner ID 0. So T04 and T05 count one owner or
+agent too many where it appears, and where it sits on two or more properties the portfolio findings show one "agent 0" or
+"owner 0" across them. Every housing edition since the first has this, the current ones included. The Prism lane found the
+Washington case. The v4 slices and the fifth roll-up are held, not placed, until Alexander decides whether they are corrected first.

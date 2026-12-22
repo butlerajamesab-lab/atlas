@@ -11,7 +11,7 @@ mkdir -p $RU/screen $RU/rp && sort -u /tmp/hb/screen/blocked_names.txt /tmp/kcb/
 rm -rf $IN $RU/out $RU/rp/in $RU/rp/out && mkdir -p $RU/out $RU/rp/out
 python3 -I $N/scripts/stage_rollup_v5.py /tmp/hnat/ru3/in $IN $N/../names/housing-names-rule-2026-12-21.md /tmp/housing/m6/manifest-inputs.json $K || exit 1
 python3 -I $T/build_housing_rollup.py $IN $IN/manifest-inputs.json $K "$SL" $W $RU/out/bundle --answer-key "$AK" > $RU/build.log 2>&1 || { tail -5 $RU/build.log; exit 1; }
-python3 -I /mnt/project-files/export-format/tools/check_bundle.py $RU/out/bundle --docs $IN --blocked $SCR --json > $RU/check-result.json 2>&1; CK=$?
+python3 -I /mnt/project-files/export-format/tools/check_bundle.py $RU/out/bundle --docs $IN --docs $IN/rules --blocked $SCR --json > $RU/check-result.json 2>&1; CK=$?
 cp -rL $IN $RU/rp/in
 ( cd /tmp && python3 -I $T/build_housing_rollup.py $RU/rp/in $RU/rp/in/manifest-inputs.json $K "$SL" $W $RU/rp/out/bundle --answer-key "$AK" > $RU/rp/build.log 2>&1 )
 S1=$(sha256sum $RU/out/bundle/SHA256SUMS | cut -c1-64); S2=$(sha256sum $RU/rp/out/bundle/SHA256SUMS | cut -c1-64)

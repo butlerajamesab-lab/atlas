@@ -128,8 +128,13 @@ run('the limitation line removed from the synopsis', 'R_SYN_V08', lambda w: rep_
 run('never named removed from the synopsis', 'R_SYN_V08', lambda w: rep_edit(w, '00-synopsis.md', lambda t: t.replace('are never named; they are counts only', 'are counts only')))
 run('the section heading removed', 'R_SYN_V08', lambda w: rep_edit(w, '00-synopsis.md', lambda t: t.replace('## People the records name', '## More counts')))
 run('the earlier line put back', 'R_OLD_LINE_GONE_V08', lambda w: syn_add(w, '- Each slice counts its own and names only firms; people are counted, never named.'))
-run('the rule document dropped from the documents', 'R_RULEDOC', lambda w: (lambda p: open(p, 'w').write(json.dumps(
-    [d for d in json.load(open(p)) if d.get('doc_type') != 'decision_record'], ensure_ascii=False, indent=1) + '\n'))(os.path.join(w, 'bundle', 'data', 'documents.json')))
+def docs_drop_rule(w):
+    p = os.path.join(w, 'bundle', 'data', 'documents.json')
+    kept = [d for d in json.load(open(p)) if d.get('doc_type') != 'decision_record']   # read whole before the file is opened for writing
+    open(p, 'w').write(json.dumps(kept, ensure_ascii=False, indent=1) + '\n')
+
+
+run('the rule document dropped from the documents', 'R_RULEDOC', docs_drop_rule)
 run('the admin-only count of named court defendants printed', 'R_NO_T48', lambda w: syn_add(w, f"- The admin editions name {A8['T48']['T48_named']} first-listed defendants."))
 run('the admin-only count of counted court defendants printed', 'R_NO_T48', lambda w: syn_add(w, f"- {A8['T48']['T48_counted']:,} first-listed defendants are counted."))
 run('a total carrying the court defendants added', 'R_NO_T48 / R_CARRY_V08', lambda w: man_edit(w, lambda m: m['totals'].append(

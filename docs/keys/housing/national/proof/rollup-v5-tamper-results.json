@@ -1,0 +1,408 @@
+{
+ "rollup_seal": "d9bcc229bb29628f4ce934e84288cb84922f98d5a0abe7e1c0f362ed4c9145e7",
+ "key": "v0.8",
+ "tests": [
+  {
+   "test": "unaltered",
+   "expected": null,
+   "failures": [],
+   "caught": true
+  },
+  {
+   "test": "supersedes seal changed",
+   "expected": "R_SUPERSEDES",
+   "failures": [
+    "R_SUPERSEDES"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a pin names the v3 folder",
+   "expected": "R_PINS_FOLDERS",
+   "failures": [
+    "R_PINS_FOLDERS",
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "graded beside Washington v5, not v6",
+   "expected": "R_PINS_SEALS",
+   "failures": [
+    "R_MEMBERS_T46_T47",
+    "R_NAMES_LAYER",
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "graded beside the v3 slices",
+   "expected": "R_PINS_SEALS / R_NAMES_LAYER",
+   "failures": [
+    "R_MEMBERS_T46_T47",
+    "R_NAMES_LAYER",
+    "R_PINS_SEALS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "manifest pins Washington v5 instead of v6",
+   "expected": "R_WA_EDITION",
+   "failures": [
+    "R_PINS_FOLDERS",
+    "R_PINS_SEALS",
+    "R_WA_EDITION"
+   ],
+   "caught": true
+  },
+  {
+   "test": "HUD exclusions in the members +1",
+   "expected": "R_SUM_T25 / R_SAM_IN / R_CHECK_T25 / R_CARRY_V08",
+   "failures": [
+    "R_CARRY_V08",
+    "R_CHECK_T25",
+    "R_SAM_IN",
+    "R_SUM_T25"
+   ],
+   "caught": true
+  },
+  {
+   "test": "exclusions with no state: country dropped",
+   "expected": "R_SAM_BLANK_COUNTRY",
+   "failures": [
+    "R_CARRY_V08",
+    "R_SAM_BLANK_COUNTRY"
+   ],
+   "caught": true
+  },
+  {
+   "test": "443 records outside: Guam changed",
+   "expected": "R_FJC_OUT",
+   "failures": [
+    "R_CARRY_V08",
+    "R_FJC_OUT"
+   ],
+   "caught": true
+  },
+  {
+   "test": "443 distinct dockets changed",
+   "expected": "R_FJC_DOCKETS",
+   "failures": [
+    "R_CARRY_V08",
+    "R_FJC_DOCKETS"
+   ],
+   "caught": true
+  },
+  {
+   "test": "gap naming exclusions outside the members dropped",
+   "expected": "R_GAP_V06_1",
+   "failures": [
+    "R_GAP_V06_1"
+   ],
+   "caught": true
+  },
+  {
+   "test": "an excluded individual named in the synopsis",
+   "expected": "R_NO_PEOPLE",
+   "failures": [
+    "R_NO_PEOPLE"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a SAM Number in the synopsis",
+   "expected": "R_NO_PEOPLE",
+   "failures": [
+    "R_NO_PEOPLE"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the state, county and city records gap put back to the third roll-up wording",
+   "expected": "R_GAP_V07_1 / R_NOT_SAID_V07 / R_COUNTY_HELD_V07",
+   "failures": [
+    "R_COUNTY_HELD_V07",
+    "R_GAP_V07_1",
+    "R_GAP_V07_2",
+    "R_GAP_V07_3",
+    "R_NOT_SAID_V07",
+    "R_NO_STATEWIDE_CLAIM_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the gap no longer says what is held for no state",
+   "expected": "R_GAP_V07_3",
+   "failures": [
+    "R_GAP_V07_3"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the gap names the county without saying one county only",
+   "expected": "R_GAP_V07_2",
+   "failures": [
+    "R_GAP_V07_2",
+    "R_NO_STATEWIDE_CLAIM_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the retired sentence added to the synopsis",
+   "expected": "R_NOT_SAID_V07",
+   "failures": [
+    "R_NOT_SAID_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the retired cannot-show line added to a report",
+   "expected": "R_NOT_SAID_V07",
+   "failures": [
+    "R_NOT_SAID_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the synopsis no longer says one county only",
+   "expected": "R_SYN_V07",
+   "failures": [
+    "R_NO_STATEWIDE_CLAIM_V07",
+    "R_SYN_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the synopsis no longer says held for no state",
+   "expected": "R_SYN_V07",
+   "failures": [
+    "R_NO_STATEWIDE_CLAIM_V07",
+    "R_SYN_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "another county named in the synopsis and the gap",
+   "expected": "R_COUNTY_HELD_V07",
+   "failures": [
+    "R_COUNTY_HELD_V07",
+    "R_GAP_V07_2",
+    "R_SYN_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a line says county parcels are held for all of Washington",
+   "expected": "R_NO_STATEWIDE_CLAIM_V07",
+   "failures": [
+    "R_NO_STATEWIDE_CLAIM_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a line says eviction filings are held for Washington",
+   "expected": "R_NO_STATEWIDE_CLAIM_V07",
+   "failures": [
+    "R_NO_STATEWIDE_CLAIM_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a gap text says a business registry is held for Washington",
+   "expected": "R_NO_STATEWIDE_CLAIM_V07",
+   "failures": [
+    "R_NO_STATEWIDE_CLAIM_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "owner-side pairs +1",
+   "expected": "R_SUM_T46 / R_MEMBERS_T46_T47",
+   "failures": [
+    "R_MEMBERS_T46_T47",
+    "R_SUM_T46"
+   ],
+   "caught": true
+  },
+  {
+   "test": "agent-side pairs -1",
+   "expected": "R_SUM_T46 / R_MEMBERS_T46_T47",
+   "failures": [
+    "R_MEMBERS_T46_T47",
+    "R_SUM_T46"
+   ],
+   "caught": true
+  },
+  {
+   "test": "pairs outside the members: Guam given one",
+   "expected": "R_T46_OUT",
+   "failures": [
+    "R_T46_OUT"
+   ],
+   "caught": true
+  },
+  {
+   "test": "excluded individuals named -1",
+   "expected": "R_SUM_T47 / R_MEMBERS_T46_T47 / R_CHECK_T47",
+   "failures": [
+    "R_CHECK_T47",
+    "R_MEMBERS_T46_T47",
+    "R_SUM_T47"
+   ],
+   "caught": true
+  },
+  {
+   "test": "one moved from named to held back",
+   "expected": "R_SUM_T47 / R_MEMBERS_T46_T47",
+   "failures": [
+    "R_MEMBERS_T46_T47",
+    "R_SUM_T47"
+   ],
+   "caught": true
+  },
+  {
+   "test": "excluded individuals national +1",
+   "expected": "R_IND_NATIONAL / R_CHECK_T47",
+   "failures": [
+    "R_CHECK_T47",
+    "R_IND_NATIONAL"
+   ],
+   "caught": true
+  },
+  {
+   "test": "excluded individuals outside: a territory dropped",
+   "expected": "R_IND_NATIONAL",
+   "failures": [
+    "R_IND_NATIONAL"
+   ],
+   "caught": true
+  },
+  {
+   "test": "excluded individuals with no state changed",
+   "expected": "R_IND_NATIONAL / R_CHECK_T47",
+   "failures": [
+    "R_CHECK_T47",
+    "R_IND_NATIONAL"
+   ],
+   "caught": true
+  },
+  {
+   "test": "firm rows with notes carried changed",
+   "expected": "R_SUM_T47 / R_MEMBERS_T46_T47",
+   "failures": [
+    "R_MEMBERS_T46_T47",
+    "R_SUM_T47"
+   ],
+   "caught": true
+  },
+  {
+   "test": "gap on local names dropped",
+   "expected": "R_GAP_V08_1",
+   "failures": [
+    "R_GAP_V08_1"
+   ],
+   "caught": true
+  },
+  {
+   "test": "gap on board members and officers dropped",
+   "expected": "R_GAP_V08_2",
+   "failures": [
+    "R_GAP_V08_2",
+    "R_NO_STATEWIDE_CLAIM_V07"
+   ],
+   "caught": true
+  },
+  {
+   "test": "gap on matching people dropped",
+   "expected": "R_GAP_V08_3",
+   "failures": [
+    "R_GAP_V08_3"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the limitation line removed from the synopsis",
+   "expected": "R_SYN_V08",
+   "failures": [
+    "R_SYN_V08"
+   ],
+   "caught": true
+  },
+  {
+   "test": "never named removed from the synopsis",
+   "expected": "R_SYN_V08",
+   "failures": [
+    "R_SYN_V08"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the section heading removed",
+   "expected": "R_SYN_V08",
+   "failures": [
+    "R_SYN_V08"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the earlier line put back",
+   "expected": "R_OLD_LINE_GONE_V08",
+   "failures": [
+    "R_OLD_LINE_GONE_V08"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the rule document dropped from the documents",
+   "expected": "R_RULEDOC",
+   "failures": [
+    "R_RULEDOC"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the admin-only count of named court defendants printed",
+   "expected": "R_NO_T48",
+   "failures": [
+    "R_NO_T48"
+   ],
+   "caught": true
+  },
+  {
+   "test": "the admin-only count of counted court defendants printed",
+   "expected": "R_NO_T48",
+   "failures": [
+    "R_NO_T48"
+   ],
+   "caught": true
+  },
+  {
+   "test": "a total carrying the court defendants added",
+   "expected": "R_NO_T48 / R_CARRY_V08",
+   "failures": [
+    "R_CARRY_V08",
+    "R_NO_T48"
+   ],
+   "caught": true
+  },
+  {
+   "test": "an earlier total changed: territories properties",
+   "expected": "R_CARRY_V08 / R_MF_PROPS_OUT / R_CHECK_T01",
+   "failures": [
+    "R_CARRY_V08",
+    "R_CHECK_T01",
+    "R_MF_PROPS_OUT"
+   ],
+   "caught": true
+  },
+  {
+   "test": "an earlier total reworded",
+   "expected": "R_CARRY_V08",
+   "failures": [
+    "R_CARRY_V08"
+   ],
+   "caught": true
+  }
+ ],
+ "caught": "46 of 46 (the first is the unaltered copy, which must pass)"
+}

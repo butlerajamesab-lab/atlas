@@ -141,7 +141,12 @@ if 'sums_over_members_v0_8' in RB:   # key v0.8 on: the members name system-side
     item('R_NO_T48', not _seen and not _t48, f"admin-only court-defendant values printed as a number in the reports, totals or gaps: {len(_seen)}; totals that carry them: {_t48}")
     if '--prev' in opt:   # U01 to U11 are the superseded roll-up's, whole: what, value, rule, unit, documents and every extra field
         _pm = {x['id']: x for x in json.load(open(os.path.join(opt['--prev'], 'manifest.json'), encoding='utf-8'))['totals']}
-        _ch = [i for i in sorted(_pm) if _pm[i] != T.get(i)]
+        # U01 cites the roll-up's own input list, which is a new file whenever an input is added (here the names rule document), so that one
+        # citation is compared by what it is (doc_type lane_input_manifest), and every other document by its sha256
+        def _roles(bdir, t):
+            own = {x['doc_id'] for x in json.load(open(os.path.join(bdir, 'data', 'documents.json'), encoding='utf-8')) if x.get('doc_type') == 'lane_input_manifest'}
+            return {**t, 'doc_ids': ['lane_input_manifest' if i in own else i for i in t.get('doc_ids', [])]} if t else t
+        _ch = [i for i in sorted(_pm) if _roles(opt['--prev'], _pm[i]) != _roles(sys.argv[2], T.get(i))]
         item('R_CARRY_V08', sorted(_pm) == [f'U{i:02d}' for i in range(1, 12)] and not _ch and sorted(set(T) - set(_pm)) == ['U12', 'U13'],
              f"totals of the superseded roll-up {sorted(_pm)[0]} to {sorted(_pm)[-1]}; changed here: {_ch}; added here: {sorted(set(T) - set(_pm))}")
 # checks block
@@ -177,6 +182,11 @@ if 'must_not_say_v0_7' in RB:   # key v0.7 on
     _said = [w for w in RB['must_not_say_v0_7'] if w in _all7]
     item('R_NOT_SAID_V07', not _said, f'wordings the key retires, found anywhere in the reports, the manifest or the data files: {_said}')
     _miss = [w for w in RB['synopsis_must_contain_v0_7'] if w not in syn]
+    # the fifth roll-up says 'held for no state' of board members too, so the phrase alone no longer shows it is said of the state records:
+    # it must stand in the sentence that names the business registry (found by an altered copy on the fifth roll-up)
+    if 'held for no state' in RB['synopsis_must_contain_v0_7'] and not any(
+            'held for no state' in x and 'business registry' in x for l in syn.splitlines() for x in re.split(r'(?<=[.;])\s+', l)):
+        _miss.append('held for no state, in the sentence that names the business registry')
     item('R_SYN_V07', not _miss, f'synopsis phrases the key requires, missing: {_miss}')
     # the county is read from the pinned Washington bundle's own manifest, and the roll-up names that county and no other
     _wc = json.load(open(os.path.join(WA, 'manifest.json'), encoding='utf-8')).get('county_layer') or {}
@@ -188,7 +198,14 @@ if 'must_not_say_v0_7' in RB:   # key v0.7 on
     # no line may say that county parcels, a business registry, a manufactured-home registry or eviction filings are held for a whole state
     # Read sentence by sentence (split after a full stop or a semicolon), not line by line: on the first altered-copy run a sentence saying a
     # business registry is held for Washington, added to a gap text whose other sentence holds the word "not", passed the line-level reading.
-    _lines = [x.strip() for l in [l for t in rep.values() for l in t.splitlines()] + [x['required_item'] for x in data['gaps']]
+    # A gap line ends with 'Usually from: <where such a record comes from>', which points at a source and claims nothing held. That tail is
+    # left out only when it is word for word the gap's own where_it_usually_comes_from field (found on the fifth roll-up's board-members gap).
+    _tails = sorted({f"Usually from: {x['where_it_usually_comes_from']}" for x in data['gaps'] if x.get('where_it_usually_comes_from')}, key=len, reverse=True)
+    def _no_tail(l):
+        for w in _tails:
+            l = l.replace(w, '')
+        return l
+    _lines = [x.strip() for l in [_no_tail(l) for t in rep.values() for l in t.splitlines()] + [x['required_item'] for x in data['gaps']]
               for x in re.split(r'(?<=[.;])\s+', l) if x.strip()]
     _over = [l[:160] for l in _lines
              if (re.search(r'county parcels', l, re.I) and not re.search(r'one county only|\bnot\b|\bno\b', l, re.I))
