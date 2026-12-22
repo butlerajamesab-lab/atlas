@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Altered-copy tests for housing_none_listed_checks.py (key v0.9: NX43 to NX45, the same module as Washington's X57 to X59).
-Usage: tamper_none_listed.py <key v0.9.json> <ST> <bundle dir> <work dir> <result.json>
+Usage: tamper_none_listed.py <key v0.9.json> <ST or WA> <bundle dir> <work dir> <result.json>
 Each test copies the slice, puts in one defect, seals the copy again where the defect is not about the seal, and runs the module's three checks
 on it. The unaltered copy must pass all three; each defect must fail the check it is aimed at."""
 import gzip, hashlib, importlib.util, json, os, shutil, sys
 KEY, ST, SRC, WORK, OUT = sys.argv[1:6]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location('c', os.path.join(HERE, '..', 'housing_none_listed_checks.py')); C = importlib.util.module_from_spec(sp); sp.loader.exec_module(C)
-N = json.load(open(KEY, encoding='utf-8'))['per_jurisdiction'][ST]['none_listed_v0_9']
+_K = json.load(open(KEY, encoding='utf-8'))
+if ST == 'WA':   # Washington has its own key; its traps are X57 to X59
+    _n = _K['none_listed_v0_9']; N = {**_n['properties_hud_lists_none_for'], 'explorer_rows_by_official_id': _n['explorer_rows_by_official_id']}; NAME = lambda i: f'X{57 + i}'
+else:
+    N = _K['per_jurisdiction'][ST]['none_listed_v0_9']; NAME = lambda i: f'NX{43 + i}'
 assert N['management_agent'], 'use a jurisdiction where HUD lists none for at least one property'
 P = lambda w, f: os.path.join(w, f)
 J = lambda w, f: json.load(open(P(w, f), encoding='utf-8'))
@@ -65,7 +69,7 @@ for i, (name, aim, fn) in enumerate([('unaltered copy', None, None)] + T):
     if fn == 'noseal':
         s = open(P(w, 'SHA256SUMS')).read().splitlines(True); open(P(w, 'SHA256SUMS'), 'w').writelines(l for l in s if 'explorer_index' not in l)
     elif fn: fn(w); seal(w)
-    g = grade(w); res.append({'test': name, 'aimed_at': None if aim is None else f'NX{43 + aim}', 'checks': g, 'as_expected': all(g) if aim is None else not g[aim]})
+    g = grade(w); res.append({'test': name, 'aimed_at': None if aim is None else NAME(aim), 'checks': g, 'as_expected': all(g) if aim is None else not g[aim]})
 shutil.rmtree(os.path.join(WORK, 't'), ignore_errors=True)
 json.dump({'state': ST, 'checks_sha256': hashlib.sha256(open(os.path.join(HERE, '..', 'housing_none_listed_checks.py'), 'rb').read()).hexdigest(), 'as_expected': sum(r['as_expected'] for r in res), 'of': len(res), 'tests': res}, open(OUT, 'w'), indent=1)
 print(sum(r['as_expected'] for r in res), 'of', len(res)); [print('  MISS', r) for r in res if not r['as_expected']]

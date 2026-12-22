@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Stage the pinned inputs of the fifth US housing roll-up: the fourth roll-up's inputs, the same bytes, plus the names rule document.
 
-Usage: python3 -I stage_rollup_v5.py <rollup_v3_inputs_dir> <out_inputs_dir> <rule_document.md> <wa_v6_manifest-inputs.json> <key v0.8.json>
-The rule document's manifest entry is copied word for word from Washington's sixth-version inputs manifest, and its bytes must be the ones
+Usage: python3 -I stage_rollup_v5.py <rollup_v3_inputs_dir> <out_inputs_dir> <rule_document.md> <wa manifest-inputs.json> <key v0.9.json>
+The rule document's manifest entry is copied word for word from Washington's inputs manifest (the sixth and seventh versions use the same inputs), and its bytes must be the ones
 the key names. Every other entry is the earlier roll-up's, unchanged, and each file's bytes are checked against it.
 """
 import hashlib, json, os, shutil, sys

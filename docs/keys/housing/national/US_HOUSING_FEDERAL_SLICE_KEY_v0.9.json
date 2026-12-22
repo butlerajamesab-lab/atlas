@@ -72,11 +72,10 @@
   ],
   "washington": {
    "folder": "wa-housing-2026-12-v7",
-   "seal": null,
+   "seal": "a704789081346b3e9a14275d5c17126a9a38a9c496cc8b0f518efa5b9cd60a9e",
    "graded_by": "export.key.wa-housing-2026-12 v0.9 (atlas docs/keys/housing/WA_HOUSING_BUNDLE_KEY_v0.9.json, sha256 74fbd0ed3521a910fbe3e7e7a13efbf4f42620e797fa78faaa35f168ccde1231)",
    "supersedes": "wa-housing-2026-12-v6 (seal a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693)",
-   "note": "Built with builder 0.8.1 and the names rule document. Washington's totals T01 to T42 are unchanged in its sixth version (WA key v0.8 trap X55 and names/proof/wa-v5-to-v6-carry-result.json), so every earlier sum over the members is unchanged.",
-   "seal_note": "not built when this key was first written; recorded here once sealed, with nothing else in the key changed"
+   "note": "Built with builder 0.8.1 and the names rule document. Washington's totals T01 to T42 are unchanged in its sixth version (WA key v0.8 trap X55 and names/proof/wa-v5-to-v6-carry-result.json), so every earlier sum over the members is unchanged."
   },
   "held_in_each_slice": [
    "HUD multifamily properties with Section 8 or PRAC contracts where state_code is the jurisdiction (owner and management agent participant IDs)",
@@ -52129,5 +52128,9 @@
    "output": "housing_key_recount_crossvector_v2_us_output.json",
    "output_sha256": "f41e4661f497d9012ab4247a847c7bd2f42338ccf25a5ac16d6047f47739639f"
   }
- ]
+ ],
+ "builder_proof_v0_9": {
+  "file": "docs/keys/housing/names/proof/none-listed-changes-v0.9.json",
+  "file_sha256": "8abe94e958986c54b26cab681a942a7b3c2911fb5d617cbe0bddc921923d297f"
+ }
 }

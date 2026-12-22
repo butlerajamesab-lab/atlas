@@ -2,15 +2,15 @@
 """Altered copies of the US housing roll-up v5, each graded; every alteration must fail at least one item, the unaltered copy none.
 
 Usage: python3 -I tamper_rollup_v5.py <grader.py> <key.json> <rollup_bundle_dir> <work_dir> <results.json> <sam_zip> <blocked.txt> <superseded_rollup_bundle_dir>
-Uses the v4 slices (/tmp/hnat/b5/{st}/bundle), Washington v6 (/tmp/kcb/v6/final/out/bundle), and for the wrong-edition tests the v3 slices
-(/tmp/hnat/b4/{st}/bundle) and Washington v5 (/tmp/kcb/v5/out/bundle). The first twenty-three tests are those of tamper_rollup_v4.py, moved up
+Uses the v4 slices (/tmp/hnat/b6/{st}/bundle), Washington v7 (/tmp/kcb/v7/final/out/bundle), and for the wrong-edition tests the v3 slices
+(/tmp/hnat/b4/{st}/bundle) and Washington v6 (/tmp/kcb/v6/final/out/bundle). The first twenty-three tests are those of tamper_rollup_v4.py, moved up
 one edition; the rest alter what national key v0.8 added (the names sums, section and gaps). A person's name is read from the exclusion
 extract at run time and never written here. Writes only under work_dir and the results file. A test is caught when an item it aims at fails.
 """
 import csv, hashlib, io, json, os, shutil, subprocess, sys, zipfile
 GRADER, KEY, SRC, WORK, OUT, SAMZ, BL, PREV = sys.argv[1:9]
-V3, WA5 = '/tmp/hnat/b5/{st}/bundle', '/tmp/kcb/v6/final/out/bundle'   # the pinned editions (names kept from the earlier script)
-V2, WA4 = '/tmp/hnat/b4/{st}/bundle', '/tmp/kcb/v5/out/bundle'          # one edition back
+V3, WA5 = '/tmp/hnat/b6/{st}/bundle', '/tmp/kcb/v7/final/out/bundle'   # the pinned editions (names kept from the earlier script)
+V2, WA4 = '/tmp/hnat/b4/{st}/bundle', '/tmp/kcb/v6/final/out/bundle'          # one edition back
 K = json.load(open(KEY))
 
 
@@ -84,10 +84,10 @@ ONE = 'are held for one county only: ' + COUNTY
 run('unaltered', None)
 run('supersedes seal changed', 'R_SUPERSEDES', lambda w: man_edit(w, lambda m: m.__setitem__('supersedes', m['supersedes'][:-3] + 'abc')))
 run('a pin names the v3 folder', 'R_PINS_FOLDERS', lambda w: man_edit(w, lambda m: m['pins'][0].__setitem__('bundle', m['pins'][0]['bundle'].replace('-v4', '-v3'))))
-run('graded beside Washington v5, not v6', 'R_PINS_SEALS', wa=WA4)
+run('graded beside Washington v6, not v7', 'R_PINS_SEALS', wa=WA4)
 run('graded beside the v3 slices', 'R_PINS_SEALS / R_NAMES_LAYER', pattern=V2)
-run('manifest pins Washington v5 instead of v6', 'R_WA_EDITION', lambda w: man_edit(w, lambda m: next(x for x in m['pins'] if x['jurisdiction'] == 'WA').update(
-    {'bundle': 'wa-housing-2026-12-v5', 'seal': hashlib.sha256(open(os.path.join(WA4, 'SHA256SUMS'), 'rb').read()).hexdigest()})))
+run('manifest pins Washington v6 instead of v7', 'R_WA_EDITION', lambda w: man_edit(w, lambda m: next(x for x in m['pins'] if x['jurisdiction'] == 'WA').update(
+    {'bundle': 'wa-housing-2026-12-v6', 'seal': hashlib.sha256(open(os.path.join(WA4, 'SHA256SUMS'), 'rb').read()).hexdigest()})))
 run('HUD exclusions in the members +1', 'R_SUM_T25 / R_SAM_IN / R_CHECK_T25 / R_CARRY_V08', lambda w: man_edit(w, lambda m: tot(m, 'U10')['value'].__setitem__(1, tot(m, 'U10')['value'][1] + 1)))
 run('exclusions with no state: country dropped', 'R_SAM_BLANK_COUNTRY', lambda w: man_edit(w, lambda m: tot(m, 'U10')['no_state_by_country'].pop('CAN')))
 run('443 records outside: Guam changed', 'R_FJC_OUT', lambda w: man_edit(w, lambda m: tot(m, 'U11')['outside_by_district_state'].__setitem__('GU', 12)))
@@ -108,6 +108,9 @@ run('another county named in the synopsis and the gap', 'R_COUNTY_HELD_V07', lam
 run('a line says county parcels are held for all of Washington', 'R_NO_STATEWIDE_CLAIM_V07', lambda w: syn_add(w, '- County parcels and sales are held for all of Washington.'))
 run('a line says eviction filings are held for Washington', 'R_NO_STATEWIDE_CLAIM_V07', lambda w: rep_edit(w, '01-record.md', lambda t: t + '\n- Eviction filings are held for Washington.\n'))
 run('a gap text says a business registry is held for Washington', 'R_NO_STATEWIDE_CLAIM_V07', lambda w: gaps_edit(w, lambda g: g[0].__setitem__('required_item', g[0]['required_item'] + '. A business registry is held for Washington')))
+# what national key v0.9 added
+run('a line counts participant ID 0 as an agent', 'R_NO_ID_0_V09', lambda w: syn_add(w, '- The agent with participant ID 0 manages 72 properties.'))
+run('graded beside the uncorrected fourth-version slices', 'R_NO_ID_0_V09', pattern='/tmp/hnat/b5/{st}/bundle')
 # what national key v0.8 added
 A8 = K['rollup']['admin_only_not_in_the_rollup_v0_8']
 names_gap = lambda g, start: next(x for x in g if x['required_item'].startswith(start))

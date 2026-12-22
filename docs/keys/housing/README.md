@@ -534,4 +534,19 @@ builder and our own recount both read it as an ID. Measured on the sealed v4 sli
 jurisdictions carry agent ID 0 (3 in Washington) and 18 properties in 12 carry owner ID 0. So T04 and T05 count one owner or
 agent too many where it appears, and where it sits on two or more properties the portfolio findings show one "agent 0" or
 "owner 0" across them. Every housing edition since the first has this, the current ones included. The Prism lane found the
-Washington case. The v4 slices and the fifth roll-up are held, not placed, until Alexander decides whether they are corrected first.
+Washington case. The v4 slices and the fifth roll-up built with it were never placed.
+
+### Participant ID 0 corrected (2026-12-22): keys v0.9, builder 0.9.0, Washington v7, the 51 v4 slices and roll-up v5
+
+- **Order.** Keys v0.9 (Washington and national) were committed before any rebuild (9b4963c, 34bc4b1), from corrected recounts of HUD's raw file.
+  `restated_from_v0_8` lists every value that moves: 3 totals in Washington, 233 values in 34 of the 51 slices. Washington key v0.8 stays frozen.
+- **Correct first, then place** was the coordinator's call on this lane's recommendation (2026-12-22 11:43 UTC). It is Alexander's to reverse.
+- **Rule.** ID `0` means HUD lists none. It is never an owner, an agent, an entity, an explorer row or part of a count. The property's record keeps
+  HUD's `0`, and T04 and T05 say how many properties have none listed. Three of these rows (AZ, NC, NY) hold a contact email and nothing else.
+- **Nothing else moved.** `names/proof/none-listed-changes-v0.9.json` compares each old build with its corrected one, item by item.
+- **Also in this build:** address matches are labeled `address_only` (they said `name_only`; still admin-only), and two compact files for the
+  explorer repeat sealed rows (`data/explorer_index.json.gz`, `data/records_spine.json.gz`).
+- **Found while grading.** The new compact files crashed one Washington check, and several privacy screens would have read them as scrambled bytes
+  and passed them unread. Every screen now opens them, and Washington and all 51 slices were graded on the corrected screens.
+- **Tests.** Traps X57 to X59 and NX43 to NX45. `national/scripts/tamper_none_listed.py` puts in 18 defects, each caught by the check it is aimed at.
+- The earlier editions stay sealed as they were, with `HOUSING-CORRECTION-2026-12-22.md` beside them.

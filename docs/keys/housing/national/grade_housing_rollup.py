@@ -212,6 +212,15 @@ if 'must_not_say_v0_7' in RB:   # key v0.7 on
              or (re.search(r'business registr|manufactured-home (community )?registr|eviction filings', l, re.I) and not re.search(r'no state|\bnot\b|\bno\b', l, re.I))]
     item('R_NO_STATEWIDE_CLAIM_V07', not _over, f'{len(_lines)} sentences of the reports and gap texts read; sentences that name those records without saying one county only, no state or not: {_over[:3]}')
 item('R_NX18', '13,402' not in alltext and 'boosted' not in alltext.lower(), "never '13,402'; never scores 'boosted'")
+if 'checks_v0_9' in RB:   # key v0.9: participant ID 0 is "none listed"; the roll-up counts no owner or agent by ID, and no member still counts ID 0
+    _id0 = [l[:160] for l in alltext.splitlines() if re.search(r'participant IDs? "?0"?(?!\d)|hud_(owner|mgmt_agent):0(?!\d)', l, re.I)]
+    _own = [t for t in man['totals'] if re.search(r'\b(T04|T05)\b', json.dumps(t))]
+    _mem = []
+    for _x in pins:
+        _bd = WA if _x['jurisdiction'] == 'WA' else PATTERN.replace('{st}', _x['jurisdiction'].lower())
+        _mt = {t['id']: t for t in json.load(open(os.path.join(_bd, 'manifest.json'), encoding='utf-8'))['totals']}
+        if not all('properties_none_listed' in _mt[i] for i in ('T04', 'T05')): _mem.append(_x['jurisdiction'])
+    item('R_NO_ID_0_V09', not _id0 and not _own and not _mem, f'lines that name participant ID 0: {_id0[:2]}; roll-up totals resting on T04 or T05: {len(_own)}; members whose T04 or T05 does not say how many properties have none listed: {_mem[:5]}')
 rank = [l for l in alltext.splitlines() if re.search(r'\brank', l, re.I) and not re.search(r'\b(no|not|nothing|never)\b', l, re.I)]
 item('R_NO_RANK', not rank, f'lines that rank: {rank[:3]}')
 # the same banned field names the slice grader reads (grade_housing_national.py), plus any field naming a tenant, complainant or applicant
