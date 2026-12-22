@@ -1,0 +1,16 @@
+{
+ "run": "2026-12-22 17:57 UTC, by the exports lane, with its private list (1 term, a given name), on the six bundle.zip files",
+ "script": "explain_name_matches.py", "script_sha256_prefix": "9201445913a9b5bb", "exit_code": 0,
+ "results": {
+  "mo-housing-federal-2026-12-v4": {"address": 9, "unexplained": 0},
+  "or-housing-federal-2026-12-v4": {"address": 2, "unexplained": 0},
+  "ri-housing-federal-2026-12-v4": {"address": 2, "unexplained": 0},
+  "tx-housing-federal-2026-12-v4": {"address": 21, "place_name": 4, "unexplained": 0},
+  "pa-housing-federal-2026-12-v4": {"excluded_person": 5, "unexplained": 0},
+  "sc-housing-federal-2026-12-v4": {"excluded_person": 5, "unexplained": 0}
+ },
+ "cross_check": "totals equal the exports lane's own scan, made with different code at 17:51 UTC (9, 2, 2, 25, 5, 5)",
+ "basis": "a street or place that carries the word, or a person on HUD's exclusion list (system-side)",
+ "note": "The shared checker still prints FAIL on check 9 for these six with that list and the three declared fields. This is an explanation of each match, not a check 9 PASS. One Missouri match is a project named by its street address, counted as an address.",
+ "washington": "wa-housing-2026-12-v7 is not covered here: 62 deed-party, rental-contact and name-group rows share the given name, and whether any is a protected person is Alexander's to say."
+}

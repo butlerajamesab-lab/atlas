@@ -550,3 +550,10 @@ Washington case. The v4 slices and the fifth roll-up built with it were never pl
   and passed them unread. Every screen now opens them, and Washington and all 51 slices were graded on the corrected screens.
 - **Tests.** Traps X57 to X59 and NX43 to NX45. `national/scripts/tamper_none_listed.py` puts in 18 defects, each caught by the check it is aimed at.
 - The earlier editions stay sealed as they were, with `HOUSING-CORRECTION-2026-12-22.md` beside them.
+
+### Placed, and what is held (2026-12-22)
+
+- Washington v7: 81 of 81 altered copies caught (`names/proof/tamper-wa-v7-all-result.json`).
+- The 51 v4 slices are in the bucket and the registry (registry file 36).
+- Name check 9 was also run with the exports lane's private list, a single given name. 45 slices and the roll-up have no match. In MO, OR, RI, TX, PA and SC every match is a street, a place or a person on HUD's exclusion list (`names/name-check/`). For those six the shared checker still prints FAIL with that list; the script explains each match and is not a check 9 PASS.
+- Washington v7 is held, and roll-up v5 with it because it pins Washington's seal. 62 rows share that given name: 47 King County deed parties, 11 Seattle rental contacts and 4 name groups. No list held by either lane can tell whether one is a protected person, so the question is Alexander's.

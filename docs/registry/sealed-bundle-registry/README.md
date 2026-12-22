@@ -231,3 +231,13 @@ Two rows, by the housing lane: `wa-housing-2026-12-v5` (seal `547bc3f2...`, 31 f
 - `26-cross-section-editions-v4-rows.sql` ran in one transaction at 13:28 UTC with a guard before (no v4 row, twelve v3 rows current with their seals) and a guard after (the same fingerprint). Read back in a separate call at 13:28:21 UTC: cross-sections 12 current and 34 superseded, 244 files / 269,894,553 bytes current, the same fingerprint; the lane, answer-key, builder, storage, read-back and notes text of the twelve rows match the file by md5 (`43f1d4bf8371957f3ea03ed680aeff9c`); the twelve v3 rows carry the superseded note. The statements name only `us-cross-section-` rows. Whole table after: 818 rows, 174 current.
 - Undo: `UNDO-26-cross-section-editions-v4-rows.sql`, saved before the write. It marks the 12 v4 rows withdrawn and the twelve v3 rows current again, and deletes nothing. Generator: `make_registry_sql_26_cross_sections_v4.py`. Intended rows: `intended-rows-26-cross-sections-v4.json`.
 - Next free number when this was written: 27. List the folder before naming a file.
+
+## File 36: housing, the 51 fourth-version state slices (2026-12-22, live by 18:08 UTC)
+
+51 new rows, `<st>-housing-federal-2026-12-v4` for every state, DC and Puerto Rico except Washington, current. The 51 v3 slices are superseded. 357 files, 245,672,853 bytes.
+
+- Before: 162 housing rows, 53 current, fingerprint `635bd3ccd0ee2ec2d8c70825dd336e3d`. After: 213 rows, 53 current, `9fbbbfda0bfff5e9e167eb9e332ee71c`, equal to the dry run and read back in a separate call. The other lanes' rows did not change.
+- The bucket was read first: `archive-readback/housing-v4-51-states-readback-2026-12-22.tsv` (357 of 357 files equal by sha256), and names and sizes rechecked in storage.objects.
+- Not in this file: `wa-housing-2026-12-v7` and `us-housing-federal-2026-12-v5`. They are held on a question for Alexander about names in Washington. Until then the current rows for them are `wa-housing-2026-12-v5` and `us-housing-federal-2026-12-v4`. That roll-up pins the v3 slices, which this file supersedes, so its counts still carry the participant ID 0 error (see `HOUSING-CORRECTION-2026-12-22.md` beside the bundles).
+- Undo: `UNDO-36-housing-names-states-rows.sql`, saved before the write. It marks the 51 rows withdrawn and the v3 rows current again, and deletes nothing.
+- Made by `make_registry_sql_housing_names.py --only states` (intended rows, undo) and `make_registry_sql_36_housing_states.py` (dry run and live file).
