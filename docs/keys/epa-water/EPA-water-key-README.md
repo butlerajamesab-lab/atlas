@@ -75,6 +75,7 @@ builder to, not a second measurement.
 
 ```
 python3 -I extract_state_inputs_v1.py WA npdes_downloads.zip SDWA_latest_downloads.zip pinned/WA
+python3 -I extract_federal_case_inputs_v1.py WA pinned/WA case_downloads.zip SDWA_system_search_download.zip
 python3 -I epa_water_key_recount_v1.py WA pinned/WA 2026-12-20 out.json
 python3 -I compare_key_to_recount_v1.py WA_EPA_WATER_KEY_v0.4.json out.json pinned     # needs poppler (pdftotext)
 ```
@@ -83,11 +84,12 @@ The pinned inputs are stored outside git (126 MB unzipped): project files `epa-l
 (the violations extract is gzipped there; its sha256 in `pinned_inputs_sha256.txt` is of the unzipped file).
 Check them against `pinned_inputs_sha256.txt`.
 
-## Pinned inputs (22)
+## Pinned inputs (28)
 
 | Folder | Files | Where from |
 |---|---|---|
 | `WA/` | Washington rows of ICIS_PERMITS, ICIS_FACILITIES (file dated 2026-12-20); SDWA_PUB_WATER_SYSTEMS, SDWA_VIOLATIONS_ENFORCEMENT, SDWA_SERVICE_AREAS, SDWA_GEOGRAPHIC_AREAS, SDWA_PN_VIOLATION_ASSOC (2026 third quarter); SDWA_REF_CODE_VALUES whole; the extract manifest | echo.epa.gov/files/echodownloads (npdes_downloads.zip, SDWA_latest_downloads.zip) |
+| `WA/` (v0.4) | SDWA_SYSTEM_SEARCH_IDS (system ID to EPA facility ID, file dated 2026-10-23); CASE_FACILITIES, CASE_ENFORCEMENTS, CASE_MILESTONES, CASE_ENFORCEMENT_TYPE (EPA's federal cases, dated 2026-12-19); their extract manifest | echo.epa.gov/files/echodownloads (SDWA_system_search_download.zip, case_downloads.zip) |
 | `law/` | 40 CFR 122.46, 122.6, 122.21, 141.203 (eCFR as of 2026-12-17); 33 U.S.C. 1342 and 42 U.S.C. 300g-3 (U.S. Code 2024 edition); WAC 173-220-180 | ecfr.gov, govinfo.gov, app.leg.wa.gov |
 | `dict/` | EPA's ICIS-NPDES and SDWA download summaries (field and code definitions) | echo.epa.gov/tools/data-downloads |
 | `ref/` | EPA's NPDES Permit Status Reports page and three FY 2025 backlog reports (state-issued, EPA-issued, tribal), based on ICIS data as of 2025-10-01 | www.epa.gov/npdes |

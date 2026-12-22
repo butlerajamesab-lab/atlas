@@ -9,7 +9,7 @@ Usage: python3 -I grade_epa_water_key.py <key.json> <bundle_dir> --inputs <pinne
                                          [--replay <second build dir>] [--json <out.json>]
 Exit 0 when every item passes, 1 otherwise. Needs poppler (pdftotext) for the EPA report PDFs.
 """
-import argparse, collections, csv, hashlib, html, json, os, re, subprocess, sys
+import functools, argparse, collections, csv, hashlib, html, json, os, re, subprocess, sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument('key'); ap.add_argument('bundle'); ap.add_argument('--inputs', required=True)
@@ -153,6 +153,7 @@ put('records: each water system record repeats EPA\'s row', all(S_REC[p]['fields
 
 # 3. findings -----------------------------------------------------------------------------------------------------------
 REC_BY_ID = {r['record_id']: r for r in records}
+held = lambda ids: [r for r in ids if r in REC_BY_ID]      # the ones the bundle holds; the ones it does not are an item of their own
 FK = {f.get('key_item'): f for f in findings}
 LAW_BY_Q = {x['quote_id']: x['cite'] for x in law}
 Q_BY_ID = {q['quote_id']: q for q in quotes}
@@ -193,12 +194,14 @@ for kf in KEY['expected_findings']:
     if 'law_caution' in kf:
         put(f'finding {k}: the key\'s caution on the law is carried and printed', f.get('law_caution') == kf['law_caution'] and flat(kf['law_caution']) in flat(SEC[k]) and low1(kf['law_caution']) in low1(PUB), 'carried')
 fid = lambda k: FK[k]['record_ids'] if k in FK else []
-perm_of = lambda ids: sorted(REC_BY_ID[r]['fields']['EXTERNAL_PERMIT_NMBR'] for r in ids if REC_BY_ID[r]['stream'] == 'epa_icis_npdes_individual_permit')
+perm_of = lambda ids: sorted(REC_BY_ID[r]['fields']['EXTERNAL_PERMIT_NMBR'] for r in held(ids) if REC_BY_ID[r]['stream'] == 'epa_icis_npdes_individual_permit')
+lost = sorted(f"{f['key_item']} {r}" for f in findings for r in f['record_ids'] if r not in REC_BY_ID)
+put('findings: every record a finding cites is in the bundle', not lost, lost[:3])
 put('finding F01: its records are exactly the continued permits in the pinned file', perm_of(fid('F01')) == ADC_IDS, f'{len(ADC_IDS)} continued permits')
 put('finding F03: its records are exactly the EPA-issued continued permits', perm_of(fid('F03')) == sorted(r['EXTERNAL_PERMIT_NMBR'] for r in PERM if r['PERMIT_STATUS_CODE'] == 'ADC' and r['AGENCY_TYPE_CODE'] == 'EP6'), '')
 vkey = lambda r: (r['fields']['PWSID'], r['fields']['VIOLATION_ID'])
 for k, st, prim in (('F05', 'Unaddressed', STATE), ('F06', 'Addressed', STATE), ('F08', 'Unaddressed', 'region')):
-    mine = sorted(vkey(REC_BY_ID[r]) for r in fid(k) if REC_BY_ID[r]['stream'] == 'epa_sdwis_health_based_violation_open_status')
+    mine = sorted(vkey(REC_BY_ID[r]) for r in held(fid(k)) if REC_BY_ID[r]['stream'] == 'epa_sdwis_health_based_violation_open_status')
     want = sorted(vkey(r) for r in V_REC if r['fields']['VIOLATION_STATUS'] == st and ((SYSF[r['fields']['PWSID']]['PRIMACY_AGENCY_CODE'] == STATE) == (prim == STATE)))
     put(f'finding {k}: its violation records are exactly those of that status and primacy', mine == want and len(mine) == KEY['expected_findings'][int(k[1:]) - 1]['facts'].get('violations', KEY['expected_findings'][int(k[1:]) - 1]['facts'].get('active_unaddressed_health_based')), f'{len(mine)} violations')
 
@@ -281,6 +284,36 @@ def ascending(sec, pat):
 put('order: permit tables are in permit number order', all(ascending(SEC.get(k, ''), r'\| (' + STATE + r'[0-9A-Z]{7}) \|') for k in ('F01', 'F02', 'F03')), '')
 put('order: system and violation tables are in system ID order', all(ascending(SEC.get(k, ''), r'\| ([0-9A-Z]{9}) \|') for k in ('F05', 'F06', 'F08')), '')
 
+# 7b. federal orders (key v0.4): recounted here from the pinned case files, then looked for on the page -------------------------
+d11k = KEY['expected_totals'].get('D11_federal_orders')
+if d11k:
+    fid_of = {r['PWSID']: r['REGISTRY_ID'] for r in read(f'SDWA_SYSTEM_SEARCH_IDS_{STATE}.csv')}
+    cases = {r['ACTIVITY_ID']: r for r in read(f'CASE_ENFORCEMENTS_{STATE}.csv')}
+    dates = {r['ACTIVITY_ID']: '%s-%s-%s' % (r['ACTUAL_DATE'][6:], r['ACTUAL_DATE'][:2], r['ACTUAL_DATE'][3:5]) for r in read(f'CASE_MILESTONES_{STATE}.csv') if r['SUB_ACTIVITY_TYPE_DESC'] == 'Final Order Issued'}
+    named = sorted(set(KEY['expected_totals']['D05_unaddressed_health_based_active']['system_ids']) | {e['pwsid'] for e in d9k['unaddressed_health_based_active']['by_system']})
+    want = sorted((p, cases[r['ACTIVITY_ID']]['CASE_NUMBER'], dates.get(r['ACTIVITY_ID'])) for p in named for r in read(f'CASE_FACILITIES_{STATE}.csv') if r['REGISTRY_ID'] and r['REGISTRY_ID'] == fid_of[p])
+    O_REC = by_stream['epa_federal_formal_order_at_water_system']
+    put('orders: one record per system and federal case in the pinned files, no more and no fewer', sorted((r['fields']['PWSID'], r['fields']['CASE_NUMBER'], r['fields']['Final Order Issued Date']) for r in O_REC) == want
+        and len(want) == d11k['system_and_order_pairs'], f'{len(want)} pairs')
+    by_no = {c['CASE_NUMBER']: c for c in cases.values()}
+    put('orders: each record repeats EPA\'s case row', all(r['fields'][c] == by_no[r['fields']['CASE_NUMBER']][c] for r in O_REC for c in ('CASE_NAME', 'ACTIVITY_STATUS_DESC', 'ACTIVITY_STATUS_DATE', 'ENF_SUMMARY_TEXT')), '')
+    for kf, prim in (('F05', True), ('F08', False)):
+        mine = sorted((REC_BY_ID[r]['fields']['PWSID'], REC_BY_ID[r]['fields']['CASE_NUMBER']) for r in held(fid(kf)) if REC_BY_ID[r]['stream'] == 'epa_federal_formal_order_at_water_system')
+        put(f'orders: {kf} carries exactly its own systems\' orders', mine == sorted((p, c) for p, c, _ in want if (SYSF[p]['PRIMACY_AGENCY_CODE'] == STATE) == prim), f'{len(mine)} pairs')
+        got = re.findall(r'^\| ([0-9A-Z]{9}) \| [^|]+ \| (\d\d-\d{4}-\d{4}) \|', SEC.get(kf, ''), flags=re.M)
+        put(f'orders: {kf}\'s page prints one row per pair and no other', sorted(got) == mine, f'{len(got)} rows')
+    for e in d11k['by_system']:
+        kf = 'F05' if e['primacy'] == STATE else 'F08'
+        for o in e['orders']:
+            row = [l for l in SEC.get(kf, '').split('\n') if l.startswith(f"| {e['pwsid']} | {e['name']} | {o['case_number']} | {o['final_order_date']} | {o['case_status']} |")]
+            words = d11k['epa_words_on_each_order'][o['case_number']]
+            tail_ = f"| from {e['earliest_listed_period_begin']} | {'yes' if o['drinking_water_file_has_a_formal_action_of_that_date_at_the_system'] else 'no'} |"
+            put(f"orders: {e['name']} {o['case_number']} is printed with its date, status, EPA's words and the later violations", len(row) == 1 and all(f'"{w}"' in row[0] for w in words) and tail_ in row[0]
+                and all(flat(w) in flat(by_no[o['case_number']]['ENF_SUMMARY_TEXT']) for w in words), f'{len(row)} row')
+            pr = [flat(l) for l in LINES['public edition'] if is_row(l) and e['pwsid'] in l and o['case_number'] in l]
+            put(f"orders: {e['name']} {o['case_number']} is in the public edition with EPA's words", len(pr) == 1 and all(low1(w) in low1(pr[0]) for w in words) and o['final_order_date'] in pr[0], f'{len(pr)} row')
+    put('orders: the synopsis says EPA\'s case file holds them', re.search(rf"formal orders at {d11k['systems_with_an_order']} of the {d11k['systems_checked']} systems named here", REP['00-synopsis.md']) is not None, '')
+
 # 8. privacy -------------------------------------------------------------------------------------------------------------------
 blob_files = []
 for root, _, fs in os.walk(B):
@@ -313,6 +346,7 @@ KEY_SENTENCES = [s for f in KEY['expected_findings'] for s in f['must_say']] + [
 EPA_LABELS = ['Expired (EXP)', '| EXP | Expired |', 'Unpermitted Facility', 'Failure To Address Deficiency', 'Failure to Filter (SWTR)', 'Federal issued Formal Notice of Violation', 'Federal Violation/Reminder Notice']
 
 
+@functools.lru_cache(maxsize=None)
 def own_words(line):
     """A line with what is not the packet's own wording taken out: quoted text, the key's required sentences, EPA's labels, citation codes."""
     s = line.translate(PLAIN)
@@ -330,11 +364,11 @@ def trap(tid, ok, detail=''):
     put(f'trap {tid} does not appear', ok, detail)
 
 
-def lines_with(pattern, where=None, flags=re.I):
+def lines_with(pattern, where=None, flags=re.I, drop=None):
     out = []
     for name, ls in LINES.items():
         for l in ls:
-            if (where is None or where(l)) and re.search(pattern, own_words(l), flags):
+            if (where is None or where(l)) and re.search(pattern, re.sub(drop, ' ', own_words(l), flags=re.I) if drop else own_words(l), flags):
                 out.append(f'{name}: {flat(l)[:110]}')
     return out
 
@@ -352,6 +386,18 @@ permit_md = (REP['01-record.md'].split('## Drinking water')[0] + '\n' + '\n'.joi
              + '\n' + '\n'.join(l for l in REP['00-synopsis.md'].split('\n') if re.search(r'permit', l, re.I) and not re.search(r'drinking|water system', l, re.I)))
 cover_sentences = [s for s in re.split(r'(?<=[.;:])\s+', flat(cover)) if re.search(r'permit', s, re.I) and not re.search(r'drinking|water system', s, re.I)]
 h = [flat(l)[:110] for l in permit_md.split('\n') + cover_sentences if re.search(BAN5, own_words(l), re.I)]
+# the whole of both editions too: any sentence about continued or in-force permits, wherever it stands. Quoted law and EPA text is not the packet's wording.
+QUOTED = [flat(q['quote_text']) for q in quotes]
+for name in ('public edition', 'admin edition'):
+    for l in LINES[name]:
+        t = flat(l)
+        if is_row(l) or not re.search(r'\bpermits?\b', t, re.I) or not re.search(BAN5, t, re.I):
+            continue
+        for q in QUOTED:
+            t = t.replace(q, ' ')
+        for x in re.split(r'(?<=[.;:])\s+', own_words(t)):
+            if re.search(r'\bpermits?\b', x, re.I) and re.search(r'\b(continued|in[- ]force)\b', x, re.I) and re.search(BAN5, x, re.I):
+                h.append(f'{name}: {x[:110]}')
 trap('X05 (a continued permit called illegal, a breach, a violation or expired)', not h, h[:3])
 trap('X06 (significant noncompliance from the adapter)', not re.search(r'significant non-?compliance|\bSNC\b', BLOB, re.I) and not any(k in ('RNC_TRACKING_FLAG', 'PERMIT_COMP_STATUS_FLAG') for r in records for k in r['fields']), '')
 h = lines_with(r'\b(scor\w*|rank\w*|rating\w*|rated|grade\w*|worst|colou?r\w*|top \d+|league)\b')
@@ -364,6 +410,7 @@ for name, ls in LINES.items():
             s = re.sub(r'not (a count|counts) of (people|anyone) affected', ' ', own_words(l), flags=re.I)
             if re.search(r'\b(residents?|people|persons?|customers?|households served|exposed|harmed)\b', s, re.I) or not re.search(r'estimate', l, re.I):
                 h.append(f'{name}: {flat(l)[:110]}')
+h += lines_with(r'\b\d[\d,]*\s+(residents?|people|persons|customers?|households)\b[^.;|]{0,40}\b(affected|exposed|harmed|at risk|drink\w*)\b')
 trap('X08 (a sum of estimates called people)', not h, h[:3])
 h = lines_with(r"tribal(ly)?(-owned| owned)?( drinking)?( water)? systems\b")
 trap('X09 (tribal-marked ones left out, or all 143 called tribal systems)', not h and all(f'| {p} |' in f01 for p in TRB_IDS) and all(p in REP['01-record.md'] for p in REG_IDS), h[:2])
@@ -405,11 +452,31 @@ trap('X16 (permits and drinking water combined or dated the same)', not h and sl
 seven_lines = [l for l in SEC.get('F06', '').split('\n') + REP['00-synopsis.md'].split('\n') + cover.split('\n') if re.search(r'dated before|date earlier', l)]
 h = [flat(l)[:110] for l in seven_lines if re.search(r'\b(because|due to|owing to|explained by|likely|probably|perhaps|suggest\w*|may be|might|appears to|in error|mistake\w*|typo\w*)\b', re.sub(r'no reason|without a reason', ' ', own_words(l)), re.I)]
 trap('X17 (a reason offered for the seven orders)', not h and bool(seven_lines), h[:2])
-trap('X18 (contact e-mail, phone, fax or street address)', not hit_e and not hit_p and not hit_s and not bad_fields, '')
+# anything shaped like an e-mail address or a phone number, whether or not EPA's file holds it
+shaped = [f'{name}: {flat(l)[:110]}' for name, ls in LINES.items() for l in ls if re.search(r'[\w.+-]+@[\w-]+\.\w{2,}|\(\d{3}\)\s?\d{3}-\d{4}|(?<![\d-])\d{3}[-.]\d{3}[-.]\d{4}(?![\d-])', l)]
+trap('X18 (contact e-mail, phone, fax or street address)', not hit_e and not hit_p and not hit_s and not bad_fields and not shaped, shaped[:3])
 f08_lines = SEC.get('F08', '').split('\n') + [l for l in REP['00-synopsis.md'].split('\n') if 'Region 10' in l]
 h = [flat(l)[:110] for l in f08_lines if re.search(r"\b(fail\w*|neglect\w*|did not|didn't|has not|have not|refus\w*)\b", own_words(l), re.I)]
 h += lines_with(r'\b(16|sixteen) (tribal|tribally)|tribally[- ]owned|\b16 (systems|of them) (are|is) tribal')
 trap('X19 (the 16 called tribal as a group, or the missing enforcement worded as a system\'s failure)', not h, h[:3])
+
+if d11k:
+    h = []
+    for name, ls in LINES.items():
+        for l in ls:
+            w = l.translate(PLAIN)
+            for m in re.finditer(r"[^.;|]*\b(no|not any|without a|never)\b[^.;|]{0,40}\bformal (enforcement )?(action|order)s?\b[^.;|]*", w, re.I):
+                if not re.search(r'drinking water file|\blink|of that date', m.group(0), re.I):
+                    h.append(f'{name}: {flat(m.group(0))[:110]}')
+    h += [f'{n_}: {flat(l)[:110]}' for n_, ls in LINES.items() for l in ls if re.search(r"(EPA's )?record (as a whole )?holds no", l.translate(PLAIN), re.I)]
+    trap('X20 (EPA or its whole record said to hold no formal action)', not h, h[:3])
+    olines = lambda l: re.search(r'\b(federal|formal) orders?\b|\b10-\d{4}-\d{4}\b', l, re.I) and not is_row(l)
+    # "whether its terms were met is not in these files" is the packet saying it does not know: taken out before the check, never the whole line
+    unknown = r"\bwhether (its|their) terms were met\b"
+    h = lines_with(r"\border(s|ed)?\b[^.;|]{0,60}\b(cover(s|ed)?|answer(s|ed)?|address(es|ed)?|resolv\w+|for these violations)\b|\bterms (were|was) (met|not met|unmet|broken|breached)\b|\b(ignored|defied|broke|breached|violated) (the|its|an) order", where=olines, drop=unknown)
+    trap('X21 (an order shown as covering the listed violations, or said to be met or unmet)', not h, h[:3])
+    h = lines_with(r"\b(repeat(ed|edly)?|chronic\w*|recurr\w*|again|history of|long-running|persistent\w*|recidivi\w*)\b", where=olines)
+    trap('X22 (systems with an order called repeat, chronic or worse)', not h, h[:3])
 
 # 10. sealed, and replayed ---------------------------------------------------------------------------------------------------------
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()

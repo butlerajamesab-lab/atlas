@@ -5,7 +5,8 @@ Subjects: individual discharge permits (EPA's ICIS-NPDES file) and public drinki
 The two have different as-of dates and are never added together or dated the same.
 
 Shape: the elder-care v24 packet (Alexander, 2026-12-20 18:31 UTC: "All lanes should be like this").
-Key: docs/keys/epa-water/WA_EPA_WATER_KEY_v0.3.json, committed before this builder was written.
+Key: docs/keys/epa-water/WA_EPA_WATER_KEY_v0.4.json. Key v0.3 was committed before this builder was written; v0.4 (the formal-action sentence
+corrected, the federal orders added) was committed before this builder was changed to match it.
 This builder shares no code with the key's recount (epa_water_key_recount_v1.py) and does not read the key file:
 it reads the same pinned public inputs with its own code. The sentences the key requires are typed in here.
 
@@ -13,6 +14,7 @@ Decided by Alexander:
   2026-12-21 08:59 UTC  only the Recognition cards wait for a tribal council; the rest of the tribal material is public.
   2026-12-21 09:13 UTC  names an official record prints for system-side people and bodies are not hidden.
   2026-12-21 11:49 UTC  the Region 10 systems that carry Unaddressed violations are named, the same as state systems.
+  2026-12-22 12:19 UTC  the sentence about formal action is corrected and the federal orders at the named systems are shown.
 So every permit and water system EPA marks as tribal is listed like every other, as EPA's file prints it.
 A water system contact's e-mail, phone, fax and street address are never read into a record (lane choice, his to change).
 
@@ -31,7 +33,7 @@ import bundle_core as bc  # noqa: E402
 import slice_parts as sp  # noqa: E402
 
 csv.field_size_limit(1 << 30)
-BUILDER_VERSION = '0.1.0'
+BUILDER_VERSION = '0.2.0'
 STATE_TABLE = {
     'WA': {'name': 'Washington', 'bundle': 'wa-epa-water-2026-12-v1', 'epa_region': '10',
            'permit_agency': 'Washington Department of Ecology', 'water_agency': 'Washington Department of Health, Office of Drinking Water',
@@ -43,12 +45,13 @@ if STATE not in STATE_TABLE:
 ST = STATE_TABLE[STATE]
 NAME, REGION = ST['bundle'], ST['epa_region']
 READ = '2026-12-21'
+READ_CASES, CASES_AS_OF, SEARCH_AS_OF = '2026-12-22', '2026-12-19', '2026-10-23'
 P = lambda *a: os.path.join(IN, *a)
 b = bc.Bundle(NAME, os.path.abspath(__file__), 'epa.water_state_bundle', BUILDER_VERSION,
               {'state': STATE, 'domain': 'environment_water',
                'what': "Individual discharge permits with permit numbers beginning " + STATE + ", and public drinking water systems under " + ST['name'] +
                        " primacy and under EPA Region " + REGION + " primacy, as EPA's own bulk files record them",
-               'as_of': {'permits': AS_OF, 'drinking_water': ST['quarter']}})
+               'as_of': {'permits': AS_OF, 'drinking_water': ST['quarter'], 'federal_cases': CASES_AS_OF}})
 S = bc.S
 
 # documents ------------------------------------------------------------------
@@ -56,6 +59,9 @@ EPA_ECHO = 'U.S. Environmental Protection Agency, Enforcement and Compliance His
 NPDES_ZIP, SDWA_ZIP = 'https://echo.epa.gov/files/echodownloads/npdes_downloads.zip', 'https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip'
 REL_P = f'ICIS-NPDES download, every member dated {AS_OF}'
 REL_D = f"SDWIS download for {ST['quarter']} (members dated 2026-10-13)"
+CASE_ZIP, SEARCH_ZIP = 'https://echo.epa.gov/files/echodownloads/case_downloads.zip', 'https://echo.epa.gov/files/echodownloads/SDWA_system_search_download.zip'
+REL_C, REL_S = f'ICIS federal enforcement and compliance download, every member dated {CASES_AS_OF}', f'SDWA water system search download, dated {SEARCH_AS_OF}'
+CUT_C = "; rows tied to this state's water systems by EPA facility ID, cut out by extract_federal_case_inputs_v1.py, nothing changed inside a field"
 CUT = f"; this state's rows cut out by extract_state_inputs_v1.py, nothing changed inside a field"
 ECFR = lambda sec: f'https://www.ecfr.gov/api/versioner/v1/full/2026-12-17/title-40.xml?section={sec}'
 DOCS = [
@@ -68,6 +74,12 @@ DOCS = [
     ('pn', f'{STATE}/SDWA_PN_VIOLATION_ASSOC_{STATE}.csv', 'f769f2833d5de73ddf49e4ed1063578d5b42df231bf12e53e20306d9a0460096', 'SDWA_PN_VIOLATION_ASSOC.csv (public-notice violations and the violations they relate to)' + CUT, EPA_ECHO, SDWA_ZIP, REL_D),
     ('codes', f'{STATE}/SDWA_REF_CODE_VALUES.csv', '3dc9c4bc8488c304607e7d128ca55b0039378ca0b50b55dc157ffbb3776ba5dc', "SDWA_REF_CODE_VALUES.csv (EPA's code list, whole file)", EPA_ECHO, SDWA_ZIP, REL_D),
     ('extract', f'{STATE}/EXTRACT_MANIFEST.json', '7d04c1950edec651f7dc95969d5bdeb9d7d8eee9dcf891dc40edbd879c085daf', "Record of the cut: the two EPA zips' sha256, rows read and rows kept per file", 'Luminari (EPA water lane)', 'docs/keys/epa-water/extract_state_inputs_v1.py in the Atlas repository', f'cut made {READ}'),
+    ('search_ids', f'{STATE}/SDWA_SYSTEM_SEARCH_IDS_{STATE}.csv', 'fa4cc41e1aa3a6cb1a4d1213664fac6b8669f012209b6f837b297d20cd1d0dd2', "SDWA_SYSTEM_SEARCH.csv, three columns (system ID, name, EPA facility ID)" + CUT_C, EPA_ECHO, SEARCH_ZIP, REL_S),
+    ('case_facilities', f'{STATE}/CASE_FACILITIES_{STATE}.csv', '75581cb8a271b8e43cc4d8f467009eb155d75a61094c95a223172fd2ca6df7de', "CASE_FACILITIES.csv (the facilities each federal case names)" + CUT_C, EPA_ECHO, CASE_ZIP, REL_C),
+    ('cases', f'{STATE}/CASE_ENFORCEMENTS_{STATE}.csv', '4d2679ef42aedf3bf09a41f00f2880db3e7fad7ad4303c91429b5c6f477dc219', "CASE_ENFORCEMENTS.csv (EPA's federal enforcement cases)" + CUT_C, EPA_ECHO, CASE_ZIP, REL_C),
+    ('case_milestones', f'{STATE}/CASE_MILESTONES_{STATE}.csv', 'ba2c5d3ff3e416ec8bfe238c9da38a6a84733f8b17a1a7a12758dceb601018ad', "CASE_MILESTONES.csv (dated steps of each case)" + CUT_C, EPA_ECHO, CASE_ZIP, REL_C),
+    ('case_types', f'{STATE}/CASE_ENFORCEMENT_TYPE_{STATE}.csv', 'd0f2edad29e5f63943e62224e4cf68f25a32f0b9c527aea82146974df1c92190', "CASE_ENFORCEMENT_TYPE.csv (the kind of action each case is)" + CUT_C, EPA_ECHO, CASE_ZIP, REL_C),
+    ('case_extract', f'{STATE}/CASE_EXTRACT_MANIFEST.json', '53fb225da0f260049ff558dd87a4c9cd6d5b2d06fdf1448b91e4f464081b8eb9', "Record of the second cut: the two EPA zips' sha256, rows read and rows kept per file", 'Luminari (EPA water lane)', 'docs/keys/epa-water/extract_federal_case_inputs_v1.py in the Atlas repository', f'cut made {READ_CASES}'),
     ('dict_npdes', 'dict/icis-npdes-download-summary.html', 'aaa56e941c52b208c41507547de6d4e30122565384d83c7edfaeb9bf02211e55', "EPA's ICIS-NPDES download summary and data element dictionary", EPA_ECHO, 'https://echo.epa.gov/tools/data-downloads/icis-npdes-download-summary', f'page as read {READ}'),
     ('dict_sdwa', 'dict/sdwa-download-summary.html', 'a992a1bc01190d21797a580ac8c7edc1e9c8aa6447a759ac7b3c17c1ebeb6abd', "EPA's SDWA download summary and data element dictionary", EPA_ECHO, 'https://echo.epa.gov/tools/data-downloads/sdwis-download-summary', f'page as read {READ}'),
     ('cfr_122_21', 'law/t40-122.21-2026-12-17.xml', 'd07736e78091787abb715205e61651e795aa483138b56790eb4225fa499efe4a', '40 CFR 122.21 (application for a permit)', 'eCFR (Office of the Federal Register and GPO)', ECFR('122.21'), 'eCFR point in time 2026-12-17'),
@@ -90,11 +102,14 @@ DOCS = [
      'https://www.epa.gov/npdes/npdes-permit-status-reports', f'page as read {READ}'),
 ]
 for k, rel, sha, typ, party, url, release in DOCS:
-    b.doc(k, P(rel), typ, party, url, release, READ, expect_sha=sha)
+    b.doc(k, P(rel), typ, party, url, release, READ_CASES if k in ('search_ids', 'case_facilities', 'cases', 'case_milestones', 'case_types', 'case_extract') else READ, expect_sha=sha)
 D = lambda k: f'[D:{S(b.doc_by_key[k])}]'
 manifest_in = json.load(open(P(f'{STATE}/EXTRACT_MANIFEST.json')))
 if manifest_in['sources']['npdes_downloads.zip']['members_dated'] != [AS_OF]:
     raise SystemExit(f"the permit as-of date given ({AS_OF}) is not the date of EPA's permit file ({manifest_in['sources']['npdes_downloads.zip']['members_dated']})")
+cases_in = json.load(open(P(f'{STATE}/CASE_EXTRACT_MANIFEST.json')))
+if cases_in['sources']['case_downloads.zip']['members_dated'] != [CASES_AS_OF] or cases_in['sources']['SDWA_system_search_download.zip']['members_dated'] != [SEARCH_AS_OF]:
+    raise SystemExit("the federal case file or the water system search is not the one dated in this builder")
 as_of = datetime.date.fromisoformat(AS_OF)
 
 
@@ -184,6 +199,7 @@ def day(s):
 
 
 iso = lambda s: day(s).isoformat() if s else ''
+yes_no = lambda v: 'yes' if v else 'no'
 tally = lambda it: dict(sorted(collections.Counter(it).items()))
 CODES = collections.defaultdict(dict)
 for r in rows_of('codes'):
@@ -311,10 +327,13 @@ for g in rows_of('geo'):
         cities[g['PWSID']].add(g['CITY_SERVED'])
 
 file_rows = enforcement_only = 0
+FORMAL_AT = collections.defaultdict(set)            # every formal action date the drinking water file holds at a system, on any violation or none
 VIO, LINKS = {}, collections.defaultdict(set)      # one violation = one distinct (PWSID, VIOLATION_ID); the file repeats it once per linked action
 with open(b.doc_paths['violations'], newline='', encoding='utf-8') as fh:
     for r in csv.DictReader(fh):
         file_rows += 1
+        if r['ENF_ACTION_CATEGORY'] == 'Formal':
+            FORMAL_AT[r['PWSID']].add(day(r['ENFORCEMENT_DATE']))
         if not r['VIOLATION_ID']:
             enforcement_only += 1
             continue
@@ -369,6 +388,47 @@ A_RG, A_RG_T, A_RG_SYS = group(V_REG_ACT, 'Addressed')
 if any(v['COMPL_PER_BEGIN_DATE'] != v['NON_COMPL_PER_BEGIN_DATE'] for g in (U_ST, A_ST, U_RG, A_RG) for v in g.values()):
     raise bc.BuildError("a listed violation's two period-begin columns differ; the reports print one date")
 
+# federal orders at the systems whose Unaddressed violations are named: EPA's separate case file, joined on EPA's facility ID, never on a name
+FACILITY_ID = {r['PWSID']: r['REGISTRY_ID'] for r in rows_of('search_ids')}
+ID_USES = collections.Counter(v for v in FACILITY_ID.values() if v)
+CASE = {r['ACTIVITY_ID']: r for r in rows_of('cases')}
+CASE_FAC, CASE_TYPE, CASE_FINAL = collections.defaultdict(dict), collections.defaultdict(set), collections.defaultdict(set)
+for r in rows_of('case_facilities'):
+    CASE_FAC[r['REGISTRY_ID']][r['ACTIVITY_ID']] = r['FACILITY_NAME']
+for r in rows_of('case_types'):
+    CASE_TYPE[r['ACTIVITY_ID']].add(r['ENF_TYPE_DESC'])
+for r in rows_of('case_milestones'):
+    if r['SUB_ACTIVITY_TYPE_DESC'] == 'Final Order Issued':
+        CASE_FINAL[r['ACTIVITY_ID']].add(day(r['ACTUAL_DATE']))
+OPEN_BEGAN = collections.defaultdict(list)
+for g in (U_ST, U_RG):
+    for k, v in g.items():
+        OPEN_BEGAN[k[0]].append(day(v['COMPL_PER_BEGIN_DATE']))
+ORDERS = collections.defaultdict(list)      # system -> [(final order date, ACTIVITY_ID)]
+for p in sorted(OPEN_BEGAN):
+    if not FACILITY_ID.get(p):
+        raise bc.BuildError('a named system has no EPA facility ID: the packet would have to say so for ' + p)
+    for c in CASE_FAC.get(FACILITY_ID[p], {}):
+        if CASE[c]['ACTIVITY_TYPE_DESC'] != 'Administrative - Formal' or len(CASE_FINAL[c]) != 1:
+            raise bc.BuildError('a federal case at a named system is not a formal order with one final date: ' + CASE[c]['CASE_NUMBER'])
+        ORDERS[p].append((min(CASE_FINAL[c]), c))
+    ORDERS[p].sort()
+ORDERS = {p: v for p, v in ORDERS.items() if v}
+before_all = lambda p, d_: d_ < min(OPEN_BEGAN[p])
+if not all(before_all(p, d_) for p, v in ORDERS.items() for d_, _ in v):
+    raise bc.BuildError('an order is not dated before the violations listed: the sentences in F05 and F08 would not hold')
+# EPA's own words on what each order was about, found word for word in the case's ENF_SUMMARY_TEXT
+ORDER_WORDS = {'WA': {
+    '10-2012-0060': ['failed to conduct required monitoring, report violations to their customers, and submit reports to the Region 10 Drinking Water Program'],
+    '10-2019-0021': ['failed to correct significant deficiencies pertaining to the system, did not conduct required monitoring for nitrate, and did not sample at the correct locations for nitrate and coliform'],
+    '10-2023-0023': ['The Spokane Tribe of Indians failed to obtain a certified water operator for the five community water systems.', 'the Respondent has agreed to certify at least one water operator by December 31, 2023'],
+    '10-2026-0048': ['develop and submit a Lead Service Line Inventory; notify customers served by lead, galvanized, or unknown service lines; and make the Lead Service Line Inventory publicly available']}}[STATE]
+order_cases = sorted({c for v in ORDERS.values() for _, c in v}, key=lambda c: CASE[c]['CASE_NUMBER'])
+if [CASE[c]['CASE_NUMBER'] for c in order_cases] != sorted(ORDER_WORDS):
+    raise bc.BuildError("the orders found are not the ones this state table holds EPA's words for")
+OQ = {c: [b.quote('cases', f"case {CASE[c]['CASE_NUMBER']}, ENF_SUMMARY_TEXT", w, 'case_summary_text', bc.norm(CASE[c]['ENF_SUMMARY_TEXT']),
+                  "the quote is found word for word in the case row's ENF_SUMMARY_TEXT (whitespace collapsed)") for w in ORDER_WORDS[CASE[c]['CASE_NUMBER']]] for c in order_cases}
+
 SYS_COLS = ['SUBMISSIONYEARQUARTER', 'PWSID', 'PWS_NAME', 'PRIMACY_AGENCY_CODE', 'PRIMACY_TYPE', 'EPA_REGION', 'PWS_ACTIVITY_CODE', 'PWS_DEACTIVATION_DATE', 'PWS_TYPE_CODE', 'OWNER_TYPE_CODE',
             'POPULATION_SERVED_COUNT', 'SERVICE_CONNECTIONS_COUNT', 'GW_SW_CODE', 'PRIMARY_SOURCE_CODE', 'IS_WHOLESALER_IND', 'IS_SCHOOL_OR_DAYCARE_IND', 'ORG_NAME', 'ADMIN_NAME',
             'FIRST_REPORTED_DATE', 'LAST_REPORTED_DATE']
@@ -398,6 +458,20 @@ for g in (U_ST, A_ST, U_RG, A_RG):
         f['Linked Public Notice Violations (PN_VIOLATION_ID)'] = sorted(PN[k])
         f['Every Linked Formal Action Is Dated Before The Period Began'] = 'no formal action is linked' if not formal_dates(k) else ('yes' if all_formal_before(k) else 'no')
         VREC[k] = b.record(ST_V, REL_D, 'pws:' + k[0], ID_S, SYS[k[0]]['PWS_NAME'], f, 'violations')
+
+ST_O = 'epa_federal_formal_order_at_water_system'
+CASE_COLS = ['CASE_NUMBER', 'CASE_NAME', 'REGION_CODE', 'FISCAL_YEAR', 'ACTIVITY_TYPE_DESC', 'ACTIVITY_STATUS_DESC', 'ACTIVITY_STATUS_DATE', 'LEAD', 'ENF_OUTCOME_DESC', 'ENF_SUMMARY_TEXT']
+b.columns_kept[ST_O] = {'CASE_ENFORCEMENTS.csv': CASE_COLS, 'CASE_FACILITIES.csv': ['REGISTRY_ID', 'FACILITY_NAME'], 'CASE_ENFORCEMENT_TYPE.csv': ['ENF_TYPE_DESC'], 'CASE_MILESTONES.csv': ['ACTUAL_DATE of Final Order Issued'],
+                        'SDWA_SYSTEM_SEARCH.csv': ['PWSID', 'REGISTRY_ID'],
+                        'added by the builder': ['Earliest Listed Violation Period Began', 'Order Is Dated Before Every Listed Violation Began', 'Drinking Water File Holds A Formal Action Of That Date At This System']}
+OREC = {}
+for p, v in sorted(ORDERS.items()):
+    for d_, c in v:
+        f = {x: CASE[c][x] for x in CASE_COLS}
+        f.update({'PWSID': p, 'REGISTRY_ID': FACILITY_ID[p], 'Case Facility Name': CASE_FAC[FACILITY_ID[p]][c], 'ENF_TYPE_DESC': sorted(CASE_TYPE[c]), 'Final Order Issued Date': d_.isoformat(),
+                  'Earliest Listed Violation Period Began': min(OPEN_BEGAN[p]).isoformat(), 'Order Is Dated Before Every Listed Violation Began': yes_no(before_all(p, d_)),
+                  'Drinking Water File Holds A Formal Action Of That Date At This System': yes_no(d_ in FORMAL_AT[p])})
+        OREC[(p, c)] = b.record(ST_O, REL_C, 'pws:' + p, ID_S, SYS[p]['PWS_NAME'], f, 'cases', extra={'quote_ids': OQ[c]})
 
 ID_A, ST_A = 'epa_sdwis_primacy_agency_code', 'epa_sdwis_health_based_violation_counts_by_status'
 AGENCY = {STATE: f"primacy agency {STATE} ({CODES['PRIMACY_AGENCY_CODE'][STATE]}): {ST['water_agency']}", REGION: f"primacy agency {REGION} ({CODES['PRIMACY_AGENCY_CODE'][REGION]})"}
@@ -477,6 +551,20 @@ total('D09', 'Water systems under EPA Region ' + REGION + ' primacy',
        'violation_code_meanings': {c: CODES['VIOLATION_CODE'][c] for c in sorted({v['VIOLATION_CODE'] for g in (U_RG, A_RG) for v in g.values()})}},
       'water systems; violations', "PRIMACY_AGENCY_CODE " + REGION + "; EPA's PRIMACY_TYPE for every one of them is Tribal", ['systems', 'violations', 'pn', 'codes'])
 
+n_order = lambda prim: sum(1 for p in ORDERS if (SYS[p]['PRIMACY_AGENCY_CODE'] == STATE) == prim)
+pairs = [(p, d_, c) for p, v in ORDERS.items() for d_, c in v]
+total('D11', "Federal formal orders at the systems whose Unaddressed violations are named (EPA's federal case file)",
+      {'systems_checked': len(OPEN_BEGAN), 'systems_with_a_registry_id': sum(1 for p in OPEN_BEGAN if FACILITY_ID.get(p)), 'systems_with_an_order': len(ORDERS),
+       'state_primacy_systems_with_an_order': n_order(True), 'region_10_systems_with_an_order': n_order(False), 'distinct_orders': len(order_cases), 'system_and_order_pairs': len(pairs),
+       'pairs_dated_before_every_listed_violation_began': sum(1 for p, d_, _ in pairs if before_all(p, d_)), 'pairs_also_in_the_drinking_water_file': sum(1 for p, d_, _ in pairs if d_ in FORMAL_AT[p]),
+       'cases_that_are_not_a_formal_order_with_one_date': [], 'epa_words_on_each_order': ORDER_WORDS,
+       'by_system': [{'pwsid': p, 'name': SYS[p]['PWS_NAME'], 'primacy': SYS[p]['PRIMACY_AGENCY_CODE'], 'registry_id': FACILITY_ID[p], 'systems_sharing_that_registry_id': ID_USES[FACILITY_ID[p]],
+                      'earliest_listed_period_begin': min(OPEN_BEGAN[p]).isoformat(),
+                      'orders': [{'case_number': CASE[c]['CASE_NUMBER'], 'final_order_date': d_.isoformat(), 'case_status': CASE[c]['ACTIVITY_STATUS_DESC'], 'enforcement_type': sorted(CASE_TYPE[c]),
+                                  'dated_before_every_listed_violation_began': before_all(p, d_), 'drinking_water_file_has_a_formal_action_of_that_date_at_the_system': d_ in FORMAL_AT[p]} for d_, c in ORDERS[p]]}
+                     for p in sorted(ORDERS)]},
+      'water systems; orders', "a case of type Administrative - Formal tied to the system by EPA facility ID; its date is the Final Order Issued milestone; never matched by name", ['cases', 'case_facilities', 'case_milestones', 'case_types', 'search_ids', 'violations'])
+
 # findings ---------------------------------------------------------------------------------------
 P3, P4, P5, P7 = T['P03'], T['P04'], T['P05'], T['P07']
 D4A = T['D04']['health_based_on_active_systems_by_status']
@@ -550,14 +638,18 @@ rule_n = lambda t, code: sum(n for r_, n in t['by_rule'].items() if r_.endswith(
 finding('F05', 'Eight health-based drinking water violations are marked Unaddressed', 'epa.sdwis_health_based_unaddressed_state_primacy', WATER_DUTY, ['drinking_water'],
         f"{U_ST_T['violations']} health-based drinking water violations at {U_ST_T['systems']} active water systems under {ST['water_agency'].split(',')[0]} primacy carry EPA's status Unaddressed in EPA's file for {QW}: "
         f"{rule_n(U_ST_T, '350')} under the Lead and Copper Rule and {rule_n(U_ST_T, '121')} under the Surface Water Treatment Rule. The earliest began {U_ST_T['earliest_period_begin']}. "
-        f"EPA's file links an enforcement action to {U_ST_T['with_any_linked_enforcement']} of them and a public-notice violation to {U_ST_T['with_linked_public_notice_violation']}.",
-        LAW_OF['F05'], [VREC[k] for k in U_ST] + [SREC[p] for p in U_ST_T['system_ids']], U_ST_T['systems'], f"active water systems ({U_ST_T['violations']} violations)",
+        f"EPA's file links an enforcement action to {U_ST_T['with_any_linked_enforcement']} of them and a public-notice violation to {U_ST_T['with_linked_public_notice_violation']}. "
+        f"EPA's separate federal case file of {CASES_AS_OF} holds a formal order at {n_order(True)} of the {U_ST_T['systems']} systems, dated before the violation listed for it began.",
+        LAW_OF['F05'], [VREC[k] for k in U_ST] + [OREC[x] for x in sorted(OREC) if SYS[x[0]]['PRIMACY_AGENCY_CODE'] == STATE] + [SREC[p] for p in U_ST_T['system_ids']], U_ST_T['systems'], f"active water systems ({U_ST_T['violations']} violations)",
         ["Unaddressed is EPA's word: not Resolved or Archived, and not addressed by formal enforcement",
-         "it does not say that nothing was done, only that EPA's record holds no formal action", 'the record does not show whether public notice was given'],
+         "it does not say that nothing was done, only that EPA's drinking water file links no formal action to these violations",
+         f"EPA's separate federal case file holds a formal order at {n_order(True)} of these {U_ST_T['systems']} systems, dated before the violation listed here began",
+         "what each order was about is printed in EPA's own words, and whether its terms were met is not in these files", 'the record does not show whether public notice was given'],
         ["what the state or the system has done outside EPA's record: the Department of Health's own system (Sentry) was not read", 'whether public notice was given',
-         'any sampling result: none is in this version', "who is served: the population figures are EPA's per-system estimates"],
+         "the text of the federal order: EPA's public case file gives its date, status and a short summary", 'any sampling result: none is in this version', "who is served: the population figures are EPA's per-system estimates"],
         {'facts': {'violations': U_ST_T['violations'], 'systems': U_ST_T['systems'], 'population_estimates_summed': U_ST_T['population_estimates_summed'], 'lead_and_copper_rule': rule_n(U_ST_T, '350'),
-                   'surface_water_treatment_rule': rule_n(U_ST_T, '121'), 'earliest_period_begin': U_ST_T['earliest_period_begin'], 'linked_enforcement_actions': U_ST_T['with_any_linked_enforcement']},
+                   'surface_water_treatment_rule': rule_n(U_ST_T, '121'), 'earliest_period_begin': U_ST_T['earliest_period_begin'], 'linked_enforcement_actions': U_ST_T['with_any_linked_enforcement'],
+                   'systems_with_a_federal_order_in_the_case_file': n_order(True)},
          'definition_quote_ids': [DEFQ['Unaddressed'][3]]})
 if set(A_ST_T['by_rule']) != {'Surface Water Treatment Rule (121)'} or A_ST_T['with_formal_enforcement'] != A_ST_T['violations']:
     raise bc.BuildError("F06's sentences would not hold")
@@ -590,20 +682,24 @@ finding('F08', "Systems under EPA Region 10's direct oversight", 'epa.sdwis_regi
         f"EPA Region {REGION} is the primacy agency for {D9['systems']} water systems that EPA lists as serving {ST['name']}; {D9['active']} are active. At {U_RG_T['systems']} of the active systems, {U_RG_T['violations']} health-based "
         f"violations carry EPA's status Unaddressed in EPA's file for {QW}: {rule_n(U_RG_T, '140')} under the Ground Water Rule, {rule_n(U_RG_T, '351')} under the Lead and Copper Rule Revisions and {rule_n(U_RG_T, '111')} under the "
         f"Revised Total Coliform Rule. EPA's file links a formal enforcement action to {U_RG_T['with_formal_enforcement']} of the {U_RG_T['violations']}, an enforcement action of any kind to {U_RG_T['with_any_linked_enforcement']}, "
-        f"and a public-notice violation to {U_RG_T['with_linked_public_notice_violation']}. " + ('One more health-based violation at an active system carries the status Addressed.' if A_RG_T['violations'] == 1 else f"{A_RG_T['violations']} more health-based violations at active systems carry the status Addressed."),
-        LAW_OF['F08'], [VREC[k] for k in U_RG] + [SREC[p] for p in U_RG_T['system_ids']], U_RG_T['systems'], f"active water systems under EPA Region {REGION} primacy ({U_RG_T['violations']} violations)",
+        f"and a public-notice violation to {U_RG_T['with_linked_public_notice_violation']}. " + ('One more health-based violation at an active system carries the status Addressed.' if A_RG_T['violations'] == 1 else f"{A_RG_T['violations']} more health-based violations at active systems carry the status Addressed.")
+        + f" EPA's separate federal case file of {CASES_AS_OF} holds formal orders at {n_order(False)} of the {U_RG_T['systems']} systems, all dated before the violations listed for them began.",
+        LAW_OF['F08'], [VREC[k] for k in U_RG] + [OREC[x] for x in sorted(OREC) if SYS[x[0]]['PRIMACY_AGENCY_CODE'] != STATE] + [SREC[p] for p in U_RG_T['system_ids']], U_RG_T['systems'], f"active water systems under EPA Region {REGION} primacy ({U_RG_T['violations']} violations)",
         [f"EPA Region {REGION} is the primacy agency for these {D9['systems']} systems; the record shown is EPA's own",
          f"{U_RG_T['violations']} health-based violations at {U_RG_T['systems']} active systems stand Unaddressed in EPA's file for {QW}, and the {U_RG_T['systems']} systems are named with their violations",
          "Unaddressed is EPA's status word: not Resolved or Archived, and not addressed by formal enforcement",
+         "it does not say that nothing was done, only that EPA's drinking water file links no formal action to these violations",
+         f"EPA's separate federal case file holds formal orders at {n_order(False)} of these {U_RG_T['systems']} systems, every one dated before the violations listed here began",
+         "what each order was about is printed in EPA's own words, and whether its terms were met is not in these files",
          f"of the {U_RG_T['systems']} systems EPA's owner type is Native American for {U_RG_T['systems_by_owner_type'].get('N', 0)}, private for {U_RG_T['systems_by_owner_type'].get('P', 0)} and state for {U_RG_T['systems_by_owner_type'].get('S', 0)}",
          "the population figures are EPA's per-system estimates, not counts of people affected"],
-        ["why any of these stands Unaddressed, any plan for it, or any date: the file gives the status and the linked actions and nothing more", f"EPA Region {REGION}'s own case records, which were not read",
+        ["why any of these stands Unaddressed, any plan for it, or any date: the file gives the status and the linked actions and nothing more", f"EPA Region {REGION}'s own files, and the text of any order: EPA's public case file gives an order's date, status and a short summary",
          'which paragraph of 42 U.S.C. 300g-3 EPA acts under for these systems: no EPA source for that is pinned', 'any sampling result or lead service line inventory: none is in this version'],
         {'facts': {'systems': D9['systems'], 'active': D9['active'], 'active_unaddressed_health_based': U_RG_T['violations'], 'at_systems': U_RG_T['systems'], 'active_addressed_health_based': A_RG_T['violations'],
                    'unaddressed_population_estimates_summed': U_RG_T['population_estimates_summed'], 'ground_water_rule': rule_n(U_RG_T, '140'), 'lead_and_copper_rule_revisions': rule_n(U_RG_T, '351'),
                    'revised_total_coliform_rule': rule_n(U_RG_T, '111'), 'with_formal_enforcement': U_RG_T['with_formal_enforcement'], 'with_any_linked_enforcement': U_RG_T['with_any_linked_enforcement'],
                    'linked_to_a_public_notice_violation': U_RG_T['with_linked_public_notice_violation'], 'systems_owner_type_native_american': U_RG_T['systems_by_owner_type'].get('N', 0),
-                   'systems_owner_type_private': U_RG_T['systems_by_owner_type'].get('P', 0), 'systems_owner_type_state': U_RG_T['systems_by_owner_type'].get('S', 0)},
+                   'systems_owner_type_private': U_RG_T['systems_by_owner_type'].get('P', 0), 'systems_owner_type_state': U_RG_T['systems_by_owner_type'].get('S', 0), 'systems_with_a_federal_order_in_the_case_file': n_order(False)},
          'law_caution': R10_LAW_CAUTION, 'definition_quote_ids': [DEFQ['Unaddressed'][3], DEFQ['PRIMACY_TYPE'][3]]})
 F = lambda k: f'[F:{S(FID[k])}]'
 R = lambda rid: f'[R:{S(rid)}]'
@@ -624,12 +720,14 @@ GAPS = [   # (id, type, the gap as the key words it, why it matters, what it hol
      'they show what a facility discharged and what the regulator did', 'anything about what happens under a permit, continued or not', "EPA's ICIS-NPDES download (other members of the same dated file)"),
     ('G07', 'later_version', "Hazardous waste inspections (42 U.S.C. 6927(e)), toxics releases and air are later versions.",
      'they are the other subjects an EPA reader works with', 'any record outside water', "EPA's RCRAInfo, TRI and ICIS-Air downloads"),
-    ('G08', 'not_in_files', "No official ID joins a public water system to a discharge permit in these files; the two subjects stand side by side and are not joined.",
-     "a join needs an official ID in both files", 'any link between a water system and a permit', "EPA's Facility Registry Service, if it carries both"),
-    ('G09', 'not_in_files', f"For the violations at Region {REGION} systems EPA's file gives the status and the linked actions and nothing more: no reason a violation stands Unaddressed, no plan and no date. EPA Region {REGION}'s own case records were not read.",
+    ('G08', 'later_version', "Water systems and discharge permits are not joined in this version. EPA's water system search gives each water system an EPA facility ID, so a join is possible and is left for a later version.",
+     "a join would show where one facility holds both", 'any link between a water system and a permit', "EPA's water system search and the permit file's facility rows, both on EPA's facility ID"),
+    ('G09', 'not_in_files', f"For the violations at Region {REGION} systems EPA's drinking water file gives the status and the linked actions and nothing more: no reason a violation stands Unaddressed, no plan and no date. EPA's public case file was read for orders at these systems; EPA Region {REGION}'s own files were not.",
      "the status is the only thing the file says about what EPA has done", 'any account of why a violation stands Unaddressed or when it will be dealt with', f"EPA Region {REGION}"),
     ('G10', 'not_pinned', "No EPA source is pinned that says which paragraph of 42 U.S.C. 300g-3 EPA acts under for water systems in Indian country. The text of (a)(2) is quoted; its application to these systems is not asserted.",
      "the statute's words are about a State without primary enforcement responsibility", 'any statement that EPA has a dated duty under (a)(2) for these systems', "an EPA policy or guidance document on direct implementation"),
+    ('G11', 'not_read', "The federal orders themselves were not read. EPA's case file gives each one's date, status and a short summary, and a case that EPA lists without a facility ID would not be found by this join.",
+     "an order's own text says what it requires and by when", "any statement of what an order requires in full, or whether its terms were met", f"EPA Region {REGION} (the orders by case number)"),
 ]
 for gk, gt, item, why, blocks, where in GAPS:
     G[gk] = b.gap(gt, item, why, blocks, where)
@@ -652,7 +750,7 @@ key_sentence = lambda s: s[0].upper() + s[1:] + ('' if s.endswith('.') else '.')
 synopsis = [
     f"# {ST['name']}: water permits and drinking water, from EPA's own records", '',
     f"Scope: two subjects, kept apart. Individual discharge permits with permit numbers beginning {STATE}, as EPA's permit file of {AS_OF} records them; and public drinking water systems in {ST['name']}, as EPA's drinking water file for {QW} records them. {D('permits')} {D('systems')}",
-    f"Sources: EPA's dated bulk files (ICIS-NPDES and SDWIS), EPA's own definitions of the codes in them, the Clean Water Act, the Safe Drinking Water Act, 40 CFR parts 122 and 141, {ST['state_law'][0].split('(')[0]}, and EPA's published permit backlog reports. Each is fingerprinted in report 01. {D('dict_npdes')} {D('dict_sdwa')} {D('usc_1342')} {D('usc_300g3')} {D('backlog_state')}",
+    f"Sources: EPA's dated bulk files (ICIS-NPDES and SDWIS), EPA's own definitions of the codes in them, the Clean Water Act, the Safe Drinking Water Act, 40 CFR parts 122 and 141, {ST['state_law'][0].split('(')[0]}, EPA's federal case file of {CASES_AS_OF}, and EPA's published permit backlog reports. Each is fingerprinted in report 01. {D('dict_npdes')} {D('dict_sdwa')} {D('usc_1342')} {D('usc_300g3')} {D('backlog_state')}",
     f"Method: EPA's files are the national copy; the state's own systems were not read. Every status word is EPA's and is quoted from EPA's definition. Permits and water systems EPA marks as tribal are listed as EPA's file names them, like every other. No figure adds permits to water systems. {Gt('G01')} {Gt('G04')} {Gt('G05')}", '',
     '## At a glance', '',
     f"- Permits: {P3['continued']} of the {P3['in_force']} individual discharge permits in force are running past the end date printed on them ({P3['continued_share_pct']}%). A continued permit remains in effect and enforceable. {F('F01')}",
@@ -662,14 +760,15 @@ synopsis = [
     f"- Drinking water, state oversight: {U_ST_T['violations']} health-based violations at {U_ST_T['systems']} active systems are marked Unaddressed, EPA's word for not Resolved or Archived, and not addressed by formal enforcement. {F('F05')}",
     f"- {A_ST_T['violations']} more are marked Addressed; for {A_ST_T['every_formal_action_dated_before_period_began']} of them every linked order is dated before the violation's own period began. The record gives no reason and none is offered here. {F('F06')}",
     f"- {D4A['Archived']:,} health-based violations at active systems are marked Archived, EPA's word for not Resolved and more than five years past the end of the noncompliance period. {F('F07')}",
-    f"- Drinking water, EPA's direct oversight: EPA Region {REGION} is the primacy agency for {D9['systems']} systems. At {U_RG_T['systems']} active ones, {U_RG_T['violations']} health-based violations are marked Unaddressed, none with a formal enforcement action linked. The systems are named with their violations. {F('F08')}", '',
+    f"- Drinking water, EPA's direct oversight: EPA Region {REGION} is the primacy agency for {D9['systems']} systems. At {U_RG_T['systems']} active ones, {U_RG_T['violations']} health-based violations are marked Unaddressed, none with a formal enforcement action linked. The systems are named with their violations. {F('F08')}",
+    f"- EPA keeps its federal cases in a separate file. It holds formal orders at {len(ORDERS)} of the {len(OPEN_BEGAN)} systems named here, {n_order(True)} under state oversight and {n_order(False)} under EPA's. Every one is dated before the violations listed began, and each is shown in report 02 in EPA's own words. {D('cases')} {F('F05')} {F('F08')}", '',
     '## 1. What the law says about a permit past its end date', '',
     f"- A permit's term is at most five years. {Q('40 CFR 122.46(a)')} {Q('33 U.S.C. 1342(b)(1)(B)')}",
     f"- A permit whose holder applied for renewal on time stays in effect and enforceable until a new one is issued. What the record shows is how long the old terms have stood. {Q('40 CFR 122.6(b)')} {Q(ST['state_law'][0])}",
     f"- EPA's file carries no application date, so whether each application was on time is not tested here. {Gt('G02')}", '',
     "## 2. What EPA's status words mean for drinking water", '',
     f"- Resolved, Archived, Addressed and Unaddressed are EPA's four words for where a violation stands; each is quoted from EPA's definition in report 02. {QD('Resolved')} {QD('Archived')} {QD('Addressed')} {QD('Unaddressed')}",
-    f"- Unaddressed is EPA's status word. It does not say that nothing was done, only that EPA's record holds no formal action. {QD('Unaddressed')}",
+    f"- Unaddressed is EPA's status word. It does not say that nothing was done, only that EPA's drinking water file links no formal action to these violations. {QD('Unaddressed')}",
     f"- The population figure beside a system is EPA's estimate for that system, not a count of anyone affected. {QD('POPULATION_SERVED_COUNT')}", '',
     "## 3. Who holds the duty", '',
     f"- Permits: {ST['permit_agency']} for the {P5['by_issuer_code'][SI]} state-issued continued permits, EPA Region {REGION} for the {P5['by_issuer_code'][EI]} EPA-issued. {R(IREC[SI])} {R(IREC[EI])}",
@@ -681,7 +780,8 @@ synopsis = [
     f"- Why a violation stands Unaddressed at a Region {REGION} system, any plan for it or any date. {Gt('G09')}",
     f"- Which paragraph of the Safe Drinking Water Act EPA acts under for systems in Indian country; the text is quoted and nothing is asserted from it. {Gt('G10')}",
     f"- What facilities discharge, and inspections and enforcement under the permits. {Gt('G06')}",
-    f"- Any link between a water system and a permit: no official ID joins them. {Gt('G08')}",
+    f"- What each federal order requires in full, and whether its terms were met: the orders themselves were not read. {Gt('G11')}",
+    f"- Any link between a water system and a permit: they are not joined in this version. {Gt('G08')}",
     f"- Hazardous waste, toxics releases and air are later versions. {Gt('G07')}", '',
     '_This synopsis is sealed inside the bundle, ahead of the reports._']
 
@@ -762,6 +862,17 @@ rec += ['', f"| Region {REGION} primacy: health-based violations at active syste
 for s in STATUSES:
     rec.append(f"| {s} | {D9['active_health_based_by_status'][s]} | {R(CREC[(REGION, 'active systems', s)])} |")
 rec += ['', f"- EPA's per-system population estimates added up over the {D9['active']} active Region {REGION} systems come to {n(D9['active_population_estimates_summed'])}; this is a sum of estimates. {D('systems')}",
+        '', f"## Federal orders at the systems named in report 02 (EPA's federal case file of {CASES_AS_OF})", '',
+        f"_EPA's federal cases are in a separate file from its drinking water file. A case is tied to a system by EPA's facility ID, taken from EPA's water system search dated {SEARCH_AS_OF}, never by name. {D('cases')} {D('search_ids')}_", '',
+        f"| What | Value | How counted | Source {D('cases')} |", '|---|---|---|---|',
+        f"| Systems looked up | {len(OPEN_BEGAN)} | every active system with an Unaddressed health-based violation; all have an EPA facility ID | {D('search_ids')} |",
+        f"| Systems with a formal order | {len(ORDERS)} | {n_order(True)} under {ST['name']} primacy and {n_order(False)} under EPA Region {REGION} primacy | {D('case_facilities')} |",
+        f"| Orders | {len(order_cases)} | cases of type Administrative - Formal with a Final Order Issued date; one order names {max(sum(1 for x in pairs if x[2] == c) for c in order_cases)} of these systems | {D('cases')} {D('case_milestones')} |",
+        f"| System and order pairs dated before every violation listed at that system | {T['D11']['pairs_dated_before_every_listed_violation_began']} of {len(pairs)} | final order date against the earliest period begin date listed | {D('case_milestones')} {D('violations')} |",
+        f"| Pairs that EPA's drinking water file also holds | {T['D11']['pairs_also_in_the_drinking_water_file']} of {len(pairs)} | a formal action of the same date at the same system, on any violation | {D('violations')} |",
+        *[f"- EPA gives {SYS[p]['PWS_NAME']} ({p}) a facility ID that {ID_USES[FACILITY_ID[p]]} water systems share, so a case tied to that ID could concern either one. "
+          f"{sum(1 for d_, _ in ORDERS[p] if d_ in FORMAL_AT[p])} of its {len(ORDERS[p])} orders are also in the drinking water file, on the same date, under this system's own ID. {D('search_ids')} {D('violations')}"
+          for p in sorted(ORDERS) if ID_USES[FACILITY_ID[p]] > 1],
         '', "## EPA's words for the codes used in report 02", '', f"| Code list | Code | EPA's words | Source {D('codes')} |", '|---|---|---|---|']
 for c in sorted({v['RULE_CODE'] for g in (U_ST, A_ST, U_RG, A_RG) for v in g.values()}):
     rec.append(f"| Rule | {c} | {CODES['RULE_CODE'][c]} | {D('codes')} |")
@@ -782,7 +893,9 @@ for d_ in sorted(b.documents, key=lambda x: x['file_name']):
     rec.append(f"- {d_['file_name']}: {d_['doc_type']}; {d_['source_party']}; {d_['release']}; {d_['source_url']}; {size:,} bytes; sha256 {d_['doc_id']} [D:{S(d_['doc_id'])}]")
 z = manifest_in['sources']
 rec += ['', f"- The two EPA zips the state's rows were cut from: npdes_downloads.zip, {z['npdes_downloads.zip']['bytes']:,} bytes, sha256 {z['npdes_downloads.zip']['sha256']}; SDWA_latest_downloads.zip, {z['SDWA_latest_downloads.zip']['bytes']:,} bytes, "
-        f"sha256 {z['SDWA_latest_downloads.zip']['sha256']}. They are too large to carry; the record of the cut lists rows read and rows kept for each file. {D('extract')}"]
+        f"sha256 {z['SDWA_latest_downloads.zip']['sha256']}. They are too large to carry; the record of the cut lists rows read and rows kept for each file. {D('extract')}",
+        f"- The two EPA zips the federal case rows and facility IDs were cut from: case_downloads.zip, {cases_in['sources']['case_downloads.zip']['bytes']:,} bytes, sha256 {cases_in['sources']['case_downloads.zip']['sha256']}; SDWA_system_search_download.zip, "
+        f"{cases_in['sources']['SDWA_system_search_download.zip']['bytes']:,} bytes, sha256 {cases_in['sources']['SDWA_system_search_download.zip']['sha256']}. {D('case_extract')}"]
 
 # report 02 ---------------------------------------------------------------------------------------------------
 fx = {f['finding_id']: f for f in b.findings}
@@ -876,9 +989,22 @@ def violation_table(k, g, cite=None):
     return out
 
 
+def order_table(k, prim):
+    """The federal orders at a finding's systems, one row per system and order, with EPA's own words on what each was about."""
+    out = ['', "### Federal orders at these systems, from EPA's separate case file", '',
+           f"_Looked up for the {sum(1 for p in OPEN_BEGAN if (SYS[p]['PRIMACY_AGENCY_CODE'] == STATE) == prim)} systems above with an Unaddressed violation. Every order below is dated before those violations began. The words on each order are EPA's, from its case summary. {D('cases')} {D('case_milestones')} {F(k)}_", '',
+           f"| System ID | Name as EPA prints it | EPA case number | Final order date | EPA's case status | EPA's words on the order | Violations listed here began | Formal action of that date in the drinking water file | Record {F(k)} |", '|---|---|---|---|---|---|---|---|---|']
+    for p in sorted(ORDERS):
+        if (SYS[p]['PRIMACY_AGENCY_CODE'] == STATE) == prim:
+            for d_, c in ORDERS[p]:
+                words = ' '.join(f'"{w}" [Q:{S(q)}]' for w, q in zip(ORDER_WORDS[CASE[c]['CASE_NUMBER']], OQ[c]))
+                out.append(f"| {p} | {SYS[p]['PWS_NAME']} | {CASE[c]['CASE_NUMBER']} | {d_.isoformat()} | {CASE[c]['ACTIVITY_STATUS_DESC']} | {words} | from {min(OPEN_BEGAN[p]).isoformat()} | {yes_no(d_ in FORMAL_AT[p])} | {R(OREC[(p, c)])} {F(k)} |")
+    return out
+
+
 per = lambda g: collections.Counter(k[0] for k in g)
 fin += head('F05') + ['', '### The systems, as EPA lists them', ''] + system_table('F05', U_ST_T['system_ids'], per(U_ST)) + ['', '### The violations marked Unaddressed, as EPA records them', ''] + violation_table('F05', U_ST)
-fin += ['', f"- EPA's per-system population estimates for these {U_ST_T['systems']} systems add up to {n(U_ST_T['population_estimates_summed'])}; a sum of estimates. {D('systems')} {F('F05')}"] + tail('F05')
+fin += ['', f"- EPA's per-system population estimates for these {U_ST_T['systems']} systems add up to {n(U_ST_T['population_estimates_summed'])}; a sum of estimates. {D('systems')} {F('F05')}"] + order_table('F05', True) + tail('F05')
 fin += head('F06') + ['', '### The systems, as EPA lists them', ''] + system_table('F06', A_ST_T['system_ids'], per(A_ST)) + ['', '### The violations marked Addressed, as EPA records them', ''] + violation_table('F06', A_ST)
 fin += ['', f"- EPA's per-system population estimates for these {A_ST_T['systems']} systems add up to {n(A_ST_T['population_estimates_summed'])}; a sum of estimates. {D('systems')} {F('F06')}",
         f"- EPA's file sorts enforcement actions into Formal, Informal and Resolving; the category printed beside each action is EPA's. {D('dict_sdwa')} {F('F06')}"] + tail('F06')
@@ -894,6 +1020,7 @@ fin += ['', f"- EPA's per-system population estimates for these {U_RG_T['systems
         f"- By the year the period began: {', '.join(y + ': ' + str(c) for y, c in U_RG_T['by_period_begin_year'].items())}. {D('violations')} {F('F08')}",
         '', '### The one violation marked Addressed', ''] + violation_table('F08', A_RG, cite=D('violations'))
 fin += [f"- It is at {A_RG_SYS[0]['pwsid']}, {A_RG_SYS[0]['name']} (EPA owner type {owner(A_RG_SYS[0]['pwsid'])}; EPA's population estimate {n(A_RG_SYS[0]['population_estimate'])}). {R(SREC[A_RG_SYS[0]['pwsid']])} {D('violations')}"] if len(A_RG_SYS) == 1 else []
+fin += order_table('F08', False)
 fin += tail('F08')
 
 # report 03 ---------------------------------------------------------------------------------------------------
@@ -910,15 +1037,18 @@ gap += [f"- Public-notice violations: {U_RG_T['with_linked_public_notice_violati
         '', '## Conflicts between documents', '',
         f"- EPA's two descriptions of water system owner type N differ in wording: the download summary says 'Native American' and the code file says '{OWNER['N']}'. Both are printed; neither is corrected. {D('dict_sdwa')} {D('codes')}",
         f"- EPA's backlog reports for {BACKLOG_AS_OF} and EPA's permit file of {AS_OF} give different counts. They are two dates of one system, printed side by side, and are not treated as a conflict or as movement over time. {D('backlog_state')} {D('permits')} {F('F04')}",
+        f"- EPA's federal case file and its drinking water file do not hold the same orders: {len(pairs) - T['D11']['pairs_also_in_the_drinking_water_file']} of the {len(pairs)} system and order pairs in report 02 have no formal action of that date at that system in the drinking water file. "
+        f"Both files are EPA's; neither is corrected and no reason is offered. {D('cases')} {D('violations')} {F('F05')} {F('F08')}",
         f"- No other conflict between two documents is recorded. {D('permits')} {D('systems')}"]
 
 # report 04 ---------------------------------------------------------------------------------------------------
 pk = ['# Report 04: findings packet', '', '## How to check this yourself', '',
-      f"- Every source is listed in report 01 with its address and sha256. The same {len(DOCS)} files are fingerprinted in pinned_inputs_sha256.txt in the key folder, and EPA's two zips in source_zips_sha256.txt. {D('extract')}",
-      f"- The answer key ({STATE}_EPA_WATER_KEY, version 0.3) and its recount were committed before this builder was written. The recount reads the same files with its own code. {D('permits')} {D('systems')}",
+      f"- Every source is listed in report 01 with its address and sha256. The same {len(DOCS)} files are fingerprinted in pinned_inputs_sha256.txt in the key folder, and EPA's four zips in source_zips_sha256.txt. {D('extract')} {D('case_extract')}",
+      f"- The answer key ({STATE}_EPA_WATER_KEY, version 0.4) and its recount were committed before this builder was changed to match them. The recount reads the same files with its own code. {D('permits')} {D('systems')}",
       f"- A permit: look up its number in ICIS_PERMITS, take the row with VERSION_NMBR 0, and read PERMIT_STATUS_CODE and EXPIRATION_DATE. Its facility row is the ICIS_FACILITIES row with the same number. {D('permits')} {D('facilities')}",
       f"- A water system: look up its PWSID in SDWA_PUB_WATER_SYSTEMS and read PRIMACY_AGENCY_CODE. A violation is one distinct (PWSID, VIOLATION_ID) in SDWA_VIOLATIONS_ENFORCEMENT; its linked actions are the other columns of its rows. {D('systems')} {D('violations')}",
       f"- Each law quote and each EPA definition names its place and was found word for word in the pinned text. {D('cfr_122_6')} {D('usc_300g3')} {D('dict_sdwa')} {D('dict_npdes')}",
+      f"- A federal order: take the system's REGISTRY_ID from SDWA_SYSTEM_SEARCH, find it in CASE_FACILITIES, and read the case by its number in CASE_ENFORCEMENTS and its Final Order Issued date in CASE_MILESTONES. {D('search_ids')} {D('cases')}",
       f"- EPA's backlog figures are one table row each in EPA's three reports. {D('backlog_state')} {D('backlog_epa')} {D('backlog_tribal')}",
       '', '## Each finding and its records', '']
 for k in ORDER:
@@ -941,19 +1071,20 @@ parts = sp.slice_parts(NAME, len(IND), REG_UNIT, b.records, b.findings, b.quotes
                        domain='environment_water', jurisdiction=STATE,
                        extra_index={'as_of': {'permits': AS_OF, 'drinking_water': ST['quarter']},
                                     'ownership_note': 'This lane has no ownership spine: EPA\'s permit and water system files carry no owner ID. The ownership entry is empty by design.',
-                                    'spine_note': "epa_registry joins on EPA's Facility Registry Service ID (FACILITY_UIN) from each individual permit's facility row. Water systems are not on a spine: "
-                                                  "no official ID in these files joins a water system to a permit. Their records are in data/records.json.",
+                                    'spine_note': "epa_registry joins on EPA's Facility Registry Service ID (FACILITY_UIN) from each individual permit's facility row. Water systems are not on a spine in this version: "
+                                                  "EPA's water system search gives them the same kind of ID, and that join is left for a later version. Their records are in data/records.json.",
                                     'separate_subjects': 'Permits and water systems have different as-of dates and are never added together.'})
 
 reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
 res = b.write(OUT, reports, {
-    'key': f'{STATE}_EPA_WATER_KEY_v0.3.json',
+    'key': f'{STATE}_EPA_WATER_KEY_v0.4.json',
     'finding_ids': FID, 'gap_ids': G,
-    'as_of': {'permits': AS_OF, 'drinking_water': ST['quarter'], 'note': 'The two subjects have different as-of dates. No figure combines them.'},
+    'as_of': {'permits': AS_OF, 'drinking_water': ST['quarter'], 'federal_cases': CASES_AS_OF, 'note': 'The two subjects have different as-of dates. No figure combines them.'},
     'decided': ["Alexander, 2026-12-21 10:06 UTC (decision card): the first EPA set leads with water: discharge permits and drinking water.",
                 "Alexander, 2026-12-21 08:59 UTC: only the Recognition cards wait for tribal council approval; the rest of the tribal material stays in public view.",
                 "Alexander, 2026-12-21 09:13 UTC: names an official record prints for system-side people and bodies are not hidden.",
-                "Alexander, 2026-12-21 11:49 UTC (decision card): the Region 10 water systems that carry Unaddressed violations are named, the same as state systems."],
+                "Alexander, 2026-12-21 11:49 UTC (decision card): the Region 10 water systems that carry Unaddressed violations are named, the same as state systems.",
+                "Alexander, 2026-12-22 12:19 UTC (decision card): the sentence about formal action is corrected and the federal orders at the named systems are shown."],
     'visibility_rule': "public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on more than one official record, so both editions print the same pages. "
                        "Permits and water systems EPA marks as tribal are listed like every other.",
     'privacy': {'contact_fields_never_read': NEVER_READ, 'contact_names': "ORG_NAME and ADMIN_NAME are carried as EPA's file prints them (the names rule); lane choice on the rest, Alexander's to change"},

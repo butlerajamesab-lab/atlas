@@ -192,9 +192,9 @@ pre { font-size: 7.8pt; background: #f6f8fa; border: 1px solid #c9d1da; padding:
 P3, P4, P5, P7, D2, D4, D9 = T['P03'], T['P04'], T['P05'], T['P07'], T['D02'], T['D04'], T['D09']
 D4A, U, A, UR = D4['health_based_on_active_systems_by_status'], T['D05'], T['D06'], D9['unaddressed_health_based_active']
 SCOPE_WORDS = man['scope']['what']
-what = (f"This is a collection of public records about water in {TITLE.split(':')[0]}, drawn from two files the U.S. Environmental Protection Agency publishes. One is EPA's record of "
+what = (f"This is a collection of public records about water in {TITLE.split(':')[0]}, drawn from files the U.S. Environmental Protection Agency publishes. One is EPA's record of "
         "discharge permits: the permits that let a city sewage plant, a mill or a federal facility release treated water, each issued for at most five years. The other is "
-        "EPA's record of public drinking water systems and the violations logged against them. The two files have different dates and are kept apart on every page. "
+        "EPA's record of public drinking water systems and the violations logged against them. The two files have different dates and are kept apart on every page. A third, EPA's file of federal enforcement cases, was read only for orders at the water systems named here. "
         "EPA's files are the national copy: the state's own permit and drinking water systems were not read, and the record says so wherever that matters. "
         "A continued permit remains in effect and enforceable; these rows are a record of how long the terms have stood, not breaches. "
         "Every fact points back to its file. Nothing here is an opinion, and lists are in ID order, never by size.")
@@ -206,7 +206,9 @@ short = [
     f"Under state oversight, {U['violations']} health-based drinking water violations at {U['systems']} active systems are marked Unaddressed and {A['violations']} at {A['systems']} systems are marked Addressed (D05, D06).",
     f"{D4A['Archived']:,} health-based violations at active systems are marked Archived (D04, D07).",
     f"Under EPA Region {man['epa_region']}'s own oversight, {UR['violations']} health-based violations at {UR['systems']} of {D9['active']} active systems are marked Unaddressed; "
-    f"EPA's file links a formal enforcement action to {UR['with_formal_enforcement']} of them (D09)."]
+    f"EPA's drinking water file links a formal enforcement action to {UR['with_formal_enforcement']} of them (D09).",
+    f"EPA's separate federal case file holds formal orders at {T['D11']['systems_with_an_order']} of the {T['D11']['systems_checked']} systems with an Unaddressed violation, {T['D11']['state_primacy_systems_with_an_order']} under state oversight and "
+    f"{T['D11']['region_10_systems_with_an_order']} under EPA's. Every one is dated before the violations listed began (D11)."]
 tribal = ("<p class='edition'><b>Listed as EPA's file names them.</b> Permits and water systems that EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them "
           "(Alexander, 2026-12-21: only the Recognition cards wait for a tribal council; the rest of the tribal material stays in public view). "
           "The duty shown beside them is the regulator's: EPA Region " + man['epa_region'] + " issues those permits and is the primacy agency for those water systems.</p>")
@@ -222,7 +224,7 @@ cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view 
          f"<div class='ctitle'>{html.escape(TITLE)}</div><p class='sub'>{ED}</p><table class='covermeta'>"
          f"<tr><th>Scope</th><td>{html.escape(SCOPE_WORDS)}</td></tr>"
          f"<tr><th>Data as of</th><td><b>Discharge permits: {AS_OF}</b> (the date of EPA's ICIS-NPDES file). <b>Drinking water: {QW}</b> (EPA's SDWIS file, {QUARTER}). "
-         "The two dates are different, and no figure combines them. EPA's files are the national copy; the state's own systems were not read. "
+         f"The two dates are different, and no figure combines them. <b>Federal cases: {man['as_of']['federal_cases']}</b> (EPA's ICIS case file), read only for orders at the water systems named. EPA's files are the national copy; the state's own systems were not read. "
          "Each source is listed in report 01 with its address and fingerprint.</td></tr>"
          f"<tr><th>This view made</th><td>{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}</td></tr>"
          f"<tr><th>Edition</th><td>{ED}</td></tr><tr><th>Seal</th><td class='mono'>{seal}</td></tr>"
@@ -243,7 +245,7 @@ how = ("# How to read this, and how to check it\n\n"
        f"- Two subjects, two dates. Permit figures are as of {AS_OF}. Drinking water figures are for {QW}. They are never added together.\n"
        "- \"In force\" means EPA's status is Effective or Administratively Continued. \"Continued\" means Administratively Continued: the permit is past the end date printed on it and stays in effect and enforceable while its renewal is pending.\n"
        "- \"Whole years past\" counts full years from the permit's end date to the date of EPA's file.\n"
-       "- Resolved, Archived, Addressed and Unaddressed are EPA's four status words for a drinking water violation. Each is quoted from EPA's own definition where it is used. Unaddressed is EPA's status word: not Resolved or Archived, and not addressed by formal enforcement. It does not say that nothing was done, only that EPA's record holds no formal action.\n"
+       "- Resolved, Archived, Addressed and Unaddressed are EPA's four status words for a drinking water violation. Each is quoted from EPA's own definition where it is used. Unaddressed is EPA's status word: not Resolved or Archived, and not addressed by formal enforcement. It does not say that nothing was done, only that EPA's drinking water file links no formal action to these violations. EPA keeps its federal cases in a separate file; the formal orders it holds at the systems named here are listed beside them.\n"
        "- A violation is one distinct pair of system ID and violation ID. EPA's file repeats a violation once for each enforcement action linked to it, so file rows are not violations.\n"
        "- A water system is counted under the agency EPA names as its primacy agency. The mailing address in a system's row is never used to place it.\n"
        "- A population figure is EPA's estimate for one system. Where estimates are added up, the page says so; the sum is not a count of people affected.\n"
@@ -259,6 +261,7 @@ parts.append("<h2>To recount the answer key from the same public files</h2>"
 for r in ('01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md'):
     parts.append(md(report(r)))
 
+css += '\nh2,h3{break-after:avoid;page-break-after:avoid} h3+p,h3+p em{break-after:avoid;page-break-after:avoid} tr{break-inside:avoid}'
 doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(TITLE)}</title><style>{css}</style></head><body>' + '\n'.join(parts) + '</body></html>'
 hp = OUT[:-4] + '.html'
 open(hp, 'w', encoding='utf-8').write(doc)
