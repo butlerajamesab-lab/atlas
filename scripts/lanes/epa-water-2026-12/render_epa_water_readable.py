@@ -26,7 +26,8 @@ ADMIN = {'Q': {q['quote_id'] for q in quotes if q.get('visibility') == 'admin'},
          'R': {r['record_id'] for r in spine if r.get('visibility') == 'admin'}}
 T = {t['id']: t['value'] for t in man['totals']}
 STATE, AS_OF, QUARTER = man['scope']['state'], man['as_of']['permits'], man['as_of']['drinking_water']
-QW = f'{QUARTER[:4]} {dict(Q1="first", Q2="second", Q3="third", Q4="fourth")[QUARTER[4:]]} quarter'
+QW = f'fiscal {QUARTER[:4]} {dict(Q1="first", Q2="second", Q3="third", Q4="fourth")[QUARTER[4:]]} quarter'
+MONTHS = man['quarter_months']
 synopsis_md = open(os.path.join(B, 'report', '00-synopsis.md'), encoding='utf-8').read()
 TITLE = synopsis_md.splitlines()[0][2:].strip()
 ED = 'Public edition' if EDITION == 'public' else 'Admin edition'
@@ -198,6 +199,7 @@ what = (f"This is a collection of public records about water in {TITLE.split(':'
         "EPA's record of public drinking water systems and the violations logged against them. The two files have different dates and are kept apart on every page. A third, EPA's file of federal enforcement cases, was read only for orders at the water systems named here. "
         "EPA's files are the national copy: the state's own permit and drinking water systems were not read, and the record says so wherever that matters. "
         "A continued permit remains in effect and enforceable; these rows are a record of how long the terms have stood, not breaches. "
+        "It also shows when EPA's files record a visit, a formal enforcement action or a sanitary survey. A blank in EPA's file is not proof that nobody went: it means EPA's file records none. "
         "Every fact points back to its file. Nothing here is an opinion, and lists are in ID order, never by size.")
 short = [
     f"{P3['continued']} of the {P3['in_force']} individual discharge permits in force are running past their end date ({P3['continued_share_pct']}%), {P5['by_issuer_code'][man['issuer_codes']['state']]} issued by the state and "
@@ -211,7 +213,10 @@ short = [
     f"EPA leaves the state blank for some systems it runs. {T['D12']['by_activity']['A']} more active ones are tied to the state another way, {T['D12']['tied_by_tribe_code']['active']} by EPA's tribe code and {T['D12']['tied_by_id_number_only']['active']} by ID number only; "
     f"{len(T['D12']['active_unaddressed'])} of those tied by tribe code each have a health-based violation marked Unaddressed. They are shown apart and never added to the {D9['systems']} (D12).",
     f"EPA's separate federal case file holds formal orders at {T['D11']['systems_with_an_order']} of the {T['D11']['systems_checked']} systems with an Unaddressed violation that EPA lists under the state, {T['D11']['state_primacy_systems_with_an_order']} under state oversight and "
-    f"{T['D11']['region_10_systems_with_an_order']} under EPA's. Every one is dated before the violations listed began (D11)."]
+    f"{T['D11']['region_10_systems_with_an_order']} under EPA's. Every one is dated before the violations listed began (D11).",
+    f"EPA's file records a visit in the last year at {T['P11']['majors']['visited_in_last_year']} of the {T['P11']['majors']['permits']} major permits in force, and in the last two years at {T['P11']['majors']['visited_in_last_2_years']} (P11).",
+    f"Since the end date printed on them, {T['P11']['continued']['visited_since_end_date']} of the {T['P11']['continued']['permits']} continued permits have a visit on record, {T['P12']['continued_with_an_action_since_end_date']} have a formal enforcement action, and {T['P12']['continued_with_neither']} have neither (P11, P12).",
+    f"EPA's file records a complete sanitary survey in five years at {T['D13']['state_active']['CWS']['in_five_years']:,} of the {T['D13']['state_active']['CWS']['systems']:,} active community water systems under state oversight, and in three years at {T['D13']['state_active']['CWS']['in_three_years']:,} (D13)."]
 tribal = ("<p class='edition'><b>Listed as EPA's file names them.</b> Permits and water systems that EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them "
           "(Alexander, 2026-12-21: only the Recognition cards wait for a tribal council; the rest of the tribal material stays in public view). "
           "The duty shown beside them is the regulator's: EPA Region " + man['epa_region'] + " issues those permits and is the primacy agency for those water systems.</p>")
@@ -226,7 +231,7 @@ gap_names = ''.join(f"<li>{html.escape(g['required_item'])}</li>" for g in sorte
 cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
          f"<div class='ctitle'>{html.escape(TITLE)}</div><p class='sub'>{ED}</p><table class='covermeta'>"
          f"<tr><th>Scope</th><td>{html.escape(SCOPE_WORDS)}</td></tr>"
-         f"<tr><th>Data as of</th><td><b>Discharge permits: {AS_OF}</b> (the date of EPA's ICIS-NPDES file). <b>Drinking water: {QW}</b> (EPA's SDWIS file, {QUARTER}). "
+         f"<tr><th>Data as of</th><td><b>Discharge permits: {AS_OF}</b> (the date of EPA's ICIS-NPDES file). <b>Drinking water: {QW}</b> (EPA's SDWIS file, {QUARTER}). EPA names its quarters by fiscal year, so that is {MONTHS}. "
          f"The two dates are different, and no figure combines them. <b>Federal cases: {man['as_of']['federal_cases']}</b> (EPA's ICIS case file), read only for orders at the water systems named. EPA's files are the national copy; the state's own systems were not read. "
          "Each source is listed in report 01 with its address and fingerprint.</td></tr>"
          f"<tr><th>This view made</th><td>{datetime.datetime.now(datetime.timezone.utc).date().isoformat()}</td></tr>"
@@ -245,13 +250,15 @@ parts.append('<div class="synopsispage">' + md(report('00-synopsis.md', strip_co
              "comes from the reports that follow.</p></div>")
 how = ("# How to read this, and how to check it\n\n"
        "- Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The first 12 characters of an ID are printed; the full ID is in the bundle's data files.\n"
-       f"- Two subjects, two dates. Permit figures are as of {AS_OF}. Drinking water figures are for {QW}. They are never added together.\n"
+       f"- Two subjects, two dates. Permit figures are as of {AS_OF}. Drinking water figures are for {QW}, which is {MONTHS}. They are never added together.\n"
        "- \"In force\" means EPA's status is Effective or Administratively Continued. \"Continued\" means Administratively Continued: the permit is past the end date printed on it and stays in effect and enforceable while its renewal is pending.\n"
        "- \"Whole years past\" counts full years from the permit's end date to the date of EPA's file.\n"
        "- Resolved, Archived, Addressed and Unaddressed are EPA's four status words for a drinking water violation. Each is quoted from EPA's own definition where it is used. Unaddressed is EPA's status word: not Resolved or Archived, and not addressed by formal enforcement. It does not say that nothing was done, only that EPA's drinking water file links no formal action to these violations. EPA keeps its federal cases in a separate file; the formal orders it holds at the systems named here are listed beside them.\n"
        "- A violation is one distinct pair of system ID and violation ID. EPA's file repeats a violation once for each enforcement action linked to it, so file rows are not violations.\n"
        "- A water system is counted under the agency EPA names as its primacy agency. The mailing address in a system's row is never used to place it.\n"
        "- EPA leaves the state blank for some systems it runs directly. The ones tied to the state by EPA's tribe code, or only by the pattern of their ID number, have a finding of their own and each says which. They are never added to the systems EPA lists as serving the state.\n"
+       "- A visit is any inspection row in EPA's permit file except visits to industrial users. A sanitary survey is a site visit EPA codes as a complete survey. 'None recorded' means EPA's file records none; it does not mean nobody went.\n"
+       "- A penalty is counted once for each enforcement action. Federal and state amounts are printed apart and never added together.\n"
        "- A population figure is EPA's estimate for one system. Where estimates are added up, the page says so; the sum is not a count of people affected.\n"
        "- \"found\" means the finding was computed from the files and checked. Every finding here is a documented anomaly: records set side by side, with no rule claimed to be broken.\n"
        "- Lists are in permit number or system ID order, never by size.\n")

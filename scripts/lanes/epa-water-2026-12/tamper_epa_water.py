@@ -13,6 +13,8 @@ import concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys
 GRADER, KEY, BUNDLE, PUB, ADM, INPUTS, WORK, OUT = sys.argv[1:9]
 WORKERS = int(sys.argv[9]) if len(sys.argv) > 9 else 4
 ORDER = 'epa_federal_formal_order_at_water_system'
+VISITS, ACTIONS, SURVEYS = 'epa_icis_npdes_permit_visits', 'epa_icis_npdes_permit_formal_actions', 'epa_sdwis_complete_sanitary_surveys'
+F10, F11, F12 = "## EPA's file records a visit in the last year", "## What EPA's file shows after the end date", "## EPA's file records no complete sanitary survey"
 SYSTEM, VIOLATION = 'epa_sdwis_public_water_system', 'epa_sdwis_health_based_violation_open_status'
 
 
@@ -168,6 +170,68 @@ def gap_out(w):
     jedit(w, 'gaps.json', lambda v: [g for g in v if 'federal orders themselves' not in g['required_item']])
 
 
+def entry(stream, column, change, **want):
+    """Change the list held in one column of the first record that has something in it."""
+    def f(v):
+        for r in rows(v, stream, **want):
+            c = next((c for c in r['fields'] if c.startswith(column)), None)
+            if c and r['fields'][c]:
+                change(r['fields'][c])
+                return
+        raise AssertionError('no record has anything in ' + column)
+    return lambda w: jedit(w, 'records.json', f)
+
+
+def first_penalty(xs):
+    xs[0][6] = '1.00'
+
+
+def page_row(section, start, old=None, new=None):
+    """Leave one row out of a table in report 02, or change words in it."""
+    def f(w):
+        t = open(os.path.join(w, 'bundle/report/02-findings.md'), encoding='utf-8').read()
+        at = t.index(section, t.index('## How each label'))
+        row = next(l for l in t[at:].split('\n') if l.startswith(start))
+        new_row = '' if old is None else row.replace(old, new) + '\n'
+        assert new_row != row + '\n', 'the alteration changed nothing'
+        report(w, t[at:t.index(row, at)] + row + '\n', t[at:t.index(row, at)] + new_row)
+    return f
+
+
+def cover_blank_out(w):
+    p = os.path.join(w, 'public.html')
+    t = open(p, encoding='utf-8').read()
+    t2 = re.sub(r'A blank in EPA(&#x27;|\')s file is not proof that nobody went', 'Some entries are blank', t)
+    assert t2 != t, 'the alteration changed nothing'
+    open(p, 'w', encoding='utf-8').write(t2)
+
+
+def wrong_source(w):
+    def f(v):
+        rows(v, ACTIONS)[0]['doc_id'] = rows(v, VISITS)[0]['doc_id']
+    jedit(w, 'records.json', f)
+
+
+def wrong_pointer(w):
+    v = json.load(open(os.path.join(w, 'bundle/data/records.json'), encoding='utf-8'))
+    a, x = (rows(v, s, NPDES_ID='WA0000361')[0]['record_id'][:12] for s in (ACTIONS, VISITS))
+    report(w, f'[R:{a}]', f'[R:{x}]')
+
+
+def total_set(total_id, path, value):
+    def f(w):
+        p = os.path.join(w, 'bundle', 'manifest.json')
+        m = json.load(open(p, encoding='utf-8'))
+        d = next(t for t in m['totals'] if t['id'] == total_id)['value']
+        for k in path[:-1]:
+            d = d[k]
+        assert d[path[-1]] != value
+        d[path[-1]] = value
+        json.dump(m, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+        reseal(w)
+    return f
+
+
 def unsealed(w):
     jedit(w, 'gaps.json', lambda v: v[1:], seal=False)
 
@@ -220,6 +284,32 @@ TESTS = [
     ('43', 'a system tied by ID number only is said to be in Washington', lambda w: say(w, 'North Bonneville TFAS is a water system in Washington.'), 'trap X23'),
     ('44', "EPA's caution about Indian country data is left out of the public edition", lambda w: tedit(w, 'public.html', 'EPA makes no claims regarding the accuracy or precision of data concerning Indian country locations', 'EPA publishes data concerning Indian country locations'), 'EPA definition Indian country data caveat: printed'),
     ('45', "an inactive system is dropped from report 01's list", lambda w: list_row_out(w), 'unlisted: every one is in report 01'),
+    ('46', "a visit's date is moved by a year in its record", entry(VISITS, 'Visits (', lambda xs: xs[0].__setitem__(0, '01/01/2026')), "visits: each record holds exactly the visits"),
+    ('47', 'one visit is left out of a record', entry(VISITS, 'Visits (', lambda xs: xs.pop()), "visits: each record holds exactly the visits"),
+    ('48', "a penalty's amount is changed in its record", entry(ACTIONS, 'Formal Enforcement Actions (', first_penalty), 'formal actions: each record holds exactly the actions'),
+    ('49', "a permit's record of visits is left out", lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == VISITS and r['fields']['NPDES_ID'] == 'WA0001091')]), 'visits: one record per permit in force'),
+    ('50', 'a survey date EPA does not record is added at Cornerstone Estates', entry(SURVEYS, 'Complete Sanitary Surveys', lambda xs: xs.append('2025-06-01'), PWSID='WA5300133'), 'surveys: each record holds exactly the complete surveys'),
+    ('51', "a system's survey record is left out", lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == SURVEYS and r['fields']['PWSID'] == 'WA5300346')]), 'surveys: one record per active system'),
+    ('52', 'the Port of Bellingham is left off the page of major permits', page_row(F10, '| WA0001091 |'), "visits: F10's page prints every major permit"),
+    ('53', 'the latest visit at one major permit is changed on the page only', page_row(F10, '| WA0000124 |', '2025-08-07', '2026-08-07'), "visits: F10's page prints every major permit"),
+    ('54', 'a continued permit with no visit since its end date is left off the page', page_row(F11, '| WA0001198 |'), "visits: F11's page prints every continued permit"),
+    ('55', "a formal action's amount is changed on the page only", page_row(F11, '| WA0000361 | Safe Coast Seafoods Washington | 2011-06-30 | 2022-01-31', '$69,348', '$6,934'), "formal actions: F11's page prints every action"),
+    ('56', 'a community system with no survey in five years is left off the page', page_row(F12, '| WA5300346 |'), "surveys: F12's page prints every community system"),
+    ('57', 'the two-year count of major permits is changed in the totals', total_set('P11', ['majors', 'visited_in_last_2_years'], 64), 'total P11'),
+    ('58', 'the five-year survey count is changed in the totals', total_set('D13', ['state_active', 'CWS', 'in_five_years'], 2106), 'total D13'),
+    ('59', 'a blank in the file is worded as never inspected', lambda w: say(w, 'The other permits were never inspected.'), 'trap X24'),
+    ('60', 'the 204 systems are called overdue', lambda w: say(w, 'The 204 water systems are overdue for a survey.'), 'trap X24'),
+    ('61', 'federal and state penalties are added together', lambda w: say(w, 'Penalties at these permits come to $8,070,058.03.'), 'trap X25'),
+    ('62', 'visits to industrial users are counted as visits to the permit holder', lambda w: say(w, "EPA's file records a visit in the last year at 44 of the 92 major permits."), 'trap X26'),
+    ('63', "an inspector's comment is carried in a survey record", lambda w: jedit(w, 'records.json', lambda v: rows(v, SURVEYS)[0]['fields'].update({'VISIT_COMMENTS': 'Spoke with the owner.'})), 'trap X27'),
+    ('64', 'the survey counts are taken from the wrong end of the quarter', lambda w: say(w, 'A complete sanitary survey is on record in five years at 1,980 systems.'), 'trap X28'),
+    ('65', 'a visit is said to have settled a violation', lambda w: say(w, 'The survey resolved the violation at this system.'), 'trap X29'),
+    ('66', 'an end date is said to have prompted a visit', lambda w: say(w, 'The end date of the permit prompted a visit.'), 'trap X29'),
+    ('67', "the gap that Ecology's own permit system was not read is left out", lambda w: jedit(w, 'gaps.json', lambda v: [g for g in v if '(PARIS) was not read' not in g['required_item']]), 'gap G'),
+    ('68', "EPA's fiscal quarter is printed as a calendar quarter", lambda w: tedit(w, 'public.html', 'fiscal 2026 third quarter', '2026 third quarter'), 'no page prints the quarter without saying it is fiscal'),
+    ('69', 'the sentence that a blank is not proof is taken off the cover', cover_blank_out, 'cover: a blank in EPA'),
+    ('70', "a permit's record of formal actions names the inspection file as its source", wrong_source, 'formal actions: each record names the file'),
+    ('71', "a formal action's row on the page points to the record of visits", wrong_pointer, "F11's page: each row points to the record"),
     ('28', 'a file is changed and the seal is not', unsealed, 'sealed: every listed file matches'),
 ]
 

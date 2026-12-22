@@ -1,4 +1,15 @@
-# Washington EPA water answer key (v0.5, supersedes v0.4 and earlier)
+# Washington EPA water answer key (v0.6, supersedes v0.5 and earlier)
+
+**Added in v0.6 (2026-12-22).** Permit visits (total P11, finding F10), formal enforcement under the permits (P12, F11)
+and complete sanitary surveys (D13, F12), cut by `extract_oversight_inputs_v1.py` from the same two EPA zips. Every v0.5
+total is unchanged. A blank in EPA's file is printed as none recorded, never as none done. Inspectors' comments are left
+out at the cut, so they are not in any input, key or packet.
+
+**Two wordings corrected in v0.6; no earlier count changes.** (1) EPA's 2026Q3 is a FISCAL quarter, April to June 2026.
+Earlier versions printed "2026 third quarter" without saying so. The first counts in the plan of 2026-12-22 measured
+surveys back from September 30 and gave 1,053 and 1,980 community systems; from June 30 the counts are 1,191 (three
+years) and 2,105 (five years) of 2,309. (2) Version 2 of the packet says EPA's dictionary has no description of
+AGENCY_TYPE_CODE. It has one (ST6 State, EP6 U.S. EPA), and it matches the reading used.
 
 **Correction in v0.5 (2026-12-22).** v0.4 found the water systems EPA runs directly by the state EPA lists them as
 serving. EPA leaves that field blank on some systems, so they were missed. 50 more systems under Region 10 are tied to
@@ -22,6 +33,9 @@ follows with the same extract and recount, which already take the state as an ar
 
 ## Decided
 
+- 2026-12-22 18:05 UTC, Alexander (decision card, this lane): "Yes, all three, Washington first." Inspections,
+  enforcement and water system surveys are added, key first; he sees Washington before any other state; inspectors'
+  free-text comments stay out.
 - 2026-12-21 10:06 UTC, Alexander (decision card): the first EPA set leads with water, meaning discharge
   permits and drinking water.
 - 2026-12-21 08:59 UTC, Alexander (project chat): only the Recognition cards wait for tribal council
