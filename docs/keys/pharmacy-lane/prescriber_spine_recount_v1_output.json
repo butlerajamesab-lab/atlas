@@ -1,0 +1,1983 @@
+{
+ "facility_states_with_no_bundle": {
+  "AS": {
+   "facilities_with_a_role": 0,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 0,
+     "hha": 0,
+     "hospice": 0,
+     "hospital": 1,
+     "rhc": 0,
+     "snf": 0
+    },
+    "enrollments": 1
+   },
+   "prescribers": 0,
+   "prescribers_part_d_state_other": 0,
+   "prescribers_part_d_state_same": 0,
+   "rows": 0,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 0,
+    "hha": 0,
+    "hospice": 0,
+    "hospital": 0,
+    "rhc": 0,
+    "snf": 0
+   },
+   "rows_names_agree_no": 0,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 0,
+   "rows_part_d_state_same": 0
+  },
+  "MP": {
+   "facilities_with_a_role": 1,
+   "part_d_codes_without_a_bundle": {
+    "MP": 1
+   },
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 1,
+     "hha": 3,
+     "hospice": 1,
+     "hospital": 1,
+     "rhc": 0,
+     "snf": 0
+    },
+    "enrollments": 6
+   },
+   "prescribers": 1,
+   "prescribers_part_d_state_other": 0,
+   "prescribers_part_d_state_same": 1,
+   "rows": 1,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 0,
+    "hha": 0,
+    "hospice": 1,
+    "hospital": 0,
+    "rhc": 0,
+    "snf": 0
+   },
+   "rows_names_agree_no": 0,
+   "rows_part_d_code_without_a_bundle": 1,
+   "rows_part_d_state_other_member": 0,
+   "rows_part_d_state_same": 1
+  },
+  "VI": {
+   "facilities_with_a_role": 2,
+   "part_d_codes_without_a_bundle": {
+    "VI": 3
+   },
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 5,
+     "hha": 3,
+     "hospice": 3,
+     "hospital": 2,
+     "rhc": 1,
+     "snf": 0
+    },
+    "enrollments": 14
+   },
+   "prescribers": 3,
+   "prescribers_part_d_state_other": 0,
+   "prescribers_part_d_state_same": 3,
+   "rows": 3,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 0,
+    "hha": 0,
+    "hospice": 2,
+    "hospital": 0,
+    "rhc": 1,
+    "snf": 0
+   },
+   "rows_names_agree_no": 1,
+   "rows_part_d_code_without_a_bundle": 3,
+   "rows_part_d_state_other_member": 0,
+   "rows_part_d_state_same": 3
+  }
+ },
+ "inputs_sha256": {
+  "FQHC_All_Owners_2026.09.29.csv": "fe2571d924b64f0f3627bb6c1b4bf874672fdd25ddb7fddc653c38f15167a0e7",
+  "FQHC_Enrollments_2026.09.29.csv": "da97d68bb0e64e9b66315ae4df857c07f363bdbc10a96d38f5777a5d5b5f18e0",
+  "HHA_All_Owners_2026.09.29.csv": "75f6de0bde699b85de15f8b206b3c287afc05388400b78e7ee42284f15ebbf02",
+  "HHA_Enrollments_2026.09.29.csv": "d76ecbb2b50a7047cf913ba819cd9187bc344aaa357ee2c3ea584e663303cbb4",
+  "Hospice_All_Owners_2026.09.29.csv": "23de741ded45d49bb889fb2df3d8330d0884bf241c876d42cd47d93cf1ba208f",
+  "Hospice_Enrollments_2026.09.29.csv": "cedea131bb00cc14ccc77440176574796bce5222817a301fe1c7cc00d121850b",
+  "Hospital_Owners_2026.11.12.csv": "4886fc907dd67d56d2c45057a13288b5e74a220f11cd6ba32b908a81728038f0",
+  "PPEF_Enrollment_Extract_2026.09.29.csv": "c80bda03a8328b838d001aa696d0a26d9113de305fad236fb9eaa182d756ee30",
+  "RHC_All_Owners_2026.09.29.csv": "7af5f28cd5d1ff6cd19d15d62f50c82cc7ee6c2836b3c6ef35116815e9e76207",
+  "RHC_Enrollments_2026.09.29.csv": "3be94abd6a429112dffb16108bdff29c8156d56aa14abc8d789a8a0dd513fbf9",
+  "SNF_All_Owners_2026.11.12.csv": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657",
+  "SNF_Enrollments_2026.11.12.csv": "21f6b282b07017f2596d9c3cb84dac3eaa100bd2ec637e0d7f03510e0f0acf89",
+  "hospital_enrollments_2026.11.12.csv": "d7ce302f73195b3ce6018291f3ee82af0ec026e51a3145bb9af41be8fbaa194e",
+  "mup_dpr_ry26_p04_v20_dy24_npi.csv.gz": "57f3d5dcb4e5e3a335399d01e064f47f527127c9b56ca4985158413780ba04a8"
+ },
+ "members": [
+  "AK",
+  "AL",
+  "AR",
+  "AZ",
+  "CA",
+  "CO",
+  "CT",
+  "DC",
+  "DE",
+  "FL",
+  "GA",
+  "GU",
+  "HI",
+  "IA",
+  "ID",
+  "IL",
+  "IN",
+  "KS",
+  "KY",
+  "LA",
+  "MA",
+  "MD",
+  "ME",
+  "MI",
+  "MN",
+  "MO",
+  "MS",
+  "MT",
+  "NC",
+  "ND",
+  "NE",
+  "NH",
+  "NJ",
+  "NM",
+  "NV",
+  "NY",
+  "OH",
+  "OK",
+  "OR",
+  "PA",
+  "PR",
+  "RI",
+  "SC",
+  "SD",
+  "TN",
+  "TX",
+  "UT",
+  "VA",
+  "VT",
+  "WA",
+  "WI",
+  "WV",
+  "WY"
+ ],
+ "national": {
+  "facility_enrollments_all": 24646,
+  "facility_enrollments_in_slices": 24643,
+  "filed_in_the_53_part_d_state_files": {
+   "facility_enrollments": 24642,
+   "most_facility_states_for_one_prescriber": 10,
+   "prescribers": 15372,
+   "prescribers_with_a_facility_state_other_than_part_d_state": 1387,
+   "prescribers_with_every_role_outside_part_d_state": 925,
+   "prescribers_with_roles_in_two_or_more_facility_states": 492,
+   "roles": 53782,
+   "rows_facility_state_differs": 4444
+  },
+  "filed_under_part_d_codes_without_a_bundle": {
+   "by_part_d_code_and_facility_state": {
+    "AP>VA": 2,
+    "MP>MP": 1,
+    "VI>VI": 3,
+    "ZZ>OR": 3
+   },
+   "prescribers": 6,
+   "roles": 9
+  },
+  "population_all_codes": 57525,
+  "population_in_slices": 57504,
+  "population_with_no_slice": {
+   "AS": 1,
+   "MP": 6,
+   "VI": 14
+  },
+  "prescribers_all": 15378,
+  "prescribers_in_slices": 15374,
+  "prescribers_with_a_role_with_no_slice": 4,
+  "roles_all": 53791,
+  "roles_in_slices": 53787,
+  "roles_with_no_slice": 4,
+  "rows_blank_ccn_in_slices": 1,
+  "rows_by_owner_file_in_slices": {
+   "fqhc": 5976,
+   "hha": 2101,
+   "hospice": 6491,
+   "hospital": 9864,
+   "rhc": 10169,
+   "snf": 19186
+  },
+  "rows_names_agree_no_in_slices": 1577,
+  "rows_part_d_code_differs_from_facility_state_in_slices": 4449,
+  "sum_of_per_slice_prescribers_is_state_and_prescriber_pairs": 15993
+ },
+ "per_facility_state": {
+  "AK": {
+   "facilities_with_a_role": 36,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 20,
+     "hha": 14,
+     "hospice": 7,
+     "hospital": 40,
+     "rhc": 0,
+     "snf": 16
+    },
+    "enrollments": 97
+   },
+   "prescribers": 32,
+   "prescribers_part_d_state_other": 12,
+   "prescribers_part_d_state_same": 20,
+   "rows": 67,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 4,
+    "hha": 4,
+    "hospice": 8,
+    "hospital": 17,
+    "rhc": 0,
+    "snf": 34
+   },
+   "rows_names_agree_no": 0,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 20,
+   "rows_part_d_state_same": 47
+  },
+  "AL": {
+   "facilities_with_a_role": 413,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 176,
+     "hha": 112,
+     "hospice": 88,
+     "hospital": 182,
+     "rhc": 172,
+     "snf": 224
+    },
+    "enrollments": 954
+   },
+   "prescribers": 285,
+   "prescribers_part_d_state_other": 37,
+   "prescribers_part_d_state_same": 248,
+   "rows": 881,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 191,
+    "hha": 5,
+    "hospice": 81,
+    "hospital": 95,
+    "rhc": 234,
+    "snf": 275
+   },
+   "rows_names_agree_no": 28,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 62,
+   "rows_part_d_state_same": 819
+  },
+  "AR": {
+   "facilities_with_a_role": 434,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 237,
+     "hha": 91,
+     "hospice": 45,
+     "hospital": 183,
+     "rhc": 171,
+     "snf": 217
+    },
+    "enrollments": 944
+   },
+   "prescribers": 222,
+   "prescribers_part_d_state_other": 24,
+   "prescribers_part_d_state_same": 198,
+   "rows": 872,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 210,
+    "hha": 19,
+    "hospice": 67,
+    "hospital": 113,
+    "rhc": 230,
+    "snf": 233
+   },
+   "rows_names_agree_no": 55,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 60,
+   "rows_part_d_state_same": 812
+  },
+  "AZ": {
+   "facilities_with_a_role": 411,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 190,
+     "hha": 156,
+     "hospice": 186,
+     "hospital": 153,
+     "rhc": 57,
+     "snf": 140
+    },
+    "enrollments": 882
+   },
+   "prescribers": 298,
+   "prescribers_part_d_state_other": 34,
+   "prescribers_part_d_state_same": 264,
+   "rows": 797,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 81,
+    "hha": 30,
+    "hospice": 263,
+    "hospital": 82,
+    "rhc": 59,
+    "snf": 282
+   },
+   "rows_names_agree_no": 21,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 70,
+   "rows_part_d_state_same": 727
+  },
+  "CA": {
+   "facilities_with_a_role": 2788,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 1517,
+     "hha": 2900,
+     "hospice": 1142,
+     "hospital": 550,
+     "rhc": 262,
+     "snf": 1141
+    },
+    "enrollments": 7512
+   },
+   "prescribers": 1628,
+   "prescribers_part_d_state_other": 70,
+   "prescribers_part_d_state_same": 1558,
+   "rows": 5372,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 1038,
+    "hha": 402,
+    "hospice": 1276,
+    "hospital": 499,
+    "rhc": 355,
+    "snf": 1802
+   },
+   "rows_names_agree_no": 192,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 180,
+   "rows_part_d_state_same": 5192
+  },
+  "CO": {
+   "facilities_with_a_role": 287,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 170,
+     "hha": 219,
+     "hospice": 84,
+     "hospital": 161,
+     "rhc": 64,
+     "snf": 195
+    },
+    "enrollments": 893
+   },
+   "prescribers": 173,
+   "prescribers_part_d_state_other": 23,
+   "prescribers_part_d_state_same": 150,
+   "rows": 493,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 40,
+    "hha": 11,
+    "hospice": 69,
+    "hospital": 124,
+    "rhc": 32,
+    "snf": 217
+   },
+   "rows_names_agree_no": 5,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 44,
+   "rows_part_d_state_same": 449
+  },
+  "CT": {
+   "facilities_with_a_role": 168,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 119,
+     "hha": 67,
+     "hospice": 25,
+     "hospital": 63,
+     "rhc": 0,
+     "snf": 185
+    },
+    "enrollments": 459
+   },
+   "prescribers": 117,
+   "prescribers_part_d_state_other": 12,
+   "prescribers_part_d_state_same": 105,
+   "rows": 287,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 26,
+    "hha": 9,
+    "hospice": 30,
+    "hospital": 40,
+    "rhc": 0,
+    "snf": 182
+   },
+   "rows_names_agree_no": 24,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 20,
+   "rows_part_d_state_same": 267
+  },
+  "DC": {
+   "facilities_with_a_role": 47,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 40,
+     "hha": 31,
+     "hospice": 5,
+     "hospital": 17,
+     "rhc": 0,
+     "snf": 15
+    },
+    "enrollments": 108
+   },
+   "prescribers": 36,
+   "prescribers_part_d_state_other": 12,
+   "prescribers_part_d_state_same": 24,
+   "rows": 78,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 25,
+    "hha": 8,
+    "hospice": 1,
+    "hospital": 18,
+    "rhc": 0,
+    "snf": 26
+   },
+   "rows_names_agree_no": 0,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 20,
+   "rows_part_d_state_same": 58
+  },
+  "DE": {
+   "facilities_with_a_role": 41,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 12,
+     "hha": 20,
+     "hospice": 13,
+     "hospital": 17,
+     "rhc": 0,
+     "snf": 43
+    },
+    "enrollments": 105
+   },
+   "prescribers": 32,
+   "prescribers_part_d_state_other": 9,
+   "prescribers_part_d_state_same": 23,
+   "rows": 81,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 28,
+    "hha": 6,
+    "hospice": 9,
+    "hospital": 7,
+    "rhc": 0,
+    "snf": 31
+   },
+   "rows_names_agree_no": 6,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 12,
+   "rows_part_d_state_same": 69
+  },
+  "FL": {
+   "facilities_with_a_role": 755,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 443,
+     "hha": 1098,
+     "hospice": 67,
+     "hospital": 376,
+     "rhc": 137,
+     "snf": 688
+    },
+    "enrollments": 2809
+   },
+   "prescribers": 555,
+   "prescribers_part_d_state_other": 34,
+   "prescribers_part_d_state_same": 521,
+   "rows": 1520,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 151,
+    "hha": 123,
+    "hospice": 60,
+    "hospital": 178,
+    "rhc": 195,
+    "snf": 813
+   },
+   "rows_names_agree_no": 69,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 56,
+   "rows_part_d_state_same": 1464
+  },
+  "GA": {
+   "facilities_with_a_role": 631,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 340,
+     "hha": 105,
+     "hospice": 253,
+     "hospital": 261,
+     "rhc": 79,
+     "snf": 352
+    },
+    "enrollments": 1390
+   },
+   "prescribers": 415,
+   "prescribers_part_d_state_other": 38,
+   "prescribers_part_d_state_same": 377,
+   "rows": 1315,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 157,
+    "hha": 24,
+    "hospice": 260,
+    "hospital": 310,
+    "rhc": 122,
+    "snf": 442
+   },
+   "rows_names_agree_no": 66,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 79,
+   "rows_part_d_state_same": 1236
+  },
+  "GU": {
+   "facilities_with_a_role": 2,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 2,
+     "hha": 3,
+     "hospice": 2,
+     "hospital": 1,
+     "rhc": 0,
+     "snf": 1
+    },
+    "enrollments": 9
+   },
+   "prescribers": 2,
+   "prescribers_part_d_state_other": 1,
+   "prescribers_part_d_state_same": 1,
+   "rows": 4,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 0,
+    "hha": 0,
+    "hospice": 1,
+    "hospital": 0,
+    "rhc": 0,
+    "snf": 3
+   },
+   "rows_names_agree_no": 0,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 1,
+   "rows_part_d_state_same": 3
+  },
+  "HI": {
+   "facilities_with_a_role": 87,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 67,
+     "hha": 18,
+     "hospice": 12,
+     "hospital": 35,
+     "rhc": 23,
+     "snf": 41
+    },
+    "enrollments": 196
+   },
+   "prescribers": 54,
+   "prescribers_part_d_state_other": 9,
+   "prescribers_part_d_state_same": 45,
+   "rows": 158,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 52,
+    "hha": 5,
+    "hospice": 13,
+    "hospital": 28,
+    "rhc": 12,
+    "snf": 48
+   },
+   "rows_names_agree_no": 1,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 17,
+   "rows_part_d_state_same": 141
+  },
+  "IA": {
+   "facilities_with_a_role": 647,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 76,
+     "hha": 122,
+     "hospice": 70,
+     "hospital": 223,
+     "rhc": 218,
+     "snf": 374
+    },
+    "enrollments": 1083
+   },
+   "prescribers": 342,
+   "prescribers_part_d_state_other": 59,
+   "prescribers_part_d_state_same": 283,
+   "rows": 1537,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 5,
+    "hha": 44,
+    "hospice": 100,
+    "hospital": 240,
+    "rhc": 543,
+    "snf": 605
+   },
+   "rows_names_agree_no": 56,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 228,
+   "rows_part_d_state_same": 1309
+  },
+  "ID": {
+   "facilities_with_a_role": 200,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 115,
+     "hha": 49,
+     "hospice": 56,
+     "hospital": 88,
+     "rhc": 52,
+     "snf": 78
+    },
+    "enrollments": 438
+   },
+   "prescribers": 147,
+   "prescribers_part_d_state_other": 15,
+   "prescribers_part_d_state_same": 132,
+   "rows": 441,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 102,
+    "hha": 4,
+    "hospice": 66,
+    "hospital": 66,
+    "rhc": 57,
+    "snf": 146
+   },
+   "rows_names_agree_no": 1,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 53,
+   "rows_part_d_state_same": 388
+  },
+  "IL": {
+   "facilities_with_a_role": 958,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 375,
+     "hha": 508,
+     "hospice": 150,
+     "hospital": 315,
+     "rhc": 279,
+     "snf": 646
+    },
+    "enrollments": 2273
+   },
+   "prescribers": 790,
+   "prescribers_part_d_state_other": 61,
+   "prescribers_part_d_state_same": 729,
+   "rows": 3289,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 146,
+    "hha": 86,
+    "hospice": 196,
+    "hospital": 373,
+    "rhc": 1641,
+    "snf": 847
+   },
+   "rows_names_agree_no": 124,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 233,
+   "rows_part_d_state_same": 3056
+  },
+  "IN": {
+   "facilities_with_a_role": 895,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 392,
+     "hha": 192,
+     "hospice": 107,
+     "hospital": 228,
+     "rhc": 139,
+     "snf": 505
+    },
+    "enrollments": 1563
+   },
+   "prescribers": 463,
+   "prescribers_part_d_state_other": 53,
+   "prescribers_part_d_state_same": 410,
+   "rows": 2234,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 369,
+    "hha": 20,
+    "hospice": 105,
+    "hospital": 284,
+    "rhc": 243,
+    "snf": 1213
+   },
+   "rows_names_agree_no": 31,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 140,
+   "rows_part_d_state_same": 2094
+  },
+  "KS": {
+   "facilities_with_a_role": 399,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 106,
+     "hha": 97,
+     "hospice": 81,
+     "hospital": 266,
+     "rhc": 183,
+     "snf": 268
+    },
+    "enrollments": 1001
+   },
+   "prescribers": 378,
+   "prescribers_part_d_state_other": 43,
+   "prescribers_part_d_state_same": 335,
+   "rows": 992,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 19,
+    "hha": 52,
+    "hospice": 93,
+    "hospital": 324,
+    "rhc": 203,
+    "snf": 301
+   },
+   "rows_names_agree_no": 12,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 124,
+   "rows_part_d_state_same": 868
+  },
+  "KY": {
+   "facilities_with_a_role": 719,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 335,
+     "hha": 84,
+     "hospice": 23,
+     "hospital": 183,
+     "rhc": 424,
+     "snf": 264
+    },
+    "enrollments": 1313
+   },
+   "prescribers": 370,
+   "prescribers_part_d_state_other": 46,
+   "prescribers_part_d_state_same": 324,
+   "rows": 1739,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 407,
+    "hha": 30,
+    "hospice": 32,
+    "hospital": 179,
+    "rhc": 797,
+    "snf": 294
+   },
+   "rows_names_agree_no": 14,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 178,
+   "rows_part_d_state_same": 1561
+  },
+  "LA": {
+   "facilities_with_a_role": 580,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 416,
+     "hha": 171,
+     "hospice": 121,
+     "hospital": 299,
+     "rhc": 250,
+     "snf": 265
+    },
+    "enrollments": 1522
+   },
+   "prescribers": 435,
+   "prescribers_part_d_state_other": 16,
+   "prescribers_part_d_state_same": 419,
+   "rows": 1303,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 204,
+    "hha": 37,
+    "hospice": 128,
+    "hospital": 267,
+    "rhc": 391,
+    "snf": 276
+   },
+   "rows_names_agree_no": 42,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 38,
+   "rows_part_d_state_same": 1265
+  },
+  "MA": {
+   "facilities_with_a_role": 418,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 119,
+     "hha": 247,
+     "hospice": 74,
+     "hospital": 137,
+     "rhc": 7,
+     "snf": 339
+    },
+    "enrollments": 923
+   },
+   "prescribers": 297,
+   "prescribers_part_d_state_other": 34,
+   "prescribers_part_d_state_same": 263,
+   "rows": 929,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 116,
+    "hha": 69,
+    "hospice": 83,
+    "hospital": 179,
+    "rhc": 22,
+    "snf": 460
+   },
+   "rows_names_agree_no": 29,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 102,
+   "rows_part_d_state_same": 827
+  },
+  "MD": {
+   "facilities_with_a_role": 208,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 98,
+     "hha": 50,
+     "hospice": 25,
+     "hospital": 59,
+     "rhc": 0,
+     "snf": 217
+    },
+    "enrollments": 449
+   },
+   "prescribers": 184,
+   "prescribers_part_d_state_other": 30,
+   "prescribers_part_d_state_same": 154,
+   "rows": 441,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 36,
+    "hha": 14,
+    "hospice": 39,
+    "hospital": 108,
+    "rhc": 0,
+    "snf": 244
+   },
+   "rows_names_agree_no": 0,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 62,
+   "rows_part_d_state_same": 379
+  },
+  "ME": {
+   "facilities_with_a_role": 162,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 108,
+     "hha": 19,
+     "hospice": 17,
+     "hospital": 60,
+     "rhc": 35,
+     "snf": 80
+    },
+    "enrollments": 319
+   },
+   "prescribers": 107,
+   "prescribers_part_d_state_other": 17,
+   "prescribers_part_d_state_same": 90,
+   "rows": 373,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 3,
+    "hha": 16,
+    "hospice": 20,
+    "hospital": 111,
+    "rhc": 77,
+    "snf": 146
+   },
+   "rows_names_agree_no": 7,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 44,
+   "rows_part_d_state_same": 329
+  },
+  "MI": {
+   "facilities_with_a_role": 843,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 286,
+     "hha": 308,
+     "hospice": 172,
+     "hospital": 262,
+     "rhc": 218,
+     "snf": 413
+    },
+    "enrollments": 1659
+   },
+   "prescribers": 458,
+   "prescribers_part_d_state_other": 39,
+   "prescribers_part_d_state_same": 419,
+   "rows": 1699,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 164,
+    "hha": 61,
+    "hospice": 204,
+    "hospital": 334,
+    "rhc": 408,
+    "snf": 528
+   },
+   "rows_names_agree_no": 29,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 135,
+   "rows_part_d_state_same": 1564
+  },
+  "MN": {
+   "facilities_with_a_role": 525,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 70,
+     "hha": 129,
+     "hospice": 75,
+     "hospital": 233,
+     "rhc": 105,
+     "snf": 328
+    },
+    "enrollments": 940
+   },
+   "prescribers": 331,
+   "prescribers_part_d_state_other": 34,
+   "prescribers_part_d_state_same": 297,
+   "rows": 1405,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 19,
+    "hha": 65,
+    "hospice": 143,
+    "hospital": 433,
+    "rhc": 244,
+    "snf": 501
+   },
+   "rows_names_agree_no": 36,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 125,
+   "rows_part_d_state_same": 1280
+  },
+  "MO": {
+   "facilities_with_a_role": 754,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 309,
+     "hha": 111,
+     "hospice": 128,
+     "hospital": 215,
+     "rhc": 310,
+     "snf": 470
+    },
+    "enrollments": 1543
+   },
+   "prescribers": 414,
+   "prescribers_part_d_state_other": 43,
+   "prescribers_part_d_state_same": 371,
+   "rows": 1817,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 132,
+    "hha": 31,
+    "hospice": 165,
+    "hospital": 256,
+    "rhc": 636,
+    "snf": 597
+   },
+   "rows_names_agree_no": 32,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 109,
+   "rows_part_d_state_same": 1708
+  },
+  "MS": {
+   "facilities_with_a_role": 297,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 278,
+     "hha": 41,
+     "hospice": 83,
+     "hospital": 196,
+     "rhc": 238,
+     "snf": 184
+    },
+    "enrollments": 1020
+   },
+   "prescribers": 166,
+   "prescribers_part_d_state_other": 14,
+   "prescribers_part_d_state_same": 152,
+   "rows": 544,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 26,
+    "hha": 3,
+    "hospice": 65,
+    "hospital": 89,
+    "rhc": 178,
+    "snf": 183
+   },
+   "rows_names_agree_no": 8,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 37,
+   "rows_part_d_state_same": 507
+  },
+  "MT": {
+   "facilities_with_a_role": 183,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 71,
+     "hha": 21,
+     "hospice": 32,
+     "hospital": 112,
+     "rhc": 61,
+     "snf": 59
+    },
+    "enrollments": 356
+   },
+   "prescribers": 114,
+   "prescribers_part_d_state_other": 8,
+   "prescribers_part_d_state_same": 106,
+   "rows": 443,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 44,
+    "hha": 21,
+    "hospice": 56,
+    "hospital": 133,
+    "rhc": 83,
+    "snf": 106
+   },
+   "rows_names_agree_no": 13,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 24,
+   "rows_part_d_state_same": 419
+  },
+  "NC": {
+   "facilities_with_a_role": 575,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 360,
+     "hha": 160,
+     "hospice": 76,
+     "hospital": 188,
+     "rhc": 118,
+     "snf": 413
+    },
+    "enrollments": 1315
+   },
+   "prescribers": 341,
+   "prescribers_part_d_state_other": 26,
+   "prescribers_part_d_state_same": 315,
+   "rows": 1220,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 242,
+    "hha": 40,
+    "hospice": 77,
+    "hospital": 228,
+    "rhc": 180,
+    "snf": 453
+   },
+   "rows_names_agree_no": 48,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 113,
+   "rows_part_d_state_same": 1107
+  },
+  "ND": {
+   "facilities_with_a_role": 130,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 18,
+     "hha": 18,
+     "hospice": 12,
+     "hospital": 87,
+     "rhc": 57,
+     "snf": 71
+    },
+    "enrollments": 263
+   },
+   "prescribers": 72,
+   "prescribers_part_d_state_other": 9,
+   "prescribers_part_d_state_same": 63,
+   "rows": 251,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 4,
+    "hha": 5,
+    "hospice": 11,
+    "hospital": 74,
+    "rhc": 43,
+    "snf": 114
+   },
+   "rows_names_agree_no": 24,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 25,
+   "rows_part_d_state_same": 226
+  },
+  "NE": {
+   "facilities_with_a_role": 392,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 61,
+     "hha": 61,
+     "hospice": 43,
+     "hospital": 170,
+     "rhc": 124,
+     "snf": 167
+    },
+    "enrollments": 626
+   },
+   "prescribers": 262,
+   "prescribers_part_d_state_other": 25,
+   "prescribers_part_d_state_same": 237,
+   "rows": 905,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 1,
+    "hha": 30,
+    "hospice": 81,
+    "hospital": 290,
+    "rhc": 247,
+    "snf": 256
+   },
+   "rows_names_agree_no": 27,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 74,
+   "rows_part_d_state_same": 831
+  },
+  "NH": {
+   "facilities_with_a_role": 148,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 55,
+     "hha": 27,
+     "hospice": 23,
+     "hospital": 57,
+     "rhc": 19,
+     "snf": 70
+    },
+    "enrollments": 251
+   },
+   "prescribers": 130,
+   "prescribers_part_d_state_other": 21,
+   "prescribers_part_d_state_same": 109,
+   "rows": 310,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 30,
+    "hha": 21,
+    "hospice": 30,
+    "hospital": 91,
+    "rhc": 29,
+    "snf": 109
+   },
+   "rows_names_agree_no": 5,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 54,
+   "rows_part_d_state_same": 256
+  },
+  "NJ": {
+   "facilities_with_a_role": 303,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 106,
+     "hha": 38,
+     "hospice": 60,
+     "hospital": 131,
+     "rhc": 0,
+     "snf": 349
+    },
+    "enrollments": 684
+   },
+   "prescribers": 257,
+   "prescribers_part_d_state_other": 27,
+   "prescribers_part_d_state_same": 230,
+   "rows": 603,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 65,
+    "hha": 8,
+    "hospice": 74,
+    "hospital": 129,
+    "rhc": 0,
+    "snf": 327
+   },
+   "rows_names_agree_no": 31,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 47,
+   "rows_part_d_state_same": 556
+  },
+  "NM": {
+   "facilities_with_a_role": 133,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 143,
+     "hha": 67,
+     "hospice": 51,
+     "hospital": 71,
+     "rhc": 20,
+     "snf": 62
+    },
+    "enrollments": 414
+   },
+   "prescribers": 71,
+   "prescribers_part_d_state_other": 13,
+   "prescribers_part_d_state_same": 58,
+   "rows": 217,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 19,
+    "hha": 25,
+    "hospice": 46,
+    "hospital": 24,
+    "rhc": 10,
+    "snf": 93
+   },
+   "rows_names_agree_no": 14,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 32,
+   "rows_part_d_state_same": 185
+  },
+  "NV": {
+   "facilities_with_a_role": 195,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 51,
+     "hha": 210,
+     "hospice": 127,
+     "hospital": 76,
+     "rhc": 18,
+     "snf": 61
+    },
+    "enrollments": 543
+   },
+   "prescribers": 132,
+   "prescribers_part_d_state_other": 15,
+   "prescribers_part_d_state_same": 117,
+   "rows": 339,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 26,
+    "hha": 71,
+    "hospice": 126,
+    "hospital": 20,
+    "rhc": 9,
+    "snf": 87
+   },
+   "rows_names_agree_no": 17,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 31,
+   "rows_part_d_state_same": 308
+  },
+  "NY": {
+   "facilities_with_a_role": 791,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 514,
+     "hha": 95,
+     "hospice": 39,
+     "hospital": 320,
+     "rhc": 57,
+     "snf": 602
+    },
+    "enrollments": 1627
+   },
+   "prescribers": 492,
+   "prescribers_part_d_state_other": 35,
+   "prescribers_part_d_state_same": 457,
+   "rows": 1684,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 384,
+    "hha": 23,
+    "hospice": 45,
+    "hospital": 346,
+    "rhc": 77,
+    "snf": 809
+   },
+   "rows_names_agree_no": 64,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 129,
+   "rows_part_d_state_same": 1555
+  },
+  "OH": {
+   "facilities_with_a_role": 1058,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 459,
+     "hha": 739,
+     "hospice": 170,
+     "hospital": 313,
+     "rhc": 79,
+     "snf": 917
+    },
+    "enrollments": 2677
+   },
+   "prescribers": 617,
+   "prescribers_part_d_state_other": 39,
+   "prescribers_part_d_state_same": 578,
+   "rows": 1993,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 212,
+    "hha": 74,
+    "hospice": 168,
+    "hospital": 472,
+    "rhc": 113,
+    "snf": 954
+   },
+   "rows_names_agree_no": 16,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 128,
+   "rows_part_d_state_same": 1865
+  },
+  "OK": {
+   "facilities_with_a_role": 382,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 181,
+     "hha": 195,
+     "hospice": 136,
+     "hospital": 221,
+     "rhc": 148,
+     "snf": 266
+    },
+    "enrollments": 1147
+   },
+   "prescribers": 366,
+   "prescribers_part_d_state_other": 24,
+   "prescribers_part_d_state_same": 342,
+   "rows": 898,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 6,
+    "hha": 27,
+    "hospice": 140,
+    "hospital": 290,
+    "rhc": 212,
+    "snf": 223
+   },
+   "rows_names_agree_no": 23,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 76,
+   "rows_part_d_state_same": 822
+  },
+  "OR": {
+   "facilities_with_a_role": 265,
+   "part_d_codes_without_a_bundle": {
+    "ZZ": 3
+   },
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 173,
+     "hha": 49,
+     "hospice": 64,
+     "hospital": 102,
+     "rhc": 100,
+     "snf": 120
+    },
+    "enrollments": 608
+   },
+   "prescribers": 161,
+   "prescribers_part_d_state_other": 24,
+   "prescribers_part_d_state_same": 137,
+   "rows": 540,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 21,
+    "hha": 8,
+    "hospice": 77,
+    "hospital": 76,
+    "rhc": 147,
+    "snf": 211
+   },
+   "rows_names_agree_no": 5,
+   "rows_part_d_code_without_a_bundle": 3,
+   "rows_part_d_state_other_member": 123,
+   "rows_part_d_state_same": 414
+  },
+  "PA": {
+   "facilities_with_a_role": 1036,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 373,
+     "hha": 389,
+     "hospice": 174,
+     "hospital": 328,
+     "rhc": 77,
+     "snf": 649
+    },
+    "enrollments": 1990
+   },
+   "prescribers": 697,
+   "prescribers_part_d_state_other": 47,
+   "prescribers_part_d_state_same": 650,
+   "rows": 2039,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 232,
+    "hha": 109,
+    "hospice": 201,
+    "hospital": 500,
+    "rhc": 148,
+    "snf": 849
+   },
+   "rows_names_agree_no": 69,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 159,
+   "rows_part_d_state_same": 1880
+  },
+  "PR": {
+   "facilities_with_a_role": 62,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 58,
+     "hha": 38,
+     "hospice": 42,
+     "hospital": 69,
+     "rhc": 0,
+     "snf": 9
+    },
+    "enrollments": 216
+   },
+   "prescribers": 60,
+   "prescribers_part_d_state_other": 0,
+   "prescribers_part_d_state_same": 60,
+   "rows": 120,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 3,
+    "hha": 17,
+    "hospice": 51,
+    "hospital": 27,
+    "rhc": 0,
+    "snf": 22
+   },
+   "rows_names_agree_no": 34,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 0,
+   "rows_part_d_state_same": 120
+  },
+  "RI": {
+   "facilities_with_a_role": 83,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 38,
+     "hha": 22,
+     "hospice": 11,
+     "hospital": 24,
+     "rhc": 1,
+     "snf": 69
+    },
+    "enrollments": 165
+   },
+   "prescribers": 50,
+   "prescribers_part_d_state_other": 16,
+   "prescribers_part_d_state_same": 34,
+   "rows": 161,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 17,
+    "hha": 11,
+    "hospice": 11,
+    "hospital": 20,
+    "rhc": 2,
+    "snf": 100
+   },
+   "rows_names_agree_no": 17,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 62,
+   "rows_part_d_state_same": 99
+  },
+  "SC": {
+   "facilities_with_a_role": 262,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 215,
+     "hha": 67,
+     "hospice": 86,
+     "hospital": 120,
+     "rhc": 110,
+     "snf": 186
+    },
+    "enrollments": 784
+   },
+   "prescribers": 196,
+   "prescribers_part_d_state_other": 29,
+   "prescribers_part_d_state_same": 167,
+   "rows": 598,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 31,
+    "hha": 7,
+    "hospice": 76,
+    "hospital": 134,
+    "rhc": 131,
+    "snf": 219
+   },
+   "rows_names_agree_no": 25,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 87,
+   "rows_part_d_state_same": 511
+  },
+  "SD": {
+   "facilities_with_a_role": 179,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 37,
+     "hha": 23,
+     "hospice": 16,
+     "hospital": 106,
+     "rhc": 56,
+     "snf": 85
+    },
+    "enrollments": 323
+   },
+   "prescribers": 93,
+   "prescribers_part_d_state_other": 17,
+   "prescribers_part_d_state_same": 76,
+   "rows": 442,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 0,
+    "hha": 31,
+    "hospice": 35,
+    "hospital": 154,
+    "rhc": 64,
+    "snf": 158
+   },
+   "rows_names_agree_no": 12,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 60,
+   "rows_part_d_state_same": 382
+  },
+  "TN": {
+   "facilities_with_a_role": 462,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 158,
+     "hha": 125,
+     "hospice": 61,
+     "hospital": 201,
+     "rhc": 331,
+     "snf": 303
+    },
+    "enrollments": 1179
+   },
+   "prescribers": 344,
+   "prescribers_part_d_state_other": 43,
+   "prescribers_part_d_state_same": 301,
+   "rows": 1226,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 44,
+    "hha": 7,
+    "hospice": 52,
+    "hospital": 46,
+    "rhc": 676,
+    "snf": 401
+   },
+   "rows_names_agree_no": 12,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 110,
+   "rows_part_d_state_same": 1116
+  },
+  "TX": {
+   "facilities_with_a_role": 2299,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 1,
+    "by_file": {
+     "fqhc": 617,
+     "hha": 1678,
+     "hospice": 972,
+     "hospital": 800,
+     "rhc": 371,
+     "snf": 1189
+    },
+    "enrollments": 5627
+   },
+   "prescribers": 1661,
+   "prescribers_part_d_state_other": 107,
+   "prescribers_part_d_state_same": 1554,
+   "rows": 4931,
+   "rows_blank_ccn": 1,
+   "rows_by_owner_file": {
+    "fqhc": 332,
+    "hha": 260,
+    "hospice": 1130,
+    "hospital": 1245,
+    "rhc": 529,
+    "snf": 1435
+   },
+   "rows_names_agree_no": 140,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 304,
+   "rows_part_d_state_same": 4627
+  },
+  "UT": {
+   "facilities_with_a_role": 221,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 43,
+     "hha": 73,
+     "hospice": 80,
+     "hospital": 81,
+     "rhc": 20,
+     "snf": 89
+    },
+    "enrollments": 386
+   },
+   "prescribers": 118,
+   "prescribers_part_d_state_other": 10,
+   "prescribers_part_d_state_same": 108,
+   "rows": 431,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 22,
+    "hha": 20,
+    "hospice": 70,
+    "hospital": 88,
+    "rhc": 32,
+    "snf": 199
+   },
+   "rows_names_agree_no": 1,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 34,
+   "rows_part_d_state_same": 397
+  },
+  "VA": {
+   "facilities_with_a_role": 373,
+   "part_d_codes_without_a_bundle": {
+    "AP": 2
+   },
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 162,
+     "hha": 218,
+     "hospice": 110,
+     "hospital": 167,
+     "rhc": 78,
+     "snf": 282
+    },
+    "enrollments": 1017
+   },
+   "prescribers": 231,
+   "prescribers_part_d_state_other": 36,
+   "prescribers_part_d_state_same": 195,
+   "rows": 652,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 91,
+    "hha": 38,
+    "hospice": 105,
+    "hospital": 79,
+    "rhc": 115,
+    "snf": 224
+   },
+   "rows_names_agree_no": 9,
+   "rows_part_d_code_without_a_bundle": 2,
+   "rows_part_d_state_other_member": 86,
+   "rows_part_d_state_same": 564
+  },
+  "VT": {
+   "facilities_with_a_role": 94,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 65,
+     "hha": 9,
+     "hospice": 9,
+     "hospital": 28,
+     "rhc": 9,
+     "snf": 33
+    },
+    "enrollments": 153
+   },
+   "prescribers": 69,
+   "prescribers_part_d_state_other": 20,
+   "prescribers_part_d_state_same": 49,
+   "rows": 192,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 56,
+    "hha": 9,
+    "hospice": 16,
+    "hospital": 45,
+    "rhc": 6,
+    "snf": 60
+   },
+   "rows_names_agree_no": 4,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 38,
+   "rows_part_d_state_same": 154
+  },
+  "WA": {
+   "facilities_with_a_role": 262,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 275,
+     "hha": 70,
+     "hospice": 52,
+     "hospital": 151,
+     "rhc": 112,
+     "snf": 190
+    },
+    "enrollments": 850
+   },
+   "prescribers": 150,
+   "prescribers_part_d_state_other": 28,
+   "prescribers_part_d_state_same": 122,
+   "rows": 558,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 26,
+    "hha": 12,
+    "hospice": 61,
+    "hospital": 54,
+    "rhc": 97,
+    "snf": 308
+   },
+   "rows_names_agree_no": 6,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 90,
+   "rows_part_d_state_same": 468
+  },
+  "WI": {
+   "facilities_with_a_role": 601,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 100,
+     "hha": 91,
+     "hospice": 89,
+     "hospital": 233,
+     "rhc": 146,
+     "snf": 325
+    },
+    "enrollments": 984
+   },
+   "prescribers": 348,
+   "prescribers_part_d_state_other": 61,
+   "prescribers_part_d_state_same": 287,
+   "rows": 1454,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 28,
+    "hha": 37,
+    "hospice": 136,
+    "hospital": 426,
+    "rhc": 348,
+    "snf": 479
+   },
+   "rows_names_agree_no": 67,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 175,
+   "rows_part_d_state_same": 1279
+  },
+  "WV": {
+   "facilities_with_a_role": 374,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 392,
+     "hha": 41,
+     "hospice": 18,
+     "hospital": 100,
+     "rhc": 62,
+     "snf": 113
+    },
+    "enrollments": 726
+   },
+   "prescribers": 172,
+   "prescribers_part_d_state_other": 30,
+   "prescribers_part_d_state_same": 142,
+   "rows": 764,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 267,
+    "hha": 5,
+    "hospice": 20,
+    "hospital": 106,
+    "rhc": 171,
+    "snf": 195
+   },
+   "rows_names_agree_no": 3,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 88,
+   "rows_part_d_state_same": 676
+  },
+  "WY": {
+   "facilities_with_a_role": 75,
+   "part_d_codes_without_a_bundle": {},
+   "population": {
+    "blank_ccn_enrollments": 0,
+    "by_file": {
+     "fqhc": 19,
+     "hha": 30,
+     "hospice": 22,
+     "hospital": 57,
+     "rhc": 28,
+     "snf": 33
+    },
+    "enrollments": 189
+   },
+   "prescribers": 58,
+   "prescribers_part_d_state_other": 17,
+   "prescribers_part_d_state_same": 41,
+   "rows": 148,
+   "rows_blank_ccn": 0,
+   "rows_by_owner_file": {
+    "fqhc": 22,
+    "hha": 7,
+    "hospice": 19,
+    "hospital": 13,
+    "rhc": 21,
+    "snf": 66
+   },
+   "rows_names_agree_no": 3,
+   "rows_part_d_code_without_a_bundle": 0,
+   "rows_part_d_state_other_member": 46,
+   "rows_part_d_state_same": 102
+  }
+ },
+ "what": "prescriber spine recount from raw CMS files: owner-file roles of Part D 2024 prescribers, filed by the facility enrollment state"
+}
