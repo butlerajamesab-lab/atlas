@@ -231,3 +231,23 @@ Two rows, by the housing lane: `wa-housing-2026-12-v5` (seal `547bc3f2...`, 31 f
 - `26-cross-section-editions-v4-rows.sql` ran in one transaction at 13:28 UTC with a guard before (no v4 row, twelve v3 rows current with their seals) and a guard after (the same fingerprint). Read back in a separate call at 13:28:21 UTC: cross-sections 12 current and 34 superseded, 244 files / 269,894,553 bytes current, the same fingerprint; the lane, answer-key, builder, storage, read-back and notes text of the twelve rows match the file by md5 (`43f1d4bf8371957f3ea03ed680aeff9c`); the twelve v3 rows carry the superseded note. The statements name only `us-cross-section-` rows. Whole table after: 818 rows, 174 current.
 - Undo: `UNDO-26-cross-section-editions-v4-rows.sql`, saved before the write. It marks the 12 v4 rows withdrawn and the twelve v3 rows current again, and deletes nothing. Generator: `make_registry_sql_26_cross_sections_v4.py`. Intended rows: `intended-rows-26-cross-sections-v4.json`.
 - Next free number when this was written: 27. List the folder before naming a file.
+
+## File 36: housing, the 51 fourth-version state slices (2026-12-22, live by 18:08 UTC)
+
+51 new rows, `<st>-housing-federal-2026-12-v4` for every state, DC and Puerto Rico except Washington, current. The 51 v3 slices are superseded. 357 files, 245,672,853 bytes.
+
+- Before: 162 housing rows, 53 current, fingerprint `635bd3ccd0ee2ec2d8c70825dd336e3d`. After: 213 rows, 53 current, `9fbbbfda0bfff5e9e167eb9e332ee71c`, equal to the dry run and read back in a separate call. The other lanes' rows did not change.
+- The bucket was read first: `archive-readback/housing-v4-51-states-readback-2026-12-22.tsv` (357 of 357 files equal by sha256), and names and sizes rechecked in storage.objects.
+- Not in this file: `wa-housing-2026-12-v7` and `us-housing-federal-2026-12-v5`. They waited on a question about names in Washington, and file 37 adds them.
+- Undo: `UNDO-36-housing-names-states-rows.sql`, saved before the write. It marks the 51 rows withdrawn and the v3 rows current again, and deletes nothing.
+- Made by `make_registry_sql_housing_names.py --only states` (intended rows, undo) and `make_registry_sql_36_housing_states.py` (dry run and live file).
+
+## File 37: housing, Washington v7 and the national roll-up v5 (2026-12-22, live and read back 18:14 UTC)
+
+Three new rows: `wa-housing-2026-12-v7` (32 files, 293,446,205 bytes) and `us-housing-federal-2026-12-v5` (24 files, 371,715 bytes), current, and `wa-housing-2026-12-v6` (31 files, 293,008,049 bytes), superseded: it was stored on 2026-12-21 but never registered. `wa-housing-2026-12-v5` and `us-housing-federal-2026-12-v4` are now superseded.
+
+- Before: 213 housing rows, 53 current, fingerprint `9fbbbfda0bfff5e9e167eb9e332ee71c` (after file 36). After: 216 rows, 53 current, `9b0df5f8a2331121f44df6864977422b`, equal to the dry run and read back in a separate call. The live file raises if any other row changes.
+- The bucket was read first: the archive thread's read-back at 18:12 UTC, and this lane's own check of every name and size in storage.objects.
+- The names question is settled. Alexander, 2026-12-22: "I want to make sure that names are named if the document names it." Washington v7 was released exactly as built.
+- Undo: `UNDO-37-housing-names-washington-rows.sql`, saved before the write. It deletes nothing.
+- Made by `make_registry_sql_housing_names.py --only washington`.

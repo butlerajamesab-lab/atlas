@@ -1,0 +1,67 @@
+{
+ "before": {
+  "rows": 213,
+  "current": 53,
+  "fingerprint": "9fbbbfda0bfff5e9e167eb9e332ee71c"
+ },
+ "fingerprint_after": "9b0df5f8a2331121f44df6864977422b",
+ "housing_rows_after": 216,
+ "current_after": 53,
+ "new_rows": 3,
+ "files": 87,
+ "bytes": 586825969,
+ "rows": [
+  {
+   "st": "current",
+   "name": "wa-housing-2026-12-v7",
+   "kind": "wa",
+   "ver": "v7",
+   "seal": "a704789081346b3e9a14275d5c17126a9a38a9c496cc8b0f518efa5b9cd60a9e",
+   "sup": "wa-housing-2026-12-v6",
+   "sups": "a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693",
+   "files": 32,
+   "bytes": 293446205
+  },
+  {
+   "st": "superseded",
+   "name": "wa-housing-2026-12-v6",
+   "kind": "w6",
+   "ver": "v6",
+   "seal": "a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693",
+   "sup": "wa-housing-2026-12-v5",
+   "sups": "547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0",
+   "files": 31,
+   "bytes": 293008049
+  },
+  {
+   "st": "current",
+   "name": "us-housing-federal-2026-12-v5",
+   "kind": "ru",
+   "ver": "v5",
+   "seal": "7225a1d7570f0b859862661622bfe4ee28ed31e4e26570a45facbad144821d5d",
+   "sup": "us-housing-federal-2026-12-v4",
+   "sups": "162c7bfb62ce627c7ce55a0f5ed4e216fa3125835d4dc6d9070eef6d06b45c05",
+   "files": 24,
+   "bytes": 371715
+  }
+ ],
+ "text": {
+  "wa": {
+   "ak": "export.key.wa-housing-2026-12 v0.9 (atlas 141bf03), committed before this build; grades 208/208",
+   "b": "export.bundle_builder.housing 0.9.0 51fdb5cc (state profile housing_state_wa.py 8d6ec0d9, county module housing_county_wa_king.py 5f1ff94e, names module housing_names.py)",
+   "notes": "Washington proof set, the people the records name (Alexander, 2026-12-21): deed parties, tax account attention lines and Seattle registered contacts for King County and Seattle; individuals HUD lists beside an owner or agent; individuals HUD excluded, by SAM Number; first-listed defendants in United States Fair Housing Act cases (admin edition). Tenants, residents, complainants, applicants and reporters are never named. No party is called a person on the rule alone. Corrects v6: HUD participant ID 0 means HUD lists none, and is no longer counted as a management agent (3 properties). The US roll-up v5 pins this seal."
+  },
+  "w6": {
+   "ak": "export.key.wa-housing-2026-12 v0.8, frozen before that build (atlas main 95a4ba2); grades 205/205",
+   "b": "export.bundle_builder.housing 0.8.1",
+   "notes": "First Washington edition with the people the records name. Placed and read back on 2026-12-21, never listed as current. It counts HUD participant ID 0 as a management agent of 3 properties; v7 corrects that."
+  },
+  "ru": {
+   "ak": "export.key.us-housing-federal-slices-2026-12 v0.9 (atlas 141bf03), rollup block; grades 80/80",
+   "b": "export.bundle_builder.housing_federal_rollup 0.5.0 4ca0dbb3",
+   "notes": "Pins 52 member seals (the 51 v4 slices and wa-housing-2026-12-v7). Carries counts only and names no one: sums of the members' listed individuals and excluded individuals, checked against the national file. Every earlier total is the fourth roll-up's."
+  }
+ },
+ "read_back_at": "2026-12-22T18:12:00Z",
+ "read_back_note": "Archive thread stored and downloaded again every file on 2026-12-22 (Washington v6 on 2026-12-21); all sha256 equal and seals recomputed. Housing lane rechecked names and sizes in storage.objects."
+}

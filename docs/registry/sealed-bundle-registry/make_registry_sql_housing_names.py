@@ -9,13 +9,19 @@ fingerprint given on the command line); the rows it does not name are unchanged 
 rows are untouched; and, once the dry run has given it, the fingerprint of all housing rows afterward equals the dry run's.
 
 Usage: python3 -I make_registry_sql_housing_names.py <NN> <out_dir> <read_back_at ISO> <read_back_note> <rows before> <current before> <fingerprint before>
-                                                     <atlas commit of the keys> [<fingerprint from the dry run>]"""
+                                                     <atlas commit of the keys> [<fingerprint from the dry run>] [--only states|washington]
+--only states writes the 51 slices alone; --only washington writes Washington v7, v6 and the roll-up alone. The two together are the 54 rows. They were
+split on 2026-12-22 because Washington and the roll-up (it pins Washington's seal) waited on a name question that did not touch the slices."""
 import collections, hashlib, json, sys
+ONLY = None
+if '--only' in sys.argv:
+    i = sys.argv.index('--only'); ONLY = sys.argv[i + 1]; del sys.argv[i:i + 2]
+    assert ONLY in ('states', 'washington')
 NN, OUT, AT, NOTE = sys.argv[1:5]
 BEFORE = {'rows': int(sys.argv[5]), 'current': int(sys.argv[6]), 'fingerprint': sys.argv[7]}   # read from the table just before this file was written
 COMMIT = sys.argv[8]
 FP_AFTER = sys.argv[9] if len(sys.argv) > 9 else None
-TAG = f'{NN}-housing-names-every-state'
+TAG = f"{NN}-housing-names-{ONLY or 'every-state'}"
 N = '/home/user/atlas/docs/keys/housing'
 K = json.load(open(f'{N}/national/US_HOUSING_FEDERAL_SLICE_KEY_v0.9.json'))
 PJ = K['per_jurisdiction']
@@ -64,6 +70,9 @@ KD = {
             notes="Pins 52 member seals (the 51 v4 slices and wa-housing-2026-12-v7). Carries counts only and names no one: sums of the members' listed individuals and "
                   "excluded individuals, checked against the national file. Every earlier total is the fourth roll-up's."),
 }
+if ONLY:   # every assertion above has already been made on the whole set
+    keep = ('sl',) if ONLY == 'states' else ('wa', 'w6', 'ru')
+    rows = [r for r in rows if r['kind'] in keep]; olds = [r for r in olds if r['kind'] in keep]; KD = {k: KD[k] for k in keep}
 q = lambda s: "'" + s.replace("'", "''") + "'"
 cols = ("bundle_name,lane,jurisdiction,version_label,seal_sha256,supersedes_bundle,supersedes_seal,status,answer_key,builder,storage_project,storage_bucket,"
         "storage_prefix,file_count,total_bytes,read_back_at,read_back_note,notes")
