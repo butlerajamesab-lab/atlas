@@ -575,10 +575,11 @@
    "match_ways": {
     "inside a city range": 61,
     "no street number": 4,
+    "not tied: direction and range would both be inferred": 1,
     "same address": 778,
     "same address, direction only in the city file": 4,
     "street in file, number not": 1883,
-    "street not in file": 372
+    "street not in file": 371
    },
    "tied_with_city_record": 843,
    "two_detail": {

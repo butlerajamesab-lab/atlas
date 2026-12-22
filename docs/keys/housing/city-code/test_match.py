@@ -10,4 +10,5 @@ Z=[('10001','10001',True),('10001','10002',False),('10001','',False),('','10001'
 m.I.clear(); m.add('chi',12,None,'N MAIN ST','','n'); m.add('chi',10,20,'S MAIN ST','','s'); assert not m.find('chi','12 MAIN ST','')[1],'two directions fit'
 m.I.clear(); m.add('chi',12,None,'N MAIN ST','','n'); m.add('chi',11,21,'S MAIN ST','','s'); assert m.find('chi','12 MAIN ST','')[1]==['n'],'other side of the street'
 m.I.clear(); m.add('chi',12,None,'MAIN ST','','exact'); m.add('chi',10,20,'MAIN ST','','range'); assert m.find('chi','12 MAIN ST','')[1]==['exact'] and m.held('chi','12 MAIN ST','',['exact'])==['range'],'a range beside an exact address is held'
+m.I.clear(); m.add('chi',10,20,'N MAIN ST','','r'); assert m.find('chi','14 N MAIN ST','')[1]==['r'] and m.find('chi','14 MAIN ST','')==('not tied: direction and range would both be inferred',[])
 print(len(T)-len(bad),'of',len(T),'passed',bad); raise SystemExit(bool(bad))

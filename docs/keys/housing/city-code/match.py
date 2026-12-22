@@ -105,6 +105,7 @@ def find(c,addr,zp):
             if k2: alt[d]=k2
             if k2 or any(l<lo<=h and (l-lo)%2==0 and ok(z) for l,h,z,k in I[c].get(d+' '+s,[])): fits.add(d)
         if len(alt)==1 and len(fits)==1: return 'same address, direction only in the city file',sorted(set(next(iter(alt.values()))))
+        if len(fits)==1: return 'not tied: direction and range would both be inferred',[]   # direction and range would both be inferred
         if len(fits)>1: return 'more than one direction fits',[]
     return ('street in file, number not' if E or I[c].get(s.split(' #')[0]) else 'street not in file'),[]
 if __name__=='__main__':

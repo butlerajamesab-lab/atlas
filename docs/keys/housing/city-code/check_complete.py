@@ -14,9 +14,12 @@ def go(k):
     return k,have,want
 def count(h,i): return int(json.loads(subprocess.run(['curl','-sS','--retry','4','--retry-all-errors','--fail','-m','90']+A+['https://%s/resource/%s.json?'%(h,i)+u.urlencode({'$select':'count(*) as n'})],input=AUTH,capture_output=True,text=True,check=True).stdout)[0]['n'])
 bad=0; SRC={}
+# A city can be reloading its file while it is read (Cincinnati, 2026-12-22 19:08 UTC: 774,879 rows, then 627,696). Its live count is then short too,
+# so each file is also held against the last committed pull. More than 2 percent fewer rows stops the run.
+LAST=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'city_code_recount_v3_output.json')))['source_rows']
 with T(4) as e:
     for k,h,w in e.map(go,F):
-        SRC[k]=h; d=h-w; ok=abs(d)<=w*0.0005; bad+=not ok; print(f'{k:14} file {h:9} city now {w:9} difference {d:6} {"ok" if ok else "CUT SHORT"}',flush=True)
+        SRC[k]=h; d=h-w; ok=abs(d)<=w*0.0005 and h>=LAST[k]*0.98; bad+=not ok; print(f'{k:14} file {h:9} city now {w:9} difference {d:6} {"ok" if ok else "SHORT: cut off, or the city is reloading it (last pull %d)"%LAST[k]}',flush=True)
 if not bad:   # the published totals of this pull, kept with the raw files for the key
     SRC['bos']=len(json.load(open(CV+'/raw/bos.json'))['result']['records']); SRC['nyc_violations']=count('data.cityofnewyork.us','wvxf-dwi5')
     json.dump(SRC,open(CV+'/raw/lookup_source_rows.json','w'),indent=1,sort_keys=True); print('nyc_violations published',SRC['nyc_violations'])

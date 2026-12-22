@@ -6,7 +6,7 @@
  "written_before_run": true,
  "recount": {
   "file": "city_code_recount_v3_output.json",
-  "sha256": "d6022e664cbe59b46c2d4e58233c459dd1a973ded1dcb4f51e32f9e8325920fc",
+  "sha256": "50fc979a867578f2532b427670b5186394cf58a8502a236f8761465c09ae7e72",
   "scripts": [
    "pull.py",
    "pull_extra.py",
@@ -544,10 +544,11 @@
     "match_ways": {
      "inside a city range": 61,
      "no street number": 4,
+     "not tied: direction and range would both be inferred": 1,
      "same address": 778,
      "same address, direction only in the city file": 4,
      "street in file, number not": 1883,
-     "street not in file": 372
+     "street not in file": 371
     },
     "tied_with_city_record": 843,
     "two_detail": {
@@ -800,7 +801,7 @@
   "no_official_id": "No city file prints a HUD property number. No tie in this layer is an official ID match, and none may be called one.",
   "L1_two_details": "Same number, direction, street name and street type after standard abbreviations, same ZIP where the city prints one, AND HUD and city coordinates within 250 metres. Label: \"address and map location match, not an official ID\".",
   "L2_address_only": "Same address, but the city prints no coordinates or they are more than 250 metres apart. Label: \"address match only\".",
-  "direction": "A direction (N, S, E, W) that only the city prints is accepted only when exactly one direction fits the number and ZIP.",
+  "direction": "A direction (N, S, E, W) that only the city prints is accepted only when exactly one direction fits the number and ZIP, and only for an exact number. When the direction and the range would both have to be inferred, the property is not tied; match_ways counts these.",
   "suffixes": "A letter or fraction after the number must be equal on both sides. A number with a suffix never matches a range.",
   "ranges": "A HUD number inside a city range (low to high) counts only with the same odd or even side of the street, and is reported apart.",
   "held_ranges": "When the city lists the exact address, the exact entry is the tie. Another city entry whose range also covers the number is often a neighbouring building, so it is held: not tied, counted in held_ranges, and stated beside the counts.",
@@ -831,6 +832,7 @@
   "names of owners and respondents that a city prints are carried as printed when they are on the system side (Alexander, 2026-12-21 and 2026-12-22); no name field was pulled for this recount"
  ],
  "gaps": [
+  "Cincinnati: the saved file (774,879 rows, pulled 2026-12-22 18:23 UTC) is from before the city replaced its data at 19:03 UTC, when the total fell to 627,696. Not known yet whether that is a reload in progress or a permanent cut. Check again before the build.",
   "HUD inspection findings behind each score are not in any of these files",
   "Los Angeles prints no coordinates, so none of its ties reach two details",
   "New York public housing: most NYCHA buildings have no row in the main violations file; the city keeps a separate NYCHA file, counted apart",
