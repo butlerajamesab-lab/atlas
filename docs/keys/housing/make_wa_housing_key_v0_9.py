@@ -19,11 +19,14 @@ ch = []
 N.apply(K['expected_totals'], K['expected_findings'], K['expected_cross_vector'], K['expected_entity_tables']['tables'], val(o), val(n), xo, xn, none, ch)
 TR = [{'id': f'X{57 + i}', 'trap': a, 'check': c} for i, (a, c) in enumerate(N.TRAPS)]
 K['traps_must_not_appear'] += TR
+x55 = next(x for x in K['traps_must_not_appear'] if x['id'] == 'X55'); x55_old = x55['check']
+x55['check'] += (' From key v0.9 the comparison reads T05, T24 and the management agent finding as this key restates them (restated_from_v0_8): the fifth version counted participant ID 0 too.')
 K['none_listed_v0_9'] = {'rule': N.RULE, 'properties_hud_lists_none_for': {'owner': none[0], 'management_agent': none[1]},
                          'explorer_rows_by_official_id': {'ownership': t['with_owner_participant_id'], 'management_agent': t['with_agent_participant_id']}}
 K['edition_v0_9'] = {'folder': 'wa-housing-2026-12-v7',
                      'supersedes': 'wa-housing-2026-12-v6 (seal a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693)'}
-K['restated_from_v0_8'] = [{'id': 'PARTICIPANT_ID_0', 'on': '2026-12-22', 'found': 'by the Prism lane, on three Washington properties', 'why': N.__doc__.split('The fault. ')[1].replace('\n', ' '), 'values': ch}]
+K['restated_from_v0_8'] = [{'id': 'PARTICIPANT_ID_0', 'on': '2026-12-22', 'found': 'by the Prism lane, on three Washington properties', 'why': N.__doc__.split('The fault. ')[1].replace('\n', ' '), 'values': ch},
+    {'id': 'X55', 'on': '2026-12-22', 'found': 'while the grader was being written, before any rebuild', 'why': 'X55 compares with key v0.6, which carries the same fault', 'v0_8': x55_old, 'v0_9': x55['check']}]
 K['added_in_v0_9'] = [{'id': x['id'], 'on': '2026-12-22', 'why': y} for x, y in zip(TR, ('see restated_from_v0_8', "the Prism lane's request: the same compact cut the elder-care slices ship",
                       'explorer link visibility key, item V09; reported by the Prism lane'))]
 K['recount_v0_9'] = [{'script': s, 'script_sha256': sha(s), 'output': u, 'output_sha256': sha(u)} for s, u in (
@@ -35,7 +38,7 @@ K['expected_end_condition'] += (' v0.9 adds: the values of restated_from_v0_8, p
 NEW = {'none_listed_v0_9', 'edition_v0_9', 'restated_from_v0_8', 'added_in_v0_9', 'recount_v0_9'}
 MOVED = {'expected_totals', 'expected_findings', 'expected_cross_vector', 'expected_entity_tables', 'traps_must_not_appear', 'key_version', 'written', 'status', 'expected_end_condition'}
 assert set(K) - set(B) == NEW and all(K[k] == B[k] for k in B if k not in MOVED)
-assert K['traps_must_not_appear'][:-3] == B['traps_must_not_appear']
+assert [t for t in K['traps_must_not_appear'][:-3] if t['id'] != 'X55'] == [t for t in B['traps_must_not_appear'] if t['id'] != 'X55']
 assert [x for x, y in zip(K['expected_totals'], B['expected_totals']) if x != y] == [x for x in K['expected_totals'] if x['id'] in ('T04', 'T05', 'T24')]
 json.dump(K, open(sys.argv[1], 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(sys.argv[1], 'a').write('\n')
 print(len(ch), 'values moved'); [print(' ', c['where'], c['v0_8'] if not isinstance(c['v0_8'], dict) else '', '->', c['v0_9'] if not isinstance(c['v0_9'], dict) else '') for c in ch]

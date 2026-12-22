@@ -2465,7 +2465,7 @@
   {
    "id": "X55",
    "trap": "The fifth version's numbers changed by the names layer",
-   "check": "T01 to T42 and f1 to f22 equal key v0.6; T36's parties_not_kept and T37's buyer_no_party_kept keep their organization-rule meaning and values; a build without the rule document gives the fifth version byte for byte."
+   "check": "T01 to T42 and f1 to f22 equal key v0.6; T36's parties_not_kept and T37's buyer_no_party_kept keep their organization-rule meaning and values; a build without the rule document gives the fifth version byte for byte. From key v0.9 the comparison reads T05, T24 and the management agent finding as this key restates them (restated_from_v0_8): the fifth version counted participant ID 0 too."
   },
   {
    "id": "X56",
@@ -4946,6 +4946,14 @@
      "v0_9": 64
     }
    ]
+  },
+  {
+   "id": "X55",
+   "on": "2026-12-22",
+   "found": "while the grader was being written, before any rebuild",
+   "why": "X55 compares with key v0.6, which carries the same fault",
+   "v0_8": "T01 to T42 and f1 to f22 equal key v0.6; T36's parties_not_kept and T37's buyer_no_party_kept keep their organization-rule meaning and values; a build without the rule document gives the fifth version byte for byte.",
+   "v0_9": "T01 to T42 and f1 to f22 equal key v0.6; T36's parties_not_kept and T37's buyer_no_party_kept keep their organization-rule meaning and values; a build without the rule document gives the fifth version byte for byte. From key v0.9 the comparison reads T05, T24 and the management agent finding as this key restates them (restated_from_v0_8): the fifth version counted participant ID 0 too."
   }
  ],
  "added_in_v0_9": [

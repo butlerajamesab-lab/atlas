@@ -73,7 +73,7 @@
   "washington": {
    "folder": "wa-housing-2026-12-v7",
    "seal": null,
-   "graded_by": "export.key.wa-housing-2026-12 v0.9 (atlas docs/keys/housing/WA_HOUSING_BUNDLE_KEY_v0.9.json, sha256 0dcec2d05c2ca4f37dc17ac8b56880a3ca31fc5e4ad77833c9d4ca207311ffae)",
+   "graded_by": "export.key.wa-housing-2026-12 v0.9 (atlas docs/keys/housing/WA_HOUSING_BUNDLE_KEY_v0.9.json, sha256 74fbd0ed3521a910fbe3e7e7a13efbf4f42620e797fa78faaa35f168ccde1231)",
    "supersedes": "wa-housing-2026-12-v6 (seal a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693)",
    "note": "Built with builder 0.8.1 and the names rule document. Washington's totals T01 to T42 are unchanged in its sixth version (WA key v0.8 trap X55 and names/proof/wa-v5-to-v6-carry-result.json), so every earlier sum over the members is unchanged.",
    "seal_note": "not built when this key was first written; recorded here once sealed, with nothing else in the key changed"
