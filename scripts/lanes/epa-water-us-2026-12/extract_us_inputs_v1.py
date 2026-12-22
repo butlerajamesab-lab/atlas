@@ -44,7 +44,9 @@ US_RULES = {
     'ICIS_FACILITIES.csv': 'NPDES_ID is one of those permit numbers; the street address columns are not cut',
     'SDWA_PUB_WATER_SYSTEMS.csv': 'an EPA region is the primacy agency, and the system was cut for no place or for more than one; contact and mailing address columns are not cut',
     'SDWA_GEOGRAPHIC_AREAS.csv': 'rows of those systems',
-    'SDWA_VIOLATIONS_ENFORCEMENT.csv': 'IS_HEALTH_BASED_IND Y with a VIOLATION_ID, at a system cut for more than one place'}
+    'SDWA_VIOLATIONS_ENFORCEMENT.csv': 'IS_HEALTH_BASED_IND Y with a VIOLATION_ID, at a system cut for more than one place',
+    'NPDES_INSPECTIONS.csv': "NPDES_ID is one of Washington's permits whose status is EXP: Washington's own packet carries visits for its permits in force only",
+    'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv': "NPDES_ID is one of Washington's permits whose status is EXP: Washington's own packet carries formal actions for its permits in force only"}
 VIOL = 'SDWA_VIOLATIONS_ENFORCEMENT.csv'
 
 
@@ -114,7 +116,7 @@ def main():
 
     # permits and their facility rows
     it = read('ICIS_PERMITS.csv'); h = next(it); o = Out('ICIS_PERMITS.csv', h); c = {x: i for i, x in enumerate(h)}
-    owner, standing = {}, {}
+    owner, standing, wa_expired = {}, {}, set()
     for r in it:
         o.read += 1
         if r[c['PERMIT_TYPE_CODE']] == 'NPD' and r[c['VERSION_NMBR']] == '0':
@@ -123,6 +125,8 @@ def main():
             o.add(p, r)
             if p != 'US' and r[c['PERMIT_STATUS_CODE']] in ('EFF', 'ADC', 'EXP'):
                 standing[r[c['EXTERNAL_PERMIT_NMBR']]] = p
+                if p == 'WA' and r[c['PERMIT_STATUS_CODE']] == 'EXP':
+                    wa_expired.add(r[c['EXTERNAL_PERMIT_NMBR']])
     o.write(kept)
     for name in ('NPDES_INSPECTIONS.csv', 'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv'):
         it = read(name); h = next(it); o = Out(name, h); i = h.index('NPDES_ID')
@@ -130,6 +134,8 @@ def main():
             o.read += 1
             if r[i] in standing:
                 o.add(standing[r[i]], r)
+            if r[i] in wa_expired:
+                o.add('US', r)
         o.write(kept)
     it = read('ICIS_FACILITIES.csv'); h = next(it); o = Out('ICIS_FACILITIES.csv', h, set(h) - {'LOCATION_ADDRESS', 'SUPPLEMENTAL_ADDRESS_TEXT'}); i = h.index('NPDES_ID')
     for r in it:
