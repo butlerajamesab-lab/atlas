@@ -16,11 +16,20 @@ From the fifth version (builder 0.7.0, 2026-12-21) the profile also holds the st
 manifest carries King County's assessor files, configure() switches the edition and calls housing_county_wa_king.py
 for the county's records, totals T31 to T42, findings f14 to f22, gaps and report sections. With those files absent,
 nothing here changes: the bundle is the fourth version's, data file for data file and report for report.
+
+From the sixth version (builder 0.8.0, 2026-12-21, after Alexander's word of 2026-12-21 09:13 UTC: "We're not hiding the
+people's names who are already called out in the government documentation") the profile also holds Washington's part of
+the names layer: when the inputs manifest carries the names rule document, configure() switches the edition, the county
+module names deed parties under the deed rule and carries the attention line, and this file carries Seattle's registered
+property contact names (T45), the admin groups of a contact name on two or more registrations (T50, f24) and the names
+of complexes of fewer than 5 units. With the rule document absent, nothing here changes: the bundle is the fifth
+version's. No name of a person is written in this file: names come from the city's file into the sealed records.
 """
-import collections, csv, re
+import collections, csv, re, types
 
 from bundle_core import BuildError, S, markup_text
 import housing_county_wa_king as KC
+import housing_names as HN
 
 NAME = 'Washington'
 TITLE = 'Housing, Washington: HUD overlay, Seattle and state records, mortgages, federal exclusions and court cases (fourth version)'
@@ -46,12 +55,31 @@ HUD_REQUEST = {'gap_item': 'records request drafted, not sent', 'gap_where': "HU
                'not_shown': 'The deficiencies behind the score are not published (a records request is drafted, not sent)'}
 AG_CATS = ['Residential Landlord', 'MHU Use Only - MH landlord', 'Mortgage Lending']
 KC_ON = False   # set by configure(): True when the inputs manifest holds King County's files
+NAMES_ON = False   # set by configure(): True when the inputs manifest also holds the names rule document (0.8.0, the sixth version)
+NW = lambda before, after: after if NAMES_ON else before
+P_ = 'export.housing.'
+NAMES_RULES = {
+    'seattle_contact': ("the propertycontactname field of a Seattle rental registration, with runs of spaces made one space; a blank name makes no record. It is the "
+                        "registered property contact, as the city publishes it: the file does not say whether a contact is the owner, a manager or an agent."),
+    'seattle_contact_name_group': ("contact names grouped by the exact-name rule; a group is a name on 2 or more registrations. The same name on two registrations is "
+                                   "shared text, never a shown person or company: the city publishes no ID for a contact."),
+    'complex_names_under_5_units': ("the name the county writes for an apartment complex of fewer than 5 units is carried from this version, as it is for every "
+                                    "larger complex"),
+}
+NAMES_STREAMS = ['seattle_registration_contact_name', 'seattle_contact_name_group']
+NAMES_NOPROP = {P_ + 'seattle_contact_names_on_two_or_more_registrations': 'Seattle rental registrations (no HUD property ID)'}
+NAMES_SLIM_EXCLUDE = ('shared_name_seattle_contact:',)
+GAP_OFFICERS_WA = ("Board members, officers and governors of owner organizations: in no file held (the Secretary of State's business search answers only a browser; "
+                   "IRS Form 990 Part VII and SAM.gov's entity registrations are reachable and not yet pulled)")
+n_ = lambda v: f'{v:,}'
 
 
 def configure(M):
     """0.7.0: switch to the fifth version when the inputs hold King County's assessor files. A build without them is the fourth version, unchanged."""
-    global KC_ON, TITLE, EDITION, SUPERSEDES, HELD, PARTY, DOCS_A, DOCS_B, SLIM_EXCLUDE, ANSWER_KEY
+    global KC_ON, NAMES_ON, TITLE, EDITION, SUPERSEDES, HELD, PARTY, DOCS_A, DOCS_B, SLIM_EXCLUDE, ANSWER_KEY
     if not KC.present(M):
+        if HN.on(M):
+            raise BuildError("Washington's names layer is built on the fifth version: the inputs hold the names rule document but not King County's files")
         return
     KC_ON = True
     TITLE = ('Housing, Washington: HUD overlay, King County land and owners, Seattle and state records, mortgages, federal exclusions and court cases '
@@ -69,6 +97,31 @@ def configure(M):
     globals().update(WORDING=KC.WORDING, ADDRESS_STREAMS_MORE=KC.ADDRESS_STREAMS_MORE, NOPROP_MORE=KC.NOPROP_MORE, DATA_TYPES_MORE=(KC.DATA_TYPE,),
                      OTHER_DOC_TYPES=(KC.TERMS_TYPE,), ENTITIES_NOTE_MORE=KC.ENTITIES_NOTE_MORE, totals_after=KC.totals, findings_after=KC.findings,
                      r01_more=KC.r01_more, cv_cells_more=KC.cv_cells_more, manifest_more=KC.manifest_more)
+    if not HN.on(M):
+        return
+    # 0.8.0: the sixth version. The names layer is on: the county module names deed parties and carries the attention line; this file adds Seattle's contacts.
+    NAMES_ON = KC.NAMES_ON = True
+    TITLE = ('Housing, Washington: HUD overlay, King County land and owners, Seattle and state records, mortgages, federal exclusions and court cases, '
+             'with the people the records name (seventh version)')
+    # 0.9.0: the seventh version corrects the sixth (participant ID 0 is HUD's "none listed", not an agent); nothing else about the edition moves
+    EDITION = 'seventh version'
+    SUPERSEDES = 'wa-housing-2026-12-v6 (seal a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693)'
+    _kc_held = ("King County assessor files: apartment complexes and mobile home park parcels, their tax accounts and sale records (organizations among the "
+                "buyers and sellers named as recorded; people counted, never named)")
+    if HELD[-1] != _kc_held:
+        raise BuildError('the fifth version\'s King County line of the held list is not where the sixth version restates it')
+    HELD = HELD[:-1] + ["King County assessor files: apartment complexes and mobile home park parcels, their tax accounts and sale records (buyers and sellers "
+                        "named as recorded: organizations, and the parties the organization rule does not read as organizations, under the deed rule; the attention line on the tax account as published)",
+                        "Seattle's registered property contact names, as the city publishes them",
+                        "The names rule document (Alexander's words of 2026-12-21 and the rules that follow from them); no new data file: the names come from "
+                        "files the fifth version already pins"]
+    SLIM_EXCLUDE = SLIM_EXCLUDE + KC.NAMES_SLIM_EXCLUDE + NAMES_SLIM_EXCLUDE
+    ANSWER_KEY += ('; v0.7 (atlas 5ae3d1e, amended before any build in 3dd9c9d and 625ee47, written before the sixth version) adds the names layer: system-side '
+                   'people a government record names, T43 to T50 and findings f23 and f24, and restates the lines that said a name is held back; v0.9 (atlas 9b4963c, amended in 34bc4b1, written before the seventh version) corrects v0.8: participant ID 0 is not a management agent')
+    globals().update(NOPROP_MORE={**KC.NOPROP_MORE, **KC.NAMES_NOPROP, **NAMES_NOPROP},
+                     ENTITIES_NOTE_MORE=KC.ENTITIES_NOTE_MORE + (' Named deed parties (one entity per entry on a sale row) and the name groups are left out too; '
+                                                                 'their records are in data/records.json (0.8.0).'))
+    # the builder calls this file's names_records, names_totals, names_findings, names_gaps, names_r01, names_synopsis and names_manifest only when the layer is on
 
 
 def load(C):
@@ -80,9 +133,12 @@ def load(C):
     RR_COLS = ['permitnum', 'permittypemapped', 'permittypedesc', 'rentalhousingunits', 'propertyname', 'registereddate', 'expiresdate', 'statuscurrent',
                'originaladdress1', 'originalcity', 'originalstate', 'originalzip', 'link']
     W.rr_rows = sorted(rows_csv(P('seattle_rrio.csv')), key=lambda r: r['permitnum'])
+    W.REL_RR = REL_RR
     for r in W.rr_rows:
         b.record('seattle_rental_registration', REL_RR, 'seattle_registration:' + r['permitnum'], 'seattle_permitnum', r['propertyname'], keep(r, RR_COLS), 'rrio')
-    b.columns_kept['seattle_rental_registration'] = 'columns kept: ' + ', '.join(RR_COLS) + '. Left out: propertycontactname (a person), latitude, longitude, location1.'
+    b.columns_kept['seattle_rental_registration'] = 'columns kept: ' + ', '.join(RR_COLS) + NW(
+        '. Left out: propertycontactname (a person), latitude, longitude, location1.',
+        '. The registered property contact name is carried in its own record (seattle_registration_contact_name). Left out: latitude, longitude, location1.')
     CD_COLS = ['recordnum', 'recordtype', 'recordtypemapped', 'recordtypedesc', 'opendate', 'lastinspdate', 'lastinspresult', 'statuscurrent',
                'originaladdress1', 'originalcity', 'originalstate', 'originalzip', 'link']
     W.code_total, W.lt_rec, W.code_ids, W.lt_rows = 0, {}, set(), []
@@ -328,3 +384,151 @@ def synopsis(C, TV, DI, FI, GI):
         SY['more_sections'] = [_k['section']]
         SY['gaps'] = SY['gaps'] + _k['gaps']
     return SY
+
+
+# ══ 0.8.0: Washington's part of the names layer (key v0.7): the county module's deed parties and attention lines, and Seattle's registered contacts ══
+def names_records(C):
+    """After the federal names records: King County's (deed parties, attention lines, the admin buyer groups), then Seattle's registered property contact
+    names (one record per registration with a name) and the admin groups of a contact name on 2 or more registrations."""
+    KC.names_records(C)
+    b, W = C.b, C.st
+    N = W.nm = types.SimpleNamespace(contact_rec={}, blank=0, keys=set(), grp={}, grp_rec={})
+    grp, asp = collections.defaultdict(list), collections.defaultdict(set)
+    for r in W.rr_rows:
+        pn = r['permitnum']
+        if pn in N.contact_rec or not pn.strip():
+            raise BuildError('a Seattle registration number is blank or on two rows: the contact stream is keyed by the registration number')
+        t = ' '.join((r['propertycontactname'] or '').split())
+        if not t:
+            N.blank += 1
+            continue
+        nk = C.name_key(t)
+        if not nk:
+            raise BuildError('a Seattle contact name has no letters or digits under the exact-name rule: it needs a stated reading. Registration ' + pn)
+        N.keys.add(nk)
+        grp[nk].append(pn); asp[nk].add(t)
+        f = {'permitnum': pn, 'property_contact_name_as_published': t, 'statuscurrent': r['statuscurrent']}
+        N.contact_rec[pn] = b.record('seattle_registration_contact_name', W.REL_RR, 'seattle_registration:' + pn, 'seattle_permitnum', r['propertyname'], f, 'rrio')
+    if len(N.contact_rec) + N.blank != len(W.rr_rows):
+        raise BuildError('Seattle contact records and blank names do not add to the registrations')
+    b.columns_kept['seattle_registration_contact_name'] = (
+        "one record per Seattle rental registration whose property contact name is not blank. Kept: the registration number (permitnum), the registered property "
+        "contact name as the city publishes it (runs of spaces made one space) and the registration's status. Nothing else about the contact: the file gives no "
+        "role, and no address of a contact is carried.")
+    N.grp = {nk: sorted(v) for nk, v in grp.items() if len(v) >= 2}
+    for nk in sorted(N.grp):
+        f = {'name_text': nk, 'names_as_published': sorted(asp[nk]), 'rule': C.NAME_RULE + ' ' + NAMES_RULES['seattle_contact_name_group'],
+             'registration_numbers': N.grp[nk], 'registrations': len(N.grp[nk])}
+        N.grp_rec[nk] = b.record('seattle_contact_name_group', 'made in this bundle from the Seattle rental registration file', 'shared_name_seattle_contact:' + nk,
+                                 'exact_name_text', nk, f, 'rrio', extra={'label': C.NAMEONLY})
+    if N.grp_rec:
+        b.columns_kept['seattle_contact_name_group'] = (
+            "admin, made in this bundle: one record per registered property contact name on 2 or more Seattle registrations. Kept: the name by the exact-name rule "
+            "and as published, and its registration numbers. Label shared_detail_not_identity: the same name on two registrations is not shown to be one person "
+            "or one company.")
+
+
+def names_totals(C, total):
+    """T43 and T44 (county), T45 (Seattle), T46 to T48 (federal), T49 (county groups), T50 (Seattle groups and the small complexes now named)."""
+    W = C.st
+    N, K = W.nm, W.kc
+    KC.names_totals_deeds(C, total)
+    total('T45', "Seattle rental registrations whose registered property contact name is carried: registrations; blank; distinct names", len(N.contact_rec),
+          'registrations (permitnum)', NAMES_RULES['seattle_contact'], ['rrio'],
+          split={'blank': N.blank, 'registrations': len(W.rr_rows), 'distinct_names': len(N.keys)})
+    HN.totals(C, total)
+    KC.names_totals_groups(C, total)
+    small = [a for a in K.apt.values() if a['units'] < 5]
+    named = sum(1 for a in small if a['name'])
+    total('T50', "Seattle property contact names on 2 or more registrations (shared detail, not identity): names; registrations under them; and King County "
+                 "complexes of fewer than 5 units whose name is now carried / that have none", len(N.grp), 'names (exact-name rule)',
+          NAMES_RULES['seattle_contact_name_group'] + ' Complexes: ' + NAMES_RULES['complex_names_under_5_units'] + '.', ['rrio', 'kcapt'],
+          split={'registrations_under_those_names': sum(len(v) for v in N.grp.values()), 'complexes_under_5_units': len(small),
+                 'complexes_under_5_units_with_a_name': named, 'complexes_under_5_units_blank': len(small) - named}, label=C.NAMEONLY, visibility='admin')
+
+
+def names_findings(C, F, LQ, GQ):
+    """f23 (county: named people on the latest deed record of 2 or more parcels) and f24 (Seattle: a contact name on 2 or more registrations). Both are
+    candidates, admin, name only."""
+    KC.names_findings(C, F, LQ, GQ)
+    b, N = C.b, C.st.nm
+    if not N.grp:
+        return
+    regs = sum(len(v) for v in N.grp.values())
+    F['f24'] = b.finding(
+        P_ + 'seattle_contact_names_on_two_or_more_registrations', '1', 'candidate', ['documented_anomaly'], ['record'],
+        f"{n_(len(N.grp))} registered property contact names are each on 2 or more Seattle rental registrations, {n_(regs)} registrations in all. This is one "
+        "spelling on two or more registrations: Seattle publishes no ID for a contact, so one name can be one company, one manager, or two parties with the "
+        "same name.",
+        [], list(N.grp_rec.values()), len(N.grp), 'names (exact-name rule)',
+        ["What a contact is to the property: the registration file gives the registered property contact's name only, with no role",
+         "Whether two registrations with one contact name share one person or company: the city publishes no ID for a contact",
+         f"Contacts of the {n_(N.blank)} registrations whose contact name is blank"],
+        extra={'label': C.NAMEONLY, 'registrations': regs})
+
+
+def names_gaps(C, gap, F):
+    """The federal names gaps, with Washington's wording of the first (its business registry answers only a browser)."""
+    HN.gaps(C, gap, F, officers_item=GAP_OFFICERS_WA)
+
+
+def _seattle_r01_line(C):
+    t = {x['id']: x for x in C.b.totals}['T45']
+    return (f"- Seattle rental registrations: {n_(t['value'])} of {n_(t['split']['registrations'])} carry a registered property contact name, as the city "
+            f"publishes it ({n_(t['split']['distinct_names'])} distinct names; {n_(t['split']['blank'])} registrations have none) (T45). The file gives the "
+            f"contact's name only: it does not say what the contact is to the property. {C.DI('rrio')}")
+
+
+def _seattle_r01_table(C):
+    t = {x['id']: x for x in C.b.totals}['T45']
+    d = C.DI('rrio')
+    return [f"### Registered property contact names on Seattle rental registrations: summary counts (the names are sealed records, not printed)", '',
+            f"| Group | Count | Source ({d}) |", '|---|---|---|',
+            f"| Registrations with a registered property contact name | {n_(t['value'])} | {d} |", f"| Registrations with a blank contact name | {n_(t['split']['blank'])} | {d} |",
+            f"| All registrations | {n_(t['split']['registrations'])} | {d} |", f"| Distinct contact names | {n_(t['split']['distinct_names'])} | {d} |"]
+
+
+def _group_tables(C):
+    """Admin only (every row cites an admin record): f23's names with their parcels, and f24's names on 10 or more registrations."""
+    b, W, RI = C.b, C.st, C.RI
+    N, KN = W.nm, W.kc.nm
+    out = []
+    if KN.pg_rec:
+        t = [f"### Names not read as organizations that are the latest recorded buyer of two or more {KC.COUNTY} parcels, in name order (admin edition only; name only)", '',
+             f"| Name as recorded | Parcels | Complex units | County FIPS + parcel numbers (first 10) | Record ({C.DI('kcsale')}) |", '|---|---|---|---|---|']
+        for nm in sorted(KN.pg_rec):
+            f = b.rec_by_id[KN.pg_rec[nm]]['fields']
+            ps = f['parcel_numbers']
+            t.append(f"| {HN.cellsafe('; '.join(f['names_as_recorded']))} | {f['parcels']} | {n_(f['complex_units'])} | "
+                     f"{', '.join(KC.FIPS + ':' + p for p in ps[:10])}{f' and {len(ps) - 10} more in the sealed record' if len(ps) > 10 else ''} | {RI(KN.pg_rec[nm])} |")
+        out.append(t)
+    big = [nk for nk in sorted(N.grp) if len(N.grp[nk]) >= 10]
+    if N.grp_rec:
+        t = [f"### Registered property contact names on 10 or more Seattle registrations, in name order (admin edition only; name only)", '',
+             f"- {n_(len(big))} of the {n_(len(N.grp))} names on 2 or more registrations are printed here; every group is a sealed record. {C.DI('rrio')}", '',
+             f"| Contact name as the city publishes it | Registrations | Record ({C.DI('rrio')}) |", '|---|---|---|']
+        for nk in big:
+            f = b.rec_by_id[N.grp_rec[nk]]['fields']
+            t.append(f"| {HN.cellsafe('; '.join(f['names_as_published']))} | {n_(f['registrations'])} | {RI(N.grp_rec[nk])} |")
+        out.append(t)
+    return out
+
+
+def names_r01(C, G):
+    """Report 01's section 'People the records name': the federal lines and tables, with the county's and Seattle's lines after the first line and their
+    tables at the end (summary counts for the public streams; the two name-group tables cite admin records)."""
+    return HN.r01_section(C, G, more_lines=KC.names_r01_lines(C, G) + [_seattle_r01_line(C)],
+                          more_tables=[KC.names_r01_tables(C, G), _seattle_r01_table(C)] + _group_tables(C))
+
+
+def names_synopsis(C, TV, DI, FI, GI):
+    """The synopsis section 'People the records name': public in both editions, so it names no person and states no number of T48, T49, T50, f23 or f24."""
+    t = TV['T45']
+    more = KC.names_synopsis_lines(C, TV, DI, GI) + [
+        f"- {n_(t['value'])} Seattle rental registrations carry a registered property contact name, as the city publishes it. The file does not say what the "
+        f"contact is to the property. {DI('rrio')}"]
+    return HN.synopsis_section(C, TV, DI, GI, more_lines=more)
+
+
+def names_manifest(C):
+    return HN.manifest_block(C, more_rules={**KC.NAMES_RULES, **NAMES_RULES}, more_streams=KC.NAMES_STREAMS + NAMES_STREAMS)

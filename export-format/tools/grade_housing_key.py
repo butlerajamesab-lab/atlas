@@ -8,6 +8,7 @@ Usage: python3 -I grade_housing_key.py <key.json> <bundle_dir> [<replay_bundle_d
                                        [--blocked <names_file>] [--readable <file.html>]... [--json <out.json>]
                                        [--sam <SAM extract zip>] [--courts <nature-of-suit 443 cut>]   (key v0.5 on: X26 and X27 look for the people themselves)
                                        [--kc <folder holding the county's zip files>]                   (key v0.6 on: X39 looks for refused deed parties and mailing text)
+                                       [--inputs <the bundle's raw inputs folder>]                      (key v0.7 on: the names checks read the Seattle and Attorney General files)
 Reads only; writes nothing unless --json names a file for the results. Exit 0 when every graded item passes.
 
 Written 2026-12-20, after key v0.1 merged (atlas 948fe7f) and before any housing builder existed.
@@ -17,12 +18,16 @@ the bundle's README with the run that showed it; the key itself is never edited 
 """
 import collections, json, os, re, sys, zipfile
 
+def _rd(p):   # a sealed file's text; a compact .gz file is opened, so no screen passes it unread
+    import gzip
+    return (gzip.open(p, 'rt', encoding='utf-8', errors='replace') if p.endswith('.gz') else open(p, encoding='utf-8', errors='replace')).read()
+
 args = sys.argv[1:]
-opts = {'--blocked': None, '--json': None, '--sam': None, '--courts': None, '--kc': None}
+opts = {'--blocked': None, '--json': None, '--sam': None, '--courts': None, '--kc': None, '--inputs': None}
 readable = []
 while '--readable' in args:
     i = args.index('--readable'); readable.append(args[i + 1]); del args[i:i + 2]
-for _o in ('--blocked', '--json', '--sam', '--courts', '--kc'):
+for _o in ('--blocked', '--json', '--sam', '--courts', '--kc', '--inputs'):
     if _o in args:
         i = args.index(_o); opts[_o] = args[i + 1]; del args[i:i + 2]
 K = json.load(open(args[0], encoding='utf-8'))
@@ -185,6 +190,17 @@ if len(K['expected_gaps_must_name']) >= 20:
 if 'gap_keywords_v0_6' in K:
     # key v0.6 (King County land and owners) gives its own keyword lists for its seven gaps; the grader reads them from the key
     GAPKW += [list(x) for x in K['gap_keywords_v0_6']['keywords']]
+if 'gap_keywords_v0_7' in K:
+    # key v0.7 (people a government record names) restates one v0.6 gap and adds three. The key retires that gap's v0.6 keyword list
+    # (gap_keywords_v0_7.v0_6_keyword_list_retired) and gives the restated gap's list last; it is read in the retired list's place, so the
+    # lists stay in the order of expected_gaps_must_name. Written 2026-12-21 after the first sixth-version build, where the v0.6 list
+    # (people counted, never carried) could no longer be met by a bundle that names them under the deed rule.
+    _g7 = K['gap_keywords_v0_7']
+    _n7 = [list(x) for x in _g7['keywords']]
+    GAPKW = [(_n7[-1] if kws == list(_g7['v0_6_keyword_list_retired']) else kws) for kws in GAPKW] + _n7[:-1]
+if 'gap_keywords_v0_8' in K:
+    # key v0.8 adds one gap, last: what the organization rules cannot read (a name they do not read as an organization is not shown to be a person)
+    GAPKW += [list(x) for x in K['gap_keywords_v0_8']['keywords']]
 gtext = [(g['required_item'] + ' ' + g['why_required'] + ' ' + ' '.join(g['blocks'] if isinstance(g['blocks'], list) else [g['blocks']])).lower() for g in d['gaps']]
 gmiss = [K['expected_gaps_must_name'][i][:60] for i, kws in enumerate(GAPKW) if not any(all(k in t for k in kws) for t in gtext)]
 put('GAPS', not gmiss and len(GAPKW) == len(K['expected_gaps_must_name']), f'not named: {gmiss}')
@@ -200,8 +216,8 @@ def _keys(o, out):
             _keys(v_, out)
 fields = set()
 for _f in sorted(os.listdir(os.path.join(B, 'data'))):
-    if _f.endswith('.json'):
-        _keys(json.load(open(os.path.join(B, 'data', _f), encoding='utf-8')), fields)
+    if _f.endswith(('.json', '.json.gz')):
+        _keys(json.loads(_rd(os.path.join(B, 'data', _f))), fields)
 _keys(man, fields)
 BANF = {'owner_main_phone_number_text', 'owner_main_fax_number_text', 'owner_contact_email_text', 'mgmt_agent_main_phone_number',
         'mgmt_agent_main_fax_number', 'mgmt_contact_email_text', 'owner_address_line1', 'owner_address_line2', 'owner_zip_code',
@@ -209,10 +225,15 @@ BANF = {'owner_main_phone_number_text', 'owner_main_fax_number_text', 'owner_con
         'businessstreetline2', 'businesszip', 'geocode', 'ZIP code', 'description'}
 pf = sorted(fields & BANF)
 mht = [r for r in d['records'] + (d['records_spine'] or []) if 'MH Tenant' in json.dumps(r['fields'])]
-sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+sealed = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
 put('PRIVACY', not pf and not mht and 'MHU Use Only - MH Tenant' not in sealed,
     f'banned fields {pf} ({len(fields)} field names read across every data file and the manifest); MH tenant rows {len(mht)}')
-if opts['--blocked']:
+if K.get('screen_v0_8'):
+    # Key v0.8: the screen list is complete, and a protected name string that a county or city file also publishes is carried as that source
+    # writes it. BLOCKED is then read by housing_names_checks.py (it reads anywhere inside the text, as shared check 9 does, and sets an
+    # occurrence aside only inside a name a names stream carries from its own source); the same file puts SCREEN, which counts those strings.
+    pass
+elif opts['--blocked']:
     names = [n.strip().lower() for n in open(opts['--blocked'], encoding='utf-8') if n.strip() and not n.startswith('#')]
     low = sealed.lower()
     # speed only (2026-12-21): a name can match only where it occurs as a substring, so the regex runs only there; same result
@@ -424,9 +445,15 @@ if 'expected_cross_vector' in K:
     _v05 = ({'findings': [x for x in K['expected_findings'] if x['definition_id'] not in _known and x['definition_id'] not in _k06], 'xv': _xv['v0_5']}
             if 'v0_5' in _xv else None)
     _v06 = ({'findings': [x for x in K['expected_findings'] if x['definition_id'] in _k06], 'xv': _xv['v0_6']} if 'v0_6' in _xv else None)
+    # key v0.7's two name-group findings are told apart by the key's own page titles (packet_format.v0_7.finding_titles); they touch no HUD
+    # property, so they are taken out of the v0.5 list (which is "every finding the earlier lists do not name") and read on their own
+    _k07 = set((K['packet_format'].get('v0_7') or {}).get('finding_titles', {})) if 'v0_7' in _xv else set()
+    if _v05 and _k07:
+        _v05['findings'] = [x for x in _v05['findings'] if x['definition_id'] not in _k07]
+    _v07 = ({'findings': [x for x in K['expected_findings'] if x['definition_id'] in _k07], 'xv': _xv['v0_7']} if 'v0_7' in _xv else None)
     HPC.run(B, d, rep, man, totals, rec, readable, put, K['expected_cross_vector'], K['expected_entity_tables']['tables'], K['packet_format']['items'],
             K['synopsis']['file'], {x['id']: x['trap'] for x in K['traps_must_not_appear']}, {'X17': 'X17', 'X18': 'X18', 'X19': 'X19', 'X20': 'X20'},
-            V05=_v05, V06=_v06)
+            V05=_v05, V06=_v06, V07=_v07)
 
 # ---------------------------------------------------------------- key v0.5: exclusions and federal court cases (housing_xc_checks.py, shared with the national grader)
 XC_SHA = None
@@ -450,6 +477,95 @@ if 'decided_king_county' in K:
     _ks.loader.exec_module(KC)
     KC.run(B, d, rep, man, totals, readable, put, K, {'kc': opts['--kc']})
 
+# ---------------------------------------------------------------- key v0.7: people a government record names (housing_names_checks.py)
+NM_SHA = None
+if 'decided_names' in K:
+    import hashlib, importlib.util
+    _np = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_names_checks.py')
+    NM_SHA = hashlib.sha256(open(_np, 'rb').read()).hexdigest()
+    _nsp = importlib.util.spec_from_file_location('housing_names_checks', _np)
+    NM = importlib.util.module_from_spec(_nsp)
+    _nsp.loader.exec_module(NM)
+    NM.run(B, d, rep, man, totals, readable, put, K, {'kc': opts['--kc'], 'sam': opts['--sam'], 'courts': opts['--courts'], 'inputs': opts['--inputs'],
+                                                      'blocked': opts['--blocked']})
+    # X55 (put here, not in the names checks: it reads the fifth version's key and this file's own tables).
+    # The trap makes three statements. Two are read from the bundle:
+    #  (1) every total T01 to T42 and every finding of the fifth version's key (v0.6, read from beside the key given) is in this bundle with the
+    #      value, split, detail and fingerprints that key gives, apart from the two places key v0.7 itself restates (amended_before_any_build:
+    #      T31's count of complex names withheld, and the three individual-count fields of the exclusion finding);
+    #  (2) T36's parties_not_kept and T37's buyer_no_party_kept equal the fifth version's values, so they kept their organization-rule meaning.
+    # The third (a build without the rule document gives the fifth version byte for byte) cannot be read from one bundle: prove_builder_080.py
+    # proves it, and this item says so in its detail.
+    _k6p = os.path.join(os.path.dirname(os.path.abspath(args[0])), 'WA_HOUSING_BUNDLE_KEY_v0.6.json')
+    if not os.path.exists(_k6p):
+        put('X55', None, "the fifth version's key (v0.6) is not beside the key given")
+    else:
+        K6 = json.load(open(_k6p, encoding='utf-8'))
+        _p55 = []
+        # key v0.9 restates T05, T24 and the management agent finding (participant ID 0 was counted in the fifth version too): those are read from the key given
+        _moved = {c['where'].split(' ')[0] for x in K.get('restated_from_v0_8', []) for c in x.get('values', [])}
+        for _t in K6['expected_totals']:
+            _b = totals.get(_t['id'])
+            if not _b:
+                _p55.append(_t['id'] + ' not in the manifest'); continue
+            for _k in [k for k in _t if k == 'value' or k in EXTRA or k.endswith('_sha256_16')]:
+                _e = ET[_t['id']][_k] if _k == 'value' and _t['id'] in _moved else _t[_k]
+                if _k.endswith('_sha256_16'):
+                    # Reading fixed after the first grade: the manifest carries no fingerprint (the first reading looked for one there and
+                    # failed on every one). A fingerprint is kept when the key given states the fifth version's value for it, and
+                    # KC_FINGERPRINTS and XC_TOTALS, which recompute each from the sealed records against the key given, pass (below).
+                    if ET.get(_t['id'], {}).get(_k) != _e: _p55.append(f"{_t['id']}.{_k} differs between the two keys")
+                    continue
+                if _t['id'] == 'T31' and _k == 'split':
+                    _e = dict(_e, complex_name_withheld_under_5_units=0)
+                if _k == 'detail' and isinstance(_e, dict) and 'published_score' in _e:
+                    _e = {('hud_published_points' if k == 'published_score' else k): v for k, v in _e.items()}
+                if _b.get(_k) != _e:
+                    _p55.append(f"{_t['id']}.{_k}")
+        _f9 = 'export.housing.hud_excluded_firms_on_exclusion_list'
+        for _ef in K6['expected_findings']:
+            if _ef['definition_id'] in _moved:
+                _ef = {**_ef, **{k: v for k, v in next(x for x in K['expected_findings'] if x['definition_id'] == _ef['definition_id']).items() if k in ('value', 'properties')}}
+            _did = _ef['definition_id']; _got = fd.get(_did, [])
+            if len(_got) != 1:
+                _p55.append(f'{len(_got)} findings for {_did}'); continue
+            _f = _got[0]; _v = _ef['value']
+            if isinstance(_v, int) and _f['count'] != _v: _p55.append(_did + '.count')
+            if isinstance(_v, list) and (_f.get('split') != _v or _f['count'] != sum(_v)): _p55.append(_did + '.split')
+            if isinstance(_v, dict) and _f.get('values') != _v: _p55.append(_did + '.values')
+            for _k in ('properties', 'of', 'business_ids'):
+                if _k in _ef and _f.get(_k) != _ef[_k]: _p55.append(f'{_did}.{_k}')
+            if _f['status'] != _ef['required_status']: _p55.append(_did + '.status')
+            if (_ef.get('visibility', '').startswith('admin')) != (_f.get('visibility') == 'admin'): _p55.append(_did + '.visibility')
+            if _did != _f9 and R.get('F:' + _did, (False,))[0] is not True: _p55.append(_did + ' fails its own item')
+        _t36 = totals.get('T36', {}).get('detail', {}); _k36 = {t['id']: t for t in K6['expected_totals']}['T36']['detail']
+        _t37 = totals.get('T37', {}).get('split', {}); _k37 = {t['id']: t for t in K6['expected_totals']}['T37']['split']
+        if [_t36.get(s, {}).get('parties_not_kept') for s in ('buyer', 'seller')] != [_k36[s]['parties_not_kept'] for s in ('buyer', 'seller')]:
+            _p55.append('T36 parties_not_kept')
+        if _t37.get('buyer_no_party_kept') != _k37['buyer_no_party_kept']: _p55.append('T37 buyer_no_party_kept')
+        _n6 = [t['id'] for t in K6['expected_totals']]
+        _own = [i for i in _n6 if R.get(i, (False,))[0] is not True]
+        if _own: _p55.append(f'totals failing their own items: {_own[:6]}')
+        _p55 += [f'{_i} does not pass' for _i in ('KC_FINGERPRINTS', 'XC_TOTALS') if R.get(_i, (False,))[0] is not True]
+        put('X55', not _p55,
+            (f"differs from the fifth version's key in: {_p55[:8]}" if _p55 else
+             f"{len(_n6)} totals and {len(K6['expected_findings'])} findings equal the fifth version's key apart from the two places key v0.7 restates; "
+             f"T36 parties_not_kept {_k36['buyer']['parties_not_kept']} / {_k36['seller']['parties_not_kept']} and T37 buyer_no_party_kept "
+             f"{_k37['buyer_no_party_kept']} unchanged. Not read here: that a build without the rule document gives the fifth version byte for byte "
+             f"(prove_builder_080.py proves that)"))
+
+# ---------------------------------------------------------------- key v0.9: participant ID 0, the compact explorer files, the address-only label
+NL_SHA = None
+if 'none_listed_v0_9' in K:
+    import hashlib, importlib.util
+    _lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_none_listed_checks.py')
+    NL_SHA = hashlib.sha256(open(_lp, 'rb').read()).hexdigest()
+    _ls = importlib.util.spec_from_file_location('housing_none_listed_checks', _lp)
+    NLC = importlib.util.module_from_spec(_ls)
+    _ls.loader.exec_module(NLC)
+    for _id, (_ok, _det) in zip(('X57', 'X58', 'X59'), NLC.run(B, d, totals, K['none_listed_v0_9']['properties_hud_lists_none_for'], K['none_listed_v0_9']['explorer_rows_by_official_id'])):
+        put(_id, _ok, _det)
+
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
 if REPLAY:
@@ -457,11 +573,11 @@ if REPLAY:
 else:
     put('S01', None, 'no replay given')
 # corrected before the first build: published source rows carry their own timestamps (Socrata, CFPB), which are not run times, so record files are left out here
-authored = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs
-                   if f not in ('export_meta.json', 'records.json', 'records_spine.json'))
+authored = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs
+                   if f not in ('export_meta.json', 'records.json', 'records_spine.json', 'records_spine.json.gz'))
 put('S02', not re.search(r'20\d\d-\d\d-\d\dT\d\d:\d\d|\b(localhost|hostname)\b', authored), 'no run time or host name in sealed files other than published record rows')
 if any(x['id'] == 'S04' for x in K['seal_checks']):
-    allsealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+    allsealed = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
     lp = sorted(set(m.group(0) for m in re.finditer(r'(?<![\w.])/(mnt|tmp|home)/[^\s"]*|project files [\w.-]+/[^\s"]*', allsealed)))
     put('S04', not lp, f'local paths in sealed files: {lp[:3]}' if lp else 'no machine-local path in any sealed file (run S01 with a replay built in another folder)')
 zp = B.rstrip('/') + '.zip'
@@ -479,7 +595,7 @@ for k in sorted(R):
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
 if opts['--json']:
     with open(opts['--json'], 'w', encoding='utf-8') as fh:
-        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'kc_checks_sha256': KC_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'kc_checks_sha256': KC_SHA, 'names_checks_sha256': NM_SHA, 'none_listed_checks_sha256': NL_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
                    'not_graded': sorted(k for k, v in R.items() if v[0] is None),
                    'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
         fh.write('\n')

@@ -483,3 +483,70 @@ check lists the only paths allowed to differ). No expected number comes from a b
 The builder, reader and grader changes that key v0.8 grades are not in this commit. They follow with the sixth version,
 its replay from another folder, the proof that a build without the rule document gives the fifth version's bytes, and
 the altered-copy tests.
+
+## National key v0.8: the names layer for every state (2026-12-21, written before any build)
+
+`national/US_HOUSING_FEDERAL_SLICE_KEY_v0.8.json`, written by `national/make_us_housing_key_v0_8.py` from key v0.7, the frozen
+Washington key v0.8, the every-state recount (`names/names_recount_v2_output.json`), the screen-list recount
+(`national/names_recount_us_v1_output.json`), the third-version seals and the builder 0.8.0 proof. No number is typed.
+
+- Each of the 51 slices moves to a fourth version and gains T46 (individuals HUD lists as or beside an owner or agent), T47
+  (individuals HUD excluded, by SAM Number) and T48 (first-listed defendants in United States Fair Housing Act cases, admin
+  edition). Members' sums: 64 owner-side and 79 agent-side pairs; 1,866 excluded individuals named, 0 held back, of 1,876
+  on the file (4 outside the members, 6 with no two-letter state).
+- Rules, kind wording and traps are copied from the frozen Washington key; NX28 and NX29 are restated and NX34 to NX42 added.
+- Deed, tax-account and city contact names stay a county and city gap in every slice.
+- Stated openly, Alexander's to reverse: in CA and IL a screen-list string is also text inside a name the slice carries from
+  another government record (4 strings, 3 as whole words; 2 are plaintiff-side, 1 of them as whole words). The excluded
+  individual is named as SAM.gov lists the row; the court party stays counted and unnamed; no record ties one to the other.
+- The generator's last step checks that every other v0.7 item is carried unchanged.
+
+## The names editions, built and graded (2026-12-21 to 2026-12-22)
+
+| Set | Seal | Shared checks | Key v0.8 | Altered copies |
+| --- | --- | --- | --- | --- |
+| Washington, sixth version | `a79a0cf7e214` | 12 of 12 | 205 of 205 | 81 of 81 caught |
+| 51 slices, fourth version | `national/proof/national-v4-results.json` | 12 of 12 each | every graded item, each slice | 27 of 27 caught (Alabama) |
+| US roll-up, fifth version | `d9bcc229bb29` | 12 of 12 | 79 of 79 | 45 of 45 caught, and the unaltered copy passes |
+
+Every bundle gives the same seal when built again from another folder.
+
+What the runs found. None of it changed a sealed count or name:
+
+- **Our wording, fixed by a rebuild before anything was placed.** The first sixth-version build (builder 0.8.0) and the reader
+  called a first-listed court defendant "an individual". The organization rule cannot show that. Builder 0.8.1 and the reader
+  restate it, and X56 and NX41 now read every report line, finding, gap and edition for it.
+- **Checker readings, corrected with the bundles unchanged.** Florida: a refused court entry is also a phrase of the builder's
+  own stream descriptions in the manifest, so it is left off the screen and counted apart. Illinois: a refused form is the start
+  of a named defendant's own name, so inside that name the text is the named defendant (BLOCKED, NX29, check 9). The two copies
+  of `housing_xc_checks.py` are kept identical. All 51 slices and Washington were graded again with the final files.
+- **Roll-up grader.** U01 cites the roll-up's own input list, which gained the rule document, so that citation is compared by
+  what it is. A gap's "Usually from" tail points at a source and claims nothing held, so it is not read as a claim. An altered copy
+  showed that "held for no state" could be satisfied by the board-members line, so the phrase must now stand in the sentence
+  that names the business registry. The fourth roll-up still grades 64 of 64 with the changed grader.
+- **24 of the 81 Washington tests ran twice.** The machine stopped their graders for lack of memory. They were run again
+  alone with the same grader, and the result marks each one.
+
+### Found before the slices were placed (2026-12-22): participant ID 0 is a placeholder, not an agent or an owner
+
+HUD's property file writes participant ID `0`, with every other field of that owner or agent blank, where it lists none. The
+builder and our own recount both read it as an ID. Measured on the sealed v4 slices and Washington v6: 72 properties in 35
+jurisdictions carry agent ID 0 (3 in Washington) and 18 properties in 12 carry owner ID 0. So T04 and T05 count one owner or
+agent too many where it appears, and where it sits on two or more properties the portfolio findings show one "agent 0" or
+"owner 0" across them. Every housing edition since the first has this, the current ones included. The Prism lane found the
+Washington case. The v4 slices and the fifth roll-up built with it were never placed.
+
+### Participant ID 0 corrected (2026-12-22): keys v0.9, builder 0.9.0, Washington v7, the 51 v4 slices and roll-up v5
+
+- **Order.** Keys v0.9 (Washington and national) were committed before any rebuild (9b4963c, 34bc4b1), from corrected recounts of HUD's raw file.
+  `restated_from_v0_8` lists every value that moves: 3 totals in Washington, 233 values in 34 of the 51 slices. Washington key v0.8 stays frozen.
+- **Correct first, then place** was the coordinator's call on this lane's recommendation (2026-12-22 11:43 UTC). It is Alexander's to reverse.
+- **Rule.** ID `0` means HUD lists none. It is never an owner, an agent, an entity, an explorer row or part of a count. The property's record keeps
+  HUD's `0`, and T04 and T05 say how many properties have none listed. Three of these rows (AZ, NC, NY) hold a contact email and nothing else.
+- **Nothing else moved.** `names/proof/none-listed-changes-v0.9.json` compares each old build with its corrected one, item by item.
+- **Also in this build:** address matches are labeled `address_only` (they said `name_only`; still admin-only), and two compact files for the
+  explorer repeat sealed rows (`data/explorer_index.json.gz`, `data/records_spine.json.gz`).
+- **Found while grading.** The new compact files crashed one Washington check, and several privacy screens would have read them as scrambled bytes
+  and passed them unread. Every screen now opens them, and Washington and all 51 slices were graded on the corrected screens.
+- **Tests.** Traps X57 to X59 and NX43 to NX45. `national/scripts/tamper_none_listed.py` puts in 18 defects, each caught by the check it is aimed at.
+- The earlier editions stay sealed as they were, with `HOUSING-CORRECTION-2026-12-22.md` beside them.

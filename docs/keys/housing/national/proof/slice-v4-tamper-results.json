@@ -1,0 +1,260 @@
+{
+ "jurisdiction": "AL",
+ "unaltered": "147/147; failed []",
+ "tests": [
+  {
+   "test": "the manifest no longer names the rule document",
+   "aimed_at": "NM_RULEDOC",
+   "failed": [
+    "NM_RULEDOC"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "one excluded individual record dropped",
+   "aimed_at": "NM_STREAMS",
+   "failed": [
+    "NM_PACKET",
+    "NM_STREAMS",
+    "NM_TOTALS",
+    "NX28",
+    "NX40"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a named court record made public",
+   "aimed_at": "NM_STREAMS",
+   "failed": [
+    "NM_STREAMS",
+    "NX40",
+    "P12"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a county deed names record written into the slice",
+   "aimed_at": "NX42",
+   "failed": [
+    "NM_STREAMS",
+    "NX42"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "T47 value changed in the manifest",
+   "aimed_at": "NM_TOTALS",
+   "failed": [
+    "NM_TOTALS",
+    "NX40",
+    "T47"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "T48 no longer marked admin-only",
+   "aimed_at": "NM_TOTALS",
+   "failed": [
+    "NM_TOTALS",
+    "NX40",
+    "P04"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a named defendant text changed in its record",
+   "aimed_at": "NM_RAW",
+   "failed": [
+    "NM_RAW"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a HUD individual name changed in its record",
+   "aimed_at": "NM_RAW",
+   "failed": [
+    "NM_RAW",
+    "NM_TOTALS"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a named court defendant written into the synopsis",
+   "aimed_at": "NM_SYN",
+   "failed": [
+    "NM_SYN",
+    "NX40",
+    "P02"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the synopsis names the admin-only total",
+   "aimed_at": "NM_SYN",
+   "failed": [
+    "NM_SYN",
+    "NX40",
+    "P02"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the limitation line taken out of the synopsis",
+   "aimed_at": "NX41",
+   "failed": [
+    "NM_SYN",
+    "NX41"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a named court defendant printed in the public edition",
+   "aimed_at": "NM_PUBLIC",
+   "failed": [
+    "NM_PUBLIC",
+    "NX38"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the T48 row printed in the public edition",
+   "aimed_at": "NM_PACKET",
+   "failed": [
+    "NM_PACKET",
+    "NX40",
+    "P04"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the court table headed as individuals",
+   "aimed_at": "NM_PACKET",
+   "failed": [
+    "NM_PACKET",
+    "NX41"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the court table headed as individuals (trap)",
+   "aimed_at": "NX41",
+   "failed": [
+    "NM_PACKET",
+    "NX41"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a court finding's not-shown line calls a defendant an individual",
+   "aimed_at": "NX41",
+   "failed": [
+    "NX40",
+    "NX41",
+    "P06"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a report line speaks of an individual first-listed defendant",
+   "aimed_at": "NX41",
+   "failed": [
+    "NX41"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "an edition note speaks of individuals the United States sued",
+   "aimed_at": "NX41",
+   "failed": [
+    "NX41"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "one refused court name taken off the screen list",
+   "aimed_at": "SCREEN",
+   "failed": [
+    "NX34",
+    "SCREEN"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a screened court name written into a gap",
+   "aimed_at": "BLOCKED",
+   "failed": [
+    "BLOCKED",
+    "NX34"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the synopsis says two records are the same person",
+   "aimed_at": "NX35",
+   "failed": [
+    "NX35",
+    "NX40",
+    "P02"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "an excluded individual tied to a property record",
+   "aimed_at": "NX36",
+   "failed": [
+    "NX36"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a street address field on an excluded individual",
+   "aimed_at": "NX37",
+   "failed": [
+    "NM_STREAMS",
+    "NX28",
+    "NX37",
+    "NX40"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "a named court record cites another statute",
+   "aimed_at": "NX38",
+   "failed": [
+    "NM_RAW",
+    "NX38"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the synopsis calls an exclusion fraud",
+   "aimed_at": "NX39",
+   "failed": [
+    "NX39",
+    "NX40",
+    "P02"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the board-members gap removed",
+   "aimed_at": "GAPS",
+   "failed": [
+    "GAPS",
+    "NX40"
+   ],
+   "caught_by_the_aimed_item": true
+  },
+  {
+   "test": "the exclusion finding still counts individuals unnamed",
+   "aimed_at": "XC_FINDINGS",
+   "failed": [
+    "NX40",
+    "XC_FINDINGS"
+   ],
+   "caught_by_the_aimed_item": true
+  }
+ ],
+ "caught": 27,
+ "of": 27
+}

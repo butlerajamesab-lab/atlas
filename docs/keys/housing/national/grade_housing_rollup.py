@@ -5,6 +5,9 @@ Usage: python3 -I grade_housing_rollup.py <key.json> <rollup_bundle_dir> <slice_
                                        [--sam <SAM extract zip>]   (key v0.6 on: no SAM Number and no excluded person's name may appear)
   Key v0.7 on: the restated state, county and city records gap (R_GAP_V07_n, R_NOT_SAID_V07, R_SYN_V07, R_COUNTY_HELD_V07,
   R_NO_STATEWIDE_CLAIM_V07). With an earlier key none of these items is made, so an earlier roll-up grades as it did.
+  Key v0.8 on (the names editions): R_SUM_T46, R_SUM_T47, R_MEMBERS_T46_T47, R_T46_OUT, R_IND_NATIONAL, R_CHECK_T47, R_NAMES_LAYER,
+  R_RULEDOC, R_GAP_V08_n, R_SYN_V08, R_OLD_LINE_GONE_V08, R_NO_T48, and with --prev <the superseded roll-up's bundle dir> R_CARRY_V08
+  (U01 to U11 are the superseded roll-up's, whole). With an earlier key none of these items is made.
   slice_dir_pattern holds {st} (lower-case code) and points at each slice's sealed bundle folder.
 
 Every item compares a number or a text in the sealed roll-up with the key, which was written from the roll-up recount
@@ -14,7 +17,7 @@ import csv, hashlib, io, json, os, re, sys, zipfile
 
 argv = sys.argv[1:]
 opt = {}
-for o in ('--blocked', '--json', '--sam'):
+for o in ('--blocked', '--json', '--sam', '--prev'):
     if o in argv:
         i = argv.index(o); opt[o] = argv[i + 1]; del argv[i:i + 2]
 KEYP, RU, PATTERN, WA = argv
@@ -91,6 +94,61 @@ if 'gaps_must_name_v0_7' in RB:   # key v0.7 on: the state, county and city reco
     _g7 = [x['required_item'] for x in data['gaps']]
     for i, want in enumerate(RB['gaps_must_name_v0_7'], 1):
         item(f'R_GAP_V07_{i}', any(want in x for x in _g7), want)
+if 'sums_over_members_v0_8' in RB:   # key v0.8 on: the members name system-side people; the roll-up carries the counts only
+    S8, N8 = RB['sums_over_members_v0_8'], RB['national_and_outside_v0_8']
+    eq('R_SUM_T46', g('U12'), [S8['T46_owner_pairs'], S8['T46_agent_pairs']])
+    _u13 = g('U13') or [None] * 5
+    eq('R_SUM_T47', [_u13[1], _u13[2], g('U13', f='hud_excluded_firm_rows_whose_notes_the_members_carry')],
+       [S8['T47_named'], S8['T47_held_back'], S8['T47_firm_rows_with_notes_carried']])
+    # the same sums read here from the pinned members' own manifests, and each member a names edition
+    _mt, _nolayer = [0, 0, 0, 0, 0], []
+    for _st in sorted(list(K['per_jurisdiction']) + ['WA']):
+        _mm = json.load(open(os.path.join(WA if _st == 'WA' else PATTERN.replace('{st}', _st.lower()), 'manifest.json'), encoding='utf-8'))
+        _tt = {x['id']: x for x in _mm['totals']}
+        if (_mm.get('names_layer') or {}).get('rule_document') != K['names_v0_8']['rule_document']['file'] or 'T46' not in _tt or 'T47' not in _tt:
+            _nolayer.append(_st); continue
+        _mt[0] += _tt['T46']['value'][0]; _mt[1] += _tt['T46']['value'][1]; _mt[2] += _tt['T47']['value']
+        _mt[3] += _tt['T47']['split']['held_back_by_the_marker_screen']; _mt[4] += _tt['T47']['split']['firm_rows_with_notes_carried']
+    item('R_NAMES_LAYER', not _nolayer, f'pinned members whose manifest has no names layer resting on the rule document: {_nolayer}')
+    eq('R_MEMBERS_T46_T47', [(g('U12') or [None, None])[0], (g('U12') or [None, None])[1], _u13[1], _u13[2], g('U13', f='hud_excluded_firm_rows_whose_notes_the_members_carry')], _mt)
+    _po = g('U12', f='outside_members_on_the_national_file_owner_side_agent_side') or {}
+    _ko = N8['hud_individual_pairs']['outside_members_by_state']
+    _extra = {k: v for k, v in _po.items() if k not in _ko and v != [0, 0]}
+    item('R_T46_OUT', {k: _po.get(k) for k in _ko} == _ko and not _extra,
+         f"outside the members, owner side / agent side: bundle {json.dumps(_po, sort_keys=True)} / key {json.dumps(_ko, sort_keys=True)}; a state the key does not list must hold none: {_extra}")
+    _si = N8['sam_hud_excluded_individuals']
+    eq('R_IND_NATIONAL', [_u13[0], g('U13', f='outside_by_sam_state'), _u13[4]], [_si['national'], _si['outside_members_by_sam_state'], _si['no_two_letter_state']])
+    item('R_CHECK_T47', None not in _u13 and _u13[1] + _u13[2] + _u13[3] + _u13[4] == _u13[0] == _si['national'],
+         f'named {_u13[1]} + held back {_u13[2]} + outside {_u13[3]} + no state {_u13[4]} = national {_u13[0]} (key {_si["national"]})')
+    _g8 = [x['required_item'] for x in data['gaps']]
+    for i, want in enumerate(RB['gaps_must_name_v0_8'], 1):
+        item(f'R_GAP_V08_{i}', any(want in x for x in _g8), want)
+    _syn8 = rep.get('00-synopsis.md', '').lower()
+    _miss8 = [w for w in RB['synopsis_must_contain_v0_8'] if w not in _syn8]
+    item('R_SYN_V08', not _miss8 and '## people the records name' in _syn8, f"synopsis has the section People the records name; phrases the key requires, missing: {_miss8}")
+    _rt = '\n'.join(rep.values())
+    item('R_OLD_LINE_GONE_V08', 'people are counted, never named' not in _rt and 'names only firms' not in _rt,
+         'the earlier line that said excluded people are counted, never named, is not in any report')
+    _rd = K['names_v0_8']['rule_document']
+    item('R_RULEDOC', any(d.get('doc_id') == _rd['sha256'] and d.get('doc_type') == _rd['doc_type'] for d in data['documents']),
+         f"the names rule document is among the sealed documents by its fingerprint ({_rd['sha256'][:12]}), as a {_rd['doc_type']}")
+    # T48 is admin-only in every member and the roll-up has one edition: none of its values may be printed as a number, and no total may carry it
+    _a8 = RB['admin_only_not_in_the_rollup_v0_8']
+    _vals = sorted({_a8['T48']['T48_named'], _a8['T48']['T48_counted'], _a8['national_named']})
+    _txt8 = _rt + json.dumps(man.get('totals')) + json.dumps(data.get('gaps'))
+    _seen = [v for v in _vals for f in {str(v), f'{v:,}'} if re.search(r'(?<![\w,.])' + re.escape(f) + r'(?![\w,])', _txt8)]
+    _t48 = [x['id'] for x in man.get('totals', []) if re.search(r'first-listed defendant|T48', x.get('what', '') + x.get('rule', ''), re.I)]
+    item('R_NO_T48', not _seen and not _t48, f"admin-only court-defendant values printed as a number in the reports, totals or gaps: {len(_seen)}; totals that carry them: {_t48}")
+    if '--prev' in opt:   # U01 to U11 are the superseded roll-up's, whole: what, value, rule, unit, documents and every extra field
+        _pm = {x['id']: x for x in json.load(open(os.path.join(opt['--prev'], 'manifest.json'), encoding='utf-8'))['totals']}
+        # U01 cites the roll-up's own input list, which is a new file whenever an input is added (here the names rule document), so that one
+        # citation is compared by what it is (doc_type lane_input_manifest), and every other document by its sha256
+        def _roles(bdir, t):
+            own = {x['doc_id'] for x in json.load(open(os.path.join(bdir, 'data', 'documents.json'), encoding='utf-8')) if x.get('doc_type') == 'lane_input_manifest'}
+            return {**t, 'doc_ids': ['lane_input_manifest' if i in own else i for i in t.get('doc_ids', [])]} if t else t
+        _ch = [i for i in sorted(_pm) if _roles(opt['--prev'], _pm[i]) != _roles(sys.argv[2], T.get(i))]
+        item('R_CARRY_V08', sorted(_pm) == [f'U{i:02d}' for i in range(1, 12)] and not _ch and sorted(set(T) - set(_pm)) == ['U12', 'U13'],
+             f"totals of the superseded roll-up {sorted(_pm)[0]} to {sorted(_pm)[-1]}; changed here: {_ch}; added here: {sorted(set(T) - set(_pm))}")
 # checks block
 p = T.get('U02', {}).get('value') or [None, None, None]
 item('R_CHECK_T01', p[1] is not None and p[1] + sum(T['U02']['outside_by_state_code'].values()) == p[0] == N['hud_mf_properties']['national'],
@@ -124,6 +182,11 @@ if 'must_not_say_v0_7' in RB:   # key v0.7 on
     _said = [w for w in RB['must_not_say_v0_7'] if w in _all7]
     item('R_NOT_SAID_V07', not _said, f'wordings the key retires, found anywhere in the reports, the manifest or the data files: {_said}')
     _miss = [w for w in RB['synopsis_must_contain_v0_7'] if w not in syn]
+    # the fifth roll-up says 'held for no state' of board members too, so the phrase alone no longer shows it is said of the state records:
+    # it must stand in the sentence that names the business registry (found by an altered copy on the fifth roll-up)
+    if 'held for no state' in RB['synopsis_must_contain_v0_7'] and not any(
+            'held for no state' in x and 'business registry' in x for l in syn.splitlines() for x in re.split(r'(?<=[.;])\s+', l)):
+        _miss.append('held for no state, in the sentence that names the business registry')
     item('R_SYN_V07', not _miss, f'synopsis phrases the key requires, missing: {_miss}')
     # the county is read from the pinned Washington bundle's own manifest, and the roll-up names that county and no other
     _wc = json.load(open(os.path.join(WA, 'manifest.json'), encoding='utf-8')).get('county_layer') or {}
@@ -135,13 +198,29 @@ if 'must_not_say_v0_7' in RB:   # key v0.7 on
     # no line may say that county parcels, a business registry, a manufactured-home registry or eviction filings are held for a whole state
     # Read sentence by sentence (split after a full stop or a semicolon), not line by line: on the first altered-copy run a sentence saying a
     # business registry is held for Washington, added to a gap text whose other sentence holds the word "not", passed the line-level reading.
-    _lines = [x.strip() for l in [l for t in rep.values() for l in t.splitlines()] + [x['required_item'] for x in data['gaps']]
+    # A gap line ends with 'Usually from: <where such a record comes from>', which points at a source and claims nothing held. That tail is
+    # left out only when it is word for word the gap's own where_it_usually_comes_from field (found on the fifth roll-up's board-members gap).
+    _tails = sorted({f"Usually from: {x['where_it_usually_comes_from']}" for x in data['gaps'] if x.get('where_it_usually_comes_from')}, key=len, reverse=True)
+    def _no_tail(l):
+        for w in _tails:
+            l = l.replace(w, '')
+        return l
+    _lines = [x.strip() for l in [_no_tail(l) for t in rep.values() for l in t.splitlines()] + [x['required_item'] for x in data['gaps']]
               for x in re.split(r'(?<=[.;])\s+', l) if x.strip()]
     _over = [l[:160] for l in _lines
              if (re.search(r'county parcels', l, re.I) and not re.search(r'one county only|\bnot\b|\bno\b', l, re.I))
              or (re.search(r'business registr|manufactured-home (community )?registr|eviction filings', l, re.I) and not re.search(r'no state|\bnot\b|\bno\b', l, re.I))]
     item('R_NO_STATEWIDE_CLAIM_V07', not _over, f'{len(_lines)} sentences of the reports and gap texts read; sentences that name those records without saying one county only, no state or not: {_over[:3]}')
 item('R_NX18', '13,402' not in alltext and 'boosted' not in alltext.lower(), "never '13,402'; never scores 'boosted'")
+if 'checks_v0_9' in RB:   # key v0.9: participant ID 0 is "none listed"; the roll-up counts no owner or agent by ID, and no member still counts ID 0
+    _id0 = [l[:160] for l in alltext.splitlines() if re.search(r'participant IDs? "?0"?(?!\d)|hud_(owner|mgmt_agent):0(?!\d)', l, re.I)]
+    _own = [t for t in man['totals'] if re.search(r'\b(T04|T05)\b', json.dumps(t))]
+    _mem = []
+    for _x in pins:
+        _bd = WA if _x['jurisdiction'] == 'WA' else PATTERN.replace('{st}', _x['jurisdiction'].lower())
+        _mt = {t['id']: t for t in json.load(open(os.path.join(_bd, 'manifest.json'), encoding='utf-8'))['totals']}
+        if not all('properties_none_listed' in _mt[i] for i in ('T04', 'T05')): _mem.append(_x['jurisdiction'])
+    item('R_NO_ID_0_V09', not _id0 and not _own and not _mem, f'lines that name participant ID 0: {_id0[:2]}; roll-up totals resting on T04 or T05: {len(_own)}; members whose T04 or T05 does not say how many properties have none listed: {_mem[:5]}')
 rank = [l for l in alltext.splitlines() if re.search(r'\brank', l, re.I) and not re.search(r'\b(no|not|nothing|never)\b', l, re.I)]
 item('R_NO_RANK', not rank, f'lines that rank: {rank[:3]}')
 # the same banned field names the slice grader reads (grade_housing_national.py), plus any field naming a tenant, complainant or applicant

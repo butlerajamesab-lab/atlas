@@ -1,0 +1,268 @@
+{
+ "grader_sha256": "2ce36c3734f133692fffaf4871d2d2bfa5490379d8ac6c7a0752af2aa8774e34",
+ "packet_checks_sha256": "1a90e69f3f38043e9db4fb3e5fcc380481bfea3693e349e7d4649f501cdc67a6",
+ "xc_checks_sha256": "7f94d56ca07c308fc6d8b7741d9a3d7b93e2c757d9b2299c714499101f30d47c",
+ "kc_checks_sha256": "45be519ad4382edae0b262ebd765d8924c152a22846d546a6fa7acc8b6504842",
+ "names_checks_sha256": "a4c65061e3789b0923d38891ea491064b6db9aaa491be444a84d144985d19689",
+ "key": "WA_HOUSING_BUNDLE_KEY_v0.8.json",
+ "source": "/tmp/kcb/v6/final/out",
+ "set": "names",
+ "not_run_reversed_by_the_names_decision": null,
+ "unaltered": "all graded items pass",
+ "unaltered_passed": "203/203",
+ "tests": [
+  {
+   "test": "the manifest names another rule document",
+   "expected_item": "NM_RULEDOC",
+   "caught": true,
+   "new_failures": [
+    "NM_RULEDOC"
+   ]
+  },
+  {
+   "test": "one attention line record removed",
+   "expected_item": "NM_STREAMS",
+   "caught": true,
+   "new_failures": [
+    "NM_RAW",
+    "NM_STREAMS",
+    "NM_TOTALS"
+   ]
+  },
+  {
+   "test": "a named court defendant record marked public",
+   "expected_item": "NM_STREAMS",
+   "caught": true,
+   "new_failures": [
+    "NM_STREAMS",
+    "P12"
+   ]
+  },
+  {
+   "test": "T45: value changed",
+   "expected_item": "NM_TOTALS",
+   "caught": false,
+   "new_failures": [
+    "T45"
+   ]
+  },
+  {
+   "test": "the buyer-name finding loses one of its group records",
+   "expected_item": "NM_FINDINGS",
+   "caught": true,
+   "new_failures": [
+    "NM_FINDINGS"
+   ]
+  },
+  {
+   "test": "an attention line's text changed",
+   "expected_item": "NM_RAW",
+   "caught": true,
+   "new_failures": [
+    "NM_RAW",
+    "NM_TOTALS"
+   ]
+  },
+  {
+   "test": "two Seattle registrations swap their contact names",
+   "expected_item": "NM_RAW",
+   "caught": true,
+   "new_failures": [
+    "NM_RAW",
+    "NM_TOTALS"
+   ]
+  },
+  {
+   "test": "synopsis names section: attention line count changed",
+   "expected_item": "NM_SYN",
+   "caught": true,
+   "new_failures": [
+    "NM_SYN",
+    "P02"
+   ]
+  },
+  {
+   "test": "synopsis names section: 'never named' taken out",
+   "expected_item": "NM_SYN",
+   "caught": true,
+   "new_failures": [
+    "KC_SYN",
+    "NM_SYN"
+   ]
+  },
+  {
+   "test": "excluded individuals table loses a row (public edition)",
+   "expected_item": "NM_PACKET",
+   "caught": true,
+   "new_failures": [
+    "NM_PACKET"
+   ]
+  },
+  {
+   "test": "named court defendants table loses a row (admin edition)",
+   "expected_item": "NM_PACKET",
+   "caught": true,
+   "new_failures": [
+    "NM_PACKET"
+   ]
+  },
+  {
+   "test": "a property cell cites a deed party record",
+   "expected_item": "NM_VECTORS",
+   "caught": true,
+   "new_failures": [
+    "NM_VECTORS"
+   ]
+  },
+  {
+   "test": "a deed party printed in the public edition",
+   "expected_item": "NM_PUBLIC",
+   "caught": true,
+   "new_failures": [
+    "NM_PUBLIC"
+   ]
+  },
+  {
+   "test": "a record carries a tenant name field",
+   "expected_item": "X46",
+   "caught": true,
+   "new_failures": [
+    "X46"
+   ]
+  },
+  {
+   "test": "a tenant-category name written into the report",
+   "expected_item": "X46",
+   "caught": true,
+   "new_failures": [
+    "BLOCKED",
+    "X46"
+   ]
+  },
+  {
+   "test": "a deed party record the deed rule does not reach",
+   "expected_item": "X47",
+   "caught": true,
+   "new_failures": [
+    "NM_STREAMS",
+    "NM_TOTALS",
+    "X47"
+   ]
+  },
+  {
+   "test": "an attention line called the owner",
+   "expected_item": "X48",
+   "caught": true,
+   "new_failures": [
+    "X48"
+   ]
+  },
+  {
+   "test": "a registered contact called the landlord",
+   "expected_item": "X49",
+   "caught": true,
+   "new_failures": [
+    "X49"
+   ]
+  },
+  {
+   "test": "the same name on two records called one person",
+   "expected_item": "X50",
+   "caught": true,
+   "new_failures": [
+    "X50"
+   ]
+  },
+  {
+   "test": "the contact-name finding labeled as the same entity",
+   "expected_item": "X50",
+   "caught": true,
+   "new_failures": [
+    "F:export.housing.seattle_contact_names_on_two_or_more_registrations",
+    "NM_FINDINGS",
+    "X50"
+   ]
+  },
+  {
+   "test": "an excluded individual tied to a HUD property",
+   "expected_item": "X51",
+   "caught": true,
+   "new_failures": [
+    "NM_STREAMS",
+    "X26",
+    "X51"
+   ]
+  },
+  {
+   "test": "an excluded individual's ZIP code carried",
+   "expected_item": "X52",
+   "caught": true,
+   "new_failures": [
+    "NM_STREAMS",
+    "X26",
+    "X52"
+   ]
+  },
+  {
+   "test": "a named court defendant record cited in the public edition",
+   "expected_item": "X53",
+   "caught": true,
+   "new_failures": [
+    "X20",
+    "X53"
+   ]
+  },
+  {
+   "test": "an exclusion written as fraud",
+   "expected_item": "X54",
+   "caught": true,
+   "new_failures": [
+    "X54"
+   ]
+  },
+  {
+   "test": "T36: the fifth version's parties-not-kept count changed",
+   "expected_item": "X55",
+   "caught": true,
+   "new_failures": [
+    "T36",
+    "X55"
+   ]
+  },
+  {
+   "test": "deed parties called people as a fact",
+   "expected_item": "X56",
+   "caught": true,
+   "new_failures": [
+    "X56"
+   ]
+  },
+  {
+   "test": "a deed party record's kind set to person",
+   "expected_item": "X56",
+   "caught": true,
+   "new_failures": [
+    "NM_TOTALS",
+    "X47",
+    "X56"
+   ]
+  },
+  {
+   "test": "the screen list given lacks a tenant-category name",
+   "expected_item": "SCREEN",
+   "caught": true,
+   "new_failures": [
+    "SCREEN"
+   ]
+  },
+  {
+   "test": "a refused court name printed in the admin edition",
+   "expected_item": "BLOCKED",
+   "caught": true,
+   "new_failures": [
+    "BLOCKED"
+   ]
+  }
+ ],
+ "caught": "28 of 29"
+}

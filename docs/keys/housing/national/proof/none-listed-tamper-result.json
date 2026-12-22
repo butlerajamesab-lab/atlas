@@ -1,0 +1,198 @@
+{
+ "state": "DE",
+ "checks_sha256": "6d8f7fc476dc00823da7a69768142fb89f6b9b0a1caf1668f4e0f1670964335d",
+ "as_expected": 19,
+ "of": 19,
+ "tests": [
+  {
+   "test": "unaltered copy",
+   "aimed_at": null,
+   "checks": [
+    true,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "an agent record with ID 0 put back",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "an ID 0 entity put back",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "an explorer row with ID 0",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "one agent explorer row missing",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "T05 does not say how many have none",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "T04 says one owner is not listed",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "the property view no longer says HUD lists none",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "the property record's own 0 blanked",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "ID 0 in a name match list",
+   "aimed_at": "NX43",
+   "checks": [
+    false,
+    true,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "compact index missing",
+   "aimed_at": "NX44",
+   "checks": [
+    true,
+    false,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "compact index not under the seal",
+   "aimed_at": "NX44",
+   "checks": [
+    true,
+    false,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "a row dropped from the compact index",
+   "aimed_at": "NX44",
+   "checks": [
+    true,
+    false,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "one byte changed in the compact records",
+   "aimed_at": "NX44",
+   "checks": [
+    true,
+    false,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "the roster shortened in the compact index",
+   "aimed_at": "NX44",
+   "checks": [
+    true,
+    false,
+    true
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "address rows labeled name_only",
+   "aimed_at": "NX45",
+   "checks": [
+    true,
+    true,
+    false
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "address match records labeled name_only",
+   "aimed_at": "NX45",
+   "checks": [
+    true,
+    true,
+    false
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "address matches labeled name_only in the explorer records",
+   "aimed_at": "NX45",
+   "checks": [
+    true,
+    true,
+    false
+   ],
+   "as_expected": true
+  },
+  {
+   "test": "an owner row labeled address_only",
+   "aimed_at": "NX45",
+   "checks": [
+    true,
+    true,
+    false
+   ],
+   "as_expected": true
+  }
+ ]
+}

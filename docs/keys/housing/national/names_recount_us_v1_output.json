@@ -1,0 +1,2057 @@
+{
+ "recount": "housing names layer, every jurisdiction, v1: the screen list",
+ "sources": {
+  "hud_mf_properties": "183f0955e6851719b0ff423d850c5be12c46264f2e25971e5f313401e5b5021c",
+  "sam_exclusions_zip": "a9e8eabc3a0905c4ed6d850e8fd863c13b8a7b3814db521a5e32e1000ddf8ced",
+  "fjc_443": "133e41ded52c389854f73c4cf9813e93d169937bdd58456a6404d98d6ed0ff8b"
+ },
+ "rule": "Washington key v0.8, screen_v0_8, court half; a slice carries no Attorney General complaints, so its list has no other half",
+ "sources_read": [
+  "federal_court_named_defendants",
+  "hud_individuals",
+  "sam_hud_excluded_individuals"
+ ],
+ "all_jurisdictions": {
+  "strings": 8217,
+  "inside_a_name": 4,
+  "as_whole_words": 3,
+  "jurisdictions_with_a_string_inside_a_name": [
+   "CA",
+   "IL"
+  ]
+ },
+ "by_state": {
+  "AK": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 9,
+    "defendant_shorter": 3,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 5,
+    "plaintiff_shorter": 18
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 13,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 0,
+   "strings": 13,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "AL": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 69,
+    "defendant_shorter": 100,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 23,
+    "plaintiff_shorter": 331
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 83,
+   "of_which_first_listed_defendants_the_court_rule_names": 2,
+   "named_defendant_name_keys": 10,
+   "strings": 81,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "AR": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 28,
+    "defendant_shorter": 75,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 30,
+    "plaintiff_shorter": 130
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 40,
+   "of_which_first_listed_defendants_the_court_rule_names": 3,
+   "named_defendant_name_keys": 12,
+   "strings": 37,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "AZ": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 57,
+    "defendant_shorter": 68,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 9,
+    "plaintiff_shorter": 194
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 59,
+   "of_which_first_listed_defendants_the_court_rule_names": 2,
+   "named_defendant_name_keys": 5,
+   "strings": 57,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "CA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 1424,
+    "defendant_shorter": 1320,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 2251,
+    "plaintiff_shorter": 2957
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 1882,
+   "of_which_first_listed_defendants_the_court_rule_names": 52,
+   "named_defendant_name_keys": 76,
+   "strings": 1830,
+   "inside_a_name": 2,
+   "as_whole_words": 2,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 1,
+    "defendant": 1
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 1,
+    "defendant": 1
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 2,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "CO": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 47,
+    "defendant_shorter": 63,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 14,
+    "plaintiff_shorter": 214
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 59,
+   "of_which_first_listed_defendants_the_court_rule_names": 4,
+   "named_defendant_name_keys": 14,
+   "strings": 55,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "CT": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 60,
+    "defendant_shorter": 93,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 23,
+    "plaintiff_shorter": 275
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 79,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 5,
+   "strings": 79,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "DC": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 47,
+    "defendant_shorter": 83,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 11,
+    "plaintiff_shorter": 251
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 52,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 2,
+   "strings": 51,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "DE": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 7,
+    "defendant_shorter": 12,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 3,
+    "plaintiff_shorter": 68
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 10,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 1,
+   "strings": 9,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "FL": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 1688,
+    "defendant_shorter": 1093,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 1235,
+    "plaintiff_shorter": 4778
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 1654,
+   "of_which_first_listed_defendants_the_court_rule_names": 24,
+   "named_defendant_name_keys": 44,
+   "strings": 1630,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "GA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 114,
+    "defendant_shorter": 154,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 84,
+    "plaintiff_shorter": 480
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 133,
+   "of_which_first_listed_defendants_the_court_rule_names": 5,
+   "named_defendant_name_keys": 11,
+   "strings": 128,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "GU": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 1,
+    "plaintiff_shorter": 10
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 1,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 0,
+   "strings": 1,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "HI": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 37,
+    "defendant_shorter": 47,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 12,
+    "plaintiff_shorter": 156
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 46,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 1,
+   "strings": 45,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "IA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 18,
+    "defendant_shorter": 29,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 9,
+    "plaintiff_shorter": 90
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 25,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 3,
+   "strings": 24,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "ID": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 9,
+    "defendant_shorter": 31,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 5,
+    "plaintiff_shorter": 60
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 13,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 13,
+   "strings": 12,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "IL": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 360,
+    "defendant_shorter": 402,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 119,
+    "plaintiff_shorter": 1074
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 423,
+   "of_which_first_listed_defendants_the_court_rule_names": 30,
+   "named_defendant_name_keys": 60,
+   "strings": 393,
+   "inside_a_name": 2,
+   "as_whole_words": 1,
+   "only_inside_a_longer_word": 1,
+   "inside_a_name_by_side": {
+    "plaintiff": 1,
+    "defendant": 1
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 1
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 1
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 1,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "IN": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 80,
+    "defendant_shorter": 65,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 57,
+    "plaintiff_shorter": 261
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 131,
+   "of_which_first_listed_defendants_the_court_rule_names": 5,
+   "named_defendant_name_keys": 8,
+   "strings": 126,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "KS": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 17,
+    "defendant_shorter": 38,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 5,
+    "plaintiff_shorter": 93
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 22,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 8,
+   "strings": 21,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "KY": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 20,
+    "defendant_shorter": 56,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 12,
+    "plaintiff_shorter": 141
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 29,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 7,
+   "strings": 29,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "LA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 117,
+    "defendant_shorter": 159,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 80,
+    "plaintiff_shorter": 341
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 135,
+   "of_which_first_listed_defendants_the_court_rule_names": 2,
+   "named_defendant_name_keys": 11,
+   "strings": 133,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 101,
+    "defendant_shorter": 170,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 38,
+    "plaintiff_shorter": 469
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 128,
+   "of_which_first_listed_defendants_the_court_rule_names": 6,
+   "named_defendant_name_keys": 13,
+   "strings": 122,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MD": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 110,
+    "defendant_shorter": 170,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 37,
+    "plaintiff_shorter": 504
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 128,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 5,
+   "strings": 127,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "ME": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 9,
+    "defendant_shorter": 23,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 6,
+    "plaintiff_shorter": 71
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 14,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 3,
+   "strings": 14,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MI": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 189,
+    "defendant_shorter": 166,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 49,
+    "plaintiff_shorter": 716
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 206,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 5,
+   "strings": 206,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MN": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 60,
+    "defendant_shorter": 141,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 13,
+    "plaintiff_shorter": 324
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 67,
+   "of_which_first_listed_defendants_the_court_rule_names": 4,
+   "named_defendant_name_keys": 26,
+   "strings": 63,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MO": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 70,
+    "defendant_shorter": 120,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 41,
+    "plaintiff_shorter": 361
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 98,
+   "of_which_first_listed_defendants_the_court_rule_names": 5,
+   "named_defendant_name_keys": 26,
+   "strings": 93,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MP": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 1,
+    "defendant_shorter": 3,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 5,
+    "plaintiff_shorter": 5
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 4,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 0,
+   "strings": 4,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MS": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 43,
+    "defendant_shorter": 51,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 12,
+    "plaintiff_shorter": 136
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 50,
+   "of_which_first_listed_defendants_the_court_rule_names": 3,
+   "named_defendant_name_keys": 12,
+   "strings": 47,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "MT": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 9,
+    "defendant_shorter": 32,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 6,
+    "plaintiff_shorter": 44
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 15,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 5,
+   "strings": 14,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "NC": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 51,
+    "defendant_shorter": 65,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 16,
+    "plaintiff_shorter": 261
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 61,
+   "of_which_first_listed_defendants_the_court_rule_names": 4,
+   "named_defendant_name_keys": 8,
+   "strings": 57,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "ND": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 2,
+    "defendant_shorter": 21,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 2,
+    "plaintiff_shorter": 18
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 4,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 5,
+   "strings": 4,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "NE": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 36,
+    "defendant_shorter": 45,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 11,
+    "plaintiff_shorter": 147
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 46,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 4,
+   "strings": 45,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "NH": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 17,
+    "defendant_shorter": 20,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 6,
+    "plaintiff_shorter": 34
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 19,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 7,
+   "strings": 18,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "NJ": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 205,
+    "defendant_shorter": 146,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 99,
+    "plaintiff_shorter": 564
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 265,
+   "of_which_first_listed_defendants_the_court_rule_names": 6,
+   "named_defendant_name_keys": 15,
+   "strings": 259,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "NM": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 36,
+    "defendant_shorter": 30,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 7,
+    "plaintiff_shorter": 66
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 37,
+   "of_which_first_listed_defendants_the_court_rule_names": 6,
+   "named_defendant_name_keys": 12,
+   "strings": 31,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "NV": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 73,
+    "defendant_shorter": 53,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 93,
+    "plaintiff_shorter": 139
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 145,
+   "of_which_first_listed_defendants_the_court_rule_names": 11,
+   "named_defendant_name_keys": 15,
+   "strings": 134,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "NY": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 474,
+    "defendant_shorter": 499,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 141,
+    "plaintiff_shorter": 1751
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 559,
+   "of_which_first_listed_defendants_the_court_rule_names": 20,
+   "named_defendant_name_keys": 34,
+   "strings": 539,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "OH": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 232,
+    "defendant_shorter": 401,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 90,
+    "plaintiff_shorter": 811
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 278,
+   "of_which_first_listed_defendants_the_court_rule_names": 10,
+   "named_defendant_name_keys": 37,
+   "strings": 268,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "OK": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 35,
+    "defendant_shorter": 57,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 8,
+    "plaintiff_shorter": 146
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 42,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 8,
+   "strings": 41,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "OR": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 70,
+    "defendant_shorter": 165,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 21,
+    "plaintiff_shorter": 326
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 84,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 21,
+   "strings": 84,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "PA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 273,
+    "defendant_shorter": 283,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 93,
+    "plaintiff_shorter": 986
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 309,
+   "of_which_first_listed_defendants_the_court_rule_names": 5,
+   "named_defendant_name_keys": 21,
+   "strings": 304,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "PR": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 22,
+    "defendant_shorter": 13,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 13,
+    "plaintiff_shorter": 47
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 32,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 3,
+   "strings": 31,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "RI": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 13,
+    "defendant_shorter": 22,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 5,
+    "plaintiff_shorter": 68
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 18,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 0,
+   "strings": 18,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "SC": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 39,
+    "defendant_shorter": 31,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 10,
+    "plaintiff_shorter": 115
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 47,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 5,
+   "strings": 47,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "SD": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 6,
+    "defendant_shorter": 18,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 4,
+    "plaintiff_shorter": 19
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 10,
+   "of_which_first_listed_defendants_the_court_rule_names": 2,
+   "named_defendant_name_keys": 11,
+   "strings": 8,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "TN": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 91,
+    "defendant_shorter": 96,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 33,
+    "plaintiff_shorter": 358
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 113,
+   "of_which_first_listed_defendants_the_court_rule_names": 3,
+   "named_defendant_name_keys": 6,
+   "strings": 110,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "TX": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 252,
+    "defendant_shorter": 248,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 92,
+    "plaintiff_shorter": 1053
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 303,
+   "of_which_first_listed_defendants_the_court_rule_names": 6,
+   "named_defendant_name_keys": 17,
+   "strings": 297,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "UT": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 49,
+    "defendant_shorter": 43,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 47,
+    "plaintiff_shorter": 115
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 70,
+   "of_which_first_listed_defendants_the_court_rule_names": 1,
+   "named_defendant_name_keys": 2,
+   "strings": 69,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "VA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 139,
+    "defendant_shorter": 128,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 46,
+    "plaintiff_shorter": 488
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 161,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 5,
+   "strings": 161,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "VI": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 8,
+    "defendant_shorter": 6,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 10,
+    "plaintiff_shorter": 15
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 18,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 0,
+   "strings": 18,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "VT": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 7,
+    "defendant_shorter": 22,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 3,
+    "plaintiff_shorter": 49
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 9,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 1,
+   "strings": 9,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "WA": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 66,
+    "defendant_shorter": 117,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 17,
+    "plaintiff_shorter": 334
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 82,
+   "of_which_first_listed_defendants_the_court_rule_names": 2,
+   "named_defendant_name_keys": 22,
+   "strings": 80,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "WI": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 81,
+    "defendant_shorter": 99,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 58,
+    "plaintiff_shorter": 175
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 127,
+   "of_which_first_listed_defendants_the_court_rule_names": 5,
+   "named_defendant_name_keys": 24,
+   "strings": 122,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "WV": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 13,
+    "defendant_shorter": 23,
+    "plaintiff_of_2_or_more_tokens_and_8_or_more_characters": 5,
+    "plaintiff_shorter": 56
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 18,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 2,
+   "strings": 18,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  },
+  "WY": {
+   "refused_first_listed_fields": {
+    "defendant_of_2_or_more_tokens_and_8_or_more_characters": 1,
+    "defendant_shorter": 3,
+    "plaintiff_shorter": 13
+   },
+   "distinct_names_of_2_or_more_tokens_and_8_or_more_characters": 1,
+   "of_which_first_listed_defendants_the_court_rule_names": 0,
+   "named_defendant_name_keys": 1,
+   "strings": 1,
+   "inside_a_name": 0,
+   "as_whole_words": 0,
+   "only_inside_a_longer_word": 0,
+   "inside_a_name_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "as_whole_words_by_side": {
+    "plaintiff": 0,
+    "defendant": 0
+   },
+   "by_source": {
+    "hud_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "sam_hud_excluded_individuals": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    },
+    "federal_court_named_defendants": {
+     "as_whole_words": 0,
+     "only_inside_a_longer_word": 0
+    }
+   }
+  }
+ }
+}

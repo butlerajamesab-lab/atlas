@@ -1,0 +1,982 @@
+{
+ "what": "Housing builder 0.8.1 on inputs with no names rule document: Washington from the fifth version's inputs, and every jurisdiction without a profile",
+ "why": "Rule 1 of the stack: a version carries forward every win. 0.8.1 adds the names layer; nothing sealed before it may change.",
+ "builder_0_7_0_sha256": "46f8f9dd129291c6fdf97983a3be042ec17ce4d425edce505d05ab1bf425bc9e",
+ "builder_0_8_1_sha256": "e8085a3b27e2c95b7b0899448cb605f07bd00f53fcb952730751219fcec57b80",
+ "profile_fifth_version_sha256": "8179694a08d3d584de5c0acb3aef9c458eb70711ef7a38ffd65841e3a534b627",
+ "profile_new_sha256": "0ee01c54c545ffc16355ed4c620d08d1e33672f1266cb90f9c064db264eb7951",
+ "county_module_fifth_version_sha256": "5a25def2a4bc846436bd673ae5da486e0d08de7e667b5afa0152de1310315c13",
+ "county_module_new_sha256": "5f1ff94e0453a240ead112fd84eb4abe01560df9de7c6d254f96aa2f1c203c31",
+ "names_module_sha256": "d864e3a090a0bb8150877af787a98310144bd20d2ea5a70d7e450b53e97bdde2",
+ "core_sha256": "88ff591db4a2cbfce6dbb1633689cd36386f811e8b6f301c724d255958a05b2d",
+ "slice_parts_sha256": "1f1cebc9126c592b250c014363fe3314550e1b2d4ea6c476c7aa908cf6675143",
+ "wa_inputs_manifest_sha256": "0a03cffae4524cedf9ab7d4e902411fb0dd86849c36ab7147601618aade2ec93",
+ "national_key_sha256": "0dc5093c742d222eaf899babcf4adf73cdae0778855877ec03627f31ebe5a27a",
+ "washington_fifth_version_inputs": {
+  "sealed_seal": "547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0",
+  "sealed_builder_version": "0.7.0",
+  "seal_0_7_0_rebuilt": "547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0",
+  "seal_0_8_1": "78b34f9b8b3be8a992014fc215022f923f2fee165b398e30bbe4fd92909cb9df",
+  "files_in_bundle": {
+   "sealed": 21,
+   "0.7.0": 21,
+   "0.8.1": 21
+  },
+  "files_differing_0_7_0_vs_0_8_1": [
+   "SHA256SUMS",
+   "export_meta.json",
+   "manifest.json"
+  ],
+  "manifest_fields_differing_0_7_0_vs_0_8_1": [
+   "/builder/builder_sha256",
+   "/builder/builder_version",
+   "/county_layer/module/sha256",
+   "/state_profile/sha256"
+  ],
+  "files_differing_sealed_vs_0_8_1": [
+   "SHA256SUMS",
+   "export_meta.json",
+   "manifest.json"
+  ],
+  "manifest_fields_differing_sealed_vs_0_8_1": [
+   "/builder/builder_sha256",
+   "/builder/builder_version",
+   "/county_layer/module/sha256",
+   "/state_profile/sha256"
+  ],
+  "files_differing_sealed_vs_0_7_0": [],
+  "manifest_fields_differing_sealed_vs_0_7_0": [],
+  "names_layer_in_0_8_1_manifest": false,
+  "last_total_0_8_1": "T42",
+  "totals_0_8_1": 42,
+  "supersedes_0_8_1": "wa-housing-2026-12-v4 (seal 298293e379823001baea1b848149652580e0b3be044fd8f6f73139bc29273387)",
+  "title_0_8_1": "Housing, Washington: HUD overlay, King County land and owners, Seattle and state records, mortgages, federal exclusions and court cases (fifth version)"
+ },
+ "answer_key_given_to_the_slice_builds": "export.key.us-housing-federal-slices-2026-12 v0.6",
+ "jurisdictions_without_a_profile": {
+  "rebuilt": 51,
+  "all_under_the_sealed_root": true,
+  "per_jurisdiction": {
+   "ak": {
+    "sealed_seal": "4bde90298e6befc344c1814edc2009c9fdba042ffa7b6eede22bf07fb66c3ae9",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "bf0fd3cc6c6d5e93f694e14c4b194345528d9bdfb734f87c0fca282fe53006e6",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "al": {
+    "sealed_seal": "b42f582f36d9cd58c251051a0b84d9f0180d0b53840c6264cea9c577ba27a4aa",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "5326a79a9d6caf77a077daaf613c4114828668f8409e0aa0b7e6a0eac078f301",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ar": {
+    "sealed_seal": "b8f96119090b4c683cfdb36e534a6c12459cff93cc94ba27fc821bc2248b25aa",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "b5785383c3d3b9e2cac91c7dd277f371c9debc33ca091410b12981a50ed53afa",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "az": {
+    "sealed_seal": "57e457044650d5bd38c8171282a46faab34a78cdac23948d73f17e631da06d41",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "fb73dd0186a243c69aedb4a262e86c73cec49df0318f5efd4c25728e2d799a04",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ca": {
+    "sealed_seal": "c5322b7c35ce6a8bda95b39169240a1f57a037e305e40a48ca3927b272992bcf",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "cf66f7d7f0d8b606cf01290bd3cfde226afdae7d8ae05326cb25125b2786c555",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "co": {
+    "sealed_seal": "ee7e7f6b2c54d09941953ce9fe37953fc12e60d9e0eb47ee557f36416367d9e7",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "2126d5d257c9f391553953921114632358a5bfc9dab9f9fa5a9949066e984854",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ct": {
+    "sealed_seal": "81b855fa5ea99d3399a95331340f7523e4e4663f609f8596cde233aa1d7c9383",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "6a7d53071c35545245cc277fc9bc3bbd7e5223b97da313b41c5a7ceda6a04ba7",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "dc": {
+    "sealed_seal": "db3790310ca21519c169fd8884f82f2c803db4aca6c4714d480408319f2d93bd",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "6b33b99b869e9e63f51f60201b260fb50909938a823ccc7108cef055fd6a3ed9",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "de": {
+    "sealed_seal": "76d66089935a7c6a51bcc141f821ec5095476e4f95223674fc4990bf78bfd44d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "50436389225367bb6645451fcca555930d8f3a7a15aad934cf54dc3b0cd8fb33",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "fl": {
+    "sealed_seal": "e167debaba4f7124f8242df94176b75dcfae33827a64c2f5e81925a55d65cbb7",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "1a10792c8726a1412301fcb210ad034a24905f6dc6d50e4c4008f32c9fe3ceac",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ga": {
+    "sealed_seal": "6d00104da824ba88656c138c055b441b42669f66a73711abf66b2b2fb2350d53",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "28c1f749a060fdb6d72ca8836b4aab8e42ae8509c3196ff3ca666dbf89494ddb",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "hi": {
+    "sealed_seal": "d2064f9df1b8b155b5e089377015d8bc845131ed1ea78f85f37faec5107dfcb8",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "9c5cd2683eea8bb9e2418c1c8b42f402396d9a53bc547f4a9580e48e8bcc12bf",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ia": {
+    "sealed_seal": "16735970acf375d9ec23c93c13cb248a524c30b25e7be9eb3cf85b0551f67770",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "bbb68cb589c2af67589777790b840af8304e62e74006f4ed1351f34d9825cec0",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "id": {
+    "sealed_seal": "dd93ee1f55b98e367a55153acdc0bbf1462812a1c41bebf3697eb25a6d15332d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "5220e3a4d705aad328fffd0f50ab0f76ae0d51057e7ab2cb0a0ec1a6446f6bca",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "il": {
+    "sealed_seal": "71ee996782340b7fb0a0e0ad39940f0e40bb9184a07ce82ff76b4bb417d5edd2",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "bff22621449f1daa6ba99d1cd609044c5a4cf154d19d9f21e6dcef90f284c0a5",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "in": {
+    "sealed_seal": "c5b292669551977679707b27bf8315b206aed2abc7c9a3e05e35a58093e7ae42",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "890b44cb44120272241964b9e2e38c55650e8238894bcbd8f235282853f52985",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ks": {
+    "sealed_seal": "e4b8e6ac42e823d62fa8488680fcbb01cf2f5a7aed18938ff43a70069b95bb66",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "08385ef35ef996f292d61c55c2ea061d4074e3dfecf0959afe37a1c1a7fc689d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ky": {
+    "sealed_seal": "9ffd5b7871aae7b7fe455b0afb5f0057d772bb7441e2bc195dd311cf6b1c1ce4",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "de87e12e64545546f24e410b0b187b8610e555fe92eb25bbf162b749b2e5c051",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "la": {
+    "sealed_seal": "42cb218f6a1131f89ddcdc3897910a6a86cc57a2f904e9c51888629f2a63487f",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "4d8103681439af78b6d85c47c7b0bddff88b60516f506db81cd9bd4136686b09",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ma": {
+    "sealed_seal": "f7ba3820e19c1ca99d107024bff8d0274cac4e71c4c9533799c228027708127a",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "47587d77a1a0af098ad1993f6f96eed4161509647a05ac3f956024d3cf38f1e3",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "md": {
+    "sealed_seal": "bd525085de9f712661beeed9abccce8966bdd4dcb79171623e146b2716f8ca9d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "95be5a7e84f0323c239eaaddba0ad792fdeece21c22cd700c1515a3996b00433",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "me": {
+    "sealed_seal": "316db8c38272e40091cee39e83a55694047e8a92ffb89246e505d7b71db238b7",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "de097124976c3a38d8cc285b2416524782108983338518501ad66a3f0b3904eb",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "mi": {
+    "sealed_seal": "1eba3902d12ee07c37f107a7c9fe5db467e653d149ba5631bcf8523649b1522d",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "ddaf346f80725eedc7b38ba55e9abea246f753e2a912de6b63acd89a85730261",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "mn": {
+    "sealed_seal": "b7b8c272b41e045062ada92da4609a7d5fdfa134ec6670886444c94c48caa595",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "5e894322f1fceae15c90096aef411845975578ba950de0a10431cba12af9f657",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "mo": {
+    "sealed_seal": "23dbc31bad00fbe342a8dee95ffb0064ff3cd9e8f3710ad13bccd8f344749d92",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "91bcb21681c4626d7dcdf9f09289b0ac1202ff1112645b7fdc1c5cca636aa752",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ms": {
+    "sealed_seal": "6584980d0dc131f9b3cb650ff26ec98466db7edf9877d5b98c2f049f1c21212b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "e50ac7f2dc5b809190cdb6513ffefd97455ae2c5cdc505d90e496bd99463947a",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "mt": {
+    "sealed_seal": "4e6292e1f228d5cacedbec2e7c3c72516fc985097b6bba1801ce196636d04a28",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "1dbfde4ca044f905aa41d17456ac9dbb5e8f5f6d3d53aa09ac1dd86bfcd154f2",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "nc": {
+    "sealed_seal": "0a8a6051c044c1e6fc4be743e1eb53b4b77809b02b2a9d405e7fc380879ea27b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "8ccc4572f2f6c1884f1e5796342ef091af8042a0bc336ec003232d524c60f20d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "nd": {
+    "sealed_seal": "ebdd5ff8fd1180b08cf881bdf968af50c0fc3ee2d2e80c8c623c84134c8f8fc9",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "af036110822e87acc3fa9e883eb903e3cd10fd6422ddeebef7a6085fc8d3a4c6",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ne": {
+    "sealed_seal": "b2f85726e08e39417b3ecf9c28cd1fc24bd2cb71fc0cc1133f7b4024a8f211b8",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "f5cb010392cc8b7987df42033f8b1a3eab091262f0bab82619cbfa1df464d4dd",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "nh": {
+    "sealed_seal": "909a8a98ac3fd5f9f96214f36ed52cbfd9be958d60515a842320a7e1eda27e1b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "5384810392af6570b2841b6ea8e2e4a817ceaf1ec12517e2579343dd19b1ae4a",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "nj": {
+    "sealed_seal": "9125f2fc8a748a6faa8866ab777719670e22b65c00e768eac2e00eeaa361a76b",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "8d5a969e8b587b713d8fd3094cef7e9f6a8689b87457ac6c2ac47ca0dca9300d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "nm": {
+    "sealed_seal": "2501bad5867625a684bc8aad230f63a667e003a0bc56a586ea5eaa1c0cb61475",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "a6e546eb13eec39a42a5d80509bc9da111498bed5c33119de24701e7036a2fef",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "nv": {
+    "sealed_seal": "4b369342404db75a08d1629699dcc493629fe333a0575f381b562e80e5e90aec",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "daef60dadb9829c61f540f10e66461ec90c19b45962c9ecd182889f5c895ca63",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ny": {
+    "sealed_seal": "dd0e2a7d66bcc807fc6c4caa66ebc518fb284adfc5b78d6cc565e1b4ae525dce",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "50a6a1ec3ad6480e8725939b593e6afbec8989e5d3bd6aa14b5cad469d7fb7c0",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "oh": {
+    "sealed_seal": "75783369a2cdb3cb49985377180761cc3f124d8c6791fc1a7bf9cc0ead5f4189",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "f287e53dca6afbe6b9275a309dff9a2e7589c6544334be140c09d69e1b3944f6",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ok": {
+    "sealed_seal": "3f38da2e613ebf326a401a47aa37a9923ef204ad27d1adcbd8d93db7465c9463",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "443021f2a92ce0ac514d31913bb8aba926f9adaa8c09bbed09d9480337dc36eb",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "or": {
+    "sealed_seal": "0f4987c27b73e93d439567e5a40f98f167ecaeccaf1f20bf6c01d1b21dca7e75",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "7fc156356a81b27b0f1c3582de157d2e7156b6aedcc8b8505d0c7526711d1baa",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "pa": {
+    "sealed_seal": "99d9db2bf8c609d916b32051be0f0405e872f341f45f65e3ce582e29e4e10fd2",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "5cec81632dc269c8e8ed5d4a16c2c601ac4b83354a6aa3d7d8f45d90128c9122",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "pr": {
+    "sealed_seal": "4dc107f857ecedc9e7869c25a2224fea14c2c4a308f58a7e27f65f0f5598f4b0",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "6e444864c513e06743558b76a2fabdc51bdb9c58ecd62d81214e68c4faa1de3b",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ri": {
+    "sealed_seal": "c38ab222350edebf73214b2d3f6366f5ad34e5df5ed384cb8baaafacc03dfd52",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "ece8ee65825e6d551832219a9e72a74269cd936591e8897d7463caa3f58a26b7",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "sc": {
+    "sealed_seal": "51f2dfd4e47ec7f5eeeef77ab76a242c64fee29991acc817c2aa4eed9e9ec25c",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "98893729a95f64d051b5e4777af8a9e04aa556676d8adab42881dbc8bb039b0a",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "sd": {
+    "sealed_seal": "4742046845aab225629e33bb69807e99d2cf52c1dd195a61bb43d1942177e386",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "f6638752eb11d2c965311b1329da0ef072683901c4572e2e5cf69c067503c0dd",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "tn": {
+    "sealed_seal": "d8300e50931a35b530b98ce63b81832a3206238aa4f403ee7bc8ac1c331fa2b4",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "1f2e589c266de880af17e91b77919739a423d6cc4c53db8ef6f224984f6750f8",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "tx": {
+    "sealed_seal": "599235098fd76533403e0e1aa46dab23b14cc5b424352971d4bbedb7e87e48c9",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "aa8e41a637924111fac3432f4decd99c09b01f8c44bc11ca5df84fc2dd889c89",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "ut": {
+    "sealed_seal": "be444fec9a006834504c3a9a1f3405e9b5b4768fd9c6c5fdb0e889c1c479ec8e",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "8b9959814ef9dbe21ab0a75cb9a715af03ceb9beeb8332a27f874a90f737caa8",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "va": {
+    "sealed_seal": "02f356452042b5780b1f7bda2f880f1f55e53402ae198b6f81cd96ac4b7b49a8",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "f7193b1d9d7c0d9c489bb60fa9adbc813d68f73b2f983c1e4392a97f5992f090",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "vt": {
+    "sealed_seal": "9ecba86a3f9ef628eccb77a3f86609c176539ac1cb3dd97fe9b46aa912083c35",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "2c72be46f52ba8870d11741e2497c37b566ae0164915bf0f9b24bb718bb38e4d",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "wi": {
+    "sealed_seal": "b447d8f8386b56bbd25a18cae459473fbfa123f85cb20f308dfed0583738e195",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "6f03d87c2d1a7466707163ba23fbce4f4eff4d4b7a0389e0dcd5d38a632818fd",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "wv": {
+    "sealed_seal": "54f36d24320173dbdb8cf585d789f8096b9f436798842c9880530f4d9530fefc",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "5dd454f81e49b0e47d3794b8772469a6f0a17cfa79fd149491077ffda6636cd1",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   },
+   "wy": {
+    "sealed_seal": "42034e60284077a44adcd70febeddbd77da50f929a8bcd62a4464a45dc2705fc",
+    "sealed_builder_version": "0.6.0",
+    "profile_file_sealed": null,
+    "seal_0_8_1": "8d4835e83d7ef7da377dbf3dc440d0403b3320765a0c43894885d4ab71f97e2e",
+    "files_in_bundle": 21,
+    "files_differing": [
+     "SHA256SUMS",
+     "export_meta.json",
+     "manifest.json"
+    ],
+    "manifest_fields_differing": [
+     "/builder/builder_sha256",
+     "/builder/builder_version"
+    ],
+    "names_layer_in_0_8_1_manifest": false,
+    "county_layer_in_0_8_1_manifest": false
+   }
+  }
+ },
+ "statements_checked": 212,
+ "result": "every statement holds"
+}

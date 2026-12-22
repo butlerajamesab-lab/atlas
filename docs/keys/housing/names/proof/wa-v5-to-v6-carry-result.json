@@ -1,0 +1,161 @@
+{
+ "records": {
+  "v5": 161147,
+  "v6": 243064,
+  "v5_missing_in_v6": 1045,
+  "v5_changed_in_v6": 0,
+  "new_in_v6": 82962,
+  "complex_records_replaced": {
+   "v5_records_gone": 1045,
+   "each_replaced_by_one_record_for_the_same_parcel": 1045,
+   "field_differences (added, dropped, changed) -> records": [
+    {
+     "added": [],
+     "dropped": [],
+     "changed": [
+      "complex_name",
+      "complex_name_withheld_under_5_units"
+     ],
+     "records": 1045
+    }
+   ],
+   "new_complex_records": 1045
+  },
+  "new_by_stream": {
+   "county_deed_party_named": 48640,
+   "seattle_registration_contact_name": 28829,
+   "seattle_contact_name_group": 2635,
+   "county_tax_account_attention_line": 1490,
+   "county_apartment_complex": 1045,
+   "county_buyer_person_name_group": 276,
+   "fjc_443_individual_defendant_named": 25,
+   "sam_hud_excluded_individual": 12,
+   "hud_participant_individual": 6,
+   "sam_hud_exclusion_notes": 4
+  }
+ },
+ "findings": {
+  "v5": 21,
+  "v6": 23,
+  "v5_missing_in_v6": 1,
+  "v5_changed_in_v6": 7,
+  "new_in_v6": 3,
+  "gone": [
+   "export.housing.hud_excluded_firms_on_exclusion_list"
+  ],
+  "changed": {
+   "export.housing.king_county_buyer_names_on_two_or_more_parcels": [
+    "not_shown"
+   ],
+   "export.housing.king_county_bulk_portfolio_sales": [
+    "not_shown"
+   ],
+   "export.housing.king_county_apartment_complexes_with_exempt_tax_account": [
+    "record_ids"
+   ],
+   "export.housing.king_county_sales_marked_corporate_affiliates": [
+    "not_shown"
+   ],
+   "export.housing.federal_443_civil_rights_cases": [
+    "not_shown"
+   ],
+   "export.housing.federal_443_cases_brought_by_united_states": [
+    "not_shown"
+   ],
+   "export.housing.king_county_distress_sales": [
+    "not_shown"
+   ]
+  },
+  "new": [
+   "export.housing.hud_excluded_firms_on_exclusion_list",
+   "export.housing.king_county_people_named_as_latest_buyer_of_two_or_more_parcels",
+   "export.housing.seattle_contact_names_on_two_or_more_registrations"
+  ]
+ },
+ "gaps": {
+  "v5": 26,
+  "v6": 30,
+  "v5_missing_in_v6": 1,
+  "v5_changed_in_v6": 1,
+  "new_in_v6": 5,
+  "gone": [
+   "Buyers and sellers who are people, trusts or estates are counted, never carried, so holdin"
+  ],
+  "changed": {
+   "Exclusions that have ended: SAM's public extract lists curre": [
+    "blocks"
+   ]
+  }
+ },
+ "quotes": {
+  "v5": 45,
+  "v6": 45,
+  "v5_missing_in_v6": 0,
+  "v5_changed_in_v6": 0,
+  "new_in_v6": 0
+ },
+ "law": {
+  "v5": 30,
+  "v6": 30,
+  "v5_missing_in_v6": 0,
+  "v5_changed_in_v6": 0,
+  "new_in_v6": 0
+ },
+ "entities": {
+  "v5": 136483,
+  "v6": 188051,
+  "v5_missing_in_v6": 0,
+  "v5_changed_in_v6": 1045,
+  "new_in_v6": 51568,
+  "changed_only_in_name_as_listed": 1045
+ },
+ "documents": {
+  "v5": 62,
+  "v6": 63,
+  "v5_missing_in_v6": 1,
+  "v5_changed_in_v6": 0,
+  "new_in_v6": 2,
+  "replaced": [
+   {
+    "file_name": "manifest-inputs.json",
+    "doc_type": "lane_input_manifest"
+   }
+  ],
+  "new": [
+   "decision_record",
+   "lane_input_manifest"
+  ]
+ },
+ "totals": {
+  "v5": 42,
+  "v6": 50,
+  "changed": {
+   "T25": [
+    "rule",
+    "what"
+   ],
+   "T29": [
+    "rule"
+   ],
+   "T31": [
+    "split",
+    "what"
+   ],
+   "T36": [
+    "rule"
+   ]
+  },
+  "value_changed": [],
+  "new_in_v6": [
+   "T43",
+   "T44",
+   "T45",
+   "T46",
+   "T47",
+   "T48",
+   "T49",
+   "T50"
+  ]
+ },
+ "result": "every statement holds"
+}

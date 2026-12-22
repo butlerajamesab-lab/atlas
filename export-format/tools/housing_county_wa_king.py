@@ -49,6 +49,14 @@ PARTY = {'kc': 'King County Department of Assessments'}
 DATA_TYPE = 'county_assessor_release_file'
 TERMS_TYPE = 'county_download_terms_page'
 P_ = 'export.housing.'
+# 0.8.0, the names layer (housing_names.py): set by the state profile's configure() when the inputs hold the names rule document. Off, this module
+# builds the fifth version's county records, totals and lines unchanged.
+NAMES_ON = False
+NW = lambda before, after: after if NAMES_ON else before
+CLAUSES = ['a_mobile_home_park_parcel', 'b_sale_in_or_after_year_built', 'c_sale_principal_use_apartments', 'd_buyer_on_last_deed_record_before_year_built']
+APT_USE = '4'           # lookup 2 (principal use): APT(4+ UNITS)
+RESIDENTIAL_USE = '6'   # lookup 2 (principal use): RESIDENTIAL
+NAMES_SLIM_EXCLUDE = ('county_deed_party:', 'shared_name_deed_buyer_person:')
 SLIM_EXCLUDE = ('county_parcel:', 'county_sale:', 'shared_name_deed_buyer:', 'shared_tax_mail_group:', 'shared_address_zip:', 'shared_name_mobile_home_park:')
 ADDRESS_STREAMS_MORE = ('county_hud_address_match',)
 NOPROP_MORE = {P_ + 'king_county_apartment_complexes_with_exempt_tax_account': 'King County tax accounts (county records carry no HUD property ID)',
@@ -240,8 +248,8 @@ def load(C):
     K.cx_rec, K.park_rec = {}, {}
     for p in sorted(apt):
         a, q = apt[p], par[p]
-        f = {'county_fips': FIPS, 'parcel_number': p, 'complex_name': a['name'] if a['units'] >= 5 else '',
-             'complex_name_withheld_under_5_units': bool(a['units'] < 5 and a['name']), 'buildings': a['buildings'], 'stories': a['stories'], 'units': a['units'],
+        f = {'county_fips': FIPS, 'parcel_number': p, 'complex_name': a['name'] if (a['units'] >= 5 or NAMES_ON) else '',
+             'complex_name_withheld_under_5_units': bool(a['units'] < 5 and a['name'] and not NAMES_ON), 'buildings': a['buildings'], 'stories': a['stories'], 'units': a['units'],
              'year_built': a['year_built'], 'address_as_listed': a['address'], 'present_use': q['use'], 'district_name': q['district'], 'property_type': q['prop_type']}
         K.cx_rec[p] = new('county_apartment_complex', REL('Apartment Complex.zip with Parcel.zip'), PE(p), 'county_fips_parcel_number', f['complex_name'], f, 'kcapt',
                           extra={'second_doc_id': b.doc_by_key['kcpar']})
@@ -250,8 +258,8 @@ def load(C):
         f = {'county_fips': FIPS, 'parcel_number': p, 'property_name': q['prop_name'], 'present_use': q['use'], 'district_name': q['district'], 'property_type': q['prop_type']}
         K.park_rec[p] = new('county_mobile_home_park_parcel', REL('Parcel.zip'), PE(p), 'county_fips_parcel_number', q['prop_name'], f, 'kcpar')
     b.columns_kept['county_apartment_complex'] = (
-        "one record per row of the apartment complex file. Kept: county FIPS, parcel number, complex name (5 or more units only; a name of a smaller complex is "
-        "withheld and only marked), number of buildings, stories and units, year built, the address as the county writes it, and from the parcel file the present "
+        "one record per row of the apartment complex file. Kept: county FIPS, parcel number, complex name (" + NW("5 or more units only; a name of a smaller complex is "
+        "withheld and only marked", "every complex that has one, as the county writes it; the withheld mark reads false on every record") + "), number of buildings, stories and units, year built, the address as the county writes it, and from the parcel file the present "
         "use in the lookup's words, district name and property type. Left out: the assessor's quality, condition, appeal, location and view fields, and every "
         "other column.")
     b.columns_kept['county_mobile_home_park_parcel'] = ("one record per parcel whose present use is Mobile Home Park. Kept: county FIPS, parcel number, property name as "
@@ -262,11 +270,17 @@ def load(C):
     mg, K.acct_rows, K.blank_mail = collections.defaultdict(set), 0, 0
     money = lambda r, c: int(r[c] or 0)
     K.acct_rec = collections.defaultdict(list)
+    K.attn, K.roster_acct_rows = [], 0   # 0.8.0: attention lines of roster rows, read only when the names layer is on
     for r in _zrows(C, 'kcacct'):
         K.acct_rows += 1
         p = pin(r)
         if p not in roster:
             continue
+        K.roster_acct_rows += 1
+        if NAMES_ON:
+            _line = ' '.join(r['AttnLine'].split())
+            if _line:
+                K.attn.append((p, r['AcctNbr'].strip(), r['BillYr'].strip(), _line))
         st = r['TaxStat'].strip()
         a = {'county_fips': FIPS, 'parcel_number': p, 'account_number': r['AcctNbr'].strip(), 'levy_code': r['LevyCode'].strip(), 'tax_status': st,
              'tax_status_words': STAT.get(st, 'code ' + st), 'bill_year': r['BillYr'].strip(), 'new_construction_flag': r['NewConstructionFlag'].strip(),
@@ -294,7 +308,9 @@ def load(C):
     b.columns_kept['county_tax_account'] = (
         "one record per roster row of the account file. Kept: county FIPS, parcel number, account number, levy code, tax status (T Taxable, X Exempt, O Operating, "
         "as the county defines them), bill year, new construction flag, taxable value reason, appraised land and improvement values, taxable land and improvement "
-        "values. Left out: the attention line (never read) and every mailing address field (read only to group parcels; never kept).")
+        "values. Left out: " + NW("the attention line (never read) and every mailing address field (read only to group parcels; never kept).",
+                                  "every mailing address field (read only to group parcels; never kept). The attention line is its own stream, "
+                                  "county_tax_account_attention_line."))
 
     # sale records: only the roster's rows are parsed; a party the organization rule refuses is counted and its text is not kept past this loop
     whole, srows = collections.Counter(), []
@@ -315,6 +331,9 @@ def load(C):
                       'af': [r['AFForestLand'].strip(), r['AFCurrentUseLand'].strip(), r['AFNonProfitUse'].strip(), r['AFHistoricProperty'].strip()],
                       'kb': kb, 'nb': nb, 'bb': bb, 'ks': ks, 'ns': ns, 'sb': sb,
                       'b50': len(r['BuyerName'].strip()) == 50, 's50': len(r['SellerName'].strip()) == 50})
+        if NAMES_ON:   # 0.8.0: every party's text in field order, for the deed rule; without the layer a refused party's text is not kept past this loop
+            srows[-1].update({'all_b': [x.strip() for x in r['BuyerName'].strip().split('+') if x.strip()],
+                              'all_s': [x.strip() for x in r['SellerName'].strip().split('+') if x.strip()], 'puse_code': r['PrincipalUse'].strip()})
     K.sale_file_rows, K.sale_file_sales = sum(whole.values()), len(whole)
     if len({(s['e'], s['p']) for s in srows}) != len(srows):
         raise BuildError('excise number + parcel is not unique among the roster sale rows')
@@ -341,7 +360,9 @@ def load(C):
         "recording number, and in the lookup's words property type, principal use, sale instrument, sale reason, property class and each sale warning (with the "
         "warning and reason codes beside the words); the affidavit's forest land, current use, nonprofit use and historic property marks; buyer and seller "
         "organizations the deed-party organization rule keeps, as recorded; the number of buyer and seller parties not carried; and how many parcels the sale covers "
-        "in the whole file. Left out: every party the organization rule refuses (counted, never kept), and the plat fields.")
+        "in the whole file. Left out: " + NW("every party the organization rule refuses (counted, never kept), and the plat fields.",
+                                           "the plat fields. A party the organization rule refuses is counted here and is not in this record; where the deed rule "
+                                           "reaches it, it is its own record in county_deed_party_named."))
 
     # latest deed record per parcel
     aside = lambda s: bool(set(s['flags']) & SET_ASIDE_WARNINGS) or s['reason_code'] == SET_ASIDE_REASON
@@ -538,14 +559,14 @@ def totals(C, total):
     apt, par, mhp, roster, units, ap, acc, srows, by_ex = K.apt, K.par, K.mhp, K.roster, K.units, K.ap, K.acc, K.srows, K.by_ex
     PAR = f'parcels (county {FIPS} + parcel number)'
     total('T31', f"{COUNTY} apartment complexes on the assessor's apartment complex file: complexes; units; under 5 units and 5 or more; complexes whose address is "
-                 "blank, has a ZIP, or has no ZIP; complexes with no name; names withheld (under 5 units)", len(apt), PAR,
+                 "blank, has a ZIP, or has no ZIP; complexes with no name; names withheld (under 5 units)" + NW('', ": none from the sixth version, T50"), len(apt), PAR,
           "one row per complex and per parcel (the count of rows and of distinct parcel numbers is the same); units = the file's number of units; every complex is "
           "on the parcel file; present use and district come from the parcel file", ['kcapt', 'kcpar'], rows=K.apt_rows,
           split={'units': sum(units.values()), 'complexes_under_5_units': sum(1 for u in units.values() if u < 5),
                  'complexes_5_or_more_units': sum(1 for u in units.values() if u >= 5), 'address_blank': sum(1 for a in ap.values() if not a[0]),
                  'address_with_zip': sum(1 for a in ap.values() if a[1]), 'address_without_zip': sum(1 for a in ap.values() if a[0] and not a[1]),
                  'complex_name_blank': sum(1 for a in apt.values() if not a['name']),
-                 'complex_name_withheld_under_5_units': sum(1 for a in apt.values() if a['units'] < 5 and a['name'])},
+                 'complex_name_withheld_under_5_units': sum(1 for a in apt.values() if a['units'] < 5 and a['name'] and not NAMES_ON)},
           detail={'by_present_use': srt(collections.Counter(par[p]['use'] for p in apt)), 'by_district': srt(collections.Counter(K.dist(p) for p in apt))})
     total('T32', f"{COUNTY} parcels whose present use is Mobile Home Park: parcels; with a property name; also on the apartment complex file", len(mhp), PAR,
           "parcel file rows whose present use is lookup 102 code 38 (Mobile Home Park); a park can lie on more than one parcel, so parcels are not parks", ['kcpar', 'kclook'],
@@ -611,7 +632,8 @@ def totals(C, total):
     total('T36', "Buyer and seller parties on those rows: distinct organization names kept, buyers / sellers; rows with a kept organization, with no party kept, "
                  "and blank; parties kept and not kept; rows mixing kept and not-kept parties; names at the file's 50-character cut",
           [bu['distinct_kept_names'], se['distinct_kept_names']], 'organization names (exact-name rule)',
-          "the deed-party organization rule; distinct names by the exact-name rule; a party the rule refuses is counted in parties_not_kept and appears nowhere", ['kcsale'],
+          "the deed-party organization rule; distinct names by the exact-name rule; a party the rule refuses is counted in parties_not_kept and "
+          + NW("appears nowhere", "is in no organization field; where the deed rule reaches it, it is named in its own record (T43)"), ['kcsale'],
           split={'buyer_rows_with_a_kept_organization': bu['rows_with_a_kept_organization'], 'buyer_rows_with_no_party_kept': bu['rows_with_no_party_kept'],
                  'buyer_rows_blank': bu['rows_blank'], 'seller_rows_with_a_kept_organization': se['rows_with_a_kept_organization'],
                  'seller_rows_with_no_party_kept': se['rows_with_no_party_kept'], 'seller_rows_blank': se['rows_blank']},
@@ -728,7 +750,9 @@ def findings(C, F, LQ, GQ):
                            'by_year': srt(collections.Counter(by_ex[e][0]['date'][:4] for e in sales)),
                            'sales_with_a_kept_organization_buyer': len({s['e'] for s in rs if s['kb']})}
     recs = lambda rs: [K.sale_rec[(s['e'], s['p'])] for s in rs]
-    PEOPLE = 'People among the buyers and sellers are counted, never named'
+    PEOPLE = NW('People among the buyers and sellers are counted, never named',
+                'Buyers and sellers the organization rule does not read as organizations are not in these sale records: those the deed rule reaches are named in their own '
+                'records (T43), the others are counted')
     rs, sales, x = marked(lambda s: AFFILIATES in s['flags'])
     F['f15'] = fin(
         P_ + 'king_county_sales_marked_corporate_affiliates', '1', 'found', ['law', 'record'],
@@ -764,7 +788,9 @@ def findings(C, F, LQ, GQ):
         f"sheriff or tax sale {n_(bm['sheriff_or_tax_sale'])}, forced sale {n_(bm['forced_sale'])}, short sale {n_(bm['short_sale'])}; sale reason Foreclosure "
         f"{n_(bm['sale_reason_foreclosure'])}. A sale can carry more than one mark.",
         [], recs(rs), len(sales), SALES,
-        ["Who lost the property is not carried: sellers who are people are counted, never named",
+        [NW("Who lost the property is not carried: sellers who are people are counted, never named",
+            "Who lost the property is not in these sale records: a seller the organization rule does not read as an organization is named only under the deed "
+            "rule, in its own record (T43)"),
          "A mark says nothing about why a sale happened or whether anyone had to leave",
          "Foreclosure filings that did not end in a recorded sale are not on this file"],
         extra={**x, 'by_mark': bm})
@@ -776,7 +802,9 @@ def findings(C, F, LQ, GQ):
         "spelling on two or more deeds, not a shown company: the county file carries no business registry ID.",
         [], list(K.bg_rec.values()), len(K.bg), 'organization names (exact-name rule)',
         ["Whether two deeds with one name are one company: no business registry ID is on the county file",
-         "Buyers who are people, trusts or estates are counted, never carried, so holdings in a person's own name are not in these groups",
+         NW("Buyers who are people, trusts or estates are counted, never carried, so holdings in a person's own name are not in these groups",
+            "Buyers the organization rule does not read as organizations are not in these groups: their names on two or more parcels are a finding of their own "
+            "(admin, name only)"),
          "Whether the latest recorded buyer still holds the parcel: the bulk account file carries no taxpayer name"],
         extra={**adm, 'parcels': bgp})
     gm = [ps for _, ps in K.mail_groups]
@@ -835,6 +863,8 @@ GAP_PARCELS = "Parcels, tax accounts and sales of the other 38 Washington counti
 GAP_REET = ("No statewide real estate excise tax sale file (deeded sales affidavits go to county treasurers); King County's sale file is held, the other 38 "
             "counties' are not")
 SYN_GAPS = ['kc_taxpayer', 'kc_exlaw', 'kc_control', 'kc_people']
+GAP_BEFORE = ("Deed parties on records dated before a complex existed are counted, not named: the record does not show them on title while the parcel was "
+              "rental housing")
 
 
 def gaps(C, gap, F):
@@ -853,9 +883,14 @@ def gaps(C, gap, F):
     gap('kc_noid', 'no_official_id', "No official ID ties a county parcel to a HUD property, a tax-credit project, a Seattle record or an Attorney General "
         "complaint: those ties are address or name text only", 'joining the HUD overlay and city records to land by an official ID', [F['f20'], F['f21'], F['f22']],
         "an agency's own records by parcel number, where an office holds them")
-    gap('kc_people', 'privacy_limit', "Buyers and sellers who are people, trusts or estates are counted, never carried, so holdings in a person's own name are "
-        "not shown", 'rental housing held in an individual\'s own name, and the people behind a company', ['T36', F['f18']],
-        "the county sale file itself, which names every party (individuals' names are not carried here)")
+    if NAMES_ON:   # key v0.7 restates this gap: people on deeds are named under the deed rule; what stays counted is the set on records before the complex existed
+        gap('kc_people', 'privacy_limit', GAP_BEFORE,
+            'who held the land before it became rental housing; the record does not put those parties on the system side', ['T43', 'T36'],
+            "the county sale file itself, which names every party; one word from Alexander names these too")
+    else:
+        gap('kc_people', 'privacy_limit', "Buyers and sellers who are people, trusts or estates are counted, never carried, so holdings in a person's own name are "
+            "not shown", 'rental housing held in an individual\'s own name, and the people behind a company', ['T36', F['f18']],
+            "the county sale file itself, which names every party (individuals' names are not carried here)")
 
 
 # ── reports ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -891,8 +926,11 @@ def r01_more(C, G, tot):
            f"- The county's reasons on an exempt row: {QT(K.GQ['kc_ex'])} {QT(K.GQ['kc_np'])} {QT(K.GQ['kc_mx'])}",
            f"- The county's download terms: {QT(K.GQ['kc_terms'])} The section as served carries that rule in subsection (8): \"{q[LQ['RCW 42.56.070']]['quote_text']}\" "
            f"[Q:{S(LQ['RCW 42.56.070'])}] [L:RCW 42.56.070]",
-           f"- For that reason, and by Alexander's rule that people subjected to the system are counts only, a buyer or seller is carried only when the deed-party "
-           f"organization rule accepts it; every other party is counted, never named. {DI('kcsale')} {GI('kc_people')}",
+           NW(f"- For that reason, and by Alexander's rule that people subjected to the system are counts only, a buyer or seller is carried only when the deed-party "
+              f"organization rule accepts it; every other party is counted, never named. {DI('kcsale')} {GI('kc_people')}",
+              f"- This use is not commercial. By Alexander's rule of 2026-12-21, a buyer or seller the county's own record puts on title of rental housing is named "
+              f"as recorded: an organization in the sale record, any other party in its own record under the deed rule (the section People the records "
+              f"name). A party on a record dated before the complex existed is counted, not named. {DI('kcsale')} {GI('kc_people')}"),
            f"- The assessor's records are public: \"{q[LQ['RCW 84.40.020']]['quote_text']}\" [Q:{S(LQ['RCW 84.40.020'])}] [L:RCW 84.40.020]",
            f"- The excise tax and its affidavit: \"{q[LQ['RCW 82.45.060']]['quote_text']}\" [Q:{S(LQ['RCW 82.45.060'])}] [L:RCW 82.45.060] "
            f"\"{q[LQ['RCW 82.45.150']]['quote_text']}\" [Q:{S(LQ['RCW 82.45.150'])}] [L:RCW 82.45.150]",
@@ -906,10 +944,11 @@ def r01_more(C, G, tot):
             f"- Sales with a distress mark or a foreclosure reason, by year of the document date: " + '; '.join(f"{k} {n_(v)}" for k, v in f17['by_year'].items()) + f". {FI('f17')}",
             '', f"### Sales the assessor marks as bulk portfolio sales, in excise tax number order ({FI('f16')})", '',
             f"| Excise tax number | Document date | Price, once per sale | Roster parcels (county {FIPS}) | Parcels on the sale in the whole file | Buyer organizations as recorded | "
-            f"Seller organizations as recorded | Parties not carried, buyer / seller | Records ({DI('kcsale')}) |", '|---|---|---|---|---|---|---|---|---|']
+            f"Seller organizations as recorded | " + NW("Parties not carried, buyer / seller", "Parties the rule does not read as organizations, buyer / seller") + f" | Records ({DI('kcsale')}) |", '|---|---|---|---|---|---|---|---|---|']
     for r in K.bulk:
         out.append(f"| {r['excise_tax_number']} | {r['document_date']} | ${r['sale_price']:,} | {', '.join(r['roster_parcels'])} | {r['parcels_on_the_sale_in_the_whole_file']} | "
-                   f"{cellsafe('; '.join(r['buyer_organizations_as_recorded']) or 'no party carried')} | {cellsafe('; '.join(r['seller_organizations_as_recorded']) or 'no party carried')} | "
+                   f"{cellsafe('; '.join(r['buyer_organizations_as_recorded']) or NW('no party carried', 'no organization'))} | "
+                   f"{cellsafe('; '.join(r['seller_organizations_as_recorded']) or NW('no party carried', 'no organization'))} | "
                    f"{r['buyer_parties_not_carried']} / {r['seller_parties_not_carried']} | " + ' '.join(RI(K.sale_rec[(r['excise_tax_number'], p)]) for p in r['roster_parcels']) + ' |')
     out += ['', f'### What the {COUNTY} files do not show', '',
             f"- Who holds a parcel today: the latest recorded buyer is the party on the latest deed record, and the current owner is not shown. {GI('kc_taxpayer')}",
@@ -973,8 +1012,10 @@ def synopsis(C, TV, DI, FI, GI):
             f"- The assessor marks {n_(fx['f15']['count'])} of the sales as between corporate affiliates and {n_(fx['f16']['count'])} as bulk portfolio sales, and "
             f"{n_(fx['f17']['count'])} carry a bankruptcy, forced, sheriff, short-sale or foreclosure mark. The marks are the assessor's, made for valuing property. "
             f"{FI('f15')} {FI('f16')} {FI('f17')}",
-            f"- Organizations named as buyer or seller are carried as the county recorded them. People, trusts and estates among the parties are counted and never "
-            f"named. {DI('kcsale')} {GI('kc_people')}",
+            NW(f"- Organizations named as buyer or seller are carried as the county recorded them. People, trusts and estates among the parties are counted and never "
+               f"named. {DI('kcsale')} {GI('kc_people')}",
+               f"- Organizations named as buyer or seller are carried as the county recorded them. The other parties (people, trusts, estates, and organizations the rule does not "
+               f"recognize) are named where the county's record puts them on title of rental housing; the section People the records name says how. {DI('kcsale')} {GI('kc_people')}"),
             f"- The latest recorded buyer of a parcel is not called its owner: the county's bulk tax file carries no taxpayer name. {GI('kc_taxpayer')}",
             f"- A match that rests on an address or a name alone, such as a county parcel at the address of a HUD property, is kept to the admin edition. No official "
             f"ID ties a county parcel to a HUD property. {GI('kc_noid')}",
@@ -1003,11 +1044,304 @@ def manifest_more(C):
                                      'sale': f"county_sale:{FIPS}:<excise tax number>; the county's own identifier of a sale row is Excise Tax Number + Major + Minor",
                                      'no_official_id_to': 'HUD property IDs, tax-credit project IDs, Seattle registration or code record numbers, Attorney General '
                                                           'business IDs: none of these files carries a parcel number, and the county files carry none of theirs'},
-                             'rules': RULES,
+                             'rules': NW(RULES, {**RULES, 'deed_party_organization_rule': RULES['deed_party_organization_rule'].replace(
+                                 'Parties it refuses are counted, never kept.', 'Parties it refuses are counted and are in no organization field; the names layer '
+                                 'names those the deed rule reaches (names_layer.rules.deed_naming_clauses).')}),
                              'decided': "Alexander, 2026-12-20 00:15 UTC: the spine of the housing lane is land and owners, county + parcel number + address. "
-                                        "Choices made to follow his rules, each his to reverse: deed parties kept only when the organization rule accepts them; the "
+                                        "Choices made to follow his rules, each his to reverse: " + NW("deed parties kept only when the organization rule accepts them; the "
                                         "attention line never read; the mailing address read only to group; complex names only for 5 or more units; the assessor's "
                                         "rating fields not carried; the latest recorded buyer never called the owner; distress sales as summary counts only.",
+                                        "the mailing address read only to group; the assessor's rating fields not carried; the latest recorded buyer never called the "
+                                        "owner; distress sales as summary counts only. Reversed by his word of 2026-12-21 (names_layer in this manifest): deed parties "
+                                        "the organization rule does not read as organizations, the attention line, and complex names under 5 units are now carried."),
                              'not_read': 'Commercial Building.zip, Condo Complex and Units.zip and Unit Breakdown.zip are on the same download page and are not read '
                                          'by this layer; single-family, condominium-unit and single mobile-home parcels are not on the roster.',
                              'other_counties': 'The other 38 Washington counties are a named gap, never 0.'}}
+
+
+# ══ 0.8.0: the county's part of the names layer (key v0.7; housing_names.py holds the federal part) ══════════════════════════════════════════════════════
+# Alexander, 2026-12-21 09:13 UTC: "We're not hiding the people's names who are already called out in the government documentation." Until 0.7.0 this
+# module kept deed parties only when the organization rule accepted them and never read the attention line. With the layer on, a party the
+# organization rule does not read as an organization, which the county's own record puts on title of rental housing, is named in its own record, and the attention line is carried as the county publishes it.
+# No name is written in this file: names come from the county's files into the sealed records.
+NAMES_RULES = {
+    'deed_party_kind': ("organization: the deed-party organization rule (county_layer.rules), unchanged. Otherwise trust: a token TRUST, TRUSTEE, TRUSTEES, TTEE or "
+                        "TTEES. Otherwise estate: a token ESTATE. Otherwise person_or_unrecognized_organization: the rule reads words, so an organization whose name "
+                        "has none of its words is in this kind with the people. Tokens are the party text upper-cased with every character other than A-Z, 0-9 "
+                        "and & made a space."),
+    'deed_naming_clauses': ("A buyer or seller the organization rule does not read as an organization, on a sale record of a roster parcel, is named when the county's own record puts "
+                            "it on title while the parcel was rental housing. Read in this order, first that holds: (a) the parcel is a mobile home park parcel (the "
+                            "parcel file gives a park no year built); (b) the document date's year is the complex's year built or later; (c) the sale's principal "
+                            "use code is 4, APT(4+ UNITS) in the county lookup; (d) the party is in the buyer field of the last deed record dated before the year "
+                            "built (latest by document date, then excise tax number, among the parcel's rows not set aside by the latest-deed-record rule). "
+                            "Otherwise the entry is counted, not named: the record is dated before the complex existed and does not show the party on title while "
+                            "the parcel was rental housing. Every complex on the county file has a year built; a build that meets one without it stops."),
+    'deed_party_position': "the position of a party in its field counts every party between '+' signs, organizations included, from 1",
+    'attention_line': ("the AttnLine field of a roster parcel's tax account row, with runs of spaces made one space; a blank line makes no record. It is the "
+                       "attention line on the tax account, never called the owner or the taxpayer. No mailing address field is carried."),
+    'buyer_person_name_group': ("named buyer parties the organization rule does not read as organizations, on the latest deed record, grouped by the exact-name rule; a "
+                                "group is a name on 2 or more roster parcels. The same name on two deeds is shared text, never a shown person or a shown organization: "
+                                "the county file carries no ID for a party."),
+}
+KIND_OTHER = 'person_or_unrecognized_organization'   # housing_names.KIND_OTHER; kind() there returns it
+KINDS = (KIND_OTHER, 'trust', 'estate')
+NAMES_STREAMS = ['county_deed_party_named', 'county_tax_account_attention_line', 'county_buyer_person_name_group']
+NAMES_NOPROP = {P_ + 'king_county_people_named_as_latest_buyer_of_two_or_more_parcels': 'King County deed records (no HUD property ID)'}
+_REL = lambda what: f"{COUNTY} Department of Assessments data download, {what} (server date 2026-12-19, read 2026-12-21)"
+
+
+def _new(b, stream, release, ent, idsys, name, fields, doc, extra=None):
+    """A record that must be new: two rows alike in every kept field stop the build, never pass as one."""
+    n0 = len(b.records)
+    rid = b.record(stream, release, ent, idsys, name, fields, doc, extra=extra)
+    if len(b.records) == n0:
+        raise BuildError(f'two {stream} rows are alike in every kept field: {ent}')
+    return rid
+
+
+def names_records(C):
+    """Deed parties the deed rule names, attention lines, and the admin groups of named people on latest deed records. Called after load() and shared_detail()."""
+    import housing_names as HN
+    b, K = C.b, C.st.kc
+    apt, units = K.apt, K.units
+    if K.words('2', APT_USE) != 'APT(4+ UNITS)':
+        raise BuildError('principal-use code 4 is not APT(4+ UNITS) in the county lookup: clause (c) of the deed rule needs a stated reading')
+    if set(apt) & K.mhp:
+        raise BuildError('a parcel is both an apartment complex and a mobile home park parcel: the deed rule needs a stated reading for it')
+    yb = {}
+    for p, a in apt.items():
+        y = int(a['year_built'] or 0)
+        if not y:
+            raise BuildError(f'a complex has no year built: the deed rule needs a stated reading for it (county {FIPS} parcel {p})')
+        yb[p] = y
+    last_before = {}
+    for s in K.srows:
+        p = s['p']
+        if p in apt and int(s['date'][:4]) < yb[p] and not K.aside(s):
+            k = (s['date'], int(s['e']))
+            if p not in last_before or k > last_before[p][0]:
+                last_before[p] = (k, s['e'])
+    LB = {(p, e) for p, (_, e) in last_before.items()}
+
+    def clause(s, side):
+        p = s['p']
+        if p not in apt:
+            return CLAUSES[0]
+        if int(s['date'][:4]) >= yb[p]:
+            return CLAUSES[1]
+        if s['puse_code'] == APT_USE:
+            return CLAUSES[2]
+        if side == 'buyer' and (p, s['e']) in LB:
+            return CLAUSES[3]
+        return None   # counted, not named
+
+    N = K.nm = types.SimpleNamespace(ent=collections.Counter(), keys=set(), rows_named=set(), row_state=collections.Counter(), by_decade=collections.Counter(),
+                                     residential=0, deed_rec={}, attn_rec=[], last_before=len(LB), clause=clause)
+    REL = _REL('Real Property Sales.zip')
+    for s in sorted(K.srows, key=lambda s: (int(s['e']), s['p'])):
+        shown_all = True
+        for side, field, letter, n_not_org in (('buyer', 'all_b', 'B', s['nb']), ('seller', 'all_s', 'S', s['ns'])):
+            seen = 0
+            for i, x in enumerate(s[field], 1):
+                if is_org(x):
+                    continue
+                seen += 1
+                k = HN.kind(x, is_org)
+                c = clause(s, side)
+                N.ent[(side, k, c or 'counted')] += 1
+                if c is None:
+                    shown_all = False
+                    N.residential += s['puse_code'] == RESIDENTIAL_USE
+                    continue
+                N.keys.add(C.name_key(x))
+                N.rows_named.add((s['e'], s['p']))
+                N.by_decade[s['date'][:3] + '0s'] += 1
+                f = {'county_fips': FIPS, 'excise_tax_number': s['e'], 'parcel_number': s['p'], 'document_date': s['date'], 'side': side, 'position_in_field': i,
+                     'party_as_recorded': x, 'kind': k, 'clause': c}
+                N.deed_rec[(s['e'], s['p'], letter, i)] = _new(b, 'county_deed_party_named', REL, f"county_deed_party:{FIPS}:{s['e']}:{s['p']}:{letter}{i}",
+                                                              'county_fips_excise_parcel_side_position', x, f, 'kcsale')
+            if seen != n_not_org:
+                raise BuildError('the parties the organization rule refuses do not add up on a sale row: excise ' + s['e'])
+        N.row_state['rows_with_every_party_shown' if shown_all else 'rows_with_a_party_counted_not_named'] += 1
+    b.columns_kept['county_deed_party_named'] = (
+        "one record per party the organization rule does not read as an organization, named in a buyer or seller field of a roster sale row under the deed rule (names_layer.rules.deed_naming_clauses in "
+        "manifest.json). Kept: county FIPS, excise tax number, parcel number, document date, side (buyer or seller), position in the field, the party as recorded "
+        "(the file cuts a name field at 50 characters), kind (trust, estate, or person_or_unrecognized_organization, by the stated word rule) and the clause that names it. Nothing else about the "
+        "party. A party on a record the deed rule does not reach is counted in T43 and is in no file.")
+    for p, acct, yr, line in sorted(K.attn):
+        f = {'county_fips': FIPS, 'parcel_number': p, 'account_number': acct, 'bill_year': yr, 'attention_line_as_published': line}
+        N.attn_rec.append(_new(b, 'county_tax_account_attention_line', _REL('Real Property Account.zip'), K.PE(p), 'county_fips_parcel_number', '', f, 'kcacct'))
+    b.columns_kept['county_tax_account_attention_line'] = (
+        "one record per roster row of the account file whose attention line is not blank. Kept: county FIPS, parcel number, account number, bill year and the "
+        "attention line as the county publishes it (runs of spaces made one space). Left out: every mailing address field. The line is never called the owner or "
+        "the taxpayer: the county's bulk account file carries no taxpayer name.")
+    # named parties the organization rule does not read as organizations, on the latest deed record: the same name on 2 or more parcels (admin, shared detail)
+    grp, asrec, recs = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(list)
+    for p, s in K.latest.items():
+        for i, x in enumerate(s['all_b'], 1):
+            if not is_org(x) and clause(s, 'buyer') is not None:
+                nk = C.name_key(x)
+                grp[nk].add(p); asrec[nk].add(x); recs[nk].append(N.deed_rec[(s['e'], p, 'B', i)])
+    N.one_parcel = sum(1 for v in grp.values() if len(v) < 2)
+    N.pg = {nm: sorted(v) for nm, v in grp.items() if len(v) >= 2}
+    N.pg_rec = {}
+    for nm in sorted(N.pg):
+        ps = N.pg[nm]
+        cx = [p for p in ps if p in apt]
+        f = {'county_fips': FIPS, 'name_text': nm, 'names_as_recorded': sorted(asrec[nm]),
+             'rule': RULE_NAME + '; ' + NAMES_RULES['buyer_person_name_group'], 'parcel_numbers': ps, 'parcels': len(ps), 'complex_parcels': len(cx),
+             'complex_units': sum(units[p] for p in cx), 'mobile_home_park_parcels': len(ps) - len(cx), 'deed_party_record_ids': sorted(recs[nm])}
+        N.pg_rec[nm] = b.record('county_buyer_person_name_group', 'made in this bundle from the King County sale file (latest deed records, deed rule)',
+                                f'shared_name_deed_buyer_person:{FIPS}:{nm}', 'exact_name_text', nm, f, 'kcsale', extra={'label': C.NAMEONLY})
+    if N.pg_rec:
+        b.columns_kept['county_buyer_person_name_group'] = (
+            "admin, made in this bundle: one record per name, not read as an organization, that the deed rule names as buyer on the latest deed record of 2 or more "
+            "roster parcels. Kept: the name by the exact-name rule and as recorded, its parcels (county FIPS + parcel number), their units, and the IDs of the "
+            "deed party records it groups. Label shared_detail_not_identity: the same name on two deeds is not shown to be one person or one organization.")
+    return N
+
+
+def names_totals_deeds(C, total):
+    """T43 and T44."""
+    K = C.st.kc
+    N = K.nm
+    tot = lambda pred: sum(v for k, v in N.ent.items() if pred(k))
+    named = tot(lambda k: k[2] != 'counted')
+    counted = tot(lambda k: k[2] == 'counted')
+    t36 = next(t for t in C.b.totals if t['id'] == 'T36')['detail']
+    if named != len(N.deed_rec) or named + counted != t36['buyer']['parties_not_kept'] + t36['seller']['parties_not_kept']:
+        raise BuildError("T43's named and counted entries do not add to T36's parties not kept")
+    if sum(N.row_state.values()) != len(K.srows):
+        raise BuildError("T43's row counts do not add to the roster sale rows")
+    # key v0.8: how many named seller entries sit on a sale the assessor marks as a distress sale (f17's marks). They stay named, as owners of
+    # rental housing on the county's own record; the count is stated so the choice can be seen and reversed.
+    dis = lambda s_: bool(set(s_['flags']) & set(DISTRESS)) or s_['reason_code'] == FORECLOSURE_REASON
+    dx = {s_['e'] for s_ in K.srows if dis(s_)}
+    dsel = [(k, C.b.rec_by_id[r]['fields']) for k, r in N.deed_rec.items() if k[2] == 'S' and k[0] in dx]
+    dbuy = sum(1 for k in N.deed_rec if k[2] == 'B' and k[0] in dx)
+    ptype = lambda p_: 'mobile_home_park_parcel' if p_ not in K.apt else ('complex_under_5_units' if K.units[p_] < 5 else 'complex_of_5_or_more_units')
+    distress_named = {'value': len(dsel), 'by_kind': {x: sum(1 for _, f_ in dsel if f_['kind'] == x) for x in KINDS},
+                      'sales': len({k[0] for k, _ in dsel}), 'by_parcel': srt(collections.Counter(ptype(k[1]) for k, _ in dsel)),
+                      'named_buyers_on_those_marks': dbuy}
+    # the shapes of the names the rule cannot read further (kind KIND_OTHER): measured, so the limit of the rule is a number and not only a sentence
+    _oth = [C.b.rec_by_id[r]['fields']['party_as_recorded'] for r in N.deed_rec.values() if C.b.rec_by_id[r]['fields']['kind'] == KIND_OTHER]
+    _tok = lambda x: re.sub(r'[^A-Z0-9&]', ' ', x.upper()).split()
+    shapes = {'entries': len(_oth), 'one_word': sum(1 for x in _oth if len(_tok(x)) == 1), 'with_a_digit': sum(1 for x in _oth if re.search(r'\d', x)),
+              'with_an_ampersand': sum(1 for x in _oth if '&' in x)}
+    total('T43', f"Parties the organization rule does not read as organizations (people, trusts, estates, and organizations it does not recognize), named as buyer "
+                 f"or seller on {COUNTY} sale records of roster parcels, under the deed rule: party entries named; by "
+                 "clause; by kind; buyers and sellers; distinct names; entries counted and not named; sale rows with a named party; rows with every party shown and "
+                 "rows with a party counted", named, 'party entries (a name in a buyer or seller field of one sale row)',
+          NAMES_RULES['deed_party_kind'] + ' ' + NAMES_RULES['deed_naming_clauses'], ['kcsale', 'kcapt', 'kcpar', 'kclook'],
+          split={'by_clause': {c: tot(lambda k, c=c: k[2] == c) for c in CLAUSES},
+                 'by_kind': {x: tot(lambda k, x=x: k[1] == x and k[2] != 'counted') for x in KINDS},
+                 'shapes_of_' + KIND_OTHER: shapes,
+                 'buyers': tot(lambda k: k[0] == 'buyer' and k[2] != 'counted'), 'sellers': tot(lambda k: k[0] == 'seller' and k[2] != 'counted'),
+                 'distinct_names': len(N.keys), 'counted_not_named': counted,
+                 'counted_not_named_by_kind': {x: tot(lambda k, x=x: k[1] == x and k[2] == 'counted') for x in KINDS},
+                 'counted_not_named_on_sales_whose_principal_use_reads_residential': N.residential,
+                 'non_organization_entries': named + counted, 'sale_rows_with_a_named_party': len(N.rows_named),
+                 'rows_with_every_party_shown': N.row_state['rows_with_every_party_shown'],
+                 'rows_with_a_party_counted_not_named': N.row_state['rows_with_a_party_counted_not_named'],
+                 'by_decade_of_document_date': srt(N.by_decade),
+                 'named_sellers_on_distress_marked_sales': distress_named})
+    lines = {C.name_key(x[3]) for x in K.attn}
+    total('T44', "Attention lines carried from the tax accounts of roster parcels: rows with a line; parcels; distinct lines; rows blank", len(K.attn),
+          'tax account rows', NAMES_RULES['attention_line'], ['kcacct'],
+          split={'parcels': len({x[0] for x in K.attn}), 'distinct_lines': len(lines), 'rows_blank': K.roster_acct_rows - len(K.attn),
+                 'roster_account_rows': K.roster_acct_rows})
+    if len(N.attn_rec) != len(K.attn) or K.roster_acct_rows != next(t for t in C.b.totals if t['id'] == 'T33')['value']:
+        raise BuildError("T44's rows do not equal the attention line records, or its roster rows do not equal T33")
+
+
+def names_totals_groups(C, total):
+    """T49."""
+    N = C.st.kc.nm
+    total('T49', "Names not read as organizations that are the latest recorded buyer of 2 or more roster parcels (shared detail, not identity): names; parcels; "
+                 "names on one parcel only; groups by size", len(N.pg), 'names (exact-name rule)', NAMES_RULES['buyer_person_name_group'], ['kcsale'],
+          split={'parcels': len({p for v in N.pg.values() for p in v}), 'names_on_one_parcel_only': N.one_parcel,
+                 'by_group_size': dict(collections.Counter(band(len(v)) for v in N.pg.values()))}, label=C.NAMEONLY, visibility='admin')
+
+
+def names_findings(C, F, LQ, GQ):
+    """f23: named parties the organization rule does not read as organizations, on the latest deed record of 2 or more parcels (candidate, admin, name only)."""
+    b, N = C.b, C.st.kc.nm
+    if not N.pg:
+        return
+    pp = len({p for v in N.pg.values() for p in v})
+    F['f23'] = b.finding(
+        P_ + 'king_county_people_named_as_latest_buyer_of_two_or_more_parcels', '1', 'candidate', ['documented_anomaly'], ['record'],
+        f"{n_(len(N.pg))} names the organization rule does not read as organizations are each on the latest deed record, as buyer, of 2 or more {COUNTY} rental "
+        f"housing parcels, {n_(pp)} parcels in all. This is one spelling on two or more deeds: the county file carries no ID for a party, so the same name is "
+        "not shown to be one person or one organization.",
+        [], list(N.pg_rec.values()), len(N.pg), 'names (exact-name rule)',
+        ["Whether two deeds with one name are one person: no person ID is on the county file, and common names repeat",
+         "Whether a name is a person, a trust, an estate or an organization the rule does not recognize: the rule reads the name's words only",
+         "Whether the latest recorded buyer still holds the parcel: the bulk account file carries no taxpayer name",
+         "Buyers on records dated before the complex existed are not in these groups: they are counted, not named"],
+        extra={'label': C.NAMEONLY, 'parcels': pp})
+
+
+def _shape_line(d, doc, gap_):
+    """One line, the same in report 01 and the synopsis: what the deed rule cannot tell, with the measured shapes of those names."""
+    sh, k = d['split']['shapes_of_' + KIND_OTHER], d['split']['by_kind'][KIND_OTHER]
+    return (f"- The deed rule reads the words of a name and cannot tell a person from an organization whose name has none of its words. {n_(k)} named entries are "
+            f"of the kind {KIND_OTHER}; of those, {n_(sh['one_word'])} are one word, {n_(sh['with_a_digit'])} hold a digit and {n_(sh['with_an_ampersand'])} hold an "
+            f"ampersand, and an entry can be in more than one of the three (T43). {doc} {gap_}")
+
+
+def names_r01_lines(C, G):
+    """Report 01's county lines under 'People the records name'."""
+    K, DI = C.st.kc, C.DI
+    t = {x['id']: x for x in C.b.totals}
+    d, a = t['T43'], t['T44']
+    bc = d['split']['by_clause']
+    return [f"- {COUNTY} deed records: {n_(d['value'])} entries of parties the organization rule does not read as organizations are named as buyer or seller on sale records of rental housing "
+            f"parcels, under the deed rule: {n_(bc[CLAUSES[0]])} on mobile home park parcels, {n_(bc[CLAUSES[1]])} on sales dated in or after the year the complex "
+            f"was built, {n_(bc[CLAUSES[2]])} on earlier sales whose principal use the county writes as apartments, and {n_(bc[CLAUSES[3]])} as buyer on the last "
+            f"deed record before the year built (T43). {n_(d['split']['counted_not_named'])} entries on records dated before the complex existed are counted, not "
+            f"named: the record does not show them on title while the parcel was rental housing. {DI('kcsale')} [G:{S(G['kc_people'])}]",
+            _shape_line(d, DI('kcsale'), f"[G:{S(G['kindread'])}]"),
+            f"- {n_(a['value'])} tax account rows of {n_(a['split']['parcels'])} {COUNTY} roster parcels carry an attention line, as the county publishes it "
+            f"(T44). It is the attention line on the tax account and is not shown to be the parcel's owner; no mailing address is carried. {DI('kcacct')} "
+            f"[G:{S(G['kc_taxpayer'])}]"]
+
+
+def names_r01_tables(C, G):
+    """Summary counts only: the rows are sealed records, never a printed row per entry."""
+    K, DI = C.st.kc, C.DI
+    t = {x['id']: x for x in C.b.totals}
+    d, a = t['T43'], t['T44']
+    sp = d['split']
+    CW = {CLAUSES[0]: 'the parcel is a mobile home park parcel', CLAUSES[1]: 'the sale is dated in or after the year the complex was built',
+          CLAUSES[2]: "the sale's principal use is APT(4+ UNITS)", CLAUSES[3]: 'buyer on the last deed record before the year built'}
+    out = [f"### Parties not read as organizations, named on {COUNTY} deed records: summary counts (the entries are sealed records, not printed)", '',
+           f"| Group | Party entries | Source ({DI('kcsale')}) |", '|---|---|---|']
+    ds, da = DI('kcsale'), DI('kcacct')
+    out += [f"| Named under clause ({c[0]}): {CW[c]} | {n_(sp['by_clause'][c])} | {ds} |" for c in CLAUSES]
+    out += [f"| Named, kind {k} | {n_(v)} | {ds} |" for k, v in sp['by_kind'].items()]
+    sh = sp['shapes_of_' + KIND_OTHER]
+    out += [f"| Kind {KIND_OTHER}: the name is one word | {n_(sh['one_word'])} | {ds} |", f"| Kind {KIND_OTHER}: the name holds a digit | {n_(sh['with_a_digit'])} | {ds} |",
+            f"| Kind {KIND_OTHER}: the name holds an ampersand | {n_(sh['with_an_ampersand'])} | {ds} |"]
+    out += [f"| Named as buyer | {n_(sp['buyers'])} | {ds} |", f"| Named as seller | {n_(sp['sellers'])} | {ds} |"]
+    out += [f"| Named, document dated in the {k} | {n_(v)} | {ds} |" for k, v in sp['by_decade_of_document_date'].items()]
+    dn = sp['named_sellers_on_distress_marked_sales']
+    out += [f"| Named sellers on a sale the assessor marks as a distress sale (bankruptcy, forced, sheriff or tax, short sale, or sale reason Foreclosure) | {n_(dn['value'])} | {ds} |",
+            f"| Counted, not named (record dated before the complex existed) | {n_(sp['counted_not_named'])} | {ds} |",
+            f"| All entries the organization rule does not read as organizations | {n_(sp['non_organization_entries'])} | {ds} |",
+            '', f"### Attention lines on {COUNTY} tax accounts: summary counts (the lines are sealed records, not printed)", '',
+            f"| Group | Count | Source ({da}) |", '|---|---|---|',
+            f"| Tax account rows with an attention line | {n_(a['value'])} | {da} |", f"| Parcels with one | {n_(a['split']['parcels'])} | {da} |",
+            f"| Distinct lines | {n_(a['split']['distinct_lines'])} | {da} |", f"| Roster account rows with a blank line | {n_(a['split']['rows_blank'])} | {da} |"]
+    return out
+
+
+def names_synopsis_lines(C, TV, DI, GI):
+    """The county's lines of the synopsis section 'People the records name': public in both editions, so no number of T49 or f23 and no name."""
+    d, a = TV['T43'], TV['T44']
+    return [f"- {COUNTY} deed records name {n_(d['value'])} entries of parties the organization rule does not read as organizations, as buyer or seller of rental housing parcels; they are carried "
+            f"as the county recorded them. {n_(d['split']['counted_not_named'])} more entries are on records dated before the apartment complex existed. Those "
+            f"are counted, not named, because the record does not show them on title while the parcel was rental housing. {DI('kcsale')} {GI('kc_people')}",
+            _shape_line(d, DI('kcsale'), GI('kindread')),
+            f"- {n_(a['value'])} tax account rows carry an attention line, as the county publishes it. An attention line is not shown to be the owner. "
+            f"{DI('kcacct')} {GI('kc_taxpayer')}"]

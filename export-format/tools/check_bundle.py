@@ -6,6 +6,8 @@ Usage: python3 -I check_bundle.py <bundle_dir> --docs <dir> [--docs <dir> ...]
 
 Reads the bundle only; writes nothing. One checker for Lighthouse and Prism bundles.
 Exit 0 = complete (all 12 checks pass), 1 = incomplete.
+2026-12-22: address_only is an allowed admin reason (a link made by address text alone; explorer link visibility key, item V09).
+The copy before this change is check_bundle_b0470695.py.
 """
 import argparse, collections, hashlib, json, os, re, sys
 
@@ -14,6 +16,7 @@ ap.add_argument('bundle'); ap.add_argument('--docs', action='append', default=[]
 ap.add_argument('--blocked'); ap.add_argument('--json', action='store_true')
 # Alexander's names rule: only people the system harms are protected; system-side people named in official files are printed.
 # --system-name-streams lets check 9 set aside a name only where it is an official system-side name field or that person's full name.
+# Forms: <stream> (CMS owner name fields), <stream>:<field> (one field holding a full name), <stream>:<first_field>+<last_field>.
 ap.add_argument('--system-name-streams', default='')
 a = ap.parse_args()
 B = a.bundle
@@ -96,7 +99,7 @@ for r in d.get('records_spine', []):
     if not o or any(r.get(k) != o.get(k) for k in ('doc_id', 'entity_id', 'stream', 'fields')): p3.append('records_spine row differs from records.json: ' + r['record_id'][:12])
     if o and 'release' in r and r['release'] != o.get('release'): p3.append('records_spine release differs from the record: ' + r['record_id'][:12])
 for x in d.get('spine', []) + d.get('records_spine', []) + d['findings'] + d['quotes']:
-    if x.get('visibility') == 'admin' and x.get('visibility_reason') not in ('single_record', 'name_only', 'ocr_only'): p3.append('admin row without a reason')
+    if x.get('visibility') == 'admin' and x.get('visibility_reason') not in ('single_record', 'name_only', 'address_only', 'ocr_only'): p3.append('admin row without a reason')
 if 'slim_index' in d and 'spine' in d:
     # each spine's row count in the slim index equals its rows in spine.json (rows without spine_id are ownership, as in v0.1 files)
     _cs = collections.Counter(x.get('spine_id', 'ownership') for x in d['spine'])
@@ -180,9 +183,22 @@ if a.blocked:
         full, pairs = set(), set()
         for st_f in (x for x in sysst if ':' in x):   # stream:field = one field holding a system-side person's full name (e.g. a prescriber)
             st_, f_ = st_f.split(':', 1)
+            if '+' in f_:   # stream:first_field+last_field = a system-side person's first and last name in two fields (e.g. CMS Part D)
+                ff, lf = f_.split('+', 1)   # each name is set aside only inside its own field or that person's full name, never bare
+                for r in d['records']:
+                    if r.get('stream') != st_: continue
+                    fi, la = (str(r['fields'].get(k) or '').strip().lower() for k in (ff, lf))
+                    if fi: pairs.add((ff.lower(), fi))
+                    if la: pairs.add((lf.lower(), la))
+                    if fi and la: full |= {f'{fi} {la}', f'{la}, {fi}', f'{la} {fi}'}
+                continue
             for r in d['records']:
-                v = str(r['fields'].get(f_) or '').strip().lower() if r.get('stream') == st_ else ''
-                if v: full.add(v); pairs.add((f_.lower(), v))
+                if r.get('stream') != st_: continue
+                v_ = r['fields']
+                for part_ in f_.split('.'):   # 2026-12-21: stream:outer.inner reaches a name held one level down (e.g. atlas_ownership_stack:attributes.owner_name)
+                    v_ = v_.get(part_) if isinstance(v_, dict) else None
+                v = str(v_ or '').strip().lower()
+                if v: full.add(v); pairs.add((f_.split('.')[-1].lower(), v))
         for r in d['records']:
             if r.get('stream') not in sysst: continue
             f = r['fields']; fi, mi, la = (str(f.get(k) or '').strip().lower() for k in (FN, MN, LN))

@@ -25,7 +25,7 @@ import bundle_core as core
 from bundle_core import Bundle, BuildError, S
 from python_calamine import CalamineWorkbook
 
-VERSION = '0.4.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
+VERSION = '0.5.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
 # 0.2.0 (2026-12-20, national key v0.3): the manifest names the roll-up it supersedes (key rollup.supersedes), the title names the edition,
 # Washington's folder comes from the key, and the synopsis lead says the readable edition prints its codes small and grey (v24 layout)
 # 0.3.0 (2026-12-21, national key v0.6): HUD exclusions (SAM.gov public extract) and nature-of-suit 443 court records (FJC Integrated Database)
@@ -39,6 +39,15 @@ VERSION = '0.4.0'   # 0.1.1: Washington's seal must equal the one the key pins (
 # Washington so far", which was more than Washington's bundle holds (the business registry, the manufactured-home community registry and
 # eviction filings are gaps there). With an earlier key nothing changes: every data file and report is what 0.3.0 wrote, byte for byte
 # (0.3.0 is kept beside this file as build_housing_rollup_5d98d0a6.py). No number changes in either case.
+# 0.5.0 (2026-12-21, national key v0.8; that key was committed before any fifth roll-up was built): the members now name the system-side people
+# their government records name (Alexander, 2026-12-21). With a key that carries rollup.sums_over_members_v0_8 the roll-up (a) takes the names
+# rule document as a pinned input, (b) refuses a member whose manifest has no names layer, (c) adds U12 (individuals HUD lists as or beside an
+# owner or a management agent: sums of T46 over the members, and the same count on the national file for properties outside the members) and
+# U13 (individuals HUD excluded: national file / named in the members / held back by the marker screen / outside the members / no state on the
+# record) and stops unless they add up to the national file, (d) adds a synopsis section, People the records name, and restates the one line
+# that said people are counted, never named, (e) adds three gaps. The roll-up itself still names no person and carries no rows. T48 is an
+# admin-only total in every member and the roll-up has one edition, so no T48 number is read or printed. With an earlier key nothing changes:
+# every data file and report is what 0.4.0 wrote, byte for byte (0.4.0 is kept beside this file as build_housing_rollup_934be350.py).
 _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
@@ -55,6 +64,8 @@ SLICES = sorted(PJ)
 MEMBERS = sorted(SLICES + ['WA'])
 if len(MEMBERS) != KEY['rollup']['members'] or 'WA' in PJ:
     raise BuildError('members differ from the key')
+V08 = bool(KEY['rollup'].get('sums_over_members_v0_8'))   # 0.5.0
+RULE_DOC = 'rules/housing-names-rule-2026-12-21.md'
 TERR = {'AS': 'American Samoa', 'GU': 'Guam', 'MP': 'the Northern Mariana Islands', 'VI': 'the U.S. Virgin Islands'}
 NAMES = {**{s: PJ[s]['name'] for s in SLICES}, 'WA': 'Washington'}
 P = lambda f: os.path.join(IN, f)
@@ -94,6 +105,12 @@ for st in MEMBERS:
     if not tot['T01']['what'].startswith(st + ' '):
         raise BuildError(f'{st}: the pinned bundle is not this jurisdiction ({tot["T01"]["what"][:40]})')
     MT[st] = tot
+    if V08:   # 0.5.0: every member must be a names edition, resting on the same rule document
+        _nl = man.get('names_layer') or {}
+        if _nl.get('rule_document') != RULE_DOC or 'T46' not in tot or 'T47' not in tot:
+            raise BuildError(f'{st}: the pinned bundle has no names layer (the key asks for the names editions)')
+        if tot['T47']['value'] + tot['T47']['split']['held_back_by_the_marker_screen'] != tot['T25']['split']['individuals']:
+            raise BuildError(f"{st}: individuals named and held back do not add to the member's own T25 individuals")
     if st == 'WA':
         WA_COUNTY = (man.get('county_layer') or {}).get('county')   # 0.4.0: the county whose land records Washington's bundle holds, if any
     if st == 'WA' and sha_b(sums) != KEY['scope']['washington']['seal']:
@@ -108,7 +125,7 @@ if SUP and not re.fullmatch(r'us-housing-federal-2026-12-v\d+ \(seal [0-9a-f]{64
 _ed = re.fullmatch(r'us-housing-federal-2026-12-v(\d+)', KEY['rollup']['folder'])
 if not _ed:
     raise BuildError('rollup.folder in the key is not us-housing-federal-2026-12-v<n>')
-ED = {1: '', 2: ', second version', 3: ', third version', 4: ', fourth version'}[int(_ed.group(1))]
+ED = {1: '', 2: ', second version', 3: ', third version', 4: ', fourth version', 5: ', fifth version'}[int(_ed.group(1))]
 if bool(SUP) != (int(_ed.group(1)) > 1):
     raise BuildError('the key names a superseded roll-up for a first edition, or none for a later one')
 b = Bundle(f'Housing, United States roll-up of the federal slices{ED} (HUD, USAspending, CFPB, SAM.gov, federal courts national files)', os.path.abspath(__file__),
@@ -129,6 +146,8 @@ DOCS = [('mfprops', 'MF-Properties-with-Assistance-Sec8-Contracts1.xlsx', 'hud_r
         ('sam', 'SAM_Exclusions_Public_Extract_V2_26354.ZIP', 'federal_release_file', 'gsa'),
         ('fjc', 'fjc_idb_civil_nos443.tsv', 'federal_release_file', 'fjc'), ('fjccut', 'filter_idb_nos_v2.py', 'lane_pull_script', 'lane'),
         ('fjccode', 'civil_codebook_1988_forward_10252023.pdf', 'fjc_data_dictionary', 'fjc')]
+if V08:
+    DOCS.append(('namesrule', RULE_DOC, 'decision_record', 'lane'))
 if sorted(f for _, f, _, _ in DOCS) != sorted(M):
     raise BuildError('documents differ from the inputs manifest: ' + str(sorted(set(M) ^ {f for _, f, _, _ in DOCS})))
 for key, f, dt, party in DOCS:
@@ -243,6 +262,30 @@ if len(fjc_ids) != fjc_nat:
     raise BuildError('two court file lines are identical')
 fjc_in = sum(v for s, v in fjc_by.items() if s in MEMBERS)
 fjc_out = {s: v for s, v in sorted(fjc_by.items()) if s not in MEMBERS}
+if V08:   # 0.5.0
+    # individuals HUD excluded, placed by the record's own State / Province as each member places them (T47)
+    sam_ind = [r for r in sam_hud if r['Classification'] == 'Individual']
+    ind_in = sum(1 for r in sam_ind if r['State / Province'] in MEMBERS)
+    ind_out = dict(sorted(collections.Counter(r['State / Province'] for r in sam_ind if r['State / Province'] and r['State / Province'] not in MEMBERS).items()))
+    ind_blank = sum(1 for r in sam_ind if not r['State / Province'])
+    ind_named = summ('T47')
+    ind_held = summ('T47', lambda x: x['split']['held_back_by_the_marker_screen'])
+    firm_notes = summ('T47', lambda x: x['split']['firm_rows_with_notes_carried'])
+    # individuals HUD lists as or beside an owner or a management agent (T46): sums over the members; and, on the national property file,
+    # the pairs of participant ID and name at properties outside the members (name as written, runs of spaces made one, upper case)
+    pair_in = [summ('T46', lambda x: x['value'][0]), summ('T46', lambda x: x['value'][1])]
+    _sq = lambda v: ' '.join(t(v).upper().split())
+    pair_out = {}
+    for p in props:
+        st_ = t(p.get('state_code')) or '(blank)'
+        if st_ in MEMBERS:
+            continue
+        o = pair_out.setdefault(st_, [set(), set()])
+        if _sq(p.get('owner_individual_full_name')):
+            o[0].add((t(p.get('owner_participant_id')), _sq(p.get('owner_individual_full_name'))))
+        if _sq(p.get('mgmt_agent_full_name')):
+            o[1].add((t(p.get('mgmt_agent_participant_id')), _sq(p.get('mgmt_agent_full_name'))))
+    pair_out = {s: [len(a), len(c)] for s, (a, c) in sorted(pair_out.items())}
 
 # ── every sum over the members must equal the same count on the national file ──────────────────────
 checks = [('T01 properties', summ('T01'), len(p_in)), ('T03 contracts', summ('T03'), len(c_in)), ('T07 multifamily inspections', summ('T07'), mf_in),
@@ -256,6 +299,12 @@ if len(p_in) + sum(p_out.values()) != len(pstate) or len(c_in) + sum(c_out.value
     raise BuildError('properties or contracts do not add up to the national file')
 if sam_in + sum(sam_out.values()) + len(sam_blank) != len(sam_hud) or fjc_in + sum(fjc_out.values()) != fjc_nat:
     raise BuildError('HUD exclusions or court records do not add up to the national file')
+if V08:
+    if ind_named + ind_held != ind_in or ind_in + sum(ind_out.values()) + ind_blank != len(sam_ind):
+        raise BuildError(f'excluded individuals do not add up: members named {ind_named} + held back {ind_held} vs national file in the members {ind_in}; '
+                         f'outside {sum(ind_out.values())}, no state {ind_blank}, national {len(sam_ind)}')
+    if summ('T25', lambda x: x['split']['individuals']) != ind_in:
+        raise BuildError('sum of the members\' T25 individuals differs from the national file')
 l30 = {s: MT[s]['T13']['value'] for s in MEMBERS if MT[s]['T13']['value']}
 
 # ── totals ─────────────────────────────────────────────────────────────────────────────────────
@@ -302,6 +351,19 @@ T('U11', "Federal civil case records coded nature of suit 443 (the codebook's 'C
   "DISTRICT of the line, read against the codebook's own district table; a reopened case is a second record", ['fjc', 'fjccut', 'fjccode'])
 b.totals[-1]['outside_by_district_state'] = fjc_out
 b.totals[-1]['distinct_dockets_national'] = len(fjc_dk)
+if V08:
+    T('U12', "Individuals HUD lists as or beside an owner, and as or beside a management agent, of a Section 8 property: participant ID and name pairs in the members, "
+      "owner side / agent side", pair_in, 'participant ID and name pairs',
+      "sum of T46 over the members, read from each pinned manifest; pairs are counted per jurisdiction, so one participant listed in two jurisdictions is two pairs. "
+      "Each member names them; the roll-up carries the counts only", ['mfprops', 'namesrule'])
+    b.totals[-1]['outside_members_on_the_national_file_owner_side_agent_side'] = pair_out
+    T('U13', "Individuals HUD excluded, on SAM.gov's current exclusion list: national / named in the members by SAM Number / held back by the marker screen / "
+      "outside the members / with no state on the record", [len(sam_ind), ind_named, ind_held, sum(ind_out.values()), ind_blank], 'exclusion records (SAM Number)',
+      "rows of the SAM public extract where Excluding Agency is HUD and Classification is Individual, placed by the record's own State / Province; a row whose own "
+      "text marks a tenant or an assistance recipient is held back and counted by its member. Each member names them; the roll-up carries the counts only",
+      ['sam', 'namesrule'])
+    b.totals[-1]['outside_by_sam_state'] = ind_out
+    b.totals[-1]['hud_excluded_firm_rows_whose_notes_the_members_carry'] = firm_notes
 
 # ── gaps ───────────────────────────────────────────────────────────────────────────────────────
 G = {}
@@ -342,6 +404,19 @@ G['samout'] = b.gap('scope_limit', "HUD exclusions outside the 52 members: " + '
 G['fjcout'] = b.gap('scope_limit', "443 court records in districts outside the 52 members: " + ', '.join(f'{s} {v}' for s, v in fjc_out.items()),
                     "a slice holds the records of its own federal districts; the territorial courts are not yet a slice",
                     ['territory views of federal civil rights accommodation cases'], 'the FJC Integrated Database civil file')
+if V08:
+    G['names_local'] = b.gap('source_not_yet_sourced', "Held for one county and one city only (King County and Seattle, Washington): names on deed records, tax account "
+                             "attention lines and rental registrations. For every other county and city of every state they are not yet sourced",
+                             "each county and city publishes its own land and rental records; none is in a national file",
+                             ['the people named on deeds, tax accounts and rental registrations outside King County and Seattle'], "each county's and city's own offices")
+    G['officers'] = b.gap('source_not_yet_sourced', "Held for no state: board members and officers of the organizations that own or manage housing, and housing authority "
+                          "commissioners. HUD's files name an individual beside an owner or an agent, not a board",
+                          "IRS Form 990 Part VII and SAM.gov entity registrations are not yet pulled; HUD's housing authority files give no name",
+                          ['who governs an owner organization or a housing authority'], 'IRS Form 990 filings; SAM.gov entity registrations; state business registries')
+    G['nomatch'] = b.gap('scope_limit', "No person is matched across files: a name is carried as its record writes it, and the same name on two records is shared text, "
+                         "never a shown person",
+                         "no file carries an ID for a person, and the files write names in different orders", ['one person seen across owners, exclusions and court records'],
+                         'a second identifier on both records')
 GI = lambda k: f'[G:{S(G[k])}]'
 
 # ── reports ────────────────────────────────────────────────────────────────────────────────────
@@ -377,10 +452,26 @@ r00 = ['# United States housing: what the national files show', '',
        f"- The CFPB lists {n(TV['U08']['value'][0])} mortgage complaints. {n(TV['U08']['value'][1])} are about the {len(MEMBERS)} members; the other {n(TV['U08']['value'][2])} are from territories, "
        f"military addresses or have no state. {DI('cfpb')} {GI('cfpb')}",
        f"- SAM.gov lists {n(TV['U10']['value'][0])} current exclusions made by HUD. {n(TV['U10']['value'][1])} give one of the {len(MEMBERS)} members as their state; "
-       f"{TV['U10']['value'][2]} give a territory and {TV['U10']['value'][3]} give no state. Each slice counts its own and names only firms; people are counted, never named. {DI('sam')} {GI('samout')}",
+       f"{TV['U10']['value'][2]} give a territory and {TV['U10']['value'][3]} give no state. "
+       + ("Each bundle lists its own and names the firms and the people, by SAM Number; this roll-up carries the counts only." if V08
+          else "Each slice counts its own and names only firms; people are counted, never named.") + f" {DI('sam')} {GI('samout')}",
        f"- The federal courts' file holds {n(TV['U11']['value'][0])} civil case records coded 443, civil rights accommodations, which holds housing and "
        f"public accommodation claims together, in {n(TV['U11']['distinct_dockets_national'])} dockets. {n(TV['U11']['value'][1])} are in the members' districts and {TV['U11']['value'][2]} in the territorial courts. "
        f"A case filed is an allegation until its outcome says otherwise. {DI('fjc')} {DI('fjccode')} {GI('fjcout')}", '',
+       *([] if not V08 else [
+           '## People the records name', '',
+           f"- Decided by Alexander on December 21, 2026: a system-side person a government record names is named, as the record writes the name. "
+           f"Tenants, residents, complainants, applicants and reporters are never named; they are counts only. {DI('namesrule')}",
+           f"- This roll-up names no one and carries no rows. The names are in the {len(MEMBERS)} bundles; here are the counts. {DI('manifest')}",
+           f"- HUD's Section 8 file lists an individual as or beside an owner in {n(TV['U12']['value'][0])} pairings of participant ID and name across the bundles, and as or beside "
+           f"a management agent in {n(TV['U12']['value'][1])}. A participant listed in two jurisdictions is counted in each. {DI('mfprops')}",
+           f"- SAM.gov lists {n(TV['U13']['value'][0])} individuals HUD excluded. The bundles name {n(TV['U13']['value'][1])} of them, each by SAM Number; "
+           f"{TV['U13']['value'][2]} were held back because the record's own text marked a tenant or an assistance recipient; {TV['U13']['value'][3]} give a territory and "
+           f"{TV['U13']['value'][4]} give no state. The state is the address on the exclusion record, not where any conduct took place. {DI('sam')} {GI('samout')}",
+           f"- The rules that sort names read a name's words and nothing else, so no party is called a person on the rule alone. The same name on two records is shared "
+           f"text, never a shown person. {DI('namesrule')} {GI('nomatch')}",
+           f"- Each bundle's admin edition also names first-listed defendants in Fair Housing Act cases the United States brought. Those rest on one row of the court file "
+           f"each, so their count is kept to the admin editions and is not given here. {DI('fjc')}", '']),
        '## What these files cannot show', '',
        *([f"- County parcels, tax accounts and sales are held for one county only: {WA_COUNTY}, in Washington's own bundle. For every other county of every state "
           f"they are not yet sourced. {GI('state')}",
@@ -389,6 +480,10 @@ r00 = ['# United States housing: what the national files show', '',
          if V07 else
          [f"- For every state but Washington, county parcels and sales, business and manufactured-home registries, attorney general complaints, city rental registries and code records, "
           f"state housing law and eviction filings are not yet sourced. Each slice lists them as missing, never as zero. {GI('state')}"]),
+       *([] if not V08 else [
+           f"- Names on deed records, tax account attention lines and rental registrations are held for one county and one city only: King County and Seattle, "
+           f"in Washington's own bundle. {GI('names_local')}",
+           f"- Board members and officers of owner organizations, and housing authority commissioners, are held for no state. {GI('officers')}"]),
        f"- The deficiencies behind HUD's published scores and what HUD did after a low score are not in the national files. {DI('mfinsp')}",
        f"- The exclusion list shows only exclusions in force today; ended ones are not on it. The court file cuts party names at 30 characters, and the amount received "
        f"is never read, because the codebook advises against using it. {DI('sam')} {DI('fjccode')}"]

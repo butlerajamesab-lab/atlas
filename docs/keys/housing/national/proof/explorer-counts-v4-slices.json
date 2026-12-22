@@ -1,0 +1,730 @@
+{
+ "AK": {
+  "folder": "ak-housing-federal-2026-12-v4",
+  "seal": "f3d36a997e55f0141a7727f8ef98d893f4c55b2cea77f9999ae7b2b6cbe49d8e",
+  "rows": 191,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 74,
+   "ownership | exact_name_text | admin": 39,
+   "ownership | hud_owner_participant_id | public": 75,
+   "shared_address | exact_address_text | admin": 3
+  },
+  "owner_ids": 66,
+  "agent_ids": 30,
+  "properties_with_a_row": 75
+ },
+ "AL": {
+  "folder": "al-housing-federal-2026-12-v4",
+  "seal": "3158c83b8d69fe7f1cae2f287fae7dd7620561d36d14cc28fef721c93c43b869",
+  "rows": 978,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 399,
+   "ownership | exact_name_text | admin": 167,
+   "ownership | hud_owner_participant_id | public": 399,
+   "shared_address | exact_address_text | admin": 13
+  },
+  "owner_ids": 378,
+  "agent_ids": 125,
+  "properties_with_a_row": 399
+ },
+ "AR": {
+  "folder": "ar-housing-federal-2026-12-v4",
+  "seal": "b97d523c28856482083b197525fd4b772b6fec57733fdb1d3554fb308ab32d5b",
+  "rows": 886,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 341,
+   "ownership | exact_name_text | admin": 168,
+   "ownership | hud_owner_participant_id | public": 341,
+   "shared_address | exact_address_text | admin": 36
+  },
+  "owner_ids": 338,
+  "agent_ids": 113,
+  "properties_with_a_row": 341
+ },
+ "AZ": {
+  "folder": "az-housing-federal-2026-12-v4",
+  "seal": "5a5f9fbebd22523588ef83c342e0539a7c7834dd3807a7f3201332e9335ac271",
+  "rows": 532,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 200,
+   "ownership | exact_name_text | admin": 111,
+   "ownership | hud_owner_participant_id | public": 201,
+   "shared_address | exact_address_text | admin": 20
+  },
+  "owner_ids": 187,
+  "agent_ids": 68,
+  "properties_with_a_row": 202
+ },
+ "CA": {
+  "folder": "ca-housing-federal-2026-12-v4",
+  "seal": "299122d3b59aabdf686bd8c74a2906febb2936ff0bec7b15ed3bacea1fbb9377",
+  "rows": 5044,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 1785,
+   "ownership | exact_name_text | admin": 1211,
+   "ownership | hud_owner_participant_id | public": 1788,
+   "shared_address | exact_address_text | admin": 260
+  },
+  "owner_ids": 1674,
+  "agent_ids": 345,
+  "properties_with_a_row": 1788
+ },
+ "CO": {
+  "folder": "co-housing-federal-2026-12-v4",
+  "seal": "c0352e52786b2a4e1594ad5bcfd813b852ebbbad4c464ddeced5cc05453878d5",
+  "rows": 905,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 341,
+   "ownership | exact_name_text | admin": 184,
+   "ownership | hud_owner_participant_id | public": 343,
+   "shared_address | exact_address_text | admin": 37
+  },
+  "owner_ids": 316,
+  "agent_ids": 142,
+  "properties_with_a_row": 343
+ },
+ "CT": {
+  "folder": "ct-housing-federal-2026-12-v4",
+  "seal": "5b22c47a1c4c468cef7fb9f5a1fbd16d72a39af3f8741ae21532eb945ded8703",
+  "rows": 1044,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 406,
+   "ownership | exact_name_text | admin": 208,
+   "ownership | hud_owner_participant_id | public": 409,
+   "shared_address | exact_address_text | admin": 21
+  },
+  "owner_ids": 396,
+  "agent_ids": 138,
+  "properties_with_a_row": 409
+ },
+ "DC": {
+  "folder": "dc-housing-federal-2026-12-v4",
+  "seal": "e8ce53cff32312ae3b274dbcae0e0f6ac8647b68c191ab78e38c8bf0190f0d63",
+  "rows": 255,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 100,
+   "ownership | exact_name_text | admin": 42,
+   "ownership | hud_owner_participant_id | public": 100,
+   "shared_address | exact_address_text | admin": 13
+  },
+  "owner_ids": 99,
+  "agent_ids": 57,
+  "properties_with_a_row": 100
+ },
+ "DE": {
+  "folder": "de-housing-federal-2026-12-v4",
+  "seal": "c4bf55fb86551fdd9486318d4bda10d581342efa80dc5bda9181525d872cacee",
+  "rows": 327,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 125,
+   "ownership | exact_name_text | admin": 66,
+   "ownership | hud_owner_participant_id | public": 126,
+   "shared_address | exact_address_text | admin": 10
+  },
+  "owner_ids": 122,
+  "agent_ids": 50,
+  "properties_with_a_row": 126
+ },
+ "FL": {
+  "folder": "fl-housing-federal-2026-12-v4",
+  "seal": "ce522c62b78c7306dab2aaf0c23ccdbe55fd59be979f50606b7a80305c734529",
+  "rows": 1829,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 688,
+   "ownership | exact_name_text | admin": 424,
+   "ownership | hud_owner_participant_id | public": 688,
+   "shared_address | exact_address_text | admin": 29
+  },
+  "owner_ids": 654,
+  "agent_ids": 170,
+  "properties_with_a_row": 688
+ },
+ "GA": {
+  "folder": "ga-housing-federal-2026-12-v4",
+  "seal": "c308032af25bd1f3a49dcf3b042ce01f908dd6e50d60e896d45995f16ec74d52",
+  "rows": 1605,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 621,
+   "ownership | exact_name_text | admin": 292,
+   "ownership | hud_owner_participant_id | public": 622,
+   "shared_address | exact_address_text | admin": 70
+  },
+  "owner_ids": 583,
+  "agent_ids": 234,
+  "properties_with_a_row": 624
+ },
+ "HI": {
+  "folder": "hi-housing-federal-2026-12-v4",
+  "seal": "3a965afe2a3be5f01d8b63134bd6e4ef1352ee79732891ad63dda9d1e40b2fd8",
+  "rows": 291,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 105,
+   "ownership | exact_name_text | admin": 71,
+   "ownership | hud_owner_participant_id | public": 105,
+   "shared_address | exact_address_text | admin": 10
+  },
+  "owner_ids": 97,
+  "agent_ids": 25,
+  "properties_with_a_row": 105
+ },
+ "IA": {
+  "folder": "ia-housing-federal-2026-12-v4",
+  "seal": "757c7faf051bd53ce85c8f6c38b2e872ebd6de81bd85cb91c0ce7a90416d008a",
+  "rows": 662,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 259,
+   "ownership | exact_name_text | admin": 121,
+   "ownership | hud_owner_participant_id | public": 259,
+   "shared_address | exact_address_text | admin": 23
+  },
+  "owner_ids": 244,
+  "agent_ids": 89,
+  "properties_with_a_row": 259
+ },
+ "ID": {
+  "folder": "id-housing-federal-2026-12-v4",
+  "seal": "928971849c47279692a954063953d3a46f76c268d3967d49855fda478e31f91b",
+  "rows": 332,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 131,
+   "ownership | exact_name_text | admin": 68,
+   "ownership | hud_owner_participant_id | public": 131,
+   "shared_address | exact_address_text | admin": 2
+  },
+  "owner_ids": 95,
+  "agent_ids": 39,
+  "properties_with_a_row": 131
+ },
+ "IL": {
+  "folder": "il-housing-federal-2026-12-v4",
+  "seal": "7f6b89ba825d9b4395ed6bd09474c17ce34fd953e90fb9a28be3ac44d628832c",
+  "rows": 2341,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 934,
+   "ownership | exact_name_text | admin": 410,
+   "ownership | hud_owner_participant_id | public": 936,
+   "shared_address | exact_address_text | admin": 61
+  },
+  "owner_ids": 888,
+  "agent_ids": 292,
+  "properties_with_a_row": 936
+ },
+ "IN": {
+  "folder": "in-housing-federal-2026-12-v4",
+  "seal": "0828e3754db816a7354cf4f7e00d182de63f47f7ddb5aa628e062674003363fe",
+  "rows": 1209,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 489,
+   "ownership | exact_name_text | admin": 201,
+   "ownership | hud_owner_participant_id | public": 490,
+   "shared_address | exact_address_text | admin": 29
+  },
+  "owner_ids": 459,
+  "agent_ids": 123,
+  "properties_with_a_row": 490
+ },
+ "KS": {
+  "folder": "ks-housing-federal-2026-12-v4",
+  "seal": "e18d7c6c7ff421a8fc713f0c5dde49dfbf121a778fa77e9a3e3fb33d2bb082bf",
+  "rows": 692,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 273,
+   "ownership | exact_name_text | admin": 126,
+   "ownership | hud_owner_participant_id | public": 274,
+   "shared_address | exact_address_text | admin": 19
+  },
+  "owner_ids": 265,
+  "agent_ids": 112,
+  "properties_with_a_row": 274
+ },
+ "KY": {
+  "folder": "ky-housing-federal-2026-12-v4",
+  "seal": "2943bcfe6a0214b6712fd0530aa5adefa2d1912e4cff103a740c1de6cf8605c6",
+  "rows": 1164,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 483,
+   "ownership | exact_name_text | admin": 196,
+   "ownership | hud_owner_participant_id | public": 484,
+   "shared_address | exact_address_text | admin": 1
+  },
+  "owner_ids": 472,
+  "agent_ids": 146,
+  "properties_with_a_row": 484
+ },
+ "LA": {
+  "folder": "la-housing-federal-2026-12-v4",
+  "seal": "3031ac20498845256977a39ef144325c28d8eb17be92bd9fe2325cad809464cc",
+  "rows": 824,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 335,
+   "ownership | exact_name_text | admin": 130,
+   "ownership | hud_owner_participant_id | public": 339,
+   "shared_address | exact_address_text | admin": 20
+  },
+  "owner_ids": 331,
+  "agent_ids": 104,
+  "properties_with_a_row": 339
+ },
+ "MA": {
+  "folder": "ma-housing-federal-2026-12-v4",
+  "seal": "e7cac8a53d4c0cf04ea07ee3dd474be1190afc39bdf23cd36d51d687ddaad59c",
+  "rows": 2301,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 870,
+   "ownership | exact_name_text | admin": 492,
+   "ownership | hud_owner_participant_id | public": 874,
+   "shared_address | exact_address_text | admin": 65
+  },
+  "owner_ids": 852,
+  "agent_ids": 230,
+  "properties_with_a_row": 874
+ },
+ "MD": {
+  "folder": "md-housing-federal-2026-12-v4",
+  "seal": "feb3b853084dabb139e594ce19ea9d7c73dc934961ded1073147aa002fed220c",
+  "rows": 1272,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 497,
+   "ownership | exact_name_text | admin": 232,
+   "ownership | hud_owner_participant_id | public": 500,
+   "shared_address | exact_address_text | admin": 43
+  },
+  "owner_ids": 484,
+  "agent_ids": 164,
+  "properties_with_a_row": 500
+ },
+ "ME": {
+  "folder": "me-housing-federal-2026-12-v4",
+  "seal": "da961fef84ac49ffe4aef132d7544ebf529631a198ac5a3e44fc9830afc30bb3",
+  "rows": 715,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 292,
+   "ownership | exact_name_text | admin": 111,
+   "ownership | hud_owner_participant_id | public": 293,
+   "shared_address | exact_address_text | admin": 19
+  },
+  "owner_ids": 263,
+  "agent_ids": 87,
+  "properties_with_a_row": 293
+ },
+ "MI": {
+  "folder": "mi-housing-federal-2026-12-v4",
+  "seal": "9148db84204d7b4e33b36609ed1baf38d40c6b0b9326f4da8d8b6fcc5e7458ba",
+  "rows": 1668,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 703,
+   "ownership | exact_name_text | admin": 188,
+   "ownership | hud_owner_participant_id | public": 704,
+   "shared_address | exact_address_text | admin": 73
+  },
+  "owner_ids": 697,
+  "agent_ids": 172,
+  "properties_with_a_row": 704
+ },
+ "MN": {
+  "folder": "mn-housing-federal-2026-12-v4",
+  "seal": "2f146c55a80f92e97e24707a5dfc72173a3369e1137735a45432491a68d4fbe0",
+  "rows": 1745,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 690,
+   "ownership | exact_name_text | admin": 328,
+   "ownership | hud_owner_participant_id | public": 692,
+   "shared_address | exact_address_text | admin": 35
+  },
+  "owner_ids": 645,
+  "agent_ids": 174,
+  "properties_with_a_row": 693
+ },
+ "MO": {
+  "folder": "mo-housing-federal-2026-12-v4",
+  "seal": "4e0f16097be4080b0b8be146dfa78876009f1504c5ce31839d000f05e84ee181",
+  "rows": 1285,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 488,
+   "ownership | exact_name_text | admin": 245,
+   "ownership | hud_owner_participant_id | public": 489,
+   "shared_address | exact_address_text | admin": 63
+  },
+  "owner_ids": 482,
+  "agent_ids": 148,
+  "properties_with_a_row": 489
+ },
+ "MS": {
+  "folder": "ms-housing-federal-2026-12-v4",
+  "seal": "dedea08ccd622e9135815faab37a8e252329a7225cd73126ad6ef72f90202f83",
+  "rows": 874,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 346,
+   "ownership | exact_name_text | admin": 144,
+   "ownership | hud_owner_participant_id | public": 346,
+   "shared_address | exact_address_text | admin": 38
+  },
+  "owner_ids": 317,
+  "agent_ids": 82,
+  "properties_with_a_row": 346
+ },
+ "MT": {
+  "folder": "mt-housing-federal-2026-12-v4",
+  "seal": "628fd2627eccb337dce4422df88105549843798f7d6d5ad042d98cd4fd661e16",
+  "rows": 300,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 116,
+   "ownership | exact_name_text | admin": 58,
+   "ownership | hud_owner_participant_id | public": 117,
+   "shared_address | exact_address_text | admin": 9
+  },
+  "owner_ids": 107,
+  "agent_ids": 46,
+  "properties_with_a_row": 117
+ },
+ "NC": {
+  "folder": "nc-housing-federal-2026-12-v4",
+  "seal": "35189255c1f5dec760adef326a602ea482bb897e0ef199aea3ad87dfb7bfe9fe",
+  "rows": 2095,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 909,
+   "ownership | exact_name_text | admin": 245,
+   "ownership | hud_owner_participant_id | public": 909,
+   "shared_address | exact_address_text | admin": 32
+  },
+  "owner_ids": 894,
+  "agent_ids": 147,
+  "properties_with_a_row": 911
+ },
+ "ND": {
+  "folder": "nd-housing-federal-2026-12-v4",
+  "seal": "9ca451bd7aeb9ec7aa4eb6948f8eeaa03d53dba3d80e0a114dcac3444c3ce1f6",
+  "rows": 260,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 103,
+   "ownership | exact_name_text | admin": 47,
+   "ownership | hud_owner_participant_id | public": 103,
+   "shared_address | exact_address_text | admin": 7
+  },
+  "owner_ids": 78,
+  "agent_ids": 40,
+  "properties_with_a_row": 103
+ },
+ "NE": {
+  "folder": "ne-housing-federal-2026-12-v4",
+  "seal": "e97ba40fd250dd8591d826c32e20d55ddfedd3ff0fef6f69feaf2b7ee2f63a74",
+  "rows": 537,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 212,
+   "ownership | exact_name_text | admin": 107,
+   "ownership | hud_owner_participant_id | public": 213,
+   "shared_address | exact_address_text | admin": 5
+  },
+  "owner_ids": 199,
+  "agent_ids": 104,
+  "properties_with_a_row": 213
+ },
+ "NH": {
+  "folder": "nh-housing-federal-2026-12-v4",
+  "seal": "6452b5bf2b26852cdd5bdca8e2ef8e35dbcce01238845b5ec64fd878dab22dc7",
+  "rows": 615,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 239,
+   "ownership | exact_name_text | admin": 98,
+   "ownership | hud_owner_participant_id | public": 240,
+   "shared_address | exact_address_text | admin": 38
+  },
+  "owner_ids": 217,
+  "agent_ids": 66,
+  "properties_with_a_row": 241
+ },
+ "NJ": {
+  "folder": "nj-housing-federal-2026-12-v4",
+  "seal": "872cb6930b03933d0568fe78682e143381634d6fd0fad521c7afb5abad37cc9b",
+  "rows": 1702,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 680,
+   "ownership | exact_name_text | admin": 302,
+   "ownership | hud_owner_participant_id | public": 680,
+   "shared_address | exact_address_text | admin": 40
+  },
+  "owner_ids": 656,
+  "agent_ids": 248,
+  "properties_with_a_row": 680
+ },
+ "NM": {
+  "folder": "nm-housing-federal-2026-12-v4",
+  "seal": "bc0f86a53b8ccf532efb38a07db822998e26064a13f8a85d24f5e137f4d8c00a",
+  "rows": 314,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 133,
+   "ownership | exact_name_text | admin": 33,
+   "ownership | hud_owner_participant_id | public": 135,
+   "shared_address | exact_address_text | admin": 13
+  },
+  "owner_ids": 128,
+  "agent_ids": 33,
+  "properties_with_a_row": 135
+ },
+ "NV": {
+  "folder": "nv-housing-federal-2026-12-v4",
+  "seal": "8762b97d73a42ec27e1ee7b740bd3c3c42aca0878074d62be01d520b7779d71d",
+  "rows": 166,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 64,
+   "ownership | exact_name_text | admin": 27,
+   "ownership | hud_owner_participant_id | public": 65,
+   "shared_address | exact_address_text | admin": 10
+  },
+  "owner_ids": 64,
+  "agent_ids": 23,
+  "properties_with_a_row": 65
+ },
+ "NY": {
+  "folder": "ny-housing-federal-2026-12-v4",
+  "seal": "225d903585a24a0b226e0deecf4ae87e1302f78f30ea3627b8c3b6f7821839c9",
+  "rows": 3319,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 1339,
+   "ownership | exact_name_text | admin": 574,
+   "ownership | hud_owner_participant_id | public": 1341,
+   "shared_address | exact_address_text | admin": 65
+  },
+  "owner_ids": 1311,
+  "agent_ids": 410,
+  "properties_with_a_row": 1341
+ },
+ "OH": {
+  "folder": "oh-housing-federal-2026-12-v4",
+  "seal": "530ed604002a65017a27af34af27ae136327a1a095749ddff1ebf20a98caea30",
+  "rows": 3653,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 1382,
+   "ownership | exact_name_text | admin": 729,
+   "ownership | hud_owner_participant_id | public": 1382,
+   "shared_address | exact_address_text | admin": 160
+  },
+  "owner_ids": 1337,
+  "agent_ids": 336,
+  "properties_with_a_row": 1383
+ },
+ "OK": {
+  "folder": "ok-housing-federal-2026-12-v4",
+  "seal": "400c1b590a7308fe2f19a163f550ad3772cc19686078b5733ead83ae4703d816",
+  "rows": 641,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 262,
+   "ownership | exact_name_text | admin": 104,
+   "ownership | hud_owner_participant_id | public": 262,
+   "shared_address | exact_address_text | admin": 13
+  },
+  "owner_ids": 259,
+  "agent_ids": 76,
+  "properties_with_a_row": 262
+ },
+ "OR": {
+  "folder": "or-housing-federal-2026-12-v4",
+  "seal": "553659d669db4d39558338c1da4a19be105b63c82a1db335c16e06a228f98471",
+  "rows": 880,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 326,
+   "ownership | exact_name_text | admin": 177,
+   "ownership | hud_owner_participant_id | public": 327,
+   "shared_address | exact_address_text | admin": 50
+  },
+  "owner_ids": 307,
+  "agent_ids": 82,
+  "properties_with_a_row": 327
+ },
+ "PA": {
+  "folder": "pa-housing-federal-2026-12-v4",
+  "seal": "0f137ff5b69a1e3f22a81d815a7381790c60d7c95959fd755df3dd44d626459c",
+  "rows": 2666,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 1044,
+   "ownership | exact_name_text | admin": 484,
+   "ownership | hud_owner_participant_id | public": 1046,
+   "shared_address | exact_address_text | admin": 92
+  },
+  "owner_ids": 1002,
+  "agent_ids": 305,
+  "properties_with_a_row": 1046
+ },
+ "PR": {
+  "folder": "pr-housing-federal-2026-12-v4",
+  "seal": "140e77624c3a6f7ae5709e995a8f453718fa48edcd8743224b50433aec3584a5",
+  "rows": 489,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 196,
+   "ownership | exact_name_text | admin": 94,
+   "ownership | hud_owner_participant_id | public": 196,
+   "shared_address | exact_address_text | admin": 3
+  },
+  "owner_ids": 183,
+  "agent_ids": 43,
+  "properties_with_a_row": 196
+ },
+ "RI": {
+  "folder": "ri-housing-federal-2026-12-v4",
+  "seal": "467280b4093ab9e5e2d33351ebe397c7d7bb475a1b88a9b0e8c49a0987ca7cde",
+  "rows": 649,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 250,
+   "ownership | exact_name_text | admin": 116,
+   "ownership | hud_owner_participant_id | public": 250,
+   "shared_address | exact_address_text | admin": 33
+  },
+  "owner_ids": 247,
+  "agent_ids": 78,
+  "properties_with_a_row": 250
+ },
+ "SC": {
+  "folder": "sc-housing-federal-2026-12-v4",
+  "seal": "064564a087dee385814ce7a52e35abace53bf6b65e1895efeeffce6e0ca4c29b",
+  "rows": 1026,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 402,
+   "ownership | exact_name_text | admin": 196,
+   "ownership | hud_owner_participant_id | public": 402,
+   "shared_address | exact_address_text | admin": 26
+  },
+  "owner_ids": 383,
+  "agent_ids": 106,
+  "properties_with_a_row": 402
+ },
+ "SD": {
+  "folder": "sd-housing-federal-2026-12-v4",
+  "seal": "689f299f136ada3eaf032a82c507a176746a97029a417f553819656024ca0d29",
+  "rows": 484,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 186,
+   "ownership | exact_name_text | admin": 100,
+   "ownership | hud_owner_participant_id | public": 187,
+   "shared_address | exact_address_text | admin": 11
+  },
+  "owner_ids": 167,
+  "agent_ids": 72,
+  "properties_with_a_row": 187
+ },
+ "TN": {
+  "folder": "tn-housing-federal-2026-12-v4",
+  "seal": "27e05d69c9d9d48fd4046915b004f68a71d9c933efff83df3d724c8d5b70a9ad",
+  "rows": 1568,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 604,
+   "ownership | exact_name_text | admin": 314,
+   "ownership | hud_owner_participant_id | public": 604,
+   "shared_address | exact_address_text | admin": 46
+  },
+  "owner_ids": 551,
+  "agent_ids": 156,
+  "properties_with_a_row": 604
+ },
+ "TX": {
+  "folder": "tx-housing-federal-2026-12-v4",
+  "seal": "eea9f345e873d5eedddb30bf2f294d3250be5177437fb6c89a2e835d7db7da26",
+  "rows": 2673,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 1002,
+   "ownership | exact_name_text | admin": 497,
+   "ownership | hud_owner_participant_id | public": 1005,
+   "shared_address | exact_address_text | admin": 169
+  },
+  "owner_ids": 950,
+  "agent_ids": 291,
+  "properties_with_a_row": 1005
+ },
+ "UT": {
+  "folder": "ut-housing-federal-2026-12-v4",
+  "seal": "d4c18dcd3ed7080ebd8b18d85384b8fed50c9ffe196ee141befac9b6962365e7",
+  "rows": 254,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 105,
+   "ownership | exact_name_text | admin": 42,
+   "ownership | hud_owner_participant_id | public": 106,
+   "shared_address | exact_address_text | admin": 1
+  },
+  "owner_ids": 103,
+  "agent_ids": 28,
+  "properties_with_a_row": 106
+ },
+ "VA": {
+  "folder": "va-housing-federal-2026-12-v4",
+  "seal": "a1a8dc3b993c61fe4864695305b6d22e23c3830aa840f65a7d420c12c388ad46",
+  "rows": 1240,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 468,
+   "ownership | exact_name_text | admin": 251,
+   "ownership | hud_owner_participant_id | public": 469,
+   "shared_address | exact_address_text | admin": 52
+  },
+  "owner_ids": 463,
+  "agent_ids": 178,
+  "properties_with_a_row": 469
+ },
+ "VT": {
+  "folder": "vt-housing-federal-2026-12-v4",
+  "seal": "14b3fde310a5b10914b76a0f41ef5d99dba20b546dd097e02a05642855416b0d",
+  "rows": 373,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 148,
+   "ownership | exact_name_text | admin": 56,
+   "ownership | hud_owner_participant_id | public": 148,
+   "shared_address | exact_address_text | admin": 21
+  },
+  "owner_ids": 136,
+  "agent_ids": 45,
+  "properties_with_a_row": 148
+ },
+ "WI": {
+  "folder": "wi-housing-federal-2026-12-v4",
+  "seal": "f9a818053e6a0ef87930297f18212765f2c6b86a42550c522b6abf8040d237d0",
+  "rows": 1745,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 646,
+   "ownership | exact_name_text | admin": 414,
+   "ownership | hud_owner_participant_id | public": 647,
+   "shared_address | exact_address_text | admin": 38
+  },
+  "owner_ids": 567,
+  "agent_ids": 195,
+  "properties_with_a_row": 648
+ },
+ "WV": {
+  "folder": "wv-housing-federal-2026-12-v4",
+  "seal": "0aabcfa7590c58063195d198217c75033a67f0c125dbc3f6ba2908995cd8c6ff",
+  "rows": 536,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 217,
+   "ownership | exact_name_text | admin": 94,
+   "ownership | hud_owner_participant_id | public": 217,
+   "shared_address | exact_address_text | admin": 8
+  },
+  "owner_ids": 189,
+  "agent_ids": 83,
+  "properties_with_a_row": 217
+ },
+ "WY": {
+  "folder": "wy-housing-federal-2026-12-v4",
+  "seal": "5dc602fe1a3f8b1264782c05fab99195e532c7d79214962211c9fab2fa4f1dec",
+  "rows": 167,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 65,
+   "ownership | exact_name_text | admin": 35,
+   "ownership | hud_owner_participant_id | public": 65,
+   "shared_address | exact_address_text | admin": 2
+  },
+  "owner_ids": 63,
+  "agent_ids": 37,
+  "properties_with_a_row": 65
+ },
+ "WA": {
+  "folder": "wa-housing-2026-12-v7",
+  "seal": "a704789081346b3e9a14275d5c17126a9a38a9c496cc8b0f518efa5b9cd60a9e",
+  "rows": 1269,
+  "by_spine_key_system_visibility": {
+   "management_agent | hud_mgmt_agent_participant_id | public": 428,
+   "ownership | exact_name_text | admin": 269,
+   "ownership | hud_owner_participant_id | public": 431,
+   "shared_address | exact_address_text | admin": 141
+  },
+  "owner_ids": 375,
+  "agent_ids": 125,
+  "properties_with_a_row": 431
+ }
+}

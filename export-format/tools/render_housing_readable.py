@@ -96,7 +96,10 @@ TITLES = [('score_30_or_less_contract_and_money_after', 'Scored 30 or less: the 
           ('king_county_tax_bills_sent_to_one_address', 'Parcels whose tax bills go to one mailing address (address only)', 'One tax mailing address'),
           ('king_county_parcels_at_hud_property_addresses', 'County parcels at the address of a HUD property (address only)', 'County parcel, same address'),
           ('seattle_landlord_tenant_records_at_king_county_complex_addresses', 'Seattle code records at the address of an apartment complex (address only)', 'Seattle code, complex address'),
-          ('king_county_park_names_equal_ag_mh_landlord_business_names', 'Mobile home park names that match a business in an Attorney General complaint (name only)', 'Park name = AG business')]
+          ('king_county_park_names_equal_ag_mh_landlord_business_names', 'Mobile home park names that match a business in an Attorney General complaint (name only)', 'Park name = AG business'),
+          # key v0.7 (the people the records name): the two titles are the key's own, after f22 in the order f23, f24
+          ('king_county_people_named_as_latest_buyer_of_two_or_more_parcels', 'Names not read as organizations that are the latest recorded buyer of two or more parcels (name only)', 'Name not read as an organization, 2+ parcels'),
+          ('seattle_contact_names_on_two_or_more_registrations', 'Registered property contact names on two or more Seattle registrations (name only)', 'Contact name, 2+ registrations')]
 
 
 def tinfo(d):
@@ -188,6 +191,11 @@ if 'cfpb_mortgage_complaint' in streams or 'hmda_action_count' in streams: besid
 # bundle without the layer renders exactly as before (proved on the fourth Washington version, both editions byte for byte).
 CL = man.get('county_layer') or {}
 COUNTY = bool(CL)
+# key v0.7 (2026-12-21): the people the records name, when the manifest carries a names layer. Every names wording below is printed only
+# then, so a bundle without the layer renders exactly as before.
+NL = man.get('names_layer') or {}
+NAMES = bool(NL)
+NW = lambda before, after: after if NAMES else before
 CNAME = (CL.get('county') or '').split(',')[0]
 CFIPS = CL.get('county_fips', '')
 _oc = re.match(r'The (other \d+ [A-Za-z ]+ counties) are a named gap', CL.get('other_counties', ''))
@@ -218,7 +226,10 @@ H.append("<h2>How to read this</h2><ul>"
          "<li><b>HUD's published score</b> is HUD's own inspection number, printed as HUD lists it with its protocol and date. It is HUD's, never ours, and it never orders a list.</li>"
          "<li><b>Shared detail, not identity</b>: two records that share only an address or a name are not treated as the same property or owner. Such matches print only in the admin and agency edition.</li>"
          + (f"<li><b>Latest recorded buyer</b> is the buyer on the newest deed record the {e(CNAME)} assessor's sale file holds for a parcel. It is what the file records, and it is not printed as who holds the parcel today. "
-            "A buyer or seller is named only when it is an organization; people on deeds are counted, never named.</li>" if COUNTY else '') +
+            + NW("A buyer or seller is named only when it is an organization; people on deeds are counted, never named.</li>",
+               "These pages print a buyer or seller when the organization rule reads it as an organization. Any other party on a deed record of rental housing (a "
+               "person, a trust, an estate, or an organization the rule does not recognize) is named in the sealed records under the deed rule: see People the "
+               "records name.</li>") if COUNTY else '') +
          "<li>The small grey codes are the source links: D = document, R = record, Q = quoted passage, F = finding, G = gap. Each points to an exact row or passage inside the sealed bundle.</li>"
          "<li>No score, rating, rank or confidence number of ours appears anywhere.</li></ul>")
 
@@ -242,6 +253,9 @@ LAB = {'with_contract_rows': "contract rows on HUD's contract file", 'with_inspe
        'with_owner_or_agent_name_equal_court_defendant_shared_detail': "an owner or agent name the same as a 443 court defendant's (shared detail, not identity)"}
 H.append("<h2>The record in numbers</h2><table class='numbers'><tr><th>What</th><th class='num'>Count</th><th>Unit</th><th>Source</th></tr>")
 for t in man['totals']:
+    if PUB and t.get('visibility') == 'admin':
+        HELD_PLACES['counts'] += 1
+        continue
     unit = ' / '.join(t['count_unit']) if isinstance(t['count_unit'], list) else t['count_unit']
     v = fmt_total(t)
     wh = e(t['what'])
@@ -252,6 +266,10 @@ for t in man['totals']:
     H.append(f"<tr data-total='{t['id']}'><td>{t['id']}. {wh}</td><td class='num'{' style=\"white-space:normal;max-width:2.4in\"' if len(v) > 40 else ''}>{e(v)}</td>"
              f"<td>{e(unit)}</td><td class='cite'>{' '.join(code('D', d) for d in t['doc_ids'])}</td></tr>")
 H.append('</table>')
+if HELD_PLACES['counts']:
+    H.append(f"<p class='nocopy' data-held-counts='{HELD_PLACES['counts']}'>{plural(HELD_PLACES['counts'], 'count is', 'counts are')} left out of this public edition "
+             f"({e(', '.join(t['id'] for t in man['totals'] if t.get('visibility') == 'admin'))}): each counts items kept only in the admin and agency edition, "
+             "because they rest on name text alone or on one row of one file.</p>")
 
 H.append("<h2>The findings at a glance</h2><table class='glance'><tr><th>Finding</th><th class='num'>How many</th><th>Unit</th><th>Status</th><th>Kind</th></tr>")
 for f in SHOWN:
@@ -320,8 +338,9 @@ def county_entities(f, d, rs):
     """Key v0.6 pages (expected_entity_tables.rules_v0_6). Everything printed is in the sealed finding or its sealed records."""
     fd = lambda r: r['fields']
     plist = lambda ps, k=10: ', '.join(e(x) for x in ps[:k]) + (f' and {n(len(ps) - k)} more' if len(ps) > k else '')
-    orgs = lambda names, left: (('; '.join(e(x) for x in names) + (f" <span class='note'>(and {plural(left, 'party', 'parties')} not carried)</span>" if left else '')) if names else
-                                (f"<span class='note'>{plural(left, 'party', 'parties')}, not carried</span>" if left else "<span class='note'>blank on the county's row</span>"))
+    _nc, _nc1 = NW('not carried', 'not read as an organization: see People the records name'), NW(', not carried', ' not read as an organization: see People the records name')
+    orgs = lambda names, left: (('; '.join(e(x) for x in names) + (f" <span class='note'>(and {plural(left, 'party', 'parties')} {_nc})</span>" if left else '')) if names else
+                                (f"<span class='note'>{plural(left, 'party', 'parties')}{_nc1}</span>" if left else "<span class='note'>blank on the county's row</span>"))
     if d.endswith('apartment_complexes_with_exempt_tax_account'):
         dist = {fd(r)['parcel_number']: fd(r)['district_name'] for r in rs if r['stream'] == 'county_apartment_complex'}
         byd = collections.defaultdict(list)
@@ -353,13 +372,24 @@ def county_entities(f, d, rs):
         out = ent_table(f, 'Sales, in excise tax number order', ['Excise tax number', 'Document date', 'Price, once per sale', f'Roster parcels (county {CFIPS})',
                                                                'Buyer organizations, as recorded', 'Seller organizations, as recorded'], rows)
         out.append("<p class='note'>The price is the sale's, printed once: a sale that covers several parcels repeats its price on each of the county's rows, so prices are never added up over rows. "
-                   "A party that is not an organization is counted, never named.</p>")
+                   + NW("A party that is not an organization is counted, never named.</p>",
+                        "A party the organization rule does not read as an organization is not printed in this table: where the deed rule names it, it is a sealed record of its own.</p>"))
         out += counts_table(f, 'year', 'Sales by year of the document date', 'Sales', [(k, k, v) for k, v in f['by_year'].items()])
         return out
     if d.endswith('buyer_names_on_two_or_more_parcels'):
         rows = [([e(fd(r)['name_text']), f"{plural(fd(r)['parcels'], 'parcel', 'parcels')}: {plist(fd(r)['parcel_numbers'])}", n(fd(r)['complex_units'])], [r['record_id']])
                 for r in sorted(rs, key=lambda r: fd(r)['name_text'])]
         return ent_table(f, 'Buyer names (shared detail, not identity)', ['Name (exact-name rule)', f'Parcels where it is the latest recorded buyer (county {CFIPS})', 'Units in those complexes'], rows)
+    if d.endswith('people_named_as_latest_buyer_of_two_or_more_parcels'):
+        g = sorted((r for r in rs if r['stream'] == 'county_buyer_person_name_group'), key=lambda r: fd(r)['name_text'])
+        rows = [([e('; '.join(fd(r)['names_as_recorded'])), f"{plural(fd(r)['parcels'], 'parcel', 'parcels')}: {plist(fd(r)['parcel_numbers'])}", n(fd(r)['complex_units'])], [r['record_id']])
+                for r in g]
+        out = ent_table(f, 'Names, as recorded (shared detail, not identity)', ['Name, as the county recorded it', f'Parcels where it is the latest recorded buyer (county {CFIPS})',
+                                                                              'Units in those complexes'], rows)
+        out.append("<p class='note'>One row per name, in name order. The first 10 parcel numbers of a name are printed; the rest are in its sealed record. A name is text on a deed "
+                   "record: the county file carries no ID for a party, so two deeds with one name are not shown to be one person or one organization. The names here are those "
+                   "the organization rule does not read as organizations; an organization whose name has none of the rule's words is among them.</p>")
+        return out
     if d.endswith('tax_bills_sent_to_one_address'):
         rows = [([e(fd(r)['group_name']), f"{plural(fd(r)['parcels'], 'parcel', 'parcels')}: {plist(fd(r)['parcel_numbers'])}", n(fd(r)['complex_units']),
                   n(fd(r)['different_latest_buyer_organization_names'])], [r['record_id']]) for r in sorted(rs, key=lambda r: fd(r)['group_name'])]
@@ -390,6 +420,15 @@ def county_entities(f, d, rs):
 def entities(f):
     d = f['definition_id'].split('.')[-1]
     rs = [R[r] for r in f['record_ids']]
+    if d.startswith('seattle_contact_names_on_two_or_more_registrations'):
+        g = sorted((r for r in rs if r['stream'] == 'seattle_contact_name_group'), key=lambda r: r['fields']['name_text'])
+        big = [r for r in g if r['fields']['registrations'] >= 10]
+        rows = [([e('; '.join(r['fields']['names_as_published'])), n(r['fields']['registrations'])], [r['record_id']]) for r in big]
+        out = ent_table(f, 'Contact names on 10 or more registrations, as the city publishes them (shared detail, not identity)',
+                        ['Registered property contact name, as published', 'Registrations'], rows)
+        out.append(f"<p class='note' data-printed='{len(big)}' data-groups='{len(g)}'>{n(len(big))} of the {n(len(g))} names are printed: those on 10 or more registrations, in name order. "
+                   "Every name group is a sealed record. The city publishes no ID for a contact, so two registrations with one contact name are not shown to be one person or one company.</p>")
+        return out
     if 'king_county' in d:
         return county_entities(f, d, rs)
     if d.startswith('score_30_or_less'):
@@ -469,6 +508,12 @@ def entities(f):
                           f"{e(fl['Active Date'] or 'active date blank')} to {e(fl['Termination Date'] or 'not given')}"], [r['record_id']]))
         out = ent_table(f, 'Firms and special entities, as SAM lists them', ['SAM Number', 'Name, as SAM lists it (city, state)', 'Classification', 'Exclusion type',
                                                                                'Program', 'CT code', 'Active to termination'], rows)
+        if f.get('individuals_named') is not None:
+            _hb = f.get('individuals_held_back_by_the_marker_screen') or 0
+            out.append(f"<p class='note'>{plural(f['individuals_named'], 'individual', 'individuals')} HUD excluded with a {e(STNAME)} address "
+                       f"{'is' if f['individuals_named'] == 1 else 'are'} named as SAM.gov lists them, in the section People the records name. "
+                       + (f"{plural(_hb, 'row', 'rows')} whose own text marks a tenant or a person receiving assistance {'is' if _hb == 1 else 'are'} held back and counted.</p>" if _hb else
+                          "No row's own text marks a tenant or a person receiving assistance, so none is held back.</p>"))
         if f.get('individuals_counted_not_named') is not None:
             out.append(f"<p class='note'>{plural(f['individuals_counted_not_named'], 'individual', 'individuals')} HUD excluded with a {e(STNAME)} address "
                        f"{'is' if f['individuals_counted_not_named'] == 1 else 'are'} counted and not named: HUD's rules list subsidized tenants among the persons it can exclude.</p>")
@@ -507,13 +552,17 @@ def entities(f):
                      e(fl['terminated'] or 'pending'), e(fl['disposition_words'] or 'pending'), e(fl['judgment_for'] or '–'),
                      'yes' if fl['fair_housing_act_section_cited'] else 'no']
             if not PUB:
-                cells.append(e('; '.join(x['fields']['name_as_filed'] for x in dd)) if dd else "<span class='note'>first defendant not an organization by the rule, so not kept</span>")
+                cells.append(e('; '.join(x['fields']['name_as_filed'] for x in dd)) if dd else NW("<span class='note'>first defendant not an organization by the rule, so not kept</span>",
+                                                                                                 "<span class='note'>first defendant not an organization by the rule: not printed here</span>"))
             rows.append((cells, [r['record_id']] + [x['record_id'] for x in dd]))
         cols = ['District', 'Docket', 'Filed', 'Ended', 'How it ended (codebook words)', 'Judgment for', 'Fair Housing Act section cited']
         out = ent_table(f, 'Case records', cols + ([] if PUB else ['First defendant, as filed (organizations only; admin edition)']), rows)
         if PUB:
             out.append("<p class='nocopy'>The defendant column is left out of this public edition: each name rests on one row of the court file. "
-                       "Organization names are kept in the admin and agency edition; other names are never kept.</p>")
+                       + NW("Organization names are kept in the admin and agency edition; other names are never kept.</p>",
+                            "Organization names, and a first-listed defendant not read as an organization where the United States sued under the Fair Housing Act, are kept in the admin and "
+                            "agency edition; "
+                            "no other party name is kept.</p>"))
             HELD_PLACES['defendant names'] += len(rows)
         return out
     if d.startswith('hud_owner_agent_names_equal_443_defendants') or d.startswith('hud_owner_agent_names_equal_excluded_firms'):
@@ -577,6 +626,125 @@ for f in SHOWN:
     H.append("<h3>What these files can't show</h3><ul>" + ''.join(f'<li>{e(x)}</li>' for x in f['not_shown']) + '</ul>')
     H += entities(f)
     H.append('</div>')
+
+# ── the people the records name (key v0.7): printed only when the manifest carries a names layer ─────────────────────
+def names_section():
+    by = collections.defaultdict(list)
+    for r in RECS:
+        by[r['stream']].append(r)
+    ENT = {x['entity_id']: x.get('name_as_listed') or '' for x in J('data', 'entities.json')}
+    fd = lambda r: r['fields']
+    jn = lambda xs: '; '.join(e(x) for x in xs if x) or '–'
+
+    def table(stream, head, cols, rows):
+        out = [f"<h3>{e(head)} ({len(rows)})</h3><table class='ents names' data-stream='{stream}' data-rows='{len(rows)}'><tr>"
+               + ''.join(f'<th>{e(c)}</th>' for c in cols) + '<th>Source rows</th></tr>']
+        for cells, rids in rows:
+            out.append('<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + f"<td class='cite'>{srcs(rids)}</td></tr>")
+        return out + ['</table>']
+
+    def counts(stream, head, col, rows):
+        return [f"<table class='counts names' data-stream='{stream}'><tr><th>{e(head)}</th><th class='num'>{e(col)}</th></tr>"
+                + ''.join(f"<tr data-k='{html.escape(str(k), quote=True)}'><td>{e(lab)}</td><td class='num'>{n(c)}</td></tr>" for k, lab, c in rows) + '</table>']
+
+    out = ["<div class='finding names' data-section='people-the-records-name'><h2>People the records name</h2>",
+           "<p class='lead'>A person on the owning or managing side whom a government record names is named here as the record writes the name. "
+           f"Never named, in any edition: {e(NL.get('never_named', 'tenants, residents, complainants, applicants and reporters'))}. They are counts only.</p>",
+           "<ul><li>No file carries an ID for a person. Two records with one name are two records: people are not matched across files, and a name that repeats is "
+           "not shown to be one person.</li>"
+           "<li>The organization rules read the words of a name and nothing else. A name a rule does not read as an organization is a person, a trust, an estate, "
+           "or an organization whose name has none of the rule's words. No party is called a person on the rule alone.</li>"
+           f"<li>Not carried: {e(NL.get('not_carried', ''))}.</li>"
+           "<li>Being on a list or in a case is what the record says, and nothing more: an exclusion is HUD's administrative action, and a court case is a filing until the "
+           "court's recorded outcome says otherwise.</li>"
+           "<li>Board members and officers are in none of these files. That is listed under What is missing.</li></ul>"]
+    hp = sorted(by.get('hud_participant_individual', []), key=lambda r: (int(fd(r)['participant_id']), fd(r)['side']))
+    if hp:
+        rows = [([e(fd(r)['participant_id']), e(fd(r)['side'].replace('_', ' ')), jn(fd(r)['individual_names_as_listed']), jn(fd(r)['individual_titles_as_listed']),
+                  jn(fd(r)['organization_names_listed_beside_it']), ', '.join(e(x) for x in fd(r)['hud_property_ids'])], [r['record_id']]) for r in hp]
+        out += table('hud_participant_individual', "Individuals HUD lists as or beside an owner or a management agent",
+                     ['HUD participant ID', 'Side', 'Name, as HUD lists it', 'Title, as HUD lists it', 'Organization listed beside it', 'HUD property IDs'], rows)
+    xi = sorted(by.get('sam_hud_excluded_individual', []), key=lambda r: fd(r)['SAM Number'])
+    if xi or 'T47' in T:
+        full = lambda x: (x.get('Name') or '').strip() or ' '.join(v for v in (x.get('Prefix'), x.get('First'), x.get('Middle'), x.get('Last'), x.get('Suffix')) if v)   # as housing_names.person_name()
+        rows = [([e(fd(r)['SAM Number']), e(full(fd(r))), e(f"{fd(r)['City']}, {fd(r)['State / Province']}"), e(fd(r)['Exclusion Type']), e(fd(r)['Exclusion Program']),
+                  e(fd(r)['Active Date'] or 'blank'), e(fd(r)['Termination Date'] or 'not given'), e(fd(r)['Cross-Reference'] or '–')], [r['record_id']]) for r in xi]
+        out += table('sam_hud_excluded_individual', f"Individuals HUD excluded, with a {STNAME} address on SAM.gov's list",
+                     ['SAM Number', 'Name, as SAM.gov lists it', 'City, state', 'Exclusion type', 'Program', 'Active date', 'Termination date', 'Cross-reference, as listed'], rows)
+        _hb = (T.get('T47', {}).get('split') or {}).get('held_back_by_the_marker_screen', 0)
+        out.append("<p class='note'>An individual is listed by SAM Number. Street address, ZIP code and other ID numbers of an individual are not carried. "
+                   + (f"{plural(_hb, 'row', 'rows')} whose own text marks a tenant or a person receiving assistance {'is' if _hb == 1 else 'are'} held back and counted. " if _hb else
+                      "No row's own text marks a tenant or a person receiving assistance, so none is held back. ")
+                   + "No excluded individual is tied here to a property, an owner or a deed party: the list carries no ID that would tie them.</p>")
+    xn = sorted(by.get('sam_hud_exclusion_notes', []), key=lambda r: fd(r)['SAM Number'])
+    if xn:
+        rows = [([e(fd(r)['SAM Number']), e(ENT.get(r['entity_id'], '')), e(fd(r)['Cross-Reference'] or '–'), e(fd(r)['Additional Comments'] or '–')], [r['record_id']]) for r in xn]
+        out += table('sam_hud_exclusion_notes', "Cross-reference and comment text on excluded firms, as SAM.gov lists it",
+                     ['SAM Number', 'Firm, as SAM.gov lists it', 'Cross-reference, as listed', 'Comment, as listed'], rows)
+    if 'T43' in T:
+        sp = T['T43']['split']
+        cw = {'a': 'the parcel is a mobile home park parcel', 'b': 'the sale is dated in or after the year the complex was built',
+              'c': "the sale's principal use is APT(4+ UNITS)", 'd': 'buyer on the last deed record before the year built'}
+        out.append(f"<h3>Parties not read as organizations on {e(CNAME)} deed records: summary counts</h3><p class='note'>Counts only, never a row per entry: the {n(TV['T43'])} named entries are "
+                   "sealed records, each with the county's excise tax number and parcel number beside the name. An entry is a buyer or a seller on the deed record.</p>")
+        out += counts('county_deed_party_named', 'Entries named, by the clause of the deed rule that names them', 'Entries',
+                      [(k, f"Clause ({k[0]}): {cw.get(k[0], k)}", v) for k, v in sp['by_clause'].items()])
+        kw = {'person_or_unrecognized_organization': 'person, or an organization the rule does not recognize'}
+        out += counts('county_deed_party_named', 'Entries named, by kind', 'Entries', [(k, kw.get(k, k), v) for k, v in sp['by_kind'].items()])
+        _shk = next((k for k in sp if k.startswith('shapes_of_')), None)
+        if _shk:
+            sh = sp[_shk]
+            out += counts('county_deed_party_named', 'Entries of the kind the rule cannot read further, by the shape of the name (an entry can be in more than one)', 'Entries',
+                          [('shape_one_word', 'the name is one word', sh['one_word']), ('shape_with_a_digit', 'the name holds a digit', sh['with_a_digit']),
+                           ('shape_with_an_ampersand', 'the name holds an ampersand', sh['with_an_ampersand'])])
+        out += counts('county_deed_party_named', 'Entries named, by side of the deed record', 'Entries', [('buyers', 'buyer', sp['buyers']), ('sellers', 'seller', sp['sellers'])])
+        out += counts('county_deed_party_named', 'Entries named, by decade of the document date', 'Entries', [(k, k, v) for k, v in sp['by_decade_of_document_date'].items()])
+        if 'named_sellers_on_distress_marked_sales' in sp:
+            dn = sp['named_sellers_on_distress_marked_sales']
+            pw = {'complex_of_5_or_more_units': 'on a complex of 5 or more units', 'complex_under_5_units': 'on a complex of fewer than 5 units',
+                  'mobile_home_park_parcel': 'on a mobile home park parcel'}
+            out += counts('county_deed_party_named', 'Named sellers on a sale the assessor marks as a distress sale (bankruptcy, forced, sheriff or tax, short sale, or sale reason Foreclosure)',
+                          'Entries', [('distress_sellers', 'All such seller entries', dn['value'])] + [('distress_' + k, pw.get(k, k), v) for k, v in dn['by_parcel'].items()])
+            out.append("<p class='note'>These sellers are on the county's record as holding rental housing, so they are named under the deed rule. The mark is the assessor's, "
+                       "made for valuing property; it does not say why a sale happened.</p>")
+        out += counts('county_deed_party_named', 'Counted, not named', 'Entries',
+                      [('counted_not_named', 'On a record dated before the complex existed: the record does not show them on title while the parcel was rental housing',
+                        sp['counted_not_named'])])
+    if 'T44' in T:
+        sp = T['T44']['split']
+        out.append(f"<h3>The attention line on the tax account: summary counts</h3><p class='note'>Counts only, never a row per line: the lines are sealed records, as the county "
+                   "publishes them. An attention line is the line the county prints on the account. What that line is to the parcel is not stated by the file.</p>")
+        out += counts('county_tax_account_attention_line', 'Tax account rows of roster parcels', 'Count',
+                      [('value', 'Account rows with an attention line', TV['T44']), ('parcels', 'Parcels with one', sp['parcels']), ('distinct_lines', 'Distinct lines', sp['distinct_lines'])])
+    if 'T45' in T:
+        sp = T['T45']['split']
+        out.append("<h3>The registered property contact on Seattle rental registrations: summary counts</h3><p class='note'>Counts only, never a row per registration: the names "
+                   "are sealed records, each with the city's registration number. The file gives the registered property contact's name with no role.</p>")
+        out += counts('seattle_registration_contact_name', 'Seattle rental registrations', 'Count',
+                      [('value', 'Registrations with a registered property contact name', TV['T45']), ('blank', 'Registrations with a blank contact name', sp['blank']),
+                       ('distinct_names', 'Distinct contact names', sp['distinct_names'])])
+    cd = by.get('fjc_443_individual_defendant_named', [])
+    if cd and PUB:
+        HELD_PLACES['named court defendants (table)'] += 1
+        out.append("<p class='nocopy'>A table of first-listed defendants not read as organizations, in cases the United States brought under the Fair Housing Act, is left out of this "
+                   "public edition: each row rests on one row of the "
+                   "court file. It is kept in the admin and agency edition.</p>")
+    elif cd:
+        case = {r['entity_id']: r for r in by.get('fjc_443_case_record', [])}
+        rows = []
+        for r in sorted(cd, key=lambda r: (fd(case[r['entity_id']])['filed'], fd(case[r['entity_id']])['DISTRICT'], fd(case[r['entity_id']])['DOCKET'], r['entity_id'])):
+            c = fd(case[r['entity_id']])
+            rows.append(([e(f"{c['district_name']}, office {c['OFFICE']}"), e(c['DOCKET'] or 'not carried'), e(c['filed']), e(fd(r)['first_defendant_as_filed']), e(fd(r)['SECTION']),
+                          e(c['disposition_words'] or 'pending')], [r['record_id'], case[r['entity_id']]['record_id']]))
+        out += table('fjc_443_individual_defendant_named', 'First-listed defendants not read as organizations, in cases the United States brought under the Fair Housing Act, by filing date (admin edition)',
+                     ['District', 'Docket', 'Filed', 'First defendant, as filed', 'Section cited', 'Recorded outcome (codebook words)'], rows)
+        out.append("<p class='note'>Named only where the record's own fields agree: the United States is the plaintiff and the cited section is in the Fair Housing Act. "
+                   "A case is a filing; the recorded outcome is printed as the court file gives it. A first-listed defendant not read as an organization in any other case is counted, not named.</p>")
+    return out + ['</div>']
+
+
+if NAMES:
+    H += names_section()
 
 # ── the vectors side by side (sealed data/cross_vector.json) ─────────────────────────────────────────────────────────
 if CV:
@@ -712,7 +880,8 @@ if COUNTY:
            f"and about {CNAME}'s apartment complexes and mobile home parks as its assessor lists them. "
            + (('Beside them: ' + ', '.join(_sb[:-1]) + (' and ' if len(_sb) > 1 else '') + _sb[-1] + '. ') if _sb else '') +
            "This record names HUD's owners by HUD's own ID, follows the federal money by contract number, and ties county land records by parcel number. "
-           "A buyer or seller on a deed is named only when it is an organization. "
+           + NW("A buyer or seller on a deed is named only when it is an organization. ",
+                "People a government record names on the owning and managing side are named as the record writes them. ") +
            "Every fact comes from a government file and points back to it. Nothing here is an opinion, a score or a ranking. "
            "Tenants and people who complained are never named.")
 short = []
@@ -742,7 +911,9 @@ _exc = []
 if 'T25' in TV and 'T26' in T:
     _s25 = T['T25']['split']
     _exc.append(f"SAM.gov's current exclusion list holds {n(TV['T25'])} HUD exclusions with a {STNAME} address "
-                f"({plural(_s25['firms'] + _s25['special_entities'], 'firm', 'firms')}, and {plural(_s25['individuals'], 'individual', 'individuals')} counted but not named); "
+                f"({plural(_s25['firms'] + _s25['special_entities'], 'firm', 'firms')}, and {plural(_s25['individuals'], 'individual', 'individuals')} "
+                + NW('counted but not named', 'named as SAM.gov lists them' if not (T.get('T47', {}).get('split') or {}).get('held_back_by_the_marker_screen')
+                     else 'named as SAM.gov lists them or held back and counted') + "); "
                 + (f"none of the {n(T['T26']['of'])} award recipient UEIs is on it" if TV['T26'] == 0 else f"{n(TV['T26'])} of the {n(T['T26']['of'])} award recipient UEIs are on it"))
 if 'T27' in TV:
     _exc.append(f"the federal courts' file lists {n(TV['T27'])} housing and public accommodation cases in {STNAME}'s federal courts, "
@@ -753,7 +924,10 @@ if _exc:
     short.append('. '.join(x[0].upper() + x[1:] for x in _exc) + f' ({_ref}).')
 if COUNTY and all(k in T for k in ('T31', 'T32', 'T34')):
     short.append(f"The {CNAME} assessor lists {n(TV['T31'])} apartment complexes with {n(T['T31']['split']['units'])} units and {n(TV['T32'])} mobile home park parcels. "
-                 f"The county's sale file holds {n(TV['T34'])} sale records for them, {n(T['T34']['split']['distinct_sales'])} sales. People on deeds are counted, never named (T31, T32, T34).")
+                 f"The county's sale file holds {n(TV['T34'])} sale records for them, {n(T['T34']['split']['distinct_sales'])} sales. "
+                 + (f"Parties not read as organizations on those deed records are named under the deed rule: {n(TV['T43'])} entries named, "
+                    f"{n(T['T43']['split']['counted_not_named'])} counted and not named (T31, T32, T34, T43)." if NAMES and 'T43' in T else
+                    "People on deeds are counted, never named (T31, T32, T34)."))
 l01 = open(os.path.join(B, 'report', '01-record.md'), encoding='utf-8').read().split('\n')
 src = next((l.strip('_ ') for l in l01 if l.startswith('_')), '')
 src = src.split('. Each count', 1)[0] + '.' if src else ''

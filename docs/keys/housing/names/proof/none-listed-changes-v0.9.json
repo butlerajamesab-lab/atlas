@@ -1,0 +1,881 @@
+{
+ "compared_by": "names/scripts/compare_none_listed.py",
+ "script_sha256": "6223c95276f08d1fb831feff9e2b84aa48b709fc29944dd2fe6120b7c94ca584",
+ "washington": {
+  "old_seal": "a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693",
+  "new_seal": "a704789081346b3e9a14275d5c17126a9a38a9c496cc8b0f518efa5b9cd60a9e",
+  "holds": true,
+  "not_expected": [],
+  "records": "243061 kept as they were, 3 ID 0 records gone, 138 address matches relabeled",
+  "entities gone": [
+   "hud_mgmt_agent:0"
+  ],
+  "findings changed": [
+   "export.housing.management_agent_reach_by_participant_id"
+  ],
+  "total values changed": [
+   "T05",
+   "T24"
+  ],
+  "property views changed": 3,
+  "explorer rows": "1269 kept, 3 ID 0 rows gone"
+ },
+ "slices": {
+  "AK": {
+   "old_seal": "cae1f1c215d5a7bd9485fdc382095bffc2a4bbf2af8a72319246b8d55dd28e4c",
+   "new_seal": "f3d36a997e55f0141a7727f8ef98d893f4c55b2cea77f9999ae7b2b6cbe49d8e",
+   "holds": true,
+   "not_expected": [],
+   "records": "1863 kept as they were, 1 ID 0 records gone, 3 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "191 kept, 1 ID 0 rows gone"
+  },
+  "AL": {
+   "old_seal": "68d508632b64e8f5bbf33bd22136d6fbf675bfba7d04d84a24cde55be0402f39",
+   "new_seal": "3158c83b8d69fe7f1cae2f287fae7dd7620561d36d14cc28fef721c93c43b869",
+   "holds": true,
+   "not_expected": [],
+   "records": "11523 kept as they were, 0 ID 0 records gone, 13 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "978 kept, 0 ID 0 rows gone"
+  },
+  "AR": {
+   "old_seal": "45a1f21a895c6e5d598fceb887450662a7a3f13590a3779c932e199afdef0a3c",
+   "new_seal": "b97d523c28856482083b197525fd4b772b6fec57733fdb1d3554fb308ab32d5b",
+   "holds": true,
+   "not_expected": [],
+   "records": "7313 kept as they were, 0 ID 0 records gone, 34 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "886 kept, 0 ID 0 rows gone"
+  },
+  "AZ": {
+   "old_seal": "4bfc2a8943b15786dee9f8c5acab238229c73849f9aa0e9eb15989ad70153b51",
+   "new_seal": "5a5f9fbebd22523588ef83c342e0539a7c7834dd3807a7f3201332e9335ac271",
+   "holds": true,
+   "not_expected": [],
+   "records": "15337 kept as they were, 3 ID 0 records gone, 18 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 3,
+   "explorer rows": "532 kept, 3 ID 0 rows gone"
+  },
+  "CA": {
+   "old_seal": "2ac0a840e18ef41b0c2f0089bc73b8144c988c5c19a81f6dd0ef64b0bb0545a3",
+   "new_seal": "299122d3b59aabdf686bd8c74a2906febb2936ff0bec7b15ed3bacea1fbb9377",
+   "holds": true,
+   "not_expected": [],
+   "records": "102718 kept as they were, 3 ID 0 records gone, 254 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 3,
+   "explorer rows": "5044 kept, 3 ID 0 rows gone"
+  },
+  "CO": {
+   "old_seal": "af4fa19ff1df2ae10e317488bfc9acf7eba4b1deda3b9404c4cb5fd9f19815cb",
+   "new_seal": "c0352e52786b2a4e1594ad5bcfd813b852ebbbad4c464ddeced5cc05453878d5",
+   "holds": true,
+   "not_expected": [],
+   "records": "15031 kept as they were, 2 ID 0 records gone, 37 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "905 kept, 2 ID 0 rows gone"
+  },
+  "CT": {
+   "old_seal": "7e2ee4786c2d27163079971ab98ed76e2ab86f137675c8d6b0485814c35a5830",
+   "new_seal": "5b22c47a1c4c468cef7fb9f5a1fbd16d72a39af3f8741ae21532eb945ded8703",
+   "holds": true,
+   "not_expected": [],
+   "records": "11370 kept as they were, 3 ID 0 records gone, 20 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 3,
+   "explorer rows": "1044 kept, 3 ID 0 rows gone"
+  },
+  "DC": {
+   "old_seal": "fccc9154e1f0d6630aa204c2df9d8b734f720e4ac1d86e8a8a057ed34703fee4",
+   "new_seal": "e8ce53cff32312ae3b274dbcae0e0f6ac8647b68c191ab78e38c8bf0190f0d63",
+   "holds": true,
+   "not_expected": [],
+   "records": "5174 kept as they were, 0 ID 0 records gone, 13 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "255 kept, 0 ID 0 rows gone"
+  },
+  "DE": {
+   "old_seal": "beee0471a1a5821360646fe6a7d7081778afbcc26c684de19f70dd4cbed92316",
+   "new_seal": "c4bf55fb86551fdd9486318d4bda10d581342efa80dc5bda9181525d872cacee",
+   "holds": true,
+   "not_expected": [],
+   "records": "4531 kept as they were, 1 ID 0 records gone, 9 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "327 kept, 1 ID 0 rows gone"
+  },
+  "FL": {
+   "old_seal": "a589b81aa27f9b2c27c1f270096d5fd49f9ba4159e60700ddae61bcd8d94b76b",
+   "new_seal": "ce522c62b78c7306dab2aaf0c23ccdbe55fd59be979f50606b7a80305c734529",
+   "holds": true,
+   "not_expected": [],
+   "records": "72146 kept as they were, 0 ID 0 records gone, 29 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "1829 kept, 0 ID 0 rows gone"
+  },
+  "GA": {
+   "old_seal": "126c176eb69302f472f7e26d842ca44566a97c1c8da9c17cde18674aa970ff8d",
+   "new_seal": "c308032af25bd1f3a49dcf3b042ce01f908dd6e50d60e896d45995f16ec74d52",
+   "holds": true,
+   "not_expected": [],
+   "records": "34223 kept as they were, 5 ID 0 records gone, 67 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.owner_portfolio_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 5,
+   "explorer rows": "1605 kept, 5 ID 0 rows gone"
+  },
+  "HI": {
+   "old_seal": "f215548881f2c35835c5245ad8967415ef30218234ef4f716f0a0ad3b579c068",
+   "new_seal": "3a965afe2a3be5f01d8b63134bd6e4ef1352ee79732891ad63dda9d1e40b2fd8",
+   "holds": true,
+   "not_expected": [],
+   "records": "3588 kept as they were, 0 ID 0 records gone, 10 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "291 kept, 0 ID 0 rows gone"
+  },
+  "IA": {
+   "old_seal": "f8f1c8f679ccb42c5731cba59d3ade7aaf10aa81b705c9df134f66db894320ec",
+   "new_seal": "757c7faf051bd53ce85c8f6c38b2e872ebd6de81bd85cb91c0ce7a90416d008a",
+   "holds": true,
+   "not_expected": [],
+   "records": "5902 kept as they were, 0 ID 0 records gone, 23 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "662 kept, 0 ID 0 rows gone"
+  },
+  "ID": {
+   "old_seal": "508ce8f02cf19dff4f69065451dd9a91921b51ddd82efb581de141d7ad18f8c2",
+   "new_seal": "928971849c47279692a954063953d3a46f76c268d3967d49855fda478e31f91b",
+   "holds": true,
+   "not_expected": [],
+   "records": "4153 kept as they were, 0 ID 0 records gone, 2 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "332 kept, 0 ID 0 rows gone"
+  },
+  "IL": {
+   "old_seal": "c2a0c6b94bfdc47a43bdf4e5f5640c90c2ccaeb9cd533cd677e556a64c27b11b",
+   "new_seal": "7f6b89ba825d9b4395ed6bd09474c17ce34fd953e90fb9a28be3ac44d628832c",
+   "holds": true,
+   "not_expected": [],
+   "records": "30029 kept as they were, 2 ID 0 records gone, 60 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "2341 kept, 2 ID 0 rows gone"
+  },
+  "IN": {
+   "old_seal": "b95fde81147e24c1f95d197157231b0a2d2f8c780976f706770c8c175b68da16",
+   "new_seal": "0828e3754db816a7354cf4f7e00d182de63f47f7ddb5aa628e062674003363fe",
+   "holds": true,
+   "not_expected": [],
+   "records": "12637 kept as they were, 3 ID 0 records gone, 28 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "1209 kept, 3 ID 0 rows gone"
+  },
+  "KS": {
+   "old_seal": "6c4cf1cbd461943d5216282c68d98d497177541778737679b71a22796933babf",
+   "new_seal": "e18d7c6c7ff421a8fc713f0c5dde49dfbf121a778fa77e9a3e3fb33d2bb082bf",
+   "holds": true,
+   "not_expected": [],
+   "records": "6651 kept as they were, 1 ID 0 records gone, 19 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "692 kept, 1 ID 0 rows gone"
+  },
+  "KY": {
+   "old_seal": "29c756d11c6604b6ef989caeab48bb1748c6d6372246100c1904aca92d630d23",
+   "new_seal": "2943bcfe6a0214b6712fd0530aa5adefa2d1912e4cff103a740c1de6cf8605c6",
+   "holds": true,
+   "not_expected": [],
+   "records": "9506 kept as they were, 1 ID 0 records gone, 1 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "1164 kept, 1 ID 0 rows gone"
+  },
+  "LA": {
+   "old_seal": "1ea032c97dc6b140357ad9af7f2cd8435deb4b4dc762ab6ac1c787d2a1b82615",
+   "new_seal": "3031ac20498845256977a39ef144325c28d8eb17be92bd9fe2325cad809464cc",
+   "holds": true,
+   "not_expected": [],
+   "records": "11111 kept as they were, 4 ID 0 records gone, 20 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 4,
+   "explorer rows": "824 kept, 4 ID 0 rows gone"
+  },
+  "MA": {
+   "old_seal": "822807bef9b8f5c8714811a8202e52bebee32bebef09f0db3cbee73fa0d8eb86",
+   "new_seal": "e7cac8a53d4c0cf04ea07ee3dd474be1190afc39bdf23cd36d51d687ddaad59c",
+   "holds": true,
+   "not_expected": [],
+   "records": "19630 kept as they were, 4 ID 0 records gone, 65 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 4,
+   "explorer rows": "2301 kept, 4 ID 0 rows gone"
+  },
+  "MD": {
+   "old_seal": "7fd27a7753ab12f6684b2c6182f8815ce81836cf685139c1877dfd82b887463a",
+   "new_seal": "feb3b853084dabb139e594ce19ea9d7c73dc934961ded1073147aa002fed220c",
+   "holds": true,
+   "not_expected": [],
+   "records": "24891 kept as they were, 3 ID 0 records gone, 43 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 3,
+   "explorer rows": "1272 kept, 3 ID 0 rows gone"
+  },
+  "ME": {
+   "old_seal": "785da6e474cc8a9aacdb7bcd965d0607f6c0e0ca206c41d22dfac70189cccefd",
+   "new_seal": "da961fef84ac49ffe4aef132d7544ebf529631a198ac5a3e44fc9830afc30bb3",
+   "holds": true,
+   "not_expected": [],
+   "records": "5119 kept as they were, 1 ID 0 records gone, 19 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "715 kept, 1 ID 0 rows gone"
+  },
+  "MI": {
+   "old_seal": "735e432dfd56c3418d8cbe87aed942256aee132fd8447437dc34bd10a9995bd1",
+   "new_seal": "9148db84204d7b4e33b36609ed1baf38d40c6b0b9326f4da8d8b6fcc5e7458ba",
+   "holds": true,
+   "not_expected": [],
+   "records": "22031 kept as they were, 3 ID 0 records gone, 69 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "1668 kept, 3 ID 0 rows gone"
+  },
+  "MN": {
+   "old_seal": "4c1322839c047ef8d9b2006242907c58be4519558df427c7faad2acd7e9db091",
+   "new_seal": "2f146c55a80f92e97e24707a5dfc72173a3369e1137735a45432491a68d4fbe0",
+   "holds": true,
+   "not_expected": [],
+   "records": "13953 kept as they were, 4 ID 0 records gone, 34 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 4,
+   "explorer rows": "1745 kept, 4 ID 0 rows gone"
+  },
+  "MO": {
+   "old_seal": "3f0442d79c64cd917a5ede03ffa0355aa3780f51611d16e13f8626bec1ea2f67",
+   "new_seal": "4e0f16097be4080b0b8be146dfa78876009f1504c5ce31839d000f05e84ee181",
+   "holds": true,
+   "not_expected": [],
+   "records": "14743 kept as they were, 1 ID 0 records gone, 63 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "1285 kept, 1 ID 0 rows gone"
+  },
+  "MS": {
+   "old_seal": "5196df447ccde34ef6662b0675b8549d19b7a63db66533ac1d92475861ed9f0d",
+   "new_seal": "dedea08ccd622e9135815faab37a8e252329a7225cd73126ad6ef72f90202f83",
+   "holds": true,
+   "not_expected": [],
+   "records": "7479 kept as they were, 0 ID 0 records gone, 37 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "874 kept, 0 ID 0 rows gone"
+  },
+  "MT": {
+   "old_seal": "e8f1a631ee1849ad800227f8486c687bc247f0d426a9244fd435c45f3bebdf1d",
+   "new_seal": "628fd2627eccb337dce4422df88105549843798f7d6d5ad042d98cd4fd661e16",
+   "holds": true,
+   "not_expected": [],
+   "records": "3132 kept as they were, 1 ID 0 records gone, 9 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "300 kept, 1 ID 0 rows gone"
+  },
+  "NC": {
+   "old_seal": "57334ae5b2bc3f8cdcb79d0f7ad1b6ae230b7178368239accc00894b1df4b260",
+   "new_seal": "35189255c1f5dec760adef326a602ea482bb897e0ef199aea3ad87dfb7bfe9fe",
+   "holds": true,
+   "not_expected": [],
+   "records": "26771 kept as they were, 4 ID 0 records gone, 32 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.owner_portfolio_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 4,
+   "explorer rows": "2095 kept, 4 ID 0 rows gone"
+  },
+  "ND": {
+   "old_seal": "9dd3eb6566589e2df2c655c80f0d29bbdcede8bd264814f5c1ea0db9220b4690",
+   "new_seal": "9ca451bd7aeb9ec7aa4eb6948f8eeaa03d53dba3d80e0a114dcac3444c3ce1f6",
+   "holds": true,
+   "not_expected": [],
+   "records": "2174 kept as they were, 0 ID 0 records gone, 6 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "260 kept, 0 ID 0 rows gone"
+  },
+  "NE": {
+   "old_seal": "9c73090a1572ddfd9b1288a28497157508d8c1d0106b61277b1644dac7598fce",
+   "new_seal": "e97ba40fd250dd8591d826c32e20d55ddfedd3ff0fef6f69feaf2b7ee2f63a74",
+   "holds": true,
+   "not_expected": [],
+   "records": "4942 kept as they were, 1 ID 0 records gone, 5 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "537 kept, 1 ID 0 rows gone"
+  },
+  "NH": {
+   "old_seal": "3367db1e3c6183fca60d2ca4009fc3833dc5eefa5309c30767e3828a83c307b1",
+   "new_seal": "6452b5bf2b26852cdd5bdca8e2ef8e35dbcce01238845b5ec64fd878dab22dc7",
+   "holds": true,
+   "not_expected": [],
+   "records": "5447 kept as they were, 3 ID 0 records gone, 38 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 3,
+   "explorer rows": "615 kept, 3 ID 0 rows gone"
+  },
+  "NJ": {
+   "old_seal": "a9565eaf8211a3c2a55a339321ee50985a05ce408fb61602684f0f54f81fdcbe",
+   "new_seal": "872cb6930b03933d0568fe78682e143381634d6fd0fad521c7afb5abad37cc9b",
+   "holds": true,
+   "not_expected": [],
+   "records": "30446 kept as they were, 4 ID 0 records gone, 39 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.owner_portfolio_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "1702 kept, 4 ID 0 rows gone"
+  },
+  "NM": {
+   "old_seal": "5e81632cd60f31f7dd554292defe586a5106ecf8100353eb3cafe64cfc4c6a41",
+   "new_seal": "bc0f86a53b8ccf532efb38a07db822998e26064a13f8a85d24f5e137f4d8c00a",
+   "holds": true,
+   "not_expected": [],
+   "records": "4684 kept as they were, 2 ID 0 records gone, 13 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "314 kept, 2 ID 0 rows gone"
+  },
+  "NV": {
+   "old_seal": "b818810be5d7a1429a9d3caa997d73226477c665d6490bac39092cfa1a8baa97",
+   "new_seal": "8762b97d73a42ec27e1ee7b740bd3c3c42aca0878074d62be01d520b7779d71d",
+   "holds": true,
+   "not_expected": [],
+   "records": "8098 kept as they were, 1 ID 0 records gone, 9 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "166 kept, 1 ID 0 rows gone"
+  },
+  "NY": {
+   "old_seal": "1cb3c85c68833be1676e3a340d53af7c59488c77946dd64f700f6a6a1fd5226b",
+   "new_seal": "225d903585a24a0b226e0deecf4ae87e1302f78f30ea3627b8c3b6f7821839c9",
+   "holds": true,
+   "not_expected": [],
+   "records": "47898 kept as they were, 2 ID 0 records gone, 65 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "3319 kept, 2 ID 0 rows gone"
+  },
+  "OH": {
+   "old_seal": "9f98d507268a36a27c6a3e4d3c9f39941ad1305acbe4bd5735abec76340befe7",
+   "new_seal": "530ed604002a65017a27af34af27ae136327a1a095749ddff1ebf20a98caea30",
+   "holds": true,
+   "not_expected": [],
+   "records": "28132 kept as they were, 6 ID 0 records gone, 156 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.owner_portfolio_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 4,
+   "explorer rows": "3653 kept, 6 ID 0 rows gone"
+  },
+  "OK": {
+   "old_seal": "69525076c4e0bc2217b315a77916671125330c053f973895169e45e49ac85d23",
+   "new_seal": "400c1b590a7308fe2f19a163f550ad3772cc19686078b5733ead83ae4703d816",
+   "holds": true,
+   "not_expected": [],
+   "records": "7646 kept as they were, 0 ID 0 records gone, 13 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "641 kept, 0 ID 0 rows gone"
+  },
+  "OR": {
+   "old_seal": "65a509ab62aeda7fc181b2ed43d6930b058e5ba0ddf2101cd4aba5d157a5e498",
+   "new_seal": "553659d669db4d39558338c1da4a19be105b63c82a1db335c16e06a228f98471",
+   "holds": true,
+   "not_expected": [],
+   "records": "10524 kept as they were, 3 ID 0 records gone, 50 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 2,
+   "explorer rows": "880 kept, 3 ID 0 rows gone"
+  },
+  "PA": {
+   "old_seal": "a1c2bd70e1debfa1204007bf3f0c0752e67fbc5b1b84e8bd001c45cdc7899719",
+   "new_seal": "0f137ff5b69a1e3f22a81d815a7381790c60d7c95959fd755df3dd44d626459c",
+   "holds": true,
+   "not_expected": [],
+   "records": "30698 kept as they were, 4 ID 0 records gone, 90 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 3,
+   "explorer rows": "2666 kept, 4 ID 0 rows gone"
+  },
+  "PR": {
+   "old_seal": "45969aef30a6e47a054f4c43adfe63d2e746c7fbf461064796e182cf0f11bce6",
+   "new_seal": "140e77624c3a6f7ae5709e995a8f453718fa48edcd8743224b50433aec3584a5",
+   "holds": true,
+   "not_expected": [],
+   "records": "3035 kept as they were, 0 ID 0 records gone, 3 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "489 kept, 0 ID 0 rows gone"
+  },
+  "RI": {
+   "old_seal": "adf8d88b19dbb8f3d05dee96212a012f0b7344f4610426c9803c999cd81c9f98",
+   "new_seal": "467280b4093ab9e5e2d33351ebe397c7d7bb475a1b88a9b0e8c49a0987ca7cde",
+   "holds": true,
+   "not_expected": [],
+   "records": "4655 kept as they were, 0 ID 0 records gone, 33 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "649 kept, 0 ID 0 rows gone"
+  },
+  "SC": {
+   "old_seal": "cfc7b441417c564bae241354189158ef805cca89138c97dfddb38ff6f7fd053e",
+   "new_seal": "064564a087dee385814ce7a52e35abace53bf6b65e1895efeeffce6e0ca4c29b",
+   "holds": true,
+   "not_expected": [],
+   "records": "12830 kept as they were, 0 ID 0 records gone, 26 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "1026 kept, 0 ID 0 rows gone"
+  },
+  "SD": {
+   "old_seal": "0075becc1bcc531f04d1720ee0d639cee7661f1d6af5cda3aa38676baa66b124",
+   "new_seal": "689f299f136ada3eaf032a82c507a176746a97029a417f553819656024ca0d29",
+   "holds": true,
+   "not_expected": [],
+   "records": "3023 kept as they were, 1 ID 0 records gone, 11 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "484 kept, 1 ID 0 rows gone"
+  },
+  "TN": {
+   "old_seal": "7e08178fa7c8bcd909db861b909f2f4e8231ae04ad920310ec21a409495919b4",
+   "new_seal": "27e05d69c9d9d48fd4046915b004f68a71d9c933efff83df3d724c8d5b70a9ad",
+   "holds": true,
+   "not_expected": [],
+   "records": "15953 kept as they were, 0 ID 0 records gone, 46 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "1568 kept, 0 ID 0 rows gone"
+  },
+  "TX": {
+   "old_seal": "bbd9a9537593fd8e153aadec049fa74dca4db64bc05411e68702d45ee6541427",
+   "new_seal": "eea9f345e873d5eedddb30bf2f294d3250be5177437fb6c89a2e835d7db7da26",
+   "holds": true,
+   "not_expected": [],
+   "records": "46639 kept as they were, 3 ID 0 records gone, 163 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id"
+   ],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 3,
+   "explorer rows": "2673 kept, 3 ID 0 rows gone"
+  },
+  "UT": {
+   "old_seal": "8672fde4c7a5d8889e27f15f53e4d5225801a2da657c7e24cd5814d49769c1c0",
+   "new_seal": "d4c18dcd3ed7080ebd8b18d85384b8fed50c9ffe196ee141befac9b6962365e7",
+   "holds": true,
+   "not_expected": [],
+   "records": "5819 kept as they were, 1 ID 0 records gone, 1 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "254 kept, 1 ID 0 rows gone"
+  },
+  "VA": {
+   "old_seal": "7378c8cfccef7f94096c66697261749e7950b48eb077940879c703b7bcd5e5ed",
+   "new_seal": "a1a8dc3b993c61fe4864695305b6d22e23c3830aa840f65a7d420c12c388ad46",
+   "holds": true,
+   "not_expected": [],
+   "records": "22817 kept as they were, 1 ID 0 records gone, 51 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0"
+   ],
+   "findings changed": [],
+   "total values changed": [
+    "T05",
+    "T24"
+   ],
+   "property views changed": 1,
+   "explorer rows": "1240 kept, 1 ID 0 rows gone"
+  },
+  "VT": {
+   "old_seal": "3292e80a1d901c6dd55523ba4150a9a1e2c0161f209bcef6f130f9546da2779c",
+   "new_seal": "14b3fde310a5b10914b76a0f41ef5d99dba20b546dd097e02a05642855416b0d",
+   "holds": true,
+   "not_expected": [],
+   "records": "2858 kept as they were, 0 ID 0 records gone, 21 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "373 kept, 0 ID 0 rows gone"
+  },
+  "WI": {
+   "old_seal": "bf809be9f590f56c30057aaafa18dc911d53d5d88d7259e8b0c4f74732eef536",
+   "new_seal": "f9a818053e6a0ef87930297f18212765f2c6b86a42550c522b6abf8040d237d0",
+   "holds": true,
+   "not_expected": [],
+   "records": "13197 kept as they were, 5 ID 0 records gone, 38 address matches relabeled",
+   "entities gone": [
+    "hud_mgmt_agent:0",
+    "hud_owner:0"
+   ],
+   "findings changed": [
+    "export.housing.management_agent_reach_by_participant_id",
+    "export.housing.owner_portfolio_by_participant_id"
+   ],
+   "total values changed": [
+    "T04",
+    "T05",
+    "T24"
+   ],
+   "property views changed": 4,
+   "explorer rows": "1745 kept, 5 ID 0 rows gone"
+  },
+  "WV": {
+   "old_seal": "9f07895d95308da28299518b08575e5a05bb6c43909714f319c6e82b684607bb",
+   "new_seal": "0aabcfa7590c58063195d198217c75033a67f0c125dbc3f6ba2908995cd8c6ff",
+   "holds": true,
+   "not_expected": [],
+   "records": "4285 kept as they were, 0 ID 0 records gone, 8 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "536 kept, 0 ID 0 rows gone"
+  },
+  "WY": {
+   "old_seal": "19d5be101d56300c2dd73126194a84d0ba3148d90bfd8222d9654f6248e97f01",
+   "new_seal": "5dc602fe1a3f8b1264782c05fab99195e532c7d79214962211c9fab2fa4f1dec",
+   "holds": true,
+   "not_expected": [],
+   "records": "1917 kept as they were, 0 ID 0 records gone, 2 address matches relabeled",
+   "entities gone": [],
+   "findings changed": [],
+   "total values changed": [],
+   "property views changed": 0,
+   "explorer rows": "167 kept, 0 ID 0 rows gone"
+  }
+ },
+ "holds": true
+}

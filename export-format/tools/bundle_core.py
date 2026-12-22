@@ -191,15 +191,15 @@ class Bundle:
         for p, lines in reports.items():
             files[p] = '\n'.join(lines).rstrip() + '\n'
         for p, obj in (extra_files or {}).items():
-            files[p] = canon(obj)
-        sums = ''.join(f'{sha_s(files[p])}  {p}\n' for p in sorted(files))
+            files[p] = obj if isinstance(obj, bytes) else canon(obj)   # bytes: a file the builder has already packed (.gz)
+        sums = ''.join(f'{hashlib.sha256(files[p]).hexdigest() if isinstance(files[p], bytes) else sha_s(files[p])}  {p}\n' for p in sorted(files))
         files['SHA256SUMS'] = sums
         seal = sha_s(sums)
         os.makedirs(out_dir, exist_ok=True)
         for p, txt in files.items():
             fp = os.path.join(out_dir, p)
             os.makedirs(os.path.dirname(fp), exist_ok=True)
-            open(fp, 'w', encoding='utf-8', newline='\n').write(txt)
+            open(fp, 'wb').write(txt if isinstance(txt, bytes) else txt.encode('utf-8'))
         meta = {'seal': seal, 'note': 'Outside the seal. Holds what differs between runs; nothing here is evidence.',
                 'built_by': 'Claude (mental health facilities lane)', 'run_label': os.environ.get('RUN_LABEL', '')}
         open(os.path.join(out_dir, 'export_meta.json'), 'w').write(canon(meta))
