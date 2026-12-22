@@ -118,10 +118,16 @@ in manifest.json differ (proof: prove_builder_080.py). 0.7.0 is kept beside this
 read as an organization is not shown to be a person (the key's trap X56 / NX41). Both lines now say "a first-listed defendant the organization
 rule does not read as an organization". They are written only with the names layer on; without the rule document the 0.7.0 lines stand, as
 before. No record, total, finding count or gap changes. 0.8.0 is kept beside this file as build_housing_bundle_32f40d2c.py.
+0.9.0 (2026-12-22, keys v0.9): HUD's property file writes participant ID 0, with no name, company type, address or phone, where it lists no
+owner or no management agent. Every version before this one made an owner or agent record of it and counted it. Now a 0 makes no record, entity,
+count, finding row, overlap or explorer row; the property's own record keeps the 0 as HUD wrote it, the property view says HUD lists none, and
+T04 and T05 carry properties_none_listed. A 0 beside a name, type, address or phone stops the build. Two additions the Prism lane asked for:
+the compact explorer files (data/explorer_index.json.gz, data/records_spine.json.gz, the same cut the elder-care slices ship), and
+visibility_reason address_only on links made by address text (explorer link key, item V09). 0.8.1 is kept as build_housing_bundle_e8085a3b.py.
 """
-import collections, csv, datetime, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
+import collections, csv, datetime, gzip, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bundle_core import Bundle, BuildError, S, fmtv, markup_text, norm
+from bundle_core import Bundle, BuildError, S, canon, fmtv, markup_text, norm
 from slice_parts import slice_parts
 import housing_names as NAMES
 from python_calamine import CalamineWorkbook
@@ -258,7 +264,7 @@ if HAS_FJC and 'civil_codebook_1988_forward_10252023.pdf' not in M:
 if HAS_SAM and not HAS_USA:
     raise SystemExit('the exclusion check reads the award records: pull USAspending for the state first')
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.8.1',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.9.0',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -395,14 +401,29 @@ if len({p['property_id'] for p in st_props}) != len(st_props):
     raise BuildError(f'a {ST} property_id appears on more than one row of the property file')
 PE = lambda pid: 'hud_property:' + pid
 prop_rec, owner_rec, agent_rec = {}, {}, {}
+none_listed = {'owner': set(), 'agent': set()}   # 0.9.0: properties for which HUD writes participant ID 0
+
+
+def lists_none(p, side):
+    """True where HUD's participant ID is 0. HUD writes it, with no name, type, address or phone, where it lists none (a few rows hold a contact email only)."""
+    col, pre = {'owner': ('owner_participant_id', 'owner_'), 'agent': ('mgmt_agent_participant_id', 'mgmt_')}[side]
+    if p[col] != '0':
+        return False
+    filled = [k for k in p if k.startswith(pre) and k != col and 'email' not in k and p[k]]
+    if filled:
+        raise BuildError(f"participant ID 0 beside filled {side} fields on property {p['property_id']}: {filled}")
+    none_listed[side].add(p['property_id'])
+    return True
+
+
 for p in st_props:
     pid = p['property_id']
     prop_rec[pid] = b.record('hud_mf_property', REL_MF, PE(pid), 'hud_property_id', p['property_name_text'], keep(p, PROP_COLS), 'mfprops')
-    if p['owner_participant_id']:
+    if p['owner_participant_id'] and not lists_none(p, 'owner'):
         nm = p['owner_organization_name'] or p['owner_individual_full_name']
         owner_rec[pid] = b.record('hud_owner_participant', REL_MF, 'hud_owner:' + p['owner_participant_id'], 'hud_owner_participant_id', nm,
                                   keep(p, OWN_COLS), 'mfprops')
-    if p['mgmt_agent_participant_id']:
+    if p['mgmt_agent_participant_id'] and not lists_none(p, 'agent'):
         nm = p['mgmt_agent_org_name'] or p['mgmt_agent_full_name']
         agent_rec[pid] = b.record('hud_mgmt_agent_participant', REL_MF, 'hud_mgmt_agent:' + p['mgmt_agent_participant_id'], 'hud_mgmt_agent_participant_id', nm,
                                   keep(p, AGT_COLS), 'mfprops')
@@ -823,6 +844,7 @@ def total(tid, what, value, unit, rule, docs, **extra):
 
 
 st_pids = set(prop_rec)
+ZERO_RULE = '; participant ID 0 is how HUD writes that it lists none, so it is never counted'
 units = sum(int(p['property_total_unit_count'] or 0) for p in st_props)
 total('T01', f"{ST} properties on HUD's multifamily Section 8 property file", len(st_pids), 'properties (HUD property_id)',
       f'distinct property_id where state_code is {ST}; national = distinct property_id on the whole file', ['mfprops'], national=national_props)
@@ -841,14 +863,15 @@ multi_own = {k: v for k, v in own_props.items() if len(v) >= 2}
 ctype = collections.Counter(p['owner_company_type'] or '(blank)' for p in st_props)
 total('T04', f'Owners of the {len(st_pids)} {ST} properties by HUD owner participant ID; owners with 2 or more {ST} properties; properties those owners hold',
       [len(own_props), len(multi_own), sum(len(v) for v in multi_own.values())], ['owners (owner_participant_id)', 'owners', 'properties'],
-      'distinct owner_participant_id; properties per ID counted by property_id', ['mfprops'], property_counts_by_owner_type=dict(sorted(ctype.items())))
+      'distinct owner_participant_id; properties per ID counted by property_id' + ZERO_RULE, ['mfprops'], property_counts_by_owner_type=dict(sorted(ctype.items())),
+      properties_none_listed=len(none_listed['owner']))
 agt_props = collections.defaultdict(set)
 for pid, rid in agent_rec.items():
     agt_props[b.rec_by_id[rid]['fields']['mgmt_agent_participant_id']].add(pid)
 multi_agt = {k: v for k, v in agt_props.items() if len(v) >= 2}
 total('T05', f'Management agents by HUD participant ID; agents running 2 or more {ST} properties; properties those agents run',
       [len(agt_props), len(multi_agt), sum(len(v) for v in multi_agt.values())], ['management agents (mgmt_agent_participant_id)', 'management agents', 'properties'],
-      'distinct mgmt_agent_participant_id; properties per ID counted by property_id', ['mfprops'])
+      'distinct mgmt_agent_participant_id; properties per ID counted by property_id' + ZERO_RULE, ['mfprops'], properties_none_listed=len(none_listed['agent']))
 names_ids = collections.defaultdict(set)
 for pid, rid in owner_rec.items():
     f = b.rec_by_id[rid]['fields']
@@ -1716,15 +1739,21 @@ def r00():
     rows = {}
     for pid in sorted(set(L30) | (set() if _f5_admin else set(at59)), key=str):
         r, rid = mf_insp[pid][0]
+        own, agt, cites = 'not on the rent assistance property file, so HUD lists no owner here', 'not listed', RI(rid)
         if pid in owner_rec:
-            fo, fa = b.rec_by_id[owner_rec[pid]]['fields'], b.rec_by_id[agent_rec[pid]]['fields']
+            fo = b.rec_by_id[owner_rec[pid]]['fields']
             on = fo['owner_organization_name'] or fo['owner_individual_full_name']
-            an = fa['mgmt_agent_org_name'] or fa['mgmt_agent_full_name']
             own = f"{on} ({fo['owner_participant_id']}; {n(len(own_props[fo['owner_participant_id']]))})"
+            cites = f"{RI(rid)} {RI(owner_rec[pid])}"
+        elif pid in none_listed['owner']:   # 0.9.0
+            own = 'HUD lists no owner'
+        if pid in agent_rec:
+            fa = b.rec_by_id[agent_rec[pid]]['fields']
+            an = fa['mgmt_agent_org_name'] or fa['mgmt_agent_full_name']
             agt = f"{an} ({fa['mgmt_agent_participant_id']}; {n(len(agt_props[fa['mgmt_agent_participant_id']]))})"
-            cites = f"{RI(rid)} {RI(owner_rec[pid])} {RI(agent_rec[pid])}"
-        else:
-            own, agt, cites = 'not on the rent assistance property file, so HUD lists no owner here', 'not listed', RI(rid)
+            cites += ' ' + RI(agent_rec[pid])
+        elif pid in none_listed['agent']:   # 0.9.0
+            agt = 'HUD lists no management agent'
         rows[str(pid)] = f"| {pid} | {r['PROPERTY_NAME']} | {r['CITY']} | {r['INSPECTION_SCORE']} | {r['INSPECTION_DATE']} | {own} | {agt} | {cites} |"
     for d_ in ([] if _f5_admin else ph59):
         r, rid = [x for x in ph_insp[d_] if pts(x[0]) == 59][0]
@@ -1820,13 +1849,16 @@ def agent_links(r):
     return []
 
 
+ADDRESS_LINK_STREAMS = {'lihtc_hud_address_match'} | set(PROFILE.ADDRESS_STREAMS) | set(ADDRESS_STREAMS_MORE)   # 0.9.0: the streams behind the shared_address rows
+
+
 def address_links(r):
     if r['stream'] in ('lihtc_hud_address_match',) + PROFILE.ADDRESS_STREAMS:
         f = r['fields']
-        return [('exact_address_text', f['address_text'] + ', ' + f['city_text'], PE(p), f['address_text'] + ', ' + f['city_text'], NAMEONLY, 'name_only') for p in f['hud_property_ids']]
+        return [('exact_address_text', f['address_text'] + ', ' + f['city_text'], PE(p), f['address_text'] + ', ' + f['city_text'], NAMEONLY, 'address_only') for p in f['hud_property_ids']]
     if r['stream'] in ADDRESS_STREAMS_MORE:   # 0.7.0: matched by street text + ZIP (the county's complex address carries no city)
         f = r['fields']
-        return [('exact_address_text', f['address_text'] + ', ' + f['zip_text'], PE(p), f['address_text'] + ', ' + f['zip_text'], NAMEONLY, 'name_only') for p in f['hud_property_ids']]
+        return [('exact_address_text', f['address_text'] + ', ' + f['zip_text'], PE(p), f['address_text'] + ', ' + f['zip_text'], NAMEONLY, 'address_only') for p in f['hud_property_ids']]
     return []
 
 
@@ -1848,12 +1880,15 @@ for f in b.findings:
 for x in parts['data/slim_index.json']['findings']:
     src = [f for f in b.findings if f['finding_id'] == x['finding_id']][0]
     x.update({'visibility': src['visibility'], 'visibility_reason': src['visibility_reason']})
+_vr = parts['data/slim_index.json']['visibility']
+assert _vr['rule'].count('name_only, ocr_only') == 1
+_vr['rule'] = _vr['rule'].replace('name_only, ocr_only', 'name_only, address_only, ocr_only')   # 0.9.0
 _c = lambda rows: {'public': sum(1 for r in rows if r['visibility'] == 'public'), 'admin': sum(1 for r in rows if r['visibility'] == 'admin')}
 parts['data/slim_index.json']['visibility']['findings'] = _c(b.findings)
 # shared-detail records are admin wherever they are listed (their spine rows are admin through name_only)
 for r in b.records:
     if r.get('label') == NAMEONLY:
-        r['visibility'], r['visibility_reason'] = 'admin', 'name_only'
+        r['visibility'], r['visibility_reason'] = 'admin', ('address_only' if r['stream'] in ADDRESS_LINK_STREAMS else 'name_only')
 
 # ── the vectors side by side (0.5.0): sealed data/cross_vector.json ───────
 PROP_STREAMS = {'hud_mf_inspection', 'hud_mf_contract', 'usaspending_transaction', 'hud_owner_participant', 'hud_mgmt_agent_participant', 'usaspending_award',
@@ -1973,10 +2008,12 @@ for pid in sorted(st_pids, key=int):
                 "no row for this property on HUD's multifamily inspection file dated 04/08/2026"),
         cv_cell('ownership', 'owner participant ID and name, as HUD lists them',
                 (fo['owner_participant_id'] + ' ' + (fo['owner_organization_name'] or fo['owner_individual_full_name'])) if fo else None,
-                [owner_rec[pid]] if fo else [], 'no owner participant ID on the property row'),
+                [owner_rec[pid]] if fo else [],
+                'HUD lists no owner for this property (it writes participant ID 0)' if pid in none_listed['owner'] else 'no owner participant ID on the property row'),
         cv_cell('management', 'management agent participant ID and name, as HUD lists them',
                 (fa['mgmt_agent_participant_id'] + ' ' + (fa['mgmt_agent_org_name'] or fa['mgmt_agent_full_name'])) if fa else None,
-                [agent_rec[pid]] if fa else [], 'no management agent participant ID on the property row'),
+                [agent_rec[pid]] if fa else [],
+                'HUD lists no management agent for this property (it writes participant ID 0)' if pid in none_listed['agent'] else 'no management agent participant ID on the property row'),
         cv_cell('money', 'USAspending award records found by its contract numbers, FY2025 search window (Award IDs)', aws, [aw_by_id[a] for a in aws], _awblank),
         cv_cell('money', 'award amounts as USAspending lists them (the obligation on each award ID, not money paid out), summed over those award records, dollars',
                 round(sum(float(b.rec_by_id[aw_by_id[a]]['fields']['Award Amount'] or 0) for a in aws), 2), [aw_by_id[a] for a in aws], _awblank),
@@ -2009,6 +2046,22 @@ for i, a in enumerate(GRID):
                       'rule': "distinct HUD property_id in both findings' property sets", 'visibility': 'admin' if adm else 'public', 'layer': 'L2'})
 parts['data/cross_vector.json'] = cross
 
+
+def gz(text):   # 0.9.0: no file name and mtime 0, so the same content always gives the same bytes
+    out = io.BytesIO()
+    with gzip.GzipFile(filename='', mode='wb', compresslevel=9, fileobj=out, mtime=0) as g:
+        g.write(text.encode('utf-8'))
+    return out.getvalue()
+
+
+_six = parts['data/slim_index.json']
+parts['data/explorer_index.json.gz'] = gz(json.dumps({
+    **{k: _six.get(k) for k in ('facility_total', 'facility_unit', 'facility_entity_ids', 'spines', 'domain', 'jurisdiction')},
+    'entities': [[e['entity_id'], e['name_as_listed']] for e in _six['entities']],
+    'rows': [[x[k] for k in ('spine_id', 'key_system', 'key_value', 'entity_id', 'visibility', 'label', 'name_as_listed', 'record_id')] for x in parts['data/spine.json']],
+}, sort_keys=True, ensure_ascii=False, separators=(',', ':')) + '\n')
+parts['data/records_spine.json.gz'] = gz(canon(parts['data/records_spine.json']))
+
 _prof = {'file': os.path.basename(PROFILE.__file__), 'sha256': hashlib.sha256(open(PROFILE.__file__, 'rb').read()).hexdigest()} if PROFILE is not GenericProfile else \
         {'file': None, 'note': f'no profile for {ST}: national files only; state and city pieces are gaps'}
 res = b.write(OUT, reports, {'state_profile': _prof, **({'supersedes': PROFILE.SUPERSEDES} if getattr(PROFILE, 'SUPERSEDES', None) else {}),
@@ -2020,7 +2073,7 @@ res = b.write(OUT, reports, {'state_profile': _prof, **({'supersedes': PROFILE.S
                              **(_hook('names_manifest', NAMES.manifest_block)(C) if NAMES_ON else {}),   # 0.8.0: the names layer's rules and streams
                              'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json (domain housing, '
                                            f'jurisdiction {ST}, facility_entity_ids = the {len(st_pids)} HUD properties), data/spine.json (ownership by HUD owner participant ID; management_agent by HUD agent '
-                                           'participant ID; shared_address and exact-name rows admin, labeled shared_detail_not_identity), data/records_spine.json.'},
+                                           'participant ID; shared_address and exact-name rows admin, labeled shared_detail_not_identity), data/records_spine.json. The two .json.gz files are the compact cut of the same rows and records.'},
               extra_files={k: v for k, v in parts.items()})
 meta_p = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(meta_p))

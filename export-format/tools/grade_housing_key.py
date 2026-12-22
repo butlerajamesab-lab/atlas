@@ -18,6 +18,10 @@ the bundle's README with the run that showed it; the key itself is never edited 
 """
 import collections, json, os, re, sys, zipfile
 
+def _rd(p):   # a sealed file's text; a compact .gz file is opened, so no screen passes it unread
+    import gzip
+    return (gzip.open(p, 'rt', encoding='utf-8', errors='replace') if p.endswith('.gz') else open(p, encoding='utf-8', errors='replace')).read()
+
 args = sys.argv[1:]
 opts = {'--blocked': None, '--json': None, '--sam': None, '--courts': None, '--kc': None, '--inputs': None}
 readable = []
@@ -212,8 +216,8 @@ def _keys(o, out):
             _keys(v_, out)
 fields = set()
 for _f in sorted(os.listdir(os.path.join(B, 'data'))):
-    if _f.endswith('.json'):
-        _keys(json.load(open(os.path.join(B, 'data', _f), encoding='utf-8')), fields)
+    if _f.endswith(('.json', '.json.gz')):
+        _keys(json.loads(_rd(os.path.join(B, 'data', _f))), fields)
 _keys(man, fields)
 BANF = {'owner_main_phone_number_text', 'owner_main_fax_number_text', 'owner_contact_email_text', 'mgmt_agent_main_phone_number',
         'mgmt_agent_main_fax_number', 'mgmt_contact_email_text', 'owner_address_line1', 'owner_address_line2', 'owner_zip_code',
@@ -221,7 +225,7 @@ BANF = {'owner_main_phone_number_text', 'owner_main_fax_number_text', 'owner_con
         'businessstreetline2', 'businesszip', 'geocode', 'ZIP code', 'description'}
 pf = sorted(fields & BANF)
 mht = [r for r in d['records'] + (d['records_spine'] or []) if 'MH Tenant' in json.dumps(r['fields'])]
-sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+sealed = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
 put('PRIVACY', not pf and not mht and 'MHU Use Only - MH Tenant' not in sealed,
     f'banned fields {pf} ({len(fields)} field names read across every data file and the manifest); MH tenant rows {len(mht)}')
 if K.get('screen_v0_8'):
@@ -498,12 +502,14 @@ if 'decided_names' in K:
     else:
         K6 = json.load(open(_k6p, encoding='utf-8'))
         _p55 = []
+        # key v0.9 restates T05, T24 and the management agent finding (participant ID 0 was counted in the fifth version too): those are read from the key given
+        _moved = {c['where'].split(' ')[0] for x in K.get('restated_from_v0_8', []) for c in x.get('values', [])}
         for _t in K6['expected_totals']:
             _b = totals.get(_t['id'])
             if not _b:
                 _p55.append(_t['id'] + ' not in the manifest'); continue
             for _k in [k for k in _t if k == 'value' or k in EXTRA or k.endswith('_sha256_16')]:
-                _e = _t[_k]
+                _e = ET[_t['id']][_k] if _k == 'value' and _t['id'] in _moved else _t[_k]
                 if _k.endswith('_sha256_16'):
                     # Reading fixed after the first grade: the manifest carries no fingerprint (the first reading looked for one there and
                     # failed on every one). A fingerprint is kept when the key given states the fifth version's value for it, and
@@ -518,6 +524,8 @@ if 'decided_names' in K:
                     _p55.append(f"{_t['id']}.{_k}")
         _f9 = 'export.housing.hud_excluded_firms_on_exclusion_list'
         for _ef in K6['expected_findings']:
+            if _ef['definition_id'] in _moved:
+                _ef = {**_ef, **{k: v for k, v in next(x for x in K['expected_findings'] if x['definition_id'] == _ef['definition_id']).items() if k in ('value', 'properties')}}
             _did = _ef['definition_id']; _got = fd.get(_did, [])
             if len(_got) != 1:
                 _p55.append(f'{len(_got)} findings for {_did}'); continue
@@ -546,6 +554,18 @@ if 'decided_names' in K:
              f"{_k37['buyer_no_party_kept']} unchanged. Not read here: that a build without the rule document gives the fifth version byte for byte "
              f"(prove_builder_080.py proves that)"))
 
+# ---------------------------------------------------------------- key v0.9: participant ID 0, the compact explorer files, the address-only label
+NL_SHA = None
+if 'none_listed_v0_9' in K:
+    import hashlib, importlib.util
+    _lp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'housing_none_listed_checks.py')
+    NL_SHA = hashlib.sha256(open(_lp, 'rb').read()).hexdigest()
+    _ls = importlib.util.spec_from_file_location('housing_none_listed_checks', _lp)
+    NLC = importlib.util.module_from_spec(_ls)
+    _ls.loader.exec_module(NLC)
+    for _id, (_ok, _det) in zip(('X57', 'X58', 'X59'), NLC.run(B, d, totals, K['none_listed_v0_9']['properties_hud_lists_none_for'], K['none_listed_v0_9']['explorer_rows_by_official_id'])):
+        put(_id, _ok, _det)
+
 # ---------------------------------------------------------------- seal checks
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()
 if REPLAY:
@@ -553,11 +573,11 @@ if REPLAY:
 else:
     put('S01', None, 'no replay given')
 # corrected before the first build: published source rows carry their own timestamps (Socrata, CFPB), which are not run times, so record files are left out here
-authored = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs
-                   if f not in ('export_meta.json', 'records.json', 'records_spine.json'))
+authored = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs
+                   if f not in ('export_meta.json', 'records.json', 'records_spine.json', 'records_spine.json.gz'))
 put('S02', not re.search(r'20\d\d-\d\d-\d\dT\d\d:\d\d|\b(localhost|hostname)\b', authored), 'no run time or host name in sealed files other than published record rows')
 if any(x['id'] == 'S04' for x in K['seal_checks']):
-    allsealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+    allsealed = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
     lp = sorted(set(m.group(0) for m in re.finditer(r'(?<![\w.])/(mnt|tmp|home)/[^\s"]*|project files [\w.-]+/[^\s"]*', allsealed)))
     put('S04', not lp, f'local paths in sealed files: {lp[:3]}' if lp else 'no machine-local path in any sealed file (run S01 with a replay built in another folder)')
 zp = B.rstrip('/') + '.zip'
@@ -575,7 +595,7 @@ for k in sorted(R):
     print(f"  {'PASS' if ok else ('----' if ok is None else 'FAIL')}  {k}: {det}")
 if opts['--json']:
     with open(opts['--json'], 'w', encoding='utf-8') as fh:
-        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'kc_checks_sha256': KC_SHA, 'names_checks_sha256': NM_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
+        json.dump({'key': K['key_id'], 'key_version': K['key_version'], 'packet_checks_sha256': HPC_SHA, 'xc_checks_sha256': XC_SHA, 'kc_checks_sha256': KC_SHA, 'names_checks_sha256': NM_SHA, 'none_listed_checks_sha256': NL_SHA, 'passed': len(graded) - len(failed), 'of': len(graded), 'failed': failed,
                    'not_graded': sorted(k for k, v in R.items() if v[0] is None),
                    'results': [{'item': k, 'pass': R[k][0], 'detail': R[k][1]} for k in sorted(R)]}, fh, indent=1, ensure_ascii=False)
         fh.write('\n')

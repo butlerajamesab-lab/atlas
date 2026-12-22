@@ -37,6 +37,10 @@ Nothing found is ever printed by name: details give counts and places only.
 """
 import collections, csv, hashlib, html as _html, json, os, re
 
+def _rd(p):   # a sealed file's text; a compact .gz file is opened, so no screen passes it unread
+    import gzip
+    return (gzip.open(p, 'rt', encoding='utf-8', errors='replace') if p.endswith('.gz') else open(p, encoding='utf-8', errors='replace')).read()
+
 csv.field_size_limit(1 << 30)
 h16 = lambda xs: hashlib.sha256('\n'.join(sorted(xs)).encode('utf-8')).hexdigest()[:16]
 norm = lambda v: ' '.join(str(v or '').lower().split())
@@ -405,7 +409,7 @@ def run(B, d, rep, man, totals, readable, K, J, ST, raw, put):
         put('SCREEN', scr_ok, '; '.join(sbad) or f"{len(base)} tenant screen lines and {len(given - base)} refused court names on the list; {len(left)} left off, {len(left - in_builder_text)} each part of "
             f"a name another record carries and {len(in_builder_text)} a phrase of the builder's own stream descriptions in the manifest; {len(whole | part)} strings also inside a name the slice carries, as the key says (nothing printed)")
         # BLOCKED
-        sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+        sealed = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
         low_all = ' '.join((sealed + ' ' + ' '.join(eds.values())).lower().split())
         shared = (whole | part) & given
         masked = low_all
@@ -436,8 +440,8 @@ def run(B, d, rep, man, totals, readable, K, J, ST, raw, put):
             for b in o:
                 _k(b)
     for f in os.listdir(os.path.join(B, 'data')):
-        if f.endswith('.json'):
-            _k(json.load(open(os.path.join(B, 'data', f), encoding='utf-8')))
+        if f.endswith(('.json', '.json.gz')):
+            _k(json.loads(_rd(os.path.join(B, 'data', f))))
     names_gaps = [g for g in d['gaps'] if any(all(w in (g['required_item'] + ' ' + g.get('why_required', '')).lower() for w in kw) for kw in N['gap_keywords']['keywords'])]
     own = [sec] + [str(totals.get(t, {}).get(k_, '')) for t in ('T46', 'T47', 'T48') for k_ in ('what', 'rule', 'note')] \
         + [g['required_item'] + ' ' + g.get('why_required', '') for g in names_gaps] + [json.dumps(nl, ensure_ascii=False)] \

@@ -102,9 +102,10 @@ def configure(M):
     # 0.8.0: the sixth version. The names layer is on: the county module names deed parties and carries the attention line; this file adds Seattle's contacts.
     NAMES_ON = KC.NAMES_ON = True
     TITLE = ('Housing, Washington: HUD overlay, King County land and owners, Seattle and state records, mortgages, federal exclusions and court cases, '
-             'with the people the records name (sixth version)')
-    EDITION = 'sixth version'
-    SUPERSEDES = 'wa-housing-2026-12-v5 (seal 547bc3f23415733fd81af7de901c1d1654bb038e0cf054f3b00e442c8e6ba8d0)'
+             'with the people the records name (seventh version)')
+    # 0.9.0: the seventh version corrects the sixth (participant ID 0 is HUD's "none listed", not an agent); nothing else about the edition moves
+    EDITION = 'seventh version'
+    SUPERSEDES = 'wa-housing-2026-12-v6 (seal a79a0cf7e2144237f719d7d766a6d4ad0e54524dabb272fe1d9a1ac3ed9e3693)'
     _kc_held = ("King County assessor files: apartment complexes and mobile home park parcels, their tax accounts and sale records (organizations among the "
                 "buyers and sellers named as recorded; people counted, never named)")
     if HELD[-1] != _kc_held:
@@ -116,7 +117,7 @@ def configure(M):
                         "files the fifth version already pins"]
     SLIM_EXCLUDE = SLIM_EXCLUDE + KC.NAMES_SLIM_EXCLUDE + NAMES_SLIM_EXCLUDE
     ANSWER_KEY += ('; v0.7 (atlas 5ae3d1e, amended before any build in 3dd9c9d and 625ee47, written before the sixth version) adds the names layer: system-side '
-                   'people a government record names, T43 to T50 and findings f23 and f24, and restates the lines that said a name is held back')
+                   'people a government record names, T43 to T50 and findings f23 and f24, and restates the lines that said a name is held back; v0.9 (atlas 9b4963c, amended in 34bc4b1, written before the seventh version) corrects v0.8: participant ID 0 is not a management agent')
     globals().update(NOPROP_MORE={**KC.NOPROP_MORE, **KC.NAMES_NOPROP, **NAMES_NOPROP},
                      ENTITIES_NOTE_MORE=KC.ENTITIES_NOTE_MORE + (' Named deed parties (one entity per entry on a sale row) and the name groups are left out too; '
                                                                  'their records are in data/records.json (0.8.0).'))

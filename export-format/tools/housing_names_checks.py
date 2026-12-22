@@ -55,6 +55,10 @@ Nothing found is ever printed by name: details give counts and places only.
 """
 import collections, csv, hashlib, html as _html, io, json, os, re, zipfile
 
+def _rd(p):   # a sealed file's text; a compact .gz file is opened, so no screen passes it unread
+    import gzip
+    return (gzip.open(p, 'rt', encoding='utf-8', errors='replace') if p.endswith('.gz') else open(p, encoding='utf-8', errors='replace')).read()
+
 csv.field_size_limit(1 << 30)
 h16 = lambda xs: hashlib.sha256('\n'.join(sorted(xs)).encode('utf-8')).hexdigest()[:16]
 
@@ -568,8 +572,8 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
             for b_ in o:
                 _k(b_)
     for fn in os.listdir(os.path.join(B, 'data')):
-        if fn.endswith('.json'):
-            _k(json.load(open(os.path.join(B, 'data', fn), encoding='utf-8')))
+        if fn.endswith(('.json', '.json.gz')):
+            _k(json.loads(_rd(os.path.join(B, 'data', fn))))
     probs = []
     if {'Address 1', 'Address 2', 'Address 3', 'Address 4', 'Zip Code', 'NPI'} & keys: probs.append('an address, ZIP or NPI key in a sealed data file')
     if any({'Unique Entity ID', 'CAGE'} & set(fl(r)) for r in sami): probs.append('an individual record with a UEI or CAGE key')
@@ -679,7 +683,7 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
         screen_ag = sorted(t_names - c_names)
     everything = None
     if screen_ag is not None or raw.get('blocked'):
-        sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+        sealed = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
         everything = (sealed + '\n'.join(t for _, t in eds.values())).lower()
         del sealed
 

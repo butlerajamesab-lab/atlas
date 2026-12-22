@@ -61,6 +61,9 @@ which the v0.6 readings could not grade:
 """
 import collections, hashlib, html as _html, json, os, re
 
+def _rd(p):   # a sealed file's text; a compact .gz file is opened, so no screen passes it unread
+    import gzip
+    return (gzip.open(p, 'rt', encoding='utf-8', errors='replace') if p.endswith('.gz') else open(p, encoding='utf-8', errors='replace')).read()
 
 def h16(ids):
     return hashlib.sha256('\n'.join(sorted(set(ids))).encode('utf-8')).hexdigest()[:16]
@@ -439,7 +442,7 @@ def run(B, d, rep, man, totals, readable, put, K, src):
     xfiles = []
     for rt, _, fs in os.walk(B):
         for fn in fs:
-            raw = open(os.path.join(rt, fn), 'rb').read()
+            raw = _rd(os.path.join(rt, fn)).encode()
             if any(x.encode() in raw for x in forms): xfiles.append(fn)
     xfiles += [nm for nm, t in ED.values() if any(x in t for x in forms)]
     keyb = [k for o in [totals.get(t, {}) for t in KT] + [FD[x] for x in KF if x in FD] for k in _keys(o) if re.search(r'price.*(sum|total)|(sum|total).*price', k)]
@@ -792,7 +795,7 @@ def _x39(kc, K, B, d, rep, ED, by, CREC, FD, KF, SC, n_small):
     for rt, _, fs in os.walk(os.path.join(B, 'data')):
         for fn in fs:
             if fn != 'records.json':
-                texts['data/' + fn] = '\n'.join(sorted(set(_leaves(json.load(open(os.path.join(rt, fn), encoding='utf-8'))))))
+                texts['data/' + fn] = '\n'.join(sorted(set(_leaves(json.loads(_rd(os.path.join(rt, fn)))))))
     texts['manifest.json'] = '\n'.join(sorted(set(_leaves(json.load(open(os.path.join(B, 'manifest.json'), encoding='utf-8'))))))
     found = {nm: _scan([t], pats, first) for nm, t in texts.items()}
     cand = set().union(*found.values()) if found else set()

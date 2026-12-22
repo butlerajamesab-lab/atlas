@@ -28,6 +28,10 @@ now names were found, and X27 passed only because the named defendants' own stre
 """
 import collections, csv, hashlib, io, json, os, re, zipfile
 
+def _rd(p):   # a sealed file's text; a compact .gz file is opened, so no screen passes it unread
+    import gzip
+    return (gzip.open(p, 'rt', encoding='utf-8', errors='replace') if p.endswith('.gz') else open(p, encoding='utf-8', errors='replace')).read()
+
 fp = lambda xs: hashlib.sha256('|'.join(xs).encode()).hexdigest()[:16]
 
 
@@ -172,7 +176,7 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
     allrep = '\n'.join(rep.values())
     st = K['scope']['state'] if isinstance(K['scope'], dict) else K['scope']
     eds = {os.path.basename(h): open(h, encoding='utf-8').read() for h in readable}
-    sealed = ''.join(open(os.path.join(rt, f), encoding='utf-8', errors='replace').read() for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
+    sealed = ''.join(_rd(os.path.join(rt, f)) for rt, _, fs in os.walk(B) for f in fs if f != 'export_meta.json')
     everything = (sealed + '\n'.join(eds.values())).lower()
     is_org = org_rule_from_key(K)
     case = by.get('fjc_443_case_record', [])
@@ -259,8 +263,8 @@ def run(B, d, rep, man, totals, readable, put, K, raw):
             for b in o:
                 _k(b)
     for f in os.listdir(os.path.join(B, 'data')):
-        if f.endswith('.json'):
-            _k(json.load(open(os.path.join(B, 'data', f), encoding='utf-8')))
+        if f.endswith(('.json', '.json.gz')):
+            _k(json.loads(_rd(os.path.join(B, 'data', f))))
     X['X21'] = (not ({'DEMANDED', 'AMTREC', 'COUNTY', 'PROSE', 'IFP', 'PLT', 'DEF'} & keys)
                 # grader reading (disclosed): "never read" says the same as "not used", and the codebook's own warning, quoted, is the reason
                 and all(re.search(r'not (be )?used|is not used|never read|advises against the use', l, re.I) for l in allrep.splitlines() if re.search(r'amount received', l, re.I))
