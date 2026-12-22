@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Readable PDF of the sealed pharmacy roll-up us-pharmacy-lane-2026-12-v1, in the same shape as the state views:
+"""Readable PDF of the sealed pharmacy roll-up (us-pharmacy-lane-2026-12-v1 or a later version), in the same shape as the state views:
 cover (what this is, in short) -> the sealed synopsis without its codes -> how to read this -> reports 01 to 04.
 The roll-up carries counts and seals only, so it has one edition (public). Its helpers (inline, md) and style are the state
 renderer's, copied unchanged from render_us_pharmacy_readable.py.
+
+0.2.0 (2026-12-22): the file name takes the bundle's own version; a roll-up that carries the prescriber spine totals
+(U20 to U22) gets one more "in short" line and one more "how to read" line. A v1 roll-up renders as before.
 
 Usage: python3 -I render_us_pharmacy_rollup_readable.py <rollup bundle dir> <out_dir>
 """
 import datetime as _dt
 import hashlib, html, json, os, re, subprocess, sys
 
-RENDERER_VERSION = '0.1.0'
+RENDERER_VERSION = '0.2.0'
 B, OUTD = sys.argv[1], sys.argv[2]
 os.makedirs(OUTD, exist_ok=True)
 J = lambda p: json.load(open(os.path.join(B, p), encoding='utf-8'))
@@ -117,6 +120,9 @@ short = [f"{f0(V['U02'][0])} prescribers wrote Medicare Part D prescriptions in 
          f"Inspectors cited {f0(V['U08'][0])} drug deficiencies at {f0(V['U08'][1])} nursing homes and {f0(V['U10'][0])} at hospitals (U08, U10).",
          f"Medicaid paid for {f0(V['U12'][1])} prescriptions in 2024 in the {V['U12'][0]} bundles with Medicaid rows, {money(V['U12'][2])} before rebates (U12).",
          f"DEA's ARCOS total line for each of {V['U13'][0]} controlled drugs prints beside the sum of the state rows (U13)."]
+if 'U20' in V:
+    short.append(f"{f0(V['U20'][1])} of those prescribers hold {f0(V['U20'][0])} roles at {f0(V['U20'][2])} facilities enrolled in the 53; {f0(V['U22'][0])} hold a role at a facility "
+                 f"enrolled in a state other than the state of their Part D record (U20, U22).")
 what = ("This roll-up stands over the 53 sealed state pharmacy bundles: one for each of the 50 states, the District of Columbia, Guam and Puerto Rico. "
         "Each bundle names its prescribers and facilities and carries its own findings, the law, the inspectors' words and DEA's rows for the state; the roll-up "
         "repeats none of that. It pins every bundle by its seal, checks each bundle's totals against the national files they came from, and adds what no bundle "
@@ -140,6 +146,10 @@ how = ("# How to read this\n\n"
        "- \"Codes with no bundle\" are Part D state codes with no nursing home in CMS's provider file: military mail (AA, AE, AP), American Samoa, Micronesia, the Northern "
        "Mariana Islands, the U.S. Virgin Islands, no state given (XX) and outside the U.S. (ZZ). Their prescribers are named in the national release files.\n"
        "- DEA ARCOS figures are grams sold to registrants, as reported to DEA, one drug at a time. They are not doses given and are never added across drugs.\n")
+if 'U20' in V:
+    how += ("- Each state's bundle lists the owner and control roles at its own facilities. Two states print side by side: the Part D file's state for the prescriber (2024) and the "
+            "Enrollments file's state for the facility (2026). Neither file says why the two differ, and a role is a listed position, not care given there. The roll-up names no prescriber.\n"
+            "- A prescriber with roles in two states is in both states' bundles, so the states' prescriber counts are not added; the national counts are counted once each (U20).\n")
 parts.append(md(how))
 for r in ('01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md'):
     parts.append(re.sub(r'\b([a-z]{2}-pharmacy-lane-2026-12-v\d+)\b', r'<span style="white-space:nowrap">\1</span>', md(report(r))))
@@ -150,7 +160,7 @@ JS = """const { chromium } = require('playwright');
   await p.pdf({ path: out, format: 'Letter', printBackground: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer,
                 margin: { top: '0.6in', bottom: '0.65in', left: '0.55in', right: '0.55in' }, timeout: 0 });
   await b.close(); })();"""
-fn = 'US-pharmacy-lane-rollup-readable-DRAFT-v1.pdf'
+fn = f"US-pharmacy-lane-rollup-readable-DRAFT-{man['bundle'].rsplit('-', 1)[-1]}.pdf"
 hp = os.path.join(OUTD, fn[:-4] + '.html')
 open(hp, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{html.escape(TITLE)}</title><style>{css}</style></head><body>' + '\n'.join(parts) + '</body></html>')
 footer = (f'<div style="font-size:7px;width:100%;text-align:center;color:#777;font-family:sans-serif">Draft, not a notice. United States pharmacy lane roll-up. '
