@@ -1,0 +1,244 @@
+{
+ "edition": "us-exclusion-npi-2026-12-v1",
+ "cases": [
+  {
+   "case": "drop one row",
+   "failed_checks": [
+    "EX-02",
+    "EX-03",
+    "EX-04",
+    "EX-05",
+    "EX-13",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-02",
+    "EX-05"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "wrong name on one record",
+   "failed_checks": [
+    "EX-05",
+    "EX-06",
+    "EX-13",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-05",
+    "EX-06"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "wrong exclusion date",
+   "failed_checks": [
+    "EX-05",
+    "EX-06",
+    "EX-13",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-05"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "second-state flag flipped",
+   "failed_checks": [
+    "EX-04",
+    "EX-13",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-04"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "wrong slice state",
+   "failed_checks": [
+    "EX-03",
+    "EX-05",
+    "EX-06",
+    "EX-13",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-03",
+    "EX-05"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "row for NPI 0000000000",
+   "failed_checks": [
+    "EX-02",
+    "EX-03",
+    "EX-04",
+    "EX-05",
+    "EX-06",
+    "EX-08",
+    "EX-13",
+    "EX-14",
+    "EXT-03",
+    "EXT-08"
+   ],
+   "expected_among": [
+    "EX-02",
+    "EXT-08"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false,
+   "first_run": {
+    "failed_checks": [],
+    "crashed": true,
+    "caught_by_named_check": false
+   }
+  },
+  {
+   "case": "one NPI printed twice",
+   "failed_checks": [
+    "EX-05",
+    "EX-13",
+    "EX-14",
+    "EXT-07"
+   ],
+   "expected_among": [
+    "EX-05",
+    "EX-02",
+    "EXT-07"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "a row made admin",
+   "failed_checks": [
+    "EX-05",
+    "EX-06",
+    "EX-10",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-10"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "totals npis +1",
+   "failed_checks": [
+    "EX-02",
+    "EX-14",
+    "EXT-06"
+   ],
+   "expected_among": [
+    "EX-02"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false,
+   "first_run": {
+    "failed_checks": [
+     "EX-14",
+     "EXT-06"
+    ],
+    "crashed": false,
+    "caught_by_named_check": false
+   }
+  },
+  {
+   "case": "law quote changed",
+   "failed_checks": [
+    "EX-12",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-12"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "remove a spreadsheet line",
+   "failed_checks": [
+    "EX-13"
+   ],
+   "expected_among": [
+    "EX-13"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "README seal changed",
+   "failed_checks": [
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-14"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "data file byte flipped, sums not updated",
+   "failed_checks": [
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-14"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "admin edition added",
+   "failed_checks": [
+    "EX-10",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-10"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "prescriber denominator +1",
+   "failed_checks": [
+    "EX-07",
+    "EX-14",
+    "EXT-06"
+   ],
+   "expected_among": [
+    "EX-07"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  },
+  {
+   "case": "part d record ids swapped between rows",
+   "failed_checks": [
+    "EX-05",
+    "EX-06",
+    "EX-13",
+    "EX-14"
+   ],
+   "expected_among": [
+    "EX-05"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  }
+ ],
+ "caught": 16,
+ "total": 16,
+ "note": "16 altered copies. First run: 14 caught; two gaps in my grader (the NPI 0000000000 row crashed it; totals npis +1 was caught only by a side check, not EX-02). Grader fixed, those two cases rerun and caught by named checks."
+}

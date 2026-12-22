@@ -1,0 +1,9 @@
+[
+ {"id": "a", "text": "Pairings with the NPPES registry (the practice state an NPPES entry lists) are not in this version. They are their own stream, self-reported to NPPES, and an address is not proof of practising; they are held out until recounted."},
+ {"id": "b", "text": "The list also holds 72,330 person rows with no NPI. They are counted here and matched to no one: without an NPI there is no official ID to join on, and a name is never a join."},
+ {"id": "c", "text": "Four business names (50 rows) that Atlas found by exact name in other states are not in this edition. A shared name is the admin kind under the Prism link key and is not built here."},
+ {"id": "d", "text": "A state here is the state of the slice holding the record (for a prescriber, the state CMS lists in Part D 2024) or the state on OIG's exclusion record. Neither is where anyone lives or works, and two states side by side are two records, not a conclusion about anyone."},
+ {"id": "e", "text": "The OIG list is the current list. A party not on it is not currently excluded; that is not the same as never excluded. Reinstated parties are not counted."},
+ {"id": "f", "text": "Part D 2024 is a yearly total for 2024. It says nothing about what happened before or after any exclusion date, and this edition makes no such statement."},
+ {"id": "g", "text": "The slices read hold one year of Part D prescribers (2024). Only NPIs held in those slices can be matched; an excluded NPI not held in them is not on this page, and no count here says anything about where any excluded party works."}
+]
