@@ -15,10 +15,16 @@ Counting rules (each is a trap in the key if broken):
   * Systems under EPA regional primacy (PRIMACY_TYPE Tribal) and permits at tribal facility type (TRB) are
     listed by ID and name as EPA's file prints them, like every other system and permit (Alexander,
     2026-12-21 08:59 UTC: only the Recognition cards wait for council approval; the rest is public).
-    Which of those systems carry the Unaddressed violations is counted here, not listed (see the key, F08).
+    From key v0.3 the Region 10 systems that carry Unaddressed or Addressed health-based violations are
+    named with them, the same way the state systems are (Alexander's card answer, 2026-12-21 11:49 UTC).
 
 Added 2026-12-21 for key v0.2, nothing removed or changed: P05_continued_tribal_facility_permits,
 D09_regional_by_owner_type, D09_regional_systems_listed, D09_regional_systems_listed_sha256.
+Added for key v0.3, nothing removed or changed: D09_regional_unaddressed_health_based_active,
+D09_regional_addressed_health_based_active (each with by_system), and D10 code meanings for every
+rule and violation code those two groups use.
+Added for key v0.4 (2026-12-22), nothing removed or changed: D11_federal_orders, from EPA's separate federal
+case file (extract_federal_case_inputs_v1.py). It joins on EPA's facility ID only, never on a name.
 """
 import collections
 import csv
@@ -66,6 +72,8 @@ V, inputs = {}, {}
 files = [f"ICIS_PERMITS_{STATE}.csv", f"ICIS_FACILITIES_{STATE}.csv", f"SDWA_PUB_WATER_SYSTEMS_{STATE}.csv",
          f"SDWA_VIOLATIONS_ENFORCEMENT_{STATE}.csv", f"SDWA_SERVICE_AREAS_{STATE}.csv",
          f"SDWA_GEOGRAPHIC_AREAS_{STATE}.csv", f"SDWA_PN_VIOLATION_ASSOC_{STATE}.csv", "SDWA_REF_CODE_VALUES.csv"]
+CASE_FILES = [f"{n}_{STATE}.csv" for n in ("SDWA_SYSTEM_SEARCH_IDS", "CASE_FACILITIES", "CASE_ENFORCEMENTS", "CASE_MILESTONES", "CASE_ENFORCEMENT_TYPE")]
+files += CASE_FILES
 for n in files:
     inputs[n] = {"bytes": os.path.getsize(path(n)), "sha256": sha(path(n))}
 
@@ -180,8 +188,9 @@ PN = {(r["PWSID"], r["RELATED_VIOLATION_ID"]) for r in read(files[6])}
 V["D08_pn_assoc_rows"] = len(read(files[6]))
 
 
-def group(status):
-    hb = {k: v for k, v in A.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == status}
+def group(status, among=None):
+    among = A if among is None else among
+    hb = {k: v for k, v in among.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == status}
     systems = sorted({k[0] for k in hb})
     before = 0
     for k, v in hb.items():
@@ -221,6 +230,25 @@ V["D09_regional_active"] = len(reg_active)
 V["D09_regional_active_population_estimates_summed"] = sum(int(S[p]["POPULATION_SERVED_COUNT"] or 0) for p in reg_active)
 V["D09_regional_active_health_based_by_status"] = counter(v["VIOLATION_STATUS"] for v in T.values() if v["IS_HEALTH_BASED_IND"] == "Y")
 V["D09_regional_active_unaddressed_health_based_systems"] = len({k[0] for k, v in T.items() if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Unaddressed"})
+# key v0.3 (Alexander's card, 2026-12-21 11:49 UTC: name them, same as state systems)
+def by_system(status):
+    g = group(status, T)
+    out = []
+    for p in g["system_ids"]:
+        mine = {k: v for k, v in T.items() if k[0] == p and v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == status}
+        out.append({"pwsid": p, "name": S[p]["PWS_NAME"], "pws_type": S[p]["PWS_TYPE_CODE"], "owner_type": S[p]["OWNER_TYPE_CODE"],
+                    "population_estimate": int(S[p]["POPULATION_SERVED_COUNT"] or 0), "violations": len(mine),
+                    "by_rule_code": counter(v["RULE_CODE"] for v in mine.values()),
+                    "by_violation_code": counter(v["VIOLATION_CODE"] for v in mine.values()),
+                    "earliest_period_begin": min(mdy(v["COMPL_PER_BEGIN_DATE"]) for v in mine.values()).isoformat(),
+                    "latest_period_begin": max(mdy(v["COMPL_PER_BEGIN_DATE"]) for v in mine.values()).isoformat(),
+                    "with_any_linked_enforcement": sum(1 for k in mine if enf[k])})
+    g["by_system"] = out
+    return g
+
+
+V["D09_regional_unaddressed_health_based_active"] = by_system("Unaddressed")
+V["D09_regional_addressed_health_based_active"] = by_system("Addressed")
 V["D09_regional_by_owner_type"] = counter(S[p]["OWNER_TYPE_CODE"] for p in reg)
 LISTED = ("PWSID", "PWS_NAME", "PWS_ACTIVITY_CODE", "PWS_TYPE_CODE", "OWNER_TYPE_CODE", "POPULATION_SERVED_COUNT")
 V["D09_regional_systems_listed"] = [[S[p][c] for c in LISTED] for p in sorted(reg)]
@@ -231,10 +259,59 @@ ref = collections.defaultdict(dict)
 for r in read("SDWA_REF_CODE_VALUES.csv"):
     ref[r["VALUE_TYPE"]][r["VALUE_CODE"]] = r["VALUE_DESCRIPTION"]
 V["D10_code_meanings"] = {
-    "rule": {c: ref["RULE_CODE"].get(c) for c in ("121", "350")},
-    "violation": {c: ref["VIOLATION_CODE"].get(c) for c in ("41", "42", "57", "58")},
+    "rule": {c: ref["RULE_CODE"].get(c) for c in sorted({"121", "350"} | set(V["D09_regional_unaddressed_health_based_active"]["by_rule_code"]) | set(V["D09_regional_addressed_health_based_active"]["by_rule_code"]))},
+    "violation": {c: ref["VIOLATION_CODE"].get(c) for c in sorted({"41", "42", "57", "58"} | set(V["D09_regional_unaddressed_health_based_active"]["by_violation_code"]) | set(V["D09_regional_addressed_health_based_active"]["by_violation_code"]))},
     "enforcement": {c: ref["ENFORCEMENT_ACTION_TYPE_CODE"].get(c) for c in ("SFL", "SFK", "EFJ")},
 }
+
+# key v0.4: formal federal cases tied by EPA facility ID to the systems that carry an Unaddressed health-based violation
+search = {r["PWSID"]: r["REGISTRY_ID"] for r in read(CASE_FILES[0])}
+shared = collections.Counter(v for v in search.values() if v)
+case_of = collections.defaultdict(set)
+for r in read(CASE_FILES[1]):
+    case_of[r["REGISTRY_ID"]].add(r["ACTIVITY_ID"])
+case = {r["ACTIVITY_ID"]: r for r in read(CASE_FILES[2])}
+final = collections.defaultdict(set)
+for r in read(CASE_FILES[3]):
+    if r["SUB_ACTIVITY_TYPE_DESC"] == "Final Order Issued":
+        final[r["ACTIVITY_ID"]].add(mdy(r["ACTUAL_DATE"]))
+etype = collections.defaultdict(set)
+for r in read(CASE_FILES[4]):
+    etype[r["ACTIVITY_ID"]].add(r["ENF_TYPE_DESC"])
+formal_in_sdwis = collections.defaultdict(set)      # every formal action date in the drinking water file, by system
+with open(path(files[3]), newline="", encoding="utf-8") as fh:
+    for r in csv.DictReader(fh):
+        if r["ENF_ACTION_CATEGORY"] == "Formal":
+            formal_in_sdwis[r["PWSID"]].add(mdy(r["ENFORCEMENT_DATE"]))
+open_v = {k: v for k, v in list(A.items()) + list(T.items()) if v["IS_HEALTH_BASED_IND"] == "Y" and v["VIOLATION_STATUS"] == "Unaddressed"}
+checked = sorted({k[0] for k in open_v})
+per_system, other_cases = [], []
+for p in checked:
+    begins = [mdy(v["COMPL_PER_BEGIN_DATE"]) for k, v in open_v.items() if k[0] == p]
+    orders = []
+    for c in case_of.get(search.get(p) or "none", ()):
+        if case[c]["ACTIVITY_TYPE_DESC"] != "Administrative - Formal" or len(final[c]) != 1:
+            other_cases.append(case[c]["CASE_NUMBER"])
+            continue
+        d1 = min(final[c])
+        orders.append({"case_number": case[c]["CASE_NUMBER"], "final_order_date": d1.isoformat(), "case_status": case[c]["ACTIVITY_STATUS_DESC"],
+                       "enforcement_type": sorted(etype[c]), "dated_before_every_listed_violation_began": d1 < min(begins),
+                       "drinking_water_file_has_a_formal_action_of_that_date_at_the_system": d1 in formal_in_sdwis[p]})
+    if orders:
+        per_system.append({"pwsid": p, "name": S[p]["PWS_NAME"], "primacy": S[p]["PRIMACY_AGENCY_CODE"], "registry_id": search[p],
+                           "systems_sharing_that_registry_id": shared[search[p]], "earliest_listed_period_begin": min(begins).isoformat(),
+                           "orders": sorted(orders, key=lambda o: o["final_order_date"])})
+V["D11_federal_orders"] = {
+    "systems_checked": len(checked), "systems_with_a_registry_id": sum(1 for p in checked if search.get(p)),
+    "systems_with_an_order": len(per_system), "state_primacy_systems_with_an_order": sum(1 for x in per_system if x["primacy"] == STATE),
+    "region_10_systems_with_an_order": sum(1 for x in per_system if x["primacy"] != STATE),
+    "distinct_orders": len({o["case_number"] for x in per_system for o in x["orders"]}),
+    "system_and_order_pairs": sum(len(x["orders"]) for x in per_system),
+    "pairs_dated_before_every_listed_violation_began": sum(o["dated_before_every_listed_violation_began"] for x in per_system for o in x["orders"]),
+    "pairs_also_in_the_drinking_water_file": sum(o["drinking_water_file_has_a_formal_action_of_that_date_at_the_system"] for x in per_system for o in x["orders"]),
+    "cases_that_are_not_a_formal_order_with_one_date": sorted(set(other_cases)), "by_system": per_system}
+V["D11_order_summaries"] = {case[c]["CASE_NUMBER"]: case[c]["ENF_SUMMARY_TEXT"] for c in case
+                            if case[c]["CASE_NUMBER"] in {o["case_number"] for x in per_system for o in x["orders"]}}
 
 with open(OUT, "w") as f:
     json.dump({"state": STATE, "permits_as_of": AS_OF, "inputs": inputs, "values": V}, f, indent=1, sort_keys=True)
