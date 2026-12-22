@@ -1,0 +1,27 @@
+{
+ "what": "second count of the Washington entries of 91 FR 30665, from the whole-page machine reading at 200 dpi; counts and positions only",
+ "column_starts_from_the_header_words": {
+  "tribe": 171,
+  "agent": 423,
+  "mailing_address": 660,
+  "phone": 975,
+  "fax": 1111,
+  "email": 1250
+ },
+ "washington_entries_found": 29,
+ "washington_entries_found_per_pdf_page": {
+  "33": 3,
+  "34": 4,
+  "35": 7,
+  "36": 10,
+  "37": 5
+ },
+ "washington_entries_with_no_fax_number": 3,
+ "paired_with_the_typed_reading_by_page_order": 29,
+ "report_not_a_pass_mark": {
+  "phone_digits_same": 27,
+  "fax_digits_same": 26,
+  "email_same_ignoring_spaces": 24,
+  "of": 29
+ }
+}
