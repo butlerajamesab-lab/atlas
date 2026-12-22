@@ -93,12 +93,13 @@ def find(c,addr,zp):
     rg=[k for l,h,z,k in E if l<lo<=h and (l-lo)%2==0 and ok(z)]
     if rg: return 'inside a city range',sorted(set(rg))
     if s.split()[0] not in DIRS:
-        alt={}
+        alt={}; fits=set()   # a direction fits when the number equals an entry or falls in a same-side range
         for d in DIRS:
             k2=[k for l,h,z,k in I[c].get(d+' '+s,[]) if l==lo and ok(z)]
             if k2: alt[d]=k2
-        if len(alt)==1: return 'same address, direction only in the city file',sorted(set(next(iter(alt.values()))))
-        if len(alt)>1: return 'more than one direction fits',[]
+            if k2 or any(l<lo<=h and (l-lo)%2==0 and ok(z) for l,h,z,k in I[c].get(d+' '+s,[])): fits.add(d)
+        if len(alt)==1 and len(fits)==1: return 'same address, direction only in the city file',sorted(set(next(iter(alt.values()))))
+        if len(fits)>1: return 'more than one direction fits',[]
     return ('street in file, number not' if E or I[c].get(s.split(' #')[0]) else 'street not in file'),[]
 if __name__=='__main__':
     loadcity(); G=json.load(open(CV+'/raw/hud_geo.json'))

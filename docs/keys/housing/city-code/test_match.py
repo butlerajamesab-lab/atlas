@@ -7,4 +7,6 @@ T=[('12B MAIN ST','12A MAIN ST',False),('12A MAIN ST','12A MAIN STREET',True),('
  ('10-20 MAIN ST','14 MAIN ST',True),('10-20 MAIN ST','15 MAIN ST',False),('10-20 MAIN ST','14A MAIN ST',False),('12 N MAIN ST','12 MAIN ST',True),('12 N MAIN ST','12 S MAIN ST',False),('12 MAIN ST','12 MAIN ST APT 4',True),('12 MAIN AVE','12 MAIN ST',False)]
 bad=[t for t in T if tie(t[0],t[1])!=t[2]]; assert m.num('12A')==(12,'A') and m.num('0012')==(12,'') and m.num('12 1/2')==(12,'1/2') and m.num('REAR')==(None,'')
 Z=[('10001','10001',True),('10001','10002',False),('10001','',False),('','10001',True)]; assert all(tie('12 MAIN ST','12 MAIN ST',c,h)==w for c,h,w in Z),'ZIP rule'
+m.I.clear(); m.add('chi',12,None,'N MAIN ST','','n'); m.add('chi',10,20,'S MAIN ST','','s'); assert not m.find('chi','12 MAIN ST','')[1],'two directions fit'
+m.I.clear(); m.add('chi',12,None,'N MAIN ST','','n'); m.add('chi',11,21,'S MAIN ST','','s'); assert m.find('chi','12 MAIN ST','')[1]==['n'],'other side of the street'
 print(len(T)-len(bad),'of',len(T),'passed',bad); raise SystemExit(bool(bad))
