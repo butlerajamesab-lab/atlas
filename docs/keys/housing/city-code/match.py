@@ -111,7 +111,7 @@ if __name__=='__main__':
                 key=(pid if name=='assisted' else (r['STD_ADDR'] or '').strip()+z)
                 if key in seen: continue
                 seen.add(key); tot+=1; w,ks=find(c,r['STD_ADDR'] or '',z); C[w]+=1
-                if ks: hits[pid]=dict(how=w,keys=ks,lat=r['LAT'],lon=r['LON'],lvl=r['LVL2KX'],addr=(r['STD_ADDR'] or '').strip())
+                if ks: hits[key]=dict(hud_id=pid,how=w,keys=ks,lat=r['LAT'],lon=r['LON'],lvl=r['LVL2KX'],addr=(r['STD_ADDR'] or '').strip())
             rec=sum(N[c][k] for h in hits.values() for k in h['keys']) if c!='nyc' else None
             multi=sum(len(h['keys'])>1 for h in hits.values())
             print(f"{c:4}{name:15} units of match {tot:5} tied {len(hits):5} records at them {rec} | {dict(C)}")

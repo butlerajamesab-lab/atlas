@@ -1,11 +1,14 @@
 """City code layer recount: ties, their second detail (HUD and city coordinates within 250 m), and the city records at them, by the city's own status word."""
 import json,csv,collections,math,hashlib,glob,os,importlib.util,re
 sp=importlib.util.spec_from_file_location('m',os.path.join(os.path.dirname(os.path.abspath(__file__)),'match.py')); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
-M=json.load(open('/tmp/cv/match.json')); P={**json.load(open('/tmp/cv/P1.json')),**json.load(open('/tmp/cv/P2.json'))}
+M=json.load(open('/tmp/cv/match.json')); P=json.load(open('/tmp/cv/raw/lookup_city_coordinates.json'))
 S=collections.defaultdict(lambda:collections.defaultdict(collections.Counter)); W=lambda s:(s or '').strip() or '(blank)'
-R=json.load(open('/tmp/cv/tied_rows.json'))
+R=json.load(open('/tmp/cv/raw/lookup_tied_rows.json'))
 for c in('nyc','chi','cin'):
-    for r in R[c]: S[c][r['k']][W(r.get('s'))]+=int(r['n'])
+    P[c]={}
+    for r in R[c]:
+        S[c][r['k']][W(r.get('s'))]+=int(r['n'])
+        if r.get('la'): P[c][r['k']]=(float(r['la']),float(r['lo']))
 for f in('la_open','la_closed'):
     for r in m.rd(f): S['la']['LADBS:'+r['stno']+' '+m.st(' '.join([r['predir'],r['stname'],r['suffix']]))+'|'+m.z5(r['zip'])][{'O':'Open','C':'Closed'}.get(r['stat'],W(r['stat']))+' (LADBS case)']+=1
 for r in m.rd('la_lahd'): S['la']['LAHD:'+r['address']]['LAHD case line']+=1
@@ -19,7 +22,7 @@ nb=collections.Counter(r['bldg_id'] for r in m.rd('nycha'))
 O={}
 for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
     for l in('assisted','public housing'):
-        x=M[f'{c}|{l}']; A=collections.Counter(); keysA=set(); keysB=set(); wa=wb=0; use=collections.Counter()
+        x=M[f'{c}|{l}']; assert len(x['hits'])==sum(n for w,n in x['ways'].items() if w.startswith('same') or 'range' in w),(c,l,len(x['hits']),x['ways']); A=collections.Counter(); keysA=set(); keysB=set(); wa=wb=0; use=collections.Counter()
         for h in x['hits'].values():
             near=[k for k in h['keys'] if k in P.get(c,{}) and h['lat'] and math.hypot((h['lat']-P[c][k][0])*111320,(h['lon']-P[c][k][1])*111320*math.cos(math.radians(h['lat'])))<=250]
             has=any(S[c][k] for k in h['keys']); 
@@ -33,4 +36,4 @@ for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
         if c=='nyc' and l!='assisted': O[f'{c}|{l}']['nycha_file']={'rows':sum(nb.values()),'rows_at_tied_building_ids':sum(nb[k] for h in x['hits'].values() for k in set(h['keys']))}
         print(c,l,x['total'],O[f'{c}|{l}']['classes'],'A',O[f'{c}|{l}']['two_detail']['records'],'B',O[f'{c}|{l}']['address_only']['records'],'shared',O[f'{c}|{l}']['city_places_shared_by_more_than_one_hud_unit'],O[f'{c}|{l}'].get('nycha_file',''))
 F={os.path.basename(f):dict(bytes=os.path.getsize(f),sha256=hashlib.sha256(open(f,'rb').read()).hexdigest()) for f in sorted(glob.glob('/tmp/cv/raw/*')) if 'meta' not in f and 'info' not in f}
-json.dump(dict(pulled='2026-12-22',inputs=F,counts=O),open('/tmp/cv/city_code_recount_v1_output.json','w'),indent=1,sort_keys=True)
+json.dump(dict(pulled='2026-12-22',inputs=F,counts=O),open('/tmp/cv/city_code_recount_v2_output.json','w'),indent=1,sort_keys=True)

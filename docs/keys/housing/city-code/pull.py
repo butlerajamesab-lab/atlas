@@ -17,7 +17,7 @@ J={'nyc_buildings':P('data.cityofnewyork.us','kj4p-ruqc','buildingid,boroid,hous
 'hud_mf_geo_info':('https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services?f=json',[])}
 def go(k):
     t=time.time();url,a=J[k]
-    r=subprocess.run(['curl','-s','-m','170','-o',f'raw/{k}.csv','-w','%{http_code} %{size_download}']+a+[url],capture_output=True,text=True).stdout
+    r=subprocess.run(['curl','-sS','--fail','-m','280','-o',f'raw/{k}.csv','-w','%{http_code} %{size_download}']+a+[url],capture_output=True,text=True).stdout
     return k,r,round(time.time()-t)
 with T(6) as e:
     for x in e.map(go,J): print(*x,flush=True)

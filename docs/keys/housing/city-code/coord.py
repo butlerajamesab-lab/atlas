@@ -14,11 +14,10 @@ for x in chunks(keys('cin'),120): jobs.append(('cin','data.cincinnati-oh.gov','c
 R=collections.defaultdict(list)
 with T(5) as e:
     for j,rows in zip(jobs,e.map(lambda j:soc(*j[1:]),jobs)): R[j[0]]+=rows
-json.dump(R,open('/tmp/cv/tied_rows.json','w'))
+json.dump(R,open('/tmp/cv/raw/lookup_tied_rows.json','w'))
 def dist(a,b,c,d): return math.hypot((a-c)*111320,(b-d)*111320*math.cos(math.radians(a)))
-ALLP={}
 for c in('nyc','chi','cin'):
-    P={};ALLP[c]=P;S=collections.defaultdict(collections.Counter)
+    P={};S=collections.defaultdict(collections.Counter)
     for r in R[c]:
         S[r['k']][r.get('s','(blank)')]+=int(r['n'])
         if r.get('la'): P[r['k']]=(float(r['la']),float(r['lo']))
@@ -32,5 +31,3 @@ for c in('nyc','chi','cin'):
             m=min(dist(h['lat'],h['lon'],*x) for x in p) if h['lat'] else None
             D['no HUD coordinates' if m is None else '<=100 m' if m<=100 else '<=250 m' if m<=250 else '<=1 km' if m<=1000 else '>1 km']+=1
         print(c,l,'tied',len(M[f'{c}|{l}']['hits']),'with a violation',w,'records',sum(st.values()),dict(st.most_common(6)),dict(D))
-
-json.dump(ALLP,open('/tmp/cv/P1.json','w'))

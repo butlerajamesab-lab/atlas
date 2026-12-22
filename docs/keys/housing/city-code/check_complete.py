@@ -1,0 +1,18 @@
+"""Compares each raw file with the row count the city's own API reports. A short file is a cut-off download and must not be used."""
+import csv,json,os,subprocess,urllib.parse as u
+from concurrent.futures import ThreadPoolExecutor as T
+A=['-u',os.environ['SOCRATA_KEY_ID']+':'+os.environ['SOCRATA_KEY_SECRET']]
+F={'nyc_buildings':('data.cityofnewyork.us','kj4p-ruqc',0),'nycha':('data.cityofnewyork.us','im9z-53hg',0),'chi':('data.cityofchicago.org','22u3-xenr',1),'la_open':('data.lacity.org','u82d-eh7z',0),'la_closed':('data.lacity.org','rken-a55j',0),'la_lahd':('data.lacity.org','cr8f-uc4j',0),
+'sf':('data.sf.gov','nbtm-fbw5',1),'aus_cases':('data.austintexas.gov','6wtj-zbtb',0),'aus_rop':('data.austintexas.gov','cdze-ufp8',0),'cin':('data.cincinnati-oh.gov','cncm-znd6',1),'phl':('phl.carto.com','violations',1)}
+def go(k):
+    h,i,g=F[k]
+    url='https://phl.carto.com/api/v2/sql?'+u.urlencode({'q':'select count(*) n from violations'}) if k=='phl' else 'https://%s/resource/%s.json?'%(h,i)+u.urlencode({'$select':'count(*) as n'})
+    j=json.loads(subprocess.run(['curl','-sS','--fail','-m','90']+([] if k=='phl' else A)+[url],capture_output=True,text=True,check=True).stdout)
+    want=int((j['rows'] if k=='phl' else j)[0]['n'])
+    rows=csv.DictReader(open(f'/tmp/cv/raw/{k}.csv',encoding='utf-8',errors='replace')); have=sum(int(r['n']) if g else 1 for r in rows)
+    return k,have,want
+bad=0
+with T(4) as e:
+    for k,h,w in e.map(go,F):
+        d=h-w; ok=abs(d)<=w*0.0005; bad+=not ok; print(f'{k:14} file {h:9} city now {w:9} difference {d:6} {"ok" if ok else "CUT SHORT"}',flush=True)
+raise SystemExit(bad)
