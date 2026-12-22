@@ -1,5 +1,21 @@
 {
  "inputs": {
+  "CASE_ENFORCEMENTS_WA.csv": {
+   "bytes": 263158,
+   "sha256": "4d2679ef42aedf3bf09a41f00f2880db3e7fad7ad4303c91429b5c6f477dc219"
+  },
+  "CASE_ENFORCEMENT_TYPE_WA.csv": {
+   "bytes": 23931,
+   "sha256": "d0f2edad29e5f63943e62224e4cf68f25a32f0b9c527aea82146974df1c92190"
+  },
+  "CASE_FACILITIES_WA.csv": {
+   "bytes": 68734,
+   "sha256": "75581cb8a271b8e43cc4d8f467009eb155d75a61094c95a223172fd2ca6df7de"
+  },
+  "CASE_MILESTONES_WA.csv": {
+   "bytes": 74746,
+   "sha256": "ba2c5d3ff3e416ec8bfe238c9da38a6a84733f8b17a1a7a12758dceb601018ad"
+  },
   "ICIS_FACILITIES_WA.csv": {
    "bytes": 3137567,
    "sha256": "16148b22dc27222657b191e8868e99a53cdcb41926c7b3ab312d2219415e192c"
@@ -27,6 +43,10 @@
   "SDWA_SERVICE_AREAS_WA.csv": {
    "bytes": 468993,
    "sha256": "5cf36e5d251d2c9cf982fdbeb3d1d5c1b14490d09b953221aabb52891ebe821c"
+  },
+  "SDWA_SYSTEM_SEARCH_IDS_WA.csv": {
+   "bytes": 506990,
+   "sha256": "fa4cc41e1aa3a6cb1a4d1213664fac6b8669f012209b6f837b297d20cd1d0dd2"
   },
   "SDWA_VIOLATIONS_ENFORCEMENT_WA.csv": {
    "bytes": 110768832,
@@ -1757,6 +1777,136 @@
     "57": "OCCT/SOWT Study/Recommendation",
     "58": "OCCT/SOWT Treatment Installation/Demonstration"
    }
+  },
+  "D11_federal_orders": {
+   "by_system": [
+    {
+     "earliest_listed_period_begin": "2024-10-17",
+     "name": "MCCOY LAKE",
+     "orders": [
+      {
+       "case_number": "10-2023-0023",
+       "case_status": "Final Order Issued",
+       "dated_before_every_listed_violation_began": true,
+       "drinking_water_file_has_a_formal_action_of_that_date_at_the_system": false,
+       "enforcement_type": [
+        "SDWA 1414G2 AO For Compliance (PWS)"
+       ],
+       "final_order_date": "2023-02-16"
+      }
+     ],
+     "primacy": "10",
+     "pwsid": "105300021",
+     "registry_id": "110013239959",
+     "systems_sharing_that_registry_id": 1
+    },
+    {
+     "earliest_listed_period_begin": "2024-10-17",
+     "name": "WELLPINIT",
+     "orders": [
+      {
+       "case_number": "10-2023-0023",
+       "case_status": "Final Order Issued",
+       "dated_before_every_listed_violation_began": true,
+       "drinking_water_file_has_a_formal_action_of_that_date_at_the_system": false,
+       "enforcement_type": [
+        "SDWA 1414G2 AO For Compliance (PWS)"
+       ],
+       "final_order_date": "2023-02-16"
+      }
+     ],
+     "primacy": "10",
+     "pwsid": "105300022",
+     "registry_id": "110012945714",
+     "systems_sharing_that_registry_id": 1
+    },
+    {
+     "earliest_listed_period_begin": "2025-01-05",
+     "name": "RESERVATION ROAD",
+     "orders": [
+      {
+       "case_number": "10-2023-0023",
+       "case_status": "Final Order Issued",
+       "dated_before_every_listed_violation_began": true,
+       "drinking_water_file_has_a_formal_action_of_that_date_at_the_system": false,
+       "enforcement_type": [
+        "SDWA 1414G2 AO For Compliance (PWS)"
+       ],
+       "final_order_date": "2023-02-16"
+      }
+     ],
+     "primacy": "10",
+     "pwsid": "105300058",
+     "registry_id": "110012950592",
+     "systems_sharing_that_registry_id": 1
+    },
+    {
+     "earliest_listed_period_begin": "2025-06-26",
+     "name": "FORT SIMCOE JOB CORPS CTR",
+     "orders": [
+      {
+       "case_number": "10-2012-0060",
+       "case_status": "Closed",
+       "dated_before_every_listed_violation_began": true,
+       "drinking_water_file_has_a_formal_action_of_that_date_at_the_system": true,
+       "enforcement_type": [
+        "SDWA 1414G2 AO For Compliance (PWS)"
+       ],
+       "final_order_date": "2012-02-13"
+      },
+      {
+       "case_number": "10-2019-0021",
+       "case_status": "Closed",
+       "dated_before_every_listed_violation_began": true,
+       "drinking_water_file_has_a_formal_action_of_that_date_at_the_system": true,
+       "enforcement_type": [
+        "SDWA 1414G2 AO For Compliance (PWS)"
+       ],
+       "final_order_date": "2019-02-06"
+      }
+     ],
+     "primacy": "10",
+     "pwsid": "105300127",
+     "registry_id": "110017918798",
+     "systems_sharing_that_registry_id": 2
+    },
+    {
+     "earliest_listed_period_begin": "2026-04-02",
+     "name": "BRIDGEHAVEN COMMUNITY CLUB",
+     "orders": [
+      {
+       "case_number": "10-2026-0048",
+       "case_status": "Final Order Issued",
+       "dated_before_every_listed_violation_began": true,
+       "drinking_water_file_has_a_formal_action_of_that_date_at_the_system": false,
+       "enforcement_type": [
+        "SDWA 1414G2 AO For Compliance (PWS)"
+       ],
+       "final_order_date": "2025-12-30"
+      }
+     ],
+     "primacy": "WA",
+     "pwsid": "WA5308330",
+     "registry_id": "110013066207",
+     "systems_sharing_that_registry_id": 1
+    }
+   ],
+   "cases_that_are_not_a_formal_order_with_one_date": [],
+   "distinct_orders": 4,
+   "pairs_also_in_the_drinking_water_file": 2,
+   "pairs_dated_before_every_listed_violation_began": 6,
+   "region_10_systems_with_an_order": 4,
+   "state_primacy_systems_with_an_order": 1,
+   "system_and_order_pairs": 6,
+   "systems_checked": 24,
+   "systems_with_a_registry_id": 24,
+   "systems_with_an_order": 5
+  },
+  "D11_order_summaries": {
+   "10-2012-0060": "On February 13, 2012, EPA Region 10 issued an Unilateral Administrative Compliance Order to a federally owned and operated drinking water system that is located in Indian Country for violations of the Safe Drinking Water Act and the National Primary Drinking Water Regulations.  The Fort Simcoe Job Corps Center's drinking water system failed to conduct required monitoring, report violations to their customers, and submit reports to the Region 10 Drinking Water Program.  ",
+   "10-2019-0021": "EPA Region 10 Issued a Unilateral Administrative Compliance Order to a federally owned and operated drinking water system that is in Indian Country for violations of the Safe Drinking Water Act and the National Primary Drinking Water Regulations. The drinking water system of the Fort Simcoe Job Corps Center is located on the Yakama Nation reservation. The system failed to correct significant deficiencies pertaining to the system, did not conduct required monitoring for nitrate, and did not sample at the correct locations for nitrate and coliform.  ",
+   "10-2023-0023": "On February 16, 2023, EPA Region 10 issued an administrative order on consent to the Spokane Tribe of Indians to resolve noncompliance with the National Primary Drinking Water Regulations\r\n(''NPDWRs ) at the Ford-Newhouse Lane, Martha Boardman, McCoy Lake, Reservation Road, and Wellpinit community water systems in Wellpinit, WA. The Spokane Tribe of Indians failed to obtain a certified water operator for the five community water systems. Operator certification is an important step in promoting SDWA compliance. It establishes minimum professional standards for the operation and maintenance of public water systems. To return to compliance, the Respondent has agreed to certify at least one water operator by December 31, 2023. The estimated cost of implementing this injunctive relief is $300. All five community water systems are areas with environmental justice concerns. \r\n",
+   "10-2026-0048": "On December 30, 2025, Region 10 issued an UAO under Section 1414 of SDWA. The UAOs require the Systems to develop and submit a Lead Service Line Inventory; notify customers served by lead, galvanized, or unknown service lines; and make the Lead Service Line Inventory publicly available. The State of Washington provided the Systems with compliance assistance prior to referring them to the EPA for enforcement action. The EPA, rather than the State of Washington, took this action because Washington has not applied for primary authority to enforce the Lead and Copper Rule Improvements.\r\n"
   },
   "P01_current_by_type": {
    "APR": 129,

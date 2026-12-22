@@ -250,6 +250,28 @@ if "unaddressed_health_based_active" in d:
        [r8["population_estimates_summed"], r8["by_rule_code"]["140"], r8["by_rule_code"]["351"], r8["by_rule_code"]["111"], r8["with_formal_enforcement"],
         r8["with_any_linked_enforcement"], r8["with_linked_public_notice_violation"], r8["systems_by_owner_type"]["N"], r8["systems_by_owner_type"]["P"], r8["systems_by_owner_type"]["S"]])
 
+# key v0.4: federal orders from EPA's case file
+d11 = K.get("D11_federal_orders")
+if d11:
+    r11 = V["D11_federal_orders"]
+    for f in r11:
+        eq(f"D11 {f}", d11.get(f), r11[f])
+    eq("D11 systems checked = D05 + D09 systems", d11["systems_checked"], V["D05_unaddressed_health_based_active"]["systems"] + V["D09_regional_unaddressed_health_based_active"]["systems"])
+    eq("D11 words given for every order and no other", sorted(d11["epa_words_on_each_order"]), sorted(V["D11_order_summaries"]))
+    for c, words in d11["epa_words_on_each_order"].items():
+        summary = re.sub(r"\s+", " ", V["D11_order_summaries"].get(c, ""))
+        rows.append((f"D11 {c} has words", bool(words), "at least one quote", words))
+        for w in words:
+            rows.append((f"D11 EPA's words on {c}: {w[:50]}", w in summary, "in EPA's case summary", "present" if w in summary else "ABSENT"))
+    FF = {f["id"]: f for f in KEY["expected_findings"]}
+    name = "systems_with_a_federal_order_in_the_case_file"
+    eq("F05 and F08 repeat D11", [FF["F05"]["facts"].get(name), FF["F08"]["facts"].get(name)], [r11["state_primacy_systems_with_an_order"], r11["region_10_systems_with_an_order"]])
+    eq("every order is dated before the listed violations (F05 and F08 say so)", r11["pairs_dated_before_every_listed_violation_began"], r11["system_and_order_pairs"])
+    said = " ".join(s for f in KEY["expected_findings"] for s in f["must_say"])
+    rows.append(("no finding says EPA's record holds no formal action", "record holds no formal action" not in said, "absent", "see must_say"))
+    rows.append(("F05 and F08 print the counts of D11", f"a formal order at {r11['state_primacy_systems_with_an_order']} of these {FF['F05']['facts']['systems']} systems" in said
+                 and f"formal orders at {r11['region_10_systems_with_an_order']} of these {FF['F08']['facts']['at_systems']} systems" in said, "counts in words", "see must_say"))
+
 # findings repeat totals: check the repeats agree inside the key
 F = {f["id"]: f["facts"] for f in KEY["expected_findings"]}
 eq("F01 repeats", [F["F01"]["in_force"], F["F01"]["continued_past_end_date"], F["F01"]["share_pct"], F["F01"]["major_facilities_continued"], F["F01"]["major_facilities_in_force"]],
