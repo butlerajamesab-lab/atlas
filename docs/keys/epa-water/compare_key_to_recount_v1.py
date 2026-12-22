@@ -272,6 +272,27 @@ if d11:
     rows.append(("F05 and F08 print the counts of D11", f"a formal order at {r11['state_primacy_systems_with_an_order']} of these {FF['F05']['facts']['systems']} systems" in said
                  and f"formal orders at {r11['region_10_systems_with_an_order']} of these {FF['F08']['facts']['at_systems']} systems" in said, "counts in words", "see must_say"))
 
+# key v0.5: Region 10 systems EPA's file does not list as serving the state
+d12 = K.get("D12_not_listed_as_serving_the_state")
+if d12:
+    r12 = V["D12_not_listed_as_serving_the_state"]
+    for f in r12:
+        eq(f"D12 {f}", d12.get(f), r12[f])
+    eq("D12 rule and violation words as EPA's code file gives them", d12["active_unaddressed_code_words"], V["D12_code_words"])
+    eq("D12 tribe code words as EPA's code file gives them", d12["tribe_code_words"], V["D12_tribe_code_words"])
+    eq("D12 none is also in the D09 list", sorted({r[0] for r in d12["listed_systems"]} & {r[0] for r in V["D09_regional_systems_listed"]}), [])
+    eq("D12 parts add up", d12["tied_by_tribe_code"]["systems"] + d12["tied_by_id_number_only"]["systems"], d12["systems"])
+    u12 = r12["active_unaddressed"]
+    f9 = {f["id"]: f for f in KEY["expected_findings"]}["F09"]
+    eq("F09 repeats", f9["facts"], {"systems": r12["systems"], "state_served_blank": r12["state_served_blank"], "active": r12["by_activity"]["A"],
+        "active_tied_by_tribe_code": r12["tied_by_tribe_code"]["active"], "active_tied_by_id_number_only": r12["tied_by_id_number_only"]["active"],
+        "active_unaddressed_health_based": len(u12), "at_systems": len({x["pwsid"] for x in u12}), "with_any_linked_enforcement": sum(1 for x in u12 if x["linked_enforcement_actions"]),
+        "linked_to_a_public_notice_violation": sum(1 for x in u12 if x["public_notice_violation_linked"]), "federal_cases_tied_to_the_two_systems": sum(x["federal_cases_on_that_registry_id"] for x in u12)})
+    said9 = " ".join(f9["must_say"]).lower()
+    eq("F09 names the systems with an Unaddressed violation and the active ones tied by ID number only", [x for x in [x["name"] for x in u12] + [r[1] for r in r12["listed_systems"] if r[2] == "A" and r[7] == "ID number only"] if x.lower() not in said9], [])
+    eq("both systems with an Unaddressed violation are tied by tribe code (F09 says so)", {x["basis"] for x in u12}, {"tribe code"})
+    eq("both have an EPA facility ID, so the case lookup was possible", all(x["registry_id"] for x in u12), True)
+
 # findings repeat totals: check the repeats agree inside the key
 F = {f["id"]: f["facts"] for f in KEY["expected_findings"]}
 eq("F01 repeats", [F["F01"]["in_force"], F["F01"]["continued_past_end_date"], F["F01"]["share_pct"], F["F01"]["major_facilities_continued"], F["F01"]["major_facilities_in_force"]],

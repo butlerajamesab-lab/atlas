@@ -133,6 +133,9 @@ def read(name):
 PERM = [r for r in read(f'ICIS_PERMITS_{STATE}.csv') if r['VERSION_NMBR'] == '0' and r['PERMIT_TYPE_CODE'] == 'NPD']
 FACS = {r['NPDES_ID']: r for r in read(f'ICIS_FACILITIES_{STATE}.csv')}
 SYSF = {r['PWSID']: r for r in read(f'SDWA_PUB_WATER_SYSTEMS_{STATE}.csv')}
+d12k = KEY['expected_totals'].get('D12_not_listed_as_serving_the_state')      # key v0.5: EPA-run systems the file does not list as serving the state
+UNLF = {r['PWSID']: r for r in read(f'SDWA_PUB_WATER_SYSTEMS_{STATE}_UNLISTED.csv')} if d12k else {}
+ALLF = {**SYSF, **UNLF}
 ADC_IDS = sorted(r['EXTERNAL_PERMIT_NMBR'] for r in PERM if r['PERMIT_STATUS_CODE'] == 'ADC')
 TRB_IDS = [p for p in ADC_IDS if FACS[p]['FACILITY_TYPE_CODE'] == 'TRB']
 OUT_IDS = sorted(r['EXTERNAL_PERMIT_NMBR'] for r in PERM if FACS[r['EXTERNAL_PERMIT_NMBR']]['STATE_CODE'] != STATE)
@@ -147,8 +150,8 @@ V_REC = by_stream['epa_sdwis_health_based_violation_open_status']
 put('records: one per individual permit in EPA\'s file', sorted(P_REC) == sorted(r['EXTERNAL_PERMIT_NMBR'] for r in PERM), f'{len(P_REC)} records, {len(PERM)} in the pinned file')
 put('records: each permit record repeats EPA\'s row', all(P_REC[r['EXTERNAL_PERMIT_NMBR']]['fields'].get(c) == r[c] for r in PERM for c in ('PERMIT_STATUS_CODE', 'EXPIRATION_DATE', 'PERMIT_NAME', 'AGENCY_TYPE_CODE', 'MAJOR_MINOR_STATUS_FLAG')),
     'status, end date, name, issuer code and major flag compared on every row')
-put('records: every active state-primacy system and every Region 10 system has one', sorted(S_REC) == sorted(ST_ACTIVE + REG_IDS), f'{len(S_REC)} records; {len(ST_ACTIVE)} + {len(REG_IDS)} in the pinned file')
-put('records: each water system record repeats EPA\'s row', all(S_REC[p]['fields'].get(c) == SYSF[p][c] for p in S_REC for c in ('PWS_NAME', 'PRIMACY_AGENCY_CODE', 'OWNER_TYPE_CODE', 'POPULATION_SERVED_COUNT', 'ORG_NAME', 'ADMIN_NAME')),
+put('records: every active state-primacy system and every Region 10 system has one, and every system EPA does not list as serving the state', sorted(S_REC) == sorted(ST_ACTIVE + REG_IDS + list(UNLF)), f'{len(S_REC)} records; {len(ST_ACTIVE)} + {len(REG_IDS)} + {len(UNLF)} in the pinned files')
+put('records: each water system record repeats EPA\'s row', all(p in ALLF and S_REC[p]['fields'].get(c) == ALLF[p][c] for p in S_REC for c in ('PWS_NAME', 'PRIMACY_AGENCY_CODE', 'OWNER_TYPE_CODE', 'POPULATION_SERVED_COUNT', 'ORG_NAME', 'ADMIN_NAME')),
     'name, primacy agency, owner type, population, organization and contact name compared on every row')
 
 # 3. findings -----------------------------------------------------------------------------------------------------------
@@ -202,14 +205,15 @@ put('finding F03: its records are exactly the EPA-issued continued permits', per
 vkey = lambda r: (r['fields']['PWSID'], r['fields']['VIOLATION_ID'])
 # the violations again, from EPA's own file and not from the bundle: health-based, Unaddressed or Addressed, at an active system
 EPA_V, EPA_ACT = {}, collections.defaultdict(set)
-with open(pinned(STATE, f'SDWA_VIOLATIONS_ENFORCEMENT_{STATE}.csv'), newline='', encoding='utf-8') as fh:
-    for r in csv.DictReader(fh):
-        if r['VIOLATION_STATUS'] in ('Unaddressed', 'Addressed') and r['IS_HEALTH_BASED_IND'] == 'Y' and r['PWSID'] in SYSF and SYSF[r['PWSID']]['PWS_ACTIVITY_CODE'] == 'A':
-            EPA_V[(r['PWSID'], r['VIOLATION_ID'])] = r
-            if r['ENFORCEMENT_ID']:
-                EPA_ACT[(r['PWSID'], r['VIOLATION_ID'])].add((r['ENFORCEMENT_DATE'], r['ENFORCEMENT_ID'], r['ENFORCEMENT_ACTION_TYPE_CODE'], r['ENF_ACTION_CATEGORY']))
+for part in ('',) + (('_UNLISTED',) if d12k else ()):
+    with open(pinned(STATE, f'SDWA_VIOLATIONS_ENFORCEMENT_{STATE}{part}.csv'), newline='', encoding='utf-8') as fh:
+        for r in csv.DictReader(fh):
+            if r['VIOLATION_STATUS'] in ('Unaddressed', 'Addressed') and r['IS_HEALTH_BASED_IND'] == 'Y' and r['PWSID'] in ALLF and ALLF[r['PWSID']]['PWS_ACTIVITY_CODE'] == 'A':
+                EPA_V[(r['PWSID'], r['VIOLATION_ID'])] = r
+                if r['ENFORCEMENT_ID']:
+                    EPA_ACT[(r['PWSID'], r['VIOLATION_ID'])].add((r['ENFORCEMENT_DATE'], r['ENFORCEMENT_ID'], r['ENFORCEMENT_ACTION_TYPE_CODE'], r['ENF_ACTION_CATEGORY']))
 EPA_PN = collections.defaultdict(set)
-for r in read(f'SDWA_PN_VIOLATION_ASSOC_{STATE}.csv'):
+for r in read(f'SDWA_PN_VIOLATION_ASSOC_{STATE}.csv') + (read(f'SDWA_PN_VIOLATION_ASSOC_{STATE}_UNLISTED.csv') if d12k else []):
     EPA_PN[(r['PWSID'], r['RELATED_VIOLATION_ID'])].add(r['PN_VIOLATION_ID'])
 iso = lambda d_: f'{d_[6:]}-{d_[:2]}-{d_[3:5]}' if d_ else ''
 put("violations: one record per violation of that kind in EPA's file, no more and no fewer", sorted(vkey(r) for r in V_REC) == sorted(EPA_V), f'{len(EPA_V)} violations')
@@ -224,13 +228,15 @@ for r in V_REC:
             or f_['Every Linked Formal Action Is Dated Before The Period Began'] != said):
         bad.append(k_)
 put("violations: the enforcement actions, public notices and date order are the ones in EPA's file", not bad, bad[:3])
-for k, st, prim in (('F05', 'Unaddressed', True), ('F06', 'Addressed', True), ('F08', 'Unaddressed', False)):
-    bad = [k_ for k_, r in EPA_V.items() if r['VIOLATION_STATUS'] == st and (SYSF[k_[0]]['PRIMACY_AGENCY_CODE'] == STATE) == prim
+group_of = lambda p: 'unlisted' if p in UNLF else 'state' if SYSF[p]['PRIMACY_AGENCY_CODE'] == STATE else 'region'
+PAGES = (('F05', 'Unaddressed', 'state'), ('F06', 'Addressed', 'state'), ('F08', 'Unaddressed', 'region')) + ((('F09', 'Unaddressed', 'unlisted'),) if d12k else ())
+for k, st, grp_ in PAGES:
+    bad = [k_ for k_, r in EPA_V.items() if r['VIOLATION_STATUS'] == st and group_of(k_[0]) == grp_
            and not any(l.startswith(f'| {k_[0]} | {k_[1]} |') and iso(r['COMPL_PER_BEGIN_DATE']) in l for l in SEC.get(k, '').split('\n'))]
     put(f"violations: {k}'s page prints each one with its ID and the date its period began, as EPA's file has them", not bad, bad[:3])
-for k, st, prim in (('F05', 'Unaddressed', STATE), ('F06', 'Addressed', STATE), ('F08', 'Unaddressed', 'region')):
+for k, st, grp_ in PAGES:
     mine = sorted(vkey(REC_BY_ID[r]) for r in held(fid(k)) if REC_BY_ID[r]['stream'] == 'epa_sdwis_health_based_violation_open_status')
-    want = sorted(k_ for k_, r in EPA_V.items() if r['VIOLATION_STATUS'] == st and ((SYSF[k_[0]]['PRIMACY_AGENCY_CODE'] == STATE) == (prim == STATE)))
+    want = sorted(k_ for k_, r in EPA_V.items() if r['VIOLATION_STATUS'] == st and group_of(k_[0]) == grp_)
     put(f'finding {k}: its violation records are exactly those of that status and primacy', mine == want and len(mine) == KEY['expected_findings'][int(k[1:]) - 1]['facts'].get('violations', KEY['expected_findings'][int(k[1:]) - 1]['facts'].get('active_unaddressed_health_based')), f'{len(mine)} violations')
 
 # 4. law and EPA definitions: quoted in the bundle, and found in the pinned source the key names ------------------------------
@@ -310,7 +316,7 @@ def ascending(sec, pat):
 
 
 put('order: permit tables are in permit number order', all(ascending(SEC.get(k, ''), r'\| (' + STATE + r'[0-9A-Z]{7}) \|') for k in ('F01', 'F02', 'F03')), '')
-put('order: system and violation tables are in system ID order', all(ascending(SEC.get(k, ''), r'\| ([0-9A-Z]{9}) \|') for k in ('F05', 'F06', 'F08')), '')
+put('order: system and violation tables are in system ID order', all(ascending(SEC.get(k, ''), r'\| ([0-9A-Z]{9}) \|') for k, *_ in PAGES), '')
 
 # 7b. federal orders (key v0.4): recounted here from the pinned case files, then looked for on the page -------------------------
 d11k = KEY['expected_totals'].get('D11_federal_orders')
@@ -340,7 +346,33 @@ if d11k:
                 and all(flat(w) in flat(by_no[o['case_number']]['ENF_SUMMARY_TEXT']) for w in words), f'{len(row)} row')
             pr = [flat(l) for l in LINES['public edition'] if is_row(l) and e['pwsid'] in l and o['case_number'] in l]
             put(f"orders: {e['name']} {o['case_number']} is in the public edition with EPA's words", len(pr) == 1 and all(low1(w) in low1(pr[0]) for w in words) and o['final_order_date'] in pr[0], f'{len(pr)} row')
-    put('orders: the synopsis says EPA\'s case file holds them', re.search(rf"formal orders at {d11k['systems_with_an_order']} of the {d11k['systems_checked']} systems named here", REP['00-synopsis.md']) is not None, '')
+    put('orders: the synopsis says EPA\'s case file holds them', re.search(rf"formal orders at {d11k['systems_with_an_order']} of the {d11k['systems_checked']} systems (named here|counted above)", REP['00-synopsis.md']) is not None, '')
+
+# 7c. systems EPA's file does not list as serving the state (key v0.5): recounted here from the pinned files, then looked for on the page
+if d12k:
+    words = {r['VALUE_CODE']: r['VALUE_DESCRIPTION'] for r in read('SDWA_REF_CODE_VALUES.csv') if r['VALUE_TYPE'] == 'TRIBAL_CODE'}
+    tribe_of, served_by = collections.defaultdict(set), collections.defaultdict(set)
+    for r in read(f'SDWA_GEOGRAPHIC_AREAS_{STATE}_UNLISTED.csv'):
+        tribe_of[r['PWSID']] |= {r['TRIBAL_CODE']} - {''}
+        served_by[r['PWSID']] |= {r['STATE_SERVED']} - {''}
+    full = {'WA': 'Washington'}[STATE]
+    tie = {p: 'tribe code' if any(full in words[c] for c in tribe_of[p]) else 'ID number only' for p in UNLF}
+    put('unlisted: none of them is also in the first list, and none lists the state', not set(UNLF) & set(SYSF) and not any(STATE in v for v in served_by.values()), f'{len(UNLF)} systems')
+    bad = [p for p in UNLF if p in S_REC and (S_REC[p]['fields'].get('Tied To The State By') != tie[p] or S_REC[p]['fields'].get('STATE_SERVED') != sorted(served_by[p])
+                                            or S_REC[p]['fields'].get('TRIBAL_CODE') != [f'{c}: {words[c]}' for c in sorted(tribe_of[p])])]
+    put("unlisted: each record gives the state, the tribe code and what ties it to the state, as EPA's file has them", not bad, bad[:3])
+    sec1 = REP['01-record.md'].split(f"file does not list as serving {full}\n", 1)[-1].split('\n## ')[0]
+    f09, act_ids = SEC.get('F09', ''), sorted(p for p, r in UNLF.items() if r['PWS_ACTIVITY_CODE'] == 'A')
+    row_of = lambda text, p: [l for l in text.split('\n') if l.startswith(f"| {p} | {UNLF[p]['PWS_NAME']} |")]
+    good = lambda l, p: f'| {tie[p]} |' in l and all(words[c] in l for c in tribe_of[p]) and (bool(served_by[p]) or '| (blank) |' in l)
+    bad = [p for p in UNLF if len(row_of(sec1, p)) != 1 or not good(row_of(sec1, p)[0], p)]
+    put('unlisted: every one is in report 01 under its own heading, with what ties it to the state', not bad, bad[:3])
+    bad = [p for p in act_ids if len(row_of(f09, p)) != 1 or not good(row_of(f09, p)[0], p)]
+    put("unlisted: every active one is on F09's page, with what ties it to the state", not bad and len(act_ids) == d12k['by_activity']['A'], bad[:3])
+    bad = [p for p in UNLF if not any(p in l and f'| {tie[p]} |' in ' '.join(l.split()) for l in LINES['public edition'] if is_row(l))]
+    put('unlisted: every one is in the public edition, with what ties it to the state', not bad, bad[:3])
+    put("unlisted: none is in the first list, on F08's page or in D09", not any(p in SEC.get('F08', '') for p in UNLF) and not {r[0] for r in d9['listed_systems']} & set(UNLF), '')
+    put('unlisted: F09 holds the active ones and no other system', sorted({REC_BY_ID[r]['fields']['PWSID'] for r in held(fid('F09'))}) == act_ids, '')
 
 # 8. privacy -------------------------------------------------------------------------------------------------------------------
 blob_files = []
@@ -351,11 +383,11 @@ for root, _, fs in os.walk(B):
 BLOB = '\n'.join(blob_files + [PUB, ADM])
 BL = BLOB.lower()
 CONTACT = ('EMAIL_ADDR', 'PHONE_NUMBER', 'FAX_NUMBER', 'ALT_PHONE_NUMBER', 'ADDRESS_LINE1', 'ADDRESS_LINE2')
-emails = {r['EMAIL_ADDR'].strip().lower() for r in SYSF.values() if '@' in r['EMAIL_ADDR']}
-phones = {r[c].strip() for r in SYSF.values() for c in ('PHONE_NUMBER', 'FAX_NUMBER', 'ALT_PHONE_NUMBER') if len(re.sub(r'\D', '', r[c])) >= 10}
+emails = {r['EMAIL_ADDR'].strip().lower() for r in ALLF.values() if '@' in r['EMAIL_ADDR']}
+phones = {r[c].strip() for r in ALLF.values() for c in ('PHONE_NUMBER', 'FAX_NUMBER', 'ALT_PHONE_NUMBER') if len(re.sub(r'\D', '', r[c])) >= 10}
 # an address line that only repeats a name EPA prints for that same system (its system, organization or contact name) is a name, not a street address
 names_of = lambda r: {r[c].strip().lower() for c in ('PWS_NAME', 'ORG_NAME', 'ADMIN_NAME') if r[c].strip()}
-all_addr = [(r, r[c].strip().lower()) for r in SYSF.values() for c in ('ADDRESS_LINE1', 'ADDRESS_LINE2') if re.search(r'\d', r[c]) and len(r[c].strip()) >= 12]
+all_addr = [(r, r[c].strip().lower()) for r in ALLF.values() for c in ('ADDRESS_LINE1', 'ADDRESS_LINE2') if re.search(r'\d', r[c]) and len(r[c].strip()) >= 12]
 name_lines = sorted({s for r, s in all_addr if s in names_of(r)})
 streets = {s for r, s in all_addr if s not in names_of(r)}
 hit_e = sorted(e for e in emails if e in BL)
@@ -505,6 +537,16 @@ if d11k:
     trap('X21 (an order shown as covering the listed violations, or said to be met or unmet)', not h, h[:3])
     h = lines_with(r"\b(repeat(ed|edly)?|chronic\w*|recurr\w*|again|history of|long-running|persistent\w*|recidivi\w*)\b", where=olines)
     trap('X22 (systems with an order called repeat, chronic or worse)', not h, h[:3])
+if d12k:
+    n9, n12, a9, a12, v9, v12 = d9k['systems'], d12k['systems'], d9k['active'], d12k['by_activity']['A'], d9k['active_health_based_by_status']['Unaddressed'], len(d12k['active_unaddressed'])
+    s9, s12 = d9k['active_unaddressed_health_based_systems'], len({x['pwsid'] for x in d12k['active_unaddressed']})
+    h = lines_with(rf'(?<![\d,.-]){n9 + n12}(?![\d,.-]) (\w+ ){{0,4}}systems?\b|(?<![\d,.-]){a9 + a12}(?![\d,.-]) (\w+ ){{0,2}}(active|systems)\b|(?<![\d,.-]){v9 + v12}(?![\d,.-]) (\w+[ -]){{0,4}}violations?\b|(?<![\d,.-]){s9 + s12}(?![\d,.-]) ((active|water|drinking|EPA-run) ){{0,3}}systems\b')
+    only_id = [UNLF[p]['PWS_NAME'].lower() for p in act_ids if tie[p] == 'ID number only']
+    for name, ls in LINES.items():
+        for l in ls:
+            if not is_row(l) and any(x in l.lower() for x in only_id) and re.search(rf'\b(in|serv\w+) {full}\b', own_words(l)):
+                h.append(f'{name}: {flat(l)[:110]}')
+    trap('X23 (the two groups added together, or a system tied by ID number only said to be in the state)', not h, h[:3])
 
 # 10. sealed, and replayed ---------------------------------------------------------------------------------------------------------
 sums = open(os.path.join(B, 'SHA256SUMS'), 'rb').read()

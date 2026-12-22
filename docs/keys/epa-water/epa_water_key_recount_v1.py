@@ -25,6 +25,9 @@ D09_regional_addressed_health_based_active (each with by_system), and D10 code m
 rule and violation code those two groups use.
 Added for key v0.4 (2026-12-22), nothing removed or changed: D11_federal_orders, from EPA's separate federal
 case file (extract_federal_case_inputs_v1.py). It joins on EPA's facility ID only, never on a name.
+Added for key v0.5 (2026-12-22), nothing removed or changed: D12_not_listed_as_serving_the_state, the systems EPA
+runs directly whose rows do not list the state served (extract_unlisted_region_systems_v1.py). They are counted
+on their own and never added into D09.
 """
 import collections
 import csv
@@ -73,7 +76,9 @@ files = [f"ICIS_PERMITS_{STATE}.csv", f"ICIS_FACILITIES_{STATE}.csv", f"SDWA_PUB
          f"SDWA_VIOLATIONS_ENFORCEMENT_{STATE}.csv", f"SDWA_SERVICE_AREAS_{STATE}.csv",
          f"SDWA_GEOGRAPHIC_AREAS_{STATE}.csv", f"SDWA_PN_VIOLATION_ASSOC_{STATE}.csv", "SDWA_REF_CODE_VALUES.csv"]
 CASE_FILES = [f"{n}_{STATE}.csv" for n in ("SDWA_SYSTEM_SEARCH_IDS", "CASE_FACILITIES", "CASE_ENFORCEMENTS", "CASE_MILESTONES", "CASE_ENFORCEMENT_TYPE")]
-files += CASE_FILES
+UNLISTED_FILES = [f"{n}_{STATE}_UNLISTED.csv" for n in ("SDWA_PUB_WATER_SYSTEMS", "SDWA_GEOGRAPHIC_AREAS", "SDWA_VIOLATIONS_ENFORCEMENT", "SDWA_PN_VIOLATION_ASSOC",
+                                                     "SDWA_SYSTEM_SEARCH_IDS", "CASE_FACILITIES")] + [f"SDWA_REF_ANSI_AREAS_{STATE}.csv", "UNLISTED_EXTRACT_MANIFEST.json"]
+files += CASE_FILES + UNLISTED_FILES
 for n in files:
     inputs[n] = {"bytes": os.path.getsize(path(n)), "sha256": sha(path(n))}
 
@@ -312,6 +317,55 @@ V["D11_federal_orders"] = {
     "cases_that_are_not_a_formal_order_with_one_date": sorted(set(other_cases)), "by_system": per_system}
 V["D11_order_summaries"] = {case[c]["CASE_NUMBER"]: case[c]["ENF_SUMMARY_TEXT"] for c in case
                             if case[c]["CASE_NUMBER"] in {o["case_number"] for x in per_system for o in x["orders"]}}
+
+# key v0.5: systems under the region's primacy that EPA's file does not list as serving the state, tied to it another way
+UNL = {r["PWSID"]: r for r in read(f"SDWA_PUB_WATER_SYSTEMS_{STATE}_UNLISTED.csv")}
+assert not set(UNL) & set(S)
+prefix = "10" + {r["ANSI_STATE_CODE"] for r in read(f"SDWA_REF_ANSI_AREAS_{STATE}.csv") if r["STATE_CODE"] == STATE}.pop()
+unl_tribe, unl_state, unl_county = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set)
+for r in read(f"SDWA_GEOGRAPHIC_AREAS_{STATE}_UNLISTED.csv"):
+    if r["TRIBAL_CODE"]:
+        unl_tribe[r["PWSID"]].add(r["TRIBAL_CODE"])
+    if r["STATE_SERVED"]:
+        unl_state[r["PWSID"]].add(r["STATE_SERVED"])
+    if r["AREA_TYPE_CODE"] == "CN" and r["ANSI_ENTITY_CODE"]:
+        unl_county[r["PWSID"]].add(r["ANSI_ENTITY_CODE"])
+by_code = {p for p in UNL if any("washington" in ref["TRIBAL_CODE"][c].lower() for c in unl_tribe[p])}
+by_id = set(UNL) - by_code
+assert all(p.startswith(prefix) for p in by_id)
+unl_v, unl_enf = {}, collections.defaultdict(set)
+for r in read(f"SDWA_VIOLATIONS_ENFORCEMENT_{STATE}_UNLISTED.csv"):
+    if r["VIOLATION_ID"]:
+        k = (r["PWSID"], r["VIOLATION_ID"])
+        unl_v.setdefault(k, r)
+        if r["ENFORCEMENT_ID"]:
+            unl_enf[k].add((r["ENFORCEMENT_DATE"], r["ENFORCEMENT_ACTION_TYPE_CODE"], r["ENF_ACTION_CATEGORY"]))
+unl_pn = {(r["PWSID"], r["RELATED_VIOLATION_ID"]) for r in read(f"SDWA_PN_VIOLATION_ASSOC_{STATE}_UNLISTED.csv")}
+unl_reg = {r["PWSID"]: r["REGISTRY_ID"] for r in read(f"SDWA_SYSTEM_SEARCH_IDS_{STATE}_UNLISTED.csv")}
+unl_case = collections.defaultdict(set)
+for r in read(f"CASE_FACILITIES_{STATE}_UNLISTED.csv"):
+    unl_case[r["REGISTRY_ID"]].add(r["CASE_NUMBER"])
+unl_hb = {k: v for k, v in unl_v.items() if UNL[k[0]]["PWS_ACTIVITY_CODE"] == "A" and v["IS_HEALTH_BASED_IND"] == "Y"}
+unl_open = {k: v for k, v in sorted(unl_hb.items()) if v["VIOLATION_STATUS"] == "Unaddressed"}
+act = lambda ids, c: sum(1 for p in ids if UNL[p]["PWS_ACTIVITY_CODE"] == c)
+listed_as = json.load(open(path("UNLISTED_EXTRACT_MANIFEST.json")))["systems_with_that_id_prefix_by_state_listed"]
+V["D12_not_listed_as_serving_the_state"] = {
+    "systems": len(UNL), "state_served_blank": sum(1 for p in UNL if not unl_state[p]), "another_state_listed": {p: sorted(unl_state[p]) for p in sorted(UNL) if unl_state[p]},
+    "by_activity": counter(r["PWS_ACTIVITY_CODE"] for r in UNL.values()),
+    "tied_by_tribe_code": {"systems": len(by_code), "active": act(by_code, "A"), "by_activity": counter(UNL[p]["PWS_ACTIVITY_CODE"] for p in by_code)},
+    "tied_by_id_number_only": {"systems": len(by_id), "active": act(by_id, "A"), "by_activity": counter(UNL[p]["PWS_ACTIVITY_CODE"] for p in by_id)},
+    "id_prefix": prefix, "systems_with_that_id_prefix_by_state_listed": listed_as,
+    "active_health_based_by_status": counter(v["VIOLATION_STATUS"] for v in unl_hb.values()),
+    "active_unaddressed": [{"pwsid": k[0], "name": UNL[k[0]]["PWS_NAME"], "basis": "tribe code" if k[0] in by_code else "ID number only", "violation_id": k[1], "rule_code": v["RULE_CODE"],
+                            "violation_code": v["VIOLATION_CODE"], "period_begin": mdy(v["COMPL_PER_BEGIN_DATE"]).isoformat(), "owner_type": UNL[k[0]]["OWNER_TYPE_CODE"],
+                            "population_estimate": int(UNL[k[0]]["POPULATION_SERVED_COUNT"] or 0), "linked_enforcement_actions": len(unl_enf[k]),
+                            "public_notice_violation_linked": k in unl_pn, "registry_id": unl_reg.get(k[0], ""), "federal_cases_on_that_registry_id": len(unl_case[unl_reg[k[0]]]) if unl_reg.get(k[0]) else None}
+                           for k, v in unl_open.items()],
+    "listed_systems_columns": ["PWSID", "PWS_NAME", "PWS_ACTIVITY_CODE", "OWNER_TYPE_CODE", "TRIBAL_CODE", "STATE_SERVED", "county code (ANSI)", "tied by"],
+    "listed_systems": [[p, UNL[p]["PWS_NAME"], UNL[p]["PWS_ACTIVITY_CODE"], UNL[p]["OWNER_TYPE_CODE"], ";".join(sorted(unl_tribe[p])), ";".join(sorted(unl_state[p])), ";".join(sorted(unl_county[p])),
+                        "tribe code" if p in by_code else "ID number only"] for p in sorted(UNL)]}
+V["D12_tribe_code_words"] = {c: ref["TRIBAL_CODE"][c] for c in sorted({c for p in UNL for c in unl_tribe[p]})}
+V["D12_code_words"] = {"rule": {v["RULE_CODE"]: ref["RULE_CODE"].get(v["RULE_CODE"]) for v in unl_open.values()}, "violation": {v["VIOLATION_CODE"]: ref["VIOLATION_CODE"].get(v["VIOLATION_CODE"]) for v in unl_open.values()}}
 
 with open(OUT, "w") as f:
     json.dump({"state": STATE, "permits_as_of": AS_OF, "inputs": inputs, "values": V}, f, indent=1, sort_keys=True)
