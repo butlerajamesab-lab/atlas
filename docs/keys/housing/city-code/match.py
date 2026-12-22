@@ -13,12 +13,13 @@ def st(s):
         w=D.get(w,SF.get(w,OR.get(w,w))); m=re.fullmatch(r'0*(\d+)(ST|ND|RD|TH)?',w); o.append(m.group(1) if m else w)
     return ' '.join(o)
 def num(s):
-    s=str(s).strip().upper()
-    m=re.fullmatch(r'0*(\d+)[A-Z]?(?:\s*1/2)?',s)
-    return int(m.group(1)) if m else None
+    """(whole number, suffix). 12, 12A and 12 1/2 are three different addresses."""
+    m=re.fullmatch(r'0*(\d+)\s*([A-Z]|1/2)?',str(s or '').strip().upper())
+    return (int(m.group(1)),m.group(2) or '') if m else (None,'')
+sfx=lambda street,x: street+' #'+x if x and street else street   # the suffix travels with the street, so it must be equal on both sides
 def split(a):
-    a=re.sub(r'\s+',' ',a.strip().upper()); m=re.match(r'(\d+)(?:\s*-\s*(\d+))?([A-Z])?\s+(.*)',a)
-    return (m.group(1),m.group(2),st(m.group(4))) if m else (None,None,None)
+    a=re.sub(r'\s+',' ',a.strip().upper()); m=re.match(r'(\d+)(?:\s*-\s*(\d+))?([A-Z]|\s1/2)?\s+(.*)',a)
+    return (m.group(1),m.group(2),sfx(st(m.group(4)),(m.group(3) or '').strip())) if m else (None,None,None)
 z5=lambda z:(re.match(r'\d{5}',str(z or '').strip()) or [''])[0]
 rd=lambda f:csv.DictReader(open('/tmp/cv/raw/'+f+'.csv',encoding='utf-8',errors='replace'))
 isopen=lambda s:s.strip().upper()
@@ -31,17 +32,18 @@ QN=lambda s:s.replace(' ','')
 def loadcity():
     for r in rd('nyc_buildings'):
         # Queens numbers are hyphenated: compare as digits with the hyphen removed, both sides
-        lo,hi,h=(num(r[x].replace('-','')) for x in('lowhousenumber','highhousenumber','housenumber'))
+        (lo,lx),(hi,hx),(h,x0)=(num(r[x].replace('-','')) for x in('lowhousenumber','highhousenumber','housenumber'))
         s=st(r['streetname']); 
-        if h is not None: add('nyc',h,h,s,z5(r['zip']),r['buildingid'])
-        if lo is not None and hi is not None and hi>lo: add('nyc',lo,hi,s,z5(r['zip']),r['buildingid'])
+        if h is not None: add('nyc',h,h,sfx(s,x0),z5(r['zip']),r['buildingid'])
+        if lo is not None and hi is not None and hi>lo and not lx and not hx: add('nyc',lo,hi,s,z5(r['zip']),r['buildingid'])
     for r in rd('chi'):
         a,b,s=split(r['address']); k=r['address']; N['chi'][k]+=int(r['n'])
         if a: add('chi',int(a),int(b) if b else None,s,'',k)
     for f in('la_open','la_closed'):
         for r in rd(f):
             s=st(' '.join([r['predir'],r['stname'],r['suffix']])); k='LADBS:'+r['stno']+' '+s+'|'+z5(r['zip']); 
-            if k not in N['la']: add('la',num(r['stno']),None,s,z5(r['zip']),k)
+            n,x=num(r['stno'])
+            if k not in N['la']: add('la',n,None,sfx(s,x),z5(r['zip']),k)
             N['la'][k]+=1
     for r in rd('la_lahd'):
         p=r['address'].split(',')[0]; a,b,s=split(p); k='LAHD:'+r['address']
@@ -49,7 +51,8 @@ def loadcity():
         N['la'][k]+=1
     for r in rd('sf'):
         s=st(r['street_name']+' '+r['street_suffix']); k=r['street_number']+' '+s+'|'+r['block']+'/'+r['lot']
-        if k not in N['sf']: add('sf',num(r['street_number']),None,s,z5(r['zipcode']),k)
+        n,x=num(r['street_number'])
+        if k not in N['sf']: add('sf',n,None,sfx(s,x),z5(r['zipcode']),k)
         N['sf'][k]+=int(r['n'])
     for r in rd('phl'):
         a,b,s=split(r['address']); k=r['address']+'|'+r['opa_account_num']
@@ -73,14 +76,14 @@ def loadcity():
         N['cin'][k]+=int(r['n'])
     for r in json.load(open('/tmp/cv/raw/bos.json'))['result']['records']:
         s=st((r['violation_street'] or '')+' '+(r['violation_suffix'] or '')); k=(r['violation_stno'] or '')+' '+s+'|'+(r['sam_id'] or '')
-        m=re.match(r'\d+',r['violation_stno'] or ''); h=num(r['violation_sthigh'] or '')
-        if m and k not in N['bos']: add('bos',int(m.group()),h,s,z5(r['violation_zip']),k)
+        n,x=num(re.sub(r'\s*-.*','',r['violation_stno'] or '')); h,hx=num(r['violation_sthigh'])
+        if n is not None and k not in N['bos']: add('bos',n,None if hx else h,sfx(s,x),z5(r['violation_zip']),k)
         N['bos'][k]+=1
 DIRS=('N','S','E','W')
 CITY={'chi':{'CHICAGO'},'sf':{'SAN FRANCISCO'},'phl':{'PHILADELPHIA'},'aus':{'AUSTIN'},'cin':{'CINCINNATI'}}
 def find(c,addr,zp):
     a=re.sub(r'\s+',' ',addr.strip().upper())
-    if c=='nyc': a=re.sub(r'^(\d+)-(\d+)\s',r'\1\2 ',a) if re.match(r'^\d+-\d{2}\s',a) else a
+    if c=='nyc': a=re.sub(r'^(\d+)-(\d{2}[A-Z]?)\s',r'\1\2 ',a)
     lo,hi,s=split(a)
     if not lo: return 'no street number',[]
     lo=int(lo); E=I[c].get(s,[]); ok=lambda z:(not z or not zp or z==zp)
@@ -95,7 +98,7 @@ def find(c,addr,zp):
             if k2: alt[d]=k2
         if len(alt)==1: return 'same address, direction only in the city file',sorted(set(next(iter(alt.values()))))
         if len(alt)>1: return 'more than one direction fits',[]
-    return ('street in file, number not' if E else 'street not in file'),[]
+    return ('street in file, number not' if E or I[c].get(s.split(' #')[0]) else 'street not in file'),[]
 if __name__=='__main__':
     loadcity(); G=json.load(open('/tmp/cv/raw/hud_geo.json'))
     mf={r['id']:r for r in rd('hud_mf')}; out={}

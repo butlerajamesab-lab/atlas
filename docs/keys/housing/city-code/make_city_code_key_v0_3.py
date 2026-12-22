@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes US_HOUSING_CITY_CODE_KEY_v0.2.json from city_code_recount_v2_output.json. Every number in the key comes from that file."""
+"""Writes US_HOUSING_CITY_CODE_KEY_v0.3.json from city_code_recount_v3_output.json. Every number in the key comes from that file."""
 import json,os,hashlib,re
-H=os.path.dirname(os.path.abspath(__file__)); rp=os.path.join(H,'city_code_recount_v2_output.json'); R=json.load(open(rp)); C=R['counts']
+H=os.path.dirname(os.path.abspath(__file__)); rp=os.path.join(H,'city_code_recount_v3_output.json'); R=json.load(open(rp)); C=R['counts']
 src={
 'nyc':('New York City','NY','data.cityofnewyork.us','wvxf-dwi5 Housing Maintenance Code Violations; kj4p-ruqc Buildings Subject to HPD Jurisdiction (address to Building ID); im9z-53hg violations at NYCHA properties',11542939,'one row is one violation','Building ID, BIN, BBL'),
 'chi':('Chicago','IL','data.cityofchicago.org','22u3-xenr Building Violations',2041402,'one row is one violation; the city says the file includes cases where the respondent was found not liable','violation id, inspection number'),
@@ -16,9 +16,10 @@ for k,(n,s,h,d,rows,unit,ids) in src.items():
     out[k]=dict(city=n,state=s,host=h,datasets=d,rows_published=rows,what_a_row_is=unit,city_ids=ids,assisted_properties=C[k+'|assisted'],public_housing_addresses=C[k+'|public housing'])
 two=lambda l:sum(C[f'{k}|{l}']['classes'].get('two details: address and map location',0) for k in src); one=lambda l:sum(C[f'{k}|{l}']['classes'].get('address only',0) for k in src)
 rec=lambda l,t:sum(C[f'{k}|{l}'][t]['records'] for k in src); tst=lambda l:sum(C[f'{k}|{l}']['hud_units_tested'] for k in src)
-K=dict(key_id='export.key.us-housing-city-code-2026-12',key_version='0.2',written='2026-12-22',status='DRAFT for Alexander. Not frozen. No builder code exists for this layer.',
- written_before_run=True,recount=dict(file='city_code_recount_v2_output.json',sha256=hashlib.sha256(open(rp,'rb').read()).hexdigest(),scripts=['pull.py','geo.py','match.py','coord.py','coord2.py','check_complete.py','final.py'],raw_inputs='project files housing-lane/city-code-2026-12-22/raw/, sha256 in the recount output'),
+K=dict(key_id='export.key.us-housing-city-code-2026-12',key_version='0.3',written='2026-12-22',status='DRAFT for Alexander. Not frozen. No builder code exists for this layer.',
+ written_before_run=True,recount=dict(file='city_code_recount_v3_output.json',sha256=hashlib.sha256(open(rp,'rb').read()).hexdigest(),scripts=['pull.py','geo.py','match.py','test_match.py','coord.py','coord2.py','check_complete.py','final.py'],raw_inputs='project files housing-lane/city-code-2026-12-22/raw/, sha256 in the recount output'),
  restated_from_v0_1=['Public housing: v0.1 grouped tied addresses by HUD building number, so addresses sharing one number overwrote each other. v0.2 counts each address once. Assisted property counts are unchanged.','Every input the counts rest on is now saved and fingerprinted, including the city status and coordinate lookups, so the recount runs offline: match.py then final.py.','Every download is checked against the row count the city reports (check_complete.py). A cut-off download is refused.','Visibility decided.'],
+ restated_from_v0_2=['House-number suffixes are kept: 12, 12A, 12B and 12 1/2 are different addresses. v0.2 dropped the suffix, which made 11 false ties (4 assisted properties, 7 public housing addresses). They are gone, and no new tie appeared.','A city place counted under two details is not counted again under address only.'],
  question='Which HUD-assisted properties and public housing buildings has the city itself cited, for what, when, and is it still open?',
  scope=dict(first_set=[v[0] for v in src.values()],already_held='Seattle, in the Washington bundle; its rows are not restated here',rule='Every state gets this layer where a city publishes a file. A state with no city file in the set carries a named gap, never a zero.',
    not_covered='A city file covers that city only. It says nothing about HUD properties elsewhere in the state.'),
@@ -29,6 +30,7 @@ K=dict(key_id='export.key.us-housing-city-code-2026-12',key_version='0.2',writte
    L1_two_details='Same number, direction, street name and street type after standard abbreviations, same ZIP where the city prints one, AND HUD and city coordinates within 250 metres. Label: "address and map location match, not an official ID".',
    L2_address_only='Same address, but the city prints no coordinates or they are more than 250 metres apart. Label: "address match only".',
    direction='A direction (N, S, E, W) that only the city prints is accepted only when exactly one direction fits the number and ZIP.',
+   suffixes='A letter or fraction after the number must be equal on both sides. A number with a suffix never matches a range.',
    ranges='A HUD number inside a city range (low to high) counts only with the same odd or even side of the street, and is reported apart.',
    no_fuzzy='No similar-spelling match, and no nearest-building match.',
    visibility='DECIDED by Alexander, 2026-12-22 18:34 UTC, on the card "Show city violations publicly when address and map location both match?": "Public, with a label". L1 is public with its label. L2 stays admin only.'),
@@ -37,5 +39,5 @@ K=dict(key_id='export.key.us-housing-city-code-2026-12',key_version='0.2',writte
  privacy=['apartment and unit numbers are not carried','inspector comments and complaint descriptions are not carried: they can describe a tenant or a complainant','Boston contact addresses are not carried','names of owners and respondents that a city prints are carried as printed when they are on the system side (Alexander, 2026-12-21 and 2026-12-22); no name field was pulled for this recount'],
  gaps=['HUD inspection findings behind each score are not in any of these files','Los Angeles prints no coordinates, so none of its ties reach two details','New York public housing: most NYCHA buildings have no row in the main violations file; the city keeps a separate NYCHA file, counted apart','Austin public housing: HUD\'s layer lists none inside the city in this pull','cities with many HUD properties and no file in this set yet: Baltimore, Cleveland, Pittsburgh, Columbus, St. Louis, Washington DC, Milwaukee, Denver, Louisville, Houston, Indianapolis, Detroit, San Antonio'],
  end_condition='The builder passes only if it reproduces every number here from the saved raw files, a second recount written apart from the builder agrees, and altered copies of each trap are caught.')
-s=json.dumps(K,indent=1,ensure_ascii=False); open(os.path.join(H,'US_HOUSING_CITY_CODE_KEY_v0.2.json'),'w').write(s+'\n'); print(json.dumps(K['totals'],indent=1)); 
+s=json.dumps(K,indent=1,ensure_ascii=False); open(os.path.join(H,'US_HOUSING_CITY_CODE_KEY_v0.3.json'),'w').write(s+'\n'); print(json.dumps(K['totals'],indent=1)); 
 for k in src: print(k,{a:b for a,b in C[k+'|assisted']['two_detail']['by_city_status'].items()} if k!='cin' else '')

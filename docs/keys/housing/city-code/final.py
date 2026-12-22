@@ -29,6 +29,7 @@ for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
             if not has: A['address in the city building list, no violation record']+=1; continue
             if any(S[c][k] for k in near): A['two details: address and map location']+=1; keysA|={k for k in near if S[c][k]}; use.update(k for k in near if S[c][k])
             else: A['address only']+=1; keysB|=set(k for k in h['keys'] if S[c][k])
+        keysB-=keysA   # a city place already counted under two details is not counted again
         st=lambda ks:dict(sorted(sum((S[c][k] for k in ks),collections.Counter()).items(),key=lambda x:(-x[1],x[0])))
         O[f'{c}|{l}']=dict(hud_units_tested=x['total'],tied_with_city_record=A['two details: address and map location']+A['address only'],classes=dict(A),match_ways=x['ways'],
           two_detail=dict(city_places=len(keysA),records=sum(st(keysA).values()),by_city_status=st(keysA)),address_only=dict(city_places=len(keysB),records=sum(st(keysB).values()),by_city_status=st(keysB)),
@@ -36,4 +37,4 @@ for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
         if c=='nyc' and l!='assisted': O[f'{c}|{l}']['nycha_file']={'rows':sum(nb.values()),'rows_at_tied_building_ids':sum(nb[k] for h in x['hits'].values() for k in set(h['keys']))}
         print(c,l,x['total'],O[f'{c}|{l}']['classes'],'A',O[f'{c}|{l}']['two_detail']['records'],'B',O[f'{c}|{l}']['address_only']['records'],'shared',O[f'{c}|{l}']['city_places_shared_by_more_than_one_hud_unit'],O[f'{c}|{l}'].get('nycha_file',''))
 F={os.path.basename(f):dict(bytes=os.path.getsize(f),sha256=hashlib.sha256(open(f,'rb').read()).hexdigest()) for f in sorted(glob.glob('/tmp/cv/raw/*')) if 'meta' not in f and 'info' not in f}
-json.dump(dict(pulled='2026-12-22',inputs=F,counts=O),open('/tmp/cv/city_code_recount_v2_output.json','w'),indent=1,sort_keys=True)
+json.dump(dict(pulled='2026-12-22',inputs=F,counts=O),open('/tmp/cv/city_code_recount_v3_output.json','w'),indent=1,sort_keys=True)
