@@ -80,11 +80,11 @@
    },
    "hud_units_tested": 235,
    "match_ways": {
-    "inside a city range": 2,
+    "inside a city range": 6,
     "no street number": 1,
     "not in the July contracts file": 7,
     "outside city": 20,
-    "same address": 31,
+    "same address": 27,
     "street in file, number not": 153,
     "street not in file": 48
    },
@@ -116,10 +116,10 @@
    },
    "hud_units_tested": 349,
    "match_ways": {
-    "inside a city range": 3,
+    "inside a city range": 7,
     "no street number": 2,
     "outside city": 49,
-    "same address": 6,
+    "same address": 2,
     "street in file, number not": 158,
     "street not in file": 180
    },
@@ -441,10 +441,10 @@
    },
    "hud_units_tested": 570,
    "match_ways": {
-    "inside a city range": 64,
+    "inside a city range": 94,
     "no street number": 2,
     "not in the July contracts file": 12,
-    "same address": 435,
+    "same address": 405,
     "street in file, number not": 68,
     "street not in file": 1
    },
@@ -479,9 +479,9 @@
    },
    "hud_units_tested": 1804,
    "match_ways": {
-    "inside a city range": 357,
+    "inside a city range": 391,
     "no street number": 13,
-    "same address": 1231,
+    "same address": 1197,
     "street in file, number not": 195,
     "street not in file": 8
    },
@@ -520,10 +520,10 @@
    },
    "hud_units_tested": 172,
    "match_ways": {
-    "inside a city range": 17,
+    "inside a city range": 63,
     "no street number": 1,
     "not in the July contracts file": 2,
-    "same address": 116,
+    "same address": 70,
     "same address, direction only in the city file": 3,
     "street in file, number not": 30,
     "street not in file": 5
@@ -573,10 +573,10 @@
    },
    "hud_units_tested": 3102,
    "match_ways": {
-    "inside a city range": 61,
+    "inside a city range": 91,
     "no street number": 4,
     "not tied: direction and range would both be inferred": 1,
-    "same address": 778,
+    "same address": 748,
     "same address, direction only in the city file": 4,
     "street in file, number not": 1883,
     "street not in file": 371

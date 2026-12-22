@@ -94,16 +94,16 @@ def find(c,addr,zp):
     lo,hi,s=hud(c,addr)
     if not lo: return 'no street number',[]
     lo=int(lo); E=I[c].get(s,[]); ok=lambda z:(not z or z==zp)   # where the city prints a ZIP, HUD's must be present and equal
-    ex=[k for l,h,z,k in E if l==lo and ok(z)]
-    if ex: return 'same address',sorted(set(ex))
-    rg=[k for l,h,z,k in E if l<lo<=h and (l-lo)%2==0 and ok(z)]
+    ex=[k for l,h,z,k in E if l==lo==h and ok(z)]
+    if ex: return 'same address',sorted(set(ex)|{k for l,h,z,k in E if l==lo<h and ok(z)})   # a range that starts at this number prints the number itself
+    rg=[k for l,h,z,k in E if l<h and l<=lo<=h and (l-lo)%2==0 and ok(z)]
     if rg: return 'inside a city range',sorted(set(rg))
     if s.split()[0] not in DIRS:
         alt={}; fits=set()   # a direction fits when the number equals an entry or falls in a same-side range
         for d in DIRS:
-            k2=[k for l,h,z,k in I[c].get(d+' '+s,[]) if l==lo and ok(z)]
+            k2=[k for l,h,z,k in I[c].get(d+' '+s,[]) if l==lo==h and ok(z)]
             if k2: alt[d]=k2
-            if k2 or any(l<lo<=h and (l-lo)%2==0 and ok(z) for l,h,z,k in I[c].get(d+' '+s,[])): fits.add(d)
+            if k2 or any(l<h and l<=lo<=h and (l-lo)%2==0 and ok(z) for l,h,z,k in I[c].get(d+' '+s,[])): fits.add(d)
         if len(alt)==1 and len(fits)==1: return 'same address, direction only in the city file',sorted(set(next(iter(alt.values()))))
         if len(fits)==1: return 'not tied: direction and range would both be inferred',[]   # direction and range would both be inferred
         if len(fits)>1: return 'more than one direction fits',[]

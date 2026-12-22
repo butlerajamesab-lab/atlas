@@ -11,4 +11,7 @@ m.I.clear(); m.add('chi',12,None,'N MAIN ST','','n'); m.add('chi',10,20,'S MAIN 
 m.I.clear(); m.add('chi',12,None,'N MAIN ST','','n'); m.add('chi',11,21,'S MAIN ST','','s'); assert m.find('chi','12 MAIN ST','')[1]==['n'],'other side of the street'
 m.I.clear(); m.add('chi',12,None,'MAIN ST','','exact'); m.add('chi',10,20,'MAIN ST','','range'); assert m.find('chi','12 MAIN ST','')[1]==['exact'] and m.held('chi','12 MAIN ST','',['exact'])==['range'],'a range beside an exact address is held'
 m.I.clear(); m.add('chi',10,20,'N MAIN ST','','r'); assert m.find('chi','14 N MAIN ST','')[1]==['r'] and m.find('chi','14 MAIN ST','')==('not tied: direction and range would both be inferred',[])
+m.I.clear(); m.add('chi',10,20,'MAIN ST','','r1'); m.add('chi',8,18,'MAIN ST','','r2'); assert m.find('chi','10 MAIN ST','')==('inside a city range',['r1','r2']),'the first number of a range is not an exact address'
+m.I.clear(); m.add('chi',10,20,'N MAIN ST','','r'); assert m.find('chi','10 MAIN ST','')[1]==[],'direction plus range, first number'
+m.I.clear(); m.add('chi',12,None,'MAIN ST','','exact'); m.add('chi',12,20,'MAIN ST','','own range'); m.add('chi',10,20,'MAIN ST','','other'); assert m.find('chi','12 MAIN ST','')[1]==['exact','own range'] and m.held('chi','12 MAIN ST','',['exact','own range'])==['other']
 print(len(T)-len(bad),'of',len(T),'passed',bad); raise SystemExit(bool(bad))

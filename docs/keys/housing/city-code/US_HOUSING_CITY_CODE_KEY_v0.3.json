@@ -6,7 +6,7 @@
  "written_before_run": true,
  "recount": {
   "file": "city_code_recount_v3_output.json",
-  "sha256": "50fc979a867578f2532b427670b5186394cf58a8502a236f8761465c09ae7e72",
+  "sha256": "57fe87358c81cd0800562487e921b63c74c54c5fc979b98be10fcde93c91ffba",
   "scripts": [
    "pull.py",
    "pull_extra.py",
@@ -90,10 +90,10 @@
     },
     "hud_units_tested": 570,
     "match_ways": {
-     "inside a city range": 64,
+     "inside a city range": 94,
      "no street number": 2,
      "not in the July contracts file": 12,
-     "same address": 435,
+     "same address": 405,
      "street in file, number not": 68,
      "street not in file": 1
     },
@@ -128,9 +128,9 @@
     },
     "hud_units_tested": 1804,
     "match_ways": {
-     "inside a city range": 357,
+     "inside a city range": 391,
      "no street number": 13,
-     "same address": 1231,
+     "same address": 1197,
      "street in file, number not": 195,
      "street not in file": 8
     },
@@ -407,11 +407,11 @@
     },
     "hud_units_tested": 235,
     "match_ways": {
-     "inside a city range": 2,
+     "inside a city range": 6,
      "no street number": 1,
      "not in the July contracts file": 7,
      "outside city": 20,
-     "same address": 31,
+     "same address": 27,
      "street in file, number not": 153,
      "street not in file": 48
     },
@@ -443,10 +443,10 @@
     },
     "hud_units_tested": 349,
     "match_ways": {
-     "inside a city range": 3,
+     "inside a city range": 7,
      "no street number": 2,
      "outside city": 49,
-     "same address": 6,
+     "same address": 2,
      "street in file, number not": 158,
      "street not in file": 180
     },
@@ -489,10 +489,10 @@
     },
     "hud_units_tested": 172,
     "match_ways": {
-     "inside a city range": 17,
+     "inside a city range": 63,
      "no street number": 1,
      "not in the July contracts file": 2,
-     "same address": 116,
+     "same address": 70,
      "same address, direction only in the city file": 3,
      "street in file, number not": 30,
      "street not in file": 5
@@ -542,10 +542,10 @@
     },
     "hud_units_tested": 3102,
     "match_ways": {
-     "inside a city range": 61,
+     "inside a city range": 91,
      "no street number": 4,
      "not tied: direction and range would both be inferred": 1,
-     "same address": 778,
+     "same address": 748,
      "same address, direction only in the city file": 4,
      "street in file, number not": 1883,
      "street not in file": 371
@@ -804,7 +804,7 @@
   "direction": "A direction (N, S, E, W) that only the city prints is accepted only when exactly one direction fits the number and ZIP, and only for an exact number. When the direction and the range would both have to be inferred, the property is not tied; match_ways counts these.",
   "suffixes": "A letter or fraction after the number must be equal on both sides. A number with a suffix never matches a range.",
   "ranges": "A HUD number inside a city range (low to high) counts only with the same odd or even side of the street, and is reported apart.",
-  "held_ranges": "When the city lists the exact address, the exact entry is the tie. Another city entry whose range also covers the number is often a neighbouring building, so it is held: not tied, counted in held_ranges, and stated beside the counts.",
+  "held_ranges": "When the city lists the exact address, the exact entry is the tie, with any city range that starts at that same number. Another city entry whose range starts elsewhere and covers the number is often a neighbouring building, so it is held: not tied, counted in held_ranges, and stated beside the counts.",
   "no_fuzzy": "No similar-spelling match, and no nearest-building match.",
   "visibility": "DECIDED by Alexander, 2026-12-22 18:34 UTC, on the card \"Show city violations publicly when address and map location both match?\": \"Public, with a label\". L1 is public with its label. L2 stays admin only."
  },
