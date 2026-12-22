@@ -13,11 +13,14 @@ Exit 0 only when every item passes at every place. Needs poppler (pdftotext).
 import collections, csv, datetime, hashlib, html, io, json, multiprocessing, os, re, subprocess, sys
 
 csv.field_size_limit(1 << 30)
-KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.2.json', '2026-12-20'
+KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.4.json', '2026-12-20'
 sha_file = lambda p: hashlib.file_digest(open(p, 'rb'), 'sha256').hexdigest()
 tsv = lambda p: list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
 iso = lambda s: f'{s[6:]}-{s[:2]}-{s[3:5]}' if s else ''
 PAST = ('ADC', 'EXP')
+QW = 'the third quarter of fiscal 2026 (April to June 2026)'                # key v0.4, X23
+VISIT_COLS = ['ACTUAL_END_DATE', 'COMP_MONITOR_TYPE_DESC', 'STATE_EPA_FLAG', 'ACTIVITY_ID']
+ACTION_COLS = ['SETTLEMENT_ENTERED_DATE', 'ENF_TYPE_DESC', 'AGENCY', 'ENF_IDENTIFIER', 'ACTIVITY_ID', 'FED_PENALTY_ASSESSED_AMT', 'STATE_LOCAL_PENALTY_AMT']
 WATER_ORDERS = {'SDWA 1414G2 AO For Compliance (PWS)', 'SDWA 1414G3 AO For Penalties (PWS)', 'SDWA 1431 AO For Imm. Hazard'}
 
 
@@ -26,11 +29,16 @@ def annexes(kd):
     return [tsv(os.path.join(kd, f'US_EPA_WATER_annex_{x}_v0.1.tsv')) for x in ('epa_run_systems', 'orders', 'violations')]
 
 
+def newer(kd):
+    return [tsv(os.path.join(kd, f'US_EPA_WATER_annex_{x}_v0.4.tsv')) for x in ('major_permit_visits', 'formal_actions_after_end_date', 'community_systems_without_a_survey_in_five_years', 'surveys_at_systems_with_an_unaddressed_violation')]
+
+
 def one_file(job):
     name, src, kd = job
     runs, orders, vios = annexes(kd)
+    old = newer(kd)[2]
     path = os.path.join(src, name)
-    systems = {r['PWSID'] for r in runs} | {r['PWSID'] for r in vios}
+    systems = {r['PWSID'] for r in runs} | {r['PWSID'] for r in vios} | {r['PWSID'] for r in old}
     out = {'sha256': sha_file(path)}
     read = lambda: csv.DictReader(open(path, newline='', encoding='utf-8', errors='replace'))
     if name == 'ICIS_PERMITS.csv':
@@ -61,6 +69,17 @@ def one_file(job):
     elif name.startswith('CASE_'):
         nums = {r['case_number'] for r in orders}
         out['rows'] = [r for r in read() if (r.get('CASE_NUMBER') in nums if 'CASE_NUMBER' in r else True) and (name != 'CASE_MILESTONES.csv' or r['SUB_ACTIVITY_TYPE_DESC'] == 'Final Order Issued')]
+    elif name in ('NPDES_INSPECTIONS.csv', 'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv'):
+        cols, box = VISIT_COLS if name == 'NPDES_INSPECTIONS.csv' else ACTION_COLS, collections.defaultdict(list)
+        for r in read():
+            box[r['NPDES_ID']].append([r[c] for c in cols])
+        out['rows'] = dict(box)
+    elif name == 'SDWA_SITE_VISITS.csv':
+        box = collections.defaultdict(list)
+        for r in read():
+            if r['VISIT_REASON_CODE'] == 'SNSV' and r['PWSID'] in systems:
+                box[r['PWSID']].append(iso(r['VISIT_DATE']))
+        out['rows'] = {k: sorted(v) for k, v in box.items()}
     elif name == 'SDWA_REF_CODE_VALUES.csv':
         out['rows'] = [[r['VALUE_TYPE'], r['VALUE_CODE'], r['VALUE_DESCRIPTION']] for r in read()]
     elif name == 'SDWA_VIOLATIONS_ENFORCEMENT.csv':
@@ -79,7 +98,7 @@ def one_file(job):
     return name, out
 
 
-NEEDED = ['SDWA_VIOLATIONS_ENFORCEMENT.csv', 'ICIS_PERMITS.csv', 'ICIS_FACILITIES.csv', 'SDWA_SYSTEM_SEARCH.csv', 'SDWA_PUB_WATER_SYSTEMS.csv', 'SDWA_PN_VIOLATION_ASSOC.csv', 'SDWA_GEOGRAPHIC_AREAS.csv',
+NEEDED = ['SDWA_VIOLATIONS_ENFORCEMENT.csv', 'NPDES_INSPECTIONS.csv', 'SDWA_SITE_VISITS.csv', 'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv', 'ICIS_PERMITS.csv', 'ICIS_FACILITIES.csv', 'SDWA_SYSTEM_SEARCH.csv', 'SDWA_PUB_WATER_SYSTEMS.csv', 'SDWA_PN_VIOLATION_ASSOC.csv', 'SDWA_GEOGRAPHIC_AREAS.csv',
           'CASE_ENFORCEMENTS.csv', 'CASE_FACILITIES.csv', 'CASE_ENFORCEMENT_TYPE.csv', 'CASE_MILESTONES.csv', 'SDWA_REF_CODE_VALUES.csv']
 
 
@@ -90,7 +109,8 @@ def facts(src, kd, out):
     bad = [x for x in NEEDED if F[x]['sha256'] != pinned[x]]
     if bad:
         raise SystemExit(f'not the pinned EPA files: {bad}')
-    F['ICIS_FACILITIES.csv']['rows'] = {p: r for p, r in F['ICIS_FACILITIES.csv']['rows'].items() if p in F['ICIS_PERMITS.csv']['rows']}
+    for x in ('ICIS_FACILITIES.csv', 'NPDES_INSPECTIONS.csv', 'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv'):
+        F[x]['rows'] = {p: r for p, r in F[x]['rows'].items() if p in F['ICIS_PERMITS.csv']['rows']}
     acts = {r['ACTIVITY_ID'] for r in F['CASE_ENFORCEMENTS.csv']['rows']}
     for x in ('CASE_FACILITIES.csv', 'CASE_ENFORCEMENT_TYPE.csv', 'CASE_MILESTONES.csv'):
         F[x]['rows'] = [r for r in F[x]['rows'] if r['ACTIVITY_ID'] in acts]
@@ -109,7 +129,8 @@ ALLOWED = {
     'epa_icis_npdes_permit_facility': {'NPDES_ID', 'FACILITY_UIN', 'FACILITY_TYPE_CODE', 'FACILITY_NAME', 'CITY', 'COUNTY_CODE', 'STATE_CODE'},
     'epa_sdwis_public_water_system': {'PWSID', 'PWS_NAME', 'PRIMACY_AGENCY_CODE', 'PRIMACY_TYPE', 'EPA_REGION', 'PWS_ACTIVITY_CODE', 'PWS_TYPE_CODE', 'OWNER_TYPE_CODE', 'POPULATION_SERVED_COUNT', 'SERVICE_CONNECTIONS_COUNT', 'GW_SW_CODE',
                                       'PRIMARY_SOURCE_CODE', 'IS_SCHOOL_OR_DAYCARE_IND', 'ORG_NAME', 'ADMIN_NAME', 'FIRST_REPORTED_DATE', 'LAST_REPORTED_DATE'}}
-OWN_STREAMS = {'epa_sdwis_areas_served', 'epa_sdwis_health_based_violation_open_status', 'epa_federal_drinking_water_order', 'epa_icis_npdes_permit_counts_by_issuer', 'epa_npdes_backlog_report_fy2025', 'epa_sdwis_health_based_violation_counts_by_status'}
+OWN_STREAMS = {'epa_sdwis_areas_served', 'epa_sdwis_health_based_violation_open_status', 'epa_federal_drinking_water_order', 'epa_icis_npdes_permit_counts_by_issuer', 'epa_npdes_backlog_report_fy2025', 'epa_sdwis_health_based_violation_counts_by_status',
+               'epa_icis_npdes_permit_visits', 'epa_icis_npdes_permit_formal_actions', 'epa_sdwis_complete_sanitary_surveys', 'epa_sdwis_complete_sanitary_survey_counts'}
 PERMIT_LAW, BOTH_WORDS = ['Q01', 'Q02'], ['Q05']
 MUST_NOT = [   # trap, pattern, looked for in the sentences between the tables with quotations removed (names in EPA's files are not prose)
     ('X01', r'\b(illegal(ly)?|unlawful(ly)?|unpermitted|without a (valid )?permit|in violation of (its|their) permit)\b'), ('X01', r'\b(continued|continuing) or expired permits are\b|\bstill in force\b(?<!not, still in force)'),
@@ -117,15 +138,28 @@ MUST_NOT = [   # trap, pattern, looked for in the sentences between the tables w
     ('X06', r'\b(since (october )?2025|has (risen|fallen|grown|dropped)|(increase|decrease|improvement|decline)[sd]? (of|from|since|in)|up from|down from)\b'), ('X07', r'\b(ignored|unenforced|not enforced|neglected|failed to (act|enforce)|did nothing|no action was taken|took no action)\b'),
     ('X07', r'\barchived\b[^.|]{0,60}\b(means|were|was|are|is) (resolved|fixed|closed)\b'), ('X08', r'\border(s)? (that )?(cover(s|ed)?|answer(s|ed)?|resolve[sd]?|address(es|ed)?) (the|this|these|those|that|a) (listed )?violation'),
     ('X08', r'\b(did not|does not|do not|failed to) (cover|resolve|answer) (the|this|these|those|any) (listed )?violation'), ('X10', r'\b(residents|people|households|families|consumers) (are |were |was )?(affected|harmed|exposed|served by (these|the) violations|at stake)\b'),
-    ('X10', r'\bresidents\b'), ('X04', r'\bepa (says|states|lists) (that )?(these|they|those) (systems )?(are|serve|as serving) in\b')]
+    ('X10', r'\bresidents\b'), ('X04', r'\bepa (says|states|lists) (that )?(these|they|those) (systems )?(are|serve|as serving) in\b'),
+    ('X14', r"\b(uninspected|unsurveyed|(not|never|nor|isn't|wasn't) (been )?(inspected|visited|surveyed)|overdue|late|missed|neglect(ed)?|nobody (went|came)|past (its|their) own limit)\b"),
+    ('X15', r'\bpenalt(y|ies)\b[^.|]{0,60}\b(together|combined|in all|altogether)\b'), ('X17', r'\b(VISIT_COMMENTS|SECURITY_EVAL_CODE)\b'),
+    ('X19', r'\b(caused by|prompted by|in response to|triggered by|as a result of|because of the (end date|violation)|settled)\b'), ('X20', r'\bmajor permits (in all|together|combined)\b'),
+    ('X21', r'\bcorrected to\b'), ('X23', r"\bthird quarter\b(?! of fiscal 2026 \(April to June 2026\)| of EPA's fiscal year 2026, April to June 2026)")]
 OK_SENTENCES = [   # sentences that name a trap in order to rule it out
     'neither is said to mean that a permit is, or is not, still in force', 'nothing here says either one means a permit is, or is not, still in force', 'nothing here says that an order covers, or does not cover, a violation listed',
-    'any statement that a state-issued permit past its end date is, or is not, still in force']
+    'any statement that a state-issued permit past its end date is, or is not, still in force',
+    'any statement about a permit holder or an agency being late', "a blank in epa's file is not proof that nobody went", "a blank in epa's file does not show that nobody went", 'any statement that nobody went to a facility or surveyed a system', 'not that nobody went', 'no system is said to be past its own limit',
+    'nothing here says that one was caused by an end date or a violation, or that it settled one', 'federal and state amounts are never added together', 'federal and state amounts are not added together']
 
 
 def whole_years(e):
     a, b_ = datetime.date.fromisoformat(AS_OF), datetime.date.fromisoformat(e)
     return a.year - b_.year - ((b_.month, b_.day) > (a.month, a.day))
+
+
+back = lambda y, frm=AS_OF: f'{int(frm[:4]) - y}{frm[4:]}'
+QEND = '2026-06-30'
+usable = lambda d: iso(d) if d and iso(d) >= '1972-10-18' else ''          # key v0.4, X21: other dates are kept as printed and placed in no window
+yn = lambda v: 'yes' if v else 'no'
+usd = lambda v: '(blank)' if v == '' else f'${float(v):,.2f}'.replace('.00', '')
 
 
 def ints(v):
@@ -156,7 +190,7 @@ class Place:
 
     def run(self):
         try:
-            self.load(); self.seal(); self.totals(); self.records(); self.findings(); self.printed(); self.prose(); self.page()
+            self.load(); self.seal(); self.totals(); self.records(); self.findings(); self.must_say(); self.printed(); self.prose(); self.page()
         except Exception as e:                                          # a stop is a failure with its own name, never a silent pass
             self.put('the checker finished', False, f'{type(e).__name__}: {e}')
         else:
@@ -177,6 +211,12 @@ class Place:
         self.runs = {r['PWSID']: r for r in S['runs'] if r['jurisdiction'] == pl}
         self.vio = {(r['PWSID'], r['VIOLATION_ID']): r for r in S['vios'] if r['jurisdiction'] == pl}
         self.ords = {(r['PWSID'], r['case_number']): r for r in S['orders'] if r['jurisdiction'] == pl}
+        self.seen = {p: [v for v in S['visits'].get(p, []) if not v[1].endswith('(IU)')] for p in self.per}           # a visit to an industrial user is not one to the permit holder
+        self.last = {p: max((usable(v[0]) for v in vs), default='') for p, vs in self.seen.items()}
+        self.end = {p: iso(r['EXPIRATION_DATE']) for p, r in self.per.items()}
+        self.acts = {p: S['actions'].get(p, []) for p in self.per}
+        self.since = {p: [a for a in self.acts[p] if a[0] and iso(a[0]) > self.end[p]] if self.per[p]['PERMIT_STATUS_CODE'] in PAST else [] for p in self.per}
+        self.maj, self.after, self.old, self.open = ([r for r in S['newer'][i] if r['jurisdiction'] == pl] for i in range(4))
         self.the = {'DC': 'the District of Columbia', 'MP': 'the Northern Mariana Islands', 'VI': 'the Virgin Islands', 'NN': 'the Navajo Nation'}.get(pl, self.K['name'])
         self.epa_runs = self.K['drinking_water_run_by'].startswith('EPA')
         self.section = {}
@@ -193,14 +233,14 @@ class Place:
         if self.replay:
             self.put('replay: a second build is byte-identical', open(os.path.join(self.replay, 'SHA256SUMS'), 'rb').read() == sums, '')
         fs = self.man['extract']['files']
-        self.put("sources: every cut names EPA's pinned file by sha256", len(fs) == 11 and all(v['from_sha256'] == self.S['national'][v['from']] for v in fs.values()), '')
+        self.put("sources: every cut names EPA's pinned file by sha256", len(fs) == 14 and all(v['from_sha256'] == self.S['national'][v['from']] for v in fs.values()), '')
         ids = {d['doc_id'] for d in self.docs}
         self.put('sources: the cuts, code lists, law and EPA pages are the ones carried', all(v['sha256'] in ids for v in fs.values()) and all(self.S['national'][x] in ids for x in ('SDWA_REF_CODE_VALUES.csv', 'SDWA_REF_ANSI_AREAS.csv'))
                  and all(self.S['pins'][s] in ids for s in {q['source'] for q in self.S['key']['quotes']} | {'ref/npdes-state-individual-permit-backlog_0.pdf', 'ref/npdes-epa-existing-individual-permit-backlog.pdf'}), '')
 
     def totals(self):
         T = {t['id']: t['value'] for t in self.man['totals']}
-        self.same('totals: only the five the key has', sorted(T), sorted(list(self.X) + ['epa_report']))
+        self.same('totals: only the ones the key has', sorted(T), sorted(list(self.X) + ['epa_report']))
         for k, v in self.X.items():
             got = T.get(k, {})
             self.put(f'totals: {k} equals the key, field by field', got == v, ', '.join(f for f in set(v) | set(got) if got.get(f, '?') != v.get(f, '?'))[:200])
@@ -213,7 +253,7 @@ class Place:
         S, by = self.S, self.by
         self.put('records: no kind of record the key does not call for', not set(by) - set(ALLOWED) - OWN_STREAMS, set(by) - set(ALLOWED) - OWN_STREAMS)
         for st, ident, truth, what in (('epa_icis_npdes_individual_permit', 'EXTERNAL_PERMIT_NMBR', self.per, 'permit'), ('epa_icis_npdes_permit_facility', 'NPDES_ID', {p: S['facilities'][p] for p in self.per}, 'permit facility'),
-                                       ('epa_sdwis_public_water_system', 'PWSID', {p: S['systems'][p] for p in set(self.runs) | {k[0] for k in self.vio}}, 'water system')):
+                                       ('epa_sdwis_public_water_system', 'PWSID', {p: S['systems'][p] for p in set(self.runs) | {k[0] for k in self.vio} | {r['PWSID'] for r in self.old if r['group'] == 'own_program'}}, 'water system')):
             got = [r['fields'][ident] for r in by[st]]
             self.put(f"records: one {what} record for each in EPA's file, no more and no fewer", sorted(got) == sorted(truth), f'{len(got)} held, {len(truth)} expected')
             bad = [r['fields'][ident] for r in by[st] if set(r['fields']) != ALLOWED[st] or any(truth.get(r['fields'][ident], {}).get(c) != v for c, v in r['fields'].items())]
@@ -263,6 +303,35 @@ class Place:
         rep = {k: v for k, v in (('ST6', self.K['epa_report_2025_10_01']['state_issued']), ('EP6', self.K['epa_report_2025_10_01']['epa_issued'])) if v}
         self.same("records: EPA's report lines", {r['entity_id'][-3:]: [int(r['fields'][x].replace(',', '')) for x in ('Universe', 'Backlogged')] for r in by['epa_npdes_backlog_report_fy2025']}, rep)
         self.report_lines = rep
+        # visits, actions, surveys: against EPA's rows
+        lab = {'v': 'Visits (' + ', '.join(VISIT_COLS) + ')', 'a': 'Formal Enforcement Actions (' + ', '.join(ACTION_COLS) + ')'}
+        past = {p for p, r in self.per.items() if r['PERMIT_STATUS_CODE'] in PAST}
+        bad, got = [], []
+        for r in by['epa_icis_npdes_permit_visits']:
+            f = r['fields']; p = f['NPDES_ID']; got.append(p); rows = S['visits'].get(p, [])
+            want = {'NPDES_ID': p, 'As Of': AS_OF, 'Latest Visit': self.last.get(p) or ("no usable date in EPA's file" if self.seen.get(p) else "none recorded in EPA's file"), 'Rows For Visits To Industrial Users (Left Out Of Every Count)': str(sum(v[1].endswith('(IU)') for v in rows))}
+            if p in past: want['Visit Recorded After The End Date'] = yn(self.last[p] > self.end[p])
+            if {k: v for k, v in f.items() if k != lab['v']} != want or sorted(f.get(lab['v'], [])) != sorted(rows): bad.append(p)
+        self.put('records: one record of visits for each permit', sorted(got) == sorted(self.per), f'{len(got)} held, {len(self.per)} expected')
+        self.put("records: each record of visits holds EPA's rows, every one, and the latest usable date", not bad, bad[:3])
+        bad, got = [], []
+        for r in by['epa_icis_npdes_permit_formal_actions']:
+            f = r['fields']; p = f['NPDES_ID']; got.append(p)
+            want = {'NPDES_ID': p, 'As Of': AS_OF, **({'Formal Action Recorded After The End Date': yn(self.since[p])} if p in past else {})}
+            if {k: v for k, v in f.items() if k != lab['a']} != want or sorted(f.get(lab['a'], [])) != sorted(S['actions'].get(p, [])): bad.append(p)
+        want = past | {p for p in self.per if self.acts[p]}
+        self.put('records: one record of formal actions for each permit past its end date or with an action', sorted(got) == sorted(want), f'{len(got)} held, {len(want)} expected')
+        self.put("records: each record of formal actions holds EPA's rows, every one", not bad, bad[:3])
+        want = {p for p, r in self.runs.items() if S['systems'][p]['PWS_ACTIVITY_CODE'] == 'A'} | {r['PWSID'] for r in self.old if r['group'] == 'own_program'} | {r['PWSID'] for r in self.open if r['group'] == 'own_program'}
+        bad, got = [], []
+        for r in by['epa_sdwis_complete_sanitary_surveys']:
+            f = r['fields']; p = f['PWSID']; got.append(p); ds = S['surveys'].get(p, [])
+            if f != {'PWSID': p, 'PWS_TYPE_CODE': S['systems'][p]['PWS_TYPE_CODE'], 'SUBMISSIONYEARQUARTER': '2026Q3', 'Complete Sanitary Surveys (VISIT_DATE)': ds, 'Latest Complete Sanitary Survey': ds[-1] if ds else "none recorded in EPA's file"}: bad.append(p)
+        self.put('records: one record of surveys for each system the key lists for one', sorted(got) == sorted(want), f'{len(got)} held, {len(want)} expected')
+        self.put("records: each record of surveys holds EPA's dates, every one, and nothing about what was found", not bad, bad[:3])
+        want = {(g, t): [str(x[t][k]) for k in ('systems', 'in_three_years', 'in_five_years', 'latest_is_older_than_five_years', 'none_recorded', 'only_surveys_without_a_date')] for g, x in self.X['sanitary_surveys'].items() if self.X[g]['systems'] for t in ('CWS', 'NTNCWS', 'TNCWS')}
+        self.same('records: the survey counts by group and type', {(r['entity_id'].rsplit(':', 1)[1], r['fields']['PWS_TYPE_CODE']): [r['fields'].get(k) for k in ('Active Systems', 'Complete Survey Dated 2023-06-30 Or Later', 'Complete Survey Dated 2021-06-30 Or Later', 'Latest Survey Is Older', 'None Recorded', 'Only Surveys Without A Date')]
+                                                                 for r in by['epa_sdwis_complete_sanitary_survey_counts']}, want)
 
     def first(self, p):
         return min(r['period_begin'] for k, r in self.vio.items() if k[0] == p and r['status'] == 'Unaddressed')
@@ -273,7 +342,8 @@ class Place:
         arch = o['active_health_based_by_status'].get('Archived', 0)
         fo = {g: X[g]['federal_orders'] for g in ('own_program', 'epa_listed', 'epa_tied')}
         pairs = sum(x['system_and_order_pairs'] for x in fo.values())
-        due = {'F01': P['continued'], 'F02': E['permits'], 'F03': len(self.report_lines), 'F04': o['unaddressed']['violations'], 'F05': o['addressed']['violations'], 'F06': arch, 'F07': l['systems'], 'F08': t['systems'], 'F09': pairs}
+        due = {'F01': P['continued'], 'F02': E['permits'], 'F03': len(self.report_lines), 'F04': o['unaddressed']['violations'], 'F05': o['addressed']['violations'], 'F06': arch, 'F07': l['systems'], 'F08': t['systems'], 'F09': pairs,
+               'F10': X['visits']['majors']['permits'] + X['visits']['majors_marked_expired']['permits'], 'F11': P['continued'] + E['permits'], 'F12': X['sanitary_surveys']['own_program']['CWS']['systems']}
         FK = {f['key_item']: f for f in self.F}
         self.same('findings: exactly the ones the counts call for', sorted(FK), sorted(k for k, v in due.items() if v))
         if len(FK) != len(self.F):
@@ -286,24 +356,32 @@ class Place:
         rule = lambda g, s: [d for c, d in sorted(X[g][s]['by_rule_code'].items())]
         apart = self.K['state_issued_records_differ_from_epa_report']
         u, a = o['unaddressed'], o['addressed']
-        titles = {'F01': [P['continued']], 'F02': [E['permits']], 'F03': [], 'F04': [u['violations'], u['systems']], 'F05': [a['violations'], a['every_formal_action_dated_before_period_began']], 'F06': [arch], 'F07': [l['systems']], 'F08': [t['systems']], 'F09': [sys_o]}
-        must = {'F01': 'marked Administratively Continued', 'F02': 'marked Expired', 'F03': "EPA's own report, dated 2025-10-01, beside the file", 'F04': 'marked Unaddressed at', 'F05': 'by orders dated before the period began', 'F06': 'marked Archived',
+        M, by_i, AE, Y = X['visits']['majors'], X['visits']['majors_by_issuer_code'], X['after_the_end_date'], X['sanitary_surveys']
+        c5 = Y['own_program']['CWS']; not5 = c5['systems'] - c5['in_five_years']; rest = [Y['own_program'][t_] for t_ in ('NTNCWS', 'TNCWS')]; fresh = Y['own_program']['community_none_recorded_first_reported_in_three_years']
+        titles = {'F10': [M['visited_in_last_year'], M['permits']], 'F11': [x for x in (P['continued'], E['permits']) if x], 'F12': [not5, c5['systems']] if not5 else [c5['systems']], 'F01': [P['continued']], 'F02': [E['permits']], 'F03': [], 'F04': [u['violations'], u['systems']], 'F05': [a['violations'], a['every_formal_action_dated_before_period_began']], 'F06': [arch], 'F07': [l['systems']], 'F08': [t['systems']], 'F09': [sys_o]}
+        must = {'F10': "EPA's file records a visit in the last year at", 'F11': "What EPA's file shows after the end date of the", 'F12': "EPA's file records no complete sanitary survey in the last five years at" if not5 else "EPA's file records a complete sanitary survey in the last five years at every one of the", 'F01': 'marked Administratively Continued', 'F02': 'marked Expired', 'F03': "EPA's own report, dated 2025-10-01, beside the file", 'F04': 'marked Unaddressed at', 'F05': 'by orders dated before the period began', 'F06': 'marked Archived',
                 'F07': f'EPA runs directly and lists as serving {self.the}', 'F08': f'the file does not list as serving {self.the}', 'F09': 'Federal orders at'}
 
         def group(g):
             u, a = X[g]['unaddressed'], X[g]['addressed']
-            return ([u['systems'], u['violations'], *rule(g, 'unaddressed'), u['with_any_linked_enforcement'], u['with_formal_enforcement'], u['with_linked_public_notice_violation']] if u['violations'] else []) + ([a['violations'], a['systems']] if a['violations'] else [])
+            return ([u['systems'], u['violations'], *rule(g, 'unaddressed'), u['with_any_linked_enforcement'], u['with_formal_enforcement'], u['with_linked_public_notice_violation'], Y[g]['of_those_surveyed_since_the_first_listed_violation_began'], Y[g]['systems_with_an_unaddressed_violation']] if u['violations'] else []) + ([a['violations'], a['systems']] if a['violations'] else [])
         file_all, late = P['effective_continued_and_expired_by_issuer_code'], P['continued_or_expired_more_than_180_days_by_issuer_code']
         f3 = [2025] + [x for c in ('ST6', 'EP6') if c in self.report_lines for x in (self.report_lines[c][1], self.report_lines[c][0], file_all.get(c, 0), late.get(c, 0), 180)] + ([self.report_lines['ST6'][0], file_all.get('ST6', 0)] if apart else [])
         says = {'F01': [P['continued'], P['in_force']] + ([] if apart else [P['continued_share_pct']]) + [P['five_years_or_more'], P['continued_by_years_past_end_date']['over_10'], *iss(P['continued_by_issuer_code']), P['continued_majors']],
                 'F02': [E['permits'], E['five_years_or_more'], E['by_years_past_end_date']['over_10'], *iss(E['by_issuer_code']), E['majors']], 'F03': f3,
-                'F04': [2026, u['violations'], u['systems'], *rule('own_program', 'unaddressed'), u['with_any_linked_enforcement'], u['with_formal_enforcement'], u['with_linked_public_notice_violation']],
+                'F04': [u['violations'], u['systems'], *rule('own_program', 'unaddressed'), u['with_any_linked_enforcement'], u['with_formal_enforcement'], u['with_linked_public_notice_violation'], Y['own_program']['of_those_surveyed_since_the_first_listed_violation_began'], Y['own_program']['systems_with_an_unaddressed_violation']],
                 'F05': [a['violations'], a['systems'], *rule('own_program', 'addressed'), a['every_formal_action_dated_before_period_began'], a['violations']], 'F06': [arch] + [o['active_health_based_by_status'].get(s, 0) for s in ('Resolved', 'Addressed', 'Unaddressed')],
-                'F07': [l['systems'], 2026, l['active'], *group('epa_listed')], 'F08': [t['systems'], 2026, *(t.get('by_basis') or {}).values(), t['active'], *group('epa_tied')],
-                'F09': [n_ord, sys_o, checked, pairs, before, pairs - before]}
+                'F07': [l['systems'], l['active'], *group('epa_listed')], 'F08': [t['systems'], *(t.get('by_basis') or {}).values(), t['active'], *group('epa_tied')],
+                'F09': [n_ord, sys_o, checked, pairs, before, pairs - before],
+                'F10': [M['visited_in_last_year'], M['permits'], M['visited_in_last_2_years'], M['visited_in_last_5_years'], *(v for x in by_i.values() if x['permits'] for v in (x['visited_in_last_year'], x['permits'], x['visited_in_last_2_years'])), M['no_visit_recorded']]
+                       + [M['only_visits_without_a_usable_date']] * bool(M['only_visits_without_a_usable_date']),
+                'F11': [v for x in (AE['continued'], AE['marked_expired']) if x['permits'] for v in [x['permits'], x['visited_since_end_date'], x['with_a_formal_action_since_end_date'], x['of_those_also_visited_since'], x['with_neither']]
+                        + [x['with_neither_but_an_action_without_a_date']] * bool(x['with_neither_but_an_action_without_a_date']) + ([x['not_visited_since_end_date'], x['not_visited_and_under_one_year_past'], x['not_visited_and_five_years_or_more_past']] if x['not_visited_since_end_date'] else [])],
+                'F12': [c5['in_five_years'], c5['systems'], c5['in_three_years']] + ([not5, c5['latest_is_older_than_five_years'], c5['none_recorded']] + [fresh] * bool(fresh) if not5 else []) + [sum(x['systems'] for x in rest), sum(x['in_five_years'] for x in rest)]}
         rules = sorted(S['words']['RULE_CODE'].values(), key=len, reverse=True)
 
         def nums(s):
+            s = s.replace(QW, ' ')
             for w in rules:
                 s = s.replace('under the ' + w, 'under it')
             s = re.sub(r'EPA Regions? \d+(?:, \d+)*(?: and \d+)?', 'EPA', s)
@@ -322,12 +400,12 @@ class Place:
             if 'ST6' in ps_by: out.append(f"{self.the}'s permitting authority for the {n(ps_by['ST6'])} state-issued")
             if 'EP6' in ps_by: out.append(f"EPA Region {self.region()} for the {n(ps_by['EP6'])} EPA-issued")
             return out
-        for k, d in (('F01', P['continued_by_issuer_code']), ('F02', E['by_issuer_code'])):
+        for k, d in (('F01', P['continued_by_issuer_code']), ('F02', E['by_issuer_code']), ('F10', {c: x['permits'] for c, x in by_i.items() if x['permits']}), ('F11', dict(collections.Counter(P['continued_by_issuer_code']) + collections.Counter(E['by_issuer_code'])))):
             if k in FK:
                 dh = FK[k]['duty_holder']
                 self.put(f'{k}: the duty-holder is the issuer in the permit record', all(x in dh for x in duty(d)) and ('permitting authority' in dh) == ('ST6' in d) and ('EPA Region' in dh) == ('EP6' in d), dh)
         who = f'EPA Region {self.region()}' if self.epa_runs else f"{self.the}'s drinking water program"
-        for k in ('F04', 'F05', 'F06'):
+        for k in ('F04', 'F05', 'F06', 'F12'):
             if k in FK:
                 self.put(f'{k}: the duty-holder is the one EPA names', FK[k]['duty_holder'].split(';')[0] == who, FK[k]['duty_holder'])
         for k, g in (('F07', 'epa_listed'), ('F08', 'epa_tied')):
@@ -343,30 +421,98 @@ class Place:
             want = sorted(v for v, r in self.vio.items() if r['group'] == g and r['status'] in sts)
             self.put(f'{k}: its violation records are exactly that group\'s', have(k, 'epa_sdwis_health_based_violation_open_status', 'PWSID', 'VIOLATION_ID') == want, len(want))
         self.put('F09: its records are exactly the orders in the key\'s list', have('F09', 'epa_federal_drinking_water_order', 'PWSID', 'CASE_NUMBER') == sorted(self.ords), len(self.ords))
+        maj = sorted((r['permit'],) for r in self.maj if r['status'] != 'EXP'); past = sorted((p,) for p, r in self.per.items() if r['PERMIT_STATUS_CODE'] in PAST)
+        visits, actions = 'epa_icis_npdes_permit_visits', 'epa_icis_npdes_permit_formal_actions'
+        self.put('F10: its records are exactly the major permits in force, each with its visits', have('F10', visits, 'NPDES_ID') == maj == have('F10', 'epa_icis_npdes_individual_permit', 'EXTERNAL_PERMIT_NMBR'), len(maj))
+        self.put('F11: its records are exactly the permits past their end date, each with its visits and its actions', 'F11' not in FK or have('F11', visits, 'NPDES_ID') == past == have('F11', actions, 'NPDES_ID') == have('F11', 'epa_icis_npdes_individual_permit', 'EXTERNAL_PERMIT_NMBR'), len(past))
+        want = sorted((r['PWSID'],) for r in self.old if r['group'] == 'own_program')
+        self.put("F12: its records are exactly the systems in the key's list", have('F12', 'epa_sdwis_complete_sanitary_surveys', 'PWSID') == want == have('F12', 'epa_sdwis_public_water_system', 'PWSID') and (bool(want) or len(have('F12', 'epa_sdwis_complete_sanitary_survey_counts', 'PWS_TYPE_CODE')) == 3), len(want))
         # quotes
         Q = {q['id']: q for q in S['key']['quotes']}
         text = {q['quote_id']: flat(q['quote_text']).translate(PLAIN) for q in self.Q}
         isin = lambda kid, f: flat(Q[kid]['text']).translate(PLAIN) in {text.get(x) for x in f['law_quote_ids'] + f['definition_quote_ids']}
         cont = P['continued_by_issuer_code']
         need = {'F01': ['Q01', 'Q02', 'Q05'] + ['Q03'] * ('EP6' in cont) + ['Q04'] * bool(set(cont) - {'EP6'}), 'F02': ['Q01', 'Q02', 'Q05', 'Q06'], 'F03': ['Q07', 'Q08'], 'F04': ['Q11', 'Q17' if self.epa_runs else 'Q16'], 'F05': ['Q12', 'Q17' if self.epa_runs else 'Q16'],
-                'F06': ['Q13'], 'F07': ['Q14', 'Q17', 'Q10'], 'F08': ['Q14', 'Q15', 'Q17', 'Q10'], 'F09': []}
+                'F06': ['Q13'], 'F07': ['Q14', 'Q17', 'Q10'], 'F08': ['Q14', 'Q15', 'Q17', 'Q10'], 'F09': [],
+                'F10': ['Q27', 'Q29', 'Q20', 'Q21'], 'F11': ['Q27', 'Q28'] + ['Q31'] * any(self.since.values()), 'F12': ['Q26', 'Q32']}
+        yearly, limits = self.K['yearly_visit_rule_applies_to'] == 'state-issued permits', self.K['survey_interval_rule_applies']
+        if yearly: need['F10'] += ['Q18', 'Q19']
+        if limits: need['F12'] += ['Q22', 'Q23', 'Q24', 'Q25']
         if self.epa_runs or self.pl == 'NN':
             for k in ('F04', 'F05', 'F06'): need[k].append('Q10')
         if self.K['state_permit_program_authorized'] and 'EP6' in file_all:
             for k in ('F01', 'F02'): need[k].append('Q09')
         never = {'F01': ([] if 'EP6' in cont else ['Q03']) + ([] if set(cont) - {'EP6'} else ['Q04']), 'F04': ['Q16'] if self.epa_runs else ['Q17'], 'F05': ['Q16'] if self.epa_runs else ['Q17']}
+        never.update({'F10': [] if yearly else ['Q18', 'Q19'], 'F12': [] if limits else ['Q22', 'Q23', 'Q24', 'Q25']})
         for k, f in sorted(FK.items()):
             sec = flat(self.section.get(f['title'], '')).translate(PLAIN)
-            miss = [q for q in need.get(k, []) if not isin(q, f) or f'"{flat(Q[q]["text"]).translate(PLAIN)}"' not in sec or (q in ('Q01', 'Q02', 'Q03', 'Q04', 'Q16', 'Q17') and Q[q]['cite'] not in sec)]
+            miss = [q for q in need.get(k, []) if not isin(q, f) or f'"{flat(Q[q]["text"]).translate(PLAIN)}"' not in sec or (q in ('Q01', 'Q02', 'Q03', 'Q04', 'Q16', 'Q17', 'Q18', 'Q19', 'Q22', 'Q23', 'Q24', 'Q25') and Q[q]['cite'] not in sec)]
             self.put(f'{k}: the law and EPA words it needs are quoted, cited and printed', not miss, miss)
             extra = [q for q in never.get(k, []) if isin(q, f)]
             self.put(f'{k}: no law is quoted that does not fit its duty-holder', not extra, extra)
+        for q in ('Q18', 'Q22'):
+            if q in ([] if yearly else ['Q18']) + ([] if limits else ['Q22']):
+                self.put(f'trap X22: the rule for states ({q}) is quoted nowhere, because EPA does this work here', flat(Q[q]['text']).translate(PLAIN) not in set(text.values()), '')
+        notes = [flat(x).translate(PLAIN) for x in self.K['epa_known_data_problems']['quotes']]
+        self.put("quotes: EPA's own note on this place's data is printed with F10 and F11", all(f'"{x}"' in flat(self.section.get(FK[k]['title'], '')).translate(PLAIN) for x in notes for k in ('F10', 'F11') if k in FK), notes[:1])
+        about = self.K['epa_known_data_problems']['about']
+        self.put('report 01: says what EPA prints about data problems here', ('has a note on this place' if notes else f'has an entry for this place, about {about}.' if about else 'has no entry for this place') in self.rep['01-record.md'], '')
+        self.put('quotes: the ones every packet carries', all(flat(Q[q]['text']).translate(PLAIN) in set(text.values()) for q in ('Q26', 'Q30', 'Q31', 'Q32')), '')
         self.put('quotes: every key sentence used is word for word in the pinned source', all(flat(q['text']).translate(PLAIN) in S['pintext'][q['source']] for q in Q.values()), '')
         summ = {flat(no_mail(c['ENF_SUMMARY_TEXT'])) for c in S['cases'].values()}
         bad = [q['quote_text'][:60] for q in self.Q if flat(q['quote_text']) not in summ and not any(flat(q['quote_text']).translate(PLAIN) in t_ for t_ in S['pintext'].values())]
         self.put("quotes: every quotation in the bundle is in a pinned source or is EPA's case summary, whole", not bad, bad[:2])
-        self.same('gaps: the eight, in the key\'s words', sorted(g['required_item'] for g in self.G), sorted(g['gap'] for g in S['key']['gaps_every_packet_names']))
+        self.same('gaps: the twelve, in the key\'s words', sorted(g['required_item'] for g in self.G), sorted(g['gap'] for g in S['key']['gaps_every_packet_names']))
         self.put('gaps: each says why it matters and what it holds back, and is printed', all(g['blocks'] and g['why_required'] and g['required_item'] in self.rep['03-gaps-and-conflicts.md'] and g['required_item'] in self.rep['00-synopsis.md'] for g in self.G), '')
+
+    def must_say(self):
+        FK = {f['key_item']: f for f in self.F}; sec = lambda k: self.section.get(FK[k]['title'], '').lower()
+        said = {'F10': ["a blank in epa's file does not show that nobody went", 'any type epa\'s file records except visits to industrial users; whether it was a comprehensive inspection is not tested'],
+                'F11': ["a blank in epa's file does not show that nobody went", 'shows that someone came back to the facility; it does not show that the renewal moved, or that the action was about the end date', 'a penalty is counted once per action and federal and state amounts are not added together'],
+                'F12': ["a blank in epa's file does not show that no survey was done"] + (["epa's file does not say which community systems a state allows five years, so no system is said to be past its own limit"] if self.K['survey_interval_rule_applies'] else [])}
+        for k, g in (('F04', 'own_program'), ('F07', 'epa_listed'), ('F08', 'epa_tied')):
+            if self.X[g]['unaddressed']['violations']: said[k] = ['a survey is not an enforcement action and does not show that a violation was dealt with']
+        for k, xs in sorted(said.items()):
+            if k in FK:
+                self.put(f"{k}: says what the key requires beside the counts", all(x in sec(k) for x in xs), [x for x in xs if x not in sec(k)][:1])
+        late = sum(x['systems_whose_latest_survey_is_dated_after_the_quarter'] for x in self.X['sanitary_surveys'].values())
+        self.put('report 01: surveys dated after the quarter are disclosed', (f"the latest survey on record is dated after {QEND}" in self.rep['01-record.md']) == bool(late), late)
+        bad = self.X['visits']['visits_without_a_usable_date']
+        self.put('report 01: visits without a usable date are disclosed', ('is placed in no time window' in self.rep['01-record.md']) == bool(bad), bad)
+
+    def oversight(self, T1, FK, cell):
+        S, V, A, Y = self.S, self.X['visits'], self.X['formal_actions'], self.X['sanitary_surveys']
+        w = lambda x: [n(x[k]) for k in ('permits', 'visited_in_last_year', 'visited_in_last_2_years', 'visited_in_last_5_years', 'no_visit_recorded', 'only_visits_without_a_usable_date')]
+        iss = {'ST6': 'state-issued', 'EP6': 'EPA-issued', 'CT6': 'issued under code CT6', 'SO6': 'issued under code SO6'}
+        want = [['In force, major facilities', *w(V['majors'])]] + [[f'In force, major facilities, {iss[c]} ({c})', *w(x)] for c, x in V['majors_by_issuer_code'].items()] + [['In force, not major facilities', *w(V['not_majors'])], ['Marked Expired, major facilities (never added to the lines above)', *w(V['majors_marked_expired'])]]
+        self.same('report 01: the visits table', [r[:7] for r in T1.get('Visits at the permits', [])], want)
+        want = [['Formal actions', n(A['distinct_actions'])], ['Formal actions without a date', n(A['actions_without_a_date'])], ['Permits with at least one', n(A['permits_with_an_action'])], ['Permits with one in the last five years', n(A['permits_with_an_action_in_last_5_years'])],
+                ['Federal penalties', usd(A['federal_penalties_each_action_once'])], ['State or local penalties', usd(A['state_local_penalties_each_action_once'])]]
+        self.same('report 01: the formal actions table, each penalty once and the two amounts apart', [r[:2] for r in T1.get('Formal enforcement actions at the permits in force', [])], want)
+        self.same('report 01: the kinds of formal action', {r[0]: r[1] for r in T1.get("Kinds of formal action, in EPA's words", [])}, {cell(k): n(v) for k, v in A['actions_naming_each_type'].items()})
+        gw = {'own_program': f'Under primacy code {self.pl}', 'epa_listed': 'EPA-run, listed here', 'epa_tied': 'EPA-run, not listed here'}
+        want = [[gw[g], f"{S['words']['PWS_TYPE_CODE'][t]} ({t})", *(n(Y[g][t][k]) for k in ('systems', 'in_three_years', 'in_five_years', 'latest_is_older_than_five_years', 'none_recorded'))] for g in gw if self.X[g]['systems'] for t in ('CWS', 'NTNCWS', 'TNCWS')]
+        self.same('report 01: the survey table, three groups apart', [r[:7] for r in T1.get(f"Complete sanitary surveys at active systems (EPA's file for {QW})", [])], want)
+        # F10: every major permit in force, from the key's list and EPA's rows
+        kind = lambda p: '; '.join(sorted({f"{cell(v[1])} ({'state' if v[2] == 'S' else 'EPA'})" for v in self.seen[p] if self.last[p] and usable(v[0]) == self.last[p]})) or '(none)'
+        want = [[r['permit'], cell(self.per[r['permit']]['PERMIT_NAME']), r['issuer_code'], r['latest_visit'] or 'none recorded', kind(r['permit']), yn(r['latest_visit'][:1] == '2' and r['latest_visit'] >= back(1)), yn(r['latest_visit'][:1] == '2' and r['latest_visit'] >= back(2))] for r in sorted(self.maj, key=lambda r: r['permit']) if r['status'] != 'EXP']
+        self.same('F10: every major permit in force is on its page, with its latest visit', [r[:7] for r in FK.get('F10', {}).get('The major permits in force, in number order', [])], want)
+        want, acts = [], []
+        for p, r in sorted(self.per.items()):
+            if r['PERMIT_STATUS_CODE'] in PAST and not self.last[p] > self.end[p]:
+                want.append([p, cell(r['PERMIT_NAME']), r['PERMIT_STATUS_CODE'], r['AGENCY_TYPE_CODE'], yn(r['MAJOR_MINOR_STATUS_FLAG'] == 'M'), self.end[p], str(whole_years(self.end[p])), self.last[p] or ('no usable date' if self.seen[p] else 'none recorded'), yn(self.since[p])])
+        self.same('F11: every permit with no visit recorded since is on its page', [r[:9] for r in FK.get('F11', {}).get('The permits with no visit recorded since the end date', [])], want)
+        for r in sorted(self.after, key=lambda r: (r['permit'], r['action_date'], r['ACTIVITY_ID'])):
+            acts.append([r['permit'], r['status'], self.end[r['permit']], r['action_date'], '; '.join(sorted(cell(x) for x in r['types'].split('; '))), r['agency'], usd(r['federal_penalty']), usd(r['state_local_penalty']), r['ACTIVITY_ID']])
+        self.same("F11: every formal action after an end date is on its page, once per permit, as the key's list has it", [r[:9] for r in FK.get('F11', {}).get('The formal enforcement actions dated after the end date', [])], acts)
+        want = []
+        for r in sorted((r for r in self.old if r['group'] == 'own_program'), key=lambda r: r['PWSID']):
+            x = S['systems'][r['PWSID']]
+            want.append([r['PWSID'], cell(x['PWS_NAME']), n(int(x['POPULATION_SERVED_COUNT'] or 0)), iso(x['FIRST_REPORTED_DATE']) or '(blank)', r['latest_survey'] or 'none recorded'])
+        self.same("F12: every community system in the key's list is on its page, with its latest survey", [r[:5] for r in FK.get('F12', {}).get('The community systems with no complete survey on record since 2021-06-30', [])], want)
+        for k, g in (('F04', 'own_program'), ('F07', 'epa_listed'), ('F08', 'epa_tied')):
+            want = [[r['PWSID'], cell(S['systems'][r['PWSID']]['PWS_NAME']), r['first_listed_violation_began'], r['latest_survey'] or 'none recorded', r['surveyed_since']] for r in sorted(self.open, key=lambda r: r['PWSID']) if r['group'] == g]
+            self.same(f"{k}: the latest survey at each system with an Unaddressed violation is on its page", [r[:5] for r in FK.get(k, {}).get('Complete sanitary surveys at the systems with a violation marked Unaddressed', [])], want)
 
     def region(self):
         return self.S['region'][self.pl]
@@ -395,7 +541,7 @@ class Place:
         years = ['under_1', '1_to_2', '2_to_5', '5_to_10', 'over_10']
         self.same('report 01: whole years past the end date, Continued and Expired apart', [r[1:3] for r in T1.get('Past the end date, by whole years', [])], [[n(P['continued_by_years_past_end_date'][y]), n(E['by_years_past_end_date'][y])] for y in years])
         self.same('report 01: by number series', {r[0]: r[1] for r in T1.get('By number series', [])}, {k: n(v) for k, v in P['effective_continued_and_expired_by_number_series'].items()})
-        g3, w = ('own_program', 'epa_listed', 'epa_tied'), two("Drinking water: the record in numbers (EPA's file for 2026 third quarter)", 3)
+        g3, w = ('own_program', 'epa_listed', 'epa_tied'), two(f"Drinking water: the record in numbers (EPA's file for {QW})", 3)
         rows3 = {'Water systems, active or not': lambda t: t['systems'], 'Active': lambda t: t['active'], 'Unaddressed: active systems': lambda t: t['unaddressed']['systems'], 'Unaddressed: with a public-notice violation linked': lambda t: t['unaddressed']['with_linked_public_notice_violation'],
                  'Addressed: active systems': lambda t: t['addressed']['systems'], 'Active systems with both an Unaddressed and an Addressed violation': lambda t: t['systems_in_both'],
                  "EPA's population estimates for the active systems, added up (a sum of estimates; one household can be in more than one)": lambda t: t['active_population_estimates_summed'],
@@ -439,6 +585,7 @@ class Place:
                 want.append([*v, cell(S['words']['RULE_CODE'].get(r['RULE_CODE'], 'code ' + r['RULE_CODE'])), f"{cell(S['words']['VIOLATION_CODE'].get(r['VIOLATION_CODE'], 'code'))} ({r['VIOLATION_CODE']})", b, a]
                             + ([('no formal action is linked' if not formal else 'yes' if max(formal) < b else 'no')] if s == 'Addressed' else []) + ['yes' if S['pn'].get('|'.join(v)) else 'no'])
             self.same(f'{k}: every {s} violation is on its page, with its rule, date, linked actions and notice', [r[:-1] for r in FK.get(k, {}).get(f'The violations marked {s}, as EPA records them', [])], want)
+        self.oversight(T1, FK, cell)
         gw = {'own_program': f'primacy code {self.pl}', 'epa_listed': 'EPA-run, listed here', 'epa_tied': 'EPA-run, not listed here'}
         for tag, h in (('before', 'Dated before every listed violation at the system began'), ('after', 'Dated on or after the first listed violation at the system began')):
             want = []
@@ -459,14 +606,18 @@ class Place:
     def prose(self):
         """The sentences between the tables: no trap, no number the key does not give, every line cited."""
         X = self.X
-        known = ints(self.K) | {len(X['permits']['effective_but_end_date_passed']), len(self.F), len({k[1] for k in self.ords}), len({k[0] for k in self.ords}), len(self.ords), sum(X[g]['federal_orders']['systems_checked'] for g in ('own_program', 'epa_listed', 'epa_tied')),
+        traps = {'distinct_visits_with_industrial_user_visits', 'majors_visited_in_last_year_if_industrial_user_visits_were_counted'}       # wrong counts the key holds so that they can be caught
+        clean = {**self.K, 'expected': {**X, 'visits': {k: v for k, v in X['visits'].items() if k not in traps}}}
+        known = ints(clean) | {len(X['permits']['effective_but_end_date_passed']), len(self.F), len({k[1] for k in self.ords}), len({k[0] for k in self.ords}), len(self.ords), sum(X[g]['federal_orders']['systems_checked'] for g in ('own_program', 'epa_listed', 'epa_tied')),
                                  sum(X[g]['federal_orders']['pairs_dated_before_every_listed_violation_began'] for g in ('own_program', 'epa_listed', 'epa_tied')), sum(X[g]['federal_orders']['pairs_dated_on_or_after_the_first_listed_violation_began'] for g in ('own_program', 'epa_listed', 'epa_tied')),
                                  X['epa_listed']['systems'] - 0, X['epa_tied']['systems'] - X['epa_tied'].get('state_served_blank', 0)}
         p = X['permits']
         for c in p['effective_continued_and_expired_by_issuer_code']:
             known.add(p['continued_by_issuer_code'].get(c, 0) + p['marked_expired']['by_issuer_code'].get(c, 0))
+        c5, others = X['sanitary_surveys']['own_program']['CWS'], [X['sanitary_surveys']['own_program'][t] for t in ('NTNCWS', 'TNCWS')]
+        known |= {p['continued'] + p['marked_expired']['permits'], c5['systems'] - c5['in_five_years'], sum(x['systems'] for x in others), sum(x['in_five_years'] for x in others)}        # the only sums F11 and F12 make
         known |= {len(f['record_ids']) for f in self.F}
-        known |= {40, 180, 2024, 2025, 2026, 14, 122, 33, 42, 1342, 11}                         # dates, the backlog rule, section numbers, and the key's own words in the gaps
+        known |= {40, 180, 2014, 2024, 2025, 2026, 14, 122, 33, 42, 1342, 11}                         # dates, the backlog rule, section numbers, and the key's own words in the gaps
         self.known = {float(x) for x in known if isinstance(x, (int, float))}
         texts = {x: t for x, t in self.rep.items()}
         texts['01-record.md'] = texts['01-record.md'].split('\n## Sources')[0]
@@ -523,9 +674,9 @@ def shared(facts_path, kd, pin):
     for x, a in S['key']['annexes'].items():
         if sha_file(os.path.join(kd, x)) != a['sha256']:
             raise SystemExit('annex is not the one the key names: ' + x)
-    S['runs'], S['orders'], S['vios'] = annexes(kd)
+    S['runs'], S['orders'], S['vios'] = annexes(kd); S['newer'] = newer(kd)
     g = lambda x: F[x + '.csv']['rows']
-    S.update(permits=g('ICIS_PERMITS'), facilities=g('ICIS_FACILITIES'), systems=g('SDWA_PUB_WATER_SYSTEMS'), geo=g('SDWA_GEOGRAPHIC_AREAS'), violations=g('SDWA_VIOLATIONS_ENFORCEMENT'), pn=g('SDWA_PN_VIOLATION_ASSOC'), registry=g('SDWA_SYSTEM_SEARCH'),
+    S.update(permits=g('ICIS_PERMITS'), facilities=g('ICIS_FACILITIES'), systems=g('SDWA_PUB_WATER_SYSTEMS'), geo=g('SDWA_GEOGRAPHIC_AREAS'), violations=g('SDWA_VIOLATIONS_ENFORCEMENT'), pn=g('SDWA_PN_VIOLATION_ASSOC'), registry=g('SDWA_SYSTEM_SEARCH'), visits=g('NPDES_INSPECTIONS'), actions=g('NPDES_FORMAL_ENFORCEMENT_ACTIONS'), surveys=g('SDWA_SITE_VISITS'),
              cases={r['CASE_NUMBER']: r for r in g('CASE_ENFORCEMENTS')}, at={(r['REGISTRY_ID'], r['ACTIVITY_ID']) for r in g('CASE_FACILITIES')})
     S['kinds'], S['final'], S['words'] = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(dict)
     for r in g('CASE_ENFORCEMENT_TYPE'): S['kinds'][r['ACTIVITY_ID']].add(r['ENF_TYPE_DESC'])
