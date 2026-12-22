@@ -7,7 +7,8 @@ What it writes, for one bundle and one edition:
   <ST>-pharmacy-lane-readable-DRAFT-<v>-<edition>.pdf
       cover (what this is, in short, edition) -> the sealed synopsis without its codes -> how to read this ->
       reports 01 to 04 (each finding on its own page) -> Appendix C, owner and control roles by official ID ->
-      Appendix D, DEA ARCOS grams by 3-digit ZIP.
+      Appendix D, DEA ARCOS grams by 3-digit ZIP -> Appendix E (0.2.0), the roles at this state's facilities held by
+      prescribers whose Part D record is under another state, in facility ID order, the two states side by side.
   <ST>-pharmacy-lane-inspectors-words-DRAFT-<v>-<edition>-part<k>-of-<n>.pdf
       every inspector statement the bundle carries, printed exactly as carried: Appendix A, CMS's own statement text
       for each nursing-home drug citation; Appendix A2 (WA only), the DSHS copies of the reports the lane read;
@@ -28,7 +29,7 @@ The bundle is not changed; its seal prints on every cover and in every footer. N
 import datetime as _dt
 import hashlib, html, json, os, re, subprocess, sys
 
-RENDERER_VERSION = '0.1.0'
+RENDERER_VERSION = '0.2.0'
 B, OUTD, EDITION = sys.argv[1], sys.argv[2], sys.argv[3]
 BUDGET = int(sys.argv[4]) if len(sys.argv) > 4 else 6_000_000
 assert EDITION in ('public', 'admin'), EDITION
@@ -416,6 +417,38 @@ for r in zs:
              + ''.join(f"<td class='n'>{g(f[k])}</td>" for k in ('grams_q1', 'grams_q2', 'grams_q3', 'grams_q4', 'grams_total'))
              + f"<td><span class='tok'>[R:{r['record_id'][:12]}]</span></td></tr>")
 w.append('</table>')
+parts.append('\n'.join(w))
+
+# Appendix E (0.2.0): roles at this state's facilities held by prescribers whose Part D record is under another state.
+# Facility ID order, then NPI, then role code: never by count. Two states side by side, each named by its file.
+sroles = stream('prescriber_owner_role_by_facility_state')
+npop = len(stream('cms_facility_enrollment'))
+xs_ = sorted((r for r in sroles if r['fields']['prescriber_part_d_state_2024'] != ST),
+             key=lambda r: (r['fields']['facility_entity_id'], r['fields']['prescriber_npi'], r['fields']['role_code'], r['record_id']))
+w = [f"<h1>Appendix E. Roles at {html.escape(ADJ)} facilities held by prescribers whose Part D record is under another state</h1>"]
+if sroles:
+    w.append(f"<p class='note'>{pl(len({r['fields']['prescriber_npi'] for r in sroles}), 'Part D prescriber holds', 'Part D prescribers hold')} {pl(len(sroles), 'owner or control role', 'owner or control roles')} at "
+             f"{pl(len({r['fields']['facility_entity_id'] for r in sroles}), 'facility', 'facilities')} enrolled in {html.escape(NM)}, of {pl(npop, 'facility', 'facilities')} enrolled there in CMS's hospital, "
+             "skilled nursing, home health, hospice, FQHC and rural health clinic Enrollments files. Each is matched by official ID: the owner's PAC ID in the CMS owner file is the PECOS "
+             "associate control ID of the prescriber's NPI. A name alone never makes a match.</p>")
+else:
+    w.append(f"<p class='note'>No Part D prescriber holds an owner or control role, by official ID, at any of the {pl(npop, 'facility', 'facilities')} enrolled in {html.escape(NM)} in CMS's six Enrollments files.</p>")
+if xs_:
+    w.append(f"<p class='note'>This appendix prints the {pl(len(xs_), 'role', 'roles')} of the {pl(len({r['fields']['prescriber_npi'] for r in xs_}), 'prescriber', 'prescribers')} whose Part D record is under another state "
+             f"or code, in facility ID order. The roles of prescribers whose Part D record is under {html.escape(ST)} are in Appendix C. Two states stand side by side on each line: the state CMS's Part D file "
+             "prints for the prescriber (2024 claims) and the state CMS's Enrollments file prints for the facility (2026). The two files have different dates, and neither says why the states differ. "
+             "A role is a listed position of ownership or control. It is not a finding about the person, and it doesn't show care given at the facility.</p>")
+    w.append('<table><tr><th>Facility ID</th><th>Facility (as CMS lists it), city</th><th>Owner file</th><th>NPI</th><th>Prescriber (Part D)</th><th>Specialty</th><th>Part D state 2024</th>'
+             '<th>Facility state</th><th>Role as CMS gives it</th><th>Since</th><th>Record</th></tr>')
+    for r in xs_:
+        f = r['fields']
+        w.append(f"<tr><td>{html.escape(f['facility_entity_id'])}</td><td>{html.escape(f['facility_name_as_published'])}, {html.escape(f['facility_city'])}</td><td>{html.escape(f['owner_file'])}</td>"
+                 f"<td>{html.escape(f['prescriber_npi'])}</td><td>{html.escape(f['prescriber_name'])}</td><td>{html.escape(f['prescriber_type'])}</td><td>{html.escape(f['prescriber_part_d_state_2024'])}</td>"
+                 f"<td>{html.escape(f['facility_enrollment_state'])}</td><td>{html.escape(f['role_text'])}</td><td>{html.escape(f['association_date'])}</td>"
+                 f"<td><span class='tok'>[R:{r['record_id'][:12]}]</span></td></tr>")
+    w.append('</table>')
+elif sroles:
+    w.append(f"<p class='note'>Every one of those roles is held by a prescriber whose Part D record is under {html.escape(ST)}; they are printed in Appendix C.</p>")
 parts.append('\n'.join(w))
 
 JS = """const { chromium } = require('playwright');

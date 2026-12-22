@@ -17,22 +17,34 @@ WA (v3, supersedes v2): every v2 document and record is carried unchanged (the W
 was proven equal to), and the one thing added is CMS's own statement text for each nursing-home drug citation.
 WA also keeps what only WA has: the DSHS copies of the reports and the state's PMP dispensing data.
 
+0.2.0 (2026-12-22), the prescriber spine. Alexander, 2026-12-21 06:13 UTC: "roaming doctors ... We need to make sure that all
+of these files are able to be cross-correlated across every state line." Key US_PHARMACY_STATE_BUNDLES_KEY_v0.5.json (atlas
+6613692), written first, under the Prism lane's key explorer-prescriber-spine v0.3. The one thing added: the facilities enrolled
+in this state in CMS's six Enrollments files, and the owner-file roles Part D prescribers hold at them whatever the
+prescriber's Part D state, with the explorer files that carry them (data/slim_index.json, data/spine.json, the role records in
+data/records_spine.json, and two compressed copies for the Prism reader). Every document, record, finding, gap, total and
+report line of the superseded bundle is carried unchanged: the new records are made after all earlier ones, and nothing earlier
+is reworded. Each state's bundle is its next version (WA v4, every other state v2) and names the seal it supersedes.
+
 Usage: python3 -I build_us_pharmacy_state_bundle.py <st> <pharmacy-lane dir> <export-format tools dir> <out_dir>
 """
-import csv, collections, hashlib, json, os, sys
+import csv, collections, gzip, hashlib, io, json, os, sys, zipfile
 from decimal import Decimal
 
 ST, L, TOOLS, OUT = sys.argv[1].upper(), sys.argv[2], sys.argv[3], sys.argv[4]
 sys.path.insert(0, TOOLS)
 import bundle_core as bc  # noqa: E402
 
-BUILDER_VERSION = '0.1.1'
+BUILDER_VERSION = '0.2.0'
 REL = 'national-2026-12-v1'
-KEYF = 'US_PHARMACY_STATE_BUNDLES_KEY_v0.2.json'
+KEYF = 'US_PHARMACY_STATE_BUNDLES_KEY_v0.5.json'
 AREL = 'dea-arcos-2026-12-v1'
+SREL = 'prescriber-spine-2026-12-v1'
 WA = ST == 'WA'
-NAME = 'wa-pharmacy-lane-2026-12-v3' if WA else f'{ST.lower()}-pharmacy-lane-2026-12-v1'
-SUPERSEDES = '1a668c3fd292a55bc6b892d78beff494799b1b2d77b82872fc0d4f5360f499c6' if WA else None
+HERE = os.path.dirname(os.path.abspath(__file__))
+NAME = 'wa-pharmacy-lane-2026-12-v4' if WA else f'{ST.lower()}-pharmacy-lane-2026-12-v2'
+# the seal of the placed bundle this one supersedes (WA v3, every other state v1), from the placement record of 2026-12-21
+SUPERSEDES = dict(reversed(line.split()) for line in open(os.path.join(HERE, 'superseded-bundle-seals.sha256'), encoding='utf-8') if line.strip())[ST]
 STATE_NAMES = {'AK': 'Alaska', 'AL': 'Alabama', 'AR': 'Arkansas', 'AZ': 'Arizona', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut',
                'DC': 'the District of Columbia', 'DE': 'Delaware', 'FL': 'Florida', 'GA': 'Georgia', 'GU': 'Guam', 'HI': 'Hawaii', 'IA': 'Iowa',
                'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'MA': 'Massachusetts',
@@ -156,6 +168,23 @@ for key, f_, dtype in (('arcos_zip3', f'{st_}/{st_}-dea-arcos-retail-grams-by-zi
 b.doc('arcos_result', P(AREL, 'lane-result.json'), 'DEA ARCOS release grade against its key (checks A01-A07, traps T1-T4, the differences inside DEA\'s own reports)', ARC_PARTY, ARC_URL, '2026-12-21', '2026-12-21', expect_sha=ARC_PINS['lane-result.json'])
 b.doc('readme_arcos', P(AREL, 'README.md'), 'pharmacy lane DEA ARCOS release README (method, limits, key and grade)', LUM, ARC_URL, '2026-12-21', '2026-12-21', expect_sha=ARC_PINS['README.md'])
 b.doc('readme_national', P(REL, 'README.md'), 'pharmacy lane national release README (method, limits, key and grade)', LUM, f'pharmacy-lane/{REL}/', '2026-12', '2026-12-21', expect_sha=REL_PINS['README.md'])
+# the prescriber spine release (0.2.0), pinned the same way
+SP_PINS = dict(reversed(line.split()) for line in open(os.path.join(HERE, 'prescriber-spine-release-pins.sha256'), encoding='utf-8') if line.strip())
+for f_, h_ in SP_PINS.items():
+    if sha(os.path.join(P(SREL), f_)) != h_:
+        raise SystemExit(f'prescriber spine release {f_} differs from its pin')
+SSUM = {}
+for line in open(os.path.join(P(SREL), 'SHA256SUMS'), encoding='utf-8'):
+    h, f = line.rstrip('\n').split('  ', 1)
+    SSUM[f] = h
+SP_PARTY, SP_URL = f'{LUM}, prescriber spine release v1', f'pharmacy-lane/{SREL}/'
+for key, f_, dtype in (('spine_roles', f'{st_}/{st_}-prescriber-owner-roles-by-facility-state.csv',
+                        f"pharmacy lane prescriber spine release file (CMS owner files of six facility types: the roles Part D prescribers hold at facilities enrolled in {ST}, by official ID, with the prescriber's Part D state beside the facility's)"),
+                       ('spine_pop', f'{st_}/{st_}-facility-enrollments-six-files.csv',
+                        f"pharmacy lane prescriber spine release file (every {ST} enrollment in CMS's hospital, skilled nursing, home health, hospice, FQHC and rural health clinic Enrollments files)")):
+    b.doc(key, P(SREL, f_), dtype, SP_PARTY, SP_URL + st_ + '/', '2026-12-22', '2026-12-22', expect_sha=SSUM[f_])
+b.doc('spine_result', P(SREL, 'lane-result.json'), 'prescriber spine release grade against its key (checks S01-S09)', SP_PARTY, SP_URL, '2026-12-22', '2026-12-22', expect_sha=SP_PINS['lane-result.json'])
+b.doc('readme_spine', P(SREL, 'README.md'), 'pharmacy lane prescriber spine release README (method, limits, key and grade)', LUM, SP_URL, '2026-12-22', '2026-12-22', expect_sha=SP_PINS['README.md'])
 ECFR = {'483.45': ('raw-inputs/2026-12/ecfr/ecfr-title-42-2026-12-07-483.45.xml', 'e24254de6db6c6aec75f9d19203a075a335f075621cccf72062b16dc515aca43'),
         '483.10': ('raw-inputs/2026-12/ecfr/ecfr-title-42-2026-12-07-483.10.xml', 'ae696e16c7d807363526d496288a766b1e88883121a8b9e4b363c51c71a9487e'),
         '482.25': ('wa-2026-12-v1/hospitals/reference/ecfr-title-42-2026-12-07-482.25.xml', '329466efe4880cf9e5b53ca4bb6e4cfc30c57d9aae4af5dc4a3df8cef17fc5cd'),
@@ -266,6 +295,36 @@ if WA:
                 rid = b.record('medicaid_ndc_quarter_controlled_no_pmp', 'CMS SDUD 2024 + FDA NDC Directory 2026-12-18', f"ndc-quarter:{r['NDC']}|{q}", 'ndc_quarter', r['Product Name'].strip(), dict(r), 'sdud_ndc')
                 MQ[(r['NDC'], q)].append((rid, r))
 
+# the prescriber spine (0.2.0): the facilities enrolled in this state in CMS's six Enrollments files, then the roles Part D prescribers
+# hold at them, whatever the prescriber's Part D state. Made after every earlier record, so no earlier entity or record changes.
+OWNER_FILES = ('hospital', 'snf', 'hha', 'hospice', 'fqhc', 'rhc')
+popf = rows('spine_pop')
+POP = {}
+for r in popf:
+    nm_ = r['doing_business_as_name_as_published'].strip() or r['organization_name_as_published'].strip()
+    rid = b.record('cms_facility_enrollment', 'CMS Enrollments files 2026-09-29 / 2026-11-12', r['facility_entity_id'],
+                   'ccn' if r['facility_id_system'] == 'cms_ccn' else r['facility_id_system'], nm_, dict(r), 'spine_pop')
+    if r['facility_entity_id'] in POP:
+        raise SystemExit('a facility repeats in the population: ' + r['facility_entity_id'])
+    POP[r['facility_entity_id']] = (rid, r)
+srole = rows('spine_roles')
+SROLE = []
+for r in srole:
+    if r['facility_entity_id'] not in POP or r['facility_enrollment_state'] != ST:
+        raise SystemExit('a role sits at a facility outside this state\'s population: ' + r['enrollment_id'])
+    rid = b.record('prescriber_owner_role_by_facility_state', 'CMS owner files 2026-09-29 / 2026-11-12 + CMS Part D Prescribers by Provider 2024', r['facility_entity_id'],
+                   'ccn' if r['facility_id_system'] == 'cms_ccn' else r['facility_id_system'], b.entities[r['facility_entity_id']]['name_as_listed'], dict(r), 'spine_roles')
+    SROLE.append((rid, r))
+if len({rid for rid, _ in SROLE}) != len(srole):
+    raise SystemExit('a role row repeats')
+pdst = lambda r: r['prescriber_part_d_state_2024']
+sp_same = [r for r in srole if pdst(r) == ST]
+sp_other = [r for r in srole if pdst(r) != ST and pdst(r) in STATE_NAMES]
+sp_nob = [r for r in srole if pdst(r) not in STATE_NAMES]
+sp_out = sorted({r['prescriber_npi'] for r in srole if pdst(r) != ST})
+sp_npi = {r['prescriber_npi'] for r in srole}
+sp_fac = {r['facility_entity_id'] for r in srole}
+
 # totals ---------------------------------------------------------------------
 if WA:
     gen = rows('general')
@@ -319,6 +378,16 @@ total('T12', "Nursing-home drug citations by CMS's own statement text", [cms_pub
       'CMS Statement Status and the truncated-mark field as the national release records them', ['nh'])
 total('T13', f'DEA ARCOS grams of each drug sold to {ST} registrants, 2024 and 2025', [[d_, ARG.get(('2024', d_), ''), ARG.get(('2025', d_), '')] for d_ in sorted(ARD)],
       'per drug: DEA drug code / grams 2024 / grams 2025 (blank: DEA lists no row)', "DEA's state total line in Report 01, equal to the state's Report 02 row", ['arcos_state'])
+total('T20', f"Owner or control roles Part D prescribers hold at facilities enrolled in {ST}, by official ID, whatever the prescriber's Part D state", [len(srole), len(sp_npi), len(sp_fac)],
+      'roles / prescribers / facilities with a role', 'rows of the roles-by-facility-state file (every row official_id_pac_npi)', ['spine_roles'])
+total('T21', f"Facilities enrolled in {ST} in CMS's six Enrollments files (the population the roles are set against)", [len(popf)] + [sum(1 for r in popf if r['enrollments_file'] == k) for k in OWNER_FILES],
+      'enrollments: all / hospital / skilled nursing / home health / hospice / FQHC / rural health clinic', 'rows of the facility-enrollments file, one per CMS enrollment', ['spine_pop'])
+total('T22', "Those roles by the prescriber's Part D 2024 state", [len(sp_same), len(sp_other), len(sp_nob), len(sp_out)],
+      f'roles: Part D state {ST} / another state with a bundle / a Part D code with no bundle; then prescribers whose Part D state is not {ST}',
+      'prescriber_part_d_state_2024 beside facility_enrollment_state, each as its own file prints it', ['spine_roles'])
+total('T23', 'Explorer files: prescriber spine rows / facilities in the population / facilities named in the index / records in data/records_spine.json / of them role records',
+      [len(SROLE), len(POP), len(POP), len(spine) + len(SROLE), len(SROLE)], 'rows / facilities / facilities / records / records', 'counted from the explorer files this bundle seals', ['spine_roles', 'spine_pop'])
+total('T24', 'Compact record file for the Explorer (data/records_spine.json.gz)', [len(SROLE)], 'records', 'the role records the spine rows point to, and no other record', ['spine_roles'])
 
 # findings -------------------------------------------------------------------
 FID = {}
@@ -465,6 +534,11 @@ for fl in list(b.flags):
         b.gap('not_in_files', f"a second, identical row in the {fl.split(':', 1)[1]} source", 'the source file repeats a row exactly', 'nothing; the row is kept once', 'the source file', flag=fl)
 G['arcos_ratio'] = b.gap('held', "DEA's grams per 100,000 people (ARCOS Reports 03 and 04) and DEA's average grams per buyer", "they are ratios, and the lane prints no ratio without Alexander's word",
     'any per-person or per-buyer reading of the ARCOS figures', "DEA's ARCOS PDFs, held in the lane's raw inputs")
+G['spine_ties'] = b.gap('not_in_files', "a prescriber's ties to a facility other than a listed owner, officer, director or managing role",
+    "CMS's owner files list roles of ownership and control; billing reassignment, employment and contracts are in other files or in none",
+    'reading a facility with no role here as having no prescriber tied to it, and reading a role as care given there', 'CMS reassignment and enrollment files (not joined in this bundle); facility records')
+G['spine_time'] = b.gap('not_in_files', "the state of a prescriber's Part D record in any year but 2024", 'the lane holds one year of Part D, so each prescriber has one Part D state',
+    'any reading of a change of state over time: the two states on a role line come from two files of two dates', 'earlier and later CMS Part D Prescribers by Provider files')
 Gt = lambda k: f'[G:{S(G[k])}]'
 
 # reports --------------------------------------------------------------------
@@ -568,6 +642,20 @@ if ARD:
             synopsis.append(f"- {grp}, grams sold to registrants in {NM} in 2024 and 2025: " + '; '.join(
                 f"{ARD[c].split(';')[0].split(' (')[0].lower()} {grams(ARG.get(('2024', c))) or 'no row'} and {grams(ARG.get(('2025', c))) or 'no row'}" for c in codes) + f". {D('arcos_state')}")
     synopsis.append(f"- Each figure is DEA's, as registrants reported it; grams sold are not doses given, and no figure is added across drugs. {D('readme_arcos')}")
+synopsis += ['', f"## {5 if ARD else 4}. Roles at {ADJ} facilities, whatever the prescriber's state", '']
+if srole:
+    synopsis.append(f"- {pl(len(sp_npi), 'Part D prescriber holds', 'Part D prescribers hold')} {pl(len(srole), 'owner or control role', 'owner or control roles')} at {pl(len(sp_fac), 'facility', 'facilities')} enrolled in {NM}, "
+                    f"of {pl(len(popf), 'facility', 'facilities')} enrolled there in CMS's six Enrollments files; each role is matched by official ID, never by name. {D('spine_roles')} {D('spine_pop')}")
+    if sp_out:
+        codes_ = sorted({pdst(r) for r in sp_nob})
+        synopsis.append(f"- {pl(len(sp_out), 'of those prescribers has', 'of those prescribers have')} a Part D record under another state: {pl(len(sp_other) + len(sp_nob), 'role', 'roles')}"
+                        + (f", {len(sp_nob)} of them under a Part D code that is no state ({', '.join(codes_)}), printed as the file prints it" if sp_nob else '')
+                        + f". Each line sets two states side by side, the Part D file's for the prescriber (2024) and the Enrollments file's for the facility (2026); neither file says why they differ. {D('spine_roles')}")
+    else:
+        synopsis.append(f"- Every one of those roles is held by a prescriber whose Part D record is under {ST}. {D('spine_roles')}")
+    synopsis.append(f"- These are the same CMS roles this record also files under the prescriber's own state; a role is one role, whichever way it is filed. {D('readme_spine')}")
+else:
+    synopsis.append(f"- No Part D prescriber holds an owner or control role, by official ID, at any of the {pl(len(popf), 'facility', 'facilities')} enrolled in {NM} in CMS's six Enrollments files. {D('spine_roles')} {D('spine_pop')}")
 synopsis += ['', "## What public files can't show", '',
     f"- Drugs given on a hospital ward or in a clinic are in neither Part D{' nor the PMP' if WA else ''}. {Gt('ward')}",
     f"- Prescriber-level numbers are Medicare only; Medicaid is published by state. {Gt('payer')}",
@@ -581,6 +669,8 @@ if cms_held:
     synopsis.append(f"- {pl(len(cms_held), 'CMS statement is', 'CMS statements are')} held by the lane's name screen until a person reads {'it' if len(cms_held) == 1 else 'them'}. {Gt('cms_held')}")
 if cms_trunc:
     synopsis.append(f"- {pl(cms_trunc, 'CMS statement is', 'CMS statements are')} cut short in CMS's own file, which marks {'it' if cms_trunc == 1 else 'them'} [TRUNCATED]. {Gt('cms_trunc')}")
+synopsis += [f"- A role is a listed position of ownership or control; it doesn't show care given at the facility, and a facility with no role here may have other ties. {Gt('spine_ties')}",
+             f"- One year of Part D is held, so nothing here shows a change of state over time. {Gt('spine_time')}"]
 synopsis += ['', '_This synopsis is sealed inside the bundle, ahead of the reports._']
 
 rec = ['# Report 01: the record', '', '## The record in numbers', '', f"| What | Count | Unit | Source (named on each row; raw inputs in {D('raw_manifest')}) |", '|---|---|---|---|']
@@ -603,6 +693,16 @@ for tg in sorted({r['tag'] for r in nh}):
 rec += ['', '## Owner or control roles by facility type (CMS owner file)', '', f"| Owner file | Roles | Prescribers | Source {D('owners')} |", '|---|---|---|---|']
 for fl in sorted({r['owner_file'] for r in own}):
     rec.append(f"| {fl} | {sum(1 for r in own if r['owner_file'] == fl)} | {len({r['prescriber_npi'] for r in own if r['owner_file'] == fl})} | {D('owners')} |")
+rec += ['', f"## Roles at facilities enrolled in {ST}, by CMS owner file", '', f"| Owner file | Facilities enrolled | Facilities with a role | Roles | Prescribers | Source {D('spine_roles')} |", '|---|---|---|---|---|---|']
+for fl in OWNER_FILES:
+    rr_ = [r for r in srole if r['owner_file'] == fl]
+    rec.append(f"| {fl} | {f0(sum(1 for r in popf if r['enrollments_file'] == fl))} | {f0(len({r['facility_entity_id'] for r in rr_}))} | {f0(len(rr_))} | {f0(len({r['prescriber_npi'] for r in rr_}))} | {D('spine_roles')} {D('spine_pop')} |")
+rec += ['', "## Those roles by the prescriber's Part D 2024 state, in state code order", '', f"| Part D state (as the file prints it) | Roles | Prescribers | Source {D('spine_roles')} |", '|---|---|---|---|']
+for cd in sorted({pdst(r) for r in srole}):
+    rr_ = [r for r in srole if pdst(r) == cd]
+    rec.append(f"| {cd}{'' if cd in STATE_NAMES else ' (no bundle for this code)'} | {f0(len(rr_))} | {f0(len({r['prescriber_npi'] for r in rr_}))} | {D('spine_roles')} |")
+if not srole:
+    rec.append(f"| none | 0 | 0 | {D('spine_roles')} |")
 if WA:
     rec += ['', '## State dispensing (PMP) by year, every DOH class together', '', f"| Year | Records | Source {D('pmp_class')} |", '|---|---|---|']
     for y in sorted({q[:4] for q in quarters}):
@@ -728,6 +828,8 @@ if WA:
            f"- The hospital drug provisions and the name screen are in {D('readme_hospitals')}",
            f"- The Medicaid totals and FDA drug classes are in {D('readme_medicaid-sdud')}",
            f"- The PMP pull, its exclusions and what was found as published are in {D('readme_wa-pmp')}"]
+pk += [f"- How the roles are filed by the facility's state, the limits of that filing and its grade against the key are in {D('readme_spine')} and {D('spine_result')}",
+       f"- The explorer files (data/slim_index.json, data/spine.json, data/records_spine.json and two compressed copies) are listed in SHA256SUMS like every other file; each spine row names its record. {D('spine_roles')}"]
 pk += ['', '## Each finding and its records', '']
 for k, title in FT:
     f = fx[FID[k]]
@@ -739,11 +841,92 @@ reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec, 'repor
            'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
 vis = ("public by default; admin where an item rests on a single piece of evidence (here: WA DSHS-copy passages read wholly or partly by OCR, reason ocr_only); CMS's own statement text is public. Alexander, 2026-12-19 09:21 UTC." if WA else
        "public by default; admin where an item rests on a single piece of evidence (none here: CMS publishes the statement text itself). Statements held by the lane's name screen print in no edition. Alexander, 2026-12-19 09:21 UTC.")
+
+# explorer files (0.2.0): written here, in the shared slice shapes, so findings.json is not touched -------------------------
+sha_s = lambda t: hashlib.sha256(t.encode('utf-8')).hexdigest()
+role_spine, role_recs = [], []
+for rid, r in SROLE:
+    rc = b.rec_by_id[rid]
+    row = {'spine_id': 'prescriber', 'key_system': 'npi', 'key_value': r['prescriber_npi'], 'entity_id': r['facility_entity_id'], 'doc_id': rc['doc_id'], 'record_id': rid,
+           'name_as_listed': r['prescriber_name'], 'label': 'official_id', 'visibility': 'public', 'visibility_reason': None}
+    row['spine_row_id'] = sha_s('spine|' + json.dumps(row, sort_keys=True, ensure_ascii=False))
+    role_spine.append(row)
+    role_recs.append({'record_id': rid, 'doc_id': rc['doc_id'], 'entity_id': rc['entity_id'], 'stream': rc['stream'], 'release': rc['release'], 'fields': rc['fields'],
+                      'visibility': 'public', 'visibility_reason': None})
+role_spine.sort(key=lambda x: (x['key_value'], x['entity_id'], x['record_id']))
+role_recs.sort(key=lambda x: x['record_id'])
+records_spine = sorted(spine + role_recs, key=lambda x: x['record_id'])
+POP_IDS = sorted(POP)
+POP_UNIT = "enrollments in CMS's hospital, skilled nursing, home health, hospice, FQHC and rural health clinic Enrollments files"
+cnt = lambda xs: {'public': sum(1 for x in xs if x['visibility'] == 'public'), 'admin': sum(1 for x in xs if x['visibility'] == 'admin')}
+ix_findings = [{k: f[k] for k in ('finding_id', 'definition_id', 'status', 'kinds', 'count', 'count_unit', 'statement', 'not_shown')}
+               | {'record_count': len(f['record_ids']), 'visibility': 'admin' if len(f['record_ids']) == 1 else 'public', 'visibility_reason': 'single_record' if len(f['record_ids']) == 1 else None}
+               for f in sorted(b.findings, key=lambda f: f['finding_id'])]
+single = [f for f in ix_findings if f['visibility'] == 'admin']
+slim = {'bundle': NAME, 'domain': 'pharmacy', 'jurisdiction': ST, 'facility_total': len(POP_IDS), 'facility_unit': POP_UNIT, 'facility_entity_ids': POP_IDS,
+        'note': 'The prescriber spine of this bundle, for viewers. Every value is copied from this same sealed bundle. The facilities are the population the roles are set against: every '
+                "enrollment in CMS's six Enrollments files for this state. A facility with no row has no Part D prescriber in CMS's six owner files; other ties are not in these files. "
+                'Records the spine points to are in data/records_spine.json (and, alone, in data/records_spine.json.gz); any other record is fetched by doc_id + record_id from data/records.json.',
+        'entities': [{'entity_id': i, 'id_system': POP[i][1]['facility_id_system'], 'name_as_listed': b.entities[i]['name_as_listed']} for i in POP_IDS],
+        'findings': ix_findings,
+        'spines': {'prescriber': {'spine_id': 'prescriber', 'file': 'data/spine.json', 'rows': len(role_spine), 'official_id_rows': len(role_spine), 'name_only_rows': 0, 'visibility': cnt(role_spine),
+                                  'population_total': len(POP_IDS), 'population_unit': POP_UNIT, 'population_ids': POP_IDS,
+                                  'prescribers': len(sp_npi), 'facilities_with_a_role': len(sp_fac), 'link_kind': 'owner_file_role',
+                                  'key_system': 'npi', 'entity_id_system': 'cms_ccn', 'entity_id_system_exceptions': {i: POP[i][1]['facility_id_system'] for i in POP_IDS if POP[i][1]['facility_id_system'] != 'cms_ccn'}}},
+        'records_spine': {'file': 'data/records_spine.json', 'rows': len(records_spine), 'visibility': cnt(records_spine), 'role_records': len(role_recs),
+                          'compact_file': 'data/records_spine.json.gz', 'compact_file_rows': len(role_recs), 'compact_file_holds': 'the role records only'},
+        'visibility': {'findings': cnt(ix_findings),
+                       'rule': "public unless the item rests on a single piece of evidence (Alexander's call); admin reasons: single_record, name_only, ocr_only; official records shown as published stay public. "
+                               'Every spine row is an official-ID link and is public. No build or decision date is written here: sealed files carry none.'}}
+vis += (' Explorer index (added in this version): a finding that rests on one record is marked admin there, reason single_record, as the shared slice rule does'
+        + (f" (here: {pl(len(single), 'finding', 'findings')}; this bundle's reports print {'it' if len(single) == 1 else 'them'} as the superseded version sealed {'it' if len(single) == 1 else 'them'}, a known difference left for Alexander's call)." if single else ' (none here).'))
 res = b.write(OUT, reports, {'supersedes': SUPERSEDES, 'key': KEYF, 'visibility_rule': vis, 'national_release': {'folder': f'pharmacy-lane/{REL}/', 'SHA256SUMS_sha256': REL_SUMS_SHA},
-                             'dea_arcos_release': {'folder': f'pharmacy-lane/{AREL}/', 'SHA256SUMS_sha256': ARC_PINS['SHA256SUMS']}},
-              extra_files={'data/records_spine.json': sorted(spine, key=lambda x: x['record_id'])})
+                             'dea_arcos_release': {'folder': f'pharmacy-lane/{AREL}/', 'SHA256SUMS_sha256': ARC_PINS['SHA256SUMS']},
+                             'prescriber_spine_release': {'folder': f'pharmacy-lane/{SREL}/', 'SHA256SUMS_sha256': SP_PINS['SHA256SUMS']},
+                             'explorer_cut': {'rule': 'prism docs/keys/explorer-prescriber-spine.key.v0.3.json (P14 to P20)', 'domain': 'pharmacy', 'jurisdiction': ST,
+                                              'files': ['data/slim_index.json', 'data/spine.json', 'data/records_spine.json', 'data/explorer_index.json.gz', 'data/records_spine.json.gz'],
+                                              'compact_record_file': 'role records only, on the Prism lane\'s ask of 2026-12-22'}},
+              extra_files={'data/records_spine.json': records_spine, 'data/spine.json': role_spine, 'data/slim_index.json': slim})
+
+
+# the two compressed copies for the Prism reader. The shared core writes text files only, so they are added here and the
+# list of fingerprints, the seal and the zip are written again, the same way the core writes them.
+def gzb(txt):   # deterministic: no file name, mtime 0
+    bio = io.BytesIO()
+    with gzip.GzipFile(filename='', mode='wb', compresslevel=9, fileobj=bio, mtime=0) as g_:
+        g_.write(txt.encode('utf-8'))
+    return bio.getvalue()
+
+
+xi = {'facility_total': slim['facility_total'], 'facility_unit': slim['facility_unit'], 'facility_entity_ids': slim['facility_entity_ids'], 'spines': slim['spines'],
+      'entities': [[e['entity_id'], e['name_as_listed']] for e in slim['entities']],
+      'rows': [[x['spine_id'], x['key_system'], x['key_value'], x['entity_id'], x['visibility'], x['label'], x['name_as_listed'], x['record_id']] for x in role_spine],
+      'domain': slim['domain'], 'jurisdiction': slim['jurisdiction']}
+GZ = {'data/explorer_index.json.gz': gzb(json.dumps(xi, sort_keys=True, ensure_ascii=False, separators=(',', ':')) + '\n'),
+      'data/records_spine.json.gz': gzb(bc.canon(role_recs))}
+for p_, by in GZ.items():
+    open(os.path.join(OUT, p_), 'wb').write(by)
+sums_p = os.path.join(OUT, 'SHA256SUMS')
+listed = dict(reversed(line.rstrip('\n').split('  ', 1)) for line in open(sums_p, encoding='utf-8') if line.strip())
+listed.update({p_: hashlib.sha256(by).hexdigest() for p_, by in GZ.items()})
+sums = ''.join(f'{listed[p_]}  {p_}\n' for p_ in sorted(listed))
+open(sums_p, 'w', encoding='utf-8', newline='\n').write(sums)
+res['seal'] = sha_s(sums)
+zp = OUT.rstrip('/') + '.zip'
+with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    for p_ in sorted(list(listed) + ['SHA256SUMS']):
+        zi = zipfile.ZipInfo(p_, date_time=(1980, 1, 1, 0, 0, 0))
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.external_attr = 0o644 << 16
+        zi.create_system = 3
+        z.writestr(zi, open(os.path.join(OUT, p_), 'rb').read(), compresslevel=9)
+res['zip_sha256'], res['files'] = sha(zp), len(listed) + 1
+res['explorer'] = {'spine_rows': len(role_spine), 'population': len(POP_IDS), 'role_records': len(role_recs), 'records_spine_json': len(records_spine),
+                   'bytes': {p_: os.path.getsize(os.path.join(OUT, p_)) for p_ in ('data/slim_index.json', 'data/spine.json', 'data/records_spine.json', 'data/explorer_index.json.gz', 'data/records_spine.json.gz')},
+                   'single_record_findings_marked_admin_in_index': len(single)}
 meta_p = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(meta_p))
+meta['seal'] = res['seal']
 meta['built_by'] = 'Claude (pharmacy lane)'
 open(meta_p, 'w').write(bc.canon(meta))
 print(json.dumps(res, indent=1))
