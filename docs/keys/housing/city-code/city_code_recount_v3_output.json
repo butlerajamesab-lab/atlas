@@ -623,8 +623,8 @@
    "sha256": "b0a1ea366b568cae3f04148c7d6daaaba45d63e6bdd718634ab768fbf1a74cd9"
   },
   "hud_mf.csv": {
-   "bytes": 676432,
-   "sha256": "d1484c57730bea64a233f67294bc553b5b9977df7fe11081678e9528bc53ec2d"
+   "bytes": 676451,
+   "sha256": "033b309528356e7c63384feadedef2b26f9c24950e97250f6fa758d4befdd757"
   },
   "la_closed.csv": {
    "bytes": 81510578,

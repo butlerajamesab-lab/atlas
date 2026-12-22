@@ -6,9 +6,10 @@
  "written_before_run": true,
  "recount": {
   "file": "city_code_recount_v3_output.json",
-  "sha256": "d49a072c46ff37b3413e7b5a8312bec3b96ea15b5074898d593c282d0092b4f1",
+  "sha256": "acd93773e1259cab926f4b48df18c95f74cddc0ff359108a5cae1bb4229ec25f",
   "scripts": [
    "pull.py",
+   "pull_extra.py",
    "geo.py",
    "match.py",
    "test_match.py",
