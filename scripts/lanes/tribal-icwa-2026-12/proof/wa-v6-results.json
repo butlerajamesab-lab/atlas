@@ -1,0 +1,88 @@
+{
+ "bundle": "wa-tribal-health-icwa-2026-12-v6",
+ "seal": "d4ead8aad59200a3be4e11da9a5eb4218c643a42bc252c53bdbef451c814c189",
+ "builder": "0.6.0",
+ "supersedes": {
+  "bundle": "wa-tribal-health-icwa-2026-12-v5",
+  "seal": "d8332f7242f377eb38b7235c37da7bc6ab4acbd6ba1fc70d72f7fe2b2bdebb0e",
+  "why": "v6 carries, in the admin edition only, the Washington entries of the Federal Register list of designated agents that is in force (91 FR 30665), as read from its page pictures. No person has checked the reading. v5 was not wrong: it said the list in force was not read (gaps G06 and G11).",
+  "v5_under_this_grader_and_key_v0_6": "328 of 377",
+  "v5_items_failed": "every one of the 49 is an item about the reading, a line about the list in force that key v0.6 reworded, the key version, the version replaced, the recount commands or the file lists (proof/wa-v5-regrade-with-v6-grader.json)",
+  "v5_items_carried": "of the 314 items v5 was graded on, 300 stand under the same name and v6 passes each; the other 14 were reworded for key v0.6 and v6 passes the reworded items"
+ },
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.6",
+ "keys_committed_before_builder": {
+  "v0.6": "e1f9110"
+ },
+ "key_grade": "377 of 377",
+ "what_the_grade_shows": "The key and the builder take the cells of the reading from the same pinned file. The grade shows that the packet carries that file unchanged, prints every cell line for line in the admin edition, and prints none of it in the public edition. It does not show that the reading is right.",
+ "shared_end_checks": "11 of 12 in the lane's own run (end-check-result.txt). Check 9 (blocked names) was run by the exports thread, which holds the private list, on 2026-12-22 (13:32 UTC), with the four agent name fields of the three agent streams declared as official system-side name fields: 0 found for any protected person in the sealed bundle and in both edition HTML files; all 12 pass.",
+ "check_9_system_name_fields": [
+  "bia_icwa_designated_agent_listing_state_rows:Designated Agent",
+  "fr_2025_designated_agent_list_state_entries_superseded:ICWA Agent (the cell as printed)",
+  "fr_2026_designated_agent_list_state_entries_read_from_page_pictures_unchecked:ICWA Agent (the cell as read)",
+  "fr_2026_designated_agent_list_state_entries_read_from_page_pictures_unchecked:ICWA Agent (the cell; machine reading, where it differs)"
+ ],
+ "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
+ "tamper": "108 of 108 altered copies caught, each by the item it was aimed at (82 carried from v5, 26 new for the reading)",
+ "recounts": {
+  "tribal_icwa_key_recount_v1.py on the 22 files": "54 of 54 against key v0.6",
+  "tribal_icwa_key_recount_v3_ihs.py on the 25-file IHS download": "126 of 126",
+  "tribal_icwa_key_recount_v4_agents.py on GPO's PDF of the 2025 notice": "212 of 212",
+  "tribal_icwa_key_recount_v5_bia_agents.py on the 15-file BIA download": "53 of 53",
+  "tribal_icwa_key_recount_v6_list_in_force.py on the PDF of the 2026 notice and the three reading files": "10 of 10; a second count of positions and totals and a report of how the two machine readings stand, not a check that the reading is right"
+ },
+ "list_in_force_reading": {
+  "citation": "91 FR 30665 (2026-05-26), Federal Register pages 30697 to 30701 for the Northwest Region table",
+  "edition": "admin only",
+  "checked_by_a_person": false,
+  "northwest_entries": 45,
+  "washington_entries": 29,
+  "entries_with_no_fax_printed": 3,
+  "cells": 174,
+  "cells_the_machine_reads_the_same": 133,
+  "cells_where_the_machine_reading_differs": 41,
+  "cells_where_it_differs_by_column": {
+   "tribe": 4,
+   "agent": 15,
+   "mailing_address": 17,
+   "phone": 0,
+   "fax": 0,
+   "email": 5
+  },
+  "typed_by": "Claude (an AI), looking at the page pictures",
+  "machine_reading": "rapidocr-onnxruntime 1.2.3, one cell at a time at 300 dpi; a second run of the same engine on whole pages at 200 dpi is kept for the second count. Both machine readings come from one engine.",
+  "entries_fingerprint_sha256": "326a4718384876aa9f95671f059f74ab2a18cf329c1d138cc78a3c537590cdd4",
+  "where_the_cells_are": "in the three reading files (platform archive, tribal-lane/fr-2026-10420-reading/) and in the sealed bundle. No cell is in this repository.",
+  "rules": "a separate table: no entry is matched by tribe name or address to BIA's listing or to the 2025 list; nothing is said about whether they agree; no entry outside Washington is carried; nothing of it is printed in the public edition"
+ },
+ "counts": {
+  "documents": 53,
+  "records": 411,
+  "records_admin_reading": 29,
+  "quotes": 13,
+  "findings": 14,
+  "findings_public": 10,
+  "findings_admin": 4,
+  "gaps": 11,
+  "law_rows": 13
+ },
+ "gaps_changed": {
+  "G06": "reworded: the list in force is read, unchecked, in the admin edition only; no public statement of what it prints",
+  "G11": "reworded: what is carried, and where"
+ },
+ "editions": {
+  "public": {
+   "html_sha256": "adcf85d6063b37074f1e6966771da92f6ac7e65f34984c7261d8a56e3a93f5ba",
+   "pdf_sha256": "dd64ed3eb7c98d10ab3dd1f3084ac74e91bf86c10bfc43a8db5e25d429c6390f",
+   "pdf_pages": 44
+  },
+  "admin": {
+   "html_sha256": "dfc9dee2dae19916813122abb1ac0662035078c648d102c865f7923491d854cc",
+   "pdf_sha256": "bf727575ff1298ebb276b91f2b3bbf7b4371be52d89232ef05074ceb303f1237",
+   "pdf_pages": 58
+  }
+ },
+ "public_edition_against_v5": "the only lines that differ are the lines about the list in force, the names of the key and the file list, the seal, the counts of lines left out, and the title of the finding on the reading with a note that the part is left out",
+ "atlas_commit": "65baf68"
+}

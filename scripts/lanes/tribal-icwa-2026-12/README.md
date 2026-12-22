@@ -1,4 +1,4 @@
-# Tribal health and ICWA lane: sealed bundle tools (Washington v5, 2026-12-22)
+# Tribal health and ICWA lane: sealed bundle tools (Washington v6, 2026-12-22)
 
 Builds the Washington tribal health and ICWA packet as one sealed bundle in export format 0.1-DRAFT, in the shape of the
 elder-care v24 packet (cover, cited synopsis, one section per finding with the law, public and admin editions).
@@ -9,24 +9,81 @@ Key v0.2 (the IHS facility list) and its own recount were committed (0545253, 9e
 Key v0.3 (every Washington row of that list is public, with the contact IHS prints) and its recount were committed (5824ae5) before the builder printed a tribally marked row or a contact field.
 Key v0.4 (the Washington entries of the superseded 2025 Federal Register list of designated agents) and key v0.5 (the Washington rows of BIA's own current listing),
 each with its own recount, were committed (1e6dcd2, a74aab7) before the builder read either list.
+Key v0.6 (the Washington entries of the list in force, as read from its page pictures, for the admin edition only) and its own second count were committed (e1f9110)
+before the builder, the renderer or the grader changed (65baf68).
 
 ## Tools
 
-- `build_tribal_icwa_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <bundle_dir>`: builds from the 50 pinned public files
-  (each checked against its sha256; 22 as at first, 10 from the IHS download, GPO's PDF of the 2025 notice and its text copy of the 2026 notice, and the 15 BIA files with their receipt).
-  All 50 are listed in `docs/keys/tribal-health-icwa/pinned_inputs_packet_v5_sha256.txt`. Needs poppler and openpyxl. The state is a parameter; only WA has a source table so far.
+- `build_tribal_icwa_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <bundle_dir>`: builds from 53 pinned files
+  (each checked against its sha256; 22 as at first, 10 from the IHS download, GPO's PDF of the 2025 notice and its text copy of the 2026 notice, the 15 BIA files with their receipt,
+  and the three files of this lane's own reading of the 2026 list, which are not government files and are labeled so).
+  All 53 are listed in `docs/keys/tribal-health-icwa/pinned_inputs_packet_v6_sha256.txt`. Needs poppler and openpyxl. The state is a parameter; only WA has a source table so far.
 - `render_tribal_icwa_readable.py <bundle_dir> <out.pdf> public|admin`: the two readable editions (HTML beside the PDF).
-- `grade_tribal_icwa_key.py <key.json> <bundle_dir> --inputs <pinned> --public <public.html> --admin <admin.html> [--json out]`:
-  grades the bundle and both editions against `WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json`. It shares no code with the builder. For the IHS items it reads the pinned layer itself and compares every listed row with it, field for field;
-  for BIA's listing it reads the pinned layer file, the count endpoint, the GeoJSON copy, the companion table and the receipt; for the 2025 list it compares every entry with the key's print and looks the phones and e-mails up in GPO's PDF.
+- `grade_tribal_icwa_key.py <key.json> <bundle_dir> --inputs <pinned> --public <public.html> --admin <admin.html> [--json out] [--show-reading]`:
+  grades the bundle and both editions against `WA_TRIBAL_HEALTH_ICWA_KEY_v0.6.json`. It shares no code with the builder. For the IHS items it reads the pinned layer itself and compares every listed row with it, field for field;
+  for BIA's listing it reads the pinned layer file, the count endpoint, the GeoJSON copy, the companion table and the receipt; for the 2025 list it compares every entry with the key's print and looks the phones and e-mails up in GPO's PDF;
+  for the reading of the list in force it compares every record and every printed cell with the pinned reading files, line for line. A failure detail that would print a cell of the reading is withheld,
+  because this repository is public and the reading is admin only; `--show-reading` prints it for a private run. The grader does not stop on a bundle that carries no reading: the items fail.
 - `tamper_tribal_icwa.py <grader> <key> <bundle_dir> <public.html> <admin.html> <pinned> <work_dir> <results.json>`: alters copies on purpose
   and records whether the item each change is aimed at fails. It runs four tests at a time (`TAMPER_WORKERS` changes that). Some tests print a value of a row outside Washington into a copy, or write a sentence about a named agent,
   which this lane never does, so delete the work directory after the run.
+  From test 83 on, some tests print a line of the unchecked reading into the public edition of a copy: one more reason to delete the work directory. No test description or result prints a cell.
 
 The pinned inputs are in the platform archive under `files/tribal-lane/wa-2026-12-v1/inputs/` (placed and read back 2026-12-21, 30 of 30 files) and
 `files/tribal-lane/ihs-2026-12-21/inputs/` (the whole IHS download, 25 files, read back 27 of 27 with its manifest and README; the builder reads 10 of them, laid out as an `ihs/` folder beside the others).
+The three reading files are in project files under `tribal-lane/fr-2026-10420-reading/` with a receipt, and are pinned as an `fr26reading/` folder. They are not in this repository.
 
-## Washington v5 result (`proof/`), current
+## Washington v6 result (`proof/`), current
+
+v6 changes one thing: the Washington entries of the Federal Register list of designated agents that is in force (91 FR 30665, effective 2026-05-26) are carried as read from the page pictures,
+in the admin edition only. **No person has checked the reading.** Nothing else in the record changed, and the public edition prints none of it.
+
+Why, and who decided (2026-12-22):
+
+- Washington's law sends notice to the agent "as published by the bureau of Indian affairs in the federal register" (RCW 13.38.070). That list prints its entries as pictures of pages, and v5 could only say it was not read.
+- 12:35 UTC: the coordinator's call, under Alexander's standing rule for steps that can be undone: read the list in force for the admin edition, key first, and look at every doubtful cell before anything is marked read.
+  It is not Alexander's own decision; he was told the same hour and can reverse it. Undoing it is one registry step (v5 back to current); nothing public changed.
+- The single-evidence rule (Alexander, 2026-12-19) puts an item that rests on a reading alone behind the admin gate. That is why this is admin only (reason `ocr_only`) and a candidate, not a found fact.
+
+How the entries were read:
+
+- Each PDF page of the notice holds one 300 dpi picture. The table has ruled lines, so the grid of cells is found by counting pixels (`docs/keys/tribal-health-icwa/read_2026_list_grid.py`): 45 entries in the Northwest Region table, 29 with a Washington address.
+- Each of the 174 cells (29 entries, 6 cells) was typed by Claude, an AI, looking at the picture, line by line as printed. A machine reading of each cell (RapidOCR, 300 dpi) stands beside it.
+  The machine reads the same characters in 133 cells. In the other 41 (tribe 4, agent 15, mailing address 17, e-mail 5, phone 0, fax 0) the picture was looked at again, enlarged, and the typed reading was kept; both readings are printed.
+- A second engine could not be installed (its download host is not on the allowed list), so both machine readings come from one engine. No host was asked for.
+
+Result:
+
+- Seal `d4ead8aad59200a3be4e11da9a5eb4218c643a42bc252c53bdbef451c814c189`; bundle `wa-tribal-health-icwa-2026-12-v6`; builder 0.6.0. Supersedes v5 (the manifest's `supersedes` is v5's seal). v5 was not wrong: it said the list in force was not read.
+- Key grade: 377 of 377 items against key v0.6, with both editions (`proof/wa-v6-key-grade.json`). v5 under the same grader and key: 328 of 377; every one of the 49 failed items is about the reading, a line about the list in force that key v0.6 reworded,
+  the key version, the version replaced, the recount commands or the file lists (`proof/wa-v5-regrade-with-v6-grader.json`).
+  Of the 314 items v5 was graded on, 300 stand under the same name and v6 passes each; the other 14 were reworded for key v0.6 (F10's line on the list in force, X01, X06, X11, X12, X17, X26, the file list and the two version lines) and v6 passes the reworded items.
+- **What the grade shows, and what it does not.** The key holds counts, positions on the page and one fingerprint of the reading (`326a4718384876aa9f95671f059f74ab2a18cf329c1d138cc78a3c537590cdd4`); it holds no cell, because this repository is public.
+  The builder and the grader both take the cells from the same pinned reading file. So the grade shows that the packet carries that file unchanged, prints every cell line for line in the admin edition, and prints none of it in the public edition.
+  It does not show that the reading is right. Only a person reading the Federal Register pages can show that.
+- Shared end checks: 11 of 12 in the lane's own run (`proof/wa-v6-end-checks.txt`). Check 9 (blocked names) was run by the exports thread, which holds the private list, on 2026-12-22 (13:32 UTC), with the four agent name fields of the three agent streams declared as official system-side name fields: 0 found for any protected person in the sealed bundle and in both edition HTML files; all 12 pass.
+- Replay: a second build from the same inputs is byte-identical in every sealed file, and both edition HTML files are byte-identical.
+- Tamper: 108 of 108 altered copies caught, each by the item it was aimed at (`proof/wa-v6-tamper-results.json`). 82 tests are carried from v5 (three re-aimed at a reworded item); 26 are new, for the reading.
+- Recounts against key v0.6: 54 of 54, 126 of 126, 212 of 212, 53 of 53 as before, and the second count of the list in force 10 of 10 (`tribal_icwa_key_recount_v6_list_in_force.py`: positions, totals, and how a whole-page machine reading stands beside the typed one;
+  it reports phone 27, fax 26 and e-mail 24 of 29 the same, and concludes nothing from that).
+- 411 records (382 in v5, plus the 29 admin records of the reading), 14 findings (10 public, 4 admin), 11 gaps, 13 law rows, 53 documents. Public PDF 44 pages, admin PDF 58 pages.
+- The public edition against v5's: the only lines that differ are the lines about the list in force, the names of the key and the file list, the seal, the counts of lines left out, and the title of the new finding with a note that the part is left out.
+
+What v6 changes:
+
+- F12 (admin, a candidate) is the reading: one small table per entry under its Federal Register page and row, with the typed cell, the machine reading where it differs, and "same" where it does not. Every heading says it was read from the page picture and that no person has checked it.
+- An entry is named by its page and its row on the page, an ID system labeled as not official. It is a separate table: no entry is matched by tribe name or address to BIA's listing or to the 2025 list, and nothing is said about whether they agree.
+- It is a directory, not a finding about any tribe, tribal program or person, and it has no duty-holder. No entry outside Washington is carried.
+- G06 now says the list in force is read, unchecked, for the admin edition only, and that no public statement is made of what it prints. G11 says what is carried and where. F10 and F11 keep their warning: before sending a notice, check the Federal Register page itself.
+- A cell's printed lines are kept as lines. In the records they are joined with the mark " ⏎ "; the editions break the line there.
+
+Seen and not acted on:
+
+- The 16 Northwest entries outside Washington, and the other regions of the notice, are not read.
+- A person's check of the 174 cells against the five Federal Register pages would let the reading stand as read. It has not been asked of anyone.
+- In the second table of the 2025 list the phone and fax columns are still narrow in the PDF.
+
+## Washington v5 result, superseded by v6
 
 v5 changes one thing: the designated ICWA agents are named, from two government sources, each as its source prints it. Nothing else in the record changed.
 
@@ -246,9 +303,18 @@ Key v0.3 was not changed by any of this.
 
 Keys v0.4 and v0.5 were not changed by any of this.
 
-## Not done in v5
+14. v6, the earlier grader on the new packet: 297 of 314, as expected (the 17 failed items said the list in force was not read). Two things turned up while the grader was extended:
+   - Its failure details printed cells of the reading (names and e-mail addresses), and grade files are committed here, in a public repository. **Grader fixed**: a detail that would print a cell is withheld unless `--show-reading` is given. No grade file with a cell was committed.
+   - First run of the extended grader: 376 of 377. One agent cell holds quotation marks, and the renderer sets quoted runs in their own tag, so the cell did not compare equal in the admin edition. **Grader fixed**: that edition is compared without the straight quotation marks. The packet did not change.
+   - Two new checks looked at the first record of the reading only. **Grader fixed**: every record.
+15. v6, grading v5 under the new grader: the grader stopped with an error on a bundle that has no total for the reading. **Grader fixed**: the items fail and the grader goes on (328 of 377).
+   An altered-copy run that was under way was stopped unread, because the grader had changed, and run again from the start: 108 of 108 in one run. The bundle and both editions were not changed by any of this (same seal).
 
-- The list in force (91 FR 30665) is not read. A text reader for page images was installed in the workspace on 2026-12-22 and reads a page in about 9 seconds, but nothing from it is in this packet: a reading would need its own key items first and would stay in the admin edition until checked against text.
+Key v0.6 was not changed by any of this.
+
+## Not done in v6
+
+- No person has checked the reading of the list in force. Until one has, it stays in the admin edition and nothing public says what that list prints.
 - The officers and board members of the two urban Indian organizations are not pulled (G10). The Atlas lane's Form 990 pull is the source, joined by EIN; a link from an IHS row to a filing would rest on name and address.
 - The labels HCA's map colours as tribe-operated clinics were not read.
 - The exclusions check (key F07) is not built; with no ASUFAC to CCN or NPI crosswalk it has no official ID to join on (G08).
