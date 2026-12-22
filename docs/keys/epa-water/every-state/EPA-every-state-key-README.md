@@ -32,3 +32,32 @@ Documents and scripts only. Reverting the commit removes them. No database is to
 ## Version 0.2 (2026-12-22)
 
 One rule changed and no figure. EPA's case file holds staff e-mail addresses inside two order summaries (06-2011-1240, 04-2025-5008). Each address is replaced by the words `[e-mail address left out]`; the rest of the summary is printed whole. The every-state checker found this on the first build. The annexes and the two counts are the ones from version 0.1.
+
+## Version 0.4 (2026-12-22): visits, formal actions and sanitary surveys
+
+Written before the every-state builder was changed. Every figure, quote, trap and list of version 0.2 is kept. There is no version 0.3 here: that number was used by a draft that was withdrawn and never published.
+
+"2026 third quarter" in EPA's drinking water file is EPA's fiscal quarter, April to June 2026. The next packets say so in words.
+
+| File | What it is |
+|---|---|
+| US_EPA_WATER_KEY_v0.4.json | version 0.2 plus the three new subjects, EPA's own notes on each place's data, and where each quoted rule applies |
+| US_EPA_WATER_annex_major_permit_visits_v0.4.tsv | 6,845 major permits (6,289 in force, 556 marked Expired) with the latest visit |
+| US_EPA_WATER_annex_formal_actions_after_end_date_v0.4.tsv | 1,756 permit-and-action rows dated after the permit's end date |
+| US_EPA_WATER_annex_community_systems_without_a_survey_in_five_years_v0.4.tsv | 1,241 community systems |
+| US_EPA_WATER_annex_surveys_at_systems_with_an_unaddressed_violation_v0.4.tsv | 4,221 rows, one per system in its group |
+| epa_water_us_oversight_recount_v1.py | first count, standard library |
+| epa_water_us_oversight_second_count_v1.py | second count, SQL, written separately |
+| make_us_epa_water_key_v0_4.py | writes the key |
+| check_us_epa_water_key_oversight_v1.py | nothing lost from 0.2, parts add up, lists match counts, EPA's notes are EPA's words, Washington equals its key v0.6 |
+| tamper_us_epa_water_key_oversight_v1.py, tamper_results_oversight_v0.4.json | 28 altered copies of the key and its lists |
+
+Results: new second count 1,944 of 1,944 comparisons agree; old second count 3,488 of 3,488; new checks 1,869 of 1,869; old checks 1,730 of 1,730; altered copies 28 of 28 caught, unaltered key passes. Six kinds of change are seen only by the second count, which reads EPA's raw files, so both must be run.
+
+What differs from Washington:
+1. A blank is not proof that nobody went. Oregon's file shows a visit at 1 of 72 major permits in two years, and EPA's own page says Oregon's data is not accurate. EPA's note is quoted beside the counts at the 12 places where it bears on them.
+2. 556 major permits are marked Expired, not in force. They are counted beside the majors in force, never added in.
+3. The yearly visit rule (40 CFR 123.26) speaks of state programs, and the three and five year survey rule (40 CFR 142.16) of states. Neither is quoted as a duty where EPA does the work.
+4. 1,263 formal actions carry no date and are never placed before or after an end date. 527 visits have no usable date. Neither is corrected.
+5. 719 survey rows in five states are dated after June 30, 2026. They count, and the packets say so. The plan of 2026-12-22 left them out and gave 43,671 and 48,094 community systems surveyed in three and five years; the right figures are 43,736 and 48,101 of 49,342.
+6. One action can name permits in more than one place (4 do). It is shown in each and counted once in the nation.

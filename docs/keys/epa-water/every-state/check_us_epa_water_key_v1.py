@@ -20,7 +20,8 @@ def ok(name, a, b=True):
 
 
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-strip = lambda p: ' '.join(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\1>', '', open(os.path.join(DOCS, p), errors='replace').read()))).split())
+pdf = lambda p: ' '.join(subprocess.run(['pdftotext', '-layout', os.path.join(DOCS, p), '-'], capture_output=True, text=True, check=True).stdout.split())
+strip = lambda p: pdf(p) if p.endswith('.pdf') else ' '.join(html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\1>', '', open(os.path.join(DOCS, p), errors='replace').read()))).split())
 for line in open(SHAS):
     h, p = line.split(None, 1)
     ok('document ' + p.strip(), sha(os.path.join(DOCS, p.strip())), h)
