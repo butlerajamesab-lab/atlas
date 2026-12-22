@@ -207,9 +207,17 @@ if a.blocked:
             if fi and la:
                 full |= {f'{fi} {la}', f'{la}, {fi}', f'{la} {fi}'} | ({f'{fi} {mi} {la}', f'{la}, {fi} {mi}'} if mi else set())
         allowed = full | {json.dumps(k) + sep + json.dumps(v) for k, v in pairs for sep in (': ', ':')}
+        allowed_ws = {' '.join(x.split()) for x in full} - allowed   # full names only, never the quoted field form
     def _set_aside(n, i):
         # an occurrence is set aside only if it sits inside an official system-side name field or that person's full name
         for al in (x for x in allowed if n in x) if sysst else ():
+            off = al.find(n)
+            while off >= 0:
+                if blob.startswith(al, i - off): return True
+                off = al.find(n, off + 1)
+        # 2026-12-22: the same name with its runs of spaces folded to one (a field as filed can hold a run of spaces that a report prints as one).
+        # Only this comparison folds spaces; the search for a blocked name in _found is unchanged.
+        for al in (x for x in allowed_ws if n in x) if sysst else ():
             off = al.find(n)
             while off >= 0:
                 if blob.startswith(al, i - off): return True

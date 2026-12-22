@@ -1,0 +1,10 @@
+209a210
+>         allowed_ws = {' '.join(x.split()) for x in full} - allowed   # full names only, never the quoted field form
+212a214,220
+>             off = al.find(n)
+>             while off >= 0:
+>                 if blob.startswith(al, i - off): return True
+>                 off = al.find(n, off + 1)
+>         # 2026-12-22: the same name with its runs of spaces folded to one (a field as filed can hold a run of spaces that a report prints as one).
+>         # Only this comparison folds spaces; the search for a blocked name in _found is unchanged.
+>         for al in (x for x in allowed_ws if n in x) if sysst else ():
