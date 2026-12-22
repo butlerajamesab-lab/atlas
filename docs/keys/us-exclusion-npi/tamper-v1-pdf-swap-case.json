@@ -1,0 +1,18 @@
+{
+ "edition": "us-exclusion-npi-2026-12-v1",
+ "cases": [
+  {
+   "case": "details of two NPIs swapped in the PDF only",
+   "failed_checks": [
+    "EX-13"
+   ],
+   "expected_among": [
+    "EX-13"
+   ],
+   "caught_by_named_check": true,
+   "crashed": false
+  }
+ ],
+ "caught": 1,
+ "total": 1
+}

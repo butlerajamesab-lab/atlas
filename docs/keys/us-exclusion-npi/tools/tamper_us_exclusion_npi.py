@@ -34,12 +34,22 @@ def c_byte_flip(c):
 def c_admin_edition(c): shutil.copy(f'{c}/{name}-public.pdf', f'{c}/{name}-admin.pdf')
 def c_prescriber_total(c): p = f'{c}/bundle/data/totals.json'; t = rj(p); t['prescriber_npis_nationally'] += 1; wj(p, t)
 def c_swap_records(c): r = rg(RP(c)); r[0]['held_in'][0]['part_d_record_ids'], r[1]['held_in'][0]['part_d_record_ids'] = r[1]['held_in'][0]['part_d_record_ids'], r[0]['held_in'][0]['part_d_record_ids']; wg(RP(c), r)
+def c_pdf_swap(c):
+    import re as _re
+    h = open(f'{c}/render/public.html', encoding='utf-8').read()
+    ents = list(_re.finditer(r"<div class='en'><b>NPI (\d{10})</b> &middot; (.*?)</div>", h, _re.S))
+    a, b = ents[3], ents[40]
+    ba, bb = a.group(2), b.group(2)
+    h2 = h[:a.start(2)] + bb + h[a.end(2):b.start(2)] + ba + h[b.end(2):]
+    open(f'{c}/render/public.html', 'w', encoding='utf-8').write(h2)
+    env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
+    subprocess.run(['node', f'{X}/tools/pdf_owner_join.js', f'{c}/bundle', f'{c}/render/public.html', f'{c}/{name}-public.pdf', 'public edition'], check=True, env=env)
 CASES = [('drop one row', c_drop_row, True, ['EX-02', 'EX-05']), ('wrong name on one record', c_wrong_name, True, ['EX-05', 'EX-06']), ('wrong exclusion date', c_wrong_date, True, ['EX-05']),
          ('second-state flag flipped', c_flip_second, True, ['EX-04']), ('wrong slice state', c_wrong_state, True, ['EX-03', 'EX-05']), ('row for NPI 0000000000', c_zero_npi, True, ['EX-02', 'EXT-08']),
          ('one NPI printed twice', c_dup_npi_row, True, ['EX-05', 'EX-02', 'EXT-07']), ('a row made admin', c_admin_vis, True, ['EX-10']), ('totals npis +1', c_totals, True, ['EX-02']),
          ('law quote changed', c_law, True, ['EX-12']), ('remove a spreadsheet line', c_csv_line, False, ['EX-13']), ('README seal changed', c_readme_seal, False, ['EX-14']),
          ('data file byte flipped, sums not updated', c_byte_flip, False, ['EX-14']), ('admin edition added', c_admin_edition, False, ['EX-10']), ('prescriber denominator +1', c_prescriber_total, True, ['EX-07']),
-         ('part d record ids swapped between rows', c_swap_records, True, ['EX-05'])]
+         ('part d record ids swapped between rows', c_swap_records, True, ['EX-05']), ('details of two NPIs swapped in the PDF only', c_pdf_swap, False, ['EX-13'])]
 ONLY = os.environ.get('TAMPER_ONLY'); res = []; shutil.rmtree(WK, ignore_errors=True); os.makedirs(WK)
 for nm, fn, rs, want in CASES:
     if ONLY and ONLY not in nm: continue

@@ -73,14 +73,26 @@ put('EX-10', not os.path.exists(f'{ED}/{name}-admin.pdf') and 'There is no admin
 put('EX-11', all(t in flat for t in ("An exclusion applies to federal health programs in every state", "not currently excluded", "not the same as never excluded", "yearly total for 2024", "Two states side by side are two records, not a conclusion about anyone", "names no one as having done wrong")))
 okl = all(' '.join(q['quote'].split()) in ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', open(f"{law_dir}/{q['file']}", encoding='utf-8').read())).split()) and ' '.join(q['quote'].split()) in flat for q in lawq)
 put('EX-12', okl and J('law.json') == [{'cite': q['cite'], 'quote': q['quote'], 'file': q['file'], 'file_sha256': sha(f"{law_dir}/{q['file']}"), 'point_in_time': '2026-12-01'} for q in lawq])
-sq = lambda t: re.sub(r'[^0-9A-Za-z]+', '', t).upper(); pdfsq = sq(raw); miss = 0
+sq = lambda t: re.sub(r'[^0-9A-Za-z]+', '', t).upper(); miss = 0
+# the PDF is read entry by entry: each entry starts at "NPI <10 digits>" and every field of a row must be inside its own entry
+parts = re.split(r'NPI (\d{10}) ', flat); ent = {}
+for k in range(1, len(parts) - 1, 2): ent.setdefault(parts[k], []).append(parts[k + 1])
+miss += sum(1 for n in R if len(ent.get(n, [])) != 1)
 for r in rows:
-    if f"NPI {r['npi']}" not in flat: miss += 1; continue
+    es = ent.get(r['npi'], [])
+    if len(es) != 1: continue
+    t = es[0]; tsq = sq(t[:t.find('NPI ')] if 'NPI ' in t else t)
+    t = t[:2500]
+    if len(r['exclusion_records']) and not all(sq(x['name']) in sq(t) for x in r['exclusion_records']): miss += 1
     for x in r['exclusion_records']:
-        if sq(x['name']) not in pdfsq or x['excltype'] not in flat or f"{x['excldate'][:4]}-{x['excldate'][4:6]}-{x['excldate'][6:]}" not in flat: miss += 1
+        d = f"{x['excldate'][:4]}-{x['excldate'][4:6]}-{x['excldate'][6:]}"
+        want = f"{x['excltype']} dated {d}, state on OIG's exclusion record: {x['state'] or 'none given'}" + (f", waiver state field: {x['wvrstate']}" if x['wvrstate'] else '')
+        if want not in t: miss += 1
     for h in r['held_in']:
-        for i in h['part_d_record_ids'] + h['exclusion_record_ids']:
-            if i[:8] not in raw: miss += 1
+        if f"state of the slice where this NPI is held: {h['state']} (" not in t: miss += 1
+        for i_ in h['part_d_record_ids'] + h['exclusion_record_ids']:
+            if i_[:8] not in t: miss += 1
+    if ('two states are named on these records' in t) != r['second_state']: miss += 1
 put('EX-13', not miss and sorted(map(tuple, cr)) == expcsv and len(cr) == 335, f'printed rows missing {miss}')
 rd = open(f'{ED}/README.md', encoding='utf-8').read() if os.path.exists(f'{ED}/README.md') else ''; seal = sha(B + '/SHA256SUMS')
 okm = man['key_id'] == key['key_id'] and man['key_version'] == key['version'] and man['key_sha256'] == sha(a[1])
