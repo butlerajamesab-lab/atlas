@@ -200,9 +200,37 @@ put('findings: every record a finding cites is in the bundle', not lost, lost[:3
 put('finding F01: its records are exactly the continued permits in the pinned file', perm_of(fid('F01')) == ADC_IDS, f'{len(ADC_IDS)} continued permits')
 put('finding F03: its records are exactly the EPA-issued continued permits', perm_of(fid('F03')) == sorted(r['EXTERNAL_PERMIT_NMBR'] for r in PERM if r['PERMIT_STATUS_CODE'] == 'ADC' and r['AGENCY_TYPE_CODE'] == 'EP6'), '')
 vkey = lambda r: (r['fields']['PWSID'], r['fields']['VIOLATION_ID'])
+# the violations again, from EPA's own file and not from the bundle: health-based, Unaddressed or Addressed, at an active system
+EPA_V, EPA_ACT = {}, collections.defaultdict(set)
+with open(pinned(STATE, f'SDWA_VIOLATIONS_ENFORCEMENT_{STATE}.csv'), newline='', encoding='utf-8') as fh:
+    for r in csv.DictReader(fh):
+        if r['VIOLATION_STATUS'] in ('Unaddressed', 'Addressed') and r['IS_HEALTH_BASED_IND'] == 'Y' and r['PWSID'] in SYSF and SYSF[r['PWSID']]['PWS_ACTIVITY_CODE'] == 'A':
+            EPA_V[(r['PWSID'], r['VIOLATION_ID'])] = r
+            if r['ENFORCEMENT_ID']:
+                EPA_ACT[(r['PWSID'], r['VIOLATION_ID'])].add((r['ENFORCEMENT_DATE'], r['ENFORCEMENT_ID'], r['ENFORCEMENT_ACTION_TYPE_CODE'], r['ENF_ACTION_CATEGORY']))
+EPA_PN = collections.defaultdict(set)
+for r in read(f'SDWA_PN_VIOLATION_ASSOC_{STATE}.csv'):
+    EPA_PN[(r['PWSID'], r['RELATED_VIOLATION_ID'])].add(r['PN_VIOLATION_ID'])
+iso = lambda d_: f'{d_[6:]}-{d_[:2]}-{d_[3:5]}' if d_ else ''
+put("violations: one record per violation of that kind in EPA's file, no more and no fewer", sorted(vkey(r) for r in V_REC) == sorted(EPA_V), f'{len(EPA_V)} violations')
+bad = sorted(vkey(r) for r in V_REC if vkey(r) in EPA_V and any(v != EPA_V[vkey(r)][c] for c, v in r['fields'].items() if c in EPA_V[vkey(r)]))
+put("violations: each record repeats EPA's row, dates and rule codes included", not bad, bad[:3])
+bad = []
+for r in V_REC:
+    k_, f_ = vkey(r), r['fields']
+    formal = [iso(a[0]) for a in EPA_ACT[k_] if a[3] == 'Formal']
+    said = 'no formal action is linked' if not formal else 'yes' if k_ in EPA_V and all(x < iso(EPA_V[k_]['COMPL_PER_BEGIN_DATE']) for x in formal) else 'no'
+    if ({tuple(a) for a in next(v for c, v in f_.items() if c.startswith('Linked Enforcement Actions'))} != EPA_ACT[k_] or set(next(v for c, v in f_.items() if c.startswith('Linked Public Notice'))) != EPA_PN[k_]
+            or f_['Every Linked Formal Action Is Dated Before The Period Began'] != said):
+        bad.append(k_)
+put("violations: the enforcement actions, public notices and date order are the ones in EPA's file", not bad, bad[:3])
+for k, st, prim in (('F05', 'Unaddressed', True), ('F06', 'Addressed', True), ('F08', 'Unaddressed', False)):
+    bad = [k_ for k_, r in EPA_V.items() if r['VIOLATION_STATUS'] == st and (SYSF[k_[0]]['PRIMACY_AGENCY_CODE'] == STATE) == prim
+           and not any(l.startswith(f'| {k_[0]} | {k_[1]} |') and iso(r['COMPL_PER_BEGIN_DATE']) in l for l in SEC.get(k, '').split('\n'))]
+    put(f"violations: {k}'s page prints each one with its ID and the date its period began, as EPA's file has them", not bad, bad[:3])
 for k, st, prim in (('F05', 'Unaddressed', STATE), ('F06', 'Addressed', STATE), ('F08', 'Unaddressed', 'region')):
     mine = sorted(vkey(REC_BY_ID[r]) for r in held(fid(k)) if REC_BY_ID[r]['stream'] == 'epa_sdwis_health_based_violation_open_status')
-    want = sorted(vkey(r) for r in V_REC if r['fields']['VIOLATION_STATUS'] == st and ((SYSF[r['fields']['PWSID']]['PRIMACY_AGENCY_CODE'] == STATE) == (prim == STATE)))
+    want = sorted(k_ for k_, r in EPA_V.items() if r['VIOLATION_STATUS'] == st and ((SYSF[k_[0]]['PRIMACY_AGENCY_CODE'] == STATE) == (prim == STATE)))
     put(f'finding {k}: its violation records are exactly those of that status and primacy', mine == want and len(mine) == KEY['expected_findings'][int(k[1:]) - 1]['facts'].get('violations', KEY['expected_findings'][int(k[1:]) - 1]['facts'].get('active_unaddressed_health_based')), f'{len(mine)} violations')
 
 # 4. law and EPA definitions: quoted in the bundle, and found in the pinned source the key names ------------------------------

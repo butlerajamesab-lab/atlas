@@ -137,6 +137,20 @@ def one_violation_less(w):
     jedit(w, 'records.json', f)
 
 
+def link_added(w):
+    """A formal action linked to an Unaddressed violation that EPA's file does not link."""
+    def f(v):
+        g = rows(v, 'epa_sdwis_health_based_violation_open_status', PWSID='105300018')[0]['fields']
+        g[next(c for c in g if c.startswith('Linked Enforcement Actions'))].append(['01/02/2026', '99999', 'SFL', 'Formal'])
+    jedit(w, 'records.json', f)
+
+
+def page_date(w):
+    p = os.path.join(w, 'bundle/report/02-findings.md')
+    row = next(l for l in open(p, encoding='utf-8').read().split('\n') if l.startswith('| WA5308330 | 3417609 |'))
+    report(w, row, row.replace('2026-04-02', '2025-04-02'))
+
+
 def gap_out(w):
     jedit(w, 'gaps.json', lambda v: [g for g in v if 'federal orders themselves' not in g['required_item']])
 
@@ -178,6 +192,11 @@ TESTS = [
     ('27', 'a reason is offered for the orders dated before the violations', lambda w: tedit(w, 'bundle/report/00-synopsis.md', '\n- ', '\n- The seven orders are dated before the violations, probably a typo. [F:000000000000]\n- ', seal=True), 'trap X17'),
     ('29', 'a finding cites a record the bundle does not hold', finding('F05', lambda x: x['record_ids'].append('0' * 64)), 'every record a finding cites is in the bundle'),
     ('30', 'a continued permit is called expired in the admin edition only', lambda w: say(w, 'The expired permits have continued for years.', 'admin'), 'trap X05'),
+    ('31', "a violation's ID is changed in its record", set_field('epa_sdwis_health_based_violation_open_status', 'VIOLATION_ID', '9999999', PWSID='WA5308330'), "violations: one record per violation"),
+    ('32', "the date a violation's period began is moved in its record", set_field('epa_sdwis_health_based_violation_open_status', 'COMPL_PER_BEGIN_DATE', '04/02/2025', PWSID='WA5308330'), "violations: each record repeats EPA's row"),
+    ('33', "a violation's rule code is changed in its record", set_field('epa_sdwis_health_based_violation_open_status', 'RULE_CODE', '999', PWSID='WA5308330'), "violations: each record repeats EPA's row"),
+    ('34', 'a formal action EPA does not link is added to a violation', link_added, 'violations: the enforcement actions'),
+    ('35', "the date a violation's period began is moved on the page only", page_date, "violations: F05's page prints each one"),
     ('28', 'a file is changed and the seal is not', unsealed, 'sealed: every listed file matches'),
 ]
 
