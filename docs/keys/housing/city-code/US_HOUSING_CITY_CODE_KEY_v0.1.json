@@ -1,0 +1,758 @@
+{
+ "key_id": "export.key.us-housing-city-code-2026-12",
+ "key_version": "0.1",
+ "written": "2026-12-22",
+ "status": "DRAFT for Alexander. Not frozen. No builder code exists for this layer.",
+ "written_before_run": true,
+ "recount": {
+  "file": "city_code_recount_v1_output.json",
+  "sha256": "f422aff9e9e732b6b8a6074d06716b4f30a871a6dedab93c7f3c44ba2d93583b",
+  "scripts": [
+   "pull.py",
+   "geo.py",
+   "match.py",
+   "coord.py",
+   "coord2.py",
+   "final.py"
+  ],
+  "raw_inputs": "project files housing-lane/city-code-2026-12-22/raw/, sha256 in the recount output"
+ },
+ "question": "Which HUD-assisted properties and public housing buildings has the city itself cited, for what, when, and is it still open?",
+ "scope": {
+  "first_set": [
+   "New York City",
+   "Chicago",
+   "Los Angeles",
+   "San Francisco",
+   "Boston",
+   "Philadelphia",
+   "Austin",
+   "Cincinnati"
+  ],
+  "already_held": "Seattle, in the Washington bundle; its rows are not restated here",
+  "rule": "Every state gets this layer where a city publishes a file. A state with no city file in the set carries a named gap, never a zero.",
+  "not_covered": "A city file covers that city only. It says nothing about HUD properties elsewhere in the state."
+ },
+ "totals": {
+  "assisted_properties_tested": 2031,
+  "assisted_tied_two_details": 1123,
+  "assisted_tied_address_only": 179,
+  "city_records_at_assisted_two_details": 124777,
+  "city_records_at_assisted_address_only": 1264,
+  "public_housing_addresses_tested": 9367,
+  "public_housing_tied_two_details": 2481,
+  "public_housing_tied_address_only": 291,
+  "city_records_at_public_housing_two_details": 19284,
+  "city_records_at_public_housing_address_only": 742
+ },
+ "cities": {
+  "nyc": {
+   "city": "New York City",
+   "state": "NY",
+   "host": "data.cityofnewyork.us",
+   "datasets": "wvxf-dwi5 Housing Maintenance Code Violations; kj4p-ruqc Buildings Subject to HPD Jurisdiction (address to Building ID); im9z-53hg violations at NYCHA properties",
+   "rows_published": 11542939,
+   "what_a_row_is": "one row is one violation",
+   "city_ids": "Building ID, BIN, BBL",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {
+      "Close": 593,
+      "Open": 74
+     },
+     "city_places": 4,
+     "records": 667
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 3,
+    "classes": {
+     "address in the city building list, no violation record": 13,
+     "address only": 4,
+     "two details: address and map location": 483
+    },
+    "hud_units_tested": 570,
+    "match_ways": {
+     "inside a city range": 65,
+     "no street number": 2,
+     "not in the July contracts file": 12,
+     "same address": 435,
+     "street in file, number not": 67,
+     "street not in file": 1
+    },
+    "tied_with_city_record": 487,
+    "two_detail": {
+     "by_city_status": {
+      "Close": 92010,
+      "Open": 12854
+     },
+     "city_places": 481,
+     "records": 104864
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {
+      "Close": 1,
+      "Open": 15
+     },
+     "city_places": 4,
+     "records": 16
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 1,
+    "classes": {
+     "address in the city building list, no violation record": 1086,
+     "address only": 4,
+     "two details: address and map location": 497
+    },
+    "hud_units_tested": 1804,
+    "match_ways": {
+     "inside a city range": 356,
+     "no street number": 13,
+     "same address": 1232,
+     "street in file, number not": 195,
+     "street not in file": 8
+    },
+    "nycha_file": {
+     "rows": 7115,
+     "rows_at_tied_building_ids": 5927
+    },
+    "tied_with_city_record": 501,
+    "two_detail": {
+     "by_city_status": {
+      "Close": 1220,
+      "Open": 2205
+     },
+     "city_places": 496,
+     "records": 3425
+    }
+   }
+  },
+  "chi": {
+   "city": "Chicago",
+   "state": "IL",
+   "host": "data.cityofchicago.org",
+   "datasets": "22u3-xenr Building Violations",
+   "rows_published": 2041402,
+   "what_a_row_is": "one row is one violation; the city says the file includes cases where the respondent was found not liable",
+   "city_ids": "violation id, inspection number",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {
+      "COMPLIED": 26,
+      "OPEN": 14
+     },
+     "city_places": 1,
+     "records": 40
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 8,
+    "classes": {
+     "address only": 1,
+     "two details: address and map location": 273
+    },
+    "hud_units_tested": 329,
+    "match_ways": {
+     "no street number": 5,
+     "not in the July contracts file": 2,
+     "outside city": 81,
+     "same address": 274,
+     "street in file, number not": 43,
+     "street not in file": 7
+    },
+    "tied_with_city_record": 274,
+    "two_detail": {
+     "by_city_status": {
+      "COMPLIED": 7528,
+      "NO ENTRY": 64,
+      "OPEN": 4857
+     },
+     "city_places": 263,
+     "records": 12449
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {
+      "COMPLIED": 51,
+      "OPEN": 53
+     },
+     "city_places": 8,
+     "records": 104
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {
+     "address only": 8,
+     "two details: address and map location": 822
+    },
+    "hud_units_tested": 2083,
+    "match_ways": {
+     "no street number": 1,
+     "outside city": 48,
+     "same address": 830,
+     "street in file, number not": 1234,
+     "street not in file": 18
+    },
+    "tied_with_city_record": 830,
+    "two_detail": {
+     "by_city_status": {
+      "COMPLIED": 3871,
+      "NO ENTRY": 9,
+      "OPEN": 4785
+     },
+     "city_places": 822,
+     "records": 8665
+    }
+   }
+  },
+  "la": {
+   "city": "Los Angeles",
+   "state": "CA",
+   "host": "data.lacity.org",
+   "datasets": "u82d-eh7z and rken-a55j Building and Safety code enforcement cases (open 28,710, closed 830,904); cr8f-uc4j LAHD violations (94,399, cases opened since 2025-11-01)",
+   "rows_published": 954013,
+   "what_a_row_is": "Building and Safety rows are cases; LAHD rows are violation types cited in a case",
+   "city_ids": "case number, parcel number",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {
+      "Closed (LADBS case)": 324,
+      "LAHD case line": 186,
+      "Open (LADBS case)": 3
+     },
+     "city_places": 178,
+     "records": 513
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {
+     "address only": 166
+    },
+    "hud_units_tested": 403,
+    "match_ways": {
+     "no street number": 6,
+     "not in the July contracts file": 1,
+     "outside city": 221,
+     "same address": 76,
+     "same address, direction only in the city file": 90,
+     "street in file, number not": 97,
+     "street not in file": 134
+    },
+    "tied_with_city_record": 166,
+    "two_detail": {
+     "by_city_status": {},
+     "city_places": 0,
+     "records": 0
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {
+      "Closed (LADBS case)": 429,
+      "LAHD case line": 8
+     },
+     "city_places": 245,
+     "records": 437
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {
+     "address only": 244
+    },
+    "hud_units_tested": 1066,
+    "match_ways": {
+     "no street number": 1,
+     "outside city": 216,
+     "same address": 161,
+     "same address, direction only in the city file": 83,
+     "street in file, number not": 320,
+     "street not in file": 501
+    },
+    "tied_with_city_record": 244,
+    "two_detail": {
+     "by_city_status": {},
+     "city_places": 0,
+     "records": 0
+    }
+   }
+  },
+  "sf": {
+   "city": "San Francisco",
+   "state": "CA",
+   "host": "data.sf.gov",
+   "datasets": "nbtm-fbw5 Notices of Violation, Department of Building Inspection",
+   "rows_published": 521616,
+   "what_a_row_is": "one row is one item in a notice",
+   "city_ids": "complaint number, block and lot",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {},
+     "city_places": 0,
+     "records": 0
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {
+     "two details: address and map location": 89
+    },
+    "hud_units_tested": 111,
+    "match_ways": {
+     "not in the July contracts file": 1,
+     "same address": 89,
+     "street in file, number not": 15,
+     "street not in file": 7
+    },
+    "tied_with_city_record": 89,
+    "two_detail": {
+     "by_city_status": {
+      "active": 95,
+      "not active": 1148
+     },
+     "city_places": 103,
+     "records": 1243
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {},
+     "city_places": 0,
+     "records": 0
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {
+     "two details: address and map location": 13
+    },
+    "hud_units_tested": 28,
+    "match_ways": {
+     "same address": 13,
+     "street in file, number not": 9,
+     "street not in file": 6
+    },
+    "tied_with_city_record": 13,
+    "two_detail": {
+     "by_city_status": {
+      "active": 21,
+      "not active": 101
+     },
+     "city_places": 13,
+     "records": 122
+    }
+   }
+  },
+  "bos": {
+   "city": "Boston",
+   "state": "MA",
+   "host": "data.boston.gov",
+   "datasets": "800a2663-1d6a-46e7-9356-bedb70f5332c Building and Property Violations",
+   "rows_published": 17558,
+   "what_a_row_is": "one row is one violation",
+   "city_ids": "case number, SAM address ID",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {
+      "Closed": 2
+     },
+     "city_places": 2,
+     "records": 2
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {
+     "address only": 3,
+     "two details: address and map location": 31
+    },
+    "hud_units_tested": 235,
+    "match_ways": {
+     "inside a city range": 2,
+     "no street number": 1,
+     "not in the July contracts file": 7,
+     "outside city": 20,
+     "same address": 32,
+     "street in file, number not": 152,
+     "street not in file": 48
+    },
+    "tied_with_city_record": 34,
+    "two_detail": {
+     "by_city_status": {
+      "Closed": 47
+     },
+     "city_places": 31,
+     "records": 47
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {
+      "Closed": 1
+     },
+     "city_places": 1,
+     "records": 1
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 1,
+    "classes": {
+     "address only": 1,
+     "two details: address and map location": 8
+    },
+    "hud_units_tested": 349,
+    "match_ways": {
+     "inside a city range": 3,
+     "no street number": 2,
+     "outside city": 49,
+     "same address": 6,
+     "street in file, number not": 158,
+     "street not in file": 180
+    },
+    "tied_with_city_record": 9,
+    "two_detail": {
+     "by_city_status": {
+      "Closed": 7
+     },
+     "city_places": 7,
+     "records": 7
+    }
+   }
+  },
+  "phl": {
+   "city": "Philadelphia",
+   "state": "PA",
+   "host": "phl.carto.com",
+   "datasets": "violations (Licenses and Inspections)",
+   "rows_published": 2050166,
+   "what_a_row_is": "one row is one violation",
+   "city_ids": "violation number, OPA account number",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {
+      "CLOSED": 1,
+      "COMPLIED": 27,
+      "OPEN": 5
+     },
+     "city_places": 2,
+     "records": 33
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 8,
+    "classes": {
+     "address only": 2,
+     "two details: address and map location": 134
+    },
+    "hud_units_tested": 172,
+    "match_ways": {
+     "inside a city range": 17,
+     "no street number": 1,
+     "not in the July contracts file": 2,
+     "same address": 116,
+     "same address, direction only in the city file": 3,
+     "street in file, number not": 30,
+     "street not in file": 5
+    },
+    "tied_with_city_record": 136,
+    "two_detail": {
+     "by_city_status": {
+      "(blank)": 6,
+      "CLOSED": 161,
+      "CLOSEDCASE": 51,
+      "COMPEXCP": 25,
+      "COMPLIED": 2490,
+      "CVN ISSUED": 1,
+      "DEMOLISH": 10,
+      "ERROR": 28,
+      "OPEN": 122,
+      "RESOLVE": 11,
+      "SVN ISSUED": 6
+     },
+     "city_places": 158,
+     "records": 2911
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {
+      "(blank)": 1,
+      "CLOSEDCASE": 1,
+      "COMPEXCP": 5,
+      "COMPLIED": 36,
+      "ERROR": 1,
+      "OPEN": 4
+     },
+     "city_places": 1,
+     "records": 48
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 23,
+    "classes": {
+     "address only": 1,
+     "two details: address and map location": 820
+    },
+    "hud_units_tested": 3102,
+    "match_ways": {
+     "inside a city range": 61,
+     "no street number": 4,
+     "same address": 778,
+     "same address, direction only in the city file": 4,
+     "street in file, number not": 1883,
+     "street not in file": 372
+    },
+    "tied_with_city_record": 821,
+    "two_detail": {
+     "by_city_status": {
+      "(blank)": 34,
+      "CLOSED": 324,
+      "CLOSEDCASE": 510,
+      "CMPLY": 47,
+      "COMPEXCP": 170,
+      "COMPLIED": 2445,
+      "CVN ISSUED": 1,
+      "DEMOLISH": 100,
+      "ERROR": 43,
+      "OPEN": 460,
+      "RESOLVE": 6,
+      "SVN ISSUED": 14,
+      "WARNING ISSUED": 2
+     },
+     "city_places": 785,
+     "records": 4156
+    }
+   }
+  },
+  "aus": {
+   "city": "Austin",
+   "state": "TX",
+   "host": "data.austintexas.gov",
+   "datasets": "6wtj-zbtb Code Complaint Cases (82,600); cdze-ufp8 Repeat Offender violation cases (3,168)",
+   "rows_published": 85768,
+   "what_a_row_is": "complaint cases are complaints, not violations; repeat offender rows are violation cases",
+   "city_ids": "case number, parcel ID",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {
+      "Closed (complaint case)": 9
+     },
+     "city_places": 4,
+     "records": 9
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 7,
+    "classes": {
+     "address only": 3,
+     "two details: address and map location": 52
+    },
+    "hud_units_tested": 83,
+    "match_ways": {
+     "inside a city range": 2,
+     "no street number": 2,
+     "not in the July contracts file": 1,
+     "outside city": 8,
+     "same address": 53,
+     "street in file, number not": 21,
+     "street not in file": 5
+    },
+    "tied_with_city_record": 55,
+    "two_detail": {
+     "by_city_status": {
+      "Active (complaint case)": 15,
+      "Closed (complaint case)": 867,
+      "repeat offender violation case": 122
+     },
+     "city_places": 494,
+     "records": 1004
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {},
+     "city_places": 0,
+     "records": 0
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {},
+    "hud_units_tested": 0,
+    "match_ways": {
+     "outside city": 117
+    },
+    "tied_with_city_record": 0,
+    "two_detail": {
+     "by_city_status": {},
+     "city_places": 0,
+     "records": 0
+    }
+   }
+  },
+  "cin": {
+   "city": "Cincinnati",
+   "state": "OH",
+   "host": "data.cincinnati-oh.gov",
+   "datasets": "cncm-znd6 Code Enforcement",
+   "rows_published": 774879,
+   "what_a_row_is": "one row is one case; the file also holds cases closed with no violation, duplicates, and other Hamilton County communities",
+   "city_ids": "case number",
+   "assisted_properties": {
+    "address_only": {
+     "by_city_status": {},
+     "city_places": 0,
+     "records": 0
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 1,
+    "classes": {
+     "two details: address and map location": 61
+    },
+    "hud_units_tested": 128,
+    "match_ways": {
+     "no street number": 1,
+     "not in the July contracts file": 2,
+     "outside city": 10,
+     "same address": 61,
+     "street in file, number not": 56,
+     "street not in file": 10
+    },
+    "tied_with_city_record": 61,
+    "two_detail": {
+     "by_city_status": {
+      "(blank)": 13,
+      "APPROVED": 5,
+      "Abated by Owner after Referral for Cleaning": 6,
+      "Abated by Owner prior to Referral for Cleaning": 33,
+      "Abated by the Owner": 80,
+      "CLOSE RG": 4,
+      "CLOSE-NO": 3,
+      "Case Voided": 17,
+      "Civil Citation Issued - Level 1": 4,
+      "Civil Citation Issued - Level 2": 3,
+      "Cleaned by Dept of Public Services": 3,
+      "Closed": 1570,
+      "Closed - Already in Abandoned Property Program": 1,
+      "Closed - Duplicate Complaint": 23,
+      "Closed - End of Year or Growing Season": 2,
+      "Closed - Multi Referral": 1,
+      "Closed - No Violation": 239,
+      "Closed - No Violations Found": 6,
+      "Closed - Orders Reissued": 44,
+      "Closed - Refer to Health": 1,
+      "Closed - Transferred to another Agency": 15,
+      "Costs Cannot be Collected": 3,
+      "Declared Not a Public Nuisance": 1,
+      "Duplicate Case": 89,
+      "Final Notice": 17,
+      "Intake - New Case": 26,
+      "Orders Issued": 14,
+      "Owner Billed": 4,
+      "Paid": 1,
+      "Preparing Ordinance to Assess Costs on Tax Bill": 1,
+      "Property Owner Billed for Cleaning": 1,
+      "REISSUE": 18,
+      "Refer to Abandoned Property Program": 1,
+      "Referred for Towing to Impound Lot": 7,
+      "Reinspection": 1,
+      "Returned for Routine Enforcement": 1,
+      "TRANSFER": 1
+     },
+     "city_places": 60,
+     "records": 2259
+    }
+   },
+   "public_housing_addresses": {
+    "address_only": {
+     "by_city_status": {
+      "(blank)": 2,
+      "Abated by Owner prior to Referral for Cleaning": 9,
+      "Closed": 120,
+      "Closed - End of Year or Growing Season": 1,
+      "Closed - No Violation": 2,
+      "Closed - Orders Reissued": 1,
+      "Orders Issued": 1
+     },
+     "city_places": 33,
+     "records": 136
+    },
+    "city_places_shared_by_more_than_one_hud_unit": 0,
+    "classes": {
+     "address only": 33,
+     "two details: address and map location": 321
+    },
+    "hud_units_tested": 935,
+    "match_ways": {
+     "no street number": 2,
+     "outside city": 37,
+     "same address": 354,
+     "street in file, number not": 480,
+     "street not in file": 99
+    },
+    "tied_with_city_record": 354,
+    "two_detail": {
+     "by_city_status": {
+      "(blank)": 199,
+      "ABAT-OWN": 1,
+      "Abated by Owner after Referral for Cleaning": 7,
+      "Abated by Owner prior to Referral for Cleaning": 94,
+      "Abated by the Owner": 255,
+      "Assigned to a Cleaning Crew": 1,
+      "CLOSE A": 1,
+      "CLOSE RG": 6,
+      "CLOSE-NO": 3,
+      "CLOSED": 7,
+      "COMPLNCE": 21,
+      "Case Reissued": 2,
+      "Case Voided": 64,
+      "Citation": 3,
+      "Closed": 1145,
+      "Closed - Already in Abandoned Property Program": 2,
+      "Closed - Duplicate Complaint": 215,
+      "Closed - End of Year or Growing Season": 2,
+      "Closed - In Compliance": 6,
+      "Closed - No Violation": 578,
+      "Closed - No Violations Found": 23,
+      "Closed - Orders Reissued": 5,
+      "Closed - Transferred to another Agency": 29,
+      "Costs have been Assessed on Tax Bill": 4,
+      "DUPCOMP": 1,
+      "Duplicate Case": 92,
+      "Final Notice": 5,
+      "INTAKE": 1,
+      "Intake - New Case": 3,
+      "New": 1,
+      "Orders Issued": 10,
+      "Paid": 1,
+      "Property Owner Billed for Cleaning": 1,
+      "REISSUE": 5,
+      "Refer to Sanitation": 82,
+      "Referred for Towing to Impound Lot": 28,
+      "Reinspection": 4,
+      "START": 2
+     },
+     "city_places": 321,
+     "records": 2909
+    }
+   }
+  }
+ },
+ "link_rule": {
+  "no_official_id": "No city file prints a HUD property number. No tie in this layer is an official ID match, and none may be called one.",
+  "L1_two_details": "Same number, direction, street name and street type after standard abbreviations, same ZIP where the city prints one, AND HUD and city coordinates within 250 metres. Label: \"address and map location match, not an official ID\".",
+  "L2_address_only": "Same address, but the city prints no coordinates or they are more than 250 metres apart. Label: \"address match only\".",
+  "direction": "A direction (N, S, E, W) that only the city prints is accepted only when exactly one direction fits the number and ZIP.",
+  "ranges": "A HUD number inside a city range (low to high) counts only with the same odd or even side of the street, and is reported apart.",
+  "no_fuzzy": "No similar-spelling match, and no nearest-building match.",
+  "visibility": "OPEN, Alexander decides: L1 public with its label (recommended), or admin only like every other address tie. L2 stays admin only either way."
+ },
+ "must_appear": [
+  "the city's own record ID, its own status word, its date, and the dataset and pull date on every row",
+  "one row per city record; a record is never copied to make it look like two",
+  "the counts of properties tested and not tied, by reason, beside every count of ties",
+  "for each state without a city file: a named gap"
+ ],
+ "must_not_appear": [
+  "a city case counted as a violation when the city calls it a complaint, a duplicate, or closed with no violation (Austin complaint cases, Cincinnati)",
+  "Chicago rows described as proven: the city includes respondents found not liable",
+  "a missing city record read as \"no violations\", or an untied property read as clean",
+  "a score, a rank, or cities compared with each other: each city inspects and publishes differently",
+  "a violation blamed on the present owner or agent when it is dated before them, or when that date is unknown",
+  "one city place counted twice when two HUD properties share its address",
+  "other Hamilton County communities counted as Cincinnati",
+  "an impossible date used: New York prints an inspection date in the year 217; it is shown as filed and left out of date ranges",
+  "HUD property counts that treat one address as the whole property: HUD's assisted file gives one address for a property that may have many buildings, so these ties are a floor"
+ ],
+ "privacy": [
+  "apartment and unit numbers are not carried",
+  "inspector comments and complaint descriptions are not carried: they can describe a tenant or a complainant",
+  "Boston contact addresses are not carried",
+  "names of owners and respondents that a city prints are carried as printed when they are on the system side (Alexander, 2026-12-21 and 2026-12-22); no name field was pulled for this recount"
+ ],
+ "gaps": [
+  "HUD inspection findings behind each score are not in any of these files",
+  "Los Angeles prints no coordinates, so none of its ties reach two details",
+  "New York public housing: most NYCHA buildings have no row in the main violations file; the city keeps a separate NYCHA file, counted apart",
+  "Austin public housing: HUD's layer lists none inside the city in this pull",
+  "cities with many HUD properties and no file in this set yet: Baltimore, Cleveland, Pittsburgh, Columbus, St. Louis, Washington DC, Milwaukee, Denver, Louisville, Houston, Indianapolis, Detroit, San Antonio"
+ ],
+ "end_condition": "The builder passes only if it reproduces every number here from the saved raw files, a second recount written apart from the builder agrees, and altered copies of each trap are caught."
+}

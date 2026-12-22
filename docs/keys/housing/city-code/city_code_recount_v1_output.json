@@ -1,0 +1,659 @@
+{
+ "counts": {
+  "aus|assisted": {
+   "address_only": {
+    "by_city_status": {
+     "Closed (complaint case)": 9
+    },
+    "city_places": 4,
+    "records": 9
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 7,
+   "classes": {
+    "address only": 3,
+    "two details: address and map location": 52
+   },
+   "hud_units_tested": 83,
+   "match_ways": {
+    "inside a city range": 2,
+    "no street number": 2,
+    "not in the July contracts file": 1,
+    "outside city": 8,
+    "same address": 53,
+    "street in file, number not": 21,
+    "street not in file": 5
+   },
+   "tied_with_city_record": 55,
+   "two_detail": {
+    "by_city_status": {
+     "Active (complaint case)": 15,
+     "Closed (complaint case)": 867,
+     "repeat offender violation case": 122
+    },
+    "city_places": 494,
+    "records": 1004
+   }
+  },
+  "aus|public housing": {
+   "address_only": {
+    "by_city_status": {},
+    "city_places": 0,
+    "records": 0
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {},
+   "hud_units_tested": 0,
+   "match_ways": {
+    "outside city": 117
+   },
+   "tied_with_city_record": 0,
+   "two_detail": {
+    "by_city_status": {},
+    "city_places": 0,
+    "records": 0
+   }
+  },
+  "bos|assisted": {
+   "address_only": {
+    "by_city_status": {
+     "Closed": 2
+    },
+    "city_places": 2,
+    "records": 2
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {
+    "address only": 3,
+    "two details: address and map location": 31
+   },
+   "hud_units_tested": 235,
+   "match_ways": {
+    "inside a city range": 2,
+    "no street number": 1,
+    "not in the July contracts file": 7,
+    "outside city": 20,
+    "same address": 32,
+    "street in file, number not": 152,
+    "street not in file": 48
+   },
+   "tied_with_city_record": 34,
+   "two_detail": {
+    "by_city_status": {
+     "Closed": 47
+    },
+    "city_places": 31,
+    "records": 47
+   }
+  },
+  "bos|public housing": {
+   "address_only": {
+    "by_city_status": {
+     "Closed": 1
+    },
+    "city_places": 1,
+    "records": 1
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 1,
+   "classes": {
+    "address only": 1,
+    "two details: address and map location": 8
+   },
+   "hud_units_tested": 349,
+   "match_ways": {
+    "inside a city range": 3,
+    "no street number": 2,
+    "outside city": 49,
+    "same address": 6,
+    "street in file, number not": 158,
+    "street not in file": 180
+   },
+   "tied_with_city_record": 9,
+   "two_detail": {
+    "by_city_status": {
+     "Closed": 7
+    },
+    "city_places": 7,
+    "records": 7
+   }
+  },
+  "chi|assisted": {
+   "address_only": {
+    "by_city_status": {
+     "COMPLIED": 26,
+     "OPEN": 14
+    },
+    "city_places": 1,
+    "records": 40
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 8,
+   "classes": {
+    "address only": 1,
+    "two details: address and map location": 273
+   },
+   "hud_units_tested": 329,
+   "match_ways": {
+    "no street number": 5,
+    "not in the July contracts file": 2,
+    "outside city": 81,
+    "same address": 274,
+    "street in file, number not": 43,
+    "street not in file": 7
+   },
+   "tied_with_city_record": 274,
+   "two_detail": {
+    "by_city_status": {
+     "COMPLIED": 7528,
+     "NO ENTRY": 64,
+     "OPEN": 4857
+    },
+    "city_places": 263,
+    "records": 12449
+   }
+  },
+  "chi|public housing": {
+   "address_only": {
+    "by_city_status": {
+     "COMPLIED": 51,
+     "OPEN": 53
+    },
+    "city_places": 8,
+    "records": 104
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {
+    "address only": 8,
+    "two details: address and map location": 822
+   },
+   "hud_units_tested": 2083,
+   "match_ways": {
+    "no street number": 1,
+    "outside city": 48,
+    "same address": 830,
+    "street in file, number not": 1234,
+    "street not in file": 18
+   },
+   "tied_with_city_record": 830,
+   "two_detail": {
+    "by_city_status": {
+     "COMPLIED": 3871,
+     "NO ENTRY": 9,
+     "OPEN": 4785
+    },
+    "city_places": 822,
+    "records": 8665
+   }
+  },
+  "cin|assisted": {
+   "address_only": {
+    "by_city_status": {},
+    "city_places": 0,
+    "records": 0
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 1,
+   "classes": {
+    "two details: address and map location": 61
+   },
+   "hud_units_tested": 128,
+   "match_ways": {
+    "no street number": 1,
+    "not in the July contracts file": 2,
+    "outside city": 10,
+    "same address": 61,
+    "street in file, number not": 56,
+    "street not in file": 10
+   },
+   "tied_with_city_record": 61,
+   "two_detail": {
+    "by_city_status": {
+     "(blank)": 13,
+     "APPROVED": 5,
+     "Abated by Owner after Referral for Cleaning": 6,
+     "Abated by Owner prior to Referral for Cleaning": 33,
+     "Abated by the Owner": 80,
+     "CLOSE RG": 4,
+     "CLOSE-NO": 3,
+     "Case Voided": 17,
+     "Civil Citation Issued - Level 1": 4,
+     "Civil Citation Issued - Level 2": 3,
+     "Cleaned by Dept of Public Services": 3,
+     "Closed": 1570,
+     "Closed - Already in Abandoned Property Program": 1,
+     "Closed - Duplicate Complaint": 23,
+     "Closed - End of Year or Growing Season": 2,
+     "Closed - Multi Referral": 1,
+     "Closed - No Violation": 239,
+     "Closed - No Violations Found": 6,
+     "Closed - Orders Reissued": 44,
+     "Closed - Refer to Health": 1,
+     "Closed - Transferred to another Agency": 15,
+     "Costs Cannot be Collected": 3,
+     "Declared Not a Public Nuisance": 1,
+     "Duplicate Case": 89,
+     "Final Notice": 17,
+     "Intake - New Case": 26,
+     "Orders Issued": 14,
+     "Owner Billed": 4,
+     "Paid": 1,
+     "Preparing Ordinance to Assess Costs on Tax Bill": 1,
+     "Property Owner Billed for Cleaning": 1,
+     "REISSUE": 18,
+     "Refer to Abandoned Property Program": 1,
+     "Referred for Towing to Impound Lot": 7,
+     "Reinspection": 1,
+     "Returned for Routine Enforcement": 1,
+     "TRANSFER": 1
+    },
+    "city_places": 60,
+    "records": 2259
+   }
+  },
+  "cin|public housing": {
+   "address_only": {
+    "by_city_status": {
+     "(blank)": 2,
+     "Abated by Owner prior to Referral for Cleaning": 9,
+     "Closed": 120,
+     "Closed - End of Year or Growing Season": 1,
+     "Closed - No Violation": 2,
+     "Closed - Orders Reissued": 1,
+     "Orders Issued": 1
+    },
+    "city_places": 33,
+    "records": 136
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {
+    "address only": 33,
+    "two details: address and map location": 321
+   },
+   "hud_units_tested": 935,
+   "match_ways": {
+    "no street number": 2,
+    "outside city": 37,
+    "same address": 354,
+    "street in file, number not": 480,
+    "street not in file": 99
+   },
+   "tied_with_city_record": 354,
+   "two_detail": {
+    "by_city_status": {
+     "(blank)": 199,
+     "ABAT-OWN": 1,
+     "Abated by Owner after Referral for Cleaning": 7,
+     "Abated by Owner prior to Referral for Cleaning": 94,
+     "Abated by the Owner": 255,
+     "Assigned to a Cleaning Crew": 1,
+     "CLOSE A": 1,
+     "CLOSE RG": 6,
+     "CLOSE-NO": 3,
+     "CLOSED": 7,
+     "COMPLNCE": 21,
+     "Case Reissued": 2,
+     "Case Voided": 64,
+     "Citation": 3,
+     "Closed": 1145,
+     "Closed - Already in Abandoned Property Program": 2,
+     "Closed - Duplicate Complaint": 215,
+     "Closed - End of Year or Growing Season": 2,
+     "Closed - In Compliance": 6,
+     "Closed - No Violation": 578,
+     "Closed - No Violations Found": 23,
+     "Closed - Orders Reissued": 5,
+     "Closed - Transferred to another Agency": 29,
+     "Costs have been Assessed on Tax Bill": 4,
+     "DUPCOMP": 1,
+     "Duplicate Case": 92,
+     "Final Notice": 5,
+     "INTAKE": 1,
+     "Intake - New Case": 3,
+     "New": 1,
+     "Orders Issued": 10,
+     "Paid": 1,
+     "Property Owner Billed for Cleaning": 1,
+     "REISSUE": 5,
+     "Refer to Sanitation": 82,
+     "Referred for Towing to Impound Lot": 28,
+     "Reinspection": 4,
+     "START": 2
+    },
+    "city_places": 321,
+    "records": 2909
+   }
+  },
+  "la|assisted": {
+   "address_only": {
+    "by_city_status": {
+     "Closed (LADBS case)": 324,
+     "LAHD case line": 186,
+     "Open (LADBS case)": 3
+    },
+    "city_places": 178,
+    "records": 513
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {
+    "address only": 166
+   },
+   "hud_units_tested": 403,
+   "match_ways": {
+    "no street number": 6,
+    "not in the July contracts file": 1,
+    "outside city": 221,
+    "same address": 76,
+    "same address, direction only in the city file": 90,
+    "street in file, number not": 97,
+    "street not in file": 134
+   },
+   "tied_with_city_record": 166,
+   "two_detail": {
+    "by_city_status": {},
+    "city_places": 0,
+    "records": 0
+   }
+  },
+  "la|public housing": {
+   "address_only": {
+    "by_city_status": {
+     "Closed (LADBS case)": 429,
+     "LAHD case line": 8
+    },
+    "city_places": 245,
+    "records": 437
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {
+    "address only": 244
+   },
+   "hud_units_tested": 1066,
+   "match_ways": {
+    "no street number": 1,
+    "outside city": 216,
+    "same address": 161,
+    "same address, direction only in the city file": 83,
+    "street in file, number not": 320,
+    "street not in file": 501
+   },
+   "tied_with_city_record": 244,
+   "two_detail": {
+    "by_city_status": {},
+    "city_places": 0,
+    "records": 0
+   }
+  },
+  "nyc|assisted": {
+   "address_only": {
+    "by_city_status": {
+     "Close": 593,
+     "Open": 74
+    },
+    "city_places": 4,
+    "records": 667
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 3,
+   "classes": {
+    "address in the city building list, no violation record": 13,
+    "address only": 4,
+    "two details: address and map location": 483
+   },
+   "hud_units_tested": 570,
+   "match_ways": {
+    "inside a city range": 65,
+    "no street number": 2,
+    "not in the July contracts file": 12,
+    "same address": 435,
+    "street in file, number not": 67,
+    "street not in file": 1
+   },
+   "tied_with_city_record": 487,
+   "two_detail": {
+    "by_city_status": {
+     "Close": 92010,
+     "Open": 12854
+    },
+    "city_places": 481,
+    "records": 104864
+   }
+  },
+  "nyc|public housing": {
+   "address_only": {
+    "by_city_status": {
+     "Close": 1,
+     "Open": 15
+    },
+    "city_places": 4,
+    "records": 16
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 1,
+   "classes": {
+    "address in the city building list, no violation record": 1086,
+    "address only": 4,
+    "two details: address and map location": 497
+   },
+   "hud_units_tested": 1804,
+   "match_ways": {
+    "inside a city range": 356,
+    "no street number": 13,
+    "same address": 1232,
+    "street in file, number not": 195,
+    "street not in file": 8
+   },
+   "nycha_file": {
+    "rows": 7115,
+    "rows_at_tied_building_ids": 5927
+   },
+   "tied_with_city_record": 501,
+   "two_detail": {
+    "by_city_status": {
+     "Close": 1220,
+     "Open": 2205
+    },
+    "city_places": 496,
+    "records": 3425
+   }
+  },
+  "phl|assisted": {
+   "address_only": {
+    "by_city_status": {
+     "CLOSED": 1,
+     "COMPLIED": 27,
+     "OPEN": 5
+    },
+    "city_places": 2,
+    "records": 33
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 8,
+   "classes": {
+    "address only": 2,
+    "two details: address and map location": 134
+   },
+   "hud_units_tested": 172,
+   "match_ways": {
+    "inside a city range": 17,
+    "no street number": 1,
+    "not in the July contracts file": 2,
+    "same address": 116,
+    "same address, direction only in the city file": 3,
+    "street in file, number not": 30,
+    "street not in file": 5
+   },
+   "tied_with_city_record": 136,
+   "two_detail": {
+    "by_city_status": {
+     "(blank)": 6,
+     "CLOSED": 161,
+     "CLOSEDCASE": 51,
+     "COMPEXCP": 25,
+     "COMPLIED": 2490,
+     "CVN ISSUED": 1,
+     "DEMOLISH": 10,
+     "ERROR": 28,
+     "OPEN": 122,
+     "RESOLVE": 11,
+     "SVN ISSUED": 6
+    },
+    "city_places": 158,
+    "records": 2911
+   }
+  },
+  "phl|public housing": {
+   "address_only": {
+    "by_city_status": {
+     "(blank)": 1,
+     "CLOSEDCASE": 1,
+     "COMPEXCP": 5,
+     "COMPLIED": 36,
+     "ERROR": 1,
+     "OPEN": 4
+    },
+    "city_places": 1,
+    "records": 48
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 23,
+   "classes": {
+    "address only": 1,
+    "two details: address and map location": 820
+   },
+   "hud_units_tested": 3102,
+   "match_ways": {
+    "inside a city range": 61,
+    "no street number": 4,
+    "same address": 778,
+    "same address, direction only in the city file": 4,
+    "street in file, number not": 1883,
+    "street not in file": 372
+   },
+   "tied_with_city_record": 821,
+   "two_detail": {
+    "by_city_status": {
+     "(blank)": 34,
+     "CLOSED": 324,
+     "CLOSEDCASE": 510,
+     "CMPLY": 47,
+     "COMPEXCP": 170,
+     "COMPLIED": 2445,
+     "CVN ISSUED": 1,
+     "DEMOLISH": 100,
+     "ERROR": 43,
+     "OPEN": 460,
+     "RESOLVE": 6,
+     "SVN ISSUED": 14,
+     "WARNING ISSUED": 2
+    },
+    "city_places": 785,
+    "records": 4156
+   }
+  },
+  "sf|assisted": {
+   "address_only": {
+    "by_city_status": {},
+    "city_places": 0,
+    "records": 0
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {
+    "two details: address and map location": 89
+   },
+   "hud_units_tested": 111,
+   "match_ways": {
+    "not in the July contracts file": 1,
+    "same address": 89,
+    "street in file, number not": 15,
+    "street not in file": 7
+   },
+   "tied_with_city_record": 89,
+   "two_detail": {
+    "by_city_status": {
+     "active": 95,
+     "not active": 1148
+    },
+    "city_places": 103,
+    "records": 1243
+   }
+  },
+  "sf|public housing": {
+   "address_only": {
+    "by_city_status": {},
+    "city_places": 0,
+    "records": 0
+   },
+   "city_places_shared_by_more_than_one_hud_unit": 0,
+   "classes": {
+    "two details: address and map location": 13
+   },
+   "hud_units_tested": 28,
+   "match_ways": {
+    "same address": 13,
+    "street in file, number not": 9,
+    "street not in file": 6
+   },
+   "tied_with_city_record": 13,
+   "two_detail": {
+    "by_city_status": {
+     "active": 21,
+     "not active": 101
+    },
+    "city_places": 13,
+    "records": 122
+   }
+  }
+ },
+ "inputs": {
+  "aus_cases.csv": {
+   "bytes": 10537238,
+   "sha256": "dfc92d1aeb0144980683ed3b9f55fee813ad00bfb1242b5d8fb72d55fc643192"
+  },
+  "aus_rop.csv": {
+   "bytes": 352618,
+   "sha256": "5ec1fb5a43449a84ab49c7f3b56337724299078f7fcdfe2410e911a97729a2f5"
+  },
+  "bos.json": {
+   "bytes": 4598157,
+   "sha256": "f61ec68121e471648d859e5e0f5e200ed36da6768a71b74e6ddb03f1490df009"
+  },
+  "chi.csv": {
+   "bytes": 8045801,
+   "sha256": "3026f6450abdd48544c66604fe12ec548143a1ec480292ed2a134c14395eb02f"
+  },
+  "cin.csv": {
+   "bytes": 26932229,
+   "sha256": "df4bfe3bf15748d78825a548b27779edf6da171930e476171729b1d6986eedd1"
+  },
+  "hud_geo.json": {
+   "bytes": 3663037,
+   "sha256": "b0a1ea366b568cae3f04148c7d6daaaba45d63e6bdd718634ab768fbf1a74cd9"
+  },
+  "hud_mf.csv": {
+   "bytes": 676432,
+   "sha256": "d1484c57730bea64a233f67294bc553b5b9977df7fe11081678e9528bc53ec2d"
+  },
+  "la_closed.csv": {
+   "bytes": 81510578,
+   "sha256": "fc917381b20d97b7d491d0b432c9caa77e5c29d115994ce86c9b5a31993c979e"
+  },
+  "la_lahd.csv": {
+   "bytes": 15408549,
+   "sha256": "5a8479fea00704ef3ceff0825ca92643b4e00e0384819720babb39d2c6748e7d"
+  },
+  "la_open.csv": {
+   "bytes": 2895235,
+   "sha256": "d5c50ee4e092b94e5ef6967291eee28abe6d0e4c2d48ef5b2a402bdebb918192"
+  },
+  "nyc_buildings.csv": {
+   "bytes": 33634487,
+   "sha256": "96130a2ceb22749785f357fd603cca56ce5ba821eb05c8b721ef7debcfb5b302"
+  },
+  "nycha.csv": {
+   "bytes": 454134,
+   "sha256": "859799b515f09c2bc7033fe78fd73f220a7bf4d29561fbc8eb8246542002613c"
+  },
+  "phl.csv": {
+   "bytes": 19504266,
+   "sha256": "791a64ec7568b86cddde1d86d16fa6f048456d2af1f2542e45f15a0cfc6409ab"
+  },
+  "sf.csv": {
+   "bytes": 3457924,
+   "sha256": "d9254fdca7cfe640a36e98864fe14c5cc54a748501089cb0dc0ccd0905814912"
+  }
+ },
+ "pulled": "2026-12-22"
+}
