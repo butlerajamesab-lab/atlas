@@ -49,11 +49,14 @@ def c_dup_member(c):
     p = f'{c}/bundle/data/links.jsonl.gz'; r = rg(p); r[0]['members'] = r[0]['members'] + [r[0]['members'][0]]; wg(p, r)
 def c_state_dup(c):
     p = f'{c}/bundle/data/links.jsonl.gz'; r = rg(p); r[0]['states'] = r[0]['states'] + [r[0]['states'][0]]; wg(p, r)
+def c_swap_members(c):
+    p = f'{c}/bundle/data/links.jsonl.gz'; r = rg(p); a, b = r[0], r[1]
+    n = min(len(a['members']), len(b['members']), 1); a['members'][:n], b['members'][:n] = b['members'][:n], a['members'][:n]; wg(p, r)
 CASES = [('drop one link', c_drop_link, True, ['UJ-05', 'UJ-07']), ('rename one member row', c_rename_party, True, ['UJT-11']), ('add an ID 0 link', c_id_zero, True, ['UJT-04']),
          ('flip one kind', c_flip_kind, True, ['UJ-06']), ('totals rows +1', c_total_rows, True, ['UJ-02']), ('remove a spreadsheet line', c_csv_line, False, ['UJ-09']),
          ('README seal changed', c_readme_seal, False, ['UJ-14']), ('law quote changed', c_law_quote, True, ['UJ-11']), ('slice seal zeroed', c_slice_seal, True, ['UJ-01']),
          ('data file byte flipped, sums not updated', c_flip_byte_no_sums, False, ['UJ-13']), ('admin edition added', c_admin_edition, False, ['UJ-10']),
-         ('NPI link added', c_npi_link, True, ['UJ-08']), ('member listed twice', c_dup_member, True, ['UJ-05']), ('state listed twice', c_state_dup, True, ['UJT-05'])]
+         ('NPI link added', c_npi_link, True, ['UJ-08']), ('member listed twice', c_dup_member, True, ['UJ-05']), ('state listed twice', c_state_dup, True, ['UJT-05']), ('members swapped between two links', c_swap_members, True, ['UJ-05'])]
 res = []; shutil.rmtree(WK, ignore_errors=True); os.makedirs(WK)
 ONLY = os.environ.get('TAMPER_ONLY')
 for nm, fn, resum, want in CASES:

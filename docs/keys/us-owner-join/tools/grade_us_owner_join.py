@@ -89,8 +89,9 @@ for k_, e in C['links'].items():
     l = lk.get(k_)
     if not l or l['states'] != e['states'] or l['lanes'] != e['lanes'] or l['kind'] != e['kind'] or len(l['members']) != e['rows'] or dict(l['names']) != e['names'] or l['facilities'] != e['facilities']: bl += 1
 c5 = collections.Counter
-put('UJ-05', not bl and set(lk) == set(C['links']) and len(links) == ex['ids_in_two_or_more_states'] and T['ids_in_two_or_more_states_by_system'] == ex['ids_in_two_or_more_states_by_system'] and T['ids_in_two_or_more_states_by_lanes'] == ex['ids_in_two_or_more_states_by_lanes']
-    and all(len(l['states']) >= 2 and len(set(l['states'])) == len(l['states']) for l in links), f'link differences {bl}')
+wrong_member = sum(1 for l in links for m in l['members'] if [l['id_system'], l['id_value']] not in [list(x) for x in P[m]['ids']])
+put('UJ-05', not bl and not wrong_member and set(lk) == set(C['links']) and len(links) == ex['ids_in_two_or_more_states'] and T['ids_in_two_or_more_states_by_system'] == ex['ids_in_two_or_more_states_by_system'] and T['ids_in_two_or_more_states_by_lanes'] == ex['ids_in_two_or_more_states_by_lanes']
+    and all(len(l['states']) >= 2 and len(set(l['states'])) == len(l['states']) for l in links), f'link differences {bl}; members that do not carry their link ID {wrong_member}')
 put('UJ-06', T['ids_in_two_or_more_states_by_kind'] == ex['ids_in_two_or_more_states_by_kind'] == dict(sorted(c5(l['kind'] for l in links).items())) and T['ids_in_two_or_more_states_by_system_and_kind'] == ex['ids_in_two_or_more_states_by_system_and_kind']
     and T['ids_in_ten_or_more_states_by_kind'] == ex['ids_in_ten_or_more_states_by_kind'] and all(len(e['kinds_seen']) <= 1 for e in C['links'].values()) and all(l['kind'] == 'unknown' for l in links if l['id_system'].startswith('hud_')))
 put('UJ-07', T['ids_in_two_or_more_states_by_state_count'] == ex['ids_in_two_or_more_states_by_state_count'] and T['member_rows_of_cross_state_ids'] == ex['member_rows_of_cross_state_ids'] == sum(len(l['members']) for l in links))
@@ -124,7 +125,7 @@ KINDW = {'individual': 'person', 'organization': 'company', 'unknown': 'person o
 miss = c5(); by_state = {}
 for l in links:
     if f"{l['id_system']} {l['id_value']}" not in flat: miss['id'] += 1; continue
-    for n_, _c in l['names'][:4]:
+    for n_, _c in l['names']:
         if sq(n_) not in pdfsq: miss['name'] += 1
     by = collections.defaultdict(list)
     for m in l['members']: by[P[m]['state']].append(P[m])

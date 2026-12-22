@@ -22,7 +22,7 @@ def entry(l):
     by = collections.defaultdict(list)
     for p in ms: by[p['state']].append(p)
     src = ', '.join(sorted({SRC.get(t, 'the source file') for t in l['kind_party_types']})) if l['kind'] != 'unknown' else 'the HUD file does not say'
-    names = '; '.join(f"{E(n)}{' (' + str(c) + ' rows)' if c > 1 else ''}" for n, c in l['names'][:4]) + (f" and {len(l['names']) - 4} more spellings" if len(l['names']) > 4 else '') if l['names'] else 'the source lists no name for this ID'
+    names = '; '.join(f"{E(n)}{' (' + str(c) + ' rows)' if c > 1 else ''}" for n, c in l['names']) if l['names'] else 'the source lists no name for this ID'
     h = [f"<div class='en'><b>{E(l['id_system'])} {E(l['id_value'])}</b> &middot; {KIND[l['kind']]} ({E(src)}) &middot; {len(l['states'])} states &middot; {' + '.join(LANE[x] for x in l['lanes'])} &middot; {l['facilities']} facilities<br><span class='nm'>{names}</span><br>"]
     for st in l['states']:
         rs = sorted(by[st], key=lambda p: (p['lane'], p['record_id'])); ids = ' '.join(p['record_id'][:8] for p in rs[:6]); more = f" +{len(rs) - 6} more" if len(rs) > 6 else ''
