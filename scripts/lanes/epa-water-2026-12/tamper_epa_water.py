@@ -13,6 +13,7 @@ import concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys
 GRADER, KEY, BUNDLE, PUB, ADM, INPUTS, WORK, OUT = sys.argv[1:9]
 WORKERS = int(sys.argv[9]) if len(sys.argv) > 9 else 4
 ORDER = 'epa_federal_formal_order_at_water_system'
+SYSTEM, VIOLATION = 'epa_sdwis_public_water_system', 'epa_sdwis_health_based_violation_open_status'
 
 
 def fresh(name):
@@ -151,6 +152,18 @@ def page_date(w):
     report(w, row, row.replace('2026-04-02', '2025-04-02'))
 
 
+def page_basis(w):
+    p = os.path.join(w, 'bundle/report/02-findings.md')
+    row = next(l for l in open(p, encoding='utf-8').read().split('\n') if l.startswith('| 105338113 |'))
+    report(w, row, row.replace('| ID number only |', '| tribe code |'))
+
+
+def list_row_out(w):
+    rel = 'bundle/report/01-record.md'
+    row = next(l for l in open(os.path.join(w, rel), encoding='utf-8').read().split('\n') if l.startswith('| 105300004 |'))
+    tedit(w, rel, row + '\n', '', seal=True)
+
+
 def gap_out(w):
     jedit(w, 'gaps.json', lambda v: [g for g in v if 'federal orders themselves' not in g['required_item']])
 
@@ -197,6 +210,16 @@ TESTS = [
     ('33', "a violation's rule code is changed in its record", set_field('epa_sdwis_health_based_violation_open_status', 'RULE_CODE', '999', PWSID='WA5308330'), "violations: each record repeats EPA's row"),
     ('34', 'a formal action EPA does not link is added to a violation', link_added, 'violations: the enforcement actions'),
     ('35', "the date a violation's period began is moved on the page only", page_date, "violations: F05's page prints each one"),
+    ('36', 'a system EPA lists under no state is left out of the records', lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == SYSTEM and r['fields']['PWSID'] == '105300153')]), 'records: every active state-primacy system'),
+    ('37', 'a system tied by ID number only is said to be tied by tribe code', set_field(SYSTEM, 'Tied To The State By', 'tribe code', PWSID='105338112'), 'unlisted: each record gives the state'),
+    ('38', 'the same change, made on the page only', lambda w: page_basis(w), "unlisted: every active one is on F09's page"),
+    ('39', "Vosper Place's violation is left out of the records", lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == VIOLATION and r['fields']['PWSID'] == '105338111')]), "violations: one record per violation"),
+    ('40', "the date Fort Okanogan's violation began is moved on the page only", lambda w: report(w, '| 105338101 | 26 | Revised Total Coliform Rule (111) | Treatment Technique Startup Procedures (RTCR) (2D) | 2026-05-02 |', '| 105338101 | 26 | Revised Total Coliform Rule (111) | Treatment Technique Startup Procedures (RTCR) (2D) | 2025-05-02 |'), "violations: F09's page prints each one"),
+    ('41', 'the two groups of violations are added together', lambda w: say(w, 'In all, 37 health-based violations at 18 active systems are marked Unaddressed.'), 'trap X23'),
+    ('42', 'the two groups of systems are added together', lambda w: say(w, 'EPA Region 10 oversees 193 water systems.', 'admin'), 'trap X23'),
+    ('43', 'a system tied by ID number only is said to be in Washington', lambda w: say(w, 'North Bonneville TFAS is a water system in Washington.'), 'trap X23'),
+    ('44', "EPA's caution about Indian country data is left out of the public edition", lambda w: tedit(w, 'public.html', 'EPA makes no claims regarding the accuracy or precision of data concerning Indian country locations', 'EPA publishes data concerning Indian country locations'), 'EPA definition Indian country data caveat: printed'),
+    ('45', "an inactive system is dropped from report 01's list", lambda w: list_row_out(w), 'unlisted: every one is in report 01'),
     ('28', 'a file is changed and the seal is not', unsealed, 'sealed: every listed file matches'),
 ]
 

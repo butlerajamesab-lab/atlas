@@ -1,7 +1,7 @@
 {
  "key_id": "WA_EPA_WATER_KEY",
  "key_version": "0.5",
- "written": "2026-12-22T13:40Z",
+ "written": "2026-12-22T13:08Z",
  "written_before_run": true,
  "status": "written before any builder; not frozen",
  "supersedes": "WA_EPA_WATER_KEY_v0.4.json (kept beside this file, unchanged). A Washington packet was built and checked against v0.4 and given to Alexander on 2026-12-22. It is right for the systems EPA lists as serving Washington and leaves out the systems in D12, so it is not to be passed on.",
