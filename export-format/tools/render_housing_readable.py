@@ -666,7 +666,7 @@ def names_section():
                      ['HUD participant ID', 'Side', 'Name, as HUD lists it', 'Title, as HUD lists it', 'Organization listed beside it', 'HUD property IDs'], rows)
     xi = sorted(by.get('sam_hud_excluded_individual', []), key=lambda r: fd(r)['SAM Number'])
     if xi or 'T47' in T:
-        full = lambda x: ' '.join(v for v in (x.get('Name'), x.get('Prefix'), x.get('First'), x.get('Middle'), x.get('Last'), x.get('Suffix')) if v)
+        full = lambda x: (x.get('Name') or '').strip() or ' '.join(v for v in (x.get('Prefix'), x.get('First'), x.get('Middle'), x.get('Last'), x.get('Suffix')) if v)   # as housing_names.person_name()
         rows = [([e(fd(r)['SAM Number']), e(full(fd(r))), e(f"{fd(r)['City']}, {fd(r)['State / Province']}"), e(fd(r)['Exclusion Type']), e(fd(r)['Exclusion Program']),
                   e(fd(r)['Active Date'] or 'blank'), e(fd(r)['Termination Date'] or 'not given'), e(fd(r)['Cross-Reference'] or '–')], [r['record_id']]) for r in xi]
         out += table('sam_hud_excluded_individual', f"Individuals HUD excluded, with a {STNAME} address on SAM.gov's list",
