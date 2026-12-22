@@ -2,41 +2,54 @@
 """Sealed bundle of the tribal health and ICWA lane for one state (export format 0.1-DRAFT), built with the shared bundle core.
 
 Shape: the elder-care v24 packet (Alexander, 2026-12-20 18:31 UTC: "All lanes should be like this").
-Key: docs/keys/tribal-health-icwa/WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json. v0.1 was merged before this builder was written;
+Key: docs/keys/tribal-health-icwa/WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json. v0.1 was merged before this builder was written;
 v0.2 (the IHS facility list) was committed before this builder read that list; v0.3 (every Washington row of that list
-is public, with the contact IHS prints) was committed before this builder printed a tribally marked row or a contact field.
-This builder shares no code with the key's recounts (tribal_icwa_key_recount_v1.py, tribal_icwa_key_recount_v3_ihs.py):
-it reads the same pinned public inputs with its own parsers (the IHS layer from its JSON copy, the 2023 file with openpyxl).
+is public, with the contact IHS prints) was committed before this builder printed a tribally marked row or a contact field;
+v0.4 (the Washington entries of the 2025 Federal Register list of designated agents, labeled superseded) and v0.5 (the
+Washington rows of BIA's own listing of designated agents) were committed before this builder read either list.
+This builder shares no code with the key's makers or recounts: it reads the same pinned public inputs with its own parsers
+(the IHS layer from its JSON copy, the 2023 file with openpyxl, the 2025 list's table by the blank columns between its
+cells, the e-mail cells of GPO's PDF from its layout text, BIA's listing from its JSON copy and its companion table).
 
 Decided by Alexander on 2026-12-21: only the Recognition cards wait for a tribal council, and the rest of the tribal
 material is public (08:59 UTC); names a government document prints are not hidden (09:13 UTC); "List clinics; findings
 ask first" (09:55 UTC, decision card). So every active Washington row of IHS's list is carried and printed as IHS prints
 it, with its contact. No finding is made about a tribal government's own program: any such finding goes to him first.
+At 11:58 UTC he allowed www.arcgis.com and services1.arcgis.com, the hosts BIA's listing of designated agents is read from.
+
+The two designated-agent tables are two sources set side by side. No row of one is matched to the other or to any other
+record, no change between them is stated, and neither is presented as the Federal Register list in force (91 FR 30665),
+whose entries are page images and are not read.
 
 The state is a parameter from the start. Only WA has a source table so far; any other state stops with a plain error.
 
 Usage: python3 -I build_tribal_icwa_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <out_dir>
 Needs poppler (pdftotext, pdfimages, pdfinfo) on PATH, and openpyxl.
 """
-import csv, datetime, json, os, re, subprocess, sys
+import csv, datetime, html, json, os, re, subprocess, sys
 
 STATE, IN, TOOLS, OUT = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 sys.path.insert(0, TOOLS)
 import bundle_core as bc  # noqa: E402
 
-BUILDER_VERSION = '0.4.0'
+BUILDER_VERSION = '0.5.0'
 if STATE != 'WA':
     raise SystemExit(f'no source table for {STATE} yet: only WA is built (each state needs its own ICWA law and review sources)')
-NAME = 'wa-tribal-health-icwa-2026-12-v4'
+NAME = 'wa-tribal-health-icwa-2026-12-v5'
 # v1 (builder 0.1.0, seal 2cd8b687809a...) printed two total rows in the public edition that carry the figures of admin-only findings
 # (the Lighthouse snapshot counts and the HCA map colour counts). Found by code review on PR 179. v2 ties each of those rows to its
 # admin records, so the public edition holds them. Nothing else in the record changed.
 # v3 (builder 0.3.0, key v0.2) adds IHS's own facility list, fetched on Alexander's computer on 2026-12-21. The key's IHS items were committed first.
 # v4 (builder 0.4.0, key v0.3) changes one thing: every active Washington row of IHS's list is carried and printed as IHS prints it, tribally run
 # clinics included, with the contact IHS prints (Alexander, 2026-12-21 08:59, 09:13 and 09:55 UTC). v3 counted 61 of the 68 rows and listed 7.
-SUPERSEDES = 'a85bdcd8f50e478291dccf62ff1227e548ed99e1a38d6c650c8f7aae62cfad12'   # the seal of v3, as the shared registry tool reads it
+# v5 (builder 0.5.0, keys v0.4 and v0.5) adds one thing: each tribe's designated ICWA agent, by name, for Washington. Two tables: the Washington rows of BIA's
+# own listing (the "Find Agent" application bia.gov links; data last edited 2026-10-28), and after it the Washington entries of the last list the Federal
+# Register printed as text (90 FR 30950, superseded on 2026-05-26). Everything in v4 is carried as it was.
+SUPERSEDES = '92ec34e3a0f600a8926362dfab128ab984d8bdb865d90997e9404cc8a8113998'   # the seal of v4, as the shared registry tool reads it
 SUPERSEDES_DETAIL = [
-    {'bundle': 'wa-tribal-health-icwa-2026-12-v3', 'seal': SUPERSEDES,
+    {'bundle': 'wa-tribal-health-icwa-2026-12-v4', 'seal': SUPERSEDES,
+     'why': "v5 adds the designated ICWA agents by name (keys v0.4 and v0.5): the Washington rows of BIA's own listing and the Washington entries of the superseded 2025 Federal Register list; v4 was not wrong, it named no agent"},
+    {'bundle': 'wa-tribal-health-icwa-2026-12-v3', 'seal': 'a85bdcd8f50e478291dccf62ff1227e548ed99e1a38d6c650c8f7aae62cfad12',
      'why': "v4 lists all 68 Washington rows of IHS's list with their contacts (key v0.3, Alexander's decisions of 2026-12-21); v3 was not wrong, it held 61 rows and every contact under the earlier decision"},
     {'bundle': 'wa-tribal-health-icwa-2026-12-v2', 'seal': 'f22539a3e58bed44c159e2a4ea08cf4af62b2cdd12b1d7a2f2b3f9c49cf9ce40', 'why': "v3 adds IHS's facility list (key v0.2); the v2 record is carried unchanged apart from the lines that named the list as missing"},
     {'bundle': 'wa-tribal-health-icwa-2026-12-v1', 'seal': '2cd8b687809ac933366e8ea3f634d87de5a45078e692ec0d7a62db9447c0a501',
@@ -133,6 +146,55 @@ DOCS += [
      "written beside the downloads, 2026-12-21 05:41 to 05:43 UTC", 'fetched 2026-12-21'),
 ]
 N_IHS_DOCS = sum(1 for d_ in DOCS if d_[1].startswith('ihs/'))
+BIA = 'Bureau of Indian Affairs (BIA)'
+BIA_ARC = 'Bureau of Indian Affairs (BIA), on ArcGIS Online (organization UxqqIfhng71wUT9x, BIA Geospatial)'
+BIA_SVC = 'https://services1.arcgis.com/UxqqIfhng71wUT9x/arcgis/rest/services/ICWA_Designated_Agents/FeatureServer'
+BIA_TBL = 'https://services1.arcgis.com/UxqqIfhng71wUT9x/arcgis/rest/services/ICWA_Designated_Agents_table/FeatureServer'
+BIA_ITEM = 'https://www.arcgis.com/sharing/rest/content/items/'
+BIA_REL = 'data last edited 2026-10-28'
+DOCS += [
+    ('fr_agents_htm', 'fr/fr_2026-10420.htm', '36fe842e6bac1566f999df2e3b8099b27b4cb5ead848fdc67ae6249bf56a52c6',
+     "Indian Child Welfare Act; Designated Tribal Agents for Service of Notice, 91 FR 30665 (GPO's text copy, which leaves the entries out; as fetched, the page obscures e-mail addresses differently on each read)",
+     'Bureau of Indian Affairs, in the Federal Register', 'https://www.govinfo.gov/content/pkg/FR-2026-05-26/html/2026-10420.htm', '2026-05-26'),
+    ('fr_agents_2025_pdf', 'fr/2025-13018.pdf', '2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7',
+     "Indian Child Welfare Act; Designated Tribal Agents for Service of Notice, 90 FR 30950 (GPO's PDF of the same notice)", 'Bureau of Indian Affairs, in the Federal Register',
+     'https://www.govinfo.gov/content/pkg/FR-2025-07-11/pdf/2025-13018.pdf', '2025-07-11'),
+    ('bia_page', 'bia/bia_icwa_page.html', '678515d72f77e388b21ee4ea5c15956275c78f1225b3c5d94e780649fc2a9bb9',
+     "BIA's Indian Child Welfare Act page (it links the 'Find Agent' application and holds no listing of its own)", BIA, 'https://www.bia.gov/bia/ois/dhs/icwa', 'fetched 2026-12-21'),
+    ('bia_app_item', 'bia/exp_item.json', '603aba3a43d459550d0c08450151e94f7a9cb09865807af5bf8ad2a5ed96db51',
+     "catalogue entry of the 'ICWA Designated Agent Listing and ICWA Notice Web Experience'", BIA_ARC, BIA_ITEM + '3381f279c3fa4b43bc2495eaddfee786?f=json', 'fetched 2026-12-21'),
+    ('bia_app_config', 'bia/exp_data.json', '003b637ad1041f183779cea8b03700c7395931c458dbc269ab1ba4162f133dd3',
+     'configuration of that application (names its web map)', BIA_ARC, BIA_ITEM + '3381f279c3fa4b43bc2495eaddfee786/data?f=json', 'fetched 2026-12-21'),
+    ('bia_webmap_item', 'bia/webmap_item.json', '3bfea8f2f8d439def3ac3a6d929f681f666dad6dd393b83c58e3cbb285c52d6d',
+     "catalogue entry of the application's web map", BIA_ARC, BIA_ITEM + '129c9d43bd914ab4bf60a944dda64490?f=json', 'fetched 2026-12-21'),
+    ('bia_webmap', 'bia/webmap_data.json', '09a660bcd098854f9275d129f319b158c279200bf047b1bcdebfb39ef8fd057f',
+     "the application's web map (names the listing's layer)", BIA_ARC, BIA_ITEM + '129c9d43bd914ab4bf60a944dda64490/data?f=json', 'fetched 2026-12-21'),
+    ('bia_layer_item', 'bia/layer_item.json', 'e022a3c1187dea084e9eab2f24ab86e6df7b57f12ca6772aebb8defc58f2a0db',
+     "catalogue entry of the layer 'ICWA Designated Agents'", BIA_ARC, BIA_ITEM + 'f5c986d0894447d587eea026d51c11de?f=json', 'fetched 2026-12-21'),
+    ('bia_table_item', 'bia/table_item.json', 'ab3a6ab069addc5443dbba3ffd51e8261264137a50cb51f71c89bc56284421b5',
+     "catalogue entry of BIA's companion table of the same listing", BIA_ARC, BIA_ITEM + '61b4782121d54ef18cde367d56b2927b?f=json', 'fetched 2026-12-21'),
+    ('bia_service', 'bia/agents_service.json', 'd3dd9f542fecd704ee59bea89a36a7fab466067d9d4d3c2d53d919a7d69c4eb9',
+     "BIA's listing of designated ICWA agents: the service that holds its layer", BIA_ARC, BIA_SVC + '?f=json', BIA_REL),
+    ('bia_layer_info', 'bia/agents_layer0_meta.json', 'bb4b38ece7a641d92bd2c5393996fcde97beddbcdc5dcaff3aee5fe4039e9092',
+     "BIA's listing of designated ICWA agents: the layer's definition (fields, last edit)", BIA_ARC, BIA_SVC + '/0?f=json', BIA_REL),
+    ('bia_layer_count', 'bia/agents_layer0_count.json', 'e5b8b0993c30d3784d7453ac7798a3619f8219314a556516c4101a3f914e6043',
+     "BIA's listing of designated ICWA agents: row count from its own count endpoint", BIA_ARC, BIA_SVC + '/0/query?where=1%3D1&returnCountOnly=true&f=json', BIA_REL),
+    ('bia_layer', 'bia/agents_layer0_all.json', '1dd4490fddf4c10f14833d9ba7b231aff0d7598504ec047b3b926a6346966e0d',
+     "BIA's listing of designated ICWA agents: every row, JSON", BIA_ARC, BIA_SVC + '/0/query?where=1%3D1&outFields=*&returnGeometry=false&orderByFields=OBJECTID&f=json', BIA_REL),
+    ('bia_layer_geojson', 'bia/agents_layer0_all.geojson', '8f7521a537524e6673fdc7364d012733c65937c91fed1d2d2cfbb39940597034',
+     "BIA's listing of designated ICWA agents: the same rows as GeoJSON (the answer key's recount reads this copy)", BIA_ARC,
+     BIA_SVC + '/0/query?where=1%3D1&outFields=*&returnGeometry=true&orderByFields=OBJECTID&f=geojson', BIA_REL),
+    ('bia_table_service', 'bia/agents_table_service.json', '7195f4482999498a94d2a81a3cfbf69d0d06a2624a6e7a12b6a628bd4fc167ec',
+     "BIA's companion table of the listing: its service", BIA_ARC, BIA_TBL + '?f=json', 'fetched 2026-12-21'),
+    ('bia_table_info', 'bia/agents_table0_meta.json', '72fc6f5e25e5f8b3e6e4364db8b2a94d383cb39ed23eb4f0deb72b81861a65e2',
+     "BIA's companion table of the listing: its definition", BIA_ARC, BIA_TBL + '/0?f=json', 'fetched 2026-12-21'),
+    ('bia_table', 'bia/agents_table0_all.json', 'f58aaf40c72c932104765108610354e96b00db8b63e8e0865eafe897e518f57a',
+     "BIA's companion table of the listing: every row, JSON", BIA_ARC, BIA_TBL + '/0/query?where=1%3D1&outFields=*&orderByFields=OBJECTID&f=json', 'fetched 2026-12-21'),
+    ('bia_receipt', 'bia/bia_agents_RECEIPT.tsv', '6d9f7a06f050cec1c0b821a63036ed895949ff80b25003210e8f95bfd61a333f',
+     "download receipt for the BIA files: address, status, size, sha256 and time of each file as fetched (saved beside the downloads as RECEIPT.tsv)", 'Luminari (tribal health and ICWA lane)',
+     'written beside the downloads, 2026-12-21 12:02 UTC', 'fetched 2026-12-21'),
+]
+N_BIA_DOCS = sum(1 for d_ in DOCS if d_[1].startswith('bia/'))
 for key, rel, pin, dtype, party, url, release in DOCS:
     b.doc(key, P(rel), dtype, party, url, release, READ, expect_sha=pin)
 D = lambda k: f'[D:{S(b.doc_by_key[k])}]'
@@ -458,11 +520,11 @@ IHS_PRINTED = [('ASUFAC', 'ASUFAC'), ('FACILITY_NAME', 'Facility Name'), ('FACIL
                ('POC_NAME', 'Contact Name'), ('POC_EMAIL', 'Contact E-mail Field'), ('WEBSITE_URL', 'Website')]
 
 
-def as_printed(v_):
-    """A value as IHS prints it: spelling and wording untouched; only outer spaces and line breaks inside the value are removed."""
+def as_printed(v_, src_='IHS layer'):
+    """A value as the source prints it: spelling and wording untouched; only outer spaces and line breaks inside the value are removed."""
     out_ = '' if v_ is None else ' '.join(str(v_).split())
     if '|' in out_:
-        raise bc.BuildError('IHS layer: a printed value holds a table bar: ' + out_)
+        raise bc.BuildError(src_ + ': a printed value holds a table bar: ' + out_)
     return out_
 
 
@@ -532,6 +594,206 @@ fr_tribes_head = bc.norm(pdftext(b.doc_paths['fr_tribes'])[:4000])
 FR_TRIBES_CITE = '91 FR 4102' if re.search(r'4102\s+Federal Register\s*/\s*Vol\. 91', fr_tribes_head) or re.search(r'Federal Register\s*/\s*Vol\. 91, No\. \d+\s*/[^/]+/\s*Notices\s+4102', fr_tribes_head) else None
 GUIDE_REVISED = '2025-03-12' if 'Revised Date: March 12, 2025' in GD_RAW else None
 
+# which designated-agent list is in force, in the notices' own words ----------------------------------
+FR26_DATES = bc.norm(frj['dates'])
+FR26_EFFECTIVE = frj['effective_on']
+_h26 = open(b.doc_paths['fr_agents_htm'], encoding='utf-8', errors='replace').read()
+FR26_TEXT = bc.markup_text(b.doc_paths['fr_agents_htm'])
+FR26_OMITTED = _h26.count('[GRAPHIC] [TIFF OMITTED]')
+FR26_SITE = 'the ICWA Designated Agent List will also be available on the Indian Affairs.gov website at https://www.bia.gov/bia/ois/dhs/icwa and will be updated every three months'
+_h25 = open(b.doc_paths['fr_agents_2025'], encoding='utf-8').read()
+FR25_TEXT = bc.markup_text(b.doc_paths['fr_agents_2025'])
+_m25 = re.search(r'DATES: (The notice is effective July 11, 2025 and supersedes the list published on [A-Z][a-z]+ \d{1,2}, \d{4}\.)', FR25_TEXT)
+if (FR26_DATES != 'The notice is effective May 26, 2026 and supersedes the list published on July 11, 2025.' or FR26_EFFECTIVE != '2026-05-26' or FR26_DATES not in FR26_TEXT
+        or FR26_SITE not in FR26_TEXT or FR26_OMITTED != FR_IMG_PAGES or not _m25 or not FR25_IS_TEXT):
+    raise bc.BuildError('designated-agent notices: the date lines, the sentence about BIA\'s website or the count of omitted images are not as pinned')
+FR25_DATES = _m25.group(1)
+FR25_CITE, FR25_PUBLISHED = '90 FR 30950', '2025-07-11'
+SUPERSEDED_NOTE = f'superseded on {FR26_EFFECTIVE} by {frj["citation"]}'
+
+# BIA's 2025 list of designated agents (key v0.4) --------------------------------------------------------
+# The last list the Federal Register printed as text. It is carried as a superseded list: every record, table and sentence says so, and nothing here says who an agent is today.
+# The table is read from GPO's text copy by its own layout: the columns are cut at the character positions that are blank on every line of the table, header included.
+# An entry starts where a line starts at the left edge. No entry is matched to any other record; the list carries no ID.
+if _h25.count('7. Northwest Region') != 2:
+    raise bc.BuildError('2025 agent list: the Northwest Region heading is not where it was')
+_a25 = _h25.rfind('7. Northwest Region')
+_sec25 = _h25[_a25:_h25.index('8. Pacific Region', _a25)].split('\n')
+_rule25 = [i_ for i_, l_ in enumerate(_sec25) if len(l_.strip()) > 40 and set(l_.strip()) == {'-'}]
+if len(_rule25) != 3:
+    raise bc.BuildError('2025 agent list: the Northwest table does not have its three ruled lines')
+FR25_DIRECTOR = bc.norm(' '.join(_sec25[1:_rule25[0]]))
+_page25 = int(re.findall(r'\[\[Page (\d+)\]\]', _h25[:_a25])[-1])
+_tbl25 = [_sec25[_rule25[0] + 1]] + _sec25[_rule25[1] + 1:_rule25[2]]                 # the header line and the body
+_txt25 = [l_.split('<', 1)[0] for l_ in _tbl25 if l_.strip() and not l_.startswith('[[Page')]   # markup only ever starts inside the last column
+_blank25 = [all(len(l_) <= c_ or l_[c_] == ' ' for l_ in _txt25) for c_ in range(max(map(len, _txt25)))]
+CUT25 = [0] + [c_ for c_ in range(1, len(_blank25)) if _blank25[c_ - 1] and not _blank25[c_]]
+if len(CUT25) != 6:
+    raise bc.BuildError(f'2025 agent list: expected six columns between blank character positions, found {len(CUT25)}')
+
+
+def _cf_email(hex_):
+    """An e-mail address the saved page holds in its own obscured form: the first byte is the mask of every byte after it."""
+    raw_ = bytes.fromhex(hex_)
+    return bytes(c_ ^ raw_[0] for c_ in raw_[1:]).decode('utf-8')
+
+
+def _email25(cell_):
+    """The e-mail cell as printed: obscured values put back by the page's own rule, tags dropped; where the page's markup is broken the address is the text after it."""
+    n_enc_ = cell_.count('data-cfemail="')
+    cell_ = re.sub(r'data-cfemail="([0-9a-f]+)"([^>]*)>\[email(?:&#160;|\s)protected\]', lambda m_: m_.group(2) + '>' + _cf_email(m_.group(1)), cell_)
+    if 'data-cfemail' in cell_ and '[email' in cell_:
+        raise bc.BuildError('2025 agent list: an obscured e-mail value was not put back: ' + cell_[:120])
+    text_ = html.unescape(re.sub(r'<[^>]*>', '', cell_))
+    broken_ = '">' in text_
+    return (text_.rsplit('">', 1)[1] if broken_ else text_), n_enc_, broken_
+
+
+def _join25(parts_):
+    out_ = ''
+    for p_ in parts_:
+        out_ = p_ if not out_ else (out_ + p_ if out_.endswith('-') else out_ + ' ' + p_)
+    return out_
+
+
+def _close25(v_, leader_=False):
+    """A cell closes with a period, and a short tribe name is filled out with a dot leader; neither is part of the value."""
+    if leader_ and v_.endswith('..'):
+        return v_.rstrip('.')
+    return v_[:-1] if v_.endswith('.') else v_
+
+
+_ent25, _cur25 = [], None
+for l_ in _sec25[_rule25[1] + 1:_rule25[2]]:
+    pm_ = re.fullmatch(r'\[\[Page (\d+)\]\]', l_.strip())
+    if pm_:
+        _page25 = int(pm_.group(1))
+        continue
+    if not l_.strip():
+        continue
+    if l_[0] != ' ':
+        _cur25 = {'page': _page25, 'cols': [[] for _ in CUT25]}
+        _ent25.append(_cur25)
+    for k_, c_ in enumerate(CUT25):
+        part_ = (l_[c_:] if k_ == 5 else l_[c_:CUT25[k_ + 1]]).strip()
+        if part_:
+            _cur25['cols'][k_].append(part_)
+FR25_ALL = []
+for e_ in _ent25:
+    em_, enc_, brk_ = _email25(''.join(e_['cols'][5]))
+    fax_ = ' '.join(e_['cols'][4])
+    FR25_ALL.append({'tribe_as_printed': _close25(_join25(e_['cols'][0]), leader_=True), 'agent_as_printed': _close25(_join25(e_['cols'][1])),
+                     'mailing_address_as_printed': _close25(_join25(e_['cols'][2])), 'phone_as_printed': ' '.join(e_['cols'][3]),
+                     'fax_as_printed': '' if set(fax_) <= {'.'} else fax_, 'email_as_printed': _close25(em_), 'fr_page': e_['page'], '_enc': enc_, '_broken': brk_})
+for e_ in FR25_ALL:
+    for k_, v_ in e_.items():
+        if isinstance(v_, str) and ('|' in v_ or '<' in v_ or '>' in v_):
+            raise bc.BuildError('2025 agent list: a cell holds a table bar or markup: ' + v_)
+# the same notice in GPO's PDF, read from its layout text: only the e-mail cell of each entry, to set it beside the text copy's
+_pdf25 = subprocess.run(['pdftotext', '-layout', b.doc_paths['fr_agents_2025_pdf'], '-'], check=True, capture_output=True, text=True).stdout
+_pa = _pdf25.rindex('7. Northwest Region')
+_pl = [l_ for l_ in _pdf25[_pa:_pdf25.index('8. Pacific Region', _pa)].replace('\f', '\n').split('\n')
+       if l_.strip() and not any(x_ in l_ for x_ in ('VerDate', 'Federal Register / Vol.', 'Email address', 'Telephone Number', 'Fax Number'))]
+_PH = re.compile(r'\((\d{3})\) (\d{3})[\u2013-](\d{4})')
+_starts = [i_ for i_, l_ in enumerate(_pl) if _PH.search(l_)]
+PDF25 = []
+for n_, i_ in enumerate(_starts):
+    l_ = _pl[i_]
+    m_ = _PH.search(l_)
+    fx_ = re.match(r'\s+(\(\d{3}\) \d{3}[\u2013-]\d{4}|\(\d{3}\) \d{3}[\u2013-]|\.{5,})', l_[m_.end():])
+    if not fx_:
+        raise bc.BuildError('2025 agent list, PDF: no fax cell after the phone on: ' + l_.strip()[:80])
+    at_ = m_.end() + fx_.end()
+    first_ = l_[at_:].strip()
+    pieces_ = [first_] if first_ else []
+    if first_:
+        col_ = at_ + len(l_[at_:]) - len(l_[at_:].lstrip())
+        for l2_ in _pl[i_ + 1:_starts[n_ + 1] if n_ + 1 < len(_starts) else len(_pl)]:
+            if len(l2_) > col_ - 4 and l2_[col_ - 4:].strip():
+                pieces_.append(l2_[col_ - 4:].strip())
+    PDF25.append({'phone_digits': ''.join(m_.groups()), 'email': _close25(''.join(pieces_))})
+if len(PDF25) != len(FR25_ALL) or any(x_['phone_digits'] != re.sub(r'\D', '', y_['phone_as_printed']) for x_, y_ in zip(PDF25, FR25_ALL)):
+    raise bc.BuildError("2025 agent list: the PDF's entries do not line up with the text copy's, phone for phone")
+for x_, y_ in zip(PDF25, FR25_ALL):
+    y_['_pdf_email'] = x_['email']
+FR25_WA = [e_ for e_ in FR25_ALL if re.search(r'\bWA \d{5}', e_['mailing_address_as_printed'])]
+FR25_KEYS = ('tribe_as_printed', 'agent_as_printed', 'mailing_address_as_printed', 'phone_as_printed', 'fax_as_printed', 'email_as_printed', 'fr_page')
+FR25_FINGERPRINT = bc.sha_s(json.dumps([{k_: e_[k_] for k_ in FR25_KEYS} for e_ in FR25_WA], sort_keys=True, ensure_ascii=False, separators=(',', ':')))
+FR25_DIFFER = [{'tribe_as_printed': e_['tribe_as_printed'], 'cell': 'e-mail', 'text_copy_prints': e_['email_as_printed'], 'pdf_prints': e_['_pdf_email']} for e_ in FR25_WA if e_['email_as_printed'] != e_['_pdf_email']]
+FR25_PAGES = {str(pg_): sum(1 for e_ in FR25_WA if e_['fr_page'] == pg_) for pg_ in sorted({e_['fr_page'] for e_ in FR25_WA})}
+FR25_N = {'northwest': len(FR25_ALL), 'wa': len(FR25_WA), 'no_fax': sum(1 for e_ in FR25_WA if not e_['fax_as_printed']), 'encoded': sum(1 for e_ in FR25_WA if e_['_enc']),
+          'broken': sum(1 for e_ in FR25_WA if e_['_broken']), 'emails_compared': len(FR25_WA), 'emails_differ': len(FR25_DIFFER)}
+if len({(e_['fr_page'], e_['tribe_as_printed']) for e_ in FR25_WA}) != len(FR25_WA):
+    raise bc.BuildError('2025 agent list: two Washington entries share a page and a printed tribe name')
+FREC = {}   # position in the Washington entries, in printed order -> record id
+for n_, e_ in enumerate(FR25_WA):
+    row_ = {'Tribe (as printed)': e_['tribe_as_printed'], 'ICWA Agent (the cell as printed)': e_['agent_as_printed'], 'Mailing Address': e_['mailing_address_as_printed'],
+            'Phone': e_['phone_as_printed'], 'Fax': e_['fax_as_printed'], "E-mail In GPO's Text Copy": e_['email_as_printed'], "E-mail In GPO's PDF": e_['_pdf_email'],
+            'Federal Register Page': str(e_['fr_page']), 'List': f'{FR25_CITE}, published {FR25_PUBLISHED}', 'List Status': SUPERSEDED_NOTE}
+    FREC[n_] = b.record('fr_2025_designated_agent_list_state_entries_superseded', f'{FR25_CITE}, published {FR25_PUBLISHED}; {SUPERSEDED_NOTE}',
+                        f"90fr30950:p{e_['fr_page']}:{e_['tribe_as_printed']}", 'federal_register_page_and_printed_tribe_name (not an official ID)', e_['tribe_as_printed'], row_, 'fr_agents_2025')
+    spine_row(FREC[n_])
+if len(FREC) != len(set(FREC.values())):
+    raise bc.BuildError('2025 agent list: two entries gave one record')
+
+# BIA's own listing of designated ICWA agents (key v0.5) ---------------------------------------------------
+# Every row whose address state is WA is carried and printed as BIA prints it. A row stands on BIA's row number (OBJECTID) and is matched to nothing:
+# not to the 2025 list above, not to IHS's list, not to any other record. No row of another state is carried. Each record holds the listing's last-edit date and the read date.
+_bl = json.load(open(b.doc_paths['bia_layer'], encoding='utf-8'))
+bia_rows = [f_['attributes'] for f_ in _bl['features']]
+bia_info = json.load(open(b.doc_paths['bia_layer_info'], encoding='utf-8'))
+bia_app, bia_wm_item, bia_lay_item = (json.load(open(b.doc_paths[k_], encoding='utf-8')) for k_ in ('bia_app_item', 'bia_webmap_item', 'bia_layer_item'))
+_bt = datetime.datetime.fromtimestamp(bia_info['editingInfo']['dataLastEditDate'] / 1000, datetime.timezone.utc)
+BIA_EDIT, BIA_EDIT_MIN = _bt.strftime('%Y-%m-%d'), _bt.strftime('%Y-%m-%dT%H:%MZ')
+if (_bl.get('exceededTransferLimit') or json.load(open(b.doc_paths['bia_layer_count']))['count'] != len(bia_rows) or len({r_['OBJECTID'] for r_ in bia_rows}) != len(bia_rows)
+        or len(json.load(open(b.doc_paths['bia_layer_geojson'], encoding='utf-8'))['features']) != len(bia_rows) or BIA_REL != 'data last edited ' + BIA_EDIT):
+    raise bc.BuildError("BIA listing: the count endpoint, the JSON copy and the GeoJSON copy do not agree, or the last-edit date is not the pinned one")
+_bpage = open(b.doc_paths['bia_page'], encoding='utf-8', errors='replace').read()
+_bapp = re.search(r'experience\.arcgis\.com/experience/([0-9a-f]{32})', _bpage)
+BIA_CHAIN = {'page_links_app': bool(_bapp) and _bapp.group(1) == bia_app['id'],
+             'app_names_web_map': bia_wm_item['id'] in open(b.doc_paths['bia_app_config'], encoding='utf-8').read(),
+             'web_map_names_layer': f"services1.arcgis.com/{bia_app['orgId']}/arcgis/rest/services/ICWA_Designated_Agents/FeatureServer" in open(b.doc_paths['bia_webmap'], encoding='utf-8').read(),
+             'one_organization': bia_app['orgId'] == bia_lay_item['orgId'] == bia_wm_item['orgId'] and bia_lay_item['url'] == BIA_SVC,
+             'app': bia_app['id'], 'app_title': bia_app['title'], 'app_owner': bia_app['owner'], 'web_map': bia_wm_item['id'], 'layer_item': bia_lay_item['id'], 'layer_owner': bia_lay_item['owner'],
+             'org': bia_app['orgId'], 'access': sorted({bia_app['access'], bia_wm_item['access'], bia_lay_item['access']})}
+if not (BIA_CHAIN['page_links_app'] and BIA_CHAIN['app_names_web_map'] and BIA_CHAIN['web_map_names_layer'] and BIA_CHAIN['one_organization'] and BIA_CHAIN['access'] == ['public']):
+    raise bc.BuildError('BIA listing: the chain from the bia.gov page to the layer does not hold in the saved files')
+_brc = [r_ for r_ in csv.reader(open(b.doc_paths['bia_receipt'], encoding='utf-8-sig', newline=''), delimiter='\t') if r_][1:]
+BIA_RECEIPT_N = len(_brc)
+_bia_by_name = {os.path.basename(p_): b.doc_by_key[k_] for k_, p_ in b.doc_paths.items() if k_.startswith('bia_')}
+for r_ in _brc:
+    if r_[2] != '200' or _bia_by_name.get(r_[0]) != r_[4].lower():
+        raise bc.BuildError('BIA receipt: ' + r_[0] + ' is not a pinned file with the receipt\'s hash, or was not fetched with status 200')
+BIA_PRINTED = [('Name', 'Tribe'), ('ICWA_Designated_Agent', 'Designated Agent'), ('ICWA_Contact_Title', 'Contact Title'), ('ICWA_Phone_1', 'Phone 1'), ('ICWA_Phone_2', 'Phone 2'), ('ICWA_Fax', 'Fax'),
+               ('ICWA_Email_1', 'E-mail 1'), ('ICWA_Email_2', 'E-mail 2'), ('ICWA_Street_1', 'Street 1'), ('ICWA_Street_2', 'Street 2'), ('ICWA_City', 'City'), ('ICWA_State', 'State'),
+               ('ICWA_Zip_Code', 'ZIP'), ('Tribe_Affiliations', 'Tribe Affiliations')]
+bp = lambda v_: as_printed(v_, 'BIA listing')
+_bia_wa = sorted((r_ for r_ in bia_rows if bp(r_['ICWA_State']) == STATE), key=lambda r_: r_['OBJECTID'])
+if {r_['OBJECTID'] for r_ in bia_rows if bp(r_['State_Full']) == 'Washington'} != {r_['OBJECTID'] for r_ in _bia_wa}:
+    raise bc.BuildError("BIA listing: the address state and BIA's State_Full field do not name the same Washington rows")
+# BIA publishes the listing a second time as a table with its own row numbers: the Washington rows there must be the same rows, field for field
+_btab = [f_['attributes'] for f_ in json.load(open(b.doc_paths['bia_table'], encoding='utf-8'))['features']]
+_whole = lambda r_: tuple(bp(r_.get(f_)) for f_, _ in BIA_PRINTED)
+BIA_TABLE_SAME = sorted(_whole(r_) for r_ in _btab if bp(r_.get('ICWA_State')) == STATE) == sorted(_whole(r_) for r_ in _bia_wa) and len(_btab) == len(bia_rows)
+if not BIA_TABLE_SAME:
+    raise bc.BuildError("BIA listing: the companion table does not hold the same Washington rows")
+BREC, BIA_LISTED = {}, []   # BREC: row number (OBJECTID) -> record id
+for r_ in _bia_wa:
+    row_ = {lbl_: bp(r_[f_]) for f_, lbl_ in BIA_PRINTED}
+    row_['Row Number (OBJECTID)'] = str(r_['OBJECTID'])
+    row_['Listing Data Last Edited'] = BIA_EDIT
+    row_['Listing Read On'] = READ
+    BREC[r_['OBJECTID']] = b.record('bia_icwa_designated_agent_listing_state_rows', f"BIA's listing of designated ICWA agents, data last edited {BIA_EDIT}, read {READ}", 'bia-icwa-agents-row:' + str(r_['OBJECTID']),
+                                    'bia_icwa_designated_agents_objectid', row_['Tribe'], row_, 'bia_layer')
+    spine_row(BREC[r_['OBJECTID']])
+    BIA_LISTED.append(row_)
+BKEY = lambda x_: int(x_['Row Number (OBJECTID)'])
+BIA_FILL = {f_: sum(1 for x_ in BIA_LISTED if x_[lbl_]) for f_, lbl_ in BIA_PRINTED}
+BIA_FINGERPRINT = bc.sha_s(json.dumps([dict({f_: x_[lbl_] for f_, lbl_ in BIA_PRINTED}, objectid=BKEY(x_)) for x_ in BIA_LISTED], sort_keys=True, ensure_ascii=False, separators=(',', ':')))
+BIA_N = {'rows': len(bia_rows), 'northwest': sum(1 for r_ in bia_rows if bp(r_['Primary_Region']) == 'Northwest'), 'wa': len(BIA_LISTED)}
+if len(BREC) != len(BIA_LISTED) or len(set(BREC.values())) != len(BREC):
+    raise bc.BuildError('BIA listing: the rows carried are not the rows counted')
+
 # totals ---------------------------------------------------------------------------
 MISMATCH = []
 for n, q in sorted(QS.items()):
@@ -565,6 +827,28 @@ total('T08', 'ICWA contact points Lighthouse serves', [LH['narrow']['icwa_contac
 total('T09', "Pages of the 2026 designated-agent list", [FR_PAGES, FR_IMG_PAGES], 'PDF pages / pages that are images', 'pdfinfo page count; pages with an image in pdfimages -list', ['fr_agents'])
 total('T09C', 'Federal Register lists this lane uses', [FR_CITE, '90 FR 30950 is text' if FR25_IS_TEXT else '90 FR 30950 text not confirmed', FR_TRIBES_CITE or 'citation not confirmed'],
       "2026 designated-agent list / 2025 designated-agent list / 2026 list of recognized tribes", "the Federal Register API record; the 2025 page's own header; the 2026 notice's page header", ['fr_agents_meta', 'fr_agents_2025', 'fr_tribes'])
+total('T09S', 'Which designated-agent list is in force', [FR26_DATES, FR25_DATES, FR26_OMITTED],
+      "the 2026 notice's date line / the 2025 notice's date line / places where GPO's text copy of the 2026 notice says an image was left out",
+      "the Federal Register API record and GPO's text copy of each notice; the 2025 list is the last one printed as text", ['fr_agents_meta', 'fr_agents_htm', 'fr_agents_2025'])
+total('T18', f"Washington entries in the 2025 list of designated agents ({FR25_CITE}; {SUPERSEDED_NOTE})", [FR25_N['northwest'], FR25_N['wa']] + list(FR25_PAGES.values()) + [FR25_N['no_fax']],
+      'entries in the Northwest Region table / Washington entries / ' + ' / '.join('on page ' + pg_ for pg_ in FR25_PAGES) + ' / Washington entries with no fax printed',
+      'a Washington entry is one whose printed mailing address carries WA and a ZIP code; an entry is matched to no other record', ['fr_agents_2025'])
+total('T18E', "E-mail cells of those Washington entries, in GPO's two copies of the 2025 notice", [FR25_N['encoded'], FR25_N['broken'], FR25_N['emails_compared'], FR25_N['emails_differ']],
+      "obscured in the saved text copy and put back by the page's own rule / inside broken link markup / e-mail cells set beside GPO's PDF / cells where the two copies differ",
+      "this builder sets the e-mail cell of each Washington entry beside the PDF's; the answer key's recount set all six cells of each entry beside the PDF's", ['fr_agents_2025', 'fr_agents_2025_pdf'])
+total('T18R', 'Fingerprint of those Washington entries as printed', [len(FR25_WA), len(FR25_KEYS), FR25_FINGERPRINT], 'entries / cells per entry, with the page / sha256',
+      'the entries in printed order, the six cells plus the Federal Register page, as compact sorted-key JSON in UTF-8; the answer key holds the same fingerprint', ['fr_agents_2025'])
+total('T18D', 'BIA regional office printed above the Northwest table of the 2025 list', FR25_DIRECTOR, 'the line as printed', f'the text between the region heading and the table; {SUPERSEDED_NOTE}', ['fr_agents_2025'])
+total('T19', "Rows in BIA's own listing of designated ICWA agents", [BIA_N['rows'], BIA_N['northwest'], BIA_N['wa'], BIA_EDIT_MIN, READ],
+      'rows / Northwest Region rows / Washington rows / data last edited (UTC) / read on', "a Washington row is one whose address state, as BIA prints it, is WA; BIA's State_Full field names the same rows; a row is matched to no other record",
+      ['bia_layer', 'bia_layer_info', 'bia_layer_count'])
+total('T19F', "Fields BIA fills on the Washington rows", [BIA_FILL['ICWA_Designated_Agent'], BIA_FILL['ICWA_Contact_Title'], BIA_FILL['ICWA_Phone_2'], BIA_FILL['ICWA_Fax'], BIA_FILL['ICWA_Email_1'], BIA_FILL['ICWA_Email_2'], BIA_FILL['ICWA_Street_2'], BIA_FILL['Tribe_Affiliations']],
+      'rows with an agent / a title / a second phone / a fax / an e-mail / a second e-mail / a second street line / tribe affiliations', 'a field is filled when it is not empty after outer spaces are removed', ['bia_layer'])
+total('T19R', "Fingerprint of the Washington rows of BIA's listing as printed", [len(BIA_LISTED), len(BIA_PRINTED), BIA_FINGERPRINT], 'rows / printed fields per row / sha256',
+      'the rows in row-number order, the printed fields plus the row number, as compact sorted-key JSON in UTF-8; the answer key holds the same fingerprint', ['bia_layer'])
+total('T19P', "Where BIA's listing comes from", [BIA_CHAIN['app'], BIA_CHAIN['app_title'], BIA_CHAIN['org'], 'the page links the application, the application names the web map, the web map names the layer', BIA_RECEIPT_N, 'the same Washington rows' if BIA_TABLE_SAME else 'different rows'],
+      "ArcGIS application the bia.gov page links / its title / its organization / the chain / files on the download receipt / BIA's companion table",
+      'read from the saved page, application, web map and layer files; fetched from the cloud workspace with certificate checking on, after Alexander allowed the two hosts', ['bia_page', 'bia_app_item', 'bia_app_config', 'bia_webmap', 'bia_layer_item', 'bia_table', 'bia_receipt'])
 total('T11', "The phrase '24 hours' in the law texts (the 24-hour tribal contact is DCYF policy)", ['absent' if not HAS_24H['rcw'] else 'present', 'absent' if not HAS_24H['cfr'] else 'present'], 'chapter 13.38 RCW / 25 CFR part 23', "search for '24 hours', 'twenty-four hours' or '24-hour'", ['rcw', 'cfr'])
 total('T12', "Times the reviewer's guide cites 'RCW 13.39.130'", [N_1339, 'chapter 13.39 is listed in Title 13' if '13.39' in T13_CHAPTERS else 'no chapter 13.39 is listed in Title 13', GUIDE_REVISED or 'revision date not found'], 'times / chapter check / guide revised', 'count in the guide text; chapter list read from the Legislature', ['guide', 'title13'])
 total('T14', "Rows in IHS's facility list (active rows, every state)", [IHS_ALL['rows'], IHS_ALL['ids'], IHS_ALL['itu']['I'], IHS_ALL['itu']['T'], IHS_ALL['itu']['U'], IHS_ALL['itu']['N']],
@@ -688,6 +972,32 @@ FID['F09'] = b.finding('tribal.ihs_list_operator_fields_disagree', '1', 'found',
     f"items: {len(AREC)} scopes (every state, Washington) and the {len(IHS_DISAGREE)} Washington rows (facility IDs)",
     [f"the {len(IHS_DISAGREE)} Washington rows are shown with the three fields exactly as IHS prints them", 'shown as IHS prints it; nothing is corrected',
      "a fact about IHS's record, not a claim about who runs any site and not a finding about any tribe's program"])
+FR_FORCE = f"{frj['citation']}"
+FID['F11'] = b.finding('tribal.bia_designated_agent_listing_state_rows', '1', 'found', ['documented_anomaly'], CH,
+    f"BIA's own listing of designated ICWA agents, the one bia.gov links as \"Find Agent\", has {BIA_N['rows']} rows, and {BIA_N['wa']} of them give a Washington mailing address. "
+    f"Its data was last edited on {BIA_EDIT} and it was read on {READ}. Every Washington row is listed here as BIA prints it.",
+    [b.law_qid('RCW 13.38.070(1)')], list(BREC.values()), len(BREC), "rows of BIA's listing (BIA row numbers)",
+    [f"this is BIA's own listing, the one bia.gov links as \"Find Agent\"; its data was last edited on {BIA_EDIT} and it was read on {READ}",
+     'it is a live view edited in place: the saved copy is the reference, and the listing may have changed since',
+     f"Washington's law sends notice to the tribal agent as published by BIA in the Federal Register (RCW 13.38.070); the Federal Register list in force ({FR_FORCE}) prints its entries as page images and is not read here, so nothing here says this listing and that list agree",
+     "each row is printed as BIA prints it; the agent and the title are two fields in BIA's listing and are printed as two",
+     'the listing is a directory: it is not a finding about any tribe, tribal program or person',
+     'the 2025 Federal Register list is shown after it as a separate table; the two are not matched row to row, and no change between them is stated',
+     "a row stands on BIA's row number only; no row is matched by tribe name or address to any other record"])
+FID['F10'] = b.finding('tribal.fr_2025_designated_agent_list_state_entries', '1', 'found', ['documented_anomaly'], CH,
+    f"The last list of designated tribal agents that the Federal Register printed as text ({FR25_CITE}, July 11, 2025) has {FR25_N['northwest']} entries in its Northwest Region table, and {FR25_N['wa']} of them give a Washington mailing address. "
+    f"That list was {SUPERSEDED_NOTE}, so nothing in it says who a tribe's designated agent is today. The {FR25_N['wa']} entries are listed here as the Federal Register printed them.",
+    [b.law_qid('RCW 13.38.070(1)')], list(FREC.values()), len(FREC), 'entries of the 2025 list (a superseded list)',
+    [f"this is the list the Federal Register printed on July 11, 2025 ({FR25_CITE}); it was superseded on May 26, 2026 by {FR_FORCE}",
+     "the list in force prints its entries as page images, which are not read here: nothing in this table says who a tribe's designated agent is today",
+     f"before sending a notice, check the list in force ({FR_FORCE}) or BIA's own listing",
+     'each entry is printed as the Federal Register prints it; the agent cell is not split into a name and a title',
+     'the list is a directory: it is not a finding about any tribe, tribal program or person',
+     'a Washington entry is one whose printed mailing address is in Washington; no entry is matched to any other record by tribe name',
+     "GPO's text copy and its PDF agree on every cell but one: for one entry the PDF prints only the first part of the e-mail address; both are shown. "
+     f"The answer key's recount set all six cells of each entry side by side; this builder set the {FR25_N['emails_compared']} e-mail cells side by side itself and found the same one"])
+if FR25_N['emails_differ'] != 1:
+    raise bc.BuildError("2025 agent list: the sentence about the one e-mail cell that differs between GPO's copies no longer fits the files")
 F = lambda k: f'[F:{S(FID[k])}]'
 R = lambda rid: f'[R:{S(rid)}]'
 
@@ -699,8 +1009,9 @@ G['G03'] = b.gap('not_public', 'national ICWA case data (AFCARS)', 'it would let
 G['G04'] = b.gap('not_public', 'court records of dependency, guardianship and termination cases', 'they hold what notice was sent, who testified and what the court found', 'any case-level check of what the review marked; these records are never pulled by this lane', 'state courts; not public')
 G['G05'] = b.gap('not_in_files', f"DCYF's reports of the {len(YEARS) - 1} earlier reviews ({', '.join(map(str, YEARS[:-1]))})", "they are the state's own earlier record of the same duties",
     'any reading of change over time; DCYF also states that the 2025 results are not comparable to earlier reviews', "DCYF (the 2019 link on DCYF's page points to a test host and returns not found); a records request can be drafted")
-G['G06'] = b.gap('not_checkable', f"the 2026 list of each tribe's designated ICWA agent ({FR_CITE}): {FR_IMG_PAGES} of its {FR_PAGES} pages are images", 'it is where RCW 13.38.070 says notice must be addressed',
-    "checking any tribe's notice address against the 2026 list by text; entries read by OCR would stay in the admin edition", 'the Federal Register PDF; the BIA also posts the list online')
+G['G06'] = b.gap('not_checkable', f"the designated-agent list in force ({FR_CITE}, effective {FR26_EFFECTIVE}): it prints its entries as page images, {FR_IMG_PAGES} of its {FR_PAGES} pages, and GPO's text copy leaves them out",
+    'it is where RCW 13.38.070 says notice must be addressed', "reading any entry of the list in force: it is not read here, and any reading of those images would stay in the admin edition until it is checked against text",
+    'the Federal Register PDF (page images)')
 G['G07'] = b.gap('held', "any finding about a tribal government's own program", "Alexander's decision of 2026-12-21 09:55 UTC: the clinic list is public, and a finding about a tribe's own program comes to him first",
     "any finding, in either edition, whose subject is a tribal government, a tribal program or a tribally run clinic; none is made in this version", "Alexander's word on each such finding", flag='tribal_program_findings_ask_first')
 G['G08'] = b.gap('not_in_files', "a public crosswalk from the IHS facility ID (ASUFAC) to a CMS Certification Number (CCN) or an NPI", 'it is the only way to join an IHS, tribal or urban site to CMS or provider files by official ID',
@@ -711,9 +1022,10 @@ G['G10'] = b.gap('not_in_files', f"officers and board members of the {len(IHS_UR
     'they are the people who answer for the organizations, and government filings name them',
     "naming who governs either organization; IHS's list carries no EIN, so a link from an IHS row to a filing rests on name and address (public only where both match, admin where the name alone matches)",
     "IRS Form 990 Part VII (the Atlas lane's pull, by EIN) and Washington Secretary of State filings; not pulled for this version")
-G['G11'] = b.gap('not_in_files', "each tribe's designated ICWA agent, by name", 'RCW 13.38.070 says notice goes to the designated agent, and the Federal Register names each one',
-    'printing any agent by name: the 2025 Federal Register list is text and is pinned, the 2026 list is page images, and neither is carried row by row in this version',
-    'the Federal Register lists (90 FR 30950 for 2025; the 2026 list named in the gap above)')
+G['G11'] = b.gap('not_in_files', f"each tribe's designated ICWA agent as the Federal Register list in force ({FR_FORCE}) prints it", "that list is page images; BIA's own listing is carried instead",
+    'any statement that a row of the listing is what the Federal Register list in force prints', 'the Federal Register (text of the list in force is not published)')
+G['G13'] = b.gap('not_in_files', "a dated release of BIA's listing of designated agents", f'the listing is a view edited in place (last edit {BIA_EDIT})',
+    "any statement about when a row changed, and any statement of change between the 2025 list and the listing", 'BIA (not published)')
 Gt = lambda k: f'[G:{S(G[k])}]'
 
 # reports ----------------------------------------------------------------------------
@@ -722,8 +1034,8 @@ pct = lambda n: QS[n]['pct'] or ''
 synopsis = [
     '# Washington: tribal health and ICWA duties, what public records show', '',
     f"Scope: what federal and Washington law require when a Native child is in a custody case (notice to the tribe, a qualified expert witness, placement preferences, the state's own monitoring), what Washington's child welfare agency (DCYF) found when it reviewed its own cases in 2025, what CMS records show about IHS and tribal hospitals, and what IHS's own facility list shows for Washington. {D('statewide')} {D('rcw')} {D('hgi')} {D('ihs_layer')}",
-    f"Sources: DCYF's 2025 Indian Child Welfare case review and reviewer's guide, chapter 13.38 RCW, 25 U.S.C. chapter 21, 25 CFR part 23, the Federal Register lists, two CMS hospital files, HCA's tribal clinic map and IHS's facility list (the live list and its 2023 Excel file), each fingerprinted in report 01. {D('guide')} {D('cfr')} {D('usc')} {D('ihs_layer')} {D('ihs_2023')}",
-    f"Method: public federal and state records only, never tribal-internal data; each DCYF measure is labeled law or DCYF policy; counts are printed as DCYF prints them; no child, parent or family is named; IHS's list is printed as IHS prints it, with the contact it gives for each row; no finding is made about any tribe's own program. {D('statewide')} {D('ihs_layer')}", '',
+    f"Sources: DCYF's 2025 Indian Child Welfare case review and reviewer's guide, chapter 13.38 RCW, 25 U.S.C. chapter 21, 25 CFR part 23, the Federal Register lists, BIA's own listing of designated agents, two CMS hospital files, HCA's tribal clinic map and IHS's facility list (the live list and its 2023 Excel file), each fingerprinted in report 01. {D('guide')} {D('cfr')} {D('usc')} {D('bia_layer')} {D('ihs_layer')} {D('ihs_2023')}",
+    f"Method: public federal and state records only, never tribal-internal data; each DCYF measure is labeled law or DCYF policy; counts are printed as DCYF prints them; no child, parent or family is named; IHS's list is printed as IHS prints it, with the contact it gives for each row; a designated agent is named only as BIA's listing or the Federal Register prints the name, with the source and its date; no finding is made about any tribe's own program. {D('statewide')} {D('ihs_layer')} {D('bia_layer')}", '',
     '## At a glance', '',
     f"- DCYF reviewed {T['T01'][0]} randomly chosen cases ({T['T01'][1]} CPS and CPS/FAR, {T['T01'][2]} CFWS) for practice from July 1, 2024. {R(SREC['Statewide'])}",
     f"- Notice: the child's tribe was given ICWA notice before the fact-finding, guardianship or termination hearing in {xy(21)} cases. {F('F01')}",
@@ -731,7 +1043,9 @@ synopsis = [
     f"- Placement: Washington's placement preferences were followed in {xy(28)} cases where the tribe was not involved, and the tribe's own preference in {xy(27)}. {F('F03')}",
     f"- Monitoring: DCYF names reviews in {', '.join(map(str, YEARS))}, and says the 2025 results are not comparable to earlier ones. {F('F04')}",
     f"- Washington has no IHS or tribal hospital certified by CMS; its IHS, tribal and urban Indian health sites are clinics. {F('F06')}",
-    f"- IHS's own facility list has {IHS_WA['rows']} active Washington rows ({IHS_WA['ids']} facility IDs) and no hospital. All {len(IHS_LISTED)} are listed here as IHS prints them, with address, hours, phone and contact: {IHS_RUN['Tribal']} run by a tribe, {IHS_RUN['IHS']} by IHS, {IHS_RUN['Urban']} by an urban Indian organization, and {IHS_RUN['fields disagree']} where IHS's fields disagree. {F('F08')}", '',
+    f"- IHS's own facility list has {IHS_WA['rows']} active Washington rows ({IHS_WA['ids']} facility IDs) and no hospital. All {len(IHS_LISTED)} are listed here as IHS prints them, with address, hours, phone and contact: {IHS_RUN['Tribal']} run by a tribe, {IHS_RUN['IHS']} by IHS, {IHS_RUN['Urban']} by an urban Indian organization, and {IHS_RUN['fields disagree']} where IHS's fields disagree. {F('F08')}",
+    f"- Designated ICWA agents: BIA's own listing has {BIA_N['wa']} rows with a Washington mailing address (data last edited {BIA_EDIT}, read {READ}). Each is listed here as BIA prints it, with the agent, title, address, phone and e-mail. {F('F11')}",
+    f"- The last designated-agent list the Federal Register printed as text ({FR25_CITE}, July 11, 2025) was {SUPERSEDED_NOTE}. Its {FR25_N['wa']} Washington entries are listed after BIA's listing, as printed and labeled superseded. The two tables are not matched to each other. {F('F10')}", '',
     '## 1. What is law and what is DCYF policy', '',
     f"- DCYF's reviewer's guide cites a statute for {len(LAWQ)} of the 28 questions (Questions {', '.join(map(str, LAWQ))}) and only its own policies for the other {28 - len(LAWQ)}. {D('guide')}",
     f"- The 24-hour tribal contact measure (Questions 3 and 4: {xy(3)} and {xy(4)}) is DCYF policy; the phrase is in neither chapter 13.38 RCW nor 25 CFR part 23. {R(QREC[3])} {R(QREC[4])}",
@@ -751,14 +1065,15 @@ synopsis = [
     f"- Court records hold what notice was sent and what each court found; they are not public and are never pulled. {Gt('G04')}",
     f"- National ICWA case data starts with children entering care on or after October 1, 2028. {Gt('G03')}",
     f"- DCYF's earlier review reports are not held. {Gt('G05')}",
-    f"- The 2026 list of tribes' designated agents is mostly page images. {Gt('G06')}",
+    f"- The designated-agent list in force ({FR_FORCE}) prints its entries as page images ({FR_IMG_PAGES} of its {FR_PAGES} pages), and GPO's text copy leaves them out. It is not read here. {Gt('G06')}",
+    f"- So no row here is shown as what the Federal Register list in force prints. BIA's own listing is carried instead, and Washington's law points to the Federal Register list. {Gt('G11')}",
+    f"- BIA publishes no dated release of its listing, so nothing here says when a row was edited, and the 2025 list and the listing are not compared. {Gt('G13')}",
     f"- No finding is made here about a tribal government's own program; any such finding goes to Alexander first. The clinic list itself is public. {Gt('G07')}",
     f"- The officers and board members of the {len(IHS_URBAN_ORGS)} urban Indian organizations are not pulled yet. {Gt('G10')}",
-    f"- No tribe's designated ICWA agent is listed by name yet. {Gt('G11')}",
     f"- HRSA data on urban Indian health programs was not pulled. {Gt('G02')}", '',
     '## Changed since the last version', '',
-    f"- Version 3 counted the {IHS_WA['any_tribal']} Washington rows that an operator field marks as tribal and listed none of them, and carried no contact. By Alexander's decisions of 2026-12-21 every row is now listed with its contact, as IHS prints it. {D('ihs_layer')} {F('F08')}",
-    f"- The IHS facility list, missing from versions 1 and 2, was fetched on 2026-12-21 on Alexander's computer with certificate checking on; {RECEIPT_N} files, each with a receipt line. {D('ihs_receipt')}", '',
+    f"- Version 4 named no designated ICWA agent. This version adds the {BIA_N['wa']} Washington rows of BIA's own listing, fetched on 2026-12-21 after Alexander allowed the two hosts it is read from ({BIA_RECEIPT_N} files, each with a receipt line), and after it the {FR25_N['wa']} Washington entries of the 2025 Federal Register list, labeled superseded. {D('bia_layer')} {D('bia_receipt')} {D('fr_agents_2025')} {F('F11')} {F('F10')}",
+    f"- Every figure, finding and row of version 4 is carried as it was. Two lines under what public files can't show are reworded and one is new. {D('statewide')} {Gt('G06')} {Gt('G11')} {Gt('G13')}", '',
     '_This synopsis is sealed inside the bundle, ahead of the reports._']
 
 rec = ['# Report 01: the record', '', '## The record in numbers', '', f"| What | Value | Unit | How counted | Source {D('statewide')} |", '|---|---|---|---|---|']
@@ -812,6 +1127,16 @@ rec += ['', "## IHS's facility list: Washington rows by who runs the site", '',
         f"| File | Washington rows | ITU code I | ITU code T | ITU code U | Washington hospitals | Source {D('ihs_layer')} {D('ihs_2023')} |", '|---|---|---|---|---|---|---|',
         f"| Live list, data last edited {IHS_EDIT} | {IHS_WA['rows']} | {IHS_WA['itu']['I']} | {IHS_WA['itu']['T']} | {IHS_WA['itu']['U']} | {sum(IHS_WA['hosp'].values())} | {D('ihs_layer')} |",
         f"| Excel file released June 2023 | {IHS23['wa']} | {IHS23['wa_itu']['I']} | {IHS23['wa_itu']['T']} | {IHS23['wa_itu']['U']} | {IHS23['wa_hosp']} | {D('ihs_2023')} |"]
+rec += ['', '## The designated-agent sources, side by side', '',
+        f"_Three sources, each with its own date. The counts below are of different sources; they are not a comparison of what the sources say, and no row of one is matched to a row of another. {D('bia_layer')} {D('fr_agents_2025')} {D('fr_agents')}_", '',
+        f"| Source | What it is | Its date | Washington rows or entries carried | Source {D('bia_layer')} {D('fr_agents_2025')} {D('fr_agents')} |", '|---|---|---|---|---|',
+        f"| BIA's own listing (\"Find Agent\" on bia.gov) | a live view edited in place | data last edited {BIA_EDIT}, read {READ} | {BIA_N['wa']} rows, as BIA prints them | {D('bia_layer')} {F('F11')} |",
+        f"| {FR25_CITE} (the 2025 list) | the last list the Federal Register printed as text | published {FR25_PUBLISHED}; {SUPERSEDED_NOTE} | {FR25_N['wa']} entries, as printed and labeled superseded | {D('fr_agents_2025')} {D('fr_agents_2025_pdf')} {F('F10')} |",
+        f"| {FR_FORCE} (the list in force) | the list RCW 13.38.070 points to; its entries are page images | effective {FR26_EFFECTIVE} | none: not read | {D('fr_agents')} {D('fr_agents_htm')} {Gt('G06')} |",
+        '', f"- The 2026 notice's date line: \"{FR26_DATES}\" {D('fr_agents_meta')} {D('fr_agents_htm')}",
+        f"- The 2026 notice on BIA's website: \"{FR26_SITE}\". {D('fr_agents_htm')}",
+        f"- The 2025 notice's date line: \"{FR25_DATES}\" {D('fr_agents_2025')}",
+        f"- GPO's text copy of the 2026 notice says an image was left out in {FR26_OMITTED} places, and its PDF has {FR_IMG_PAGES} image pages among {FR_PAGES}. {D('fr_agents_htm')} {D('fr_agents')}"]
 rec += ['', '## Which edition prints what', '',
         f"- Public by default. An item is admin when it rests on a single piece of evidence: a single case ({', '.join(SINGLE_LIST)}), one read-only snapshot of Luminari's own directory, or a map colour read by eye. {F('F02A')} {F('F05')} {F('F06A')}",
         f"- No finding about a tribal government's own program is made in this version; any such finding goes to Alexander first (decision of 2026-12-21 09:55 UTC). The clinic list is a directory and is public. {Gt('G07')}",
@@ -819,6 +1144,9 @@ rec += ['', '## Which edition prints what', '',
         f"- Every active Washington row of IHS's facility list is carried and printed in both editions as IHS prints it ({len(IHS_LISTED)} rows, {len(IHS_PRINTED)} fields each). Only outer spaces and line breaks inside a value are removed; spelling is untouched and an empty field stays empty. {F('F08')}",
         f"- The contact name, phone, fax and e-mail IHS prints on a Washington row are printed as contacts named in a government list (Alexander, 2026-12-21 09:13 UTC). No row or contact of another state is carried. {D('ihs_layer')}",
         f"- Who runs a site is stated only from IHS's three operator fields for that row, never from a name, the tribal entity field or an e-mail address. {F('F08')}",
+        f"- Every Washington row of BIA's listing of designated agents is carried and printed in both editions as BIA prints it ({len(BIA_LISTED)} rows, {len(BIA_PRINTED)} fields each), with the listing's last-edit date ({BIA_EDIT}) and the date it was read ({READ}). No row of another state is carried. {F('F11')}",
+        f"- Every Washington entry of the 2025 Federal Register list ({FR25_N['wa']}) is printed in both editions as the Federal Register printed it and labeled superseded. A designated agent's name appears only as one of these two government sources prints it. {F('F10')}",
+        f"- No row of the listing and no entry of the 2025 list is matched to the other, to a row of IHS's list, to a DCYF figure or to any other record. The two tables stand one after the other and nothing is said about any difference between them. {F('F11')} {F('F10')}",
         '', '## Sources', '']
 for d_ in sorted(b.documents, key=lambda x: x['file_name']):
     size = os.path.getsize(next(pth for k_, pth in b.doc_paths.items() if b.doc_by_key[k_] == d_['doc_id']))
@@ -829,12 +1157,14 @@ FT = [('F01', "Notice to the child's tribe"), ('F02', 'Qualified expert witness'
       ('F05', "Luminari's own ICWA routing for Washington (admin: platform correction)"), ('F06', 'Washington has no CMS-certified IHS or tribal hospital'),
       ('F06A', "Operator types on HCA's clinic map (admin: read by eye)"),
       ('F08', "Washington sites in IHS's own facility list"),
-      ('F09', "Where IHS's facility list disagrees with itself about who runs a site")]
+      ('F09', "Where IHS's facility list disagrees with itself about who runs a site"),
+      ('F11', "Washington rows in BIA's own current listing of designated ICWA agents"),
+      ('F10', "Washington entries in the 2025 Federal Register list of designated agents (superseded on 2026-05-26)")]
 fx = {f['finding_id']: f for f in b.findings}
 KN = {'documented_anomaly': 'Documented anomaly', 'documented_contradiction': 'Record set against a stated rule', 'accountability_gap': 'A rule names a step and the files show no sign of it'}
 DUTY = {'F01': 'Washington State Department of Children, Youth, and Families (DCYF)', 'F02': 'DCYF', 'F02A': 'DCYF', 'F03': 'DCYF', 'F04': 'DCYF', 'F04B': 'DCYF (as author of the report)',
         'F05': 'Luminari (Lighthouse resource directory)', 'F06': 'none: a fact about the record', 'F06A': 'none: a fact about the record',
-        'F08': 'none: a fact about the record', 'F09': 'Indian Health Service (as author of the record)'}
+        'F08': 'none: a fact about the record', 'F09': 'Indian Health Service (as author of the record)', 'F10': 'none: a fact about the record', 'F11': 'none: a fact about the record'}
 fin = ['# Report 02: findings', '', '## The findings at a glance', '', f"| Finding | How many | Status | Kind | Duty-holder | Source {D('statewide')} |", '|---|---|---|---|---|---|']
 for k, title in FT:
     f = fx[FID[k]]
@@ -844,7 +1174,8 @@ for k, title in FT:
     f = fx[FID[k]]
     fin.append(f"- {title}: kind, {f['label_rule']['kind']}; status {f['status']}, {f['label_rule']['status']}. {F(k)}")
 LAWS = {'F01': ['RCW 13.38.070(1)', 'RCW 13.38.070(1), ten days', '25 U.S.C. 1912(a)', '25 CFR 23.11(a)'], 'F02': ['RCW 13.38.130(2)', 'RCW 13.38.130(4)(a)', '25 U.S.C. 1912(e)', '25 CFR 23.122(a)'],
-        'F02A': ['RCW 13.38.130(2)'], 'F03': ['RCW 13.38.180(2)', 'RCW 13.38.180(4)', '25 U.S.C. 1915(c)'], 'F04': ['RCW 13.38.190(1)'], 'F05': ['25 CFR 23.11(a)', '25 CFR 23.11(b)(11)']}
+        'F02A': ['RCW 13.38.130(2)'], 'F03': ['RCW 13.38.180(2)', 'RCW 13.38.180(4)', '25 U.S.C. 1915(c)'], 'F04': ['RCW 13.38.190(1)'], 'F05': ['25 CFR 23.11(a)', '25 CFR 23.11(b)(11)'],
+        'F10': ['RCW 13.38.070(1)'], 'F11': ['RCW 13.38.070(1)']}
 SRC_NOTE = {'rcw': 'chapter 13.38 RCW, certified 2024-07-12', 'usc': 'United States Code, 2023 edition', 'cfr': 'eCFR point in time 2026-12-01'}
 
 
@@ -964,22 +1295,74 @@ fin += ['', '### The Washington rows where the three fields disagree, as IHS pri
 for x_ in IHS_DISAGREE:
     fin.append(f"| {x_['ASUFAC']} | {x_['Row Number (OBJECTID_1)']} | {x_['Facility Name']} | {x_['ITU Code']} | {x_['Operated By']} | {x_['Governance Type']} | {R(IREC[ROWKEY(x_)])} {F('F09')} |")
 fin += tail('F09')
+BIA_DATES = f"data last edited {BIA_EDIT}, read {READ}"
+BIA_NOTE = (f"_BIA's own listing, {BIA_DATES}. Each row stands on BIA's row number (OBJECTID) and is matched to no other record. Every value is printed as BIA prints it, so an empty cell is an empty field. "
+            f"It is a live view edited in place: the saved copy is the reference, and the listing may have changed since. Washington's law points to the Federal Register list ({FR_FORCE}), whose entries are page images and are not read here, "
+            f"so nothing here says the listing and that list agree. This is a directory, not a finding about any tribe, tribal program or person. {D('bia_layer')} {F('F11')}_")
+fin += head('F11', FT[11][1])
+fin += ['', f"### The designated agent of each row, as BIA's listing prints it ({BIA_DATES})", '', BIA_NOTE, '',
+        f"_The agent and the title are two fields in BIA's listing and are printed as two. {D('bia_layer')} {F('F11')}_", '',
+        f"| Row | Tribe | Designated agent | Contact title | Tribe affiliations | Record {F('F11')} |", '|---|---|---|---|---|---|']
+for x_ in BIA_LISTED:
+    fin.append(f"| {x_['Row Number (OBJECTID)']} | {x_['Tribe']} | {x_['Designated Agent']} | {x_['Contact Title']} | {x_['Tribe Affiliations']} | {R(BREC[BKEY(x_)])} {F('F11')} |")
+fin += ['', f"### The mailing address BIA's listing prints for each row ({BIA_DATES})", '', BIA_NOTE, '',
+        f"| Row | Tribe | Street 1 | Street 2 | City | State | ZIP | Record {F('F11')} |", '|---|---|---|---|---|---|---|---|']
+for x_ in BIA_LISTED:
+    fin.append(f"| {x_['Row Number (OBJECTID)']} | {x_['Tribe']} | {x_['Street 1']} | {x_['Street 2']} | {x_['City']} | {x_['State']} | {x_['ZIP']} | {R(BREC[BKEY(x_)])} {F('F11')} |")
+fin += ['', f"### The phones, fax and e-mail addresses BIA's listing prints for each row ({BIA_DATES})", '', BIA_NOTE, '',
+        f"| Row | Tribe | Phone 1 | Phone 2 | Fax | E-mail 1 | E-mail 2 | Record {F('F11')} |", '|---|---|---|---|---|---|---|---|']
+for x_ in BIA_LISTED:
+    fin.append(f"| {x_['Row Number (OBJECTID)']} | {x_['Tribe']} | {x_['Phone 1']} | {x_['Phone 2']} | {x_['Fax']} | {x_['E-mail 1']} | {x_['E-mail 2']} | {R(BREC[BKEY(x_)])} {F('F11')} |")
+fin += ['', f"- Where the listing comes from: BIA's Indian Child Welfare Act page on www.bia.gov links an application titled \"{BIA_CHAIN['app_title']}\"; the application names a web map and the web map names the layer \"{bia_lay_item['title']}\", all in one ArcGIS organization and all public. {D('bia_page')} {D('bia_app_item')} {D('bia_app_config')} {D('bia_webmap')} {D('bia_layer_item')} {F('F11')}",
+        f"- The layer's count endpoint, its JSON copy and its GeoJSON copy agree on {BIA_N['rows']} rows. BIA also publishes the listing as a table with its own row numbers, and its Washington rows are the same {BIA_N['wa']} rows, field for field. {D('bia_layer_count')} {D('bia_layer')} {D('bia_layer_geojson')} {D('bia_table')} {F('F11')}",
+        f"- The 2026 Federal Register notice says of this listing: \"{FR26_SITE}\". {D('fr_agents_htm')} {F('F11')}"]
+fin += tail('F11')
+FR25_NOTE = (f"_This is the list the Federal Register printed on July 11, 2025 ({FR25_CITE}). It was {SUPERSEDED_NOTE}, whose entries are page images and are not read here, so nothing in this table says who a tribe's designated agent is today. "
+             f"Before sending a notice, check the list in force ({FR_FORCE}) or BIA's own listing. Each cell is printed as the Federal Register printed it. An entry is named by the tribe name as printed and its page, and is matched to no other record. "
+             f"This is a directory, not a finding about any tribe, tribal program or person. {D('fr_agents_2025')} {F('F10')}_")
+fin += head('F10', FT[12][1])
+fin += ['', f"### The agent cell of each entry, as the Federal Register printed it on {FR25_PUBLISHED} (list {SUPERSEDED_NOTE})", '', FR25_NOTE, '',
+        f"_The agent cell is printed whole: it is not split into a name and a title. {D('fr_agents_2025')} {F('F10')}_", '',
+        f"| Tribe | ICWA agent (the cell as printed) | Federal Register page | List status | Record {F('F10')} |", '|---|---|---|---|---|']
+for n_, e_ in enumerate(FR25_WA):
+    fin.append(f"| {e_['tribe_as_printed']} | {e_['agent_as_printed']} | {e_['fr_page']} | superseded {FR26_EFFECTIVE} | {R(FREC[n_])} {F('F10')} |")
+fin += ['', f"### The mailing address, phone, fax and e-mail of each entry, as the Federal Register printed them on {FR25_PUBLISHED} (list {SUPERSEDED_NOTE})", '', FR25_NOTE, '',
+        f"_GPO publishes the notice twice, as text and as a PDF. The e-mail cell is shown from both. An empty fax cell is an entry for which the list prints no fax number. {D('fr_agents_2025')} {D('fr_agents_2025_pdf')} {F('F10')}_", '',
+        f"| Tribe | Mailing address | Phone | Fax | E-mail in GPO's text copy | E-mail in GPO's PDF | List status | Record {F('F10')} |", '|---|---|---|---|---|---|---|---|']
+for n_, e_ in enumerate(FR25_WA):
+    fin.append(f"| {e_['tribe_as_printed']} | {e_['mailing_address_as_printed']} | {e_['phone_as_printed']} | {e_['fax_as_printed']} | {e_['email_as_printed']} | {e_['_pdf_email']} | superseded {FR26_EFFECTIVE} | {R(FREC[n_])} {F('F10')} |")
+fin.append('')
+for x_ in FR25_DIFFER:
+    n_ = next(i_ for i_, e_ in enumerate(FR25_WA) if e_['tribe_as_printed'] == x_['tribe_as_printed'])
+    fin.append(f"- In this superseded list, GPO's two copies print one e-mail cell differently: for one entry on page {FR25_WA[n_]['fr_page']} the text copy prints {x_['text_copy_prints']} and the PDF prints {x_['pdf_prints']}. Both are shown in the table above; neither is called the right one. {R(FREC[n_])} {D('fr_agents_2025')} {D('fr_agents_2025_pdf')} {F('F10')}")
+fin += [f"- In the saved text copy, {FR25_N['encoded']} of the {FR25_N['wa']} e-mail addresses of this superseded list stand in the page's own obscured form and are put back by the page's own rule, and {FR25_N['broken']} stands inside broken link markup; all {FR25_N['emails_compared']} were set beside GPO's PDF, which prints them plainly. {D('fr_agents_2025')} {D('fr_agents_2025_pdf')} {F('F10')}",
+        f"- Above its Northwest table this superseded list prints the BIA regional office: \"{FR25_DIRECTOR}\" {D('fr_agents_2025')} {F('F10')}"]
+fin += tail('F10')
 
 gap = ['# Report 03: gaps and conflicts', '', '## What is missing, and what each gap holds back', '']
 for gk in sorted(G):
     g = next(x for x in b.gaps if x['gap_id'] == G[gk])
     gap.append(f"- {g['required_item']}: {g['why_required']}. Holds back: {g['blocks']}. Usually from: {g['where_it_usually_comes_from']}." + (f" Flag: {g['failure_flag']}." if g['failure_flag'] else '') + f" {Gt(gk)}")
+gap += ['', '## Changed since version 4', '',
+        f"- Version 4 named no designated ICWA agent. This version carries the {BIA_N['wa']} Washington rows of BIA's own listing and, after it, the {FR25_N['wa']} Washington entries of the 2025 Federal Register list, labeled superseded. Nothing else in the record changed. {F('F11')} {F('F10')}",
+        f"- The line on the designated-agent list in force now says that it is not read, and the line on agents by name now says what is carried instead. One line is new: BIA publishes no dated release of its listing. {Gt('G06')} {Gt('G11')} {Gt('G13')}",
+        '', '## Closed since version 4', '',
+        f"- BIA's own listing of designated agents (named as not fetched in answer key v0.4, between versions 4 and 5): fetched on 2026-12-21 from the cloud workspace with certificate checking on, after Alexander allowed www.arcgis.com and services1.arcgis.com. {BIA_RECEIPT_N} files were saved with a receipt line each (address, status, size, sha256, time). {D('bia_receipt')}"]
 gap += ['', '## Changed since version 3', '',
         f"- Version 3 held the {IHS_WA['any_tribal']} Washington rows of IHS's list that an operator field marks as tribal (counted, never listed) and every contact, under Alexander's decision of 2026-12-21 03:27 UTC as this lane read it. His decisions of 08:59, 09:13 and 09:55 UTC the same day narrowed the hold to findings about a tribal government's own program: the list is now printed in full. {D('ihs_layer')} {Gt('G07')}"]
 gap += ['', '## Closed since version 2', '',
         f"- The IHS facility list (named as missing in versions 1 and 2): fetched on 2026-12-21 on Alexander's computer with certificate checking on, because the cloud proxy rejects www.ihs.gov's certificate chain. {RECEIPT_N} files were saved with a receipt line each (address, status, time, size, sha256); the ones this bundle reads are fingerprinted in report 01. {D('ihs_receipt')}"]
 gap += ['', '## Conflicts between documents', '',
         f"- None recorded between two documents. The mismatches inside DCYF's own report are a finding, not a conflict between documents. {F('F04B')}",
-        f"- IHS's live list and its 2023 Excel file give different counts for Washington. They are two files with different dates and row rules, printed side by side in report 01, and not treated as a conflict or as a change over time. {D('ihs_layer')} {D('ihs_2023')}"]
+        f"- IHS's live list and its 2023 Excel file give different counts for Washington. They are two files with different dates and row rules, printed side by side in report 01, and not treated as a conflict or as a change over time. {D('ihs_layer')} {D('ihs_2023')}",
+        f"- BIA's listing and the 2025 Federal Register list are two sources with different dates. They are printed one after the other and are not compared, so no conflict between them is recorded and no difference is stated. {D('bia_layer')} {D('fr_agents_2025')}",
+        f"- GPO's two copies of the 2025 notice print one e-mail cell differently. That is shown with the entry, both ways. {D('fr_agents_2025')} {D('fr_agents_2025_pdf')} {F('F10')}"]
 
 pk = ['# Report 04: findings packet', '', '## How to check this yourself', '',
-      f"- Every source is listed in report 01 with its address and sha256; the same {len(DOCS)} files are fingerprinted in the key folder's pinned_inputs_sha256.txt ({len(DOCS) - N_IHS_DOCS}) and pinned_inputs_ihs_sha256.txt (the IHS download, which holds these {N_IHS_DOCS} and the other files of the receipt). {D('statewide')} {D('ihs_receipt')}",
-      f"- The answer key (WA_TRIBAL_HEALTH_ICWA_KEY v0.3) and its recounts were committed before the builder did what they cover: v0.1 before any builder code, v0.2 (IHS's list) before the builder read that list, v0.3 (every Washington row public, with its contact) before the builder printed a tribally marked row or a contact. The recounts read the same files with their own code. {D('statewide')} {D('ihs_layer_geojson')}",
+      f"- Every source is listed in report 01 with its address and sha256; the same {len(DOCS)} files are fingerprinted in the key folder's pinned_inputs_packet_v5_sha256.txt. The IHS download ({N_IHS_DOCS} of them and the other files of its receipt) is also in pinned_inputs_ihs_sha256.txt, and the BIA download in pinned_inputs_bia_agents_sha256.txt. {D('statewide')} {D('ihs_receipt')} {D('bia_receipt')}",
+      f"- The answer key (WA_TRIBAL_HEALTH_ICWA_KEY v0.5) and its recounts were committed before the builder did what they cover: v0.1 before any builder code, v0.2 (IHS's list) before the builder read that list, v0.3 (every Washington row public, with its contact) before the builder printed a tribally marked row or a contact, v0.4 (the 2025 Federal Register list) and v0.5 (BIA's listing) before the builder read either. The recounts read the same files with their own code. {D('statewide')} {D('ihs_layer_geojson')} {D('bia_layer_geojson')}",
+      f"- BIA's listing: each of the {len(BIA_LISTED)} rows can be looked up by its row number (OBJECTID) in the pinned layer file; the printed fields are {', '.join(f_ for f_, _ in BIA_PRINTED)}. The rows as printed have one fingerprint, {BIA_FINGERPRINT}, which the answer key also holds. {D('bia_layer')}",
+      f"- The 2025 Federal Register list: each of the {FR25_N['wa']} entries is in the Northwest Region table of {FR25_CITE}, on the page printed beside it. The entries as printed have one fingerprint, {FR25_FINGERPRINT}, which the answer key also holds. {D('fr_agents_2025')} {D('fr_agents_2025_pdf')}",
       f"- IHS's list: each of the {len(IHS_LISTED)} rows can be looked up by its facility ID (ASUFAC) and row number (OBJECTID_1) in the pinned layer file; the three operator fields are ITU_CODE, OPERATED_BY and LOCATION_TYPE. The rows as printed have one fingerprint, {IHS_ROWS_FINGERPRINT}, which the answer key also holds. {D('ihs_layer')}",
       f"- Each law quote names its section and sentence and was found word for word in the pinned text of chapter 13.38 RCW, 25 U.S.C. chapter 21 or 25 CFR part 23. {D('rcw')} {D('usc')} {D('cfr')}",
       f"- DCYF's figures are in the statewide report's question tables; the authority under each question is in the reviewer's guide. {D('statewide')} {D('guide')}",
@@ -993,11 +1376,11 @@ for k, title in FT:
 reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec, 'report/02-findings.md': fin,
            'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
 res = b.write(OUT, reports, {
-    'key': 'WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json',
-    'finding_key_map': {'F01': 'F01', 'F02': 'F02', 'F02A': 'F02 (admin part: Question 26)', 'F03': 'F03', 'F04': 'F04', 'F04B': 'F04 (table mismatches)', 'F05': 'F05', 'F06': 'F06', 'F06A': 'F06 (admin part: HCA map colours, and the labels beside IHS rows by place name only)', 'F08': 'F08', 'F09': 'F09'},
+    'key': 'WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json',
+    'finding_key_map': {'F01': 'F01', 'F02': 'F02', 'F02A': 'F02 (admin part: Question 26)', 'F03': 'F03', 'F04': 'F04', 'F04B': 'F04 (table mismatches)', 'F05': 'F05', 'F06': 'F06', 'F06A': 'F06 (admin part: HCA map colours, and the labels beside IHS rows by place name only)', 'F08': 'F08', 'F09': 'F09', 'F10': 'F10', 'F11': 'F11'},
     'finding_ids': FID,
-    'decided': "Alexander, 2026-12-21: 03:27 UTC (decision card) scope approved, federal and state duty-holders public; 08:59 UTC only the Recognition cards wait for a tribal council, the rest of the tribal material is public; 09:13 UTC names a government document prints are not hidden; 09:55 UTC (decision card) 'List clinics; findings ask first': all Washington rows of IHS's list are public, and a finding about a tribe's own program comes to him first.",
-    'visibility_rule': "public by default; admin where an item rests on a single piece of evidence (here: single-case cells, one snapshot of Luminari's own directory, map colours read by eye), reason single_record (Alexander, 2026-12-19 09:21 UTC). A question's regional row is held from the public edition when one of its regions is a single case. Every active Washington row of IHS's list is public, with the contact IHS prints. No finding about a tribal government's own program is made without Alexander's word.",
+    'decided': "Alexander, 2026-12-21: 03:27 UTC (decision card) scope approved, federal and state duty-holders public; 08:59 UTC only the Recognition cards wait for a tribal council, the rest of the tribal material is public; 09:13 UTC names a government document prints are not hidden; 09:55 UTC (decision card) 'List clinics; findings ask first': all Washington rows of IHS's list are public, and a finding about a tribe's own program comes to him first; 11:58 UTC (approval cards) allowed www.arcgis.com and services1.arcgis.com so that BIA's public listing of designated ICWA agents could be read.",
+    'visibility_rule': "public by default; admin where an item rests on a single piece of evidence (here: single-case cells, one snapshot of Luminari's own directory, map colours read by eye), reason single_record (Alexander, 2026-12-19 09:21 UTC). A question's regional row is held from the public edition when one of its regions is a single case. Every active Washington row of IHS's list is public, with the contact IHS prints. Every Washington row of BIA's listing of designated agents and every Washington entry of the 2025 Federal Register list is public, printed as its source prints it and labeled with the source and its date. No finding about a tribal government's own program is made without Alexander's word.",
     'table_mismatches': MISMATCH, 'appendix_b_check': APX_CHECK, 'single_case_cells': SINGLE_LIST,
     'supersedes': SUPERSEDES, 'supersedes_detail': SUPERSEDES_DETAIL,
     'ihs_list': {'listing_rule': "every active Washington row is carried and printed as IHS prints it, whoever runs the site; 'run by' is what ITU_CODE, OPERATED_BY and LOCATION_TYPE all say, else 'fields disagree'",
@@ -1005,8 +1388,23 @@ res = b.write(OUT, reports, {
                  'print_rule': 'only outer spaces and line breaks inside a value are removed', 'rows': len(IHS_LISTED), 'rows_fingerprint_sha256': IHS_ROWS_FINGERPRINT, 'run_by': IHS_RUN,
                  'contact': IHS_CONTACT, 'urban_indian_organizations': IHS_URBAN_ORGS, 'data_last_edited': IHS_EDIT, 'chain': CHAIN, 'receipt_rows': RECEIPT_N,
                  'hca_labels_beside_ihs_rows_name_only': HCA_BESIDE},
+    'agent_lists': {
+        'rule': "two sources printed one after the other: BIA's own listing first, the superseded 2025 Federal Register list after it; no row of one is matched to the other or to any other record, no change between them is stated, and neither is presented as the Federal Register list in force",
+        'list_in_force': {'citation': FR_CITE, 'dates_as_printed': FR26_DATES, 'effective_on': FR26_EFFECTIVE, 'pdf_pages': FR_PAGES, 'image_pages': FR_IMG_PAGES, 'text_copy_omitted_images': FR26_OMITTED,
+                          'read': False, 'what_it_says_of_bias_listing': FR26_SITE},
+        'bia_listing': {'rows': BIA_N['rows'], 'northwest_region_rows': BIA_N['northwest'], 'washington_rows': BIA_N['wa'], 'data_last_edited': BIA_EDIT_MIN, 'read_on': READ,
+                        'washington_rule': 'a row whose address state (ICWA_State), as BIA prints it, is WA', 'printed_fields': [f_ for f_, _ in BIA_PRINTED], 'field_labels': dict(BIA_PRINTED),
+                        'print_rule': 'only outer spaces and line breaks inside a value are removed', 'field_fill': BIA_FILL, 'rows_fingerprint_sha256': BIA_FINGERPRINT, 'chain': BIA_CHAIN,
+                        'receipt_rows': BIA_RECEIPT_N, 'companion_table_holds_the_same_washington_rows': BIA_TABLE_SAME},
+        'fr_2025_list': {'citation': FR25_CITE, 'published': FR25_PUBLISHED, 'status': SUPERSEDED_NOTE, 'dates_as_printed': FR25_DATES, 'northwest_region_entries': FR25_N['northwest'], 'washington_entries': FR25_N['wa'],
+                         'washington_rule': 'an entry of the Northwest Region table whose printed mailing address carries WA followed by a ZIP code', 'entries_on_page': FR25_PAGES,
+                         'entries_with_no_fax_printed': FR25_N['no_fax'], 'emails_encoded_in_saved_copy': FR25_N['encoded'], 'emails_inside_broken_markup': FR25_N['broken'],
+                         'column_starts_found_in_the_text_copy': CUT25, 'entries_fingerprint_sha256': FR25_FINGERPRINT, 'regional_director_line_as_printed': FR25_DIRECTOR,
+                         'email_cells_compared_with_the_pdf': FR25_N['emails_compared'], 'copies_differ': FR25_DIFFER}},
+    'changed_since_v4': "the designated ICWA agents are named: the Washington rows of BIA's own listing, and after it the Washington entries of the superseded 2025 Federal Register list; nothing else in the record changed",
     'changed_since_v3': "all 68 Washington rows of IHS's list are listed with their contacts; v3 listed 7 and counted 61",
-    'closed_gaps': [{'id': 'G01', 'closed': "2026-12-21: the IHS facility list was fetched on Alexander's computer with certificate checking on"}],
+    'closed_gaps': [{'id': 'G01', 'closed': "2026-12-21: the IHS facility list was fetched on Alexander's computer with certificate checking on"},
+                    {'id': 'G12', 'closed': "2026-12-21: BIA's own listing of designated agents (named as not fetched in answer key v0.4) was fetched from the cloud workspace with certificate checking on, after Alexander allowed the two hosts"}],
     'beyond_key': ['T13: Appendix B set beside the summary tables (a check the key does not hold)'],
 }, extra_files={'data/records_spine.json': sorted(spine, key=lambda x: x['record_id'])})
 meta_p = os.path.join(OUT, 'export_meta.json')

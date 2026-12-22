@@ -1,0 +1,80 @@
+{
+ "bundle": "wa-tribal-health-icwa-2026-12-v5",
+ "seal": "d8332f7242f377eb38b7235c37da7bc6ab4acbd6ba1fc70d72f7fe2b2bdebb0e",
+ "builder": "0.5.0",
+ "supersedes": {
+  "bundle": "wa-tribal-health-icwa-2026-12-v4",
+  "seal": "92ec34e3a0f600a8926362dfab128ab984d8bdb865d90997e9404cc8a8113998",
+  "why": "v5 names each tribe's designated ICWA agent from two government sources, each as its source prints it: the Washington rows of BIA's own listing, and after it the Washington entries of the superseded 2025 Federal Register list (keys v0.4 and v0.5). v4 was not wrong: it named no agent and said so.",
+  "v4_under_this_grader_and_key_v0_5": "235 of 314",
+  "v4_items_failed": "every one is an item about the two agent tables, the list in force, the changed gaps, the key version, the version replaced or the file lists (proof/wa-v4-regrade-with-v5-grader.json)"
+ },
+ "key": "WA_TRIBAL_HEALTH_ICWA_KEY v0.5",
+ "keys_committed_before_builder": {
+  "v0.4": "1e6dcd2",
+  "v0.5": "a74aab7"
+ },
+ "key_grade": "314 of 314",
+ "shared_end_checks": "11 of 12 in the lane's own run (end-check-result.txt). Check 9 (blocked names) was run by the exports thread, which holds the private list, on 2026-12-22 (11:44 to 11:46 UTC), with the two agent name fields declared as official system-side name fields: 0 found for any protected person in the sealed bundle and in both edition HTML files; all 12 pass.",
+ "check_9_system_name_fields": [
+  "bia_icwa_designated_agent_listing_state_rows:Designated Agent",
+  "fr_2025_designated_agent_list_state_entries_superseded:ICWA Agent (the cell as printed)"
+ ],
+ "replay": "second build from the same pinned inputs: every sealed file and both edition HTML files byte-identical",
+ "tamper": "82 of 82 altered copies caught, each by the item it was aimed at",
+ "recounts": {
+  "tribal_icwa_key_recount_v1.py on the 22 files": "54 of 54 against key v0.5; output byte-identical to the committed one",
+  "tribal_icwa_key_recount_v3_ihs.py on the 25-file IHS download": "126 of 126; output byte-identical",
+  "tribal_icwa_key_recount_v4_agents.py on GPO's PDF of the 2025 notice": "212 of 212; output byte-identical",
+  "tribal_icwa_key_recount_v5_bia_agents.py on the 15-file BIA download": "53 of 53; output byte-identical"
+ },
+ "agent_sources": {
+  "bia_listing": {
+   "rows": 585,
+   "washington_rows": 29,
+   "data_last_edited": "2026-10-28T15:53Z",
+   "read_on": "2026-12-21",
+   "printed_fields": 14,
+   "rows_fingerprint_sha256": "9399637a4c6ea1ab8bcaed98d29fd353c383aa494e8ba68ad46f0f3ad7ac8443"
+  },
+  "fr_2025_list": {
+   "citation": "90 FR 30950 (2025-07-11)",
+   "status": "superseded on 2026-05-26 by 91 FR 30665",
+   "northwest_entries": 45,
+   "washington_entries": 29,
+   "entries_fingerprint_sha256": "56c15c424d2942ced11f6b254d0f4110474afb7040170244d3e143b4c6f69a31",
+   "cells_gpo_two_copies_print_differently": 1
+  },
+  "list_in_force": "91 FR 30665: entries are page images (56 of 58 pages); not read",
+  "rules": "two tables, never matched row to row; no statement of change between them; nothing says the listing is what the Federal Register list in force prints"
+ },
+ "counts": {
+  "documents": 50,
+  "records": 382,
+  "quotes": 13,
+  "findings": 13,
+  "findings_public": 10,
+  "findings_admin": 3,
+  "gaps": 11,
+  "law_rows": 13
+ },
+ "gaps_changed": {
+  "G12": "closed: BIA's listing fetched",
+  "G13": "new: BIA publishes no dated release of its listing",
+  "G06": "reworded: the list in force is not read",
+  "G11": "reworded: what is carried instead"
+ },
+ "editions": {
+  "public": {
+   "html_sha256": "5bffd9017548bd24a94d5dcf5284f271fa1c027ddb2ad3cbf7fc0d19f1bf6b53",
+   "pdf_sha256": "08637c5d88f2b87a55e3a9222d3b2d3b5ad33eb79b41eea6f360fb065ebff9b9",
+   "pdf_pages": 44
+  },
+  "admin": {
+   "html_sha256": "84feea6dc51878c4707a0844fc2557adbe5f458d385c57eed515b4434bd8f940",
+   "pdf_sha256": "a7e78e1ca3ad10feda93434af613810eb29629854f1d66acce9ed8e35983beed",
+   "pdf_pages": 49
+  }
+ },
+ "atlas_commit": "d9584dd"
+}
