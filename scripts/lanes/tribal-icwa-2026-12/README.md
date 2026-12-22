@@ -33,6 +33,15 @@ The pinned inputs are in the platform archive under `files/tribal-lane/wa-2026-1
 `files/tribal-lane/ihs-2026-12-21/inputs/` (the whole IHS download, 25 files, read back 27 of 27 with its manifest and README; the builder reads 10 of them, laid out as an `ihs/` folder beside the others).
 The three reading files are in project files under `tribal-lane/fr-2026-10420-reading/` with a receipt, and are pinned as an `fr26reading/` folder. They are not in this repository.
 
+**Replaying a seal from main (measured 2026-12-22, 13:40 UTC).** The shared `export-format/tools/bundle_core.py` changed on main (a7bc54d, the housing lane) after v6 was built, and main keeps the earlier one as `bundle_core_88ff591d.py`.
+The manifest records the core's sha256, so the core is part of the seal:
+
+- Built with a tools folder in which `bundle_core.py` is that pinned copy, v6 reproduces its seal (`d4ead8aa...c189`), byte for byte.
+- Built with main's new core, v6 differs in one manifest line (`core_sha256`) and so in `SHA256SUMS`, the seal (`194d32fa...bd8f`) and `export_meta.json`. Every other sealed file is byte-identical.
+- Main's newer `check_bundle.py` gives the v6 bundle the same result as the one it was checked with (11 of 12 in the lane's own run).
+
+v5 and the versions before it were built on the same pinned core; they were not rebuilt for this note. Nothing in this lane's tools was changed for it.
+
 ## Washington v6 result (`proof/`), current
 
 v6 changes one thing: the Washington entries of the Federal Register list of designated agents that is in force (91 FR 30665, effective 2026-05-26) are carried as read from the page pictures,
