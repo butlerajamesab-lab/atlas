@@ -648,8 +648,10 @@ if srole:
                     f"of {pl(len(popf), 'facility', 'facilities')} enrolled there in CMS's six Enrollments files; each role is matched by official ID, never by name. {D('spine_roles')} {D('spine_pop')}")
     if sp_out:
         codes_ = sorted({pdst(r) for r in sp_nob})
-        synopsis.append(f"- {pl(len(sp_out), 'of those prescribers has', 'of those prescribers have')} a Part D record under another state: {pl(len(sp_other) + len(sp_nob), 'role', 'roles')}"
-                        + (f", {len(sp_nob)} of them under a Part D code that is no state ({', '.join(codes_)}), printed as the file prints it" if sp_nob else '')
+        # each count printed is a total of this bundle (T22); the two are never added
+        synopsis.append(f"- {pl(len(sp_out), 'of those prescribers has', 'of those prescribers have')} a Part D record under another state"
+                        + (f": {pl(len(sp_other), 'role', 'roles')}" if not sp_nob else
+                           f" or code: {pl(len(sp_other), 'role', 'roles')} under another state and {len(sp_nob)} under a Part D code that is no state ({', '.join(codes_)}), printed as the file prints it")
                         + f". Each line sets two states side by side, the Part D file's for the prescriber (2024) and the Enrollments file's for the facility (2026); neither file says why they differ. {D('spine_roles')}")
     else:
         synopsis.append(f"- Every one of those roles is held by a prescriber whose Part D record is under {ST}. {D('spine_roles')}")
