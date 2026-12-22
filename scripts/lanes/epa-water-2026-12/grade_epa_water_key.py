@@ -395,18 +395,26 @@ if p11k:
     latest = {p: max(own(p), default='') for p in FORCE}
     latest_survey = {p: max(SURV.get(p, []), default='') for p in ALLF}
     column = lambda f, start: next((v for c, v in f.items() if c.startswith(start)), None)
-    W_REC = {r['fields']['NPDES_ID']: r for r in by_stream['epa_icis_npdes_permit_visits_and_formal_actions']}
+    W_REC = {r['fields']['NPDES_ID']: r for r in by_stream['epa_icis_npdes_permit_visits']}
+    A_REC = {r['fields']['NPDES_ID']: r for r in by_stream['epa_icis_npdes_permit_formal_actions']}
     Y_REC = {r['fields']['PWSID']: r for r in by_stream['epa_sdwis_complete_sanitary_surveys']}
     put('visits: one record per permit in force', sorted(W_REC) == sorted(FORCE), f'{len(W_REC)} records')
+    put('formal actions: one record per permit in force', sorted(A_REC) == sorted(FORCE), f'{len(A_REC)} records')
+    sha = lambda name: hashlib.sha256(open(os.path.join(a.inputs, STATE, name), 'rb').read()).hexdigest()
+    BY_DOC = {d['doc_id']: d for d in J('data/documents.json')}
+    for what, recs, name in (('visits', W_REC, f'NPDES_INSPECTIONS_{STATE}.csv'), ('formal actions', A_REC, f'NPDES_FORMAL_ENFORCEMENT_ACTIONS_{STATE}.csv'), ('surveys', Y_REC, f'SDWA_SITE_VISITS_{STATE}.csv')):
+        bad = [k for k, r in recs.items() if sha(name) not in json.dumps(BY_DOC.get(r['doc_id'], {}))]
+        put(f'{what}: each record names the file its rows come from', not bad, bad[:3] or name)
     bad = [p for p in FORCE if p in W_REC and sorted(map(tuple, column(W_REC[p]['fields'], 'Visits ('))) != sorted((r['ACTUAL_END_DATE'], r['COMP_MONITOR_TYPE_DESC'], r['STATE_EPA_FLAG'], r['ACTIVITY_ID']) for r in INSP.get(p, []))]
     put("visits: each record holds exactly the visits in EPA's file", not bad, bad[:3])
-    bad = [p for p in FORCE if p in W_REC and sorted(map(tuple, column(W_REC[p]['fields'], 'Formal Enforcement Actions ('))) != sorted((r['SETTLEMENT_ENTERED_DATE'], r['ENF_TYPE_DESC'], r['AGENCY'], r['ENF_IDENTIFIER'], r['ACTIVITY_ID'], r['FED_PENALTY_ASSESSED_AMT'], r['STATE_LOCAL_PENALTY_AMT']) for r in ACTS.get(p, []))]
+    bad = [p for p in FORCE if p in A_REC and sorted(map(tuple, column(A_REC[p]['fields'], 'Formal Enforcement Actions ('))) != sorted((r['SETTLEMENT_ENTERED_DATE'], r['ENF_TYPE_DESC'], r['AGENCY'], r['ENF_IDENTIFIER'], r['ACTIVITY_ID'], r['FED_PENALTY_ASSESSED_AMT'], r['STATE_LOCAL_PENALTY_AMT']) for r in ACTS.get(p, []))]
     put("formal actions: each record holds exactly the actions in EPA's file, amounts included", not bad, bad[:3])
     ends = {p: iso(r['EXPIRATION_DATE']) for p, r in FORCE.items() if r['PERMIT_STATUS_CODE'] == 'ADC'}
     since = {p: [r for r in ACTS.get(p, []) if iso(r['SETTLEMENT_ENTERED_DATE']) > ends[p]] for p in ends}
-    bad = [p for p in FORCE if p in W_REC and (W_REC[p]['fields']['Latest Visit'] != (latest[p] or "none recorded in EPA's file") or (p in ends and (W_REC[p]['fields']['Visit Recorded After The End Date'] != ('yes' if latest[p] > ends[p] else 'no')
-           or W_REC[p]['fields']['Formal Action Recorded After The End Date'] != ('yes' if since[p] else 'no'))))]
+    bad = [p for p in FORCE if p in W_REC and (W_REC[p]['fields']['Latest Visit'] != (latest[p] or "none recorded in EPA's file") or (p in ends and (W_REC[p]['fields']['Visit Recorded After The End Date'] != ('yes' if latest[p] > ends[p] else 'no'))))]
     put("visits: each record's latest visit and its order against the end date are right", not bad, bad[:3])
+    bad = [p for p in ends if p in A_REC and A_REC[p]['fields']['Formal Action Recorded After The End Date'] != ('yes' if since[p] else 'no')]
+    put("formal actions: each record's order against the end date is right", not bad, bad[:3])
     active_all = sorted(p for p, r in ALLF.items() if r['PWS_ACTIVITY_CODE'] == 'A')
     put('surveys: one record per active system', sorted(Y_REC) == active_all, f'{len(Y_REC)} records')
     bad = [p for p in active_all if p in Y_REC and (column(Y_REC[p]['fields'], 'Complete Sanitary Surveys') != sorted(SURV.get(p, [])) or Y_REC[p]['fields']['Latest Complete Sanitary Survey'] != (latest_survey[p] or "none recorded in EPA's file"))]
@@ -426,6 +434,9 @@ if p11k:
     got = sorted([r[0], r[2], r[3], r[4], r[5], r[6], r[7]] for r in f11 if r[2] not in ('ST6', 'EP6'))
     want = sorted([p, ends[p], iso(r['SETTLEMENT_ENTERED_DATE']), r['ENF_TYPE_DESC'], r['AGENCY'], usd(r['FED_PENALTY_ASSESSED_AMT']), usd(r['STATE_LOCAL_PENALTY_AMT'])] for p in since for r in since[p])
     put("formal actions: F11's page prints every action dated after the end date, with EPA's date, words and amounts", got == want and len(want) == len(p12k['actions_since_end_date']), f'{len(got)} rows')
+    rows_f11 = [l for l in SEC['F11'].split('\n') if re.match(r'\| ' + STATE, l)]
+    bad = [l[:60] for l in rows_f11 if A_REC[l.split('|')[1].strip()]['record_id'][:12] not in l or ((l.split('|')[3].strip() in ('ST6', 'EP6')) != (W_REC[l.split('|')[1].strip()]['record_id'][:12] in l))]
+    put("F11's page: each row points to the record its figures come from", not bad and len(rows_f11) == len(f11), bad[:3])
     q5, q3 = ago(d13k['window_end'], 5), ago(d13k['window_end'], 3)
     cws = sorted(p for p in ST_ACTIVE if SYSF[p]['PWS_TYPE_CODE'] == 'CWS')
     not5 = [p for p in cws if latest_survey[p] < q5]

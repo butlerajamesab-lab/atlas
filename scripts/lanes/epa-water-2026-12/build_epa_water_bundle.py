@@ -598,22 +598,24 @@ acts_since = lambda r: [x for x in FORMAL.get(num(r), []) if when_f(x) > end_of(
 IN_FORCE_ID = sorted(IN_FORCE, key=num)
 if any(when_v(v) > as_of for r in IN_FORCE for v in VISITS.get(num(r), [])) or any(when_f(x) > as_of for r in IN_FORCE for x in FORMAL.get(num(r), [])):
     raise bc.BuildError('a visit or an action dated after the file')
-ST_W = 'epa_icis_npdes_permit_visits_and_formal_actions'
+# two records per permit, because the visits and the actions come from two different files and a record names one source
+ST_W, ST_A = 'epa_icis_npdes_permit_visits', 'epa_icis_npdes_permit_formal_actions'
 VISIT_COLS = ['ACTUAL_END_DATE', 'COMP_MONITOR_TYPE_DESC', 'STATE_EPA_FLAG', 'ACTIVITY_ID']
 ACTION_COLS = ['SETTLEMENT_ENTERED_DATE', 'ENF_TYPE_DESC', 'AGENCY', 'ENF_IDENTIFIER', 'ACTIVITY_ID', 'FED_PENALTY_ASSESSED_AMT', 'STATE_LOCAL_PENALTY_AMT']
-b.columns_kept[ST_W] = {'NPDES_INSPECTIONS.csv': VISIT_COLS, 'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv': ACTION_COLS,
-                        'added by the builder': ['Latest Visit', 'Visits To Industrial Users (Left Out Of Every Count)', 'Visit Recorded After The End Date', 'Formal Action Recorded After The End Date'],
+b.columns_kept[ST_W] = {'NPDES_INSPECTIONS.csv': VISIT_COLS, 'added by the builder': ['Latest Visit', 'Visits To Industrial Users (Left Out Of Every Count)', 'Visit Recorded After The End Date'],
                         'not carried (what a visit found)': ['ACTIVITY_OUTCOME_CODE', 'ACTIVITY_OUTCOME_DESC']}
-WREC = {}
+b.columns_kept[ST_A] = {'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv': ACTION_COLS, 'added by the builder': ['Formal Action Recorded After The End Date']}
+WREC, AREC = {}, {}
 for r in IN_FORCE_ID:
     f = {'NPDES_ID': num(r), 'As Of': AS_OF, 'Visits (' + ', '.join(VISIT_COLS) + ')': [[v[c] for c in VISIT_COLS] for v in VISITS.get(num(r), [])],
-         'Formal Enforcement Actions (' + ', '.join(ACTION_COLS) + ')': [[x[c] for c in ACTION_COLS] for x in FORMAL.get(num(r), [])],
          'Latest Visit': iso(last_visit(r)['ACTUAL_END_DATE']) if last_visit(r) else "none recorded in EPA's file",
          'Visits To Industrial Users (Left Out Of Every Count)': str(sum(1 for v in VISITS.get(num(r), []) if USERS(v)))}
+    g = {'NPDES_ID': num(r), 'As Of': AS_OF, 'Formal Enforcement Actions (' + ', '.join(ACTION_COLS) + ')': [[x[c] for c in ACTION_COLS] for x in FORMAL.get(num(r), [])]}
     if status(r) == 'ADC':
         f['Visit Recorded After The End Date'] = yes_no(seen_since(r))
-        f['Formal Action Recorded After The End Date'] = yes_no(acts_since(r))
+        g['Formal Action Recorded After The End Date'] = yes_no(acts_since(r))
     WREC[num(r)] = b.record(ST_W, REL_P, 'npdes:' + num(r), ID_P, r['PERMIT_NAME'], f, 'inspections')
+    AREC[num(r)] = b.record(ST_A, REL_P, 'npdes:' + num(r), ID_P, r['PERMIT_NAME'], g, 'formal_actions')
 
 QEND = datetime.date.fromisoformat(ST['quarter_end'])
 SITE = rows_of('site_visits')
@@ -1002,7 +1004,7 @@ finding('F11', f"What EPA's file shows after the end date of the {len(ADC)} cont
         f"For {C11['visited_since_end_date']} of the {len(ADC)} continued permits EPA's file of {AS_OF} records a visit after the end date printed on the permit, and for {C11['not_visited_since_end_date']} it records none after that date. "
         f"It records {len(P12['actions_since_end_date'])} formal enforcement actions after the end date, at {len(ACTED)} of the permits, {P12['of_those_also_visited_since']} of which also have a visit since. "
         f"For {P12['continued_with_neither']} it records neither. {len(C11['not_visited_and_five_years_or_more_past'])} of the {C11['not_visited_since_end_date']} with no visit recorded since are five years or more past their end date, and {C11['not_visited_and_under_one_year_past']} are less than a year past it.",
-        LAW_OF['F11'], [WREC[num(r)] for r in ADC] + [PREC[num(r)] for r in ADC], len(ADC), 'individual permits continued past their end date',
+        LAW_OF['F11'], [WREC[num(r)] for r in ADC] + [AREC[num(r)] for r in ADC] + [PREC[num(r)] for r in ADC], len(ADC), 'individual permits continued past their end date',
         ["a visit or a formal action after the end date shows that someone came back to the facility; it does not show that the renewal moved",
          f"for {C11['not_visited_and_under_one_year_past']} of the {C11['not_visited_since_end_date']} with no visit recorded since the end date, the end date is less than a year old", BLANK_P,
          "a formal action is a record of enforcement on that permit; the file does not say it was about the end date, and nothing here says so",
@@ -1443,17 +1445,17 @@ for r in MAJ:
     fin.append(f"| {num(r)} | {r['PERMIT_NAME']} | {issuer(r)} | {iso(last_visit(r)['ACTUAL_END_DATE'])} | {kind_of(last_visit(r))} | {yes(visited_within(r, 1))} | {yes(visited_within(r, 2))} | {R(WREC[num(r)])} {F('F10')} |")
 fin += tail('F10')
 fin += head('F11') + ['', f"### The {len(UNSEEN)} with no visit recorded since the end date", '',
-                      f"_In permit number order. The latest visit is the latest of any date in EPA's file. {D('inspections')} {D('permits')}_", '',
+                      f"_In permit number order. The latest visit is the latest of any date in EPA's file. {D('inspections')} {D('formal_actions')} {D('permits')}_", '',
                       f"| Permit | Name as EPA prints it | Issuer code | Major facility | End date | Whole years past | Latest visit in EPA's file | Formal action since the end date | Record {F('F11')} |", '|---|---|---|---|---|---|---|---|---|']
 for r in UNSEEN:
-    fin.append(f"| {num(r)} | {r['PERMIT_NAME']} | {issuer(r)} | {yes(major(r))} | {iso(r['EXPIRATION_DATE'])} | {years_past(r)} | {iso(last_visit(r)['ACTUAL_END_DATE']) if last_visit(r) else 'none recorded'} | {yes(acts_since(r))} | {R(WREC[num(r)])} {F('F11')} |")
+    fin.append(f"| {num(r)} | {r['PERMIT_NAME']} | {issuer(r)} | {yes(major(r))} | {iso(r['EXPIRATION_DATE'])} | {years_past(r)} | {iso(last_visit(r)['ACTUAL_END_DATE']) if last_visit(r) else 'none recorded'} | {yes(acts_since(r))} | {R(WREC[num(r)])} {R(AREC[num(r)])} {F('F11')} |")
 fin += ['', f"### The {len(P12['actions_since_end_date'])} formal enforcement actions dated after the end date, at {len(ACTED)} permits", '',
         f"_In permit number order, then by date. Amounts are EPA's, assessed or agreed to; a blank is EPA's blank and is not read as zero. {D('formal_actions')}_", '',
         f"| Permit | Name as EPA prints it | End date | Date of the action | Kind of action, in EPA's words | Agency | Federal penalty | State or local penalty | Record {F('F11')} |", '|---|---|---|---|---|---|---|---|---|']
 for r in ACTED:
     for x in acts_since(r):
-        fin.append(f"| {num(r)} | {r['PERMIT_NAME']} | {iso(r['EXPIRATION_DATE'])} | {iso(x['SETTLEMENT_ENTERED_DATE'])} | {x['ENF_TYPE_DESC']} | {x['AGENCY']} | {amount(x['FED_PENALTY_ASSESSED_AMT'])} | {amount(x['STATE_LOCAL_PENALTY_AMT'])} | {R(WREC[num(r)])} {F('F11')} |")
-fin += ['', f"- Every visit and every formal action at each of the {len(IN_FORCE)} permits in force is in the bundle's records, one record per permit. {D('inspections')} {D('formal_actions')} {F('F11')}"] + tail('F11')
+        fin.append(f"| {num(r)} | {r['PERMIT_NAME']} | {iso(r['EXPIRATION_DATE'])} | {iso(x['SETTLEMENT_ENTERED_DATE'])} | {x['ENF_TYPE_DESC']} | {x['AGENCY']} | {amount(x['FED_PENALTY_ASSESSED_AMT'])} | {amount(x['STATE_LOCAL_PENALTY_AMT'])} | {R(AREC[num(r)])} {F('F11')} |")
+fin += ['', f"- Every visit and every formal action at each of the {len(IN_FORCE)} permits in force is in the bundle's records: one record of visits and one of actions per permit, each naming its own file. {D('inspections')} {D('formal_actions')} {F('F11')}"] + tail('F11')
 fin += head('F12') + ['', f"### The {len(NOT5)} community systems with no complete survey on record since {back(QEND, 5)}", '',
                       f"_In system ID order. {D('site_visits')} {D('systems')}_", '',
                       f"| System ID | Name as EPA prints it | County or city served | EPA's population estimate | First reported to EPA | Latest complete survey | Record {F('F12')} |", '|---|---|---|---|---|---|---|']

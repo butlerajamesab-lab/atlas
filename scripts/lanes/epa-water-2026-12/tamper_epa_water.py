@@ -13,7 +13,7 @@ import concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys
 GRADER, KEY, BUNDLE, PUB, ADM, INPUTS, WORK, OUT = sys.argv[1:9]
 WORKERS = int(sys.argv[9]) if len(sys.argv) > 9 else 4
 ORDER = 'epa_federal_formal_order_at_water_system'
-VISITS, SURVEYS = 'epa_icis_npdes_permit_visits_and_formal_actions', 'epa_sdwis_complete_sanitary_surveys'
+VISITS, ACTIONS, SURVEYS = 'epa_icis_npdes_permit_visits', 'epa_icis_npdes_permit_formal_actions', 'epa_sdwis_complete_sanitary_surveys'
 F10, F11, F12 = "## EPA's file records a visit in the last year", "## What EPA's file shows after the end date", "## EPA's file records no complete sanitary survey"
 SYSTEM, VIOLATION = 'epa_sdwis_public_water_system', 'epa_sdwis_health_based_violation_open_status'
 
@@ -206,6 +206,18 @@ def cover_blank_out(w):
     open(p, 'w', encoding='utf-8').write(t2)
 
 
+def wrong_source(w):
+    def f(v):
+        rows(v, ACTIONS)[0]['doc_id'] = rows(v, VISITS)[0]['doc_id']
+    jedit(w, 'records.json', f)
+
+
+def wrong_pointer(w):
+    v = json.load(open(os.path.join(w, 'bundle/data/records.json'), encoding='utf-8'))
+    a, x = (rows(v, s, NPDES_ID='WA0000361')[0]['record_id'][:12] for s in (ACTIONS, VISITS))
+    report(w, f'[R:{a}]', f'[R:{x}]')
+
+
 def total_set(total_id, path, value):
     def f(w):
         p = os.path.join(w, 'bundle', 'manifest.json')
@@ -274,7 +286,7 @@ TESTS = [
     ('45', "an inactive system is dropped from report 01's list", lambda w: list_row_out(w), 'unlisted: every one is in report 01'),
     ('46', "a visit's date is moved by a year in its record", entry(VISITS, 'Visits (', lambda xs: xs[0].__setitem__(0, '01/01/2026')), "visits: each record holds exactly the visits"),
     ('47', 'one visit is left out of a record', entry(VISITS, 'Visits (', lambda xs: xs.pop()), "visits: each record holds exactly the visits"),
-    ('48', "a penalty's amount is changed in its record", entry(VISITS, 'Formal Enforcement Actions (', first_penalty), 'formal actions: each record holds exactly the actions'),
+    ('48', "a penalty's amount is changed in its record", entry(ACTIONS, 'Formal Enforcement Actions (', first_penalty), 'formal actions: each record holds exactly the actions'),
     ('49', "a permit's record of visits is left out", lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == VISITS and r['fields']['NPDES_ID'] == 'WA0001091')]), 'visits: one record per permit in force'),
     ('50', 'a survey date EPA does not record is added at Cornerstone Estates', entry(SURVEYS, 'Complete Sanitary Surveys', lambda xs: xs.append('2025-06-01'), PWSID='WA5300133'), 'surveys: each record holds exactly the complete surveys'),
     ('51', "a system's survey record is left out", lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == SURVEYS and r['fields']['PWSID'] == 'WA5300346')]), 'surveys: one record per active system'),
@@ -296,6 +308,8 @@ TESTS = [
     ('67', "the gap that Ecology's own permit system was not read is left out", lambda w: jedit(w, 'gaps.json', lambda v: [g for g in v if '(PARIS) was not read' not in g['required_item']]), 'gap G'),
     ('68', "EPA's fiscal quarter is printed as a calendar quarter", lambda w: tedit(w, 'public.html', 'fiscal 2026 third quarter', '2026 third quarter'), 'no page prints the quarter without saying it is fiscal'),
     ('69', 'the sentence that a blank is not proof is taken off the cover', cover_blank_out, 'cover: a blank in EPA'),
+    ('70', "a permit's record of formal actions names the inspection file as its source", wrong_source, 'formal actions: each record names the file'),
+    ('71', "a formal action's row on the page points to the record of visits", wrong_pointer, "F11's page: each row points to the record"),
     ('28', 'a file is changed and the seal is not', unsealed, 'sealed: every listed file matches'),
 ]
 
