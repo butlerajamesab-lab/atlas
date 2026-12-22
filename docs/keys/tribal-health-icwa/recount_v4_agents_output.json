@@ -1,0 +1,280 @@
+{
+ "source_pdf_sha256": "2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7",
+ "column_cuts_pt": [
+  141.4,
+  236.1,
+  331.7,
+  388.7,
+  446.9
+ ],
+ "northwest_region_entries": 45,
+ "washington_entries": 29,
+ "entries_on_page": {
+  "30965": 8,
+  "30966": 21
+ },
+ "entries_with_no_fax_printed": 3,
+ "washington": [
+  {
+   "tribe": "Confederated Tribes and Bands of the Yakama Na- tion.",
+   "agent": "Stephanie Gomez & Gloria ‘‘Cassey’’ Aranda, Pros- ecutor & Program Man- ager.",
+   "mailing_address": "Attn: Prosecutor’s Office, P.O. Box 151 Toppenish, WA 98948.",
+   "phone": "(509) 865–5121",
+   "fax": "..........................",
+   "email": "stephanie_",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Confederated Tribes of the Chehalis Reservation.",
+   "agent": "Frances Pickernell, Director of Social Services.",
+   "mailing_address": "P.O. Box 536, 420 Howanut Rd., Oakville, WA 98568.",
+   "phone": "(360) 709–1754",
+   "fax": "(360) 273–5207",
+   "email": "fpickernell@chehalistribe.org.",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Confederated Tribes of the Colville Reservation.",
+   "agent": "Buffy Nicholson, Children and Family Services Di- rector.",
+   "mailing_address": "P.O. Box 150, 21 Colville St., Nespelem, WA 99155–011.",
+   "phone": "(509) 634–2764",
+   "fax": "(509) 634–2633",
+   "email": "buffy.nicholson@colvilletribes.com.",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Cowlitz Indian Tribe .............",
+   "agent": "Cowlitz Indian Tribe Attn: Tribal Attorney.",
+   "mailing_address": "P.O. Box 996, Ridgefield, WA 98642.",
+   "phone": "(360) 957–8876",
+   "fax": "..........................",
+   "email": "legal@cowlitz.org.",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Hoh Indian Tribe ..................",
+   "agent": "Kristina Currie and Britni Duncan, Interim ICW Worker and Interim Fam- ily Service Manager.",
+   "mailing_address": "P.O. Box 2196, Forks, WA 98331.",
+   "phone": "(360) 374–6582",
+   "fax": "(360) 374–5426",
+   "email": "kristina.Currie@hohtribe-nsn.org.",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Jamestown S’Klallam Tribe ..",
+   "agent": "Jessica Humphries & Dustin Brenske, Family Services Manager/Social Services Director.",
+   "mailing_address": "Social and Community Services, 1033 Old Blyn Hwy. Sequim, WA 98382.",
+   "phone": "(360) 460–0644",
+   "fax": "(360) 681–4647",
+   "email": "jhumphries@jamestowntribe.org.",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Kalispel Indian Community of the Kalispel Reservation.",
+   "agent": "Kelly Good, ICW Program Supervisor.",
+   "mailing_address": "934 S Garfield Road, Air- way Heights, WA 99001.",
+   "phone": "(509) 789–7632",
+   "fax": "(509) 789–7675",
+   "email": "kgood@camashealth.com.",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Lower Elwha Tribal Commu- nity.",
+   "agent": "Vashti White, ICW Program Manager.",
+   "mailing_address": "3080 Lower Elwha Road, Port Angeles, WA 98363.",
+   "phone": "(360) 912–4210",
+   "fax": "(866) 277–3141",
+   "email": "elwhaicw@elwha.org.",
+   "fr_page": 30965
+  },
+  {
+   "tribe": "Lummi Tribe of the Lummi Reservation.",
+   "agent": "Jolene Nagy, Child Welfare Program Manager.",
+   "mailing_address": "P.O. Box 1024, Ferndale, WA 98248.",
+   "phone": "(360) 384–2324",
+   "fax": "(360) 384–2341",
+   "email": "LummiCWtribalinquiries@lummi- nsn.gov.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Makah Indian Tribe of the Makah Indian Reservation.",
+   "agent": "Crysandra Sones, Social Services Manager.",
+   "mailing_address": "P.O. Box 115, Neah Bay, WA 98357.",
+   "phone": "(360) 645–3270",
+   "fax": "(360) 645–2806",
+   "email": "crysandra.sones@makah.com.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Muckleshoot Indian Tribe .....",
+   "agent": "Alexandra Cruz-James, Di- rector of Human Services.",
+   "mailing_address": "39015 172nd Avenue SE, Auburn, WA 98092.",
+   "phone": "(253) 876–3261",
+   "fax": "(253) 876–3061",
+   "email": "alex.cruz@muckleshoot.nsn.us.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Nisqually Indian Tribe ..........",
+   "agent": "Jasmine McDonald, Nisqually Children and Family Services Manager.",
+   "mailing_address": "4820 She- Nah-Num Drive SE, Olympia, WA 98513.",
+   "phone": "(360) 456–5221",
+   "fax": "(360) 486–9555",
+   "email": "mcdonald.jasmine@nisqually- nsn.gov.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Nooksack Indian Tribe .........",
+   "agent": "Montaine Healy-Green, Di- rector, Nooksack Youth & Family Services.",
+   "mailing_address": "P.O. Box 157, Deming, WA 98244.",
+   "phone": "(360) 398–6557",
+   "fax": "(360) 592–0167",
+   "email": "mhealy-green@nooksack-nsn.gov.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Port Gamble S’Klallam Tribe",
+   "agent": "Cheryl Miller, Children and Family Services Director.",
+   "mailing_address": "31912 Little Boston Road NE, Kingston, WA 98346.",
+   "phone": "(360) 297–9665",
+   "fax": "(360) 297–9666",
+   "email": "cmiller@pgst.nsn.us.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Puyallup Tribe of the Puy- allup Reservation.",
+   "agent": "Marriah Betschart, ICW Di- rector.",
+   "mailing_address": "3009 E. Portland Avenue, Tacoma, WA 98404.",
+   "phone": "(253) 442–5368",
+   "fax": "(253) 680–5769",
+   "email": "Marriah.E.Betschart@PuyallupTribe- nsn.gov.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Quileute Tribe of the Quileute Reservation.",
+   "agent": "Sharon Millett, ICW Pro- gram Manager.",
+   "mailing_address": "P.O. Box 69, LaPush, WA 98350.",
+   "phone": "(360) 640–2428",
+   "fax": "..........................",
+   "email": "quileute.icw@quileutetribe.com.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Quinault Indian Nation .........",
+   "agent": "Aliza Brown, Social Serv- ices Director.",
+   "mailing_address": "P.O. Box 189, Taholah, WA 98587.",
+   "phone": "(360) 276–8215",
+   "fax": "(360) 276–4152",
+   "email": "icw@quinault.org.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Samish Indian Nation ...........",
+   "agent": "Caritina Gonzalez, Social Services Director.",
+   "mailing_address": "Samish Nation Social Serv- ices, 715 Seafarer’s Way Suite 103, Anacortes, WA 98221.",
+   "phone": "(360) 298–0104",
+   "fax": "(360) 299–4357",
+   "email": "cgonzalez@samishtribe.nsn.us.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Sauk-Suiattle Indian Tribe ....",
+   "agent": "Kinshasha Jackson & Wendy Smith, ICW Fam- ily Services Specialist.",
+   "mailing_address": "5318 Chief Brown Lane, Darrington, WA 98241.",
+   "phone": "(360) 436–2204",
+   "fax": "(360) 436–2227",
+   "email": "icw@sauk-suiattle.com.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Shoalwater Bay Indian Tribe of the Shoalwater Bay In- dian Reservation.",
+   "agent": "Kathirine Horne, Director ...",
+   "mailing_address": "P.O. Box 130, Tokeland, WA 98590.",
+   "phone": "(360) 267–8134",
+   "fax": "(360) 267–0247",
+   "email": "khorne@shoalwaterbay-nsn.gov.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Skokomish Indian Tribe .......",
+   "agent": "Robert Zachry, ICW Case Manager.",
+   "mailing_address": "N 100 Tribal Center Road, Skokomish, WA 98584.",
+   "phone": "(360) 426–5755",
+   "fax": "(360) 877–2135",
+   "email": "rzachry@skokomish.org.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Snoqualmie Indian Tribe ......",
+   "agent": "Colleen Studinarz, Snoqualmie Indian Child Welfare Program Man- ager.",
+   "mailing_address": "P.O. Box 969, Snoqualmie, WA 98065.",
+   "phone": "(425) 628–1439",
+   "fax": "(425) 689–1272",
+   "email": "colleen.studinarz@ snoqualmietribe.us.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Spokane Tribe of the Spo- kane Reservation.",
+   "agent": "Lainie Green, Division of Child and Family Serv- ices Director.",
+   "mailing_address": "P.O. Box 540, 6228 E Old School Road, Wellpinit, WA 99040.",
+   "phone": "(509) 606–2018",
+   "fax": "(509) 258–7029",
+   "email": "Lainie.Green@spokanetribe.com.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Squaxin Island Tribe of the Squaxin Island Reserva- tion.",
+   "agent": "Jennifer L. Cookston, Fam- ily Services Director.",
+   "mailing_address": "10 SE Squaxin Lane Shelton, WA 98584–9200.",
+   "phone": "(360) 401–5184",
+   "fax": "(360) 427–2652",
+   "email": "Jcookston@squaxin.us.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Stillaguamish Tribe of Indi- ans of Washington.",
+   "agent": "Megan Cooper, ICW Direc- tor.",
+   "mailing_address": "P.O. Box 3782, 24322 Di- Out-Sa, Arlington, WA 98223.",
+   "phone": "(360) 572–3547",
+   "fax": "(360) 435–7824",
+   "email": "icw@stillaguamish.com.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Suquamish Indian Tribe of the Port Madison Reserva- tion.",
+   "agent": "Heather Zaiss, Tribal Child Welfare Director.",
+   "mailing_address": "P.O. Box 498, 18490 Suquamish Way, Suquamish, WA 98392.",
+   "phone": "(360) 900–7009",
+   "fax": "(360) 697–6774",
+   "email": "hzaiss@suquamish.nsn.us.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Swinomish Indian Tribal Community.",
+   "agent": "Tracy Parker, Swinomish Family Services Coordi- nator.",
+   "mailing_address": "17337 Reservation Rd. LaConner, WA 98257.",
+   "phone": "(360) 466–7222",
+   "fax": "(360) 466–1632",
+   "email": "tparker@swinomish.nsn.us.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Tulalip Tribes of Washington",
+   "agent": "Jennifer Walls, Lead ICW Worker.",
+   "mailing_address": "2828 Mission Hill Road, Tulalip, WA 98271.",
+   "phone": "(360) 716–4046",
+   "fax": "(360) 716–0382",
+   "email": "jwalls@tulaliptribes-nsn.gov.",
+   "fr_page": 30966
+  },
+  {
+   "tribe": "Upper Skagit Indian Tribe ....",
+   "agent": "Felice Keegahn, Indian Child Welfare Coordi- nator.",
+   "mailing_address": "25944 Community Plaza Way, Sedro Woolley, WA 98284.",
+   "phone": "(360) 854–7077",
+   "fax": "(360) 854–7125",
+   "email": "felicek@upperskagit.com.",
+   "fr_page": 30966
+  }
+ ]
+}

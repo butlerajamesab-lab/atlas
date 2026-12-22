@@ -146,3 +146,78 @@ python3 -I compare_key_to_recount_v3_ihs.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.3.json 
 ```
 
 `<ihs_download_dir>` is the whole IHS download (the 25 files of `pinned_inputs_ihs_sha256.txt`).
+
+## Key v0.4 (2026-12-21): Washington entries of BIA's 2025 list of designated tribal agents
+
+Written **before any builder code reads the list**. v0.3 stays in place; v0.4 carries its items unchanged (checked by `make_key_v0_4.py`) and makes one addition.
+
+What reading the two notices showed, before anything was written:
+
+- The list printed as text is the **2025** one (90 FR 30950, July 11, 2025). It is **no longer in force**: 91 FR 30665 says "The notice is effective May 26, 2026 and supersedes the list published on July 11, 2025."
+- The list in force prints its entries as page images (56 of 58 PDF pages), and GPO's text copy of it omits them. Nothing in it is read here.
+- BIA also keeps its own listing ("Find Agent" on bia.gov), which the 2026 notice says is updated every three months. It is a map application whose host this workspace cannot reach. Not fetched (G12).
+
+So v0.4 carries the 2025 entries as a labeled, superseded directory. Nothing in it says who a tribe's designated agent is today.
+
+| File | What it is |
+|---|---|
+| `WA_TRIBAL_HEALTH_ICWA_KEY_v0.4.json` | v0.3 with T18 (the 29 Washington entries, each cell as printed), F10 (public, a directory), G12 and traps X23 to X27 new; T09 (two lines added), G06, G11, privacy rule 4 and X11 reworded. Every replaced text is kept under `changed_from_v0_3.replaced_text`. |
+| `make_key_v0_4.py` | Writes v0.4 from v0.3 and GPO's text copy of the notice (`fr_2025-13018.htm`, read by fixed column positions), and checks that every other v0.3 item is carried unchanged. |
+| `tribal_icwa_key_recount_v4_agents.py` | Second reading, with its own code: GPO's PDF of the same notice, read by word positions on the page. |
+| `recount_v4_agents_output.json` | Its output. Two runs were byte-identical. |
+| `compare_key_to_recount_v4_agents.py` | Key against recount, cell by cell: **212 of 212 items match**. On the v0.4 key, `compare_key_to_recount_v1.py` still gives 54 of 54 and `compare_key_to_recount_v3_ihs.py` 126 of 126. |
+
+What v0.4 sets:
+
+- The Northwest Region table has 45 entries. 29 have a printed mailing address in Washington (8 on page 30965, 21 on page 30966); that is the only test for a Washington entry.
+- Six cells are printed for each entry, as the Federal Register prints them: tribe, ICWA agent, mailing address, phone, fax, e-mail. The agent cell is printed whole; this lane does not split it into a name and a title. 3 entries print no fax number.
+- The print rule is written out in T18: wrapped lines are joined, the dot leader and the cell's closing period are dropped, spelling is untouched. The 29 entries have one fingerprint (sha256) that the builder's output must equal.
+- In the saved text copy, 19 of the 29 e-mail addresses stand in the page's own encoded form and 1 inside broken link markup. They are decoded by the page's own rule and compared with the PDF.
+- **What the recount found:** GPO's two copies agree on 173 of 174 cells. For one entry the PDF prints only the first part of the e-mail address (`stephanie_`), and the text copy carries the whole address. The key records both (`copies_differ`), the packet must show both, and neither is called right (X27).
+- The list has no ID. No entry is matched by tribe name or address to any other record (X25).
+- No entry may be presented as a current agent, or printed without the statement that the list was superseded on 2026-05-26 (X23). No reading of the 2026 page images, by eye or by OCR, may appear in a public edition (X26).
+
+```
+python3 -I tribal_icwa_key_recount_v4_agents.py <2025-13018.pdf> > out.json      # needs poppler (pdftotext)
+python3 -I compare_key_to_recount_v4_agents.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.4.json out.json
+```
+
+`<2025-13018.pdf>` is GPO's PDF, sha256 `2d22d1b84d0517376ab1440358e6e2d7642deca1940cb7eb0ee4d97cc1b64bb7`, kept in project files under `tribal-lane/fr-2025-13018-pdf/inputs/` with a receipt.
+
+## Key v0.5 (2026-12-21): Washington rows of BIA's own current listing of designated ICWA agents
+
+Written **before any builder code reads the listing**. v0.4 stays in place; v0.5 carries its items unchanged (checked by `make_key_v0_5.py`) and makes one addition.
+
+Alexander allowed the two hosts on 2026-12-21, and the listing was fetched the same hour: 15 public files with a receipt
+(`pinned_inputs_bia_agents_sha256.txt`; kept in project files under `tribal-lane/bia-icwa-agents-2026-12-21/`).
+The chain from bia.gov's "Find Agent" link to the layer is read from the saved files and checked by both scripts.
+
+| File | What it is |
+|---|---|
+| `WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json` | v0.4 with T19 (the 29 Washington rows, each field as BIA prints it), F11 (public, a directory), G13 and traps X28 to X30 new; G12 closed; G11, privacy rule 4 and X25 reworded. Every replaced text is kept under `changed_from_v0_4.replaced_text`. |
+| `make_key_v0_5.py` | Writes v0.5 from v0.4 and the layer's Esri JSON copy, and checks that every other v0.4 item is carried unchanged. |
+| `tribal_icwa_key_recount_v5_bia_agents.py` | Second reading, with its own code: the GeoJSON copy of the layer and BIA's companion table. |
+| `recount_v5_bia_agents_output.json` | Its output. Two runs were byte-identical. |
+| `compare_key_to_recount_v5_bia_agents.py` | Key against recount, row by row: **53 of 53 items match**. On the v0.5 key the earlier compares still give 54 of 54, 126 of 126 and 212 of 212. |
+
+What v0.5 sets:
+
+- The listing has 585 rows, data last edited 2026-10-28 15:53 UTC. 29 rows have a Washington address state; BIA's own State_Full field says Washington on the same 29 rows and no other.
+- 14 fields are printed for each row, as BIA prints them: tribe name, agent, title, two phones, fax, two e-mail addresses, the address fields and the affiliation field. All 29 rows carry an agent, a title, a first phone and a first e-mail; 26 carry a fax.
+- BIA's companion table holds the same 29 rows, field for field.
+- It is a live view edited in place, with no dated release (G13). Every row must be printed with the last-edit date and the date it was read (X28).
+- Washington's law sends notice to the agent "as published by the bureau of Indian affairs in the federal register" (RCW 13.38.070). The Federal Register list in force is page images and is not read, so nothing may say the listing and that list agree (G11, X28).
+- The listing and the 2025 list are two tables. They are not matched row to row, and no change between them is stated (X25, X29, G13).
+
+```
+python3 -I tribal_icwa_key_recount_v5_bia_agents.py <bia_download_dir> > out.json
+python3 -I compare_key_to_recount_v5_bia_agents.py WA_TRIBAL_HEALTH_ICWA_KEY_v0.5.json out.json
+```
+
+## The file list of packet v5 (2026-12-22)
+
+`pinned_inputs_packet_v5_sha256.txt` lists the 50 files packet v5 reads, with the path each has under the pinned inputs folder: the 22 of `pinned_inputs_sha256.txt`,
+10 of the 25 of `pinned_inputs_ihs_sha256.txt`, GPO's PDF of the 2025 notice and its text copy of the 2026 notice, and the 15 BIA files with their receipt (stored as `bia/bia_agents_RECEIPT.tsv`,
+because the IHS download has a `RECEIPT.tsv` of its own). The grader checks that the list names exactly the documents of the bundle.
+
+Not restated in v0.4 or v0.5: the key's one-sentence `expected_end_condition` still reads as in v0.3 (T01 to T17, X01 to X22). The items themselves are complete, and the grader checks every one of them. To be restated in the next key version.
