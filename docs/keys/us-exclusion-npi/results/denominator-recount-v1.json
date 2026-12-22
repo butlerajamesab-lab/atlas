@@ -1,0 +1,697 @@
+{
+ "by_lane": {
+  "mh": 1416024,
+  "ph": 1416200
+ },
+ "by_state_distinct": {
+  "AK": 3139,
+  "AL": 18322,
+  "AR": 12160,
+  "AZ": 30663,
+  "CA": 143204,
+  "CO": 24613,
+  "CT": 20119,
+  "DC": 5295,
+  "DE": 4475,
+  "FL": 97257,
+  "GA": 37951,
+  "GU": 178,
+  "HI": 5044,
+  "IA": 13437,
+  "ID": 7714,
+  "IL": 53816,
+  "IN": 26776,
+  "KS": 11827,
+  "KY": 19568,
+  "LA": 20790,
+  "MA": 40651,
+  "MD": 27112,
+  "ME": 7378,
+  "MI": 47240,
+  "MN": 26278,
+  "MO": 26154,
+  "MS": 10881,
+  "MT": 5025,
+  "NC": 45303,
+  "ND": 3599,
+  "NE": 8489,
+  "NH": 7251,
+  "NJ": 37320,
+  "NM": 8416,
+  "NV": 10732,
+  "NY": 106124,
+  "OH": 54590,
+  "OK": 14439,
+  "OR": 19553,
+  "PA": 65806,
+  "PR": 11228,
+  "RI": 5928,
+  "SC": 22190,
+  "SD": 4109,
+  "TN": 29866,
+  "TX": 95720,
+  "UT": 11663,
+  "VA": 33533,
+  "VT": 3021,
+  "WA": 33339,
+  "WI": 26027,
+  "WV": 8677,
+  "WY": 2212
+ },
+ "distinct_partd_prescriber_npis_nationally": 1416202,
+ "per_slice": [
+  {
+   "folder": "ak-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AK",
+   "lane": "mh",
+   "prescriber_npis": 3139
+  },
+  {
+   "folder": "al-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AL",
+   "lane": "mh",
+   "prescriber_npis": 18322
+  },
+  {
+   "folder": "ar-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AR",
+   "lane": "mh",
+   "prescriber_npis": 12160
+  },
+  {
+   "folder": "az-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "AZ",
+   "lane": "mh",
+   "prescriber_npis": 30663
+  },
+  {
+   "folder": "ca-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "CA",
+   "lane": "mh",
+   "prescriber_npis": 143204
+  },
+  {
+   "folder": "co-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "CO",
+   "lane": "mh",
+   "prescriber_npis": 24613
+  },
+  {
+   "folder": "ct-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "CT",
+   "lane": "mh",
+   "prescriber_npis": 20119
+  },
+  {
+   "folder": "dc-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "DC",
+   "lane": "mh",
+   "prescriber_npis": 5295
+  },
+  {
+   "folder": "de-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "DE",
+   "lane": "mh",
+   "prescriber_npis": 4475
+  },
+  {
+   "folder": "fl-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "FL",
+   "lane": "mh",
+   "prescriber_npis": 97257
+  },
+  {
+   "folder": "ga-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "GA",
+   "lane": "mh",
+   "prescriber_npis": 37951
+  },
+  {
+   "folder": "hi-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "HI",
+   "lane": "mh",
+   "prescriber_npis": 5044
+  },
+  {
+   "folder": "ia-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "IA",
+   "lane": "mh",
+   "prescriber_npis": 13437
+  },
+  {
+   "folder": "id-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "ID",
+   "lane": "mh",
+   "prescriber_npis": 7714
+  },
+  {
+   "folder": "il-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "IL",
+   "lane": "mh",
+   "prescriber_npis": 53816
+  },
+  {
+   "folder": "in-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "IN",
+   "lane": "mh",
+   "prescriber_npis": 26776
+  },
+  {
+   "folder": "ks-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "KS",
+   "lane": "mh",
+   "prescriber_npis": 11827
+  },
+  {
+   "folder": "ky-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "KY",
+   "lane": "mh",
+   "prescriber_npis": 19568
+  },
+  {
+   "folder": "la-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "LA",
+   "lane": "mh",
+   "prescriber_npis": 20790
+  },
+  {
+   "folder": "ma-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MA",
+   "lane": "mh",
+   "prescriber_npis": 40651
+  },
+  {
+   "folder": "md-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MD",
+   "lane": "mh",
+   "prescriber_npis": 27112
+  },
+  {
+   "folder": "me-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "ME",
+   "lane": "mh",
+   "prescriber_npis": 7378
+  },
+  {
+   "folder": "mi-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MI",
+   "lane": "mh",
+   "prescriber_npis": 47240
+  },
+  {
+   "folder": "mn-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MN",
+   "lane": "mh",
+   "prescriber_npis": 26278
+  },
+  {
+   "folder": "mo-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MO",
+   "lane": "mh",
+   "prescriber_npis": 26154
+  },
+  {
+   "folder": "ms-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MS",
+   "lane": "mh",
+   "prescriber_npis": 10881
+  },
+  {
+   "folder": "mt-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "MT",
+   "lane": "mh",
+   "prescriber_npis": 5025
+  },
+  {
+   "folder": "nc-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NC",
+   "lane": "mh",
+   "prescriber_npis": 45303
+  },
+  {
+   "folder": "nd-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "ND",
+   "lane": "mh",
+   "prescriber_npis": 3599
+  },
+  {
+   "folder": "ne-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NE",
+   "lane": "mh",
+   "prescriber_npis": 8489
+  },
+  {
+   "folder": "nh-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NH",
+   "lane": "mh",
+   "prescriber_npis": 7251
+  },
+  {
+   "folder": "nj-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NJ",
+   "lane": "mh",
+   "prescriber_npis": 37320
+  },
+  {
+   "folder": "nm-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NM",
+   "lane": "mh",
+   "prescriber_npis": 8416
+  },
+  {
+   "folder": "nv-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NV",
+   "lane": "mh",
+   "prescriber_npis": 10732
+  },
+  {
+   "folder": "ny-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "NY",
+   "lane": "mh",
+   "prescriber_npis": 106124
+  },
+  {
+   "folder": "oh-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "OH",
+   "lane": "mh",
+   "prescriber_npis": 54590
+  },
+  {
+   "folder": "ok-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "OK",
+   "lane": "mh",
+   "prescriber_npis": 14439
+  },
+  {
+   "folder": "or-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "OR",
+   "lane": "mh",
+   "prescriber_npis": 19553
+  },
+  {
+   "folder": "pa-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "PA",
+   "lane": "mh",
+   "prescriber_npis": 65806
+  },
+  {
+   "folder": "pr-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "PR",
+   "lane": "mh",
+   "prescriber_npis": 11228
+  },
+  {
+   "folder": "ri-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "RI",
+   "lane": "mh",
+   "prescriber_npis": 5928
+  },
+  {
+   "folder": "sc-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "SC",
+   "lane": "mh",
+   "prescriber_npis": 22190
+  },
+  {
+   "folder": "sd-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "SD",
+   "lane": "mh",
+   "prescriber_npis": 4109
+  },
+  {
+   "folder": "tn-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "TN",
+   "lane": "mh",
+   "prescriber_npis": 29866
+  },
+  {
+   "folder": "tx-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "TX",
+   "lane": "mh",
+   "prescriber_npis": 95720
+  },
+  {
+   "folder": "ut-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "UT",
+   "lane": "mh",
+   "prescriber_npis": 11663
+  },
+  {
+   "folder": "va-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "VA",
+   "lane": "mh",
+   "prescriber_npis": 33533
+  },
+  {
+   "folder": "vt-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "VT",
+   "lane": "mh",
+   "prescriber_npis": 3021
+  },
+  {
+   "folder": "wa-mental-health-facilities-cms-2026q3-v20",
+   "jurisdiction": "WA",
+   "lane": "mh",
+   "prescriber_npis": 33339
+  },
+  {
+   "folder": "wi-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "WI",
+   "lane": "mh",
+   "prescriber_npis": 26027
+  },
+  {
+   "folder": "wv-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "WV",
+   "lane": "mh",
+   "prescriber_npis": 8677
+  },
+  {
+   "folder": "wy-mental-health-federal-cms-2026q3-v10",
+   "jurisdiction": "WY",
+   "lane": "mh",
+   "prescriber_npis": 2212
+  },
+  {
+   "folder": "ak-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AK",
+   "lane": "ph",
+   "prescriber_npis": 3139
+  },
+  {
+   "folder": "al-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AL",
+   "lane": "ph",
+   "prescriber_npis": 18322
+  },
+  {
+   "folder": "ar-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AR",
+   "lane": "ph",
+   "prescriber_npis": 12160
+  },
+  {
+   "folder": "az-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "AZ",
+   "lane": "ph",
+   "prescriber_npis": 30663
+  },
+  {
+   "folder": "ca-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "CA",
+   "lane": "ph",
+   "prescriber_npis": 143204
+  },
+  {
+   "folder": "co-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "CO",
+   "lane": "ph",
+   "prescriber_npis": 24613
+  },
+  {
+   "folder": "ct-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "CT",
+   "lane": "ph",
+   "prescriber_npis": 20119
+  },
+  {
+   "folder": "dc-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "DC",
+   "lane": "ph",
+   "prescriber_npis": 5295
+  },
+  {
+   "folder": "de-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "DE",
+   "lane": "ph",
+   "prescriber_npis": 4475
+  },
+  {
+   "folder": "fl-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "FL",
+   "lane": "ph",
+   "prescriber_npis": 97257
+  },
+  {
+   "folder": "ga-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "GA",
+   "lane": "ph",
+   "prescriber_npis": 37951
+  },
+  {
+   "folder": "gu-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "GU",
+   "lane": "ph",
+   "prescriber_npis": 178
+  },
+  {
+   "folder": "hi-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "HI",
+   "lane": "ph",
+   "prescriber_npis": 5044
+  },
+  {
+   "folder": "ia-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "IA",
+   "lane": "ph",
+   "prescriber_npis": 13437
+  },
+  {
+   "folder": "id-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "ID",
+   "lane": "ph",
+   "prescriber_npis": 7713
+  },
+  {
+   "folder": "il-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "IL",
+   "lane": "ph",
+   "prescriber_npis": 53816
+  },
+  {
+   "folder": "in-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "IN",
+   "lane": "ph",
+   "prescriber_npis": 26776
+  },
+  {
+   "folder": "ks-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "KS",
+   "lane": "ph",
+   "prescriber_npis": 11827
+  },
+  {
+   "folder": "ky-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "KY",
+   "lane": "ph",
+   "prescriber_npis": 19568
+  },
+  {
+   "folder": "la-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "LA",
+   "lane": "ph",
+   "prescriber_npis": 20790
+  },
+  {
+   "folder": "ma-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MA",
+   "lane": "ph",
+   "prescriber_npis": 40651
+  },
+  {
+   "folder": "md-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MD",
+   "lane": "ph",
+   "prescriber_npis": 27112
+  },
+  {
+   "folder": "me-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "ME",
+   "lane": "ph",
+   "prescriber_npis": 7378
+  },
+  {
+   "folder": "mi-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MI",
+   "lane": "ph",
+   "prescriber_npis": 47240
+  },
+  {
+   "folder": "mn-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MN",
+   "lane": "ph",
+   "prescriber_npis": 26278
+  },
+  {
+   "folder": "mo-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MO",
+   "lane": "ph",
+   "prescriber_npis": 26154
+  },
+  {
+   "folder": "ms-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MS",
+   "lane": "ph",
+   "prescriber_npis": 10881
+  },
+  {
+   "folder": "mt-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "MT",
+   "lane": "ph",
+   "prescriber_npis": 5025
+  },
+  {
+   "folder": "nc-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NC",
+   "lane": "ph",
+   "prescriber_npis": 45303
+  },
+  {
+   "folder": "nd-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "ND",
+   "lane": "ph",
+   "prescriber_npis": 3599
+  },
+  {
+   "folder": "ne-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NE",
+   "lane": "ph",
+   "prescriber_npis": 8489
+  },
+  {
+   "folder": "nh-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NH",
+   "lane": "ph",
+   "prescriber_npis": 7251
+  },
+  {
+   "folder": "nj-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NJ",
+   "lane": "ph",
+   "prescriber_npis": 37320
+  },
+  {
+   "folder": "nm-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NM",
+   "lane": "ph",
+   "prescriber_npis": 8416
+  },
+  {
+   "folder": "nv-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NV",
+   "lane": "ph",
+   "prescriber_npis": 10732
+  },
+  {
+   "folder": "ny-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "NY",
+   "lane": "ph",
+   "prescriber_npis": 106124
+  },
+  {
+   "folder": "oh-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "OH",
+   "lane": "ph",
+   "prescriber_npis": 54590
+  },
+  {
+   "folder": "ok-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "OK",
+   "lane": "ph",
+   "prescriber_npis": 14439
+  },
+  {
+   "folder": "or-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "OR",
+   "lane": "ph",
+   "prescriber_npis": 19553
+  },
+  {
+   "folder": "pa-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "PA",
+   "lane": "ph",
+   "prescriber_npis": 65806
+  },
+  {
+   "folder": "pr-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "PR",
+   "lane": "ph",
+   "prescriber_npis": 11228
+  },
+  {
+   "folder": "ri-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "RI",
+   "lane": "ph",
+   "prescriber_npis": 5928
+  },
+  {
+   "folder": "sc-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "SC",
+   "lane": "ph",
+   "prescriber_npis": 22190
+  },
+  {
+   "folder": "sd-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "SD",
+   "lane": "ph",
+   "prescriber_npis": 4109
+  },
+  {
+   "folder": "tn-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "TN",
+   "lane": "ph",
+   "prescriber_npis": 29866
+  },
+  {
+   "folder": "tx-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "TX",
+   "lane": "ph",
+   "prescriber_npis": 95720
+  },
+  {
+   "folder": "ut-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "UT",
+   "lane": "ph",
+   "prescriber_npis": 11662
+  },
+  {
+   "folder": "va-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "VA",
+   "lane": "ph",
+   "prescriber_npis": 33533
+  },
+  {
+   "folder": "vt-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "VT",
+   "lane": "ph",
+   "prescriber_npis": 3021
+  },
+  {
+   "folder": "wi-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "WI",
+   "lane": "ph",
+   "prescriber_npis": 26027
+  },
+  {
+   "folder": "wv-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "WV",
+   "lane": "ph",
+   "prescriber_npis": 8677
+  },
+  {
+   "folder": "wy-pharmacy-lane-2026-12-v1",
+   "jurisdiction": "WY",
+   "lane": "ph",
+   "prescriber_npis": 2212
+  },
+  {
+   "folder": "wa-pharmacy-lane-2026-12-v3",
+   "jurisdiction": "WA",
+   "lane": "ph",
+   "prescriber_npis": 33339
+  }
+ ],
+ "slices_read": 105,
+ "states_with_prescribers": 53,
+ "sum_of_state_distinct": 1416202
+}
