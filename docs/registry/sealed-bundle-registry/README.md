@@ -238,6 +238,16 @@ Two rows, by the housing lane: `wa-housing-2026-12-v5` (seal `547bc3f2...`, 31 f
 
 - Before: 162 housing rows, 53 current, fingerprint `635bd3ccd0ee2ec2d8c70825dd336e3d`. After: 213 rows, 53 current, `9fbbbfda0bfff5e9e167eb9e332ee71c`, equal to the dry run and read back in a separate call. The other lanes' rows did not change.
 - The bucket was read first: `archive-readback/housing-v4-51-states-readback-2026-12-22.tsv` (357 of 357 files equal by sha256), and names and sizes rechecked in storage.objects.
-- Not in this file: `wa-housing-2026-12-v7` and `us-housing-federal-2026-12-v5`. They are held on a question for Alexander about names in Washington. Until then the current rows for them are `wa-housing-2026-12-v5` and `us-housing-federal-2026-12-v4`. That roll-up pins the v3 slices, which this file supersedes, so its counts still carry the participant ID 0 error (see `HOUSING-CORRECTION-2026-12-22.md` beside the bundles).
+- Not in this file: `wa-housing-2026-12-v7` and `us-housing-federal-2026-12-v5`. They waited on a question about names in Washington, and file 37 adds them.
 - Undo: `UNDO-36-housing-names-states-rows.sql`, saved before the write. It marks the 51 rows withdrawn and the v3 rows current again, and deletes nothing.
 - Made by `make_registry_sql_housing_names.py --only states` (intended rows, undo) and `make_registry_sql_36_housing_states.py` (dry run and live file).
+
+## File 37: housing, Washington v7 and the national roll-up v5 (2026-12-22, live and read back 18:14 UTC)
+
+Three new rows: `wa-housing-2026-12-v7` (32 files, 293,446,205 bytes) and `us-housing-federal-2026-12-v5` (24 files, 371,715 bytes), current, and `wa-housing-2026-12-v6` (31 files, 293,008,049 bytes), superseded: it was stored on 2026-12-21 but never registered. `wa-housing-2026-12-v5` and `us-housing-federal-2026-12-v4` are now superseded.
+
+- Before: 213 housing rows, 53 current, fingerprint `9fbbbfda0bfff5e9e167eb9e332ee71c` (after file 36). After: 216 rows, 53 current, `9b0df5f8a2331121f44df6864977422b`, equal to the dry run and read back in a separate call. The live file raises if any other row changes.
+- The bucket was read first: the archive thread's read-back at 18:12 UTC, and this lane's own check of every name and size in storage.objects.
+- The names question is settled. Alexander, 2026-12-22: "I want to make sure that names are named if the document names it." Washington v7 was released exactly as built.
+- Undo: `UNDO-37-housing-names-washington-rows.sql`, saved before the write. It deletes nothing.
+- Made by `make_registry_sql_housing_names.py --only washington`.
