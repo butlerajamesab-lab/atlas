@@ -413,7 +413,7 @@ class Place:
                 regs = sorted({int(p[:2]) for p, r in self.runs.items() if r['group'] == g})
                 self.same(f'{k}: the duty-holder is EPA, by region', [int(x) for x in re.findall(r'\d+', FK[k]['duty_holder'])] if FK[k]['duty_holder'].startswith('EPA Region') else FK[k]['duty_holder'], regs)
         # which records each rests on
-        have = lambda k, st, *cols: sorted(tuple(self.rid[r]['fields'][c] for c in cols) for r in FK[k]['record_ids'] if self.rid[r]['stream'] == st) if k in FK else []
+        have = lambda k, st, *cols: sorted(tuple(self.rid[r]['fields'][c] for c in cols) for r in FK[k]['record_ids'] if r in self.rid and self.rid[r]['stream'] == st) if k in FK else []
         for k, s in (('F01', 'ADC'), ('F02', 'EXP')):
             want = sorted((p,) for p, r in self.per.items() if r['PERMIT_STATUS_CODE'] == s)
             self.put(f'{k}: its records are exactly the permits EPA marks {s}, each with its facility row', have(k, 'epa_icis_npdes_individual_permit', 'EXTERNAL_PERMIT_NMBR') == want == have(k, 'epa_icis_npdes_permit_facility', 'NPDES_ID'), len(want))
@@ -450,10 +450,18 @@ class Place:
             self.put(f'{k}: the law and EPA words it needs are quoted, cited and printed', not miss, miss)
             extra = [q for q in never.get(k, []) if isin(q, f)]
             self.put(f'{k}: no law is quoted that does not fit its duty-holder', not extra, extra)
+        notes = [flat(x).translate(PLAIN) for x in self.K['epa_known_data_problems']['quotes']]
+        end_date, population = 'The date the permit expired or is scheduled to expire (MM/DD/YYYY).', 'Estimated average daily population served by a system.'
+        also = {'F01': [end_date], 'F02': [end_date], 'F11': [end_date, *notes], 'F10': notes, 'F04': [population], 'F05': [population]}       # EPA's definitions of a column the finding prints; never law
+        status = {'F07': ['Q11', 'Q12'], 'F08': ['Q11', 'Q12'], 'F09': ['Q11'], 'F12': ['Q10'] if self.epa_runs or self.pl == 'NN' else []}
+        for k, f in sorted(FK.items()):
+            due_text = {flat(Q[q]['text']).translate(PLAIN) for q in need.get(k, []) + status.get(k, [])} | set(also.get(k, []))
+            sec = flat(self.section.get(f['title'], '')).translate(PLAIN)
+            odd = [text.get(x, x)[:60] for x in f['law_quote_ids'] + f['definition_quote_ids'] if text.get(x) not in due_text] + [q for q in Q if f'"{flat(Q[q]["text"]).translate(PLAIN)}"' in sec and flat(Q[q]['text']).translate(PLAIN) not in due_text]
+            self.put(f'{k}: it carries and prints no other law or EPA sentence', not odd, odd[:3])
         for q in ('Q18', 'Q22'):
             if q in ([] if yearly else ['Q18']) + ([] if limits else ['Q22']):
                 self.put(f'trap X22: the rule for states ({q}) is quoted nowhere, because EPA does this work here', flat(Q[q]['text']).translate(PLAIN) not in set(text.values()), '')
-        notes = [flat(x).translate(PLAIN) for x in self.K['epa_known_data_problems']['quotes']]
         self.put("quotes: EPA's own note on this place's data is printed with F10 and F11", all(f'"{x}"' in flat(self.section.get(FK[k]['title'], '')).translate(PLAIN) for x in notes for k in ('F10', 'F11') if k in FK), notes[:1])
         about = self.K['epa_known_data_problems']['about']
         self.put('report 01: says what EPA prints about data problems here', ('has a note on this place' if notes else f'has an entry for this place, about {about}.' if about else 'has no entry for this place') in self.rep['01-record.md'], '')

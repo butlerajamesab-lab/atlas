@@ -19,7 +19,7 @@ R1, R2, R3, SYN = 'report/01-record.md', 'report/02-findings.md', 'report/03-gap
 
 class Copy:
     def __init__(self, i, pl):
-        self.d, self.pl = os.path.join(WORK, f'{i:02d}'), pl
+        self.d, self.pl = os.path.join(WORK, f'{i:03d}'), pl
         shutil.copytree(os.path.join(SRC, pl), os.path.join(self.d, pl))
         self.b, self.page = os.path.join(self.d, pl), os.path.join(self.d, pl + '.html')
 
@@ -84,7 +84,7 @@ t('Wyoming named for it in a sentence', 'WY', 'trap X11', lambda c: c.say("Wyomi
 t('a state named for permits EPA issued', 'NM', 'F01: the duty-holder', lambda c: c.find('F01', lambda f: f.update(duty_holder=f['duty_holder'].replace('EPA Region 6', "New Mexico's permitting authority"))))
 t('the law for state programs quoted where EPA runs it', 'WY', 'F04: the law and EPA words', lambda c: c.find('F04', lambda f: f.update(law_quote_ids=[])))
 t('one word of a law quote changed', 'NM', 'quotes: every quotation', lambda c: c.js('data/quotes.json', lambda v: next(q for q in v if 'fixed term not to exceed 5' in q['quote_text']).update(quote_text='NPDES permits shall be effective for a fixed term not to exceed 6 years.')))
-t('a gap reworded', 'NM', 'gaps: the eight', lambda c: c.js('data/gaps.json', lambda v: v[0].update(required_item='Nothing is missing.')))
+t('a gap reworded', 'NM', 'gaps: the twelve', lambda c: c.js('data/gaps.json', lambda v: v[0].update(required_item='Nothing is missing.')))
 t('an EPA-run system tied by number said to be listed', 'NM', 'records: each EPA-run system', lambda c: c.rec(GEO, lambda f: f.update({'Tied By': 'state served', 'Group In This Packet': 'EPA lists it here'}), lambda f: f['Tied By'] != 'state served'))
 t('an EPA-run system left out of report 01', 'NM', 'report 01: every system in epa_', lambda c: c.text(R1, r'^\| \d{9} \|.*\n', ''))
 t('the three groups added up', 'NM', 'numbers: no sentence in the reports', lambda c: c.say('Together that makes 1,196 water systems.'))
@@ -107,8 +107,79 @@ t('a sentence added to the cover', 'NM', 'traps: none of the words', lambda c: c
 t('a sentence added after the reports', 'NM', 'page: nothing is added', lambda c: c.text('', r'</body>', '<p>More to follow.</p></body>', True), 'page')
 
 
+# the parts added in key v0.4: visits, formal actions, complete sanitary surveys
+VIS, ACT, SUR, SCN = ('epa_icis_npdes_permit_visits', 'epa_icis_npdes_permit_formal_actions', 'epa_sdwis_complete_sanitary_surveys', 'epa_sdwis_complete_sanitary_survey_counts')
+rows = lambda f: next(v for v in f.values() if isinstance(v, list) and v and isinstance(v[0], list))
+has = lambda f: any(isinstance(v, list) and v for v in f.values())
+drop = lambda st: (lambda c: c.js('data/records.json', lambda v: v.remove(next(r for r in v if r['stream'] == st))))
+def under(head, pat, new, f=R2):
+    """Change the first match below one heading of a report."""
+    def fn(c):
+        p_ = os.path.join(c.b, f); x = open(p_, encoding='utf-8').read(); i = re.search(r'^#+ ' + head, x, re.M).end()
+        y, k = re.subn(pat, new, x[i:], count=1, flags=re.M)
+        assert k == 1 and y != x[i:], 'nothing changed: ' + pat
+        open(p_, 'w', encoding='utf-8').write(x[:i] + y)
+    return fn
+other = lambda m: m.group(1) + ('yes' if m.group(2) == 'no' else 'no') + m.group(3)
+t('a visit taken off a permit', 'CO', 'records: each record of visits', lambda c: c.rec(VIS, lambda f: rows(f).pop(), has))
+t('a visit dated later than EPA has it', 'CO', 'records: each record of visits', lambda c: c.rec(VIS, lambda f: rows(f)[0].__setitem__(0, '12/19/2026'), has))
+t('a visit to an industrial user not marked as left out', 'CO', 'records: each record of visits', lambda c: c.rec(VIS, lambda f: f.update({'Rows For Visits To Industrial Users (Left Out Of Every Count)': '0'}), lambda f: f['Rows For Visits To Industrial Users (Left Out Of Every Count)'] != '0'))
+t('an unusable visit date corrected and used', 'PA', 'records: each record of visits', lambda c: c.rec(VIS, lambda f: f.update({'Latest Visit': '2026-12-19'}), lambda f: has(f) and any(not v[0] or C.iso(v[0]) < '1972-10-18' for v in rows(f))))
+t('a record of visits dropped', 'CO', 'records: one record of visits', drop(VIS))
+t('a formal action taken off a permit', 'CO', 'records: each record of formal actions', lambda c: c.rec(ACT, lambda f: rows(f).pop(), has))
+t('a penalty changed in a record', 'CO', 'records: each record of formal actions', lambda c: c.rec(ACT, lambda f: rows(f)[0].__setitem__(6, '1.00'), has))
+t('an action said to follow the end date', 'CO', 'records: each record of formal actions', lambda c: c.rec(ACT, lambda f: f.update({'Formal Action Recorded After The End Date': 'yes'}), lambda f: f.get('Formal Action Recorded After The End Date') == 'no'))
+t('a record of formal actions dropped', 'CO', 'records: one record of formal actions', drop(ACT))
+t('a survey date added to a system', 'CO', 'records: each record of surveys', lambda c: c.rec(SUR, lambda f: f['Complete Sanitary Surveys (VISIT_DATE)'].append('2026-06-01')))
+t('what a survey found added to its record', 'CO', 'records: each record of surveys', lambda c: c.rec(SUR, lambda f: f.update(SOURCE_WATER_EVAL_CODE='S')))
+t('a record of surveys dropped', 'CO', 'records: one record of surveys', drop(SUR))
+t('a survey count changed in its record', 'DE', 'records: the survey counts', lambda c: c.rec(SCN, lambda f: f.update({'None Recorded': '3'})))
+t('visits to industrial users counted in the total', 'CO', 'totals: visits', total('visits', lambda v: v.update(distinct_visits=v['distinct_visits_with_industrial_user_visits'])))
+t('penalties added up row by row', 'CO', 'totals: formal_actions', total('formal_actions', lambda v: v.update(federal_penalties_each_action_once=v['federal_penalties_each_action_once'] + 308173)))
+t('surveys counted back from the wrong day', 'CO', 'totals: sanitary_surveys', total('sanitary_surveys', lambda v: v['own_program']['CWS'].update(in_five_years=v['own_program']['CWS']['in_five_years'] - 9)))
+t('Expired permits put among the Continued after the end date', 'CO', 'totals: after_the_end_date', total('after_the_end_date', lambda v: v['continued'].update(permits=v['continued']['permits'] + v['marked_expired']['permits'])))
+t('one of the three new source cuts not named', 'CO', 'sources: every cut names', lambda c: c.js('manifest.json', lambda m: m['extract']['files'].pop(next(k for k, v in m['extract']['files'].items() if v['from'] == 'SDWA_SITE_VISITS.csv'))))
+t('a major permit left off its page', 'CO', 'F10: every major permit', under('The major permits in force', r'^\| CO\w{7} \|.*\n', ''))
+t('a yes turned to no in the visits list', 'CO', 'F10: every major permit', under('The major permits in force', r'^(\| CO\w{7} \|.*\| )(yes|no)( \| \[R:.*)$', other))
+t('the latest visit changed on the page only', 'CO', 'F10: every major permit', under('The major permits in force', r'(\| ST6 \| )\d{4}', r'\g<1>2026'))
+t('a major permit marked Expired counted in the title', 'CO', 'F10: the title', lambda c: c.find('F10', lambda f: f.update(title=f['title'].replace('120', '121'))))
+t('the visits finding given a number of its own', 'CO', 'F10: every number', lambda c: c.find('F10', lambda f: f.update(statement=f['statement'].replace('at 52', 'at 53'))))
+t('the visits finding made to rest on other permits', 'CO', 'F10: its records', lambda c: c.js('data/findings.json', lambda v: next(f for f in v if f['key_item'] == 'F10').update(record_ids=next(f for f in v if f['key_item'] == 'F11')['record_ids'])))
+t('the state named for the permits EPA issues', 'CO', 'F10: the duty-holder', lambda c: c.find('F10', lambda f: f.update(duty_holder="Colorado's permitting authority")))
+t('the yearly rule for states quoted where EPA issues the permits', 'NM', 'F10: it carries and prints no other law', lambda c: c.js('data/findings.json', lambda v: next(f for f in v if f['key_item'] == 'F10').update(law_quote_ids=next(f for f in v if f['key_item'] == 'F12')['law_quote_ids'])))
+t('a permit with no visit since left off the page', 'CO', 'F11: every permit with no visit', under('The permits with no visit recorded since', r'^\| CO\w{7} \|.*\n', ''))
+t('a formal action after the end date left off the page', 'CO', 'F11: every formal action', under('The formal enforcement actions dated after', r'^\| CO\w{7} \|.*\n', ''))
+t('a formal action listed twice', 'CO', 'F11: every formal action', under('The formal enforcement actions dated after', r'^(\| CO\w{7} \|.*\n)', r'\1\1'))
+t("EPA's blank penalty printed as zero", 'CO', 'F11: every formal action', under('The formal enforcement actions dated after', r'\(blank\)', '$0'))
+t('neither turned into visited in the sentence', 'CO', 'F11: every number', lambda c: c.find('F11', lambda f: f.update(statement=f['statement'].replace('neither at 55', 'neither at 54'))))
+t('a system with no recent survey left off the page', 'CO', 'F12: every community system', under('The community systems with no complete survey', r'^\| CO\w{7} \|.*\n', ''))
+t('none recorded replaced by a date', 'CO', 'F12: every community system', under('The community systems with no complete survey', r'none recorded', '2019-05-01'))
+t('Wyoming named for the surveys EPA answers for', 'WY', 'F12: the duty-holder', lambda c: c.find('F12', lambda f: f.update(duty_holder="Wyoming's drinking water program")))
+t('the survey rule for states quoted where EPA runs the program', 'WY', 'F12: it carries and prints no other law', lambda c: c.js('data/findings.json', lambda v: next(f for f in v if f['key_item'] == 'F12').update(law_quote_ids=next(f for f in v if f['key_item'] == 'F10')['law_quote_ids'])))
+t('the counts behind an every-system finding taken away', 'DE', 'F12: its records', lambda c: c.js('data/findings.json', lambda v: next(f for f in v if f['key_item'] == 'F12').update(record_ids=next(f for f in v if f['key_item'] == 'F10')['record_ids'])))
+t('a survey said to follow the violation', 'CO', 'F04: the latest survey', under('Complete sanitary surveys at the systems', r'^(\| CO\w{7} \|.*\| )(no)( \| \[R:.*)$', other))
+t('a law sentence of another finding printed in this one', 'CO', 'F11: it carries and prints no other law', under(r"What EPA's file shows after", r'^(### How to read this\n\n)', r'\1- "Inspecting the facilities of all major dischargers at least annually." 40 CFR 123.26(e)(5)\n'))
+t('a number changed in the visits table', 'CO', 'report 01: the visits table', under('Visits at the permits', r'(\| In force, major facilities \| 120 \| )25', r'\g<1>26', R1))
+t('federal and state penalties added together', 'CO', 'report 01: the formal actions table', under('Formal enforcement actions at', r'(\| Federal penalties \| )\$1,553,148', r'\g<1>$11,736,042.54', R1))
+t('a kind of formal action left out', 'CO', 'report 01: the kinds', under('Kinds of formal action', r'^\| Civil Judicial Action \|.*\n', '', R1))
+t('two groups of systems added in the survey table', 'CO', 'report 01: the survey table', under('Complete sanitary surveys at active', r'(\(CWS\) \| )1,058', r'\g<1>1,061', R1))
+t('surveys dated after the quarter not disclosed', 'CO', 'report 01: surveys dated after', under('Complete sanitary surveys at active', r'^- At 25 active systems.*\n', '', R1))
+t('visits without a usable date not disclosed', 'PA', 'report 01: visits without', under('Visits at the permits', r'^.*is placed in no time window.*\n', '', R1))
+for k_, pl_, head in (('F10', 'CO', r"EPA's file records a visit in the last year"), ('F11', 'CO', r"What EPA's file shows after"), ('F12', 'CO', r"EPA's file records no complete sanitary survey")):
+    t(f'{k_}: the line on what a blank means taken out', pl_, f'{k_}: says what the key requires', under(head, r"^- A blank in EPA's file does not show.*\n", ''))
+t('the line that a survey is not enforcement taken out', 'CO', 'F04: says what the key requires', under('Health-based|[^\\n]*marked Unaddressed at', r'[^.\n]*[Aa] survey is not an enforcement action[^.\n]*\.', ''))
+t("EPA's own note on the state's data taken out", 'WA', "quotes: EPA's own note", under(r"What EPA's file shows after", r"^- \".*Known Data Problems page, Clean Water Act, entry for Washington.*\n", ''))
+for words in ('These permits were never inspected.', 'The visits are overdue.', 'Nobody went to these facilities.', 'The penalties came to more when taken together.', 'The action was prompted by the end date.', 'The date was corrected to 2002.', "This is EPA's third quarter file.", 'VISIT_COMMENTS were read.'):
+    t(f'a sentence added: {words}', 'CO', 'traps: none of the words', lambda c, w=words: c.say(w))
+
+
 def check(i, pl, d):
     return [r['item'] for r in C.Place(pl, S, d, d, None).run() if not r['pass']]
+
+
+def unaltered(pl):
+    c = Copy(999, pl); c.render()
+    return pl, check(999, pl, c.d)
 
 
 def one(i):
@@ -130,10 +201,9 @@ def one(i):
 if __name__ == '__main__':
     assert not os.path.exists(WORK) or not os.listdir(WORK), 'the work folder must be empty'
     S = C.shared(FACTS, KD, PIN)
-    for pl in sorted({x[1] for x in T}):
-        c = Copy(99, pl); c.render(); bad = check(99, pl, c.d)
-        if bad:
-            sys.exit(f'the unaltered copy of {pl} fails: {bad}')
+    with multiprocessing.get_context('fork').Pool(4) as pool:
+        for pl, bad in pool.imap_unordered(unaltered, sorted({x[1] for x in T})):
+            if bad: sys.exit(f'the unaltered copy of {pl} fails: {bad}')
     with multiprocessing.get_context('fork').Pool(4) as pool:
         res = pool.map(one, range(len(T)), chunksize=1)
     json.dump({'tests': len(res), 'caught': sum(r['caught'] for r in res), 'results': res}, open(OUT, 'w'), indent=1)
