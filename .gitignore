@@ -8,3 +8,4 @@ coverage/
 dist/
 .cache/
 /tmp/
+__pycache__/
