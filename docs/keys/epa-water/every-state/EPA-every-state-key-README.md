@@ -28,3 +28,7 @@ The Washington packet and its key v0.5 are unchanged by this key; the two agree 
 
 ## Undo
 Documents and scripts only. Reverting the commit removes them. No database is touched.
+
+## Version 0.2 (2026-12-22)
+
+One rule changed and no figure. EPA's case file holds staff e-mail addresses inside two order summaries (06-2011-1240, 04-2025-5008). Each address is replaced by the words `[e-mail address left out]`; the rest of the summary is printed whole. The every-state checker found this on the first build. The annexes and the two counts are the ones from version 0.1.
