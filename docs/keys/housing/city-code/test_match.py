@@ -14,4 +14,5 @@ m.I.clear(); m.add('chi',10,20,'N MAIN ST','','r'); assert m.find('chi','14 N MA
 m.I.clear(); m.add('chi',10,20,'MAIN ST','','r1'); m.add('chi',8,18,'MAIN ST','','r2'); assert m.find('chi','10 MAIN ST','')==('inside a city range',['r1','r2']),'the first number of a range is not an exact address'
 m.I.clear(); m.add('chi',10,20,'N MAIN ST','','r'); assert m.find('chi','10 MAIN ST','')[1]==[],'direction plus range, first number'
 m.I.clear(); m.add('chi',12,None,'MAIN ST','','exact'); m.add('chi',12,20,'MAIN ST','','own range'); m.add('chi',10,20,'MAIN ST','','other'); assert m.find('chi','12 MAIN ST','')[1]==['exact','own range'] and m.held('chi','12 MAIN ST','',['exact','own range'])==['other']
+m.I.clear(); m.add('chi',10,None,'MAIN ST','','k'); assert m.find('chi','10-20 MAIN ST','')==("same address, first number of HUD's range",['k']) and m.find('chi','10 MAIN ST','')[0]=='same address'
 print(len(T)-len(bad),'of',len(T),'passed',bad); raise SystemExit(bool(bad))

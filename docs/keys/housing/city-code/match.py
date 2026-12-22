@@ -91,6 +91,11 @@ def held(c,addr,zp,ks):
     lo,_,s=hud(c,addr); lo=int(lo)
     return sorted({k for l,h,z,k in I[c].get(s,[]) if l<lo<=h and (l-lo)%2==0 and (not z or z==zp)}-set(ks))
 def find(c,addr,zp):
+    """(how, city places). When HUD's own address is a range (10-20 MAIN ST), only its first number is looked up, and that is said in the label."""
+    how,ks=look(c,addr,zp)
+    return (how+HR if ks and hud(c,addr)[1] else how),ks
+HR=", first number of HUD's range"
+def look(c,addr,zp):
     lo,hi,s=hud(c,addr)
     if not lo: return 'no street number',[]
     lo=int(lo); E=I[c].get(s,[]); ok=lambda z:(not z or z==zp)   # where the city prints a ZIP, HUD's must be present and equal
@@ -123,7 +128,7 @@ if __name__=='__main__':
                 key=(pid if name=='assisted' else (r['STD_ADDR'] or '').strip()+z)
                 if key in seen: continue
                 seen.add(key); tot+=1; w,ks=find(c,r['STD_ADDR'] or '',z); C[w]+=1
-                if ks: hits[key]=dict(hud_id=pid,how=w,keys=ks,held=held(c,r['STD_ADDR'],z,ks) if w=='same address' else [],lat=r['LAT'],lon=r['LON'],lvl=r['LVL2KX'],addr=(r['STD_ADDR'] or '').strip())
+                if ks: hits[key]=dict(hud_id=pid,how=w,keys=ks,held=held(c,r['STD_ADDR'],z,ks) if w.startswith('same address') and 'direction' not in w else [],lat=r['LAT'],lon=r['LON'],lvl=r['LVL2KX'],addr=(r['STD_ADDR'] or '').strip())
             rec=sum(N[c][k] for h in hits.values() for k in h['keys']) if c!='nyc' else None
             multi=sum(len(h['keys'])>1 for h in hits.values())
             print(f"{c:4}{name:15} units of match {tot:5} tied {len(hits):5} records at them {rec} | {dict(C)}")

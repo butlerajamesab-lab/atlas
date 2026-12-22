@@ -23,7 +23,7 @@ nb=collections.Counter(r['bldg_id'] for r in m.rd('nycha'))
 O={}
 for c in('nyc','chi','la','sf','bos','phl','aus','cin'):
     for l in('assisted','public housing'):
-        x=M[f'{c}|{l}']; assert len(x['hits'])==sum(n for w,n in x['ways'].items() if w.startswith('same address') or w=='inside a city range'),(c,l,len(x['hits']),x['ways']); A=collections.Counter(); keysA=set(); keysB=set(); wa=wb=0; use=collections.Counter()
+        x=M[f'{c}|{l}']; assert len(x['hits'])==sum(n for w,n in x['ways'].items() if w.startswith(('same address','inside a city range'))),(c,l,len(x['hits']),x['ways']); A=collections.Counter(); keysA=set(); keysB=set(); wa=wb=0; use=collections.Counter()
         for h in x['hits'].values():
             near=[k for k in h['keys'] if k in P.get(c,{}) and h['lat'] and math.hypot((h['lat']-P[c][k][0])*111320,(h['lon']-P[c][k][1])*111320*math.cos(math.radians(h['lat'])))<=250]
             has=any(S[c][k] for k in h['keys']); 

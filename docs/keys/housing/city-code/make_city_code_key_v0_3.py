@@ -33,6 +33,7 @@ K=dict(key_id='export.key.us-housing-city-code-2026-12',key_version='0.3',writte
    direction='A direction (N, S, E, W) that only the city prints is accepted only when exactly one direction fits the number and ZIP, and only for an exact number. When the direction and the range would both have to be inferred, the property is not tied; match_ways counts these.',
    suffixes='A letter or fraction after the number must be equal on both sides. A number with a suffix never matches a range.',
    ranges='A HUD number inside a city range (low to high) counts only with the same odd or even side of the street, and is reported apart.',
+   hud_ranges='When HUD prints a range (10-20 MAIN ST), the tie is made on its first number, which HUD prints, and match_ways counts these apart. City records at the other numbers of the range are not looked for, so they are missing from the counts.',
    held_ranges='When the city lists the exact address, the exact entry is the tie, with any city range that starts at that same number. Another city entry whose range starts elsewhere and covers the number is often a neighbouring building, so it is held: not tied, counted in held_ranges, and stated beside the counts.',
    no_fuzzy='No similar-spelling match, and no nearest-building match.',
    visibility='DECIDED by Alexander, 2026-12-22 18:34 UTC, on the card "Show city violations publicly when address and map location both match?": "Public, with a label". L1 is public with its label. L2 stays admin only.'),
