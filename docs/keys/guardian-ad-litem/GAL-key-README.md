@@ -91,8 +91,14 @@ reading, 5 was typed and the recount returned 6. Counted again by eye, sentence 
 
 What the second reader did **not** check, in their own words of limit: the state courts office items (T06),
 the Whatcom items (T08 to T11), the non-statute rows of T07, and the pinned copies against the live law
-pages. They did not run the recount. And they have not seen the 52 values this correction added; those were
-typed by the key writer from the sentences the second reader quoted and are checked by the recount only.
+pages. They did not run the recount.
+
+**The correction itself was then checked by the second reader** (commit 426398b, read-only, against the pinned
+text). Of the 52 values the correction added, 45 are in the law items (T01 4, T02 6, T03 11, T04 8, T05 9,
+T07 7) and all 45 match their reading. The 17 passages that F01 to F05 and F07 now put in quotation marks all
+appear word for word in the pinned files. The other 7 added values are word counts on the saved Whatcom
+complaint page reading (T11); the second reader did not check those, so they rest on the key writer's count
+and the recount only.
 
 ## What was checked by a separate reading, and what was not
 
@@ -106,7 +112,7 @@ the foster care lane on 2026-12-23. So each part of this key is marked with how 
 | Complaint page: 8 grounds, 3 choices, 4 outcomes (T11) | The saved reading | Line split and sentence split of the saved reading | **Yes.** List items counted from the live page's list structure; the outcomes sentence taken from the live page (structure read) | The first structure script picked the wrong list and returned 3; the second took the innermost list and returned 8. Both answers are kept in the file |
 | Quoted sentences on the four county pages (T07, T10, T11) | The saved reading | Looks for the same sentences in the saved reading | **Yes, for presence.** All 24 were found on the live pages (second read) | The sentences were chosen by the same reader, so a sentence this key did not think to quote is not covered |
 | Words absent from the complaint page: public, appeal, 25, 60 (T11) | The saved reading | Counted in the saved reading | **Partly.** Counted again in the live page's main block, with the same word patterns | A time limit written another way would be missed by both |
-| Statutes and court rules (T01 to T05) | The pinned text, read in full | Looks for phrases and counts lettered items in the same pinned text | **Yes, as of the correction.** A second reader read the eleven pinned files on their own before opening the key: all counted values in T01 to T05 and T07's statute rows matched, and nine wording differences were found and corrected (section above). Also, for "no payer in the dependency sections", a wider search (pay, paid, cost, fee, compensation, expense, county, fund, charge, rate, volunteer) was run and every hit was read; none names a payer | The 52 values added by the correction have not been seen by the second reader. Both readers read the pinned copies, not the live pages |
+| Statutes and court rules (T01 to T05) | The pinned text, read in full | Looks for phrases and counts lettered items in the same pinned text | **Yes, as of the correction.** A second reader read the eleven pinned files on their own before opening the key: all counted values in T01 to T05 and T07's statute rows matched, and nine wording differences were found and corrected (section above). Also, for "no payer in the dependency sections", a wider search (pay, paid, cost, fee, compensation, expense, county, fund, charge, rate, volunteer) was run and every hit was read; none names a payer | Of the 52 values the correction added, the second reader checked the 45 law ones (all match); the 7 word counts on the saved Whatcom complaint reading (T11) were not checked by them. Both readers read the pinned copies, not the live pages |
 | State courts office pages (T06) | The seven pinned pages, read in full | Phrase tests on the same pages | **Partly.** A wider search (statewide, roster, database, list of, central, number) found nothing in the pages' main text | Same reader |
 
 In short: every number taken from Whatcom County's pages was counted again from the live page by a different

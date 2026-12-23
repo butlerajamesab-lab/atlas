@@ -59,9 +59,15 @@ K = {
             {"n": 9, "item": "F05", "was": "the statute behind GALR 7 not carried",
              "now": "the note under RCW 13.34.100 [2000 c 124 s 16] is quoted"},
         ],
+        "second_reader_after_the_correction": ("The second reader then checked the correction (commit 426398b) against "
+                                               "the pinned text: 45 of the 52 added values are in the law items (T01 4, "
+                                               "T02 6, T03 11, T04 8, T05 9, T07 7) and all 45 match; the 17 passages "
+                                               "F01 to F05 and F07 put in quotation marks appear word for word in the "
+                                               "pinned files."),
         "not_checked_by_the_second_reader": ["T06", "T08 to T11", "the non-statute rows of T07",
                                              "the pinned copies against the live law pages",
-                                             "the values added by this correction"],
+                                             "the 7 added values outside the law items (word counts on the saved "
+                                             "Whatcom complaint page reading, T11)"],
     },
     "builds_on": {
         "key": "WA_FOSTER_CARE_COURTS_KEY v0.2 (docs/keys/foster-care/, Atlas pull requests 209 and 213)",
