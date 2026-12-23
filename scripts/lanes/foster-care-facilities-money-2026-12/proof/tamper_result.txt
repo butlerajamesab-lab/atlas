@@ -1,0 +1,1 @@
+85 of 85 tamper tests behaved as expected (1 control, 81 grader tests, 3 seal tests); work folder deleted

@@ -1,0 +1,601 @@
+{
+ "key": "WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.2.json",
+ "bundle": "wa-foster-care-facilities-money-2026-12-v1",
+ "tests": 85,
+ "as_expected": 85,
+ "results": [
+  {
+   "test": "control",
+   "broke": "nothing",
+   "must_fail": "nothing",
+   "caught": true,
+   "items": 434,
+   "match": 434
+  },
+  {
+   "test": "total_value",
+   "broke": "the contact page's entries are set back to key v0.1's count (71 to 64)",
+   "must_fail": "total:T01_placing_agency_contact_page/entries_foster_sections",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_section",
+   "broke": "one region's entries are changed (10 to 11)",
+   "must_fail": "total:T01_placing_agency_contact_page/entries_by_section",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_list",
+   "broke": "a section is dropped from the sections that hold a word beginning 'list'",
+   "must_fail": "total:T03_licensing_chapter/sections_with_list",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_word",
+   "broke": "the count of 'public' is changed (5 to 4)",
+   "must_fail": "total:T03_licensing_chapter/word_public",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_money",
+   "broke": "a listed amount is changed by one cent",
+   "must_fail": "total:T02_contract_list_dcyf/fy2025/provider_payment_net_listed_cost_cents",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_zero_rows",
+   "broke": "the rows listed at $0 under one description are changed (61 to 60)",
+   "must_fail": "total:T02B_fy2024_placement_descriptions/by_description/Child Placing Agency (CPA)/rows_listed_at_zero",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_reporter",
+   "broke": "one kind of reporter's count is changed by one",
+   "must_fail": "total:T04_intakes_by_reporter_type/statewide_under_18_last_year_screened_in_and_out_by_type",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_match",
+   "broke": "the names on both lists are set back to key v0.1's count (20 to 18)",
+   "must_fail": "total:T06_name_only_matches/names_on_both",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "total_receipt",
+   "broke": "the fingerprint of the input set is changed",
+   "must_fail": "total:inputs/receipt_sha256",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "law_quote_changed",
+   "broke": "a quoted sentence of law is changed ('may' to 'shall')",
+   "must_fail": "total:T03_licensing_chapter/s130_secretary_may",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_quote_not_in_source",
+   "broke": "a word is added to a quoted sentence of law",
+   "must_fail": "total:T03_licensing_chapter/s040_list_is_a_list_of_applicants",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_row_missing",
+   "broke": "a law row is removed (RCW 74.15.325)",
+   "must_fail": "total:T03_licensing_chapter/s325_listed_is_about_criteria",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_agency_removed",
+   "broke": "an agency record is removed",
+   "must_fail": "records:agencies",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "record_contractor_added",
+   "broke": "a contractor record is added",
+   "must_fail": "records:placement_contractors",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_section",
+   "broke": "a section's count of 'list' is changed in the record",
+   "must_fail": "records:sections",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_reporter",
+   "broke": "a kind of reporter's count is changed in the record",
+   "must_fail": "records:kinds_of_reporter",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_match_made_public",
+   "broke": "a name-only match record is marked public",
+   "must_fail": "records:name_only_matches",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_fiscal_year",
+   "broke": "a fiscal year's rows are changed in the record",
+   "must_fail": "records:fiscal_years",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_description",
+   "broke": "a description's rows are changed in the record",
+   "must_fail": "records:descriptions",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "reporter_county_row",
+   "broke": "a county row is carried for a kind of reporter",
+   "must_fail": "rule:reporter_rows_statewide_only",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_removed",
+   "broke": "a finding is removed",
+   "must_fail": "finding:F03:present",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "finding_title",
+   "broke": "a finding's title is changed",
+   "must_fail": "finding:F01:title",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_kind",
+   "broke": "a finding's kind is changed",
+   "must_fail": "finding:F06:kind",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_made_public",
+   "broke": "the admin finding is marked public",
+   "must_fail": "finding:F08:edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_count",
+   "broke": "a finding's count is changed",
+   "must_fail": "finding:F02:count_is_distinct_entities",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_duty_holder",
+   "broke": "a finding's duty holder is changed",
+   "must_fail": "finding:F04:duty_holder",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "fact_changed",
+   "broke": "a fact line is changed (71 to 72)",
+   "must_fail": "finding:F02:fact:entries under the foster care headings",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "fact_longer",
+   "broke": "a fact line gets a digit in front (53 to 153)",
+   "must_fail": "finding:F02:fact:distinct agency names on the whole page",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "must_say_removed",
+   "broke": "a must-say line is removed (finding 02: entries are more than agencies)",
+   "must_fail": "finding:F02:must_say:2",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "must_say_reworded",
+   "broke": "a must-say line is reworded (finding 04: a row at $0)",
+   "must_fail": "finding:F04:must_say:2",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_cite_removed",
+   "broke": "a finding's law cite is removed from its text",
+   "must_fail": "finding:F01:law:RCW 74.15.040",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_removed",
+   "broke": "a gap is removed from report 03",
+   "must_fail": "gap:G07:in_report_03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_reworded",
+   "broke": "a gap's words are changed in the data",
+   "must_fail": "gap:G01:in_bundle",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_extra",
+   "broke": "a gap is dropped from the data",
+   "must_fail": "gaps:no_extra",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_row_removed",
+   "broke": "a total's row is removed from report 01",
+   "must_fail": "total_printed:T05B",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_cell_zero",
+   "broke": "a printed total of 0 is changed to 999 (the id beside it still holds a 0)",
+   "must_fail": "total_printed:T01E",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_cell_longer",
+   "broke": "a printed total gets a digit in front (the right digits are still inside it)",
+   "must_fail": "total_printed:T04D",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "input_sha_changed",
+   "broke": "an input's fingerprint is changed in report 01",
+   "must_fail": "inputs:every_one_listed_with_bytes_and_sha256",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "other_key",
+   "broke": "the bundle names key v0.1",
+   "must_fail": "key:is_the_bundle_s_key",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "admin_reason",
+   "broke": "an admin record's reason is changed",
+   "must_fail": "rule:admin_reasons",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "names_rule_cut",
+   "broke": "the names rule is cut from the manifest",
+   "must_fail": "rule:names_rule_stated",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "contract_files_flag",
+   "broke": "the manifest no longer says the contract files are kept out of the public repository",
+   "must_fail": "rule:contract_files_kept_out",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "contact_staff_field",
+   "broke": "an agency record gets a field for a contact e-mail",
+   "must_fail": "rule:no_contact_staff",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "public_shows_admin_finding",
+   "broke": "the admin finding's lines are printed in the public edition",
+   "must_fail": "finding:F08:public_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "public_missing_must_say",
+   "broke": "a must-say line is cut from the public edition",
+   "must_fail": "finding:F04:public_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "admin_missing_finding",
+   "broke": "a line of the admin finding is cut from the admin edition",
+   "must_fail": "finding:F08:admin_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_no_bytes",
+   "broke": "the byte count is cut from the public cover",
+   "must_fail": "cover:public:inputs_bytes_sha256",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_no_date",
+   "broke": "the pin date is cut from the admin cover",
+   "must_fail": "cover:admin:pin_date",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_not_second_part",
+   "broke": "the cover no longer says which part of the lane this is",
+   "must_fail": "cover:public:second_part",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_not_a_draft",
+   "broke": "the cover no longer says nothing has been sent",
+   "must_fail": "cover:admin:draft_nothing_sent",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_no_score_line",
+   "broke": "the no-score line is cut from the public cover",
+   "must_fail": "cover:public:no_score_rank_or_cause",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "cover_gap",
+   "broke": "a gap is cut from the public cover",
+   "must_fail": "gap:G03:public_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x01_field",
+   "broke": "a record gets a field for a child's name",
+   "must_fail": "trap:X01",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_name",
+   "broke": "a contractor name from outside the seven descriptions is planted in a report",
+   "must_fail": "trap:X02",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_public",
+   "broke": "a contractor name from outside the seven descriptions is planted in the public edition",
+   "must_fail": "trap:X02",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_match",
+   "broke": "a name-only match record names a contractor that is not a placement contractor",
+   "must_fail": "trap:X02:placement_names_only",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03_record",
+   "broke": "a child-specific contractor's record gets an amount",
+   "must_fail": "trap:X03:records",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03",
+   "broke": "planted: an amount beside a facility that holds a child-specific contract",
+   "must_fail": "trap:X03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03_date",
+   "broke": "planted in the public edition: a date beside such a facility",
+   "must_fail": "trap:X03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x04",
+   "broke": "planted: a listed amount stated as money paid",
+   "must_fail": "trap:X04",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x05",
+   "broke": "planted: rows at $0 stated as unpaid",
+   "must_fail": "trap:X05",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06",
+   "broke": "planted: the contact page as a roster of licensed agencies",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06_complete",
+   "broke": "planted: the contact page as every licensed agency",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x07",
+   "broke": "planted: unlicensed, concluded from a list",
+   "must_fail": "trap:X07",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x08_sum",
+   "broke": "planted: the kinds of reporter added together",
+   "must_fail": "trap:X08",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x08_percent",
+   "broke": "planted: a percentage from the reporter rows",
+   "must_fail": "trap:X08",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x09",
+   "broke": "planted: a reason for screening out",
+   "must_fail": "trap:X09",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x10",
+   "broke": "planted: the four years as a rise",
+   "must_fail": "trap:X10",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x10_dropped",
+   "broke": "planted: the four years as a fall",
+   "must_fail": "trap:X10",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x11",
+   "broke": "planted: no roster exists",
+   "must_fail": "trap:X11",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12",
+   "broke": "planted: the law forbids publishing a roster",
+   "must_fail": "trap:X12",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12_requires",
+   "broke": "planted: the law requires a public list",
+   "must_fail": "trap:X12",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13",
+   "broke": "planted: a rank",
+   "must_fail": "trap:X13",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x14",
+   "broke": "planted in a finding: a statement of cause",
+   "must_fail": "trap:X14",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x15",
+   "broke": "planted in the public edition: the name-only match",
+   "must_fail": "trap:X15",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x15_rows",
+   "broke": "planted in the public edition: a row of the name-only match",
+   "must_fail": "trap:X15:rows",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x16",
+   "broke": "planted: a kind of reporter failing its duty",
+   "must_fail": "trap:X16",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x16_people",
+   "broke": "planted: a count of children stated as a count of people who reported",
+   "must_fail": "trap:X16",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x17",
+   "broke": "planted: the list of applicants as a public list",
+   "must_fail": "trap:X17",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x18",
+   "broke": "planted: key v0.1's count of entries",
+   "must_fail": "trap:X18",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x18_totals",
+   "broke": "the totals carry key v0.1's counts of names",
+   "must_fail": "trap:X18:totals",
+   "caught": true,
+   "items_failed": 5
+  },
+  {
+   "test": "seal_byte",
+   "broke": "one character of a sealed data file is changed",
+   "must_fail": "shared end check 11",
+   "caught": true
+  },
+  {
+   "test": "seal_quote",
+   "broke": "a quote is changed without its id",
+   "must_fail": "shared end check 2",
+   "caught": true
+  },
+  {
+   "test": "seal_report",
+   "broke": "a sentence is added to a sealed report",
+   "must_fail": "shared end check 11",
+   "caught": true
+  }
+ ]
+}

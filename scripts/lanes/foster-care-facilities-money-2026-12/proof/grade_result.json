@@ -1,0 +1,1751 @@
+{
+ "key": "WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.2.json",
+ "bundle": "wa-foster-care-facilities-money-2026-12-v1",
+ "seal": "dedbdad6f188c74c03ddd898f6f0436b32171036e759d898dd9a03456ea12da2",
+ "editions_given": {
+  "public": true,
+  "admin": true
+ },
+ "inputs_given": true,
+ "items": 434,
+ "match": 434,
+ "failed": [],
+ "results": [
+  {
+   "id": "total:T01_placing_agency_contact_page/region_headings",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/entries_by_section",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/entries_foster_sections",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/entries_adoption_only_sections",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/distinct_names_foster_sections",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/distinct_names_adoption_only_sections",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/distinct_names_whole_page",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/entries_marked_tribal_cpa",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/distinct_names_marked_tribal_cpa",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/times_license_number_or_capacity_appear",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/entries_whose_brackets_hold_the_word_tribal",
+   "ok": true
+  },
+  {
+   "id": "total:T01_placing_agency_contact_page/distinct_names_whose_brackets_hold_the_word_tribal",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/rows_with_a_description",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/rows_with_a_vendor_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_federal_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_state_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_other_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2022/provider_payment_amount_cells_not_read_as_a_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/rows_with_a_description",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/rows_with_a_vendor_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_federal_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_state_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_other_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2023/provider_payment_amount_cells_not_read_as_a_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/rows_with_a_description",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/rows_with_a_vendor_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_federal_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_state_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_other_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2024/provider_payment_amount_cells_not_read_as_a_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/rows_with_a_description",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/rows_with_a_vendor_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_federal_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_state_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_other_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_amount_cells_not_read_as_a_number",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_names_the_word_list_does_not_mark_as_an_organization",
+   "ok": true
+  },
+  {
+   "id": "total:T02_contract_list_dcyf/fy2025/provider_payment_rows_on_those_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/distinct_descriptions_on_provider_payment_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Behavior Rehabilitation Services/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Behavior Rehabilitation Services/distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Behavior Rehabilitation Services/net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Behavior Rehabilitation Services/rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Child Placing Agency (CPA)/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Child Placing Agency (CPA)/distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Child Placing Agency (CPA)/net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Child Placing Agency (CPA)/rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Special CPA Group Receiving Care/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Special CPA Group Receiving Care/distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Special CPA Group Receiving Care/net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Special CPA Group Receiving Care/rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Emergent Placement Services/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Emergent Placement Services/distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Emergent Placement Services/net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Emergent Placement Services/rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/In-State Intensive Residential Child Specific/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/In-State Intensive Residential Child Specific/distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/In-State Intensive Residential Child Specific/net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/In-State Intensive Residential Child Specific/rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Out of State Intensive Residential Child Specific/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Out of State Intensive Residential Child Specific/distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Out of State Intensive Residential Child Specific/net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Out of State Intensive Residential Child Specific/rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Medically Fragile Youth Services/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Medically Fragile Youth Services/distinct_contractor_names",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Medically Fragile Youth Services/net_listed_cost_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/by_description/Medically Fragile Youth Services/rows_listed_at_zero",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/rows_in_the_seven",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/distinct_contractor_names_in_the_seven",
+   "ok": true
+  },
+  {
+   "id": "total:T02B_fy2024_placement_descriptions/amount_cells_not_read",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/sections_in_the_chapters_list",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/of_those_pinned",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/word_roster",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/word_directory",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/word_website_or_web_site",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/word_publish",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/sections_with_publish",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/s090_says_unlawful_unless_licensed",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/s130_secretary_may",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/s030_publish_is_about_minimum_requirements",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/s125_probationary_months",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/word_list",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/sections_with_list",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/s040_list_is_a_list_of_applicants",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/s325_listed_is_about_criteria",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/word_public",
+   "ok": true
+  },
+  {
+   "id": "total:T03_licensing_chapter/sections_with_public",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/first_year",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/last_year",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/rows_with_a_blank_count",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/county_values",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/reporter_types",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/statewide_under_18_last_year_screened_in_and_out_by_type",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/publisher_note_says_over_89000_children_in_intakes",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/publisher_note_says_46000_children_in_screened_in_intakes",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/sum_of_those_rows_screened_in",
+   "ok": true
+  },
+  {
+   "id": "total:T04_intakes_by_reporter_type/sum_of_those_rows_screened_out",
+   "ok": true
+  },
+  {
+   "id": "total:T05_children_in_out_of_home_care/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T05_children_in_out_of_home_care/first_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T05_children_in_out_of_home_care/last_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T05_children_in_out_of_home_care/last_three",
+   "ok": true
+  },
+  {
+   "id": "total:T06_name_only_matches/contact_page_names_after_simplifying",
+   "ok": true
+  },
+  {
+   "id": "total:T06_name_only_matches/fy2024_placement_contractor_names_after_simplifying",
+   "ok": true
+  },
+  {
+   "id": "total:T06_name_only_matches/names_on_both",
+   "ok": true
+  },
+  {
+   "id": "total:inputs/files_in_receipt",
+   "ok": true
+  },
+  {
+   "id": "total:inputs/files_not_matching_their_sha256",
+   "ok": true
+  },
+  {
+   "id": "total:inputs/receipt_sha256",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02H",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02I",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02J",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02K",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02L",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02M",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02N",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02O",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02P",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02Q",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07A",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 74.15.090",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 74.15.130(1)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 74.15.030(2)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 74.15.040",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:sections of chapter 74.15 RCW in the chapter's own list, all read",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:times 'roster', 'directory' or 'website' appear in those sections' own text",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:times 'publish' appears",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:times a word beginning 'list' appears",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:times 'public' appears",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:7",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:RCW 74.15.090",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:regions on the page",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:entries under the foster care headings",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:distinct agency names under those headings",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:entries under the adoption-only headings",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:distinct agency names on the whole page",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:entries marked (Tribal CPA)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:entries whose brackets hold the word Tribal",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:times a license number or a capacity is printed",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:fiscal year 2022: rows with a description, of rows",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:fiscal year 2023",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:fiscal year 2024",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:fiscal year 2025",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:rows with a statewide vendor number, any of the four years",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:Behavior Rehabilitation Services: rows, distinct contractor names, rows listed at $0",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:Child Placing Agency (CPA)",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:Special CPA Group Receiving Care",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:Emergent Placement Services",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:Medically Fragile Youth Services",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:In-State Intensive Residential Child Specific: rows, distinct contractor names, net listed amount in cents",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:Out of State Intensive Residential Child Specific",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:rows under the seven descriptions",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:distinct contractor names under them",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2022: rows, distinct contractor names, net listed amount in cents",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2023",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2024",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2025",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2025: federal, state and other amounts in cents",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2025: rows listed at $0",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2025: amount cells that are not a number",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:law:RCW 26.44.030",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:kinds of reporter in the file",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:years in the file",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:rows",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:rows with a blank count",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Educator: children in screened-in and screened-out intakes, statewide, under 18",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Medical Professional",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Mental Health Professional",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Law Enforcement/Corrections",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Social Service Professional",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Foster or Child Care Provider",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Parent /Guardian",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Other Relative/Friend/Neighbor",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:Other/Anonymous",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:fiscal year 2021",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:fiscal year 2022",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:fiscal year 2023",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:last fiscal year in the file",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:contact page names after simplifying",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:fiscal year 2024 placement contractor names after simplifying",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:names on both",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "findings:no_extra",
+   "ok": true
+  },
+  {
+   "id": "records:agencies",
+   "ok": true
+  },
+  {
+   "id": "records:placement_contractors",
+   "ok": true
+  },
+  {
+   "id": "records:sections",
+   "ok": true
+  },
+  {
+   "id": "records:kinds_of_reporter",
+   "ok": true
+  },
+  {
+   "id": "records:name_only_matches",
+   "ok": true
+  },
+  {
+   "id": "records:fiscal_years",
+   "ok": true
+  },
+  {
+   "id": "records:descriptions",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gaps:no_extra",
+   "ok": true
+  },
+  {
+   "id": "cover:public:title",
+   "ok": true
+  },
+  {
+   "id": "cover:public:pin_date",
+   "ok": true
+  },
+  {
+   "id": "cover:public:inputs_bytes_sha256",
+   "ok": true
+  },
+  {
+   "id": "cover:public:draft_nothing_sent",
+   "ok": true
+  },
+  {
+   "id": "cover:public:no_score_rank_or_cause",
+   "ok": true
+  },
+  {
+   "id": "cover:public:second_part",
+   "ok": true
+  },
+  {
+   "id": "cover:public:edition_named",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:title",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:pin_date",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:inputs_bytes_sha256",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:draft_nothing_sent",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:no_score_rank_or_cause",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:second_part",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:edition_named",
+   "ok": true
+  },
+  {
+   "id": "inputs:every_one_listed_with_bytes_and_sha256",
+   "ok": true
+  },
+  {
+   "id": "inputs:receipt_is_a_document",
+   "ok": true
+  },
+  {
+   "id": "inputs:files_on_disk_match_the_pinned_list",
+   "ok": true
+  },
+  {
+   "id": "key:is_the_bundle_s_key",
+   "ok": true
+  },
+  {
+   "id": "trap:X01",
+   "ok": true
+  },
+  {
+   "id": "trap:X02:names_tested",
+   "ok": true
+  },
+  {
+   "id": "trap:X02",
+   "ok": true
+  },
+  {
+   "id": "trap:X02:placement_names_only",
+   "ok": true
+  },
+  {
+   "id": "trap:X03:records",
+   "ok": true
+  },
+  {
+   "id": "trap:X03",
+   "ok": true
+  },
+  {
+   "id": "trap:X04",
+   "ok": true
+  },
+  {
+   "id": "trap:X05",
+   "ok": true
+  },
+  {
+   "id": "trap:X06",
+   "ok": true
+  },
+  {
+   "id": "trap:X07",
+   "ok": true
+  },
+  {
+   "id": "trap:X08",
+   "ok": true
+  },
+  {
+   "id": "trap:X09",
+   "ok": true
+  },
+  {
+   "id": "trap:X10",
+   "ok": true
+  },
+  {
+   "id": "trap:X11",
+   "ok": true
+  },
+  {
+   "id": "trap:X12",
+   "ok": true
+  },
+  {
+   "id": "trap:X13",
+   "ok": true
+  },
+  {
+   "id": "trap:X14",
+   "ok": true
+  },
+  {
+   "id": "trap:X15",
+   "ok": true
+  },
+  {
+   "id": "trap:X15:rows",
+   "ok": true
+  },
+  {
+   "id": "trap:X16",
+   "ok": true
+  },
+  {
+   "id": "trap:X17",
+   "ok": true
+  },
+  {
+   "id": "trap:X18",
+   "ok": true
+  },
+  {
+   "id": "trap:X18:totals",
+   "ok": true
+  },
+  {
+   "id": "rule:admin_reasons",
+   "ok": true
+  },
+  {
+   "id": "rule:names_rule_stated",
+   "ok": true
+  },
+  {
+   "id": "rule:contract_files_kept_out",
+   "ok": true
+  },
+  {
+   "id": "rule:no_contact_staff",
+   "ok": true
+  },
+  {
+   "id": "rule:reporter_rows_statewide_only",
+   "ok": true
+  }
+ ]
+}

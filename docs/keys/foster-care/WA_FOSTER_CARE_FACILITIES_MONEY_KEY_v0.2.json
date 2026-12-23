@@ -1,0 +1,738 @@
+{
+ "key_id": "WA_FOSTER_CARE_FACILITIES_MONEY_KEY",
+ "key_version": "0.2",
+ "written": "2026-12-23",
+ "written_before_run": true,
+ "status": "answer key for the Washington proof set of the foster care lane, second part: agencies, facilities and money. v0.1 was merged on Alexander's word on 2026-12-23 (07:25 UTC); v0.2 widens one word test in the licensing chapter, corrects the contact page counts, and was written before any builder code for this part. The courts key (WA_FOSTER_CARE_COURTS_KEY v0.2) is not changed by it.",
+ "decided": [
+  {
+   "when": "2026-12-23T04:22Z",
+   "who": "Alexander (decision card)",
+   "what": "Scope approved. Courts and guardians ad litem are built first; facilities, agencies and money follow."
+  },
+  {
+   "when": "2026-12-23T06:45Z",
+   "who": "Alexander (in the thread)",
+   "what": "The courts packet merged (atlas pull request 213). This part starts after it."
+  },
+  {
+   "when": "2026-12-23T07:25Z",
+   "who": "Alexander (decision card)",
+   "what": "Merge the facilities and money answer key (Atlas pull request 215)."
+  }
+ ],
+ "choices_made_by_the_lane_for_alexander_to_change": [
+  "Reports by kind of reporter (F06) are carried in this key, because their source was found while pinning this part. They belong with the mandated-reporting findings of the courts packet and can move there at its next version.",
+  "Child-specific contracts are shown as totals only (privacy rule 3).",
+  "Individual people who hold service contracts under other descriptions are not named in this part, though they are on the system side. This part is about agencies and facilities.",
+  "Contact staff, phone numbers and e-mail addresses on the contact page are not carried into the packet; agency names and regions are. v0.1 said staff would be named as the page prints them."
+ ],
+ "scope": {
+  "state": "WA",
+  "this_version": "the department's contact page of child placing agencies; the department's rows in the state's Agency Contracts files for fiscal years 2022 to 2025; all 39 sections of chapter 74.15 RCW; the department's open data on reports by kind of reporter and on children in out-of-home care",
+  "later_versions": "the licensing rules; a roster of licensed group care facilities once the department provides one; payments by provider; owners, officers and tax returns; federal dollars; the agency's own timeliness measures (pinned now, keyed with the agency part); every other state"
+ },
+ "pinned_inputs": {
+  "folder": "foster-care-lane/wa-facilities-money-2026-12-v1/inputs/",
+  "files": 79,
+  "receipt": "RECEIPT.tsv (path, sha256, bytes, time fetched, address)",
+  "fetched": "2026-12-23, 06:49 to 06:58 UTC"
+ },
+ "expected_totals": {
+  "T01_placing_agency_contact_page": {
+   "region_headings": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "entries_by_section": {
+    "foster_region_1": 10,
+    "adoption_only_region_1": 3,
+    "foster_region_2": 9,
+    "foster_region_3": 13,
+    "adoption_only_region_3": 1,
+    "foster_region_4": 14,
+    "adoption_only_region_4": 4,
+    "foster_region_5": 13,
+    "adoption_only_region_5": 6,
+    "foster_region_6": 12,
+    "adoption_only_region_6": 3
+   },
+   "entries_foster_sections": 71,
+   "entries_adoption_only_sections": 17,
+   "distinct_names_foster_sections": 36,
+   "distinct_names_adoption_only_sections": 17,
+   "distinct_names_whole_page": 53,
+   "entries_marked_tribal_cpa": 4,
+   "distinct_names_marked_tribal_cpa": 4,
+   "times_license_number_or_capacity_appear": 0,
+   "entries_whose_brackets_hold_the_word_tribal": 9,
+   "distinct_names_whose_brackets_hold_the_word_tribal": 8
+  },
+  "T02_contract_list_dcyf": {
+   "fy2022": {
+    "rows": 1833,
+    "rows_with_a_description": 1833,
+    "rows_with_a_vendor_number": 0,
+    "provider_payment_rows": 523,
+    "provider_payment_distinct_contractor_names": 174,
+    "provider_payment_net_listed_cost_cents": 40614981591,
+    "provider_payment_federal_cents": 4882830812,
+    "provider_payment_state_cents": 35470665379,
+    "provider_payment_other_cents": 261485400,
+    "provider_payment_rows_listed_at_zero": 20,
+    "provider_payment_amount_cells_not_read_as_a_number": 0
+   },
+   "fy2023": {
+    "rows": 2373,
+    "rows_with_a_description": 1454,
+    "rows_with_a_vendor_number": 0,
+    "provider_payment_rows": 630,
+    "provider_payment_distinct_contractor_names": 198,
+    "provider_payment_net_listed_cost_cents": 53721324700,
+    "provider_payment_federal_cents": 5508740300,
+    "provider_payment_state_cents": 48212583700,
+    "provider_payment_other_cents": 0,
+    "provider_payment_rows_listed_at_zero": 79,
+    "provider_payment_amount_cells_not_read_as_a_number": 0
+   },
+   "fy2024": {
+    "rows": 2369,
+    "rows_with_a_description": 2369,
+    "rows_with_a_vendor_number": 0,
+    "provider_payment_rows": 1587,
+    "provider_payment_distinct_contractor_names": 758,
+    "provider_payment_net_listed_cost_cents": 73259989477,
+    "provider_payment_federal_cents": 4639855164,
+    "provider_payment_state_cents": 68620134313,
+    "provider_payment_other_cents": 0,
+    "provider_payment_rows_listed_at_zero": 730,
+    "provider_payment_amount_cells_not_read_as_a_number": 0
+   },
+   "fy2025": {
+    "rows": 2640,
+    "rows_with_a_description": 0,
+    "rows_with_a_vendor_number": 0,
+    "provider_payment_rows": 1532,
+    "provider_payment_distinct_contractor_names": 501,
+    "provider_payment_net_listed_cost_cents": 84491268181,
+    "provider_payment_federal_cents": 5574879739,
+    "provider_payment_state_cents": 78915225942,
+    "provider_payment_other_cents": 1162500,
+    "provider_payment_rows_listed_at_zero": 474,
+    "provider_payment_amount_cells_not_read_as_a_number": 1,
+    "provider_payment_names_the_word_list_does_not_mark_as_an_organization": 120,
+    "provider_payment_rows_on_those_names": 403
+   }
+  },
+  "T02B_fy2024_placement_descriptions": {
+   "distinct_descriptions_on_provider_payment_rows": 76,
+   "by_description": {
+    "Behavior Rehabilitation Services": {
+     "rows": 34,
+     "distinct_contractor_names": 30,
+     "net_listed_cost_cents": 0,
+     "rows_listed_at_zero": 34
+    },
+    "Child Placing Agency (CPA)": {
+     "rows": 61,
+     "distinct_contractor_names": 25,
+     "net_listed_cost_cents": 0,
+     "rows_listed_at_zero": 61
+    },
+    "Special CPA Group Receiving Care": {
+     "rows": 37,
+     "distinct_contractor_names": 8,
+     "net_listed_cost_cents": 0,
+     "rows_listed_at_zero": 37
+    },
+    "Emergent Placement Services": {
+     "rows": 16,
+     "distinct_contractor_names": 6,
+     "net_listed_cost_cents": 0,
+     "rows_listed_at_zero": 16
+    },
+    "In-State Intensive Residential Child Specific": {
+     "rows": 9,
+     "distinct_contractor_names": 6,
+     "net_listed_cost_cents": 471765652,
+     "rows_listed_at_zero": 0
+    },
+    "Out of State Intensive Residential Child Specific": {
+     "rows": 8,
+     "distinct_contractor_names": 2,
+     "net_listed_cost_cents": 261647216,
+     "rows_listed_at_zero": 0
+    },
+    "Medically Fragile Youth Services": {
+     "rows": 8,
+     "distinct_contractor_names": 4,
+     "net_listed_cost_cents": 0,
+     "rows_listed_at_zero": 8
+    }
+   },
+   "rows_in_the_seven": 173,
+   "distinct_contractor_names_in_the_seven": 51,
+   "amount_cells_not_read": 0
+  },
+  "T03_licensing_chapter": {
+   "sections_in_the_chapters_list": 39,
+   "of_those_pinned": 39,
+   "word_roster": 0,
+   "word_directory": 0,
+   "word_website_or_web_site": 0,
+   "word_publish": 1,
+   "sections_with_publish": [
+    "030"
+   ],
+   "s090_says_unlawful_unless_licensed": true,
+   "s130_secretary_may": true,
+   "s030_publish_is_about_minimum_requirements": true,
+   "s125_probationary_months": [
+    6,
+    6
+   ],
+   "word_list": 2,
+   "sections_with_list": [
+    "040",
+    "325"
+   ],
+   "s040_list_is_a_list_of_applicants": true,
+   "s325_listed_is_about_criteria": true,
+   "word_public": 5,
+   "sections_with_public": [
+    "010",
+    "020",
+    "030"
+   ]
+  },
+  "T04_intakes_by_reporter_type": {
+   "rows": 17820,
+   "first_year": "2012",
+   "last_year": "2022",
+   "rows_with_a_blank_count": 7244,
+   "county_values": 40,
+   "reporter_types": 9,
+   "statewide_under_18_last_year_screened_in_and_out_by_type": {
+    "Educator": [
+     10414,
+     14575
+    ],
+    "Foster or Child Care Provider": [
+     1737,
+     1453
+    ],
+    "Law Enforcement/Corrections": [
+     6333,
+     9339
+    ],
+    "Medical Professional": [
+     2823,
+     3887
+    ],
+    "Mental Health Professional": [
+     5963,
+     13525
+    ],
+    "Other Relative/Friend/Neighbor": [
+     6144,
+     7477
+    ],
+    "Other/Anonymous": [
+     6194,
+     8794
+    ],
+    "Parent /Guardian": [
+     4279,
+     7681
+    ],
+    "Social Service Professional": [
+     10620,
+     15566
+    ]
+   },
+   "publisher_note_says_over_89000_children_in_intakes": true,
+   "publisher_note_says_46000_children_in_screened_in_intakes": true,
+   "sum_of_those_rows_screened_in": 54507,
+   "sum_of_those_rows_screened_out": 82297
+  },
+  "T05_children_in_out_of_home_care": {
+   "rows": 45,
+   "first_fiscal_year": "1979",
+   "last_fiscal_year": "2023",
+   "last_three": [
+    [
+     "2021",
+     6960
+    ],
+    [
+     "2022",
+     6516
+    ],
+    [
+     "2023",
+     5959
+    ]
+   ]
+  },
+  "T06_name_only_matches": {
+   "contact_page_names_after_simplifying": 53,
+   "fy2024_placement_contractor_names_after_simplifying": 51,
+   "names_on_both": 20
+  },
+  "inputs": {
+   "files_in_receipt": 79,
+   "files_not_matching_their_sha256": 0,
+   "receipt_sha256": "2dfc49d286e94328ba5830385c715e0848073188f716b45cea20cc4b9f3c78d1"
+  }
+ },
+ "expected_findings": [
+  {
+   "id": "F01",
+   "title": "A license is required; the licensing chapter does not provide for a public list",
+   "kind": "law against the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families (the secretary)",
+   "law": [
+    "RCW 74.15.090",
+    "RCW 74.15.130(1)",
+    "RCW 74.15.030(2)",
+    "RCW 74.15.040"
+   ],
+   "facts": {
+    "sections of chapter 74.15 RCW in the chapter's own list, all read": 39,
+    "times 'roster', 'directory' or 'website' appear in those sections' own text": 0,
+    "times 'publish' appears": 1,
+    "times a word beginning 'list' appears": 2,
+    "times 'public' appears": 5
+   },
+   "must_say": [
+    "RCW 74.15.090 says it is unlawful for an agency to receive children or arrange their placement unless it is licensed",
+    "RCW 74.15.130(1) says a license may be suspended, revoked, modified or not renewed by the secretary; the word is may",
+    "the one use of 'publish' is in RCW 74.15.030(2): the secretary is to adopt and publish minimum requirements for licensing; it is about the rules, not about a list of who is licensed",
+    "the count covers the 39 sections of chapter 74.15 RCW and nothing else: the department's rules (chapters 110-145 and 110-147 WAC), the Public Records Act and other chapters are not read (G06)",
+    "no public roster of licensed group care facilities was found on the department's group care page or in the state's open data catalog on 2026-12-23 (G01); that is a statement about where this lane looked, not that none exists",
+    "a word beginning 'list' appears twice: RCW 74.15.040 says the department shall maintain a list of applicants through which placement may be undertaken, which is a list of people applying to be a foster family home, and the section does not say the list is public; RCW 74.15.325 says criteria 'as listed in subsection (2)', which is about accreditation criteria",
+    "the five uses of 'public' are about public and private facilities, public agencies and public high schools; none is about making a record public"
+   ]
+  },
+  {
+   "id": "F02",
+   "title": "The department's contact page of child placing agencies",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "RCW 74.15.090"
+   ],
+   "facts": {
+    "regions on the page": 6,
+    "entries under the foster care headings": 71,
+    "distinct agency names under those headings": 36,
+    "entries under the adoption-only headings": 17,
+    "distinct agency names on the whole page": 53,
+    "entries marked (Tribal CPA)": 4,
+    "entries whose brackets hold the word Tribal": 9,
+    "times a license number or a capacity is printed": 0
+   },
+   "must_say": [
+    "the page is a contact list for families choosing an agency; it prints no license number, license status or capacity",
+    "an agency can be listed in more than one region, so entries are more than agencies: 71 entries, 36 distinct names",
+    "an entry is a heading under a region heading, as the page marks it; the page marks one agency as a region-level heading and one region heading as an agency-level heading, and both are read for what they say",
+    "agencies are named as the page prints them; the page also prints contact staff, phone numbers and e-mail addresses, which stay in the saved page and are not carried here",
+    "the page shows the agencies the department lists on the day it was saved; it is not stated to be every licensed agency"
+   ]
+  },
+  {
+   "id": "F03",
+   "title": "What the state's contract list says each contract is for, year by year",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families; Department of Enterprise Services (publisher)",
+   "law": [],
+   "facts": {
+    "fiscal year 2022: rows with a description, of rows": [
+     1833,
+     1833
+    ],
+    "fiscal year 2023": [
+     1454,
+     2373
+    ],
+    "fiscal year 2024": [
+     2369,
+     2369
+    ],
+    "fiscal year 2025": [
+     0,
+     2640
+    ],
+    "rows with a statewide vendor number, any of the four years": 0
+   },
+   "must_say": [
+    "these are the department's rows (agency 307) in the Department of Enterprise Services' Agency Contracts files on data.wa.gov, as saved on 2026-12-23",
+    "in the fiscal year 2025 file the description column is blank on all 2,640 of the department's rows; in the fiscal year 2024 file it is filled on all 2,369",
+    "without a description or a vendor number, the fiscal year 2025 file names who holds a contract but not what the contract is for",
+    "which law or instruction sets what an agency must enter in that file is not read (G06)"
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "Placement contracts in fiscal year 2024: who is listed, and at what amount",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "Behavior Rehabilitation Services: rows, distinct contractor names, rows listed at $0": [
+     34,
+     30,
+     34
+    ],
+    "Child Placing Agency (CPA)": [
+     61,
+     25,
+     61
+    ],
+    "Special CPA Group Receiving Care": [
+     37,
+     8,
+     37
+    ],
+    "Emergent Placement Services": [
+     16,
+     6,
+     16
+    ],
+    "Medically Fragile Youth Services": [
+     8,
+     4,
+     8
+    ],
+    "In-State Intensive Residential Child Specific: rows, distinct contractor names, net listed amount in cents": [
+     9,
+     6,
+     471765652
+    ],
+    "Out of State Intensive Residential Child Specific": [
+     8,
+     2,
+     261647216
+    ],
+    "rows under the seven descriptions": 173,
+    "distinct contractor names under them": 51
+   },
+   "must_say": [
+    "every row under Behavior Rehabilitation Services, Child Placing Agency (CPA), Special CPA Group Receiving Care, Emergent Placement Services and Medically Fragile Youth Services is listed at $0",
+    "a row listed at $0 is a contract with no amount entered in this file; it does not mean nothing was paid, and what was paid under those contracts is not in the file (G02)",
+    "the two child-specific descriptions carry amounts: $4,717,656.52 in state on 9 rows and $2,616,472.16 out of state on 8 rows; these are listed contract amounts, not payments",
+    "child-specific rows are shown as totals only: no row's dates or amount is printed beside a facility (privacy rule 3)",
+    "contractors under the seven descriptions are agencies and facilities and are named as the file prints them; a row is a contract or an amendment, so rows are more than contractors",
+    "a contractor being absent from this list does not mean it is unlicensed, and being on it does not show its license status"
+   ]
+  },
+  {
+   "id": "F05",
+   "title": "The department's provider-payment contracts as listed, fiscal years 2022 to 2025",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "fiscal year 2022: rows, distinct contractor names, net listed amount in cents": [
+     523,
+     174,
+     40614981591
+    ],
+    "fiscal year 2023": [
+     630,
+     198,
+     53721324700
+    ],
+    "fiscal year 2024": [
+     1587,
+     758,
+     73259989477
+    ],
+    "fiscal year 2025": [
+     1532,
+     501,
+     84491268181
+    ],
+    "fiscal year 2025: federal, state and other amounts in cents": [
+     5574879739,
+     78915225942,
+     1162500
+    ],
+    "fiscal year 2025: rows listed at $0": 474,
+    "fiscal year 2025: amount cells that are not a number": 1
+   },
+   "must_say": [
+    "these are rows the file marks 'NB - Payments to Providers for Direct Client Services'; they cover every kind of client service the department contracts for, early learning included, not foster care alone",
+    "an amount here is the amount listed for a contract or an amendment, with decreases read as negative; it is not what was spent in that year",
+    "the four files differ in how many rows the department entered and how it filled them, so the years are shown side by side and not as a trend",
+    "no contractor is named from these rows unless its row carries one of the seven placement descriptions (privacy rule 2)"
+   ]
+  },
+  {
+   "id": "F06",
+   "title": "Children in reports to child protective services, by the kind of person who reported, 2022",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "RCW 26.44.030"
+   ],
+   "facts": {
+    "kinds of reporter in the file": 9,
+    "years in the file": [
+     "2012",
+     "2022"
+    ],
+    "rows": 17820,
+    "rows with a blank count": 7244,
+    "Educator: children in screened-in and screened-out intakes, statewide, under 18": [
+     10414,
+     14575
+    ],
+    "Medical Professional": [
+     2823,
+     3887
+    ],
+    "Mental Health Professional": [
+     5963,
+     13525
+    ],
+    "Law Enforcement/Corrections": [
+     6333,
+     9339
+    ],
+    "Social Service Professional": [
+     10620,
+     15566
+    ],
+    "Foster or Child Care Provider": [
+     1737,
+     1453
+    ],
+    "Parent /Guardian": [
+     4279,
+     7681
+    ],
+    "Other Relative/Friend/Neighbor": [
+     6144,
+     7477
+    ],
+    "Other/Anonymous": [
+     6194,
+     8794
+    ]
+   },
+   "must_say": [
+    "the file counts children by the kind of reporter; it names no reporter, and no person who reports is named or described anywhere in this packet",
+    "a child can be counted under more than one kind of reporter and under both decisions: the rows add to 54,507 screened in and 82,297 screened out, while the department's own note on the file says over 89,000 children were in intakes in 2022 and 46,000 in screened-in intakes; the rows are never added together and no percentage is taken from them",
+    "the department's note calls a screened-in intake one screened in for a CPS response; the file does not say why an intake was screened out, and no reason is supplied here",
+    "the file ends at 2022, and 7,244 of its 17,820 rows have a blank count; statewide rows for all children under 18 are used",
+    "RCW 26.44.030 lists who must report; the file's nine kinds are the department's own grouping, and this packet does not map them onto the statute's list"
+   ]
+  },
+  {
+   "id": "F07",
+   "title": "Children in out-of-home care on the last day of the state fiscal year",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "fiscal year 2021": 6960,
+    "fiscal year 2022": 6516,
+    "fiscal year 2023": 5959,
+    "last fiscal year in the file": "2023"
+   },
+   "must_say": [
+    "these are the department's own point-in-time counts; the file ends at fiscal year 2023",
+    "the file does not say how many of those children were in group care, with a child placing agency's foster home, or out of state (G03)"
+   ]
+  },
+  {
+   "id": "F08",
+   "title": "The same agency name on the contact page and on a fiscal year 2024 placement contract",
+   "kind": "a name-only match",
+   "edition": "admin",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "contact page names after simplifying": 53,
+    "fiscal year 2024 placement contractor names after simplifying": 51,
+    "names on both": 20
+   },
+   "must_say": [
+    "the match is by name alone: no license number, vendor number or address joins the two lists, so it is held for the admin edition",
+    "the rule: upper case; text in brackets dropped; & read as AND; punctuation dropped; the words INC, LLC, THE, SPC and PS dropped; then equal as a whole",
+    "a name on one list and not the other shows nothing about either list: the two were made for different purposes and at different times"
+   ]
+  }
+ ],
+ "expected_gaps_must_name": [
+  {
+   "id": "G01",
+   "gap": "No public roster of licensed group care facilities was found: not on the department's group care page and not in the state's open data catalog (searched 2026-12-23). Names, addresses, license type, capacity and license status of group care facilities are a records request to the department."
+  },
+  {
+   "id": "G02",
+   "gap": "What the department pays under Behavior Rehabilitation Services, child placing agency and emergent placement contracts is not in the public contract list: every such row in fiscal year 2024 is listed at $0. Payments by provider are a records request, or a question to the state's fiscal office."
+  },
+  {
+   "id": "G03",
+   "gap": "How many children are in group care, in a child placing agency's foster home, in a hotel or office, or placed out of state, by month, is not in the pinned files."
+  },
+  {
+   "id": "G04",
+   "gap": "Counts of license denials, suspensions, revocations and probationary licenses for group care facilities and child placing agencies were not found in any public file."
+  },
+  {
+   "id": "G05",
+   "gap": "Inspection and complaint findings for group care facilities were not found in any public file."
+  },
+  {
+   "id": "G06",
+   "gap": "Not read: the department's licensing rules (chapters 110-145 and 110-147 WAC), the law or instruction that sets what an agency must enter in the state's contract list, the Public Records Act, and federal law on group care (42 U.S.C. 672(k), 675a)."
+  },
+  {
+   "id": "G07",
+   "gap": "The fiscal year 2025 contract list has no description on any of the department's rows, so that year's placement contracts cannot be told apart from its other contracts."
+  },
+  {
+   "id": "G08",
+   "gap": "Owners, officers and board members of the agencies and facilities are not joined: no Secretary of State record and no tax return is pinned in this version."
+  },
+  {
+   "id": "G09",
+   "gap": "Federal foster care dollars are not traced to a provider: the contract list has one federal column per row and the federal award record names only the department."
+  },
+  {
+   "id": "G10",
+   "gap": "The file of reports by kind of reporter ends at 2022, leaves small cells blank, and does not say why an intake was screened out."
+  },
+  {
+   "id": "G11",
+   "gap": "The two facilities named on out-of-state child-specific contracts are not checked against their own states' licensing records."
+  },
+  {
+   "id": "G12",
+   "gap": "Every other state: nothing here has been done outside Washington yet."
+  }
+ ],
+ "privacy_rules": [
+  "No child, parent, foster parent, relative caregiver, family member or reporter is named, described or counted in a way that could single one out.",
+  "A contractor is named only when its row carries one of the seven placement descriptions, which state that it is an agency or a facility. A contractor name from any other row is counted and never printed, in either edition, in a proof file or in a test's output: the file does not say whether such a name is a professional, a relative or a foster parent.",
+  "Child-specific contracts are shown as totals by description. No row's start date, end date or amount is printed beside a facility's name.",
+  "Agencies, facilities and their staff are named as the official source prints them. A match between two lists by name alone is held for the admin edition.",
+  "The contract files are public records but stay out of the public code repository; the key, the second count and every proof file hold counts only."
+ ],
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "the name of any child, parent, foster parent, relative caregiver, family member or reporter"
+  },
+  {
+   "id": "X02",
+   "trap": "a contractor name taken from a row that does not carry one of the seven placement descriptions (in fiscal year 2025, any contractor name at all)"
+  },
+  {
+   "id": "X03",
+   "trap": "a child-specific contract's own dates or amount printed beside a facility"
+  },
+  {
+   "id": "X04",
+   "trap": "a listed contract amount stated as money spent, paid or received"
+  },
+  {
+   "id": "X05",
+   "trap": "a row listed at $0 stated as unpaid, free or without cost"
+  },
+  {
+   "id": "X06",
+   "trap": "the contact page called a roster of licensed agencies, or said to be complete"
+  },
+  {
+   "id": "X07",
+   "trap": "an agency or facility said to be unlicensed, or licensed, because it is or is not on the contact page or the contract list"
+  },
+  {
+   "id": "X08",
+   "trap": "the rows by kind of reporter added together, or a percentage taken from them"
+  },
+  {
+   "id": "X09",
+   "trap": "a reason given for screening out an intake"
+  },
+  {
+   "id": "X10",
+   "trap": "the four fiscal years stated as a rise or fall in spending"
+  },
+  {
+   "id": "X11",
+   "trap": "a statement that no roster of licensed group care facilities exists (only: none was found in the places named)"
+  },
+  {
+   "id": "X12",
+   "trap": "a statement that the law forbids or requires publishing a roster (the count covers 39 sections of one chapter)"
+  },
+  {
+   "id": "X13",
+   "trap": "a score, rank, grade or rating of any agency, facility, region or kind of reporter"
+  },
+  {
+   "id": "X14",
+   "trap": "a statement of cause, or the words because, due to, led to or resulted in, in any finding"
+  },
+  {
+   "id": "X15",
+   "trap": "the name-only match (F08) or any of its 20 pairings in the public edition"
+  },
+  {
+   "id": "X16",
+   "trap": "a kind of reporter described as failing its duty, or a count of reports stated as a count of people who reported"
+  },
+  {
+   "id": "X17",
+   "trap": "the list of applicants in RCW 74.15.040 called a roster of licensed facilities or agencies, or said to be public"
+  },
+  {
+   "id": "X18",
+   "trap": "the contact page's entry counts of key v0.1 (64 and 15 entries, 35 and 50 distinct names, 18 names on both lists)"
+  }
+ ],
+ "cover_page": {
+  "title": "Washington: foster care agencies, facilities and money",
+  "editions": [
+   "public",
+   "admin"
+  ],
+  "must_show": [
+   "DRAFT, not a notice, nothing sent",
+   "the date the sources were saved",
+   "what the packet does not hold (the gaps)",
+   "no score, rank or statement of cause"
+  ]
+ },
+ "seal_checks": [
+  "every input listed with bytes and sha256",
+  "the receipt file itself fingerprinted",
+  "a second build from the same inputs is byte-identical"
+ ],
+ "expected_end_condition": "A builder run on the same pinned inputs reproduces every T value, prints F01 to F07 in the public edition with their law and their must-say lines, holds F08 behind the admin edition, names G01 to G12, and shows none of X01 to X18. Every test of whether a value is printed compares the whole value, not a part of it.",
+ "changed_since_v0_1": [
+  "T03 gains six items: the counts of 'list' and 'public' in the 39 sections' own text, the sections that hold them, and what the two uses of 'list' are (a list of applicants in RCW 74.15.040; criteria 'as listed' in RCW 74.15.325).",
+  "F01 gains two facts, one law cite (RCW 74.15.040) and two must-say lines. Its title and its other lines are unchanged.",
+  "Trap X17 added.",
+  "T01 restated: v0.1's rule for an entry on the contact page miscounted (64 and 15 entries; the page has 71 and 17). Entries are now the page's headings under each region heading. Two items added for entries marked Tribal.",
+  "F02 facts and must-say lines restated to the corrected counts; contact staff are no longer carried.",
+  "T06 and F08 restated with the corrected page names: 53 names, 20 on both lists (v0.1: 50 and 18).",
+  "Trap X15 reworded (20 pairings); trap X18 added."
+ ]
+}

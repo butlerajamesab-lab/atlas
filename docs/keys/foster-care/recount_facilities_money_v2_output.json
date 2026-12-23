@@ -1,0 +1,269 @@
+{
+ "T01_placing_agency_contact_page": {
+  "region_headings": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "entries_by_section": {
+   "foster_region_1": 10,
+   "adoption_only_region_1": 3,
+   "foster_region_2": 9,
+   "foster_region_3": 13,
+   "adoption_only_region_3": 1,
+   "foster_region_4": 14,
+   "adoption_only_region_4": 4,
+   "foster_region_5": 13,
+   "adoption_only_region_5": 6,
+   "foster_region_6": 12,
+   "adoption_only_region_6": 3
+  },
+  "entries_foster_sections": 71,
+  "entries_adoption_only_sections": 17,
+  "distinct_names_foster_sections": 36,
+  "distinct_names_adoption_only_sections": 17,
+  "distinct_names_whole_page": 53,
+  "entries_marked_tribal_cpa": 4,
+  "distinct_names_marked_tribal_cpa": 4,
+  "entries_whose_brackets_hold_the_word_tribal": 9,
+  "distinct_names_whose_brackets_hold_the_word_tribal": 8,
+  "times_license_number_or_capacity_appear": 0
+ },
+ "T02_contract_list_dcyf": {
+  "fy2022": {
+   "rows": 1833,
+   "rows_with_a_description": 1833,
+   "rows_with_a_vendor_number": 0,
+   "rows_with_a_cost_explanation": 1,
+   "provider_payment_rows": 523,
+   "provider_payment_distinct_contractor_names": 174,
+   "provider_payment_names_the_word_list_does_not_mark_as_an_organization": 38,
+   "provider_payment_rows_on_those_names": 94,
+   "provider_payment_net_listed_cost_cents": 40614981591,
+   "provider_payment_federal_cents": 4882830812,
+   "provider_payment_state_cents": 35470665379,
+   "provider_payment_other_cents": 261485400,
+   "provider_payment_rows_listed_at_zero": 20,
+   "provider_payment_amount_cells_not_read_as_a_number": 0
+  },
+  "fy2023": {
+   "rows": 2373,
+   "rows_with_a_description": 1454,
+   "rows_with_a_vendor_number": 0,
+   "rows_with_a_cost_explanation": 0,
+   "provider_payment_rows": 630,
+   "provider_payment_distinct_contractor_names": 198,
+   "provider_payment_names_the_word_list_does_not_mark_as_an_organization": 40,
+   "provider_payment_rows_on_those_names": 103,
+   "provider_payment_net_listed_cost_cents": 53721324700,
+   "provider_payment_federal_cents": 5508740300,
+   "provider_payment_state_cents": 48212583700,
+   "provider_payment_other_cents": 0,
+   "provider_payment_rows_listed_at_zero": 79,
+   "provider_payment_amount_cells_not_read_as_a_number": 0
+  },
+  "fy2024": {
+   "rows": 2369,
+   "rows_with_a_description": 2369,
+   "rows_with_a_vendor_number": 0,
+   "rows_with_a_cost_explanation": 0,
+   "provider_payment_rows": 1587,
+   "provider_payment_distinct_contractor_names": 758,
+   "provider_payment_names_the_word_list_does_not_mark_as_an_organization": 141,
+   "provider_payment_rows_on_those_names": 363,
+   "provider_payment_net_listed_cost_cents": 73259989477,
+   "provider_payment_federal_cents": 4639855164,
+   "provider_payment_state_cents": 68620134313,
+   "provider_payment_other_cents": 0,
+   "provider_payment_rows_listed_at_zero": 730,
+   "provider_payment_amount_cells_not_read_as_a_number": 0
+  },
+  "fy2025": {
+   "rows": 2640,
+   "rows_with_a_description": 0,
+   "rows_with_a_vendor_number": 0,
+   "rows_with_a_cost_explanation": 0,
+   "provider_payment_rows": 1532,
+   "provider_payment_distinct_contractor_names": 501,
+   "provider_payment_names_the_word_list_does_not_mark_as_an_organization": 120,
+   "provider_payment_rows_on_those_names": 403,
+   "provider_payment_net_listed_cost_cents": 84491268181,
+   "provider_payment_federal_cents": 5574879739,
+   "provider_payment_state_cents": 78915225942,
+   "provider_payment_other_cents": 1162500,
+   "provider_payment_rows_listed_at_zero": 474,
+   "provider_payment_amount_cells_not_read_as_a_number": 1
+  }
+ },
+ "T02B_fy2024_placement_descriptions": {
+  "distinct_descriptions_on_provider_payment_rows": 76,
+  "by_description": {
+   "Behavior Rehabilitation Services": {
+    "rows": 34,
+    "distinct_contractor_names": 30,
+    "names_the_word_list_does_not_mark_as_an_organization": 6,
+    "net_listed_cost_cents": 0,
+    "rows_listed_at_zero": 34
+   },
+   "Child Placing Agency (CPA)": {
+    "rows": 61,
+    "distinct_contractor_names": 25,
+    "names_the_word_list_does_not_mark_as_an_organization": 7,
+    "net_listed_cost_cents": 0,
+    "rows_listed_at_zero": 61
+   },
+   "Special CPA Group Receiving Care": {
+    "rows": 37,
+    "distinct_contractor_names": 8,
+    "names_the_word_list_does_not_mark_as_an_organization": 4,
+    "net_listed_cost_cents": 0,
+    "rows_listed_at_zero": 37
+   },
+   "Emergent Placement Services": {
+    "rows": 16,
+    "distinct_contractor_names": 6,
+    "names_the_word_list_does_not_mark_as_an_organization": 2,
+    "net_listed_cost_cents": 0,
+    "rows_listed_at_zero": 16
+   },
+   "In-State Intensive Residential Child Specific": {
+    "rows": 9,
+    "distinct_contractor_names": 6,
+    "names_the_word_list_does_not_mark_as_an_organization": 1,
+    "net_listed_cost_cents": 471765652,
+    "rows_listed_at_zero": 0
+   },
+   "Out of State Intensive Residential Child Specific": {
+    "rows": 8,
+    "distinct_contractor_names": 2,
+    "names_the_word_list_does_not_mark_as_an_organization": 0,
+    "net_listed_cost_cents": 261647216,
+    "rows_listed_at_zero": 0
+   },
+   "Medically Fragile Youth Services": {
+    "rows": 8,
+    "distinct_contractor_names": 4,
+    "names_the_word_list_does_not_mark_as_an_organization": 1,
+    "net_listed_cost_cents": 0,
+    "rows_listed_at_zero": 8
+   }
+  },
+  "rows_in_the_seven": 173,
+  "distinct_contractor_names_in_the_seven": 51,
+  "amount_cells_not_read": 0
+ },
+ "T06_name_only_matches": {
+  "contact_page_names_after_simplifying": 53,
+  "fy2024_placement_contractor_names_after_simplifying": 51,
+  "names_on_both": 20,
+  "rule": "upper case; text in brackets dropped; & read as AND; punctuation dropped; the words INC, LLC, THE, SPC and PS dropped; then equal as a whole"
+ },
+ "T03_licensing_chapter": {
+  "sections_in_the_chapters_list": 39,
+  "of_those_pinned": 39,
+  "word_roster": 0,
+  "word_directory": 0,
+  "word_website_or_web_site": 0,
+  "word_publish": 1,
+  "sections_with_publish": [
+   "030"
+  ],
+  "s090_says_unlawful_unless_licensed": true,
+  "s130_secretary_may": true,
+  "s030_publish_is_about_minimum_requirements": true,
+  "s125_probationary_months": [
+   6,
+   6
+  ],
+  "word_list": 2,
+  "sections_with_list": [
+   "040",
+   "325"
+  ],
+  "s040_list_is_a_list_of_applicants": true,
+  "s325_listed_is_about_criteria": true,
+  "word_public": 5,
+  "sections_with_public": [
+   "010",
+   "020",
+   "030"
+  ]
+ },
+ "T04_intakes_by_reporter_type": {
+  "rows": 17820,
+  "first_year": "2012",
+  "last_year": "2022",
+  "rows_with_a_blank_count": 7244,
+  "county_values": 40,
+  "reporter_types": 9,
+  "statewide_under_18_last_year_screened_in_and_out_by_type": {
+   "Educator": [
+    10414,
+    14575
+   ],
+   "Foster or Child Care Provider": [
+    1737,
+    1453
+   ],
+   "Law Enforcement/Corrections": [
+    6333,
+    9339
+   ],
+   "Medical Professional": [
+    2823,
+    3887
+   ],
+   "Mental Health Professional": [
+    5963,
+    13525
+   ],
+   "Other Relative/Friend/Neighbor": [
+    6144,
+    7477
+   ],
+   "Other/Anonymous": [
+    6194,
+    8794
+   ],
+   "Parent /Guardian": [
+    4279,
+    7681
+   ],
+   "Social Service Professional": [
+    10620,
+    15566
+   ]
+  },
+  "publisher_note_says_over_89000_children_in_intakes": true,
+  "publisher_note_says_46000_children_in_screened_in_intakes": true,
+  "sum_of_those_rows_screened_in": 54507,
+  "sum_of_those_rows_screened_out": 82297
+ },
+ "T05_children_in_out_of_home_care": {
+  "rows": 45,
+  "first_fiscal_year": "1979",
+  "last_fiscal_year": "2023",
+  "last_three": [
+   [
+    "2021",
+    6960
+   ],
+   [
+    "2022",
+    6516
+   ],
+   [
+    "2023",
+    5959
+   ]
+  ]
+ },
+ "inputs": {
+  "files_in_receipt": 79,
+  "files_not_matching_their_sha256": 0,
+  "receipt_sha256": "2dfc49d286e94328ba5830385c715e0848073188f716b45cea20cc4b9f3c78d1"
+ }
+}
