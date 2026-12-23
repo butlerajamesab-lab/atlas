@@ -1,0 +1,434 @@
+{
+ "checks": {
+  "T04_letters_run_a_to_j": true,
+  "T05_GALR_7_letters_run_a_to_j": true,
+  "T06_receipt_matches_files": true,
+  "T08_second_read_nothing_missing": true,
+  "T09_every_row_has_a_phone_in_both_reads": true,
+  "T09_every_row_has_an_email_in_the_saved_reading": true,
+  "T09_menu_agrees_with_page_structure": true,
+  "T09_page_structure_read_agrees_with_saved_reading": true,
+  "T11_page_structure_agrees_with_saved_reading": true,
+  "T11_word_counts_agree_with_second_read": true,
+  "whatcom_readings_match_receipt": true
+ },
+ "inputs": {
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.100.htm": {
+   "bytes": 17932,
+   "sha256": "198d78b16c300480d18d6e2a1308d0b5ad5739427225dc955af21e3322fb99a0"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.102.htm": {
+   "bytes": 4450,
+   "sha256": "a01c288246aadb16a0c16726a250e74d185f8728c61cad7548b55117cd5be22b"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.105.htm": {
+   "bytes": 6935,
+   "sha256": "c8846267dcc49799b4f5499ef9e057e9c124a54e90ebd96099f56a43982f0264"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.107.htm": {
+   "bytes": 1716,
+   "sha256": "3c50a6743947ee3829bba9af1ef805d1fcdaf07d5e09333d3604a55add4d964b"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.108.htm": {
+   "bytes": 1352,
+   "sha256": "0bdac91fc5d84b48244dbc2d6b71bb866096a7017cf6232c6f85b55e3a08171d"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_2.56.030.htm": {
+   "bytes": 17411,
+   "sha256": "99a248acb89512f057e000c6fef22d75cabe96c98885d2e5fb817e109d0a7ff3"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_26.12.175.htm": {
+   "bytes": 10598,
+   "sha256": "a8e7287f111bd95fd6ffbc2619a51e996fe7a964c191ecd4670c76bb1987b07d"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_26.12.177.htm": {
+   "bytes": 6233,
+   "sha256": "d2f96a744eaa535156c499ce829d805ff5bdad733c13378543f79dbf7d89ba59"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_26.12.183.htm": {
+   "bytes": 1612,
+   "sha256": "b7a59ef8a601189a0687d135dda9b5d5b312aec8f235f1be063644fd04c8bb10"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/rules/GALR_1.pdf": {
+   "bytes": 111703,
+   "sha256": "6d55be63056cdf656f0827dc7041ebc9c440311ca1bf48c3c3857082c8e2797c"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/rules/GALR_7.pdf": {
+   "bytes": 90688,
+   "sha256": "263b306c544a8780c7c2754032bbe38d696a0dfae75ed111576babfe9fec2887"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/RECEIPT-read-in-browser.tsv": {
+   "bytes": 4342,
+   "sha256": "d87eb43351e661d4129ef1ea824b84a71d49a684f2e0a7d74cbaf9e31941975d"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/4432_Title-26-GAL-Registry-Family-Law.txt": {
+   "bytes": 1509,
+   "sha256": "792881e365fdd7c4ecb5a9fd35e37a200143135c4ff36504571d8553d3cfd15a"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/455_Guardian-Ad-Litem-GAL.txt": {
+   "bytes": 3699,
+   "sha256": "a9db0e0bfcab7dfe6e68ff6ccebd44c9066694da6b3a91d8bf85b1dfecff5309"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/456_GAL-Training.txt": {
+   "bytes": 1243,
+   "sha256": "1185a9345f26ee8c295adbf4fb399ef9e024bade25f390c60e8c477d59646e94"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/460_Complaint-Procedure.txt": {
+   "bytes": 4544,
+   "sha256": "2450e766e4d6d7bee882af35cd3df3be4076d7eb37a95ebf163d59c604c9a842"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/RECEIPT.tsv": {
+   "bytes": 1594,
+   "sha256": "117f1d8840909073d2969437ae9e64f998021c4e0fc8e02fbe68198319102702"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_home.html": {
+   "bytes": 12460,
+   "sha256": "fc27aa274124a58ebb3a7818d0ab230379a0fc18de57249668de28443b9d00e2"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_2621.html": {
+   "bytes": 12308,
+   "sha256": "163622830b10204b8f539377740a9ac07200f1766c6f3a63aeb2b6aa9dfbf694"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_2622.html": {
+   "bytes": 15575,
+   "sha256": "40d5cfbb926080a6281ca4a9593945c7e17b6cf5ff970d17ce62e2dc61b9d1fb"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_314.html": {
+   "bytes": 14850,
+   "sha256": "e9d0beb1eccb4648a356f73eac27a4e325f9b72ecec30f6801f0b47687101efe"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_316.html": {
+   "bytes": 14763,
+   "sha256": "4871d9d8e4b5c1b67a83d57006e7d9e040689cbfdd2c40ec2c8b1f5949627a84"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_317.html": {
+   "bytes": 15114,
+   "sha256": "5ec008b83415116b5fb0f26415bfff6421a6f6c66db1d155090f297935555ea6"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_319.html": {
+   "bytes": 13147,
+   "sha256": "0e2674e724d287b015cd635395ab3acce90d3d94defdcc838644a5538b5029b2"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/second-read-2026-12-23.json": {
+   "bytes": 3496,
+   "sha256": "e28f8c80dee21b4219e329d576da0c996b8a70755621b11d69e4634ad76c4b33"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/structure-read-2026-12-23.json": {
+   "bytes": 2540,
+   "sha256": "6f2ad840be6604ef526dbeeafd493e58ae84b43ef96fb336b8c9c42ddde4f640"
+  }
+ },
+ "recount": "gal_key_recount_v1",
+ "values": {
+  "T01_two_case_types": {
+   "dependency_RCW_13.34.100": {
+    "may_appoint_a_guardian_ad_litem": 0,
+    "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 1,
+    "requirement_may_be_deemed_satisfied_by_an_independent_attorney": 1,
+    "shall_appoint_a_guardian_ad_litem": 1,
+    "shall_immediately_appoint_the_person_recommended_by_the_program": 1,
+    "unless_good_cause": 1
+   },
+   "family_law_RCW_26.12.175": {
+    "may_appoint_a_guardian_ad_litem": 2,
+    "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 0,
+    "requirement_may_be_deemed_satisfied_by_an_independent_attorney": 0,
+    "shall_appoint_a_guardian_ad_litem": 0,
+    "shall_immediately_appoint_the_person_recommended_by_the_program": 1,
+    "unless_good_cause": 0
+   }
+  },
+  "T02_registry_rule": {
+   "dependency_RCW_13.34.102": {
+    "child_support_subregistry": false,
+    "judicial_days_to_move_for_substitution": 3,
+    "judicial_days_to_strike": 3,
+    "list_of_three_given_with_background_record_and_hourly_rate": true,
+    "list_of_three_over_100000_population": true,
+    "removal_wording": "misrepresents his or her qualifications pursuant to a grievance procedure established by the court",
+    "rotation_does_not_apply_to_casa_programs": true,
+    "rotational_registry_system": true,
+    "shall_remove_for_misrepresented_qualifications": true,
+    "substitution_grounds": [
+     "lacks the necessary expertise for the proceeding",
+     "charges an hourly rate higher than what is reasonable for the particular proceeding",
+     "has a conflict of interest"
+    ]
+   },
+   "family_law_RCW_26.12.177": {
+    "child_support_subregistry": true,
+    "judicial_days_to_move_for_substitution": 3,
+    "judicial_days_to_strike": 3,
+    "list_of_three_given_with_background_record_and_hourly_rate": true,
+    "list_of_three_over_100000_population": true,
+    "removal_wording": "has been found to have misrepresented his or her qualifications",
+    "rotation_does_not_apply_to_casa_programs": true,
+    "rotational_registry_system": true,
+    "shall_remove_for_misrepresented_qualifications": true,
+    "substitution_grounds": [
+     "is inappropriate or unqualified",
+     "charges an hourly rate higher than what is reasonable for the particular proceeding",
+     "has a conflict of interest"
+    ]
+   }
+  },
+  "T03_who_pays": {
+   "court_sets_hourly_rate_and_maximum": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   },
+   "covers_an_investigator": {
+    "RCW_13.34.108": false,
+    "RCW_26.12.183": true
+   },
+   "dependency_sections_read": [
+    "RCW_13.34.100",
+    "RCW_13.34.102",
+    "RCW_13.34.105",
+    "RCW_13.34.107",
+    "RCW_13.34.108"
+   ],
+   "dependency_word_counts": {
+    "ability to pay": 0,
+    "county shall bear": 0,
+    "indigent": 0,
+    "shall pay": 0
+   },
+   "except_as_provided_by_local_court_rule": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   },
+   "family_law_RCW_26.12.175": {
+    "county_if_both_parents_indigent": true,
+    "court_may_order_either_or_both_parents": true,
+    "monthly_itemized_accounting": true,
+    "parents_according_to_ability_to_pay": true,
+    "subject_to_appropriation": true,
+    "word_only_in_subsection_1_d": 0,
+    "words_local_court_rule_in_the_section": 0
+   },
+   "maximum_is_the_amount_chargeable_without_additional_court_review_and_approval": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   },
+   "opens_with_an_exception_for_the_subregistry": {
+    "RCW_13.34.108": false,
+    "RCW_26.12.183": true
+   },
+   "rates_set_in_the_order_of_appointment_or_earliest_date_and_before_billing": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   }
+  },
+  "T04_background_record": {
+   "guardian_outside_a_program_provides_the_record_to_the_court": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "home_address_and_home_telephone_left_out": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "item_g_court_and_cause_number_of_a_removal_for_cause": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "lettered_items": {
+    "RCW_13.34.100": 10,
+    "RCW_26.12.175": 10
+   },
+   "must_list_number_of_appointments_and_counties": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "program_shall_maintain_the_record": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "volunteer_may_use_maiden_name_or_pseudonym": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "words_for_an_official_number": {
+    "RCW_13.34.100": {
+     "bar number": 0,
+     "cause number": 1,
+     "identification number": 0,
+     "license": 0
+    },
+    "RCW_26.12.175": {
+     "bar number": 0,
+     "cause number": 1,
+     "identification number": 0,
+     "license": 0
+    }
+   }
+  },
+  "T05_statewide_grievance_rule": {
+   "GALR_1_also_reaches_RCW_4.08.050_and_4.08.060": true,
+   "GALR_1_amended_effective": "December 10, 2024",
+   "GALR_1_defines_registry": true,
+   "GALR_1_leaves_out_SPR_98.16W_and_chapter_11.96A": true,
+   "GALR_1_titles_covered": [
+    11,
+    13,
+    26
+   ],
+   "GALR_7_accommodates_volunteer_program_grievance_procedures": true,
+   "GALR_7_amended_effective": "December 10, 2024",
+   "GALR_7_confidential_until_merit_found": true,
+   "GALR_7_fair_treatment_appearance_of_fairness_and_conflict": true,
+   "GALR_7_forwarded_not_less_than": "biannually",
+   "GALR_7_guardian_may_respond_to_the_complaint": true,
+   "GALR_7_lettered_minimums": 10,
+   "GALR_7_limit_days_case_concluded": 60,
+   "GALR_7_limit_days_case_pending": 25,
+   "GALR_7_record_includes_sanctions_issued": true,
+   "GALR_7_record_kept_for_courts_own_reference": true,
+   "GALR_7_removal_notice_to_state_courts_office": true,
+   "GALR_7_separate_procedures_pending_and_concluded": true,
+   "GALR_7_word_public": 0,
+   "statute_note_2000_c_124_s_16_each_superior_court_shall_adopt_grievance_rules": true
+  },
+  "T06_state_courts_office_pages": {
+   "application_to_each_superior_court": true,
+   "each_superior_court_has_a_grievance_procedure": true,
+   "each_superior_court_maintains_a_registry": true,
+   "grievance_procedures_vary_by_county": true,
+   "larger_courts_linked": [
+    "King",
+    "Pierce",
+    "Snohomish",
+    "Spokane",
+    "Thurston"
+   ],
+   "pages_pinned": 7,
+   "training_does_not_place_a_name_on_a_registry": true,
+   "volunteer_program_pointed_to": "washingtonstatecasa.org",
+   "words_statewide_registry_or_statewide_list": 0
+  },
+  "T07_training": {
+   "curriculum_shall_be_made_available_date": "July 1, 2008",
+   "curriculum_shall_be_made_available_to_judges_court_personnel_and_guardians": true,
+   "family_law_additional_training_when_it_is_available": true,
+   "state_page_names_trainers": {
+    "King County Bar Association": true,
+    "Kitsap Legal Aid Services": true
+   },
+   "state_page_title_11_model_training_by_dshs": true,
+   "statute_RCW_2.56.030_15_statewide_curriculum": true,
+   "statute_names_titles": "Title 13 or 26 RCW",
+   "training_required_prior_to_appointment": {
+    "RCW_13.34.102": true,
+    "RCW_26.12.177": true
+   },
+   "volunteers_may_use_alternative_training_approved_by_state_courts_office": {
+    "RCW_13.34.102": true,
+    "RCW_26.12.177": true
+   },
+   "whatcom_page_says_state_does_not_provide_training": true
+  },
+  "T08_whatcom_pages": {
+   "documents_bytes_together": 1702369,
+   "documents_fingerprinted_not_read": 7,
+   "pages_read": 4,
+   "second_read_pages_with_same_bytes_as_first": 4,
+   "second_read_pages_with_same_sha256_as_first": 2,
+   "second_read_sentences_asked": 24,
+   "second_read_sentences_found": 24
+  },
+  "T09_whatcom_family_law_registry": {
+   "columns": [
+    "Name",
+    "Phone",
+    "Email",
+    "GAL Since",
+    "Education",
+    "Private Retainer Amount",
+    "Private Hourly Rate",
+    "Other Information"
+   ],
+   "columns_holding_an_official_number": 0,
+   "education": {
+    "BA": 2,
+    "BS": 1,
+    "JD": 5
+   },
+   "marked_inactive": 2,
+   "marked_mentor": 2,
+   "other_registries_named_in_the_page_menu": [
+    "Minor Settlement (SPR 98.16W)",
+    "Adoption Home Study",
+    "Title 11 Court Visitor- Adult Guardianship",
+    "Title 11 Court Visitor- Minor Guardianship",
+    "Title 11 GAL- Minor Guardianship"
+   ],
+   "page_marked_updated": "11/13/26",
+   "people_listed": 8,
+   "posted_hourly_dollars_sorted": [
+    150,
+    150,
+    175,
+    185,
+    225,
+    225,
+    225,
+    300
+   ],
+   "posted_hourly_max": 300,
+   "posted_hourly_min": 150,
+   "posted_retainer_dollars_sorted": [
+    2000,
+    3000,
+    4000,
+    4500,
+    4500,
+    5000,
+    5000,
+    6000
+   ],
+   "posted_retainer_max": 6000,
+   "posted_retainer_min": 2000
+  },
+  "T10_whatcom_appointment_and_fees": {
+   "county_pays_only_if_indigent_and_presumption_rebutted": true,
+   "dependency_preference_for_volunteers": true,
+   "dependency_rotational_and_caseload_through_juvenile_court": true,
+   "family_law_from_registry": true,
+   "named_guardian_may_decline": true,
+   "parties_may_stipulate": true,
+   "parties_pay_equal_share_presumed": true,
+   "privately_represented_presumed_able_to_pay": true,
+   "strike_list_of_next": 3
+  },
+  "T11_whatcom_complaint_procedure": {
+   "choices_the_committee_has_on_review": 3,
+   "complainant_and_guardian_notified_in_writing": true,
+   "goes_to_the_courts_own_advisory_committee": true,
+   "guardian_response_business_days": 10,
+   "main_block_words": {
+    "anonym": 0,
+    "appeal": 0,
+    "public": 0,
+    "sixty": 0,
+    "twentyfive": 0
+   },
+   "may_forward_to_assigned_judicial_officer_if_case_ongoing": true,
+   "merit_grounds_listed": 8,
+   "months_after_discharge": 6,
+   "must_bear_signature_name_and_address": true,
+   "outcomes_listed": 4,
+   "pending_case_complaint_declined": true,
+   "saved_reading_main_block_words": {
+    "casa": 0,
+    "conflict": 0,
+    "fairness": 0,
+    "record": 0,
+    "response": 6,
+    "sanction": 0,
+    "volunteer": 0
+   },
+   "trial_judge_remains_uninformed": true
+  }
+ }
+}
