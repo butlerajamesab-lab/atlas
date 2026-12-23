@@ -28,6 +28,8 @@ for ST, cities in C['expected'].items():
             for g, y in (('main', x), ('nycha', x.get('nycha_file'))):
                 if y is None or not x['tested']:
                     continue
+                if c in ('cin', 'la'):   # their files do not say which records are violations: unknown, never 0 (restated before any final build)
+                    y['two_detail']['violations'] = 'not known'
                 tot.append({'city': c, 'list': l, 'file': g, 'value': [x['tested'], y['units_two_details'], y['two_detail']['records'], y['two_detail']['violations']], 'split': y['two_detail'],
                             'how_each_was_tested': x['how_each_was_tested'], 'held_ranges_hud_units': x['held_ranges']['hud_units'],
                             'address_only': {'value': [y['units_address_only'], y['address_only']['records']], 'visibility': 'admin'}})
@@ -57,7 +59,8 @@ K['city_code_v0_10'] = {
 K['key_version'], K['written'] = '0.10', '2026-12-23'
 K['status'] = ('Tenth version of the national housing key: the city code layer for CA, IL, MA, NY, OH, PA and TX. Written after draft builds of the fifth versions had been read and before the final ones; every city '
                'number comes from the city code key v0.6, committed before any builder code. Every other line of v0.9 is carried unchanged.')
-K['restated_from_v0_9'] = [{'id': 'SEVEN_FOLDERS', 'why': 'fifth versions supersede the fourth in seven states', 'states': sorted(C['expected'])}]
+K['restated_from_v0_9'] = [{'id': 'NOT_KNOWN', 'why': 'the city key v0.6 prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; the bundle says not known, never 0', 'states': ['CA', 'OH']},
+                           {'id': 'SEVEN_FOLDERS', 'why': 'fifth versions supersede the fourth in seven states', 'states': sorted(C['expected'])}]
 MOV = {'per_jurisdiction', 'key_version', 'written', 'status'}
 assert all(K[k] == B[k] for k in B if k not in MOV)
 for s, j in K['per_jurisdiction'].items():

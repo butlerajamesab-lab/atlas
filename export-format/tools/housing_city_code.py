@@ -60,6 +60,8 @@ _SHORT = {'STREET': 'ST', 'AVENUE': 'AVE', 'AV': 'AVE', 'BOULEVARD': 'BLVD', 'RO
           'NORTH': 'N', 'SOUTH': 'S', 'EAST': 'E', 'WEST': 'W', 'NORTHEAST': 'NE', 'NORTHWEST': 'NW', 'SOUTHEAST': 'SE', 'SOUTHWEST': 'SW', 'FIRST': '1', 'SECOND': '2', 'THIRD': '3',
           'FOURTH': '4', 'FIFTH': '5', 'SIXTH': '6', 'SEVENTH': '7', 'EIGHTH': '8', 'NINTH': '9', 'TENTH': '10'}
 _UNIT = {'APT', 'UNIT', 'STE', 'SUITE', '#', 'BLDG', 'FL', 'RM', 'OFC', 'OFFICE', 'LOWR', 'UPPR', 'LBBY'}
+NOT_TOLD, UNKNOWN = ('cin', 'la'), 'not known'   # these cities' files do not say which records are violations: the count is unknown, never 0
+num = lambda v: v if isinstance(v, str) else f'{v:,}'
 day = lambda v: (v or '')[:10]
 z5 = lambda z: (re.match(r'\d{5}', str(z or '').strip()) or [''])[0]
 cities_of = lambda ST: [c for c, x in CITIES.items() if x['ST'] == ST]
@@ -132,7 +134,7 @@ def metres(hud, p):
 def tally(c, key, recs):
     """Counts over city records (fields): by what each one is; open only where the city prints its own word for it."""
     v = [r for r in recs if r['kind'] in VIOL]
-    out = {'records': len(recs), 'violations': len(v)}
+    out = {'records': len(recs), 'violations': UNKNOWN if c in NOT_TOLD else len(v)}
     if c in OPEN and key != 'nycha':
         out['open_violations'] = sum(r['status'] == OPEN[c] for r in v)
     if c == 'nyc':
@@ -333,7 +335,7 @@ class _Layer:
         b.columns_kept['city_code_record'] = ("one line per city record at a tied address: the city's record ID, what the city calls it (kind), its dates, status word, code or class, and its fixed title "
                                               "where the city prints one. Left out: apartment, story and unit, inspectors' and complainants' words, contact addresses, the present parcel owner, and the city's address text "
                                               "(HUD's address is on the match record). Dates are the first ten characters of what the city prints.")
-        b.columns_kept['city_code_place_match'] = f'one line per HUD address (and development) with a city record on two details: {TWO}. Counts are of the records at its city places; two HUD addresses can share a city place, so lines are never added up'
+        b.columns_kept['city_code_place_match'] = f'one line per HUD address (and development) with a city record on two details: {TWO}. Counts are of the records at its city places; two HUD addresses can share a city place, so lines are never added up. Violations counts the rows the city itself calls one; "not known" means its file does not say'
         b.columns_kept['city_code_address_only'] = 'the same for a city place tied on address text alone: the city prints no map point there, or the points are more than 250 metres apart. Admin only'
         b.columns_kept['city_code_coverage'] = "how many of HUD's addresses in the city were looked up, and how each one came out"
 
@@ -371,10 +373,10 @@ class _Layer:
                     self.TID[c, l, g] = f'T{n}'
                     t = tally(c, g, near)
                     held = {'hud_addresses': sum(bool(e['held_ranges']) for e in w['ties']), 'city_places': None}
-                    total(f'T{n}', f'{nm}, {LIST_WORDS[l]}: addresses looked up in {src}; addresses with a city record on both address and map location; city records there; of those, violations',
-                          [w['tested'], self.units(c, l, g, True), t['records'], t['violations']], ['addresses', 'addresses', 'city records', 'violations'],
+                    total(f'T{n}', f'{nm}, {LIST_WORDS[l]}: addresses looked up in {src}; addresses with a city record on both address and map location; city records there; of those, rows the city itself calls a violation',
+                          [w['tested'], self.units(c, l, g, True), t['records'], t['violations']], ['addresses', 'addresses', 'city records', 'rows the city calls a violation'],
                           f'same number, direction, street and type, same ZIP where the city prints one, and HUD and city map points within {METRES} metres ({TWO}); each city record counted once; '
-                          "a violation is a row the city itself calls one; an address without a record is not shown to be clean", dk + ['hudmap', 'cityties'],
+                          "not known means the city's file does not say which records are violations; an address without a record is not shown to be clean", dk + ['hudmap', 'cityties'],
                           split={**{k: v for k, v in t.items() if k not in ('records', 'violations', 'by_kind')}, 'what_each_record_is': t['by_kind'],
                                  'how_each_address_came_out': w['ways'], 'addresses_with_a_neighbouring_range_held_back': held['hud_addresses']}, dates=dates(near, self.year))
                     n += 1
@@ -510,13 +512,13 @@ class _Layer:
                     continue
                 dev = l != 'assisted'
                 rows = sorted(u.values(), key=lambda r: (fl(r)['hud_development_code'], fl(r)['address_text']) if dev else (int(fl(r)['hud_property_ids'][0]), ''))
-                cols = ['Development code' if dev else 'Property ID', 'Address as HUD lists it', 'City records', 'Violations'] + (['Still open'] if op else []) + (['Open class C'] if cl else []) \
+                cols = ['Development code' if dev else 'Property ID', 'Address as HUD lists it', 'City records', 'City calls it a violation'] + (['Still open'] if op else []) + (['Open class C'] if cl else []) \
                     + (['In the NYCHA file'] if dev and cl else []) + ['Dates', f'Record ({dk})']
                 out += ['', f"### {nm}: {'public housing developments' if dev else 'HUD-assisted properties'}, in ID order", '', '| ' + ' | '.join(cols) + ' |', '|' + '---|' * len(cols)]
                 for r in rows:
                     f = fl(r)
                     d = f['record_dates'] or f.get('nycha_file', {}).get('record_dates', [])
-                    v = [f['hud_development_code'] if dev else f['hud_property_ids'][0], f"{f['address_text']}, {f['zip_text']}", f"{f['records']:,}", f"{f['violations']:,}"] \
+                    v = [f['hud_development_code'] if dev else f['hud_property_ids'][0], f"{f['address_text']}, {f['zip_text']}", f"{f['records']:,}", num(f['violations'])] \
                         + ([f"{f['open_violations']:,}"] if op else []) + ([f"{f['open_by_class'].get('C', 0):,}"] if cl else []) \
                         + ([f"{f.get('nycha_file', {}).get('records', 0):,}"] if dev and cl else []) + [' to '.join(d) if d else 'no usable date', RI(r)]
                     out.append('| ' + ' | '.join(v) + ' |')
@@ -595,7 +597,7 @@ class _Layer:
         two = [r for c in self.cs for (u, d), r in self.unit.get((c, 'assisted', True), {}).items() if u == pid]
         one = [r for c in self.cs for (u, d), r in self.unit.get((c, 'assisted', False), {}).items() if u == pid]
         f = [b.rec_by_id[r]['fields'] for r in two]
-        val = '; '.join(f"{x['records']:,} {C.plural(x['records'], 'record', 'records')}, {x['violations']:,} of them {C.plural(x['violations'], 'a violation', 'violations')}"
+        val = '; '.join(f"{x['records']:,} {C.plural(x['records'], 'record', 'records')}, " + ('the file does not say which are violations' if x['violations'] == UNKNOWN else f"{x['violations']:,} of them called a violation by the city")
                         + (f", {x['open_violations']:,} still open" if 'open_violations' in x else '') + f" ({x['city']})" for x in f)
         return [cv_cell('city code records', f"city code records at its address ({TWO})", val, two, f'no {self.names.replace(" and ", " or ")} code record tied to its address on both address and map location; not shown to be clean'),
                 cv_cell('shared detail (address, not identity)', 'city code records matched by address text only (count of records)',

@@ -5186,12 +5186,12 @@
        403,
        0,
        0,
-       0
+       "not known"
       ],
       "split": {
        "by_kind": {},
        "records": 0,
-       "violations": 0
+       "violations": "not known"
       },
       "how_each_was_tested": {
        "no street number": 6,
@@ -5219,12 +5219,12 @@
        1066,
        0,
        0,
-       0
+       "not known"
       ],
       "split": {
        "by_kind": {},
        "records": 0,
-       "violations": 0
+       "violations": "not known"
       },
       "how_each_was_tested": {
        "no street number": 1,
@@ -35354,7 +35354,7 @@
        128,
        61,
        1793,
-       0
+       "not known"
       ],
       "split": {
        "by_kind": {
@@ -35364,7 +35364,7 @@
         "code enforcement case": 1495
        },
        "records": 1793,
-       "violations": 0
+       "violations": "not known"
       },
       "how_each_was_tested": {
        "no street number": 1,
@@ -35391,7 +35391,7 @@
        935,
        314,
        1771,
-       0
+       "not known"
       ],
       "split": {
        "by_kind": {
@@ -35401,7 +35401,7 @@
         "code enforcement case": 1228
        },
        "records": 1771,
-       "violations": 0
+       "violations": "not known"
       },
       "how_each_was_tested": {
        "no street number": 2,
@@ -52868,6 +52868,14 @@
   ]
  },
  "restated_from_v0_9": [
+  {
+   "id": "NOT_KNOWN",
+   "why": "the city key v0.6 prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; the bundle says not known, never 0",
+   "states": [
+    "CA",
+    "OH"
+   ]
+  },
   {
    "id": "SEVEN_FOLDERS",
    "why": "fifth versions supersede the fourth in seven states",

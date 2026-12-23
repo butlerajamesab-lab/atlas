@@ -457,7 +457,7 @@ def city_entities(f, d, rs):
     elif 'open_violations' in d:
         cols, val = ['Violations still open'], lambda x: [n(x['open_violations'])]
     else:
-        cols = ['City records', 'Violations'] + (['Still open'] if op else [])
+        cols = ['City records', 'City calls it a violation'] + (['Still open'] if op else [])
         val = lambda x: [n(x['records']), n(x['violations'])] + ([n(x['open_violations'])] if op else [])
     rows = [([e(fd(r)['hud_property_ids'][0]), e(pdesc(fd(r)['hud_property_ids'][0])), e(f"{fd(r)['address_text']}, {fd(r)['zip_text']}")] + val(fd(r)) + [span(fd(r)['record_dates'])], [r['record_id']])
             for r in sorted(rs, key=lambda r: int(fd(r)['hud_property_ids'][0]))]
