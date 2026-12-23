@@ -22,6 +22,13 @@ base = lambda x: os.path.basename(x['file_name'])
 recs = {r['record_id'] for r in D['records'] if r['stream'] == STREAM}
 fids = {f['finding_id'] for f in D['findings'] if f['definition_id'] in DEFS}
 docs = {x['doc_id'] for x in D['documents'] if base(x) in FILES}
+# Texas only: the first city step wrote "ties a Austin code record"; the present one writes "an Austin". The gap's ID is made from its words, so it changes too. Read as one gap here.
+AN = []
+for g in O['gaps']:
+    t = g['required_item'].replace('No official ID ties a Austin code record', 'No official ID ties an Austin code record')
+    if t != g['required_item']:
+        x = next((x for x in D['gaps'] if x['required_item'] == t), None)
+        if x: AN += [(g['required_item'], t), (g['gap_id'][:12], x['gap_id'][:12])]; g.update(required_item=t, gap_id=x['gap_id'])
 oldgaps, oldents = {g['gap_id'] for g in O['gaps']}, {e['entity_id'] for e in O['entities']}
 frq = {q['quote_id'] for q in D['quotes'] if q['doc_id'] in docs}
 newents = {e['entity_id'] for e in D['entities']} - oldents
@@ -118,6 +125,7 @@ HEAD = re.compile(r"^(## export\.housing\.(two_successive_scores_under_60|latest
 moved = []
 for r in sorted(os.listdir(os.path.join(NEW, 'report'))):
     a, b = ([l.rstrip('\n') for l in open(os.path.join(x, 'report', r), encoding='utf-8')] for x in (OLD, NEW))
+    for w0, w1 in AN: a = [l.replace(w0, w1) for l in a]
     ops = difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
     lost = [l for t, i, j, _, _ in ops if t in ('replace', 'delete') for l in a[i:j]]
     add = [(k, b[k]) for t, _, _, i, j in ops if t in ('replace', 'insert') for k in range(i, j)]
@@ -140,7 +148,7 @@ for r in sorted(os.listdir(os.path.join(NEW, 'report'))):
         if s == n and (sum(bool(re.search(o, l)) for l in a), sum(bool(re.search(w, l)) for l in b)) != (1, 1): bad.append(['report ' + n, 'a restated line is not there once in each', o, ''])
     moved.append([n, len(lost), len(add)])
 res = {'result': 'FAIL' if bad else 'PASS', 'state': ST, 'before_seal': seal, 'new_seal': hashlib.sha256(open(os.path.join(NEW, 'SHA256SUMS'), 'rb').read()).hexdigest(), 'taken_out': dict(taken),
-       'new_entities': len(newents), 'new_gaps': [g['required_item'] for g in newgaps], 'allowed_differences': [x for x in diffs if (x[0], x[1]) in ALLOWED], 'report_lines': moved, 'other_differences': bad}
+       'new_entities': len(newents), 'new_gaps': [g['required_item'] for g in newgaps], 'allowed_differences': [x for x in diffs if (x[0], x[1]) in ALLOWED], 'report_lines': moved, 'one_word_corrected': [w for w in AN[:1]], 'other_differences': bad}
 json.dump(res, open(REP, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 if COPY:
     if os.path.exists(COPY): shutil.rmtree(COPY)

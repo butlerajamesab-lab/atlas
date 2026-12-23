@@ -135,7 +135,9 @@ if 'sums_over_members_v0_8' in RB:   # key v0.8 on: the members name system-side
     # T48 is admin-only in every member and the roll-up has one edition: none of its values may be printed as a number, and no total may carry it
     _a8 = RB['admin_only_not_in_the_rollup_v0_8']
     _vals = sorted({_a8['T48']['T48_named'], _a8['T48']['T48_counted'], _a8['national_named']})
-    _txt8 = _rt + json.dumps(man.get('totals')) + json.dumps(data.get('gaps'))
+    # key v0.12: U16 to U19 print a count for each member, and one of them (Florida's properties with three scores) is by chance the same number; R_HIST_* holds every one of those numbers to the key
+    _own = ('U16', 'U17', 'U18', 'U19') if 'inspection_history_v0_12' in RB else ()
+    _txt8 = '\n'.join(l for l in _rt.split('\n') if not l.startswith(tuple(f'- {u}. ' for u in _own))) + json.dumps([t_ for t_ in man.get('totals', []) if t_['id'] not in _own]) + json.dumps(data.get('gaps'))
     _seen = [v for v in _vals for f in {str(v), f'{v:,}'} if re.search(r'(?<![\w,.])' + re.escape(f) + r'(?![\w,])', _txt8)]
     _t48 = [x['id'] for x in man.get('totals', []) if re.search(r'first-listed defendant|T48', x.get('what', '') + x.get('rule', ''), re.I)]
     item('R_NO_T48', not _seen and not _t48, f"admin-only court-defendant values printed as a number in the reports, totals or gaps: {len(_seen)}; totals that carry them: {_t48}")
