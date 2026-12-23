@@ -135,7 +135,9 @@ if 'sums_over_members_v0_8' in RB:   # key v0.8 on: the members name system-side
     # T48 is admin-only in every member and the roll-up has one edition: none of its values may be printed as a number, and no total may carry it
     _a8 = RB['admin_only_not_in_the_rollup_v0_8']
     _vals = sorted({_a8['T48']['T48_named'], _a8['T48']['T48_counted'], _a8['national_named']})
-    _txt8 = _rt + json.dumps(man.get('totals')) + json.dumps(data.get('gaps'))
+    # key v0.12: U16 to U19 print a count for each member, and one of them (Florida's properties with three scores) is by chance the same number; R_HIST_* holds every one of those numbers to the key
+    _own = ('U16', 'U17', 'U18', 'U19') if 'inspection_history_v0_12' in RB else ()
+    _txt8 = '\n'.join(l for l in _rt.split('\n') if not l.startswith(tuple(f'- {u}. ' for u in _own))) + json.dumps([t_ for t_ in man.get('totals', []) if t_['id'] not in _own]) + json.dumps(data.get('gaps'))
     _seen = [v for v in _vals for f in {str(v), f'{v:,}'} if re.search(r'(?<![\w,.])' + re.escape(f) + r'(?![\w,])', _txt8)]
     _t48 = [x['id'] for x in man.get('totals', []) if re.search(r'first-listed defendant|T48', x.get('what', '') + x.get('rule', ''), re.I)]
     item('R_NO_T48', not _seen and not _t48, f"admin-only court-defendant values printed as a number in the reports, totals or gaps: {len(_seen)}; totals that carry them: {_t48}")
@@ -149,10 +151,12 @@ if 'sums_over_members_v0_8' in RB:   # key v0.8 on: the members name system-side
         _ch = [i for i in sorted(_pm) if _roles(opt['--prev'], _pm[i]) != _roles(sys.argv[2], T.get(i))]
         _np, _add = (13, ['U14', 'U15']) if 'city_code_v0_10' in RB else (11, ['U12', 'U13'])   # key v0.10: the superseded roll-up is the fifth, with U01 to U13
         _two = 'periods' in RB.get('city_code_v0_10', {})   # key v0.11: the superseded roll-up is the sixth, with U01 to U15; the two city lines grow
-        if _two:
+        if _two and 'inspection_history_v0_12' not in RB:
             _np, _add, _ch = 15, [], [i for i in _ch if i not in ('U14', 'U15')]
             _old = [(u, c) for u in ('U14', 'U15') for c, x in _pm[u]['by_city'].items() if (g(u, f='by_city') or {}).get(c) != x]
             item('R_CITY_CARRIED', not _old and len(_pm['U14']['by_city']) == 8, f'lines of the first eight cities that differ from the superseded roll-up: {_old}')
+        if 'inspection_history_v0_12' in RB:   # key v0.12: the superseded roll-up is the seventh; U01 to U15 are carried whole
+            _np, _add, _ch = 15, ['U16', 'U17', 'U18', 'U19'], [i for i in _pm if _roles(opt['--prev'], _pm[i]) != _roles(sys.argv[2], T.get(i))]
         item('R_CARRY_V08', sorted(_pm) == [f'U{i:02d}' for i in range(1, _np + 1)] and not _ch and sorted(set(T) - set(_pm)) == _add,
              f"totals of the superseded roll-up {sorted(_pm)[0]} to {sorted(_pm)[-1]}; changed here: {_ch}; added here: {sorted(set(T) - set(_pm))}")
 # checks block
@@ -217,6 +221,27 @@ if 'must_not_say_v0_7' in RB:   # key v0.7 on
              if (re.search(r'county parcels', l, re.I) and not re.search(r'one county only|\bnot\b|\bno\b', l, re.I))
              or (re.search(r'business registr|manufactured-home (community )?registr|eviction filings', l, re.I) and not re.search(r'no state|\bnot\b|\bno\b', l, re.I))]
     item('R_NO_STATEWIDE_CLAIM_V07', not _over, f'{len(_lines)} sentences of the reports and gap texts read; sentences that name those records without saying one county only, no state or not: {_over[:3]}')
+if 'inspection_history_v0_12' in RB:   # key v0.12: HUD's inspection file of December 1, 2026, summed over the members
+    _h = RB['inspection_history_v0_12']
+    for u in ('U16', 'U17', 'U18', 'U19'):
+        eq(f'R_HIST_{u}', g(u), _h[u]['value'])
+        eq(f'R_HIST_{u}_MEMBERS', g(u, f='by_member'), _h[u]['by_member'])
+        eq(f'R_HIST_{u}_OUT', g(u, f='outside_members'), _h[u]['outside_members'])
+        _bm = (g(u, f='by_member') or {})
+        item(f'R_HIST_{u}_ADDS', len(_bm) == RB['members'] and [sum(x) for x in zip(*_bm.values())] == g(u) and list(_bm) == sorted(_bm), 'the members add to the value, and stand in alphabetical order')
+    _want = [f"{v:,}" for v in (_h['U16']['value'][0], _h['U16']['value'][2], _h['U16']['value'][3], *_h['U17']['value'], *_h['U18']['value'], _h['U19']['value'][0], _h['U19']['value'][1], _h['U19']['value'][3])]
+    _sec = syn.split("## HUD's December 2026 inspection file")[-1].split('\n## ')[0]
+    _toks = re.findall(r'\d[\d,]*', re.sub(r'\[[DG]:[^\]]*\]', '', _sec))
+    item('R_HIST_SYN', _sec != syn and not [w for w in _want if w.rstrip(',') not in [t_.rstrip(',') for t_ in _toks]], f"numbers of the key not in the synopsis section: {[w for w in _want if w not in [t_.rstrip(',') for t_ in _toks]]}")
+    item('R_HIST_SAYS', all(x in _sec for x in ('may be referred', 'shall be referred', 'does not say whether HUD referred', 'not known', 'Public housing is not in it')), 'the section says what the file does not show')
+    item('R_HIST_NO_TREND', not re.search(r'improv|worsen|declin|average|worst|rank', _sec, re.I), 'no trend, average or ranking word in the section')
+    item('R_HIST_APRIL_DATED', 'on HUD\'s file of April 8, 2026' in syn, 'the line on the April file carries its date')
+    _lack = []
+    for x in pins:
+        _md = WA if x['jurisdiction'] == 'WA' else PATTERN.replace('{st}', x['jurisdiction'].lower())
+        if not json.load(open(os.path.join(_md, 'manifest.json'), encoding='utf-8')).get('inspection_history_layer'):
+            _lack.append(x['jurisdiction'])
+    item('R_HIST_LAYER', not _lack, f'members without the layer: {_lack}')
 if 'city_code_v0_10' in RB:   # key v0.10: the city code layer of seven members, city by city and never added up
     _c = RB['city_code_v0_10']
     for u in ('U14', 'U15'):

@@ -2,7 +2,9 @@
 # The seventh housing roll-up: stage, build, shared checks, a second build from a copied inputs folder run from another directory,
 # the readable PDF, and the grade against national key v0.11 (committed before this build). Scratch paths; nothing is placed here.
 set -u
-T=/home/user/atlas/export-format/tools; N=/home/user/atlas/docs/keys/housing/national
+# the tools as they stood when this version was built and merged (atlas PR 214): later builders and graders serve later keys
+AT=/tmp/atlas-at-7bd60ec; [ -d $AT/docs ] || { mkdir -p $AT && git -C /home/user/atlas archive 7bd60ec export-format/tools docs/keys/housing | tar -x -C $AT; } || exit 1
+T=$AT/export-format/tools; N=$AT/docs/keys/housing/national
 K=$N/US_HOUSING_FEDERAL_SLICE_KEY_v0.11.json; AK="export.key.us-housing-federal-slices-2026-12 v0.11"
 RU=/tmp/hnat/ru8; IN=$RU/in; SL="/tmp/hnat/ru8/members/{st}/bundle"; W=/tmp/kcb/v7/final/out/bundle; PREV=/tmp/hnat/ru7/out/bundle
 SAM=/tmp/hx/raw/sam/SAM_Exclusions_Public_Extract_V2_26354.ZIP

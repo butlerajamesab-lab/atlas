@@ -1,0 +1,314 @@
+{
+ "AK": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "a85fde855979b1f30844d17dfa09df62fa2b49ab7b0b562bba64ee6875e7dab8"
+ },
+ "AL": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "4e6b57fc29bfd1d504625e510547c842828ebd22f3a10f887e503afd240e951d"
+ },
+ "AR": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "340e4cc3c3aefc9e141714ea483e0d2f4bf06de2044057b2cad22ca1cbc03014"
+ },
+ "AZ": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "8793d7bd46b1d7450948138bfd46cd2e68c758a8ad2af6c95eba5bef17ddf746"
+ },
+ "CA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "dab757612454f4d968116b00eb4cf2e43ed74f5435ddb0b368a3d2ffa0660c83"
+ },
+ "CO": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "9e3207f58821f61e1e391ec5c23ac5a3dcbabd870ff44717eeaa8851f79af3b4"
+ },
+ "CT": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "2eb6360fd9fec16c800600e6182ef2e1c404c7f0a9583a12fc5176acc1884842"
+ },
+ "DC": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "e8e8968be37f0a826bf7e8c92524661d03f82f956729aca3b4569d3982a614ac"
+ },
+ "DE": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "f5d2472a09ceb37a17815f8768c37c43482d34cb3e0e38a8e44f8e8ee9fd3f19"
+ },
+ "FL": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "420129fc19bd352e4c6f101656501c1b2c9f5c6b471a9a3d8e3978a2c5751337"
+ },
+ "GA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "1df705821b8a41440f862f99404e6438784ba66dff0ba09a1fb57ca557c802b6"
+ },
+ "HI": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "efb26581e9981a26650259b2b37b7dd91c4c4bcd5dc61c4e1595c10bc7e3fb9a"
+ },
+ "IA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "3fa7f772c1aedd6d144cd40ad1b0a68c349f24feb1265911e1d2681be177dcda"
+ },
+ "ID": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "4a3470c52329414e94c2cdf5b35d99c9a16771b985f00f0b153946fa13192b95"
+ },
+ "IL": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "2321eb00b66357522105ef8ef601a57eaeafd27f50a401fa3778ea21984cc0c8"
+ },
+ "IN": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "117bac8850fe65445333b1b56d05acaef16a9de437dda925c8b149be9dfb5480"
+ },
+ "KS": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "a29b099132dbbac8cd932af54ed13ae399e1a47628e172a0b50643a03238967f"
+ },
+ "KY": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "9ebced99083e905ea26081d880074778ffbeb7139651e2edca256a45ca2f9274"
+ },
+ "LA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "0ec713132e2a1adf4db4b06bc772a4a94a2b3e97a3d61a7a4a5898e2895ee190"
+ },
+ "MA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "3d66edbfa8ff76cb9d607fc0bfe671d605a9e0aa1f14506605098adccc11c7bb"
+ },
+ "MD": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "6cb7c4b3bf06387bc31d51970fefcf4d1934e536c4bcc30bb494b6640fc1edf2"
+ },
+ "ME": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "78e0bcfafa9eb7947ddd25e0babdc67491b08af44ae533bd721a64448d3805a8"
+ },
+ "MI": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "2fcfe565cd3afaffb4eac2c4d7717bb572125c1ad8bfd9d748115211c5c2ef19"
+ },
+ "MN": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "7a0965fc81478828ccc093c00386af58405f3b9201613270478c6a0a39f0bf01"
+ },
+ "MO": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "d7ef8b2166f283b854b86995c9f658a3c521cde15e9b36814fa62bacdfba16df"
+ },
+ "MS": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "d902132757c768aaa56d67d7a22a13a0bf7466463ddf91fea1b4786fadbc1d4c"
+ },
+ "MT": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "17cf34d8876ae9bf08263dcd7a366f86447c359e675a3b344d2b1f307ba143cf"
+ },
+ "NC": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "271613f10e211d2f6596db5075385f2ca22e67e6b07aa2723c85af817db7e718"
+ },
+ "ND": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "aafdd60d884fd7c17c8ec3d3167c279910795d60e58155a4a0484a757673f263"
+ },
+ "NE": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "b5a0f8e69c68f39c1c32b16e5a1b6e19615e48aa26591695a9acf7ae4985157d"
+ },
+ "NH": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "b11cac1192c39002cbcbb4920042242e9ab2ca34ac6e800cca517f4f574aa7ef"
+ },
+ "NJ": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "06e03718a65f7ade772e48d7394cd2691214e2b7fa1f87acb45994e22abf3660"
+ },
+ "NM": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "17bff62f0d9bedb2f07c6f313fe6d54110527f2a13ae764152ff7bfd9d6f894a"
+ },
+ "NV": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "26fc51e43c6ea1d9d560e3a18ddf2db8b4918b5a2b77148d6620ba091fa50a8e"
+ },
+ "NY": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "318600e71673830e4ec7c44b1f5cfe16bbfc2b4a7450f9f10d7fcf58245a2b68"
+ },
+ "OH": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "6af6d6c5c7d2ff75395dbf6d3608fff7abe163c8bdf77ee6e25716946e1e9a82"
+ },
+ "OK": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "b9c56e53c027ce81d9deafb01bfcfdb0dfa6d488f3e75da6d6f4a1fd54e94cde"
+ },
+ "OR": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "965b026004bcc3b1fbaf28745236241a75bcad4350969c5b7703e7370527f971"
+ },
+ "PA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "8f74fc000eb48a1a17a8c6688ced4da713c33e896120d647b7afb3c641fe6718"
+ },
+ "PR": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "0262cf9f68745755e62e9a745b0562772d1a1bdb2b57ee6dddff288c52f3b94e"
+ },
+ "RI": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "555b80c5807df7da1ca99d7080fac2c802a214c4b8fad8fb0d10a3da10731ac0"
+ },
+ "SC": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "e0762d746526bf3729296a8938357ba876565c7fcab149bc8f25d1e3e2f04f92"
+ },
+ "SD": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "2a2d1da456ab8112e31a8bf9789c6c55775aad21f0ae27a568f2e7e131c34497"
+ },
+ "TN": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "431df1d4f0101b347d3ea7b64092f139633af59c2be4bf1ef1075cbc330253c4"
+ },
+ "TX": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "bffcff8f22d9ff029275d3fed4c53bf4d92c737d55499487f5e45700c506dcaf"
+ },
+ "UT": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "97a74aca43a3bc8a218d7a1be324a6cb3cec63c3ccbc1c1394a4fd2098dce985"
+ },
+ "VA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "a6bccde888ce2028880f7ff2ce25bf107f494cd734f9d55758ce44fa56cdcedf"
+ },
+ "VT": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "840e42e6b201fdc0c7dc3f0b9e98d21ec99d07bde88ff745ba301fd3eca6a22a"
+ },
+ "WA": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "1cc178961402c4b451f85dc15dffce2084701220d71d6b7a43e7d8b2abb57d7f"
+ },
+ "WI": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "8c4c2a6412c782708fa6b4d4981becf315560bf7db466cabe3b3b32a845b8ff0"
+ },
+ "WV": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "935dd466d3dd1f827eb3ebd16a48e4d3bca327e722ea3134041d7b00637c37da"
+ },
+ "WY": {
+  "shared_checks": "12/12",
+  "layer_items": "16/16",
+  "other_differences": 0,
+  "seal": "cd4fb39136566c8d440865b8fe951173d44bd978eaf7980882e698943ee6f3f9"
+ }
+}

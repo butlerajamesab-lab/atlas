@@ -25,7 +25,7 @@ import bundle_core as core
 from bundle_core import Bundle, BuildError, S
 from python_calamine import CalamineWorkbook
 
-VERSION = '0.7.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
+VERSION = '0.8.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
 # 0.2.0 (2026-12-20, national key v0.3): the manifest names the roll-up it supersedes (key rollup.supersedes), the title names the edition,
 # Washington's folder comes from the key, and the synopsis lead says the readable edition prints its codes small and grey (v24 layout)
 # 0.3.0 (2026-12-21, national key v0.6): HUD exclusions (SAM.gov public extract) and nature-of-suit 443 court records (FJC Integrated Database)
@@ -57,6 +57,10 @@ VERSION = '0.7.0'   # 0.1.1: Washington's seal must equal the one the key pins (
 # 0.7.0 (2026-12-23, national key v0.11; committed before any seventh roll-up was built): eleven members hold code records of fifteen cities. The cities, their number and the
 # number of members are read from the pinned bundles, never written by hand; Columbus prints open cases, not open violations; Indianapolis, like Los Angeles, prints no map point;
 # Louisville's and St. Louis's lines carry the days their files cover. 0.6.0 is kept beside this file.
+# 0.8.0 (2026-12-23, national key v0.12; its roll-up lines were committed before any eighth roll-up was built): every member carries HUD's inspection file of December 1, 2026.
+# With a key that carries rollup.inspection_history_v0_12 the roll-up (a) takes the file's two editions and the notice on its letters as inputs, (b) refuses a member without that
+# layer, (c) adds U16 to U19, summed over the members and checked against the national file read here, member by member and as a whole, with the territories apart, (d) adds a
+# synopsis section and a gap, and dates the two lines about the April file. With an earlier key nothing changes. 0.7.0 is kept beside this file.
 _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
@@ -76,6 +80,9 @@ if len(MEMBERS) != KEY['rollup']['members'] or 'WA' in PJ:
 V08 = bool(KEY['rollup'].get('sums_over_members_v0_8'))   # 0.5.0
 V10 = KEY['rollup'].get('city_code_v0_10')   # 0.6.0
 TIES = 'city_ties.json'
+V12 = KEY['rollup'].get('inspection_history_v0_12')   # 0.8.0
+if V12:
+    import housing_inspection_history as HIST3
 RULE_DOC = 'rules/housing-names-rule-2026-12-21.md'
 TERR = {'AS': 'American Samoa', 'GU': 'Guam', 'MP': 'the Northern Mariana Islands', 'VI': 'the U.S. Virgin Islands'}
 NAMES = {**{s: PJ[s]['name'] for s in SLICES}, 'WA': 'Washington'}
@@ -127,6 +134,8 @@ for st in MEMBERS:
         raise BuildError(f'{st}: the pinned bundle and the key differ on whether it holds city code records')
     if man.get('city_code_layer'):
         CITY_MAN[st] = man
+    if V12 and (not man.get('inspection_history_layer') or 'T105' not in tot):   # 0.8.0
+        raise BuildError(f"{st}: the pinned bundle does not carry HUD's December 2026 inspection file")
     if st == 'WA':
         WA_COUNTY = (man.get('county_layer') or {}).get('county')   # 0.4.0: the county whose land records Washington's bundle holds, if any
     if st == 'WA' and sha_b(sums) != KEY['scope']['washington']['seal']:
@@ -141,14 +150,14 @@ if SUP and not re.fullmatch(r'us-housing-federal-2026-12-v\d+ \(seal [0-9a-f]{64
 _ed = re.fullmatch(r'us-housing-federal-2026-12-v(\d+)', KEY['rollup']['folder'])
 if not _ed:
     raise BuildError('rollup.folder in the key is not us-housing-federal-2026-12-v<n>')
-ED = {1: '', 2: ', second version', 3: ', third version', 4: ', fourth version', 5: ', fifth version', 6: ', sixth version', 7: ', seventh version'}[int(_ed.group(1))]
+ED = {1: '', 2: ', second version', 3: ', third version', 4: ', fourth version', 5: ', fifth version', 6: ', sixth version', 7: ', seventh version', 8: ', eighth version'}[int(_ed.group(1))]
 if bool(SUP) != (int(_ed.group(1)) > 1):
     raise BuildError('the key names a superseded roll-up for a first edition, or none for a later one')
 b = Bundle(f'Housing, United States roll-up of the federal slices{ED} (HUD, USAspending, CFPB, SAM.gov, federal courts national files)', os.path.abspath(__file__),
            'export.bundle_builder.housing_federal_rollup', VERSION,
            {'domain': 'housing', 'files': 'national federal files only', 'pins': "one sealed slice per jurisdiction, and Washington's own bundle for Washington",
             'answer_key': ANSWER_KEY_ARG})
-PARTY = {'hud': 'U.S. Department of Housing and Urban Development', 'huduser': 'U.S. Department of Housing and Urban Development (HUD User)',
+PARTY = {'govinfo': 'U.S. Government Publishing Office (govinfo)', 'hud': 'U.S. Department of Housing and Urban Development', 'huduser': 'U.S. Department of Housing and Urban Development (HUD User)',
          'usa': 'U.S. Department of the Treasury, USAspending.gov API', 'cfpb': 'Consumer Financial Protection Bureau', 'lane': 'Housing lane (this project)',
          'gsa': 'U.S. General Services Administration (SAM.gov)', 'fjc': 'Federal Judicial Center'}
 DOCS = [('mfprops', 'MF-Properties-with-Assistance-Sec8-Contracts1.xlsx', 'hud_release_file', 'hud'),
@@ -166,6 +175,8 @@ if V08:
     DOCS.append(('namesrule', RULE_DOC, 'decision_record', 'lane'))
 if V10:
     DOCS.append(('cityties', TIES, 'lane_join_table', 'lane'))
+if V12:
+    DOCS += HIST3.DOCS
 if sorted(f for _, f, _, _ in DOCS) != sorted(M):
     raise BuildError('documents differ from the inputs manifest: ' + str(sorted(set(M) ^ {f for _, f, _, _ in DOCS})))
 for key, f, dt, party in DOCS:
@@ -429,6 +440,53 @@ if V10:   # 0.6.0: each city on its own line, read from its member's manifest an
           'address without a record is not shown to be free of violations', dk)
         b.totals[-1]['by_city'] = _c
 
+if V12:   # 0.8.0: the members' sums, each checked against the national file read here
+    _X, _F = HIST3.read_excel(b.doc_paths['histx']), HIST3.read_pdf(b.doc_paths['histp'])
+    _st = {p: (_X.get(p) or _F[p])['st'] for p in set(_X) | set(_F)}
+    _diff = {p for p in set(_X) & set(_F) if HIST3.pair(_X[p]['rows']) != HIST3.pair(_F[p]['rows'])}
+
+    def hist_count(states):
+        L = HIST3.Layer('', '')
+        ids = [p for p in _st if states is None or _st[p] in states]
+        L.rows = {p: (_X.get(p) or _F[p])['rows'] for p in ids if p not in _diff}
+        L.count()
+        s8 = lambda ps: sum(p in pstate for p in ps)
+        return {'U16': [len(ids), len(L.S), sum(len(v) > 1 for v in L.S.values()), sum(len(v) > 2 for v in L.S.values())], 'U17': [len(L.two), s8(L.two)],
+                'U18': [len(L.u60), len(L.low), s8(L.low)], 'U19': [len(L.c1), len(L.c2), len(L.star), len(L.plain)]}
+
+    def hist_member(m):
+        v = lambda i: m[i]['value']
+        sp = lambda i, k: m[i]['split'][k]
+        return {'U16': [v('T101')] + v('T102'), 'U17': [v('T103'), sp('T103', 'on_section_8_file')], 'U18': v('T104') + [sp('T104', 'at_or_below_30_on_section_8_file')],
+                'U19': v('T105') + [sp('T105', 'smoke_detector_mark_at_least_once'), sp('T105', 'no_letter_on_any_inspection')]}
+    HM = {s: hist_member(MT[s]) for s in MEMBERS}
+    _bad = [s for s in MEMBERS if hist_count({s}) != HM[s]]
+    _outst = sorted({x or '(blank)' for x in _st.values()} - set(MEMBERS))
+    HO = {s: hist_count({s}) for s in _outst}
+    HN = hist_count(None)
+    add = lambda rows: [sum(x) for x in zip(*rows)]
+    if _bad or any(add([HM[s][u] for s in MEMBERS] + [HO[s][u] for s in _outst]) != HN[u] for u in HN):
+        raise BuildError(f'inspection history: members and the national file differ: {_bad}')
+    if set(_outst) - set(TERR):
+        raise BuildError(f'inspection history: a state code that is neither a member nor a territory: {_outst}')
+    HD, _pu = "HUD's file dated December 1, 2026", 'properties (HUD property_id)'
+    _side = ("sums over the members, each equal to the same count on the national file; the territories stand apart. Joined by HUD property ID only. Each member's own numbers are listed by member, in "
+             'alphabetical order of the code, never by count')
+    for uid, what, rule, dk in (
+            ('U16', f"Multifamily properties the members hold on {HD}: in its Excel or its PDF edition / leaving out those whose editions differ / with two or more scores / with three",
+             'an inspection counts when HUD prints both its score and its date', ['histx', 'histp']),
+            ('U17', f'Properties whose two latest scores on {HD} are both under 60 (24 CFR 5.711(i): may be referred): in the members / of those, on the Section 8 property file',
+             "HUD's published score, the two newest inspections by HUD's Release Date; where an inspection without a score is listed between them the pair is not known and not counted. Whether HUD referred any "
+             'of them is not in the file', ['histx', 'histp', 'mfprops']),
+            ('U18', f'Properties whose latest score on {HD} is under 60 / 30 or less (24 CFR 5.711(i): shall be referred) / 30 or less and on the Section 8 property file',
+             "HUD's published score at the newest inspection that has a score and a date; the date can be many years old", ['histx', 'histp', 'mfprops']),
+            ('U19', f"Properties on {HD} with HUD's letter c, at least one life-threatening deficiency, on one or more of their listed scores / on two or more / with HUD's smoke detector asterisk at least "
+             'once / with no letter on any score', "the letter and asterisk HUD adds to a score (77 FR 47708). A score with no letter does not say whether hazards were found, so these are the known ones only",
+             ['histx', 'histp', 'fr47708'])):
+        T(uid, what, add([HM[s][uid] for s in MEMBERS]), _pu, rule + '; ' + _side, dk)
+        b.totals[-1]['by_member'] = {s: HM[s][uid] for s in MEMBERS}
+        b.totals[-1]['outside_members'] = {s: HO[s][uid] for s in _outst}
+
 # ── gaps ───────────────────────────────────────────────────────────────────────────────────────
 G = {}
 terr_note = (f"HUD properties {', '.join(f'{s} {k}' for s, k in sorted(p_out.items()) if s in TERR)}; tax-credit projects {', '.join(f'{s} {k}' for s, k in li_out.items() if s in TERR)}; "
@@ -489,6 +547,11 @@ if V10:
     G['city_id'] = b.gap('no_official_id', 'No official ID ties a city code record to a HUD property: the city files print no HUD number. Indianapolis and Los Angeles print no map point either, so their address '
                          'matches stay in the admin editions of the Indiana and California members', 'a tie rests on the address and the map location, and is labeled so',
                          ["city records at a property's other buildings, or listed at another address"], "a HUD property number on the city record, or a city building number on HUD's file")
+if V12:
+    G['history'] = b.gap('source_not_yet_sourced', "HUD's December 1, 2026 file holds the last three inspections of multifamily properties only. Not held for any member: earlier inspections, more than one inspection of a "
+                         "public housing development, and whether HUD referred any property to its Departmental Enforcement Center",
+                         "HUD's research site keeps older inspection files for both kinds of housing, not yet pulled; no public file seen lists referrals",
+                         ['two successive scores under 60 for public housing', 'what HUD did after a low score'], "HUD's research site (HUD User); HUD's Real Estate Assessment Center")
 GI = lambda k: f'[G:{S(G[k])}]'
 
 # ── reports ────────────────────────────────────────────────────────────────────────────────────
@@ -506,6 +569,7 @@ r00 = ['# United States housing: what the national files show', '',
        '## Sources', '',
        f"- The same national files every slice pinned: HUD's Section 8 property and contract files, HUD's published inspection scores, HUD's tax-credit database, "
        f"USAspending award records for four HUD rent assistance programs, and the CFPB complaint database. {DI('mfprops')} {DI('usa')} {DI('cfpb')}",
+       *([f"- HUD's newer inspection file, dated December 1, 2026, in its Excel and PDF editions, and the federal notice that explains its letters. {DI('histx')} {DI('histp')} {DI('fr47708')}"] if V12 else []),
        f"- SAM.gov's public list of current exclusions, and the federal courts' own case database (the Federal Judicial Center's civil file, cut to nature of suit 443, "
        f"with the codebook that names its districts). {DI('sam')} {DI('fjc')} {DI('fjccode')}", '',
        '## Method', '',
@@ -517,7 +581,7 @@ r00 = ['# United States housing: what the national files show', '',
        f"and {n(TV['U03']['value'][1])} contracts. {DI('mfprops')} {DI('mfcons')}",
        f"- The other {n(TV['U02']['value'][2])} properties are in Guam, the Northern Mariana Islands and the U.S. Virgin Islands ({sum(v for s, v in p_out.items() if s in TERR)}) "
        f"or have no state on HUD's file ({blank_p}). {GI('terr')} {GI('blank')}",
-       f"- {n(TV['U09']['value'][0])} properties with a rent assistance contract, in {TV['U09']['value'][1]} jurisdictions, carry HUD's published score at 30 or less, the line where HUD's rule "
+       f"- {n(TV['U09']['value'][0])} properties with a rent assistance contract, in {TV['U09']['value'][1]} jurisdictions, carry HUD's published score at 30 or less{" on HUD's file of April 8, 2026" if V12 else ''}, the line where HUD's rule "
        f"sends a property to its enforcement center. Each slice lists its own, with the federal money dated after the inspection. {DI('mfinsp')}",
        f"- HUD's tax-credit database lists {n(TV['U06']['value'][0])} projects; the bundles hold {n(TV['U06']['value'][1])}, and {n(TV['U06']['value'][2])} are in {terr_names}. {DI('lihtc')} {GI('terr')}",
        f"- USAspending lists {n(TV['U07']['value'][0])} award records for the four programs with an action dated between October 1, 2024 and September 30, 2025. {n(TV['U07']['value'][1])} tie to a contract at a member property by contract number; "
@@ -531,6 +595,17 @@ r00 = ['# United States housing: what the national files show', '',
        f"- The federal courts' file holds {n(TV['U11']['value'][0])} civil case records coded 443, civil rights accommodations, which holds housing and "
        f"public accommodation claims together, in {n(TV['U11']['distinct_dockets_national'])} dockets. {n(TV['U11']['value'][1])} are in the members' districts and {TV['U11']['value'][2]} in the territorial courts. "
        f"A case filed is an allegation until its outcome says otherwise. {DI('fjc')} {DI('fjccode')} {GI('fjcout')}", '',
+       *([] if not V12 else ["## HUD's December 2026 inspection file", '',
+           f"- It lists up to three inspections for each property. The {len(MEMBERS)} bundles hold {n(TV['U16']['value'][0])} multifamily properties from it; {n(TV['U16']['value'][2])} have two or more scores, and "
+           f"{n(TV['U16']['value'][3])} have three. {DI('histx')} {DI('histp')}",
+           f"- Two latest scores both under 60: {n(TV['U17']['value'][0])} properties, {n(TV['U17']['value'][1])} of them with a rent assistance contract. HUD's rule says such a property may be referred for "
+           f"enforcement. {DI('histx')} {DI('histp')} {DI('mfprops')}",
+           f"- Latest score 30 or less: {n(TV['U18']['value'][1])} properties, {n(TV['U18']['value'][2])} of them with a rent assistance contract. HUD's rule says such a property shall be referred. Latest score under 60: "
+           f"{n(TV['U18']['value'][0])}. {DI('histx')} {DI('histp')} {DI('mfprops')}",
+           f"- HUD marked a life-threatening deficiency on at least one listed score of {n(TV['U19']['value'][0])} properties, and on two or more of {n(TV['U19']['value'][1])}. Scores from HUD's newer inspection standard "
+           f"carry no mark, so whether more had one is not known; {n(TV['U19']['value'][3])} properties have no mark on any score. {DI('histx')} {DI('histp')} {DI('fr47708')}",
+           f"- The file does not say whether HUD referred any property, and some latest scores are many years old. Public housing is not in it. {GI('history')}",
+           f"- In the territories, not yet a bundle: {sum(x['U16'][0] for x in HO.values())} properties, {sum(x['U17'][0] for x in HO.values())} of them with two latest scores under 60. {DI('histx')} {DI('histp')} {GI('terr')}", '']),
        *([] if not V10 else ['## City code records', '',
            f"- {NCITY.capitalize()} cities' code records are set beside HUD's addresses in {NMEM} bundles. Each tie is labeled \"address and map location match, not an official ID\". {DI('cityties')} {GI('city_id')}",
            f"- HUD-assisted properties: {n(TV['U14']['value'][0])} addresses were looked up, and {n(TV['U14']['value'][1])} have a city record. Public housing: {n(TV['U15']['value'][0])} addresses were "

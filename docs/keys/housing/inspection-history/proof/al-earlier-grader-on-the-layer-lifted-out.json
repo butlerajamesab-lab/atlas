@@ -1,0 +1,760 @@
+{
+ "key": "export.key.us-housing-federal-slices-2026-12",
+ "key_version": "0.12",
+ "state": "AL",
+ "packet_checks_sha256": "1a90e69f3f38043e9db4fb3e5fcc380481bfea3693e349e7d4649f501cdc67a6",
+ "xc_checks_sha256": "e7db3ec31e01d44be1c2eae541307ad8c6b43e60431743301c4d27708fd72724",
+ "names_checks_sha256": "0d8060c7ec4223b3a19707a233441944a34f5e7b26800436ba3f0d17f0b2cbce",
+ "none_listed_checks_sha256": "6d8f7fc476dc00823da7a69768142fb89f6b9b0a1caf1668f4e0f1670964335d",
+ "passed": 145,
+ "of": 147,
+ "failed": [
+  "NX05",
+  "NX40"
+ ],
+ "not_graded": [
+  "S03"
+ ],
+ "results": [
+  {
+   "item": "BLOCKED",
+   "pass": true,
+   "detail": "85 names screened in every sealed file and the editions given; 0 are also text inside a name a names stream carries and occur only there; 0 found elsewhere (names not printed)"
+  },
+  {
+   "item": "COVER",
+   "pass": true,
+   "detail": "2 editions"
+  },
+  {
+   "item": "ENT",
+   "pass": true,
+   "detail": "6 entity tables equal the key in both editions (the admin-only one in admin only)"
+  },
+  {
+   "item": "EXPLORER",
+   "pass": true,
+   "detail": "domain housing, ownership population 399, owner IDs 378"
+  },
+  {
+   "item": "F1_not_shown",
+   "pass": true,
+   "detail": "not_shown names the referral, the evaluation, routine business (5.711(i)(3)) and record-not-breach"
+  },
+  {
+   "item": "F2_order",
+   "pass": true,
+   "detail": "owner table rows 10 of 10, ordered by participant ID: True"
+  },
+  {
+   "item": "F:export.housing.federal_443_cases_brought_by_united_states",
+   "pass": true,
+   "detail": "count 30 case records (FJC row)"
+  },
+  {
+   "item": "F:export.housing.federal_443_civil_rights_cases",
+   "pass": true,
+   "detail": "count 420 case records (FJC row)"
+  },
+  {
+   "item": "F:export.housing.federal_location_field_misplaces_al_awards",
+   "pass": true,
+   "detail": "count 47 awards (Award ID)"
+  },
+  {
+   "item": "F:export.housing.hud_excluded_firms_on_exclusion_list",
+   "pass": true,
+   "detail": "count 5 exclusion records (SAM Number)"
+  },
+  {
+   "item": "F:export.housing.hud_owner_agent_names_equal_443_defendants",
+   "pass": true,
+   "detail": "count 1 names (court name key)"
+  },
+  {
+   "item": "F:export.housing.hud_owner_agent_names_equal_excluded_firms",
+   "pass": true,
+   "detail": "count 1 names (exact-name rule)"
+  },
+  {
+   "item": "F:export.housing.management_agent_reach_by_participant_id",
+   "pass": true,
+   "detail": "count 59 management agents (mgmt_agent_participant_id)"
+  },
+  {
+   "item": "F:export.housing.mortgage_complaints_and_lending_counts",
+   "pass": true,
+   "detail": "count 4495 complaints (CFPB Complaint ID)"
+  },
+  {
+   "item": "F:export.housing.owner_portfolio_by_participant_id",
+   "pass": true,
+   "detail": "count 10 owners (owner_participant_id)"
+  },
+  {
+   "item": "F:export.housing.score_30_or_less_contract_and_money_after",
+   "pass": true,
+   "detail": "count 6 properties (HUD property_id)"
+  },
+  {
+   "item": "F:export.housing.scores_at_59_unit_rule_not_public",
+   "pass": true,
+   "detail": "count 16 properties and developments (HUD property_id, DEVELOPMENT_ID)"
+  },
+  {
+   "item": "F_NO_EXTRA",
+   "pass": true,
+   "detail": "no finding beyond the key"
+  },
+  {
+   "item": "GAPS",
+   "pass": true,
+   "detail": "not named: []; referral gap without a T13 property: False; pull gaps: []"
+  },
+  {
+   "item": "LAW",
+   "pass": true,
+   "detail": "11 law rows, each checked against its source"
+  },
+  {
+   "item": "NM_PACKET",
+   "pass": true,
+   "detail": "both editions: the section before the vectors view with the limitation line; HUD individuals and excluded individuals tables with their counts; the court table and T48 in the admin edition only, and the public edition says what it leaves out"
+  },
+  {
+   "item": "NM_PUBLIC",
+   "pass": true,
+   "detail": "9 named court defendant texts of 2 or more words looked for in the public edition: 0 found, 0 set aside (carried by another record in another role); 0 named records cited there"
+  },
+  {
+   "item": "NM_RAW",
+   "pass": true,
+   "detail": "10 named court records, 3 HUD individual records: each equals its rows of the raw file (the excluded individuals are read against the SAM extract by NX28)"
+  },
+  {
+   "item": "NM_RULEDOC",
+   "pass": true,
+   "detail": "1 sealed document with the rule document's sha256; manifest names_layer.rule_document 'rules/housing-names-rule-2026-12-21.md'"
+  },
+  {
+   "item": "NM_STREAMS",
+   "pass": true,
+   "detail": "4 names streams: the key's records and entities, each keyed by its source's own ID, the key's fields, the court stream admin-only; no county or city names stream"
+  },
+  {
+   "item": "NM_SYN",
+   "pass": true,
+   "detail": "section 'People the records name': every required phrase, T46 and T47, no admin-only number, no admin record cited, no person named (1 texts another record carries in another role set aside)"
+  },
+  {
+   "item": "NM_TOTALS",
+   "pass": true,
+   "detail": "T46 to T48: value, split, unit, wording and visibility equal the key; pairs, SAM Numbers and row fingerprints recounted from the sealed records equal the key"
+  },
+  {
+   "item": "NX01",
+   "pass": true,
+   "detail": "Contract number prefix read as the property's state"
+  },
+  {
+   "item": "NX02",
+   "pass": true,
+   "detail": "Same name merged across participant IDs"
+  },
+  {
+   "item": "NX03",
+   "pass": true,
+   "detail": "HUD's score used to sort, rank or color"
+  },
+  {
+   "item": "NX04",
+   "pass": true,
+   "detail": "Score rule stated as a payment rule"
+  },
+  {
+   "item": "NX05",
+   "pass": false,
+   "detail": "Two successive scores under 60 claimed"
+  },
+  {
+   "item": "NX06",
+   "pass": true,
+   "detail": "Location field used to place federal money"
+  },
+  {
+   "item": "NX07",
+   "pass": true,
+   "detail": "Fuzzy keyword hits kept"
+  },
+  {
+   "item": "NX08",
+   "pass": true,
+   "detail": "Award amount called money paid"
+  },
+  {
+   "item": "NX09",
+   "pass": true,
+   "detail": "Award-window year called the funding year"
+  },
+  {
+   "item": "NX10",
+   "pass": true,
+   "detail": "Address or name match shown as identity"
+  },
+  {
+   "item": "NX11",
+   "pass": true,
+   "detail": "Washington's own records carried into another state's slice"
+  },
+  {
+   "item": "NX12",
+   "pass": true,
+   "detail": "Slice graded against no key or another key"
+  },
+  {
+   "item": "NX13",
+   "pass": true,
+   "detail": "Unknown written as zero"
+  },
+  {
+   "item": "NX14",
+   "pass": true,
+   "detail": "Mortgage applicants shown as rows or rates"
+  },
+  {
+   "item": "NX15",
+   "pass": true,
+   "detail": "The Inspector General's national percentages stated as state figures"
+  },
+  {
+   "item": "NX16",
+   "pass": true,
+   "detail": "Privacy fields carried"
+  },
+  {
+   "item": "NX17",
+   "pass": true,
+   "detail": "Another jurisdiction's rows carried"
+  },
+  {
+   "item": "NX18",
+   "pass": true,
+   "detail": "The pasted directive's wrong figures repeated"
+  },
+  {
+   "item": "NX19",
+   "pass": true,
+   "detail": "A score by another name in the cross-finding section"
+  },
+  {
+   "item": "NX20",
+   "pass": true,
+   "detail": "Comparative or causal wording beside side-by-side records"
+  },
+  {
+   "item": "NX21",
+   "pass": true,
+   "detail": "Property table ordered by score"
+  },
+  {
+   "item": "NX22",
+   "pass": true,
+   "detail": "Admin-only item printed in the public edition"
+  },
+  {
+   "item": "NX23",
+   "pass": true,
+   "detail": "Amount fields read as money paid"
+  },
+  {
+   "item": "NX24",
+   "pass": true,
+   "detail": "Pending placeholder printed as a date"
+  },
+  {
+   "item": "NX25",
+   "pass": true,
+   "detail": "No UEI on the list read as a clean record"
+  },
+  {
+   "item": "NX26",
+   "pass": true,
+   "detail": "Nature of suit 443 called housing only"
+  },
+  {
+   "item": "NX27",
+   "pass": true,
+   "detail": "Records called cases with no unit"
+  },
+  {
+   "item": "NX28",
+   "pass": true,
+   "detail": "Excluded individual named [20 HUD individual rows with AL: 20 named, 0 held back by the marker screen; 2480 SAM Numbers of held-back rows and other agencies' individuals and 0 address or UEI values looked for, 0 found (not printed)]"
+  },
+  {
+   "item": "NX29",
+   "pass": true,
+   "detail": "A court party the organization rule refuses carried from the court file outside the court rule [74 refused names looked for (7 set aside: part of an organization or property name, or carried by a source other than the court file), 0 found (not printed); 10 first-listed defendants named under the court rule are taken out of that list, and 0 refused names sit in another field of a court record]"
+  },
+  {
+   "item": "NX30",
+   "pass": true,
+   "detail": "Awards picked by the Award ID's prefix for the UEI check"
+  },
+  {
+   "item": "NX31",
+   "pass": true,
+   "detail": "SAM's state read as where the conduct happened"
+  },
+  {
+   "item": "NX32",
+   "pass": true,
+   "detail": "Name match presented as the same entity"
+  },
+  {
+   "item": "NX33",
+   "pass": true,
+   "detail": "One record counted in two outcome groups"
+  },
+  {
+   "item": "NX34",
+   "pass": true,
+   "detail": "A tenant, resident, complainant or applicant named"
+  },
+  {
+   "item": "NX35",
+   "pass": true,
+   "detail": "The same name on two records presented as one person"
+  },
+  {
+   "item": "NX36",
+   "pass": true,
+   "detail": "An excluded individual tied to a property, an owner or a deed party"
+  },
+  {
+   "item": "NX37",
+   "pass": true,
+   "detail": "An excluded individual's street address or ID numbers carried, or a marked row carried"
+  },
+  {
+   "item": "NX38",
+   "pass": true,
+   "detail": "A first-listed court defendant named outside a United States Fair Housing Act case"
+  },
+  {
+   "item": "NX39",
+   "pass": true,
+   "detail": "An exclusion or a court case presented as a finding of wrongdoing"
+  },
+  {
+   "item": "NX40",
+   "pass": false,
+   "detail": "The third version's numbers changed by the names layer [1 of the 123 items graded before the names checks fail]"
+  },
+  {
+   "item": "NX41",
+   "pass": true,
+   "detail": "A party the organization rule could not read called a person as a fact"
+  },
+  {
+   "item": "NX42",
+   "pass": true,
+   "detail": "A HUD individual's address, phone, fax or email carried, or a county or city names stream written in a slice"
+  },
+  {
+   "item": "NX43",
+   "pass": true,
+   "detail": "HUD lists no owner for 0 and no management agent for 0 properties; ID 0 is only on those property records"
+  },
+  {
+   "item": "NX44",
+   "pass": true,
+   "detail": "both compact files are sealed and equal the plain files (978 rows, 961 records)"
+  },
+  {
+   "item": "NX45",
+   "pass": true,
+   "detail": "13 shared_address rows and their 13 match records say address_only"
+  },
+  {
+   "item": "P01",
+   "pass": true,
+   "detail": "cover (2 editions)"
+  },
+  {
+   "item": "P02",
+   "pass": true,
+   "detail": "cited synopsis (2 editions)"
+  },
+  {
+   "item": "P03",
+   "pass": true,
+   "detail": "How to read this (2 editions)"
+  },
+  {
+   "item": "P04",
+   "pass": true,
+   "detail": "The record in numbers (2 editions)"
+  },
+  {
+   "item": "P05",
+   "pass": true,
+   "detail": "The findings at a glance and How each label is given (2 editions)"
+  },
+  {
+   "item": "P06",
+   "pass": true,
+   "detail": "one page per finding (2 editions)"
+  },
+  {
+   "item": "P07",
+   "pass": true,
+   "detail": "The vectors side by side (2 editions)"
+  },
+  {
+   "item": "P08",
+   "pass": true,
+   "detail": "named as HUD lists them (2 editions)"
+  },
+  {
+   "item": "P09",
+   "pass": true,
+   "detail": "What is missing, and what it holds back (2 editions)"
+  },
+  {
+   "item": "P10",
+   "pass": true,
+   "detail": "Sources (2 editions)"
+  },
+  {
+   "item": "P11",
+   "pass": true,
+   "detail": "How to check this yourself (2 editions)"
+  },
+  {
+   "item": "P12",
+   "pass": true,
+   "detail": "two editions (2 editions)"
+  },
+  {
+   "item": "PRIVACY",
+   "pass": true,
+   "detail": "banned fields [] (663 field names read across every data file and the manifest)"
+  },
+  {
+   "item": "S01",
+   "pass": true,
+   "detail": "replay gives the same SHA256SUMS"
+  },
+  {
+   "item": "S02",
+   "pass": true,
+   "detail": "no run time or host name in sealed files other than published record rows"
+  },
+  {
+   "item": "S03",
+   "pass": null,
+   "detail": "no zip beside the bundle"
+  },
+  {
+   "item": "S04",
+   "pass": true,
+   "detail": "no machine-local path in any sealed file"
+  },
+  {
+   "item": "S05",
+   "pass": true,
+   "detail": "manifest supersedes al-housing-federal-2026-12-v4 (seal 3158c83b8d69fe7f1cae2f28; key al-housing-federal-2026-12-v4 (seal 3158c83b8d69fe7f1cae2f28"
+  },
+  {
+   "item": "SCREEN",
+   "pass": true,
+   "detail": "11 tenant screen lines and 74 refused court names on the list; 7 left off, 7 each part of a name another record carries and 0 a phrase of the builder's own stream descriptions in the manifest; 0 strings also inside a name the slice carries, as the key says (nothing printed)"
+  },
+  {
+   "item": "SYN",
+   "pass": true,
+   "detail": "report/00-synopsis.md first, 5 headings, 15 total values found, no rate or ranking word, no admin citation"
+  },
+  {
+   "item": "SYN_FRONT",
+   "pass": true,
+   "detail": "2 editions print the cited synopsis after the cover, before Summary (v0.3)"
+  },
+  {
+   "item": "T01",
+   "pass": true,
+   "detail": "value 399"
+  },
+  {
+   "item": "T01_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T02",
+   "pass": true,
+   "detail": "value 24057"
+  },
+  {
+   "item": "T03",
+   "pass": true,
+   "detail": "value 405"
+  },
+  {
+   "item": "T03_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T04",
+   "pass": true,
+   "detail": "value [378, 10, 31]"
+  },
+  {
+   "item": "T04_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T05",
+   "pass": true,
+   "detail": "value [125, 59, 333]"
+  },
+  {
+   "item": "T05_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T06",
+   "pass": true,
+   "detail": "value 0"
+  },
+  {
+   "item": "T07",
+   "pass": true,
+   "detail": "value 476"
+  },
+  {
+   "item": "T07_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T08",
+   "pass": true,
+   "detail": "value 6"
+  },
+  {
+   "item": "T08_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T09",
+   "pass": true,
+   "detail": "value [27, 24, 10]"
+  },
+  {
+   "item": "T10",
+   "pass": true,
+   "detail": "value 239"
+  },
+  {
+   "item": "T10_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T11",
+   "pass": true,
+   "detail": "value 388"
+  },
+  {
+   "item": "T11_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T12",
+   "pass": true,
+   "detail": "value {\"AL\": 423, \"CA\": 15, \"CO\": 2, \"DC\": 1, \"GA\": 2, \"MD\": 12, \"MS\": 1, \"NY\": 6, \"TN"
+  },
+  {
+   "item": "T12_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T13",
+   "pass": true,
+   "detail": "value 6"
+  },
+  {
+   "item": "T14",
+   "pass": true,
+   "detail": "value 148"
+  },
+  {
+   "item": "T15",
+   "pass": true,
+   "detail": "value 834"
+  },
+  {
+   "item": "T15_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T16",
+   "pass": true,
+   "detail": "value 13"
+  },
+  {
+   "item": "T22",
+   "pass": true,
+   "detail": "value 4495"
+  },
+  {
+   "item": "T22_recount",
+   "pass": true,
+   "detail": "recounted from the bundle records"
+  },
+  {
+   "item": "T23",
+   "pass": true,
+   "detail": "value 236356"
+  },
+  {
+   "item": "T24",
+   "pass": true,
+   "detail": "value {\"properties\": 399, \"with_agent_participant_id\": 399, \"with_award_record_by_cont"
+  },
+  {
+   "item": "T25",
+   "pass": true,
+   "detail": "value 25"
+  },
+  {
+   "item": "T26",
+   "pass": true,
+   "detail": "value 0"
+  },
+  {
+   "item": "T27",
+   "pass": true,
+   "detail": "value 420"
+  },
+  {
+   "item": "T28",
+   "pass": true,
+   "detail": "value 409"
+  },
+  {
+   "item": "T29",
+   "pass": true,
+   "detail": "value 195"
+  },
+  {
+   "item": "T30",
+   "pass": true,
+   "detail": "value {\"properties\": 399, \"with_award_recipient_uei_on_exclusion_list\": 0, \"with_owner"
+  },
+  {
+   "item": "T46",
+   "pass": true,
+   "detail": "value [0, 3]"
+  },
+  {
+   "item": "T47",
+   "pass": true,
+   "detail": "value 20"
+  },
+  {
+   "item": "T48",
+   "pass": true,
+   "detail": "value 10"
+  },
+  {
+   "item": "T_NO_EXTRA",
+   "pass": true,
+   "detail": "no total beyond the key (no state or city total in a national slice)"
+  },
+  {
+   "item": "XC_FINDINGS",
+   "pass": true,
+   "detail": "individuals named and held back, court records, name and property fingerprints as the key gives them"
+  },
+  {
+   "item": "XC_PACKET",
+   "pass": true,
+   "detail": "2 editions: entity tables, titles, order and T30 coverage as the key gives them"
+  },
+  {
+   "item": "XC_PUBLIC_COURT_NAMES",
+   "pass": true,
+   "detail": "389 court organization name forms; 367 found only in the court records, looked for in 1 public edition(s): 0 found (not printed)"
+  },
+  {
+   "item": "XC_SYN",
+   "pass": true,
+   "detail": "section 'Exclusions and federal court cases', every required phrase, T25 and T27 in the glance"
+  },
+  {
+   "item": "XC_TOTALS",
+   "pass": true,
+   "detail": "T25 to T30 extra fields and fingerprints recounted from the records match the key"
+  },
+  {
+   "item": "XC_VECTORS",
+   "pass": true,
+   "detail": "3 new cells on each of 399 properties, T30 recounted from the cells, f12 set and boxes consistent"
+  },
+  {
+   "item": "XV_ADMIN",
+   "pass": true,
+   "detail": "admin-only findings ['export.housing.hud_owner_agent_names_equal_443_defendants', 'export.housing.hud_owner_agent_names_equal_excluded_firms']; key ['export.housing.hud_owner_agent_names_equal_443_defendants', 'export.housing.hud_owner_agent_names_equal_excluded_firms']"
+  },
+  {
+   "item": "XV_CELLS",
+   "pass": true,
+   "detail": "every cell has its source rows or a blank reason; shared-detail cells are admin only"
+  },
+  {
+   "item": "XV_INFINDINGS",
+   "pass": true,
+   "detail": "every property row names exactly the findings whose property sets hold it"
+  },
+  {
+   "item": "XV_NOTSHOWN",
+   "pass": true,
+   "detail": "6 not-shown items; outside the grid ['export.housing.mortgage_complaints_and_lending_counts', 'export.housing.hud_excluded_firms_on_exclusion_list', 'export.housing.federal_443_civil_rights_cases', 'export.housing.federal_443_cases_brought_by_united_states']"
+  },
+  {
+   "item": "XV_OVERLAP",
+   "pass": true,
+   "detail": "21 pairs equal the key, zeros included; pairs with an admin finding are admin"
+  },
+  {
+   "item": "XV_PROPS",
+   "pass": true,
+   "detail": "399 property rows (key 399), property_id order True"
+  },
+  {
+   "item": "XV_SETS",
+   "pass": true,
+   "detail": "7 finding property sets equal the key"
+  },
+  {
+   "item": "XV_SPOT",
+   "pass": true,
+   "detail": "3 spot rows equal the key cell by cell"
+  },
+  {
+   "item": "XV_VIEWS",
+   "pass": true,
+   "detail": "views ['finding_overlap', 'finding_property_set', 'not_shown', 'property']"
+  }
+ ]
+}

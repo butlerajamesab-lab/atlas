@@ -260,3 +260,12 @@ Adds `ca`, `il`, `ma`, `ny`, `oh`, `pa` and `tx-housing-federal-2026-12-v5` and 
 - The bucket was read first: the archive thread's read-back at 05:23 UTC (94 files, all sha256 equal), and this lane's own check of every name and size in storage.objects.
 - Undo: `UNDO-40-housing-city-code-rows.sql`, saved before the write. It removes the eight new rows and marks the eight earlier ones current; the sealed files stay in the bucket.
 - Made by `make_registry_sql_40_housing_city_code.py`.
+
+## File 44: housing, HUD's last three inspections in every state and roll-up v8 (2026-12-23)
+
+Adds 53 current rows: `wa-housing-2026-12-v8`, 51 `<st>-housing-federal-2026-12` editions (v5, v6 or v7) and `us-housing-federal-2026-12-v8`. The 53 editions they replace are now superseded.
+
+- Before: 231 housing rows, 53 current, fingerprint `fc4402fd0d4dd8d69d1e42c697f766b1`. After: 284 rows, 53 current, `a9a68b896acb5ec86d853b14ce1cb0ba`, equal to the dry run and read back in a separate call at 07:56 UTC. The live file raises if any other row of the table changes.
+- The bucket was read first: the archive thread's read-back at 07:53 UTC (476 files, all sha256 equal), and this lane's own check of every name and size in storage.objects.
+- Undo: `UNDO-44-housing-inspections-rows.sql`, saved before the write. It removes the 53 new rows and marks the 53 earlier ones current; the sealed files stay in the bucket.
+- Made by `make_registry_sql_44_housing_inspections.py`.
