@@ -1,34 +1,38 @@
 #!/usr/bin/env python3
-"""Registry file 45: file counts, sizes and read-back time of the 52 housing packets whose readable PDFs were replaced on 2026-12-23. No seal, status, note or other row changes.
-Usage: python3 -I make_registry_sql_45_housing_pages.py <earlier placement record> <new placement record> <read_back_at> <out_dir> [<fingerprint from the dry run>]"""
-import collections, json, os, sys
-OLD, NEW, AT, OUT = sys.argv[1:5]; FP = sys.argv[5] if len(sys.argv) > 5 else None
-BEFORE, AT0 = 'a9a68b896acb5ec86d853b14ce1cb0ba', '2026-12-23T07:53:09Z'
-def folders(p):
-    d = collections.defaultdict(lambda: [0, 0])
-    for f in json.load(open(p))['files']:
-        k = f['path'].split('export-format/bundles/')[1].split('/')[0]; d[k][0] += 1; d[k][1] += f['bytes']
-    return d
-o, n = folders(OLD), folders(NEW); ch = sorted(k for k in n if n[k] != o[k]); assert len(ch) == 52 and set(o) == set(n) and all(n[k][0] == o[k][0] + 1 for k in ch)
+"""Registry file 45: say in the read-back note of the 52 housing packets where their corrected readable pages stand. The bucket never overwrites: the first copies stay at the row's prefix, so file_count and
+total_bytes stay true and are not changed. Only read_back_note changes; no seal, status, size or other row.
+Usage: python3 -I make_registry_sql_45_housing_pages.py <new placement record> <out_dir> [<fingerprint from the dry run>]"""
+import json, os, sys
+REC, OUT = sys.argv[1:3]; FP = sys.argv[3] if len(sys.argv) > 3 else None
+BEFORE = 'a9a68b896acb5ec86d853b14ce1cb0ba'
+folders = sorted({p.split('/')[2] for p in json.load(open(REC))['changed_or_new']}); assert len(folders) == 52
+# the archive thread's stamps, read from storage.objects: 20 folders, 20 folders, 12 folders, in name order
+stamp = {f: ('20261223T0810Z', '20261223T0811Z', '20261223T0812Z')[min(i // 20, 2)] for i, f in enumerate(folders)}
 T, H = 'atlas.sealed_bundle_registry', "lane='housing'"
+OLDN = 'Archive thread stored and downloaded again every file; all sha256 equal and seals recomputed. Housing lane rechecked names and sizes in the bucket listing.'
+A = " The readable pages were corrected the same day: the current two PDFs, README.md and readable-check.json are under updates/"
+Z = "/ (read back 2026-12-23 08:13 UTC, sha256 equal). The bucket never overwrites, so the PDFs and README at this row's prefix are the first copies, and file_count and total_bytes count what is at the prefix. The seal is unchanged."
+q = lambda s: "'" + s.replace("'", "''") + "'"
 fpx = "md5(string_agg(bundle_name||'|'||seal_sha256||'|'||coalesce(supersedes_seal,'')||'|'||coalesce(file_count,0)||'|'||coalesce(total_bytes,0)||'|'||status, ',' order by bundle_name))"
-guard = lambda fp: f"do $$ begin if (select {fpx} from {T} where {H}) <> '{fp}' then raise exception 'the housing rows are not the expected rows'; end if; end $$;\n"
-rest = f"(select md5(string_agg((to_jsonb(t) - 'file_count' - 'total_bytes' - 'read_back_at')::text || case when bundle_name in (select n from _v) then '' else concat_ws('|', file_count, total_bytes, read_back_at) end, ',' order by lane, bundle_name)) from {T} t)"
-def sql(a, b, ta, tb, start, end):
-    vals = ',\n'.join(f"('{k}',{a[k][0]},{a[k][1]},{b[k][0]},{b[k][1]})" for k in ch)
+notes = f"(select md5(string_agg(bundle_name||'|'||coalesce(read_back_note,''), E'\\n' order by bundle_name)) from {T} where {H})"
+rest = f"(select md5(string_agg(case when bundle_name in (select n from _v) then (to_jsonb(t) - 'read_back_note')::text else t::text end, ',' order by lane, bundle_name)) from {T} t)"
+def sql(undo, end):
+    vals = ',\n'.join(f"('{f}','{stamp[f]}')" for f in folders)
+    new = f"{q(OLDN)}||{q(A)}||v.s||'/files/export-format/bundles/'||v.n||{q(Z)}"; a, b = (new, q(OLDN)) if undo else (q(OLDN), new)
+    start = f"if {notes} <> '{FP}' then raise exception 'the notes are not the ones file 45 wrote'; end if;" if undo else ''
     return f"""begin;
-{guard(start)}create temp table _v(n,f0,b0,f1,b1) on commit drop as values
+create temp table _v(n,s) on commit drop as values
 {vals};
 create temp table _rest on commit drop as select {rest} h;
 do $$ declare k int; begin
-  update {T} r set file_count=v.f1, total_bytes=v.b1, read_back_at='{tb}'::timestamptz from _v v where r.bundle_name=v.n and r.{H} and r.status='current' and r.file_count=v.f0 and r.total_bytes=v.b0 and r.read_back_at='{ta}'::timestamptz;
+  if (select {fpx} from {T} where {H}) <> '{BEFORE}' then raise exception 'the housing rows are not the expected rows'; end if; {start}
+  update {T} r set read_back_note={b} from _v v where r.bundle_name=v.n and r.{H} and r.status='current' and r.read_back_note={a};
   get diagnostics k = row_count;
   if k <> 52 then raise exception '% rows, not 52', k; end if;
   if (select h from _rest) is distinct from {rest} then raise exception 'something else changed'; end if;
-end $$;
-""" + (guard(end) + 'commit;\n' if end else f"select count(*) n, count(*) filter (where status='current') cur, sum(file_count) filter (where status='current') files, sum(total_bytes) filter (where status='current') bytes, {fpx} fp from {T} where {H};\nrollback;\n")
+""" + (f"  if {notes} <> '{end}' then raise exception 'the notes are not the intended ones'; end if;\n" if end else '') + "end $$;\n" \
+        + ('commit;\n' if end or undo else f"select count(*) n, count(*) filter (where status='current') cur, {fpx} fp, {notes} notes_fp, (select read_back_note from {T} where bundle_name='wa-housing-2026-12-v8') wa from {T} where {H};\nrollback;\n")
 w = lambda f, s: open(os.path.join(OUT, f), 'w', encoding='utf-8').write(s)
-w('dryrun-45-housing-pages.sql', sql(o, n, AT0, AT, BEFORE, None))
-if FP:
-    w('45-housing-pages-rows.sql', sql(o, n, AT0, AT, BEFORE, FP)); w('UNDO-45-housing-pages-rows.sql', sql(n, o, AT, AT0, FP, BEFORE))
-print(len(ch), 'rows change;', sum(v[0] for v in n.values()), 'files', sum(v[1] for v in n.values()), 'bytes')
+w('dryrun-45-housing-pages.sql', sql(False, None))
+if FP: w('45-housing-pages-rows.sql', sql(False, FP)); w('UNDO-45-housing-pages-rows.sql', sql(True, None))
+print(len(folders), 'rows', {s: sum(v == s for v in stamp.values()) for s in sorted(set(stamp.values()))}, folders[19], folders[39], folders[40])
