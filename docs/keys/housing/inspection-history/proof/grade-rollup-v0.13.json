@@ -1,0 +1,561 @@
+{
+ "key": "export.key.us-housing-federal-slices-2026-12 v0.13",
+ "passed": 111,
+ "items": [
+  {
+   "id": "R_SUM_T01",
+   "pass": true,
+   "detail": "bundle 23573 / key 23573"
+  },
+  {
+   "id": "R_SUM_T03",
+   "pass": true,
+   "detail": "bundle 24278 / key 24278"
+  },
+  {
+   "id": "R_SUM_T15",
+   "pass": true,
+   "detail": "bundle 55173 / key 55173"
+  },
+  {
+   "id": "R_SUM_T22",
+   "pass": true,
+   "detail": "bundle 464815 / key 464815"
+  },
+  {
+   "id": "R_SUM_T11",
+   "pass": true,
+   "detail": "bundle 26524 / key 26524"
+  },
+  {
+   "id": "R_SUM_T13",
+   "pass": true,
+   "detail": "bundle 110 / key 110"
+  },
+  {
+   "id": "R_MF_PROPS_NATIONAL",
+   "pass": true,
+   "detail": "bundle 23621 / key 23621"
+  },
+  {
+   "id": "R_MF_PROPS_IN",
+   "pass": true,
+   "detail": "bundle 23573 / key 23573"
+  },
+  {
+   "id": "R_MF_PROPS_OUT",
+   "pass": true,
+   "detail": "bundle {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20} / key {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20}"
+  },
+  {
+   "id": "R_MF_CONTRACTS_NATIONAL",
+   "pass": true,
+   "detail": "bundle 24326 / key 24326"
+  },
+  {
+   "id": "R_MF_CONTRACTS_OUT",
+   "pass": true,
+   "detail": "bundle {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20} / key {\"(blank)\": 23, \"GU\": 1, \"MP\": 4, \"VI\": 20}"
+  },
+  {
+   "id": "R_MF_INSP_NATIONAL",
+   "pass": true,
+   "detail": "bundle 28787 / key 28787"
+  },
+  {
+   "id": "R_MF_INSP_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 1, \"MP\": 4, \"VI\": 18} / key {\"GU\": 1, \"MP\": 4, \"VI\": 18}"
+  },
+  {
+   "id": "R_PH_INSP_NATIONAL",
+   "pass": true,
+   "detail": "bundle 6135 / key 6135"
+  },
+  {
+   "id": "R_PH_INSP_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 4, \"VI\": 12} / key {\"GU\": 4, \"VI\": 12}"
+  },
+  {
+   "id": "R_LIHTC_NATIONAL",
+   "pass": true,
+   "detail": "bundle 55345 / key 55345"
+  },
+  {
+   "id": "R_LIHTC_OUT",
+   "pass": true,
+   "detail": "bundle {\"AS\": 119, \"GU\": 15, \"MP\": 5, \"VI\": 33} / key {\"AS\": 119, \"GU\": 15, \"MP\": 5, \"VI\": 33}"
+  },
+  {
+   "id": "R_USA_DISTINCT",
+   "pass": true,
+   "detail": "bundle 27079 / key 27079"
+  },
+  {
+   "id": "R_USA_IN",
+   "pass": true,
+   "detail": "bundle 26524 / key 26524"
+  },
+  {
+   "id": "R_USA_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 2, \"MP\": 4, \"VI\": 22} / key {\"GU\": 2, \"MP\": 4, \"VI\": 22}"
+  },
+  {
+   "id": "R_USA_NO_SLICE",
+   "pass": true,
+   "detail": "bundle {\"no_hyphen_equal_to_a_hud_contract_number\": 26, \"no_hyphen_not_a_hud_contract_number\": 212, \"prefix_is_no_hud_contract_number\": 289} / key {\"no_hyphen_equal_to_a_hud_contract_number\": 26, \"no_hyphen_not_a_hud_contract_number\": 212, \"prefix_is_no_hud_contract_number\": 289}"
+  },
+  {
+   "id": "R_USA_RULE",
+   "pass": true,
+   "detail": "the contract-number rule is stated as the key states it"
+  },
+  {
+   "id": "R_CFPB_NATIONAL",
+   "pass": true,
+   "detail": "bundle 470925 / key 470925"
+  },
+  {
+   "id": "R_CFPB_INDEX",
+   "pass": true,
+   "detail": "bundle \"2026-12-19T12:00:00-05:00\" / key \"2026-12-19T12:00:00-05:00\""
+  },
+  {
+   "id": "R_GAP_1",
+   "pass": true,
+   "detail": "Guam, Northern Mariana Islands, U.S. Virgin Islands and American Samoa: in the national files, not yet a slice"
+  },
+  {
+   "id": "R_GAP_2",
+   "pass": true,
+   "detail": "23 HUD Section 8 properties (23 contracts) with a blank state_code: in no slice"
+  },
+  {
+   "id": "R_GAP_3",
+   "pass": true,
+   "detail": "Award records no slice holds under the contract-number rule: 26 IDs equal to a contract number with no suffix, 212 with no hyphen that are no contract number, 289 whose prefix is no contract number"
+  },
+  {
+   "id": "R_GAP_4",
+   "pass": true,
+   "detail": "CFPB mortgage complaints outside the 52 members (territories, military addresses, blank state): national total minus the 52 slices"
+  },
+  {
+   "id": "R_SUM_T25",
+   "pass": true,
+   "detail": "bundle 2443 / key 2443"
+  },
+  {
+   "id": "R_SUM_T27",
+   "pass": true,
+   "detail": "bundle 32315 / key 32315"
+  },
+  {
+   "id": "R_SAM_NATIONAL",
+   "pass": true,
+   "detail": "bundle 2459 / key 2459"
+  },
+  {
+   "id": "R_SAM_IN",
+   "pass": true,
+   "detail": "bundle 2443 / key 2443"
+  },
+  {
+   "id": "R_SAM_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 1, \"VI\": 6} / key {\"GU\": 1, \"VI\": 6}"
+  },
+  {
+   "id": "R_SAM_BLANK",
+   "pass": true,
+   "detail": "bundle 9 / key 9"
+  },
+  {
+   "id": "R_SAM_BLANK_COUNTRY",
+   "pass": true,
+   "detail": "bundle {\"CAN\": 1, \"PRI\": 8} / key {\"CAN\": 1, \"PRI\": 8}"
+  },
+  {
+   "id": "R_FJC_NATIONAL",
+   "pass": true,
+   "detail": "bundle 32365 / key 32365"
+  },
+  {
+   "id": "R_FJC_IN",
+   "pass": true,
+   "detail": "bundle 32315 / key 32315"
+  },
+  {
+   "id": "R_FJC_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": 11, \"MP\": 10, \"VI\": 29} / key {\"GU\": 11, \"MP\": 10, \"VI\": 29}"
+  },
+  {
+   "id": "R_FJC_DOCKETS",
+   "pass": true,
+   "detail": "bundle 31212 / key 31212"
+  },
+  {
+   "id": "R_GAP_V06_1",
+   "pass": true,
+   "detail": "HUD exclusions outside the 52 members: GU 1, VI 6 by SAM's state, and 9 with a blank state"
+  },
+  {
+   "id": "R_GAP_V06_2",
+   "pass": true,
+   "detail": "443 court records in districts outside the 52 members: GU 11, MP 10, VI 29"
+  },
+  {
+   "id": "R_CHECK_T25",
+   "pass": true,
+   "detail": "members 2443 + outside 7 + blank state 9 = national 2459 (key 2459)"
+  },
+  {
+   "id": "R_CHECK_T27",
+   "pass": true,
+   "detail": "members 32315 + outside districts 50 = national 32365 (key 32365)"
+  },
+  {
+   "id": "R_GAP_V07_1",
+   "pass": true,
+   "detail": "Held for Washington only: attorney general complaints, state housing law, and Seattle's rental registrations and code records"
+  },
+  {
+   "id": "R_GAP_V07_2",
+   "pass": true,
+   "detail": "Held for one county only, King County, Washington: county parcels, tax accounts and sales"
+  },
+  {
+   "id": "R_GAP_V07_3",
+   "pass": true,
+   "detail": "Held for no state: a business registry, a manufactured-home community registry, eviction filings"
+  },
+  {
+   "id": "R_SUM_T46",
+   "pass": true,
+   "detail": "bundle [64, 79] / key [64, 79]"
+  },
+  {
+   "id": "R_SUM_T47",
+   "pass": true,
+   "detail": "bundle [1866, 0, 507] / key [1866, 0, 507]"
+  },
+  {
+   "id": "R_NAMES_LAYER",
+   "pass": true,
+   "detail": "pinned members whose manifest has no names layer resting on the rule document: []"
+  },
+  {
+   "id": "R_MEMBERS_T46_T47",
+   "pass": true,
+   "detail": "bundle [64, 79, 1866, 0, 507] / key [64, 79, 1866, 0, 507]"
+  },
+  {
+   "id": "R_T46_OUT",
+   "pass": true,
+   "detail": "outside the members, owner side / agent side: bundle {\"(blank)\": [0, 0], \"GU\": [0, 0], \"MP\": [0, 0], \"VI\": [0, 0]} / key {\"GU\": [0, 0], \"MP\": [0, 0], \"VI\": [0, 0]}; a state the key does not list must hold none: {}"
+  },
+  {
+   "id": "R_IND_NATIONAL",
+   "pass": true,
+   "detail": "bundle [1876, {\"GU\": 1, \"VI\": 3}, 6] / key [1876, {\"GU\": 1, \"VI\": 3}, 6]"
+  },
+  {
+   "id": "R_CHECK_T47",
+   "pass": true,
+   "detail": "named 1866 + held back 0 + outside 4 + no state 6 = national 1876 (key 1876)"
+  },
+  {
+   "id": "R_GAP_V08_1",
+   "pass": true,
+   "detail": "Held for one county and one city only (King County and Seattle, Washington): names on deed records, tax account attention lines and rental registrations"
+  },
+  {
+   "id": "R_GAP_V08_2",
+   "pass": true,
+   "detail": "Held for no state: board members and officers"
+  },
+  {
+   "id": "R_GAP_V08_3",
+   "pass": true,
+   "detail": "No person is matched across files"
+  },
+  {
+   "id": "R_SYN_V08",
+   "pass": true,
+   "detail": "synopsis has the section People the records name; phrases the key requires, missing: []"
+  },
+  {
+   "id": "R_OLD_LINE_GONE_V08",
+   "pass": true,
+   "detail": "the earlier line that said excluded people are counted, never named, is not in any report"
+  },
+  {
+   "id": "R_RULEDOC",
+   "pass": true,
+   "detail": "the names rule document is among the sealed documents by its fingerprint (3ae9f6222868), as a decision_record"
+  },
+  {
+   "id": "R_NO_T48",
+   "pass": true,
+   "detail": "admin-only court-defendant values printed as a number in the reports, totals or gaps: 0; totals that carry them: []"
+  },
+  {
+   "id": "R_CARRY_V08",
+   "pass": true,
+   "detail": "totals of the superseded roll-up U01 to U15; changed here: []; added here: ['U16', 'U17', 'U18', 'U19']"
+  },
+  {
+   "id": "R_CHECK_T01",
+   "pass": true,
+   "detail": "members 23573 + outside 48 = national 23621 (key 23621)"
+  },
+  {
+   "id": "R_PINS_COUNT",
+   "pass": true,
+   "detail": "52 pins; key 52 members"
+  },
+  {
+   "id": "R_PINS_SEALS",
+   "pass": true,
+   "detail": "every pinned seal equals the member folder seal; differ: []"
+  },
+  {
+   "id": "R_WA_EDITION",
+   "pass": true,
+   "detail": "Washington pinned 1cc178961402c4b451f85dc15dffce2084701220d71d6b7a43e7d8b2abb57d7f; the key pins 1cc178961402c4b451f85dc15dffce2084701220d71d6b7a43e7d8b2abb57d7f (wa-housing-2026-12-v8)"
+  },
+  {
+   "id": "R_SUPERSEDES",
+   "pass": true,
+   "detail": "manifest supersedes 'us-housing-federal-2026-12-v7 (seal 70f633e3bd057393a4d13e866c5c4de3fdac7e14bb1a5e6147096d90b7f13b41)'; key 'us-housing-federal-2026-12-v7 (seal 70f633e3bd057393a4d13e866c5c4de3fdac7e14bb1a5e6147096d90b7f13b41)'"
+  },
+  {
+   "id": "R_PINS_FOLDERS",
+   "pass": true,
+   "detail": "pinned folders equal the key's (slices, Washington wa-housing-2026-12-v8); differ: []"
+  },
+  {
+   "id": "R_KEY_NAMED",
+   "pass": true,
+   "detail": "manifest answer_key 'export.key.us-housing-federal-slices-2026-12 v0.13'"
+  },
+  {
+   "id": "R_NO_ROWS",
+   "pass": true,
+   "detail": "0 records, 0 findings (the roll-up carries none)"
+  },
+  {
+   "id": "R_SYN",
+   "pass": true,
+   "detail": "report/00-synopsis.md opens the roll-up with scope, sources, method, numbers and what the files cannot show"
+  },
+  {
+   "id": "R_NOT_SAID_V07",
+   "pass": true,
+   "detail": "wordings the key retires, found anywhere in the reports, the manifest or the data files: []"
+  },
+  {
+   "id": "R_SYN_V07",
+   "pass": true,
+   "detail": "synopsis phrases the key requires, missing: []"
+  },
+  {
+   "id": "R_COUNTY_HELD_V07",
+   "pass": true,
+   "detail": "key [('King County, Washington', '53033')]; Washington's manifest county_layer ('King County, Washington', '53033'); named in the synopsis and in a gap"
+  },
+  {
+   "id": "R_NO_STATEWIDE_CLAIM_V07",
+   "pass": true,
+   "detail": "618 sentences of the reports and gap texts read; sentences that name those records without saying one county only, no state or not: []"
+  },
+  {
+   "id": "R_HIST_U16",
+   "pass": true,
+   "detail": "bundle [27477, 27469, 25907, 24418] / key [27477, 27469, 25907, 24418]"
+  },
+  {
+   "id": "R_HIST_U16_MEMBERS",
+   "pass": true,
+   "detail": "bundle {\"AK\": [67, 66, 65, 65], \"AL\": [463, 463, 444, 418], \"AR\": [371, 371, 360, 357], \"AZ\": [240, 239, 219, 202], \"CA\": [2083, 2083, 2028, 1940], \"CO\": [448, 448, 408, 374], \"CT\": [424, 424, 406, 402], \"DC\": [136, 136, 128, 119], \"DE\": [108, 108, 104, 100], \"FL\": [858, 858, 781, 723], \"GA\": [700, 700, 640, 584], \"HI\": [108, 108, 108, 107], \"IA\": [326, 326, 303, 284], \"ID\": [151, 151, 144, 135], \"IL\": [1050, 1050, 1011, 957], \"IN\": [684, 684, 649, 613], \"KS\": [301, 301, 287, 279], \"KY\": [535, 535, 524, 505], \"LA\": [412, 412, 387, 354], \"MA\": [1088, 1088, 1007, 975], \"MD\": [722, 722, 646, 559], \"ME\": [271, 271, 271, 270], \"MI\": [909, 909, 864, 787], \"MN\": [957, 957, 896, 833], \"MO\": [573, 572, 530, 513], \"MS\": [370, 370, 364, 357], \"MT\": [118, 118, 112, 107], \"NC\": [1064, 1064, 1005, 945], \"ND\": [109, 109, 103, 96], \"NE\": [239, 239, 226, 214], \"NH\": [232, 232, 219, 202], \"NJ\": [685, 685, 658, 642], \"NM\": [163, 163, 158, 146], \"NV\": [106, 106, 94, 85], \"NY\": [1425, 1423, 1384, 1347], \"OH\": [1445, 1445, 1379, 1308], \"OK\": [304, 304, 290, 278], \"OR\": [407, 407, 385, 363], \"PA\": [1013, 1012, 988, 961], \"PR\": [196, 196, 196, 196], \"RI\": [248, 248, 239, 234], \"SC\": [472, 472, 446, 421], \"SD\": [189, 189, 178, 169], \"TN\": [683, 683, 636, 572], \"TX\": [1501, 1500, 1265, 1075], \"UT\": [173, 173, 158, 141], \"VA\": [656, 655, 598, 560], \"VT\": [150, 150, 150, 142], \"WA\": [520, 520, 477, 445], \"WI\": [731, 731, 700, 675], \"WV\": [222, 222, 219, 213], \"WY\": [71, 71, 70, 69]} / key {\"AK\": [67, 66, 65, 65], \"AL\": [463, 463, 444, 418], \"AR\": [371, 371, 360, 357], \"AZ\": [240, 239, 219, 202], \"CA\": [2083, 2083, 2028, 1940], \"CO\": [448, 448, 408, 374], \"CT\": [424, 424, 406, 402], \"DC\": [136, 136, 128, 119], \"DE\": [108, 108, 104, 100], \"FL\": [858, 858, 781, 723], \"GA\": [700, 700, 640, 584], \"HI\": [108, 108, 108, 107], \"IA\": [326, 326, 303, 284], \"ID\": [151, 151, 144, 135], \"IL\": [1050, 1050, 1011, 957], \"IN\": [684, 684, 649, 613], \"KS\": [301, 301, 287, 279], \"KY\": [535, 535, 524, 505], \"LA\": [412, 412, 387, 354], \"MA\": [1088, 1088, 1007, 975], \"MD\": [722, 722, 646, 559], \"ME\": [271, 271, 271, 270], \"MI\": [909, 909, 864, 787], \"MN\": [957, 957, 896, 833], \"MO\": [573, 572, 530, 513], \"MS\": [370, 370, 364, 357], \"MT\": [118, 118, 112, 107], \"NC\": [1064, 1064, 1005, 945], \"ND\": [109, 109, 103, 96], \"NE\": [239, 239, 226, 214], \"NH\": [232, 232, 219, 202], \"NJ\": [685, 685, 658, 642], \"NM\": [163, 163, 158, 146], \"NV\": [106, 106, 94, 85], \"NY\": [1425, 1423, 1384, 1347], \"OH\": [1445, 1445, 1379, 1308], \"OK\": [304, 304, 290, 278], \"OR\": [407, 407, 385, 363], \"PA\": [1013, 1012, 988, 961], \"PR\": [196, 196, 196, 196], \"RI\": [248, 248, 239, 234], \"SC\": [472, 472, 446, 421], \"SD\": [189, 189, 178, 169], \"TN\": [683, 683, 636, 572], \"TX\": [1501, 1500, 1265, 1075], \"UT\": [173, 173, 158, 141], \"VA\": [656, 655, 598, 560], \"VT\": [150, 150, 150, 142], \"WA\": [520, 520, 477, 445], \"WI\": [731, 731, 700, 675], \"WV\": [222, 222, 219, 213], \"WY\": [71, 71, 70, 69]}"
+  },
+  {
+   "id": "R_HIST_U16_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": [1, 1, 1, 1], \"MP\": [4, 4, 4, 4], \"VI\": [18, 18, 18, 17]} / key {\"GU\": [1, 1, 1, 1], \"MP\": [4, 4, 4, 4], \"VI\": [18, 18, 18, 17]}"
+  },
+  {
+   "id": "R_HIST_U16_ADDS",
+   "pass": true,
+   "detail": "the members add to the value, and stand in alphabetical order"
+  },
+  {
+   "id": "R_HIST_U17",
+   "pass": true,
+   "detail": "bundle [188, 155] / key [188, 155]"
+  },
+  {
+   "id": "R_HIST_U17_MEMBERS",
+   "pass": true,
+   "detail": "bundle {\"AK\": [0, 0], \"AL\": [10, 8], \"AR\": [2, 2], \"AZ\": [1, 1], \"CA\": [3, 3], \"CO\": [0, 0], \"CT\": [1, 1], \"DC\": [3, 2], \"DE\": [2, 2], \"FL\": [11, 10], \"GA\": [14, 11], \"HI\": [0, 0], \"IA\": [1, 1], \"ID\": [0, 0], \"IL\": [7, 7], \"IN\": [6, 6], \"KS\": [2, 2], \"KY\": [6, 4], \"LA\": [6, 4], \"MA\": [0, 0], \"MD\": [9, 3], \"ME\": [3, 3], \"MI\": [6, 5], \"MN\": [3, 1], \"MO\": [6, 6], \"MS\": [9, 8], \"MT\": [1, 1], \"NC\": [9, 9], \"ND\": [3, 3], \"NE\": [0, 0], \"NH\": [0, 0], \"NJ\": [3, 2], \"NM\": [0, 0], \"NV\": [0, 0], \"NY\": [7, 4], \"OH\": [10, 10], \"OK\": [4, 4], \"OR\": [0, 0], \"PA\": [10, 10], \"PR\": [0, 0], \"RI\": [0, 0], \"SC\": [5, 3], \"SD\": [1, 1], \"TN\": [3, 3], \"TX\": [4, 1], \"UT\": [3, 2], \"VA\": [6, 5], \"VT\": [0, 0], \"WA\": [2, 1], \"WI\": [3, 3], \"WV\": [3, 3], \"WY\": [0, 0]} / key {\"AK\": [0, 0], \"AL\": [10, 8], \"AR\": [2, 2], \"AZ\": [1, 1], \"CA\": [3, 3], \"CO\": [0, 0], \"CT\": [1, 1], \"DC\": [3, 2], \"DE\": [2, 2], \"FL\": [11, 10], \"GA\": [14, 11], \"HI\": [0, 0], \"IA\": [1, 1], \"ID\": [0, 0], \"IL\": [7, 7], \"IN\": [6, 6], \"KS\": [2, 2], \"KY\": [6, 4], \"LA\": [6, 4], \"MA\": [0, 0], \"MD\": [9, 3], \"ME\": [3, 3], \"MI\": [6, 5], \"MN\": [3, 1], \"MO\": [6, 6], \"MS\": [9, 8], \"MT\": [1, 1], \"NC\": [9, 9], \"ND\": [3, 3], \"NE\": [0, 0], \"NH\": [0, 0], \"NJ\": [3, 2], \"NM\": [0, 0], \"NV\": [0, 0], \"NY\": [7, 4], \"OH\": [10, 10], \"OK\": [4, 4], \"OR\": [0, 0], \"PA\": [10, 10], \"PR\": [0, 0], \"RI\": [0, 0], \"SC\": [5, 3], \"SD\": [1, 1], \"TN\": [3, 3], \"TX\": [4, 1], \"UT\": [3, 2], \"VA\": [6, 5], \"VT\": [0, 0], \"WA\": [2, 1], \"WI\": [3, 3], \"WV\": [3, 3], \"WY\": [0, 0]}"
+  },
+  {
+   "id": "R_HIST_U17_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": [0, 0], \"MP\": [0, 0], \"VI\": [1, 1]} / key {\"GU\": [0, 0], \"MP\": [0, 0], \"VI\": [1, 1]}"
+  },
+  {
+   "id": "R_HIST_U17_ADDS",
+   "pass": true,
+   "detail": "the members add to the value, and stand in alphabetical order"
+  },
+  {
+   "id": "R_HIST_U18",
+   "pass": true,
+   "detail": "bundle [980, 164, 133] / key [980, 164, 133]"
+  },
+  {
+   "id": "R_HIST_U18_MEMBERS",
+   "pass": true,
+   "detail": "bundle {\"AK\": [4, 0, 0], \"AL\": [27, 6, 5], \"AR\": [12, 3, 3], \"AZ\": [15, 1, 1], \"CA\": [35, 4, 3], \"CO\": [8, 0, 0], \"CT\": [14, 2, 1], \"DC\": [13, 5, 5], \"DE\": [6, 0, 0], \"FL\": [35, 5, 2], \"GA\": [50, 11, 11], \"HI\": [3, 0, 0], \"IA\": [12, 1, 1], \"ID\": [0, 0, 0], \"IL\": [27, 8, 7], \"IN\": [31, 4, 4], \"KS\": [8, 4, 4], \"KY\": [20, 3, 3], \"LA\": [17, 4, 3], \"MA\": [6, 0, 0], \"MD\": [43, 9, 7], \"ME\": [8, 0, 0], \"MI\": [16, 0, 0], \"MN\": [19, 2, 0], \"MO\": [32, 8, 7], \"MS\": [22, 6, 5], \"MT\": [1, 0, 0], \"NC\": [53, 9, 8], \"ND\": [4, 1, 1], \"NE\": [16, 1, 1], \"NH\": [1, 0, 0], \"NJ\": [20, 0, 0], \"NM\": [11, 1, 0], \"NV\": [1, 1, 0], \"NY\": [42, 13, 11], \"OH\": [57, 2, 2], \"OK\": [13, 6, 6], \"OR\": [25, 1, 0], \"PA\": [43, 9, 9], \"PR\": [0, 0, 0], \"RI\": [6, 1, 1], \"SC\": [26, 6, 3], \"SD\": [5, 0, 0], \"TN\": [22, 4, 4], \"TX\": [67, 12, 6], \"UT\": [9, 2, 1], \"VA\": [29, 6, 5], \"VT\": [0, 0, 0], \"WA\": [19, 1, 1], \"WI\": [17, 1, 1], \"WV\": [9, 1, 1], \"WY\": [1, 0, 0]} / key {\"AK\": [4, 0, 0], \"AL\": [27, 6, 5], \"AR\": [12, 3, 3], \"AZ\": [15, 1, 1], \"CA\": [35, 4, 3], \"CO\": [8, 0, 0], \"CT\": [14, 2, 1], \"DC\": [13, 5, 5], \"DE\": [6, 0, 0], \"FL\": [35, 5, 2], \"GA\": [50, 11, 11], \"HI\": [3, 0, 0], \"IA\": [12, 1, 1], \"ID\": [0, 0, 0], \"IL\": [27, 8, 7], \"IN\": [31, 4, 4], \"KS\": [8, 4, 4], \"KY\": [20, 3, 3], \"LA\": [17, 4, 3], \"MA\": [6, 0, 0], \"MD\": [43, 9, 7], \"ME\": [8, 0, 0], \"MI\": [16, 0, 0], \"MN\": [19, 2, 0], \"MO\": [32, 8, 7], \"MS\": [22, 6, 5], \"MT\": [1, 0, 0], \"NC\": [53, 9, 8], \"ND\": [4, 1, 1], \"NE\": [16, 1, 1], \"NH\": [1, 0, 0], \"NJ\": [20, 0, 0], \"NM\": [11, 1, 0], \"NV\": [1, 1, 0], \"NY\": [42, 13, 11], \"OH\": [57, 2, 2], \"OK\": [13, 6, 6], \"OR\": [25, 1, 0], \"PA\": [43, 9, 9], \"PR\": [0, 0, 0], \"RI\": [6, 1, 1], \"SC\": [26, 6, 3], \"SD\": [5, 0, 0], \"TN\": [22, 4, 4], \"TX\": [67, 12, 6], \"UT\": [9, 2, 1], \"VA\": [29, 6, 5], \"VT\": [0, 0, 0], \"WA\": [19, 1, 1], \"WI\": [17, 1, 1], \"WV\": [9, 1, 1], \"WY\": [1, 0, 0]}"
+  },
+  {
+   "id": "R_HIST_U18_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": [0, 0, 0], \"MP\": [0, 0, 0], \"VI\": [2, 0, 0]} / key {\"GU\": [0, 0, 0], \"MP\": [0, 0, 0], \"VI\": [2, 0, 0]}"
+  },
+  {
+   "id": "R_HIST_U18_ADDS",
+   "pass": true,
+   "detail": "the members add to the value, and stand in alphabetical order"
+  },
+  {
+   "id": "R_HIST_U19",
+   "pass": true,
+   "detail": "bundle [16223, 5069, 10242, 1799] / key [16223, 5069, 10242, 1799]"
+  },
+  {
+   "id": "R_HIST_U19_MEMBERS",
+   "pass": true,
+   "detail": "bundle {\"AK\": [31, 5, 14, 1], \"AL\": [250, 66, 148, 27], \"AR\": [219, 72, 119, 10], \"AZ\": [129, 37, 70, 24], \"CA\": [1238, 380, 700, 74], \"CO\": [284, 93, 171, 33], \"CT\": [257, 96, 147, 21], \"DC\": [98, 48, 73, 11], \"DE\": [47, 10, 34, 6], \"FL\": [472, 116, 256, 98], \"GA\": [434, 155, 313, 63], \"HI\": [54, 19, 33, 1], \"IA\": [182, 53, 121, 21], \"ID\": [86, 22, 53, 8], \"IL\": [623, 190, 409, 47], \"IN\": [446, 147, 326, 43], \"KS\": [163, 50, 104, 15], \"KY\": [321, 106, 186, 14], \"LA\": [247, 85, 145, 32], \"MA\": [621, 224, 354, 81], \"MD\": [408, 122, 224, 83], \"ME\": [146, 28, 33, 5], \"MI\": [610, 228, 457, 46], \"MN\": [577, 162, 387, 63], \"MO\": [360, 111, 227, 38], \"MS\": [244, 57, 140, 20], \"MT\": [60, 14, 34, 9], \"NC\": [519, 119, 312, 69], \"ND\": [64, 13, 26, 7], \"NE\": [106, 21, 71, 13], \"NH\": [123, 34, 33, 14], \"NJ\": [386, 129, 197, 38], \"NM\": [113, 40, 88, 9], \"NV\": [73, 27, 48, 9], \"NY\": [907, 329, 608, 41], \"OH\": [905, 292, 650, 88], \"OK\": [188, 72, 113, 17], \"OR\": [262, 81, 184, 26], \"PA\": [546, 145, 308, 33], \"PR\": [128, 29, 81, 1], \"RI\": [146, 51, 90, 11], \"SC\": [299, 113, 183, 33], \"SD\": [94, 26, 59, 14], \"TN\": [418, 136, 280, 54], \"TX\": [916, 304, 686, 262], \"UT\": [115, 31, 90, 20], \"VA\": [349, 122, 224, 61], \"VT\": [81, 18, 25, 0], \"WA\": [309, 91, 250, 45], \"WI\": [428, 115, 272, 33], \"WV\": [101, 25, 65, 5], \"WY\": [40, 10, 21, 2]} / key {\"AK\": [31, 5, 14, 1], \"AL\": [250, 66, 148, 27], \"AR\": [219, 72, 119, 10], \"AZ\": [129, 37, 70, 24], \"CA\": [1238, 380, 700, 74], \"CO\": [284, 93, 171, 33], \"CT\": [257, 96, 147, 21], \"DC\": [98, 48, 73, 11], \"DE\": [47, 10, 34, 6], \"FL\": [472, 116, 256, 98], \"GA\": [434, 155, 313, 63], \"HI\": [54, 19, 33, 1], \"IA\": [182, 53, 121, 21], \"ID\": [86, 22, 53, 8], \"IL\": [623, 190, 409, 47], \"IN\": [446, 147, 326, 43], \"KS\": [163, 50, 104, 15], \"KY\": [321, 106, 186, 14], \"LA\": [247, 85, 145, 32], \"MA\": [621, 224, 354, 81], \"MD\": [408, 122, 224, 83], \"ME\": [146, 28, 33, 5], \"MI\": [610, 228, 457, 46], \"MN\": [577, 162, 387, 63], \"MO\": [360, 111, 227, 38], \"MS\": [244, 57, 140, 20], \"MT\": [60, 14, 34, 9], \"NC\": [519, 119, 312, 69], \"ND\": [64, 13, 26, 7], \"NE\": [106, 21, 71, 13], \"NH\": [123, 34, 33, 14], \"NJ\": [386, 129, 197, 38], \"NM\": [113, 40, 88, 9], \"NV\": [73, 27, 48, 9], \"NY\": [907, 329, 608, 41], \"OH\": [905, 292, 650, 88], \"OK\": [188, 72, 113, 17], \"OR\": [262, 81, 184, 26], \"PA\": [546, 145, 308, 33], \"PR\": [128, 29, 81, 1], \"RI\": [146, 51, 90, 11], \"SC\": [299, 113, 183, 33], \"SD\": [94, 26, 59, 14], \"TN\": [418, 136, 280, 54], \"TX\": [916, 304, 686, 262], \"UT\": [115, 31, 90, 20], \"VA\": [349, 122, 224, 61], \"VT\": [81, 18, 25, 0], \"WA\": [309, 91, 250, 45], \"WI\": [428, 115, 272, 33], \"WV\": [101, 25, 65, 5], \"WY\": [40, 10, 21, 2]}"
+  },
+  {
+   "id": "R_HIST_U19_OUT",
+   "pass": true,
+   "detail": "bundle {\"GU\": [1, 0, 1, 0], \"MP\": [4, 2, 2, 0], \"VI\": [10, 2, 8, 5]} / key {\"GU\": [1, 0, 1, 0], \"MP\": [4, 2, 2, 0], \"VI\": [10, 2, 8, 5]}"
+  },
+  {
+   "id": "R_HIST_U19_ADDS",
+   "pass": true,
+   "detail": "the members add to the value, and stand in alphabetical order"
+  },
+  {
+   "id": "R_HIST_SYN",
+   "pass": true,
+   "detail": "numbers of the key not in the synopsis section: []"
+  },
+  {
+   "id": "R_HIST_SAYS",
+   "pass": true,
+   "detail": "the section says what the file does not show"
+  },
+  {
+   "id": "R_HIST_NO_TREND",
+   "pass": true,
+   "detail": "no trend, average or ranking word in the section"
+  },
+  {
+   "id": "R_HIST_APRIL_DATED",
+   "pass": true,
+   "detail": "the line on the April file carries its date"
+  },
+  {
+   "id": "R_HIST_LAYER",
+   "pass": true,
+   "detail": "members without the layer: []"
+  },
+  {
+   "id": "R_CITY_U14",
+   "pass": true,
+   "detail": "bundle [[2698, 1432], {\"Austin\": {\"city_records\": 1004, \"looked_up\": 83, \"rows_the_city_calls_a_violation\": 122, \"with_a_city_record\": 52}, \"Boston\": {\"city_records\": 46, \"looked_up\": 235, \"rows_the_city_calls_a_violation\": 46, \"with_a_city_record\": 30}, \"Chicago\": {\"city_records\": 12323, \"looked_up\": 329, \"rows_the_city_calls_a_violation\": 12259, \"still_open\": 4797, \"with_a_city_record\": 271}, \"Cincinnati\": {\"city_records\": 1793, \"looked_up\": 128, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 61}, \"Cleveland\": {\"city_records\": 1011, \"looked_up\": 125, \"rows_the_city_calls_a_violation\": 1011, \"still_open\": 151, \"with_a_city_record\": 87}, \"Columbus\": {\"cases_still_open\": 32, \"city_records\": 893, \"looked_up\": 104, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 69}, \"Detroit\": {\"city_records\": 933, \"looked_up\": 86, \"rows_the_city_calls_a_violation\": 478, \"with_a_city_record\": 62}, \"Indianapolis\": {\"looked_up\": 83, \"with_a_city_record\": \"not known\"}, \"Los Angeles\": {\"looked_up\": 403, \"with_a_city_record\": \"not known\"}, \"Louisville\": {\"city_records\": 12, \"looked_up\": 89, \"rows_the_city_calls_a_violation\": 11, \"with_a_city_record\": 5}, \"New York City\": {\"city_records\": 104805, \"looked_up\": 570, \"rows_the_city_calls_a_violation\": 104805, \"still_open\": 12852, \"with_a_city_record\": 482}, \"Philadelphia\": {\"city_records\": 2911, \"looked_up\": 172, \"rows_the_city_calls_a_violation\": 2883, \"still_open\": 122, \"with_a_city_record\": 134}, \"Pittsburgh\": {\"city_records\": 537, \"looked_up\": 96, \"rows_the_city_calls_a_violation\": 298, \"still_open\": 36, \"with_a_city_record\": 73}, \"San Francisco\": {\"city_records\": 1218, \"looked_up\": 111, \"rows_the_city_calls_a_violation\": 1218, \"still_open\": 95, \"with_a_city_record\": 89}, \"St. Louis\": {\"city_records\": 39, \"looked_up\": 84, \"rows_the_city_calls_a_violation\": 5, \"with_a_city_record\": 17}}, [\"Austin\", \"Boston\", \"Chicago\", \"Cincinnati\", \"Cleveland\", \"Columbus\", \"Detroit\", \"Indianapolis\", \"Los Angeles\", \"Louisville\", \"New York City\", \"Philadelphia\", \"Pittsburgh\", \"San Francisco\", \"St. Louis\"]] / key [[2698, 1432], {\"Austin\": {\"city_records\": 1004, \"looked_up\": 83, \"rows_the_city_calls_a_violation\": 122, \"with_a_city_record\": 52}, \"Boston\": {\"city_records\": 46, \"looked_up\": 235, \"rows_the_city_calls_a_violation\": 46, \"with_a_city_record\": 30}, \"Chicago\": {\"city_records\": 12323, \"looked_up\": 329, \"rows_the_city_calls_a_violation\": 12259, \"still_open\": 4797, \"with_a_city_record\": 271}, \"Cincinnati\": {\"city_records\": 1793, \"looked_up\": 128, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 61}, \"Cleveland\": {\"city_records\": 1011, \"looked_up\": 125, \"rows_the_city_calls_a_violation\": 1011, \"still_open\": 151, \"with_a_city_record\": 87}, \"Columbus\": {\"cases_still_open\": 32, \"city_records\": 893, \"looked_up\": 104, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 69}, \"Detroit\": {\"city_records\": 933, \"looked_up\": 86, \"rows_the_city_calls_a_violation\": 478, \"with_a_city_record\": 62}, \"Indianapolis\": {\"looked_up\": 83, \"with_a_city_record\": \"not known\"}, \"Los Angeles\": {\"looked_up\": 403, \"with_a_city_record\": \"not known\"}, \"Louisville\": {\"city_records\": 12, \"looked_up\": 89, \"rows_the_city_calls_a_violation\": 11, \"with_a_city_record\": 5}, \"New York City\": {\"city_records\": 104805, \"looked_up\": 570, \"rows_the_city_calls_a_violation\": 104805, \"still_open\": 12852, \"with_a_city_record\": 482}, \"Philadelphia\": {\"city_records\": 2911, \"looked_up\": 172, \"rows_the_city_calls_a_violation\": 2883, \"still_open\": 122, \"with_a_city_record\": 134}, \"Pittsburgh\": {\"city_records\": 537, \"looked_up\": 96, \"rows_the_city_calls_a_violation\": 298, \"still_open\": 36, \"with_a_city_record\": 73}, \"San Francisco\": {\"city_records\": 1218, \"looked_up\": 111, \"rows_the_city_calls_a_violation\": 1218, \"still_open\": 95, \"with_a_city_record\": 89}, \"St. Louis\": {\"city_records\": 39, \"looked_up\": 84, \"rows_the_city_calls_a_violation\": 5, \"with_a_city_record\": 17}}, [\"Austin\", \"Boston\", \"Chicago\", \"Cincinnati\", \"Cleveland\", \"Columbus\", \"Detroit\", \"Indianapolis\", \"Los Angeles\", \"Louisville\", \"New York City\", \"Philadelphia\", \"Pittsburgh\", \"San Francisco\", \"St. Louis\"]]"
+  },
+  {
+   "id": "R_CITY_U15",
+   "pass": true,
+   "detail": "bundle [[12654, 3153], {\"Austin\": {\"looked_up\": 0, \"with_a_city_record\": 0}, \"Boston\": {\"city_records\": 7, \"looked_up\": 349, \"rows_the_city_calls_a_violation\": 7, \"with_a_city_record\": 8}, \"Chicago\": {\"city_records\": 8647, \"looked_up\": 2083, \"rows_the_city_calls_a_violation\": 8638, \"still_open\": 4768, \"with_a_city_record\": 819}, \"Cincinnati\": {\"city_records\": 1771, \"looked_up\": 935, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 314}, \"Cleveland\": {\"city_records\": 128, \"looked_up\": 564, \"rows_the_city_calls_a_violation\": 128, \"still_open\": 25, \"with_a_city_record\": 22}, \"Columbus\": {\"cases_still_open\": 2, \"city_records\": 20, \"looked_up\": 28, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 5}, \"Detroit\": {\"city_records\": 485, \"looked_up\": 774, \"rows_the_city_calls_a_violation\": 239, \"with_a_city_record\": 194}, \"Indianapolis\": {\"looked_up\": 127, \"with_a_city_record\": \"not known\"}, \"Los Angeles\": {\"looked_up\": 1066, \"with_a_city_record\": \"not known\"}, \"Louisville\": {\"city_records\": 54, \"looked_up\": 750, \"rows_the_city_calls_a_violation\": 28, \"with_a_city_record\": 21}, \"New York City\": {\"city_records\": 3433, \"looked_up\": 1804, \"records_in_the_separate_file_for_public_housing\": 5897, \"rows_the_city_calls_a_violation\": 3433, \"still_open\": 2207, \"with_a_city_record\": 782}, \"Philadelphia\": {\"city_records\": 4249, \"looked_up\": 3102, \"rows_the_city_calls_a_violation\": 4205, \"still_open\": 468, \"with_a_city_record\": 842}, \"Pittsburgh\": {\"city_records\": 333, \"looked_up\": 460, \"rows_the_city_calls_a_violation\": 173, \"still_open\": 9, \"with_a_city_record\": 119}, \"San Francisco\": {\"city_records\": 118, \"looked_up\": 28, \"rows_the_city_calls_a_violation\": 118, \"still_open\": 19, \"with_a_city_record\": 13}, \"St. Louis\": {\"city_records\": 26, \"looked_up\": 584, \"rows_the_city_calls_a_violation\": 11, \"with_a_city_record\": 14}}, [\"Austin\", \"Boston\", \"Chicago\", \"Cincinnati\", \"Cleveland\", \"Columbus\", \"Detroit\", \"Indianapolis\", \"Los Angeles\", \"Louisville\", \"New York City\", \"Philadelphia\", \"Pittsburgh\", \"San Francisco\", \"St. Louis\"]] / key [[12654, 3153], {\"Austin\": {\"looked_up\": 0, \"with_a_city_record\": 0}, \"Boston\": {\"city_records\": 7, \"looked_up\": 349, \"rows_the_city_calls_a_violation\": 7, \"with_a_city_record\": 8}, \"Chicago\": {\"city_records\": 8647, \"looked_up\": 2083, \"rows_the_city_calls_a_violation\": 8638, \"still_open\": 4768, \"with_a_city_record\": 819}, \"Cincinnati\": {\"city_records\": 1771, \"looked_up\": 935, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 314}, \"Cleveland\": {\"city_records\": 128, \"looked_up\": 564, \"rows_the_city_calls_a_violation\": 128, \"still_open\": 25, \"with_a_city_record\": 22}, \"Columbus\": {\"cases_still_open\": 2, \"city_records\": 20, \"looked_up\": 28, \"rows_the_city_calls_a_violation\": \"not known\", \"with_a_city_record\": 5}, \"Detroit\": {\"city_records\": 485, \"looked_up\": 774, \"rows_the_city_calls_a_violation\": 239, \"with_a_city_record\": 194}, \"Indianapolis\": {\"looked_up\": 127, \"with_a_city_record\": \"not known\"}, \"Los Angeles\": {\"looked_up\": 1066, \"with_a_city_record\": \"not known\"}, \"Louisville\": {\"city_records\": 54, \"looked_up\": 750, \"rows_the_city_calls_a_violation\": 28, \"with_a_city_record\": 21}, \"New York City\": {\"city_records\": 3433, \"looked_up\": 1804, \"records_in_the_separate_file_for_public_housing\": 5897, \"rows_the_city_calls_a_violation\": 3433, \"still_open\": 2207, \"with_a_city_record\": 782}, \"Philadelphia\": {\"city_records\": 4249, \"looked_up\": 3102, \"rows_the_city_calls_a_violation\": 4205, \"still_open\": 468, \"with_a_city_record\": 842}, \"Pittsburgh\": {\"city_records\": 333, \"looked_up\": 460, \"rows_the_city_calls_a_violation\": 173, \"still_open\": 9, \"with_a_city_record\": 119}, \"San Francisco\": {\"city_records\": 118, \"looked_up\": 28, \"rows_the_city_calls_a_violation\": 118, \"still_open\": 19, \"with_a_city_record\": 13}, \"St. Louis\": {\"city_records\": 26, \"looked_up\": 584, \"rows_the_city_calls_a_violation\": 11, \"with_a_city_record\": 14}}, [\"Austin\", \"Boston\", \"Chicago\", \"Cincinnati\", \"Cleveland\", \"Columbus\", \"Detroit\", \"Indianapolis\", \"Los Angeles\", \"Louisville\", \"New York City\", \"Philadelphia\", \"Pittsburgh\", \"San Francisco\", \"St. Louis\"]]"
+  },
+  {
+   "id": "R_CITY_GAPS",
+   "pass": true,
+   "detail": "2 city gaps named"
+  },
+  {
+   "id": "R_CITY_SYN",
+   "pass": true,
+   "detail": "synopsis phrases and city lines missing: []"
+  },
+  {
+   "id": "R_CITY_NOT_SAID",
+   "pass": true,
+   "detail": "wordings the key retires: []"
+  },
+  {
+   "id": "R_CITY_NOT_ADDED",
+   "pass": true,
+   "detail": "no count of city records, violations or open violations added up over cities"
+  },
+  {
+   "id": "R_CITY_LIMITS",
+   "pass": true,
+   "detail": "city lines without their limit: []"
+  },
+  {
+   "id": "R_CITY_NAMED",
+   "pass": true,
+   "detail": "every city is named in the synopsis"
+  },
+  {
+   "id": "R_CITY_WORDS",
+   "pass": true,
+   "detail": "never clean, cleared or worst"
+  },
+  {
+   "id": "R_CITY_MEMBERS",
+   "pass": true,
+   "detail": "members that hold a city layer: ['CA', 'IL', 'IN', 'KY', 'MA', 'MI', 'MO', 'NY', 'OH', 'PA', 'TX']"
+  },
+  {
+   "id": "R_NX18",
+   "pass": true,
+   "detail": "never '13,402'; never scores 'boosted'"
+  },
+  {
+   "id": "R_NO_ID_0_V09",
+   "pass": true,
+   "detail": "lines that name participant ID 0: []; roll-up totals resting on T04 or T05: 0; members whose T04 or T05 does not say how many properties have none listed: []"
+  },
+  {
+   "id": "R_NO_RANK",
+   "pass": true,
+   "detail": "lines that rank: []"
+  },
+  {
+   "id": "R_PRIVACY",
+   "pass": true,
+   "detail": "privacy field names carried: [] (163 field names read across every data file and the manifest)"
+  },
+  {
+   "id": "R_NO_PEOPLE",
+   "pass": true,
+   "detail": "2459 HUD exclusion rows read; SAM Numbers found 0; individuals named 0 (names not printed)"
+  },
+  {
+   "id": "R_BLOCKED",
+   "pass": true,
+   "detail": "84 screened names; found 0"
+  }
+ ]
+}

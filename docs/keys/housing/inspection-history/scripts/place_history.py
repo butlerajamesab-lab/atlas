@@ -30,14 +30,14 @@ def n(v): return f'{v:,}'
 def packet(ST):
     s = ST.lower(); src = f'{F}/{s}'; seal = seal_of(f'{src}/bundle'); folder, sup = ('wa-housing-2026-12-v8', WK['supersedes']) if ST == 'WA' else (PJ[ST]['folder'], PJ[ST]['supersedes'])
     V = 'v' + folder.rsplit('-v', 1)[1]; x, sp, g, m = J(f'{src}/check-result.json'), J(f'{src}/split-result.json'), J(f'{src}/grade-history.json'), J(f'{src}/bundle/manifest.json')
-    gi = g['results'] if isinstance(g, dict) else g; c = J(f'{F}/city-{s}.json') if ST in CITY else None
+    gi = g.get('results') or g.get('items'); c = J(f'{F}/city-{s}.json') if ST in CITY else None
     if x['unmet'] or x['status'] != 'complete' or sp['other_differences'] or len(gi) != 16 or any(i['result'] != 'PASS' for i in gi) or m['supersedes'] != sup or sha(f'{src}/rp/bundle/SHA256SUMS') != seal \
             or (c and (c['passed'] != c['items'] or c['bundle_seal'] != seal)):
         raise SystemExit(f'{ST}: a check, the grade, the comparison or the replay does not pass; not placed')
     T = {t['id']: t for t in m['totals']}; name = m['state_profile']['name'] if 'name' in m.get('state_profile', {}) else PJ.get(ST, {}).get('name', 'Washington'); v = lambda i: T[i]['value']
     readme = '\n'.join([f'# {name} housing ({folder}): the last three HUD inspections of each property', '', f'**Seal:** `{seal}` (sha256 of SHA256SUMS inside bundle.zip; recompute it from the zip).',
         '**Status:** DRAFT. Not a notice. Nothing has been sent anywhere.', f'**Supersedes:** {sup}. {ARCHIVE}', '', '## What is new', '',
-        f"HUD's multifamily inspection file dated December 1, 2026, in its Excel and PDF editions: up to three inspections for each of {n(v('T101'))} properties. Everything else equals the version before (split-result.json).", '',
+        f"HUD's multifamily inspection file dated December 1, 2026, in its Excel and PDF editions: up to three inspections for each of {n(v('T101'))} properties. Everything else equals the version before (split-result.json)" + (', but for one corrected word in a gap' if sp.get('one_word_corrected') else '') + '.', '',
         f"- Two latest scores both under 60: {n(v('T103'))}. HUD's rule (24 CFR 5.711(i)) says such a property may be referred for enforcement.",
         f"- Latest score 30 or less: {n(v('T104')[1])}. The rule says such a property shall be referred. Latest score under 60: {n(v('T104')[0])}.",
         f"- HUD's letter c, at least one life-threatening deficiency, on one or more listed scores: {n(v('T105')[0])}; on two or more: {n(v('T105')[1])}.", '', '## How to read it', '',
