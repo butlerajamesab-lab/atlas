@@ -217,6 +217,11 @@ export async function runIngestCourtListener(_supabase = null, token = COURTLIST
 // reversible): keep every court, resume instead of narrowing or pausing.
 // To reverse: point the scheduler back at runIngestCourtListener.
 export const COURTLISTENER_PAGES_PER_HOUR = Number(process.env.COURTLISTENER_PAGES_PER_HOUR || 40);
+// Pages per batch (2026-12-23). A run of 40 pages kept everything in memory
+// until the end, so nothing was stored or logged for many minutes and a
+// restart lost the whole run. Each batch now stores what it read and saves
+// its position before the next batch starts.
+export const COURTLISTENER_PAGES_PER_BATCH = Number(process.env.COURTLISTENER_PAGES_PER_BATCH || 10);
 const HOUR_MS = 3600000;
 
 export function courtListenerIsRejectedCursor(error) {
@@ -233,6 +238,7 @@ export async function runResumableCourtListener({
   token = COURTLISTENER_API_KEY, jurisdiction = 'us_federal', fetchPage = fetchOpinions, postSignals = postSignalsToAtlas,
   signalType = 'new_court_opinion', apiBaseUrl, resumeStore, now = new Date(), pagesPerHour = COURTLISTENER_PAGES_PER_HOUR,
   pauseMs = COURTLISTENER_PAGE_PAUSE_MS, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), streamId = 'court_listener',
+  pagesPerBatch = Infinity,
 } = {}) {
   if (!resumeStore) throw new Error('courtlistener_resume_store_required');
   const prior = await resumeStore.load(streamId);
@@ -240,7 +246,8 @@ export async function runResumableCourtListener({
   const inHour = prior?.hour_started_at && (now.getTime() - Date.parse(prior.hour_started_at)) < HOUR_MS;
   const hourStartedAt = inHour ? prior.hour_started_at : nowIso;
   let used = inHour ? Number(prior.requests_this_hour || 0) : 0;
-  const budget = Math.max(0, pagesPerHour - used);
+  const hourBudget = Math.max(0, pagesPerHour - used);
+  const budget = Math.min(hourBudget, pagesPerBatch);
   if (budget === 0) {
     return heldSourceWindow('court_listener', 0, 'hourly_request_budget_spent');
   }
@@ -290,10 +297,11 @@ export async function runResumableCourtListener({
     if (!Array.isArray(results) || next === undefined) throw new Error('courtlistener_unverifiable_pagination_response');
     all.push(...results);
     nextUrl = next;
+    console.log(`[courtlistener] page ${pages} of at most ${budget} read: records=${results.length} more=${next ? 'yes' : 'no'} since=${windowSince}`);
     if (next === null) { stoppedBy = 'window_complete'; break; }
     if (pages < budget && pauseMs > 0) await sleep(pauseMs);
   }
-  if (!stoppedBy) stoppedBy = 'hourly_budget';
+  if (!stoppedBy) stoppedBy = pages >= hourBudget ? 'hourly_budget' : 'batch_full';
   // Position to keep when nothing may move forward: the requests spent this
   // hour are still counted, but the window and cursor stay where they were.
   // An unstarted window keeps its intended lower bound (window_started_at is
@@ -361,7 +369,40 @@ export function supabaseResumeStore(db) {
 // Scheduler entry point.
 export async function runScheduledCourtListener(args = {}) {
   const { supabase } = await import('../lib/supabaseClient.js');
-  return runResumableCourtListener({ ...args, resumeStore: supabaseResumeStore(supabase) });
+  return runCourtListenerInBatches({ ...args, resumeStore: supabaseResumeStore(supabase) });
+}
+
+// One scheduled run = batches of `pagesPerBatch` pages until the hour's
+// budget is spent or the window ends. Every batch stores and saves its
+// position before the next starts, so a restart loses at most one batch.
+// Returns the batches' combined counts; a held first batch is returned as is.
+export async function runCourtListenerInBatches({ pagesPerBatch = COURTLISTENER_PAGES_PER_BATCH, now, ...args } = {}) {
+  const pagesPerHour = args.pagesPerHour ?? COURTLISTENER_PAGES_PER_HOUR;
+  const maxBatches = Math.ceil(pagesPerHour / Math.max(1, pagesPerBatch)) + 1;
+  const done = [];
+  const pauseMs = args.pauseMs ?? COURTLISTENER_PAGE_PAUSE_MS;
+  const sleep = args.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  for (let i = 0; i < maxBatches; i += 1) {
+    if (i > 0 && pauseMs > 0) await sleep(pauseMs); // keep the 5-a-minute pace across batches
+    const result = await runResumableCourtListener({ ...args, pagesPerBatch, now: now ?? new Date() });
+    if (!evaluateAdapterCliReceipt(result).ok) {
+      if (done.length === 0) return result;
+      break; // earlier batches were stored; this one held (budget spent)
+    }
+    done.push(result);
+    console.log(`[courtlistener] batch ${done.length} stored: ingested=${result.ingested_count ?? 0} stopped_by=${result.resume_position?.stopped_by}`);
+    if (result.resume_position?.stopped_by !== 'batch_full') break;
+  }
+  const last = done[done.length - 1];
+  const sum = (k) => done.reduce((n, r) => n + Number(r[k] ?? 0), 0);
+  return {
+    ...last,
+    ingested_count: sum('ingested_count'),
+    replayed_count: sum('replayed_count'),
+    source_count: sum('source_count'),
+    records_seen: sum('records_seen'),
+    batches: done.map((r) => ({ ingested_count: r.ingested_count ?? 0, replayed_count: r.replayed_count ?? 0, stopped_by: r.resume_position?.stopped_by })),
+  };
 }
 
 function sampleOpinions() {
