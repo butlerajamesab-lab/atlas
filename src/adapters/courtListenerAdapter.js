@@ -164,18 +164,39 @@ export async function ingestCourtListenerSignals({ opinions, jurisdiction = 'us_
 // page cap the whole window is held rather than stored in part.
 export const COURTLISTENER_LOOKBACK_DAYS = Number(process.env.COURTLISTENER_LOOKBACK_DAYS || 2);
 export const COURTLISTENER_MAX_PAGES = Number(process.env.COURTLISTENER_MAX_PAGES || 150);
+// CourtListener throttles this account at 5 requests a minute (live log,
+// 2026-12-23: "Rate limit exceeded: 5/min"). Pause between pages so a run
+// stays under it, and on a 429 wait the time the server names, once.
+export const COURTLISTENER_PAGE_PAUSE_MS = Number(process.env.COURTLISTENER_PAGE_PAUSE_MS ?? 13000);
 
-export async function runIngestCourtListener(_supabase = null, token = COURTLISTENER_API_KEY, jurisdiction = 'us_federal', fetchPage = fetchOpinions, postSignals = postSignalsToAtlas, { signalType = 'new_court_opinion', apiBaseUrl, createdSince, maxPages = COURTLISTENER_MAX_PAGES, now = new Date() } = {}) {
+export function courtListenerRetryAfterMs(error) {
+  const m = /status=429\b.*?available in (\d+) seconds/.exec(String(error?.message ?? ''));
+  return m ? (Number(m[1]) + 2) * 1000 : null;
+}
+
+async function fetchPageThrottled(fetchPage, args, sleep) {
+  try {
+    return await fetchPage(...args);
+  } catch (e) {
+    const wait = courtListenerRetryAfterMs(e);
+    if (wait === null) throw e;
+    await sleep(wait);
+    return fetchPage(...args);
+  }
+}
+
+export async function runIngestCourtListener(_supabase = null, token = COURTLISTENER_API_KEY, jurisdiction = 'us_federal', fetchPage = fetchOpinions, postSignals = postSignalsToAtlas, { signalType = 'new_court_opinion', apiBaseUrl, createdSince, maxPages = COURTLISTENER_MAX_PAGES, now = new Date(), pauseMs = COURTLISTENER_PAGE_PAUSE_MS, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const since = createdSince ?? new Date(now.getTime() - COURTLISTENER_LOOKBACK_DAYS * 86400000).toISOString().slice(0, 10);
   const all = [];
   let nextUrl = null;
   for (let page = 1; ; page++) {
-    const { results, next } = await fetchPage(jurisdiction, token, nextUrl, since);
+    const { results, next } = await fetchPageThrottled(fetchPage, [jurisdiction, token, nextUrl, since], sleep);
     if (!Array.isArray(results) || next === undefined) throw new Error('courtlistener_unverifiable_pagination_response');
     all.push(...results);
     if (next === null) break;
     if (page >= maxPages) return heldSourceWindow('court_listener', all.length);
     nextUrl = next;
+    if (pauseMs > 0) await sleep(pauseMs);
   }
   // Forward the caller's options: a custom Atlas endpoint or signal type
   // must survive the live-fetch path (Codex P2 on PR #122).
