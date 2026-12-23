@@ -889,10 +889,18 @@ if CV:
     for c_ in sd_cols:
         if ' parcels at the same street text and ZIP' in c_:
             SDH[c_] = c_.split(' parcels at ')[0] + f' parcels (county {CFIPS}), same address text'
-    _wts = [8.5, 10, 10.5, 8, 10, 10, 9.5] + ([5] if EXC else []) + [5.5] * len(sd_cols) + [10]   # column widths of the wide table, as shares of the page
+    if HISTL:
+        _on = {x['property_id'] for x in rows}
+        _off = {r['fields']['property_id'] for r in R.values() if r['stream'] == HISTL['stream']} - _on
+        H.append("<p class='note history'>HUD's December 1, 2026 file: the date beside each score is HUD's Release Date, and some are many years old. A letter is HUD's own: a, no health and safety deficiency; "
+                 "b, none that is life-threatening; c, at least one life-threatening; an asterisk, a smoke detector not working or missing. A score with no letter does not say whether hazards were found."
+                 + (f" {plural(len(_off), 'more property', 'more properties')} on that file {'is' if len(_off) == 1 else 'are'} not in this table, which lists the properties on HUD's Section 8 property file; "
+                    f"{'its' if len(_off) == 1 else 'their'} inspections are in data/records.json inside the sealed bundle." if _off else '') + '</p>')
+    _wts = [8.5, 10, 10.5, 8] + ([12] if HISTL else []) + [10, 10, 9.5] + ([5] if EXC else []) + [5.5] * len(sd_cols) + [10]   # column widths of the wide table, as shares of the page
     _cg = ('<colgroup>' + ''.join(f"<col style='width:{100 * w / sum(_wts):.2f}%'>" for w in _wts) + '</colgroup>') if (EXC or NAMEC) else ''
-    H.append(f"<table class='props{' wide' if (EXC or NAMEC) else ''}'>{_cg}<tr><th>Property ID</th><th>Property, as HUD lists it</th><th>Contracts (assisted units)</th><th>HUD's published score (protocol, date)</th>"
-             "<th>Owner, as HUD lists it</th><th>Management agent, as HUD lists it</th><th>Award records (obligated)</th>"
+    H.append(f"<table class='props{' wide' if (EXC or NAMEC) else ''}'>{_cg}<tr><th>Property ID</th><th>Property, as HUD lists it</th><th>Contracts (assisted units)</th><th>HUD's published score{' in its April 8, 2026 file' if HISTL else ''} (protocol, date)</th>"
+             + ("<th>HUD's published scores in its December 1, 2026 file: up to three inspections, newest first (HUD's Release Date)</th>" if HISTL else '')
+             + "<th>Owner, as HUD lists it</th><th>Management agent, as HUD lists it</th><th>Award records (obligated)</th>"
              + ("<th>UEIs on the exclusion list</th>" if EXC else '')
              + ''.join(f'<th>{e(SDH.get(c, c))}</th>' for c in sd_cols) + '<th>In findings</th></tr>')
     if PUB and rows:
@@ -902,12 +910,18 @@ if CV:
         return next((c for c in x['cells'] if c['field'].startswith(start)), None)
 
     dash = '–'
+
+    def hist_td(x):
+        # the sealed cell, one inspection a line; where HUD's two editions differ, each edition's list starts on its own line
+        c = cv(x, "HUD's published scores for up to three inspections")
+        return e(c['value']).replace(' | ', '<br>').replace('other inspections): ', 'other inspections):<br>').replace('; ', '<br>') if c['record_ids'] else dash
+
     for x in rows:
-        con, un, sc, ow, ag, aw, am = (cv(x, k) for k in ("Section 8 contracts", 'assisted units', "HUD's published score", 'owner participant', 'management agent participant',
+        con, un, sc, ow, ag, aw, am = (cv(x, k) for k in ("Section 8 contracts", 'assisted units', "HUD's published score,", 'owner participant', 'management agent participant',
                                                           'USAspending award records', 'award amounts'))
         tds = [e(x['property_id']), e(f"{x['name_as_listed']} ({x['city']})"),
                (e(', '.join(con['value'])) + f" ({n(un['value'])})") if con['record_ids'] else dash,
-               e(sc['value']) if sc['record_ids'] else dash, e(ow['value']) if ow['record_ids'] else dash, e(ag['value']) if ag['record_ids'] else dash,
+               e(sc['value']) if sc['record_ids'] else dash, *([hist_td(x)] if HISTL else []), e(ow['value']) if ow['record_ids'] else dash, e(ag['value']) if ag['record_ids'] else dash,
                (f"{len(aw['value'])} ({money(am['value'])})") if aw['record_ids'] else dash]
         if EXC:
             ex_ = cv(x, 'recipient UEIs on its award records')

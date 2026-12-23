@@ -18,3 +18,12 @@ HUD's multifamily inspection file dated December 1, 2026 lists up to three inspe
 | Placing | scripts/place_history.py | packets-results.json |
 
 **Not held.** Older inspections, and more than one inspection of a public housing development, are in files on HUD's research site that are not yet pulled.
+
+## Pages redone on 2026-12-23
+
+The code review of Atlas PR 218 found that the readable PDFs' property-by-property table still printed only the April 8, 2026 score. The inspections were in the sealed data, the totals and the findings, but not in that table. The table now has a column with up to three inspections from the December 1, 2026 file, one a line, and a note with the meaning of HUD's letters and the number of listed properties that are not on the table.
+
+- The PDFs stand beside the sealed bundle, so no seal changed.
+- `scripts/check_readable_history.py` holds every printed line to the sealed records and shows that nothing else on the pages changed: 52 of 52 packets pass, and 8 of 8 altered pages are caught (`proof/readable-checks.json`).
+- The layer's 16 items were graded again on the new pages: 16 of 16 in all 52.
+- `scripts/place_readable.py` replaced the pages. All 528 placed files were read back.

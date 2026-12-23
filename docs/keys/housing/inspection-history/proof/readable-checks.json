@@ -1,0 +1,838 @@
+{
+ "what": "property-by-property table of both readable editions held to the sealed inspection records, 52 packets",
+ "altered_pages": "New York, 8 of 8 altered pages caught, unaltered page passes",
+ "packets": [
+  {
+   "bundle": "ak",
+   "sealed_properties": 67,
+   "public": {
+    "rows": 75,
+    "with_history": 65,
+    "listed_not_on_table": 2
+   },
+   "admin": {
+    "rows": 75,
+    "with_history": 65,
+    "listed_not_on_table": 2
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "al",
+   "sealed_properties": 463,
+   "public": {
+    "rows": 399,
+    "with_history": 394,
+    "listed_not_on_table": 69
+   },
+   "admin": {
+    "rows": 399,
+    "with_history": 394,
+    "listed_not_on_table": 69
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ar",
+   "sealed_properties": 371,
+   "public": {
+    "rows": 341,
+    "with_history": 339,
+    "listed_not_on_table": 32
+   },
+   "admin": {
+    "rows": 341,
+    "with_history": 339,
+    "listed_not_on_table": 32
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "az",
+   "sealed_properties": 240,
+   "public": {
+    "rows": 202,
+    "with_history": 181,
+    "listed_not_on_table": 59
+   },
+   "admin": {
+    "rows": 202,
+    "with_history": 181,
+    "listed_not_on_table": 59
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ca",
+   "sealed_properties": 2083,
+   "public": {
+    "rows": 1788,
+    "with_history": 1721,
+    "listed_not_on_table": 362
+   },
+   "admin": {
+    "rows": 1788,
+    "with_history": 1721,
+    "listed_not_on_table": 362
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "co",
+   "sealed_properties": 448,
+   "public": {
+    "rows": 343,
+    "with_history": 333,
+    "listed_not_on_table": 115
+   },
+   "admin": {
+    "rows": 343,
+    "with_history": 333,
+    "listed_not_on_table": 115
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ct",
+   "sealed_properties": 424,
+   "public": {
+    "rows": 409,
+    "with_history": 388,
+    "listed_not_on_table": 36
+   },
+   "admin": {
+    "rows": 409,
+    "with_history": 388,
+    "listed_not_on_table": 36
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "dc",
+   "sealed_properties": 136,
+   "public": {
+    "rows": 100,
+    "with_history": 94,
+    "listed_not_on_table": 42
+   },
+   "admin": {
+    "rows": 100,
+    "with_history": 94,
+    "listed_not_on_table": 42
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "de",
+   "sealed_properties": 108,
+   "public": {
+    "rows": 126,
+    "with_history": 98,
+    "listed_not_on_table": 10
+   },
+   "admin": {
+    "rows": 126,
+    "with_history": 98,
+    "listed_not_on_table": 10
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "fl",
+   "sealed_properties": 858,
+   "public": {
+    "rows": 688,
+    "with_history": 675,
+    "listed_not_on_table": 183
+   },
+   "admin": {
+    "rows": 688,
+    "with_history": 675,
+    "listed_not_on_table": 183
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ga",
+   "sealed_properties": 700,
+   "public": {
+    "rows": 624,
+    "with_history": 553,
+    "listed_not_on_table": 147
+   },
+   "admin": {
+    "rows": 624,
+    "with_history": 553,
+    "listed_not_on_table": 147
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "hi",
+   "sealed_properties": 108,
+   "public": {
+    "rows": 105,
+    "with_history": 105,
+    "listed_not_on_table": 3
+   },
+   "admin": {
+    "rows": 105,
+    "with_history": 105,
+    "listed_not_on_table": 3
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ia",
+   "sealed_properties": 326,
+   "public": {
+    "rows": 259,
+    "with_history": 255,
+    "listed_not_on_table": 71
+   },
+   "admin": {
+    "rows": 259,
+    "with_history": 255,
+    "listed_not_on_table": 71
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "id",
+   "sealed_properties": 151,
+   "public": {
+    "rows": 131,
+    "with_history": 128,
+    "listed_not_on_table": 23
+   },
+   "admin": {
+    "rows": 131,
+    "with_history": 128,
+    "listed_not_on_table": 23
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "il",
+   "sealed_properties": 1050,
+   "public": {
+    "rows": 936,
+    "with_history": 870,
+    "listed_not_on_table": 180
+   },
+   "admin": {
+    "rows": 936,
+    "with_history": 870,
+    "listed_not_on_table": 180
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "in",
+   "sealed_properties": 684,
+   "public": {
+    "rows": 491,
+    "with_history": 477,
+    "listed_not_on_table": 207
+   },
+   "admin": {
+    "rows": 491,
+    "with_history": 477,
+    "listed_not_on_table": 207
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ks",
+   "sealed_properties": 301,
+   "public": {
+    "rows": 274,
+    "with_history": 270,
+    "listed_not_on_table": 31
+   },
+   "admin": {
+    "rows": 274,
+    "with_history": 270,
+    "listed_not_on_table": 31
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ky",
+   "sealed_properties": 535,
+   "public": {
+    "rows": 484,
+    "with_history": 474,
+    "listed_not_on_table": 61
+   },
+   "admin": {
+    "rows": 484,
+    "with_history": 474,
+    "listed_not_on_table": 61
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "la",
+   "sealed_properties": 412,
+   "public": {
+    "rows": 339,
+    "with_history": 295,
+    "listed_not_on_table": 117
+   },
+   "admin": {
+    "rows": 339,
+    "with_history": 295,
+    "listed_not_on_table": 117
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ma",
+   "sealed_properties": 1088,
+   "public": {
+    "rows": 874,
+    "with_history": 810,
+    "listed_not_on_table": 278
+   },
+   "admin": {
+    "rows": 874,
+    "with_history": 810,
+    "listed_not_on_table": 278
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "md",
+   "sealed_properties": 722,
+   "public": {
+    "rows": 500,
+    "with_history": 446,
+    "listed_not_on_table": 276
+   },
+   "admin": {
+    "rows": 500,
+    "with_history": 446,
+    "listed_not_on_table": 276
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "me",
+   "sealed_properties": 271,
+   "public": {
+    "rows": 293,
+    "with_history": 265,
+    "listed_not_on_table": 6
+   },
+   "admin": {
+    "rows": 293,
+    "with_history": 265,
+    "listed_not_on_table": 6
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "mi",
+   "sealed_properties": 909,
+   "public": {
+    "rows": 705,
+    "with_history": 666,
+    "listed_not_on_table": 243
+   },
+   "admin": {
+    "rows": 705,
+    "with_history": 666,
+    "listed_not_on_table": 243
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "mn",
+   "sealed_properties": 957,
+   "public": {
+    "rows": 693,
+    "with_history": 644,
+    "listed_not_on_table": 313
+   },
+   "admin": {
+    "rows": 693,
+    "with_history": 644,
+    "listed_not_on_table": 313
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "mo",
+   "sealed_properties": 573,
+   "public": {
+    "rows": 489,
+    "with_history": 476,
+    "listed_not_on_table": 97
+   },
+   "admin": {
+    "rows": 489,
+    "with_history": 476,
+    "listed_not_on_table": 97
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ms",
+   "sealed_properties": 370,
+   "public": {
+    "rows": 346,
+    "with_history": 337,
+    "listed_not_on_table": 33
+   },
+   "admin": {
+    "rows": 346,
+    "with_history": 337,
+    "listed_not_on_table": 33
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "mt",
+   "sealed_properties": 118,
+   "public": {
+    "rows": 117,
+    "with_history": 107,
+    "listed_not_on_table": 11
+   },
+   "admin": {
+    "rows": 117,
+    "with_history": 107,
+    "listed_not_on_table": 11
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "nc",
+   "sealed_properties": 1064,
+   "public": {
+    "rows": 911,
+    "with_history": 878,
+    "listed_not_on_table": 186
+   },
+   "admin": {
+    "rows": 911,
+    "with_history": 878,
+    "listed_not_on_table": 186
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "nd",
+   "sealed_properties": 109,
+   "public": {
+    "rows": 103,
+    "with_history": 93,
+    "listed_not_on_table": 16
+   },
+   "admin": {
+    "rows": 103,
+    "with_history": 93,
+    "listed_not_on_table": 16
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ne",
+   "sealed_properties": 239,
+   "public": {
+    "rows": 213,
+    "with_history": 205,
+    "listed_not_on_table": 34
+   },
+   "admin": {
+    "rows": 213,
+    "with_history": 205,
+    "listed_not_on_table": 34
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "nh",
+   "sealed_properties": 232,
+   "public": {
+    "rows": 241,
+    "with_history": 187,
+    "listed_not_on_table": 45
+   },
+   "admin": {
+    "rows": 241,
+    "with_history": 187,
+    "listed_not_on_table": 45
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "nj",
+   "sealed_properties": 685,
+   "public": {
+    "rows": 682,
+    "with_history": 627,
+    "listed_not_on_table": 58
+   },
+   "admin": {
+    "rows": 682,
+    "with_history": 627,
+    "listed_not_on_table": 58
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "nm",
+   "sealed_properties": 163,
+   "public": {
+    "rows": 135,
+    "with_history": 121,
+    "listed_not_on_table": 42
+   },
+   "admin": {
+    "rows": 135,
+    "with_history": 121,
+    "listed_not_on_table": 42
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "nv",
+   "sealed_properties": 106,
+   "public": {
+    "rows": 65,
+    "with_history": 60,
+    "listed_not_on_table": 46
+   },
+   "admin": {
+    "rows": 65,
+    "with_history": 60,
+    "listed_not_on_table": 46
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ny",
+   "sealed_properties": 1425,
+   "public": {
+    "rows": 1341,
+    "with_history": 1322,
+    "listed_not_on_table": 103
+   },
+   "admin": {
+    "rows": 1341,
+    "with_history": 1322,
+    "listed_not_on_table": 103
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "oh",
+   "sealed_properties": 1445,
+   "public": {
+    "rows": 1385,
+    "with_history": 1266,
+    "listed_not_on_table": 179
+   },
+   "admin": {
+    "rows": 1385,
+    "with_history": 1266,
+    "listed_not_on_table": 179
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ok",
+   "sealed_properties": 304,
+   "public": {
+    "rows": 262,
+    "with_history": 259,
+    "listed_not_on_table": 45
+   },
+   "admin": {
+    "rows": 262,
+    "with_history": 259,
+    "listed_not_on_table": 45
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "or",
+   "sealed_properties": 407,
+   "public": {
+    "rows": 328,
+    "with_history": 313,
+    "listed_not_on_table": 94
+   },
+   "admin": {
+    "rows": 328,
+    "with_history": 313,
+    "listed_not_on_table": 94
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "pa",
+   "sealed_properties": 1013,
+   "public": {
+    "rows": 1047,
+    "with_history": 954,
+    "listed_not_on_table": 59
+   },
+   "admin": {
+    "rows": 1047,
+    "with_history": 954,
+    "listed_not_on_table": 59
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "pr",
+   "sealed_properties": 196,
+   "public": {
+    "rows": 196,
+    "with_history": 195,
+    "listed_not_on_table": 1
+   },
+   "admin": {
+    "rows": 196,
+    "with_history": 195,
+    "listed_not_on_table": 1
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ri",
+   "sealed_properties": 248,
+   "public": {
+    "rows": 250,
+    "with_history": 223,
+    "listed_not_on_table": 25
+   },
+   "admin": {
+    "rows": 250,
+    "with_history": 223,
+    "listed_not_on_table": 25
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "sc",
+   "sealed_properties": 472,
+   "public": {
+    "rows": 402,
+    "with_history": 395,
+    "listed_not_on_table": 77
+   },
+   "admin": {
+    "rows": 402,
+    "with_history": 395,
+    "listed_not_on_table": 77
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "sd",
+   "sealed_properties": 189,
+   "public": {
+    "rows": 187,
+    "with_history": 172,
+    "listed_not_on_table": 17
+   },
+   "admin": {
+    "rows": 187,
+    "with_history": 172,
+    "listed_not_on_table": 17
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "tn",
+   "sealed_properties": 683,
+   "public": {
+    "rows": 604,
+    "with_history": 591,
+    "listed_not_on_table": 92
+   },
+   "admin": {
+    "rows": 604,
+    "with_history": 591,
+    "listed_not_on_table": 92
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "tx",
+   "sealed_properties": 1501,
+   "public": {
+    "rows": 1005,
+    "with_history": 862,
+    "listed_not_on_table": 639
+   },
+   "admin": {
+    "rows": 1005,
+    "with_history": 862,
+    "listed_not_on_table": 639
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "ut",
+   "sealed_properties": 173,
+   "public": {
+    "rows": 106,
+    "with_history": 103,
+    "listed_not_on_table": 70
+   },
+   "admin": {
+    "rows": 106,
+    "with_history": 103,
+    "listed_not_on_table": 70
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "va",
+   "sealed_properties": 656,
+   "public": {
+    "rows": 469,
+    "with_history": 455,
+    "listed_not_on_table": 201
+   },
+   "admin": {
+    "rows": 469,
+    "with_history": 455,
+    "listed_not_on_table": 201
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "vt",
+   "sealed_properties": 150,
+   "public": {
+    "rows": 148,
+    "with_history": 138,
+    "listed_not_on_table": 12
+   },
+   "admin": {
+    "rows": 148,
+    "with_history": 138,
+    "listed_not_on_table": 12
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "wa",
+   "sealed_properties": 520,
+   "public": {
+    "rows": 431,
+    "with_history": 403,
+    "listed_not_on_table": 117
+   },
+   "admin": {
+    "rows": 431,
+    "with_history": 403,
+    "listed_not_on_table": 117
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "wi",
+   "sealed_properties": 731,
+   "public": {
+    "rows": 649,
+    "with_history": 624,
+    "listed_not_on_table": 107
+   },
+   "admin": {
+    "rows": 649,
+    "with_history": 624,
+    "listed_not_on_table": 107
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "wv",
+   "sealed_properties": 222,
+   "public": {
+    "rows": 217,
+    "with_history": 214,
+    "listed_not_on_table": 8
+   },
+   "admin": {
+    "rows": 217,
+    "with_history": 214,
+    "listed_not_on_table": 8
+   },
+   "problems": 0,
+   "result": "PASS"
+  },
+  {
+   "bundle": "wy",
+   "sealed_properties": 71,
+   "public": {
+    "rows": 65,
+    "with_history": 64,
+    "listed_not_on_table": 7
+   },
+   "admin": {
+    "rows": 65,
+    "with_history": 64,
+    "listed_not_on_table": 7
+   },
+   "problems": 0,
+   "result": "PASS"
+  }
+ ]
+}
