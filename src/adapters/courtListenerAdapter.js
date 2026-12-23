@@ -179,7 +179,7 @@ async function fetchPageThrottled(fetchPage, args, sleep) {
     return await fetchPage(...args);
   } catch (e) {
     const wait = courtListenerRetryAfterMs(e);
-    if (wait === null) throw e;
+    if (wait === null || wait > COURTLISTENER_MAX_RETRY_WAIT_MS) throw e;
     await sleep(wait);
     return fetchPage(...args);
   }
@@ -232,6 +232,17 @@ export function courtListenerIsHourlyCap(error) {
   return /status=429\b.*\/hour/.test(String(error?.message ?? ''));
 }
 
+// Longest wait a run will sleep on a 429 (2026-12-23). The 08:10 and 08:48
+// runs read their position, then logged nothing at all: a 429 whose wait is
+// longer than the per-minute limit (not the hourly one) was slept on in
+// silence. A longer wait now ends the run like the hourly cap, and logs why.
+export const COURTLISTENER_MAX_RETRY_WAIT_MS = Number(process.env.COURTLISTENER_MAX_RETRY_WAIT_MS || 90000);
+
+export function courtListenerIsLongCap(error) {
+  const wait = courtListenerRetryAfterMs(error);
+  return wait !== null && wait > COURTLISTENER_MAX_RETRY_WAIT_MS;
+}
+
 // resumeStore: { load(streamId) -> row|null, save(streamId, row) }.
 // row = { window_since, window_started_at, next_url, hour_started_at, requests_this_hour, pages_read, records_read }
 export async function runResumableCourtListener({
@@ -280,15 +291,20 @@ export async function runResumableCourtListener({
         continuing = false;
         continue;
       }
-      if (courtListenerIsHourlyCap(e) || wait === null) {
-        if (courtListenerIsHourlyCap(e)) { stoppedBy = 'hourly_cap'; used = pagesPerHour; break; }
+      if (courtListenerIsHourlyCap(e) || courtListenerIsLongCap(e) || wait === null) {
+        if (courtListenerIsHourlyCap(e) || courtListenerIsLongCap(e)) {
+          console.warn(`[courtlistener] stopped by the provider's limit: ${String(e.message).slice(0, 240)}`);
+          stoppedBy = 'hourly_cap'; used = pagesPerHour; break;
+        }
         throw e;
       }
+      console.log(`[courtlistener] per-minute limit; waiting ${Math.round(wait / 1000)}s`);
       await sleep(wait);
       try {
         page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
       } catch (retryError) {
-        if (!courtListenerIsHourlyCap(retryError)) throw retryError;
+        if (!courtListenerIsHourlyCap(retryError) && !courtListenerIsLongCap(retryError)) throw retryError;
+        console.warn(`[courtlistener] stopped by the provider's limit: ${String(retryError.message).slice(0, 240)}`);
         stoppedBy = 'hourly_cap'; used = pagesPerHour; break;
       }
     }
