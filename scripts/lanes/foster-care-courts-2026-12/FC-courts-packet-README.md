@@ -20,7 +20,7 @@ federal dollars are the next part and are not in it. ICWA stays in the tribal la
 - **Seal**: `26fc7d5ad97c92e5fa2f28931eef936c551e55b9f5ca47bf7ea428f9fa1d12ad` (sha256 of the bundle's `SHA256SUMS`). 188 records, 96 quotes, 74 law rows, 15 findings (14 public, 1 admin), 13 named gaps, 0 flags.
 - **Replay**: a second build from the same files is byte-identical (`proof/replay_result.txt`).
 - **Grade**: 618 of 618 items match (`proof/grade_result.json`).
-- **Tamper tests**: 73 of 73 behaved as expected: 1 control, 69 changes the grader must catch, 3 changes the shared end checks must catch (`proof/tamper_result.json`).
+- **Tamper tests**: 75 of 75 behaved as expected: 1 control, 71 changes the grader must catch, 3 changes the shared end checks must catch (`proof/tamper_result.json`). The first run had 73. A review of pull request 213 then showed that the grader looked for each printed total anywhere in its row, so a 0 changed to 999 or a 53 changed to 153 still passed. The grader now compares the whole value cell, and those two cases are tests 74 and 75. Under the exact comparison the sealed packet still grades 618 of 618 and the grade file is byte for byte the same; the seal did not change, since the builder was not touched.
 - **Shared end checks**: 11 of 12 in this lane's own run (`proof/end_checks_11_of_12.txt`). Check 9, the blocked-name list, is run by the thread that holds the list; its result is recorded with the placed bundle, not here.
 - **Editions**: public 32 pages, admin 33 pages. The public edition leaves out 62 lines in 10 places and marks each place.
 

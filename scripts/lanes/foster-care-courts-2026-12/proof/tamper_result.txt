@@ -1,1 +1,1 @@
-73 of 73 tamper tests behaved as expected (1 control, 69 grader tests, 3 seal tests); work folder deleted
+75 of 75 tamper tests behaved as expected (1 control, 71 grader tests, 3 seal tests); work folder deleted

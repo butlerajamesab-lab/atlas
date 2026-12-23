@@ -330,14 +330,24 @@ for path in LEAF:
         item('total:' + path, False, 'the grader names a leaf the key does not have')
 
 # every total the bundle carries is printed in report 01 with its value
+# The value cell must equal the value as printed, whole: a value found somewhere else in the row
+# (in the id, the description or a longer number) is not a match.
 def shown(v):
+    if isinstance(v, list) and v and all(isinstance(x, list) and len(x) == 2 for x in v):
+        return '; '.join(f'{a}: {shown(c)}' for a, c in v)
     if isinstance(v, list):
-        return [shown(x) for x in v]
+        return ' / '.join(shown(x) for x in v)
     return f'{v:,}' if isinstance(v, int) and not isinstance(v, bool) else str(v)
+TROWS = {}
+for l in REP['01-record.md'].split('\n'):
+    if l.startswith('|'):
+        cells = [c.strip() for c in l.strip().strip('|').split('|')]
+        m = re.search(r'\((T\d+[A-Z]?)\)$', cells[0])
+        if m and len(cells) == 5:
+            TROWS.setdefault(m.group(1), []).append(cells)
 for tid, v in TOT.items():
-    row = next((l for l in REP['01-record.md'].split('\n') if l.startswith('|') and f'({tid})' in l), None)
-    flat = lambda x: [y for z in x for y in (flat(z) if isinstance(z, list) else [z])] if isinstance(x, list) else [x]
-    item('total_printed:' + tid, row is not None and all(s in row for s in flat(shown(v))), 'row missing in report 01, or a value is not in it')
+    rows = TROWS.get(tid, [])
+    item('total_printed:' + tid, len(rows) == 1 and rows[0][1] == shown(v), 'row missing in report 01, or its value cell is not the value')
 
 # ---------------------------------------------------------------- 2. findings
 SEC = {}

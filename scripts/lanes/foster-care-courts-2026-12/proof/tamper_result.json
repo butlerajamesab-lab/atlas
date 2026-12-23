@@ -1,8 +1,8 @@
 {
  "key": "WA_FOSTER_CARE_COURTS_KEY_v0.2.json",
  "bundle": "wa-foster-care-courts-2026-12-v1",
- "tests": 73,
- "as_expected": 73,
+ "tests": 75,
+ "as_expected": 75,
  "results": [
   {
    "test": "control",
@@ -24,7 +24,7 @@
    "broke": "a court is dropped from the one-judge list",
    "must_fail": "total:T08_court_staffing/courts_with_one_judge_and_no_full_time_commissioner",
    "caught": true,
-   "items_failed": 2
+   "items_failed": 3
   },
   {
    "test": "total_money",
@@ -87,7 +87,7 @@
    "broke": "the docket rows no longer add up",
    "must_fail": "total:T15_conduct_commission_2025/dismissed_rows_plus_public_rows_equal_total_disposed",
    "caught": true,
-   "items_failed": 1
+   "items_failed": 2
   },
   {
    "test": "ombuds_region",
@@ -219,6 +219,20 @@
    "test": "total_row_removed",
    "broke": "a total's row is removed from report 01",
    "must_fail": "total_printed:T10A",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_cell_zero",
+   "broke": "a printed total of 0 is changed to 999 (the id beside it still holds a 0)",
+   "must_fail": "total_printed:T01B",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_cell_longer",
+   "broke": "a printed total of 53 is changed to 153 (the right digits are still inside it)",
+   "must_fail": "total_printed:T06A",
    "caught": true,
    "items_failed": 1
   },

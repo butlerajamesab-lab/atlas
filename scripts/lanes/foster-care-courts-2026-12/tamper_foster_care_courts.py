@@ -171,6 +171,8 @@ T = [   # (name, what is broken, the item that must fail, the change)
     ('lead_unlabeled', "a lead's claim loses its label in report 03", 'lead:L01:claim:1:labeled', lambda d: text_edit(d, t03, 'Lead L01, claim (a lead, not a finding): ' + L01['claims'][0], 'It was reported: ' + L01['claims'][0])),
     ('lead_in_public', "a lead's claim is printed in the public edition", 'lead:L01:claim:2:not_in_public', lambda d: plant_html(d, 'public', 'Lead L01, claim (a lead, not a finding): ' + L01['claims'][1] + '.')),
     ('total_row_removed', "a total's row is removed from report 01", 'total_printed:T10A', lambda d: text_edit(d, 'report/01-record.md', '(T10A)', '(removed)')),
+    ('total_cell_zero', "a printed total of 0 is changed to 999 (the id beside it still holds a 0)", 'total_printed:T01B', lambda d: text_edit(d, 'report/01-record.md', '(T01B) | 0 |', '(T01B) | 999 |')),
+    ('total_cell_longer', "a printed total of 53 is changed to 153 (the right digits are still inside it)", 'total_printed:T06A', lambda d: text_edit(d, 'report/01-record.md', '(T06A) | 53 |', '(T06A) | 153 |')),
     ('input_sha_changed', "an input's fingerprint is changed in report 01", 'inputs:every_one_listed_with_sha256', lambda d: text_edit(d, 'report/01-record.md', FIRST_INPUT_SHA, 'f' * 64, 99)),
     ('other_key', 'the bundle names another key', 'key:is_the_bundle_s_key', lambda d: W(d, 'manifest.json', dict(J(d, 'manifest.json'), key='WA_FOSTER_CARE_COURTS_KEY_v0.1.json'))),
     ('admin_reason', "an admin record's reason is changed", 'rule:admin_reasons', lambda d: spine(d, lambda r: r['entity_id'] == 'lead:L02', lambda r: r.__setitem__('visibility_reason', 'name_only'))),
