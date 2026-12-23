@@ -1,0 +1,13 @@
+INCOMPLETE  unmet=[9]
+   1 PASS  116 of 116 documents checked against their bytes; missing []; mismatched []; layout []
+   2 PASS  96 quotes; orphan 0; id does not recompute 0
+   3 PASS  15 findings bound
+   4 PASS  status, kind, domain, count_unit, not_shown on every finding
+   5 PASS  0 contradictions; single-document []
+   6 PASS  13 gaps; without blocks []
+   7 PASS  695 fact lines; uncited []; unresolved []
+   8 PASS  none found, including inside published record fields
+   9 FAIL  no blocked-name list given
+  10 PASS  74 law rows; incomplete []
+  11 PASS  16 files match; seal 26fc7d5ad97c92e5fa2f28931eef936c551e55b9f5ca47bf7ea428f9fa1d12ad
+  12 PASS  0 flags raised; not shown []

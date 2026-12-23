@@ -1,0 +1,10 @@
+{
+ "seal": "26fc7d5ad97c92e5fa2f28931eef936c551e55b9f5ca47bf7ea428f9fa1d12ad",
+ "zip_sha256": "c32bb1971278256174b7fd744391b6115812db340ca8b52544338cb4b5313731",
+ "files": 17,
+ "records": 188,
+ "quotes": 96,
+ "findings": 15,
+ "gaps": 13,
+ "flags": []
+}

@@ -80,3 +80,22 @@ state publishes them): project files `foster-care-lane/wa-courts-2026-12-v1/inpu
   separate script, so agreement shows the typing and the counting match, not that the sources are right.
 - Counts of "0 sentences" cover the sections named, not all of Washington law (gap G05).
 - Whatcom County's own pages are not pinned: the county site refused this machine (gap G01).
+
+## Key v0.2 (2026-12-23, written before any builder code)
+
+v0.1 was merged on Alexander's word (pull request 209, 05:26 UTC). v0.2 restates three items after the pinned law and the docket page were read again, line by line. Nothing in v0.1 is removed, and `WA_FOSTER_CARE_COURTS_KEY_v0.1.json` stays as merged.
+
+- **F08, corrected wording.** v0.1's title said "The law requires a count of who had a lawyer". The pinned sections say less. RCW 26.09.231 says the parties shall file the residential time summary report. RCW 26.18.230 says the Administrative Office of the Courts shall develop the form and that the form must record the representation status of the parties. Neither section says who must publish a count or how often: the words annual, publish, legislature, compile and transmit appear 0 times in the two sections. The new title is "Each case's form must say who had a lawyer; the last published count is from 2016". Trap X19 keeps the looser sentence out.
+- **F02, one more line.** The notes printed under RCW 13.34.100 carry the legislature's own finding from 2017 (2017 c 99 s 1): courts must be notified when a guardian ad litem is removed from a county's registry, and "there is no requirement that a county must act on that information".
+
+- **F10, corrected labels.** The docket's rows under "Public Cases" count complaints closed, not judges, cases or sanctions: the eight dismissed rows (1,018) and the three public rows (19) add up to the 1,037 complaints disposed. v0.1's labels ("public admonishments: 2") could be read as two admonishments. They now read "complaints closed by public admonishment: 2" and so on. Trap X20 keeps the looser reading out.
+
+Files: `make_key_v0_2.py` (writes v0.2 from v0.1 and the typed changes), `foster_care_courts_key_recount_v2_additions.py` (second count of the four added values), `recount_v2_output.json`.
+
+```
+python3 -I foster_care_courts_key_recount_v1.py <pinned_inputs_dir> out_v1.json
+python3 -I foster_care_courts_key_recount_v2_additions.py <pinned_inputs_dir> out_v1.json out_v2.json
+python3 -I compare_key_to_recount_v1.py WA_FOSTER_CARE_COURTS_KEY_v0.2.json out_v2.json
+```
+
+Measured 2026-12-23: 176 of 176 items match (v0.1 against its own recount is still 172 of 172). Two runs of the additions script are byte-identical. The pinned inputs are the same 114 files.
