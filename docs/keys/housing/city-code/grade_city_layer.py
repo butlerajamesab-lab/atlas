@@ -5,7 +5,7 @@ Usage: python3 -I grade_city_layer.py <national key v0.10> <bundle> --state OH -
        [--public <html>] [--admin <html>] [--json <out>]
 Written apart from the builder: it imports nothing from it, recounts from the sealed records, and reads the cities' raw files with its own column list.
 Everything outside the layer is graded by split_city_layer.py and the unchanged national grader."""
-import argparse, collections, csv, hashlib, html, json, os, re, sys
+import argparse, collections, csv, hashlib, html, json, os, re, sys, zipfile
 A = argparse.ArgumentParser()
 for a in ('key', 'bundle'): A.add_argument(a)
 for a in ('--state', '--inputs', '--ties', '--replay', '--public', '--admin', '--json'): A.add_argument(a)
@@ -170,8 +170,9 @@ rep = {f: open(os.path.join(B, 'report', f), encoding='utf-8').read() for f in s
 txt = lambda p: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(style|script).*?</\1>', ' ', open(p, encoding='utf-8').read(), flags=re.S))))
 pages = {**rep, **({'public': txt(a.public)} if a.public else {}), **({'admin': txt(a.admin)} if a.admin else {})}
 cw = [*(f['statement'] for f in CF.values()), *(x for f in CF.values() for x in f['not_shown'])]
-bad = [(n, m.group(0)) for n, s in [*pages.items(), ('findings', ' '.join(cw))] for m in re.finditer(r'.{0,45}\bclean\b.{0,10}', s) if not re.search(r"not (shown|proven) to be\s+clean|n't (shown|proven)[^.]*clean|does not mean[^.]*clean", m.group(0))]
-item('C13', 'an address with no city record is never read as clean', bad)
+src = {**pages, 'findings': ' '.join(cw), 'grid': ' '.join(x.get('blank_reason') or '' for r in D['cross_vector'] for x in r.get('cells', [])), 'totals': ' '.join(t['rule'] for t in city_t)}
+bad = [(n, m.group(0)) for n, s in src.items() for m in re.finditer(r'.{0,45}\b(clean|free of violations)\b.{0,10}', s) if not re.search(r"not shown to be free of violations", m.group(0))]
+item('C13', 'an address with no city record is never read as free of violations, and the word clean is not used', bad)
 bad = [(n, m.group(0)) for n, s in [*pages.items(), ('findings', ' '.join(cw))] for m in re.finditer(r'.{0,60}immediately hazardous.{0,60}', s) if not re.search(r'city (itself )?calls\s+immediately hazardous|class C \(immediately hazardous\)', m.group(0))]
 item('C14', '"immediately hazardous" is always the city\'s own words', bad)
 words = r'\b(worst|ranked|ranking|score[sd]?|slumlord|more than any other city|higher than (Chicago|New York|Boston|Philadelphia)|guilty|proven violation)\b'
@@ -205,7 +206,12 @@ item('C20', 'address-only findings are out of the public edition and in the admi
 sums = dict(reversed(x.split(None, 1)) for x in open(os.path.join(B, 'SHA256SUMS'), encoding='utf-8').read().splitlines())
 bad = [f for f, h in sums.items() if sha(os.path.join(B, f)) != h]
 if a.replay: bad += ['replay seal'] if sha(os.path.join(B, 'SHA256SUMS')) != sha(os.path.join(a.replay, 'SHA256SUMS')) else []
-item('C21', 'fingerprints hold, and a second build from another folder gives the same seal', bad, len(sums))
+zp = B.rstrip('/') + '.zip'
+if os.path.exists(zp):
+    zi = zipfile.ZipFile(zp).infolist(); nm = [z.filename for z in zi]
+    bad += ['zip'] if nm != sorted(nm) or any(z.date_time != (1980, 1, 1, 0, 0, 0) for z in zi) or len(nm) != len(sums) + 1 else []
+else: bad += ['no zip beside the bundle']
+item('C21', 'fingerprints hold, and a second build from another folder gives the same seal; the zip holds the same files', bad, len(sums))
 n = sum(x['result'] == 'PASS' for x in OUT)
 print(f'{ST} city layer {n}/{len(OUT)}')
 for x in OUT:

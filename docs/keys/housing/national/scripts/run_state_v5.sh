@@ -23,8 +23,10 @@ python3 -I $N/city-code/grade_city_layer.py $KEY f7/$st/bundle --state $ST --inp
   --public f7/$st/$ST-housing-readable-DRAFT-v5-public.html --admin f7/$st/$ST-housing-readable-DRAFT-v5-admin.html --json f7/$st/grade-city.json > logs7/$st.city.txt 2>&1; CG=$?
 python3 -I $N/city-code/split_city_layer.py f7/$st/bundle b6/$st/bundle st7/$st/bundle f7/$st/split-result.json > logs7/$st.split.txt 2>&1; SP=$?
 python3 -I $N/city-code/split_city_layer.py rp7/$st/bundle b6/$st/bundle st7/$st/replay st7/$st/replay.json > /dev/null 2>&1
+# the national grader reads editions rendered from the split copy; the full editions are read by the city grader
+for e in public admin; do python3 -I $T/render_housing_readable.py st7/$st/bundle st7/$st/split-$e.pdf $e > logs7/$st.split.$e.log 2>&1 & done; wait
 python3 -I $N/national/grade_housing_national.py $KEY st7/$st/bundle st7/$st/replay --state $ST --blocked $SCR --blocked-base $BASE --sam $SAMZ --courts $TSV \
   --props in7/$st/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx \
-  --readable f7/$st/$ST-housing-readable-DRAFT-v5-public.html --readable f7/$st/$ST-housing-readable-DRAFT-v5-admin.html --json f7/$st/grade-result.json > logs7/$st.grade.txt 2>&1; GR=$?
+  --readable st7/$st/split-public.html --readable st7/$st/split-admin.html --json f7/$st/grade-result.json > logs7/$st.grade.txt 2>&1; GR=$?
 RS=$(cmp -s f7/$st/bundle/SHA256SUMS rp7/$st/bundle/SHA256SUMS && echo same || echo DIFFERS)
 echo "$ST check=$CKR city=$CG split=$SP grade=$GR replay=$RS $(head -1 logs7/$st.city.txt) | $(head -1 logs7/$st.grade.txt)"

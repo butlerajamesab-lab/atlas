@@ -321,7 +321,7 @@ class _Layer:
                 b.record('city_code_coverage', 'made in this bundle from the tie list', f'city_code:{c}', 'city', nm,
                          {'city': nm, 'hud_list': LIST_WORDS[l], 'addresses_looked_up': w['tested'], 'by_how_each_was_looked_up': w['ways'],
                           'with_a_city_record_on_two_details': len({u for u, _ in self.unit.get((c, l, True), {})}),
-                          'rule': 'an address not tied is not shown to be clean: the city may list the building at another address'}, 'cityties', layer='L2')
+                          'rule': 'an address not tied is not shown to be free of violations: the city may list the building at another address'}, 'cityties', layer='L2')
         self.columns(b)
 
     @staticmethod
@@ -376,7 +376,7 @@ class _Layer:
                     total(f'T{n}', f'{nm}, {LIST_WORDS[l]}: addresses looked up in {src}; addresses with a city record on both address and map location; city records there; of those, rows the city itself calls a violation',
                           [w['tested'], self.units(c, l, g, True), t['records'], t['violations']], ['addresses', 'addresses', 'city records', 'rows the city calls a violation'],
                           f'same number, direction, street and type, same ZIP where the city prints one, and HUD and city map points within {METRES} metres ({TWO}); each city record counted once; '
-                          "not known means the city's file does not say which records are violations; an address without a record is not shown to be clean", dk + ['hudmap', 'cityties'],
+                          "not known means the city's file does not say which records are violations; an address without a record is not shown to be free of violations", dk + ['hudmap', 'cityties'],
                           split={**{k: v for k, v in t.items() if k not in ('records', 'violations', 'by_kind')}, 'what_each_record_is': t['by_kind'],
                                  'how_each_address_came_out': w['ways'], 'addresses_with_a_neighbouring_range_held_back': held['hud_addresses']}, dates=dates(near, self.year))
                     n += 1
@@ -404,7 +404,7 @@ class _Layer:
             tie = f'Tied by {TWO}.'
             floor = ("The rest of each property: HUD gives one address for a property that can have many buildings, so the city's records at its other buildings are not here",
                      'Who was responsible: a record can be older than the present owner or agent, and HUD lists only the present ones')
-            untied = f'Properties with no city record here are not shown to be clean: the building may stand in the city file at another address'
+            untied = f'Properties with no city record here are not shown to be free of violations: the building may stand in the city file at another address'
             own = {'chi': ('chi_liable', 'chi_status'), 'nyc': ('nyc_open',), 'sf': ('sf_status',), 'aus': ('aus_case',), 'cin': ('cin_mix',), 'la': ('la_closed', 'la_lahd')}.get(c, ())
             more = {'chi': ['Whether each violation was proven: the city keeps cases where the respondent was found not liable in the same file'],
                     'nyc': ['Whether the condition is still there: the city says an owner may or may not have corrected it while the status is open'],
@@ -445,7 +445,7 @@ class _Layer:
                 F['city_ph_' + c] = b.finding(P_ + 'city_code_records_at_public_housing_' + c, '1', 'found', ['documented_anomaly'], ['record'],
                     f"{len(devs):,} public housing developments in {nm} have city code records at an address HUD lists for one of their buildings: {txt}. {tie}",
                     [], Pb, len(devs), 'developments (HUD development code)',
-                    ['Public housing addresses with no city record here are not shown to be clean: the building may stand in the city file at another address', *more], extra=q(*own, *(('nycha_error',) if c == 'nyc' else ())))
+                    ['Public housing addresses with no city record here are not shown to be free of violations: the building may stand in the city file at another address', *more], extra=q(*own, *(('nycha_error',) if c == 'nyc' else ())))
             far = [r for l in LISTS for r in self.unit.get((c, l, False), {}).values() if fl(r)['also_tied_on_two_details'] == 'no']
             if far:
                 ents = {b.rec_by_id[r]['entity_id'] for r in far}
@@ -479,7 +479,7 @@ class _Layer:
         gap('city_id', 'no_official_id', f'No official ID ties a {self.names} code record to a HUD property: the city files print no HUD number', 'ties rest on the address and the map location, and are labeled so', cf,
             'a HUD property number on the city record, or a city building number on HUD\'s file')
         gap('city_untied', 'source_limit', f"City records at HUD buildings that stand in the {self.names} files at another address, and at a property's other buildings: not found by one address",
-            'an address with no city record is not shown to be clean, so every count here is a floor', cf, "each property's full list of buildings with city building numbers")
+            'an address with no city record is not shown to be free of violations, so every count here is a floor', cf, "each property's full list of buildings with city building numbers")
         gap('city_unit', 'left_out_on_purpose', "The apartment, the tenant's or complainant's words and the inspector's notes on each city record: left out on purpose",
             'they can point to a tenant; a reader who needs them opens the city\'s own record by its ID', cf, "the city's own record, by the ID printed here")
         if 'nyc' in self.cs:
@@ -502,7 +502,7 @@ class _Layer:
         out = ['', f'## City code records at HUD addresses: {self.names}', '',
                f"- Each line below is one HUD address with a city record at the same address and within {METRES} metres of it: {TWO}. Lines are in HUD ID order and are never added up: two addresses can share a city place. "
                f"{DI('cityties')} {DI('hudmap')}",
-               f"- An address that is not listed is not shown to be clean. [G:{S(G['city_untied'])}]"]
+               f"- An address that is not listed is not shown to be free of violations. [G:{S(G['city_untied'])}]"]
         for c in self.cs:
             nm, op, cl = CITIES[c]['name'], c in OPEN, c == 'nyc'
             dk = ' '.join(DI(k) for k, *_ in CITIES[c]['files'])
@@ -587,7 +587,7 @@ class _Layer:
                 out.append(f"- New York says an owner may or may not have fixed the condition while a violation is open. {DI('citywords')}")
             if c == 'chi':
                 out.append(f"- Chicago's file includes cases where the respondent was found not liable, so a violation here is not proof. {DI('citywords')}")
-        out.append(f"- Each city inspects and publishes in its own way, so one city's numbers can't be set against another's. An address with no city record is not shown to be clean. {GI('city_untied')}")
+        out.append(f"- Each city inspects and publishes in its own way, so one city's numbers can't be set against another's. An address with no city record is not shown to be free of violations. {GI('city_untied')}")
         out.append(f"- A record can be older than the present owner or management agent. Nothing here says who was responsible for it. {GI('city_unit')}")
         return out
 
@@ -599,7 +599,7 @@ class _Layer:
         f = [b.rec_by_id[r]['fields'] for r in two]
         val = '; '.join(f"{x['records']:,} {C.plural(x['records'], 'record', 'records')}, " + ('the file does not say which are violations' if x['violations'] == UNKNOWN else f"{x['violations']:,} of them called a violation by the city")
                         + (f", {x['open_violations']:,} still open" if 'open_violations' in x else '') + f" ({x['city']})" for x in f)
-        return [cv_cell('city code records', f"city code records at its address ({TWO})", val, two, f'no {self.names.replace(" and ", " or ")} code record tied to its address on both address and map location; not shown to be clean'),
+        return [cv_cell('city code records', f"city code records at its address ({TWO})", val, two, f'no {self.names.replace(" and ", " or ")} code record tied to its address on both address and map location; not shown to be free of violations'),
                 cv_cell('shared detail (address, not identity)', 'city code records matched by address text only (count of records)',
                         sum(b.rec_by_id[r]['fields']['records'] for r in one), one, 'no city code record matched by address text only', admin=True)]
 
@@ -624,5 +624,5 @@ class _Layer:
             'rules': {'official_id': 'no city file prints a HUD property number, so no tie in this layer is an official ID match',
                       'city_map_point': "the mean of the points the city prints on that place's own records",
                       'visibility': 'a tie on address and map location is public with its label; a tie on address only is admin only',
-                      'untied': 'an address with no city record is not shown to be clean'},
+                      'untied': 'an address with no city record is not shown to be free of violations'},
             'decided': 'Alexander, 2026-12-22 18:34 UTC: "Public, with a label" for a tie on address and map location; 2026-12-23 03:47 UTC: "Go." to the build'}}
