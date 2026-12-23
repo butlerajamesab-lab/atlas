@@ -450,11 +450,68 @@ address for complaints; it is not quoted). No case, family, child, parent or com
 Revert this pull request. v0.3 and its files are untouched and stay the current key.
 
 
+## Version 0.5: four more courts, from their own county sites (2026-12-23)
+
+### What happened
+
+Key v0.4 was merged at 09:55:37 UTC on Alexander's word ("= merge.", 09:55:01 UTC). He had been told that no second
+reader had read it and when that reading was due. At 09:47 and 09:50 UTC he had allowed the county court sites that
+were closed to the machine this is written on. Four of the five courts are now read: Benton/Franklin, Lewis,
+Thurston and Whitman. **Spokane is not**: its site answers the machine with a robot check (HTTP 403), which was not
+worked around.
+
+**Nobody but the writer has read v0.4 or v0.5.** The second reading has been asked for. Differences that hold will be
+corrected before the merge of v0.5 is asked for.
+
+### What changed
+
+| Row | Was (v0.4) | Now |
+|---|---|---|
+| F21 | 27 courts, 33 counties, 1,754 pages; five courts not read | 31 courts, 38 counties, 1,991 pages; one court (Spokane) not read |
+| F22 | Seven courts print the decline sentence, six of them with a 25-day sentence | Nine and eight: Lewis and Whitman print both |
+| F23 | Six courts print that the trial judge is kept uninformed | Seven: Lewis prints it |
+| F24 | Eleven other courts print a 25-day limit | Unchanged; still eleven |
+| F25 | Ten courts' files print no 25-day sentence | Twelve: Benton/Franklin and Thurston |
+| F26 (new) | | What Benton/Franklin and Thurston print instead. Benton/Franklin: "will endeavor to issue the final decision no later than forty-five (45) days after filing." Thurston: steps in court days, and a pending case is referred "to the Family Court Chief Judge" |
+| T18 to T20 (new) | | What was saved; the same nine word tests on the four files; the groups across all 31 courts. T17 stays as the 27 courts of v0.4 |
+| G20, G21, G25, X35 | Five courts not read | One court not read |
+| G26, X39, X40 (new) | | Whitman's file is dated 2025; the 45 days never shown without "will endeavor to" or as a breach; nothing made of Spokane's refusal |
+
+No row is deleted. Every changed field keeps its old text in `changes_from_v0_4`. No finding says any court breaks GALR 7.
+
+### Files added (earlier files are untouched)
+
+`WA_GUARDIAN_AD_LITEM_KEY_v0.5.json`, `make_key_gal_v0_5.py`, `gal_key_recount_v5.py` (runs v4 unchanged, then T18 to
+T20), `recount_gal_v5_output.json`, `compare_gal_key_to_recount_v5.py`, `pinned_inputs_gal_v0_5_sha256.txt` (72 files:
+v0.4's 63, four rules files, four county pages, one receipt).
+
+### How to check
+
+Same arguments as v4 for the recount, then
+`python3 -I compare_gal_key_to_recount_v5.py WA_GUARDIAN_AD_LITEM_KEY_v0.5.json out.json WA_GUARDIAN_AD_LITEM_KEY_v0.4.json`.
+
+Result: **917 of 917 items match.** 668 leaves in T01 to T17 (the same as v0.4), 12 in T18, 44 in T19, 14 in T20,
+27 checks, 3 input checks, 149 carried-forward and change-record checks. Two recount runs were byte-identical. Eleven
+changed values were tried and each was caught. 15 quoted sentences from the four files are found word for word.
+
+The first survey and the recount disagreed once. Lewis prints "twenty five (25) days" with a space and no hyphen; the
+survey's pattern wanted the hyphen and found 0, the recount found 1. The page (PDF page 14) prints one such sentence,
+so the key says 1. Both scripts were written by the same person on the same day: a check on counting, not on reading.
+
+### What v0.5 does not prove
+
+Everything listed under v0.4, and: anything about Spokane; whether "will endeavor to" is a limit; whether Thurston's
+steps add up to more or fewer than 25 days (no sum is made); whether Whitman's 2025 rules are still in force.
+
+### Undo
+
+Revert the pull request. v0.4's files are untouched and stay the current key.
+
 ## Next
 
 As written for v0.3: "The five county documents still unread, each before any finding about it. Then the other 38
 counties, one at a time, the same way. A builder comes only after that key."
 
-As of v0.4: a second reader's reading of the hosted files against this key; the five courts not read; the five
+As of v0.5: a second reader's reading of the hosted files against this key; Spokane; the five
 Whatcom documents still unread; each court's own effective date; county policies where a rule refers to one. A
 builder comes only after that.
