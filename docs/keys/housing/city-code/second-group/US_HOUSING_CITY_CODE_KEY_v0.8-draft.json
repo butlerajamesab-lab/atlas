@@ -531,7 +531,7 @@
   "complaint text"
  ],
  "traps": [
-  "Cleveland: 949 of the 1,017 violation records at matched HUD-assisted properties are elevator violations. Of the 64 properties with an active violation, 54 have elevator violations only and 10 have another type. Always show the type; never let the total read as apartment conditions",
+  "Cleveland: 935 of the 1,011 violation records at matched HUD-assisted properties are elevator violations. Of the 64 properties with an active violation, 54 have elevator violations only and 10 have another type. Always show the type; never let the total read as apartment conditions",
   "Detroit: about a third of tickets were dismissed or found not responsible; they are not violations",
   "Detroit: the address column drops the street type; use the street parts",
   "Pittsburgh: rows are not cases; the same case appears on many rows",
