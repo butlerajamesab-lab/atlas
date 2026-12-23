@@ -261,3 +261,42 @@ test('Resumable CourtListener keeps what it read when a minute-limit retry hits 
   assert.equal(store.row.requests_this_hour, 40);
   assert.equal(result.resume_position.stopped_by, 'hourly_cap');
 });
+
+test('Resumable CourtListener restarts the window from its own start date when the saved cursor is rejected', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(9),
+    hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 40, pages_read: 9, records_read: 9 });
+  const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Invalid cursor');
+  const calls = [];
+  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); if (nextUrl === more(9)) throw bad; return page(calls.length, calls.length < 3 ? more(20 + calls.length) : null); },
+    postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
+  assert.deepEqual(calls[0], [more(9), '2026-12-21']);
+  assert.deepEqual(calls[1], [null, '2026-12-21']);
+  assert.equal(calls.length, 3);
+  assert.equal(result.cursor_rejected_restart.restarted_from, '2026-12-21');
+  assert.equal(result.cursor_rejected_restart.rejected_url, more(9));
+  assert.equal(store.row.window_since, '2026-12-21');
+  assert.equal(store.row.next_url, null);
+  assert.equal(store.row.last_stopped_by ?? store.row.stopped_by, 'window_complete');
+  assert.equal(store.row.pages_read, 2);
+  assert.equal(store.row.requests_this_hour, 3);
+});
+
+test('Resumable CourtListener does not keep a rejected cursor when storing fails after the restart', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(9),
+    hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 40, pages_read: 9, records_read: 9 });
+  const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Invalid cursor');
+  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+    fetchPage: async (_j, _t, nextUrl) => { if (nextUrl === more(9)) throw bad; return page(1, null); },
+    postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
+  assert.equal(store.row.next_url, null);
+  assert.equal(store.row.window_since, '2026-12-21');
+  assert.equal(store.row.window_started_at, '2026-12-23T07:00:00.000Z');
+});
+
+test('Resumable CourtListener still fails loudly on a 404 when it was not continuing from a cursor', async () => {
+  const store = memoryStore();
+  const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Not found');
+  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+    fetchPage: async () => { throw bad; }, postSignals: async () => { throw new Error('must not post'); } }), /status=404/);
+});

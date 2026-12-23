@@ -219,6 +219,10 @@ export async function runIngestCourtListener(_supabase = null, token = COURTLIST
 export const COURTLISTENER_PAGES_PER_HOUR = Number(process.env.COURTLISTENER_PAGES_PER_HOUR || 40);
 const HOUR_MS = 3600000;
 
+export function courtListenerIsRejectedCursor(error) {
+  return /status=(400|404)\b/.test(String(error?.message ?? ''));
+}
+
 export function courtListenerIsHourlyCap(error) {
   return /status=429\b.*\/hour/.test(String(error?.message ?? ''));
 }
@@ -240,7 +244,8 @@ export async function runResumableCourtListener({
   if (budget === 0) {
     return heldSourceWindow('court_listener', 0, 'hourly_request_budget_spent');
   }
-  const continuing = Boolean(prior?.next_url);
+  let continuing = Boolean(prior?.next_url);
+  let cursorRejected = null;
   const windowSince = continuing
     ? prior.window_since
     : (prior?.window_started_at
@@ -251,12 +256,23 @@ export async function runResumableCourtListener({
   const all = [];
   let pages = 0;
   let stoppedBy = null;
-  while (pages < budget) {
+  while (pages + (cursorRejected ? 1 : 0) < budget) {
     let page;
     try {
       page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
     } catch (e) {
       const wait = courtListenerRetryAfterMs(e);
+      if (continuing && pages === 0 && !cursorRejected && courtListenerIsRejectedCursor(e)) {
+        // The saved bookmark was refused. Restart this window from its own
+        // start date (window_since is kept) and record that it happened.
+        // Opinions read again are absorbed by fingerprint idempotence.
+        cursorRejected = { rejected_url: nextUrl, error: String(e.message).slice(0, 240), restarted_from: windowSince };
+        console.warn(`[courtlistener] saved cursor rejected; restarting window from ${windowSince}: ${cursorRejected.error}`);
+        used += 1;
+        nextUrl = null;
+        continuing = false;
+        continue;
+      }
       if (courtListenerIsHourlyCap(e) || wait === null) {
         if (courtListenerIsHourlyCap(e)) { stoppedBy = 'hourly_cap'; used = pagesPerHour; break; }
         throw e;
@@ -285,7 +301,7 @@ export async function runResumableCourtListener({
   const keepPosition = () => ({
     window_since: prior ? prior.window_since : windowSince,
     window_started_at: prior ? prior.window_started_at : `${windowSince}T00:00:00.000Z`,
-    next_url: prior ? (prior.next_url ?? null) : null,
+    next_url: prior && !cursorRejected ? (prior.next_url ?? null) : null,
     hour_started_at: hourStartedAt,
     requests_this_hour: used,
     pages_read: prior ? Number(prior.pages_read || 0) : 0,
@@ -320,7 +336,7 @@ export async function runResumableCourtListener({
   }
   const row = evaluateAdapterCliReceipt(result).ok ? advanced : keepPosition();
   await resumeStore.save(streamId, row);
-  return { ...result, resume_position: row };
+  return { ...result, resume_position: row, ...(cursorRejected ? { cursor_rejected_restart: cursorRejected } : {}) };
 }
 
 // Live store: one row per stream in public.atlas_adapter_resume_position.
