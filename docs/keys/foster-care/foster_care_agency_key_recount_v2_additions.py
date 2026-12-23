@@ -45,6 +45,7 @@ ASKED = {
         "filed 4/14/26, effective 6/5/26",
         "emergent",
         "Provide an in-person response to",
+        "using a risk assessment process to determine program type, risk level, and response time",
     ],
     "law/rcw_26.44.030.htm": [
         "accepted for investigation by the department",
@@ -59,6 +60,13 @@ ASKED = {
         "in person",
         "anonymous",
         "In conducting an investigation or family assessment of alleged abuse or neglect, the department or law enforcement agency",
+        "May interview children",
+        "shall make reasonable efforts to learn the name, address, and telephone number of each person making a report",
+        "If the department is unable to learn the information required under this subsection, the department shall only investigate cases in which",
+        "The department believes there is a serious threat of substantial harm to the child",
+        "The report indicates conduct involving a criminal offense that has, or is about to occur, in which the child is the victim",
+        "The department has a prior founded report of abuse or neglect with regard to a member of the household that is within three years of receipt of the referral",
+        "Imminent danger, level of risk, number of previous child abuse or neglect reports",
     ],
     "law/wac_110-30_chapter.html": [
         "seventy-two hours",
@@ -122,6 +130,14 @@ note = chapter.find("[Statutory Authority", start)
 end = chapter.find("]", note)
 assert 0 <= start < note < end
 T15["times_seventy_two_hours_sits_under_the_heading_of_wac_110_30_0120"] = times(chapter[start:end], "seventy-two hours")
+
+T15["times_seventy_two_hours_appears_in_the_chapter_whatever_the_case"] = len(re.findall(r"(?i)seventy-two hours", chapter))
+
+# which numbered subsection of the statute holds the words on being unable to learn who reported: the last "(n)" at the start of a subsection before them
+statute = words("law/rcw_26.44.030.htm")
+at = statute.find("If the department is unable to learn the information required under this subsection")
+assert at > 0
+T15["the_subsection_of_rcw_26_44_030_that_holds_the_words_unable_to_learn_the_information"] = re.findall(r"\((\d+)\)(?:\([a-z]\))? [A-Z]", statute[:at])[-1]
 
 T15["times_state_target_or_the_whole_word_target_appears"] = {}
 for rel in ("law/wac_110-30-0070.html", "law/rcw_26.44.030.htm", "dcyf/policy_2310.html"):
@@ -194,6 +210,22 @@ R["T16_first_contact_rows_in_detail"] = {
     "statewide_total_less_the_two_rows_added_required_by_fiscal_year": left_r,
     "measures_whose_name_holds_investigat": len({r[MEASURE] for r in table if "investigat" in r[MEASURE].lower()}),
 }
+T16 = R["T16_first_contact_rows_in_detail"]
+row_2023 = pick(FIRST[0], "2023", statewide)[0]
+T16["fy2023_statewide_24_hours_compliant_and_total_required"] = [whole(row_2023[NUM]), whole(row_2023[DEN])]
+region_rows = [r for r in table if r[MEASURE] in FIRST and region(r[PLACE])]
+low = [r for r in region_rows if Decimal(r[RATE]) < Decimal("95.0")]
+T16["region_first_contact_rate_rows"] = len(region_rows)
+T16["region_rows_under_95_0"] = len(low)
+T16["region_rows_under_95_0_by_label"] = {m.split(": ")[1]: len([r for r in low if r[MEASURE] == m]) for m in FIRST}
+T16["fiscal_years_that_hold_a_region_row_under_95_0"] = sorted({r[YEAR] for r in low})
+T16["region_rows_under_95_0_in_fy2026"] = len([r for r in low if r[YEAR] == "2026"])
+under_total = {}
+for r in low:
+    if r[MEASURE] == FIRST[2]:
+        under_total[r[YEAR]] = under_total.get(r[YEAR], 0) + 1
+T16["region_rows_under_95_0_under_total_by_fiscal_year"] = dict(sorted(under_total.items()))
+T16["smallest_numerator_or_denominator_in_those_region_rows_is_10_or_more"] = min(min(whole(r[NUM]), whole(r[DEN])) for r in low) >= 10
 
 # ------------------------------------------------------------------ T17
 MOVES = "Placement Moves Per 1000 days in Placement:"

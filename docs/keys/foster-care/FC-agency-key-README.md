@@ -84,11 +84,25 @@ What changed, in plain words:
 
 ### The second count for v0.2
 
-`foster_care_agency_key_recount_v2_additions.py` takes the v1 second count as it stands and adds the four new groups (T15 to T18). It cuts tags by pattern where the v1 count uses a parser, reads the data file by column position, and opens each picture from inside its `.zip`. The compare reads 597 of 597. Nine wrong values put into a copy of the key were each caught (596 of 597, exit 1): a 0 turned to 1, a subsection number, a 4 turned to 3, a rate with one more digit, a False inside a list, a float for a whole number, the wrong picture fingerprint, a map rate, and 1 for True. The key rebuilds byte for byte, and so does the second count.
+`foster_care_agency_key_recount_v2_additions.py` takes the v1 second count as it stands and adds the four new groups (T15 to T18). It cuts tags by pattern where the v1 count uses a parser, reads the data file by column position, and opens each picture from inside its `.zip`. The compare reads 617 of 617 (597 of 597 on the first draft of v0.2, before the second reading described below). Nine wrong values put into a copy of the first draft were each caught (596 of 597, exit 1), and five more put into the final key were each caught (616 of 617, exit 1): a 0 turned to 1, a subsection number, a 4 turned to 3, a rate with one more digit, a False inside a list, a float for a whole number, the wrong picture fingerprint, a map rate, and 1 for True. The key rebuilds byte for byte, and so does the second count.
+
+### The second reading of v0.2
+
+The new wording was the lane's own, so the second reader tested it the same way before any merge was asked for: sources first, including the second dashboard picture, then the draft (project files, `second-reader/fc-agency-key-v0.2-check-2026-12-23.md`). Every number and every quotation tested held. Nine points did not, and each is now in the key:
+
+1. F11 said the rule points to subsection (15) and that the statute has the word "anonymous" 0 times. Both are true, and together they read as if the statute had no limit on such reports. It has one, at subsection (11), in other words: if the department is unable to learn who made the report, it "shall only investigate cases in which" one of three things is so. F11 now gives (11).
+2. F01 said the file's 94.6 for fiscal year 2023 is under 95 and that the other 29 statewide rates are 95.0 or more. Both hold (19,149 of 20,247). But the picture draws the target across all ten years and does not say since when it applied, and "the other 29" counted statewide rows only: the file's 180 region rows for first contact hold 11 under 95.0 (9 under 24 Hours in fiscal years 2023 to 2026, 2 under Total in 2023). Both are now said. No region is named.
+3. The first picture's map scale is labeled "Compliance", 95.0 to 99.1. That is the dashboard's word and is now in the block, F01, G01 and X04.
+4. A script cannot see what a map prints. The key no longer says the second count checks the map; it checks the file's six rates, and people set the map beside them.
+5. Both pictures have now been read by two readers.
+6. G19 now says "among"; the saved texts point to many more sections than the six it names.
+7. G17 names the two nearest things that were read.
+8. "Seventy-two hours" is 4 in lower case and 5 whatever the case. Both are in T15.
+9. The "decided" entries give Alexander's exact words where the lane holds them, and mark the other as a paraphrase.
 
 ### What a script cannot check here
 
-Words in a picture. The block `read_by_eye_from_two_dashboard_pictures` holds what was read by eye: the first picture by the lane and, separately, by the second reader; the second picture by the lane only. The second count does check each picture's bytes and fingerprint, and that the six rates printed on each map are the same six rates as the data file's six region rows. That is the one part of the reading a script can test, and it agrees.
+Words in a picture. The block `read_by_eye_from_two_dashboard_pictures` holds what was read by eye. Each picture was read by the lane and, separately, by the second reader, and the readings match. The second count checks each picture's bytes and fingerprint and works out the data file's six region rates. It cannot see a map: the six rates read from each map by eye were set beside the file's six by two readers, and they are the same.
 
 Each picture is kept exactly as fetched inside a `.zip` in project files (`foster-care-lane/wa-agency-2026-12-v1/dashboard-read/`). Saving a loose `.png` into the project's shared folder adds a metadata block to the file, so a loose picture there no longer has the fetched bytes.
 

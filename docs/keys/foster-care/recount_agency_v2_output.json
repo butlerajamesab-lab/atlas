@@ -1766,7 +1766,8 @@
    "A law enforcement agency or prosecuting attorney has determined a longer investigation period is necessary": 1,
    "filed 4/14/26, effective 6/5/26": 1,
    "emergent": 2,
-   "Provide an in-person response to": 1
+   "Provide an in-person response to": 1,
+   "using a risk assessment process to determine program type, risk level, and response time": 1
   },
   "law/rcw_26.44.030.htm": {
    "accepted for investigation by the department": 1,
@@ -1780,7 +1781,14 @@
    "in-person": 0,
    "in person": 0,
    "anonymous": 0,
-   "In conducting an investigation or family assessment of alleged abuse or neglect, the department or law enforcement agency": 1
+   "In conducting an investigation or family assessment of alleged abuse or neglect, the department or law enforcement agency": 1,
+   "May interview children": 1,
+   "shall make reasonable efforts to learn the name, address, and telephone number of each person making a report": 1,
+   "If the department is unable to learn the information required under this subsection, the department shall only investigate cases in which": 1,
+   "The department believes there is a serious threat of substantial harm to the child": 1,
+   "The report indicates conduct involving a criminal offense that has, or is about to occur, in which the child is the victim": 1,
+   "The department has a prior founded report of abuse or neglect with regard to a member of the household that is within three years of receipt of the referral": 1,
+   "Imminent danger, level of risk, number of previous child abuse or neglect reports": 1
   },
   "law/wac_110-30_chapter.html": {
    "seventy-two hours": 4,
@@ -1826,6 +1834,8 @@
   "the_subsection_of_rcw_26_44_030_that_wac_110_30_0060_4_names": "15",
   "both_uses_of_emergent_in_the_chapter_are_in_the_sentence_on_time_frames": true,
   "times_seventy_two_hours_sits_under_the_heading_of_wac_110_30_0120": 4,
+  "times_seventy_two_hours_appears_in_the_chapter_whatever_the_case": 5,
+  "the_subsection_of_rcw_26_44_030_that_holds_the_words_unable_to_learn_the_information": "11",
   "times_state_target_or_the_whole_word_target_appears": {
    "law/wac_110-30-0070.html": 0,
    "law/rcw_26.44.030.htm": 0,
@@ -1881,7 +1891,29 @@
    4,
    12
   ],
-  "measures_whose_name_holds_investigat": 0
+  "measures_whose_name_holds_investigat": 0,
+  "fy2023_statewide_24_hours_compliant_and_total_required": [
+   19149,
+   20247
+  ],
+  "region_first_contact_rate_rows": 180,
+  "region_rows_under_95_0": 11,
+  "region_rows_under_95_0_by_label": {
+   "24 Hours": 9,
+   "72 Hours": 0,
+   "Total": 2
+  },
+  "fiscal_years_that_hold_a_region_row_under_95_0": [
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "region_rows_under_95_0_in_fy2026": 2,
+  "region_rows_under_95_0_under_total_by_fiscal_year": {
+   "2023": 2
+  },
+  "smallest_numerator_or_denominator_in_those_region_rows_is_10_or_more": true
  },
  "T17_placement_moves_against_all_placements": {
   "fiscal_years": 9,

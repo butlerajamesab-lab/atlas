@@ -47,6 +47,12 @@ K["status"] = ("answer key for the Washington proof set of the foster care lane,
                "It does not change the courts key (v0.2) or the facilities and money key (v0.2).")
 K["decided"].append({"when": "2026-12-23T09:08Z", "who": "Alexander (in the thread)",
                      "what": "Merge the agency answer key v0.1 (Atlas pull request 224)."})
+# Each entry's "what" is the lane's description. His own words are given where the lane holds them exactly; otherwise the entry is marked a paraphrase.
+assert [d["when"] for d in K["decided"]] == ["2026-12-23T04:22Z", "2026-12-23T07:40Z", "2026-12-23T08:44Z", "2026-12-23T09:08Z"]
+K["decided"][0]["his_words"] = "Yes, courts and guardians first (the option he chose on the decision card)"
+K["decided"][1]["paraphrase"] = True
+K["decided"][2]["his_words"] = "merge."
+K["decided"][3]["his_words"] = "Merge."
 
 K["second_reading"] = {
     "who": "the project's second reader, a separate session that read the 17 pinned sources and wrote its own answers before it opened the key",
@@ -65,6 +71,24 @@ K["second_reading"] = {
         "9. Smaller points (F07's four items, the federal wording, the page's data source line, the placement moves, the history note, where the extra first contact records sit). Held. Each is in the finding it belongs to.",
     ],
     "limit": "A second reading tests wording against the saved sources. It does not show the department's file is complete or right.",
+}
+
+K["second_reading_of_v0_2"] = {
+    "who": "the same second reader, who read the second dashboard picture and re-read RCW 26.44.030 before opening v0.2",
+    "report": "project files, second-reader/fc-agency-key-v0.2-check-2026-12-23.md",
+    "read": "the first draft of v0.2 (sha256 f40ed2ec...db7f), before any merge was asked for",
+    "what_held": "every number in the changed lines, recounted from the file; every quotation tested in F01 to F05, F07 and F11; both pictures against the block; both maps against the file, by eye",
+    "differences_and_what_was_done": [
+        "1. F11: 'subsection (15)' and '0 times' are true, but the saved statute does limit investigating when the person reporting cannot be identified, at subsection (11), in other words. Held. F11 now gives (11) and says (15) 'opens', not 'is about'.",
+        "2. F01: 'under 95' holds (19,149 of 20,247). Missing: the picture draws the target across all ten years and does not say since when; and 'the other 29' is statewide only, while the file's 180 region rows hold 11 under 95.0. Held. Both are now said, with no region named.",
+        "3. The first picture's map scale is labeled 'Compliance', 95.0 to 99.1; the second chart's title is cut off; the lines print no values. Held. Added to the block, F01, G01 and X04.",
+        "4. A script cannot check what a map prints; T18 holds the file's six rates only. Held. The 'how' sentence restated.",
+        "5. The second picture has now been read by the second reader too, and matches. Restated.",
+        "6. G19 read as a full list. Held. It now says 'among'.",
+        "7. G17 could name the two nearest things that were read. Done.",
+        "8. 'Seventy-two hours' is 4 in lower case and 5 whatever the case. Held. Both counts are in T15.",
+        "9. The 'decided' entries were the lane's descriptions. Held. His exact words are given where the lane holds them; the other entry is marked a paraphrase.",
+    ],
 }
 
 K["changed_since_v0_1"] = [
@@ -104,6 +128,7 @@ T["T15_words_read_after_the_second_reading"] = {
         "filed 4/14/26, effective 6/5/26": 1,
         "emergent": 2,
         "Provide an in-person response to": 1,
+        "using a risk assessment process to determine program type, risk level, and response time": 1,
     },
     "law/rcw_26.44.030.htm": {
         "accepted for investigation by the department": 1,
@@ -118,6 +143,13 @@ T["T15_words_read_after_the_second_reading"] = {
         "in person": 0,
         "anonymous": 0,
         "In conducting an investigation or family assessment of alleged abuse or neglect, the department or law enforcement agency": 1,
+        "May interview children": 1,
+        "shall make reasonable efforts to learn the name, address, and telephone number of each person making a report": 1,
+        "If the department is unable to learn the information required under this subsection, the department shall only investigate cases in which": 1,
+        "The department believes there is a serious threat of substantial harm to the child": 1,
+        "The report indicates conduct involving a criminal offense that has, or is about to occur, in which the child is the victim": 1,
+        "The department has a prior founded report of abuse or neglect with regard to a member of the household that is within three years of receipt of the referral": 1,
+        "Imminent danger, level of risk, number of previous child abuse or neglect reports": 1,
     },
     "law/wac_110-30_chapter.html": {
         "seventy-two hours": 4,
@@ -163,6 +195,8 @@ T["T15_words_read_after_the_second_reading"] = {
     "the_subsection_of_rcw_26_44_030_that_wac_110_30_0060_4_names": "15",
     "both_uses_of_emergent_in_the_chapter_are_in_the_sentence_on_time_frames": True,
     "times_seventy_two_hours_sits_under_the_heading_of_wac_110_30_0120": 4,
+    "times_seventy_two_hours_appears_in_the_chapter_whatever_the_case": 5,
+    "the_subsection_of_rcw_26_44_030_that_holds_the_words_unable_to_learn_the_information": "11",
     "times_state_target_or_the_whole_word_target_appears": {
         "law/wac_110-30-0070.html": 0,
         "law/rcw_26.44.030.htm": 0,
@@ -183,6 +217,14 @@ T["T16_first_contact_rows_in_detail"] = {
     "statewide_total_less_the_two_rows_added_compliant_by_fiscal_year": [22, 53, 11, 15, 0, 0, 0, 0, 0, 0],
     "statewide_total_less_the_two_rows_added_required_by_fiscal_year": [22, 53, 12, 15, 1, 0, 0, 0, 4, 12],
     "measures_whose_name_holds_investigat": 0,
+    "fy2023_statewide_24_hours_compliant_and_total_required": [19149, 20247],
+    "region_first_contact_rate_rows": 180,
+    "region_rows_under_95_0": 11,
+    "region_rows_under_95_0_by_label": {"24 Hours": 9, "72 Hours": 0, "Total": 2},
+    "fiscal_years_that_hold_a_region_row_under_95_0": ["2023", "2024", "2025", "2026"],
+    "region_rows_under_95_0_in_fy2026": 2,
+    "region_rows_under_95_0_under_total_by_fiscal_year": {"2023": 2},
+    "smallest_numerator_or_denominator_in_those_region_rows_is_10_or_more": True,
 }
 
 T["T17_placement_moves_against_all_placements"] = {
@@ -216,9 +258,9 @@ T["T18_dashboard_pictures"] = {
 # ---------------------------------------------------------------- read by eye (no script can count this)
 K["read_by_eye_from_two_dashboard_pictures"] = {
     "how": ("No script on the build machine can read words out of a picture, so nothing in this block is in the second count. "
-            "The second count does check each picture's bytes and fingerprint, and that the six rates printed on each picture's map are the "
-            "same six rates as the data file's six region rows (T18), which is the one part of the reading a script can test. "
-            "The first picture was read by the lane and, separately, by the second reader. The second picture was read by the lane only."),
+            "The second count checks each picture's bytes and fingerprint, and works out the data file's six region rates (T18). "
+            "It cannot see what a map prints: the six rates typed in this block were read from each map by eye and then set beside the file's six, and they are the same. "
+            "Each picture was read by the lane and, separately and before opening this key, by the second reader; the two readings match."),
     "timely_cps_response": {
         "workbook": "Agency Performance - Child Welfare Quality Assurance, Office of Innovation, Alignment, and Accountability",
         "tab_shown": "Timely Response",
@@ -235,6 +277,8 @@ K["read_by_eye_from_two_dashboard_pictures"] = {
         "data_last_updated": "10/6/2026",
         "six_rates_on_the_map_sorted": ["96.2", "96.3", "96.4", "97.1", "97.2", "99.1"],
         "the_map_prints_no_region_numbers": True,
+        "scale_under_the_map": {"label": "Compliance", "from": "95.0", "to": "99.1"},
+        "what_the_picture_does_not_show": ["the second chart's title is cut off at its last word", "neither line chart prints a value", "the target line runs across all ten fiscal years with no date on it"],
         "not_read": ["the page behind the 'Info' button ('For more information on how this metric is calculated, click here')", "the Notes tab", "the seven other tabs"],
     },
     "cps_response_rate": {
@@ -249,6 +293,7 @@ K["read_by_eye_from_two_dashboard_pictures"] = {
         "data_last_updated": "10/5/2026",
         "six_rates_on_the_map_sorted": ["17.7", "23.5", "28.6", "33.0", "34.0", "38.0"],
         "the_map_prints_no_region_numbers": True,
+        "scale_under_the_map": {"label": "CPS Response Rate", "from": "17.7", "to": "38.0"},
         "not_read": ["the page behind the 'Info' button", "the Notes tab", "the five other tabs"],
     },
 }
@@ -262,6 +307,9 @@ F01["facts"]["statewide first contact rates in the file (three labels, 10 years)
 F01["facts"]["region-years in which the 24 Hours and 72 Hours rows add to the Total row: compliant, total required, of how many"] = [60, 60, 60]
 F01["facts"]["fiscal year 2026, State Wide Total row less the 24 Hours and 72 Hours rows added: compliant, total required"] = [0, 12]
 F01["facts"]["times 'face-to-face', 'in-person' and 'in person' appear in RCW 26.44.030 as saved"] = [0, 0, 0]
+F01["facts"]["fiscal year 2023, 24 Hours, State Wide: compliant, total required"] = [19149, 20247]
+F01["facts"]["region rows for first contact in the file, and how many read under 95.0"] = [180, 11]
+F01["facts"]["region rows under 95.0: under 24 Hours, under 72 Hours, under Total"] = [9, 0, 2]
 m = F01["must_say"]
 swap(m, "RCW 26.44.030(13)(a) says",
      "RCW 26.44.030(13)(a) says that for reports of alleged abuse or neglect that are accepted for investigation by the department, the investigation shall be conducted "
@@ -285,10 +333,13 @@ m += [
     "the department's own dashboard, read by eye from a picture saved on 2026-12-23, labels this measure 'Percent Seen in Timeframe' and says a worker must make "
     "face-to-face contact with the child within 24 hours or within 72 hours of receipt of the report; its 72-hour sentence names both a CPS investigation and a "
     "CPS Family Assessment Response; those are the dashboard's words, and the data file itself still defines nothing",
-    "the same picture draws a line labeled 'State Target 95% or greater' on both of its charts; the picture does not say where that target comes from, and it is not in "
-    "the rule, the statute, policy 2310 or the data file as read",
-    "the file's State Wide rate for 24 Hours reads 94.6 for fiscal year 2023, which is under 95; the other 29 State Wide first contact rates in the file, "
-    "three labels over 10 years, read 95.0 or more",
+    "the same picture draws a line labeled 'State Target 95% or greater' on both of its charts, across all ten fiscal years; the picture does not say where that target "
+    "comes from or for which years it applied, and it is not in the rule, the statute, policy 2310 or the data file as read",
+    "the scale under the picture's map is labeled 'Compliance' and runs from 95.0 to 99.1; that is the dashboard's word, used beside its 'Percent Seen in Timeframe'",
+    "the file's State Wide rate for 24 Hours reads 94.6 for fiscal year 2023 (19,149 of 20,247), which is under 95; the other 29 State Wide first contact rates in the file, "
+    "three labels over 10 years, read 95.0 or more; nothing read says 95 was the target in fiscal year 2023",
+    "that count is of State Wide rows only; the file's 180 region rows for first contact hold 11 that read under 95.0: 9 under the 24 Hours label, in fiscal years 2023 "
+    "to 2026 (2 of them in 2026), and 2 under Total, both in 2023; no region is named here",
     "that state target for first contact is a different thing from the federal 95 percent for monthly caseworker visits in 42 U.S.C. 624(f)",
 ]
 
@@ -376,11 +427,12 @@ K["expected_findings"].append({
     "kind": "the rule against the statute",
     "edition": "public",
     "duty_holder": "Department of Children, Youth, and Families",
-    "law": ["WAC 110-30-0070(1)(b)", "RCW 26.44.030(13)(a)", "WAC 110-30-0060(4)", "RCW 26.44.030(15)"],
+    "law": ["WAC 110-30-0070(1)(b)", "RCW 26.44.030(13)(a)", "WAC 110-30-0060(4)", "RCW 26.44.030(15)", "RCW 26.44.030(11)"],
     "facts": {
         "the word that joins the two conditions for an investigation longer than 90 days: in the rule, in the statute": ["or", "and"],
         "the subsection of RCW 26.44.030 that WAC 110-30-0060(4) names for anonymous reports": "15",
         "times 'anonymous' appears in RCW 26.44.030 as saved": 0,
+        "the subsection of RCW 26.44.030 as saved that limits investigating when the department is unable to learn who made the report": "11",
         "measures in the file whose name holds 'investigat'": 0,
     },
     "must_say": [
@@ -391,8 +443,15 @@ K["expected_findings"].append({
         "conducted under a written protocol pursuant to RCW 26.44.180 and a law enforcement agency or prosecuting attorney has determined that a longer investigation "
         "period is necessary.'",
         "the rule joins its two conditions with 'or'; the statute joins them with 'and'; the 60 calendar days are in the rule only",
-        "WAC 110-30-0060(4) says: 'CPS must investigate anonymous reports only as provided in RCW 26.44.030 (15).' In RCW 26.44.030 as saved, subsection (15) is about "
-        "interviewing children in an investigation or family assessment, and the word 'anonymous' appears 0 times in the section",
+        "WAC 110-30-0060(4) says: 'CPS must investigate anonymous reports only as provided in RCW 26.44.030 (15).' In RCW 26.44.030 as saved, subsection (15) opens "
+        "'In conducting an investigation or family assessment of alleged abuse or neglect, the department or law enforcement agency: (i) May interview children', "
+        "and the word 'anonymous' appears 0 times in the section",
+        "RCW 26.44.030 as saved does limit investigating when the person who made the report cannot be identified, at subsection (11), without the word 'anonymous': "
+        "the department shall make reasonable efforts to learn the name, address, and telephone number of each person making a report, and 'If the department is unable to "
+        "learn the information required under this subsection, the department shall only investigate cases in which: (a) The department believes there is a serious threat "
+        "of substantial harm to the child; (b) The report indicates conduct involving a criminal offense that has, or is about to occur, in which the child is the victim; "
+        "or (c) The department has a prior founded report of abuse or neglect with regard to a member of the household that is within three years of receipt of the referral.'",
+        "neither page says when or whether the numbering of the statute's subsections moved",
         "the wording is set side by side; no conclusion is drawn here about what either text requires, which one governs, or whether either is in error",
         "RCW 26.44.180 and the earlier texts of the rule and of the statute were not read",
         "none of the file's 24 measures is a length of investigation",
@@ -405,7 +464,8 @@ G = K["expected_gaps_must_name"]
 by_id(G, "G01")["gap"] = (
     "The definitions of the measures are in the department's two dashboards on public.tableau.com. A script could reach one picture of each, the first tab only: "
     "'Timely CPS Response' and 'CPS Response Rate'. The other tabs, each dashboard's Notes tab and the page behind each 'Info' button, which the pictures say holds "
-    "how the measure is calculated, were not read. What 'Compliant', 'Months Required', a placement move, recurrence and maltreatment in out-of-home care mean was not read.")
+    "how the measure is calculated, were not read. The first picture's map scale is labeled 'Compliance'; what the department counts as compliant was still not read. "
+    "What 'Compliant', 'Months Required', a placement move, recurrence and maltreatment in out-of-home care mean was not read.")
 by_id(G, "G03")["gap"] = (
     "The text of WAC 110-30-0070 before June 5, 2026 was not read; its history note reads 'filed 4/14/26, effective 6/5/26'. "
     "Fiscal years 2017 to 2025 and most of 2026 fall under earlier text.")
@@ -419,17 +479,20 @@ G += [
     {"id": "G16", "gap": "None of the file's 24 measures is a length of investigation or of a family assessment response. Whether investigations end within the rule's "
                          "60 or 90 calendar days, or family assessments within the statute's 45 days, is not in what was read."},
     {"id": "G17", "gap": "'Emergent' and 'nonemergent' are not defined in WAC 110-30-0070, in the definitions section WAC 110-30-0020 or in policy 2310 as read. "
-                         "The dashboard speaks of 'the legal criteria for an emergent response'; where those criteria are written was not found."},
+                         "The dashboard speaks of 'the legal criteria for an emergent response'; where those criteria are written was not found. The nearest things read: "
+                         "WAC 110-30-0070(1)(a)(i) says reports are assessed 'using a risk assessment process to determine program type, risk level, and response time'; "
+                         "RCW 26.44.030(12)(b)(i) lists factors ('Imminent danger, level of risk, number of previous child abuse or neglect reports', and others) for assigning "
+                         "a case to investigation or family assessment, not for a response time."},
     {"id": "G18", "gap": "Where the dashboard's 'State Target 95% or greater' comes from is not in the picture, the rule, the statute, policy 2310 or the data file."},
-    {"id": "G19", "gap": "Sections the saved texts point to and that were not read for this key: RCW 26.44.020, 26.44.050, 26.44.180, 74.13.010, 74.13.710 and 74.15.010; "
-                         "and the earlier text of RCW 26.44.030."},
+    {"id": "G19", "gap": "Among the sections the saved texts point to, these are the ones this key's lines lean on, and they were not read for this key: RCW 26.44.020, "
+                         "26.44.050, 26.44.180, 74.13.010, 74.13.710 and 74.15.010; and the earlier text of RCW 26.44.030. The saved texts point to many more sections; none of those was read either."},
 ]
 
 # ---------------------------------------------------------------- traps
 X = K["traps_must_not_appear"]
 by_id(X, "X04")["trap"] = (
-    "'Compliant' given a meaning as if the data file defined it; or the dashboard's words ('Percent Seen in Timeframe', face-to-face contact within 24 or 72 hours) "
-    "given without saying they are the dashboard's and not the file's")
+    "'Compliant' given a meaning as if the data file defined it; or the dashboard's words ('Percent Seen in Timeframe', 'Compliance', face-to-face contact within "
+    "24 or 72 hours) given without saying they are the dashboard's and not the file's")
 X += [
     {"id": "X21", "trap": "the statute's 24 hours and 72 hours for notice between the department and law enforcement (RCW 26.44.030(4) and (5)), or the rule's "
                           "seventy-two hours for a dependency petition or a court hearing (WAC 110-30-0120), given as the time to see a child"},
@@ -449,7 +512,8 @@ assert P[1].startswith("Statewide rows only")
 P[1] += (" The six unlabeled rates the department prints on each dashboard map are held in the key only to show that the picture and the file agree; "
          "a packet says that they agree and does not print them.")
 K["choices_made_by_the_lane_for_alexander_to_change"] += [
-    "The dashboard readings are in the public edition although they were read by eye from two pictures and have no machine count; the first picture was read by two readers, the second by one.",
+    "The dashboard readings are in the public edition although they were read by eye from two pictures and have no machine count; each picture was read by two readers.",
+    "The count of region rows under 95.0 for first contact (11) is given, with no region, year-by-region or rate named.",
     "F11 sets the rule's wording beside the statute's and draws no conclusion from it.",
     "The file's 94.6 for fiscal year 2023 is set beside the dashboard's own 'State Target 95% or greater' and said to be under 95, with no word of judgment.",
 ]
