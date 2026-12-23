@@ -1,4 +1,8 @@
-# Guardian ad litem lane: Washington answer key (v0.1)
+# Guardian ad litem lane: Washington answer key (v0.1, and v0.2 on top of it)
+
+**Version 0.2 (2026-12-23) adds Whatcom County's guardian ad litem policy and local court rules.** It is the
+last section of this page. Version 0.1's files are unchanged and everything below describes v0.1 unless it says
+otherwise.
 
 Written 2026-12-23, **before any builder code exists** (Alexander's rule: the key comes first).
 No packet has been built from this key. Whatcom County is the first county example.
@@ -134,7 +138,7 @@ findings still said something the law does not say.
 ## What this key does not prove
 
 - **One county, one day.** The registry page changes. Nothing here is a statewide count.
-- **The county's documents are not read.** Its two guardian ad litem policies, its local court rules, two
+- **(v0.1; changed by v0.2, last section.) The county's documents are not read.** Its two guardian ad litem policies, its local court rules, two
   orders and two application forms are fingerprinted only. So nothing here says the county breaks the
   statewide grievance rule, has no time limit, or charges outside the statute (traps X05, X10).
 - **A posted fee is not a payment.** Nothing here says what anyone was charged or paid (trap X07).
@@ -155,7 +159,122 @@ no e-mail address, and no child, parent, complainant or case. The saved registry
 names and contact details as the county prints them, stays in project files and is never copied here.
 Being listed on a registry, or being marked inactive, says nothing about wrongdoing.
 
-## Next
+## Next (as written for v0.1)
 
 Version 0.2 adds the Whatcom documents once they are read, before any finding about them is stated. Then the
 other 38 counties, one at a time, the same way. A builder comes only after that key.
+
+## Version 0.2: Whatcom County's policy and local rules (2026-12-23)
+
+### What happened
+
+Version 0.1 had fingerprinted seven county documents and read none (gap G01). On 2026-12-23 at 08:49 and 08:50 UTC
+Alexander downloaded two of them from the county's own links and attached them to the project thread: the
+guardian ad litem policy (WCO 9.00 to 9.07, 14 pages) and the local court rules effective September 1, 2025
+(81 pages). Both files have the same sha256 and size that were recorded when the county's pages were first read
+at 07:31 UTC. They are in project files under `guardian-ad-litem-lane/wa-2026-12-v1/whatcom-documents/` with a
+receipt, and are not copied into this repository.
+
+Version 0.2 was written from them before any finding about them was stated anywhere, and before any builder.
+
+### Files added (v0.1's files are untouched)
+
+| File | What it is |
+|---|---|
+| `WA_GUARDIAN_AD_LITEM_KEY_v0.2.json` | The key: v0.1 plus totals T12 and T13, findings F13 to F18, gaps G16 to G18, traps X21 to X27, and a `changes_from_v0_1` block that lists every v0.1 row that changed, with its old text. |
+| `make_key_gal_v0_2.py` | Loads the v0.1 key and applies the typed changes. Opens no source file. |
+| `gal_key_recount_v2.py` | Runs `gal_key_recount_v1.py` unchanged for T01 to T11, then derives T12 and T13 from the two PDFs a second way. |
+| `recount_gal_v2_output.json` | Its output. Two runs were byte-identical. |
+| `compare_gal_key_to_recount_v2.py` | Leaf-by-leaf compare, plus a check that every v0.1 total, finding, gap, trap and rule is still there and differs only where the key says so. |
+| `pinned_inputs_gal_v0_2_sha256.txt` | The 29 files the recount reads: v0.1's 26, the two PDFs and their receipt. |
+
+### How to check
+
+```
+P=<project files>
+python3 -I gal_key_recount_v2.py \
+  $P/foster-care-lane/wa-courts-2026-12-v1/inputs \
+  $P/guardian-ad-litem-lane/wa-2026-12-v1/inputs \
+  $P/foster-care-lane/wa-whatcom-2026-12-v1 \
+  $P/guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/second-read-2026-12-23.json \
+  $P/guardian-ad-litem-lane/wa-2026-12-v1/whatcom-documents \
+  out.json
+python3 -I compare_gal_key_to_recount_v2.py WA_GUARDIAN_AD_LITEM_KEY_v0.2.json out.json WA_GUARDIAN_AD_LITEM_KEY_v0.1.json
+```
+
+Result: **370 of 370 items match.** That is 175 leaves in T01 to T11 (the same 175 as v0.1), 61 in T12, 47 in T13,
+20 of the recount's own checks, 3 input checks, and 64 carried-forward checks (every v0.1 total, finding, gap, trap
+and rule present, and nothing deleted). Nine changed values were tried and each was caught: five new values, one
+deleted v0.1 finding, one v0.1 finding reworded without being listed, one changed v0.1 total, one dropped v0.1 trap.
+
+### What the two documents add
+
+- **The time limits are in the local rules.** The county's web page follows local rules WCGAL 7.1 to 7.4 and
+  stops. Rules 7.5 to 7.7 print confidentiality until merit, 25 days for a pending case and 60 days after a case
+  concludes, and the removal notice to the state courts office (finding F13).
+- **The pending-case decline is in the rule too.** WCGAL 7.3 a) has the committee "decline to review" a
+  complaint about a case "then pending in the court". WCGAL 7.6 a) gives 25 days "if a case is pending". The key
+  shows both and does not say which governs (F13, traps X05, X22).
+- **Words the grievance rules do not use.** appeal, public, conflict, fairness, CASA, volunteer, sanction: 0 times
+  each in WCGAL 7.1 to 7.7 (F14). This is a word count, not a finding that the county fails GALR 7.
+- **Dependency cases.** Local rule WCJuCR 2.4: the court first seeks a volunteer from its CASA program, "managed by
+  judicial (GR 29) employees", and "does not have a 'Guardian ad litem program' as that term is defined in RCW
+  13.34.030 (13)". The state statute puts the background record on the program (F15).
+- **A number exists on paper, not in public.** The policy's application asks for a "license or professional
+  enrollment number". The public registry page prints none, and the policy makes the application available "to
+  parties upon request" (F16). Finding F12 stands: nothing pinned joins a guardian to another slice.
+- **Screening.** The policy bars anyone with "a finding on his/her record from APS/CPS ... or criminal conviction"
+  and asks for State Patrol forms "including fingerprinting" (F17). Nothing public shows a check was done.
+- **Payment.** The policy's required order language and local rule WCSPR 94.01 (F18). The web page's sentences on
+  an equal share and on a privately represented party being presumed able to pay are in neither document (F09 as
+  changed, trap X24).
+
+### v0.1 rows that changed (old text kept in the key)
+
+| Row | Why |
+|---|---|
+| F09 `does_not_show` | It named the policy and local rules as unread. They are read; the presumption is in neither. |
+| F11 `does_not_show` | The time limit the web summary leaves out is in WCGAL 7.6. |
+| F12 | A pointer to F16 added. Its words are unchanged. |
+| G01 | Five documents are unread now, not seven. |
+| G07 | WCJuCR 2.4 is read; who pays in a dependency case is still not stated. |
+| X05 | The trap now also bars "has no time limit" for the right reason: the rule prints one. |
+| Cover page line 4 | "not read yet" became "the policy and local rules are read; five other county documents are not". |
+
+No row was deleted.
+
+### What was checked by a separate reading, and what was not
+
+| Part | Typed from | Recount | Separate reading? |
+|---|---|---|---|
+| T12, the local rules | The guardian pages read by eye (34, 35, 52 to 55, 71), page images viewed for 54, 55 and 71 | pdftotext, phrases, list counts, word counts; printed page numbers equal PDF pages | **No.** One reader. A second reader has not read this document. |
+| T13, the policy | All 14 pages read; page images viewed for 8 and 12 | pdftotext, phrases, lettered-list counts, word counts | **No.** One reader. |
+| The 42 passages quoted from a document in the new and changed findings, gaps and trap X05 | The documents and the pinned law | A separate throwaway check found 41 word for word in a pinned source | The 42nd, the policy's fee maximum, has a stray mark inside it in the extracted text and was checked on the page image instead. |
+| The rest of the local rules (74 pages) | Not read | Searched by word only | No (gap G18). |
+
+The lesson recorded for v0.1 applies here unchanged: 370 of 370 proves the counts and that the quoted words are
+in the documents. It does not prove the findings' sentences say what the documents mean. That needs a reader who
+did not write them.
+
+### What v0.2 does not prove
+
+- That the county breaks the statewide rule, or meets it.
+- That any rule or policy is applied as written. No count of complaints, outcomes, checks or payments is public.
+- Anything about the five county documents still unread (the older policy, two orders, two applications).
+- What RCW 13.34.030(13) or GR 29 say (not pinned, gap G16), or whether RCW 11.88.090 is in force (gap G17).
+
+### Privacy
+
+The new files hold no guardian's name, phone number or e-mail address (checked against the saved registry
+reading's 8 e-mail addresses, 8 phone numbers and capitalised words: no address, no number, and the only
+words in common are Guardianship, Minor and Visitor, from the page's menu). Local rule WCSPR 94.01 prints a court
+mailbox for strike list requests; it is not carried (trap X23). No child, parent, complainant or case appears.
+
+### Undo
+
+Revert the commit. Version 0.1's seven files are untouched, and no builder, packet or registry row depends on v0.2.
+
+## Next
+
+The five county documents still unread, each before any finding about it. Then the other 38 counties, one at a
+time, the same way. A builder comes only after that key.
