@@ -1,0 +1,844 @@
+{
+ "key_id": "export.key.us-housing-city-code-2026-12",
+ "key_version": "0.4",
+ "written": "2026-12-23",
+ "status": "DRAFT for Alexander. Not frozen. Written and committed before any builder code for this layer. Alexander said \"Go.\" to the build on 2026-12-23 03:47 UTC.",
+ "written_before_run": true,
+ "carries_forward": "Every rule of v0.3 stands (link_rule, must_appear, must_not_appear, privacy) unless a line below restates it. v0.3 is kept unchanged.",
+ "link_rule": {
+  "no_official_id": "No city file prints a HUD property number. No tie in this layer is an official ID match, and none may be called one.",
+  "L1_two_details": "Same number, direction, street name and street type after standard abbreviations, same ZIP where the city prints one, AND HUD and city coordinates within 250 metres. Label: \"address and map location match, not an official ID\".",
+  "L2_address_only": "Same address, but the city prints no coordinates or they are more than 250 metres apart. Label: \"address match only\".",
+  "direction": "A direction (N, S, E, W) that only the city prints is accepted only when exactly one direction fits the number and ZIP, and only for an exact number. When the direction and the range would both have to be inferred, the property is not tied; match_ways counts these.",
+  "suffixes": "A letter or fraction after the number must be equal on both sides. A number with a suffix never matches a range.",
+  "ranges": "A HUD number inside a city range (low to high) counts only with the same odd or even side of the street, and is reported apart.",
+  "hud_ranges": "When HUD prints a range (10-20 MAIN ST), the tie is made on its first number, which HUD prints, and match_ways counts these apart. City records at the other numbers of the range are not looked for, so they are missing from the counts.",
+  "held_ranges": "When the city lists the exact address, the exact entry is the tie, with any city range that starts at that same number. Another city entry whose range starts elsewhere and covers the number is often a neighbouring building, so it is held: not tied, counted in held_ranges, and stated beside the counts.",
+  "no_fuzzy": "No similar-spelling match, and no nearest-building match.",
+  "visibility": "DECIDED by Alexander, 2026-12-22 18:34 UTC, on the card \"Show city violations publicly when address and map location both match?\": \"Public, with a label\". L1 is public with its label. L2 stays admin only."
+ },
+ "must_appear": [
+  "the city's own record ID, its own status word, its date, and the dataset and pull date on every row",
+  "one row per city record; a record is never copied to make it look like two",
+  "the counts of properties tested and not tied, by reason, beside every count of ties",
+  "for each state without a city file: a named gap"
+ ],
+ "must_not_appear": [
+  "a city case counted as a violation when the city calls it a complaint, a duplicate, or closed with no violation (Austin complaint cases, Cincinnati)",
+  "Chicago rows described as proven: the city includes respondents found not liable",
+  "a missing city record read as \"no violations\", or an untied property read as clean",
+  "a score, a rank, or cities compared with each other: each city inspects and publishes differently",
+  "a violation blamed on the present owner or agent when it is dated before them, or when that date is unknown",
+  "one city place counted twice when two HUD properties share its address",
+  "other Hamilton County communities counted as Cincinnati",
+  "an impossible date used: New York prints an inspection date in the year 217; it is shown as filed and left out of date ranges",
+  "HUD property counts that treat one address as the whole property: HUD's assisted file gives one address for a property that may have many buildings, so these ties are a floor",
+  "a Los Angeles case called a violation: Building and Safety also closes a case \"when no Code violation is found\", and the Housing Department says its file \"does not indicate ... that a violation was found by LAHD\"",
+  "a Chicago row with status No Entry counted as a violation: the city defines it as \"Inspector could not gain access to the premise to conduct an inspection\"",
+  "a NYCHA row marked issued in error counted as a violation: the city says \"These violation are not considered on record\"",
+  "a Philadelphia row with status ERROR counted as a violation",
+  "an open count for Boston, Cincinnati, Austin or the NYCHA file: none of them prints an open or closed column this layer can rest on",
+  "the word \"immediately hazardous\" without its source: it is the city's own definition of class C, quoted from its column description of the NYCHA violations file"
+ ],
+ "privacy": [
+  "apartment and unit numbers are not carried",
+  "inspector comments and complaint descriptions are not carried: they can describe a tenant or a complainant",
+  "Boston contact addresses are not carried",
+  "Philadelphia prints an owner name with each row. It is the parcel owner today, not the owner on the violation date, so it is not carried in this layer; the owner HUD lists is already in the bundle.",
+  "an Austin address text can end in a unit number: the bundle carries HUD's address and the city case number, never the city's address text",
+  "free-text fields (New York notice wording, San Francisco item text, Chicago inspector comments, Austin descriptions) were never downloaded"
+ ],
+ "restated_from_v0_3": [
+  "Fresh copy of every file on 2026-12-23. For seven of the eight cities every count is the same as on 2026-12-22.",
+  "Cincinnati: the city's file fell from 774,879 rows to 627,696 on 2026-12-22 at 19:03 UTC and is the same nine hours later, so the current file is used. City records at the matched addresses fell from 5,304 to 3,569. All but 0.7 percent of the address, type and status combinations of the first file are still there. The city does not say why. The first copy is kept.",
+  "Counted by the city's own record, one line each. San Francisco prints 29 lines twice, identical in every field; each is one record (1,218 and 118, where v0.3 counted 1,243 and 122 lines).",
+  "What each row is, taken from each city's own description of its file: only rows a city itself calls a violation are counted as violations. Everything else is shown and counted apart.",
+  "Violations still open, by the city's own status word, for New York, Chicago, Philadelphia and San Francisco.",
+  "The NYCHA file is tied by its own building IDs and coordinates and counted apart from the main New York file.",
+  "Public housing counts name developments (HUD development code) as well as addresses. 15 of the developments are not on HUD's inspection file, so they are new to the bundles."
+ ],
+ "inputs": {
+  "rows_recount": {
+   "file": "city_code_rows_recount.json",
+   "sha256": "e3e20987fae3b7e644f84c75388a68461b59b416097e9dda16f981f1f5401f4b"
+  },
+  "ties_recount": {
+   "file": "city_code_recount_v4_output.json",
+   "sha256": "2809fa6b9b02f5da8f461acbd68821eea837c6db9d56d9faeeaf24d8c4b1c9b2"
+  },
+  "raw": "project files housing-lane/city-code-2026-12-23/raw/",
+  "scripts": [
+   "pull.py",
+   "pull_extra.py",
+   "geo.py",
+   "check_complete.py",
+   "match.py",
+   "coord.py",
+   "coord2.py",
+   "final.py",
+   "pull_rows.py",
+   "final_rows.py"
+  ]
+ },
+ "expected": {
+  "NY": {
+   "nyc": {
+    "assisted": {
+     "tested": 570,
+     "how_each_was_tested": {
+      "inside a city range": 94,
+      "no street number": 2,
+      "not in the July contracts file": 12,
+      "same address": 405,
+      "street in file, number not": 68,
+      "street not in file": 1
+     },
+     "held_ranges": {
+      "city_places": 9,
+      "hud_units": 10
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 667
+      },
+      "open_by_class": {
+       "A": 13,
+       "B": 32,
+       "C": 29
+      },
+      "open_violations": 74,
+      "records": 667,
+      "violations": 667,
+      "violations_by_class": {
+       "A": 148,
+       "B": 326,
+       "C": 185,
+       "I": 8
+      }
+     },
+     "places_of": {
+      "address_only": 4,
+      "owners_unit": "HUD properties",
+      "with_a_record": 482,
+      "with_a_violation": 482,
+      "with_an_open_class_C": 336,
+      "with_an_open_violation": 411
+     },
+     "two_detail": {
+      "by_kind": {
+       "violation": 104805
+      },
+      "open_by_class": {
+       "A": 2153,
+       "B": 6470,
+       "C": 4090,
+       "I": 139
+      },
+      "open_violations": 12852,
+      "records": 104805,
+      "violations": 104805,
+      "violations_by_class": {
+       "A": 22273,
+       "B": 55757,
+       "C": 25897,
+       "I": 878
+      }
+     },
+     "units_address_only": 4,
+     "units_two_details": 482
+    },
+    "public housing": {
+     "tested": 1804,
+     "how_each_was_tested": {
+      "inside a city range": 391,
+      "no street number": 13,
+      "same address": 1197,
+      "street in file, number not": 195,
+      "street not in file": 8
+     },
+     "held_ranges": {
+      "city_places": 10,
+      "hud_units": 10
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 16
+      },
+      "open_by_class": {
+       "A": 3,
+       "B": 8,
+       "C": 4
+      },
+      "open_violations": 15,
+      "records": 16,
+      "violations": 16,
+      "violations_by_class": {
+       "A": 3,
+       "B": 8,
+       "C": 4,
+       "I": 1
+      }
+     },
+     "nycha_file": {
+      "address_only": {
+       "by_kind": {
+        "violation": 55
+       },
+       "open_by_class": {},
+       "records": 55,
+       "violations": 55,
+       "violations_by_class": {
+        "A": 5,
+        "B": 37,
+        "C": 13
+       }
+      },
+      "places_of": {
+       "owners_unit": "public housing developments",
+       "with_a_record": 103,
+       "with_a_record_in_either_file": 118
+      },
+      "two_detail": {
+       "by_kind": {
+        "violation": 5766,
+        "violation the city marks as issued in error": 131
+       },
+       "open_by_class": {},
+       "records": 5897,
+       "violations": 5766,
+       "violations_by_class": {
+        "A": 1278,
+        "B": 3566,
+        "C": 922
+       }
+      },
+      "units_address_only": 6,
+      "units_two_details": 434
+     },
+     "places_of": {
+      "address_only": 4,
+      "owners_unit": "public housing developments",
+      "with_a_record": 105,
+      "with_a_violation": 105,
+      "with_an_open_class_C": 43,
+      "with_an_open_violation": 96
+     },
+     "two_detail": {
+      "by_kind": {
+       "violation": 3433
+      },
+      "open_by_class": {
+       "A": 594,
+       "B": 1317,
+       "C": 285,
+       "I": 11
+      },
+      "open_violations": 2207,
+      "records": 3433,
+      "violations": 3433,
+      "violations_by_class": {
+       "A": 781,
+       "B": 1701,
+       "C": 543,
+       "I": 408
+      }
+     },
+     "units_address_only": 4,
+     "units_two_details": 498
+    }
+   }
+  },
+  "IL": {
+   "chi": {
+    "assisted": {
+     "tested": 329,
+     "how_each_was_tested": {
+      "no street number": 5,
+      "not in the July contracts file": 2,
+      "outside city": 81,
+      "same address": 272,
+      "street in file, number not": 45,
+      "street not in file": 7
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 40
+      },
+      "open_violations": 14,
+      "records": 40,
+      "violations": 40
+     },
+     "places_of": {
+      "address_only": 1,
+      "owners_unit": "HUD properties",
+      "with_a_record": 271,
+      "with_a_violation": 271,
+      "with_an_open_violation": 251
+     },
+     "two_detail": {
+      "by_kind": {
+       "inspection where the inspector could not get in": 64,
+       "violation": 12259
+      },
+      "open_violations": 4797,
+      "records": 12323,
+      "violations": 12259
+     },
+     "units_address_only": 1,
+     "units_two_details": 271
+    },
+    "public housing": {
+     "tested": 2083,
+     "how_each_was_tested": {
+      "no street number": 1,
+      "outside city": 48,
+      "same address": 827,
+      "street in file, number not": 1237,
+      "street not in file": 18
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 104
+      },
+      "open_violations": 53,
+      "records": 104,
+      "violations": 104
+     },
+     "places_of": {
+      "address_only": 5,
+      "owners_unit": "public housing developments",
+      "with_a_record": 97,
+      "with_a_violation": 97,
+      "with_an_open_violation": 94
+     },
+     "two_detail": {
+      "by_kind": {
+       "inspection where the inspector could not get in": 9,
+       "violation": 8638
+      },
+      "open_violations": 4768,
+      "records": 8647,
+      "violations": 8638
+     },
+     "units_address_only": 8,
+     "units_two_details": 819
+    }
+   }
+  },
+  "CA": {
+   "la": {
+    "assisted": {
+     "tested": 403,
+     "how_each_was_tested": {
+      "no street number": 6,
+      "not in the July contracts file": 1,
+      "outside city": 221,
+      "same address": 76,
+      "same address, direction only in the city file": 90,
+      "street in file, number not": 97,
+      "street not in file": 134
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {
+       "building and safety case": 327,
+       "violation type listed on a housing department case": 186
+      },
+      "records": 513,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 166,
+      "owners_unit": "HUD properties",
+      "with_a_record": 0,
+      "with_a_violation": 0
+     },
+     "two_detail": {
+      "by_kind": {},
+      "records": 0,
+      "violations": 0
+     },
+     "units_address_only": 166,
+     "units_two_details": 0
+    },
+    "public housing": {
+     "tested": 1066,
+     "how_each_was_tested": {
+      "no street number": 1,
+      "outside city": 216,
+      "same address": 157,
+      "same address, direction only in the city file": 83,
+      "street in file, number not": 329,
+      "street not in file": 496
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {
+       "building and safety case": 425,
+       "violation type listed on a housing department case": 8
+      },
+      "records": 433,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 13,
+      "owners_unit": "public housing developments",
+      "with_a_record": 0,
+      "with_a_violation": 0
+     },
+     "two_detail": {
+      "by_kind": {},
+      "records": 0,
+      "violations": 0
+     },
+     "units_address_only": 240,
+     "units_two_details": 0
+    }
+   },
+   "sf": {
+    "assisted": {
+     "tested": 111,
+     "how_each_was_tested": {
+      "not in the July contracts file": 1,
+      "same address": 89,
+      "street in file, number not": 15,
+      "street not in file": 7
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {},
+      "open_violations": 0,
+      "records": 0,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 0,
+      "owners_unit": "HUD properties",
+      "with_a_record": 89,
+      "with_a_violation": 89,
+      "with_an_open_violation": 17
+     },
+     "two_detail": {
+      "by_kind": {
+       "item in a notice of violation": 1218
+      },
+      "open_violations": 95,
+      "records": 1218,
+      "violations": 1218
+     },
+     "units_address_only": 0,
+     "units_two_details": 89
+    },
+    "public housing": {
+     "tested": 28,
+     "how_each_was_tested": {
+      "same address": 13,
+      "street in file, number not": 9,
+      "street not in file": 6
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {},
+      "open_violations": 0,
+      "records": 0,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 0,
+      "owners_unit": "public housing developments",
+      "with_a_record": 2,
+      "with_a_violation": 2,
+      "with_an_open_violation": 1
+     },
+     "two_detail": {
+      "by_kind": {
+       "item in a notice of violation": 118
+      },
+      "open_violations": 19,
+      "records": 118,
+      "violations": 118
+     },
+     "units_address_only": 0,
+     "units_two_details": 13
+    }
+   }
+  },
+  "MA": {
+   "bos": {
+    "assisted": {
+     "tested": 235,
+     "how_each_was_tested": {
+      "inside a city range": 6,
+      "no street number": 1,
+      "not in the July contracts file": 7,
+      "outside city": 20,
+      "same address": 27,
+      "street in file, number not": 153,
+      "street not in file": 48
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 2
+      },
+      "records": 2,
+      "violations": 2
+     },
+     "places_of": {
+      "address_only": 3,
+      "owners_unit": "HUD properties",
+      "with_a_record": 30,
+      "with_a_violation": 30
+     },
+     "two_detail": {
+      "by_kind": {
+       "violation": 46
+      },
+      "records": 46,
+      "violations": 46
+     },
+     "units_address_only": 3,
+     "units_two_details": 30
+    },
+    "public housing": {
+     "tested": 349,
+     "how_each_was_tested": {
+      "inside a city range": 7,
+      "no street number": 2,
+      "outside city": 49,
+      "same address": 2,
+      "street in file, number not": 158,
+      "street not in file": 180
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 1
+      },
+      "records": 1,
+      "violations": 1
+     },
+     "places_of": {
+      "address_only": 1,
+      "owners_unit": "public housing developments",
+      "with_a_record": 7,
+      "with_a_violation": 7
+     },
+     "two_detail": {
+      "by_kind": {
+       "violation": 7
+      },
+      "records": 7,
+      "violations": 7
+     },
+     "units_address_only": 1,
+     "units_two_details": 8
+    }
+   }
+  },
+  "PA": {
+   "phl": {
+    "assisted": {
+     "tested": 172,
+     "how_each_was_tested": {
+      "inside a city range": 63,
+      "no street number": 1,
+      "not in the July contracts file": 2,
+      "same address": 70,
+      "same address, direction only in the city file": 3,
+      "street in file, number not": 30,
+      "street not in file": 5
+     },
+     "held_ranges": {
+      "city_places": 2,
+      "hud_units": 2
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 33
+      },
+      "open_violations": 5,
+      "records": 33,
+      "violations": 33
+     },
+     "places_of": {
+      "address_only": 2,
+      "owners_unit": "HUD properties",
+      "with_a_record": 134,
+      "with_a_violation": 134,
+      "with_an_open_violation": 34
+     },
+     "two_detail": {
+      "by_kind": {
+       "violation": 2883,
+       "violation with the city status ERROR": 28
+      },
+      "open_violations": 122,
+      "records": 2911,
+      "violations": 2883
+     },
+     "units_address_only": 2,
+     "units_two_details": 134
+    },
+    "public housing": {
+     "tested": 3102,
+     "how_each_was_tested": {
+      "inside a city range": 91,
+      "no street number": 4,
+      "not tied: direction and range would both be inferred": 1,
+      "same address": 748,
+      "same address, direction only in the city file": 4,
+      "street in file, number not": 1883,
+      "street not in file": 371
+     },
+     "held_ranges": {
+      "city_places": 2,
+      "hud_units": 4
+     },
+     "address_only": {
+      "by_kind": {
+       "violation": 50,
+       "violation with the city status ERROR": 1
+      },
+      "open_violations": 4,
+      "records": 51,
+      "violations": 50
+     },
+     "places_of": {
+      "address_only": 1,
+      "owners_unit": "public housing developments",
+      "with_a_record": 66,
+      "with_a_violation": 66,
+      "with_an_open_violation": 34
+     },
+     "two_detail": {
+      "by_kind": {
+       "violation": 4205,
+       "violation with the city status ERROR": 44
+      },
+      "open_violations": 468,
+      "records": 4249,
+      "violations": 4205
+     },
+     "units_address_only": 1,
+     "units_two_details": 842
+    }
+   }
+  },
+  "TX": {
+   "aus": {
+    "assisted": {
+     "tested": 83,
+     "how_each_was_tested": {
+      "inside a city range": 2,
+      "no street number": 2,
+      "not in the July contracts file": 1,
+      "outside city": 8,
+      "same address": 53,
+      "street in file, number not": 21,
+      "street not in file": 5
+     },
+     "held_ranges": {
+      "city_places": 1,
+      "hud_units": 1
+     },
+     "address_only": {
+      "by_kind": {
+       "complaint case": 11
+      },
+      "records": 11,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 3,
+      "owners_unit": "HUD properties",
+      "with_a_record": 52,
+      "with_a_violation": 4
+     },
+     "two_detail": {
+      "by_kind": {
+       "complaint case": 882,
+       "repeat offender violation case": 122
+      },
+      "records": 1004,
+      "violations": 122
+     },
+     "units_address_only": 3,
+     "units_two_details": 52
+    },
+    "public housing": {
+     "tested": 0,
+     "how_each_was_tested": {
+      "outside city": 117
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {},
+      "records": 0,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 0,
+      "owners_unit": "public housing developments",
+      "with_a_record": 0,
+      "with_a_violation": 0
+     },
+     "two_detail": {
+      "by_kind": {},
+      "records": 0,
+      "violations": 0
+     },
+     "units_address_only": 0,
+     "units_two_details": 0
+    }
+   }
+  },
+  "OH": {
+   "cin": {
+    "assisted": {
+     "tested": 128,
+     "how_each_was_tested": {
+      "no street number": 1,
+      "not in the July contracts file": 2,
+      "outside city": 10,
+      "same address": 61,
+      "street in file, number not": 56,
+      "street not in file": 10
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {},
+      "records": 0,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 0,
+      "owners_unit": "HUD properties",
+      "with_a_record": 61,
+      "with_a_violation": 0
+     },
+     "two_detail": {
+      "by_kind": {
+       "case the city calls a duplicate": 91,
+       "case the city closed with no violation": 190,
+       "case the city voided": 17,
+       "code enforcement case": 1495
+      },
+      "records": 1793,
+      "violations": 0
+     },
+     "units_address_only": 0,
+     "units_two_details": 61
+    },
+    "public housing": {
+     "tested": 935,
+     "how_each_was_tested": {
+      "no street number": 2,
+      "outside city": 37,
+      "same address": 317,
+      "street in file, number not": 517,
+      "street not in file": 99
+     },
+     "held_ranges": {
+      "city_places": 0,
+      "hud_units": 0
+     },
+     "address_only": {
+      "by_kind": {
+       "case the city closed with no violation": 1,
+       "code enforcement case": 7
+      },
+      "records": 8,
+      "violations": 0
+     },
+     "places_of": {
+      "address_only": 3,
+      "owners_unit": "public housing developments",
+      "with_a_record": 21,
+      "with_a_violation": 0
+     },
+     "two_detail": {
+      "by_kind": {
+       "case the city calls a duplicate": 101,
+       "case the city closed with no violation": 412,
+       "case the city voided": 30,
+       "code enforcement case": 1225
+      },
+      "records": 1768,
+      "violations": 0
+     },
+     "units_address_only": 4,
+     "units_two_details": 313
+    }
+   }
+  }
+ },
+ "builder_output": {
+  "streams": {
+   "city_code_record": "one per city record at a tied place: city, dataset, the city's record ID, what the city calls it (kind), date, status word, status date, code or class, wording where the city prints a fixed title, and the HUD property IDs or development codes it is tied to. Public at two details, admin at address only.",
+   "city_code_place_match": "one per HUD address tied at two details: HUD address, how it matched, metres between the two map points, counts by kind and by status. Public. Label \"address and map location match, not an official ID\".",
+   "city_code_address_only": "the same for address-only ties. Admin, label shared_detail_not_identity, reason address_only.",
+   "city_code_coverage": "one per city and HUD list: addresses tested, tied, and not tied by reason. Public."
+  },
+  "findings": [
+   "properties with a city violation still open (New York, Chicago, Philadelphia, San Francisco), one finding per city",
+   "New York properties with an open class C violation",
+   "properties with a city record at two details, one finding per city",
+   "public housing developments with a city record at two details, one finding per city",
+   "address-only ties, admin"
+  ],
+  "entity_ids": "hud_property:<id> and hud_development:<code>, unchanged; city records sit under city_place:<city>:<hash of the place key>, left out of the slim entity list",
+  "explorer": "the compact cut carries one row per matched property, never one per city record",
+  "other_states": "every jurisdiction without a city file keeps its named gap; a build without city inputs must be byte for byte what builder 0.9.0 writes, apart from the builder's own fingerprint and version"
+ },
+ "grid": "cross-vector view: one public cell per property with its city record counts, one admin cell for address-only",
+ "gaps": [
+  "HUD inspection findings behind each score are not in any of these files",
+  "Los Angeles prints no coordinates, so none of its ties reach two details",
+  "New York public housing: most NYCHA buildings have no row in the main violations file; the city keeps a separate NYCHA file, counted apart",
+  "Austin public housing: HUD's layer lists none inside the city in this pull",
+  "cities with many HUD properties and no file in this set yet: Baltimore, Cleveland, Pittsburgh, Columbus, St. Louis, Washington DC, Milwaukee, Denver, Louisville, Houston, Indianapolis, Detroit, San Antonio",
+  "Cincinnati: why the city took 147,183 rows out of its file is not stated",
+  "the unit, the tenant and the inspector's words are left out on purpose, so a reader who needs them has to open the city's own record by its ID"
+ ],
+ "end_condition": "The builder passes only if it reproduces every number here from the saved raw files, a second recount written apart from the builder agrees, and altered copies of each trap are caught.",
+ "totals": {
+  "records_two_details": 148219,
+  "records_address_only": 1934,
+  "assisted_properties_two_details": 1119,
+  "assisted_with_an_open_violation": 713,
+  "note": "totals are for checking the build, not a comparison of cities"
+ }
+}

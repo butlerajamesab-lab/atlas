@@ -10,4 +10,7 @@ run test_match.py
 run match.py
 run coord.py & A=$!; run coord2.py & B=$!; wait $A; wait $B
 run final.py
-run make_city_code_key_v0_3.py "$CV_DIR/city_code_recount_v3_output.json" "$CV_DIR"
+run pull_rows.py
+run final_rows.py
+cp "$CV_DIR/city_code_recount_v3_output.json" "$CV_DIR/city_code_recount_v4_output.json"
+run make_city_code_key_v0_4.py "$CV_DIR" "$CV_DIR"

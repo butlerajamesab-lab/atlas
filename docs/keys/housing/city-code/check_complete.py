@@ -17,6 +17,9 @@ bad=0; SRC={}
 # A city can be reloading its file while it is read (Cincinnati, 2026-12-22 19:08 UTC: 774,879 rows, then 627,696). Its live count is then short too,
 # so each file is also held against the last committed pull. More than 2 percent fewer rows stops the run.
 LAST=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'city_code_recount_v3_output.json')))['source_rows']
+# Cincinnati's lower count stands: 774,879 rows on 2026-12-22 18:23 UTC, 627,696 from 19:03 UTC, and still 627,696 on 2026-12-23 03:48 UTC. All but 0.7 percent of the
+# address, type and status combinations of the first file are in the second, and the loss sits in the combinations that held many rows, so the city took rows out, not places.
+LAST['cin']=627696
 with T(4) as e:
     for k,h,w in e.map(go,F):
         SRC[k]=h; d=h-w; ok=abs(d)<=w*0.0005 and h>=LAST[k]*0.98; bad+=not ok; print(f'{k:14} file {h:9} city now {w:9} difference {d:6} {"ok" if ok else "SHORT: cut off, or the city is reloading it (last pull %d)"%LAST[k]}',flush=True)
