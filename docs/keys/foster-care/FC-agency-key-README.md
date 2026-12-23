@@ -65,3 +65,47 @@ python3 -I compare_agency_key_to_recount_v1.py WA_FOSTER_CARE_AGENCY_KEY_v0.1.js
 ## Undo
 
 Documents only. Reverting the commit removes the key; nothing else depends on it yet.
+
+## Key v0.2 (2026-12-23, written before any builder code)
+
+v0.1 was merged on Alexander's word at 09:10 UTC on 2026-12-23. After that the project's second reader read the 17 pinned sources first and the key second, and wrote down nine places where the key said more than, less than, or something other than the law, the rule or the policies (project files, `second-reader/fc-agency-key-v0.1-check-2026-12-23.md`). The lane checked each one against the pinned text. All nine held. v0.2 carries the corrections. No count in v0.1 changes, and v0.1 stays in this folder as merged.
+
+What changed, in plain words:
+
+1. **How long an investigation may run.** v0.1 counted the words and used them nowhere. The rule (WAC 110-30-0070(1)(b)) joins its two conditions for going past 90 days with "or". The statute (RCW 26.44.030(13)(a)) joins them with "and". The 60 calendar days are in the rule only. New finding F11 sets the two side by side and draws no conclusion. None of the file's 24 measures is a length of investigation (gap G16).
+2. **Where the 24 and 72 hours are written.** v0.1 gave RCW 26.44.030(13)(a) as law for the first contact. That subsection is about investigations, and the saved section prints no time for seeing a child at all. The hours are in the rule and in policy 2310. F01 now says so.
+3. **Other 24s and 72s.** The statute has 24 and 72 hours for notice between the department and law enforcement, and the rule's chapter has "seventy-two hours" four times for the court. Trap X21 keeps them from being lifted as the time to see a child.
+4. **The department's own dashboard.** Two pictures were saved after v0.1 was written. The first calls the measure "Percent Seen in Timeframe" and draws a line labeled "State Target 95% or greater". The file's statewide 24 Hours rate reads 94.6 for fiscal year 2023; the other 29 statewide first contact rates read 95.0 or more. Where the target comes from is not in anything read (gap G18). The second picture titles the response rate "per 1,000 Children and Youth (Age 0-17)".
+5. **A quotation cut short.** F03 now gives the whole sentence of RCW 74.13.031(8), which ends with the legislature's intent "as defined in RCW 74.13.010 and 74.15.010".
+6. **Policies 2310 and 4420** are now in F01 and F02 in their own words, as policy.
+7. **The rule's chapter** is now used: WAC 110-30-0060 in F05; "emergent" is defined in none of the texts read (gap G17); the rule's reference to subsection (15) for anonymous reports, where the saved statute has the word "anonymous" 0 times (F11).
+8. **The unannounced visit** is now given with the statute's two limits.
+9. **Smaller points:** the four items of RCW 74.13.031(2); the federal wording in full; the dashboard page's data source line; the placement moves, which do not add to All Placements either; the rule's history note in its own words; and where the extra first contact records sit (the statewide Total row only).
+
+### The second count for v0.2
+
+`foster_care_agency_key_recount_v2_additions.py` takes the v1 second count as it stands and adds the four new groups (T15 to T18). It cuts tags by pattern where the v1 count uses a parser, reads the data file by column position, and opens each picture from inside its `.zip`. The compare reads 597 of 597. Nine wrong values put into a copy of the key were each caught (596 of 597, exit 1): a 0 turned to 1, a subsection number, a 4 turned to 3, a rate with one more digit, a False inside a list, a float for a whole number, the wrong picture fingerprint, a map rate, and 1 for True. The key rebuilds byte for byte, and so does the second count.
+
+### What a script cannot check here
+
+Words in a picture. The block `read_by_eye_from_two_dashboard_pictures` holds what was read by eye: the first picture by the lane and, separately, by the second reader; the second picture by the lane only. The second count does check each picture's bytes and fingerprint, and that the six rates printed on each map are the same six rates as the data file's six region rows. That is the one part of the reading a script can test, and it agrees.
+
+Each picture is kept exactly as fetched inside a `.zip` in project files (`foster-care-lane/wa-agency-2026-12-v1/dashboard-read/`). Saving a loose `.png` into the project's shared folder adds a metadata block to the file, so a loose picture there no longer has the fetched bytes.
+
+### Still not shown
+
+- The dashboards' other tabs, their Notes tabs and the pages behind their "Info" buttons were not read (gap G01).
+- A second reading tests wording against the saved sources. It does not show the department's file is complete or right.
+- The earlier text of the rule and of the statute, and the sections named in gap G19, were not read.
+
+### Run v0.2 again
+
+```
+python3 -I make_key_agency_v0_2.py WA_FOSTER_CARE_AGENCY_KEY_v0.2.json
+python3 -I foster_care_agency_key_recount_v2_additions.py <pinned inputs folder> <dashboard-read folder> recount_agency_v1_output.json recount_agency_v2_output.json
+python3 -I compare_agency_key_to_recount_v1.py WA_FOSTER_CARE_AGENCY_KEY_v0.2.json recount_agency_v2_output.json
+```
+
+### Undo v0.2
+
+Documents only. Reverting the commit leaves v0.1 as the key; nothing is built on either yet.
