@@ -8,6 +8,7 @@ PR, SR, RSEAL, AT, COMMIT, OUT = sys.argv[1:7]; FP = sys.argv[7] if len(sys.argv
 BEFORE = {'rows': 216, 'current': 53, 'fingerprint': '9b0df5f8a2331121f44df6864977422b'}
 files = collections.defaultdict(lambda: [0, 0])
 for f in json.load(open(PR))['files']:
+    if 'export-format/bundles/' not in f['path']: continue   # the lane's own input list is not a bundle file
     d = f['path'].split('export-format/bundles/')[1].split('/')[0]; files[d][0] += 1; files[d][1] += f['bytes']
 S = json.load(open(SR))['slices']; assert len(S) == 7 and len(files) == 8, (len(S), sorted(files))
 q = lambda s: "'" + str(s).replace("'", "''") + "'"
@@ -28,23 +29,32 @@ rows.append({'name': n, 'jurisdiction': 'US', 'version': 'v6', 'seal': RSEAL, 's
 T, H = 'atlas.sealed_bundle_registry', "lane='housing'"
 fpx = "md5(string_agg(bundle_name||'|'||seal_sha256||'|'||coalesce(supersedes_seal,'')||'|'||coalesce(file_count,0)||'|'||coalesce(total_bytes,0)||'|'||status, ',' order by bundle_name))"
 names = ','.join(q(x) for r in rows for x in (r['name'], r['supersedes'])); new, old = ','.join(q(r['name']) for r in rows), ','.join(q(r['supersedes']) for r in rows)
-rest = f"(select md5(string_agg(t::text, ',' order by lane, bundle_name)) from {T} t where bundle_name not in ({names}))"
+rest = f"(select md5(string_agg(t::text, ',' order by lane, bundle_name)) from {T} t where {H} is not true or bundle_name !~ '^((ca|il|ma|ny|oh|pa|tx)-housing-federal-2026-12-v[45]|us-housing-federal-2026-12-v[56])$')"
 guard = f"""do $$ begin
   if (select {fpx} from {T} where {H}) <> '%s' or (select count(*) from {T} where {H}) <> %d
   then raise exception 'the housing rows are not the rows read before this file was written'; end if;
 end $$;
 """
-vals = ',\n'.join('(' + ','.join([q(r['name']), q(r['jurisdiction']), q(r['version']), q(r['seal']), q(r['supersedes']), q(r['supersedes_seal']), q(r['answer_key']), q(r['builder']), f"{r['files']}::int", f"{r['bytes']}::bigint", q(r['notes'])]) + ')' for r in rows)
+# compact form, short enough to run by hand: shared words once, and one checksum of all intended words computed here, outside the database
+import hashlib
+WORDS = hashlib.md5('\n'.join('|'.join([r['name'], r['jurisdiction'], r['version'], r['seal'], r['supersedes'], r['supersedes_seal'], r['answer_key'], r['builder'], str(r['files']), str(r['bytes']), NOTE, r['notes']]) for r in sorted(rows, key=lambda r: r['name'])).encode()).hexdigest()
+sl, ru = rows[:7], rows[7]
+vals = ',\n'.join(f"({q(s['jurisdiction'].lower())},{q(r['seal'])},{r['bytes']},{q(format(s['city_records'], ','))},{s['national'][1]})" for s, r in zip(S, sl))
+assert all(r['files'] == 10 for r in sl) and all(s['national'][0] == s['national'][1] and s['city'] == [22, 22] for s in S)
+tail = sl[0]['notes'].split(' city code records', 1)[1]; assert all(r['notes'].endswith(' city code records' + tail) for r in sl)
 def sql(fp):
     return f"""begin;
 {guard % (BEFORE['fingerprint'], BEFORE['rows'])}create temp table _rest on commit drop as select {rest} as h;
-create temp table _new on commit drop as select * from (values
-{vals}) v(n,j,ver,seal,sup,sups,ak,b,fc,tb,notes);
+create temp table _new on commit drop as
+select v.st||'-housing-federal-2026-12-v5' n, upper(v.st) j, 'v5' ver, v.seal, o.bundle_name sup, o.seal_sha256 sups, {q(KEY)}||'; grades '||v.g||'/'||v.g||' outside the city layer, 22/22 on it' ak, {q(sl[0]['builder'])} b, 10 fc, v.tb::bigint tb, 'Adds '||v.c||{q(' city code records' + tail)} notes
+from (values
+{vals}) v(st,seal,tb,c,g) join {T} o on o.bundle_name=v.st||'-housing-federal-2026-12-v4'
+union all select {q(ru['name'])},'US','v6',{q(ru['seal'])},o.bundle_name,o.seal_sha256,{q(KEY + ', rollup block; grades 88/88')},{q(ru['builder'])},{ru['files']},{ru['bytes']},{q(ru['notes'])} from {T} o where o.bundle_name={q(ru['supersedes'])};
 update {T} o set status='superseded' from _new v where o.bundle_name=v.sup and o.seal_sha256=v.sups and o.status='current' and o.{H};
 insert into {T} (bundle_name,lane,jurisdiction,version_label,seal_sha256,supersedes_bundle,supersedes_seal,status,answer_key,builder,storage_project,storage_bucket,storage_prefix,file_count,total_bytes,read_back_at,read_back_note,notes)
 select n,'housing',j,ver,seal,sup,sups,'current',ak,b,'wepxlinwbjrkqdzkqpar','luminari-project-archive','files/export-format/bundles/'||n||'/',fc,tb,{q(AT)}::timestamptz,{q(NOTE)},notes from _new;
 do $$ begin
-  if (select count(*) from {T} o join _new v on o.bundle_name=v.n and o.seal_sha256=v.seal and o.supersedes_seal=v.sups and o.file_count=v.fc and o.total_bytes=v.tb and o.status='current') <> 8
+  if (select md5(string_agg(concat_ws('|',bundle_name,jurisdiction,version_label,seal_sha256,supersedes_bundle,supersedes_seal,answer_key,builder,file_count,total_bytes,read_back_note,notes), E'\\n' order by bundle_name)) from {T} where bundle_name in (select n from _new) and status='current') is distinct from '{WORDS}'
      or (select count(*) from {T} o join _new v on o.bundle_name=v.sup and o.seal_sha256=v.sups and o.status='superseded') <> 8
      or (select h from _rest) is distinct from {rest}
      or (select count(*) from {T} where {H}) <> 224 or (select count(*) from {T} where {H} and status='current') <> 53

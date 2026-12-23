@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Place the seven city slices (v5, compact) and roll-up v6 (whole) in project files, reading every file back twice. The 44 other v4 slices and Washington v7 stay as they are.
-Refuses a slice that misses any check, grade or altered copy, whose replay differs, or whose seal differs between folder, zip and results.
+Refuses a slice that misses any check, grade or altered copy, that differs from v4 outside the city layer, whose replay differs, or whose seal differs between folder, zip and results.
 Usage: python3 -I place_v5.py <dest_bundles_dir>"""
 import hashlib, json, os, shutil, sys, time, zipfile
 DEST = sys.argv[1]; H = '/tmp/hnat'; P = f'{H}/place7'; N = '/home/user/atlas/docs/keys/housing/national'; os.makedirs(P, exist_ok=True)
@@ -30,7 +30,7 @@ rows = []
 for ST in K['city_code_v0_10']['states']:
     s, j = ST.lower(), PJ[ST]; src = f'{H}/f7/{s}'; seal = seal_of(f'{src}/bundle', f'{src}/bundle.zip')
     g, c, x, sp, tm, m = J(f'{src}/grade-result.json'), J(f'{src}/grade-city.json'), J(f'{src}/check-result.json'), J(f'{src}/split-result.json'), J(f'{H}/tam7-{s}.json'), J(f'{src}/bundle/manifest.json')
-    if g['failed'] or g['not_graded'] != ['S03'] or c['passed'] != c['items'] or c['bundle_seal'] != seal or x['unmet'] or x['status'] != 'complete' or tm['caught'] != tm['of'] or tm['untouched_copy_fails'] \
+    if sp['other_differences'] or g['failed'] or g['not_graded'] != ['S03'] or c['passed'] != c['items'] or c['bundle_seal'] != seal or x['unmet'] or x['status'] != 'complete' or tm['caught'] != tm['of'] or tm['untouched_copy_fails'] \
             or sha(f'{H}/rp7/{s}/bundle/SHA256SUMS') != seal or m['supersedes'] != j['supersedes']:
         raise SystemExit(f'{ST}: a check, grade, altered copy or replay does not pass; not placed')
     L = m['city_code_layer']; names = ' and '.join(L['cities'])
