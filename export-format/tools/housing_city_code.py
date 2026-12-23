@@ -1,4 +1,4 @@
-"""City code records at HUD housing (housing builder 0.10.0; key export.key.us-housing-city-code-2026-12 v0.6, committed before this file).
+"""City code records at HUD housing (housing builder 0.10.0; key export.key.us-housing-city-code-2026-12 v0.7; v0.4 to v0.6 were committed before this file).
 
 Alexander, 2026-12-23 03:47 UTC: "Go." to building the city code violations of eight cities into the housing bundles of their seven states.
 The layer is on only when the inputs manifest holds city_ties_<st>.json; without it a state's bundle is built exactly as before.
@@ -15,7 +15,7 @@ import collections, csv, hashlib, json, math, os, re
 
 from bundle_core import BuildError, norm
 
-KEY_ID = 'export.key.us-housing-city-code-2026-12 v0.6'
+KEY_ID = 'export.key.us-housing-city-code-2026-12 v0.7'
 TWO = 'address and map location match, not an official ID'
 ONE = 'address match only'
 METRES = 250

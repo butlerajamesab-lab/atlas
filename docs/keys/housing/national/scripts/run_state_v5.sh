@@ -1,5 +1,5 @@
 #!/bin/bash
-# one of the seven city states, fifth version (national key v0.10, city key v0.6): stage, build, screen, shared checks, replay from another folder, render both
+# one of the seven city states, fifth version (national key v0.10, city key v0.7): stage, build, screen, shared checks, replay from another folder, render both
 # editions, then two grades: everything outside the city layer by the split and the unchanged national grader, and the city layer by its own grader.
 set -u
 ST=$1; st=$(echo $ST | tr A-Z a-z); H=/tmp/hnat; AK="export.key.us-housing-federal-slices-2026-12 v0.10"

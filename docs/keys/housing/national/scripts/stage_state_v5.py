@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Stage one state's pinned inputs for its fifth version (the city code layer, city code key v0.6): the fourth version's staged
+"""Stage one state's pinned inputs for its fifth version (the city code layer, city code key v0.7): the fourth version's staged
 inputs, unchanged, plus the city record files at tied places, HUD's own map layer for the tied addresses, the tie list cut to the
 state, and the cities' own descriptions of their files. city_ties_<st>.json in the manifest switches the layer on.
 
-Usage: python3 -I stage_state_v5.py <ST> <v4_inputs_dir> <out_inputs_dir> <city pull folder (CV_DIR)> <city code key v0.6.json>
+Usage: python3 -I stage_state_v5.py <ST> <v4_inputs_dir> <out_inputs_dir> <city pull folder (CV_DIR)> <city code key v0.7.json>
 Stops unless the pull folder is the one the key was counted from: its rows recount must have the sha256 the key names, and every
 raw file the sha256 that recount names. Los Angeles and Austin files hold the whole city; they are cut here to the lines at tied places.
 """
