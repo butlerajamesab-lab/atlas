@@ -3,7 +3,7 @@
  "key_version": "0.10",
  "written": "2026-12-23",
  "written_before_run": true,
- "status": "Tenth version of the national housing key: the city code layer for CA, IL, MA, NY, OH, PA and TX. Written after draft builds of the fifth versions had been read and before the final ones; every city number comes from the city code key v0.6, committed before any builder code. Every other line of v0.9 is carried unchanged.",
+ "status": "Tenth version of the national housing key: the city code layer for CA, IL, MA, NY, OH, PA and TX. Written after draft builds of the fifth versions had been read and before the final ones; every city number comes from the city code key v0.7: v0.6, committed before any builder code, with one Los Angeles reason count corrected. Every other line of v0.9 is carried unchanged.",
  "decided": {
   "proof_set_rule": "Alexander, 2026-12-20 03:23 UTC: \"If it's done in one state, it has to be done in all the states.\" Washington is the proof set; the same lane goes to every state. National files (HUD, LIHTC, USAspending, CFPB, HMDA) are read state by state; state and city pieces become per-state work or per-state gaps.",
   "scope": "Housing is one extraction system on Luminari's export and investigative side, not a HUD audit. The spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1. Four areas hang off the spine: A market-rate owners and sales, B manufactured-home communities, C city registries, code records, state subsidies and tax breaks, D evictions and the mortgage and foreclosure sub-lane.",

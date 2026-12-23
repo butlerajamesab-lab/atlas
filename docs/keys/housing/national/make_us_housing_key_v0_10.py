@@ -58,7 +58,7 @@ K['city_code_v0_10'] = {
     'must_appear': C['must_appear'], 'must_not_appear': C['must_not_appear'], 'privacy': C['privacy']}
 K['key_version'], K['written'] = '0.10', '2026-12-23'
 K['status'] = ('Tenth version of the national housing key: the city code layer for CA, IL, MA, NY, OH, PA and TX. Written after draft builds of the fifth versions had been read and before the final ones; every city '
-               'number comes from the city code key v0.6, committed before any builder code. Every other line of v0.9 is carried unchanged.')
+               'number comes from the city code key v0.7: v0.6, committed before any builder code, with one Los Angeles reason count corrected. Every other line of v0.9 is carried unchanged.')
 K['restated_from_v0_9'] = [{'id': 'NOT_KNOWN', 'why': 'the city key prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; and it prints 0 addresses on two details for Los Angeles, whose files print no map point, so none could be checked. The bundle says not known, never 0', 'states': ['CA', 'OH']},
                            {'id': 'SEVEN_FOLDERS', 'why': 'fifth versions supersede the fourth in seven states', 'states': sorted(C['expected'])}]
 # ---- the sixth roll-up (these lines were added after the seven slices were built and before any sixth roll-up was)
