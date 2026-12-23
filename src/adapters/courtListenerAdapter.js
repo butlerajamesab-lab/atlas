@@ -101,8 +101,8 @@ export function normalizeToCase(opinion, jurisdiction = 'us_federal') {
 // CourtListener refuses REST v3 for new accounts (live log, 2026-12-22:
 // "As a new user, you don't have permission to access V3 of the API. Please
 // use V4 instead."). v4 pages by cursor: `next` is a full URL to follow.
-export async function fetchOpinions(jurisdiction = 'us_federal', token = COURTLISTENER_API_KEY, nextUrl = null, createdSince = undefined) {
-  const params = { format: 'json', order_by: '-date_created' };
+export async function fetchOpinions(jurisdiction = 'us_federal', token = COURTLISTENER_API_KEY, nextUrl = null, createdSince = undefined, scopeParams = null) {
+  const params = { format: 'json', order_by: '-date_created', ...(scopeParams || {}) };
   if (createdSince) params.date_created__gte = createdSince;
   if (jurisdiction && jurisdiction !== 'us_federal') params.cluster__docket__court__jurisdiction = jurisdiction;
 
@@ -216,7 +216,25 @@ export async function runIngestCourtListener(_supabase = null, token = COURTLIST
 // Decided by the coordinator 2026-12-23 06:59 UTC (Alexander's card withdrawn,
 // reversible): keep every court, resume instead of narrowing or pausing.
 // To reverse: point the scheduler back at runIngestCourtListener.
-export const COURTLISTENER_PAGES_PER_HOUR = Number(process.env.COURTLISTENER_PAGES_PER_HOUR || 40);
+// 5 an hour (2026-12-23): the account is also capped at 125 requests a day
+// (live log 09:11 UTC: "Rate limit exceeded: 125/day"); 5 in any rolling
+// hour is at most 120 in a day.
+export const COURTLISTENER_PAGES_PER_HOUR = Number(process.env.COURTLISTENER_PAGES_PER_HOUR || 5);
+
+// Courts read (Alexander's card, 2026-12-23 09:49 UTC: "Courts we use, within
+// the day"): federal appellate courts, which in CourtListener include the
+// Supreme Court (jurisdiction F), then Washington's Supreme Court and Court of
+// Appeals, then the two federal district courts in Washington. Each window
+// reads every scope in this order; a window is complete only when the last
+// scope has no more pages. `region` labels opinions whose court is not
+// nested in the v4 response.
+export const COURTLISTENER_SCOPES = [
+  { key: 'federal_appellate', params: { cluster__docket__court__jurisdiction: 'F' }, region: 'us_federal' },
+  { key: 'wash', params: { cluster__docket__court: 'wash' }, region: 'wash' },
+  { key: 'washctapp', params: { cluster__docket__court: 'washctapp' }, region: 'washctapp' },
+  { key: 'wawd', params: { cluster__docket__court: 'wawd' }, region: 'wawd' },
+  { key: 'waed', params: { cluster__docket__court: 'waed' }, region: 'waed' },
+];
 // Pages per batch (2026-12-23). A run of 40 pages kept everything in memory
 // until the end, so nothing was stored or logged for many minutes and a
 // restart lost the whole run. Each batch now stores what it read and saves
@@ -244,12 +262,12 @@ export function courtListenerIsLongCap(error) {
 }
 
 // resumeStore: { load(streamId) -> row|null, save(streamId, row) }.
-// row = { window_since, window_started_at, next_url, hour_started_at, requests_this_hour, pages_read, records_read }
+// row = { window_since, window_started_at, next_url, scope, hour_started_at, requests_this_hour, pages_read, records_read }
 export async function runResumableCourtListener({
   token = COURTLISTENER_API_KEY, jurisdiction = 'us_federal', fetchPage = fetchOpinions, postSignals = postSignalsToAtlas,
   signalType = 'new_court_opinion', apiBaseUrl, resumeStore, now = new Date(), pagesPerHour = COURTLISTENER_PAGES_PER_HOUR,
   pauseMs = COURTLISTENER_PAGE_PAUSE_MS, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), streamId = 'court_listener',
-  pagesPerBatch = Infinity,
+  pagesPerBatch = Infinity, scopes = COURTLISTENER_SCOPES,
 } = {}) {
   if (!resumeStore) throw new Error('courtlistener_resume_store_required');
   const prior = await resumeStore.load(streamId);
@@ -262,7 +280,14 @@ export async function runResumableCourtListener({
   if (budget === 0) {
     return heldSourceWindow('court_listener', 0, 'hourly_request_budget_spent');
   }
-  let continuing = Boolean(prior?.next_url);
+  const priorStop = prior ? (prior.stopped_by ?? prior.last_stopped_by ?? null) : null;
+  const priorScopeIndex = prior?.scope ? scopes.findIndex((x) => x.key === prior.scope) : 0;
+  // A window is still open when a cursor is saved, or when a later scope is
+  // next and the window has not been marked complete.
+  let continuing = Boolean(prior?.next_url) ||
+    Boolean(prior && priorStop !== 'window_complete' && priorScopeIndex > 0);
+  let scopeIndex = continuing && priorScopeIndex >= 0 ? priorScopeIndex : 0;
+  if (prior?.next_url && priorScopeIndex < 0) throw new Error(`courtlistener_unknown_saved_scope:${prior.scope}`);
   let cursorRejected = null;
   const windowSince = continuing
     ? prior.window_since
@@ -271,13 +296,13 @@ export async function runResumableCourtListener({
       : new Date(now.getTime() - COURTLISTENER_LOOKBACK_DAYS * 86400000).toISOString().slice(0, 10));
   const windowStartedAt = continuing ? prior.window_started_at : nowIso;
   let nextUrl = continuing ? prior.next_url : null;
-  const all = [];
+  const byScope = new Map(); // region -> opinions read in this run
   let pages = 0;
   let stoppedBy = null;
   while (pages + (cursorRejected ? 1 : 0) < budget) {
     let page;
     try {
-      page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
+      page = await fetchPage(jurisdiction, token, nextUrl, windowSince, scopes[scopeIndex].params);
     } catch (e) {
       const wait = courtListenerRetryAfterMs(e);
       if (continuing && pages === 0 && !cursorRejected && courtListenerIsRejectedCursor(e)) {
@@ -301,7 +326,7 @@ export async function runResumableCourtListener({
       console.log(`[courtlistener] per-minute limit; waiting ${Math.round(wait / 1000)}s`);
       await sleep(wait);
       try {
-        page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
+        page = await fetchPage(jurisdiction, token, nextUrl, windowSince, scopes[scopeIndex].params);
       } catch (retryError) {
         if (!courtListenerIsHourlyCap(retryError) && !courtListenerIsLongCap(retryError)) throw retryError;
         console.warn(`[courtlistener] stopped by the provider's limit: ${String(retryError.message).slice(0, 240)}`);
@@ -311,10 +336,15 @@ export async function runResumableCourtListener({
     pages += 1; used += 1;
     const { results, next } = page;
     if (!Array.isArray(results) || next === undefined) throw new Error('courtlistener_unverifiable_pagination_response');
-    all.push(...results);
+    const region = scopes[scopeIndex].region;
+    if (!byScope.has(region)) byScope.set(region, []);
+    byScope.get(region).push(...results);
     nextUrl = next;
-    console.log(`[courtlistener] page ${pages} of at most ${budget} read: records=${results.length} more=${next ? 'yes' : 'no'} since=${windowSince}`);
-    if (next === null) { stoppedBy = 'window_complete'; break; }
+    console.log(`[courtlistener] page ${pages} of at most ${budget} read: scope=${scopes[scopeIndex].key} records=${results.length} more=${next ? 'yes' : 'no'} since=${windowSince}`);
+    if (next === null) {
+      if (scopeIndex === scopes.length - 1) { stoppedBy = 'window_complete'; break; }
+      scopeIndex += 1; // same window, next court scope, from its first page
+    }
     if (pages < budget && pauseMs > 0) await sleep(pauseMs);
   }
   if (!stoppedBy) stoppedBy = pages >= hourBudget ? 'hourly_budget' : 'batch_full';
@@ -328,6 +358,7 @@ export async function runResumableCourtListener({
     // begin at this window's lower bound, so the start is set to it.
     window_started_at: prior && !cursorRejected ? prior.window_started_at : `${windowSince}T00:00:00.000Z`,
     next_url: prior && !cursorRejected ? (prior.next_url ?? null) : null,
+    scope: prior && !cursorRejected ? (prior.scope ?? scopes[0].key) : scopes[cursorRejected && priorScopeIndex >= 0 ? priorScopeIndex : 0].key,
     hour_started_at: hourStartedAt,
     requests_this_hour: used,
     pages_read: prior ? Number(prior.pages_read || 0) : 0,
@@ -343,19 +374,24 @@ export async function runResumableCourtListener({
     window_since: windowSince,
     window_started_at: windowStartedAt,
     next_url: stoppedBy === 'window_complete' ? null : nextUrl,
+    scope: stoppedBy === 'window_complete' ? scopes[0].key : scopes[scopeIndex].key,
     hour_started_at: hourStartedAt,
     requests_this_hour: used,
     pages_read: (continuing ? Number(prior.pages_read || 0) : 0) + pages,
-    records_read: (continuing ? Number(prior.records_read || 0) : 0) + all.length,
+    records_read: (continuing ? Number(prior.records_read || 0) : 0) + [...byScope.values()].reduce((n, a) => n + a.length, 0),
     stopped_by: stoppedBy,
   };
   // Store what was read before saving the position. The cursor moves only on
   // a complete receipt; a partial or failed write leaves it where it was.
   let result;
   try {
-    result = all.length
-      ? await ingestCourtListenerSignals({ opinions: all, jurisdiction, signalType, apiBaseUrl, postSignals })
-      : { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0 };
+    const parts = [];
+    for (const [region, opinions] of byScope) {
+      if (opinions.length) parts.push(await ingestCourtListenerSignals({ opinions, jurisdiction: region, signalType, apiBaseUrl, postSignals }));
+    }
+    result = parts.length === 0
+      ? { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0 }
+      : parts.length === 1 ? parts[0] : combineReceipts(parts);
   } catch (e) {
     await resumeStore.save(streamId, keepPosition());
     throw e;
@@ -363,6 +399,20 @@ export async function runResumableCourtListener({
   const row = evaluateAdapterCliReceipt(result).ok ? advanced : keepPosition();
   await resumeStore.save(streamId, row);
   return { ...result, resume_position: row, ...(cursorRejected ? { cursor_rejected_restart: cursorRejected } : {}) };
+}
+
+// Several ingest receipts (one per court scope) as one: complete only if
+// every part is complete; counts summed; the first incomplete part's state kept.
+function combineReceipts(parts) {
+  const bad = parts.find((r) => !evaluateAdapterCliReceipt(r).ok);
+  const sum = (k) => parts.reduce((n, r) => n + Number(r[k] ?? 0), 0);
+  return {
+    ...(bad || parts[parts.length - 1]),
+    ingested_count: sum('ingested_count'),
+    replayed_count: sum('replayed_count'),
+    records_seen: sum('records_seen'),
+    parts: parts.length,
+  };
 }
 
 // Live store: one row per stream in public.atlas_adapter_resume_position.

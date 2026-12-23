@@ -143,6 +143,9 @@ test('OpenStates retries one request timeout, and fails on a second', async () =
 // Resumable runs (2026-12-23): 50 requests an hour cap.
 import { runResumableCourtListener } from '../src/adapters/courtListenerAdapter.js';
 
+// Single-scope runs for the window and cursor tests; scopes have their own tests.
+const ONE = [{ key: 'all', params: {}, region: 'us_federal' }];
+
 function memoryStore(initial = null) {
   let row = initial;
   return { saved: [], async load() { return row; }, async save(_id, r) { row = r; this.saved.push(r); }, get row() { return row; } };
@@ -153,7 +156,7 @@ const more = (n) => `https://www.courtlistener.com/api/rest/v4/opinions/?cursor=
 test('Resumable CourtListener reads at most the hourly budget, stores it, and saves the cursor', async () => {
   const store = memoryStore();
   const calls = []; let posted = null;
-  const result = await runResumableCourtListener({
+  const result = await runResumableCourtListener({ scopes: ONE,
     token: 'fixture-token', resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return page(calls.length, more(calls.length)); },
     postSignals: async (p) => { posted = p; return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
@@ -171,12 +174,12 @@ test('Resumable CourtListener continues from the saved cursor and holds when the
   const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(3),
     hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 3, pages_read: 3, records_read: 3 });
   let fetched = 0;
-  const held = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
+  const held = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
     fetchPage: async () => { fetched++; return page(9, null); }, postSignals: async () => { throw new Error('must not post'); } });
   assert.equal(fetched, 0);
   assert.equal(held.accepted, false);
   const calls = [];
-  const done = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:01:00Z'),
+  const done = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:01:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return page(4, null); },
     postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
   assert.deepEqual(calls, [[more(3), '2026-12-21']]);
@@ -189,7 +192,7 @@ test('Resumable CourtListener starts the next window from the day the finished o
   const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: null,
     hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 1, pages_read: 4, records_read: 4 });
   const calls = [];
-  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:00:00Z'),
+  const result = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:00:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
     postSignals: async () => { throw new Error('must not post'); } });
   assert.deepEqual(calls, [[null, '2026-12-23']]);
@@ -202,7 +205,7 @@ test('Resumable CourtListener stops cleanly on the hourly cap and keeps what it 
   const store = memoryStore();
   let n = 0; let posted = 0;
   const cap = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Rate limit exceeded: 50/hour. Expected available in 1 second.');
-  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+  const result = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { n++; if (n === 3) throw cap; return page(n, more(n)); },
     postSignals: async (p) => { posted = p.signals.length; return { accepted: true, status: 'completed', ingested_count: posted }; } });
   assert.equal(posted, 2);
@@ -213,7 +216,7 @@ test('Resumable CourtListener stops cleanly on the hourly cap and keeps what it 
 
 test('Resumable CourtListener does not move the cursor when storing fails, but counts the requests', async () => {
   const store = memoryStore();
-  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+  await assert.rejects(runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => page(1, more(1)), postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
   assert.equal(store.row.next_url, null);
   assert.equal(store.row.window_since, '2026-12-21');
@@ -224,13 +227,13 @@ test('Resumable CourtListener does not move the cursor when storing fails, but c
 test('Resumable CourtListener keeps an unread window when its first request hits the hourly cap', async () => {
   const store = memoryStore();
   const cap = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Rate limit exceeded: 50/hour.');
-  const held = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+  const held = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { throw cap; }, postSignals: async () => { throw new Error('must not post'); } });
   assert.equal(held.accepted, false);
   assert.equal(store.row.next_url, null);
   assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
   const calls = [];
-  await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+  await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
     postSignals: async () => { throw new Error('must not post'); } });
   assert.deepEqual(calls, [[null, '2026-12-21']]);
@@ -239,7 +242,7 @@ test('Resumable CourtListener keeps an unread window when its first request hits
 test('Resumable CourtListener keeps the cursor on a partial receipt', async () => {
   const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(3),
     hour_started_at: '2026-12-23T06:00:00.000Z', requests_this_hour: 40, pages_read: 3, records_read: 3 });
-  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 2, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
+  const result = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 2, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
     fetchPage: async (_j, _t, nextUrl) => page(7, nextUrl === more(3) ? more(4) : more(5)),
     postSignals: async () => ({ accepted: true, status: 'partial', ingested_count: 1, records_failed: 1 }) });
   assert.equal(result.status, 'partial');
@@ -253,7 +256,7 @@ test('Resumable CourtListener keeps what it read when a minute-limit retry hits 
   const minute = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Expected available in 2 seconds.');
   const hour = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Rate limit exceeded: 50/hour.');
   let n = 0; let posted = 0;
-  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, sleep: async () => {}, now: new Date('2026-12-23T07:00:00Z'),
+  const result = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 40, pauseMs: 0, sleep: async () => {}, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { n++; if (n === 1) return page(1, more(1)); if (n === 2) throw minute; throw hour; },
     postSignals: async (p) => { posted = p.signals.length; return { accepted: true, status: 'completed', ingested_count: posted }; } });
   assert.equal(posted, 1);
@@ -267,7 +270,7 @@ test('Resumable CourtListener restarts the window from its own start date when t
     hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 40, pages_read: 9, records_read: 9 });
   const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Invalid cursor');
   const calls = [];
-  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+  const result = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); if (nextUrl === more(9)) throw bad; return page(calls.length, calls.length < 3 ? more(20 + calls.length) : null); },
     postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
   assert.deepEqual(calls[0], [more(9), '2026-12-21']);
@@ -286,14 +289,14 @@ test('Resumable CourtListener does not keep a rejected cursor when storing fails
   const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(9),
     hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 40, pages_read: 9, records_read: 9 });
   const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Invalid cursor');
-  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+  await assert.rejects(runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
     fetchPage: async (_j, _t, nextUrl) => { if (nextUrl === more(9)) throw bad; return page(1, null); },
     postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
   assert.equal(store.row.next_url, null);
   assert.equal(store.row.window_since, '2026-12-21');
   assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
   const calls = [];
-  await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:10:00Z'),
+  await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:10:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
     postSignals: async () => { throw new Error('must not post'); } });
   assert.deepEqual(calls, [[null, '2026-12-21']]);
@@ -303,7 +306,7 @@ test('Resumable CourtListener keeps the lower bound when the refused cursor used
   const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(9),
     hour_started_at: '2026-12-23T07:30:00.000Z', requests_this_hour: 2, pages_read: 9, records_read: 9 });
   const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Invalid cursor');
-  const held = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:00:00Z'),
+  const held = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:00:00Z'),
     fetchPage: async () => { throw bad; }, postSignals: async () => { throw new Error('must not post'); } });
   assert.equal(held.accepted, false);
   assert.equal(store.row.next_url, null);
@@ -314,7 +317,7 @@ test('Resumable CourtListener keeps the lower bound when the refused cursor used
 test('Resumable CourtListener still fails loudly on a 404 when it was not continuing from a cursor', async () => {
   const store = memoryStore();
   const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Not found');
-  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+  await assert.rejects(runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
     fetchPage: async () => { throw bad; }, postSignals: async () => { throw new Error('must not post'); } }), /status=404/);
 });
 
@@ -323,7 +326,7 @@ import { runCourtListenerInBatches } from '../src/adapters/courtListenerAdapter.
 test('CourtListener batches: each batch stores and saves its cursor before the next starts', async () => {
   const store = memoryStore();
   const calls = []; const posts = [];
-  const result = await runCourtListenerInBatches({
+  const result = await runCourtListenerInBatches({ scopes: ONE,
     token: 'fixture-token', resumeStore: store, pagesPerHour: 5, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async (_j, _t, nextUrl) => { calls.push(nextUrl); return page(calls.length, more(calls.length)); },
     postSignals: async (p) => { posts.push({ n: p.signals.length, savedBefore: store.saved.length }); return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
@@ -342,7 +345,7 @@ test('CourtListener batches: each batch stores and saves its cursor before the n
 test('CourtListener batches: a failed second batch keeps the first batch stored and its cursor saved', async () => {
   const store = memoryStore();
   let n = 0; let posts = 0;
-  await assert.rejects(runCourtListenerInBatches({
+  await assert.rejects(runCourtListenerInBatches({ scopes: ONE,
     token: 'fixture-token', resumeStore: store, pagesPerHour: 6, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { n += 1; return page(n, more(n)); },
     postSignals: async (p) => { posts += 1; if (posts === 2) throw new Error('atlas_ingest_down'); return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
@@ -355,7 +358,7 @@ test('CourtListener batches: a failed second batch keeps the first batch stored 
 test('CourtListener batches: the window ends inside a batch and the run stops there', async () => {
   const store = memoryStore();
   let n = 0;
-  const result = await runCourtListenerInBatches({
+  const result = await runCourtListenerInBatches({ scopes: ONE,
     token: 'fixture-token', resumeStore: store, pagesPerHour: 40, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { n += 1; return page(n, n === 3 ? null : more(n)); },
     postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }),
@@ -369,7 +372,7 @@ test('CourtListener batches: the window ends inside a batch and the run stops th
 test('CourtListener batches: a spent hour returns the held receipt unchanged', async () => {
   const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(3),
     hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 40, pages_read: 40, records_read: 40 });
-  const result = await runCourtListenerInBatches({ resumeStore: store, pagesPerHour: 40, pagesPerBatch: 10, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
+  const result = await runCourtListenerInBatches({ scopes: ONE, resumeStore: store, pagesPerHour: 40, pagesPerBatch: 10, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
     fetchPage: async () => { throw new Error('must not fetch'); }, postSignals: async () => { throw new Error('must not post'); } });
   assert.throws(() => assertCompleteAdapterReceipt(result));
 });
@@ -377,7 +380,7 @@ test('CourtListener batches: a spent hour returns the held receipt unchanged', a
 test('CourtListener batches: a partial receipt in a later batch is returned, not turned into success', async () => {
   const store = memoryStore();
   let n = 0; let posts = 0;
-  const result = await runCourtListenerInBatches({
+  const result = await runCourtListenerInBatches({ scopes: ONE,
     token: 'fixture-token', resumeStore: store, pagesPerHour: 6, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { n += 1; return page(n, more(n)); },
     postSignals: async (p) => { posts += 1; return posts === 2
@@ -394,7 +397,7 @@ test('CourtListener batches: a partial receipt in a later batch is returned, not
 test('Resumable CourtListener: a 429 asking for a long wait stops the run instead of sleeping on it', async () => {
   const store = memoryStore();
   const slept = []; let posted = null; let calls = 0;
-  const result = await runResumableCourtListener({
+  const result = await runResumableCourtListener({ scopes: ONE,
     token: 'fixture-token', resumeStore: store, pagesPerHour: 40, pauseMs: 0, sleep: async (ms) => { slept.push(ms); },
     now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { calls += 1; if (calls === 1) return page(1, more(1));
@@ -412,7 +415,7 @@ test('Resumable CourtListener: a 429 asking for a long wait stops the run instea
 test('Resumable CourtListener: a per-minute 429 still waits and retries once', async () => {
   const store = memoryStore();
   const slept = []; let calls = 0;
-  await runResumableCourtListener({
+  await runResumableCourtListener({ scopes: ONE,
     token: 'fixture-token', resumeStore: store, pagesPerHour: 2, pauseMs: 0, sleep: async (ms) => { slept.push(ms); },
     now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => { calls += 1; if (calls === 1) throw new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Rate limit exceeded: 5/min. Expected available in 55 seconds.');
@@ -421,4 +424,72 @@ test('Resumable CourtListener: a per-minute 429 still waits and retries once', a
   });
   assert.deepEqual(slept, [57000]);
   assert.equal(store.row.pages_read, 2);
+});
+
+import { COURTLISTENER_SCOPES, COURTLISTENER_PAGES_PER_HOUR } from '../src/adapters/courtListenerAdapter.js';
+
+test('CourtListener courts: federal appellate (Supreme Court included), then Washington courts; at most 5 an hour', () => {
+  assert.deepEqual(COURTLISTENER_SCOPES.map((x) => x.key), ['federal_appellate', 'wash', 'washctapp', 'wawd', 'waed']);
+  assert.deepEqual(COURTLISTENER_SCOPES[0].params, { cluster__docket__court__jurisdiction: 'F' });
+  assert.equal(COURTLISTENER_PAGES_PER_HOUR * 24 <= 125, true);
+});
+
+// v4 opinions carry the cluster as a link, so the court is not nested: the scope's label is used.
+const flatPage = (id, next) => ({ results: [{ id, date_created: '2026-12-22T10:00:00Z', absolute_url: `/opinion/${id}/x/` }], next });
+const TWO = [{ key: 'a', params: { cluster__docket__court__jurisdiction: 'F' }, region: 'us_federal' }, { key: 'b', params: { cluster__docket__court: 'wash' }, region: 'wash' }];
+
+test('CourtListener scopes: a finished scope moves to the next in the same window, each labeled with its own court', async () => {
+  const store = memoryStore();
+  const calls = []; const posts = [];
+  const result = await runResumableCourtListener({ scopes: TWO, token: 'fixture-token', resumeStore: store, pagesPerHour: 5, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since, params) => { calls.push([nextUrl, since, params]);
+      if (calls.length === 1) return flatPage(1, more(1));
+      if (calls.length === 2) return flatPage(2, null);
+      return flatPage(3, more(3)); },
+    postSignals: async (p) => { posts.push(p.signals.map((x) => x.spacetime.region)); return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
+  });
+  assert.deepEqual(calls.map((c) => c[2]), [TWO[0].params, TWO[0].params, TWO[1].params, TWO[1].params, TWO[1].params]);
+  assert.equal(calls[2][0], null); // second scope starts from its first page
+  assert.equal(calls[2][1], '2026-12-21'); // same window
+  assert.deepEqual(posts, [['us_federal', 'us_federal'], ['wash', 'wash', 'wash']]);
+  assert.equal(store.row.scope, 'b');
+  assert.equal(result.resume_position.stopped_by, 'hourly_budget');
+  assert.doesNotThrow(() => assertCompleteAdapterReceipt(result));
+});
+
+test('CourtListener scopes: a window opened on a later scope continues there, and finishing the last scope completes the window', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: null, scope: 'b',
+    hour_started_at: '2026-12-23T06:00:00.000Z', requests_this_hour: 5, pages_read: 5, records_read: 5, stopped_by: 'hourly_budget' });
+  const calls = [];
+  const result = await runResumableCourtListener({ scopes: TWO, token: 'fixture-token', resumeStore: store, pagesPerHour: 5, pauseMs: 0, now: new Date('2026-12-23T08:00:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since, params) => { calls.push([nextUrl, since, params]); return page(9, null); },
+    postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
+  assert.deepEqual(calls, [[null, '2026-12-21', TWO[1].params]]);
+  assert.equal(result.resume_position.stopped_by, 'window_complete');
+  assert.equal(store.row.scope, 'a');
+  assert.equal(store.row.next_url, null);
+  assert.equal(store.row.window_started_at, '2026-12-23T07:00:00.000Z');
+  assert.equal(store.row.pages_read, 6);
+});
+
+test('CourtListener scopes: after a complete window the next starts at the first scope from the finished window start day', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: null, scope: 'a',
+    hour_started_at: '2026-12-23T06:00:00.000Z', requests_this_hour: 5, pages_read: 6, records_read: 6, stopped_by: 'window_complete' });
+  const calls = [];
+  await runResumableCourtListener({ scopes: TWO, token: 'fixture-token', resumeStore: store, pagesPerHour: 1, pauseMs: 0, now: new Date('2026-12-23T09:00:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since, params) => { calls.push([nextUrl, since, params]); return page(1, more(1)); },
+    postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
+  assert.deepEqual(calls, [[null, '2026-12-23', TWO[0].params]]);
+  assert.equal(store.row.pages_read, 1);
+});
+
+test('CourtListener scopes: a held run keeps the saved scope and cursor', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(4), scope: 'b',
+    hour_started_at: '2026-12-23T07:30:00.000Z', requests_this_hour: 0, pages_read: 3, records_read: 3, stopped_by: 'hourly_budget' });
+  await runResumableCourtListener({ scopes: TWO, token: 'fixture-token', resumeStore: store, pagesPerHour: 5, pauseMs: 0, now: new Date('2026-12-23T07:40:00Z'),
+    fetchPage: async () => { throw new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Rate limit exceeded: 125/day. Expected available in 9000 seconds.'); },
+    postSignals: async () => { throw new Error('must not post'); } });
+  assert.equal(store.row.scope, 'b');
+  assert.equal(store.row.next_url, more(4));
+  assert.equal(store.row.window_since, '2026-12-21');
 });
