@@ -43,7 +43,9 @@ def owner_name(fields):
     org = (fields.get('ORGANIZATION NAME - OWNER') or '').strip()
     if org:
         return org
-    return ' '.join(t.strip() for t in (fields.get('FIRST NAME - OWNER', ''), fields.get('MIDDLE NAME - OWNER', ''), fields.get('LAST NAME - OWNER', '')) if t and t.strip())
+    person = ' '.join(t.strip() for t in (fields.get('FIRST NAME - OWNER', ''), fields.get('MIDDLE NAME - OWNER', ''), fields.get('LAST NAME - OWNER', '')) if t and t.strip())
+    # 2026-12-21: where CMS leaves the organization and person names blank but gives a doing-business-as name, that name is used (it is the only name CMS lists for the row)
+    return person or (fields.get('DOING BUSINESS AS NAME - OWNER') or '').strip()
 
 
 def slice_parts(bundle, facility_total, facility_unit, records, findings, quotes, entities, owner_streams,
@@ -54,6 +56,7 @@ def slice_parts(bundle, facility_total, facility_unit, records, findings, quotes
     owner_streams: streams whose records carry 'ASSOCIATE ID - OWNER' (official ID; one public spine row per record).
     name_only: function(record) -> list of (key_system, key_value, entity_id, name_as_listed) for links made by name
                alone; each becomes an admin spine row labeled shared_detail_not_identity, and its record is admin.
+               A link may instead be (key_system, key_value, entity_id, name_as_listed, label, reason), reason None = public.
     extra_spines: list of {'spine_id', 'links': function(record) -> list of (key_system, key_value, entity_id,
                name_as_listed, label, reason)}; reason None = public (official ID), 'name_only' = admin.
     populations: {spine_id: {'population_total', 'population_unit', optional 'population_ids'}}; ownership defaults to
@@ -88,10 +91,13 @@ def slice_parts(bundle, facility_total, facility_unit, records, findings, quotes
             rec_vis.setdefault(r['record_id'], None)
         elif name_only:
             links = name_only(r)
-            for ks, kv, ent, name in links:
-                add(ks, kv, ent, r, name, NAME_ONLY_LABEL, 'name_only')
-            if links:
-                rec_vis[r['record_id']] = 'name_only'
+            for link in links:
+                # 2026-12-22: a link may carry its own label and reason (ks, kv, ent, name, label, reason), for name links that an equal address makes public;
+                # a 4-item link is a name-only link, as before. A record is admin only if every link to it is admin.
+                ks, kv, ent, name, label, reason = link if len(link) == 6 else (*link, NAME_ONLY_LABEL, 'name_only')
+                add(ks, kv, ent, r, name, label, reason)
+                prev = rec_vis.get(r['record_id'], 'unset')
+                rec_vis[r['record_id']] = None if (prev is None or reason is None) else reason
     for xs in extra_spines or []:
         for r in records:
             for ks, kv, ent, name, label, reason in xs['links'](r):
