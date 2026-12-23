@@ -460,8 +460,30 @@ were closed to the machine this is written on. Four of the five courts are now r
 Thurston and Whitman. **Spokane is not**: its site answers the machine with a robot check (HTTP 403), which was not
 worked around.
 
-**Nobody but the writer has read v0.4 or v0.5.** The second reading has been asked for. Differences that hold will be
-corrected before the merge of v0.5 is asked for.
+A second reader then read the guardian complaint rules of all 31 courts first, wrote their own answers, and opened the
+key (commit 6a45f88) after that. **Every court list, quoted sentence, page number and the page total matched. Eight
+places left nearby text out.** Each was checked against the court's file, all eight hold, and all are corrected below,
+before the merge. **Nobody but the writer has read the corrections themselves.**
+
+### What the second reading corrected
+
+| # | Rows | What had been left out |
+|---|---|---|
+| 1 | F23, F24 | Yakima prints a second rule (LGuR 2(d)(2)) that sends a pending-case grievance to the assigned judge by motion |
+| 2 | F22, F27 (new) | Seven more courts besides Snohomish print something separate for volunteer or dependency (Title 13) guardians |
+| 3 | F22 | Skagit's rule 7.11 (September 1, 2026): after the trial court removes the guardian, the complaint and the order may go to the Committee |
+| 4 | F25 | Grant's sentence opens "Unless otherwise directed by the Presiding Judge for good cause" |
+| 5 | F25, G27 (new) | Pierce's file points to two administrative policies on the court's website |
+| 6 | F24, X42 (new) | In Kitsap and Mason the committee's 25 days begin only if the judge finds merit and sends the matter on |
+| 7 | F26 | Benton/Franklin's 45 days is in the pending-case paragraph only; both courts let times change for good cause; Thurston also allows a motion at any time before a different judge |
+| 8 | F23 | Snohomish's rule 7.1(b)(4) recuses a committee judge who has the case and keeps that judge uninformed |
+
+Smaller: Pacific/Wahkiakum's pointer to sections (A) and (B) in F24; G24 and G25 now say what two readers have read.
+
+Two things are stated differently from the report. It calls Yakima's LGuR 2 a rule for minor guardianship cases; the
+grievance paragraph also names the family law calendar for Title 26 cases, so F23 names the registry and does not limit
+the paragraph. And F27 adds two facts the report does not have: Cowlitz page 45 puts child advocates appointed under
+Titles 11 or 26 under rule 8, and Chelan's Title 13 heading sends the complaint to the same procedure as F22.
 
 ### What changed
 
@@ -470,19 +492,20 @@ corrected before the merge of v0.5 is asked for.
 | F21 | 27 courts, 33 counties, 1,754 pages; five courts not read | 31 courts, 38 counties, 1,991 pages; one court (Spokane) not read |
 | F22 | Seven courts print the decline sentence, six of them with a 25-day sentence | Nine and eight: Lewis and Whitman print both |
 | F23 | Six courts print that the trial judge is kept uninformed | Seven: Lewis prints it |
-| F24 | Eleven other courts print a 25-day limit | Unchanged; still eleven |
+| F24 | Eleven other courts print a 25-day limit | Still eleven; wording corrected as above |
 | F25 | Ten courts' files print no 25-day sentence | Twelve: Benton/Franklin and Thurston |
 | F26 (new) | | What Benton/Franklin and Thurston print instead. Benton/Franklin: "will endeavor to issue the final decision no later than forty-five (45) days after filing." Thurston: steps in court days, and a pending case is referred "to the Family Court Chief Judge" |
-| T18 to T20 (new) | | What was saved; the same nine word tests on the four files; the groups across all 31 courts. T17 stays as the 27 courts of v0.4 |
+| F27 (new) | | Eight courts print something separate for volunteer, child advocate or dependency guardians |
+| T18 to T21 (new) | | What was saved; the same nine word tests on the four files; the groups across all 31 courts; the PDF page of each sentence added after the second reading. T17 stays as the 27 courts of v0.4 |
 | G20, G21, G25, X35 | Five courts not read | One court not read |
-| G26, X39, X40 (new) | | Whitman's file is dated 2025; the 45 days never shown without "will endeavor to" or as a breach; nothing made of Spokane's refusal |
+| G26, G27, X39 to X42 (new) | | Whitman's file is dated 2025; policies the rules point to and this key has not read; the 45 days never shown without "will endeavor to" or as a breach; nothing made of Spokane's refusal; one rule never shown as a court's whole procedure; Kitsap's and Mason's 25 days never shown as running from filing |
 
 No row is deleted. Every changed field keeps its old text in `changes_from_v0_4`. No finding says any court breaks GALR 7.
 
 ### Files added (earlier files are untouched)
 
 `WA_GUARDIAN_AD_LITEM_KEY_v0.5.json`, `make_key_gal_v0_5.py`, `gal_key_recount_v5.py` (runs v4 unchanged, then T18 to
-T20), `recount_gal_v5_output.json`, `compare_gal_key_to_recount_v5.py`, `pinned_inputs_gal_v0_5_sha256.txt` (72 files:
+T21), `recount_gal_v5_output.json`, `compare_gal_key_to_recount_v5.py`, `pinned_inputs_gal_v0_5_sha256.txt` (72 files:
 v0.4's 63, four rules files, four county pages, one receipt).
 
 ### How to check
@@ -490,9 +513,10 @@ v0.4's 63, four rules files, four county pages, one receipt).
 Same arguments as v4 for the recount, then
 `python3 -I compare_gal_key_to_recount_v5.py WA_GUARDIAN_AD_LITEM_KEY_v0.5.json out.json WA_GUARDIAN_AD_LITEM_KEY_v0.4.json`.
 
-Result: **917 of 917 items match.** 668 leaves in T01 to T17 (the same as v0.4), 12 in T18, 44 in T19, 14 in T20,
-27 checks, 3 input checks, 149 carried-forward and change-record checks. Two recount runs were byte-identical. Eleven
-changed values were tried and each was caught. 15 quoted sentences from the four files are found word for word.
+Result: **942 of 942 items match** (917 of 917 before the corrections). 668 leaves in T01 to T17 (the same as v0.4), 12
+in T18, 44 in T19, 14 in T20, 18 in T21, 28 checks, 3 input checks, 155 carried-forward and change-record checks. Two recount runs were byte-identical. Eleven
+changed values were tried and each was caught. 15 quoted sentences from the four files are found word for word, and 26
+passages quoted after the second reading are each found on exactly one page of the court's file.
 
 The first survey and the recount disagreed once. Lewis prints "twenty five (25) days" with a space and no hyphen; the
 survey's pattern wanted the hyphen and found 0, the recount found 1. The page (PDF page 14) prints one such sentence,
@@ -501,7 +525,8 @@ so the key says 1. Both scripts were written by the same person on the same day:
 ### What v0.5 does not prove
 
 Everything listed under v0.4, and: anything about Spokane; whether "will endeavor to" is a limit; whether Thurston's
-steps add up to more or fewer than 25 days (no sum is made); whether Whitman's 2025 rules are still in force.
+steps add up to more or fewer than 25 days (no sum is made); whether Whitman's 2025 rules are still in force; what the
+volunteer programs' own procedures say.
 
 ### Undo
 
@@ -512,6 +537,6 @@ Revert the pull request. v0.4's files are untouched and stay the current key.
 As written for v0.3: "The five county documents still unread, each before any finding about it. Then the other 38
 counties, one at a time, the same way. A builder comes only after that key."
 
-As of v0.5: a second reader's reading of the hosted files against this key; Spokane; the five
+As of v0.5: a second reader's reading of the corrections; Spokane; the policies in G27; the five
 Whatcom documents still unread; each court's own effective date; county policies where a rule refers to one. A
 builder comes only after that.

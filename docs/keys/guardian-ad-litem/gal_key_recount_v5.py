@@ -2,8 +2,9 @@
 """Independent recount for WA_GUARDIAN_AD_LITEM_KEY v0.5.
 
 T01 to T17 are recounted by running gal_key_recount_v4.py unchanged (which runs v3, v2 and v1 unchanged). T18 to
-T20 are derived here: the four superior courts whose rules were saved from their own county sites (Benton/Franklin,
-Lewis, Thurston, Whitman), put through the same word tests, and the groups across every court read.
+T21 are derived here: the four superior courts whose rules were saved from their own county sites (Benton/Franklin,
+Lewis, Thurston, Whitman), put through the same word tests, and the groups across every court read. T21 finds each
+sentence quoted after the second reading and gives the PDF pages it stands on.
 Shares no code with the key writer or any builder. Writes no person's name, phone number or e-mail address.
 
 Run (same arguments as v4):
@@ -161,6 +162,59 @@ V["T18_county_sites_for_the_link_out_courts"]["file_prints_effective_date"] = {
 missing = [k + ": " + w[:60] for k, w in QUOTES if w not in TEXT[FILES[k]]]
 C["T20_quoted_sentences_found"] = True if not missing else missing
 V["T20_groups_across_all_courts_read"]["quoted_sentences_checked_for_the_four_courts"] = len(QUOTES)
+
+# ------------------------------------------------------------------ T21: sentences quoted after the second reading, by PDF page
+ADDED = [
+    ("Skagit", "In pending cases where a guardian ad litem is removed by the trial court, a complaint and the order of removal may be submitted for consideration by this Committee under sections 7.4(b) and (c) of this rule."),
+    ("Yakima", "must be brought to the attention of the Court in the form of a motion"),
+    ("Yakima", "In a case assigned to a particular judge, the motion must be noted for hearing before that judge."),
+    ("Snohomish", "that judicial officer shall be deemed recused. The judicial officer shall not be informed as to the content of the complaint."),
+    ("Kitsap", "Grievances determined to have merit may also be forwarded to the Guardian ad Litem/Court Visitor Committee."),
+    ("Mason", "The Court may also refer the Complaint to the Court Administrator to be forwarded to the Committee"),
+    ("Pacific_Wahkiakum", "the procedures outlined in sections (A) and (B) above"),
+    ("Grant", "Unless otherwise directed by the Presiding Judge for good cause, investigations under this rule shall be completed within 60 days of receipt of a grievance"),
+    ("Pierce", "Administrative Policy 1 re: Guardian ad Litem Registry"),
+    ("Pierce", "Administrative Policy 2"),
+    ("Pierce", "Code of Conduct can be found on the Pierce County Superior Court website"),
+    ("Benton_Franklin", "Timelines may be modified for good cause by the Administrative Presiding Judge or judicial officer for the grievance."),
+    ("Thurston", "Timelines stated herein can be extended by the Superior Court Administrator or by a judicial officer for good cause."),
+    ("Thurston", "At any time, a party may bring a motion in court to address the issues raised by a complaint"),
+    ("Thurston", "Such a motion shall be heard by a judicial officer other than the one making rulings in the underlying case(s) at issue in the complaint."),
+    ("Asotin_Garfield_Columbia", "the grievance resolution procedure set forth by the WACAP association may be substituted by order of the Court provided that the resolution can occur within the time frame set forth in subsection (3) below"),
+    ("Clallam", "All grievances involving Juvenile Service volunteers shall be handled as set forth by the Juvenile Services as long as that program continues to be accredited"),
+    ("Cowlitz", "complaints made regarding the guardian ad litem services provided by CCCA staff/volunteers"),
+    ("Cowlitz", "subject to the disciplinary procedures in CCLGALR 8"),
+    ("Island", "shall be handled as set forth in the Island County VGAL Volunteer Policies and Procedures, a copy of which is available from the VGAL director upon request"),
+    ("Jefferson", "either the Judge or Director shall decide any grievance that concerns"),
+    ("Jefferson", "A case that is open, and the complaint is brought by a party or his/her attorney, but the complaining party has not moved the court to decide the matter."),
+    ("Jefferson", "Any party can file a complaint against a volunteer Guardian ad Litem."),
+    ("King", "Court Appointed Special Advocates (CASA) with respect to whom other grievance procedures apply"),
+    ("Klickitat_Skamania", "Complaints involving Title 13 GALs"),
+    ("Chelan", "will follow the complaint procedure outlined in LGALR 98.10(F)"),
+]
+STATE = os.path.join(COUNTIES, "inputs", "state-courts-site")
+page_cache = {}
+
+
+def by_page(court):
+    if court not in page_cache:
+        path = os.path.join(SITE, FILES[court]) if court in FILES else os.path.join(STATE, f"LCR_{court}_SUP.pdf")
+        parts = [squash(p) for p in subprocess.run(["pdftotext", path, "-"], capture_output=True, text=True, check=True).stdout.split("\f")]
+        if len(" ".join(parts)) < 500:
+            with open(os.path.join(COUNTIES, "derived", "ocr", f"OCR_LCR_{court}_SUP.txt"), encoding="utf-8", errors="replace") as f:
+                parts = [squash(p) for p in f.read().split("\f")]
+        page_cache[court] = parts
+    return page_cache[court]
+
+
+found, lost = {}, []
+for court, words in ADDED:
+    on = [i for i, p in enumerate(by_page(court), 1) if words in p]
+    if len(on) != 1:
+        lost.append(f"{court}: on pages {on}: {words[:60]}")
+    found.setdefault(court, set()).update(on)
+C["T21_each_sentence_stands_on_exactly_one_page"] = True if not lost else lost
+V["T21_sentences_added_after_the_second_reading"] = {k: sorted(v) for k, v in sorted(found.items())}
 
 json.dump({"recount": "gal_key_recount_v5", "inputs": dict(sorted(INPUTS.items())), "values": V, "checks": C},
           open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)

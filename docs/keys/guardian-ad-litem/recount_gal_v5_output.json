@@ -25,6 +25,7 @@
   "T19_files_match_the_receipt": true,
   "T20_no_court_in_both_tables": true,
   "T20_quoted_sentences_found": true,
+  "T21_each_sentence_stands_on_exactly_one_page": true,
   "no_email_address_in_the_recount_values": true,
   "whatcom_readings_match_receipt": true
  },
@@ -1503,6 +1504,65 @@
    ],
    "quoted_sentences_checked_for_the_four_courts": 15,
    "rules_files_tested": 33
+  },
+  "T21_sentences_added_after_the_second_reading": {
+   "Asotin_Garfield_Columbia": [
+    14
+   ],
+   "Benton_Franklin": [
+    54
+   ],
+   "Chelan": [
+    64
+   ],
+   "Clallam": [
+    29
+   ],
+   "Cowlitz": [
+    45,
+    56
+   ],
+   "Grant": [
+    9
+   ],
+   "Island": [
+    62
+   ],
+   "Jefferson": [
+    24,
+    25
+   ],
+   "King": [
+    75
+   ],
+   "Kitsap": [
+    76
+   ],
+   "Klickitat_Skamania": [
+    23
+   ],
+   "Mason": [
+    27
+   ],
+   "Pacific_Wahkiakum": [
+    22
+   ],
+   "Pierce": [
+    48
+   ],
+   "Skagit": [
+    57
+   ],
+   "Snohomish": [
+    114
+   ],
+   "Thurston": [
+    85,
+    86
+   ],
+   "Yakima": [
+    43
+   ]
   }
  }
 }
