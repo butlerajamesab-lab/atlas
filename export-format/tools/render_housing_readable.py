@@ -101,6 +101,18 @@ TITLES = [('score_30_or_less_contract_and_money_after', 'Scored 30 or less: the 
           ('king_county_people_named_as_latest_buyer_of_two_or_more_parcels', 'Names not read as organizations that are the latest recorded buyer of two or more parcels (name only)', 'Name not read as an organization, 2+ parcels'),
           ('seattle_contact_names_on_two_or_more_registrations', 'Registered property contact names on two or more Seattle registrations (name only)', 'Contact name, 2+ registrations')]
 
+# key US_HOUSING_CITY_CODE v0.6 (2026-12-23): city code records at HUD addresses, when the manifest carries a city layer. Printed only then,
+# so a bundle without the layer renders exactly as before.
+CITYL = man.get('city_code_layer') or {}
+CITY_OF = {'nyc': 'New York City', 'chi': 'Chicago', 'la': 'Los Angeles', 'sf': 'San Francisco', 'bos': 'Boston', 'phl': 'Philadelphia', 'aus': 'Austin', 'cin': 'Cincinnati'}
+for _c, _n in CITY_OF.items() if CITYL else ():
+    TITLES += [(f'city_code_records_at_properties_{_c}', f'{_n} code records at HUD-assisted properties', f'{_n} code records'),
+               (f'city_code_open_violations_{_c}', f'{_n} code violations still open at HUD-assisted properties', f'{_n} open violations')]
+    if _c == 'nyc':
+        TITLES.append(('city_code_open_class_c_violations_nyc', 'Open violations New York City calls immediately hazardous (class C)', 'NYC open class C'))
+    TITLES += [(f'city_code_records_at_public_housing_{_c}', f'{_n} code records at public housing', f'{_n} public housing'),
+               (f'city_code_address_text_only_{_c}', f'{_n} code records matched by address text only', f'{_n} address text only')]
+
 
 def tinfo(d):
     for i, (k, t, s) in enumerate(TITLES):
@@ -205,6 +217,7 @@ HAS_SAM = any(d_['file_name'].startswith('SAM_Exclusions_Public_Extract') for d_
 EXC = NAMEC = False
 HAS_FJC = any(d_['file_name'] == 'fjc_idb_civil_nos443.tsv' for d_ in D)
 WIDE = HAS_SAM or HAS_FJC   # the new layer's columns and cover line: a compact property table and cover text, so both fit
+if CITYL: beside.append(' and '.join(CITYL['cities']) + ' code records at the same addresses')
 if HAS_SAM or HAS_FJC: beside.append('federal exclusions and court cases' if HAS_SAM and HAS_FJC else ('federal exclusions' if HAS_SAM else 'federal court cases'))
 _bes = (', '.join(beside[:-1]) + (', and ' if len(beside) > 1 else '') + beside[-1]) if beside else 'nothing else yet'
 H.append("<div class='finding'><h2>Summary: what this record shows</h2>"
@@ -269,7 +282,7 @@ H.append('</table>')
 if HELD_PLACES['counts']:
     H.append(f"<p class='nocopy' data-held-counts='{HELD_PLACES['counts']}'>{plural(HELD_PLACES['counts'], 'count is', 'counts are')} left out of this public edition "
              f"({e(', '.join(t['id'] for t in man['totals'] if t.get('visibility') == 'admin'))}): each counts items kept only in the admin and agency edition, "
-             "because they rest on name text alone or on one row of one file.</p>")
+             "because they rest on " + ("name or address text alone" if CITYL else "name text alone") + " or on one row of one file.</p>")
 
 H.append("<h2>The findings at a glance</h2><table class='glance'><tr><th>Finding</th><th class='num'>How many</th><th>Unit</th><th>Status</th><th>Kind</th></tr>")
 for f in SHOWN:
@@ -417,9 +430,45 @@ def county_entities(f, d, rs):
     return []
 
 
+def city_entities(f, d, rs):
+    """City code pages: one row per HUD property, or per public housing development. Counts are of the records at that address; rows are never added up, since two HUD
+    addresses can share a city place."""
+    fd = lambda r: r['fields']
+    span = lambda x: ' to '.join(x) if x else 'no usable date'
+    tie = "<p class='note'>In HUD ID order. Each row counts the city records at that address. Rows are not added up: two HUD addresses can share one place in the city's file.</p>"
+    if 'public_housing' in d or 'address_text_only' in d:
+        by = collections.defaultdict(list)
+        for r in rs:
+            by[(0, int(fd(r)['hud_property_ids'][0]), fd(r)['hud_property_ids'][0]) if fd(r)['hud_property_ids'] else (1, 0, fd(r)['hud_development_code'])].append(r)
+        nycha = any('nycha_file' in fd(r) for r in rs)
+        rows = []
+        for k in sorted(by):
+            a = [r for r in by[k] if fd(r)['records']]
+            b = [r for r in by[k] if 'nycha_file' in fd(r)]
+            rows.append(([e(k[2]), e(pdesc(k[2])) if not k[0] else 'public housing development', n(len(a))] + ([n(len(b))] if nycha else []), [r['record_id'] for r in by[k]]))
+        what = 'Addresses with a record in the city file' if not nycha else "Addresses with a record in the city's main file"
+        out = ent_table(f, 'Developments' if 'public_housing' in d else 'Properties and developments (shared detail, not identity)',
+                        ['HUD ID', 'What it is', what] + (["Addresses with a record in the city's NYCHA file"] if nycha else []), rows)
+        out.append("<p class='note'>In HUD ID order. The records at each address are counted in " + ('report 01, address by address.</p>' if 'public_housing' in d else 'report 04, one line per address.</p>'))
+        return out
+    op, cl = 'open_violations' in fd(rs[0]), 'open_by_class' in fd(rs[0])
+    if 'open_class_c' in d:
+        cols, val = ['Open class C violations'], lambda x: [n(x['open_by_class'].get('C', 0))]
+    elif 'open_violations' in d:
+        cols, val = ['Violations still open'], lambda x: [n(x['open_violations'])]
+    else:
+        cols = ['City records', 'Violations'] + (['Still open'] if op else [])
+        val = lambda x: [n(x['records']), n(x['violations'])] + ([n(x['open_violations'])] if op else [])
+    rows = [([e(fd(r)['hud_property_ids'][0]), e(pdesc(fd(r)['hud_property_ids'][0])), e(f"{fd(r)['address_text']}, {fd(r)['zip_text']}")] + val(fd(r)) + [span(fd(r)['record_dates'])], [r['record_id']])
+            for r in sorted(rs, key=lambda r: int(fd(r)['hud_property_ids'][0]))]
+    return ent_table(f, 'Properties', ['Property ID', 'Property, as HUD lists it', 'Address, as HUD lists it'] + cols + ['Dates of all its city records'], rows) + [tie]
+
+
 def entities(f):
     d = f['definition_id'].split('.')[-1]
     rs = [R[r] for r in f['record_ids']]
+    if d.startswith('city_code_'):
+        return city_entities(f, d, rs)
     if d.startswith('seattle_contact_names_on_two_or_more_registrations'):
         g = sorted((r for r in rs if r['stream'] == 'seattle_contact_name_group'), key=lambda r: r['fields']['name_text'])
         big = [r for r in g if r['fields']['registrations'] >= 10]
@@ -907,6 +956,11 @@ if 'T20' in TV:
 if 'T22' in TV and 'T23' in TV:
     short.append(f"The federal consumer bureau (CFPB) lists {n(TV['T22'])} mortgage complaints about {STNAME}, and lenders reported {n(TV['T23'])} home loan "
                  "applications there for 2025 (T22, T23).")
+for _t in man['totals'] if CITYL else ():
+    if int(_t['id'][1:]) >= 60 and 'HUD-assisted properties: addresses looked up' in _t['what'] and _t['value'][1]:
+        _op = (_t.get('split') or {}).get('open_violations')
+        short.append(f"{n(_t['value'][1])} of these properties in {_t['what'].split(', HUD-assisted')[0]} have city code records at the same address and map location: {n(_t['value'][2])} records"
+                     + (f", {n(_op)} of them violations still open by the city's own word" if _op is not None else '') + f" ({_t['id']}).")
 _exc = []
 if 'T25' in TV and 'T26' in T:
     _s25 = T['T25']['split']
