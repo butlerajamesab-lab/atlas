@@ -317,3 +317,76 @@ test('Resumable CourtListener still fails loudly on a 404 when it was not contin
   await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
     fetchPage: async () => { throw bad; }, postSignals: async () => { throw new Error('must not post'); } }), /status=404/);
 });
+
+import { runCourtListenerInBatches } from '../src/adapters/courtListenerAdapter.js';
+
+test('CourtListener batches: each batch stores and saves its cursor before the next starts', async () => {
+  const store = memoryStore();
+  const calls = []; const posts = [];
+  const result = await runCourtListenerInBatches({
+    token: 'fixture-token', resumeStore: store, pagesPerHour: 5, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async (_j, _t, nextUrl) => { calls.push(nextUrl); return page(calls.length, more(calls.length)); },
+    postSignals: async (p) => { posts.push({ n: p.signals.length, savedBefore: store.saved.length }); return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
+  });
+  // 5 pages in batches of 2, 2, 1; the third batch ends on the hourly budget.
+  assert.deepEqual(posts.map((p) => p.n), [2, 2, 1]);
+  assert.deepEqual(posts.map((p) => p.savedBefore), [0, 1, 2]);
+  assert.deepEqual(calls, [null, more(1), more(2), more(3), more(4)]);
+  assert.equal(store.row.next_url, more(5));
+  assert.equal(store.row.requests_this_hour, 5);
+  assert.equal(result.ingested_count, 5);
+  assert.deepEqual(result.batches.map((b) => b.stopped_by), ['batch_full', 'batch_full', 'hourly_budget']);
+  assert.doesNotThrow(() => assertCompleteAdapterReceipt(result));
+});
+
+test('CourtListener batches: a failed second batch keeps the first batch stored and its cursor saved', async () => {
+  const store = memoryStore();
+  let n = 0; let posts = 0;
+  await assert.rejects(runCourtListenerInBatches({
+    token: 'fixture-token', resumeStore: store, pagesPerHour: 6, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { n += 1; return page(n, more(n)); },
+    postSignals: async (p) => { posts += 1; if (posts === 2) throw new Error('atlas_ingest_down'); return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
+  }), /atlas_ingest_down/);
+  assert.equal(store.row.next_url, more(2));
+  assert.equal(store.row.pages_read, 2);
+  assert.equal(store.row.requests_this_hour, 4);
+});
+
+test('CourtListener batches: the window ends inside a batch and the run stops there', async () => {
+  const store = memoryStore();
+  let n = 0;
+  const result = await runCourtListenerInBatches({
+    token: 'fixture-token', resumeStore: store, pagesPerHour: 40, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { n += 1; return page(n, n === 3 ? null : more(n)); },
+    postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }),
+  });
+  assert.equal(n, 3);
+  assert.equal(store.row.next_url, null);
+  assert.equal(result.resume_position.stopped_by, 'window_complete');
+  assert.equal(result.ingested_count, 3);
+});
+
+test('CourtListener batches: a spent hour returns the held receipt unchanged', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(3),
+    hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 40, pages_read: 40, records_read: 40 });
+  const result = await runCourtListenerInBatches({ resumeStore: store, pagesPerHour: 40, pagesPerBatch: 10, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
+    fetchPage: async () => { throw new Error('must not fetch'); }, postSignals: async () => { throw new Error('must not post'); } });
+  assert.throws(() => assertCompleteAdapterReceipt(result));
+});
+
+test('CourtListener batches: a partial receipt in a later batch is returned, not turned into success', async () => {
+  const store = memoryStore();
+  let n = 0; let posts = 0;
+  const result = await runCourtListenerInBatches({
+    token: 'fixture-token', resumeStore: store, pagesPerHour: 6, pagesPerBatch: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { n += 1; return page(n, more(n)); },
+    postSignals: async (p) => { posts += 1; return posts === 2
+      ? { accepted: true, status: 'completed', partial_completion: true, records_failed: 1, ingested_count: 1 }
+      : { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
+  });
+  assert.throws(() => assertCompleteAdapterReceipt(result));
+  assert.equal(result.records_failed, 1);
+  assert.equal(result.batches_stored_before, 1);
+  assert.equal(store.row.next_url, more(2)); // cursor kept after the first batch
+  assert.equal(posts, 2);
+});
