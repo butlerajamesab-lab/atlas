@@ -1,0 +1,867 @@
+{
+ "excel": {
+  "properties": 26739,
+  "inspection_slots": 75868,
+  "slots_without_score_or_date": 94,
+  "two_or_more": 25238,
+  "three": 23797,
+  "latest_under_60": 923,
+  "latest_30_or_less": 157,
+  "latest_two_under_60": 187,
+  "any_letter_c": 15706,
+  "any_asterisk": 9880
+ },
+ "pdf": {
+  "properties": 26741,
+  "two_or_more": 25259,
+  "three": 23828,
+  "latest_under_60": 923,
+  "latest_30_or_less": 153,
+  "latest_two_under_60": 182,
+  "any_letter_c": 15830,
+  "any_asterisk": 9947
+ },
+ "editions": {
+  "in_both": 25980,
+  "in_both_and_equal": 25972,
+  "in_both_and_different": 8,
+  "excel_only": 759,
+  "pdf_only": 761,
+  "union": 27500
+ },
+ "different": {
+  "800000086": {
+   "excel": [
+    [
+     "2026-09-04",
+     "84"
+    ],
+    [
+     "2023-09-25",
+     "78c*"
+    ],
+    [
+     "2021-09-16",
+     "82c"
+    ]
+   ],
+   "pdf": [
+    [
+     "2026-09-04",
+     "48"
+    ],
+    [
+     "2023-09-25",
+     "78c*"
+    ],
+    [
+     "2021-09-16",
+     "82c"
+    ]
+   ]
+  },
+  "800015047": {
+   "excel": [
+    [
+     "2026-09-10",
+     "59"
+    ],
+    [
+     "2025-04-01",
+     "59"
+    ],
+    [
+     "2023-04-27",
+     "74c*"
+    ]
+   ],
+   "pdf": [
+    [
+     "2026-09-10",
+     "52"
+    ],
+    [
+     "2025-04-01",
+     "59"
+    ],
+    [
+     "2023-04-27",
+     "74c*"
+    ]
+   ]
+  },
+  "800016192": {
+   "excel": [
+    [
+     "2026-09-11",
+     "82"
+    ],
+    [
+     "2023-08-14",
+     "95b*"
+    ],
+    [
+     "2022-02-23",
+     "69c*"
+    ]
+   ],
+   "pdf": [
+    [
+     "2026-09-11",
+     "75"
+    ],
+    [
+     "2023-08-14",
+     "95b*"
+    ],
+    [
+     "2022-02-23",
+     "69c*"
+    ]
+   ]
+  },
+  "800021874": {
+   "excel": [
+    [
+     "2026-09-11",
+     "70"
+    ],
+    [
+     "2024-05-28",
+     "81"
+    ],
+    [
+     "2023-07-26",
+     "51c*"
+    ]
+   ],
+   "pdf": [
+    [
+     "2026-09-11",
+     "59"
+    ],
+    [
+     "2024-05-28",
+     "81"
+    ],
+    [
+     "2023-07-26",
+     "51c*"
+    ]
+   ]
+  },
+  "800223982": {
+   "excel": [
+    [
+     "2024-09-19",
+     "96"
+    ],
+    [
+     "2021-12-29",
+     "87b"
+    ],
+    [
+     "2017-09-06",
+     "80b"
+    ]
+   ],
+   "pdf": [
+    [
+     "2024-09-19",
+     "96"
+    ],
+    [
+     "2021-12-29",
+     "87b"
+    ]
+   ]
+  },
+  "800224484": {
+   "excel": [
+    [
+     "2026-10-27",
+     "80"
+    ],
+    [
+     "2024-02-28",
+     "84"
+    ],
+    [
+     "2018-05-01",
+     "82c"
+    ]
+   ],
+   "pdf": [
+    [
+     "2026-10-27",
+     "79"
+    ],
+    [
+     "2024-02-28",
+     "84"
+    ],
+    [
+     "2018-05-01",
+     "82c"
+    ]
+   ]
+  },
+  "800243554": {
+   "excel": [
+    [
+     "2026-03-20",
+     "37"
+    ],
+    [
+     "2023-05-31",
+     "69c"
+    ],
+    [
+     "2022-04-14",
+     "73c"
+    ]
+   ],
+   "pdf": [
+    [
+     "2026-03-20",
+     "22"
+    ],
+    [
+     "2023-05-31",
+     "69c"
+    ],
+    [
+     "2022-04-14",
+     "73c"
+    ]
+   ]
+  },
+  "800255973": {
+   "excel": [
+    [
+     "2026-09-09",
+     "41"
+    ]
+   ],
+   "pdf": [
+    [
+     "2026-09-09",
+     "22"
+    ]
+   ]
+  }
+ },
+ "settled": {
+  "properties": 27492,
+  "two_or_more": 25930,
+  "three": 24440,
+  "latest_under_60": 982,
+  "latest_30_or_less": 164,
+  "latest_two_under_60": 190,
+  "any_letter_c": 16238,
+  "any_asterisk": 10253
+ },
+ "settled_on_section8": {
+  "properties": 22207,
+  "two_or_more": 21941,
+  "three": 21492,
+  "latest_under_60": 740,
+  "latest_30_or_less": 133,
+  "latest_two_under_60": 157,
+  "any_letter_c": 13139,
+  "any_asterisk": 8049
+ },
+ "section8_properties": 23621,
+ "section8_in_neither_edition": 1408,
+ "settled_by_state": {
+  "AK": {
+   "properties": 66,
+   "two_or_more": 65,
+   "three": 65,
+   "latest_under_60": 4,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 31,
+   "any_asterisk": 14
+  },
+  "AL": {
+   "properties": 463,
+   "two_or_more": 444,
+   "three": 418,
+   "latest_under_60": 27,
+   "latest_30_or_less": 6,
+   "latest_two_under_60": 10,
+   "any_letter_c": 250,
+   "any_asterisk": 148
+  },
+  "AR": {
+   "properties": 371,
+   "two_or_more": 360,
+   "three": 357,
+   "latest_under_60": 12,
+   "latest_30_or_less": 3,
+   "latest_two_under_60": 2,
+   "any_letter_c": 219,
+   "any_asterisk": 119
+  },
+  "AZ": {
+   "properties": 239,
+   "two_or_more": 219,
+   "three": 202,
+   "latest_under_60": 15,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 1,
+   "any_letter_c": 129,
+   "any_asterisk": 70
+  },
+  "CA": {
+   "properties": 2083,
+   "two_or_more": 2028,
+   "three": 1940,
+   "latest_under_60": 35,
+   "latest_30_or_less": 4,
+   "latest_two_under_60": 3,
+   "any_letter_c": 1238,
+   "any_asterisk": 700
+  },
+  "CO": {
+   "properties": 448,
+   "two_or_more": 408,
+   "three": 374,
+   "latest_under_60": 8,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 284,
+   "any_asterisk": 171
+  },
+  "CT": {
+   "properties": 424,
+   "two_or_more": 406,
+   "three": 402,
+   "latest_under_60": 14,
+   "latest_30_or_less": 2,
+   "latest_two_under_60": 1,
+   "any_letter_c": 257,
+   "any_asterisk": 147
+  },
+  "DC": {
+   "properties": 136,
+   "two_or_more": 128,
+   "three": 119,
+   "latest_under_60": 13,
+   "latest_30_or_less": 5,
+   "latest_two_under_60": 4,
+   "any_letter_c": 98,
+   "any_asterisk": 73
+  },
+  "DE": {
+   "properties": 108,
+   "two_or_more": 104,
+   "three": 100,
+   "latest_under_60": 6,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 2,
+   "any_letter_c": 47,
+   "any_asterisk": 34
+  },
+  "FL": {
+   "properties": 858,
+   "two_or_more": 781,
+   "three": 723,
+   "latest_under_60": 35,
+   "latest_30_or_less": 5,
+   "latest_two_under_60": 11,
+   "any_letter_c": 472,
+   "any_asterisk": 256
+  },
+  "GA": {
+   "properties": 700,
+   "two_or_more": 640,
+   "three": 584,
+   "latest_under_60": 50,
+   "latest_30_or_less": 11,
+   "latest_two_under_60": 14,
+   "any_letter_c": 434,
+   "any_asterisk": 313
+  },
+  "GU": {
+   "properties": 1,
+   "two_or_more": 1,
+   "three": 1,
+   "latest_under_60": 0,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 1,
+   "any_asterisk": 1
+  },
+  "HI": {
+   "properties": 108,
+   "two_or_more": 108,
+   "three": 107,
+   "latest_under_60": 3,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 54,
+   "any_asterisk": 33
+  },
+  "IA": {
+   "properties": 326,
+   "two_or_more": 303,
+   "three": 284,
+   "latest_under_60": 12,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 1,
+   "any_letter_c": 182,
+   "any_asterisk": 121
+  },
+  "ID": {
+   "properties": 151,
+   "two_or_more": 144,
+   "three": 135,
+   "latest_under_60": 0,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 86,
+   "any_asterisk": 53
+  },
+  "IL": {
+   "properties": 1049,
+   "two_or_more": 1010,
+   "three": 956,
+   "latest_under_60": 27,
+   "latest_30_or_less": 8,
+   "latest_two_under_60": 7,
+   "any_letter_c": 622,
+   "any_asterisk": 408
+  },
+  "IN": {
+   "properties": 684,
+   "two_or_more": 649,
+   "three": 613,
+   "latest_under_60": 31,
+   "latest_30_or_less": 4,
+   "latest_two_under_60": 6,
+   "any_letter_c": 446,
+   "any_asterisk": 326
+  },
+  "KS": {
+   "properties": 301,
+   "two_or_more": 287,
+   "three": 279,
+   "latest_under_60": 8,
+   "latest_30_or_less": 4,
+   "latest_two_under_60": 2,
+   "any_letter_c": 163,
+   "any_asterisk": 104
+  },
+  "KY": {
+   "properties": 535,
+   "two_or_more": 524,
+   "three": 505,
+   "latest_under_60": 20,
+   "latest_30_or_less": 3,
+   "latest_two_under_60": 6,
+   "any_letter_c": 321,
+   "any_asterisk": 186
+  },
+  "LA": {
+   "properties": 412,
+   "two_or_more": 387,
+   "three": 354,
+   "latest_under_60": 17,
+   "latest_30_or_less": 4,
+   "latest_two_under_60": 6,
+   "any_letter_c": 247,
+   "any_asterisk": 145
+  },
+  "MA": {
+   "properties": 1088,
+   "two_or_more": 1007,
+   "three": 975,
+   "latest_under_60": 6,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 621,
+   "any_asterisk": 354
+  },
+  "MD": {
+   "properties": 722,
+   "two_or_more": 646,
+   "three": 559,
+   "latest_under_60": 43,
+   "latest_30_or_less": 9,
+   "latest_two_under_60": 9,
+   "any_letter_c": 408,
+   "any_asterisk": 224
+  },
+  "ME": {
+   "properties": 271,
+   "two_or_more": 271,
+   "three": 270,
+   "latest_under_60": 8,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 3,
+   "any_letter_c": 146,
+   "any_asterisk": 33
+  },
+  "MI": {
+   "properties": 909,
+   "two_or_more": 864,
+   "three": 787,
+   "latest_under_60": 16,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 6,
+   "any_letter_c": 610,
+   "any_asterisk": 457
+  },
+  "MN": {
+   "properties": 957,
+   "two_or_more": 896,
+   "three": 833,
+   "latest_under_60": 19,
+   "latest_30_or_less": 2,
+   "latest_two_under_60": 3,
+   "any_letter_c": 577,
+   "any_asterisk": 387
+  },
+  "MO": {
+   "properties": 572,
+   "two_or_more": 530,
+   "three": 513,
+   "latest_under_60": 32,
+   "latest_30_or_less": 8,
+   "latest_two_under_60": 6,
+   "any_letter_c": 360,
+   "any_asterisk": 227
+  },
+  "MP": {
+   "properties": 4,
+   "two_or_more": 4,
+   "three": 4,
+   "latest_under_60": 0,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 4,
+   "any_asterisk": 2
+  },
+  "MS": {
+   "properties": 370,
+   "two_or_more": 364,
+   "three": 357,
+   "latest_under_60": 22,
+   "latest_30_or_less": 6,
+   "latest_two_under_60": 9,
+   "any_letter_c": 244,
+   "any_asterisk": 140
+  },
+  "MT": {
+   "properties": 118,
+   "two_or_more": 112,
+   "three": 107,
+   "latest_under_60": 1,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 1,
+   "any_letter_c": 60,
+   "any_asterisk": 34
+  },
+  "NC": {
+   "properties": 1064,
+   "two_or_more": 1005,
+   "three": 945,
+   "latest_under_60": 53,
+   "latest_30_or_less": 9,
+   "latest_two_under_60": 9,
+   "any_letter_c": 519,
+   "any_asterisk": 312
+  },
+  "ND": {
+   "properties": 109,
+   "two_or_more": 103,
+   "three": 96,
+   "latest_under_60": 4,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 3,
+   "any_letter_c": 64,
+   "any_asterisk": 26
+  },
+  "NE": {
+   "properties": 239,
+   "two_or_more": 226,
+   "three": 214,
+   "latest_under_60": 16,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 0,
+   "any_letter_c": 106,
+   "any_asterisk": 71
+  },
+  "NH": {
+   "properties": 232,
+   "two_or_more": 219,
+   "three": 202,
+   "latest_under_60": 1,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 123,
+   "any_asterisk": 33
+  },
+  "NJ": {
+   "properties": 685,
+   "two_or_more": 658,
+   "three": 642,
+   "latest_under_60": 20,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 3,
+   "any_letter_c": 386,
+   "any_asterisk": 197
+  },
+  "NM": {
+   "properties": 163,
+   "two_or_more": 158,
+   "three": 146,
+   "latest_under_60": 11,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 0,
+   "any_letter_c": 113,
+   "any_asterisk": 88
+  },
+  "NV": {
+   "properties": 106,
+   "two_or_more": 94,
+   "three": 85,
+   "latest_under_60": 1,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 0,
+   "any_letter_c": 73,
+   "any_asterisk": 48
+  },
+  "NY": {
+   "properties": 1422,
+   "two_or_more": 1383,
+   "three": 1346,
+   "latest_under_60": 41,
+   "latest_30_or_less": 13,
+   "latest_two_under_60": 6,
+   "any_letter_c": 906,
+   "any_asterisk": 607
+  },
+  "OH": {
+   "properties": 1444,
+   "two_or_more": 1379,
+   "three": 1308,
+   "latest_under_60": 57,
+   "latest_30_or_less": 2,
+   "latest_two_under_60": 10,
+   "any_letter_c": 905,
+   "any_asterisk": 650
+  },
+  "OK": {
+   "properties": 304,
+   "two_or_more": 290,
+   "three": 278,
+   "latest_under_60": 13,
+   "latest_30_or_less": 6,
+   "latest_two_under_60": 4,
+   "any_letter_c": 188,
+   "any_asterisk": 113
+  },
+  "OR": {
+   "properties": 407,
+   "two_or_more": 385,
+   "three": 363,
+   "latest_under_60": 25,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 0,
+   "any_letter_c": 262,
+   "any_asterisk": 184
+  },
+  "PA": {
+   "properties": 1012,
+   "two_or_more": 988,
+   "three": 961,
+   "latest_under_60": 43,
+   "latest_30_or_less": 9,
+   "latest_two_under_60": 10,
+   "any_letter_c": 546,
+   "any_asterisk": 308
+  },
+  "PR": {
+   "properties": 196,
+   "two_or_more": 196,
+   "three": 196,
+   "latest_under_60": 0,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 128,
+   "any_asterisk": 81
+  },
+  "RI": {
+   "properties": 248,
+   "two_or_more": 239,
+   "three": 234,
+   "latest_under_60": 6,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 0,
+   "any_letter_c": 146,
+   "any_asterisk": 90
+  },
+  "SC": {
+   "properties": 472,
+   "two_or_more": 446,
+   "three": 421,
+   "latest_under_60": 26,
+   "latest_30_or_less": 6,
+   "latest_two_under_60": 5,
+   "any_letter_c": 299,
+   "any_asterisk": 183
+  },
+  "SD": {
+   "properties": 189,
+   "two_or_more": 178,
+   "three": 169,
+   "latest_under_60": 5,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 1,
+   "any_letter_c": 94,
+   "any_asterisk": 59
+  },
+  "TN": {
+   "properties": 683,
+   "two_or_more": 636,
+   "three": 572,
+   "latest_under_60": 22,
+   "latest_30_or_less": 4,
+   "latest_two_under_60": 3,
+   "any_letter_c": 418,
+   "any_asterisk": 280
+  },
+  "TX": {
+   "properties": 1498,
+   "two_or_more": 1263,
+   "three": 1074,
+   "latest_under_60": 67,
+   "latest_30_or_less": 12,
+   "latest_two_under_60": 4,
+   "any_letter_c": 914,
+   "any_asterisk": 684
+  },
+  "UT": {
+   "properties": 173,
+   "two_or_more": 158,
+   "three": 141,
+   "latest_under_60": 9,
+   "latest_30_or_less": 2,
+   "latest_two_under_60": 3,
+   "any_letter_c": 115,
+   "any_asterisk": 90
+  },
+  "VA": {
+   "properties": 655,
+   "two_or_more": 598,
+   "three": 560,
+   "latest_under_60": 29,
+   "latest_30_or_less": 6,
+   "latest_two_under_60": 6,
+   "any_letter_c": 349,
+   "any_asterisk": 224
+  },
+  "VI": {
+   "properties": 18,
+   "two_or_more": 18,
+   "three": 17,
+   "latest_under_60": 2,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 1,
+   "any_letter_c": 10,
+   "any_asterisk": 8
+  },
+  "VT": {
+   "properties": 150,
+   "two_or_more": 150,
+   "three": 142,
+   "latest_under_60": 0,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 81,
+   "any_asterisk": 25
+  },
+  "WA": {
+   "properties": 520,
+   "two_or_more": 477,
+   "three": 445,
+   "latest_under_60": 19,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 2,
+   "any_letter_c": 309,
+   "any_asterisk": 250
+  },
+  "WI": {
+   "properties": 731,
+   "two_or_more": 700,
+   "three": 675,
+   "latest_under_60": 17,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 3,
+   "any_letter_c": 428,
+   "any_asterisk": 272
+  },
+  "WV": {
+   "properties": 222,
+   "two_or_more": 219,
+   "three": 213,
+   "latest_under_60": 9,
+   "latest_30_or_less": 1,
+   "latest_two_under_60": 3,
+   "any_letter_c": 101,
+   "any_asterisk": 65
+  },
+  "WY": {
+   "properties": 71,
+   "two_or_more": 70,
+   "three": 69,
+   "latest_under_60": 1,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 0,
+   "any_letter_c": 40,
+   "any_asterisk": 21
+  },
+  "not known": {
+   "properties": 5,
+   "two_or_more": 4,
+   "three": 3,
+   "latest_under_60": 1,
+   "latest_30_or_less": 0,
+   "latest_two_under_60": 1,
+   "any_letter_c": 4,
+   "any_asterisk": 4
+  }
+ },
+ "latest_two_by_scheme": {
+  "both NSPIRE-style (no letter)": 134,
+  "one of each": 31,
+  "both UPCS (letters)": 25
+ },
+ "latest_two_by_year_of_latest": {
+  "2002": 1,
+  "2008": 1,
+  "2010": 1,
+  "2011": 1,
+  "2012": 1,
+  "2015": 1,
+  "2021": 8,
+  "2022": 6,
+  "2023": 6,
+  "2024": 29,
+  "2025": 23,
+  "2026": 112
+ },
+ "against_april_file": {
+  "april_properties": 28787,
+  "april property not settled or not listed": 1789,
+  "same date, same score": 26927,
+  "newer inspection than april file": 6683,
+  "was 60 or more, now under 60": 412,
+  "was under 60, now 60 or more": 299,
+  "april date not listed": 4,
+  "same date, other score": 67
+ }
+}
