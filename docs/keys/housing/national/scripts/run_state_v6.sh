@@ -3,7 +3,9 @@
 # the city layer. Ohio and Pennsylvania are sixth versions, the other four fifth. The steps that do not need each other run side by side.
 set -u
 ST=$1; st=$(echo $ST | tr A-Z a-z); H=/tmp/hnat; AK="export.key.us-housing-federal-slices-2026-12 v0.11"
-N=/home/user/atlas/docs/keys/housing; T=/home/user/atlas/export-format/tools; CV=${CV_DIR:-/tmp/cv9}
+# the tools as they stood when this version was built and merged (atlas PR 214): later builders and graders serve later keys
+AT=/tmp/atlas-at-7bd60ec; [ -d $AT/docs ] || { mkdir -p $AT && git -C /home/user/atlas archive 7bd60ec export-format/tools docs/keys/housing | tar -x -C $AT; } || exit 1
+N=$AT/docs/keys/housing; T=$AT/export-format/tools; CV=${CV_DIR:-/tmp/cv9}
 KEY=$N/national/US_HOUSING_FEDERAL_SLICE_KEY_v0.11.json; CK=$N/city-code/US_HOUSING_CITY_CODE_KEY_v0.8.json
 SAMZ=/tmp/hx/raw/sam/SAM_Exclusions_Public_Extract_V2_26354.ZIP; TSV=/tmp/hx/raw/fjc/nos443/fjc_idb_civil_nos443.tsv; BASE=/tmp/hb/screen/blocked_names.txt
 SYS="fjc_443_individual_defendant_named:first_defendant_as_filed,fjc_443_individual_defendant_named:court_name_key,sam_hud_excluded_individual:First+Last"

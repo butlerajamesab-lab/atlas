@@ -64,7 +64,7 @@ SPLIT = [
  ('an earlier total changed', jfile('manifest.json', lambda m: next(t for t in m['totals'] if t['id'] == 'T01').update(value=1))),
  ('an earlier record changed', jfile('records', lambda d: next(r for r in d if r['stream'] == 'hud_mf_property')['fields'].update(property_name_text='x'))),
  ('an earlier finding dropped', jfile('findings', lambda d: d.remove(next(f for f in d if not f['definition_id'].endswith((TWO, LOW, LTH)))))),
- ('an earlier report line dropped', lambda b: (lambda p: (lambda L: open(p, 'w').write('\n'.join(L[:60] + L[61:])))([l for l in open(p).read().split('\n')]))(b + '/report/01-record.md'))]
+ ('an earlier report line dropped', lambda b: (lambda p: (lambda L: open(p, 'w').write('\n'.join(l for i, l in enumerate(L) if i != next(j for j, x in enumerate(L) if j > 20 and x.startswith('- ')))))(open(p).read().split('\n')))(b + '/report/01-record.md'))]
 def fresh(d):
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d); shutil.copytree(B, d + '/bundle', copy_function=os.link); [shutil.copy(B + '.zip', d + '/bundle.zip')] if os.path.exists(B + '.zip') else 0
     for r, _, fs in os.walk(d + '/bundle'):   # hard links are broken before any write

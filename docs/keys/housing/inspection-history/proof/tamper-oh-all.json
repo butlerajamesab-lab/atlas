@@ -1,0 +1,282 @@
+{
+ "state": "OH",
+ "untouched_copy_fails": [],
+ "caught": 33,
+ "of": 33,
+ "results": [
+  {
+   "altered": "the key swapped",
+   "expected": "H01",
+   "failed": [
+    "H01"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a property listed twice",
+   "expected": "H03",
+   "failed": [
+    "H03",
+    "H08"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a letter c dropped",
+   "expected": "H03",
+   "failed": [
+    "H03",
+    "H06",
+    "H08"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the inspections turned oldest first",
+   "expected": "H04",
+   "failed": [
+    "H03",
+    "H04"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the property count one too high",
+   "expected": "H06",
+   "failed": [
+    "H06"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "two in a row one too high",
+   "expected": "H06",
+   "failed": [
+    "H06"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "letter c one too high",
+   "expected": "H06",
+   "failed": [
+    "H06"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a finding taken out",
+   "expected": "H07",
+   "failed": [
+    "H07"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a finding without one of its records",
+   "expected": "H07",
+   "failed": [
+    "H07"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a grid box with a date dropped",
+   "expected": "H08",
+   "failed": [
+    "H08"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the referral gap left out",
+   "expected": "H10",
+   "failed": [
+    "H10"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "may be referred taken out of the reports",
+   "expected": "H11",
+   "failed": [
+    "H11"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "no letter read as clean",
+   "expected": "H12",
+   "failed": [
+    "H12"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the April line without its date",
+   "expected": "H13",
+   "failed": [
+    "H13"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a property dropped from the admin table",
+   "expected": "H14",
+   "failed": [
+    "H14"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "an earlier record changed",
+   "expected": "SPLIT",
+   "failed": [
+    "SPLIT"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "an earlier report line dropped",
+   "expected": "SPLIT",
+   "failed": [
+    "SPLIT"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a property left out",
+   "expected": "H02",
+   "failed": [
+    "H02",
+    "H06",
+    "H08",
+    "H13",
+    "H14"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a score changed by one point",
+   "expected": "H03",
+   "failed": [
+    "H03",
+    "H08"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a date moved by a year",
+   "expected": "H03",
+   "failed": [
+    "H03",
+    "H08"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "an address field carried",
+   "expected": "H05",
+   "failed": [
+    "H05"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "three-score count one too high",
+   "expected": "H06",
+   "failed": [
+    "H06"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "30 or less one too low",
+   "expected": "H06",
+   "failed": [
+    "H06"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "not listed in December one too high",
+   "expected": "H06",
+   "failed": [
+    "H06"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a finding one too high",
+   "expected": "H07",
+   "failed": [
+    "H07"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a grid box without its records",
+   "expected": "H08",
+   "failed": [
+    "H08"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the notice's words changed",
+   "expected": "H09",
+   "failed": [
+    "H09"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the public housing gap left out",
+   "expected": "H10",
+   "failed": [
+    "H10"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "a trend claimed",
+   "expected": "H12",
+   "failed": [
+    "H12"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the property count gone from the synopsis",
+   "expected": "H13",
+   "failed": [
+    "H13"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "the cover line changed on the public pages",
+   "expected": "H14",
+   "failed": [
+    "H14"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "an earlier total changed",
+   "expected": "SPLIT",
+   "failed": [
+    "SPLIT"
+   ],
+   "caught": true
+  },
+  {
+   "altered": "an earlier finding dropped",
+   "expected": "SPLIT",
+   "failed": [
+    "SPLIT"
+   ],
+   "caught": true
+  }
+ ]
+}

@@ -59324,6 +59324,16 @@
    "scope.washington",
    "key_version",
    "status"
+  ],
+  "added": [
+   "restated_trap_v0_13"
   ]
+ },
+ "restated_trap_v0_13": {
+  "id": "NX05 (X05 in the Washington key)",
+  "was": "No property is said to have two successive scores under 60.",
+  "why_it_stood": "HUD's April 8, 2026 file holds one inspection per property, so the claim could not rest on anything.",
+  "now": "The claim is made only from HUD's file of December 1, 2026, which holds up to three inspections; items H06, H07 and H12 of grade_history_layer.py hold each one to its records. The April file still can't support it.",
+  "effect": "The earlier graders, run on a packet with the layer lifted out but the reports whole, fail this one trap and the national grader's summary of it (NX40), and nothing else."
  }
 }

@@ -89,6 +89,12 @@ def compare(name, a, b, path=''):
     else: diffs.append([name, path, json.dumps(a, ensure_ascii=False)[:200], json.dumps(b, ensure_ascii=False)[:200]])
 for k in sorted(set(D) | set(O)): compare(k, D.get(k), O.get(k))
 compare('manifest', M, MO)
+CN, CO_ = M.get('city_code_layer') or {}, MO.get('city_code_layer') or {}
+if CO_.get('answer_key', '').endswith(' v0.7'):   # the five packets last built with the first city key: that step's own name, fingerprint, word list and decision line are the second key's now, its data the same
+    CITYSHA = hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../../export-format/tools/housing_city_code.py'), 'rb').read()).hexdigest()
+    if CN['answer_key'] == CO_['answer_key'].replace(' v0.7', ' v0.8') and CN['module']['sha256'] == CITYSHA and CN['counted_as_violations'][:len(CO_['counted_as_violations'])] == CO_['counted_as_violations'] \
+            and CN['decided'].startswith(CO_['decided'].split(' to the build')[0]):
+        ALLOWED |= {('manifest', '/city_code_layer/' + x) for x in ('answer_key', 'counted_as_violations', 'decided', 'module/sha256')}
 bad += [x for x in diffs if (x[0], x[1]) not in ALLOWED]
 K = json.load(open(KEY, encoding='utf-8')); st = J(NEW, 'data', 'slim_index.json')['jurisdiction']
 ST = st if len(st) == 2 else MO['scope']['state']
