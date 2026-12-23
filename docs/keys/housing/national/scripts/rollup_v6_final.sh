@@ -2,9 +2,11 @@
 # The sixth housing roll-up: stage, build, shared checks, a second build from a copied inputs folder run from another directory,
 # the readable PDF, and the grade against national key v0.10 (committed before this build). Scratch paths; nothing is placed here.
 set -u
-T=/home/user/atlas/export-format/tools; N=/home/user/atlas/docs/keys/housing/national
+# the tools as they stood when this version was built and merged (atlas PR 210): later builders and graders serve later keys
+AT=/tmp/atlas-at-75d63e3; [ -d $AT/docs ] || { mkdir -p $AT && git -C /home/user/atlas archive 75d63e3 export-format/tools docs/keys/housing | tar -x -C $AT; } || exit 1
+T=$AT/export-format/tools; N=$AT/docs/keys/housing/national
 K=$N/US_HOUSING_FEDERAL_SLICE_KEY_v0.10.json; AK="export.key.us-housing-federal-slices-2026-12 v0.10"
-RU=/tmp/hnat/ru7; IN=$RU/in; SL="/tmp/hnat/ru7/members/{st}/bundle"; W=/tmp/kcb/v7/final/out/bundle; PREV=/tmp/hnat/ru6/out/bundle
+RU=${RU:-/tmp/hnat/ru7}; IN=$RU/in; SL="$RU/members/{st}/bundle"; W=/tmp/kcb/v7/final/out/bundle; PREV=/tmp/hnat/ru6/out/bundle
 SAM=/tmp/hx/raw/sam/SAM_Exclusions_Public_Extract_V2_26354.ZIP
 SCR=$RU/screen/blocked_rollup_v6.txt      # scratch only: the roll-up's first list and Washington's seventh-version list, never placed or committed
 # the members: the fifth version for the seven city states, the fourth for the rest
