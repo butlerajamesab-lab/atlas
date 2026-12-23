@@ -75,7 +75,8 @@ s175, s100 = rcw("RCW_26.12.175"), rcw("RCW_13.34.100")
 V["T01_two_case_types"] = {
     name: {"may_appoint_a_guardian_ad_litem": t.count("may appoint a guardian ad litem"),
            "shall_appoint_a_guardian_ad_litem": t.count("shall appoint a guardian ad litem"),
-           "unless_good_cause": t.count("unless a court for good cause finds the appointment unnecessary")}
+           "unless_good_cause": t.count("unless a court for good cause finds the appointment unnecessary"),
+           "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": t.count("may appoint a suitable person to act as guardian ad litem")}
     for name, t in (("family_law_RCW_26.12.175", s175), ("dependency_RCW_13.34.100", s100))}
 
 # ---- T02 registry rule
@@ -180,6 +181,7 @@ note(os.path.join(WHATCOM, "RECEIPT-read-in-browser.tsv"))
 with open(os.path.join(WHATCOM, "RECEIPT-read-in-browser.tsv"), encoding="utf-8") as f:
     receipt = list(csv.DictReader(f, delimiter="\t"))
 second = json.loads(note(SECOND))
+structure = json.loads(note(os.path.join(os.path.dirname(SECOND), "structure-read-2026-12-23.json")))
 
 
 def reading(prefix):
@@ -280,6 +282,7 @@ V["T11_whatcom_complaint_procedure"] = {
     "may_forward_to_assigned_judicial_officer_if_case_ongoing": "may forward the complaint to an assigned judicial officer if proceedings in the GAL/CV involved case are ongoing" in c,
     "pending_case_complaint_declined": "the complaint is with regard to a case then pending in the court and decline to review the complaint" in c,
     "trial_judge_remains_uninformed": "assure that the trial judge remains uninformed as to the complaint" in c,
+    "choices_the_committee_has_on_review": len(re.findall(r"^Make a finding", body, re.M)),
     "guardian_response_business_days": int(one(r"written response from the Guardian ad Litem within (\d+) business days", c).group(1)),
     "merit_grounds_listed": len([x for x in grounds.split("\n") if x.strip()]),
     "outcomes_listed": len([x for x in re.split(r", (?:or )?", powers) if x.strip()]),
@@ -291,6 +294,18 @@ V["T11_whatcom_complaint_procedure"] = {
 w2 = second["p460"]["word_counts"]
 C["T11_word_counts_agree_with_second_read"] = all(V["T11_whatcom_complaint_procedure"]["main_block_words"][k] == w2[k]
                                                   for k in ("public", "appeal", "anonym", "twentyfive", "sixty"))
+
+# ---- the page's own list structure (third check): a different rule from splitting the saved reading into lines
+st = structure["p460_complaint_procedure"]
+T11 = V["T11_whatcom_complaint_procedure"]
+C["T11_page_structure_agrees_with_saved_reading"] = (
+    st["merit_grounds_items"] == T11["merit_grounds_listed"]
+    and st["shall_either_options"] == T11["choices_the_committee_has_on_review"]
+    and len([x for x in re.split(r", (?:or )?", st["authority_sentence"]) if x.strip()]) == T11["outcomes_listed"]
+    and st["authority_sentence"] == powers)
+C["T09_menu_agrees_with_page_structure"] = (
+    structure["p4432_registry_menu"]["menu"] == menu_lines
+    and structure["p4432_registry_menu"]["menu_title11_adoption_settlement"] == V["T09_whatcom_family_law_registry"]["other_registries_named_in_the_page_menu"])
 
 json.dump({"recount": "gal_key_recount_v1", "inputs": dict(sorted(INPUTS.items())), "values": V, "checks": C},
           open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)

@@ -6,7 +6,9 @@
   "T08_second_read_nothing_missing": true,
   "T09_every_row_has_a_phone_in_both_reads": true,
   "T09_every_row_has_an_email_in_the_saved_reading": true,
+  "T09_menu_agrees_with_page_structure": true,
   "T09_page_structure_read_agrees_with_saved_reading": true,
+  "T11_page_structure_agrees_with_saved_reading": true,
   "T11_word_counts_agree_with_second_read": true,
   "whatcom_readings_match_receipt": true
  },
@@ -110,6 +112,10 @@
   "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/second-read-2026-12-23.json": {
    "bytes": 3496,
    "sha256": "e28f8c80dee21b4219e329d576da0c996b8a70755621b11d69e4634ad76c4b33"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/structure-read-2026-12-23.json": {
+   "bytes": 2540,
+   "sha256": "6f2ad840be6604ef526dbeeafd493e58ae84b43ef96fb336b8c9c42ddde4f640"
   }
  },
  "recount": "gal_key_recount_v1",
@@ -117,11 +123,13 @@
   "T01_two_case_types": {
    "dependency_RCW_13.34.100": {
     "may_appoint_a_guardian_ad_litem": 0,
+    "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 1,
     "shall_appoint_a_guardian_ad_litem": 1,
     "unless_good_cause": 1
    },
    "family_law_RCW_26.12.175": {
     "may_appoint_a_guardian_ad_litem": 2,
+    "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 0,
     "shall_appoint_a_guardian_ad_litem": 0,
     "unless_good_cause": 0
    }
@@ -323,6 +331,7 @@
    "strike_list_of_next": 3
   },
   "T11_whatcom_complaint_procedure": {
+   "choices_the_committee_has_on_review": 3,
    "complainant_and_guardian_notified_in_writing": true,
    "goes_to_the_courts_own_advisory_committee": true,
    "guardian_response_business_days": 10,

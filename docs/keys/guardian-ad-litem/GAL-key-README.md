@@ -33,8 +33,8 @@ G04 (no public list of removals) and G11 (who pays in a dependency case).
 | `make_key_gal_v0_1.py` | Writes the key. Every value in it was typed from reading the pinned sources; it opens no source file. |
 | `gal_key_recount_v1.py` | Independent recount from the pinned files. Shares no code with the key writer or any builder. Writes no name, phone number or e-mail address. |
 | `recount_gal_v1_output.json` | Its output (every input's bytes and sha256 inside). Two runs were byte-identical. |
-| `compare_gal_key_to_recount_v1.py` | Compares the key with the recount, leaf by leaf, whole value against whole value. Result: **132 of 132 items match**. |
-| `pinned_inputs_gal_sha256.txt` | The 25 files the recount reads, with sha256 and bytes. The key states this list's own sha256. |
+| `compare_gal_key_to_recount_v1.py` | Compares the key with the recount, leaf by leaf, whole value against whole value. Result: **137 of 137 items match**. |
+| `pinned_inputs_gal_sha256.txt` | The 26 files the recount reads, with sha256 and bytes. The key states this list's own sha256. |
 
 ## How to check
 
@@ -51,7 +51,7 @@ python3 -I compare_gal_key_to_recount_v1.py WA_GUARDIAN_AD_LITEM_KEY_v0.1.json o
 
 The pinned files are stored outside git, in project files. Check them against `pinned_inputs_gal_sha256.txt`.
 
-## The inputs (25 files)
+## The inputs (26 files)
 
 | What | Files | Where from | How it got here |
 |---|---|---|---|
@@ -60,21 +60,36 @@ The pinned files are stored outside git, in project files. Check them against `p
 | State courts office, Guardian ad Litem (GAL) and Court Visitor program pages | 7 + receipt | www.courts.wa.gov | Fetched 2026-12-23, 07:42 to 07:43 UTC, by this lane |
 | Whatcom County: four page readings and their receipt | 4 + receipt | www.whatcomcounty.us | Read 2026-12-23, 07:30 to 07:31 UTC, through the Claude app's browser on Alexander's computer, because the county site refuses the cloud machine. A reading is the page's text as the browser returned it, saved by Claude. |
 | Whatcom County: second read | 1 | same | 2026-12-23, 07:50 UTC. A script in the same browser fetched each page again, tested the 24 quoted sentences this key uses, and read the registry table's cells from the page structure. Its answer was copied into a file by Claude. |
+| Whatcom County: structure read | 1 | same | 2026-12-23, 08:01 UTC. A script counted the complaint page's lists and the registry page's menu from the page's own list structure. Its answers were copied into a file by Claude. |
 
-## How the registry numbers were counted three ways
+## What was checked by a separate reading, and what was not
 
-1. The key's values were typed after reading the saved registry reading by eye.
-2. The recount parses the saved reading: a row is a pair of dollar amounts next to each other.
-3. The second read took the table's cells from the live page's structure.
+A second count that uses the same rule as the first can agree with it and both be wrong. That happened in
+the foster care lane on 2026-12-23. So each part of this key is marked with how far its check is separate.
 
-All three give 8 people, the same eight retainers, the same eight hourly rates, 2 marked inactive and 2
-marked mentor. The first two share the saved reading; the third does not.
+| Part of the key | Typed by eye from | Second count | A check that does not share the rule or the copy | What is still not separate |
+|---|---|---|---|---|
+| Registry: 8 people, fees, inactive, mentor, education (T09) | The saved reading | Parses the saved reading: a row is a pair of dollar amounts side by side | **Yes.** The table's cells read from the live page's structure (second read) | One day's page |
+| Registry menu: five other lists (T09) | The saved reading | Line split of the saved reading | **Yes.** Link texts from the live page (structure read) | |
+| Complaint page: 8 grounds, 3 choices, 4 outcomes (T11) | The saved reading | Line split and sentence split of the saved reading | **Yes.** List items counted from the live page's list structure; the outcomes sentence taken from the live page (structure read) | The first structure script picked the wrong list and returned 3; the second took the innermost list and returned 8. Both answers are kept in the file |
+| Quoted sentences on the four county pages (T07, T10, T11) | The saved reading | Looks for the same sentences in the saved reading | **Yes, for presence.** All 24 were found on the live pages (second read) | The sentences were chosen by the same reader, so a sentence this key did not think to quote is not covered |
+| Words absent from the complaint page: public, appeal, 25, 60 (T11) | The saved reading | Counted in the saved reading | **Partly.** Counted again in the live page's main block, with the same word patterns | A time limit written another way would be missed by both |
+| Statutes and court rules (T01 to T05) | The pinned text, read in full | Looks for phrases and counts lettered items in the same pinned text | **Partly.** For "no payer in the dependency sections" a wider search (pay, paid, cost, fee, compensation, expense, county, fund, charge, rate, volunteer) was run and every hit was read; none names a payer. The foster care key v0.2 reads the same sections and agrees where the two overlap | Same reader chose the phrases. No second reader has read the statutes against this key |
+| State courts office pages (T06) | The seven pinned pages, read in full | Phrase tests on the same pages | **Partly.** A wider search (statewide, roster, database, list of, central, number) found nothing in the pages' main text | Same reader |
+
+In short: every number taken from Whatcom County's pages was counted again from the live page by a different
+rule. The readings of the law rest on one reader and a phrase check, and that is stated here so nobody takes
+the 137 of 137 for more than it is.
 
 ## What the recount found that the first draft had wrong
 
 - The recount's first parse of the registry's column names split the page at the wrong bracket and returned
   three extra lines. The key was right (checked by eye and against the page structure); the recount was
   fixed. Nothing in the key changed.
+- The by-eye pass after the first commit found that the count "may appoint a guardian ad litem: 0" for the
+  dependency statute, though true as a phrase count, could be read as "no may at all". RCW 13.34.100(2) says
+  the court "may appoint a suitable person to act as guardian ad litem" where volunteers run short. T01 and
+  F01 now carry that.
 
 ## What this key does not prove
 

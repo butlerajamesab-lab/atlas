@@ -24,3 +24,4 @@ guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item
 guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_317.html	5ec008b83415116b5fb0f26415bfff6421a6f6c66db1d155090f297935555ea6	15114
 guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_319.html	0e2674e724d287b015cd635395ab3acce90d3d94defdcc838644a5538b5029b2	13147
 guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/second-read-2026-12-23.json	e28f8c80dee21b4219e329d576da0c996b8a70755621b11d69e4634ad76c4b33	3496
+guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/structure-read-2026-12-23.json	6f2ad840be6604ef526dbeeafd493e58ae84b43ef96fb336b8c9c42ddde4f640	2540

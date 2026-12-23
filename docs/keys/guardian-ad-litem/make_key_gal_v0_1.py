@@ -70,16 +70,19 @@ K = {
         "state_courts_office_pages": AOC,
         "whatcom_readings": WHATCOM,
         "whatcom_second_read": SECOND,
+        "whatcom_structure_read": "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/structure-read-2026-12-23.json",
         "pinned_list": "pinned_inputs_gal_sha256.txt (path under project files, sha256, bytes)",
-        "pinned_files": 25,
-        "pinned_list_sha256": "d700fc55d2c5a0f3582c824a4c63ed371e53bfd05c9ac714a2acc7b10c4ae470",
+        "pinned_files": 26,
+        "pinned_list_sha256": "35d652f7d99abdf9bd5f20fb045c809ec01cae203767254aeedaf82f6e8fc76b",
     },
     "expected_totals": {
         "T01_two_case_types": {
             "family_law_RCW_26.12.175": {"may_appoint_a_guardian_ad_litem": 2, "shall_appoint_a_guardian_ad_litem": 0,
-                                         "unless_good_cause": 0},
+                                         "unless_good_cause": 0,
+                                         "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 0},
             "dependency_RCW_13.34.100": {"may_appoint_a_guardian_ad_litem": 0, "shall_appoint_a_guardian_ad_litem": 1,
-                                         "unless_good_cause": 1},
+                                         "unless_good_cause": 1,
+                                         "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 1},
         },
         "T02_registry_rule": {
             "family_law_RCW_26.12.177": {"rotational_registry_system": True, "list_of_three_over_100000_population": True,
@@ -186,6 +189,7 @@ K = {
             "may_forward_to_assigned_judicial_officer_if_case_ongoing": True,
             "pending_case_complaint_declined": True,
             "trial_judge_remains_uninformed": True,
+            "choices_the_committee_has_on_review": 3,
             "guardian_response_business_days": 10,
             "merit_grounds_listed": 8,
             "outcomes_listed": 4,
@@ -196,8 +200,9 @@ K = {
     "expected_findings": [
         {"id": "F01", "title": "One role, two verbs",
          "says": ("In a family law case the court may appoint a guardian ad litem. In a dependency case the court shall appoint "
-                  "one unless it finds good cause not to."),
-         "basis": ["RCW 26.12.175(1)(a)", "RCW 13.34.100(1)"], "totals": ["T01"], "visibility": "public",
+                  "one unless it finds good cause not to. Where a volunteer program has too few volunteers, the dependency "
+                  "court 'may appoint a suitable person to act as guardian ad litem'."),
+         "basis": ["RCW 26.12.175(1)(a)", "RCW 13.34.100(1) and (2)"], "totals": ["T01"], "visibility": "public",
          "does_not_show": "How often a guardian is in fact appointed in either kind of case. No count is pinned (G05)."},
         {"id": "F02", "title": "The same registry rule, with volunteer programs left out of the rotation",
          "says": ("Both titles require a rotating registry for paid guardians, a list of three in districts over 100,000 "
@@ -319,7 +324,9 @@ K = {
                               "One lookup on 2026-12-23 showed federal awards to the state courts office and to a national "
                               "association; it was not saved or counted.")},
         {"id": "G12", "gap": ("No person has compared the saved readings with the live pages. A script checked the quoted "
-                              "sentences and the registry table a second time. The registry page changes; this is one day.")},
+                              "sentences and the registry table a second time, and a third check counted the complaint "
+                              "page's lists and the menu from the page's own structure. The registry page changes; this is "
+                              "one day.")},
         {"id": "G13", "gap": ("What the state patrol's check reaches, and other law that could bar a person from serving, is "
                               "not read (chapters 43.43 and 10.97 RCW). (Courts key, G05 and G06.)")},
     ],
