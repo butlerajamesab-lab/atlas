@@ -386,8 +386,14 @@ export async function runCourtListenerInBatches({ pagesPerBatch = COURTLISTENER_
     if (i > 0 && pauseMs > 0) await sleep(pauseMs); // keep the 5-a-minute pace across batches
     const result = await runResumableCourtListener({ ...args, pagesPerBatch, now: now ?? new Date() });
     if (!evaluateAdapterCliReceipt(result).ok) {
-      if (done.length === 0) return result;
-      break; // earlier batches were stored; this one held (budget spent)
+      // Only a hold for a spent hourly budget is a normal stop after stored
+      // batches. Any other incomplete receipt (partial write, failed records)
+      // is returned as it is, so the run is not recorded as complete.
+      const budgetSpent = result.status === 'held' && result.source_hold?.reason === 'hourly_request_budget_spent';
+      if (done.length === 0 || !budgetSpent) {
+        return done.length === 0 ? result : { ...result, batches_stored_before: done.length };
+      }
+      break;
     }
     done.push(result);
     console.log(`[courtlistener] batch ${done.length} stored: ingested=${result.ingested_count ?? 0} stopped_by=${result.resume_position?.stopped_by}`);
