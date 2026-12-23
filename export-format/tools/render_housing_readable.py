@@ -104,10 +104,13 @@ TITLES = [('score_30_or_less_contract_and_money_after', 'Scored 30 or less: the 
 # key US_HOUSING_CITY_CODE v0.6 (2026-12-23): city code records at HUD addresses, when the manifest carries a city layer. Printed only then,
 # so a bundle without the layer renders exactly as before.
 CITYL = man.get('city_code_layer') or {}
-CITY_OF = {'nyc': 'New York City', 'chi': 'Chicago', 'la': 'Los Angeles', 'sf': 'San Francisco', 'bos': 'Boston', 'phl': 'Philadelphia', 'aus': 'Austin', 'cin': 'Cincinnati'}
+CITY_OF = {'nyc': 'New York City', 'chi': 'Chicago', 'la': 'Los Angeles', 'sf': 'San Francisco', 'bos': 'Boston', 'phl': 'Philadelphia', 'aus': 'Austin', 'cin': 'Cincinnati',
+           'cle': 'Cleveland', 'col': 'Columbus', 'pit': 'Pittsburgh', 'det': 'Detroit', 'ind': 'Indianapolis', 'lou': 'Louisville', 'stl': 'St. Louis'}   # the second line: key v0.8
 for _c, _n in CITY_OF.items() if CITYL else ():
     TITLES += [(f'city_code_records_at_properties_{_c}', f'{_n} code records at HUD-assisted properties', f'{_n} code records'),
                (f'city_code_open_violations_{_c}', f'{_n} code violations still open at HUD-assisted properties', f'{_n} open violations')]
+    if _c == 'col':   # a case is not a violation
+        TITLES.append(('city_code_open_cases_col', 'Columbus code cases still open at HUD-assisted properties', 'Columbus open cases'))
     if _c == 'nyc':
         TITLES.append(('city_code_open_class_c_violations_nyc', 'Open violations New York City calls immediately hazardous (class C)', 'NYC open class C'))
     TITLES += [(f'city_code_records_at_public_housing_{_c}', f'{_n} code records at public housing', f'{_n} public housing'),
@@ -217,7 +220,7 @@ HAS_SAM = any(d_['file_name'].startswith('SAM_Exclusions_Public_Extract') for d_
 EXC = NAMEC = False
 HAS_FJC = any(d_['file_name'] == 'fjc_idb_civil_nos443.tsv' for d_ in D)
 WIDE = HAS_SAM or HAS_FJC   # the new layer's columns and cover line: a compact property table and cover text, so both fit
-if CITYL: beside.append(' and '.join(CITYL['cities']) + ' code records at the same addresses')
+if CITYL: beside.append((lambda c: ', '.join(c[:-1]) + ' and ' + c[-1] if len(c) > 1 else c[0])(list(CITYL['cities'])) + ' code records at the same addresses')
 if HAS_SAM or HAS_FJC: beside.append('federal exclusions and court cases' if HAS_SAM and HAS_FJC else ('federal exclusions' if HAS_SAM else 'federal court cases'))
 _bes = (', '.join(beside[:-1]) + (', and ' if len(beside) > 1 else '') + beside[-1]) if beside else 'nothing else yet'
 H.append("<div class='finding'><h2>Summary: what this record shows</h2>"
@@ -452,13 +455,18 @@ def city_entities(f, d, rs):
         out.append("<p class='note'>In HUD ID order. The records at each address are counted in " + ('report 01, address by address.</p>' if 'public_housing' in d else 'report 04, one line per address.</p>'))
         return out
     op, cl = 'open_violations' in fd(rs[0]), 'open_by_class' in fd(rs[0])
+    oc, lift = 'open_cases' in fd(rs[0]), fd(rs[0])['city'] == 'Cleveland'
     if 'open_class_c' in d:
         cols, val = ['Open class C violations'], lambda x: [n(x['open_by_class'].get('C', 0))]
     elif 'open_violations' in d:
         cols, val = ['Violations still open'], lambda x: [n(x['open_violations'])]
+        if lift:
+            cols, val = cols + ['About elevators'], lambda x: [n(x['open_violations']), n(x['open_by_type'].get('Elevator', 0))]
+    elif 'open_cases' in d:
+        cols, val = ['Cases still open'], lambda x: [n(x['open_cases'])]
     else:
-        cols = ['City records', 'City calls it a violation'] + (['Still open'] if op else [])
-        val = lambda x: [n(x['records']), n(x['violations'])] + ([n(x['open_violations'])] if op else [])
+        cols = ['City records', 'City calls it a violation'] + (['Still open'] if op else []) + (['Cases still open'] if oc else []) + (['About elevators'] if lift else [])
+        val = lambda x: [n(x['records']), n(x['violations'])] + ([n(x['open_violations'])] if op else []) + ([n(x['open_cases'])] if oc else []) + ([n(x['by_type'].get('Elevator', 0))] if lift else [])
     rows = [([e(fd(r)['hud_property_ids'][0]), e(pdesc(fd(r)['hud_property_ids'][0])), e(f"{fd(r)['address_text']}, {fd(r)['zip_text']}")] + val(fd(r)) + [span(fd(r)['record_dates'])], [r['record_id']])
             for r in sorted(rs, key=lambda r: int(fd(r)['hud_property_ids'][0]))]
     return ent_table(f, 'Properties', ['Property ID', 'Property, as HUD lists it', 'Address, as HUD lists it'] + cols + ['Dates of all its city records'], rows) + [tie]
@@ -956,11 +964,29 @@ if 'T20' in TV:
 if 'T22' in TV and 'T23' in TV:
     short.append(f"The federal consumer bureau (CFPB) lists {n(TV['T22'])} mortgage complaints about {STNAME}, and lenders reported {n(TV['T23'])} home loan "
                  "applications there for 2025 (T22, T23).")
+
+
+def city_limit(t):
+    """What each of the cities added by key v0.8 needs said beside its count."""
+    c, sp = t['what'].split(', HUD-assisted')[0], t.get('split') or {}
+    kinds = sp.get('what_each_record_is', {})
+    if c == 'Cleveland':
+        return f"; {n(sp['by_type'].get('Elevator', 0))} of the records and {n(sp['open_by_type'].get('Elevator', 0))} of the open ones are about elevators"
+    if c == 'Columbus':
+        return f", {n(sp['open_cases'])} of them cases still open; the file does not say which cases found a violation"
+    if c == 'Detroit':
+        return f", {n(t['value'][3])} of them tickets with a finding of responsible and {n(kinds.get('blight ticket dismissed or found not responsible', 0))} dismissed or found not responsible"
+    return {'Louisville': '. The file holds only the last 30 days', 'St. Louis': '. The file holds only the past 90 days'}.get(c, '')
+
+
 for _t in man['totals'] if CITYL else ():
     if int(_t['id'][1:]) >= 60 and 'HUD-assisted properties: addresses looked up' in _t['what'] and _t['value'][1] and _t['value'][1] != 'not known':
         _op = (_t.get('split') or {}).get('open_violations')
         short.append(f"{n(_t['value'][1])} of these properties in {_t['what'].split(', HUD-assisted')[0]} have city code records at the same address and map location: {n(_t['value'][2])} records"
-                     + (f", {n(_op)} of them violations still open by the city's own word" if _op is not None else '') + f" ({_t['id']}).")
+                     + (f", {n(_op)} of them violations still open by the city's own word" if _op is not None else '')
+                     + city_limit(_t) + f" ({_t['id']}).")
+    elif int(_t['id'][1:]) >= 60 and _t['what'].startswith('Indianapolis, HUD-assisted properties: addresses looked up'):
+        short.append(f"{n(_t['value'][0])} of these addresses were looked up in Indianapolis's code file. It prints no map point, so no match can be checked a second way, and the matches are kept to the admin edition ({_t['id']}).")
 _exc = []
 if 'T25' in TV and 'T26' in T:
     _s25 = T['T25']['split']

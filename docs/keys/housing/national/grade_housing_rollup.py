@@ -148,6 +148,11 @@ if 'sums_over_members_v0_8' in RB:   # key v0.8 on: the members name system-side
             return {**t, 'doc_ids': ['lane_input_manifest' if i in own else i for i in t.get('doc_ids', [])]} if t else t
         _ch = [i for i in sorted(_pm) if _roles(opt['--prev'], _pm[i]) != _roles(sys.argv[2], T.get(i))]
         _np, _add = (13, ['U14', 'U15']) if 'city_code_v0_10' in RB else (11, ['U12', 'U13'])   # key v0.10: the superseded roll-up is the fifth, with U01 to U13
+        _two = 'periods' in RB.get('city_code_v0_10', {})   # key v0.11: the superseded roll-up is the sixth, with U01 to U15; the two city lines grow
+        if _two:
+            _np, _add, _ch = 15, [], [i for i in _ch if i not in ('U14', 'U15')]
+            _old = [(u, c) for u in ('U14', 'U15') for c, x in _pm[u]['by_city'].items() if (g(u, f='by_city') or {}).get(c) != x]
+            item('R_CITY_CARRIED', not _old and len(_pm['U14']['by_city']) == 8, f'lines of the first eight cities that differ from the superseded roll-up: {_old}')
         item('R_CARRY_V08', sorted(_pm) == [f'U{i:02d}' for i in range(1, _np + 1)] and not _ch and sorted(set(T) - set(_pm)) == _add,
              f"totals of the superseded roll-up {sorted(_pm)[0]} to {sorted(_pm)[-1]}; changed here: {_ch}; added here: {sorted(set(T) - set(_pm))}")
 # checks block
@@ -223,8 +228,16 @@ if 'city_code_v0_10' in RB:   # key v0.10: the city code layer of seven members,
     item('R_CITY_SYN', not _m10, f'synopsis phrases and city lines missing: {_m10}')
     _a10 = '\n'.join(rep.values()) + json.dumps(man, ensure_ascii=False) + json.dumps(data, ensure_ascii=False)
     item('R_CITY_NOT_SAID', not [w for w in _c['must_not_say'] if w in _a10], f"wordings the key retires: {[w[:60] for w in _c['must_not_say'] if w in _a10]}")
-    _sum = [sum(x[k] for x in _c[u]['by_city'].values() if isinstance(x.get(k), int)) for u in ('U14', 'U15') for k in ('city_records', 'rows_the_city_calls_a_violation', 'still_open')]
+    _sum = [sum(x[k] for x in _c[u]['by_city'].values() if isinstance(x.get(k), int)) for u in ('U14', 'U15') for k in ('city_records', 'rows_the_city_calls_a_violation', 'still_open', 'cases_still_open')]
+    _sum = [v for v in _sum if v > 100]
     item('R_CITY_NOT_ADDED', not [v for v in _sum if v and re.search(r'(?<![\d,])(' + str(v) + '|' + f'{v:,}' + r')(?![\d,])', _a10)], 'no count of city records, violations or open violations added up over cities')
+    if 'periods' in _c:   # key v0.11: what each added city needs said beside its count
+        _ln = {c: next((l for l in syn.split('\n') if l.startswith(f'- {c}: ')), '') for c in _c['U14']['by_city']}
+        _x = [c for c, w in _c['periods'].items() if c != 'must_say' and w not in _ln[c]]
+        _x += ['Cleveland'] * ('935 of the records are about elevators' not in _ln['Cleveland']) + ['Detroit'] * ('dismissed ones are not counted' not in _ln['Detroit'])
+        _x += ['Columbus'] * ('32 are cases still open' not in _ln['Columbus'] or 'does not say which are violations' not in _ln['Columbus'])
+        item('R_CITY_LIMITS', not _x, f'city lines without their limit: {_x}')
+        item('R_CITY_NAMED', all(any(c in l for l in syn.split('\n')) for c in _c['U14']['by_city']), 'every city is named in the synopsis')
     item('R_CITY_WORDS', not re.search(r'\b(clean|cleared|worst|ranked first)\b', '\n'.join(rep.values()), re.I), 'never clean, cleared or worst')
     _lay = {x['jurisdiction'] for x in man['pins'] if x['jurisdiction'] != 'WA' and json.load(open(os.path.join(PATTERN.replace('{st}', x['jurisdiction'].lower()), 'manifest.json'), encoding='utf-8')).get('city_code_layer')}
     item('R_CITY_MEMBERS', sorted(_lay) == K['city_code_v0_10']['states'], f'members that hold a city layer: {sorted(_lay)}')

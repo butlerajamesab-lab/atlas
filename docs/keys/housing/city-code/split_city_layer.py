@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Take the declared city code items out of a copy of a fifth-version slice, and hold what is left to the fourth version it is built on.
+"""Take the declared city code items out of a copy of a slice, and hold what is left to the fourth version it is built on.
 
 Usage: python3 -I split_city_layer.py <v5 bundle> <v4 bundle> <out bundle copy> <out differences.json>
 What is taken out is named here and nowhere else: four record streams, findings named export.housing.city_code_*, totals T60 and up, the city_code
@@ -58,7 +58,7 @@ for r in D['cross_vector']:
     CV.append(r)
 D['cross_vector'] = CV
 sx, so = D['slim_index'], O['slim_index']
-ns = sx['spines'].pop(SPINE)
+ns = sx['spines'].pop(SPINE, None)   # a state whose only city prints no map point has no city spine
 taken['slim entities'] = len(sx['entities']) - len([e for e in sx['entities'] if e['entity_id'] in oldent])
 sx['entities'] = [e for e in sx['entities'] if e['entity_id'] in oldent]
 sx['findings'] = [f for f in sx['findings'] if f['finding_id'] not in city_f]

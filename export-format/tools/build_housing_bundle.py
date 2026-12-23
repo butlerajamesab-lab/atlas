@@ -129,6 +129,8 @@ in housing_city_code.py, for a state whose inputs hold city_ties_<st>.json. This
 the wording of when files were read, more streams for the property grid, more vectors, and a finding on public housing alone kept out of the property
 grid. Every one has an empty default: a build without city inputs writes every data file and report byte for byte as 0.9.0 wrote them, and only this
 builder's version and fingerprint in manifest.json differ. 0.9.0 is kept beside this file under the first eight letters of its sha256.
+0.11.0 (2026-12-23, after Alexander's "Build all seven" of 05:59 UTC; keys US_HOUSING_CITY_CODE_KEY_v0.8.json and national v0.11 committed first): seven more cities, all in
+housing_city_code.py. This file changes only its version and the edition name "sixth" (Ohio, Pennsylvania). 0.10.0 and its module are kept beside this file under the first eight letters of their sha256.
 """
 import collections, csv, datetime, gzip, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -240,9 +242,9 @@ if SUPERSEDES_ARG:
     GenericProfile.SUPERSEDES = SUPERSEDES_ARG
     # the title names the edition, as Washington's does: superseding a -v1 folder makes this the second version
     _vn = re.search(r'-v(\d+) \(seal', SUPERSEDES_ARG)
-    _ord = {1: 'second', 2: 'third', 3: 'fourth', 4: 'fifth'}.get(int(_vn.group(1))) if _vn else None
+    _ord = {1: 'second', 2: 'third', 3: 'fourth', 4: 'fifth', 5: 'sixth'}.get(int(_vn.group(1))) if _vn else None
     if not _ord:
-        raise SystemExit('--supersedes: the folder must end in -v1 to -v4')
+        raise SystemExit('--supersedes: the folder must end in -v1 to -v5')
     GenericProfile.TITLE = GenericProfile.TITLE.replace(' (state and city', f', {_ord} version (state and city', 1)
     assert f'{_ord} version' in GenericProfile.TITLE
     GenericProfile.EDITION += f', {_ord} version'
@@ -272,7 +274,7 @@ if HAS_FJC and 'civil_codebook_1988_forward_10252023.pdf' not in M:
 if HAS_SAM and not HAS_USA:
     raise SystemExit('the exclusion check reads the award records: pull USAspending for the state first')
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.10.0',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.11.0',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
