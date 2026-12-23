@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Registry file 45: say in the read-back note of the 52 housing packets where their corrected readable pages stand. The bucket never overwrites: the first copies stay at the row's prefix, so file_count and
+"""Registry file 46: say in the read-back note of the 52 housing packets where their corrected readable pages stand. The bucket never overwrites: the first copies stay at the row's prefix, so file_count and
 total_bytes stay true and are not changed. Only read_back_note changes; no seal, status, size or other row.
-Usage: python3 -I make_registry_sql_45_housing_pages.py <new placement record> <out_dir> [<fingerprint from the dry run>]"""
+Usage: python3 -I make_registry_sql_46_housing_pages.py <new placement record> <out_dir> [<fingerprint from the dry run>]"""
 import json, os, sys
 REC, OUT = sys.argv[1:3]; FP = sys.argv[3] if len(sys.argv) > 3 else None
 BEFORE = 'a9a68b896acb5ec86d853b14ce1cb0ba'
@@ -19,7 +19,7 @@ rest = f"(select md5(string_agg(case when bundle_name in (select n from _v) then
 def sql(undo, end):
     vals = ',\n'.join(f"('{f}','{stamp[f]}')" for f in folders)
     new = f"{q(OLDN)}||{q(A)}||v.s||'/files/export-format/bundles/'||v.n||{q(Z)}"; a, b = (new, q(OLDN)) if undo else (q(OLDN), new)
-    start = f"if {notes} <> '{FP}' then raise exception 'the notes are not the ones file 45 wrote'; end if;" if undo else ''
+    start = f"if {notes} <> '{FP}' then raise exception 'the notes are not the ones file 46 wrote'; end if;" if undo else ''
     return f"""begin;
 create temp table _v(n,s) on commit drop as values
 {vals};
@@ -33,6 +33,6 @@ do $$ declare k int; begin
 """ + (f"  if {notes} <> '{end}' then raise exception 'the notes are not the intended ones'; end if;\n" if end else '') + "end $$;\n" \
         + ('commit;\n' if end or undo else f"select count(*) n, count(*) filter (where status='current') cur, {fpx} fp, {notes} notes_fp, (select read_back_note from {T} where bundle_name='wa-housing-2026-12-v8') wa from {T} where {H};\nrollback;\n")
 w = lambda f, s: open(os.path.join(OUT, f), 'w', encoding='utf-8').write(s)
-w('dryrun-45-housing-pages.sql', sql(False, None))
-if FP: w('45-housing-pages-rows.sql', sql(False, FP)); w('UNDO-45-housing-pages-rows.sql', sql(True, None))
+w('dryrun-46-housing-pages.sql', sql(False, None))
+if FP: w('46-housing-pages-rows.sql', sql(False, FP)); w('UNDO-46-housing-pages-rows.sql', sql(True, None))
 print(len(folders), 'rows', {s: sum(v == s for v in stamp.values()) for s in sorted(set(stamp.values()))}, folders[19], folders[39], folders[40])
