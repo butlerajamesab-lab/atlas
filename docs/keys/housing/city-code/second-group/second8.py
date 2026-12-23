@@ -17,7 +17,7 @@ A=lambda k,r:{'cle':lambda:(r['ADDRESS'].split(',')[0],zipof(r['ADDRESS']),r['LO
 G=json.load(open('raw/hud_geo.json'))
 def km(a,b,c,d):
     p=math.radians; h=math.sin(p(c-a)/2)**2+math.cos(p(a))*math.cos(p(c))*math.sin(p(d-b)/2)**2; return 12742*math.asin(math.sqrt(h))
-for k in sys.argv[1:]:
+for k in sys.argv[1:] or ['cle','col','det','pit','lou','stl','ind']:
     need=collections.defaultdict(list); O=json.load(open(f'out_{k}.json'))['result']
     for lay,n in(('MULTIFAMILY_PROPERTIES_ASSISTED','assisted'),('Public_Housing_Buildings','public housing')):
         for r in G[f'{k}|{lay}']:
