@@ -46,9 +46,8 @@ for ST in K['city_code_v0_10']['members_built_on_v0_11']:
         '- No city file prints a HUD property number. A tie needs the same street address and two map points within 250 metres, and is labeled "address and map location match, not an official ID" '
         '(Alexander, 2026-12-22: "Public, with a label"). A match on the address alone is in the admin edition only.',
         "- An address with no city record is not shown to be free of violations: HUD gives one address for a property that can have many buildings.",
-        '- "not known" means the city\'s file does not say which records are violations or, for Indianapolis, prints no map point to check a match with.",
+        '- "not known" means the city\'s file does not say which records are violations or, for Indianapolis, prints no map point to check a match with.',
         *[f'- {x}' for c, x in LIMITS.items() if c in L['cities']],
-        "',
         "- One city's numbers can't be set against another's. Nothing here says who was responsible for a record.",
         '- Left out on purpose: apartments, inspectors\' and complainants\' words, contact addresses, and the present parcel owner. Tenants and people who complained are never named.', '', '## What is here', '',
         '- bundle.zip: every sealed file, byte for byte. export_meta.json holds the seal.', f'- {ST}-housing-readable-DRAFT-{V}-public.pdf and -admin.pdf.',
