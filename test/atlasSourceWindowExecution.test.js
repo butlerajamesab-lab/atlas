@@ -211,9 +211,39 @@ test('Resumable CourtListener stops cleanly on the hourly cap and keeps what it 
   assert.equal(result.resume_position.stopped_by, 'hourly_cap');
 });
 
-test('Resumable CourtListener does not move the cursor when storing fails', async () => {
+test('Resumable CourtListener does not move the cursor when storing fails, but counts the requests', async () => {
   const store = memoryStore();
-  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 2, pauseMs: 0,
+  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 2, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
     fetchPage: async () => page(1, more(1)), postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
-  assert.equal(store.saved.length, 0);
+  assert.equal(store.row.next_url, null);
+  assert.equal(store.row.window_since, '2026-12-21');
+  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  assert.equal(store.row.requests_this_hour, 2);
+});
+
+test('Resumable CourtListener keeps an unread window when its first request hits the hourly cap', async () => {
+  const store = memoryStore();
+  const cap = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Rate limit exceeded: 50/hour.');
+  const held = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { throw cap; }, postSignals: async () => { throw new Error('must not post'); } });
+  assert.equal(held.accepted, false);
+  assert.equal(store.row.next_url, null);
+  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  const calls = [];
+  await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
+    postSignals: async () => { throw new Error('must not post'); } });
+  assert.deepEqual(calls, [[null, '2026-12-21']]);
+});
+
+test('Resumable CourtListener keeps the cursor on a partial receipt', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(3),
+    hour_started_at: '2026-12-23T06:00:00.000Z', requests_this_hour: 40, pages_read: 3, records_read: 3 });
+  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 2, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
+    fetchPage: async (_j, _t, nextUrl) => page(7, nextUrl === more(3) ? more(4) : more(5)),
+    postSignals: async () => ({ accepted: true, status: 'partial', ingested_count: 1, records_failed: 1 }) });
+  assert.equal(result.status, 'partial');
+  assert.equal(store.row.next_url, more(3));
+  assert.equal(store.row.pages_read, 3);
+  assert.equal(store.row.requests_this_hour, 2);
 });

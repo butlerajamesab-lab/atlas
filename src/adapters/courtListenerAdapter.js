@@ -273,7 +273,26 @@ export async function runResumableCourtListener({
     if (pages < budget && pauseMs > 0) await sleep(pauseMs);
   }
   if (!stoppedBy) stoppedBy = 'hourly_budget';
-  const row = {
+  // Position to keep when nothing may move forward: the requests spent this
+  // hour are still counted, but the window and cursor stay where they were.
+  // An unstarted window keeps its intended lower bound (window_started_at is
+  // set to it), so a run throttled on its first request skips no days.
+  const keepPosition = () => ({
+    window_since: prior ? prior.window_since : windowSince,
+    window_started_at: prior ? prior.window_started_at : `${windowSince}T00:00:00.000Z`,
+    next_url: prior ? (prior.next_url ?? null) : null,
+    hour_started_at: hourStartedAt,
+    requests_this_hour: used,
+    pages_read: prior ? Number(prior.pages_read || 0) : 0,
+    records_read: prior ? Number(prior.records_read || 0) : 0,
+    stopped_by: stoppedBy,
+  });
+  if (pages === 0) {
+    const row = keepPosition();
+    await resumeStore.save(streamId, row);
+    return { ...heldSourceWindow('court_listener', 0, 'hourly_request_budget_spent'), resume_position: row };
+  }
+  const advanced = {
     window_since: windowSince,
     window_started_at: windowStartedAt,
     next_url: stoppedBy === 'window_complete' ? null : nextUrl,
@@ -283,13 +302,18 @@ export async function runResumableCourtListener({
     records_read: (continuing ? Number(prior.records_read || 0) : 0) + all.length,
     stopped_by: stoppedBy,
   };
-  // Store what was read before saving the position: if posting fails the
-  // saved cursor does not move past unstored opinions.
-  const result = all.length
-    ? await ingestCourtListenerSignals({ opinions: all, jurisdiction, signalType, apiBaseUrl, postSignals })
-    : (stoppedBy === 'hourly_cap'
-      ? heldSourceWindow('court_listener', 0, 'hourly_request_budget_spent')
-      : { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0 });
+  // Store what was read before saving the position. The cursor moves only on
+  // a complete receipt; a partial or failed write leaves it where it was.
+  let result;
+  try {
+    result = all.length
+      ? await ingestCourtListenerSignals({ opinions: all, jurisdiction, signalType, apiBaseUrl, postSignals })
+      : { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0 };
+  } catch (e) {
+    await resumeStore.save(streamId, keepPosition());
+    throw e;
+  }
+  const row = evaluateAdapterCliReceipt(result).ok ? advanced : keepPosition();
   await resumeStore.save(streamId, row);
   return { ...result, resume_position: row };
 }
