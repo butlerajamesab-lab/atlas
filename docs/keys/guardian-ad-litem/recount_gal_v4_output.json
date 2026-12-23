@@ -1,0 +1,1294 @@
+{
+ "checks": {
+  "T04_letters_run_a_to_j": true,
+  "T05_GALR_7_letters_run_a_to_j": true,
+  "T06_receipt_matches_files": true,
+  "T08_second_read_nothing_missing": true,
+  "T09_every_row_has_a_phone_in_both_reads": true,
+  "T09_every_row_has_an_email_in_the_saved_reading": true,
+  "T09_menu_agrees_with_page_structure": true,
+  "T09_page_structure_read_agrees_with_saved_reading": true,
+  "T11_page_structure_agrees_with_saved_reading": true,
+  "T11_word_counts_agree_with_second_read": true,
+  "T12_T13_fingerprints_equal_the_first_read": true,
+  "T12_T13_receipt_matches_files": true,
+  "T12_grievance_rules_run_7_1_to_7_7_in_order": true,
+  "T12_printed_page_numbers_equal_pdf_pages": true,
+  "T12_rule_outcomes_equal_web_summary_outcomes": true,
+  "T12_web_summary_and_rule_share_the_pending_case_sentences": true,
+  "T13_policies_run_9_00_to_9_07_in_order": true,
+  "T13_printed_page_numbers_run_1_to_14": true,
+  "T14_no_new_input_files": true,
+  "T14_other_quoted_sentences_found": true,
+  "T16_machine_reading_has_one_part_per_page": true,
+  "T17_quoted_sentences_found": true,
+  "no_email_address_in_the_recount_values": true,
+  "whatcom_readings_match_receipt": true
+ },
+ "inputs": {
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.100.htm": {
+   "bytes": 17932,
+   "sha256": "198d78b16c300480d18d6e2a1308d0b5ad5739427225dc955af21e3322fb99a0"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.102.htm": {
+   "bytes": 4450,
+   "sha256": "a01c288246aadb16a0c16726a250e74d185f8728c61cad7548b55117cd5be22b"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.105.htm": {
+   "bytes": 6935,
+   "sha256": "c8846267dcc49799b4f5499ef9e057e9c124a54e90ebd96099f56a43982f0264"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.107.htm": {
+   "bytes": 1716,
+   "sha256": "3c50a6743947ee3829bba9af1ef805d1fcdaf07d5e09333d3604a55add4d964b"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_13.34.108.htm": {
+   "bytes": 1352,
+   "sha256": "0bdac91fc5d84b48244dbc2d6b71bb866096a7017cf6232c6f85b55e3a08171d"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_2.56.030.htm": {
+   "bytes": 17411,
+   "sha256": "99a248acb89512f057e000c6fef22d75cabe96c98885d2e5fb817e109d0a7ff3"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_26.12.175.htm": {
+   "bytes": 10598,
+   "sha256": "a8e7287f111bd95fd6ffbc2619a51e996fe7a964c191ecd4670c76bb1987b07d"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_26.12.177.htm": {
+   "bytes": 6233,
+   "sha256": "d2f96a744eaa535156c499ce829d805ff5bdad733c13378543f79dbf7d89ba59"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/law/rcw/RCW_26.12.183.htm": {
+   "bytes": 1612,
+   "sha256": "b7a59ef8a601189a0687d135dda9b5d5b312aec8f235f1be063644fd04c8bb10"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/rules/GALR_1.pdf": {
+   "bytes": 111703,
+   "sha256": "6d55be63056cdf656f0827dc7041ebc9c440311ca1bf48c3c3857082c8e2797c"
+  },
+  "foster-care-lane/wa-courts-2026-12-v1/inputs/rules/GALR_7.pdf": {
+   "bytes": 90688,
+   "sha256": "263b306c544a8780c7c2754032bbe38d696a0dfae75ed111576babfe9fec2887"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/RECEIPT-read-in-browser.tsv": {
+   "bytes": 4342,
+   "sha256": "d87eb43351e661d4129ef1ea824b84a71d49a684f2e0a7d74cbaf9e31941975d"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/4432_Title-26-GAL-Registry-Family-Law.txt": {
+   "bytes": 1509,
+   "sha256": "792881e365fdd7c4ecb5a9fd35e37a200143135c4ff36504571d8553d3cfd15a"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/455_Guardian-Ad-Litem-GAL.txt": {
+   "bytes": 3699,
+   "sha256": "a9db0e0bfcab7dfe6e68ff6ccebd44c9066694da6b3a91d8bf85b1dfecff5309"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/456_GAL-Training.txt": {
+   "bytes": 1243,
+   "sha256": "1185a9345f26ee8c295adbf4fb399ef9e024bade25f390c60e8c477d59646e94"
+  },
+  "foster-care-lane/wa-whatcom-2026-12-v1/read-in-browser/460_Complaint-Procedure.txt": {
+   "bytes": 4544,
+   "sha256": "2450e766e4d6d7bee882af35cd3df3be4076d7eb37a95ebf163d59c604c9a842"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/RECEIPT.tsv": {
+   "bytes": 1594,
+   "sha256": "117f1d8840909073d2969437ae9e64f998021c4e0fc8e02fbe68198319102702"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_home.html": {
+   "bytes": 12460,
+   "sha256": "fc27aa274124a58ebb3a7818d0ab230379a0fc18de57249668de28443b9d00e2"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_2621.html": {
+   "bytes": 12308,
+   "sha256": "163622830b10204b8f539377740a9ac07200f1766c6f3a63aeb2b6aa9dfbf694"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_2622.html": {
+   "bytes": 15575,
+   "sha256": "40d5cfbb926080a6281ca4a9593945c7e17b6cf5ff970d17ce62e2dc61b9d1fb"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_314.html": {
+   "bytes": 14850,
+   "sha256": "e9d0beb1eccb4648a356f73eac27a4e325f9b72ecec30f6801f0b47687101efe"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_316.html": {
+   "bytes": 14763,
+   "sha256": "4871d9d8e4b5c1b67a83d57006e7d9e040689cbfdd2c40ec2c8b1f5949627a84"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_317.html": {
+   "bytes": 15114,
+   "sha256": "5ec008b83415116b5fb0f26415bfff6421a6f6c66db1d155090f297935555ea6"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/inputs/aoc-gal-program/aoc_gal_program_item_319.html": {
+   "bytes": 13147,
+   "sha256": "0e2674e724d287b015cd635395ab3acce90d3d94defdcc838644a5538b5029b2"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-documents/RECEIPT.tsv": {
+   "bytes": 823,
+   "sha256": "b2dcaf986f838af5c637f58e40059484c3c53cacff4f6192f88a9382bedad970"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-documents/whatcom_33851_GAL-POLICY.pdf": {
+   "bytes": 190168,
+   "sha256": "3740ba18eb97a34b69dd09a7bbf04d6a3d4cbfa1bc2b6f43f99292c0c8fbd5d0"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-documents/whatcom_87342_Local-Court-Rules-Effective-Sept-1-2025.pdf": {
+   "bytes": 783220,
+   "sha256": "bfe4f15bb4ac69cb4de21842adc485a4bea6391a0003091247d89833f02868b0"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/second-read-2026-12-23.json": {
+   "bytes": 3496,
+   "sha256": "e28f8c80dee21b4219e329d576da0c996b8a70755621b11d69e4634ad76c4b33"
+  },
+  "guardian-ad-litem-lane/wa-2026-12-v1/whatcom-second-read/structure-read-2026-12-23.json": {
+   "bytes": 2540,
+   "sha256": "6f2ad840be6604ef526dbeeafd493e58ae84b43ef96fb336b8c9c42ddde4f640"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/derived/ocr/OCR_LCR_Asotin_Garfield_Columbia_SUP.txt": {
+   "bytes": 69740,
+   "sha256": "be06d0fb5e90522325b0cc07de82c2b7d6e8bf686d2d84848c5f517dd96ccd9a"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/derived/ocr/OCR_LCR_Chelan_SUP.txt": {
+   "bytes": 116663,
+   "sha256": "998c80eeaa779b4c87378b36bfe6a8344efbebf9cacdaa94bb9695cb1fa29900"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/derived/ocr/OCR_LCR_Kittitas_SUP.txt": {
+   "bytes": 53871,
+   "sha256": "2af732ae8db08876d45a0ae72cd886b6421c512a52542c471d44672fad500614"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/derived/ocr/OCR_LCR_Klickitat_Skamania_SUP.txt": {
+   "bytes": 103117,
+   "sha256": "8f017543b7ce2e09e0bd1848b72239301027a029bff9b34a0a7eb5e6f1952281"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Adams_SUP.pdf": {
+   "bytes": 301406,
+   "sha256": "cafc1c72560617df413bac049c09997917a5b071b92fefe45ec6c324208dd2e7"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Asotin_Garfield_Columbia_SUP.pdf": {
+   "bytes": 15650109,
+   "sha256": "8c42766eda2362594d6b39a7647ed243d1bac1c91a2cb858868a41d095b28e77"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Chelan_SUP.pdf": {
+   "bytes": 3006541,
+   "sha256": "94defca5345edadf8bace204ecaf6fa234ffbb359189ee4b7cccd0adbb1ce2a5"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Clallam_SUP.pdf": {
+   "bytes": 581786,
+   "sha256": "0a2c6b6dd163656446686f0204925cd60eb6a730c5f08a67a88d2b0f857c8aff"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Clark_SUP.pdf": {
+   "bytes": 763967,
+   "sha256": "1e6fe3dd4517e7c17232721d2708aa7f5f2599bc12afbcc1a2e2ca0c22d94146"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Cowlitz_SUP.pdf": {
+   "bytes": 391482,
+   "sha256": "73b0002370340571e095ed9e1e4c0ab63041b5450293df54df80b207d29a9ad2"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Douglas_SUP.pdf": {
+   "bytes": 112984,
+   "sha256": "ef1e487359275b86f58ffad69e5ef728d80b8b85dd8379273947dbe72309d603"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Ferry_Pend_Oreille_Stevens_SUP.pdf": {
+   "bytes": 416905,
+   "sha256": "d30066a3a0e2dff0d6c22c8d8ebba2703baaab581787f94c34cb9bec5ff461cb"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Grant_SUP.pdf": {
+   "bytes": 637462,
+   "sha256": "d0966877abc278564ab2e1546e92ed9436d8fd387a4a2870d004a97a1031f77d"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Grays_Harbor_SUP.pdf": {
+   "bytes": 640185,
+   "sha256": "480cbd037ed94a930e085622e0b9ef3ab3534eb65683077534c8f122cc5166e2"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Island_SUP.pdf": {
+   "bytes": 837589,
+   "sha256": "6a452bc523dee7d9f117a1cb85c8d80d984ee52c931133eaf78815056bdbb319"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Jefferson_SUP.pdf": {
+   "bytes": 1616913,
+   "sha256": "8f7319317c36b36bb465ac8ddf24521cf8ef134ad537fd9075e00d74adf2721d"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_King_SUP.pdf": {
+   "bytes": 1125521,
+   "sha256": "f73561c06efd7906f041374da4fc3b19e39444ad048cbac89a2ad8313579290e"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_King_SUP_ER01.pdf": {
+   "bytes": 196719,
+   "sha256": "caab5904bb83e8d57a0de9aaf56d475d060aa16dd246882c7dbe9a71b9e7b16b"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_King_SUP_ER02.pdf": {
+   "bytes": 176991,
+   "sha256": "f0adaea8972a4789da8938a011733a44ca36e0dfd6c93f868e8834805f82c177"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Kitsap_SUP.pdf": {
+   "bytes": 1513691,
+   "sha256": "a66cc2cff4074005c3022dda96a7061b38e90cc3c9b7fab887e1cd256b759d7a"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Kittitas_SUP.pdf": {
+   "bytes": 463233,
+   "sha256": "9b2e860ad6cad074a910ddc2e60d8bd3e61500997263bcd34e3e39f38b729baf"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Klickitat_Skamania_SUP.pdf": {
+   "bytes": 1601967,
+   "sha256": "db237dd9aaf4a42660259a4505f7f690b23a5989316106a4315e36d2b2fa0677"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Lincoln_SUP.pdf": {
+   "bytes": 353241,
+   "sha256": "fca3fb6c7fdafcf61146f6a34bcb469bd52d4ae10601843b73b9d817d5fa9527"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Mason_SUP.pdf": {
+   "bytes": 960156,
+   "sha256": "d6b024ffc572a3470c95d6a116583fcf5517a2fe0a65b32c4fbe1468ff30b0c7"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Okanogan_SUP.pdf": {
+   "bytes": 1426570,
+   "sha256": "016011cc72bf2153f50c742039b999674af613e615e39de64e3bf6561b7e3dcd"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Pacific_Wahkiakum_SUP.pdf": {
+   "bytes": 748437,
+   "sha256": "9a316944ed0462e370efe9c0abc1fc43ad6995feb02841ee8a46abdc01d92de2"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Pierce_SUP.pdf": {
+   "bytes": 989282,
+   "sha256": "48a7de35581e0bc5c781b0f42814422b28d7450fcbffea00dab5f5c7c78e936a"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_San_Juan_SUP.pdf": {
+   "bytes": 2545677,
+   "sha256": "492ba65dc7055caa492aa2d3f15739c81e70e792d0b34f9ec7112ad8a80c1fa8"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Skagit_SUP.pdf": {
+   "bytes": 654680,
+   "sha256": "815520f6034206327bbe7694830c1bf09c1a8154a21d4cb394ca18e1b48e28cf"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Snohomish_SUP.pdf": {
+   "bytes": 909833,
+   "sha256": "b5e3d8bef91a44c538435fd1cd7b61e54d6146650882c034b1a558c03bcaf418"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Walla_Walla_SUP.pdf": {
+   "bytes": 520839,
+   "sha256": "35cfce6125b929194d4080938c68fcf1b0106dd4ebe6f8fda1661f3b22dc680a"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/LCR_Yakima_SUP.pdf": {
+   "bytes": 740654,
+   "sha256": "c4b55ac140399ac4eba4fc89dca4ffcae5fc6829c7971b65a3fd2f1184edd898"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/localsupbycrt.html": {
+   "bytes": 20901,
+   "sha256": "d9cff1239133e8b7757296191e7290f017a56a95d32028b51508c537016de265"
+  },
+  "guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/localsupbycrt_king.html": {
+   "bytes": 13194,
+   "sha256": "9ddd8fec5bd269b043fe7599d74cf875b5977d28be2d118b0ca95a609c8e1dd7"
+  }
+ },
+ "recount": "gal_key_recount_v4",
+ "values": {
+  "T01_two_case_types": {
+   "dependency_RCW_13.34.100": {
+    "may_appoint_a_guardian_ad_litem": 0,
+    "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 1,
+    "requirement_may_be_deemed_satisfied_by_an_independent_attorney": 1,
+    "shall_appoint_a_guardian_ad_litem": 1,
+    "shall_immediately_appoint_the_person_recommended_by_the_program": 1,
+    "unless_good_cause": 1
+   },
+   "family_law_RCW_26.12.175": {
+    "may_appoint_a_guardian_ad_litem": 2,
+    "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": 0,
+    "requirement_may_be_deemed_satisfied_by_an_independent_attorney": 0,
+    "shall_appoint_a_guardian_ad_litem": 0,
+    "shall_immediately_appoint_the_person_recommended_by_the_program": 1,
+    "unless_good_cause": 0
+   }
+  },
+  "T02_registry_rule": {
+   "dependency_RCW_13.34.102": {
+    "child_support_subregistry": false,
+    "judicial_days_to_move_for_substitution": 3,
+    "judicial_days_to_strike": 3,
+    "list_of_three_given_with_background_record_and_hourly_rate": true,
+    "list_of_three_over_100000_population": true,
+    "removal_wording": "misrepresents his or her qualifications pursuant to a grievance procedure established by the court",
+    "rotation_does_not_apply_to_casa_programs": true,
+    "rotational_registry_system": true,
+    "shall_remove_for_misrepresented_qualifications": true,
+    "substitution_grounds": [
+     "lacks the necessary expertise for the proceeding",
+     "charges an hourly rate higher than what is reasonable for the particular proceeding",
+     "has a conflict of interest"
+    ]
+   },
+   "family_law_RCW_26.12.177": {
+    "child_support_subregistry": true,
+    "judicial_days_to_move_for_substitution": 3,
+    "judicial_days_to_strike": 3,
+    "list_of_three_given_with_background_record_and_hourly_rate": true,
+    "list_of_three_over_100000_population": true,
+    "removal_wording": "has been found to have misrepresented his or her qualifications",
+    "rotation_does_not_apply_to_casa_programs": true,
+    "rotational_registry_system": true,
+    "shall_remove_for_misrepresented_qualifications": true,
+    "substitution_grounds": [
+     "is inappropriate or unqualified",
+     "charges an hourly rate higher than what is reasonable for the particular proceeding",
+     "has a conflict of interest"
+    ]
+   }
+  },
+  "T03_who_pays": {
+   "court_sets_hourly_rate_and_maximum": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   },
+   "covers_an_investigator": {
+    "RCW_13.34.108": false,
+    "RCW_26.12.183": true
+   },
+   "dependency_sections_read": [
+    "RCW_13.34.100",
+    "RCW_13.34.102",
+    "RCW_13.34.105",
+    "RCW_13.34.107",
+    "RCW_13.34.108"
+   ],
+   "dependency_word_counts": {
+    "ability to pay": 0,
+    "county shall bear": 0,
+    "indigent": 0,
+    "shall pay": 0
+   },
+   "except_as_provided_by_local_court_rule": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   },
+   "family_law_RCW_26.12.175": {
+    "county_if_both_parents_indigent": true,
+    "court_may_order_either_or_both_parents": true,
+    "monthly_itemized_accounting": true,
+    "parents_according_to_ability_to_pay": true,
+    "subject_to_appropriation": true,
+    "word_only_in_subsection_1_d": 0,
+    "words_local_court_rule_in_the_section": 0
+   },
+   "maximum_is_the_amount_chargeable_without_additional_court_review_and_approval": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   },
+   "opens_with_an_exception_for_the_subregistry": {
+    "RCW_13.34.108": false,
+    "RCW_26.12.183": true
+   },
+   "rates_set_in_the_order_of_appointment_or_earliest_date_and_before_billing": {
+    "RCW_13.34.108": true,
+    "RCW_26.12.183": true
+   }
+  },
+  "T04_background_record": {
+   "guardian_outside_a_program_provides_the_record_to_the_court": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "home_address_and_home_telephone_left_out": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "item_g_court_and_cause_number_of_a_removal_for_cause": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "lettered_items": {
+    "RCW_13.34.100": 10,
+    "RCW_26.12.175": 10
+   },
+   "must_list_number_of_appointments_and_counties": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "program_shall_maintain_the_record": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "volunteer_may_use_maiden_name_or_pseudonym": {
+    "RCW_13.34.100": true,
+    "RCW_26.12.175": true
+   },
+   "words_for_an_official_number": {
+    "RCW_13.34.100": {
+     "bar number": 0,
+     "cause number": 1,
+     "identification number": 0,
+     "license": 0
+    },
+    "RCW_26.12.175": {
+     "bar number": 0,
+     "cause number": 1,
+     "identification number": 0,
+     "license": 0
+    }
+   }
+  },
+  "T05_statewide_grievance_rule": {
+   "GALR_1_also_reaches_RCW_4.08.050_and_4.08.060": true,
+   "GALR_1_amended_effective": "December 10, 2024",
+   "GALR_1_defines_registry": true,
+   "GALR_1_leaves_out_SPR_98.16W_and_chapter_11.96A": true,
+   "GALR_1_titles_covered": [
+    11,
+    13,
+    26
+   ],
+   "GALR_7_accommodates_volunteer_program_grievance_procedures": true,
+   "GALR_7_amended_effective": "December 10, 2024",
+   "GALR_7_confidential_until_merit_found": true,
+   "GALR_7_fair_treatment_appearance_of_fairness_and_conflict": true,
+   "GALR_7_forwarded_not_less_than": "biannually",
+   "GALR_7_guardian_may_respond_to_the_complaint": true,
+   "GALR_7_lettered_minimums": 10,
+   "GALR_7_limit_days_case_concluded": 60,
+   "GALR_7_limit_days_case_pending": 25,
+   "GALR_7_record_includes_sanctions_issued": true,
+   "GALR_7_record_kept_for_courts_own_reference": true,
+   "GALR_7_removal_notice_to_state_courts_office": true,
+   "GALR_7_separate_procedures_pending_and_concluded": true,
+   "GALR_7_word_public": 0,
+   "statute_note_2000_c_124_s_16_each_superior_court_shall_adopt_grievance_rules": true
+  },
+  "T06_state_courts_office_pages": {
+   "application_to_each_superior_court": true,
+   "each_superior_court_has_a_grievance_procedure": true,
+   "each_superior_court_maintains_a_registry": true,
+   "grievance_procedures_vary_by_county": true,
+   "larger_courts_linked": [
+    "King",
+    "Pierce",
+    "Snohomish",
+    "Spokane",
+    "Thurston"
+   ],
+   "pages_pinned": 7,
+   "training_does_not_place_a_name_on_a_registry": true,
+   "volunteer_program_pointed_to": "washingtonstatecasa.org",
+   "words_statewide_registry_or_statewide_list": 0
+  },
+  "T07_training": {
+   "curriculum_shall_be_made_available_date": "July 1, 2008",
+   "curriculum_shall_be_made_available_to_judges_court_personnel_and_guardians": true,
+   "family_law_additional_training_when_it_is_available": true,
+   "state_page_names_trainers": {
+    "King County Bar Association": true,
+    "Kitsap Legal Aid Services": true
+   },
+   "state_page_title_11_model_training_by_dshs": true,
+   "statute_RCW_2.56.030_15_statewide_curriculum": true,
+   "statute_names_titles": "Title 13 or 26 RCW",
+   "training_required_prior_to_appointment": {
+    "RCW_13.34.102": true,
+    "RCW_26.12.177": true
+   },
+   "volunteers_may_use_alternative_training_approved_by_state_courts_office": {
+    "RCW_13.34.102": true,
+    "RCW_26.12.177": true
+   },
+   "whatcom_page_says_state_does_not_provide_training": true
+  },
+  "T08_whatcom_pages": {
+   "documents_bytes_together": 1702369,
+   "documents_fingerprinted_not_read": 7,
+   "pages_read": 4,
+   "second_read_pages_with_same_bytes_as_first": 4,
+   "second_read_pages_with_same_sha256_as_first": 2,
+   "second_read_sentences_asked": 24,
+   "second_read_sentences_found": 24
+  },
+  "T09_whatcom_family_law_registry": {
+   "columns": [
+    "Name",
+    "Phone",
+    "Email",
+    "GAL Since",
+    "Education",
+    "Private Retainer Amount",
+    "Private Hourly Rate",
+    "Other Information"
+   ],
+   "columns_holding_an_official_number": 0,
+   "education": {
+    "BA": 2,
+    "BS": 1,
+    "JD": 5
+   },
+   "marked_inactive": 2,
+   "marked_mentor": 2,
+   "other_registries_named_in_the_page_menu": [
+    "Minor Settlement (SPR 98.16W)",
+    "Adoption Home Study",
+    "Title 11 Court Visitor- Adult Guardianship",
+    "Title 11 Court Visitor- Minor Guardianship",
+    "Title 11 GAL- Minor Guardianship"
+   ],
+   "page_marked_updated": "11/13/26",
+   "people_listed": 8,
+   "posted_hourly_dollars_sorted": [
+    150,
+    150,
+    175,
+    185,
+    225,
+    225,
+    225,
+    300
+   ],
+   "posted_hourly_max": 300,
+   "posted_hourly_min": 150,
+   "posted_retainer_dollars_sorted": [
+    2000,
+    3000,
+    4000,
+    4500,
+    4500,
+    5000,
+    5000,
+    6000
+   ],
+   "posted_retainer_max": 6000,
+   "posted_retainer_min": 2000
+  },
+  "T10_whatcom_appointment_and_fees": {
+   "county_pays_only_if_indigent_and_presumption_rebutted": true,
+   "dependency_preference_for_volunteers": true,
+   "dependency_rotational_and_caseload_through_juvenile_court": true,
+   "family_law_from_registry": true,
+   "named_guardian_may_decline": true,
+   "parties_may_stipulate": true,
+   "parties_pay_equal_share_presumed": true,
+   "privately_represented_presumed_able_to_pay": true,
+   "strike_list_of_next": 3
+  },
+  "T11_whatcom_complaint_procedure": {
+   "choices_the_committee_has_on_review": 3,
+   "complainant_and_guardian_notified_in_writing": true,
+   "goes_to_the_courts_own_advisory_committee": true,
+   "guardian_response_business_days": 10,
+   "main_block_words": {
+    "anonym": 0,
+    "appeal": 0,
+    "public": 0,
+    "sixty": 0,
+    "twentyfive": 0
+   },
+   "may_forward_to_assigned_judicial_officer_if_case_ongoing": true,
+   "merit_grounds_listed": 8,
+   "months_after_discharge": 6,
+   "must_bear_signature_name_and_address": true,
+   "outcomes_listed": 4,
+   "pending_case_complaint_declined": true,
+   "saved_reading_main_block_words": {
+    "casa": 0,
+    "conflict": 0,
+    "fairness": 0,
+    "record": 0,
+    "response": 6,
+    "sanction": 0,
+    "volunteer": 0
+   },
+   "trial_judge_remains_uninformed": true
+  },
+  "T12_whatcom_local_rules": {
+   "WCGAL_7.2_months_after_discharge": 6,
+   "WCGAL_7.2_must_bear_signature_name_and_address": true,
+   "WCGAL_7.3_bracket": "[Effective 9/1/00; Revised 9/1/19, 9/1/25]",
+   "WCGAL_7.3_choices_on_review": 3,
+   "WCGAL_7.3_guardian_response_business_days": 10,
+   "WCGAL_7.3_may_forward_to_assigned_judicial_officer_if_case_ongoing": true,
+   "WCGAL_7.3_merit_grounds_listed": 8,
+   "WCGAL_7.3_pending_case_complaint_declined": true,
+   "WCGAL_7.3_trial_judge_remains_uninformed": true,
+   "WCGAL_7.4_complainant_and_guardian_notified_in_writing": true,
+   "WCGAL_7.4_outcomes_listed": 4,
+   "WCGAL_7.4_recommendation_goes_to_the_presiding_judge": true,
+   "WCGAL_7.5_confidential_unless_committee_finds_merit": true,
+   "WCGAL_7.5_no_merit_records_not_disclosed_except_by_court_order": true,
+   "WCGAL_7.6_bracket": "[Effective 9/1/00]",
+   "WCGAL_7.6_days_if_case_concluded": 60,
+   "WCGAL_7.6_days_if_case_pending": 25,
+   "WCGAL_7.7_incoming_removal_notice_goes_to_presiding_judge": true,
+   "WCGAL_7.7_removal_notice_to_state_courts_office": true,
+   "WCJuCR_2.4_bracket": "[Effective 9/1/24]",
+   "WCJuCR_2.4_casa_program_managed_by_judicial_GR_29_employees": true,
+   "WCJuCR_2.4_court_does_not_have_a_guardian_ad_litem_program_as_defined": true,
+   "WCJuCR_2.4_definition_cited": "RCW 13.34.030 (13)",
+   "WCJuCR_2.4_first_seeks_a_volunteer_from_the_courts_casa_program": true,
+   "WCJuCR_2.4_otherwise_a_suitable_person_who_may_be_a_judicial_employee": true,
+   "WCSPR_94.01_appointed_from_registry_under_RCW_26.12.175": true,
+   "WCSPR_94.01_bracket": "[Effective 9/1/24]",
+   "WCSPR_94.01_each_party_may_strike": 1,
+   "WCSPR_94.01_enforced_by_contempt": true,
+   "WCSPR_94.01_monthly_itemized_accounting": true,
+   "WCSPR_94.01_parties_encouraged_to_stipulate": true,
+   "WCSPR_94.01_payment_due_days_after_billing": 15,
+   "WCSPR_94.01_registry_list_on_the_courts_website": true,
+   "WCSPR_94.01_strike_list_of_next": 3,
+   "WCSPR_94.01_words_jail_time": 1,
+   "county_web_summary_saved_reading_words": {
+    "Administrative Office of the Courts": 0,
+    "court order": 0,
+    "deemed confidential": 0
+   },
+   "effective": "September 1, 2025",
+   "grievance_rule_brackets": {
+    "WCGAL 7.1": "[Effective 9/1/00; Revised 9/1/19]",
+    "WCGAL 7.2": "[Effective 9/1/00; Revised 9/1/19]",
+    "WCGAL 7.3": "[Effective 9/1/00; Revised 9/1/19, 9/1/25]",
+    "WCGAL 7.4": "[Effective 9/1/00]",
+    "WCGAL 7.5": "[Effective 9/1/00]",
+    "WCGAL 7.6": "[Effective 9/1/00]",
+    "WCGAL 7.7": "[Effective 9/1/00]"
+   },
+   "grievance_rules": [
+    "WCGAL 7.1",
+    "WCGAL 7.2",
+    "WCGAL 7.3",
+    "WCGAL 7.4",
+    "WCGAL 7.5",
+    "WCGAL 7.6",
+    "WCGAL 7.7"
+   ],
+   "grievance_section_words": {
+    "appeal": 0,
+    "casa": 0,
+    "conflict": 0,
+    "fairness": 0,
+    "public": 0,
+    "record": 1,
+    "sanction": 0,
+    "volunteer": 0
+   },
+   "guardian_rules_WCGALR_rescinded": true,
+   "pages": 81,
+   "rescinded_page_points_to": [
+    "WCSPR 94.01 (a)",
+    "WCSPR 98.16 (c)",
+    "WCSPR 98.16 (d)(8)",
+    "WCJuCR 2.4"
+   ],
+   "whole_document_words": {
+    "equally share": 0,
+    "indigen": 2,
+    "presumed to be able to pay": 0
+   }
+  },
+  "T13_whatcom_guardian_ad_litem_policy": {
+   "WCO_9.00_committee_composition_items": 4,
+   "WCO_9.00_grievances_resolved_pursuant_to_local_rules": true,
+   "WCO_9.00_guardians_on_committee_at_least": 2,
+   "WCO_9.01_application_asks_license_or_professional_enrollment_number": true,
+   "WCO_9.01_application_lettered_items": 9,
+   "WCO_9.01_application_statement_of_no_criminal_history": true,
+   "WCO_9.01_cites_RCW_11.88.090": 2,
+   "WCO_9.01_mentor_completed_cases": 4,
+   "WCO_9.01_mentor_years_experience": 5,
+   "WCO_9.01_no_license_suspension_or_pending_action_within_years": 20,
+   "WCO_9.01_no_one_with_aps_cps_finding_or_criminal_conviction": true,
+   "WCO_9.01_recertification_education_hours_in_prior_12_months": "7.5",
+   "WCO_9.01_state_patrol_forms_including_fingerprinting": true,
+   "WCO_9.01_supporting_documentation_lettered_items": 8,
+   "WCO_9.02_adoption_and_minor_settlement_registries_informational_only": true,
+   "WCO_9.02_annual_update_deadline": "October 1",
+   "WCO_9.02_emergency_suspension_by_court_administrator": true,
+   "WCO_9.02_reapply_no_sooner_than_months": 24,
+   "WCO_9.02_registries_shall_not_include_volunteer_or_casa_programs": true,
+   "WCO_9.02_registry_kept_under": "RCW Chapters 26.09, 26.10, 26.26, 11.88 and SPR 98.16W",
+   "WCO_9.02_removed_or_suspended_for_cause_after_committee_review": true,
+   "WCO_9.03_court_employees_not_eligible_for_private_pay_cases": true,
+   "WCO_9.03_court_may_but_is_not_obligated_to_appoint_stipulated_person": true,
+   "WCO_9.03_title_11_strict_rotation": true,
+   "WCO_9.04_application_cv_and_certificates_available_to_parties_on_request": true,
+   "WCO_9.04_heading_A": "PUBLIC ACCESS RECORDS",
+   "WCO_9.04_separate_file_holds_complaints_and_evaluations": true,
+   "WCO_9.04_that_file_not_available_for_public_review": true,
+   "WCO_9.05_indigency_bench_may_adopt_a_fee_scale": true,
+   "WCO_9.05_no_guardian_required_to_serve_without_payment": true,
+   "WCO_9.05_order_maximum_wording": "without agreement by the parties or additional court review",
+   "WCO_9.05_private_pay_governed_by": "RCW 26.12.175(d)",
+   "WCO_9.05_retainer_replenished_when_balance_falls_to_dollars": 500,
+   "WCO_9.05_words_jail_time": 1,
+   "WCO_9.05_work_suspended_if_not_replenished_within_days": 10,
+   "WCO_9.07_access_to_sealed_court_files_within_scope": true,
+   "pages": 14,
+   "policies": [
+    "WCO 9.00",
+    "WCO 9.01",
+    "WCO 9.02",
+    "WCO 9.03",
+    "WCO 9.04",
+    "WCO 9.05",
+    "WCO 9.06",
+    "WCO 9.07"
+   ],
+   "whole_document_words": {
+    "13.34": 0,
+    "appeal": 0,
+    "dependency": 1,
+    "equal": 0,
+    "indigen": 2,
+    "presum": 0,
+    "sixty": 0,
+    "title 13": 0,
+    "twenty-five": 0
+   }
+  },
+  "T14_whatcom_second_reading_additions": {
+   "GALR_7_adopted_effective": "November 27, 2001",
+   "GALR_7_opening_by_or_against_guardians_or_court_visitors_titles_11_13_26": true,
+   "GALR_7_word_month": 0,
+   "WCGAL_7.1_administers_complaints_about_guardians_ad_litem": true,
+   "WCGAL_7.3_investigation_begins_when_notice_sent_to_committee": true,
+   "WCGAL_7.4_removal_may_apply_to_each_registry_at_discretion_of_the_committee": true,
+   "grievance_section_words": {
+    "CV": 1,
+    "court visitor": 0,
+    "made by": 0,
+    "registry": 7
+   },
+   "local_rule_WCSPR_94.01_words": {
+    "hourly": 0,
+    "maximum": 0,
+    "per hour": 0,
+    "rate": 0,
+    "retainer": 0,
+    "scale": 0
+   },
+   "local_rule_WCSPR_98.16_d_10_heading": "Appointment of Guardians ad Litem and Court Visitors",
+   "local_rule_WCSPR_98.16_d_8_heading": "Lay Guardian Training",
+   "local_rules_whole_document_words": {
+    "additional court review": 0,
+    "agreement by the parties": 0
+   },
+   "policy_WCO_9.01_registry_within_sole_discretion_of_committee_and_or_bench": true,
+   "policy_WCO_9.01_shall_not_have_been_convicted_of_a_felony": true,
+   "policy_WCO_9.02_G_last_sentence_stops_at": "after review of a complaint or",
+   "policy_first_order_form_word_maximum": 1,
+   "policy_pdf_producer": "Adobe Acrobat (64-bit) 26 Paper Capture Plug-in",
+   "policy_prints_county_shall_bear_the_cost": false,
+   "policy_retainer_order_form_word_maximum": 0,
+   "policy_total_amount_at_the_discretion_of_the_court": true,
+   "policy_word_felony": 2,
+   "statute_13.34.100_2_another_party_or_employee_shall_not_be_appointed": true,
+   "statute_13.34.100_upon_appointment_shall_provide_the_parties": true,
+   "statute_26.12.175_3_upon_appointment_shall_provide_the_parties": true,
+   "statute_who_pays_sentence_is_in_subsection": "1"
+  },
+  "T15_state_courts_site_list_of_local_rules": {
+   "counties_in_the_link_out_courts": 7,
+   "counties_named_in_the_list": 39,
+   "courts_listed_as_more_than_one_county": [
+    "Asotin/Columbia/Garfield",
+    "Benton/Franklin",
+    "Ferry/Pend Oreille/Stevens",
+    "Klickitat/Skamania",
+    "Pacific-Wahkiakum"
+   ],
+   "courts_marked_link_to_local_court": 6,
+   "courts_marked_link_to_local_court_names": [
+    "Benton/Franklin",
+    "Lewis",
+    "Spokane",
+    "Thurston",
+    "Whatcom",
+    "Whitman"
+   ],
+   "courts_with_rules_hosted_on_the_state_site": 26,
+   "king_sub_page_rules_files": 3,
+   "page_says_not_always_made_aware_of_local_changes": true,
+   "page_says_questions_go_to_the_local_court": true,
+   "spokane_link_on_the_list_ends": "2023-Local-Court-Rules---Effective-912023",
+   "superior_courts_listed": 32,
+   "whatcom_link_on_the_list_ends": "Local-Court-Rules-Effective-September-2024",
+   "whatcom_link_on_the_list_is_document_number": "87342"
+  },
+  "T16_same_tests_on_every_court_file": {
+   "Adams": {
+    "case_at_bar": 1,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 4,
+    "guardian_ad_litem": 19,
+    "judge_remains_uninformed": 0,
+    "pages": 23,
+    "then_pending_and_decline_to_review": 1,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Asotin_Garfield_Columbia": {
+    "case_at_bar": 0,
+    "court_visitor": 2,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 5,
+    "guardian_ad_litem": 7,
+    "judge_remains_uninformed": 0,
+    "pages": 34,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "machine reading of page pictures"
+   },
+   "Chelan": {
+    "case_at_bar": 1,
+    "court_visitor": 5,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 0,
+    "guardian_ad_litem": 15,
+    "judge_remains_uninformed": 0,
+    "pages": 107,
+    "then_pending_and_decline_to_review": 1,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "machine reading of page pictures"
+   },
+   "Clallam": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 23,
+    "guardian_ad_litem": 8,
+    "judge_remains_uninformed": 0,
+    "pages": 60,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Clark": {
+    "case_at_bar": 0,
+    "court_visitor": 2,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 3,
+    "guardian_ad_litem": 4,
+    "judge_remains_uninformed": 0,
+    "pages": 57,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Cowlitz": {
+    "case_at_bar": 1,
+    "court_visitor": 32,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 2,
+    "guardian_ad_litem": 50,
+    "judge_remains_uninformed": 1,
+    "pages": 91,
+    "then_pending_and_decline_to_review": 1,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Douglas": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 0,
+    "guardian_ad_litem": 18,
+    "judge_remains_uninformed": 0,
+    "pages": 18,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Ferry_Pend_Oreille_Stevens": {
+    "case_at_bar": 1,
+    "court_visitor": 23,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 7,
+    "guardian_ad_litem": 31,
+    "judge_remains_uninformed": 1,
+    "pages": 28,
+    "then_pending_and_decline_to_review": 1,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Grant": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 16,
+    "guardian_ad_litem": 6,
+    "judge_remains_uninformed": 0,
+    "pages": 52,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Grays_Harbor": {
+    "case_at_bar": 0,
+    "court_visitor": 2,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 33,
+    "guardian_ad_litem": 66,
+    "judge_remains_uninformed": 0,
+    "pages": 28,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Island": {
+    "case_at_bar": 0,
+    "court_visitor": 50,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 50,
+    "guardian_ad_litem": 91,
+    "judge_remains_uninformed": 0,
+    "pages": 74,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Jefferson": {
+    "case_at_bar": 0,
+    "court_visitor": 60,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 14,
+    "guardian_ad_litem": 129,
+    "judge_remains_uninformed": 0,
+    "pages": 71,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "King": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 13,
+    "guardian_ad_litem": 68,
+    "judge_remains_uninformed": 0,
+    "pages": 148,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "King_ER01": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 0,
+    "guardian_ad_litem": 0,
+    "judge_remains_uninformed": 0,
+    "pages": 4,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "King_ER02": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 0,
+    "guardian_ad_litem": 0,
+    "judge_remains_uninformed": 0,
+    "pages": 3,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Kitsap": {
+    "case_at_bar": 0,
+    "court_visitor": 81,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 41,
+    "guardian_ad_litem": 104,
+    "judge_remains_uninformed": 0,
+    "pages": 116,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Kittitas": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 0,
+    "guardian_ad_litem": 3,
+    "judge_remains_uninformed": 0,
+    "pages": 29,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "machine reading of page pictures"
+   },
+   "Klickitat_Skamania": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 7,
+    "guardian_ad_litem": 21,
+    "judge_remains_uninformed": 0,
+    "pages": 42,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "machine reading of page pictures"
+   },
+   "Lincoln": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 0,
+    "guardian_ad_litem": 0,
+    "judge_remains_uninformed": 0,
+    "pages": 34,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Mason": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 37,
+    "guardian_ad_litem": 46,
+    "judge_remains_uninformed": 0,
+    "pages": 31,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Okanogan": {
+    "case_at_bar": 0,
+    "court_visitor": 2,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 21,
+    "guardian_ad_litem": 12,
+    "judge_remains_uninformed": 0,
+    "pages": 64,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Pacific_Wahkiakum": {
+    "case_at_bar": 0,
+    "court_visitor": 0,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 33,
+    "guardian_ad_litem": 61,
+    "judge_remains_uninformed": 0,
+    "pages": 36,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Pierce": {
+    "case_at_bar": 0,
+    "court_visitor": 47,
+    "days_25_near_complaint_or_grievance": 0,
+    "days_60_near_complaint_or_grievance": 0,
+    "grievance": 1,
+    "guardian_ad_litem": 49,
+    "judge_remains_uninformed": 0,
+    "pages": 116,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "San_Juan": {
+    "case_at_bar": 1,
+    "court_visitor": 4,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 6,
+    "guardian_ad_litem": 63,
+    "judge_remains_uninformed": 0,
+    "pages": 101,
+    "then_pending_and_decline_to_review": 1,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Skagit": {
+    "case_at_bar": 1,
+    "court_visitor": 5,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 0,
+    "guardian_ad_litem": 92,
+    "judge_remains_uninformed": 1,
+    "pages": 71,
+    "then_pending_and_decline_to_review": 1,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Snohomish": {
+    "case_at_bar": 1,
+    "court_visitor": 11,
+    "days_25_near_complaint_or_grievance": 2,
+    "days_60_near_complaint_or_grievance": 2,
+    "grievance": 59,
+    "guardian_ad_litem": 48,
+    "judge_remains_uninformed": 1,
+    "pages": 116,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 1,
+    "words_from": "text layer"
+   },
+   "Walla_Walla": {
+    "case_at_bar": 0,
+    "court_visitor": 18,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 14,
+    "guardian_ad_litem": 28,
+    "judge_remains_uninformed": 0,
+    "pages": 49,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Whatcom": {
+    "case_at_bar": 1,
+    "court_visitor": 26,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 4,
+    "guardian_ad_litem": 43,
+    "judge_remains_uninformed": 1,
+    "pages": 81,
+    "then_pending_and_decline_to_review": 1,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   },
+   "Yakima": {
+    "case_at_bar": 1,
+    "court_visitor": 67,
+    "days_25_near_complaint_or_grievance": 1,
+    "days_60_near_complaint_or_grievance": 1,
+    "grievance": 18,
+    "guardian_ad_litem": 87,
+    "judge_remains_uninformed": 1,
+    "pages": 70,
+    "then_pending_and_decline_to_review": 0,
+    "then_pending_and_either_decline_to_review": 0,
+    "words_from": "text layer"
+   }
+  },
+  "T17_groups_across_the_courts_read": {
+   "counties_in_the_courts_not_read": 6,
+   "counties_in_the_courts_tested": 33,
+   "courts_not_read": 5,
+   "courts_tested": 27,
+   "files_that_are_page_pictures": [
+    "Asotin_Garfield_Columbia",
+    "Chelan",
+    "Kittitas",
+    "Klickitat_Skamania"
+   ],
+   "guardian_ad_litem_named_but_word_grievance_absent": [
+    "Chelan",
+    "Douglas",
+    "Kittitas",
+    "Skagit"
+   ],
+   "guardian_named_and_neither_25_nor_60_found": [
+    "Chelan",
+    "Clark",
+    "Douglas",
+    "Jefferson",
+    "Kittitas",
+    "Okanogan",
+    "Pierce"
+   ],
+   "no_mention_of_guardian_ad_litem": [
+    "Lincoln"
+   ],
+   "pages_in_the_files_tested": 1754,
+   "prints_60_but_no_25": [
+    "Grant",
+    "Island"
+   ],
+   "prints_a_25_day_sentence": [
+    "Adams",
+    "Asotin_Garfield_Columbia",
+    "Clallam",
+    "Cowlitz",
+    "Ferry_Pend_Oreille_Stevens",
+    "Grays_Harbor",
+    "King",
+    "Kitsap",
+    "Klickitat_Skamania",
+    "Mason",
+    "Pacific_Wahkiakum",
+    "San_Juan",
+    "Skagit",
+    "Snohomish",
+    "Walla_Walla",
+    "Whatcom",
+    "Yakima"
+   ],
+   "prints_a_60_day_sentence": [
+    "Adams",
+    "Asotin_Garfield_Columbia",
+    "Clallam",
+    "Cowlitz",
+    "Ferry_Pend_Oreille_Stevens",
+    "Grant",
+    "Island",
+    "King",
+    "Kitsap",
+    "Klickitat_Skamania",
+    "Mason",
+    "San_Juan",
+    "Skagit",
+    "Snohomish",
+    "Walla_Walla",
+    "Whatcom",
+    "Yakima"
+   ],
+   "prints_decline_and_a_25_day_sentence": [
+    "Adams",
+    "Cowlitz",
+    "Ferry_Pend_Oreille_Stevens",
+    "San_Juan",
+    "Skagit",
+    "Whatcom"
+   ],
+   "prints_decline_and_no_25_day_sentence": [
+    "Chelan"
+   ],
+   "prints_judge_remains_uninformed": [
+    "Cowlitz",
+    "Ferry_Pend_Oreille_Stevens",
+    "Skagit",
+    "Snohomish",
+    "Whatcom",
+    "Yakima"
+   ],
+   "prints_then_pending_and_decline_to_review": [
+    "Adams",
+    "Chelan",
+    "Cowlitz",
+    "Ferry_Pend_Oreille_Stevens",
+    "San_Juan",
+    "Skagit",
+    "Whatcom"
+   ],
+   "prints_then_pending_and_either_decline": [
+    "Snohomish"
+   ],
+   "quoted_sentences_checked": 73,
+   "quoted_sentences_from_machine_reading": 6,
+   "rules_files_tested": 29
+  }
+ }
+}
