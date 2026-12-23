@@ -1,0 +1,159 @@
+{
+ "key": "v0.10",
+ "slices": [
+  {
+   "jurisdiction": "CA",
+   "folder": "ca-housing-federal-2026-12-v5",
+   "seal": "8415d6152b526039bcae136a6c402d46f6a1c21d175ee8e9d411e259e6e63cd8",
+   "supersedes": "ca-housing-federal-2026-12-v4 (seal 299122d3b59aabdf686bd8c74a2906febb2936ff0bec7b15ed3bacea1fbb9377)",
+   "city_records": 2250,
+   "records": 105481,
+   "national": [
+    146,
+    146
+   ],
+   "city": [
+    22,
+    22
+   ],
+   "altered_copies": [
+    3,
+    3
+   ],
+   "explorer_index_gz_bytes": 486454,
+   "records_spine_gz_bytes": 487560
+  },
+  {
+   "jurisdiction": "IL",
+   "folder": "il-housing-federal-2026-12-v5",
+   "seal": "a1a2eb233d9d5b60cfe6c67994c35ca8c5194a80774aa7346856341b4dd5edb7",
+   "supersedes": "il-housing-federal-2026-12-v4 (seal 7f6b89ba825d9b4395ed6bd09474c17ce34fd953e90fb9a28be3ac44d628832c)",
+   "city_records": 21021,
+   "records": 52151,
+   "national": [
+    146,
+    146
+   ],
+   "city": [
+    22,
+    22
+   ],
+   "altered_copies": [
+    1,
+    1
+   ],
+   "explorer_index_gz_bytes": 261556,
+   "records_spine_gz_bytes": 248589
+  },
+  {
+   "jurisdiction": "MA",
+   "folder": "ma-housing-federal-2026-12-v5",
+   "seal": "3e27ffbecb9dfc193d3123eed6e0d27f774d5d729171b1432ea9e8c5fea6d300",
+   "supersedes": "ma-housing-federal-2026-12-v4 (seal e7cac8a53d4c0cf04ea07ee3dd474be1190afc39bdf23cd36d51d687ddaad59c)",
+   "city_records": 56,
+   "records": 19730,
+   "national": [
+    145,
+    145
+   ],
+   "city": [
+    22,
+    22
+   ],
+   "altered_copies": [
+    26,
+    26
+   ],
+   "explorer_index_gz_bytes": 214385,
+   "records_spine_gz_bytes": 206463
+  },
+  {
+   "jurisdiction": "NY",
+   "folder": "ny-housing-federal-2026-12-v5",
+   "seal": "6e4b4b7226957023deabdf3940ea3683298336b8dc9448649c010499a1a7766f",
+   "supersedes": "ny-housing-federal-2026-12-v4 (seal 225d903585a24a0b226e0deecf4ae87e1302f78f30ea3627b8c3b6f7821839c9)",
+   "city_records": 114871,
+   "records": 164048,
+   "national": [
+    147,
+    147
+   ],
+   "city": [
+    22,
+    22
+   ],
+   "altered_copies": [
+    4,
+    4
+   ],
+   "explorer_index_gz_bytes": 370493,
+   "records_spine_gz_bytes": 371752
+  },
+  {
+   "jurisdiction": "OH",
+   "folder": "oh-housing-federal-2026-12-v5",
+   "seal": "a3f01b22e0799d7eeacb9cf82bb6ee1fae0d76843afab4872fbd28c71e4d1b8f",
+   "supersedes": "oh-housing-federal-2026-12-v4 (seal 530ed604002a65017a27af34af27ae136327a1a095749ddff1ebf20a98caea30)",
+   "city_records": 3569,
+   "records": 32081,
+   "national": [
+    147,
+    147
+   ],
+   "city": [
+    22,
+    22
+   ],
+   "altered_copies": [
+    28,
+    28
+   ],
+   "explorer_index_gz_bytes": 334958,
+   "records_spine_gz_bytes": 337013
+  },
+  {
+   "jurisdiction": "PA",
+   "folder": "pa-housing-federal-2026-12-v5",
+   "seal": "c55f32e6e5831e38d7e9d6064ea50872b0c4335eb9877b7cb0c85ac293bf01f9",
+   "supersedes": "pa-housing-federal-2026-12-v4 (seal 0f137ff5b69a1e3f22a81d815a7381790c60d7c95959fd755df3dd44d626459c)",
+   "city_records": 7238,
+   "records": 38923,
+   "national": [
+    147,
+    147
+   ],
+   "city": [
+    22,
+    22
+   ],
+   "altered_copies": [
+    2,
+    2
+   ],
+   "explorer_index_gz_bytes": 272202,
+   "records_spine_gz_bytes": 264850
+  },
+  {
+   "jurisdiction": "TX",
+   "folder": "tx-housing-federal-2026-12-v5",
+   "seal": "5e09e63cb497722c52e614832cdc3a05daa1b616ccbb8f4263816caccb2b8e6d",
+   "supersedes": "tx-housing-federal-2026-12-v4 (seal eea9f345e873d5eedddb30bf2f294d3250be5177437fb6c89a2e835d7db7da26)",
+   "city_records": 1015,
+   "records": 47713,
+   "national": [
+    147,
+    147
+   ],
+   "city": [
+    22,
+    22
+   ],
+   "altered_copies": [
+    2,
+    2
+   ],
+   "explorer_index_gz_bytes": 301253,
+   "records_spine_gz_bytes": 259242
+  }
+ ]
+}
