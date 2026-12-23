@@ -300,7 +300,9 @@ export async function runResumableCourtListener({
   // set to it), so a run throttled on its first request skips no days.
   const keepPosition = () => ({
     window_since: prior ? prior.window_since : windowSince,
-    window_started_at: prior ? prior.window_started_at : `${windowSince}T00:00:00.000Z`,
+    // After a refused cursor, or for an unstarted window, the next run must
+    // begin at this window's lower bound, so the start is set to it.
+    window_started_at: prior && !cursorRejected ? prior.window_started_at : `${windowSince}T00:00:00.000Z`,
     next_url: prior && !cursorRejected ? (prior.next_url ?? null) : null,
     hour_started_at: hourStartedAt,
     requests_this_hour: used,

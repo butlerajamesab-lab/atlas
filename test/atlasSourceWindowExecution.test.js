@@ -291,7 +291,24 @@ test('Resumable CourtListener does not keep a rejected cursor when storing fails
     postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
   assert.equal(store.row.next_url, null);
   assert.equal(store.row.window_since, '2026-12-21');
-  assert.equal(store.row.window_started_at, '2026-12-23T07:00:00.000Z');
+  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  const calls = [];
+  await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:10:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
+    postSignals: async () => { throw new Error('must not post'); } });
+  assert.deepEqual(calls, [[null, '2026-12-21']]);
+});
+
+test('Resumable CourtListener keeps the lower bound when the refused cursor used the last request of the hour', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(9),
+    hour_started_at: '2026-12-23T07:30:00.000Z', requests_this_hour: 2, pages_read: 9, records_read: 9 });
+  const bad = new Error('courtlistener_request_failed endpoint=opinions status=404 detail=Invalid cursor');
+  const held = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:00:00Z'),
+    fetchPage: async () => { throw bad; }, postSignals: async () => { throw new Error('must not post'); } });
+  assert.equal(held.accepted, false);
+  assert.equal(store.row.next_url, null);
+  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  assert.equal(store.row.requests_this_hour, 3);
 });
 
 test('Resumable CourtListener still fails loudly on a 404 when it was not continuing from a cursor', async () => {
