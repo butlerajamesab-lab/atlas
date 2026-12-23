@@ -1,0 +1,53 @@
+# Foster care lane, second part: agencies, facilities and money (Washington). Answer key v0.1
+
+This key was written before any builder code for this part. It is documents only: nothing here builds a packet, and nothing reaches a database or a live site.
+
+| File | What it is |
+|---|---|
+| `WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.1.json` | The key: 8 groups of totals, 8 findings (7 public, 1 admin), 12 named gaps, 5 privacy rules, 16 traps. sha256 `f3713138e04e3d24b74378aeca8b7ba1a832d5d1a273f750b9e690debe1eba40`. |
+| `make_key_facilities_money_v0_1.py` | Writes the key. Every value in it is typed by hand; it reads no data file. |
+| `foster_care_facilities_money_key_recount_v1.py` | The second count. Reads only the pinned files and shares no code with the key's file. |
+| `recount_facilities_money_v1_output.json` | What the second count printed. Two runs were byte for byte the same. |
+| `compare_facilities_money_key_to_recount_v1.py` | Sets the key beside the second count, leaf by leaf, whole value against whole value: 137 of 137 agree. |
+| `pinned_inputs_facilities_money_sha256.txt` | The 79 pinned files: path, sha256, bytes. |
+
+## What it rests on
+
+79 official files saved on 2026-12-23 between 06:49 and 06:58 UTC, kept with the project's files under `foster-care-lane/wa-facilities-money-2026-12-v1/inputs/` with a receipt that gives each file's address, time and sha256 (receipt sha256 `2dfc49d286e94328ba5830385c715e0848073188f716b45cea20cc4b9f3c78d1`):
+
+- The Department of Children, Youth, and Families' contact page of child placing agencies, its six regional lists and its kinship list.
+- The department's rows in the Department of Enterprise Services' Agency Contracts files on data.wa.gov, fiscal years 2022 to 2025.
+- All 39 sections of chapter 74.15 RCW as the chapter's own list names them, and eight other sections.
+- Six of the department's open data files (reports by kind of reporter, children in out-of-home care, and its performance measures).
+
+## What the key says, in short
+
+- A license is required to receive or place children (RCW 74.15.090). In the 39 sections of the licensing chapter the words roster, directory and website appear 0 times. No public roster of licensed group care facilities was found in the places this lane looked. That is a named gap, not a claim that none exists.
+- The department's contact page lists 35 distinct foster care agencies in 64 entries across 6 regions. It prints no license number, status or capacity.
+- In the fiscal year 2025 contract file the description is blank on all 2,640 of the department's rows. In fiscal year 2024 it is filled on all 2,369.
+- In fiscal year 2024, every row under Behavior Rehabilitation Services (34), Child Placing Agency (61), Special CPA Group Receiving Care (37), Emergent Placement Services (16) and Medically Fragile Youth Services (8) is listed at $0. What was paid under those contracts is not in the file.
+- Children in reports to child protective services are counted by the kind of person who reported. A child can be counted more than once, so the rows are never added and no percentage is taken.
+
+## What it does not show
+
+- The second count proves the typed values match the pinned files. It does not prove the pinned files are complete or that the state entered them correctly.
+- A count of words covers the 39 sections of one chapter. The department's rules and other law are not read (gap G06).
+- A listed contract amount is not money spent. The four fiscal years are filled differently and are not a trend.
+- The word list that marks a contractor name as an organization is a rough sorter, used only to count names that are not printed. It does not decide who is a person.
+
+## Privacy
+
+The state's contract files may name individual people whose role the file does not state. They are public records, but they are not in this repository, and the key, the second count and its output hold counts only. A contractor is named only when its row says it is an agency or a facility (seven descriptions). Child-specific contracts are shown as totals. No child, parent, foster parent, relative caregiver or reporter is named.
+
+## To check it
+
+```
+python3 -I foster_care_facilities_money_key_recount_v1.py <pinned inputs dir> out.json
+python3 -I compare_facilities_money_key_to_recount_v1.py WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.1.json out.json
+```
+
+## Choices made by the lane, for Alexander to change
+
+1. Reports by kind of reporter (finding F06) sit in this key because their source turned up while pinning this part. They belong with the mandated-reporting findings and can move to the courts packet at its next version.
+2. Child-specific contracts are shown as totals only.
+3. Individual people who hold service contracts under other descriptions are not named in this part.
