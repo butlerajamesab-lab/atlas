@@ -363,7 +363,9 @@ export async function runResumableCourtListener({
     requests_this_hour: used,
     pages_read: prior ? Number(prior.pages_read || 0) : 0,
     records_read: prior ? Number(prior.records_read || 0) : 0,
-    stopped_by: stoppedBy,
+    // Nothing moved forward, so the window is not complete even if this run
+    // reached its end: label it so the next run reopens the saved scope.
+    stopped_by: stoppedBy === 'window_complete' ? 'not_stored' : stoppedBy,
   });
   if (pages === 0) {
     const row = keepPosition();

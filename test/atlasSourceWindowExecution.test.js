@@ -493,3 +493,19 @@ test('CourtListener scopes: a held run keeps the saved scope and cursor', async 
   assert.equal(store.row.next_url, more(4));
   assert.equal(store.row.window_since, '2026-12-21');
 });
+
+test('CourtListener scopes: a partial store on the last scope keeps the window open at its saved scope and lower bound', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: null, scope: 'b',
+    hour_started_at: '2026-12-23T06:00:00.000Z', requests_this_hour: 5, pages_read: 5, records_read: 5, stopped_by: 'hourly_budget' });
+  const r1 = await runResumableCourtListener({ scopes: TWO, token: 'fixture-token', resumeStore: store, pagesPerHour: 5, pauseMs: 0, now: new Date('2026-12-23T08:00:00Z'),
+    fetchPage: async () => flatPage(9, null),
+    postSignals: async () => ({ accepted: true, status: 'completed', partial_completion: true, records_failed: 1, ingested_count: 0 }) });
+  assert.throws(() => assertCompleteAdapterReceipt(r1));
+  assert.equal(store.row.scope, 'b');
+  assert.notEqual(store.row.stopped_by, 'window_complete');
+  const calls = [];
+  await runResumableCourtListener({ scopes: TWO, token: 'fixture-token', resumeStore: store, pagesPerHour: 5, pauseMs: 0, now: new Date('2026-12-23T09:30:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since, params) => { calls.push([nextUrl, since, params]); return flatPage(9, null); },
+    postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
+  assert.deepEqual(calls, [[null, '2026-12-21', TWO[1].params]]);
+});
