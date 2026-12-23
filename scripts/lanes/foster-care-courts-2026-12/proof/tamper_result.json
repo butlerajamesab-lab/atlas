@@ -1,0 +1,517 @@
+{
+ "key": "WA_FOSTER_CARE_COURTS_KEY_v0.2.json",
+ "bundle": "wa-foster-care-courts-2026-12-v1",
+ "tests": 73,
+ "as_expected": 73,
+ "results": [
+  {
+   "test": "control",
+   "broke": "nothing",
+   "must_fail": "nothing",
+   "caught": true,
+   "items": 618,
+   "match": 618
+  },
+  {
+   "test": "total_value",
+   "broke": "a total is changed (53 to 54)",
+   "must_fail": "total:T06_hearing_deadlines/aoc_2021_pct_within_75_days",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_list",
+   "broke": "a court is dropped from the one-judge list",
+   "must_fail": "total:T08_court_staffing/courts_with_one_judge_and_no_full_time_commissioner",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_money",
+   "broke": "the contribution amount is changed by one cent",
+   "must_fail": "total:T09_judicial_campaign_money/superior_court_amount_cents",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "law_quote_changed",
+   "broke": "a quoted sentence of law is changed ('not required' to 'required')",
+   "must_fail": "total:T04_judicial_conduct/rule_2_15_comment_not_required",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_quote_not_in_source",
+   "broke": "a word is added to a quoted sentence of law",
+   "must_fail": "total:T05_mandated_reporting/report_within_48_hours",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_row_missing",
+   "broke": "a law row is removed (RCW 13.34.100(9))",
+   "must_fail": "total:T01_background_record/dependency_RCW_13.34.100/court_shall_remove_volunteer_removed_elsewhere",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_changed",
+   "broke": "Whatcom County's dependency filings are changed in the record (56 to 57)",
+   "must_fail": "total:T07_dependency_filings/whatcom/dependency",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "record_sum",
+   "broke": "a county's filings are changed so the counties no longer add up",
+   "must_fail": "total:T07_dependency_filings/counties_sum_to_statewide",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_one_judge",
+   "broke": "a one-judge court is given a second judge in the record",
+   "must_fail": "total:T08_court_staffing/courts_with_one_judge_and_no_full_time_commissioner",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "record_pdc",
+   "broke": "a county's contribution count is changed in the record",
+   "must_fail": "total:T09_judicial_campaign_money/superior_court_rows",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "docket_rows",
+   "broke": "the docket rows no longer add up",
+   "must_fail": "total:T15_conduct_commission_2025/dismissed_rows_plus_public_rows_equal_total_disposed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "ombuds_region",
+   "broke": "a regional ombuds record is added",
+   "must_fail": "rule:ombuds_statewide_only",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "finding_removed",
+   "broke": "a finding is removed",
+   "must_fail": "finding:F03:present",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "finding_title",
+   "broke": "a finding's title is changed",
+   "must_fail": "finding:F01:title",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_title_v0_1",
+   "broke": "finding 08 gets back the title key v0.1 gave it",
+   "must_fail": "finding:F08:title",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_made_public",
+   "broke": "the admin finding is marked public",
+   "must_fail": "finding:F15:edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_count",
+   "broke": "a finding's count is changed",
+   "must_fail": "finding:F09:count_is_distinct_entities",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_duty_holder",
+   "broke": "a finding's duty holder is changed",
+   "must_fail": "finding:F10:duty_holder",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "fact_changed",
+   "broke": "a fact line is changed (1,037 to 1,038)",
+   "must_fail": "finding:F10:fact:complaints disposed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "fact_label_v0_1",
+   "broke": "a docket fact gets back its v0.1 label",
+   "must_fail": "finding:F10:fact:complaints closed by public admonishment",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "must_say_removed",
+   "broke": "a must-say line is removed (the volunteers line of finding 02)",
+   "must_fail": "finding:F02:must_say:3",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "must_say_reworded",
+   "broke": "a must-say line is reworded (finding 08: who must publish)",
+   "must_fail": "finding:F08:must_say:1",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "law_cite_removed",
+   "broke": "a finding's law cite is removed from its text",
+   "must_fail": "finding:F12:law:CR 71",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "gap_removed",
+   "broke": "a gap is removed from report 03",
+   "must_fail": "gap:G07:in_report_03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_reworded",
+   "broke": "a gap's words are changed in the data",
+   "must_fail": "gap:G01:in_bundle",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_extra",
+   "broke": "a gap is dropped from the data",
+   "must_fail": "gaps:no_extra",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "lead_made_public",
+   "broke": "a lead record is marked public",
+   "must_fail": "lead:L01:held_as_admin_record",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "lead_unlabeled",
+   "broke": "a lead's claim loses its label in report 03",
+   "must_fail": "lead:L01:claim:1:labeled",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "lead_in_public",
+   "broke": "a lead's claim is printed in the public edition",
+   "must_fail": "lead:L01:claim:2:not_in_public",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_row_removed",
+   "broke": "a total's row is removed from report 01",
+   "must_fail": "total_printed:T10A",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "input_sha_changed",
+   "broke": "an input's fingerprint is changed in report 01",
+   "must_fail": "inputs:every_one_listed_with_sha256",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "other_key",
+   "broke": "the bundle names another key",
+   "must_fail": "key:is_the_bundle_s_key",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "admin_reason",
+   "broke": "an admin record's reason is changed",
+   "must_fail": "rule:admin_reasons",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "public_shows_admin_finding",
+   "broke": "the admin finding's lines are printed in the public edition",
+   "must_fail": "finding:F15:public_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "public_missing_must_say",
+   "broke": "a must-say line is cut from the public edition",
+   "must_fail": "finding:F07:public_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "admin_missing_finding",
+   "broke": "the admin finding is cut from the admin edition",
+   "must_fail": "finding:F15:admin_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_no_bytes",
+   "broke": "the byte count is cut from the public cover",
+   "must_fail": "cover:public:inputs_bytes_sha256",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_no_date",
+   "broke": "the pin date is cut from the admin cover",
+   "must_fail": "cover:admin:pin_date",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_not_first_part",
+   "broke": "the cover no longer says what is not in this part",
+   "must_fail": "cover:public:first_part",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_gap",
+   "broke": "a gap is cut from the public cover",
+   "must_fail": "gap:G03:public_edition",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x01_field",
+   "broke": "a record gets a field for a child's name",
+   "must_fail": "trap:X01",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_name",
+   "broke": "a contributor's name from the contribution file is planted in a report",
+   "must_fail": "trap:X02",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_address",
+   "broke": "a contributor's address from the contribution file is planted in the public edition",
+   "must_fail": "trap:X02",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_field",
+   "broke": "a record gets a field for the contributor name",
+   "must_fail": "trap:X02:columns",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03",
+   "broke": "planted: no bar on a criminal history, without the sections read",
+   "must_fail": "trap:X03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x04",
+   "broke": "planted: nobody must act on the record",
+   "must_fail": "trap:X04",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x05",
+   "broke": "planted: a press figure without its label",
+   "must_fail": "trap:X05",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x05_public",
+   "broke": "planted in the public edition: a press figure without its label",
+   "must_fail": "trap:X05",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06_current",
+   "broke": "planted: 53 percent as a current figure",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06_county",
+   "broke": "planted: 53 percent as a county figure",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x07",
+   "broke": "planted: one 2016 percentage set without the other",
+   "must_fail": "trap:X07",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x08",
+   "broke": "planted: 3,449 as a count of lawyers",
+   "must_fail": "trap:X08",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x09",
+   "broke": "planted: a one-judge court as a conflict",
+   "must_fail": "trap:X09",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x10",
+   "broke": "planted: a contribution joined to a ruling",
+   "must_fail": "trap:X10",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x11",
+   "broke": "planted: the conduct counts as family court complaints",
+   "must_fail": "trap:X11",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12_report",
+   "broke": "planted: a judge must report a guardian ad litem",
+   "must_fail": "trap:X12",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12_reach",
+   "broke": "planted: Rule 2.12 reaches a guardian ad litem",
+   "must_fail": "trap:X12",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13",
+   "broke": "planted: a rank",
+   "must_fail": "trap:X13",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x14_counts",
+   "broke": "planted in the public edition: the word-nearness count",
+   "must_fail": "trap:X14",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x14_file",
+   "broke": "planted in the public edition: a rule file named outside the list of sources",
+   "must_fail": "trap:X14",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x14_court",
+   "broke": "planted: a court named as having no grievance rule",
+   "must_fail": "trap:X14:no_court_named",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x15",
+   "broke": "planted: a statement of cause",
+   "must_fail": "trap:X15",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x15_public",
+   "broke": "planted in the public edition: a statement of cause",
+   "must_fail": "trap:X15",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x16",
+   "broke": "a narrative quote from the ombuds report is added",
+   "must_fail": "trap:X16",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x17",
+   "broke": "planted: Whatcom County described from its own pages",
+   "must_fail": "trap:X17",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x18",
+   "broke": "planted: the 2025 web-reader figure",
+   "must_fail": "trap:X18",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x19",
+   "broke": "planted: the law requires the courts to publish a count",
+   "must_fail": "trap:X19",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x20",
+   "broke": "planted: the docket's public rows as sanctions",
+   "must_fail": "trap:X20",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x20_judges",
+   "broke": "planted: the docket's public rows as judges",
+   "must_fail": "trap:X20",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "seal_byte",
+   "broke": "one character of a sealed data file is changed",
+   "must_fail": "shared end check 11",
+   "caught": true
+  },
+  {
+   "test": "seal_quote",
+   "broke": "a quote is changed without its id",
+   "must_fail": "shared end check 2",
+   "caught": true
+  },
+  {
+   "test": "seal_report",
+   "broke": "a sentence is added to a sealed report",
+   "must_fail": "shared end check 11",
+   "caught": true
+  }
+ ]
+}

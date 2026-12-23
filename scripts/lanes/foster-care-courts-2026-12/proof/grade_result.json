@@ -1,0 +1,2487 @@
+{
+ "key": "WA_FOSTER_CARE_COURTS_KEY_v0.2.json",
+ "bundle": "wa-foster-care-courts-2026-12-v1",
+ "seal": "26fc7d5ad97c92e5fa2f28931eef936c551e55b9f5ca47bf7ea428f9fa1d12ad",
+ "editions_given": {
+  "public": true,
+  "admin": true
+ },
+ "inputs_given": true,
+ "items": 618,
+ "match": 618,
+ "failed": [],
+ "results": [
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/program_shall_maintain_record",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/state_patrol_check",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/fbi_fingerprint_check",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/criminal_history_years",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/record_updated_annually",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/fingerprint_check_every_three_years",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/made_available_to_court",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/parties_get_copy",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/criminal_part_not_disclosed_to_parties",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/must_list_registry_removals",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/must_list_founded_abuse_or_neglect",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/court_shall_remove_volunteer_removed_elsewhere",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/dependency_RCW_13.34.100/legislature_2017_finding_says_no_requirement_that_a_county_act",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/program_shall_maintain_record",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/state_patrol_check",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/fbi_or_fingerprint_words",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/criminal_history_years",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/record_updated_annually",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/made_available_to_court",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/parties_get_copy",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/criminal_part_not_disclosed_to_parties",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/court_may_order_parents_to_pay",
+   "ok": true
+  },
+  {
+   "id": "total:T01_background_record/family_law_RCW_26.12.175/county_pays_if_both_indigent_subject_to_appropriation",
+   "ok": true
+  },
+  {
+   "id": "total:T02_no_bar/sections_read",
+   "ok": true
+  },
+  {
+   "id": "total:T02_no_bar/total",
+   "ok": true
+  },
+  {
+   "id": "total:T02_no_bar/words_requiring_a_public_record_of_the_check",
+   "ok": true
+  },
+  {
+   "id": "total:T03_grievance_rule/confidential_until_merit",
+   "ok": true
+  },
+  {
+   "id": "total:T03_grievance_rule/limit_days_case_pending",
+   "ok": true
+  },
+  {
+   "id": "total:T03_grievance_rule/limit_days_after_case",
+   "ok": true
+  },
+  {
+   "id": "total:T03_grievance_rule/record_for_own_reference",
+   "ok": true
+  },
+  {
+   "id": "total:T03_grievance_rule/removal_notice_to_state_court_administrator",
+   "ok": true
+  },
+  {
+   "id": "total:T03_grievance_rule/forwarded_not_less_than_biannually",
+   "ok": true
+  },
+  {
+   "id": "total:T03_grievance_rule/times_the_word_public_appears",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_15_paragraphs",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_15_should",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_15_shall",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_15_comment_not_required",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_15_names_guardians_ad_litem",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_11_A_shall_self_disqualify",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_11_A_4_reserved",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_11_D_may",
+   "ok": true
+  },
+  {
+   "id": "total:T04_judicial_conduct/rule_2_12_A_shall_require_staff_and_officials",
+   "ok": true
+  },
+  {
+   "id": "total:T05_mandated_reporting/report_within_48_hours",
+   "ok": true
+  },
+  {
+   "id": "total:T05_mandated_reporting/to_law_enforcement_24_hours",
+   "ok": true
+  },
+  {
+   "id": "total:T05_mandated_reporting/to_law_enforcement_72_hours",
+   "ok": true
+  },
+  {
+   "id": "total:T05_mandated_reporting/investigation_90_days",
+   "ok": true
+  },
+  {
+   "id": "total:T05_mandated_reporting/guardians_ad_litem_are_reporters",
+   "ok": true
+  },
+  {
+   "id": "total:T05_mandated_reporting/failure_is_gross_misdemeanor",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/shelter_care_72_hours",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/fact_finding_75_days",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/aoc_2021_report_quotes_the_75_day_rule",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/aoc_2021_pct_within_75_days",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/aoc_2021_rise_in_points_from_2020",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/aoc_2021_median_days",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/dashboard_is_on_tableau_public",
+   "ok": true
+  },
+  {
+   "id": "total:T06_hearing_deadlines/archived_annual_reports_listed",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/table_title",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/county_court_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/statewide/dependency",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/statewide/termination",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/statewide/all_juvenile_dependency_types",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/whatcom/dependency",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/whatcom/termination",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/whatcom/all_juvenile_dependency_types",
+   "ok": true
+  },
+  {
+   "id": "total:T07_dependency_filings/counties_sum_to_statewide",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/as_of",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/court_rows_with_judges",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/statewide_judges",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/statewide_full_time_commissioners",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/courts_with_one_judge_and_no_full_time_commissioner",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/counties_those_nine_courts_cover",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/courts_marked_survey_not_received",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/whatcom/judges",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/whatcom/full_time_commissioners",
+   "ok": true
+  },
+  {
+   "id": "total:T08_court_staffing/courts_sum_to_statewide_judges",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/rows_all_judge_offices",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/rows_by_office",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/superior_court_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/superior_court_amount_cents",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/superior_court_distinct_filers",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/superior_court_rows_by_contributor_category",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/superior_court_rows_occupation_says_attorney_or_lawyer",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/superior_court_rows_occupation_blank",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/superior_court_counties_with_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/counties_of_39_with_no_superior_court_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/first_receipt_date",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/last_receipt_date",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/whatcom/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/whatcom/distinct_filers",
+   "ok": true
+  },
+  {
+   "id": "total:T09_judicial_campaign_money/whatcom/rows_by_election_year",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/forms_filed_2016",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/forms_reported_on",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/missing_representation",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/body_pct/neither",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/body_pct/one_side",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/body_pct/both",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/summary_box_pct/neither",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/summary_box_pct/one_side",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/summary_box_pct/both",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/report_says_not_verified",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/report_says_lawyer_side_got_more_time",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/law_parties_shall_file",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/law_form_must_record_representation",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/law_form_developed_by_the_administrative_office_of_the_courts",
+   "ok": true
+  },
+  {
+   "id": "total:T10_who_had_a_lawyer/words_about_publishing_a_count_in_the_two_sections",
+   "ok": true
+  },
+  {
+   "id": "total:T11_right_to_a_lawyer/dependency_parent_right_RCW_13.34.090",
+   "ok": true
+  },
+  {
+   "id": "total:T11_right_to_a_lawyer/private_custody_fee_shift_is_may_RCW_26.09.140",
+   "ok": true
+  },
+  {
+   "id": "total:T11_right_to_a_lawyer/words_appoint_counsel_in_RCW_26.09.140",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/rpc_1_5_b_rate_communicated_preferably_in_writing",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/rpc_1_5_b_changes_communicated",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/rpc_1_5_d_no_contingent_fee_domestic_relations",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/rpc_1_16_b_5_reasonable_warning",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/rpc_1_16_c_continue_if_ordered",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/rpc_1_16_d_refund_unearned",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/cr_71_notice_days",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/cr_71_objection_needs_court_order",
+   "ok": true
+  },
+  {
+   "id": "total:T12_lawyer_fees/cr_71_does_not_define_denial",
+   "ok": true
+  },
+  {
+   "id": "total:T13_judge_change_and_record/er_103_court_may_add_statement",
+   "ok": true
+  },
+  {
+   "id": "total:T13_judge_change_and_record/cr_63_words",
+   "ok": true
+  },
+  {
+   "id": "total:T13_judge_change_and_record/rcw_4_12_050_notice_of_disqualification",
+   "ok": true
+  },
+  {
+   "id": "total:T13_judge_change_and_record/rcw_13_34_115_hearings_public",
+   "ok": true
+  },
+  {
+   "id": "total:T13_judge_change_and_record/rcw_13_50_100_records_confidential",
+   "ok": true
+  },
+  {
+   "id": "total:T13_judge_change_and_record/rcw_2_56_230_exists",
+   "ok": true
+  },
+  {
+   "id": "total:T14_ombuds_2026/child_welfare_complaints",
+   "ok": true
+  },
+  {
+   "id": "total:T14_ombuds_2026/placement_exception_events",
+   "ok": true
+  },
+  {
+   "id": "total:T14_ombuds_2026/children_with_a_placement_exception",
+   "ok": true
+  },
+  {
+   "id": "total:T14_ombuds_2026/court_related_concerns_row",
+   "ok": true
+  },
+  {
+   "id": "total:T14_ombuds_2026/report_suppresses_small_region_cells",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/year_shown",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/complaints_filed",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/total_complaints_disposed",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/dismissed_legal_issues_not_ethics",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/dismissed_unsubstantiated",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/public_admonishment",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/public_reprimand",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/public_recommended_removal",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/pending_dec_31",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/note_one_disposition_can_close_several",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/commission_files_exempt_RCW_2.64.111",
+   "ok": true
+  },
+  {
+   "id": "total:T15_conduct_commission_2025/dismissed_rows_plus_public_rows_equal_total_disposed",
+   "ok": true
+  },
+  {
+   "id": "total:T16_gender_justice_study_2021/vary_widely_by_county",
+   "ok": true
+  },
+  {
+   "id": "total:T16_gender_justice_study_2021/guidebook_dates_from_2008",
+   "ok": true
+  },
+  {
+   "id": "total:T16_gender_justice_study_2021/no_bias_training_required",
+   "ok": true
+  },
+  {
+   "id": "total:T16_gender_justice_study_2021/last_report_available_is_2016",
+   "ok": true
+  },
+  {
+   "id": "total:T16_gender_justice_study_2021/substantial_non_compliance",
+   "ok": true
+  },
+  {
+   "id": "total:T16_gender_justice_study_2021/recommends_repeal_and_sampled_review",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/rule_files_on_state_site",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/counties_those_files_cover",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/courts_linked_to_a_county_site_instead",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/files_with_no_readable_text",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/readable_files",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/files_mentioning_guardian_ad_litem",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/files_with_guardian_ad_litem_near_grievance_or_complaint",
+   "ok": true
+  },
+  {
+   "id": "total:T17_local_rules/readable_files_without_that",
+   "ok": true
+  },
+  {
+   "id": "total:T18_federal/capta_guardian_ad_litem_in_every_case",
+   "ok": true
+  },
+  {
+   "id": "total:T18_federal/sec_671_report_missing_child_24_hours",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09H",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09I",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09J",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T12A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T13A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T13B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17E",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 13.34.070(1)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:cases with fact-finding within 75 days of the petition, 2021, statewide (percent)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:median days from petition to fact-finding, 2021",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:record_named",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:RCW 13.34.100(3)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:RCW 26.12.175(3)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:sections read",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:sentences joining a criminal history to a bar or removal",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:words requiring a public record that the check was done",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:law:RCW 13.34.100(3)(i)",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:law:RCW 26.12.175(3)(i)",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:dependency: national FBI fingerprint check required",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:family law: the words federal bureau or fingerprint appear",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:dependency: fingerprint check repeated every three years",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:law:GALR 7",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:days to resolve while the case is pending",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:days after the case ends",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:times the word public appears in GALR 7",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:law:Code of Judicial Conduct Rule 2.15",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:law:Rule 2.12(A)",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:paragraphs in Rule 2.15",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:times should appears in them",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:times shall appears in them",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:times guardian appears in them",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:law:Code of Judicial Conduct Rule 2.11(A)",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:law:Rule 2.11(D)",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:contribution records, Superior Court judge campaigns",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:campaign filers",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:counties with records (of 39)",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:records whose occupation field says attorney or lawyer",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:records with a blank occupation field",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:law:RCW 26.44.030",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:law:RCW 26.44.080",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:hours to report",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:hours for DCYF to tell law enforcement in an emergency",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:hours otherwise",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:days an investigation may run",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:law:RCW 26.09.231",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:law:RCW 26.18.230",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:forms filed in 2016",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:forms reported on",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:forms missing representation",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:neither side had a lawyer (percent, report body)",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:one side had a lawyer (percent, report body)",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:both had a lawyer (percent, report body)",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:times annual, publish, legislature, compile or transmit appear in RCW 26.09.231 and 26.18.230",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:courts with one judge and no full-time commissioner",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:counties those courts cover",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:superior court judges statewide",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:full-time commissioners statewide",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:law:RCW 2.64.111",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:complaints filed",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:complaints disposed",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:dismissed as legal issues not involving ethics violations",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:complaints closed by public admonishment",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:complaints closed by public reprimand",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:complaints closed by a recommended removal sent to the Supreme Court",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:RCW 13.34.090",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:RCW 26.09.140",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:RCW 26.12.175(1)(d)",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:fact:times appoint appears in RCW 26.09.140",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:law:RPC 1.5",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:law:RPC 1.16",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:law:CR 71",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:days of notice before a withdrawal takes effect",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:law:RCW 13.34.115",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:law:RCW 13.50.100",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:law:CR 63",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:law:ER 103",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:law:RCW 4.12.050",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:fact:times reassign appears in CR 63",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:fact:times notice appears in CR 63",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F13:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:law:chapter 43.06A RCW",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:fact:child welfare complaints, Sep 1 2025 to Aug 31 2026",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:fact:placement exception events",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:fact:children with a placement exception",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:fact:the year before",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F14:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:law:GALR 7(j)",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:law_lines_are_quotes",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:fact:rule files on the state courts site",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:fact:counties they cover",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:fact:files with readable text",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:fact:readable files where guardian ad litem sits near grievance or complaint",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F15:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "findings:no_extra",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gaps:no_extra",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:held_as_admin_record",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:1:labeled",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:1:not_in_public",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:1:in_admin",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:2:labeled",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:2:not_in_public",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:2:in_admin",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:3:labeled",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:3:not_in_public",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:3:in_admin",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:4:labeled",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:4:not_in_public",
+   "ok": true
+  },
+  {
+   "id": "lead:L01:claim:4:in_admin",
+   "ok": true
+  },
+  {
+   "id": "lead:L02:held_as_admin_record",
+   "ok": true
+  },
+  {
+   "id": "lead:L02:claim:1:labeled",
+   "ok": true
+  },
+  {
+   "id": "lead:L02:claim:1:not_in_public",
+   "ok": true
+  },
+  {
+   "id": "lead:L02:claim:1:in_admin",
+   "ok": true
+  },
+  {
+   "id": "lead:L03:held_as_admin_record",
+   "ok": true
+  },
+  {
+   "id": "lead:L03:claim:1:labeled",
+   "ok": true
+  },
+  {
+   "id": "lead:L03:claim:1:not_in_public",
+   "ok": true
+  },
+  {
+   "id": "lead:L03:claim:1:in_admin",
+   "ok": true
+  },
+  {
+   "id": "lead:L03:claim:2:labeled",
+   "ok": true
+  },
+  {
+   "id": "lead:L03:claim:2:not_in_public",
+   "ok": true
+  },
+  {
+   "id": "lead:L03:claim:2:in_admin",
+   "ok": true
+  },
+  {
+   "id": "cover:public:title",
+   "ok": true
+  },
+  {
+   "id": "cover:public:pin_date",
+   "ok": true
+  },
+  {
+   "id": "cover:public:inputs_bytes_sha256",
+   "ok": true
+  },
+  {
+   "id": "cover:public:first_part",
+   "ok": true
+  },
+  {
+   "id": "cover:public:edition_named",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:title",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:pin_date",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:inputs_bytes_sha256",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:first_part",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:edition_named",
+   "ok": true
+  },
+  {
+   "id": "inputs:every_one_listed_with_sha256",
+   "ok": true
+  },
+  {
+   "id": "inputs:receipt_is_a_document",
+   "ok": true
+  },
+  {
+   "id": "inputs:files_on_disk_match_the_pinned_list",
+   "ok": true
+  },
+  {
+   "id": "key:is_the_bundle_s_key",
+   "ok": true
+  },
+  {
+   "id": "trap:X01",
+   "ok": true
+  },
+  {
+   "id": "trap:X02",
+   "ok": true
+  },
+  {
+   "id": "trap:X02:columns",
+   "ok": true
+  },
+  {
+   "id": "trap:X03",
+   "ok": true
+  },
+  {
+   "id": "trap:X04",
+   "ok": true
+  },
+  {
+   "id": "trap:X05",
+   "ok": true
+  },
+  {
+   "id": "trap:X06",
+   "ok": true
+  },
+  {
+   "id": "trap:X07",
+   "ok": true
+  },
+  {
+   "id": "trap:X08",
+   "ok": true
+  },
+  {
+   "id": "trap:X09",
+   "ok": true
+  },
+  {
+   "id": "trap:X10",
+   "ok": true
+  },
+  {
+   "id": "trap:X11",
+   "ok": true
+  },
+  {
+   "id": "trap:X12",
+   "ok": true
+  },
+  {
+   "id": "trap:X13",
+   "ok": true
+  },
+  {
+   "id": "trap:X14",
+   "ok": true
+  },
+  {
+   "id": "trap:X14:no_court_named",
+   "ok": true
+  },
+  {
+   "id": "trap:X15",
+   "ok": true
+  },
+  {
+   "id": "trap:X16",
+   "ok": true
+  },
+  {
+   "id": "trap:X17",
+   "ok": true
+  },
+  {
+   "id": "trap:X17:no_county_document",
+   "ok": true
+  },
+  {
+   "id": "trap:X18",
+   "ok": true
+  },
+  {
+   "id": "trap:X19",
+   "ok": true
+  },
+  {
+   "id": "trap:X20",
+   "ok": true
+  },
+  {
+   "id": "rule:ombuds_statewide_only",
+   "ok": true
+  },
+  {
+   "id": "rule:admin_reasons",
+   "ok": true
+  },
+  {
+   "id": "rule:names_rule_stated",
+   "ok": true
+  }
+ ]
+}
