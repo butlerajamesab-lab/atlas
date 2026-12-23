@@ -1,0 +1,549 @@
+{
+ "key": "US_HOUSING_CITY_CODE_KEY",
+ "version": "0.8-draft (second group of cities)",
+ "status": "DRAFT. Nothing is built from it. Not frozen. Alexander decides which cities go in.",
+ "date": "2026-12-23",
+ "extends": "US_HOUSING_CITY_CODE_KEY_v0.7.json, whose eight cities, match rules, labels and wording rules stay unchanged",
+ "rules": {
+  "match": "exact number with suffix, direction, street and type; ZIP equal where the city prints one; no fuzzy match (match.py, unchanged)",
+  "two_details": "HUD's point and the city's mean point for that address within 250 m: public, labeled 'address and map location match, not an official ID' (Alexander, 2026-12-22)",
+  "address_only": "admin edition only",
+  "in_city": "HUD's own census place field names the city; where HUD leaves it blank, HUD's standardized city name. The first eight cities used the postal city name or ZIP list instead",
+  "assisted": "must be in HUD's July contracts file"
+ },
+ "cities": [
+  {
+   "city": "Cleveland",
+   "state": "OH",
+   "source": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/Complaint_Violation_Notices/FeatureServer/0",
+   "rows_pulled": 62715,
+   "distinct_addresses": 30267,
+   "raw_file": "cle.csv",
+   "sha256": "befaa0a2dc4c6913f31818cb189ec39041dc37219e6aff2e83a73f3d79639d0f",
+   "period": "2015 to December 2026",
+   "which_rows_are_violations": "every row: the city titles the file Issued Building Violations",
+   "open_rule": "ACTIVE_VIOLATION = Yes",
+   "map_point": "yes",
+   "proposed_use": "public where two details match",
+   "counts": {
+    "assisted": {
+     "looked_up": 135,
+     "two_details": {
+      "hud_units": 87,
+      "city_places": 91,
+      "records": 1011,
+      "violations": 1011,
+      "open": 151,
+      "hud_units_with_violation": 87,
+      "hud_units_with_open": 64
+     },
+     "address_only": {
+      "hud_units": 2,
+      "city_places": 3,
+      "records": 32,
+      "violations": 32,
+      "open": 10,
+      "hud_units_with_violation": 2,
+      "hud_units_with_open": 2
+     },
+     "how_looked_up": {
+      "same address": 87,
+      "street in file, number not": 32,
+      "outside city": 44,
+      "street not in file": 13,
+      "same address, direction only in the city file": 1,
+      "no street number": 1,
+      "inside a city range": 1
+     }
+    },
+    "public housing": {
+     "looked_up": 564,
+     "two_details": {
+      "hud_units": 22,
+      "city_places": 23,
+      "records": 128,
+      "violations": 128,
+      "open": 25,
+      "hud_units_with_violation": 22,
+      "hud_units_with_open": 11
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "street in file, number not": 478,
+      "same address": 22,
+      "outside city": 9,
+      "street not in file": 64
+     }
+    }
+   }
+  },
+  {
+   "city": "Columbus",
+   "state": "OH",
+   "source": "https://maps2.columbus.gov/arcgis/rest/services/Schemas/BuildingZoning/MapServer/23",
+   "rows_pulled": 325519,
+   "distinct_addresses": 102874,
+   "raw_file": "col.csv",
+   "sha256": "1d2c7354af31f63410bea318dd4aa673497c49cd429e8a689a38576b7b2d0a27",
+   "period": "2019 to December 2026",
+   "which_rows_are_violations": "NOT KNOWN: the file lists code enforcement cases and does not say which found a violation",
+   "open_rule": "case status Active, Court or PACE - Active: open CASES, never called open violations",
+   "map_point": "yes",
+   "proposed_use": "public where two details match, as cases",
+   "counts": {
+    "assisted": {
+     "looked_up": 104,
+     "two_details": {
+      "hud_units": 69,
+      "city_places": 284,
+      "records": 899,
+      "violations": "not known",
+      "open": 37,
+      "hud_units_with_violation": "not known",
+      "hud_units_with_open": 11
+     },
+     "address_only": {
+      "hud_units": 4,
+      "city_places": 9,
+      "records": 27,
+      "violations": "not known",
+      "open": 3,
+      "hud_units_with_violation": "not known",
+      "hud_units_with_open": 2
+     },
+     "how_looked_up": {
+      "same address": 71,
+      "outside city": 61,
+      "street in file, number not": 25,
+      "street not in file": 5,
+      "inside a city range": 2,
+      "no street number": 1,
+      "not in the July contracts file": 1
+     }
+    },
+    "public housing": {
+     "looked_up": 28,
+     "two_details": {
+      "hud_units": 5,
+      "city_places": 6,
+      "records": 20,
+      "violations": "not known",
+      "open": 2,
+      "hud_units_with_violation": "not known",
+      "hud_units_with_open": 2
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "street in file, number not": 23,
+      "same address": 5
+     }
+    }
+   }
+  },
+  {
+   "city": "Detroit",
+   "state": "MI",
+   "source": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer/0",
+   "rows_pulled": 920800,
+   "distinct_addresses": 197815,
+   "raw_file": "det.csv",
+   "sha256": "e4c12819c26129d29438bd27f9b7a8822a2f9c5062ba63a90d20514f1c7c2e4e",
+   "period": "through December 2026; a few tickets carry impossible dates (such as 2091), kept as printed",
+   "which_rows_are_violations": "tickets whose disposition starts with Responsible; dismissed, not responsible, pending and blank are counted apart and never called violations",
+   "open_rule": "not known: the file gives payment status, not whether the condition was fixed",
+   "map_point": "yes",
+   "proposed_use": "public where two details match",
+   "counts": {
+    "assisted": {
+     "looked_up": 86,
+     "two_details": {
+      "hud_units": 62,
+      "city_places": 60,
+      "records": 933,
+      "violations": 478,
+      "open": "not known",
+      "hud_units_with_violation": 52,
+      "hud_units_with_open": "not known"
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "same address": 62,
+      "street not in file": 5,
+      "outside city": 63,
+      "street in file, number not": 18,
+      "not in the July contracts file": 4,
+      "no street number": 1
+     }
+    },
+    "public housing": {
+     "looked_up": 774,
+     "two_details": {
+      "hud_units": 194,
+      "city_places": 194,
+      "records": 485,
+      "violations": 239,
+      "open": "not known",
+      "hud_units_with_violation": 127,
+      "hud_units_with_open": "not known"
+     },
+     "address_only": {
+      "hud_units": 3,
+      "city_places": 3,
+      "records": 6,
+      "violations": 6,
+      "open": "not known",
+      "hud_units_with_violation": 3,
+      "hud_units_with_open": "not known"
+     },
+     "how_looked_up": {
+      "street in file, number not": 445,
+      "same address": 197,
+      "street not in file": 130,
+      "no street number": 2,
+      "outside city": 364
+     }
+    }
+   }
+  },
+  {
+   "city": "Pittsburgh",
+   "state": "PA",
+   "source": "https://data.wprdc.org/datastore/dump/70c06278-92c5-4040-ab28-17671866f81c",
+   "rows_pulled": 653152,
+   "distinct_addresses": 55360,
+   "raw_file": "pit.csv",
+   "sha256": "28f0991ad75063bb8438b7983a0f174914b2c8d312829ac3ef4d1241179758d1",
+   "period": "2020 to December 2026",
+   "which_rows_are_violations": "cases with an investigation outcome of Violation Found; one case has many rows, so cases are counted, not rows",
+   "open_rule": "of those, case status In Violation or In Court",
+   "map_point": "yes",
+   "proposed_use": "public where two details match",
+   "counts": {
+    "assisted": {
+     "looked_up": 96,
+     "two_details": {
+      "hud_units": 73,
+      "city_places": 87,
+      "records": 537,
+      "violations": 298,
+      "open": 36,
+      "hud_units_with_violation": 66,
+      "hud_units_with_open": 24
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "street in file, number not": 18,
+      "same address": 73,
+      "outside city": 118,
+      "no street number": 4,
+      "street not in file": 1
+     }
+    },
+    "public housing": {
+     "looked_up": 460,
+     "two_details": {
+      "hud_units": 119,
+      "city_places": 124,
+      "records": 333,
+      "violations": 173,
+      "open": 9,
+      "hud_units_with_violation": 85,
+      "hud_units_with_open": 8
+     },
+     "address_only": {
+      "hud_units": 4,
+      "city_places": 5,
+      "records": 12,
+      "violations": 3,
+      "open": 0,
+      "hud_units_with_violation": 2,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "outside city": 521,
+      "street in file, number not": 314,
+      "same address": 123,
+      "street not in file": 22,
+      "no street number": 1
+     }
+    }
+   }
+  },
+  {
+   "city": "Louisville",
+   "state": "KY",
+   "source": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/PM_SiteVisit_Violations/FeatureServer/0",
+   "rows_pulled": 12973,
+   "distinct_addresses": 5292,
+   "raw_file": "lou.csv",
+   "sha256": "e096ceb36757a5cdd4a785bb7085f786492e9e9e6573338f17958432d8483176",
+   "period": "2026 only",
+   "which_rows_are_violations": "lines whose item status is neither blank nor No Entry",
+   "open_rule": "not known",
+   "map_point": "yes",
+   "proposed_use": "public where two details match, always saying 2026 only",
+   "counts": {
+    "assisted": {
+     "looked_up": 89,
+     "two_details": {
+      "hud_units": 5,
+      "city_places": 5,
+      "records": 12,
+      "violations": 11,
+      "open": "not known",
+      "hud_units_with_violation": 4,
+      "hud_units_with_open": "not known"
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "street in file, number not": 51,
+      "street not in file": 32,
+      "outside city": 11,
+      "same address": 5,
+      "no street number": 1,
+      "not in the July contracts file": 1
+     }
+    },
+    "public housing": {
+     "looked_up": 750,
+     "two_details": {
+      "hud_units": 21,
+      "city_places": 21,
+      "records": 54,
+      "violations": 28,
+      "open": "not known",
+      "hud_units_with_violation": 11,
+      "hud_units_with_open": "not known"
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "street not in file": 226,
+      "street in file, number not": 503,
+      "same address": 21,
+      "outside city": 27
+     }
+    }
+   }
+  },
+  {
+   "city": "St. Louis",
+   "state": "MO",
+   "source": "https://www.stlcitypermits.com/API/HCES/GetAllInspectionsReporting",
+   "rows_pulled": 8077,
+   "distinct_addresses": 5945,
+   "raw_file": "stl.csv",
+   "sha256": "542139c6db9df45c347d58447bcbdd7d074797204e86f0921aad89cdc0f00f2a",
+   "period": "past 90 days only: 2026-09-23 to 2026-12-22",
+   "which_rows_are_violations": "inspections whose current result is a violation letter, secure notice, denial or certificate with violations, non-compliance, abandoned, or a condemnation",
+   "open_rule": "not known",
+   "map_point": "yes (state plane feet, converted)",
+   "proposed_use": "public where two details match, always saying past 90 days",
+   "counts": {
+    "assisted": {
+     "looked_up": 84,
+     "two_details": {
+      "hud_units": 17,
+      "city_places": 17,
+      "records": 39,
+      "violations": 5,
+      "open": "not known",
+      "hud_units_with_violation": 3,
+      "hud_units_with_open": "not known"
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "street in file, number not": 61,
+      "same address": 17,
+      "street not in file": 6
+     }
+    },
+    "public housing": {
+     "looked_up": 584,
+     "two_details": {
+      "hud_units": 14,
+      "city_places": 16,
+      "records": 26,
+      "violations": 11,
+      "open": "not known",
+      "hud_units_with_violation": 4,
+      "hud_units_with_open": "not known"
+     },
+     "address_only": {
+      "hud_units": 0,
+      "city_places": 0,
+      "records": 0,
+      "violations": 0,
+      "open": 0,
+      "hud_units_with_violation": 0,
+      "hud_units_with_open": 0
+     },
+     "how_looked_up": {
+      "street in file, number not": 375,
+      "street not in file": 194,
+      "same address": 14,
+      "no street number": 1
+     }
+    }
+   }
+  },
+  {
+   "city": "Indianapolis",
+   "state": "IN",
+   "source": "https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/1",
+   "rows_pulled": 1057976,
+   "distinct_addresses": 174249,
+   "raw_file": "ind.csv",
+   "sha256": "cfc4b67b2c51956e46374ffe11864f4ccdd1e3ef1fe116f19478af6132e0f1bf",
+   "period": "2010 to December 2026",
+   "which_rows_are_violations": "case type starts Enforcement/Violation, status not Void or Closed, No Violation",
+   "open_rule": "not known",
+   "map_point": "none in the official file",
+   "proposed_use": "admin edition only: no map point, so no second detail",
+   "counts": {
+    "assisted": {
+     "looked_up": 83,
+     "two_details": "not known",
+     "address_only": {
+      "hud_units": 59,
+      "city_places": 66,
+      "records": 349,
+      "violations": 71,
+      "open": "not known",
+      "hud_units_with_violation": 34,
+      "hud_units_with_open": "not known"
+     },
+     "how_looked_up": {
+      "same address": 59,
+      "street in file, number not": 22,
+      "outside city": 4,
+      "no street number": 1,
+      "street not in file": 1
+     }
+    },
+    "public housing": {
+     "looked_up": 127,
+     "two_details": "not known",
+     "address_only": {
+      "hud_units": 24,
+      "city_places": 27,
+      "records": 101,
+      "violations": 30,
+      "open": "not known",
+      "hud_units_with_violation": 8,
+      "hud_units_with_open": "not known"
+     },
+     "how_looked_up": {
+      "street in file, number not": 90,
+      "same address": 24,
+      "street not in file": 13
+     }
+    }
+   }
+  }
+ ],
+ "not_used": [
+  {
+   "city": "Houston",
+   "why": "the city file ends in 2018 and prints no map point (938,783 rows, 2003 to 2018)"
+  },
+  {
+   "city": "Baltimore",
+   "why": "the city's server dropped every connection on 2026-12-23; not known whether its housing file is usable"
+  },
+  {
+   "city": "Denver",
+   "why": "no official code violations file found by search on 2026-12-23; that is not proof that none exists"
+  },
+  {
+   "city": "Milwaukee",
+   "why": "no official code violations file found by search on 2026-12-23; that is not proof that none exists"
+  },
+  {
+   "city": "San Antonio",
+   "why": "no official code violations file found by search on 2026-12-23; that is not proof that none exists"
+  },
+  {
+   "city": "Washington, DC",
+   "why": "no official code violations file found by search on 2026-12-23; that is not proof that none exists"
+  }
+ ],
+ "not_carried": [
+  "owner names and addresses",
+  "inspector names",
+  "inspection notes, findings and letter text",
+  "apartment and unit numbers",
+  "complaint text"
+ ],
+ "traps": [
+  "Cleveland: 949 of the 1,017 violation records at matched HUD-assisted properties are elevator violations. Of the 64 properties with an active violation, 54 have elevator violations only and 10 have another type. Always show the type; never let the total read as apartment conditions",
+  "Detroit: about a third of tickets were dismissed or found not responsible; they are not violations",
+  "Detroit: the address column drops the street type; use the street parts",
+  "Pittsburgh: rows are not cases; the same case appears on many rows",
+  "Columbus: a case is not a violation, and many are closed as void",
+  "Weeds, trash and vehicle cases are in several files: a record is not always a housing condition",
+  "Louisville (2026 only) and St. Louis (90 days) can not be compared with cities whose files go back years",
+  "HUD gives one address per assisted property, so every count is a floor",
+  "A property with no match is not shown to be free of violations"
+ ],
+ "recount": "second8.py, separate code: every two-detail match found again, except one Cleveland property the second code does not attempt (it reads neither ranges nor inferred directions)",
+ "inputs": {
+  "hud_geo.json": "bc695eec5fd3fbadac0a3afc4f8e66e3cd8446308b6d8127fd7bb65205197142",
+  "hud_mf.csv": "1204f25f10e2b580ca959e0a6e6ec4a5f9cb2dbf09b9ef7caa77488177202520"
+ }
+}
