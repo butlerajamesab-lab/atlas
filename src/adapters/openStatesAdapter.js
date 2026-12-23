@@ -98,7 +98,16 @@ export async function ingestOpenStatesSignals({ bills, jurisdiction = 'us_states
     if (!updatedSince) updatedSince = openStatesUpdatedSince();
     let page = 1;
     for (;;) {
-      const res = await fetchPage(jurisdiction, apiKey, undefined, page, 20, updatedSince);
+      let res;
+      try {
+        res = await fetchPage(jurisdiction, apiKey, undefined, page, 20, updatedSince);
+      } catch (e) {
+        // One retry after a request timeout (live log, 2026-12-23: "timeout of
+        // 20000ms exceeded"); any other error, or a second timeout, fails the run.
+        if (!/timeout of \d+ms exceeded/.test(String(e?.message ?? ''))) throw e;
+        await sleep(Math.max(pauseMs, 1000));
+        res = await fetchPage(jurisdiction, apiKey, undefined, page, 20, updatedSince);
+      }
       if (!Array.isArray(res?.results) || res.next === undefined) throw new Error('openstates_unverifiable_pagination_response');
       sourceBills.push(...res.results);
       if (res.next === null) break;

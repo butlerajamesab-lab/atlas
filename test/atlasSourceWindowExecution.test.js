@@ -26,7 +26,7 @@ test('CourtListener follows every cursor page of the dated window, then stores o
     async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]);
       return nextUrl ? {results:[second], next:null} : {results:[courtOpinion], next:'https://www.courtlistener.com/api/rest/v4/opinions/?cursor=more'}; },
     async (input) => { emitted = input; return {accepted:true,status:'completed',ingested_count:2,records_failed:0}; },
-    { now: new Date('2026-12-22T12:00:00Z') });
+    { now: new Date('2026-12-22T12:00:00Z'), pauseMs: 0 });
   assert.deepEqual(calls, [[null,'2026-12-20'],['https://www.courtlistener.com/api/rest/v4/opinions/?cursor=more','2026-12-20']]);
   assert.equal(emitted.signals.length, 2);
   assert.equal(result.status, 'completed');
@@ -37,7 +37,7 @@ test('CourtListener holds the whole window past the page cap without posting', a
   const result = await runIngestCourtListener(null, 'fixture-token', 'us_federal',
     async () => ({results: [courtOpinion], next: 'https://www.courtlistener.com/api/rest/v4/opinions/?cursor=more'}),
     async () => { writes++; throw new Error('unexpected Atlas write'); },
-    { maxPages: 3 });
+    { maxPages: 3, pauseMs: 0 });
   assert.equal(writes, 0);
   assert.equal(result.accepted, false);
   assert.equal(result.source_hold.reason, 'source_window_incomplete');
@@ -109,4 +109,33 @@ test('OpenStates preserves source bill identity and date on complete response', 
   assert.equal(emitted.signals[0].payload.external_id,'ocd-bill/example-1');
   assert.equal(emitted.signals[0].timestamp,'2026-10-29T00:00:00.000Z');
   assert.equal(emitted.signals[0].provenance.source_url,openBill.openstates_url);
+});
+
+test('CourtListener pauses between pages and waits out a 429 once, then fails a second 429', async () => {
+  const slept = []; let n = 0; let emitted;
+  const throttled = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Rate limit exceeded: 5/min. Expected available in 55 seconds.');
+  const result = await runIngestCourtListener(null, 'fixture-token', 'us_federal',
+    async (_j, _t, nextUrl) => { n++; if (n === 2) throw throttled;
+      return nextUrl ? {results:[{ ...courtOpinion, id: 10205 }], next:null} : {results:[courtOpinion], next:'https://www.courtlistener.com/api/rest/v4/opinions/?cursor=more'}; },
+    async (input) => { emitted = input; return {accepted:true,status:'completed',ingested_count:2,records_failed:0}; },
+    { pauseMs: 13000, sleep: async (ms) => { slept.push(ms); } });
+  assert.deepEqual(slept, [13000, 57000]);
+  assert.equal(emitted.signals.length, 2);
+  assert.equal(result.status, 'completed');
+  await assert.rejects(runIngestCourtListener(null, 'fixture-token', 'us_federal',
+    async () => { throw throttled; }, async () => { throw new Error('unexpected Atlas write'); },
+    { pauseMs: 0, sleep: async () => {} }), /status=429/);
+});
+
+test('OpenStates retries one request timeout, and fails on a second', async () => {
+  let n = 0; let emitted;
+  const timeout = new Error('timeout of 20000ms exceeded');
+  const result = await ingestOpenStatesSignals({ jurisdiction: 'wa', apiKey: 'fixture-key', updatedSince: '2026-12-20', pauseMs: 0, sleep: async () => {},
+    fetchPage: async () => { n++; if (n === 1) throw timeout; return {results:[openBill], next:null}; },
+    postSignals: async (input) => { emitted = input; return {accepted:true,status:'completed',ingested_count:1,records_failed:0}; } });
+  assert.equal(n, 2);
+  assert.equal(emitted.signals.length, 1);
+  assert.equal(result.status, 'completed');
+  await assert.rejects(ingestOpenStatesSignals({ jurisdiction: 'wa', apiKey: 'fixture-key', updatedSince: '2026-12-20', pauseMs: 0, sleep: async () => {},
+    fetchPage: async () => { throw timeout; }, postSignals: async () => { throw new Error('unexpected Atlas write'); } }), /timeout of 20000ms/);
 });
