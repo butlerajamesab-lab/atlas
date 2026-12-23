@@ -4,11 +4,11 @@ This key was written before any builder code for this part. It is documents only
 
 | File | What it is |
 |---|---|
-| `WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.1.json` | The key: 8 groups of totals, 8 findings (7 public, 1 admin), 12 named gaps, 5 privacy rules, 16 traps. sha256 `f3713138e04e3d24b74378aeca8b7ba1a832d5d1a273f750b9e690debe1eba40`. |
+| `WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.1.json` | The key: 8 groups of totals, 8 findings (7 public, 1 admin), 12 named gaps, 5 privacy rules, 16 traps. sha256 `a660f537bd474acb2f5bd43b72bb3b83c879c965e7b3152382fbd103fa7b9166`. |
 | `make_key_facilities_money_v0_1.py` | Writes the key. Every value in it is typed by hand; it reads no data file. |
 | `foster_care_facilities_money_key_recount_v1.py` | The second count. Reads only the pinned files and shares no code with the key's file. |
 | `recount_facilities_money_v1_output.json` | What the second count printed. Two runs were byte for byte the same. |
-| `compare_facilities_money_key_to_recount_v1.py` | Sets the key beside the second count, leaf by leaf, whole value against whole value: 137 of 137 agree. |
+| `compare_facilities_money_key_to_recount_v1.py` | Sets the key beside the second count, leaf by leaf, whole value against whole value: 138 of 138 agree. The key also states the receipt's sha256, so a different set of saved files fails the comparison even if its totals are the same. |
 | `pinned_inputs_facilities_money_sha256.txt` | The 79 pinned files: path, sha256, bytes. |
 
 ## What it rests on

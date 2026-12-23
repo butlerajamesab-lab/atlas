@@ -112,7 +112,8 @@ T['T06_name_only_matches'] = O([
     ('fy2024_placement_contractor_names_after_simplifying', 51),
     ('names_on_both', 18),
 ])
-T['inputs'] = O([('files_in_receipt', 79), ('files_not_matching_their_sha256', 0)])
+T['inputs'] = O([('files_in_receipt', 79), ('files_not_matching_their_sha256', 0),
+                 ('receipt_sha256', '2dfc49d286e94328ba5830385c715e0848073188f716b45cea20cc4b9f3c78d1')])
 
 
 def F(fid, title, kind, edition, holder, law, facts, must):

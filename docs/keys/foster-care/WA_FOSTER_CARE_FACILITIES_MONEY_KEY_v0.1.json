@@ -264,7 +264,8 @@
   },
   "inputs": {
    "files_in_receipt": 79,
-   "files_not_matching_their_sha256": 0
+   "files_not_matching_their_sha256": 0,
+   "receipt_sha256": "2dfc49d286e94328ba5830385c715e0848073188f716b45cea20cc4b9f3c78d1"
   }
  },
  "expected_findings": [
