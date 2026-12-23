@@ -71,6 +71,19 @@ python3 -I foster_care_facilities_money_key_recount_v2_additions.py <pinned_inpu
 python3 -I compare_facilities_money_key_to_recount_v1.py WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.2.json recount_facilities_money_v2_output.json
 ```
 
-Result: 144 of 144 items agree; two runs of the second count are byte-identical; with 'list' set back to 1 in the second count the compare reports 143 of 144 and exits 1.
+Result: 146 of 146 items agree; two runs of the second count are byte-identical; with 'list' set back to 1 in the second count the compare reports one item less and exits 1.
 
 What this does not prove: the word test covers the 39 sections of one chapter. The department's rules, the Public Records Act and other chapters are still not read (G06).
+
+### A correction of the merged key: the contact page counts
+
+Key v0.1 counted the department's contact page wrongly, and v0.2 restates it.
+
+- v0.1's rule took "the line before a Contact: line" as one entry. Read against the page, it missed nine entries that have no "Contact:" label, and counted three second contact lines as entries (their "name" was a phone line).
+- The key and its second count shared that rule. They agreed with each other, 137 of 137, and were both wrong. Agreement between two counts that use one rule shows the rule was applied the same way twice. It does not show the rule is right.
+- v0.1 said 64 entries under the foster care headings and 15 under the adoption-only headings, 35 and 50 distinct names, and 18 names on both lists. The page has 71 and 17 entries, 36 and 53 distinct names, and 20 names on both lists.
+- v0.2's values were typed from reading the page section by section, where an entry is a heading under a region heading. The second count reads the page's h3 and h4 headings with its own reader and agrees. The page's markup is not uniform: one agency (Region 3) is marked as a region-level heading and one region heading (adoption-only, Region 3) as an agency-level heading. Both are read for what they say.
+- Contact staff, phone numbers and e-mail addresses are no longer carried into the packet. Agency names and regions are.
+- Trap X18 keeps v0.1's numbers out of the packet.
+
+No packet was built from v0.1. The numbers had been reported to Alexander and on the scope page; both are corrected.

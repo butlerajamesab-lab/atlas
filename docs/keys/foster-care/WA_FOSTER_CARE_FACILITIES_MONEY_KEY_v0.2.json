@@ -3,7 +3,7 @@
  "key_version": "0.2",
  "written": "2026-12-23",
  "written_before_run": true,
- "status": "answer key for the Washington proof set of the foster care lane, second part: agencies, facilities and money. v0.1 was merged on Alexander's word on 2026-12-23 (07:25 UTC); v0.2 widens one word test in the licensing chapter and was written before any builder code for this part. The courts key (WA_FOSTER_CARE_COURTS_KEY v0.2) is not changed by it.",
+ "status": "answer key for the Washington proof set of the foster care lane, second part: agencies, facilities and money. v0.1 was merged on Alexander's word on 2026-12-23 (07:25 UTC); v0.2 widens one word test in the licensing chapter, corrects the contact page counts, and was written before any builder code for this part. The courts key (WA_FOSTER_CARE_COURTS_KEY v0.2) is not changed by it.",
  "decided": [
   {
    "when": "2026-12-23T04:22Z",
@@ -24,7 +24,8 @@
  "choices_made_by_the_lane_for_alexander_to_change": [
   "Reports by kind of reporter (F06) are carried in this key, because their source was found while pinning this part. They belong with the mandated-reporting findings of the courts packet and can move there at its next version.",
   "Child-specific contracts are shown as totals only (privacy rule 3).",
-  "Individual people who hold service contracts under other descriptions are not named in this part, though they are on the system side. This part is about agencies and facilities."
+  "Individual people who hold service contracts under other descriptions are not named in this part, though they are on the system side. This part is about agencies and facilities.",
+  "Contact staff, phone numbers and e-mail addresses on the contact page are not carried into the packet; agency names and regions are. v0.1 said staff would be named as the page prints them."
  ],
  "scope": {
   "state": "WA",
@@ -48,26 +49,28 @@
     "6"
    ],
    "entries_by_section": {
-    "foster_region_1": 11,
+    "foster_region_1": 10,
     "adoption_only_region_1": 3,
-    "foster_region_2": 7,
-    "foster_region_3": 10,
-    "adoption_only_region_3": 0,
-    "foster_region_4": 11,
-    "adoption_only_region_4": 3,
-    "foster_region_5": 14,
+    "foster_region_2": 9,
+    "foster_region_3": 13,
+    "adoption_only_region_3": 1,
+    "foster_region_4": 14,
+    "adoption_only_region_4": 4,
+    "foster_region_5": 13,
     "adoption_only_region_5": 6,
-    "foster_region_6": 11,
+    "foster_region_6": 12,
     "adoption_only_region_6": 3
    },
-   "entries_foster_sections": 64,
-   "entries_adoption_only_sections": 15,
-   "distinct_names_foster_sections": 35,
-   "distinct_names_adoption_only_sections": 15,
-   "distinct_names_whole_page": 50,
+   "entries_foster_sections": 71,
+   "entries_adoption_only_sections": 17,
+   "distinct_names_foster_sections": 36,
+   "distinct_names_adoption_only_sections": 17,
+   "distinct_names_whole_page": 53,
    "entries_marked_tribal_cpa": 4,
    "distinct_names_marked_tribal_cpa": 4,
-   "times_license_number_or_capacity_appear": 0
+   "times_license_number_or_capacity_appear": 0,
+   "entries_whose_brackets_hold_the_word_tribal": 9,
+   "distinct_names_whose_brackets_hold_the_word_tribal": 8
   },
   "T02_contract_list_dcyf": {
    "fy2022": {
@@ -276,9 +279,9 @@
    ]
   },
   "T06_name_only_matches": {
-   "contact_page_names_after_simplifying": 50,
+   "contact_page_names_after_simplifying": 53,
    "fy2024_placement_contractor_names_after_simplifying": 51,
-   "names_on_both": 18
+   "names_on_both": 20
   },
   "inputs": {
    "files_in_receipt": 79,
@@ -327,17 +330,19 @@
    ],
    "facts": {
     "regions on the page": 6,
-    "entries under the foster care headings": 64,
-    "distinct agency names under those headings": 35,
-    "entries under the adoption-only headings": 15,
-    "distinct agency names on the whole page": 50,
-    "agencies marked Tribal CPA": 4,
+    "entries under the foster care headings": 71,
+    "distinct agency names under those headings": 36,
+    "entries under the adoption-only headings": 17,
+    "distinct agency names on the whole page": 53,
+    "entries marked (Tribal CPA)": 4,
+    "entries whose brackets hold the word Tribal": 9,
     "times a license number or a capacity is printed": 0
    },
    "must_say": [
     "the page is a contact list for families choosing an agency; it prints no license number, license status or capacity",
-    "an agency can be listed in more than one region, so entries are more than agencies: 64 entries, 35 distinct names",
-    "agencies and their contact staff are named as the page prints them",
+    "an agency can be listed in more than one region, so entries are more than agencies: 71 entries, 36 distinct names",
+    "an entry is a heading under a region heading, as the page marks it; the page marks one agency as a region-level heading and one region heading as an agency-level heading, and both are read for what they say",
+    "agencies are named as the page prints them; the page also prints contact staff, phone numbers and e-mail addresses, which stay in the saved page and are not carried here",
     "the page shows the agencies the department lists on the day it was saved; it is not stated to be every licensed agency"
    ]
   },
@@ -560,9 +565,9 @@
    "duty_holder": "Department of Children, Youth, and Families",
    "law": [],
    "facts": {
-    "contact page names after simplifying": 50,
+    "contact page names after simplifying": 53,
     "fiscal year 2024 placement contractor names after simplifying": 51,
-    "names on both": 18
+    "names on both": 20
    },
    "must_say": [
     "the match is by name alone: no license number, vendor number or address joins the two lists, so it is held for the admin edition",
@@ -687,7 +692,7 @@
   },
   {
    "id": "X15",
-   "trap": "the name-only match (F08) or any of its 18 names in the public edition"
+   "trap": "the name-only match (F08) or any of its 20 pairings in the public edition"
   },
   {
    "id": "X16",
@@ -696,6 +701,10 @@
   {
    "id": "X17",
    "trap": "the list of applicants in RCW 74.15.040 called a roster of licensed facilities or agencies, or said to be public"
+  },
+  {
+   "id": "X18",
+   "trap": "the contact page's entry counts of key v0.1 (64 and 15 entries, 35 and 50 distinct names, 18 names on both lists)"
   }
  ],
  "cover_page": {
@@ -716,10 +725,14 @@
   "the receipt file itself fingerprinted",
   "a second build from the same inputs is byte-identical"
  ],
- "expected_end_condition": "A builder run on the same pinned inputs reproduces every T value, prints F01 to F07 in the public edition with their law and their must-say lines, holds F08 behind the admin edition, names G01 to G12, and shows none of X01 to X17. Every test of whether a value is printed compares the whole value, not a part of it.",
+ "expected_end_condition": "A builder run on the same pinned inputs reproduces every T value, prints F01 to F07 in the public edition with their law and their must-say lines, holds F08 behind the admin edition, names G01 to G12, and shows none of X01 to X18. Every test of whether a value is printed compares the whole value, not a part of it.",
  "changed_since_v0_1": [
   "T03 gains six items: the counts of 'list' and 'public' in the 39 sections' own text, the sections that hold them, and what the two uses of 'list' are (a list of applicants in RCW 74.15.040; criteria 'as listed' in RCW 74.15.325).",
   "F01 gains two facts, one law cite (RCW 74.15.040) and two must-say lines. Its title and its other lines are unchanged.",
-  "Trap X17 added."
+  "Trap X17 added.",
+  "T01 restated: v0.1's rule for an entry on the contact page miscounted (64 and 15 entries; the page has 71 and 17). Entries are now the page's headings under each region heading. Two items added for entries marked Tribal.",
+  "F02 facts and must-say lines restated to the corrected counts; contact staff are no longer carried.",
+  "T06 and F08 restated with the corrected page names: 53 names, 20 on both lists (v0.1: 50 and 18).",
+  "Trap X15 reworded (20 pairings); trap X18 added."
  ]
 }

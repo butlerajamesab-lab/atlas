@@ -9,26 +9,27 @@
    "6"
   ],
   "entries_by_section": {
-   "foster_region_1": 11,
+   "foster_region_1": 10,
    "adoption_only_region_1": 3,
-   "foster_region_2": 7,
-   "foster_region_3": 10,
-   "adoption_only_region_3": 0,
-   "foster_region_4": 11,
-   "adoption_only_region_4": 3,
-   "foster_region_5": 14,
+   "foster_region_2": 9,
+   "foster_region_3": 13,
+   "adoption_only_region_3": 1,
+   "foster_region_4": 14,
+   "adoption_only_region_4": 4,
+   "foster_region_5": 13,
    "adoption_only_region_5": 6,
-   "foster_region_6": 11,
+   "foster_region_6": 12,
    "adoption_only_region_6": 3
   },
-  "entries_foster_sections": 64,
-  "entries_adoption_only_sections": 15,
-  "distinct_names_foster_sections": 35,
-  "distinct_names_adoption_only_sections": 15,
-  "distinct_names_whole_page": 50,
+  "entries_foster_sections": 71,
+  "entries_adoption_only_sections": 17,
+  "distinct_names_foster_sections": 36,
+  "distinct_names_adoption_only_sections": 17,
+  "distinct_names_whole_page": 53,
   "entries_marked_tribal_cpa": 4,
   "distinct_names_marked_tribal_cpa": 4,
-  "times_the_word_licensed_appears_on_the_page": 3,
+  "entries_whose_brackets_hold_the_word_tribal": 9,
+  "distinct_names_whose_brackets_hold_the_word_tribal": 8,
   "times_license_number_or_capacity_appear": 0
  },
  "T02_contract_list_dcyf": {
@@ -155,9 +156,9 @@
   "amount_cells_not_read": 0
  },
  "T06_name_only_matches": {
-  "contact_page_names_after_simplifying": 50,
+  "contact_page_names_after_simplifying": 53,
   "fy2024_placement_contractor_names_after_simplifying": 51,
-  "names_on_both": 18,
+  "names_on_both": 20,
   "rule": "upper case; text in brackets dropped; & read as AND; punctuation dropped; the words INC, LLC, THE, SPC and PS dropped; then equal as a whole"
  },
  "T03_licensing_chapter": {
