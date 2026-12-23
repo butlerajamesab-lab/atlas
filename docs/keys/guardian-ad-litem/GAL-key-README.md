@@ -1,4 +1,7 @@
-# Guardian ad litem lane: Washington answer key (v0.1, and v0.2 on top of it)
+# Guardian ad litem lane: Washington answer key (v0.1, v0.2 and v0.3, each on top of the last)
+
+**The current key is v0.3.** It corrects v0.2 after a second reader read the two Whatcom County documents; see
+the last section before "Next". Where v0.3 and an earlier section differ, v0.3 is right.
 
 **Version 0.2 (2026-12-23) adds Whatcom County's guardian ad litem policy and local court rules.** It is the
 last section of this page. Version 0.1's files are unchanged and everything below describes v0.1 unless it says
@@ -273,6 +276,70 @@ mailbox for strike list requests; it is not carried (trap X23). No child, parent
 ### Undo
 
 Revert the commit. Version 0.1's seven files are untouched, and no builder, packet or registry row depends on v0.2.
+
+## Version 0.3: corrections after the second reading (2026-12-23)
+
+### What happened
+
+Key v0.2 was merged at 09:08:50 UTC on Alexander's word ("merge.", 09:08:28 UTC). He had been told no second
+reader had read the two documents yet. The second reading arrived at 09:09:40 UTC. The reader had read all 14 pages
+of the policy and all 81 pages of the local rules on their own, written their answers, and only then opened the key.
+Their report is in project files, `second-reader/gal-key-v0.2-whatcom-check-2026-12-23.md`.
+
+**Every count they recounted matched, and so did every quoted passage they checked. Ten differences were in what
+the findings said or left out.** Each was checked against the documents and the pinned law. All ten hold. This is
+the same lesson as v0.1, a second time: 370 of 370 was true and a finding still gave a reason the law does not give.
+
+### The ten differences
+
+| # | Row | What v0.2 said or left out | What the sources say |
+|---|---|---|---|
+| 1 | F18 | Used "except as provided by local court rule" as the reason the county's order language is not shown to conflict with the statute | The words about a maximum are in the **policy**, WCO 9.05. The one local court rule on these guardians, WCSPR 94.01, prints no rate, maximum or scale. Whether a policy counts as a local court rule is not said in anything pinned. Same sentence, same mistake as F09 before v0.1 was merged (new trap X28) |
+| 2 | F18 | Described the retainer form of the order | That form prints no maximum. Also: "The total amount awarded shall be at the discretion of the court" |
+| 3 | F15 | Set the local rule beside RCW 13.34.100(3) only | The rule tracks subsection (2), which ends "Another party to the proceeding or the party's employee or representative shall not be so appointed." Shown beside the rule's "who may be a judicial employee"; no conflict is claimed (trap X31) |
+| 4 | F14 | Tested seven words | GALR 7 opens with grievances "made by or against guardians ad litem or court visitors under Titles, 11, 13, and 26 RCW". The local rules cover "complaints about Guardians ad Litem", never say "court visitor", and every outcome acts on a registry that excludes CASA programs. So the documents do not show what the committee can do about a dependency guardian (trap X30) |
+| 5 | F14 | Said the word CASA is absent | True of the grievance rules; the same document's WCJuCR 2.4 names the court's own CASA program. F14 now points to F15 |
+| 6 | new F19 | Carried three true-or-false values | Who removes is printed three ways: rule 7.4 b) "recommend to the Presiding Judge" and "at the discretion of the Committee"; policy 9.02 G; policy 9.01 F "sole discretion of the ... committee and/or ... Bench" |
+| 7 | F19, G18 | Not said | Policy 9.02 G's last sentence stops mid-way, as published: "after review of a complaint or". Confirmed on the page by both readers |
+| 8 | F17 | Title said the screening is "stricter"; quoted the any-conviction bar | Three paragraphs on, the policy also prints "shall not have been convicted of a felony". Both are now quoted and the title is neutral (trap X29) |
+| 9 | F16 | The policy's "upon request" | Now beside RCW 26.12.175(3): "Upon appointment, the guardian ad litem ... shall provide the parties or their attorneys with a copy of the background information record" |
+| 10 | F13, F18, G18, G19 | Smaller | The clock inside the 25 days; six months to file against no deadline in GALR 7; "RCW 26.12.175(d)" is as printed and the paragraph is (1)(d); the rules' own "(d)(8)" pointer lands on "Lay Guardian Training" and the appointment paragraph is (d)(10); GALR 7 "Adopted effective November 27, 2001"; the policy's file name |
+
+One point is stated differently from the report. It says the policy's text layer "was made by machine reading of
+a scan". What is pinned shows the file was last written by Adobe Acrobat's Paper Capture plug-in and that its page
+pictures are blank; it does not show whether the words were recognised from paper or were digital to begin with.
+v0.2's README did not mention this at all, and it should have. Gap G18 now says what is known and what is not.
+
+### Files added (v0.1's and v0.2's files are untouched)
+
+| File | What it is |
+|---|---|
+| `WA_GUARDIAN_AD_LITEM_KEY_v0.3.json` | v0.2 plus total T14, finding F19, gap G19, traps X28 to X31, a `corrected_after_second_reading` block, and `changes_from_v0_2` with the old text of the twelve fields that changed. |
+| `make_key_gal_v0_3.py` | Loads the v0.2 key and applies the typed changes. Opens no source file. |
+| `gal_key_recount_v3.py` | Runs `gal_key_recount_v2.py` unchanged for T01 to T13, then derives T14 from the same 29 pinned files. |
+| `recount_gal_v3_output.json` | Its output. Two runs were byte-identical. |
+| `compare_gal_key_to_recount_v3.py` | Same compare, against v0.2: every v0.2 total, finding, gap, trap, rule, input list, scope and cover page still there, and a row differs only where the key says so. |
+
+Run it with the same arguments as v2, then
+`python3 -I compare_gal_key_to_recount_v3.py WA_GUARDIAN_AD_LITEM_KEY_v0.3.json out.json WA_GUARDIAN_AD_LITEM_KEY_v0.2.json`.
+
+Result: **427 of 427 items match.** 283 leaves in T01 to T13 (the same as v0.2), 33 in T14, 22 checks, 3 input
+checks, 86 carried-forward checks. Nine changed values were tried and each was caught. Of 72 passages quoted in the
+changed rows, 70 are word for word in a pinned source; one is the fee maximum checked on the page image; one is a
+file name.
+
+### What is still not checked
+
+- **Nobody but the writer has read v0.3.** The second reader read v0.2. The added sentences quote the sources and
+  the recount finds each quote, but the lesson above is that this is not the same as a second reading.
+- The second reader did not read RCW 13.34.030, GR 29 or GR 7 (none is pinned), did not check whether RCW 11.88.090
+  or chapter 26.10 RCW is in force, compared one policy page with its picture (the writer compared three), and did
+  not re-read T01 to T11 or traps X01 to X20.
+- Five county documents are still unread.
+
+### Undo
+
+Revert the commit. v0.1's and v0.2's files are untouched and nothing depends on v0.3.
 
 ## Next
 
