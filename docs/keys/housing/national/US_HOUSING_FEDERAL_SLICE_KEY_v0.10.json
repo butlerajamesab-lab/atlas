@@ -49519,9 +49519,9 @@
   ]
  },
  "rollup": {
-  "folder": "us-housing-federal-2026-12-v5",
+  "folder": "us-housing-federal-2026-12-v6",
   "members": 52,
-  "pins": "seal of each of the 51 v4 slices and of wa-housing-2026-12-v7",
+  "pins": "seal of each of the 7 v5 slices, the 44 v4 slices and wa-housing-2026-12-v7",
   "sums_over_members": {
    "T01_properties": 23573,
    "T03_contracts": 24278,
@@ -49602,7 +49602,7 @@
    "sum of T01 over members + 23 blank + territories = 23,621 (HUD file)",
    "every pinned seal equals the slice folder SHA256SUMS seal"
   ],
-  "supersedes": "us-housing-federal-2026-12-v4 (seal 162c7bfb62ce627c7ce55a0f5ed4e216fa3125835d4dc6d9070eef6d06b45c05)",
+  "supersedes": "us-housing-federal-2026-12-v5 (seal 7225a1d7570f0b859862661622bfe4ee28ed31e4e26570a45facbad144821d5d)",
   "sums_note": "The v2 slices carry the same national records as v1 (only the packet and the cross-finding view are new), so every sum over members and every outside count is unchanged.",
   "sums_over_members_v0_6": {
    "T25_hud_exclusions": 2443,
@@ -49754,7 +49754,141 @@
    "Washington is pinned by its seventh version's seal",
    "every v0.8 sum over the members and every outside count is unchanged",
    "no roll-up line counts participant ID 0 as an owner or an agent"
-  ]
+  ],
+  "city_code_v0_10": {
+   "U14": {
+    "value": [
+     2031,
+     1119
+    ],
+    "by_city": {
+     "Austin": {
+      "looked_up": 83,
+      "with_a_city_record": 52,
+      "city_records": 1004,
+      "rows_the_city_calls_a_violation": 122
+     },
+     "Boston": {
+      "looked_up": 235,
+      "with_a_city_record": 30,
+      "city_records": 46,
+      "rows_the_city_calls_a_violation": 46
+     },
+     "Chicago": {
+      "looked_up": 329,
+      "with_a_city_record": 271,
+      "city_records": 12323,
+      "rows_the_city_calls_a_violation": 12259,
+      "still_open": 4797
+     },
+     "Cincinnati": {
+      "looked_up": 128,
+      "with_a_city_record": 61,
+      "city_records": 1793,
+      "rows_the_city_calls_a_violation": "not known"
+     },
+     "Los Angeles": {
+      "looked_up": 403,
+      "with_a_city_record": 0
+     },
+     "New York City": {
+      "looked_up": 570,
+      "with_a_city_record": 482,
+      "city_records": 104805,
+      "rows_the_city_calls_a_violation": 104805,
+      "still_open": 12852
+     },
+     "Philadelphia": {
+      "looked_up": 172,
+      "with_a_city_record": 134,
+      "city_records": 2911,
+      "rows_the_city_calls_a_violation": 2883,
+      "still_open": 122
+     },
+     "San Francisco": {
+      "looked_up": 111,
+      "with_a_city_record": 89,
+      "city_records": 1218,
+      "rows_the_city_calls_a_violation": 1218,
+      "still_open": 95
+     }
+    }
+   },
+   "U15": {
+    "value": [
+     9367,
+     2778
+    ],
+    "by_city": {
+     "Austin": {
+      "looked_up": 0,
+      "with_a_city_record": 0
+     },
+     "Boston": {
+      "looked_up": 349,
+      "with_a_city_record": 8,
+      "city_records": 7,
+      "rows_the_city_calls_a_violation": 7
+     },
+     "Chicago": {
+      "looked_up": 2083,
+      "with_a_city_record": 819,
+      "city_records": 8647,
+      "rows_the_city_calls_a_violation": 8638,
+      "still_open": 4768
+     },
+     "Cincinnati": {
+      "looked_up": 935,
+      "with_a_city_record": 314,
+      "city_records": 1771,
+      "rows_the_city_calls_a_violation": "not known"
+     },
+     "Los Angeles": {
+      "looked_up": 1066,
+      "with_a_city_record": 0
+     },
+     "New York City": {
+      "looked_up": 1804,
+      "with_a_city_record": 782,
+      "city_records": 3433,
+      "rows_the_city_calls_a_violation": 3433,
+      "still_open": 2207,
+      "records_in_the_separate_file_for_public_housing": 5897
+     },
+     "Philadelphia": {
+      "looked_up": 3102,
+      "with_a_city_record": 842,
+      "city_records": 4249,
+      "rows_the_city_calls_a_violation": 4205,
+      "still_open": 468
+     },
+     "San Francisco": {
+      "looked_up": 28,
+      "with_a_city_record": 13,
+      "city_records": 118,
+      "rows_the_city_calls_a_violation": 118,
+      "still_open": 19
+     }
+    }
+   },
+   "order": "cities in alphabetical order; no city record, violation or open count is added up over cities, because each city inspects and publishes in its own way",
+   "gaps_must_name": [
+    "City code records at HUD addresses are held for nine cities only: Austin, Boston, Chicago, Cincinnati, Los Angeles, New York City, Philadelphia and San Francisco, and Seattle in Washington's own bundle",
+    "No official ID ties a city code record to a HUD property"
+   ],
+   "synopsis_must_contain": [
+    "## City code records",
+    "address and map location match, not an official ID",
+    "not shown to be free of violations",
+    "can't be set against another's"
+   ],
+   "must_not_say": [
+    "the other 51 are built from national files only",
+    "For every state but Washington, attorney general complaints, city rental registries and code records",
+    "State, county and city records are not yet sourced outside Washington. Held for Washington only: attorney general complaints, state housing law, and Seattle's rental registrations and code records. Held for one"
+   ],
+   "carried": "U01 to U13 equal the fifth roll-up, whole"
+  }
  },
  "restated_from_v0_1": {
   "id": "T13 inspection_id",

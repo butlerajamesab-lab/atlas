@@ -61,7 +61,40 @@ K['status'] = ('Tenth version of the national housing key: the city code layer f
                'number comes from the city code key v0.6, committed before any builder code. Every other line of v0.9 is carried unchanged.')
 K['restated_from_v0_9'] = [{'id': 'NOT_KNOWN', 'why': 'the city key v0.6 prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; the bundle says not known, never 0', 'states': ['CA', 'OH']},
                            {'id': 'SEVEN_FOLDERS', 'why': 'fifth versions supersede the fourth in seven states', 'states': sorted(C['expected'])}]
-MOV = {'per_jurisdiction', 'key_version', 'written', 'status'}
+# ---- the sixth roll-up (these lines were added after the seven slices were built and before any sixth roll-up was)
+FULL = {'nyc': 'New York City', 'chi': 'Chicago', 'la': 'Los Angeles', 'sf': 'San Francisco', 'bos': 'Boston', 'phl': 'Philadelphia', 'aus': 'Austin', 'cin': 'Cincinnati'}
+def by_city(l):
+    out = {}
+    for ST, cities in C['expected'].items():
+        for c, e in cities.items():
+            x = e[l]; tied = sum(bool(t['two_detail'] or t.get('nycha_two_detail')) for t in T[c][l]['ties'])
+            assert tied == x['units_two_details'] or (c, l) == ('nyc', 'public housing'), (c, l)
+            o = {'looked_up': x['tested'], 'with_a_city_record': tied}
+            if x['tested'] and tied:
+                o['city_records'] = x['two_detail']['records']
+                o['rows_the_city_calls_a_violation'] = x['two_detail']['violations']
+                if x['two_detail'].get('open_violations') is not None:
+                    o['still_open'] = x['two_detail']['open_violations']
+                if x.get('nycha_file'):
+                    o['records_in_the_separate_file_for_public_housing'] = x['nycha_file']['two_detail']['records']
+            out[FULL[c]] = o
+    return dict(sorted(out.items()))
+RB = K['rollup']
+A_, P_H = by_city('assisted'), by_city('public housing')
+S2 = lambda d: [sum(x['looked_up'] for x in d.values()), sum(x['with_a_city_record'] for x in d.values())]
+RB['folder'], RB['supersedes'] = 'us-housing-federal-2026-12-v6', 'us-housing-federal-2026-12-v5 (seal 7225a1d7570f0b859862661622bfe4ee28ed31e4e26570a45facbad144821d5d)'
+RB['pins'] = 'seal of each of the 7 v5 slices, the 44 v4 slices and wa-housing-2026-12-v7'
+RB['city_code_v0_10'] = {
+    'U14': {'value': S2(A_), 'by_city': A_}, 'U15': {'value': S2(P_H), 'by_city': P_H},
+    'order': 'cities in alphabetical order; no city record, violation or open count is added up over cities, because each city inspects and publishes in its own way',
+    'gaps_must_name': ["City code records at HUD addresses are held for nine cities only: Austin, Boston, Chicago, Cincinnati, Los Angeles, New York City, Philadelphia and San Francisco, and Seattle in Washington's own bundle",
+                       'No official ID ties a city code record to a HUD property'],
+    'synopsis_must_contain': ['## City code records', 'address and map location match, not an official ID', 'not shown to be free of violations', "can't be set against another's"],
+    'must_not_say': ['the other 51 are built from national files only', 'For every state but Washington, attorney general complaints, city rental registries and code records',
+                     'State, county and city records are not yet sourced outside Washington. Held for Washington only: attorney general complaints, state housing law, and Seattle\'s rental registrations and code records. Held for one'],
+    'carried': 'U01 to U13 equal the fifth roll-up, whole'}
+MOV = {'per_jurisdiction', 'key_version', 'written', 'status', 'rollup'}
+assert all(K['rollup'][k] == B['rollup'][k] for k in B['rollup'] if k not in ('folder', 'supersedes', 'pins'))
 assert all(K[k] == B[k] for k in B if k not in MOV)
 for s, j in K['per_jurisdiction'].items():
     assert {a: b for a, b in j.items() if a not in ('folder', 'supersedes', 'city_code_v0_10')} == {a: b for a, b in B['per_jurisdiction'][s].items() if a not in ('folder', 'supersedes')}
