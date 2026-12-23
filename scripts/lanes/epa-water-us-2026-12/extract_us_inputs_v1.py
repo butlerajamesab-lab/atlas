@@ -8,7 +8,8 @@ under <out_dir>/US/ (see US_RULES), EPA's two code lists whole under <out_dir>/s
 Rows are chosen; nothing is changed inside a field. What decides a row is written in RULES and copied into each manifest.
 The cut is wider than what a packet states: it keeps every EPA-run system that EPA lists in the place, or whose tribe code's
 description holds the place's name, or whose ID number begins with the region and EPA's number for the place. The builder decides
-from those rows which tie holds, with its own code. A water system contact's e-mail, phone, fax and street address are not cut.
+from those rows which tie holds, with its own code. A water system contact's e-mail, phone, fax and street address are not cut, and
+neither are an inspector's free-text comments or the security evaluation code of a site visit.
 Shares no code with the answer key's two counts. Never reads the clock.
 """
 import collections, csv, hashlib, json, multiprocessing, os, shutil, sys
@@ -22,6 +23,7 @@ PLACES = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'C
           'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia',
           'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming', 'AS': 'American Samoa', 'GU': 'Guam', 'MP': 'Northern Mariana Islands', 'PR': 'Puerto Rico', 'VI': 'Virgin Islands', 'NN': 'Navajo Nation'}
 NOT_CUT = {'EMAIL_ADDR', 'PHONE_NUMBER', 'PHONE_EXT_NUMBER', 'FAX_NUMBER', 'ALT_PHONE_NUMBER', 'ADDRESS_LINE1', 'ADDRESS_LINE2', 'CITY_NAME', 'ZIP_CODE', 'COUNTRY_CODE'}
+VISIT_NOT_CUT = {'VISIT_COMMENTS', 'SECURITY_EVAL_CODE'}
 RULES = {
     'ICIS_PERMITS.csv': 'PERMIT_TYPE_CODE NPD, VERSION_NMBR 0, and a permit number beginning with the place code',
     'ICIS_FACILITIES.csv': 'NPDES_ID is one of those permit numbers; the street address columns are not cut',
@@ -33,13 +35,18 @@ RULES = {
     'CASE_FACILITIES.csv': 'REGISTRY_ID is one of those',
     'CASE_ENFORCEMENTS.csv': 'ACTIVITY_ID is one of those cases',
     'CASE_ENFORCEMENT_TYPE.csv': 'ACTIVITY_ID is one of those cases',
-    'CASE_MILESTONES.csv': 'ACTIVITY_ID is one of those cases and SUB_ACTIVITY_TYPE_DESC is Final Order Issued'}
+    'CASE_MILESTONES.csv': 'ACTIVITY_ID is one of those cases and SUB_ACTIVITY_TYPE_DESC is Final Order Issued',
+    'NPDES_INSPECTIONS.csv': 'NPDES_ID is one of the kept permits whose status is EFF, ADC or EXP',
+    'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv': 'NPDES_ID is one of the kept permits whose status is EFF, ADC or EXP',
+    'SDWA_SITE_VISITS.csv': "VISIT_REASON_CODE SNSV (Sanitary Survey, Complete), at a system kept; the inspectors' free-text comments and the security evaluation code are not cut"}
 US_RULES = {
     'ICIS_PERMITS.csv': 'PERMIT_TYPE_CODE NPD, VERSION_NMBR 0, and a permit number that begins with none of the 57 place codes',
     'ICIS_FACILITIES.csv': 'NPDES_ID is one of those permit numbers; the street address columns are not cut',
     'SDWA_PUB_WATER_SYSTEMS.csv': 'an EPA region is the primacy agency, and the system was cut for no place or for more than one; contact and mailing address columns are not cut',
     'SDWA_GEOGRAPHIC_AREAS.csv': 'rows of those systems',
-    'SDWA_VIOLATIONS_ENFORCEMENT.csv': 'IS_HEALTH_BASED_IND Y with a VIOLATION_ID, at a system cut for more than one place'}
+    'SDWA_VIOLATIONS_ENFORCEMENT.csv': 'IS_HEALTH_BASED_IND Y with a VIOLATION_ID, at a system cut for more than one place',
+    'NPDES_INSPECTIONS.csv': "NPDES_ID is one of Washington's permits whose status is EXP: Washington's own packet carries visits for its permits in force only",
+    'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv': "NPDES_ID is one of Washington's permits whose status is EXP: Washington's own packet carries formal actions for its permits in force only"}
 VIOL = 'SDWA_VIOLATIONS_ENFORCEMENT.csv'
 
 
@@ -109,14 +116,27 @@ def main():
 
     # permits and their facility rows
     it = read('ICIS_PERMITS.csv'); h = next(it); o = Out('ICIS_PERMITS.csv', h); c = {x: i for i, x in enumerate(h)}
-    owner = {}
+    owner, standing, wa_expired = {}, {}, set()
     for r in it:
         o.read += 1
         if r[c['PERMIT_TYPE_CODE']] == 'NPD' and r[c['VERSION_NMBR']] == '0':
             p = r[c['EXTERNAL_PERMIT_NMBR']][:2]
             owner[r[c['EXTERNAL_PERMIT_NMBR']]] = p = p if p in PLACES else 'US'
             o.add(p, r)
+            if p != 'US' and r[c['PERMIT_STATUS_CODE']] in ('EFF', 'ADC', 'EXP'):
+                standing[r[c['EXTERNAL_PERMIT_NMBR']]] = p
+                if p == 'WA' and r[c['PERMIT_STATUS_CODE']] == 'EXP':
+                    wa_expired.add(r[c['EXTERNAL_PERMIT_NMBR']])
     o.write(kept)
+    for name in ('NPDES_INSPECTIONS.csv', 'NPDES_FORMAL_ENFORCEMENT_ACTIONS.csv'):
+        it = read(name); h = next(it); o = Out(name, h); i = h.index('NPDES_ID')
+        for r in it:
+            o.read += 1
+            if r[i] in standing:
+                o.add(standing[r[i]], r)
+            if r[i] in wa_expired:
+                o.add('US', r)
+        o.write(kept)
     it = read('ICIS_FACILITIES.csv'); h = next(it); o = Out('ICIS_FACILITIES.csv', h, set(h) - {'LOCATION_ADDRESS', 'SUPPLEMENTAL_ADDRESS_TEXT'}); i = h.index('NPDES_ID')
     for r in it:
         o.read += 1
@@ -174,6 +194,15 @@ def main():
                 o.add(p, r)
         for r in geo[pid] if pid in us and pid not in where else ():
             o.add('US', r)
+    o.write(kept)
+
+    it = read('SDWA_SITE_VISITS.csv'); h = next(it); o = Out('SDWA_SITE_VISITS.csv', h, set(h) - VISIT_NOT_CUT); a, b = h.index('PWSID'), h.index('VISIT_REASON_CODE')
+    for r in it:
+        o.read += 1
+        if r[b] == 'SNSV':
+            for p in where.get(r[a], ()):
+                if p != 'US':
+                    o.add(p, r)
     o.write(kept)
 
     # violations: 4 GB, read in parts
@@ -250,7 +279,7 @@ def main():
         for name in rules:
             fn = name[:-4] + f'_{p}.csv'
             files[fn] = {'from': name, 'from_sha256': sha[name], 'rule': rules[name], **kept[p][name], 'sha256': hashlib.sha256(open(os.path.join(d, fn), 'rb').read()).hexdigest()}
-        man = {'place': p, 'name': PLACES.get(p, 'rows used only by the national roll-up'), 'made_by': 'extract_us_inputs_v1.py', 'files': files, 'columns_not_cut': sorted(NOT_CUT | {'LOCATION_ADDRESS', 'SUPPLEMENTAL_ADDRESS_TEXT'})}
+        man = {'place': p, 'name': PLACES.get(p, 'rows used only by the national roll-up'), 'made_by': 'extract_us_inputs_v1.py', 'files': files, 'columns_not_cut': sorted(NOT_CUT | VISIT_NOT_CUT | {'LOCATION_ADDRESS', 'SUPPLEMENTAL_ADDRESS_TEXT'})}
         with open(os.path.join(d, 'EXTRACT_MANIFEST.json'), 'w') as fh:
             fh.write(json.dumps(man, indent=1, sort_keys=True) + '\n')
         for fn in sorted(files) + ['EXTRACT_MANIFEST.json']:

@@ -18,7 +18,7 @@ if '--made' in args:
     i = args.index('--made'); made = args[i + 1]; del args[i:i + 2]
 args = [a for a in args if a != '--pdf']
 TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
-NOWRAP = re.compile(r'[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|\d\d-\d{4}-\d{4}|[\d,]+|[A-Z]{2}\d|yes|no')   # IDs, dates, counts and codes stay on one line
+NOWRAP = re.compile(r'[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|\d\d-\d{4}-\d{4}|\$?[\d,]+(?:\.\d\d)?|[A-Z]{2}\d|yes|no')   # IDs, dates, counts, amounts and codes stay on one line
 CSS = """
 @page { size: Letter; margin: 0.6in 0.55in; }
 body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1b1f24; }
@@ -26,8 +26,9 @@ h1 { font-size: 15pt; margin: 18pt 0 6pt; border-bottom: 1.5px solid #2b4a6f; pa
 h2 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #2b4a6f; }
 h2.finding { page-break-before: always; font-size: 13pt; border-bottom: 1px solid #c9d1da; padding-bottom: 2pt; }
 h3 { font-size: 10pt; margin: 9pt 0 3pt; color: #3d4a57; }
-h2, h3 { break-after: avoid; }
-ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 0 0 3pt; overflow-wrap: anywhere; }
+h1, h2, h3 { break-after: avoid; }
+ul { margin: 2pt 0 6pt 14pt; padding: 0; } li { margin: 0 0 3pt; overflow-wrap: anywhere; break-inside: avoid; }
+li:nth-last-child(-n+2) { break-before: avoid; }   /* never one leftover line alone on a page */
 .tok { font-size: 7pt; color: #7a8591; white-space: nowrap; }
 q { font-style: italic; color: #333; }
 p.note { color: #555; font-style: italic; }
@@ -108,7 +109,8 @@ def page(B, out):
         raise SystemExit(B + ' holds an admin item: this renderer makes one public edition only')
     C, asof = man['cover'], man['as_of']
     q = asof['drinking_water']
-    qw = f"{q[:4]} {dict(Q1='first', Q2='second', Q3='third', Q4='fourth')[q[4:]]} quarter"
+    word, months = dict(Q1=('first', 'October to December'), Q2=('second', 'January to March'), Q3=('third', 'April to June'), Q4=('fourth', 'July to September'))[q[4:]]
+    qw = f"the {word} quarter of EPA's fiscal year {q[:4]}, {months} {int(q[:4]) - (q[4:] == 'Q1')}"
     names = sorted(x for x in os.listdir(os.path.join(B, 'report')) if x.endswith('.md'))
     rep = {x: open(os.path.join(B, 'report', x), encoding='utf-8').read() for x in names}
     title = rep[names[0]].split('\n')[0][2:]
@@ -131,6 +133,8 @@ def page(B, out):
            "- Resolved, Archived, Addressed and Unaddressed are EPA's four status words for a drinking water violation, " + ("each quoted from EPA's own definition in the places' packets" if US else "each quoted from EPA's own definition where it is used") + ". Unaddressed does not say that nothing was done, only that EPA's drinking water file links no formal action to the violation.\n"
            "- A violation is one distinct pair of system ID and violation ID. EPA's file repeats a violation once for each action linked to it, so file rows are not violations.\n"
            "- EPA runs some water systems itself. Those it lists as serving a place, and those tied to the place only by a tribe code or an ID number, are shown apart and never added to the place's own.\n"
+           "- A visit is an inspection EPA's permit file records, whatever its type, leaving out visits to industrial users. A survey is a complete sanitary survey in EPA's drinking water file. A blank means none is recorded in EPA's file, not that nobody went.\n"
+           "- A penalty is counted once per action, however many permits the action names. Federal and state amounts are never added together.\n"
            + ("" if US else "- A population figure is EPA's estimate for one system. Where estimates are added up the page says so, and the sum is not a count of people.\n")
            + ("- Places are in alphabetical order, never by size. Every permit, system, violation and order is named in the place's own packet.\n" if US else "- Lists are in permit number or system ID order, never by size.\n"))
     body = [cover, "<div class='synopsispage'>" + md(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', rep[names[0]])) + '</div>', md(how)] + [md(rep[x], {f['title'] for f in finds}) for x in names[1:]]

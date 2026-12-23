@@ -79,7 +79,7 @@ t('the two order columns swapped for one place', 'table: Federal drinking water 
 t("EPA's report line changed", "table: EPA's own backlog report", lambda c: c.text(R1, r'(## EPA\'s own backlog.*?\| Alabama \| )139', r'\g<1>140'))
 t('an unplaced system taken off the page', 'could be given no place', lambda c: c.text(R1, r'^\| 020000002 \|[^\n]*\n', ''))
 t('a permit outside the 57 places taken off the page', 'table: Individual permits numbered outside', lambda c: c.text(R1, r'^\| GM0000001 \|[^\n]*\n', ''))
-t('a seal changed in the packet table', 'table: Each packet', lambda c: c.text(R1, r'(\| or-epa-water-2026-12-v1 \| )\w{8}', r'\g<1>00000000'))
+t('a seal changed in the packet table', 'table: Each packet', lambda c: c.text(R1, r'(\| or-epa-water-2026-12-v2 \| )\w{8}', r'\g<1>00000000'))
 t('a finding counts one place too many', 'N02: the count', lambda c: c.find('N02', lambda f: f.update(count=f['count'] + 1)))
 t('a finding title changed', 'N03: the title', lambda c: c.find('N03', lambda f: f.update(title=f['title'].replace('5,983', '5,984'))))
 t('a finding statement changed', 'N05: every number', lambda c: c.find('N05', lambda f: f.update(statement=f['statement'].replace('617', '618'))))
@@ -100,6 +100,38 @@ t('a file changed after sealing', 'seal: every file', lambda c: c.text(R3, r'Wha
 t('a row taken off the readable page', 'page: 01-record.md', lambda c: c.text('', r'<tr><td>Ohio</td>.*?</tr>', '', True), 'page')
 t('a sentence added to the cover', 'traps: none of the words', lambda c: c.text('', r'(<h2>In short</h2>)', r'<p>These states rank among the worst.</p>\1', True), 'page')
 t('a sentence added after the reports', 'page: nothing is added', lambda c: c.text('', r'</body>', '<p>More to follow.</p></body>', True), 'page')
+
+# the parts added in key v0.4
+VA, SY = 'luminari_place_visit_and_formal_action_counts', 'luminari_place_sanitary_survey_counts'
+over = lambda fn: (lambda c: c.total('national', lambda v: fn(v['oversight'])))
+t('visits to industrial users counted nationally', 'national oversight, visits', over(lambda v: v['visits']['majors'].update(visited_in_last_year=3176)))
+t('majors in force and majors marked Expired added', 'national oversight, visits', over(lambda v: v['visits']['majors'].update(permits=6845)))
+t('the places added up and called the national count of actions', 'national oversight, formal_actions', over(lambda v: v['formal_actions'].update(distinct_actions=57640)))
+t('a penalty counted in two places', 'national oversight, formal_actions', over(lambda v: v['formal_actions'].update(federal_penalties_each_action_once=129769795.82)))
+t('an action in two places left out of the list', 'national oversight, actions_shown', over(lambda v: v['actions_shown_in_more_than_one_place'].pop()))
+t('Expired permits added to Continued after the end date', 'national oversight, after_the_end_date', over(lambda v: v['after_the_end_date']['continued'].update(with_neither=7551)))
+t('surveys counted from a calendar quarter', 'national oversight, sanitary_surveys', over(lambda v: v['sanitary_surveys']['all_active_systems']['CWS'].update(in_five_years=47824)))
+t('a wrong count printed beside the right one', 'no oversight figure', over(lambda v: v.update(community_if_calendar=[41687, 47824])))
+t("Washington's Expired permits left out of its record", VA, lambda c: c.rec(VA, lambda f: f.update({'Expired (EXP), Visited Since The End Date': '0'}), at('WA')))
+t("one place's penalties changed in its record", VA, lambda c: c.rec(VA, lambda f: f.update({'Federal Penalties, Each Action Once': '0.01'}), at('AK')))
+t("EPA's note on a place's data not marked", VA, lambda c: c.rec(VA, lambda f: f.update({"EPA's Page Of Known Data Problems Is Quoted On This Place's Permit Data": 'no'}), at('OR')))
+t("one place's survey count changed in its record", SY, lambda c: c.rec(SY, lambda f: f.update({'Own Program: CWS, None Recorded': '9999'}), at('WA')))
+t('a number changed in the visits table', 'table: Visits at the major', lambda c: c.text(R1, r'(## Visits at the major.*?\| Washington \| 92 \| )43', r'\g<1>44'))
+t('a place left out of the visits table', 'table: Visits at the major', lambda c: c.text(R1, r'(## Visits at the major.*?)\| Ohio \|[^\n]*\n', r'\1'))
+t('visits and actions swapped after the end date', 'table: After the end date', lambda c: c.text(R1, r'(## After the end date.*?\| Washington \| 277 \| )205 \| 38', r'\g<1>38 | 205'))
+t('a penalty changed in the actions table', 'table: Formal enforcement actions', lambda c: c.text(R1, r'(## Formal enforcement actions.*?\| Washington \|[^\n]*?\$)(\d)', r'\g<1>9\g<2>'))
+t('a number changed in the survey table', 'table: Complete sanitary surveys: each', lambda c: c.text(R1, r'(## Complete sanitary surveys: each.*?\| Washington \| 2,309 \| )1,191', r'\g<1>1,192'))
+t('a number changed in the table of systems under a region', 'table: Complete sanitary surveys: systems', lambda c: c.text(R1, r'(## Complete sanitary surveys: systems.*?\| Washington \| )(\d)', r'\g<1>9\g<2>'))
+t('the national count of actions called a sum', 'trap X24', lambda c: c.text(R1, r'counted once here, so the lines above add up to more', 'the lines above add up to this'))
+t("the line on Washington's Expired permits taken out", "Washington's Expired permits are said", lambda c: c.text(R1, r"its Expired permits are read from EPA's file here", 'it is Washington'))
+t('a place with a note left off the line', "the places EPA's page has a note on", lambda c: c.text(R1, r'data for Arizona, ', 'data for '))
+t('the visits finding given another number', 'N08: every number', lambda c: c.find('N08', lambda f: f.update(statement=f['statement'].replace('4,863', '4,864'))))
+t('the after-the-end-date finding given another number', 'N09: every number', lambda c: c.find('N09', lambda f: f.update(statement=f['statement'].replace('4,369', '4,368'))))
+t('the title of the survey finding changed', 'N10', lambda c: c.find('N10', lambda f: f.update(title=f['title'].replace('1,227', '1,241'))))
+for k_, head in (('N08', "EPA's file records a visit"), ('N09', "What EPA's file shows after"), ('N10', "EPA's file records no complete")):
+    t(f'{k_}: what a blank means changed', f'{k_}: says what the key requires', lambda c, h=head: c.text(R2, r"(\n## " + h + r"(?:(?!\n## ).)*?)[Aa] blank in EPA's file does not show that nobody went", r'\1Some entries are blank'))
+for words in ('These facilities were never inspected.', 'The surveys are overdue.', 'Nobody went to them.'):
+    t(f'a sentence added: {words}', 'traps: none of the words', lambda c, w=words: c.say(w))
 
 check = lambda c: [r['item'] for r in R.RollUp(S, c.b, PACKETS, WA, c.page).run() if not r['pass']]
 

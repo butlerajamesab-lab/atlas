@@ -5,21 +5,24 @@ It counts nothing afresh from EPA's files that a place's packet already counts. 
 packet (which is richer and has another shape, so it has an adapter here), checks each seal, and adds. What no packet holds is read from the small national
 cut (extract_us_inputs_v1.py, folder US): the EPA-run systems no place could be given, the permits numbered outside the 57 places, and the violations at
 systems shown in more than one place, so that none is counted twice.
+Washington's packet carries visits and formal actions for its permits in force only, so those of its Expired permits are read from the same cut.
+A formal action that names permits in two places is in both packets and is counted once here.
 
-Key: the `national` part and every place's part of US_EPA_WATER_KEY_v0.2.json. Does not read the key. Never reads the clock.
+Key: the `national` part and every place's part of US_EPA_WATER_KEY_v0.4.json. Does not read the key. Never reads the clock.
 
 Usage: python3 -I build_epa_water_rollup.py <dir with XX/ sealed packets> <Washington sealed bundle dir> <cuts dir> <pinned documents dir> <export-format tools dir> <out_dir>
 """
-import collections, csv, datetime, hashlib, html, json, os, re, sys
+import collections, csv, datetime, decimal, hashlib, html, json, os, re, sys
 
 PACKETS, WA, CUTS, PINNED, TOOLS, OUT = sys.argv[1:7]
 sys.path.insert(0, TOOLS)
 import bundle_core as bc  # noqa: E402
 import slice_parts as sp  # noqa: E402
 
-VERSION, NAME = '0.1.0', 'us-epa-water-2026-12-v1'
-AS_OF, QUARTER, QW, CASES, REPORTED, READ = '2026-12-20', '2026Q3', '2026 third quarter', '2026-12-19', '2025-10-01', '2026-12-22'
+VERSION, NAME = '0.2.0', 'us-epa-water-2026-12-v2'
+AS_OF, QUARTER, QW, CASES, REPORTED, READ = '2026-12-20', '2026Q3', 'the third quarter of fiscal 2026 (April to June 2026)', '2026-12-19', '2025-10-01', '2026-12-22'
 S, n = bc.S, (lambda x: f'{x:,}')
+QEND, PROGRAM_BEGAN = '2026-06-30', '1972-10-18'      # survey windows run back from the last day of EPA's fiscal quarter; an earlier visit date is not usable
 GROUPS, STATUSES = ('own_program', 'epa_listed', 'epa_tied'), ('Resolved', 'Archived', 'Addressed', 'Unaddressed')
 b = bc.Bundle(NAME, os.path.abspath(__file__), 'epa.water_rollup_bundle', VERSION,
               {'state': 'US', 'domain': 'environment_water', 'what': "57 places side by side: the 50 states, the District of Columbia, five territories and the Navajo Nation. Individual discharge permits by permit number; public drinking water systems by the "
@@ -45,6 +48,29 @@ def whole_years(us):
     return a.year - y - ((m, d) > (a.month, a.day))
 
 
+iso = lambda us: f'{us[6:]}-{us[:2]}-{us[3:5]}' if us else ''
+back = lambda years, day=AS_OF: f'{int(day[:4]) - years}{day[4:]}'
+usable = lambda us: iso(us) if us and iso(us) >= PROGRAM_BEGAN else ''
+TYPES = ('CWS', 'NTNCWS', 'TNCWS')
+cols = lambda f, head: next((v for k, v in f.items() if k.startswith(head)), [])
+VISIT_COLS = ['ACTUAL_END_DATE', 'COMP_MONITOR_TYPE_DESC', 'STATE_EPA_FLAG', 'ACTIVITY_ID']
+ACTION_COLS = ['SETTLEMENT_ENTERED_DATE', 'ENF_TYPE_DESC', 'AGENCY', 'ENF_IDENTIFIER', 'ACTIVITY_ID', 'FED_PENALTY_ASSESSED_AMT', 'STATE_LOCAL_PENALTY_AMT']
+
+
+def survey_counts(dates):
+    """dates: for each system, the sorted dates of its complete sanitary surveys."""
+    last = [max(x) if x else '' for x in dates]
+    return {'systems': len(last), 'in_three_years': sum(x >= back(3, QEND) for x in last), 'in_five_years': sum(x >= back(5, QEND) for x in last), 'latest_is_older_than_five_years': sum(bool(x) and x < back(5, QEND) for x in last),
+            'none_recorded': sum(not x for x in last), 'only_surveys_without_a_date': 0}
+
+
+def from_records(recs):
+    """What only a packet's records hold: each formal action with the permits it names, and the survey dates of the systems under an EPA region."""
+    per = {r['fields']['EXTERNAL_PERMIT_NMBR']: r['fields'] for r in recs if r['stream'] == 'epa_icis_npdes_individual_permit'}
+    acts = {r['fields']['NPDES_ID']: cols(r['fields'], 'Formal Enforcement Actions') for r in recs if r['stream'] == 'epa_icis_npdes_permit_formal_actions'}
+    return {'permits': per, 'actions': acts, 'surveys': {r['fields']['PWSID']: [r['fields']['PWS_TYPE_CODE'], [x for x in cols(r['fields'], 'Complete Sanitary Surveys') if x]] for r in recs if r['stream'] == 'epa_sdwis_complete_sanitary_surveys'}}
+
+
 def every_state(d):
     m = load(d, 'manifest.json'); T = {t['id']: t['value'] for t in m['totals']}
     p, e, recs = T['permits'], T['permits']['marked_expired'], load(d, 'data/records.json')
@@ -58,7 +84,48 @@ def every_state(d):
             'looked_up': sum(T[g]['federal_orders']['systems_checked'] for g in GROUPS), 'report': T['epa_report'], 'apart': m['program']['state_issued_records_differ_from_epa_report'], 'in_report_terms': p['effective_continued_and_expired_by_issuer_code'],
             'epa_run': {r['fields']['PWSID']: [r['fields']['Tied By'], r['fields']['STATE_SERVED']] for r in recs if r['stream'] == 'epa_sdwis_areas_served'},
             'active': {r['fields']['PWSID'] for r in recs if r['stream'] == 'epa_sdwis_public_water_system' and r['fields']['PWS_ACTIVITY_CODE'] == 'A'}, 'names': {r['fields']['PWSID']: r['fields']['PWS_NAME'] for r in recs if r['stream'] == 'epa_sdwis_public_water_system'},
-            'open_at': collections.Counter((r['fields']['PWSID'], r['fields']['VIOLATION_STATUS']) for r in recs if r['stream'] == 'epa_sdwis_health_based_violation_open_status')}
+            'open_at': collections.Counter((r['fields']['PWSID'], r['fields']['VIOLATION_STATUS']) for r in recs if r['stream'] == 'epa_sdwis_health_based_violation_open_status'),
+            'visits': T['visits'], 'after': T['after_the_end_date'], 'formal': T['formal_actions'], 'survey_counts': {g: {t: T['sanitary_surveys'][g][t] for t in TYPES} for g in GROUPS}, **from_records(recs)}
+
+
+def washington_oversight(T, recs):
+    """Washington's visits, actions and surveys in the shape of the other packets, counted from its records and compared with its own totals."""
+    x = from_records(recs); per, acts = x['permits'], x['actions']
+    vis = {r['fields']['NPDES_ID']: cols(r['fields'], 'Visits (') for r in recs if r['stream'] == 'epa_icis_npdes_permit_visits'}
+    for name, box, head in (('NPDES_INSPECTIONS_US.csv', vis, VISIT_COLS), ('NPDES_FORMAL_ENFORCEMENT_ACTIONS_US.csv', acts, ACTION_COLS)):        # its 11 permits marked Expired
+        for r in csv.DictReader(open(os.path.join(CUTS, 'US', name), newline='', encoding='utf-8')):
+            if per[r['NPDES_ID']]['PERMIT_STATUS_CODE'] != 'EXP':
+                raise bc.BuildError(name + ' holds a permit that is not marked Expired')
+            box.setdefault(r['NPDES_ID'], []).append([r[c] for c in head])
+    st = lambda p: per[p]['PERMIT_STATUS_CODE']; who = lambda p: per[p]['AGENCY_TYPE_CODE']; big = lambda p: per[p]['MAJOR_MINOR_STATUS_FLAG'] == 'M'; end = lambda p: iso(per[p]['EXPIRATION_DATE'])
+    force, exp = [p for p in per if st(p) in ('EFF', 'ADC')], [p for p in per if st(p) == 'EXP']
+    own = {p: [v for v in vis.get(p, []) if not v[1].endswith('(IU)')] for p in force + exp}
+    last = {p: max((usable(v[0]) for v in vs), default='') for p, vs in own.items()}
+    since = lambda p: [a for a in acts.get(p, []) if a[0] and iso(a[0]) > end(p)]
+    tally = lambda it: dict(sorted(collections.Counter(it).items()))
+
+    def counts(ps):
+        return {'permits': len(ps), **{k: sum(last[p] >= back(y) for p in ps) for k, y in (('visited_in_last_year', 1), ('visited_in_last_2_years', 2), ('visited_in_last_5_years', 5))}, 'no_visit_recorded': sum(not own[p] for p in ps), 'only_visits_without_a_usable_date': sum(bool(own[p]) and not last[p] for p in ps)}
+
+    def past(ps):
+        unseen, acted = [p for p in ps if not last[p] > end(p)], [p for p in ps if since(p)]; neither = [p for p in unseen if not since(p)]; pairs = {(p, a[4]) for p in acted for a in since(p)}
+        years = lambda p: whole_years(per[p]['EXPIRATION_DATE'])
+        return {'permits': len(ps), 'visited_since_end_date': len(ps) - len(unseen), 'not_visited_since_end_date': len(unseen), 'not_visited_and_under_one_year_past': sum(years(p) == 0 for p in unseen), 'not_visited_and_five_years_or_more_past': sum(years(p) >= 5 for p in unseen),
+                'visited_since_by_issuer_code': tally(who(p) for p in ps if p not in unseen), 'with_a_formal_action_since_end_date': len(acted), 'of_those_also_visited_since': sum(p not in unseen for p in acted), 'with_neither': len(neither),
+                'with_neither_but_an_action_without_a_date': sum(any(not a[0] for a in acts.get(p, [])) for p in neither), 'formal_actions_since_end_date': len({a for _, a in pairs}), 'permit_and_action_pairs_since_end_date': len(pairs)}
+    seen = {v[3]: v for p in force for v in own[p]}
+    V = {'distinct_visits': len(seen), 'by_lead': tally(v[2] for v in seen.values()), 'visits_without_a_usable_date': sum(not usable(v[0]) for v in seen.values()), 'latest_visit': max(last[p] for p in force), 'permits_with_a_visit_recorded': sum(bool(own[p]) for p in force),
+         'majors': counts([p for p in force if big(p)]), 'majors_by_issuer_code': {c: counts([p for p in force if big(p) and who(p) == c]) for c in sorted({who(p) for p in force})}, 'not_majors': counts([p for p in force if not big(p)]), 'majors_marked_expired': counts([p for p in exp if big(p)])}
+    A = {'continued': past([p for p in per if st(p) == 'ADC']), 'marked_expired': past(exp)}
+    S_ = {g: {t: {k: v for k, v in T['D13'][w][t].items()} for t in TYPES} for g, w in zip(GROUPS, ('state_active', 'region_10_active', 'not_listed_as_serving_the_state_active'))}
+    P11, P12 = T['P11'], T['P12']
+    same = [(V[k][w], P11[k][w]) for k in ('majors', 'not_majors') for w in P11[k]] + [(A['continued'][w], P11['continued'][w]) for w in ('permits', 'visited_since_end_date', 'not_visited_since_end_date', 'visited_since_by_issuer_code', 'not_visited_and_under_one_year_past')] \
+        + [(A['continued']['with_neither'], P12['continued_with_neither']), (A['continued']['with_a_formal_action_since_end_date'], P12['continued_with_an_action_since_end_date']), (A['continued']['of_those_also_visited_since'], P12['of_those_also_visited_since'])]
+    if any(a != b_ for a, b_ in same):
+        raise bc.BuildError("Washington's visit and action records do not add up to its own totals")
+    f = {k: P12[k] for k in ('distinct_actions', 'permits_with_an_action', 'permits_with_an_action_in_last_5_years', 'by_agency', 'federal_penalties_each_action_once', 'state_local_penalties_each_action_once')}
+    f['actions_without_a_date'] = len({a[4] for p in force for a in acts.get(p, []) if not a[0]})
+    return {'visits': V, 'after': A, 'formal': f, 'survey_counts': S_, **x}
 
 
 def washington(d):
@@ -84,7 +151,7 @@ def washington(d):
             'orders': [[r['fields']['PWSID'], r['fields']['CASE_NUMBER'], 'yes'] for r in recs if r['stream'] == 'epa_federal_formal_order_at_water_system'] if T['D11']['pairs_dated_before_every_listed_violation_began'] == T['D11']['system_and_order_pairs'] else None,
             'looked_up': len({p for p, s in open_at if s == 'Unaddressed'}), 'report': {'state_issued': rep.get('State'), 'epa_issued': rep.get('EPA')}, 'apart': False,
             'in_report_terms': tally(f['AGENCY_TYPE_CODE'] for f in per if f['PERMIT_STATUS_CODE'] in ('EFF', 'ADC', 'EXP')),
-            'epa_run': {**listed, **tied}, 'active': {p for p, f in sys_.items() if f['PWS_ACTIVITY_CODE'] == 'A'}, 'names': {p: f['PWS_NAME'] for p, f in sys_.items()}, 'open_at': open_at}
+            'epa_run': {**listed, **tied}, 'active': {p for p, f in sys_.items() if f['PWS_ACTIVITY_CODE'] == 'A'}, 'names': {p: f['PWS_NAME'] for p, f in sys_.items()}, 'open_at': open_at, **washington_oversight(T, recs)}
 
 
 P = {}
@@ -94,6 +161,7 @@ if len(codes) != 57:
 for c in codes:
     d = WA if c == 'WA' else os.path.join(PACKETS, c)
     P[c] = {**(washington if c == 'WA' else every_state)(d), 'seal': sealed(d)}
+    P[c]['noted'] = any(f"entry for {P[c]['name']}" in q['location'] for q in load(d, 'data/quotes.json'))        # EPA's page of known data problems quoted on this place's permit data
 ORDER = sorted(P, key=lambda c: P[c]['name'])
 LANE = 'Luminari (EPA water lane)'
 for c in ORDER:
@@ -101,7 +169,8 @@ for c in ORDER:
 man_in = load(CUTS, 'US', 'EXTRACT_MANIFEST.json')
 ECHO = 'U.S. Environmental Protection Agency, Enforcement and Compliance History Online (ECHO)'
 for key, base, z, rel in (('permits', 'ICIS_PERMITS', 'npdes_downloads', f'ICIS-NPDES download, dated {AS_OF}'), ('facilities', 'ICIS_FACILITIES', 'npdes_downloads', f'ICIS-NPDES download, dated {AS_OF}'), ('systems', 'SDWA_PUB_WATER_SYSTEMS', 'SDWA_latest_downloads', f'SDWIS download for {QUARTER}'),
-                          ('geo', 'SDWA_GEOGRAPHIC_AREAS', 'SDWA_latest_downloads', f'SDWIS download for {QUARTER}'), ('violations', 'SDWA_VIOLATIONS_ENFORCEMENT', 'SDWA_latest_downloads', f'SDWIS download for {QUARTER}')):
+                          ('geo', 'SDWA_GEOGRAPHIC_AREAS', 'SDWA_latest_downloads', f'SDWIS download for {QUARTER}'), ('violations', 'SDWA_VIOLATIONS_ENFORCEMENT', 'SDWA_latest_downloads', f'SDWIS download for {QUARTER}'),
+                          ('inspections', 'NPDES_INSPECTIONS', 'npdes_downloads', f'ICIS-NPDES download, dated {AS_OF}'), ('formal_actions', 'NPDES_FORMAL_ENFORCEMENT_ACTIONS', 'npdes_downloads', f'ICIS-NPDES download, dated {AS_OF}')):
     fn = f'{base}_US.csv'; m = man_in['files'][fn]
     b.doc(key, os.path.join(CUTS, 'US', fn), f"{m['from']}, the rows only this roll-up uses ({m['rows_kept']:,} of {m['rows_read']:,}): {m['rule']}", ECHO, f'https://echo.epa.gov/files/echodownloads/{z}.zip', rel, READ, expect_sha=m['sha256'])
 b.doc('extract', os.path.join(CUTS, 'US', 'EXTRACT_MANIFEST.json'), "Record of the cut: each EPA file's sha256, the rule for choosing rows, rows read and rows kept", LANE, 'scripts/lanes/epa-water-us-2026-12/extract_us_inputs_v1.py in the Atlas repository', f'cut made {READ}', READ)
@@ -159,12 +228,52 @@ N = {'permits': {'individual': add(lambda x: x['individual']) + len(OUTSIDE), 'b
      'health_based_by_status_active_systems': {s: sum(P[c]['groups'][g]['status'].get(s, 0) for c in ORDER for g in GROUPS) - twice[s] for s in sorted(STATUSES)},
      'unaddressed_active': {'systems': len({p for p, s in opened if s == 'Unaddressed'}), 'violations': sum(k for (p, s), k in opened.items() if s == 'Unaddressed')},
      'federal_orders': {'system_and_order_pairs': len({(p, k) for _, p, k, _ in pairs}), 'distinct_orders': len({k for _, _, k, _ in pairs}), 'pairs_dated_before_every_listed_violation_began': sum(x[3] == 'yes' for x in {(p, k): (0, p, k, y) for _, p, k, y in pairs}.values()), 'pairs_as_shown_in_the_packets': len(pairs)}}
+# visits, formal actions, surveys: added from the packets, with an action or a system that two packets both show counted once ------------------
+def added(ds):
+    """The same dictionary of counts for every place, added field by field."""
+    ds = list(ds); out = {}
+    for k in sorted({k for d in ds for k in d}):
+        v = [d[k] for d in ds if k in d]
+        out[k] = added(v) if isinstance(v[0], dict) else sum(v)
+    return out
+
+
+VK = ('distinct_visits', 'by_lead', 'visits_without_a_usable_date', 'permits_with_a_visit_recorded', 'majors', 'majors_by_issuer_code', 'not_majors', 'majors_marked_expired')
+AK = ('permits', 'visited_since_end_date', 'not_visited_since_end_date', 'not_visited_and_under_one_year_past', 'not_visited_and_five_years_or_more_past', 'visited_since_by_issuer_code', 'with_a_formal_action_since_end_date', 'of_those_also_visited_since', 'with_neither',
+      'with_neither_but_an_action_without_a_date', 'permit_and_action_pairs_since_end_date')
+AFTER = {w: added({k: P[c]['after'][w][k] for k in AK} for c in ORDER) for w in ('continued', 'marked_expired')}
+ONE, KINDS, WHERE, SINCE = {}, collections.defaultdict(set), collections.defaultdict(set), {'ADC': set(), 'EXP': set()}
+for c in ORDER:
+    for p, acts in P[c]['actions'].items():
+        f = P[c]['permits'][p]; status = f['PERMIT_STATUS_CODE']
+        for a in acts:
+            if status in ('EFF', 'ADC'):
+                ONE[a[4]] = a; KINDS[a[4]].add(a[1]); WHERE[a[4]].add(c)
+            if status in SINCE and a[0] and iso(a[0]) > iso(f['EXPIRATION_DATE']):
+                SINCE[status].add(a[4])
+for w, s_ in (('continued', 'ADC'), ('marked_expired', 'EXP')):
+    AFTER[w]['formal_actions_since_end_date'] = len(SINCE[s_])
+money = lambda i: float(sum((decimal.Decimal(a[i] or 0) for a in ONE.values()), decimal.Decimal(0)))
+SHARED = sorted(a for a, cs in WHERE.items() if len(cs) > 1)
+run_dates = {p: v for c in ORDER for p, v in P[c]['surveys'].items() if p in act_run}
+if set(run_dates) != act_run:
+    raise bc.BuildError('an active system under an EPA region has no survey record')
+RUN_S = {t: survey_counts([d_ for ty, d_ in run_dates.values() if ty == t]) for t in TYPES}
+OWN_S = {t: added({k: v for k, v in {'only_surveys_without_a_date': 0, **P[c]['survey_counts']['own_program'][t]}.items()} for c in ORDER) for t in TYPES}
+N['oversight'] = {'visits': {**added({k: P[c]['visits'][k] for k in VK} for c in ORDER), 'latest_visit': max(P[c]['visits']['latest_visit'] for c in ORDER)}, 'after_the_end_date': AFTER,
+                  'formal_actions': {'distinct_actions': len(ONE), 'actions_without_a_date': sum(not a[0] for a in ONE.values()), 'by_agency': merge([collections.Counter(a[2] for a in ONE.values())]), 'actions_naming_each_type': merge([collections.Counter(t for v in KINDS.values() for t in v)]),
+                                     'actions_naming_more_than_one_type': sum(len(v) > 1 for v in KINDS.values()), **{k: sum(P[c]['formal'][k] for c in ORDER) for k in ('permits_with_an_action', 'permits_with_an_action_in_last_5_years')},
+                                     'federal_penalties_each_action_once': money(5), 'state_local_penalties_each_action_once': money(6)},
+                  'actions_shown_in_more_than_one_place': SHARED, 'sanitary_surveys': {'all_active_systems': {t: added([OWN_S[t], RUN_S[t]]) for t in TYPES}}}
+if any(OWN_S[t]['systems'] != sum(P[c]['survey_counts']['own_program'][t]['systems'] for c in ORDER) for t in TYPES) or sum(N['oversight']['sanitary_surveys']['all_active_systems'][t]['systems'] for t in TYPES) != N['active_systems']:
+    raise bc.BuildError('the systems looked up for surveys are not the active systems')
 if N['unaddressed_active']['violations'] != N['health_based_by_status_active_systems']['Unaddressed']:
     raise bc.BuildError('two ways of counting the Unaddressed violations differ')
 
 # records: two per place, one for each subject, both read from the place's sealed manifest ----------------------------------------------------
 ST_P, ST_W, ST_S, ST_G, ST_O, ST_F = 'luminari_place_permit_counts', 'luminari_place_drinking_water_counts', 'epa_sdwis_public_water_system', 'epa_sdwis_areas_served', 'epa_icis_npdes_individual_permit', 'epa_icis_npdes_permit_facility'
-RP, RW, RS, RG, RO = {}, {}, {}, {}, {}
+ST_V, ST_Y = 'luminari_place_visit_and_formal_action_counts', 'luminari_place_sanitary_survey_counts'
+RP, RW, RS, RG, RO, RV, RY = {}, {}, {}, {}, {}, {}, {}
 fig = lambda v: '' if v is None else ' of '.join(n(x) for x in reversed(v))
 for c in ORDER:
     x = P[c]; g = x['groups']; other = lambda d: sum(k for i, k in d.items() if i not in ('ST6', 'EP6'))
@@ -180,16 +289,32 @@ for c in ORDER:
     f.update({'Addressed, Every Formal Action Dated Before The Period Began': str(x['addressed_by_earlier_orders']), 'Systems Looked Up For Federal Orders': str(x['looked_up']), 'Systems With A Federal Order': str(len({o[0] for o in x['orders']})), 'System And Order Pairs': str(len(x['orders'])),
               'Pairs Dated Before Every Listed Violation Began': str(sum(o[2] == 'yes' for o in x['orders'])), 'Pairs Dated On Or After The First Began': str(sum(o[2] != 'yes' for o in x['orders']))})
     RW[c] = b.record(ST_W, f"seal {x['seal']}", 'place:' + c, 'luminari_place_code', x['name'], f, 'm_' + c)
+    f = {'Place': x['name'], 'As Of': AS_OF, "EPA's Page Of Known Data Problems Is Quoted On This Place's Permit Data": 'yes' if x['noted'] else 'no'}
+    for k, w in (('majors', 'Major Permits In Force'), ('not_majors', 'Other Permits In Force'), ('majors_marked_expired', 'Major Permits Marked Expired')):
+        v = x['visits'][k]
+        f.update({w: str(v['permits']), **{f'{w}, {t}': str(v[i]) for i, t in (('visited_in_last_year', 'Visited In The Last Year'), ('visited_in_last_2_years', 'In Two Years'), ('visited_in_last_5_years', 'In Five Years'), ('no_visit_recorded', 'No Visit Recorded'), ('only_visits_without_a_usable_date', 'Only Visits Without A Usable Date'))}})
+    for k, w in (('continued', 'Administratively Continued (ADC)'), ('marked_expired', 'Expired (EXP)')):
+        v = x['after'][k]
+        f.update({w: str(v['permits']), **{f'{w}, {t}': str(v[i]) for i, t in (('visited_since_end_date', 'Visited Since The End Date'), ('with_a_formal_action_since_end_date', 'Formal Action Since'), ('of_those_also_visited_since', 'Both'), ('with_neither', 'Neither'))}})
+    v = x['formal']
+    f.update({'Formal Actions At The Permits In Force': str(v['distinct_actions']), 'Formal Actions Without A Date': str(v['actions_without_a_date']), 'Permits In Force With A Formal Action': str(v['permits_with_an_action']), 'Permits In Force With One In The Last Five Years': str(v['permits_with_an_action_in_last_5_years']),
+              'Federal Penalties, Each Action Once': f"{v['federal_penalties_each_action_once']:.2f}", 'State Or Local Penalties, Each Action Once': f"{v['state_local_penalties_each_action_once']:.2f}"})
+    RV[c] = b.record(ST_V, f"seal {x['seal']}", 'place:' + c, 'luminari_place_code', x['name'], f, 'm_' + c)
+    f = {'Place': x['name'], 'Quarter': QUARTER}
+    for k, w in zip(GROUPS, ('Own Program', 'Under An EPA Region, Listed Here', 'Under An EPA Region, Not Listed Here')):
+        for t in TYPES:
+            f.update({f'{w}: {t}, {h}': str(x['survey_counts'][k][t][i]) for i, h in (('systems', 'Active Systems'), ('in_three_years', 'Complete Survey In Three Years'), ('in_five_years', 'In Five Years'), ('latest_is_older_than_five_years', 'Latest Is Older'), ('none_recorded', 'None Recorded'))})
+    RY[c] = b.record(ST_Y, f"seal {x['seal']}", 'place:' + c, 'luminari_place_code', x['name'], f, 'm_' + c)
 SC = ['PWSID', 'PWS_NAME', 'PRIMACY_AGENCY_CODE', 'PRIMACY_TYPE', 'EPA_REGION', 'PWS_ACTIVITY_CODE', 'PWS_TYPE_CODE', 'OWNER_TYPE_CODE']
 PC, FC = ['EXTERNAL_PERMIT_NMBR', 'PERMIT_NAME', 'PERMIT_STATUS_CODE', 'MAJOR_MINOR_STATUS_FLAG', 'AGENCY_TYPE_CODE', 'EXPIRATION_DATE'], ['NPDES_ID', 'FACILITY_NAME', 'CITY', 'STATE_CODE', 'FACILITY_UIN']
-b.columns_kept.update({ST_P: {'manifest.json': ['totals']}, ST_W: {'manifest.json': ['totals']}, ST_S: {'SDWA_PUB_WATER_SYSTEMS.csv': SC}, ST_G: {'SDWA_GEOGRAPHIC_AREAS.csv': ['STATE_SERVED', 'TRIBAL_CODE']}, ST_O: {'ICIS_PERMITS.csv': PC}, ST_F: {'ICIS_FACILITIES.csv': FC}})
+b.columns_kept.update({ST_P: {'manifest.json': ['totals']}, ST_W: {'manifest.json': ['totals']}, ST_V: {'manifest.json': ['totals'], "from Washington's records and the national cut": ['visits and formal actions at its 11 permits marked Expired']}, ST_Y: {'manifest.json': ['totals']}, ST_S: {'SDWA_PUB_WATER_SYSTEMS.csv': SC}, ST_G: {'SDWA_GEOGRAPHIC_AREAS.csv': ['STATE_SERVED', 'TRIBAL_CODE']}, ST_O: {'ICIS_PERMITS.csv': PC}, ST_F: {'ICIS_FACILITIES.csv': FC}})
 for p in sorted(set(DOUBLE) | set(NOWHERE)):
     RS[p] = b.record(ST_S, f'SDWIS download for {QUARTER}', 'pws:' + p, 'epa_sdwis_pwsid', SYS[p]['PWS_NAME'], {k: SYS[p][k] for k in SC}, 'systems')
     RG[p] = b.record(ST_G, f'SDWIS download for {QUARTER}', 'pws:' + p, 'epa_sdwis_pwsid', SYS[p]['PWS_NAME'], {'PWSID': p, 'STATE_SERVED': sorted(SERVES[p]), 'TRIBAL_CODE': sorted(TRIBE[p]), 'Shown In The Packets Of': [P[c]['name'] for c in at.get(p, [])]}, 'geo')
 for p in sorted(OUTSIDE):
     RO[p] = [b.record(ST_O, f'ICIS-NPDES download, dated {AS_OF}', 'npdes:' + p, 'epa_npdes_permit_number', OUTSIDE[p]['PERMIT_NAME'], {k: OUTSIDE[p][k] for k in PC}, 'permits'),
              b.record(ST_F, f'ICIS-NPDES download, dated {AS_OF}', 'npdes:' + p, 'epa_npdes_permit_number', OUTSIDE[p]['PERMIT_NAME'], {k: OFAC[p][k] for k in FC}, 'facilities')]
-b.total('national', 'The 57 places together, no system or violation counted twice', N, 'permits; water systems; distinct (PWSID, VIOLATION_ID) violations; federal orders', "the sum of the places' sealed packets; permits include the ones numbered outside the 57 places; a system shown in two packets is counted once", ['m_' + c for c in ORDER] + ['permits', 'systems', 'geo', 'violations'])
+b.total('national', 'The 57 places together, no system or violation counted twice', N, 'permits; water systems; distinct (PWSID, VIOLATION_ID) violations; federal orders', "the sum of the places' sealed packets; permits include the ones numbered outside the 57 places; a system shown in two packets is counted once", ['m_' + c for c in ORDER] + ['permits', 'systems', 'geo', 'violations', 'inspections', 'formal_actions'])
 b.total('places', 'Each packet and its seal', {c: {'name': P[c]['name'], 'bundle': P[c]['bundle'], 'seal': P[c]['seal']} for c in ORDER}, 'packets', 'every file of each packet was checked against its sealed list before it was read', ['m_' + c for c in ORDER])
 
 GID = {}
@@ -199,7 +324,12 @@ for k, typ, item, why, blocks, where in (
     ('expired', 'not_in_files', 'What the status word Expired means for a given permit is not stated in the file: replaced, closed, or still discharging is not known.', 'two agencies can use the word for different things', 'any statement about what a facility with an Expired permit is doing', 'the permitting agency'),
     ('orders', 'not_read', "The federal orders themselves were not read, only EPA's date, status and summary. A case EPA lists without a facility ID would not be found.", 'an order says what it requires', 'any statement of what an order covers, or that its terms were or were not met', "EPA's enforcement docket"),
     ('nowhere', 'not_placed', f'{len(NOWHERE)} systems directly under an EPA region, none active, list no state and have no usable tribe code or ID number. They are named here and in no place\'s packet.', 'they belong somewhere, and the file does not say where', 'any statement that every one of them is shown under its place', "EPA's regional drinking water programs"),
-    ('later', 'later_version', 'Discharge monitoring, effluent violations, inspections and permit enforcement are later versions.', 'they say what a permit holder released and what was done about it', 'any statement about discharges or about enforcement under a permit', "EPA's ICIS-NPDES and discharge monitoring files")):
+    ('later', 'later_version', 'Discharge monitoring reports, effluent violations and informal enforcement actions are not in this version.', 'they say what a permit holder released and what was done short of a formal action', 'any statement about discharges or about informal enforcement', "EPA's ICIS-NPDES and discharge monitoring files"),
+    ('blank', 'not_in_files', "EPA's file can lack a visit, an action or a survey that a state's own record holds. A blank is counted as none recorded in EPA's file, never as none done.", 'each state sends its records to EPA its own way', 'any statement that nobody went to a facility or surveyed a system', "each place's own agencies"),
+    ('found', 'left_out', 'What a visit or a survey found is not carried, and inspectors\' free-text comments are left out on purpose: they name private people and describe problems at specific wells.', 'a date says that someone went, not what they saw', 'any statement about the condition of a facility or a water system', "the inspecting agency's own report"),
+    ('limits', 'not_in_files', "EPA's file does not say which community water systems a state allows five years between surveys, so the three-year and five-year counts are printed side by side and no system is said to be past its own limit.", 'the rule allows some community systems five years', 'any statement about a system and its own limit', "each primacy agency's records"),
+    ('type', 'not_tested', 'Whether a permit visit was a comprehensive inspection, and which major facilities a state plan lets go three years, is not tested.', "EPA's goal is about comprehensive inspections", 'any statement that a goal was or was not met', "each state's compliance monitoring plan"),
+    ('fifteen', 'not_looked_up', f'The {len(OUTSIDE)} permits numbered outside the 57 places were not looked up for visits or formal actions.', "no place's packet holds them", 'any statement about visits at those permits', "EPA's ICIS-NPDES files")):
     GID[k] = b.gap(typ, item, why, blocks, where)
 G = lambda k: f'[G:{S(GID[k])}]'
 
@@ -240,13 +370,35 @@ finding('N07', f"In {len(APART)} places EPA's file and EPA's own report count ve
         f"EPA's report for the end of fiscal year 2025 rests on data as of {REPORTED}. In {len(APART)} places the number of state-issued individual permits it counts and the number EPA's file of {AS_OF} marks Effective, Continued or Expired are more than 10 percent and at least 10 permits apart. No percentage is given for those places, and no reason for the difference.",
         APART, RP, ['the report and the file are 14 months apart; they are set side by side and no change is computed', "EPA's report does not print which permits it counted"], ['which permits EPA counted in its report', 'why the two counts differ'])
 
+V, A, X, C5 = N['oversight']['visits'], AFTER, N['oversight']['formal_actions'], OWN_S['CWS']
+M, not5 = V['majors'], C5['systems'] - C5['in_five_years']
+BLANK = "a blank in EPA's file does not show that nobody went; each agency's own system may hold visits, actions or surveys EPA's file does not"
+finding('N08', f"EPA's file records a visit in the last year at {n(M['visited_in_last_year'])} of the {n(M['permits'])} major permits in force", 'npdes_visits_at_majors_by_place', 'the permitting authority named in each packet', 'clean_water',
+        f"EPA's permit file of {AS_OF} records a visit on or after {back(1)} at {n(M['visited_in_last_year'])} of the {n(M['permits'])} individual permits in force at major facilities, on or after {back(2)} at {n(M['visited_in_last_2_years'])}, and on or after {back(5)} at {n(M['visited_in_last_5_years'])}. It records no visit of any date at {n(M['no_visit_recorded'])}.",
+        having(lambda x: x['visits']['majors']['permits']), RV, [BLANK, 'a visit is any type EPA records except visits to industrial users; whether it was a comprehensive inspection is not tested', "the federal yearly rule for state programs and EPA's own two-year goal are quoted side by side in each place's packet, where they apply",
+        f"{n(V['majors_marked_expired']['permits'])} more permits at major facilities are marked Expired; they are counted apart, in report 01", LAG], ["visits an agency holds that EPA's file does not", 'what any visit found'])
+bit = lambda x, w: (f"Of the {n(x['permits'])} permits marked {w}, EPA's file records a visit after the end date at {n(x['visited_since_end_date'])}, a formal enforcement action at {n(x['with_a_formal_action_since_end_date'])}, both at {n(x['of_those_also_visited_since'])}, and neither at {n(x['with_neither'])}. "
+                    f"Of the {n(x['not_visited_since_end_date'])} with no visit recorded since, {n(x['not_visited_and_under_one_year_past'])} are less than a year past the end date and {n(x['not_visited_and_five_years_or_more_past'])} are five years or more past it.")
+finding('N09', f"What EPA's file shows after the end date of the {n(A['continued']['permits'])} permits marked Continued and {n(A['marked_expired']['permits'])} marked Expired", 'npdes_visits_and_actions_after_end_date_by_place', 'the permitting authority named in each packet', 'clean_water',
+        bit(A['continued'], 'Continued') + ' ' + bit(A['marked_expired'], 'Expired'), having(lambda x: x['after']['continued']['permits'] or x['after']['marked_expired']['permits']), RV,
+        ['a visit or a formal action after the end date shows that someone came back to the facility; it does not show that the renewal moved, or that the action was about the end date', BLANK, 'Continued and Expired are counted apart because the file uses two words',
+         f"the {n(E['permits'] - A['marked_expired']['permits'])} Expired permits numbered outside the 57 places were not looked up", LAG], ["visits and actions an agency holds that EPA's file does not", 'what each action requires, and whether its terms were met', 'where any renewal stands'])
+finding('N10', f"EPA's file records no complete sanitary survey in the last five years at {n(not5)} of {n(C5['systems'])} community water systems in the places' own programs", 'sdwis_surveys_by_place', 'the primacy agency named in each packet', 'drinking_water',
+        f"EPA's file for {QW} records a complete sanitary survey on or after {back(5, QEND)} at {n(C5['in_five_years'])} of the {n(C5['systems'])} active community water systems in the places' own programs, and on or after {back(3, QEND)} at {n(C5['in_three_years'])}. At the other {n(not5)}, the latest one it records is older ({n(C5['latest_is_older_than_five_years'])}) or it records none ({n(C5['none_recorded'])}). "
+        f"Among the {n(RUN_S['CWS']['systems'])} active community systems directly under an EPA region, it records one in five years at {n(RUN_S['CWS']['in_five_years'])}.",
+        having(lambda x: x['survey_counts']['own_program']['CWS']['systems']), RY, [BLANK, "EPA's file does not say which community systems a state allows five years, so no system is said to be past its own limit", f"the three and five years run back from {QEND}, the last day of the fiscal quarter the file covers",
+        "by EPA's own page it has primacy in Wyoming and the District of Columbia; the file puts those systems under the codes WY and DC, so they are counted here among the places' own programs",
+        "the federal survey rule for state programs is quoted in each place's packet, where it applies", LAG], ["surveys a primacy agency holds that EPA's file does not", 'what any survey found'])
+
 # reports ----------------------------------------------------------------------------------------------------------------------------------
+usd = lambda x: f'${x:,.2f}'.replace('.00', '')
 TITLE = "United States: water permits and drinking water in 57 places, from EPA's own records"
 nm = lambda c: P[c]['name']
 syn = [f'# {TITLE}', '', f"Scope: the 50 states, the District of Columbia, five territories and the Navajo Nation, in alphabetical order. Permits are as of {AS_OF}; drinking water is for {QW}; federal cases are as of {CASES}. {D('extract')}",
-       f"Method: every figure is the sum of the places' own sealed packets, and no system or violation is counted twice. The places are not compared or put in order of size. {G('state')}", '', '## At a glance', ''] + [f"- {x['title']}. {F(x)}" for x in FND]
+       f"Method: every figure is the sum of the places' own sealed packets, and no system, violation or formal action is counted twice. What no packet holds is read from EPA's files here, and report 01 says where. The places are not compared or put in order of size. {G('state')}", '', '## At a glance', ''] + [f"- {x['title']}. {F(x)}" for x in FND]
 syn += ['', '## How to read the words', '', f"- Continued and Expired are two of EPA's status words for a permit past its end date. They are counted side by side and never merged. {G('law')} {G('expired')}",
-        f"- Unaddressed does not say that nothing was done, only that EPA's drinking water file links no formal action to the violation. {G('state')}", '', "## What public files can't show", ''] + [f"- {g['required_item']} [G:{S(g['gap_id'])}]" for g in sorted(b.gaps, key=lambda g: list(GID.values()).index(g['gap_id']))]
+        f"- Unaddressed does not say that nothing was done, only that EPA's drinking water file links no formal action to the violation. {G('state')}",
+        f"- A visit, a formal action or a survey is counted only if EPA's file records it. A blank in EPA's file is not proof that nobody went. {G('blank')} {G('found')}", '', "## What public files can't show", ''] + [f"- {g['required_item']} [G:{S(g['gap_id'])}]" for g in sorted(b.gaps, key=lambda g: list(GID.values()).index(g['gap_id']))]
 syn += ['', '_This synopsis is sealed inside the bundle, ahead of the reports._']
 d0 = D('extract')
 rec = ['# Report 01: the 57 places', '', f"## Discharge permits (EPA's file of {AS_OF})", '', f"_Individual permits, current version. Continued and Expired are EPA's two status words, each with the number five whole years or more past the end date. The issuer is the one in the permit record; other codes are Pennsylvania's conservation districts, as EPA's file names them. {d0}_", '',
@@ -272,6 +424,34 @@ for c in ORDER:
     o = P[c]['orders']
     if P[c]['looked_up']:
         rec.append(f"| {nm(c)} | {n(P[c]['looked_up'])} | {n(len({x[0] for x in o}))} | {n(len(o))} | {n(sum(x[2] == 'yes' for x in o))} | {n(sum(x[2] != 'yes' for x in o))} | [R:{S(RW[c])}] |")
+rec += ['', '## Visits at the major permits in force', '', f"_Any type of visit EPA's file records except visits to industrial users. Windows run back from {AS_OF}. Majors marked Expired are counted apart and never added in. {d0} {G('blank')} {G('type')}_", '',
+        f"| Place | Major permits in force | Visit in the last year | In two years | In five years | No visit recorded | Majors marked Expired | Visit in the last year | Record {d0} |", '|---|---|---|---|---|---|---|---|---|']
+for c in ORDER:
+    v, e = P[c]['visits']['majors'], P[c]['visits']['majors_marked_expired']
+    rec.append(f"| {nm(c)} | {n(v['permits'])} | {n(v['visited_in_last_year'])} | {n(v['visited_in_last_2_years'])} | {n(v['visited_in_last_5_years'])} | {n(v['no_visit_recorded'])} | {n(e['permits'])} | {n(e['visited_in_last_year'])} | [R:{S(RV[c])}] |")
+rec += ['', f"- Permits in force that are not at major facilities, all places together: {n(V['not_majors']['permits'])}, with a visit in the last two years at {n(V['not_majors']['visited_in_last_2_years'])}, in five years at {n(V['not_majors']['visited_in_last_5_years'])}, and none recorded at {n(V['not_majors']['no_visit_recorded'])}. {d0}",
+        f"- At all the permits in force EPA's file holds {n(V['distinct_visits'])} distinct visits: {n(V['by_lead']['E'])} led by EPA and {n(V['by_lead']['S'])} led by a state. {n(V['visits_without_a_usable_date'])} have a date that is blank or earlier than {PROGRAM_BEGAN}; the date is kept as EPA prints it, never corrected, and the visit is placed in no time window. {d0}",
+        f"- EPA's page of known data problems has a note on this kind of data for {', '.join(nm(c) for c in ORDER if P[c]['noted'])}. Each note is quoted in that place's packet. {d0}",
+        '', '## After the end date: visits and formal actions', '', f"_Continued and Expired are two groups and are never added together. Washington's packet carries these for its Continued permits; its Expired permits are read from EPA's file here. {d0} {D('inspections')} {D('formal_actions')} {G('blank')}_", '',
+        f"| Place | Continued | Visit since | Formal action since | Neither | Expired | Visit since | Formal action since | Neither | Record {d0} |", '|---|---|---|---|---|---|---|---|---|---|']
+for c in ORDER:
+    rec.append(f"| {nm(c)} | " + ' | '.join(f"{n(v['permits'])} | {n(v['visited_since_end_date'])} | {n(v['with_a_formal_action_since_end_date'])} | {n(v['with_neither'])}" for v in (P[c]['after']['continued'], P[c]['after']['marked_expired'])) + f" | [R:{S(RV[c])}] |")
+rec += ['', '## Formal enforcement actions at the permits in force', '', f"_All years in the file. Each action is counted once in a place, with its penalty, however many permits it names. Federal and state amounts are never added together. {d0} {G('blank')}_", '',
+        f"| Place | Formal actions | Without a date | Permits with one | Permits with one in the last five years | Federal penalties | State or local penalties | Record {d0} |", '|---|---|---|---|---|---|---|---|']
+for c in ORDER:
+    v = P[c]['formal']
+    rec.append(f"| {nm(c)} | {n(v['distinct_actions'])} | {n(v['actions_without_a_date'])} | {n(v['permits_with_an_action'])} | {n(v['permits_with_an_action_in_last_5_years'])} | {usd(v['federal_penalties_each_action_once'])} | {usd(v['state_local_penalties_each_action_once'])} | [R:{S(RV[c])}] |")
+rec += ['', f"- All places together: {n(X['distinct_actions'])} distinct actions, {n(X['by_agency']['EPA'])} by EPA and {n(X['by_agency']['State'])} by states; federal penalties {usd(X['federal_penalties_each_action_once'])}; state or local penalties {usd(X['state_local_penalties_each_action_once'])}. {len(SHARED)} actions name permits in more than one place ({', '.join(SHARED)}). They are on the line of each place and counted once here, so the lines above add up to more. {d0}",
+        '', f"## Complete sanitary surveys: each place's own program (EPA's file for {QW})", '', f"_Active systems, by EPA's system type. Three years runs back to {back(3, QEND)} and five years to {back(5, QEND)}. {d0} {G('limits')} {G('blank')}_", '',
+        f"| Place | Community systems | Survey in three years | In five years | Latest is older | None recorded | Other systems | Survey in five years | Record {d0} |", '|---|---|---|---|---|---|---|---|---|']
+for c in ORDER:
+    y = P[c]['survey_counts']['own_program']; v, o = y['CWS'], [y['NTNCWS'], y['TNCWS']]
+    rec.append(f"| {nm(c)} | {n(v['systems'])} | {n(v['in_three_years'])} | {n(v['in_five_years'])} | {n(v['latest_is_older_than_five_years'])} | {n(v['none_recorded'])} | {n(sum(x['systems'] for x in o))} | {n(sum(x['in_five_years'] for x in o))} | [R:{S(RY[c])}] |")
+rec += ['', '## Complete sanitary surveys: systems directly under an EPA region', '', f"_Active systems of every type. Listed and tied are two groups and are never added to each other or to the table above. The survey rule is written for state programs, so these are counts only. {d0}_", '',
+        f"| Place | Listed: active systems | Survey in five years | None recorded | Tied: active systems | Survey in five years | None recorded | Record {d0} |", '|---|---|---|---|---|---|---|---|']
+for c in ORDER:
+    if P[c]['epa_run']:
+        rec.append(f"| {nm(c)} | " + ' | '.join(' | '.join(n(sum(P[c]['survey_counts'][g][t][k] for t in TYPES)) for k in ('systems', 'in_five_years', 'none_recorded')) for g in ('epa_listed', 'epa_tied')) + f" | [R:{S(RY[c])}] |")
 rec += ['', f"## EPA's own backlog report beside the file (the report's data are as of {REPORTED})", '', f"_Backlogged of universe, as EPA prints them, for permits the state issues and permits EPA issues. No change is computed between the two dates. {d0}_", '',
         f"| Place | State-issued: report | State-issued: the file's Effective, Continued and Expired | EPA-issued: report | Far apart | Record {d0} |", '|---|---|---|---|---|---|']
 for c in ORDER:
@@ -291,28 +471,31 @@ cap = lambda s: s[0].upper() + s[1:] + '.'
 fin = ['# Report 02: findings', '', '## The findings at a glance', '', f"| Finding | How many | Status | Kind | Duty-holder | Source {d0} |", '|---|---|---|---|---|---|'] + [f"| {x['title']} | {x['count']} places | found | Documented anomaly | {x['duty']} | {F(x)} |" for x in FND]
 fin += ['', '## How each label is given', '', f"- Found: {bc.STATUS_RULE['found']}. {d0}", f"- Documented anomaly: {bc.KIND_RULE['documented_anomaly']}. {d0}"]
 OWN_T, RUN_T = f"Drinking water: each place's own program (EPA's file for {QW})", 'Drinking water: systems directly under an EPA region'
-TABLE = {'N01': f"Discharge permits (EPA's file of {AS_OF})", 'N02': f"Discharge permits (EPA's file of {AS_OF})", 'N03': f'{OWN_T}" and "{RUN_T}', 'N04': f'{OWN_T}" and "{RUN_T}', 'N05': RUN_T, 'N06': f"Federal drinking water orders (EPA's case file of {CASES})", 'N07': f"EPA's own backlog report beside the file (the report's data are as of {REPORTED})"}
+TABLE = {'N01': f"Discharge permits (EPA's file of {AS_OF})", 'N02': f"Discharge permits (EPA's file of {AS_OF})", 'N03': f'{OWN_T}" and "{RUN_T}', 'N04': f'{OWN_T}" and "{RUN_T}', 'N05': RUN_T, 'N06': f"Federal drinking water orders (EPA's case file of {CASES})", 'N07': f"EPA's own backlog report beside the file (the report's data are as of {REPORTED})",
+         'N08': 'Visits at the major permits in force', 'N09': 'After the end date: visits and formal actions', 'N10': f"Complete sanitary surveys: each place's own program (EPA's file for {QW})"}
 for x in FND:
     fin += ['', f"## {x['title']}", '', f"Duty-holder: {x['duty']}. {F(x)}", '', f"{x['statement']} {F(x)}", '', f"- The places are listed in report 01, under \"{TABLE[x['k']]}\". {F(x)}"] + ([f"- The places are: {', '.join(nm(c) for c in APART)}. {F(x)}"] if x['k'] == 'N07' else [])
     fin += ['', '### How to read this', ''] + [f'- {cap(s)} {F(x)}' for s in x['notes']] + ['', "### What these files can't show", ''] + [f'- {cap(s)} {F(x)}' for s in x['not_shown']]
 gap = ['# Report 03: gaps and conflicts', '', '## What is missing, and what each gap holds back', ''] + [f"- {g['required_item']} Why it matters: {g['why_required']}. Holds back: {g['blocks']}. Would come from: {g['where_it_usually_comes_from']}. [G:{S(g['gap_id'])}]" for g in sorted(b.gaps, key=lambda g: list(GID.values()).index(g['gap_id']))]
-gap += ['', '## Conflicts between documents', '', f"- In {len(APART)} places EPA's report and EPA's file count very different numbers of state-issued permits. Both are printed, neither is corrected, and no reason is given. {F(FND[-1])}", f"- No other conflict between two documents is recorded here; each packet lists its own. {d0}"]
+gap += ['', '## Conflicts between documents', '', f"- In {len(APART)} places EPA's report and EPA's file count very different numbers of state-issued permits. Both are printed, neither is corrected, and no reason is given. {F(next(x for x in FND if x['k'] == 'N07'))}", f"- No other conflict between two documents is recorded here; each packet lists its own. {d0}"]
 M1 = 'm_' + ORDER[0]
 pk = ['# Report 04: findings packet', '', '## How to check this yourself', '',
       f"- Take any place's packet, recompute its seal from its files, and compare it with the seal in report 01. {D(M1)}",
       f"- Add the places' figures, then take out what two packets both show: the {len(DOUBLE)} systems listed in report 01 and their violations. {D('systems')} {D('violations')}",
+      f"- Count each formal action once by EPA's action ID: {len(SHARED)} are in two packets. {D('extract')}",
       f"- Then add what no packet holds: the {len(NOWHERE)} systems that could be given no place, and the {len(OUTSIDE)} permits numbered outside the 57 places. {D('systems')} {D('permits')}",
+      f"- Washington's packet has no visits or formal actions for its {n(P['WA']['after']['marked_expired']['permits'])} permits marked Expired: take those from the two small files named here. {D('inspections')} {D('formal_actions')}",
       f"- The answer key (US_EPA_WATER_KEY) was counted twice with separate code, and its counts were committed before this builder was written. {D('extract')}", '', '## Each finding and its records', '']
 pk += [f"- {x['title']}: {x['count']} places; {x['count']} records. {F(x)}" for x in FND]
 parts = sp.slice_parts(NAME, 57, 'places', b.records, b.findings, b.quotes, list(b.entities.values()), owner_streams=set(), extra_spines=[], populations={}, domain='environment_water', jurisdiction='US',
                        extra_index={'as_of': {'permits': AS_OF, 'drinking_water': QUARTER}, 'spine_note': "The roll-up has no spine of its own; each place's packet carries epa_registry."})
 if any(f['visibility'] != 'public' for f in b.findings):
     raise bc.BuildError('a finding rests on a single record')
-cover = {'what': "This is a collection of public records about water in 57 places, drawn from files the U.S. Environmental Protection Agency publishes: its record of discharge permits, its record of public drinking water systems and the health-based violations logged against them, and its file of federal enforcement cases. "
+cover = {'what': "This is a collection of public records about water in 57 places, drawn from files the U.S. Environmental Protection Agency publishes: its record of discharge permits, with the visits and formal enforcement actions under them, its record of public drinking water systems, with the health-based violations and sanitary surveys logged for them, and its file of federal enforcement cases. "
                  "Each place has a sealed packet of its own, where every permit, system, violation and order is named. This roll-up adds them up and sets the places side by side in alphabetical order. EPA's files are the national copy, and each state enters its records its own way, so the places are not compared. Nothing here is an opinion.",
          'short': [x['title'] + '.' for x in FND], 'who': ["The permitting authority and the primacy agency are named in each place's packet, from the record itself.", 'EPA, by region, for the permits it issues and the water systems directly under it.'], 'subject_place': 'United States'}
 res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}, {
-    'key': 'US_EPA_WATER_KEY_v0.2.json', 'form': 'national_roll_up', 'cover': cover, 'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'federal_cases': CASES, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'}, 'order': 'alphabetical by place name',
+    'key': 'US_EPA_WATER_KEY_v0.4.json', 'form': 'national_roll_up', 'cover': cover, 'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'federal_cases': CASES, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'}, 'order': 'alphabetical by place name',
     'visibility_rule': 'public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on two or more sealed packets.', 'extract': {'script': 'extract_us_inputs_v1.py', 'files': man_in['files']}}, extra_files=parts)
 mp = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(mp)); meta['built_by'] = 'Claude (EPA water lane)'

@@ -1,0 +1,281 @@
+{
+ "unaltered_passes": true,
+ "caught": 28,
+ "altered_copies": 28,
+ "results": [
+  {
+   "n": 0,
+   "change": "unaltered",
+   "checker": false,
+   "second_count": false,
+   "said": []
+  },
+  {
+   "n": 1,
+   "change": "Ohio: one more major visited in the last year",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET OH majors by issuer: [0, 0, 259, 164, 252, 101] != [0, 0, 259, 164, 252, 102]",
+    "NOT MET OH majors in the list: (259, 101, 164, 252, 0, 0) != (259, 102, 164, 252, 0, 0)"
+   ]
+  },
+  {
+   "n": 2,
+   "change": "Wisconsin: majors marked Expired folded into the majors in force",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET WI majors by issuer: [0, 0, 16, 4, 10, 0] != [0, 0, 119, 32, 85, 1]",
+    "NOT MET WI majors in the list: (16, 0, 4, 10, 0, 0) != (119, 1, 32, 85, 0, 0)"
+   ]
+  },
+  {
+   "n": 3,
+   "change": "Georgia: permits with an undated action counted as acted on since the end date",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET GA continued actions in the list: (62, 62, 41) != (62, 62, 51)",
+    "NOT MET places add up, continued: [8561, 4026, 795, 4359] != [8561, 4026, 785, 4369]"
+   ]
+  },
+  {
+   "n": 4,
+   "change": "Texas: the rows of one penalty added twice",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT TX actions | second count: (5618, 14, 2, 14386113.0, 71551471.77) | key: (5618, 14, 2, 14386113.0, 71552471.77)"
+   ]
+  },
+  {
+   "n": 5,
+   "change": "Idaho: a federal amount moved to the state side",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT ID actions | second count: (224, 0, 2, 3724073.0, 1235436.5) | key: (224, 0, 2, 3723573.0, 1235436.5)"
+   ]
+  },
+  {
+   "n": 6,
+   "change": "nation: fiscal quarter read as a calendar quarter",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT US CWS surveys | second count: (49342, 43736, 48101, 829, 412, 0) | key: (49342, 41687, 48101, 829, 412, 0)"
+   ]
+  },
+  {
+   "n": 7,
+   "change": "Vermont: a community system without a survey in five years left out",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET VT own_program survey parts: False != True",
+    "NOT MET VT own_program community systems in the list: (2, 0, '0ca9c427343afa35adf69e798f5523f70899175280ea581371cdbf6bee4decbd') != (1, 0, '0ca9c427343afa35adf69e798f5523"
+   ]
+  },
+  {
+   "n": 8,
+   "change": "Virgin Islands: none recorded turned into an old survey",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET VI own_program survey parts: False != True",
+    "NOT MET VI own_program community systems in the list: (75, 29, '6f6cc1fca34adeb73b1ccc3e3ccfcaa5f7043e02750bb6081d9929794a5bbef8') != (75, 28, '6f6cc1fca34adeb73b1ccc3e3c"
+   ]
+  },
+  {
+   "n": 9,
+   "change": "Montana: surveys dated after the quarter not disclosed",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT MT own_program surveys, more | second count: ('2026-09-17', 109, 3, '99e0fea7967a37f7d94b55d093e6e3e4e2eb0dcadd93cbf958e372866144cf64') | key: ('2026-09-17', 0,"
+   ]
+  },
+  {
+   "n": 10,
+   "change": "Pennsylvania: visits without a usable date set to zero",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT PA visits | second count: (167455, 167684, 44, '2026-12-16', 5268) | key: (167455, 167684, 0, '2026-12-16', 5268)"
+   ]
+  },
+  {
+   "n": 11,
+   "change": "Nebraska: latest visit moved",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT NE visits | second count: (6869, 7049, 392, '2026-12-10', 449) | key: (6869, 7049, 392, '2026-12-19', 449)"
+   ]
+  },
+  {
+   "n": 12,
+   "change": "Maine: industrial user visits left out of the comparison figure",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT ME visits | second count: (13396, 13490, 1, '2026-12-02', 327) | key: (13396, 13489, 1, '2026-12-02', 327)"
+   ]
+  },
+  {
+   "n": 13,
+   "change": "Alaska: a visit moved from the state to EPA",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT AK lead | second count: {'S': 402, 'E': 832} | key: {'E': 833, 'S': 401}"
+   ]
+  },
+  {
+   "n": 14,
+   "change": "Kansas: Expired permits visited since their end date",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET KS marked_expired parts: (24, 24, 6) != (23, 23, 7)",
+    "NOT MET places add up, marked_expired: [5527, 2218, 360, 3182] != [5527, 2217, 360, 3182]"
+   ]
+  },
+  {
+   "n": 15,
+   "change": "Utah: one action type dropped",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET UT types: False != True",
+    "DIFFERENT UT types | second count: {'State CWA Non Penalty AO': 110, 'State Administrative Order of Consent': 33, 'Civil Judicial Action': 7, 'CWA 309A AO For Compliance'"
+   ]
+  },
+  {
+   "n": 16,
+   "change": "Washington: neither group changed",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET WA continued parts: (277, 278, 205) != (277, 277, 205)",
+    "NOT MET places add up, continued: [8561, 4026, 785, 4370] != [8561, 4026, 785, 4369]"
+   ]
+  },
+  {
+   "n": 17,
+   "change": "Oregon: an old v0.2 figure changed",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET OR keeps every v0.2 figure: {'name': 'Oregon', 'state_permit_program_authorized': True, 'drinking_water_run_by': 'the state', 'epa_report_2025_10_01': {'state_iss",
+    "NOT MET OR permits agree with the older count: (310, 173, 2, 1) != (310, 174, 2, 1)"
+   ]
+  },
+  {
+   "n": 18,
+   "change": "Oregon: EPA's note reworded",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET OR EPA's note: (True, False, True, False) != (True, True, True, False)"
+   ]
+  },
+  {
+   "n": 19,
+   "change": "Minnesota: EPA's note dropped",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET MN EPA's note: (True, True, False, False) != (False, True, False, False)"
+   ]
+  },
+  {
+   "n": 20,
+   "change": "New Mexico: the yearly rule for state programs applied where EPA issues the permits",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET NM rules: ('state-iss', True) != ('no permit', True)"
+   ]
+  },
+  {
+   "n": 21,
+   "change": "Wyoming: survey limits for states applied where EPA runs the program",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET WY rules: ('state-iss', True) != ('state-iss', False)"
+   ]
+  },
+  {
+   "n": 22,
+   "change": "list of major permits: one latest visit changed",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT list major_permit_visits | second count: (6845, [('CO', 'CO0039624', 'ADC', 'ST6', '2026-04-30')]) | key: (6845, [])",
+    "DIFFERENT list major_permit_visits, every row | second count: [('AK', 'AK0000272', 'EFF', 'ST6', '2026-03-09'), ('AK', 'AK0000507', 'ADC', 'ST6', '2025-01-28'), ('AK', 'A"
+   ]
+  },
+  {
+   "n": 23,
+   "change": "list of major permits: one row left out",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET FL majors in the list: (383, 143, 225, 340, 15, 0) != (384, 144, 226, 341, 15, 0)",
+    "NOT MET US majors in the list: (6288, 3170, 4862, 5937, 84, 0) != (6289, 3171, 4863, 5938, 84, 0)"
+   ]
+  },
+  {
+   "n": 24,
+   "change": "list of actions: a penalty changed",
+   "checker": false,
+   "second_count": true,
+   "said": [
+    "DIFFERENT list formal_actions_after_end_date | second count: (1756, [('AR', 'AR0034746', 'ADC', '3604069146', '2024-08-20', 'State Administrative Order of Consent', 'Stat",
+    "DIFFERENT list formal_actions_after_end_date, every row | second count: [('AK', 'AK0022551', 'ADC', '1800000327', '2009-07-15', 'CWA 309A AO For Compliance', 'EPA', '', '"
+   ]
+  },
+  {
+   "n": 25,
+   "change": "list of community systems: a blank date filled in",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET AK own_program community systems in the list: (12, 0, '260bb1b7beb6100e5356a90099f4ac2ecb3f687bf95fbf9b6c1337ac1f9c8f03') != (12, 1, '260bb1b7beb6100e5356a90099f4",
+    "DIFFERENT list community_systems_without_a_survey_in_five_years | second count: (1241, [('AK', 'own_program', 'AK2220533', '')]) | key: (1241, [])"
+   ]
+  },
+  {
+   "n": 26,
+   "change": "list of surveys at open violations: yes turned to no",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET AK own_program open violations in the list: (93, 16) != (93, 17)",
+    "DIFFERENT list surveys_at_systems_with_an_unaddressed_violation | second count: (4221, [('AK', 'own_program', 'AK2210794', '2019-12-07', '2017-04-07', 'yes')]) | key: (42"
+   ]
+  },
+  {
+   "n": 27,
+   "change": "nation: actions in more than one place left out",
+   "checker": true,
+   "second_count": true,
+   "said": [
+    "NOT MET actions in more than one place: False != True",
+    "DIFFERENT actions in more than one place | second count: ['171697', '1800068503', '3400161274', '600079376'] | key: []"
+   ]
+  },
+  {
+   "n": 28,
+   "change": "a trap from v0.2 dropped",
+   "checker": true,
+   "second_count": false,
+   "said": [
+    "NOT MET keeps every one of the old traps_must_not_appear: [{'id': 'X03', 'trap': 'the three drinking water groups added into one state figure'}] != []"
+   ]
+  }
+ ]
+}
