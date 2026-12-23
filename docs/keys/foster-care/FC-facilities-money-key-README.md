@@ -51,3 +51,26 @@ python3 -I compare_facilities_money_key_to_recount_v1.py WA_FOSTER_CARE_FACILITI
 1. Reports by kind of reporter (finding F06) sit in this key because their source turned up while pinning this part. They belong with the mandated-reporting findings and can move to the courts packet at its next version.
 2. Child-specific contracts are shown as totals only.
 3. Individual people who hold service contracts under other descriptions are not named in this part.
+
+## Key v0.2 (2026-12-23, written before any builder code for this part)
+
+v0.1 stays in this folder as merged. v0.2 widens one word test in the licensing chapter:
+
+- v0.1 counted 'roster', 'directory', 'website' and 'publish' in the 39 sections of chapter 74.15 RCW. It did not count 'list' or 'public'.
+- A word beginning 'list' appears twice. RCW 74.15.040 says the department shall maintain a list of applicants through which placement may be undertaken. That is a list of people applying to be a foster family home, and the section does not say it is public. RCW 74.15.325 says criteria "as listed in subsection (2)".
+- 'public' appears five times (sections 010, 020, 030): public and private facilities, public agencies, a public or tribal agency, public high schools. None is about making a record public.
+- F01 keeps its title and gains two facts, one law cite and two must-say lines. Trap X17 is added.
+
+The value first typed for 'list' was 1. The second count found the second place (section 325), and the key was corrected before anything was built from it.
+
+Files: `WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.2.json`, `make_key_facilities_money_v0_2.py` (typed changes on top of v0.1), `foster_care_facilities_money_key_recount_v2_additions.py` (its own reader of the 39 sections), `recount_facilities_money_v2_output.json`.
+
+```
+python3 -I make_key_facilities_money_v0_2.py WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.2.json
+python3 -I foster_care_facilities_money_key_recount_v2_additions.py <pinned_inputs_dir> recount_facilities_money_v1_output.json recount_facilities_money_v2_output.json
+python3 -I compare_facilities_money_key_to_recount_v1.py WA_FOSTER_CARE_FACILITIES_MONEY_KEY_v0.2.json recount_facilities_money_v2_output.json
+```
+
+Result: 144 of 144 items agree; two runs of the second count are byte-identical; with 'list' set back to 1 in the second count the compare reports 143 of 144 and exits 1.
+
+What this does not prove: the word test covers the 39 sections of one chapter. The department's rules, the Public Records Act and other chapters are still not read (G06).
