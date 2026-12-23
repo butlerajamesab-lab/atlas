@@ -262,7 +262,12 @@ export async function runResumableCourtListener({
         throw e;
       }
       await sleep(wait);
-      page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
+      try {
+        page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
+      } catch (retryError) {
+        if (!courtListenerIsHourlyCap(retryError)) throw retryError;
+        stoppedBy = 'hourly_cap'; used = pagesPerHour; break;
+      }
     }
     pages += 1; used += 1;
     const { results, next } = page;

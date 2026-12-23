@@ -247,3 +247,17 @@ test('Resumable CourtListener keeps the cursor on a partial receipt', async () =
   assert.equal(store.row.pages_read, 3);
   assert.equal(store.row.requests_this_hour, 2);
 });
+
+test('Resumable CourtListener keeps what it read when a minute-limit retry hits the hourly cap', async () => {
+  const store = memoryStore();
+  const minute = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Expected available in 2 seconds.');
+  const hour = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Rate limit exceeded: 50/hour.');
+  let n = 0; let posted = 0;
+  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, sleep: async () => {}, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { n++; if (n === 1) return page(1, more(1)); if (n === 2) throw minute; throw hour; },
+    postSignals: async (p) => { posted = p.signals.length; return { accepted: true, status: 'completed', ingested_count: posted }; } });
+  assert.equal(posted, 1);
+  assert.equal(store.row.next_url, more(1));
+  assert.equal(store.row.requests_this_hour, 40);
+  assert.equal(result.resume_position.stopped_by, 'hourly_cap');
+});
