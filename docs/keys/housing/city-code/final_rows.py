@@ -12,7 +12,7 @@ L=collections.defaultdict(list)   # city -> [(dataset, place key, record id, sta
 for r in rows('nyc'): L['nyc'].append(('wvxf-dwi5',r['buildingid'],r['violationid'],r['violationstatus'],r))
 for r in rows('chi'): L['chi'].append(('22u3-xenr',r['address'],r['id'],r['violation_status'],r))
 for f,d in(('la_open','u82d-eh7z'),('la_closed','rken-a55j')):
-    for r in m.rd(f): L['la'].append((d,'LADBS:'+r['stno']+' '+m.st(' '.join([r['predir'],r['stname'],r['suffix']]))+'|'+m.z5(r['zip']),r['apno'],r['stat'],r))
+    for r in m.rd(f): L['la'].append((d,m.lakey(r),r['apno'],r['stat'],r))
 for r in m.rd('la_lahd'): L['la'].append(('cr8f-uc4j','LAHD:'+r['address'],r['criscase']+'|'+r['violationtype'],'',r))
 for r in rows('sf'): L['sf'].append(('nbtm-fbw5',r['street_number']+' '+m.st(r['street_name']+' '+r['street_suffix'])+'|'+r['block']+'/'+r['lot'],r['primary_key'],r['status'],r))
 for r in rows('bos'): L['bos'].append(('800a2663-1d6a-46e7-9356-bedb70f5332c',(r['violation_stno'] or '')+' '+m.st((r['violation_street'] or '')+' '+(r['violation_suffix'] or ''))+'|'+(r['sam_id'] or ''),r['case_no']+'|'+r['code'],r['status'],r))

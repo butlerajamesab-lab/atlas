@@ -30,6 +30,7 @@ def add(c,lo,hi,street,zp,key):
     I.setdefault(c,collections.defaultdict(list))[street].append((lo,hi if hi and hi>=lo and hi-lo<400 else lo,zp,key))
 N=collections.defaultdict(collections.Counter)  # city -> key -> records ; key is the city's own ID or address
 QN=lambda s:s.replace(' ','')
+lakey=lambda r:'LADBS:'+' '.join(filter(None,[r['stno'],r['stsub'].strip(),st(' '.join([r['predir'],r['stname'],r['suffix'],r['postdir']]))]))+'|'+z5(r['zip'])
 def loadcity():
     for r in rd('nyc_buildings'):
         # Queens numbers are hyphenated: compare as digits with the hyphen removed, both sides
@@ -42,8 +43,8 @@ def loadcity():
         if a: add('chi',int(a),int(b) if b else None,s,'',k)
     for f in('la_open','la_closed'):
         for r in rd(f):
-            s=st(' '.join([r['predir'],r['stname'],r['suffix']])); k='LADBS:'+r['stno']+' '+s+'|'+z5(r['zip']); 
-            n,x=num(r['stno'])
+            s=st(' '.join([r['predir'],r['stname'],r['suffix'],r['postdir']])); k=lakey(r)
+            n,x=num(r['stno']); x=(x+' '+r['stsub'].strip()).strip()   # 1/2, 1/4 and so on sit in their own column
             if k not in N['la']: add('la',n,None,sfx(s,x),z5(r['zip']),k)
             N['la'][k]+=1
     for r in rd('la_lahd'):

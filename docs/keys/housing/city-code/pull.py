@@ -7,8 +7,8 @@ S=lambda h,i,sel,grp:('https://%s/resource/%s.csv?'%(h,i)+u.urlencode({'$select'
 P=lambda h,i,sel:('https://%s/resource/%s.csv?'%(h,i)+u.urlencode({'$select':sel,'$order':':id','$limit':2000000}),A)
 J={'nyc_buildings':P('data.cityofnewyork.us','kj4p-ruqc','buildingid,boroid,housenumber,lowhousenumber,highhousenumber,streetname,zip,block,lot,bin,recordstatus'),
 'chi':S('data.cityofchicago.org','22u3-xenr','address,violation_status','address,violation_status'),
-'la_open':P('data.lacity.org','u82d-eh7z','apno,stno,predir,stname,suffix,zip,prclid,aptype,adddttm,stat'),
-'la_closed':P('data.lacity.org','rken-a55j','apno,stno,predir,stname,suffix,zip,prclid,aptype,adddttm,stat'),
+'la_open':P('data.lacity.org','u82d-eh7z','apno,stno,predir,stname,suffix,zip,prclid,aptype,adddttm,stat,stsub,postdir'),
+'la_closed':P('data.lacity.org','rken-a55j','apno,stno,predir,stname,suffix,zip,prclid,aptype,adddttm,stat,stsub,postdir'),
 'la_lahd':P('data.lacity.org','cr8f-uc4j','apn,address,violationtype,violations_cited,violations_cleared,criscase,casetype,opendate,closedate'),
 'sf':S('data.sf.gov','nbtm-fbw5','block,lot,street_number,street_name,street_suffix,zipcode,status','block,lot,street_number,street_name,street_suffix,zipcode,status'),
 'aus_cases':P('data.austintexas.gov','6wtj-zbtb','case_id,status,house_number,street_name,address,zip_code,opened_date,case_type,parcelid'),

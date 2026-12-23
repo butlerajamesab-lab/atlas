@@ -232,16 +232,16 @@
    "two_details": 314
   },
   "la|assisted|main": {
-   "address_only": 166,
+   "address_only": 167,
    "at_address_only": {
     "by_kind": {
-     "building and safety case": 327,
+     "building and safety case": 302,
      "violation type listed on a housing department case": 186
     },
     "classes": {},
     "open_classes": {},
     "open_violations": 0,
-    "records": 513,
+    "records": 488,
     "violations": 0
    },
    "at_two_details": {
@@ -259,13 +259,13 @@
    "address_only": 240,
    "at_address_only": {
     "by_kind": {
-     "building and safety case": 425,
+     "building and safety case": 418,
      "violation type listed on a housing department case": 8
     },
     "classes": {},
     "open_classes": {},
     "open_violations": 0,
-    "records": 433,
+    "records": 426,
     "violations": 0
    },
    "at_two_details": {
@@ -526,6 +526,6 @@
   }
  },
  "different": [],
- "key_version": "0.5",
+ "key_version": "0.6",
  "what": "second recount, written apart from match.py, final.py and the builder"
 }

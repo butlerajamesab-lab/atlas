@@ -88,10 +88,10 @@ n = 0
 for f in ('la_open', 'la_closed'):
     for r in read(f):
         n += 1
-        st, h, z = street(f"{r['predir']} {r['stname']} {r['suffix']}"), house(r['stno']), zip5(r['zip'])
-        k = ('B', r['stno'], st, z)
+        st, h, z = street(f"{r['predir']} {r['stname']} {r['suffix']} {r['postdir']}"), house(r['stno']), zip5(r['zip'])
+        k = ('B', r['stno'], r['stsub'], st, z)
         if h:
-            place('la', k, h[0], None, h[1], st, z)
+            place('la', k, h[0], None, r['stsub'] or h[1], st, z)
         recs['la', 'main'][k][n] = ('building and safety case', False, '')
 for r in read('la_lahd'):
     n += 1

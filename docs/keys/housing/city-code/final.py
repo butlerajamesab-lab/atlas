@@ -9,7 +9,7 @@ R=json.load(open(CV+'/raw/lookup_tied_rows.json'))
 for c in('nyc','chi','cin'):
     for r in R[c]: S[c][r['k']][W(r.get('s'))]+=int(r['n'])
 for f in('la_open','la_closed'):
-    for r in m.rd(f): S['la']['LADBS:'+r['stno']+' '+m.st(' '.join([r['predir'],r['stname'],r['suffix']]))+'|'+m.z5(r['zip'])][{'O':'Open','C':'Closed'}.get(r['stat'],W(r['stat']))+' (LADBS case)']+=1
+    for r in m.rd(f): S['la'][m.lakey(r)][{'O':'Open','C':'Closed'}.get(r['stat'],W(r['stat']))+' (LADBS case)']+=1
 for r in m.rd('la_lahd'): S['la']['LAHD:'+r['address']]['LAHD case line']+=1
 for r in m.rd('sf'): S['sf'][r['street_number']+' '+m.st(r['street_name']+' '+r['street_suffix'])+'|'+r['block']+'/'+r['lot']][W(r['status'])]+=int(r['n'])
 for r in m.rd('phl'): S['phl'][r['address']+'|'+r['opa_account_num']][W(r['violationstatus'])]+=int(r['n'])
