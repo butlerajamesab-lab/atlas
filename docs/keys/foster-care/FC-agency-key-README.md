@@ -38,6 +38,8 @@ The key's values were read by column name and by the statewide labels. The secon
 
 A third look changed the key before it was finished. Adding the six region rows and setting them beside the statewide row showed that three measures do not add, that the response rate's Total row counts "Region 100" on top of the six regions, and that the file holds numbers below 10 its note says are hidden. Findings F02, F05 and F10 and totals T13 and T14 come from that look.
 
+An automated review of the pull request found that the compare checked a value's type only at the top, so inside a list False passed for 0. That was confirmed by replay (516 of 516 with a False in the second count), the compare now checks type and length at every depth, and a False and a 20224.0 inside a list are both caught. The key and the second count did not change. The two older compare scripts in this folder have the same gap and are not changed here.
+
 Six wrong values were then put into a copy of the key (a count off by one, a rate with one more digit, 50 turned to 5, 10 turned to 1, 0 turned to False, and an added leaf). The compare caught all six.
 
 ## What it does not show

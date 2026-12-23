@@ -13,6 +13,17 @@ R = json.load(open(sys.argv[2], encoding='utf-8'))
 rows = []
 
 
+def same(a, b):
+    """Equal as whole values, with the same type at every depth: 0 is not False, 1 is not 1.0, and lists match item by item."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, list):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    return a == b
+
+
 def walk(prefix, kv, rv, present=True):
     if isinstance(kv, dict):
         for k, v in kv.items():
@@ -21,7 +32,7 @@ def walk(prefix, kv, rv, present=True):
             else:
                 walk(f'{prefix}.{k}', v, rv[k])
     else:
-        rows.append((prefix, type(kv) is type(rv) and kv == rv, kv, rv))
+        rows.append((prefix, same(kv, rv), kv, rv))
 
 
 for g, v in K.items():
