@@ -1,0 +1,931 @@
+{
+ "checks": {
+  "T04_rule_2_11_first_words": "RULE 2.11. Disqualification (A) A judge shall self-disqualify in any proceeding in which the judge's impartiality* might reasonably be questioned, including but not limited to the following circumstances: (1) The judge has a personal bias or prejudice concerni",
+  "T07_counties_sum_to_statewide": true,
+  "T08_courts_sum_to_statewide_judges": true,
+  "T09_columns_hold_contributor_names": true,
+  "T13_cr_63_first_words": "CR 63 JUDGES (a) Powers. See rule 77. (b) Disability of a Judge. If by reason of death, sickness, or other disability, a judge before whom an action has been tried is unable to perform the duties to be performed by the court under these rules after a verdict is returned or findings of fact and conclusions of law are filed, then any other judge regularly sitting in or assigned to the court in which the action was trie",
+  "T13_rcw_13_34_115_first_words": "RCW 13.34.115 Hearings \u2014 Public excluded when in the best interests of the child \u2014 Notes and records \u2014 Video recordings. (1) All hearings shall be public, and conducted at any time or place within the limits of the county, except if the judge finds that excluding the public is in the best interests of the child. (2) Either parent, or the child's attorney or guardian ad litem, may move to close a hearing at any time. "
+ },
+ "inputs": {
+  "RECEIPT.tsv": {
+   "bytes": 24876,
+   "sha256": "e0a488a5b2e88b541c56e63402864a71446e234c1537759194abed2a00598fc8"
+  },
+  "aoc/2021-dependent-children-annual-report.pdf": {
+   "bytes": 10158727,
+   "sha256": "415aebac4201c7f3bc43c336e86841bc81af8b877109abc01421f8c47f5057d0"
+  },
+  "aoc/ResidentialTimeSummaryReport2016.pdf": {
+   "bytes": 296611,
+   "sha256": "937f7bc5d44700d8aec1e1920e9855c9f1f236c2d6737b36d15a179e634d8b6c"
+  },
+  "aoc/caseload_superior_annual_filyr.pdf": {
+   "bytes": 23860,
+   "sha256": "d371ba5e26fb7595a1ac7596e9cc664fc135b5ece799ba006fbf734cd79e3a69"
+  },
+  "aoc/caseload_superior_annual_jdpfilyr.pdf": {
+   "bytes": 22750,
+   "sha256": "95207c1f9a34be4876c09f57edf4965920dc738a30ad6c998c2306f804d2e685"
+  },
+  "aoc/caseload_superior_annual_jdpfilyrAnnual.xlsx": {
+   "bytes": 9223,
+   "sha256": "1aa096c3c5d731d1d50fd2854c889ee4fba9abe1a2ad2aaa5204b3ce71b8a0cf"
+  },
+  "aoc/caseload_superior_annual_jdppccyr.pdf": {
+   "bytes": 22371,
+   "sha256": "c709bf01d6d010ab927c26d63c2bacab04f6643f4c72ba5a2abdf606a1a88fd1"
+  },
+  "aoc/caseload_superior_annual_jdpproyr.pdf": {
+   "bytes": 24507,
+   "sha256": "54cebee8ce68a21f07c44dce874ea2b50194d824de9e4f99e9af02345a8fcefa"
+  },
+  "aoc/dependency_dashboard_about_page.html": {
+   "bytes": 13450,
+   "sha256": "5873aa998a3e6e03fbffad5316b1a775081b976d9ab5028e328de5596f04113f"
+  },
+  "aoc/dependency_dashboard_v4_page.html": {
+   "bytes": 4509,
+   "sha256": "ed2e886f50dfdcbf196ffdf7d920a7b2d88af326ad702b1f72fbb9a5dc425b53"
+  },
+  "aoc/staffing_superiorCourtStaffing.pdf": {
+   "bytes": 315418,
+   "sha256": "313984866f3fcf3070d8d9e2023f47ed97e9913b424cebfa09c127acab1aca91"
+  },
+  "aoc/staffing_superiorCourtStaffing.xlsx": {
+   "bytes": 33900,
+   "sha256": "4abab8a8e6c6e6bb45c1b3b6e54abeb3979703a46fda903826bc1610311160fd"
+  },
+  "cjc/cjc_dispositions.html": {
+   "bytes": 15845,
+   "sha256": "5c5823ceaa839770442e1fd05b66db163b6388342d1a4f2b0e0a105a54e2321c"
+  },
+  "cjc/cjc_docket.html": {
+   "bytes": 11810,
+   "sha256": "0e5c4b0d8eec3a1c8106b8de447b3dcb63c82102cea287c700771871cd91d6fa"
+  },
+  "cjc/cjc_faqs.html": {
+   "bytes": 32089,
+   "sha256": "358e9b9774066476d26a7af6df9d3a9484fed53e874fb7354f60e992538974a4"
+  },
+  "cjc/cjc_jurisdiction.html": {
+   "bytes": 11029,
+   "sha256": "fdc1fedd1d4c8ff11f4f611a42ff83cac5d44fb402417629811d6028e4c99b2e"
+  },
+  "cjc/cjc_statistics.html": {
+   "bytes": 7758,
+   "sha256": "5eea809049ec0bf530332207251c9de2ee53c214cbfdab629735e9fc247e82b4"
+  },
+  "federal/USCODE-2023-title42-sec5106a.htm": {
+   "bytes": 75712,
+   "sha256": "1660e5d26a904e9eadf6454c1f482a926971b51568dd4852b9071959be4deba0"
+  },
+  "federal/USCODE-2023-title42-sec622.htm": {
+   "bytes": 62672,
+   "sha256": "4c831d0a4be7cd17bd34812e50076555ae94a2783feae82a5fc15fff8af40605"
+  },
+  "federal/USCODE-2023-title42-sec671.htm": {
+   "bytes": 130697,
+   "sha256": "c6e634404232ff3fcfe027a81b30a8306a25d1bfd22208afca6357fb13c8efe5"
+  },
+  "gjc/20_GJS_Chapter7.pdf": {
+   "bytes": 1595347,
+   "sha256": "7f2d3bf2401b245960dc2755374251cdf6b097b20cf97a4fd23ed01e5489c016"
+  },
+  "gjc/21_GJS_Chapter7Recommendations.pdf": {
+   "bytes": 987337,
+   "sha256": "4728f215b08af339733cedfd1b8679dc24e1f4a7726182be356fba3f80c34458"
+  },
+  "law/rcw/RCW_13.04.021.htm": {
+   "bytes": 4503,
+   "sha256": "811e8eba8942496ec738163a103ccf2ff5cee65c62def1d6479e2ee146d9a44c"
+  },
+  "law/rcw/RCW_13.34.065.htm": {
+   "bytes": 31444,
+   "sha256": "7839495d0856da285eb6a0d5d8c723317d6da98cab9da026654da79ec01f5bfe"
+  },
+  "law/rcw/RCW_13.34.070.htm": {
+   "bytes": 9320,
+   "sha256": "dbb2ad840a0458adaa868d7f24c0e424342dd17989bbedf822d3d94a104ce777"
+  },
+  "law/rcw/RCW_13.34.090.htm": {
+   "bytes": 10392,
+   "sha256": "761d2f28cd0200b89b24b36f1dc65991267740c8da230e3db393d91ec4e996b3"
+  },
+  "law/rcw/RCW_13.34.092.htm": {
+   "bytes": 2141,
+   "sha256": "71c3bcb2a35ab8112d368d4ff6696b6accbdd63cc03df1118154684d88cc30d3"
+  },
+  "law/rcw/RCW_13.34.100.htm": {
+   "bytes": 17932,
+   "sha256": "198d78b16c300480d18d6e2a1308d0b5ad5739427225dc955af21e3322fb99a0"
+  },
+  "law/rcw/RCW_13.34.102.htm": {
+   "bytes": 4450,
+   "sha256": "a01c288246aadb16a0c16726a250e74d185f8728c61cad7548b55117cd5be22b"
+  },
+  "law/rcw/RCW_13.34.105.htm": {
+   "bytes": 6935,
+   "sha256": "c8846267dcc49799b4f5499ef9e057e9c124a54e90ebd96099f56a43982f0264"
+  },
+  "law/rcw/RCW_13.34.107.htm": {
+   "bytes": 1716,
+   "sha256": "3c50a6743947ee3829bba9af1ef805d1fcdaf07d5e09333d3604a55add4d964b"
+  },
+  "law/rcw/RCW_13.34.108.htm": {
+   "bytes": 1352,
+   "sha256": "0bdac91fc5d84b48244dbc2d6b71bb866096a7017cf6232c6f85b55e3a08171d"
+  },
+  "law/rcw/RCW_13.34.115.htm": {
+   "bytes": 2617,
+   "sha256": "37299aa552ceeed400a5b85720eda2d061ad51b8dac158f7c107fe2181982a9d"
+  },
+  "law/rcw/RCW_13.34.212.htm": {
+   "bytes": 10827,
+   "sha256": "b13d7fb6fe8aab91b747bd284a260bc90bbe9be96b67a795ad530719cb0f05ee"
+  },
+  "law/rcw/RCW_13.34.820.htm": {
+   "bytes": 7343,
+   "sha256": "b9ee67f7f81f56dbadb1a502942d42bc676cfdf142a2ed1fa29447f31f63f30a"
+  },
+  "law/rcw/RCW_13.50.100.htm": {
+   "bytes": 13036,
+   "sha256": "2c1e867e20ff002fc148824b0c3d415b621f1869ab97b4ecde98f27a3807648f"
+  },
+  "law/rcw/RCW_2.56.030.htm": {
+   "bytes": 17411,
+   "sha256": "99a248acb89512f057e000c6fef22d75cabe96c98885d2e5fb817e109d0a7ff3"
+  },
+  "law/rcw/RCW_2.56.150.htm": {
+   "bytes": 5926,
+   "sha256": "d6e6f128824cb558716135597c16d29e4ad05a996ab07148b187a56d159346f9"
+  },
+  "law/rcw/RCW_2.56.230.htm": {
+   "bytes": 7140,
+   "sha256": "fc0ad789c2166e44b2ef4d4aa3f3f63076b6428db493f58a00a2570b35494f12"
+  },
+  "law/rcw/RCW_2.64.010.htm": {
+   "bytes": 5831,
+   "sha256": "fe799caf769a6e5c81790f0defd25a2900ad5b044ac07508cb2ef22e137e0a74"
+  },
+  "law/rcw/RCW_2.64.020.htm": {
+   "bytes": 3665,
+   "sha256": "3f002ff7f0a6b4e1f3ced33c734cef890b2034252ea4885e671968352413b1fc"
+  },
+  "law/rcw/RCW_2.64.111.htm": {
+   "bytes": 2159,
+   "sha256": "e15c3fbc9a8bcc31318c0cb708e40f0eb2ae453f0e652c2d2d313895b1be057f"
+  },
+  "law/rcw/RCW_2.64.113.htm": {
+   "bytes": 1557,
+   "sha256": "5b5802996beb804d1a21584bb7b6408306609dead6670d56d3c95445c1b62650"
+  },
+  "law/rcw/RCW_26.09.140.htm": {
+   "bytes": 1833,
+   "sha256": "e538ee691b7dce18193ffa0f53eef91374131954181a5ab1c4b4fd96982e3df7"
+  },
+  "law/rcw/RCW_26.09.220.htm": {
+   "bytes": 4402,
+   "sha256": "880ce65e581b526af057d74c8dfb761a6cb9270f86c6aa04d30f0610e4394557"
+  },
+  "law/rcw/RCW_26.09.231.htm": {
+   "bytes": 1743,
+   "sha256": "29e7296a7a1d76e0f5f1505e08e538d432be3939e25c867d188046de6c14f204"
+  },
+  "law/rcw/RCW_26.12.175.htm": {
+   "bytes": 10598,
+   "sha256": "a8e7287f111bd95fd6ffbc2619a51e996fe7a964c191ecd4670c76bb1987b07d"
+  },
+  "law/rcw/RCW_26.12.177.htm": {
+   "bytes": 6233,
+   "sha256": "d2f96a744eaa535156c499ce829d805ff5bdad733c13378543f79dbf7d89ba59"
+  },
+  "law/rcw/RCW_26.12.183.htm": {
+   "bytes": 1612,
+   "sha256": "b7a59ef8a601189a0687d135dda9b5d5b312aec8f235f1be063644fd04c8bb10"
+  },
+  "law/rcw/RCW_26.12.185.htm": {
+   "bytes": 1551,
+   "sha256": "8884ee8231bce620bc09ac6505feef8e3b35263edd0b575edeee9feb41538aa3"
+  },
+  "law/rcw/RCW_26.12.187.htm": {
+   "bytes": 1781,
+   "sha256": "b883ea7263ce431d14d6a5d3fad69f5cf8d737fd5536eaf5fc7e17f3b95077c3"
+  },
+  "law/rcw/RCW_26.18.230.htm": {
+   "bytes": 2139,
+   "sha256": "aba48f1929c159fbf5862696edf4c164544b66ed1b10ba4cc424c9810e78e804"
+  },
+  "law/rcw/RCW_26.44.030.htm": {
+   "bytes": 49193,
+   "sha256": "287a35265e903700a3b09fbc119fd6ce5871e295d85aa95863f0fee2c44423c0"
+  },
+  "law/rcw/RCW_26.44.060.htm": {
+   "bytes": 5594,
+   "sha256": "32d92ef5f935065e31df580976264a0e91e8edd72fc73728ee29caf069df2d09"
+  },
+  "law/rcw/RCW_26.44.080.htm": {
+   "bytes": 1724,
+   "sha256": "6acb85876cb98bf52b8beef3f56df75d7d6389091e9c20fba42c21e48eb84181"
+  },
+  "law/rcw/RCW_4.12.050.htm": {
+   "bytes": 3836,
+   "sha256": "af649777a98942b625354df9fdff66259508b0066a3477a60ed089b8129cb12b"
+  },
+  "law/rcw/RCW_43.06A.030.htm": {
+   "bytes": 5164,
+   "sha256": "0d65cf598c601a94351a276327611c5e33f185251a2dd515e72d1f78afd677e0"
+  },
+  "law/rcw/RCW_43.06A.100.htm": {
+   "bytes": 5550,
+   "sha256": "6dafcaac9e06bd1a80479ffb5cc959964090532c10b81a044845f5d6a6ed1301"
+  },
+  "law/rcw/RCW_74.13.640.htm": {
+   "bytes": 8764,
+   "sha256": "d5cef26e56ff85a4759beb0c708ddcfb779368e08aec0a2ac71611a4db0c3841"
+  },
+  "law/rcw/RCW_9.94A.030.htm": {
+   "bytes": 96569,
+   "sha256": "6a61691d2698f95eaa1cf1a58007587498df9c178d170455201eab4a90fc1efa"
+  },
+  "lcr/LCR_01_Adams_SUP.pdf": {
+   "bytes": 301406,
+   "sha256": "cafc1c72560617df413bac049c09997917a5b071b92fefe45ec6c324208dd2e7"
+  },
+  "lcr/LCR_02_Asotin_Garfield_Columbia_SUP.pdf": {
+   "bytes": 15650109,
+   "sha256": "8c42766eda2362594d6b39a7647ed243d1bac1c91a2cb858868a41d095b28e77"
+  },
+  "lcr/LCR_04_Chelan_SUP.pdf": {
+   "bytes": 3006541,
+   "sha256": "94defca5345edadf8bace204ecaf6fa234ffbb359189ee4b7cccd0adbb1ce2a5"
+  },
+  "lcr/LCR_05_Clallam_SUP.pdf": {
+   "bytes": 581786,
+   "sha256": "0a2c6b6dd163656446686f0204925cd60eb6a730c5f08a67a88d2b0f857c8aff"
+  },
+  "lcr/LCR_06_Clark_SUP.pdf": {
+   "bytes": 763967,
+   "sha256": "1e6fe3dd4517e7c17232721d2708aa7f5f2599bc12afbcc1a2e2ca0c22d94146"
+  },
+  "lcr/LCR_08_Cowlitz_SUP.pdf": {
+   "bytes": 391482,
+   "sha256": "73b0002370340571e095ed9e1e4c0ab63041b5450293df54df80b207d29a9ad2"
+  },
+  "lcr/LCR_09_Douglas_SUP.pdf": {
+   "bytes": 112984,
+   "sha256": "ef1e487359275b86f58ffad69e5ef728d80b8b85dd8379273947dbe72309d603"
+  },
+  "lcr/LCR_10_Ferry_Pend_Oreille_Stevens_SUP.pdf": {
+   "bytes": 416905,
+   "sha256": "d30066a3a0e2dff0d6c22c8d8ebba2703baaab581787f94c34cb9bec5ff461cb"
+  },
+  "lcr/LCR_13_Grant_SUP.pdf": {
+   "bytes": 637462,
+   "sha256": "d0966877abc278564ab2e1546e92ed9436d8fd387a4a2870d004a97a1031f77d"
+  },
+  "lcr/LCR_14_Grays_Harbor_SUP.pdf": {
+   "bytes": 640185,
+   "sha256": "480cbd037ed94a930e085622e0b9ef3ab3534eb65683077534c8f122cc5166e2"
+  },
+  "lcr/LCR_15_Island_SUP.pdf": {
+   "bytes": 837589,
+   "sha256": "6a452bc523dee7d9f117a1cb85c8d80d984ee52c931133eaf78815056bdbb319"
+  },
+  "lcr/LCR_16_Jefferson_SUP.pdf": {
+   "bytes": 1616913,
+   "sha256": "8f7319317c36b36bb465ac8ddf24521cf8ef134ad537fd9075e00d74adf2721d"
+  },
+  "lcr/LCR_17_King_SUP.pdf": {
+   "bytes": 1125521,
+   "sha256": "f73561c06efd7906f041374da4fc3b19e39444ad048cbac89a2ad8313579290e"
+  },
+  "lcr/LCR_18_Kitsap_SUP.pdf": {
+   "bytes": 1513691,
+   "sha256": "a66cc2cff4074005c3022dda96a7061b38e90cc3c9b7fab887e1cd256b759d7a"
+  },
+  "lcr/LCR_19_Kittitas_SUP.pdf": {
+   "bytes": 463233,
+   "sha256": "9b2e860ad6cad074a910ddc2e60d8bd3e61500997263bcd34e3e39f38b729baf"
+  },
+  "lcr/LCR_20_Klickitat_Skamania_SUP.pdf": {
+   "bytes": 1601967,
+   "sha256": "db237dd9aaf4a42660259a4505f7f690b23a5989316106a4315e36d2b2fa0677"
+  },
+  "lcr/LCR_22_Lincoln_SUP.pdf": {
+   "bytes": 353241,
+   "sha256": "fca3fb6c7fdafcf61146f6a34bcb469bd52d4ae10601843b73b9d817d5fa9527"
+  },
+  "lcr/LCR_23_Mason_SUP.pdf": {
+   "bytes": 960156,
+   "sha256": "d6b024ffc572a3470c95d6a116583fcf5517a2fe0a65b32c4fbe1468ff30b0c7"
+  },
+  "lcr/LCR_24_Okanogan_SUP.pdf": {
+   "bytes": 1426570,
+   "sha256": "016011cc72bf2153f50c742039b999674af613e615e39de64e3bf6561b7e3dcd"
+  },
+  "lcr/LCR_25_Pacific_Wahkiakum_SUP.pdf": {
+   "bytes": 748437,
+   "sha256": "9a316944ed0462e370efe9c0abc1fc43ad6995feb02841ee8a46abdc01d92de2"
+  },
+  "lcr/LCR_27_Pierce_SUP.pdf": {
+   "bytes": 989282,
+   "sha256": "48a7de35581e0bc5c781b0f42814422b28d7450fcbffea00dab5f5c7c78e936a"
+  },
+  "lcr/LCR_28_San_Juan_SUP.pdf": {
+   "bytes": 2545677,
+   "sha256": "492ba65dc7055caa492aa2d3f15739c81e70e792d0b34f9ec7112ad8a80c1fa8"
+  },
+  "lcr/LCR_29_Skagit_SUP.pdf": {
+   "bytes": 654680,
+   "sha256": "815520f6034206327bbe7694830c1bf09c1a8154a21d4cb394ca18e1b48e28cf"
+  },
+  "lcr/LCR_31_Snohomish_SUP.pdf": {
+   "bytes": 909833,
+   "sha256": "b5e3d8bef91a44c538435fd1cd7b61e54d6146650882c034b1a558c03bcaf418"
+  },
+  "lcr/LCR_36_Walla_Walla_SUP.pdf": {
+   "bytes": 520839,
+   "sha256": "35cfce6125b929194d4080938c68fcf1b0106dd4ebe6f8fda1661f3b22dc680a"
+  },
+  "lcr/LCR_39_Yakima_SUP.pdf": {
+   "bytes": 740654,
+   "sha256": "c4b55ac140399ac4eba4fc89dca4ffcae5fc6829c7971b65a3fd2f1184edd898"
+  },
+  "lcr/local_superior_court_rules_index_page.html": {
+   "bytes": 20901,
+   "sha256": "7b30294fb7fab155c1611762820c8a483571cb4cb79f4b0070d0189a6d85c839"
+  },
+  "ofco/OFCO_Annual_Report_2025.pdf": {
+   "bytes": 696437,
+   "sha256": "b985b44fb53cd2e1a10d69d1e819667bbb172bafe0ea3a2b3f685a56d2364404"
+  },
+  "ofco/OFCO_Annual_Report_2026.pdf": {
+   "bytes": 879662,
+   "sha256": "e1fe96342724cfd37dd1c9f9f398f7c71cc82e829adbb4c255ea4a5a954cb5e5"
+  },
+  "ofco/OFCO_Critical_Incident_Report_2026.pdf": {
+   "bytes": 448849,
+   "sha256": "14021c9947f33ef77fa5a71165532e3d818097c6e55af2dc99123783eef4dd9d"
+  },
+  "ofco/Placement_Exceptions_Dashboard_August_2026.pdf": {
+   "bytes": 323201,
+   "sha256": "2f8e7afb3e1a9a04f876cce4e73ba3f4d56c63c1fd094dec6d42e2c8634b92de"
+  },
+  "ofco/Placement_Exceptions_Dashboard_September_2026.pdf": {
+   "bytes": 295908,
+   "sha256": "ebc5a30afc4f2e5221081d0031821e38618cc6e042073ec81caa94e846576de6"
+  },
+  "ofco/reports-and-data_page.html": {
+   "bytes": 31462,
+   "sha256": "a0ddd1a8dca0e12d1d7c2d773ac7f1b875aaf991c514c931325da4e3144b47d9"
+  },
+  "pdc/pdc_contributions_judge_offices_kv7h-kjye.csv": {
+   "bytes": 24074204,
+   "sha256": "c7e69c46e08dce248e384ce6d792e637aa825c15596dca6a57be08ef14ea4e6f"
+  },
+  "pdc/pdc_dataset_metadata_kv7h-kjye.json": {
+   "bytes": 32770,
+   "sha256": "c0f7e6085678c683c4c3d447983b0a1d8de78bf3918602c8268e79fcdbf1cfad"
+  },
+  "rules/CJC_canon2.pdf": {
+   "bytes": 189838,
+   "sha256": "f88d5544cc1b607c8e957f8a212faa2bd6f84c54e7b3abe18cb2366e7a28abaa"
+  },
+  "rules/CR_63.pdf": {
+   "bytes": 4894,
+   "sha256": "65e8e58f15324045e002eff54765568b70c82913980993838a57c5bbf9fde291"
+  },
+  "rules/CR_71.pdf": {
+   "bytes": 8391,
+   "sha256": "586b920bf27e61acedc96f0919fce68a5148d233a2ae554a1c087b96bd8992e4"
+  },
+  "rules/ELC_3.1.pdf": {
+   "bytes": 111891,
+   "sha256": "44afd098e90378a1a1ae5394f006ad7de4186778782392f3eec7e9c4456ff8ef"
+  },
+  "rules/ELC_5.1.pdf": {
+   "bytes": 118060,
+   "sha256": "bb0fde09c4d50117fe40f75fa91a691bf25e044c9282ffdd959307761fd56a7f"
+  },
+  "rules/ER_103.pdf": {
+   "bytes": 7042,
+   "sha256": "389f7a3f9664d3237a34580c105f552af0e33b3c1c911511102c18a88a4c82ca"
+  },
+  "rules/GALR_1.pdf": {
+   "bytes": 111703,
+   "sha256": "6d55be63056cdf656f0827dc7041ebc9c440311ca1bf48c3c3857082c8e2797c"
+  },
+  "rules/GALR_2.pdf": {
+   "bytes": 123434,
+   "sha256": "b9d92bfbc4383d55b749c3373a03532cf95d2cd400efce8bd4845bc806b5a5d3"
+  },
+  "rules/GALR_3.pdf": {
+   "bytes": 5210,
+   "sha256": "fb6c0b6e9927c466ac923f81d7eb38d3fc23ff28ebdd20012a58e997ebcd3ba0"
+  },
+  "rules/GALR_4.pdf": {
+   "bytes": 127986,
+   "sha256": "b7cf6a493cab0b073199f868b27b6335d9d6050569e814d264f0a2318c4d7052"
+  },
+  "rules/GALR_5.pdf": {
+   "bytes": 81536,
+   "sha256": "2e96248b0b8c5df578dc0ea9b59722161c70a6f793811e7283df08c4f6aa97c4"
+  },
+  "rules/GALR_6.pdf": {
+   "bytes": 90279,
+   "sha256": "8d4427420e2ea78b59b106831b1a9f0e12e187fa122b2baca0c60fe4faa192dc"
+  },
+  "rules/GALR_7.pdf": {
+   "bytes": 90688,
+   "sha256": "263b306c544a8780c7c2754032bbe38d696a0dfae75ed111576babfe9fec2887"
+  },
+  "rules/GR_15.pdf": {
+   "bytes": 138565,
+   "sha256": "16e101e5956e0365130cc2a5ffbacf848054bc1fedbef4fe31fd1086bcf0b610"
+  },
+  "rules/GR_22.pdf": {
+   "bytes": 146411,
+   "sha256": "e58af2741ef903118340c52d498a5bbdb65b5aa8c265345bee6eed8aafab6f76"
+  },
+  "rules/GR_29.pdf": {
+   "bytes": 185034,
+   "sha256": "9f6cce56cf6fafe200ac6c24d7b9d9ac52b4938ded9c9364ba46148aaabf0f62"
+  },
+  "rules/GR_31.pdf": {
+   "bytes": 148157,
+   "sha256": "68ea076d6b28de987041b2758401bfdbe35f6aa35d4673c34f6e1ab83302ced5"
+  },
+  "rules/JuCR_9.2.pdf": {
+   "bytes": 91916,
+   "sha256": "a73027f9ec12e7b5ffbc00c3b5f0b3afed5e2443dc39511497738d3f7666c0b7"
+  },
+  "rules/RPC_1.16.pdf": {
+   "bytes": 131015,
+   "sha256": "5cc3c4d78b7579136935acc790c798d3e1046136ccac28b2074ae36e2108637f"
+  },
+  "rules/RPC_1.5.pdf": {
+   "bytes": 149075,
+   "sha256": "4807d27f8b14907db527ba15119aa7f5162c50338c05cff1b0f435feefa6c5cb"
+  }
+ },
+ "values": {
+  "T01_background_record": {
+   "dependency_RCW_13.34.100": {
+    "court_shall_remove_volunteer_removed_elsewhere": true,
+    "criminal_history_years": 10,
+    "criminal_part_not_disclosed_to_parties": true,
+    "fbi_fingerprint_check": true,
+    "fingerprint_check_every_three_years": true,
+    "made_available_to_court": true,
+    "must_list_founded_abuse_or_neglect": true,
+    "must_list_registry_removals": true,
+    "parties_get_copy": true,
+    "program_shall_maintain_record": true,
+    "record_updated_annually": true,
+    "state_patrol_check": true
+   },
+   "family_law_RCW_26.12.175": {
+    "county_pays_if_both_indigent_subject_to_appropriation": true,
+    "court_may_order_parents_to_pay": true,
+    "criminal_history_years": 10,
+    "criminal_part_not_disclosed_to_parties": true,
+    "fbi_or_fingerprint_words": 0,
+    "made_available_to_court": true,
+    "parties_get_copy": true,
+    "program_shall_maintain_record": true,
+    "record_updated_annually": true,
+    "state_patrol_check": true
+   }
+  },
+  "T02_no_bar": {
+   "sections_read": [
+    "13.34.100",
+    "13.34.102",
+    "13.34.105",
+    "13.34.107",
+    "13.34.108",
+    "26.12.175",
+    "26.12.177",
+    "26.12.183",
+    "26.12.185",
+    "26.12.187"
+   ],
+   "sentences_joining_criminal_history_to_a_bar_or_removal": {
+    "13.34.100": 0,
+    "13.34.102": 0,
+    "13.34.105": 0,
+    "13.34.107": 0,
+    "13.34.108": 0,
+    "26.12.175": 0,
+    "26.12.177": 0,
+    "26.12.183": 0,
+    "26.12.185": 0,
+    "26.12.187": 0
+   },
+   "total": 0,
+   "words_requiring_a_public_record_of_the_check": 0
+  },
+  "T03_grievance_rule": {
+   "confidential_until_merit": true,
+   "forwarded_not_less_than_biannually": true,
+   "limit_days_after_case": 60,
+   "limit_days_case_pending": 25,
+   "record_for_own_reference": true,
+   "removal_notice_to_state_court_administrator": true,
+   "times_the_word_public_appears": 0
+  },
+  "T04_judicial_conduct": {
+   "rule_2_11_A_4_reserved": true,
+   "rule_2_11_A_shall_self_disqualify": true,
+   "rule_2_11_D_may": true,
+   "rule_2_12_A_shall_require_staff_and_officials": true,
+   "rule_2_15_comment_not_required": true,
+   "rule_2_15_names_guardians_ad_litem": 0,
+   "rule_2_15_paragraphs": 4,
+   "rule_2_15_shall": 0,
+   "rule_2_15_should": 4
+  },
+  "T05_mandated_reporting": {
+   "failure_is_gross_misdemeanor": true,
+   "guardians_ad_litem_are_reporters": true,
+   "investigation_90_days": true,
+   "report_within_48_hours": true,
+   "to_law_enforcement_24_hours": true,
+   "to_law_enforcement_72_hours": true
+  },
+  "T06_hearing_deadlines": {
+   "aoc_2021_median_days": 69,
+   "aoc_2021_pct_within_75_days": 53,
+   "aoc_2021_report_quotes_the_75_day_rule": true,
+   "aoc_2021_rise_in_points_from_2020": 6,
+   "archived_annual_reports_listed": [
+    "2019",
+    "2020",
+    "2021"
+   ],
+   "dashboard_is_on_tableau_public": true,
+   "fact_finding_75_days": true,
+   "shelter_care_72_hours": true
+  },
+  "T07_dependency_filings": {
+   "county_court_rows": 39,
+   "statewide": {
+    "all_juvenile_dependency_types": 12456,
+    "dependency": 2515,
+    "termination": 426
+   },
+   "table_title": "Juvenile Dependency Cases Filed by Type of Case - Annual Report, 2025",
+   "whatcom": {
+    "all_juvenile_dependency_types": 519,
+    "dependency": 56,
+    "termination": 6
+   }
+  },
+  "T08_court_staffing": {
+   "as_of": "Superior Court Staffing As of 12/31/2023 Counts are full time equivalent employees (FTEs).",
+   "court_rows_with_judges": 32,
+   "courts_marked_survey_not_received": [
+    "Adams",
+    "Asotin, Garfield and Columbia",
+    "Mason",
+    "Okanogan",
+    "Pacific/Wahkiakum",
+    "Yakima"
+   ],
+   "courts_with_one_judge_and_no_full_time_commissioner": [
+    "Adams",
+    "Asotin, Garfield and Columbia",
+    "Douglas",
+    "Jefferson",
+    "Klickitat/Skamania",
+    "Lincoln",
+    "Pacific/Wahkiakum",
+    "San Juan",
+    "Whitman"
+   ],
+   "statewide_full_time_commissioners": 60.0,
+   "statewide_judges": 201.0,
+   "whatcom": {
+    "full_time_commissioners": 4.0,
+    "judges": 4.0
+   }
+  },
+  "T09_judicial_campaign_money": {
+   "counties_of_39_with_no_superior_court_rows": [
+    "ADAMS",
+    "COLUMBIA",
+    "DOUGLAS",
+    "FRANKLIN",
+    "GARFIELD",
+    "PEND OREILLE",
+    "SKAMANIA",
+    "STEVENS",
+    "WAHKIAKUM"
+   ],
+   "county_values_not_in_the_39": [],
+   "first_receipt_date": "1964-06-11",
+   "last_receipt_date": "2026-11-20",
+   "rows_all_judge_offices": 55264,
+   "rows_by_office": {
+    "APPEALS COURT JUDGE": 3694,
+    "DISTRICT COURT JUDGE": 13633,
+    "MUNICIPAL COURT JUDGE": 7680,
+    "SUPERIOR COURT JUDGE": 30257
+   },
+   "superior_court_amount_cents": 1012446484,
+   "superior_court_counties_with_rows": 30,
+   "superior_court_distinct_filers": 335,
+   "superior_court_rows": 30257,
+   "superior_court_rows_by_contributor_category": {
+    "Individual": 28815,
+    "Organization": 1442
+   },
+   "superior_court_rows_occupation_blank": 20212,
+   "superior_court_rows_occupation_says_attorney_or_lawyer": 3449,
+   "whatcom": {
+    "distinct_filers": 13,
+    "rows": 1904,
+    "rows_by_election_year": {
+     "2012": 1050,
+     "2019": 8,
+     "2020": 832,
+     "2024": 3,
+     "2025": 11
+    }
+   }
+  },
+  "T10_who_had_a_lawyer": {
+   "body_pct": {
+    "both": 7.5,
+    "neither": 76.3,
+    "one_side": 16.2
+   },
+   "forms_filed_2016": 3784,
+   "forms_reported_on": 3661,
+   "law_form_must_record_representation": true,
+   "law_parties_shall_file": true,
+   "missing_representation": 793,
+   "report_says_lawyer_side_got_more_time": true,
+   "report_says_not_verified": true,
+   "summary_box_pct": {
+    "both": 8.0,
+    "neither": 77.8,
+    "one_side": 14.2
+   }
+  },
+  "T11_right_to_a_lawyer": {
+   "dependency_parent_right_RCW_13.34.090": true,
+   "private_custody_fee_shift_is_may_RCW_26.09.140": true,
+   "words_appoint_counsel_in_RCW_26.09.140": 0
+  },
+  "T12_lawyer_fees": {
+   "cr_71_does_not_define_denial": true,
+   "cr_71_notice_days": 10,
+   "cr_71_objection_needs_court_order": true,
+   "rpc_1_16_b_5_reasonable_warning": true,
+   "rpc_1_16_c_continue_if_ordered": true,
+   "rpc_1_16_d_refund_unearned": true,
+   "rpc_1_5_b_changes_communicated": true,
+   "rpc_1_5_b_rate_communicated_preferably_in_writing": true,
+   "rpc_1_5_d_no_contingent_fee_domestic_relations": true
+  },
+  "T13_judge_change_and_record": {
+   "cr_63_words": {
+    "disab": 2,
+    "notice": 0,
+    "reassign": 0
+   },
+   "er_103_court_may_add_statement": true,
+   "rcw_13_34_115_hearings_public": true,
+   "rcw_13_50_100_records_confidential": true,
+   "rcw_2_56_230_exists": true,
+   "rcw_4_12_050_notice_of_disqualification": true
+  },
+  "T14_ombuds_2026": {
+   "child_welfare_complaints": 812,
+   "children_with_a_placement_exception": {
+    "2025": 108,
+    "2026": 94
+   },
+   "court_related_concerns_row": [
+    1,
+    3,
+    0
+   ],
+   "placement_exception_events": 749,
+   "report_suppresses_small_region_cells": true
+  },
+  "T15_conduct_commission_2025": {
+   "commission_files_exempt_RCW_2.64.111": true,
+   "complaints_filed": 827,
+   "dismissed_legal_issues_not_ethics": 656,
+   "dismissed_unsubstantiated": 202,
+   "note_one_disposition_can_close_several": true,
+   "pending_dec_31": 832,
+   "public_admonishment": 2,
+   "public_recommended_removal": 10,
+   "public_reprimand": 7,
+   "total_complaints_disposed": 1037,
+   "year_shown": 2025
+  },
+  "T16_gender_justice_study_2021": {
+   "guidebook_dates_from_2008": true,
+   "last_report_available_is_2016": true,
+   "no_bias_training_required": true,
+   "recommends_repeal_and_sampled_review": true,
+   "substantial_non_compliance": true,
+   "vary_widely_by_county": true
+  },
+  "T17_local_rules": {
+   "counties_those_files_cover": 32,
+   "courts_linked_to_a_county_site_instead": [
+    "Benton/Franklin Superior Court",
+    "Lewis County Superior Court",
+    "Spokane County Superior Court",
+    "Thurston County Superior Court",
+    "Whatcom County Superior Court",
+    "Whitman County Superior Court"
+   ],
+   "files_mentioning_guardian_ad_litem": 21,
+   "files_with_guardian_ad_litem_near_grievance_or_complaint": 20,
+   "files_with_no_readable_text": [
+    "LCR_02_Asotin_Garfield_Columbia_SUP.pdf",
+    "LCR_04_Chelan_SUP.pdf",
+    "LCR_19_Kittitas_SUP.pdf",
+    "LCR_20_Klickitat_Skamania_SUP.pdf"
+   ],
+   "files_without_that": [
+    "LCR_02_Asotin_Garfield_Columbia_SUP.pdf",
+    "LCR_04_Chelan_SUP.pdf",
+    "LCR_06_Clark_SUP.pdf",
+    "LCR_19_Kittitas_SUP.pdf",
+    "LCR_20_Klickitat_Skamania_SUP.pdf",
+    "LCR_22_Lincoln_SUP.pdf"
+   ],
+   "per_file": {
+    "LCR_01_Adams_SUP.pdf": {
+     "guardian_ad_litem_mentions": 19,
+     "mentions_within_300_chars_of_grievance_or_complaint": 19,
+     "names_GALR": 0,
+     "text_chars": 36006
+    },
+    "LCR_02_Asotin_Garfield_Columbia_SUP.pdf": {
+     "guardian_ad_litem_mentions": 0,
+     "mentions_within_300_chars_of_grievance_or_complaint": 0,
+     "names_GALR": 0,
+     "text_chars": 0
+    },
+    "LCR_04_Chelan_SUP.pdf": {
+     "guardian_ad_litem_mentions": 0,
+     "mentions_within_300_chars_of_grievance_or_complaint": 0,
+     "names_GALR": 0,
+     "text_chars": 0
+    },
+    "LCR_05_Clallam_SUP.pdf": {
+     "guardian_ad_litem_mentions": 8,
+     "mentions_within_300_chars_of_grievance_or_complaint": 8,
+     "names_GALR": 6,
+     "text_chars": 86569
+    },
+    "LCR_06_Clark_SUP.pdf": {
+     "guardian_ad_litem_mentions": 4,
+     "mentions_within_300_chars_of_grievance_or_complaint": 0,
+     "names_GALR": 3,
+     "text_chars": 156520
+    },
+    "LCR_08_Cowlitz_SUP.pdf": {
+     "guardian_ad_litem_mentions": 50,
+     "mentions_within_300_chars_of_grievance_or_complaint": 33,
+     "names_GALR": 6,
+     "text_chars": 113961
+    },
+    "LCR_09_Douglas_SUP.pdf": {
+     "guardian_ad_litem_mentions": 18,
+     "mentions_within_300_chars_of_grievance_or_complaint": 1,
+     "names_GALR": 0,
+     "text_chars": 55211
+    },
+    "LCR_10_Ferry_Pend_Oreille_Stevens_SUP.pdf": {
+     "guardian_ad_litem_mentions": 31,
+     "mentions_within_300_chars_of_grievance_or_complaint": 28,
+     "names_GALR": 0,
+     "text_chars": 54332
+    },
+    "LCR_13_Grant_SUP.pdf": {
+     "guardian_ad_litem_mentions": 6,
+     "mentions_within_300_chars_of_grievance_or_complaint": 2,
+     "names_GALR": 0,
+     "text_chars": 101257
+    },
+    "LCR_14_Grays_Harbor_SUP.pdf": {
+     "guardian_ad_litem_mentions": 66,
+     "mentions_within_300_chars_of_grievance_or_complaint": 21,
+     "names_GALR": 12,
+     "text_chars": 77718
+    },
+    "LCR_15_Island_SUP.pdf": {
+     "guardian_ad_litem_mentions": 91,
+     "mentions_within_300_chars_of_grievance_or_complaint": 31,
+     "names_GALR": 23,
+     "text_chars": 163085
+    },
+    "LCR_16_Jefferson_SUP.pdf": {
+     "guardian_ad_litem_mentions": 129,
+     "mentions_within_300_chars_of_grievance_or_complaint": 31,
+     "names_GALR": 2,
+     "text_chars": 173539
+    },
+    "LCR_17_King_SUP.pdf": {
+     "guardian_ad_litem_mentions": 68,
+     "mentions_within_300_chars_of_grievance_or_complaint": 14,
+     "names_GALR": 20,
+     "text_chars": 474580
+    },
+    "LCR_18_Kitsap_SUP.pdf": {
+     "guardian_ad_litem_mentions": 104,
+     "mentions_within_300_chars_of_grievance_or_complaint": 25,
+     "names_GALR": 23,
+     "text_chars": 239551
+    },
+    "LCR_19_Kittitas_SUP.pdf": {
+     "guardian_ad_litem_mentions": 0,
+     "mentions_within_300_chars_of_grievance_or_complaint": 0,
+     "names_GALR": 0,
+     "text_chars": 0
+    },
+    "LCR_20_Klickitat_Skamania_SUP.pdf": {
+     "guardian_ad_litem_mentions": 0,
+     "mentions_within_300_chars_of_grievance_or_complaint": 0,
+     "names_GALR": 0,
+     "text_chars": 0
+    },
+    "LCR_22_Lincoln_SUP.pdf": {
+     "guardian_ad_litem_mentions": 0,
+     "mentions_within_300_chars_of_grievance_or_complaint": 0,
+     "names_GALR": 0,
+     "text_chars": 48389
+    },
+    "LCR_23_Mason_SUP.pdf": {
+     "guardian_ad_litem_mentions": 46,
+     "mentions_within_300_chars_of_grievance_or_complaint": 40,
+     "names_GALR": 0,
+     "text_chars": 66114
+    },
+    "LCR_24_Okanogan_SUP.pdf": {
+     "guardian_ad_litem_mentions": 12,
+     "mentions_within_300_chars_of_grievance_or_complaint": 2,
+     "names_GALR": 6,
+     "text_chars": 91964
+    },
+    "LCR_25_Pacific_Wahkiakum_SUP.pdf": {
+     "guardian_ad_litem_mentions": 61,
+     "mentions_within_300_chars_of_grievance_or_complaint": 21,
+     "names_GALR": 12,
+     "text_chars": 75057
+    },
+    "LCR_27_Pierce_SUP.pdf": {
+     "guardian_ad_litem_mentions": 49,
+     "mentions_within_300_chars_of_grievance_or_complaint": 1,
+     "names_GALR": 0,
+     "text_chars": 287550
+    },
+    "LCR_28_San_Juan_SUP.pdf": {
+     "guardian_ad_litem_mentions": 63,
+     "mentions_within_300_chars_of_grievance_or_complaint": 34,
+     "names_GALR": 1,
+     "text_chars": 248791
+    },
+    "LCR_29_Skagit_SUP.pdf": {
+     "guardian_ad_litem_mentions": 92,
+     "mentions_within_300_chars_of_grievance_or_complaint": 39,
+     "names_GALR": 14,
+     "text_chars": 190013
+    },
+    "LCR_31_Snohomish_SUP.pdf": {
+     "guardian_ad_litem_mentions": 48,
+     "mentions_within_300_chars_of_grievance_or_complaint": 19,
+     "names_GALR": 2,
+     "text_chars": 272504
+    },
+    "LCR_36_Walla_Walla_SUP.pdf": {
+     "guardian_ad_litem_mentions": 28,
+     "mentions_within_300_chars_of_grievance_or_complaint": 5,
+     "names_GALR": 20,
+     "text_chars": 106938
+    },
+    "LCR_39_Yakima_SUP.pdf": {
+     "guardian_ad_litem_mentions": 87,
+     "mentions_within_300_chars_of_grievance_or_complaint": 37,
+     "names_GALR": 2,
+     "text_chars": 190888
+    }
+   },
+   "rule_files_on_state_site": 26
+  },
+  "T18_federal": {
+   "capta_guardian_ad_litem_in_every_case": true,
+   "sec_671_report_missing_child_24_hours": true
+  }
+ }
+}
