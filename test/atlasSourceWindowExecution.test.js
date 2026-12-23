@@ -139,3 +139,81 @@ test('OpenStates retries one request timeout, and fails on a second', async () =
   await assert.rejects(ingestOpenStatesSignals({ jurisdiction: 'wa', apiKey: 'fixture-key', updatedSince: '2026-12-20', pauseMs: 0, sleep: async () => {},
     fetchPage: async () => { throw timeout; }, postSignals: async () => { throw new Error('unexpected Atlas write'); } }), /timeout of 20000ms/);
 });
+
+// Resumable runs (2026-12-23): 50 requests an hour cap.
+import { runResumableCourtListener } from '../src/adapters/courtListenerAdapter.js';
+
+function memoryStore(initial = null) {
+  let row = initial;
+  return { saved: [], async load() { return row; }, async save(_id, r) { row = r; this.saved.push(r); }, get row() { return row; } };
+}
+const page = (id, next) => ({ results: [{ ...courtOpinion, id }], next });
+const more = (n) => `https://www.courtlistener.com/api/rest/v4/opinions/?cursor=c${n}`;
+
+test('Resumable CourtListener reads at most the hourly budget, stores it, and saves the cursor', async () => {
+  const store = memoryStore();
+  const calls = []; let posted = null;
+  const result = await runResumableCourtListener({
+    token: 'fixture-token', resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return page(calls.length, more(calls.length)); },
+    postSignals: async (p) => { posted = p; return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
+  });
+  assert.equal(calls.length, 3);
+  assert.deepEqual(calls[0], [null, '2026-12-21']);
+  assert.equal(posted.signals.length, 3);
+  assert.equal(store.row.next_url, more(3));
+  assert.equal(store.row.requests_this_hour, 3);
+  assert.equal(store.row.window_since, '2026-12-21');
+  assert.equal(result.resume_position.stopped_by, 'hourly_budget');
+});
+
+test('Resumable CourtListener continues from the saved cursor and holds when the hour is spent', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: more(3),
+    hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 3, pages_read: 3, records_read: 3 });
+  let fetched = 0;
+  const held = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T07:30:00Z'),
+    fetchPage: async () => { fetched++; return page(9, null); }, postSignals: async () => { throw new Error('must not post'); } });
+  assert.equal(fetched, 0);
+  assert.equal(held.accepted, false);
+  const calls = [];
+  const done = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T08:01:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return page(4, null); },
+    postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
+  assert.deepEqual(calls, [[more(3), '2026-12-21']]);
+  assert.equal(store.row.next_url, null);
+  assert.equal(store.row.pages_read, 4);
+  assert.equal(done.resume_position.stopped_by, 'window_complete');
+});
+
+test('Resumable CourtListener starts the next window from the day the finished one started', async () => {
+  const store = memoryStore({ window_since: '2026-12-21', window_started_at: '2026-12-23T07:00:00.000Z', next_url: null,
+    hour_started_at: '2026-12-23T07:00:00.000Z', requests_this_hour: 1, pages_read: 4, records_read: 4 });
+  const calls = [];
+  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:00:00Z'),
+    fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
+    postSignals: async () => { throw new Error('must not post'); } });
+  assert.deepEqual(calls, [[null, '2026-12-23']]);
+  assert.equal(result.accepted, true);
+  assert.equal(result.status, 'source_empty');
+  assert.equal(store.row.window_started_at, '2026-12-23T09:00:00.000Z');
+});
+
+test('Resumable CourtListener stops cleanly on the hourly cap and keeps what it read', async () => {
+  const store = memoryStore();
+  let n = 0; let posted = 0;
+  const cap = new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Rate limit exceeded: 50/hour. Expected available in 1 second.');
+  const result = await runResumableCourtListener({ resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { n++; if (n === 3) throw cap; return page(n, more(n)); },
+    postSignals: async (p) => { posted = p.signals.length; return { accepted: true, status: 'completed', ingested_count: posted }; } });
+  assert.equal(posted, 2);
+  assert.equal(store.row.next_url, more(2));
+  assert.equal(store.row.requests_this_hour, 40);
+  assert.equal(result.resume_position.stopped_by, 'hourly_cap');
+});
+
+test('Resumable CourtListener does not move the cursor when storing fails', async () => {
+  const store = memoryStore();
+  await assert.rejects(runResumableCourtListener({ resumeStore: store, pagesPerHour: 2, pauseMs: 0,
+    fetchPage: async () => page(1, more(1)), postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
+  assert.equal(store.saved.length, 0);
+});

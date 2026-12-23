@@ -203,6 +203,120 @@ export async function runIngestCourtListener(_supabase = null, token = COURTLIST
   return ingestCourtListenerSignals({ opinions: all, jurisdiction, signalType, apiBaseUrl, postSignals });
 }
 
+// ---------------------------------------------------------------------------
+// Resumable runs (2026-12-23). The account is also capped at 50 requests an
+// hour (live log 06:38 UTC: "Rate limit exceeded: 50/hour"), and two days of
+// opinions from every court takes more pages than that, so a whole-window run
+// was always held and stored nothing. A resumable run reads at most
+// COURTLISTENER_PAGES_PER_HOUR pages in any rolling hour, stores what it read,
+// and saves where it stopped (the provider's own `next` cursor URL) so the
+// next run continues from there. When a window ends (`next` is null) the next
+// window starts from the day the finished one started, so nothing between
+// windows is skipped; repeats are absorbed by fingerprint idempotence.
+// Decided by the coordinator 2026-12-23 06:59 UTC (Alexander's card withdrawn,
+// reversible): keep every court, resume instead of narrowing or pausing.
+// To reverse: point the scheduler back at runIngestCourtListener.
+export const COURTLISTENER_PAGES_PER_HOUR = Number(process.env.COURTLISTENER_PAGES_PER_HOUR || 40);
+const HOUR_MS = 3600000;
+
+export function courtListenerIsHourlyCap(error) {
+  return /status=429\b.*\/hour/.test(String(error?.message ?? ''));
+}
+
+// resumeStore: { load(streamId) -> row|null, save(streamId, row) }.
+// row = { window_since, window_started_at, next_url, hour_started_at, requests_this_hour, pages_read, records_read }
+export async function runResumableCourtListener({
+  token = COURTLISTENER_API_KEY, jurisdiction = 'us_federal', fetchPage = fetchOpinions, postSignals = postSignalsToAtlas,
+  signalType = 'new_court_opinion', apiBaseUrl, resumeStore, now = new Date(), pagesPerHour = COURTLISTENER_PAGES_PER_HOUR,
+  pauseMs = COURTLISTENER_PAGE_PAUSE_MS, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), streamId = 'court_listener',
+} = {}) {
+  if (!resumeStore) throw new Error('courtlistener_resume_store_required');
+  const prior = await resumeStore.load(streamId);
+  const nowIso = now.toISOString();
+  const inHour = prior?.hour_started_at && (now.getTime() - Date.parse(prior.hour_started_at)) < HOUR_MS;
+  const hourStartedAt = inHour ? prior.hour_started_at : nowIso;
+  let used = inHour ? Number(prior.requests_this_hour || 0) : 0;
+  const budget = Math.max(0, pagesPerHour - used);
+  if (budget === 0) {
+    return heldSourceWindow('court_listener', 0, 'hourly_request_budget_spent');
+  }
+  const continuing = Boolean(prior?.next_url);
+  const windowSince = continuing
+    ? prior.window_since
+    : (prior?.window_started_at
+      ? String(prior.window_started_at).slice(0, 10)
+      : new Date(now.getTime() - COURTLISTENER_LOOKBACK_DAYS * 86400000).toISOString().slice(0, 10));
+  const windowStartedAt = continuing ? prior.window_started_at : nowIso;
+  let nextUrl = continuing ? prior.next_url : null;
+  const all = [];
+  let pages = 0;
+  let stoppedBy = null;
+  while (pages < budget) {
+    let page;
+    try {
+      page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
+    } catch (e) {
+      const wait = courtListenerRetryAfterMs(e);
+      if (courtListenerIsHourlyCap(e) || wait === null) {
+        if (courtListenerIsHourlyCap(e)) { stoppedBy = 'hourly_cap'; used = pagesPerHour; break; }
+        throw e;
+      }
+      await sleep(wait);
+      page = await fetchPage(jurisdiction, token, nextUrl, windowSince);
+    }
+    pages += 1; used += 1;
+    const { results, next } = page;
+    if (!Array.isArray(results) || next === undefined) throw new Error('courtlistener_unverifiable_pagination_response');
+    all.push(...results);
+    nextUrl = next;
+    if (next === null) { stoppedBy = 'window_complete'; break; }
+    if (pages < budget && pauseMs > 0) await sleep(pauseMs);
+  }
+  if (!stoppedBy) stoppedBy = 'hourly_budget';
+  const row = {
+    window_since: windowSince,
+    window_started_at: windowStartedAt,
+    next_url: stoppedBy === 'window_complete' ? null : nextUrl,
+    hour_started_at: hourStartedAt,
+    requests_this_hour: used,
+    pages_read: (continuing ? Number(prior.pages_read || 0) : 0) + pages,
+    records_read: (continuing ? Number(prior.records_read || 0) : 0) + all.length,
+    stopped_by: stoppedBy,
+  };
+  // Store what was read before saving the position: if posting fails the
+  // saved cursor does not move past unstored opinions.
+  const result = all.length
+    ? await ingestCourtListenerSignals({ opinions: all, jurisdiction, signalType, apiBaseUrl, postSignals })
+    : (stoppedBy === 'hourly_cap'
+      ? heldSourceWindow('court_listener', 0, 'hourly_request_budget_spent')
+      : { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0 });
+  await resumeStore.save(streamId, row);
+  return { ...result, resume_position: row };
+}
+
+// Live store: one row per stream in public.atlas_adapter_resume_position.
+export function supabaseResumeStore(db) {
+  return {
+    async load(streamId) {
+      const { data, error } = await db.from('atlas_adapter_resume_position').select('*').eq('stream_id', streamId).maybeSingle();
+      if (error) throw new Error(`courtlistener_resume_load_failed: ${error.message}`);
+      return data;
+    },
+    async save(streamId, row) {
+      const { stopped_by, ...cols } = row;
+      const { error } = await db.from('atlas_adapter_resume_position')
+        .upsert({ stream_id: streamId, ...cols, last_stopped_by: stopped_by, updated_at: new Date().toISOString() }, { onConflict: 'stream_id' });
+      if (error) throw new Error(`courtlistener_resume_save_failed: ${error.message}`);
+    },
+  };
+}
+
+// Scheduler entry point.
+export async function runScheduledCourtListener(args = {}) {
+  const { supabase } = await import('../lib/supabaseClient.js');
+  return runResumableCourtListener({ ...args, resumeStore: supabaseResumeStore(supabase) });
+}
+
 function sampleOpinions() {
   return [
     {
