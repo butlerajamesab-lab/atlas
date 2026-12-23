@@ -25,7 +25,7 @@ import bundle_core as core
 from bundle_core import Bundle, BuildError, S
 from python_calamine import CalamineWorkbook
 
-VERSION = '0.6.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
+VERSION = '0.7.0'   # 0.1.1: Washington's seal must equal the one the key pins (code review on atlas PR 162)
 # 0.2.0 (2026-12-20, national key v0.3): the manifest names the roll-up it supersedes (key rollup.supersedes), the title names the edition,
 # Washington's folder comes from the key, and the synopsis lead says the readable edition prints its codes small and grey (v24 layout)
 # 0.3.0 (2026-12-21, national key v0.6): HUD exclusions (SAM.gov public extract) and nature-of-suit 443 court records (FJC Integrated Database)
@@ -54,6 +54,9 @@ VERSION = '0.6.0'   # 0.1.1: Washington's seal must equal the one the key pins (
 # and never added up, checked against the tie list, (d) adds a synopsis section and two gaps, and restates the lines that said city code records are held
 # for Washington only and that every other member is built from national files only. With an earlier key nothing changes: every data file and report is what 0.5.0
 # wrote (kept beside this file).
+# 0.7.0 (2026-12-23, national key v0.11; committed before any seventh roll-up was built): eleven members hold code records of fifteen cities. The cities, their number and the
+# number of members are read from the pinned bundles, never written by hand; Columbus prints open cases, not open violations; Indianapolis, like Los Angeles, prints no map point;
+# Louisville's and St. Louis's lines carry the days their files cover. 0.6.0 is kept beside this file.
 _argv = sys.argv[1:]
 ANSWER_KEY_ARG = None
 if '--answer-key' in _argv:
@@ -138,7 +141,7 @@ if SUP and not re.fullmatch(r'us-housing-federal-2026-12-v\d+ \(seal [0-9a-f]{64
 _ed = re.fullmatch(r'us-housing-federal-2026-12-v(\d+)', KEY['rollup']['folder'])
 if not _ed:
     raise BuildError('rollup.folder in the key is not us-housing-federal-2026-12-v<n>')
-ED = {1: '', 2: ', second version', 3: ', third version', 4: ', fourth version', 5: ', fifth version', 6: ', sixth version'}[int(_ed.group(1))]
+ED = {1: '', 2: ', second version', 3: ', third version', 4: ', fourth version', 5: ', fifth version', 6: ', sixth version', 7: ', seventh version'}[int(_ed.group(1))]
 if bool(SUP) != (int(_ed.group(1)) > 1):
     raise BuildError('the key names a superseded roll-up for a first edition, or none for a later one')
 b = Bundle(f'Housing, United States roll-up of the federal slices{ED} (HUD, USAspending, CFPB, SAM.gov, federal courts national files)', os.path.abspath(__file__),
@@ -382,35 +385,47 @@ if V08:
 
 if V10:   # 0.6.0: each city on its own line, read from its member's manifest and checked against the pinned tie list
     _T = json.load(open(P(TIES), encoding='utf-8'))
-    _cn = {'nyc': 'New York City', 'chi': 'Chicago', 'la': 'Los Angeles', 'sf': 'San Francisco', 'bos': 'Boston', 'phl': 'Philadelphia', 'aus': 'Austin', 'cin': 'Cincinnati'}
+    _cn = {'nyc': 'New York City', 'chi': 'Chicago', 'la': 'Los Angeles', 'sf': 'San Francisco', 'bos': 'Boston', 'phl': 'Philadelphia', 'aus': 'Austin', 'cin': 'Cincinnati',
+           'cle': 'Cleveland', 'col': 'Columbus', 'pit': 'Pittsburgh', 'det': 'Detroit', 'ind': 'Indianapolis', 'lou': 'Louisville', 'stl': 'St. Louis'}
+    NOPT = ('la', 'ind')   # their files print no map point: unknown, never 0
+    PERIOD = {'Louisville': 'last 30 days', 'St. Louis': 'past 90 days'}
+    _w = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
+    NCITY, NMEM, NCITY1 = _w[len(_cn)], _w[len(CITY_MAN)], _w[len(_cn) + 1]
+    _al = sorted(_cn.values()); CITYLIST = ', '.join(_al[:-1]) + ' and ' + _al[-1]
     if sorted(c for m in CITY_MAN.values() for c in m['city_code_layer']['cities']) != sorted(_cn.values()):
         raise BuildError('the members hold other cities than the tie list')
     _tot = [x for m in CITY_MAN.values() for x in m['totals'] if re.fullmatch(r'T[6-9]\d', x['id']) and 'address text only' not in x['what']]
+
+    ELEV = {}   # Cleveland's count never stands without its largest type
 
     def city_lines(lst, words):
         out = {}
         for c, nm_ in sorted(_cn.items(), key=lambda x: x[1]):
             w = _T[c][lst]
             tied = sum(bool(e['two_detail'] or e.get('nycha_two_detail')) for e in w['ties'])
-            o = {'looked_up': w['tested'], 'with_a_city_record': 'not known' if c == 'la' else tied}   # Los Angeles prints no map point: unknown, never 0
+            o = {'looked_up': w['tested'], 'with_a_city_record': 'not known' if c in NOPT else tied}
             tt = [x for x in _tot if x['what'].startswith(f'{nm_}, {words}:')]
             main, sep = [x for x in tt if 'separate file' not in x['what']], [x for x in tt if 'separate file' in x['what']]
-            if bool(w['tested']) != (len(main) == 1) or (main and (main[0]['value'][0] != w['tested'] or main[0]['value'][1] != ('not known' if c == 'la' else sum(bool(e['two_detail']) for e in w['ties'])))):
+            if bool(w['tested']) != (len(main) == 1) or (main and (main[0]['value'][0] != w['tested'] or main[0]['value'][1] != ('not known' if c in NOPT else sum(bool(e['two_detail']) for e in w['ties'])))):
                 raise BuildError(f'{nm_}, {words}: the member and the tie list differ')
-            if tied:
+            if tied and c not in NOPT:
                 o['city_records'], o['rows_the_city_calls_a_violation'] = main[0]['value'][2:]
                 if 'open_violations' in main[0]['split']:
                     o['still_open'] = main[0]['split']['open_violations']
+                if c == 'cle':
+                    ELEV[lst] = main[0]['split']['by_type'].get('Elevator', 0)
+                if 'open_cases' in main[0]['split']:
+                    o['cases_still_open'] = main[0]['split']['open_cases']
                 if sep:
                     o['records_in_the_separate_file_for_public_housing'] = sep[0]['value'][2]
             out[nm_] = o
         return out
     for uid, lst, words, dk in (('U14', 'assisted', 'HUD-assisted properties', ['mfprops', 'cityties']), ('U15', 'public housing', 'public housing addresses', ['cityties'])):
         _c = city_lines(lst, words)
-        T(uid, f'City code records, {words} in eight cities: HUD addresses looked up / with a city record on both address and map location',
+        T(uid, f'City code records, {words} in {NCITY} cities: HUD addresses looked up / with a city record on both address and map location',
           [sum(x['looked_up'] for x in _c.values()), sum(x['with_a_city_record'] for x in _c.values() if x['with_a_city_record'] != 'not known')], 'HUD addresses',
           "same street address, and HUD and city map points within 250 metres (address and map location match, not an official ID). Each city's own counts are listed by city, in "
-          "alphabetical order, and never added up, because each city inspects and publishes in its own way; not known means the city's file does not say which records are violations or, for Los Angeles, prints no map point; an "
+          "alphabetical order, and never added up, because each city inspects and publishes in its own way; not known means the city's file does not say which records are violations or, for Indianapolis and Los Angeles, prints no map point; Louisville's file holds only the last 30 days and St. Louis's only the past 90; an "
           'address without a record is not shown to be free of violations', dk)
         b.totals[-1]['by_city'] = _c
 
@@ -437,7 +452,7 @@ if V07:
         raise BuildError(f"the key says county land records are held for {_held}; the pinned Washington bundle's manifest says {WA_COUNTY!r}")
     G['state'] = b.gap('source_not_yet_sourced', ("Most state, county and city records are not yet sourced. " if V10 else "State, county and city records are not yet sourced outside Washington. ")
                        + "Held for Washington only: attorney general complaints, state housing law, and Seattle's rental registrations and code records. "
-                       + ("Code records of eight other cities are held in seven other members. " if V10 else "") + f"Held for one county only, {WA_COUNTY}: county parcels, tax accounts and sales. "
+                       + (f"Code records of {NCITY} other cities are held in {NMEM} other members. " if V10 else "") + f"Held for one county only, {WA_COUNTY}: county parcels, tax accounts and sales. "
                        "Held for no state: a business registry, a manufactured-home community registry, eviction filings. Each bundle names what it lacks as its own gaps, never as zero",
                        "the spine is land and owners; the national files cover only the HUD and tax-credit overlay, federal awards and mortgage complaints",
                        ['market-rate owners and sales outside ' + WA_COUNTY, 'manufactured-home communities', 'city registries and code records', 'evictions'],
@@ -468,11 +483,11 @@ if V08:
                          "no file carries an ID for a person, and the files write names in different orders", ['one person seen across owners, exclusions and court records'],
                          'a second identifier on both records')
 if V10:
-    G['city_only'] = b.gap('source_not_yet_sourced', "City code records at HUD addresses are held for nine cities only: Austin, Boston, Chicago, Cincinnati, Los Angeles, New York City, Philadelphia and "
-                           "San Francisco, and Seattle in Washington's own bundle. For every other city of every state they are not yet sourced, and their counts are unknown, never zero",
+    G['city_only'] = b.gap('source_not_yet_sourced', f"City code records at HUD addresses are held for {NCITY1} cities only: {CITYLIST}, "
+                           "and Seattle in Washington's own bundle. For every other city of every state they are not yet sourced, and their counts are unknown, never zero",
                            'each city publishes its own code records, or none', ['code records at HUD addresses in every other city'], "each city's own open data site or code office")
-    G['city_id'] = b.gap('no_official_id', 'No official ID ties a city code record to a HUD property: the city files print no HUD number. Los Angeles prints no map point either, so its address '
-                         'matches stay in the admin edition of the California member', 'a tie rests on the address and the map location, and is labeled so',
+    G['city_id'] = b.gap('no_official_id', 'No official ID ties a city code record to a HUD property: the city files print no HUD number. Indianapolis and Los Angeles print no map point either, so their address '
+                         'matches stay in the admin editions of the Indiana and California members', 'a tie rests on the address and the map location, and is labeled so',
                          ["city records at a property's other buildings, or listed at another address"], "a HUD property number on the city record, or a city building number on HUD's file")
 GI = lambda k: f'[G:{S(G[k])}]'
 
@@ -485,7 +500,7 @@ r00 = ['# United States housing: what the national files show', '',
        '## Scope', '',
        f"- This roll-up stands over {len(MEMBERS)} sealed housing bundles: one for each of the 50 states, the District of Columbia and Puerto Rico. Washington's bundle is its own deeper edition "
        + (f"with its state and city records and the land records of one county, {WA_COUNTY}" if V07 else "with its state and city records")
-       + (f"; {len(CITY_MAN)} more ({', '.join(NAMES[s] for s in sorted(CITY_MAN, key=NAMES.get))}) add code records of one or two cities each, and the other {len(SLICES) - len(CITY_MAN)} are built from national files only. "
+       + (f"; {len(CITY_MAN)} more ({', '.join(NAMES[s] for s in sorted(CITY_MAN, key=NAMES.get))}) add code records of one, two or three cities each, and the other {len(SLICES) - len(CITY_MAN)} are built from national files only. "
           if V10 else f"; the other {len(SLICES)} are built from national files only. ") + DI('manifest'),
        f"- It carries no property, owner or complaint rows of its own, so nothing is counted twice beside the slices. It counts what no slice holds. {GI('terr')}", '',
        '## Sources', '',
@@ -517,13 +532,16 @@ r00 = ['# United States housing: what the national files show', '',
        f"public accommodation claims together, in {n(TV['U11']['distinct_dockets_national'])} dockets. {n(TV['U11']['value'][1])} are in the members' districts and {TV['U11']['value'][2]} in the territorial courts. "
        f"A case filed is an allegation until its outcome says otherwise. {DI('fjc')} {DI('fjccode')} {GI('fjcout')}", '',
        *([] if not V10 else ['## City code records', '',
-           f"- Eight cities' code records are set beside HUD's addresses in seven bundles. Each tie is labeled \"address and map location match, not an official ID\". {DI('cityties')} {GI('city_id')}",
+           f"- {NCITY.capitalize()} cities' code records are set beside HUD's addresses in {NMEM} bundles. Each tie is labeled \"address and map location match, not an official ID\". {DI('cityties')} {GI('city_id')}",
            f"- HUD-assisted properties: {n(TV['U14']['value'][0])} addresses were looked up, and {n(TV['U14']['value'][1])} have a city record. Public housing: {n(TV['U15']['value'][0])} addresses were "
-           f"looked up, and {n(TV['U15']['value'][1])} have one. Los Angeles addresses are among those looked up, but none can be counted as having one, because the match can't be checked. An address without a record is not shown to be free of violations. {DI('mfprops')} {DI('cityties')}",
-           *[(f"- {c}: {n(x['looked_up'])} HUD-assisted addresses were looked up; how many have a city record is not known, because its files print no map point and no match can be checked a second way"
+           f"looked up, and {n(TV['U15']['value'][1])} have one. Indianapolis and Los Angeles addresses are among those looked up, but none can be counted as having one, because the match can't be checked. An address without a record is not shown to be free of violations. {DI('mfprops')} {DI('cityties')}",
+           *[(f"- {c}: {n(x['looked_up'])} HUD-assisted addresses were looked up; how many have a city record is not known, because the city prints no map point and no match can be checked a second way"
               if x['with_a_city_record'] == 'not known' else f"- {c}: {n(x['with_a_city_record'])} of {n(x['looked_up'])} HUD-assisted addresses have a city record")
-             + ('' if x['with_a_city_record'] in (0, 'not known') else f"; {n(x['city_records'])} records, and the city's file does not say which are violations" if isinstance(x['rows_the_city_calls_a_violation'], str)
+             + ('' if x['with_a_city_record'] in (0, 'not known') else f"; {n(x['city_records'])} records, and the city's file does not say which are violations" + (f"; {n(x['cases_still_open'])} are cases still open by its own status word" if 'cases_still_open' in x else '') if isinstance(x['rows_the_city_calls_a_violation'], str)
                 else f"; {n(x['city_records'])} records, {n(x['rows_the_city_calls_a_violation'])} of them called a violation by the city" + (f", {n(x['still_open'])} still open by its own status word" if 'still_open' in x else ''))
+             + (f". The city's file holds only the {PERIOD[c]}" if c in PERIOD else '')
+             + (f". {n(ELEV['assisted'])} of the records are about elevators" if c == 'Cleveland' else '')
+             + ('. That is, tickets with a finding of responsible; dismissed ones are not counted' if c == 'Detroit' else '')
              + f". {DI('cityties')}" for c, x in TV['U14']['by_city'].items()],
            f"- The cities are listed in alphabetical order. Each inspects and publishes in its own way, so one city's numbers can't be set against another's, and they are not added up. {GI('city_only')}", '']),
        *([] if not V08 else [
@@ -543,7 +561,7 @@ r00 = ['# United States housing: what the national files show', '',
        '## What these files cannot show', '',
        *([f"- County parcels, tax accounts and sales are held for one county only: {WA_COUNTY}, in Washington's own bundle. For every other county of every state "
           f"they are not yet sourced. {GI('state')}",
-          (f"- For every state but Washington, attorney general complaints, city rental registries and state housing law are not yet sourced, and city code records are held for eight cities only. A business registry, " if V10 else
+          (f"- For every state but Washington, attorney general complaints, city rental registries and state housing law are not yet sourced, and city code records are held for the {NCITY} cities named above only. A business registry, " if V10 else
            f"- For every state but Washington, attorney general complaints, city rental registries and code records and state housing law are not yet sourced. A business registry, ") +
           f"a manufactured-home community registry and eviction filings are held for no state, Washington included. Each bundle lists what it lacks as missing, never as zero. {GI('state')}"]
          if V07 else

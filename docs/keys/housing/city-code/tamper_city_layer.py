@@ -3,6 +3,7 @@
 Usage: python3 -I tamper_city_layer.py <STATE> <national key> <graded folder> <staged inputs> <city_ties.json> <scratch folder> <out.json>"""
 import json, hashlib, os, re, shutil, subprocess, sys
 ST, KEY, F, INP, TIES, W, OUT = sys.argv[1:8]
+V = 'v' + json.load(open(KEY))['per_jurisdiction'][ST]['folder'].rsplit('-v', 1)[1]
 HERE = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(HERE, 'grade_city_layer.py')
 B = os.path.join(F, 'bundle'); TWO = 'address and map location match, not an official ID'
 P = lambda b, n: os.path.join(b, n if '/' in n or n.endswith('.json') and n == 'manifest.json' else f'data/{n}.json')
@@ -14,6 +15,10 @@ def rec(stream, pick, change):
 def jfile(name, change):
     def go(b):
         d = json.load(open(P(b, name))); change(d); json.dump(d, open(P(b, name), 'w'), ensure_ascii=False)
+    return go
+def swap(edition, a, b_):
+    def go(b):
+        p = os.path.join(os.path.dirname(b), edition + '.html'); s = open(p).read(); assert a in s; open(p, 'w').write(s.replace(a, b_))
     return go
 def text(edition, add): return lambda b: open(os.path.join(os.path.dirname(b), edition + '.html'), 'a').write(f'<p>{add}</p>')
 def fnd(tag, change): return jfile('findings', lambda d: change(next(f for f in d if tag in f['definition_id'])))
@@ -51,17 +56,35 @@ def leak(b):
 FAR.append(('an address-only finding printed in the public edition', ('C20',), leak))
 viol = lambda k, kind='violation': rec('city_code_record', lambda r: k(fl(r)), setf('kind', kind))
 OWN = {
- 'OH': [('a Cincinnati case closed with no violation called a violation', ('C11',), viol(lambda f: f['status'] == 'Closed - No Violation')),
-        ('an unknown violation count written as 0', ('C22',), rec('city_code_place_match', yes, setf('violations', 0))),
+ 'OH': [('a Columbus case called a violation', ('C11', 'C23'), viol(lambda f: f['city'] == 'Columbus')),
+        ('Columbus open cases called open violations', ('C23',), text('public', 'Columbus has 32 open violations at these homes.')),
+        ("Cleveland's total without its elevators", ('C23',), fnd('records_at_properties_cle', lambda f: f.update(statement=f['statement'].replace('935 of them are elevator violations. ', '')))),
+        ("the cover's Cleveland count without its elevators", ('C23',), swap('public', 'of the open ones are about elevators', 'of the open ones are noted')),
+        ("a Cleveland notice's own mark switched", ('C06', 'C07'), rec('city_code_record', lambda r: fl(r)['city'] == 'Cleveland' and fl(r)['notice_active'] == 'Yes', setf('notice_active', 'No'))),
+        ('Cleveland notice types changed', ('C06', 'C07'), rec('city_code_record', lambda r: fl(r)['title'] == 'Elevator', setf('title', 'Interior Maintenance'))),
+        ('the Columbus gap left out', ('C16',), jfile('gaps', lambda d: d.remove(next(g for g in d if 'Which Columbus' in g['required_item'])))),
+        ('a Cincinnati case closed with no violation called a violation', ('C11',), viol(lambda f: f['status'] == 'Closed - No Violation')),
+        ('an unknown violation count written as 0', ('C22',), rec('city_code_place_match', lambda r: fl(r)['city'] in ('Cincinnati', 'Columbus'), setf('violations', 0))),
         ('the Cincinnati drop left out', ('C16',), jfile('gaps', lambda d: d.remove(next(g for g in d if '774,879 before' in g['required_item'])))),
-        ('an open count for Cincinnati', ('C12',), tot(near, lambda t: t['split'].update(open_violations=5)))],
+        ('an open count for Cincinnati', ('C12',), tot(lambda t: t['what'].startswith('Cincinnati') and near(t), lambda t: t['split'].update(open_violations=5)))],
  'NY': [('a NYCHA row issued in error called a violation', ('C11',), viol(lambda f: f.get('issued_in_error') == 'Y')),
         ('immediately hazardous without its source', ('C14',), text('public', 'These homes are immediately hazardous for the people in them.')),
         ('the year 217 date used in a range', ('C06',), rec('city_code_place_match', lambda r: fl(r)['record_dates'], lambda r, d: r['fields'].update(record_dates=['0217-01-01', fl(r)['record_dates'][1]]))),
         ('an open count for the NYCHA file', ('C12',), tot(lambda t: 'separate file' in t['what'] and near(t), lambda t: t['split'].update(open_violations=5)))],
  'IL': [('a no-entry inspection called a violation', ('C11',), viol(lambda f: f['status'] == 'NO ENTRY'))],
- 'PA': [('a Philadelphia ERROR row called a violation', ('C11',), viol(lambda f: f['status'] == 'ERROR')),
+ 'PA': [('a Pittsburgh case with no violation found called one', ('C06', 'C07'), viol(lambda f: f['kind'] == 'case file with no violation-found outcome', 'case file with a violation found')),
+        ('the Pittsburgh start date gap left out', ('C16',), jfile('gaps', lambda d: d.remove(next(g for g in d if 'before June 2020' in g['required_item'])))),
+        ('a Philadelphia ERROR row called a violation', ('C11',), viol(lambda f: f['status'] == 'ERROR')),
         ("the present parcel owner carried", ('C02',), rec('city_code_record', yes, setf('opa_owner', 'x')))],
+ 'MI': [('a dismissed Detroit ticket called a violation', ('C11',), viol(lambda f: 'dismissed' in f['kind'], 'blight ticket with a finding of responsible')),
+        ('the dismissed tickets left out of the sentence', ('C23',), fnd('records_at_properties_det', lambda f: f.update(statement=f['statement'].replace('dismissed or found not responsible', 'other')))),
+        ('an open count for Detroit', ('C12',), tot(near, lambda t: t['split'].update(open_violations=5))), ("the ticketed person's name carried", ('C02',), rec('city_code_record', yes, setf('violator_name', 'x')))],
+ 'IN': [('Indianapolis matches made public', ('C06', 'C09'), rec('city_code_address_only', yes, lambda r, d: r.update(visibility='public'))), ('Indianapolis printed in the public edition', ('C23',), text('public', '59 HUD-assisted properties in Indianapolis match.')),
+        ('Indianapolis, which cannot be checked, written as 0', ('C22',), tot(near, lambda t: t['value'].__setitem__(1, 0))), ('a voided case called a violation', ('C11',), viol(lambda f: f['status'] == 'Void', 'violation case'))],
+ 'KY': [('a Louisville count without its 30 days', ('C23',), fnd('records_at_properties_lou', lambda f: f.update(statement=f['statement'].replace('last 30 days', 'file')))), ('a visit with no violation listed called one', ('C11',), viol(lambda f: f['status'] == '', 'violation line on a site visit')),
+        ('the 30-day gap left out', ('C16',), jfile('gaps', lambda d: d.remove(next(g for g in d if 'before the last 30 days' in g['required_item']))))],
+ 'MO': [('a St. Louis count without its 90 days', ('C23',), fnd('records_at_properties_stl', lambda f: f.update(statement=f['statement'].replace('past 90 days', 'file')))), ('an inspection with no violation result called one', ('C06', 'C07', 'C11'), viol(lambda f: f['kind'] == 'inspection with another result or none yet', 'inspection with a violation result')),
+        ('the 90-day gap left out', ('C16',), jfile('gaps', lambda d: d.remove(next(g for g in d if 'before the past 90 days' in g['required_item']))))],
  'TX': [('an Austin complaint case called a violation', ('C11',), viol(lambda f: f['kind'] == 'complaint case')), ('the Austin public housing gap left out', ('C16',), jfile('gaps', lambda d: d.remove(next(g for g in d if 'Austin public housing' in g['required_item']))))],
  'MA': [('an open count for Boston', ('C12',), tot(near, lambda t: t['split'].update(open_violations=5))), ('a Boston contact address carried', ('C02',), rec('city_code_record', yes, setf('contact_addr1', 'x')))],
  'CA': [('Los Angeles, which cannot be checked, written as 0', ('C22',), tot(lambda t: t['what'].startswith('Los Angeles') and near(t), lambda t: t['value'].__setitem__(1, 0))),
@@ -75,14 +98,14 @@ def fresh(d):
     for r, _, fs in os.walk(d + '/bundle'):   # hard links are broken before any write
         for f in fs:
             if f in ('records.json', 'findings.json', 'gaps.json', 'cross_vector.json', 'spine.json', 'manifest.json', 'SHA256SUMS'): p = os.path.join(r, f); q = p + '.x'; shutil.copy(p, q); os.replace(q, p)
-    for e in ('public', 'admin'): shutil.copy(f'{F}/{ST}-housing-readable-DRAFT-v5-{e}.html', f'{d}/{e}.html')
+    for e in ('public', 'admin'): shutil.copy(f'{F}/{ST}-housing-readable-DRAFT-{V}-{e}.html', f'{d}/{e}.html')
     return d + '/bundle'
 def reseal(b):
     L = [x.split(None, 1)[1] for x in open(b + '/SHA256SUMS').read().splitlines()]
     open(b + '/SHA256SUMS', 'w').write(''.join(f"{hashlib.sha256(open(os.path.join(b, f), 'rb').read()).hexdigest()}  {f}\n" for f in L))
 res = []; d = f'{W}/{ST}'; b = fresh(d); base, err = grade(b, d)
 print(ST, 'untouched copy fails', base, err)
-only = {'OH': COMMON + FAR, 'MA': COMMON + FAR}.get(ST, [])
+only = {'OH': COMMON + FAR, 'MA': COMMON + FAR, 'MI': COMMON + FAR}.get(ST, [])
 for what, want, act in only + OWN[ST]:
     b = fresh(d); act(b); reseal(b); got, err = grade(b, d)
     ok = got is not None and bool(set(want) & got); res.append({'altered': what, 'expected': list(want), 'failed': sorted(got) if got is not None else err, 'caught': ok})
