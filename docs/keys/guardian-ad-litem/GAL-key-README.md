@@ -341,7 +341,120 @@ file name.
 
 Revert the commit. v0.1's and v0.2's files are untouched and nothing depends on v0.3.
 
+## Version 0.4: the wider look at every superior court's rules (2026-12-23)
+
+### What happened
+
+After v0.3 was merged, Alexander wrote in the project thread (09:20 UTC): "You should also take a wider look at this
+because Whatcom County is just one county that has to follow the same rules and laws that are stipulated across all
+the counties." The writer took that to mean (a paraphrase): put every county's local guardian ad litem complaint
+rules beside the same statewide rule, GALR 7, key first, and state no finding before the key exists.
+
+**Nobody but the writer has read this version.** Three earlier versions of this key had every count right and
+wording wrong until a second reader read the source. A second reading of v0.4 has been asked for and is not back.
+
+### Where the rules come from
+
+The state courts site keeps one list of every superior court's local rules
+(`https://www.courts.wa.gov/court_rules/?fa=court_rules.localsupbycrt`). It lists 32 superior courts whose names
+cover all 39 counties. It hosts the rules file for 26 of them (King County has three files) and links out to the
+county's own site for six: Benton/Franklin, Lewis, Spokane, Thurston, Whatcom and Whitman. Whatcom's file was
+already read for v0.2. The other five county sites are closed to the machine this was written on, so **five courts
+covering six counties are not read** (gap G20).
+
+The page itself says: "Questions about rule accuracy or whether the rules are current and complete should be
+directed to the local court." and "this site is not always made aware of local changes." Every finding carries that.
+
+The list page, King's sub-page and the 28 rules files were saved on 2026-12-23 between 09:21 and 09:30 UTC into
+project files, `guardian-ad-litem-lane/wa-counties-2026-12-v1/inputs/state-courts-site/`, with `RECEIPT.tsv` (address,
+time, size, fingerprint; every answer HTTP 200). Four files are page pictures with no text layer (Asotin/Columbia/
+Garfield, Chelan, Kittitas, Klickitat/Skamania). Their words were read by machine (tesseract 5.3.4) and saved in
+`derived/ocr/`, one text file per court. The files are not in this repository.
+
+### What v0.4 adds
+
+| Row | What it holds |
+|---|---|
+| T15 | The state list: 32 courts, 39 counties, 26 hosted, 6 link-outs, the page's two caveat sentences. |
+| T16 | One row per rules file (29: the 28 hosted files and Whatcom's): pages, where the words come from, and nine word tests. |
+| T17 | The groups the findings rest on, as lists of courts, and how many quoted sentences were checked. |
+| F20 | Where each court's rules can be read, and the state site's own caveat. |
+| F21 | What was tested and what was not: 27 courts, 33 counties, 1,754 pages; five courts not read. |
+| F22 | Seven courts' rules print the sentence Whatcom prints: decline to review a complaint about a pending case. Six of the seven also print a 25-day sentence. Snohomish prints a version with a choice. |
+| F23 | Six courts' rules say the trial judge is kept uninformed of the complaint. |
+| F24 | Eleven other courts print a 25-day limit; who handles a pending-case complaint differs (a judge, a motion in the case, a committee). |
+| F25 | Ten courts' hosted rules print no 25-day sentence for a guardian complaint. This is not a statement that they have no limit (trap X32). |
+| G20 to G25 | The five courts not read; currency of the hosted files; county policies not read; only the complaint rules compared; four machine-read files; no second reading yet. |
+| X32 to X38 | No "has no procedure" from a missing sentence; no "breaks GALR 7"; no ranking; no "all 39 counties"; no machine-read quote shown as verified; no "complaints are refused"; nothing made of the Whatcom link's wording. |
+
+Every finding sets a court's printed words beside GALR 7's printed words and says what that does not show. None says
+a court breaks the rule.
+
+### Files added (earlier files are untouched)
+
+| File | What it is |
+|---|---|
+| `WA_GUARDIAN_AD_LITEM_KEY_v0.4.json` | v0.3 plus T15 to T17, F20 to F25, G20 to G25, X32 to X38 and `changes_from_v0_3`. |
+| `make_key_gal_v0_4.py` | Loads the v0.3 key and adds the typed values. Opens no source file. |
+| `gal_key_recount_v4.py` | Runs `gal_key_recount_v3.py` unchanged for T01 to T14, then derives T15 to T17 from the saved files and checks that each quoted sentence is in its file. |
+| `recount_gal_v4_output.json` | Its output. Two runs were byte-identical. |
+| `compare_gal_key_to_recount_v4.py` | Same compare, against v0.3: every v0.3 total, finding, gap, trap and rule is still there and unchanged; the parts that changed (status, input list, cover page, end condition, decided) are listed with their old text. |
+| `pinned_inputs_gal_v0_4_sha256.txt` | 63 files: the 29 of v0.2 and v0.3, the 28 rules files, the 2 list pages and the 4 machine readings. Written with `sha256sum`, not by the recount. |
+
+### How to check
+
+```
+python3 -I gal_key_recount_v4.py <courts_inputs_dir> <gal_inputs_dir> <whatcom_dir> <second_read.json> \
+    <whatcom_documents_dir> <wa_counties_dir> out.json
+python3 -I compare_gal_key_to_recount_v4.py WA_GUARDIAN_AD_LITEM_KEY_v0.4.json out.json WA_GUARDIAN_AD_LITEM_KEY_v0.3.json
+```
+
+Result: **800 of 800 items match.** 316 leaves in T01 to T14 (the same as v0.3), 13 in T15, 319 in T16, 20 in T17,
+24 checks, 3 input checks, 105 carried-forward and change-record checks. Eleven changed values were tried and each
+was caught.
+
+### How the two counts differ, and the one place they disagreed
+
+The values typed into the key came from a first survey that took each file's words with `pdftotext` in layout
+mode, the whole file at once. The recount takes them in plain mode, page by page, and was written separately. Both
+were written by the same person on the same day, so this is a check on counting, not on reading.
+
+They disagreed once. Snohomish's rules print "twenty-" at the end of one line and "five (25) days" on the next.
+Plain mode joins the two halves into one word, and the recount's first pattern missed it (1 where the survey had 2).
+The page prints two such sentences; the recount's pattern was widened and the key's value, 2, stands.
+
+### Quoted sentences
+
+The findings quote 73 sentences or parts of sentences. The recount finds each one word for word in its file. Six
+come from machine-read files, on four pages: Chelan 61, Asotin/Columbia/Garfield 14, Klickitat/Skamania 24 and
+Kittitas 14. The writer checked those pages, and Chelan's page 62, by eye on the page pictures. That is one reader.
+
+### What v0.4 does not prove
+
+- Anything about Benton/Franklin, Lewis, Spokane, Thurston or Whitman.
+- That a hosted file is the rule in force today.
+- That a court has no time limit or no complaint procedure. GALR 7 lets a rule "set out or refer to policies and
+  procedures", and only Whatcom's policy has been read. The 25 and 60 tests look for those numbers next to the words
+  complaint or grievance; a limit worded another way is not caught (Grays Harbor and Pacific/Wahkiakum add "five
+  additional business days" for a concluded case and print no 60).
+- That any court breaks GALR 7, or has ever declined a complaint. Nothing read shows what any court did.
+- What a file says outside the words tested. No file was read cover to cover.
+
+### Privacy
+
+No person is named. No phone number, e-mail address or postal address is carried (Chelan's rule prints a postal
+address for complaints; it is not quoted). No case, family, child, parent or complainant is named in anything quoted or counted here.
+
+### Undo
+
+Revert this pull request. v0.3 and its files are untouched and stay the current key.
+
+
 ## Next
 
-The five county documents still unread, each before any finding about it. Then the other 38 counties, one at a
-time, the same way. A builder comes only after that key.
+As written for v0.3: "The five county documents still unread, each before any finding about it. Then the other 38
+counties, one at a time, the same way. A builder comes only after that key."
+
+As of v0.4: a second reader's reading of the hosted files against this key; the five courts not read; the five
+Whatcom documents still unread; each court's own effective date; county policies where a rule refers to one. A
+builder comes only after that.
