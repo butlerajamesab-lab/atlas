@@ -1,0 +1,3948 @@
+{
+ "national": {
+  "excel_properties": 26739,
+  "pdf_properties": 26741,
+  "union": 27500,
+  "pdf_only_without_state": 0,
+  "pdf heading differs from excel state": 0
+ },
+ "by_state": {
+  "AK": {
+   "T101": {
+    "properties": 67,
+    "in_both_and_equal": 64,
+    "excel_only": 2,
+    "pdf_only": 0,
+    "editions_differ": [
+     "800000086"
+    ],
+    "on_section_8_file": 65,
+    "inspections_counted": 196,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    66,
+    65,
+    65
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 4,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 31,
+    "letter_c_twice_or_more": 5,
+    "asterisk_at_least_once": 14,
+    "no_letter_on_any": 1
+   },
+   "T106": {
+    "april_properties": 69,
+    "not_listed_in_december": 2,
+    "newer_inspection": 16,
+    "was_60_or_more_now_under_60": 1,
+    "was_under_60_now_60_or_more": 3,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "AL": {
+   "T101": {
+    "properties": 463,
+    "in_both_and_equal": 451,
+    "excel_only": 6,
+    "pdf_only": 6,
+    "editions_differ": [],
+    "on_section_8_file": 394,
+    "inspections_counted": 1325,
+    "entries_without_score_or_date": 3
+   },
+   "T102": [
+    463,
+    444,
+    418
+   ],
+   "T103": {
+    "value": 10,
+    "on_section_8_file": 8,
+    "property_ids": [
+     "800000237",
+     "800000251",
+     "800000298",
+     "800000330",
+     "800000379",
+     "800000442",
+     "800000448",
+     "800000501",
+     "800222607",
+     "800244618"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 8,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2008": 1,
+     "2024": 1,
+     "2026": 8
+    }
+   },
+   "T104": {
+    "under_60": 27,
+    "at_or_below_30": 6,
+    "at_or_below_30_on_section_8_file": 5,
+    "property_ids_at_or_below_30": [
+     "800000140",
+     "800000325",
+     "800000330",
+     "800000379",
+     "800000454",
+     "800065357"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 250,
+    "letter_c_twice_or_more": 66,
+    "asterisk_at_least_once": 148,
+    "no_letter_on_any": 27
+   },
+   "T106": {
+    "april_properties": 476,
+    "not_listed_in_december": 18,
+    "newer_inspection": 108,
+    "was_60_or_more_now_under_60": 9,
+    "was_under_60_now_60_or_more": 12,
+    "same_date_other_score": [
+     "800000343",
+     "800000468",
+     "800219182"
+    ],
+    "april_30_or_less": {
+     "800000167": [
+      "80",
+      "2026-06-16"
+     ],
+     "800000234": [
+      "70",
+      "2026-06-11"
+     ],
+     "800000325": [
+      "7c*",
+      "2022-06-07"
+     ],
+     "800000330": [
+      "0",
+      "2026-09-01"
+     ],
+     "800000442": [
+      "39",
+      "2026-06-16"
+     ],
+     "800000469": [
+      "80",
+      "2026-04-01"
+     ]
+    }
+   }
+  },
+  "AR": {
+   "T101": {
+    "properties": 371,
+    "in_both_and_equal": 345,
+    "excel_only": 20,
+    "pdf_only": 6,
+    "editions_differ": [],
+    "on_section_8_file": 339,
+    "inspections_counted": 1088,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    371,
+    360,
+    357
+   ],
+   "T103": {
+    "value": 2,
+    "on_section_8_file": 2,
+    "property_ids": [
+     "800000644",
+     "800235475"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 2
+    },
+    "year_of_latest": {
+     "2025": 1,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 12,
+    "at_or_below_30": 3,
+    "at_or_below_30_on_section_8_file": 3,
+    "property_ids_at_or_below_30": [
+     "800000644",
+     "800000767",
+     "800235475"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 219,
+    "letter_c_twice_or_more": 72,
+    "asterisk_at_least_once": 119,
+    "no_letter_on_any": 10
+   },
+   "T106": {
+    "april_properties": 387,
+    "not_listed_in_december": 21,
+    "newer_inspection": 67,
+    "was_60_or_more_now_under_60": 4,
+    "was_under_60_now_60_or_more": 5,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800000644": [
+      "0",
+      "2025-04-08"
+     ],
+     "800000767": [
+      "0",
+      "2025-02-25"
+     ]
+    }
+   }
+  },
+  "AZ": {
+   "T101": {
+    "properties": 240,
+    "in_both_and_equal": 219,
+    "excel_only": 9,
+    "pdf_only": 11,
+    "editions_differ": [
+     "800224484"
+    ],
+    "on_section_8_file": 181,
+    "inspections_counted": 660,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    239,
+    219,
+    202
+   ],
+   "T103": {
+    "value": 1,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800000855"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 1
+    },
+    "year_of_latest": {
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 15,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800000956"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 129,
+    "letter_c_twice_or_more": 37,
+    "asterisk_at_least_once": 70,
+    "no_letter_on_any": 24
+   },
+   "T106": {
+    "april_properties": 263,
+    "not_listed_in_december": 32,
+    "newer_inspection": 80,
+    "was_60_or_more_now_under_60": 12,
+    "was_under_60_now_60_or_more": 8,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "CA": {
+   "T101": {
+    "properties": 2083,
+    "in_both_and_equal": 1978,
+    "excel_only": 55,
+    "pdf_only": 50,
+    "editions_differ": [],
+    "on_section_8_file": 1721,
+    "inspections_counted": 6051,
+    "entries_without_score_or_date": 14
+   },
+   "T102": [
+    2083,
+    2028,
+    1940
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800002007",
+     "800002110",
+     "800002265"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 3
+    },
+    "year_of_latest": {
+     "2025": 2,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 35,
+    "at_or_below_30": 4,
+    "at_or_below_30_on_section_8_file": 3,
+    "property_ids_at_or_below_30": [
+     "800001109",
+     "800001181",
+     "800001906",
+     "800241831"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 1238,
+    "letter_c_twice_or_more": 380,
+    "asterisk_at_least_once": 700,
+    "no_letter_on_any": 74
+   },
+   "T106": {
+    "april_properties": 2185,
+    "not_listed_in_december": 118,
+    "newer_inspection": 491,
+    "was_60_or_more_now_under_60": 15,
+    "was_under_60_now_60_or_more": 10,
+    "same_date_other_score": [
+     "800001141",
+     "800002058",
+     "800002298"
+    ],
+    "april_30_or_less": {
+     "800001109": [
+      "8",
+      "2026-02-09"
+     ],
+     "800234767": null,
+     "800241831": [
+      "3",
+      "2025-12-02"
+     ]
+    }
+   }
+  },
+  "CO": {
+   "T101": {
+    "properties": 448,
+    "in_both_and_equal": 438,
+    "excel_only": 6,
+    "pdf_only": 4,
+    "editions_differ": [],
+    "on_section_8_file": 333,
+    "inspections_counted": 1230,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    448,
+    408,
+    374
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 8,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 284,
+    "letter_c_twice_or_more": 93,
+    "asterisk_at_least_once": 171,
+    "no_letter_on_any": 33
+   },
+   "T106": {
+    "april_properties": 467,
+    "not_listed_in_december": 27,
+    "newer_inspection": 106,
+    "was_60_or_more_now_under_60": 3,
+    "was_under_60_now_60_or_more": 11,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "CT": {
+   "T101": {
+    "properties": 424,
+    "in_both_and_equal": 400,
+    "excel_only": 9,
+    "pdf_only": 15,
+    "editions_differ": [],
+    "on_section_8_file": 388,
+    "inspections_counted": 1232,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    424,
+    406,
+    402
+   ],
+   "T103": {
+    "value": 1,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800003505"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1
+    },
+    "year_of_latest": {
+     "2021": 1
+    }
+   },
+   "T104": {
+    "under_60": 14,
+    "at_or_below_30": 2,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800003623",
+     "800255727"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 257,
+    "letter_c_twice_or_more": 96,
+    "asterisk_at_least_once": 147,
+    "no_letter_on_any": 21
+   },
+   "T106": {
+    "april_properties": 430,
+    "not_listed_in_december": 8,
+    "newer_inspection": 74,
+    "was_60_or_more_now_under_60": 5,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [
+     "800003618"
+    ],
+    "april_30_or_less": {
+     "800003315": null,
+     "800255727": [
+      "29",
+      "2026-02-11"
+     ]
+    }
+   }
+  },
+  "DC": {
+   "T101": {
+    "properties": 136,
+    "in_both_and_equal": 126,
+    "excel_only": 4,
+    "pdf_only": 6,
+    "editions_differ": [],
+    "on_section_8_file": 94,
+    "inspections_counted": 383,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    136,
+    128,
+    119
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 2,
+    "property_ids": [
+     "800003719",
+     "800003806",
+     "800214301"
+    ],
+    "not_known_unscored_inspection_between": [
+     "800054049"
+    ],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 2
+    },
+    "year_of_latest": {
+     "2022": 1,
+     "2025": 1,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 13,
+    "at_or_below_30": 5,
+    "at_or_below_30_on_section_8_file": 5,
+    "property_ids_at_or_below_30": [
+     "800003678",
+     "800003681",
+     "800003719",
+     "800003788",
+     "800054049"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 98,
+    "letter_c_twice_or_more": 48,
+    "asterisk_at_least_once": 73,
+    "no_letter_on_any": 11
+   },
+   "T106": {
+    "april_properties": 143,
+    "not_listed_in_december": 9,
+    "newer_inspection": 35,
+    "was_60_or_more_now_under_60": 5,
+    "was_under_60_now_60_or_more": 3,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800003681": [
+      "0",
+      "2026-02-24"
+     ],
+     "800003713": [
+      "78",
+      "2026-05-26"
+     ],
+     "800003719": [
+      "20c*",
+      "2022-10-13"
+     ],
+     "800003724": [
+      "71",
+      "2026-08-18"
+     ],
+     "800054049": [
+      "0",
+      "2024-11-13"
+     ]
+    }
+   }
+  },
+  "DE": {
+   "T101": {
+    "properties": 108,
+    "in_both_and_equal": 103,
+    "excel_only": 1,
+    "pdf_only": 4,
+    "editions_differ": [],
+    "on_section_8_file": 98,
+    "inspections_counted": 312,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    108,
+    104,
+    100
+   ],
+   "T103": {
+    "value": 2,
+    "on_section_8_file": 2,
+    "property_ids": [
+     "800003837",
+     "800003864"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 1,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2026": 2
+    }
+   },
+   "T104": {
+    "under_60": 6,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 47,
+    "letter_c_twice_or_more": 10,
+    "asterisk_at_least_once": 34,
+    "no_letter_on_any": 6
+   },
+   "T106": {
+    "april_properties": 108,
+    "not_listed_in_december": 2,
+    "newer_inspection": 31,
+    "was_60_or_more_now_under_60": 1,
+    "was_under_60_now_60_or_more": 5,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "FL": {
+   "T101": {
+    "properties": 858,
+    "in_both_and_equal": 831,
+    "excel_only": 7,
+    "pdf_only": 20,
+    "editions_differ": [],
+    "on_section_8_file": 675,
+    "inspections_counted": 2362,
+    "entries_without_score_or_date": 2
+   },
+   "T102": [
+    858,
+    781,
+    723
+   ],
+   "T103": {
+    "value": 11,
+    "on_section_8_file": 10,
+    "property_ids": [
+     "800003977",
+     "800004143",
+     "800004181",
+     "800004301",
+     "800004329",
+     "800004374",
+     "800004410",
+     "800004448",
+     "800004516",
+     "800244138",
+     "800251582"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 10
+    },
+    "year_of_latest": {
+     "2021": 1,
+     "2024": 1,
+     "2025": 1,
+     "2026": 8
+    }
+   },
+   "T104": {
+    "under_60": 35,
+    "at_or_below_30": 5,
+    "at_or_below_30_on_section_8_file": 2,
+    "property_ids_at_or_below_30": [
+     "800004434",
+     "800240195",
+     "800247681",
+     "800248936",
+     "800251882"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 472,
+    "letter_c_twice_or_more": 116,
+    "asterisk_at_least_once": 256,
+    "no_letter_on_any": 98
+   },
+   "T106": {
+    "april_properties": 901,
+    "not_listed_in_december": 58,
+    "newer_inspection": 208,
+    "was_60_or_more_now_under_60": 8,
+    "was_under_60_now_60_or_more": 12,
+    "same_date_other_score": [
+     "800004260",
+     "800004329"
+    ],
+    "april_30_or_less": {
+     "800004181": [
+      "59",
+      "2026-04-01"
+     ],
+     "800004434": [
+      "0c*",
+      "2021-11-15"
+     ],
+     "800225404": null,
+     "800251582": [
+      "52",
+      "2026-04-07"
+     ]
+    }
+   }
+  },
+  "GA": {
+   "T101": {
+    "properties": 700,
+    "in_both_and_equal": 648,
+    "excel_only": 28,
+    "pdf_only": 24,
+    "editions_differ": [],
+    "on_section_8_file": 553,
+    "inspections_counted": 1924,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    700,
+    640,
+    584
+   ],
+   "T103": {
+    "value": 14,
+    "on_section_8_file": 11,
+    "property_ids": [
+     "800004639",
+     "800004640",
+     "800004748",
+     "800004809",
+     "800004812",
+     "800004832",
+     "800004892",
+     "800005034",
+     "800005046",
+     "800005066",
+     "800005068",
+     "800217303",
+     "800240364",
+     "800243916"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 8,
+     "one of each": 5
+    },
+    "year_of_latest": {
+     "2021": 1,
+     "2023": 1,
+     "2024": 2,
+     "2025": 4,
+     "2026": 6
+    }
+   },
+   "T104": {
+    "under_60": 50,
+    "at_or_below_30": 11,
+    "at_or_below_30_on_section_8_file": 11,
+    "property_ids_at_or_below_30": [
+     "800004640",
+     "800004766",
+     "800004809",
+     "800004812",
+     "800004826",
+     "800004886",
+     "800005034",
+     "800005037",
+     "800005066",
+     "800005074",
+     "800250563"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 434,
+    "letter_c_twice_or_more": 155,
+    "asterisk_at_least_once": 313,
+    "no_letter_on_any": 63
+   },
+   "T106": {
+    "april_properties": 702,
+    "not_listed_in_december": 25,
+    "newer_inspection": 176,
+    "was_60_or_more_now_under_60": 16,
+    "was_under_60_now_60_or_more": 18,
+    "same_date_other_score": [
+     "800225466"
+    ],
+    "april_30_or_less": {
+     "800004610": null,
+     "800004631": [
+      "76",
+      "2026-08-26"
+     ],
+     "800004640": [
+      "17",
+      "2026-09-21"
+     ],
+     "800004766": [
+      "18",
+      "2023-11-29"
+     ],
+     "800004809": [
+      "10",
+      "2023-11-28"
+     ],
+     "800004812": [
+      "0",
+      "2026-08-11"
+     ],
+     "800004826": [
+      "0",
+      "2025-03-25"
+     ],
+     "800005034": [
+      "0",
+      "2026-06-02"
+     ],
+     "800005037": [
+      "0",
+      "2024-09-24"
+     ],
+     "800005074": [
+      "4",
+      "2025-07-03"
+     ]
+    }
+   }
+  },
+  "GU": {
+   "T101": {
+    "properties": 1,
+    "in_both_and_equal": 1,
+    "excel_only": 0,
+    "pdf_only": 0,
+    "editions_differ": [],
+    "on_section_8_file": 1,
+    "inspections_counted": 3,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    1,
+    1,
+    1
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 0,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 1,
+    "letter_c_twice_or_more": 0,
+    "asterisk_at_least_once": 1,
+    "no_letter_on_any": 0
+   },
+   "T106": {
+    "april_properties": 1,
+    "not_listed_in_december": 0,
+    "newer_inspection": 0,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "HI": {
+   "T101": {
+    "properties": 108,
+    "in_both_and_equal": 108,
+    "excel_only": 0,
+    "pdf_only": 0,
+    "editions_differ": [],
+    "on_section_8_file": 105,
+    "inspections_counted": 323,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    108,
+    108,
+    107
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 3,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 54,
+    "letter_c_twice_or_more": 19,
+    "asterisk_at_least_once": 33,
+    "no_letter_on_any": 1
+   },
+   "T106": {
+    "april_properties": 110,
+    "not_listed_in_december": 2,
+    "newer_inspection": 33,
+    "was_60_or_more_now_under_60": 3,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "IA": {
+   "T101": {
+    "properties": 326,
+    "in_both_and_equal": 306,
+    "excel_only": 2,
+    "pdf_only": 18,
+    "editions_differ": [],
+    "on_section_8_file": 255,
+    "inspections_counted": 913,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    326,
+    303,
+    284
+   ],
+   "T103": {
+    "value": 1,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800005319"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1
+    },
+    "year_of_latest": {
+     "2023": 1
+    }
+   },
+   "T104": {
+    "under_60": 12,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800005371"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 182,
+    "letter_c_twice_or_more": 53,
+    "asterisk_at_least_once": 121,
+    "no_letter_on_any": 21
+   },
+   "T106": {
+    "april_properties": 346,
+    "not_listed_in_december": 23,
+    "newer_inspection": 64,
+    "was_60_or_more_now_under_60": 4,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800005371": [
+      "0",
+      "2026-02-05"
+     ]
+    }
+   }
+  },
+  "ID": {
+   "T101": {
+    "properties": 151,
+    "in_both_and_equal": 144,
+    "excel_only": 6,
+    "pdf_only": 1,
+    "editions_differ": [],
+    "on_section_8_file": 128,
+    "inspections_counted": 430,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    151,
+    144,
+    135
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 0,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 86,
+    "letter_c_twice_or_more": 22,
+    "asterisk_at_least_once": 53,
+    "no_letter_on_any": 8
+   },
+   "T106": {
+    "april_properties": 164,
+    "not_listed_in_december": 15,
+    "newer_inspection": 37,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "IL": {
+   "T101": {
+    "properties": 1050,
+    "in_both_and_equal": 994,
+    "excel_only": 36,
+    "pdf_only": 20,
+    "editions_differ": [],
+    "on_section_8_file": 870,
+    "inspections_counted": 3018,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    1050,
+    1011,
+    957
+   ],
+   "T103": {
+    "value": 7,
+    "on_section_8_file": 7,
+    "property_ids": [
+     "800005711",
+     "800005854",
+     "800005858",
+     "800006039",
+     "800040647",
+     "800223449",
+     "800245390"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 4,
+     "one of each": 2
+    },
+    "year_of_latest": {
+     "2021": 1,
+     "2024": 1,
+     "2025": 1,
+     "2026": 4
+    }
+   },
+   "T104": {
+    "under_60": 27,
+    "at_or_below_30": 8,
+    "at_or_below_30_on_section_8_file": 7,
+    "property_ids_at_or_below_30": [
+     "800005711",
+     "800005854",
+     "800005858",
+     "800006169",
+     "800040647",
+     "800223449",
+     "800233855",
+     "800245390"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 623,
+    "letter_c_twice_or_more": 190,
+    "asterisk_at_least_once": 409,
+    "no_letter_on_any": 47
+   },
+   "T106": {
+    "april_properties": 1145,
+    "not_listed_in_december": 113,
+    "newer_inspection": 339,
+    "was_60_or_more_now_under_60": 12,
+    "was_under_60_now_60_or_more": 4,
+    "same_date_other_score": [
+     "800006312"
+    ],
+    "april_30_or_less": {
+     "800005854": [
+      "0",
+      "2025-07-29"
+     ],
+     "800005858": [
+      "29c*",
+      "2021-11-16"
+     ],
+     "800040647": [
+      "13",
+      "2026-01-21"
+     ],
+     "800067751": null,
+     "800223449": [
+      "25",
+      "2026-09-21"
+     ],
+     "800233855": [
+      "29c*",
+      "2023-06-26"
+     ],
+     "800245390": [
+      "0",
+      "2024-07-18"
+     ]
+    }
+   }
+  },
+  "IN": {
+   "T101": {
+    "properties": 684,
+    "in_both_and_equal": 641,
+    "excel_only": 21,
+    "pdf_only": 22,
+    "editions_differ": [],
+    "on_section_8_file": 477,
+    "inspections_counted": 1946,
+    "entries_without_score_or_date": 2
+   },
+   "T102": [
+    684,
+    649,
+    613
+   ],
+   "T103": {
+    "value": 6,
+    "on_section_8_file": 6,
+    "property_ids": [
+     "800006613",
+     "800006959",
+     "800007011",
+     "800007019",
+     "800245517",
+     "800246362"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 2,
+     "neither with letters": 2,
+     "one of each": 2
+    },
+    "year_of_latest": {
+     "2021": 1,
+     "2023": 1,
+     "2024": 2,
+     "2026": 2
+    }
+   },
+   "T104": {
+    "under_60": 31,
+    "at_or_below_30": 4,
+    "at_or_below_30_on_section_8_file": 4,
+    "property_ids_at_or_below_30": [
+     "800006729",
+     "800245517",
+     "800246243",
+     "800246362"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 446,
+    "letter_c_twice_or_more": 147,
+    "asterisk_at_least_once": 326,
+    "no_letter_on_any": 43
+   },
+   "T106": {
+    "april_properties": 723,
+    "not_listed_in_december": 47,
+    "newer_inspection": 202,
+    "was_60_or_more_now_under_60": 16,
+    "was_under_60_now_60_or_more": 11,
+    "same_date_other_score": [
+     "800006919",
+     "800068932",
+     "800223887"
+    ],
+    "april_30_or_less": {
+     "800222924": [
+      "93",
+      "2026-07-07"
+     ],
+     "800245517": [
+      "15",
+      "2024-04-24"
+     ],
+     "800246362": [
+      "6",
+      "2024-04-17"
+     ],
+     "800253235": [
+      "71",
+      "2026-04-21"
+     ]
+    }
+   }
+  },
+  "KS": {
+   "T101": {
+    "properties": 301,
+    "in_both_and_equal": 291,
+    "excel_only": 10,
+    "pdf_only": 0,
+    "editions_differ": [],
+    "on_section_8_file": 270,
+    "inspections_counted": 867,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    301,
+    287,
+    279
+   ],
+   "T103": {
+    "value": 2,
+    "on_section_8_file": 2,
+    "property_ids": [
+     "800007251",
+     "800245777"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 1,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2024": 1,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 8,
+    "at_or_below_30": 4,
+    "at_or_below_30_on_section_8_file": 4,
+    "property_ids_at_or_below_30": [
+     "800007156",
+     "800007268",
+     "800007378",
+     "800245777"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 163,
+    "letter_c_twice_or_more": 50,
+    "asterisk_at_least_once": 104,
+    "no_letter_on_any": 15
+   },
+   "T106": {
+    "april_properties": 316,
+    "not_listed_in_december": 18,
+    "newer_inspection": 68,
+    "was_60_or_more_now_under_60": 4,
+    "was_under_60_now_60_or_more": 3,
+    "same_date_other_score": [
+     "800253208"
+    ],
+    "april_30_or_less": {
+     "800007251": [
+      "54",
+      "2026-08-18"
+     ],
+     "800007378": [
+      "0",
+      "2024-09-04"
+     ],
+     "800237448": [
+      "95",
+      "2026-07-28"
+     ],
+     "800245777": [
+      "8",
+      "2024-02-21"
+     ]
+    }
+   }
+  },
+  "KY": {
+   "T101": {
+    "properties": 535,
+    "in_both_and_equal": 498,
+    "excel_only": 11,
+    "pdf_only": 26,
+    "editions_differ": [],
+    "on_section_8_file": 474,
+    "inspections_counted": 1564,
+    "entries_without_score_or_date": 5
+   },
+   "T102": [
+    535,
+    524,
+    505
+   ],
+   "T103": {
+    "value": 6,
+    "on_section_8_file": 4,
+    "property_ids": [
+     "800007585",
+     "800007622",
+     "800007852",
+     "800215250",
+     "800216295",
+     "800251643"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 4,
+     "one of each": 2
+    },
+    "year_of_latest": {
+     "2024": 1,
+     "2025": 1,
+     "2026": 4
+    }
+   },
+   "T104": {
+    "under_60": 20,
+    "at_or_below_30": 3,
+    "at_or_below_30_on_section_8_file": 3,
+    "property_ids_at_or_below_30": [
+     "800007557",
+     "800007852",
+     "800215250"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 321,
+    "letter_c_twice_or_more": 106,
+    "asterisk_at_least_once": 186,
+    "no_letter_on_any": 14
+   },
+   "T106": {
+    "april_properties": 555,
+    "not_listed_in_december": 24,
+    "newer_inspection": 118,
+    "was_60_or_more_now_under_60": 6,
+    "was_under_60_now_60_or_more": 2,
+    "same_date_other_score": [
+     "800007743",
+     "800007842"
+    ],
+    "april_30_or_less": {
+     "800007557": [
+      "30",
+      "2026-02-06"
+     ],
+     "800007824": [
+      "91",
+      "2026-06-26"
+     ],
+     "800007852": [
+      "0",
+      "2026-05-27"
+     ],
+     "800215250": [
+      "0",
+      "2024-06-04"
+     ]
+    }
+   }
+  },
+  "LA": {
+   "T101": {
+    "properties": 412,
+    "in_both_and_equal": 396,
+    "excel_only": 5,
+    "pdf_only": 11,
+    "editions_differ": [],
+    "on_section_8_file": 295,
+    "inspections_counted": 1153,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    412,
+    387,
+    354
+   ],
+   "T103": {
+    "value": 6,
+    "on_section_8_file": 4,
+    "property_ids": [
+     "800007969",
+     "800007982",
+     "800008068",
+     "800066057",
+     "800217198",
+     "800246188"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 4,
+     "one of each": 2
+    },
+    "year_of_latest": {
+     "2024": 2,
+     "2025": 1,
+     "2026": 3
+    }
+   },
+   "T104": {
+    "under_60": 17,
+    "at_or_below_30": 4,
+    "at_or_below_30_on_section_8_file": 3,
+    "property_ids_at_or_below_30": [
+     "800007969",
+     "800211666",
+     "800219599",
+     "800246188"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 247,
+    "letter_c_twice_or_more": 85,
+    "asterisk_at_least_once": 145,
+    "no_letter_on_any": 32
+   },
+   "T106": {
+    "april_properties": 430,
+    "not_listed_in_december": 21,
+    "newer_inspection": 82,
+    "was_60_or_more_now_under_60": 5,
+    "was_under_60_now_60_or_more": 11,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800007969": [
+      "25",
+      "2026-03-09"
+     ],
+     "800008018": [
+      "72",
+      "2026-09-01"
+     ],
+     "800008068": [
+      "43",
+      "2026-05-27"
+     ],
+     "800217198": [
+      "57",
+      "2026-10-14"
+     ],
+     "800219599": [
+      "0",
+      "2025-11-18"
+     ],
+     "800246188": [
+      "29",
+      "2024-04-23"
+     ]
+    }
+   }
+  },
+  "MA": {
+   "T101": {
+    "properties": 1088,
+    "in_both_and_equal": 1044,
+    "excel_only": 21,
+    "pdf_only": 23,
+    "editions_differ": [],
+    "on_section_8_file": 810,
+    "inspections_counted": 3070,
+    "entries_without_score_or_date": 3
+   },
+   "T102": [
+    1088,
+    1007,
+    975
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 6,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 621,
+    "letter_c_twice_or_more": 224,
+    "asterisk_at_least_once": 354,
+    "no_letter_on_any": 81
+   },
+   "T106": {
+    "april_properties": 1099,
+    "not_listed_in_december": 52,
+    "newer_inspection": 163,
+    "was_60_or_more_now_under_60": 3,
+    "was_under_60_now_60_or_more": 2,
+    "same_date_other_score": [
+     "800008434"
+    ],
+    "april_30_or_less": {}
+   }
+  },
+  "MD": {
+   "T101": {
+    "properties": 722,
+    "in_both_and_equal": 664,
+    "excel_only": 38,
+    "pdf_only": 20,
+    "editions_differ": [],
+    "on_section_8_file": 446,
+    "inspections_counted": 1927,
+    "entries_without_score_or_date": 6
+   },
+   "T102": [
+    722,
+    646,
+    559
+   ],
+   "T103": {
+    "value": 9,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800009100",
+     "800009241",
+     "800009242",
+     "800009304",
+     "800009475",
+     "800035339",
+     "800246522",
+     "800246920",
+     "800249795"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 2,
+     "neither with letters": 4,
+     "one of each": 3
+    },
+    "year_of_latest": {
+     "2011": 1,
+     "2012": 1,
+     "2024": 3,
+     "2026": 4
+    }
+   },
+   "T104": {
+    "under_60": 43,
+    "at_or_below_30": 9,
+    "at_or_below_30_on_section_8_file": 7,
+    "property_ids_at_or_below_30": [
+     "800009100",
+     "800009134",
+     "800009233",
+     "800009539",
+     "800054048",
+     "800222687",
+     "800242978",
+     "800252484",
+     "800254688"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 408,
+    "letter_c_twice_or_more": 122,
+    "asterisk_at_least_once": 224,
+    "no_letter_on_any": 83
+   },
+   "T106": {
+    "april_properties": 741,
+    "not_listed_in_december": 37,
+    "newer_inspection": 186,
+    "was_60_or_more_now_under_60": 15,
+    "was_under_60_now_60_or_more": 13,
+    "same_date_other_score": [
+     "800009132",
+     "800009470",
+     "800215941",
+     "800232251",
+     "800250047"
+    ],
+    "april_30_or_less": {
+     "800009100": [
+      "0",
+      "2024-09-17"
+     ],
+     "800009134": [
+      "19",
+      "2026-03-31"
+     ],
+     "800009475": [
+      "55",
+      "2026-07-06"
+     ],
+     "800009539": [
+      "29",
+      "2024-07-26"
+     ],
+     "800078792": [
+      "88",
+      "2026-09-15"
+     ],
+     "800218933": [
+      "74",
+      "2026-09-02"
+     ],
+     "800222687": [
+      "13",
+      "2026-02-25"
+     ],
+     "800225145": null,
+     "800254688": [
+      "0",
+      "2025-12-16"
+     ]
+    }
+   }
+  },
+  "ME": {
+   "T101": {
+    "properties": 271,
+    "in_both_and_equal": 263,
+    "excel_only": 3,
+    "pdf_only": 5,
+    "editions_differ": [],
+    "on_section_8_file": 265,
+    "inspections_counted": 812,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    271,
+    271,
+    270
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800009572",
+     "800009749",
+     "800009767"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 2
+    },
+    "year_of_latest": {
+     "2022": 1,
+     "2026": 2
+    }
+   },
+   "T104": {
+    "under_60": 8,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 146,
+    "letter_c_twice_or_more": 28,
+    "asterisk_at_least_once": 33,
+    "no_letter_on_any": 5
+   },
+   "T106": {
+    "april_properties": 304,
+    "not_listed_in_december": 33,
+    "newer_inspection": 60,
+    "was_60_or_more_now_under_60": 2,
+    "was_under_60_now_60_or_more": 4,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800009767": [
+      "59",
+      "2026-07-30"
+     ]
+    }
+   }
+  },
+  "MI": {
+   "T101": {
+    "properties": 909,
+    "in_both_and_equal": 856,
+    "excel_only": 31,
+    "pdf_only": 22,
+    "editions_differ": [],
+    "on_section_8_file": 666,
+    "inspections_counted": 2560,
+    "entries_without_score_or_date": 3
+   },
+   "T102": [
+    909,
+    864,
+    787
+   ],
+   "T103": {
+    "value": 6,
+    "on_section_8_file": 5,
+    "property_ids": [
+     "800009856",
+     "800009921",
+     "800010086",
+     "800010201",
+     "800010688",
+     "800237737"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 5,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2024": 1,
+     "2026": 5
+    }
+   },
+   "T104": {
+    "under_60": 16,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 610,
+    "letter_c_twice_or_more": 228,
+    "asterisk_at_least_once": 457,
+    "no_letter_on_any": 46
+   },
+   "T106": {
+    "april_properties": 961,
+    "not_listed_in_december": 60,
+    "newer_inspection": 236,
+    "was_60_or_more_now_under_60": 6,
+    "was_under_60_now_60_or_more": 8,
+    "same_date_other_score": [
+     "800010666",
+     "800224539"
+    ],
+    "april_30_or_less": {
+     "800219378": [
+      "97",
+      "2026-05-12"
+     ]
+    }
+   }
+  },
+  "MN": {
+   "T101": {
+    "properties": 957,
+    "in_both_and_equal": 914,
+    "excel_only": 17,
+    "pdf_only": 26,
+    "editions_differ": [],
+    "on_section_8_file": 644,
+    "inspections_counted": 2686,
+    "entries_without_score_or_date": 2
+   },
+   "T102": [
+    957,
+    896,
+    833
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800219815",
+     "800223798",
+     "800243678"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 1,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2023": 1,
+     "2025": 1,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 19,
+    "at_or_below_30": 2,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [
+     "800219815",
+     "800221014"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 577,
+    "letter_c_twice_or_more": 162,
+    "asterisk_at_least_once": 387,
+    "no_letter_on_any": 63
+   },
+   "T106": {
+    "april_properties": 1040,
+    "not_listed_in_december": 95,
+    "newer_inspection": 206,
+    "was_60_or_more_now_under_60": 5,
+    "was_under_60_now_60_or_more": 8,
+    "same_date_other_score": [
+     "800010843",
+     "800010912",
+     "800011252",
+     "800248727"
+    ],
+    "april_30_or_less": {
+     "800219815": [
+      "11",
+      "2025-01-29"
+     ],
+     "800221014": [
+      "0",
+      "2025-01-30"
+     ],
+     "800223798": [
+      "53",
+      "2026-06-10"
+     ]
+    }
+   }
+  },
+  "MO": {
+   "T101": {
+    "properties": 573,
+    "in_both_and_equal": 538,
+    "excel_only": 26,
+    "pdf_only": 8,
+    "editions_differ": [
+     "800223982"
+    ],
+    "on_section_8_file": 476,
+    "inspections_counted": 1615,
+    "entries_without_score_or_date": 4
+   },
+   "T102": [
+    572,
+    530,
+    513
+   ],
+   "T103": {
+    "value": 6,
+    "on_section_8_file": 6,
+    "property_ids": [
+     "800011443",
+     "800011513",
+     "800011550",
+     "800011564",
+     "800011728",
+     "800011906"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 5
+    },
+    "year_of_latest": {
+     "2021": 1,
+     "2024": 2,
+     "2026": 3
+    }
+   },
+   "T104": {
+    "under_60": 32,
+    "at_or_below_30": 8,
+    "at_or_below_30_on_section_8_file": 7,
+    "property_ids_at_or_below_30": [
+     "800011459",
+     "800011479",
+     "800011513",
+     "800011550",
+     "800011590",
+     "800011715",
+     "800042939",
+     "800220218"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 360,
+    "letter_c_twice_or_more": 111,
+    "asterisk_at_least_once": 227,
+    "no_letter_on_any": 38
+   },
+   "T106": {
+    "april_properties": 585,
+    "not_listed_in_december": 31,
+    "newer_inspection": 156,
+    "was_60_or_more_now_under_60": 13,
+    "was_under_60_now_60_or_more": 5,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800011440": [
+      "90",
+      "2026-06-02"
+     ],
+     "800011459": [
+      "0",
+      "2025-05-06"
+     ],
+     "800011513": [
+      "0",
+      "2024-10-29"
+     ],
+     "800011550": [
+      "10",
+      "2024-10-22"
+     ],
+     "800011590": [
+      "14",
+      "2026-01-23"
+     ],
+     "800011752": null,
+     "800011798": null,
+     "800042939": [
+      "30",
+      "2025-11-20"
+     ],
+     "800220218": [
+      "0",
+      "2025-11-03"
+     ]
+    }
+   }
+  },
+  "MP": {
+   "T101": {
+    "properties": 4,
+    "in_both_and_equal": 4,
+    "excel_only": 0,
+    "pdf_only": 0,
+    "editions_differ": [],
+    "on_section_8_file": 4,
+    "inspections_counted": 12,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    4,
+    4,
+    4
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 0,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 4,
+    "letter_c_twice_or_more": 2,
+    "asterisk_at_least_once": 2,
+    "no_letter_on_any": 0
+   },
+   "T106": {
+    "april_properties": 4,
+    "not_listed_in_december": 0,
+    "newer_inspection": 0,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "MS": {
+   "T101": {
+    "properties": 370,
+    "in_both_and_equal": 345,
+    "excel_only": 8,
+    "pdf_only": 17,
+    "editions_differ": [],
+    "on_section_8_file": 337,
+    "inspections_counted": 1091,
+    "entries_without_score_or_date": 2
+   },
+   "T102": [
+    370,
+    364,
+    357
+   ],
+   "T103": {
+    "value": 9,
+    "on_section_8_file": 8,
+    "property_ids": [
+     "800012011",
+     "800012026",
+     "800012049",
+     "800012050",
+     "800012139",
+     "800012187",
+     "800012234",
+     "800012261",
+     "800211205"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 8
+    },
+    "year_of_latest": {
+     "2015": 1,
+     "2024": 1,
+     "2026": 7
+    }
+   },
+   "T104": {
+    "under_60": 22,
+    "at_or_below_30": 6,
+    "at_or_below_30_on_section_8_file": 5,
+    "property_ids_at_or_below_30": [
+     "800012049",
+     "800012050",
+     "800012187",
+     "800012261",
+     "800012264",
+     "800211205"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 244,
+    "letter_c_twice_or_more": 57,
+    "asterisk_at_least_once": 140,
+    "no_letter_on_any": 20
+   },
+   "T106": {
+    "april_properties": 384,
+    "not_listed_in_december": 19,
+    "newer_inspection": 116,
+    "was_60_or_more_now_under_60": 6,
+    "was_under_60_now_60_or_more": 9,
+    "same_date_other_score": [
+     "800012069",
+     "800012215",
+     "800224645"
+    ],
+    "april_30_or_less": {
+     "800012049": [
+      "30",
+      "2026-08-25"
+     ],
+     "800012050": [
+      "23",
+      "2026-05-08"
+     ],
+     "800012261": [
+      "0",
+      "2024-10-16"
+     ],
+     "800012264": [
+      "20",
+      "2025-11-26"
+     ],
+     "800211205": [
+      "25c*",
+      "2015-06-11"
+     ]
+    }
+   }
+  },
+  "MT": {
+   "T101": {
+    "properties": 118,
+    "in_both_and_equal": 106,
+    "excel_only": 12,
+    "pdf_only": 0,
+    "editions_differ": [],
+    "on_section_8_file": 107,
+    "inspections_counted": 337,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    118,
+    112,
+    107
+   ],
+   "T103": {
+    "value": 1,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800012411"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 1
+    },
+    "year_of_latest": {
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 1,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 60,
+    "letter_c_twice_or_more": 14,
+    "asterisk_at_least_once": 34,
+    "no_letter_on_any": 9
+   },
+   "T106": {
+    "april_properties": 123,
+    "not_listed_in_december": 8,
+    "newer_inspection": 47,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "NC": {
+   "T101": {
+    "properties": 1064,
+    "in_both_and_equal": 1019,
+    "excel_only": 32,
+    "pdf_only": 13,
+    "editions_differ": [],
+    "on_section_8_file": 878,
+    "inspections_counted": 3014,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    1064,
+    1005,
+    945
+   ],
+   "T103": {
+    "value": 9,
+    "on_section_8_file": 9,
+    "property_ids": [
+     "800012818",
+     "800012856",
+     "800012891",
+     "800012945",
+     "800013114",
+     "800013263",
+     "800013287",
+     "800013348",
+     "800246493"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 9
+    },
+    "year_of_latest": {
+     "2025": 1,
+     "2026": 8
+    }
+   },
+   "T104": {
+    "under_60": 53,
+    "at_or_below_30": 9,
+    "at_or_below_30_on_section_8_file": 8,
+    "property_ids_at_or_below_30": [
+     "800012711",
+     "800012791",
+     "800012856",
+     "800012891",
+     "800012945",
+     "800013079",
+     "800013173",
+     "800013263",
+     "800249943"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 519,
+    "letter_c_twice_or_more": 119,
+    "asterisk_at_least_once": 312,
+    "no_letter_on_any": 69
+   },
+   "T106": {
+    "april_properties": 1123,
+    "not_listed_in_december": 78,
+    "newer_inspection": 241,
+    "was_60_or_more_now_under_60": 28,
+    "was_under_60_now_60_or_more": 19,
+    "same_date_other_score": [
+     "800035905",
+     "800251913"
+    ],
+    "april_30_or_less": {
+     "800012711": [
+      "14",
+      "2026-01-02"
+     ],
+     "800012791": [
+      "6",
+      "2026-01-22"
+     ],
+     "800246493": [
+      "41",
+      "2026-08-10"
+     ],
+     "800250487": null
+    }
+   }
+  },
+  "ND": {
+   "T101": {
+    "properties": 109,
+    "in_both_and_equal": 95,
+    "excel_only": 10,
+    "pdf_only": 4,
+    "editions_differ": [],
+    "on_section_8_file": 93,
+    "inspections_counted": 308,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    109,
+    103,
+    96
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800013421",
+     "800013492",
+     "800013494"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 1,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2021": 1,
+     "2024": 1,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 4,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800013494"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 64,
+    "letter_c_twice_or_more": 13,
+    "asterisk_at_least_once": 26,
+    "no_letter_on_any": 7
+   },
+   "T106": {
+    "april_properties": 115,
+    "not_listed_in_december": 10,
+    "newer_inspection": 22,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [
+     "800013421"
+    ],
+    "april_30_or_less": {
+     "800013494": [
+      "21c*",
+      "2021-08-11"
+     ]
+    }
+   }
+  },
+  "NE": {
+   "T101": {
+    "properties": 239,
+    "in_both_and_equal": 228,
+    "excel_only": 2,
+    "pdf_only": 9,
+    "editions_differ": [],
+    "on_section_8_file": 205,
+    "inspections_counted": 679,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    239,
+    226,
+    214
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 16,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800013542"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 106,
+    "letter_c_twice_or_more": 21,
+    "asterisk_at_least_once": 71,
+    "no_letter_on_any": 13
+   },
+   "T106": {
+    "april_properties": 265,
+    "not_listed_in_december": 30,
+    "newer_inspection": 52,
+    "was_60_or_more_now_under_60": 11,
+    "was_under_60_now_60_or_more": 3,
+    "same_date_other_score": [
+     "800013545",
+     "800013660"
+    ],
+    "april_30_or_less": {
+     "800013542": [
+      "0",
+      "2026-03-31"
+     ]
+    }
+   }
+  },
+  "NH": {
+   "T101": {
+    "properties": 232,
+    "in_both_and_equal": 217,
+    "excel_only": 9,
+    "pdf_only": 6,
+    "editions_differ": [],
+    "on_section_8_file": 187,
+    "inspections_counted": 653,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    232,
+    219,
+    202
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 1,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 123,
+    "letter_c_twice_or_more": 34,
+    "asterisk_at_least_once": 33,
+    "no_letter_on_any": 14
+   },
+   "T106": {
+    "april_properties": 234,
+    "not_listed_in_december": 9,
+    "newer_inspection": 36,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "NJ": {
+   "T101": {
+    "properties": 685,
+    "in_both_and_equal": 651,
+    "excel_only": 11,
+    "pdf_only": 23,
+    "editions_differ": [],
+    "on_section_8_file": 627,
+    "inspections_counted": 1985,
+    "entries_without_score_or_date": 4
+   },
+   "T102": [
+    685,
+    658,
+    642
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 2,
+    "property_ids": [
+     "800014349",
+     "800014421",
+     "800014526"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 2
+    },
+    "year_of_latest": {
+     "2002": 1,
+     "2026": 2
+    }
+   },
+   "T104": {
+    "under_60": 20,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 386,
+    "letter_c_twice_or_more": 129,
+    "asterisk_at_least_once": 197,
+    "no_letter_on_any": 38
+   },
+   "T106": {
+    "april_properties": 708,
+    "not_listed_in_december": 34,
+    "newer_inspection": 163,
+    "was_60_or_more_now_under_60": 6,
+    "was_under_60_now_60_or_more": 13,
+    "same_date_other_score": [
+     "800014299"
+    ],
+    "april_30_or_less": {
+     "800029565": [
+      "91",
+      "2026-07-06"
+     ]
+    }
+   }
+  },
+  "NM": {
+   "T101": {
+    "properties": 163,
+    "in_both_and_equal": 154,
+    "excel_only": 8,
+    "pdf_only": 1,
+    "editions_differ": [],
+    "on_section_8_file": 121,
+    "inspections_counted": 467,
+    "entries_without_score_or_date": 2
+   },
+   "T102": [
+    163,
+    158,
+    146
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 11,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [
+     "800223215"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 113,
+    "letter_c_twice_or_more": 40,
+    "asterisk_at_least_once": 88,
+    "no_letter_on_any": 9
+   },
+   "T106": {
+    "april_properties": 174,
+    "not_listed_in_december": 12,
+    "newer_inspection": 59,
+    "was_60_or_more_now_under_60": 3,
+    "was_under_60_now_60_or_more": 4,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800014581": null,
+     "800223215": [
+      "15",
+      "2025-03-11"
+     ]
+    }
+   }
+  },
+  "NV": {
+   "T101": {
+    "properties": 106,
+    "in_both_and_equal": 102,
+    "excel_only": 0,
+    "pdf_only": 4,
+    "editions_differ": [],
+    "on_section_8_file": 60,
+    "inspections_counted": 285,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    106,
+    94,
+    85
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 1,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [
+     "800254188"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 73,
+    "letter_c_twice_or_more": 27,
+    "asterisk_at_least_once": 48,
+    "no_letter_on_any": 9
+   },
+   "T106": {
+    "april_properties": 109,
+    "not_listed_in_december": 5,
+    "newer_inspection": 26,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "NY": {
+   "T101": {
+    "properties": 1425,
+    "in_both_and_equal": 1345,
+    "excel_only": 47,
+    "pdf_only": 31,
+    "editions_differ": [
+     "800015047",
+     "800016192"
+    ],
+    "on_section_8_file": 1322,
+    "inspections_counted": 4154,
+    "entries_without_score_or_date": 5
+   },
+   "T102": [
+    1423,
+    1384,
+    1347
+   ],
+   "T103": {
+    "value": 7,
+    "on_section_8_file": 4,
+    "property_ids": [
+     "800015251",
+     "800015766",
+     "800016140",
+     "800112413",
+     "800241975",
+     "800242392",
+     "800248873"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 5,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2010": 1,
+     "2024": 1,
+     "2025": 1,
+     "2026": 4
+    }
+   },
+   "T104": {
+    "under_60": 42,
+    "at_or_below_30": 13,
+    "at_or_below_30_on_section_8_file": 11,
+    "property_ids_at_or_below_30": [
+     "800014855",
+     "800015142",
+     "800015390",
+     "800015456",
+     "800015908",
+     "800016140",
+     "800055705",
+     "800112413",
+     "800209801",
+     "800211451",
+     "800215115",
+     "800241975",
+     "800253794"
+    ],
+    "newest_listed_inspection_has_no_score": 1
+   },
+   "T105": {
+    "letter_c_at_least_once": 907,
+    "letter_c_twice_or_more": 329,
+    "asterisk_at_least_once": 608,
+    "no_letter_on_any": 41
+   },
+   "T106": {
+    "april_properties": 1501,
+    "not_listed_in_december": 95,
+    "newer_inspection": 315,
+    "was_60_or_more_now_under_60": 21,
+    "was_under_60_now_60_or_more": 3,
+    "same_date_other_score": [
+     "800014855",
+     "800015787",
+     "800016172",
+     "800054845",
+     "800244834"
+    ],
+    "april_30_or_less": {
+     "800014855": [
+      "15",
+      "2026-03-11"
+     ],
+     "800015142": [
+      "28",
+      "2025-11-19"
+     ],
+     "800015427": null,
+     "800015908": [
+      "24c*",
+      "2022-10-18"
+     ],
+     "800015961": null,
+     "800016140": [
+      "15",
+      "2026-09-17"
+     ],
+     "800016144": [
+      "92",
+      "2026-09-09"
+     ],
+     "800209801": [
+      "0",
+      "2026-03-27"
+     ],
+     "800225096": [
+      "88",
+      "2026-09-17"
+     ],
+     "800241975": [
+      "25",
+      "2025-11-13"
+     ]
+    }
+   }
+  },
+  "OH": {
+   "T101": {
+    "properties": 1445,
+    "in_both_and_equal": 1384,
+    "excel_only": 26,
+    "pdf_only": 35,
+    "editions_differ": [],
+    "on_section_8_file": 1266,
+    "inspections_counted": 4132,
+    "entries_without_score_or_date": 5
+   },
+   "T102": [
+    1445,
+    1379,
+    1308
+   ],
+   "T103": {
+    "value": 10,
+    "on_section_8_file": 10,
+    "property_ids": [
+     "800016254",
+     "800016457",
+     "800016458",
+     "800016827",
+     "800016846",
+     "800016968",
+     "800017140",
+     "800017351",
+     "800017458",
+     "800220658"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 8,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2023": 1,
+     "2024": 1,
+     "2025": 2,
+     "2026": 6
+    }
+   },
+   "T104": {
+    "under_60": 57,
+    "at_or_below_30": 2,
+    "at_or_below_30_on_section_8_file": 2,
+    "property_ids_at_or_below_30": [
+     "800016457",
+     "800017408"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 905,
+    "letter_c_twice_or_more": 292,
+    "asterisk_at_least_once": 650,
+    "no_letter_on_any": 88
+   },
+   "T106": {
+    "april_properties": 1530,
+    "not_listed_in_december": 97,
+    "newer_inspection": 336,
+    "was_60_or_more_now_under_60": 23,
+    "was_under_60_now_60_or_more": 10,
+    "same_date_other_score": [
+     "800016335",
+     "800016515",
+     "800016540",
+     "800016875",
+     "800017120",
+     "800017407",
+     "800017415",
+     "800245015"
+    ],
+    "april_30_or_less": {
+     "800016457": [
+      "22c*",
+      "2023-03-21"
+     ],
+     "800017408": [
+      "20",
+      "2023-10-17"
+     ]
+    }
+   }
+  },
+  "OK": {
+   "T101": {
+    "properties": 304,
+    "in_both_and_equal": 280,
+    "excel_only": 12,
+    "pdf_only": 12,
+    "editions_differ": [],
+    "on_section_8_file": 259,
+    "inspections_counted": 872,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    304,
+    290,
+    278
+   ],
+   "T103": {
+    "value": 4,
+    "on_section_8_file": 4,
+    "property_ids": [
+     "800017611",
+     "800017653",
+     "800017705",
+     "800017706"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 3,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2024": 2,
+     "2025": 1,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 13,
+    "at_or_below_30": 6,
+    "at_or_below_30_on_section_8_file": 6,
+    "property_ids_at_or_below_30": [
+     "800017611",
+     "800017613",
+     "800017629",
+     "800017693",
+     "800017705",
+     "800017717"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 188,
+    "letter_c_twice_or_more": 72,
+    "asterisk_at_least_once": 113,
+    "no_letter_on_any": 17
+   },
+   "T106": {
+    "april_properties": 310,
+    "not_listed_in_december": 12,
+    "newer_inspection": 99,
+    "was_60_or_more_now_under_60": 8,
+    "was_under_60_now_60_or_more": 5,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800017611": [
+      "22",
+      "2024-06-25"
+     ],
+     "800017693": [
+      "26",
+      "2026-03-27"
+     ],
+     "800219669": [
+      "99",
+      "2026-07-09"
+     ]
+    }
+   }
+  },
+  "OR": {
+   "T101": {
+    "properties": 407,
+    "in_both_and_equal": 374,
+    "excel_only": 19,
+    "pdf_only": 14,
+    "editions_differ": [],
+    "on_section_8_file": 313,
+    "inspections_counted": 1155,
+    "entries_without_score_or_date": 2
+   },
+   "T102": [
+    407,
+    385,
+    363
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 25,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [
+     "800244532"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 262,
+    "letter_c_twice_or_more": 81,
+    "asterisk_at_least_once": 184,
+    "no_letter_on_any": 26
+   },
+   "T106": {
+    "april_properties": 443,
+    "not_listed_in_december": 53,
+    "newer_inspection": 115,
+    "was_60_or_more_now_under_60": 9,
+    "was_under_60_now_60_or_more": 6,
+    "same_date_other_score": [
+     "800017822",
+     "800017826"
+    ],
+    "april_30_or_less": {
+     "800237112": null
+    }
+   }
+  },
+  "PA": {
+   "T101": {
+    "properties": 1013,
+    "in_both_and_equal": 937,
+    "excel_only": 40,
+    "pdf_only": 35,
+    "editions_differ": [
+     "800243554"
+    ],
+    "on_section_8_file": 954,
+    "inspections_counted": 2961,
+    "entries_without_score_or_date": 5
+   },
+   "T102": [
+    1012,
+    988,
+    961
+   ],
+   "T103": {
+    "value": 10,
+    "on_section_8_file": 10,
+    "property_ids": [
+     "800018219",
+     "800018268",
+     "800018393",
+     "800018519",
+     "800018680",
+     "800018745",
+     "800018828",
+     "800018954",
+     "800019018",
+     "800255046"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 8,
+     "one of each": 2
+    },
+    "year_of_latest": {
+     "2024": 1,
+     "2025": 1,
+     "2026": 8
+    }
+   },
+   "T104": {
+    "under_60": 43,
+    "at_or_below_30": 9,
+    "at_or_below_30_on_section_8_file": 9,
+    "property_ids_at_or_below_30": [
+     "800018227",
+     "800018268",
+     "800018393",
+     "800018423",
+     "800018518",
+     "800018542",
+     "800018680",
+     "800018954",
+     "800019018"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 546,
+    "letter_c_twice_or_more": 145,
+    "asterisk_at_least_once": 308,
+    "no_letter_on_any": 33
+   },
+   "T106": {
+    "april_properties": 1056,
+    "not_listed_in_december": 56,
+    "newer_inspection": 271,
+    "was_60_or_more_now_under_60": 24,
+    "was_under_60_now_60_or_more": 7,
+    "same_date_other_score": [
+     "800018530"
+    ],
+    "april_30_or_less": {
+     "800018227": [
+      "8",
+      "2025-01-14"
+     ],
+     "800018268": [
+      "0",
+      "2024-04-09"
+     ],
+     "800018680": [
+      "0",
+      "2026-04-30"
+     ],
+     "800018745": [
+      "51",
+      "2026-04-20"
+     ],
+     "800018954": [
+      "22",
+      "2026-04-15"
+     ],
+     "800019018": [
+      "0",
+      "2026-08-28"
+     ],
+     "800243554": null
+    }
+   }
+  },
+  "PR": {
+   "T101": {
+    "properties": 196,
+    "in_both_and_equal": 192,
+    "excel_only": 0,
+    "pdf_only": 4,
+    "editions_differ": [],
+    "on_section_8_file": 195,
+    "inspections_counted": 588,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    196,
+    196,
+    196
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 0,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 128,
+    "letter_c_twice_or_more": 29,
+    "asterisk_at_least_once": 81,
+    "no_letter_on_any": 1
+   },
+   "T106": {
+    "april_properties": 197,
+    "not_listed_in_december": 1,
+    "newer_inspection": 47,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "RI": {
+   "T101": {
+    "properties": 248,
+    "in_both_and_equal": 238,
+    "excel_only": 1,
+    "pdf_only": 9,
+    "editions_differ": [],
+    "on_section_8_file": 223,
+    "inspections_counted": 721,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    248,
+    239,
+    234
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 6,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800211802"
+    ],
+    "newest_listed_inspection_has_no_score": 1
+   },
+   "T105": {
+    "letter_c_at_least_once": 146,
+    "letter_c_twice_or_more": 51,
+    "asterisk_at_least_once": 90,
+    "no_letter_on_any": 11
+   },
+   "T106": {
+    "april_properties": 264,
+    "not_listed_in_december": 19,
+    "newer_inspection": 50,
+    "was_60_or_more_now_under_60": 3,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [
+     "800225949"
+    ],
+    "april_30_or_less": {}
+   }
+  },
+  "SC": {
+   "T101": {
+    "properties": 472,
+    "in_both_and_equal": 436,
+    "excel_only": 14,
+    "pdf_only": 22,
+    "editions_differ": [],
+    "on_section_8_file": 395,
+    "inspections_counted": 1339,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    472,
+    446,
+    421
+   ],
+   "T103": {
+    "value": 5,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800019610",
+     "800019634",
+     "800019755",
+     "800242901",
+     "800244535"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 4,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2024": 1,
+     "2026": 4
+    }
+   },
+   "T104": {
+    "under_60": 26,
+    "at_or_below_30": 6,
+    "at_or_below_30_on_section_8_file": 3,
+    "property_ids_at_or_below_30": [
+     "800019519",
+     "800019552",
+     "800242090",
+     "800245061",
+     "800250373",
+     "800256732"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 299,
+    "letter_c_twice_or_more": 113,
+    "asterisk_at_least_once": 183,
+    "no_letter_on_any": 33
+   },
+   "T106": {
+    "april_properties": 478,
+    "not_listed_in_december": 18,
+    "newer_inspection": 97,
+    "was_60_or_more_now_under_60": 11,
+    "was_under_60_now_60_or_more": 7,
+    "same_date_other_score": [
+     "800232160"
+    ],
+    "april_30_or_less": {
+     "800019519": [
+      "6",
+      "2026-02-05"
+     ],
+     "800244535": [
+      "32",
+      "2026-08-04"
+     ]
+    }
+   }
+  },
+  "SD": {
+   "T101": {
+    "properties": 189,
+    "in_both_and_equal": 171,
+    "excel_only": 7,
+    "pdf_only": 11,
+    "editions_differ": [],
+    "on_section_8_file": 172,
+    "inspections_counted": 536,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    189,
+    178,
+    169
+   ],
+   "T103": {
+    "value": 1,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800020069"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 1
+    },
+    "year_of_latest": {
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 5,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 94,
+    "letter_c_twice_or_more": 26,
+    "asterisk_at_least_once": 59,
+    "no_letter_on_any": 14
+   },
+   "T106": {
+    "april_properties": 190,
+    "not_listed_in_december": 7,
+    "newer_inspection": 37,
+    "was_60_or_more_now_under_60": 1,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [
+     "800019952"
+    ],
+    "april_30_or_less": {
+     "800019884": [
+      "77",
+      "2026-04-16"
+     ]
+    }
+   }
+  },
+  "TN": {
+   "T101": {
+    "properties": 683,
+    "in_both_and_equal": 641,
+    "excel_only": 7,
+    "pdf_only": 35,
+    "editions_differ": [],
+    "on_section_8_file": 591,
+    "inspections_counted": 1891,
+    "entries_without_score_or_date": 3
+   },
+   "T102": [
+    683,
+    636,
+    572
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800020427",
+     "800020479",
+     "800247158"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 2,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2022": 2,
+     "2024": 1
+    }
+   },
+   "T104": {
+    "under_60": 22,
+    "at_or_below_30": 4,
+    "at_or_below_30_on_section_8_file": 4,
+    "property_ids_at_or_below_30": [
+     "800020183",
+     "800020375",
+     "800020614",
+     "800247158"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 418,
+    "letter_c_twice_or_more": 136,
+    "asterisk_at_least_once": 280,
+    "no_letter_on_any": 54
+   },
+   "T106": {
+    "april_properties": 702,
+    "not_listed_in_december": 32,
+    "newer_inspection": 174,
+    "was_60_or_more_now_under_60": 7,
+    "was_under_60_now_60_or_more": 10,
+    "same_date_other_score": [
+     "800020580"
+    ],
+    "april_30_or_less": {
+     "800020183": [
+      "8",
+      "2024-03-19"
+     ],
+     "800020375": [
+      "23",
+      "2023-10-03"
+     ],
+     "800020410": [
+      "72",
+      "2026-08-10"
+     ],
+     "800042225": [
+      "84",
+      "2026-07-15"
+     ],
+     "800247158": [
+      "21",
+      "2024-04-23"
+     ],
+     "800253826": [
+      "80",
+      "2026-06-22"
+     ]
+    }
+   }
+  },
+  "TX": {
+   "T101": {
+    "properties": 1501,
+    "in_both_and_equal": 1424,
+    "excel_only": 36,
+    "pdf_only": 40,
+    "editions_differ": [
+     "800255973"
+    ],
+    "on_section_8_file": 862,
+    "inspections_counted": 3840,
+    "entries_without_score_or_date": 2
+   },
+   "T102": [
+    1500,
+    1265,
+    1075
+   ],
+   "T103": {
+    "value": 4,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800021434",
+     "800236531",
+     "800245783",
+     "800250624"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 4
+    },
+    "year_of_latest": {
+     "2025": 1,
+     "2026": 3
+    }
+   },
+   "T104": {
+    "under_60": 67,
+    "at_or_below_30": 12,
+    "at_or_below_30_on_section_8_file": 6,
+    "property_ids_at_or_below_30": [
+     "800020657",
+     "800020764",
+     "800021144",
+     "800021387",
+     "800221788",
+     "800222615",
+     "800235804",
+     "800238790",
+     "800245664",
+     "800246439",
+     "800249086",
+     "800253546"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 916,
+    "letter_c_twice_or_more": 304,
+    "asterisk_at_least_once": 686,
+    "no_letter_on_any": 262
+   },
+   "T106": {
+    "april_properties": 1508,
+    "not_listed_in_december": 71,
+    "newer_inspection": 433,
+    "was_60_or_more_now_under_60": 43,
+    "was_under_60_now_60_or_more": 21,
+    "same_date_other_score": [
+     "800020696"
+    ],
+    "april_30_or_less": {
+     "800215268": [
+      "89",
+      "2026-08-14"
+     ],
+     "800224928": [
+      "93",
+      "2026-08-04"
+     ],
+     "800243047": null,
+     "800244692": [
+      "76",
+      "2026-08-25"
+     ],
+     "800245002": [
+      "86",
+      "2026-09-08"
+     ],
+     "800245664": [
+      "2",
+      "2026-02-27"
+     ],
+     "800246439": [
+      "3",
+      "2026-03-25"
+     ],
+     "800253546": [
+      "0",
+      "2026-01-20"
+     ]
+    }
+   }
+  },
+  "UT": {
+   "T101": {
+    "properties": 173,
+    "in_both_and_equal": 156,
+    "excel_only": 6,
+    "pdf_only": 11,
+    "editions_differ": [],
+    "on_section_8_file": 103,
+    "inspections_counted": 472,
+    "entries_without_score_or_date": 1
+   },
+   "T102": [
+    173,
+    158,
+    141
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 2,
+    "property_ids": [
+     "800021601",
+     "800021663",
+     "800251886"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 3
+    },
+    "year_of_latest": {
+     "2025": 1,
+     "2026": 2
+    }
+   },
+   "T104": {
+    "under_60": 9,
+    "at_or_below_30": 2,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800021663",
+     "800234295"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 115,
+    "letter_c_twice_or_more": 31,
+    "asterisk_at_least_once": 90,
+    "no_letter_on_any": 20
+   },
+   "T106": {
+    "april_properties": 189,
+    "not_listed_in_december": 18,
+    "newer_inspection": 33,
+    "was_60_or_more_now_under_60": 4,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [
+     "800021587",
+     "800218528",
+     "800247814"
+    ],
+    "april_30_or_less": {}
+   }
+  },
+  "VA": {
+   "T101": {
+    "properties": 656,
+    "in_both_and_equal": 601,
+    "excel_only": 31,
+    "pdf_only": 23,
+    "editions_differ": [
+     "800021874"
+    ],
+    "on_section_8_file": 455,
+    "inspections_counted": 1813,
+    "entries_without_score_or_date": 5
+   },
+   "T102": [
+    655,
+    598,
+    560
+   ],
+   "T103": {
+    "value": 6,
+    "on_section_8_file": 5,
+    "property_ids": [
+     "800021808",
+     "800021896",
+     "800021931",
+     "800022164",
+     "800219930",
+     "800247918"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 5
+    },
+    "year_of_latest": {
+     "2022": 1,
+     "2024": 1,
+     "2025": 1,
+     "2026": 3
+    }
+   },
+   "T104": {
+    "under_60": 29,
+    "at_or_below_30": 6,
+    "at_or_below_30_on_section_8_file": 5,
+    "property_ids_at_or_below_30": [
+     "800021753",
+     "800022083",
+     "800211731",
+     "800219930",
+     "800240687",
+     "800256807"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 349,
+    "letter_c_twice_or_more": 122,
+    "asterisk_at_least_once": 224,
+    "no_letter_on_any": 61
+   },
+   "T106": {
+    "april_properties": 672,
+    "not_listed_in_december": 42,
+    "newer_inspection": 184,
+    "was_60_or_more_now_under_60": 8,
+    "was_under_60_now_60_or_more": 4,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800022083": [
+      "9",
+      "2025-11-17"
+     ],
+     "800211731": [
+      "13",
+      "2026-03-24"
+     ]
+    }
+   }
+  },
+  "VI": {
+   "T101": {
+    "properties": 18,
+    "in_both_and_equal": 17,
+    "excel_only": 0,
+    "pdf_only": 1,
+    "editions_differ": [],
+    "on_section_8_file": 18,
+    "inspections_counted": 53,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    18,
+    18,
+    17
+   ],
+   "T103": {
+    "value": 1,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800022179"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 1
+    },
+    "year_of_latest": {
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 2,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 10,
+    "letter_c_twice_or_more": 2,
+    "asterisk_at_least_once": 8,
+    "no_letter_on_any": 5
+   },
+   "T106": {
+    "april_properties": 18,
+    "not_listed_in_december": 0,
+    "newer_inspection": 12,
+    "was_60_or_more_now_under_60": 1,
+    "was_under_60_now_60_or_more": 0,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "VT": {
+   "T101": {
+    "properties": 150,
+    "in_both_and_equal": 141,
+    "excel_only": 5,
+    "pdf_only": 4,
+    "editions_differ": [],
+    "on_section_8_file": 138,
+    "inspections_counted": 442,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    150,
+    150,
+    142
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 0,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 81,
+    "letter_c_twice_or_more": 18,
+    "asterisk_at_least_once": 25,
+    "no_letter_on_any": 0
+   },
+   "T106": {
+    "april_properties": 163,
+    "not_listed_in_december": 13,
+    "newer_inspection": 17,
+    "was_60_or_more_now_under_60": 0,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  },
+  "WA": {
+   "T101": {
+    "properties": 520,
+    "in_both_and_equal": 487,
+    "excel_only": 18,
+    "pdf_only": 15,
+    "editions_differ": [],
+    "on_section_8_file": 403,
+    "inspections_counted": 1442,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    520,
+    477,
+    445
+   ],
+   "T103": {
+    "value": 2,
+    "on_section_8_file": 1,
+    "property_ids": [
+     "800022530",
+     "800242820"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 1,
+     "neither with letters": 1
+    },
+    "year_of_latest": {
+     "2021": 1,
+     "2026": 1
+    }
+   },
+   "T104": {
+    "under_60": 19,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800213376"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 309,
+    "letter_c_twice_or_more": 91,
+    "asterisk_at_least_once": 250,
+    "no_letter_on_any": 45
+   },
+   "T106": {
+    "april_properties": 577,
+    "not_listed_in_december": 70,
+    "newer_inspection": 121,
+    "was_60_or_more_now_under_60": 9,
+    "was_under_60_now_60_or_more": 5,
+    "same_date_other_score": [
+     "800240281",
+     "800251637",
+     "800257565"
+    ],
+    "april_30_or_less": {
+     "800213376": [
+      "0",
+      "2025-07-11"
+     ]
+    }
+   }
+  },
+  "WI": {
+   "T101": {
+    "properties": 731,
+    "in_both_and_equal": 687,
+    "excel_only": 18,
+    "pdf_only": 26,
+    "editions_differ": [],
+    "on_section_8_file": 624,
+    "inspections_counted": 2106,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    731,
+    700,
+    675
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800023187",
+     "800023469",
+     "800023484"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "both with letters": 2,
+     "neither with letters": 1
+    },
+    "year_of_latest": {
+     "2022": 1,
+     "2023": 1,
+     "2025": 1
+    }
+   },
+   "T104": {
+    "under_60": 17,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800023187"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 428,
+    "letter_c_twice_or_more": 115,
+    "asterisk_at_least_once": 272,
+    "no_letter_on_any": 33
+   },
+   "T106": {
+    "april_properties": 799,
+    "not_listed_in_december": 74,
+    "newer_inspection": 155,
+    "was_60_or_more_now_under_60": 6,
+    "was_under_60_now_60_or_more": 4,
+    "same_date_other_score": [
+     "800022899",
+     "800023359"
+    ],
+    "april_30_or_less": {
+     "800023113": [
+      "97",
+      "2026-05-05"
+     ],
+     "800023187": [
+      "0",
+      "2025-01-07"
+     ]
+    }
+   }
+  },
+  "WV": {
+   "T101": {
+    "properties": 222,
+    "in_both_and_equal": 212,
+    "excel_only": 2,
+    "pdf_only": 8,
+    "editions_differ": [],
+    "on_section_8_file": 214,
+    "inspections_counted": 654,
+    "entries_without_score_or_date": 3
+   },
+   "T102": [
+    222,
+    219,
+    213
+   ],
+   "T103": {
+    "value": 3,
+    "on_section_8_file": 3,
+    "property_ids": [
+     "800023618",
+     "800023663",
+     "800023732"
+    ],
+    "not_known_unscored_inspection_between": [],
+    "letters": {
+     "neither with letters": 2,
+     "one of each": 1
+    },
+    "year_of_latest": {
+     "2024": 1,
+     "2026": 2
+    }
+   },
+   "T104": {
+    "under_60": 9,
+    "at_or_below_30": 1,
+    "at_or_below_30_on_section_8_file": 1,
+    "property_ids_at_or_below_30": [
+     "800023663"
+    ],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 101,
+    "letter_c_twice_or_more": 25,
+    "asterisk_at_least_once": 65,
+    "no_letter_on_any": 5
+   },
+   "T106": {
+    "april_properties": 225,
+    "not_listed_in_december": 4,
+    "newer_inspection": 52,
+    "was_60_or_more_now_under_60": 6,
+    "was_under_60_now_60_or_more": 3,
+    "same_date_other_score": [],
+    "april_30_or_less": {
+     "800023702": [
+      "93",
+      "2026-06-17"
+     ]
+    }
+   }
+  },
+  "WY": {
+   "T101": {
+    "properties": 71,
+    "in_both_and_equal": 67,
+    "excel_only": 4,
+    "pdf_only": 0,
+    "editions_differ": [],
+    "on_section_8_file": 64,
+    "inspections_counted": 210,
+    "entries_without_score_or_date": 0
+   },
+   "T102": [
+    71,
+    70,
+    69
+   ],
+   "T103": {
+    "value": 0,
+    "on_section_8_file": 0,
+    "property_ids": [],
+    "not_known_unscored_inspection_between": [],
+    "letters": {},
+    "year_of_latest": {}
+   },
+   "T104": {
+    "under_60": 1,
+    "at_or_below_30": 0,
+    "at_or_below_30_on_section_8_file": 0,
+    "property_ids_at_or_below_30": [],
+    "newest_listed_inspection_has_no_score": 0
+   },
+   "T105": {
+    "letter_c_at_least_once": 40,
+    "letter_c_twice_or_more": 10,
+    "asterisk_at_least_once": 21,
+    "no_letter_on_any": 2
+   },
+   "T106": {
+    "april_properties": 75,
+    "not_listed_in_december": 4,
+    "newer_inspection": 31,
+    "was_60_or_more_now_under_60": 1,
+    "was_under_60_now_60_or_more": 1,
+    "same_date_other_score": [],
+    "april_30_or_less": {}
+   }
+  }
+ }
+}
