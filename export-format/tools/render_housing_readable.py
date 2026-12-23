@@ -957,7 +957,7 @@ if 'T22' in TV and 'T23' in TV:
     short.append(f"The federal consumer bureau (CFPB) lists {n(TV['T22'])} mortgage complaints about {STNAME}, and lenders reported {n(TV['T23'])} home loan "
                  "applications there for 2025 (T22, T23).")
 for _t in man['totals'] if CITYL else ():
-    if int(_t['id'][1:]) >= 60 and 'HUD-assisted properties: addresses looked up' in _t['what'] and _t['value'][1]:
+    if int(_t['id'][1:]) >= 60 and 'HUD-assisted properties: addresses looked up' in _t['what'] and _t['value'][1] and _t['value'][1] != 'not known':
         _op = (_t.get('split') or {}).get('open_violations')
         short.append(f"{n(_t['value'][1])} of these properties in {_t['what'].split(', HUD-assisted')[0]} have city code records at the same address and map location: {n(_t['value'][2])} records"
                      + (f", {n(_op)} of them violations still open by the city's own word" if _op is not None else '') + f" ({_t['id']}).")

@@ -124,7 +124,7 @@ count, finding row, overlap or explorer row; the property's own record keeps the
 T04 and T05 carry properties_none_listed. A 0 beside a name, type, address or phone stops the build. Two additions the Prism lane asked for:
 the compact explorer files (data/explorer_index.json.gz, data/records_spine.json.gz, the same cut the elder-care slices ship), and
 visibility_reason address_only on links made by address text (explorer link key, item V09). 0.8.1 is kept as build_housing_bundle_e8085a3b.py.
-0.10.0 (2026-12-23, after Alexander's "Go." of 03:47 UTC; key US_HOUSING_CITY_CODE_KEY_v0.6.json committed first): city code records at HUD addresses,
+0.10.0 (2026-12-23, after Alexander's "Go." of 03:47 UTC; key US_HOUSING_CITY_CODE_KEY_v0.6.json committed first, v0.7 corrects one reason count): city code records at HUD addresses,
 in housing_city_code.py, for a state whose inputs hold city_ties_<st>.json. This builder gains only the places that module adds to: a spine of its own,
 the wording of when files were read, more streams for the property grid, more vectors, and a finding on public housing alone kept out of the property
 grid. Every one has an empty default: a build without city inputs writes every data file and report byte for byte as 0.9.0 wrote them, and only this

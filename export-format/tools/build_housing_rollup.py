@@ -392,10 +392,10 @@ if V10:   # 0.6.0: each city on its own line, read from its member's manifest an
         for c, nm_ in sorted(_cn.items(), key=lambda x: x[1]):
             w = _T[c][lst]
             tied = sum(bool(e['two_detail'] or e.get('nycha_two_detail')) for e in w['ties'])
-            o = {'looked_up': w['tested'], 'with_a_city_record': tied}
+            o = {'looked_up': w['tested'], 'with_a_city_record': 'not known' if c == 'la' else tied}   # Los Angeles prints no map point: unknown, never 0
             tt = [x for x in _tot if x['what'].startswith(f'{nm_}, {words}:')]
             main, sep = [x for x in tt if 'separate file' not in x['what']], [x for x in tt if 'separate file' in x['what']]
-            if bool(w['tested']) != (len(main) == 1) or (main and (main[0]['value'][0] != w['tested'] or main[0]['value'][1] != sum(bool(e['two_detail']) for e in w['ties']))):
+            if bool(w['tested']) != (len(main) == 1) or (main and (main[0]['value'][0] != w['tested'] or main[0]['value'][1] != ('not known' if c == 'la' else sum(bool(e['two_detail']) for e in w['ties'])))):
                 raise BuildError(f'{nm_}, {words}: the member and the tie list differ')
             if tied:
                 o['city_records'], o['rows_the_city_calls_a_violation'] = main[0]['value'][2:]
@@ -408,9 +408,9 @@ if V10:   # 0.6.0: each city on its own line, read from its member's manifest an
     for uid, lst, words, dk in (('U14', 'assisted', 'HUD-assisted properties', ['mfprops', 'cityties']), ('U15', 'public housing', 'public housing addresses', ['cityties'])):
         _c = city_lines(lst, words)
         T(uid, f'City code records, {words} in eight cities: HUD addresses looked up / with a city record on both address and map location',
-          [sum(x['looked_up'] for x in _c.values()), sum(x['with_a_city_record'] for x in _c.values())], 'HUD addresses',
+          [sum(x['looked_up'] for x in _c.values()), sum(x['with_a_city_record'] for x in _c.values() if x['with_a_city_record'] != 'not known')], 'HUD addresses',
           "same street address, and HUD and city map points within 250 metres (address and map location match, not an official ID). Each city's own counts are listed by city, in "
-          "alphabetical order, and never added up, because each city inspects and publishes in its own way; not known means the city's file does not say which records are violations; an "
+          "alphabetical order, and never added up, because each city inspects and publishes in its own way; not known means the city's file does not say which records are violations or, for Los Angeles, prints no map point; an "
           'address without a record is not shown to be free of violations', dk)
         b.totals[-1]['by_city'] = _c
 
@@ -485,7 +485,7 @@ r00 = ['# United States housing: what the national files show', '',
        '## Scope', '',
        f"- This roll-up stands over {len(MEMBERS)} sealed housing bundles: one for each of the 50 states, the District of Columbia and Puerto Rico. Washington's bundle is its own deeper edition "
        + (f"with its state and city records and the land records of one county, {WA_COUNTY}" if V07 else "with its state and city records")
-       + (f"; {len(CITY_MAN)} more ({', '.join(NAMES[s] for s in sorted(CITY_MAN, key=NAMES.get))}) add code records of their largest cities held here, and the other {len(SLICES) - len(CITY_MAN)} are built from national files only. "
+       + (f"; {len(CITY_MAN)} more ({', '.join(NAMES[s] for s in sorted(CITY_MAN, key=NAMES.get))}) add code records of one or two cities each, and the other {len(SLICES) - len(CITY_MAN)} are built from national files only. "
           if V10 else f"; the other {len(SLICES)} are built from national files only. ") + DI('manifest'),
        f"- It carries no property, owner or complaint rows of its own, so nothing is counted twice beside the slices. It counts what no slice holds. {GI('terr')}", '',
        '## Sources', '',
@@ -520,10 +520,11 @@ r00 = ['# United States housing: what the national files show', '',
            f"- Eight cities' code records are set beside HUD's addresses in seven bundles. Each tie is labeled \"address and map location match, not an official ID\". {DI('cityties')} {GI('city_id')}",
            f"- HUD-assisted properties: {n(TV['U14']['value'][0])} addresses were looked up, and {n(TV['U14']['value'][1])} have a city record. Public housing: {n(TV['U15']['value'][0])} addresses were "
            f"looked up, and {n(TV['U15']['value'][1])} have one. An address without a record is not shown to be free of violations. {DI('mfprops')} {DI('cityties')}",
-           *[f"- {c}: {n(x['with_a_city_record'])} of {n(x['looked_up'])} HUD-assisted addresses have a city record"
-             + ('' if not x['with_a_city_record'] else f"; {n(x['city_records'])} records, and the city's file does not say which are violations" if isinstance(x['rows_the_city_calls_a_violation'], str)
+           *[(f"- {c}: {n(x['looked_up'])} HUD-assisted addresses were looked up; how many have a city record is not known, because its files print no map point and no match can be checked a second way"
+              if x['with_a_city_record'] == 'not known' else f"- {c}: {n(x['with_a_city_record'])} of {n(x['looked_up'])} HUD-assisted addresses have a city record")
+             + ('' if x['with_a_city_record'] in (0, 'not known') else f"; {n(x['city_records'])} records, and the city's file does not say which are violations" if isinstance(x['rows_the_city_calls_a_violation'], str)
                 else f"; {n(x['city_records'])} records, {n(x['rows_the_city_calls_a_violation'])} of them called a violation by the city" + (f", {n(x['still_open'])} still open by its own status word" if 'still_open' in x else ''))
-             + ('. Its files print no map point, so no match could be checked a second way' if c == 'Los Angeles' else '') + f". {DI('cityties')}" for c, x in TV['U14']['by_city'].items()],
+             + f". {DI('cityties')}" for c, x in TV['U14']['by_city'].items()],
            f"- The cities are listed in alphabetical order. Each inspects and publishes in its own way, so one city's numbers can't be set against another's, and they are not added up. {GI('city_only')}", '']),
        *([] if not V08 else [
            '## People the records name', '',

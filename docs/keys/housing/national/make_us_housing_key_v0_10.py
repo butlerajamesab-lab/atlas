@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write US_HOUSING_FEDERAL_SLICE_KEY_v0.10.json: v0.9 with the city code layer for the seven states of eight cities.
 Usage: python3 -I make_us_housing_key_v0_10.py <city_ties.json> <out.json>
-Every number is read from the city code key v0.6 and the tie list its recount pinned; none is read from a bundle. The seven states' fifth versions are graded
+Every number is read from the city code key v0.7 and the tie list its recount pinned; none is read from a bundle. The seven states' fifth versions are graded
 in two parts: everything outside the city layer against the v0.9 lines carried here unchanged, and the city layer against `city_code_v0_10`.
 The other 44 slices and Washington are not rebuilt, and v0.9 still grades them."""
 import hashlib, json, os, sys
@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 J = lambda p: json.load(open(p, encoding='utf-8'))
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 TIES, OUT = sys.argv[1:3]
-CK, RC = os.path.join(HERE, '../city-code/US_HOUSING_CITY_CODE_KEY_v0.6.json'), os.path.join(HERE, '../city-code/city_code_rows_recount_v6.json')
+CK, RC = os.path.join(HERE, '../city-code/US_HOUSING_CITY_CODE_KEY_v0.7.json'), os.path.join(HERE, '../city-code/city_code_rows_recount_v6.json')
 K, B, C, R = J(os.path.join(HERE, 'US_HOUSING_FEDERAL_SLICE_KEY_v0.9.json')), J(os.path.join(HERE, 'US_HOUSING_FEDERAL_SLICE_KEY_v0.9.json')), J(CK), J(RC)
 assert sha(RC) == C['inputs']['rows_recount']['sha256'] and sha(TIES) == R['ties_sha256']
 T = J(TIES)
@@ -30,7 +30,7 @@ for ST, cities in C['expected'].items():
                     continue
                 if c in ('cin', 'la'):   # their files do not say which records are violations: unknown, never 0 (restated before any final build)
                     y['two_detail']['violations'] = 'not known'
-                tot.append({'city': c, 'list': l, 'file': g, 'value': [x['tested'], y['units_two_details'], y['two_detail']['records'], y['two_detail']['violations']], 'split': y['two_detail'],
+                tot.append({'city': c, 'list': l, 'file': g, 'value': [x['tested'], *(['not known'] * 3 if c == 'la' else [y['units_two_details'], y['two_detail']['records'], y['two_detail']['violations']])], 'split': y['two_detail'],
                             'how_each_was_tested': x['how_each_was_tested'], 'held_ranges_hud_units': x['held_ranges']['hud_units'],
                             'address_only': {'value': [y['units_address_only'], y['address_only']['records']], 'visibility': 'admin'}})
         a, p = cities[c]['assisted']['places_of'], cities[c]['public housing'].get('places_of', {})
@@ -50,7 +50,7 @@ for ST, cities in C['expected'].items():
             fin[f'{P}address_text_only_{c}'] = [len(set(far[0])), len(set(far[1]))]
     j['city_code_v0_10'] = {'totals': tot, 'findings': fin}
 K['city_code_v0_10'] = {
-    'city_key': {'key_id': C['key_id'], 'key_version': C['key_version'], 'file': 'docs/keys/housing/city-code/US_HOUSING_CITY_CODE_KEY_v0.6.json', 'sha256': sha(CK)},
+    'city_key': {'key_id': C['key_id'], 'key_version': C['key_version'], 'file': 'docs/keys/housing/city-code/US_HOUSING_CITY_CODE_KEY_v0.7.json', 'sha256': sha(CK)},
     'ties_sha256': R['ties_sha256'], 'states': sorted(C['expected']), 'grader': ['../city-code/split_city_layer.py', '../city-code/grade_city_layer.py', 'grade_housing_national.py'],
     'rule': 'the split takes out only the declared city items; what is left must equal the fourth version line for line, apart from the title, the lineage, the key name, the builder and the inputs list, '
             'and is graded by the unchanged national grader on the fifth version\'s own reports and editions',
@@ -59,7 +59,7 @@ K['city_code_v0_10'] = {
 K['key_version'], K['written'] = '0.10', '2026-12-23'
 K['status'] = ('Tenth version of the national housing key: the city code layer for CA, IL, MA, NY, OH, PA and TX. Written after draft builds of the fifth versions had been read and before the final ones; every city '
                'number comes from the city code key v0.6, committed before any builder code. Every other line of v0.9 is carried unchanged.')
-K['restated_from_v0_9'] = [{'id': 'NOT_KNOWN', 'why': 'the city key v0.6 prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; the bundle says not known, never 0', 'states': ['CA', 'OH']},
+K['restated_from_v0_9'] = [{'id': 'NOT_KNOWN', 'why': 'the city key prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; and it prints 0 addresses on two details for Los Angeles, whose files print no map point, so none could be checked. The bundle says not known, never 0', 'states': ['CA', 'OH']},
                            {'id': 'SEVEN_FOLDERS', 'why': 'fifth versions supersede the fourth in seven states', 'states': sorted(C['expected'])}]
 # ---- the sixth roll-up (these lines were added after the seven slices were built and before any sixth roll-up was)
 FULL = {'nyc': 'New York City', 'chi': 'Chicago', 'la': 'Los Angeles', 'sf': 'San Francisco', 'bos': 'Boston', 'phl': 'Philadelphia', 'aus': 'Austin', 'cin': 'Cincinnati'}
@@ -69,7 +69,7 @@ def by_city(l):
         for c, e in cities.items():
             x = e[l]; tied = sum(bool(t['two_detail'] or t.get('nycha_two_detail')) for t in T[c][l]['ties'])
             assert tied == x['units_two_details'] or (c, l) == ('nyc', 'public housing'), (c, l)
-            o = {'looked_up': x['tested'], 'with_a_city_record': tied}
+            o = {'looked_up': x['tested'], 'with_a_city_record': 'not known' if c == 'la' else tied}
             if x['tested'] and tied:
                 o['city_records'] = x['two_detail']['records']
                 o['rows_the_city_calls_a_violation'] = x['two_detail']['violations']
@@ -81,7 +81,7 @@ def by_city(l):
     return dict(sorted(out.items()))
 RB = K['rollup']
 A_, P_H = by_city('assisted'), by_city('public housing')
-S2 = lambda d: [sum(x['looked_up'] for x in d.values()), sum(x['with_a_city_record'] for x in d.values())]
+S2 = lambda d: [sum(x['looked_up'] for x in d.values()), sum(x['with_a_city_record'] for x in d.values() if x['with_a_city_record'] != 'not known')]
 RB['folder'], RB['supersedes'] = 'us-housing-federal-2026-12-v6', 'us-housing-federal-2026-12-v5 (seal 7225a1d7570f0b859862661622bfe4ee28ed31e4e26570a45facbad144821d5d)'
 RB['pins'] = 'seal of each of the 7 v5 slices, the 44 v4 slices and wa-housing-2026-12-v7'
 RB['city_code_v0_10'] = {
@@ -90,7 +90,7 @@ RB['city_code_v0_10'] = {
     'gaps_must_name': ["City code records at HUD addresses are held for nine cities only: Austin, Boston, Chicago, Cincinnati, Los Angeles, New York City, Philadelphia and San Francisco, and Seattle in Washington's own bundle",
                        'No official ID ties a city code record to a HUD property'],
     'synopsis_must_contain': ['## City code records', 'address and map location match, not an official ID', 'not shown to be free of violations', "can't be set against another's"],
-    'must_not_say': ['the other 51 are built from national files only', 'For every state but Washington, attorney general complaints, city rental registries and code records',
+    'must_not_say': ['largest cities', 'the other 51 are built from national files only', 'For every state but Washington, attorney general complaints, city rental registries and code records',
                      'State, county and city records are not yet sourced outside Washington. Held for Washington only: attorney general complaints, state housing law, and Seattle\'s rental registrations and code records. Held for one'],
     'carried': 'U01 to U13 equal the fifth roll-up, whole'}
 MOV = {'per_jurisdiction', 'key_version', 'written', 'status', 'rollup'}

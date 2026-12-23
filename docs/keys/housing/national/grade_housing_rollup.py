@@ -218,7 +218,8 @@ if 'city_code_v0_10' in RB:   # key v0.10: the city code layer of seven members,
         eq('R_CITY_' + u, [g(u), g(u, f='by_city'), list(g(u, f='by_city') or {})], [_c[u]['value'], _c[u]['by_city'], sorted(_c[u]['by_city'])])
     _g10 = [x['required_item'] for x in data['gaps']]
     item('R_CITY_GAPS', all(any(w in x for x in _g10) for w in _c['gaps_must_name']), f"{len(_c['gaps_must_name'])} city gaps named")
-    _m10 = [w for w in _c['synopsis_must_contain'] if w not in syn] + [c for c, x in _c['U14']['by_city'].items() if f"- {c}: {x['with_a_city_record']:,} of {x['looked_up']:,} " not in syn]
+    _m10 = [w for w in _c['synopsis_must_contain'] if w not in syn] + [c for c, x in _c['U14']['by_city'].items() if (f"- {c}: {x['looked_up']:,} HUD-assisted addresses were looked up; how many have a city record is not known" if x['with_a_city_record'] == 'not known' else
+             f"- {c}: {x['with_a_city_record']:,} of {x['looked_up']:,} ") not in syn]
     item('R_CITY_SYN', not _m10, f'synopsis phrases and city lines missing: {_m10}')
     _a10 = '\n'.join(rep.values()) + json.dumps(man, ensure_ascii=False) + json.dumps(data, ensure_ascii=False)
     item('R_CITY_NOT_SAID', not [w for w in _c['must_not_say'] if w in _a10], f"wordings the key retires: {[w[:60] for w in _c['must_not_say'] if w in _a10]}")

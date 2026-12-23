@@ -4,7 +4,7 @@
 set -u
 ST=$1; st=$(echo $ST | tr A-Z a-z); H=/tmp/hnat; AK="export.key.us-housing-federal-slices-2026-12 v0.10"
 N=/home/user/atlas/docs/keys/housing; T=/home/user/atlas/export-format/tools; CV=${CV_DIR:-/tmp/cv6}
-KEY=$N/national/US_HOUSING_FEDERAL_SLICE_KEY_v0.10.json; CK=$N/city-code/US_HOUSING_CITY_CODE_KEY_v0.6.json
+KEY=$N/national/US_HOUSING_FEDERAL_SLICE_KEY_v0.10.json; CK=$N/city-code/US_HOUSING_CITY_CODE_KEY_v0.7.json
 SAMZ=/tmp/hx/raw/sam/SAM_Exclusions_Public_Extract_V2_26354.ZIP; TSV=/tmp/hx/raw/fjc/nos443/fjc_idb_civil_nos443.tsv; BASE=/tmp/hb/screen/blocked_names.txt
 SYS="fjc_443_individual_defendant_named:first_defendant_as_filed,fjc_443_individual_defendant_named:court_name_key,sam_hud_excluded_individual:First+Last"
 SUP=$(python3 -I -c "import json,sys; print(json.load(open('$KEY'))['per_jurisdiction']['$ST']['supersedes'])")

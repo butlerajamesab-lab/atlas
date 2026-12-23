@@ -12,5 +12,5 @@ run coord.py & A=$!; run coord2.py & B=$!; wait $A; wait $B
 run pull_rows.py
 run final.py
 run final_rows.py
-echo "Compare $CV_DIR/city_code_rows_recount.json with US_HOUSING_CITY_CODE_KEY_v0.6.json, then run the second recount:"
-python3 -I "$S/second_recount.py" "$CV_DIR/raw" "$S/US_HOUSING_CITY_CODE_KEY_v0.6.json" "$CV_DIR/second_recount_output.json"
+echo "Compare $CV_DIR/city_code_rows_recount.json with US_HOUSING_CITY_CODE_KEY_v0.7.json, then run the second recount:"
+python3 -I "$S/second_recount.py" "$CV_DIR/raw" "$S/US_HOUSING_CITY_CODE_KEY_v0.7.json" "$CV_DIR/second_recount_output.json"

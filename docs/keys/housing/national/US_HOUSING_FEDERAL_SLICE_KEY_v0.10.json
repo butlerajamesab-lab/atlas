@@ -5184,8 +5184,8 @@
       "file": "main",
       "value": [
        403,
-       0,
-       0,
+       "not known",
+       "not known",
        "not known"
       ],
       "split": {
@@ -5198,9 +5198,9 @@
        "not in the July contracts file": 1,
        "outside city": 221,
        "same address": 76,
-       "same address, direction only in the city file": 90,
+       "same address, direction only in the city file": 91,
        "street in file, number not": 97,
-       "street not in file": 134
+       "street not in file": 133
       },
       "held_ranges_hud_units": 0,
       "address_only": {
@@ -5217,8 +5217,8 @@
       "file": "main",
       "value": [
        1066,
-       0,
-       0,
+       "not known",
+       "not known",
        "not known"
       ],
       "split": {
@@ -49789,7 +49789,7 @@
      },
      "Los Angeles": {
       "looked_up": 403,
-      "with_a_city_record": 0
+      "with_a_city_record": "not known"
      },
      "New York City": {
       "looked_up": 570,
@@ -49845,7 +49845,7 @@
      },
      "Los Angeles": {
       "looked_up": 1066,
-      "with_a_city_record": 0
+      "with_a_city_record": "not known"
      },
      "New York City": {
       "looked_up": 1804,
@@ -49883,6 +49883,7 @@
     "can't be set against another's"
    ],
    "must_not_say": [
+    "largest cities",
     "the other 51 are built from national files only",
     "For every state but Washington, attorney general complaints, city rental registries and code records",
     "State, county and city records are not yet sourced outside Washington. Held for Washington only: attorney general complaints, state housing law, and Seattle's rental registrations and code records. Held for one"
@@ -52944,9 +52945,9 @@
  "city_code_v0_10": {
   "city_key": {
    "key_id": "export.key.us-housing-city-code-2026-12",
-   "key_version": "0.6",
-   "file": "docs/keys/housing/city-code/US_HOUSING_CITY_CODE_KEY_v0.6.json",
-   "sha256": "ca49dd93ca02b381ffdcb132775191ed1089916a834642aa0ccf6a3e2fe6cfdd"
+   "key_version": "0.7",
+   "file": "docs/keys/housing/city-code/US_HOUSING_CITY_CODE_KEY_v0.7.json",
+   "sha256": "2115fdeda7bbb13fc6930cb962940ee6b1fd3156a2431442fe201547eebe8b0a"
   },
   "ties_sha256": "a0cb66540e3e71325668ef8b62d1a224391796e2d46d378d24220b7402097908",
   "states": [
@@ -53004,7 +53005,7 @@
  "restated_from_v0_9": [
   {
    "id": "NOT_KNOWN",
-   "why": "the city key v0.6 prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; the bundle says not known, never 0",
+   "why": "the city key prints 0 violations for Cincinnati and Los Angeles, but their files do not say which records are violations; and it prints 0 addresses on two details for Los Angeles, whose files print no map point, so none could be checked. The bundle says not known, never 0",
    "states": [
     "CA",
     "OH"

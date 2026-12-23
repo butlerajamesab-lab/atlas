@@ -64,7 +64,8 @@ OWN = {
         ("the present parcel owner carried", ('C02',), rec('city_code_record', yes, setf('opa_owner', 'x')))],
  'TX': [('an Austin complaint case called a violation', ('C11',), viol(lambda f: f['kind'] == 'complaint case')), ('the Austin public housing gap left out', ('C16',), jfile('gaps', lambda d: d.remove(next(g for g in d if 'Austin public housing' in g['required_item']))))],
  'MA': [('an open count for Boston', ('C12',), tot(near, lambda t: t['split'].update(open_violations=5))), ('a Boston contact address carried', ('C02',), rec('city_code_record', yes, setf('contact_addr1', 'x')))],
- 'CA': [('a Los Angeles case called a violation', ('C11',), viol(lambda f: f['city'] == 'Los Angeles')), ('an unknown violation count written as 0', ('C22',), rec('city_code_address_only', lambda r: fl(r)['city'] == 'Los Angeles', setf('violations', 0)))]}
+ 'CA': [('Los Angeles, which cannot be checked, written as 0', ('C22',), tot(lambda t: t['what'].startswith('Los Angeles') and near(t), lambda t: t['value'].__setitem__(1, 0))),
+        ('a Los Angeles case called a violation', ('C11',), viol(lambda f: f['city'] == 'Los Angeles')), ('an unknown violation count written as 0', ('C22',), rec('city_code_address_only', lambda r: fl(r)['city'] == 'Los Angeles', setf('violations', 0)))]}
 def grade(b, d):
     r = subprocess.run([sys.executable, '-I', G, KEY, b, '--state', ST, '--inputs', INP, '--ties', TIES, '--public', d + '/public.html', '--admin', d + '/admin.html', '--json', d + '/g.json'], capture_output=True, text=True)
     if r.returncode not in (0, 1) or 'Traceback' in r.stderr: return None, r.stderr[-300:]

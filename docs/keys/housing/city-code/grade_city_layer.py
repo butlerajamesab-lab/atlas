@@ -15,7 +15,7 @@ sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 csv.field_size_limit(10 ** 9)
 B, ST, st = a.bundle, a.state, a.state.lower()
 KN = J(a.key); K = KN['per_jurisdiction'][ST]['city_code_v0_10']; KC = KN['city_code_v0_10']
-CK = J(os.path.dirname(os.path.abspath(a.key)), '../city-code/US_HOUSING_CITY_CODE_KEY_v0.6.json')
+CK = J(os.path.dirname(os.path.abspath(a.key)), '../city-code/US_HOUSING_CITY_CODE_KEY_v0.7.json')
 D = {n: J(B, 'data', n + '.json') for n in ('records', 'findings', 'documents', 'quotes', 'gaps', 'cross_vector', 'entities', 'spine', 'slim_index')}
 M = J(B, 'manifest.json'); T = J(a.ties)
 TWO, ONE = 'address and map location match, not an official ID', 'shared_detail_not_identity'
@@ -106,7 +106,7 @@ for x in K['totals']:
     hit = [t for t in city_t if t['what'].startswith(f'{NAME[c]}, {LIST[l]}:') and src in t['what'] and ('address text only' not in t['what'])]
     hf = [t for t in city_t if t['what'].startswith(f'{NAME[c]}, {LIST[l]}:') and src in t['what'] and 'address text only' in t['what']]
     rs = [r for p in near[c, l, g] for r in P[c, g, p]]; m = norm(tally(c, rs, g == 'nycha')); fr = [r for p in far[c, l, g] - near[c, l, g] for r in P[c, g, p]]
-    if len(hit) != 1 or hit[0]['value'] != x['value'] or [m['records'], m['violations']] != x['value'][2:] or m != norm(x['split']): bad.append((c, l, g, 'value', hit and hit[0]['value'], x['value'], m)); continue
+    if len(hit) != 1 or hit[0]['value'] != x['value'] or (c != 'la' and [m['records'], m['violations']] != x['value'][2:]) or m != norm(x['split']): bad.append((c, l, g, 'value', hit and hit[0]['value'], x['value'], m)); continue
     s = hit[0]['split']; used.add(hit[0]['id'])
     if norm({**s, 'records': m['records'], 'violations': m['violations'], 'by_kind': s['what_each_record_is']}) != m or s['how_each_address_came_out'] != x['how_each_was_tested'] or s['addresses_with_a_neighbouring_range_held_back'] != x['held_ranges_hud_units']:
         bad.append((c, l, g, 'split'))
@@ -164,7 +164,9 @@ bad += [d for d in CF if 'open' in d and d.rsplit('_', 1)[1] not in OPENW]
 item('C12', 'no open count for Boston, Cincinnati, Austin, Los Angeles or the NYCHA file', bad)
 bad = [(r['record_id'][:12]) for r in TIE + FAR if code[F(r)['city']] in ('cin', 'la') and F(r)['violations'] != 'not known']
 bad += [x['value'] for r in D['cross_vector'] for x in r.get('cells', []) if x['vector'] == 'city code records' and x['record_ids'] and re.search(r'\(Cincinnati\)', str(x['value'])) and 'does not say which are violations' not in x['value']]
-item('C22', 'a violation count the file cannot give is "not known", never 0', bad)
+bad += [t['id'] for t in city_t if t['what'].startswith('Los Angeles') and 'address text only' not in t['what'] and t['value'][1:] != ['not known'] * 3]
+bad += [k for k, x in cov.items() if k[0] == 'la' and x['with_a_city_record_on_two_details'] != 'not known']
+item('C22', 'a count the file cannot give is "not known", never 0', bad)
 # words
 rep = {f: open(os.path.join(B, 'report', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(B, 'report')))}
 txt = lambda p: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(style|script).*?</\1>', ' ', open(p, encoding='utf-8').read(), flags=re.S))))
@@ -173,7 +175,7 @@ cw = [*(f['statement'] for f in CF.values()), *(x for f in CF.values() for x in 
 src = {**pages, 'findings': ' '.join(cw), 'grid': ' '.join(x.get('blank_reason') or '' for r in D['cross_vector'] for x in r.get('cells', [])), 'totals': ' '.join(t['rule'] for t in city_t)}
 bad = [(n, m.group(0)) for n, s in src.items() for m in re.finditer(r'.{0,45}\b(clean|free of violations)\b.{0,10}', s) if not re.search(r"not shown to be free of violations", m.group(0))]
 item('C13', 'an address with no city record is never read as free of violations, and the word clean is not used', bad)
-bad = [(n, m.group(0)) for n, s in [*pages.items(), ('findings', ' '.join(cw))] for m in re.finditer(r'.{0,60}immediately hazardous.{0,60}', s) if not re.search(r'city (itself )?calls\s+immediately hazardous|class C \(immediately hazardous\)', m.group(0))]
+bad = [(n, m.group(0)) for n, s in [*pages.items(), ('findings', ' '.join(cw))] for m in re.finditer(r'.{0,60}immediately hazardous.{0,60}', s) if not re.search(r'[Cc]ity (itself )?calls\s+immediately hazardous|class C \(immediately hazardous\)', m.group(0))]
 item('C14', '"immediately hazardous" is always the city\'s own words', bad)
 words = r'\b(worst|ranked|ranking|score[sd]?|slumlord|more than any other city|higher than (Chicago|New York|Boston|Philadelphia)|guilty|proven violation)\b'
 item('C15', 'no score, rank, comparison or blame in the city sentences', [m.group(0) for s in cw + [t['what'] + t.get('rule', '') for t in city_t] for m in [re.search(words, s, re.I)] if m], len(cw))

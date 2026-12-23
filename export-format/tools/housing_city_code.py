@@ -61,6 +61,7 @@ _SHORT = {'STREET': 'ST', 'AVENUE': 'AVE', 'AV': 'AVE', 'BOULEVARD': 'BLVD', 'RO
           'FOURTH': '4', 'FIFTH': '5', 'SIXTH': '6', 'SEVENTH': '7', 'EIGHTH': '8', 'NINTH': '9', 'TENTH': '10'}
 _UNIT = {'APT', 'UNIT', 'STE', 'SUITE', '#', 'BLDG', 'FL', 'RM', 'OFC', 'OFFICE', 'LOWR', 'UPPR', 'LBBY'}
 NOT_TOLD, UNKNOWN = ('cin', 'la'), 'not known'   # these cities' files do not say which records are violations: the count is unknown, never 0
+NO_POINT = ('la',)   # its files print no map point, so whether an address has a record on two details is unknown, never 0
 num = lambda v: v if isinstance(v, str) else f'{v:,}'
 day = lambda v: (v or '')[:10]
 z5 = lambda z: (re.match(r'\d{5}', str(z or '').strip()) or [''])[0]
@@ -320,7 +321,7 @@ class _Layer:
                 w = T[c][l]
                 b.record('city_code_coverage', 'made in this bundle from the tie list', f'city_code:{c}', 'city', nm,
                          {'city': nm, 'hud_list': LIST_WORDS[l], 'addresses_looked_up': w['tested'], 'by_how_each_was_looked_up': w['ways'],
-                          'with_a_city_record_on_two_details': len({u for u, _ in self.unit.get((c, l, True), {})}),
+                          'with_a_city_record_on_two_details': UNKNOWN if c in NO_POINT else len({u for u, _ in self.unit.get((c, l, True), {})}),
                           'rule': 'an address not tied is not shown to be free of violations: the city may list the building at another address'}, 'cityties', layer='L2')
         self.columns(b)
 
@@ -374,9 +375,9 @@ class _Layer:
                     t = tally(c, g, near)
                     held = {'hud_addresses': sum(bool(e['held_ranges']) for e in w['ties']), 'city_places': None}
                     total(f'T{n}', f'{nm}, {LIST_WORDS[l]}: addresses looked up in {src}; addresses with a city record on both address and map location; city records there; of those, rows the city itself calls a violation',
-                          [w['tested'], self.units(c, l, g, True), t['records'], t['violations']], ['addresses', 'addresses', 'city records', 'rows the city calls a violation'],
+                          [w['tested'], *([UNKNOWN] * 3 if c in NO_POINT else [self.units(c, l, g, True), t['records'], t['violations']])], ['addresses', 'addresses', 'city records', 'rows the city calls a violation'],
                           f'same number, direction, street and type, same ZIP where the city prints one, and HUD and city map points within {METRES} metres ({TWO}); each city record counted once; '
-                          "not known means the city's file does not say which records are violations; an address without a record is not shown to be free of violations", dk + ['hudmap', 'cityties'],
+                          + ("not known means the city's files print no map point, so no match can be checked a second way; " if c in NO_POINT else "not known means the city's file does not say which records are violations; ") + "an address without a record is not shown to be free of violations", dk + ['hudmap', 'cityties'],
                           split={**{k: v for k, v in t.items() if k not in ('records', 'violations', 'by_kind')}, 'what_each_record_is': t['by_kind'],
                                  'how_each_address_came_out': w['ways'], 'addresses_with_a_neighbouring_range_held_back': held['hud_addresses']}, dates=dates(near, self.year))
                     n += 1
@@ -548,7 +549,7 @@ class _Layer:
         for c in self.cs:
             tid = self.TID.get((c, 'assisted', 'main'))
             t = TV.get(tid)
-            if not t or not t['value'][1]:
+            if not t or c in NO_POINT or not t['value'][1]:
                 continue
             nm, dk = CITIES[c]['name'], ' '.join(DI(k) for k in [k for k, *_ in CITIES[c]['files'] if k != 'nycha'])
             v = t['value']
@@ -568,7 +569,7 @@ class _Layer:
         for c in self.cs:
             nm = CITIES[c]['name']
             t = TV.get(self.TID.get((c, 'assisted', 'main')))
-            if t and t['value'][1]:
+            if t and c not in NO_POINT and t['value'][1]:
                 out.append(f"- {nm}: {t['value'][1]:,} of the {t['value'][0]:,} HUD-assisted property addresses looked up have a city record. The records run from {t['dates'][0]} to {t['dates'][1]}. {cite('city_rec_' + c)}")
             if 'city_open_' + c in self.F and cite('city_open_' + c):
                 n = next(f for f in C.b.findings if f['finding_id'] == self.F['city_open_' + c])['count']
