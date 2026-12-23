@@ -42,13 +42,13 @@ for ST in K['city_code_v0_10']['states']:
         '- No city file prints a HUD property number. A tie needs the same street address and two map points within 250 metres, and is labeled "address and map location match, not an official ID" '
         '(Alexander, 2026-12-22: "Public, with a label"). A match on the address alone is in the admin edition only.',
         "- An address with no city record is not shown to be free of violations: HUD gives one address for a property that can have many buildings.",
-        '- "not known" means the city\'s file does not say which records are violations.',
+        '- "not known" means the city\'s file does not say which records are violations or, for Los Angeles, prints no map point to check a match with.',
         "- One city's numbers can't be set against another's. Nothing here says who was responsible for a record.",
         '- Left out on purpose: apartments, inspectors\' and complainants\' words, contact addresses, and the present parcel owner. Tenants and people who complained are never named.', '', '## What is here', '',
         '- bundle.zip: every sealed file, byte for byte. export_meta.json holds the seal.', f'- {ST}-housing-readable-DRAFT-v5-public.pdf and -admin.pdf.',
         f"- end-check-result.json: the shared 12 checks, {sum(v['pass'] for v in x['checks'].values())} of {len(x['checks'])} pass.",
         f"- grade-result-key-v0.10.json: {g['passed']} of {g['of']} items of the national key pass on everything outside the city layer (split-result.json shows it equals the fourth version).",
-        f"- grade-result-city-code.json: {c['passed']} of {c['items']} items pass on the city layer against export.key.us-housing-city-code-2026-12 v0.6.",
+        f"- grade-result-city-code.json: {c['passed']} of {c['items']} items pass on the city layer against export.key.us-housing-city-code-2026-12 v0.7.",
         f"- altered-copies-city-code.json: {tm['caught']} of {tm['of']} altered copies caught.", '',
         'A second build from copied inputs in another folder gave the same seal.', ''])
     open(f'{P}/README-{s}.md', 'w', encoding='utf-8').write(readme); d = os.path.join(DEST, j['folder'])

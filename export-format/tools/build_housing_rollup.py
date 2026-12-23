@@ -519,7 +519,7 @@ r00 = ['# United States housing: what the national files show', '',
        *([] if not V10 else ['## City code records', '',
            f"- Eight cities' code records are set beside HUD's addresses in seven bundles. Each tie is labeled \"address and map location match, not an official ID\". {DI('cityties')} {GI('city_id')}",
            f"- HUD-assisted properties: {n(TV['U14']['value'][0])} addresses were looked up, and {n(TV['U14']['value'][1])} have a city record. Public housing: {n(TV['U15']['value'][0])} addresses were "
-           f"looked up, and {n(TV['U15']['value'][1])} have one. An address without a record is not shown to be free of violations. {DI('mfprops')} {DI('cityties')}",
+           f"looked up, and {n(TV['U15']['value'][1])} have one. Los Angeles addresses are among those looked up, but none can be counted as having one, because the match can't be checked. An address without a record is not shown to be free of violations. {DI('mfprops')} {DI('cityties')}",
            *[(f"- {c}: {n(x['looked_up'])} HUD-assisted addresses were looked up; how many have a city record is not known, because its files print no map point and no match can be checked a second way"
               if x['with_a_city_record'] == 'not known' else f"- {c}: {n(x['with_a_city_record'])} of {n(x['looked_up'])} HUD-assisted addresses have a city record")
              + ('' if x['with_a_city_record'] in (0, 'not known') else f"; {n(x['city_records'])} records, and the city's file does not say which are violations" if isinstance(x['rows_the_city_calls_a_violation'], str)
