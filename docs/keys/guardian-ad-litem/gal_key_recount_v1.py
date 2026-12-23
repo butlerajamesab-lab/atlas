@@ -76,7 +76,11 @@ V["T01_two_case_types"] = {
     name: {"may_appoint_a_guardian_ad_litem": t.count("may appoint a guardian ad litem"),
            "shall_appoint_a_guardian_ad_litem": t.count("shall appoint a guardian ad litem"),
            "unless_good_cause": t.count("unless a court for good cause finds the appointment unnecessary"),
-           "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": t.count("may appoint a suitable person to act as guardian ad litem")}
+           "may_appoint_a_suitable_person_to_act_as_guardian_ad_litem": t.count("may appoint a suitable person to act as guardian ad litem"),
+           "requirement_may_be_deemed_satisfied_by_an_independent_attorney": t.count(
+               "may be deemed satisfied if the child is represented by an independent attorney in the proceedings"),
+           "shall_immediately_appoint_the_person_recommended_by_the_program": t.count(
+               "The court shall immediately appoint the person recommended by the program")}
     for name, t in (("family_law_RCW_26.12.175", s175), ("dependency_RCW_13.34.100", s100))}
 
 # ---- T02 registry rule
@@ -92,6 +96,11 @@ def registry(t):
         "rotation_does_not_apply_to_casa_programs": "The rotational registry system shall not apply to court-appointed special advocate programs" in t,
         "shall_remove_for_misrepresented_qualifications": bool(re.search(
             r"superior court shall remove any person from the guardian ad litem registry who (has been found to have misrepresented|misrepresents) his or her qualifications", t)),
+        "removal_wording": one(r"shall remove any person from the guardian ad litem registry who (.+?)\. \(", t).group(1),
+        "substitution_grounds": list(one(
+            r"reasonably believes that the appointed guardian ad litem (.+?), (charges .+?), or (has a conflict of interest), the party may", t).groups()),
+        "list_of_three_given_with_background_record_and_hourly_rate": bool(re.search(
+            r"given to the parties along with the background information (record )?as specified in RCW [\d.]+ ?\(3\), including their hourly rate for services", t)),
         "child_support_subregistry": "subregistry" in t.lower()}
 
 
@@ -107,12 +116,25 @@ V["T03_who_pays"] = {
         "parents_according_to_ability_to_pay": "may order either or both parents to pay for the costs of the guardian ad litem, according to their ability to pay" in s175,
         "county_if_both_parents_indigent": "If both parents are indigent, the county shall bear the cost of the guardian" in s175,
         "subject_to_appropriation": "subject to appropriation for guardians' ad litem services by the county legislative authority" in s175,
-        "monthly_itemized_accounting": "shall provide the parties with an itemized accounting of their time and billing for services each month" in s175},
+        "monthly_itemized_accounting": "shall provide the parties with an itemized accounting of their time and billing for services each month" in s175,
+        "court_may_order_either_or_both_parents": "The court may order either or both parents to pay" in s175,
+        "word_only_in_subsection_1_d": len(re.findall(r"\bonly\b", one(r"\(d\) The court shall enter an order for costs.+?\(2\)\(a\)", s175).group(0), re.I)),
+        "words_local_court_rule_in_the_section": s175.lower().count("local court rule")},
     "dependency_sections_read": dep_names,
     "dependency_word_counts": {w: sum(t.lower().count(w) for t in dep.values())
                                for w in ("indigent", "ability to pay", "county shall bear", "shall pay")},
     "court_sets_hourly_rate_and_maximum": {n: ("shall specify the hourly rate" in t and "shall specify the maximum amount" in t) for n, t in fee.items()},
-    "except_as_provided_by_local_court_rule": {n: "This section shall apply except as provided by local court rule" in t for n, t in fee.items()}}
+    "except_as_provided_by_local_court_rule": {n: "This section shall apply except as provided by local court rule" in t for n, t in fee.items()},
+    "maximum_is_the_amount_chargeable_without_additional_court_review_and_approval": {
+        n: bool(re.search(r"shall specify the maximum amount the guardian ad litem (or investigator under this title )?may charge without additional court review and approval", t))
+        for n, t in fee.items()},
+    "rates_set_in_the_order_of_appointment_or_earliest_date_and_before_billing": {
+        n: ("in the order of appointment or at the earliest date the court is able to determine the appropriate rates and fees "
+            "and prior to the guardian ad litem billing for his or her services") in t for n, t in fee.items()},
+    "opens_with_an_exception_for_the_subregistry": {
+        n: bool(re.search(r"Except for guardians ad litem appointed by the court from the subregistry created under RCW 26\.12\.177 ?\(2\)\(d\)", t))
+        for n, t in fee.items()},
+    "covers_an_investigator": {n: "investigator" in t.lower() for n, t in fee.items()}}
 
 # ---- T04 background record
 rec = {"RCW_13.34.100": s100, "RCW_26.12.175": s175}
@@ -131,7 +153,17 @@ V["T04_background_record"] = {
         n: "shall not include identifying information that may be used to harm a guardian ad litem, such as home addresses and home telephone numbers" in t
         for n, t in rec.items()},
     "volunteer_may_use_maiden_name_or_pseudonym": {n: "maiden names or pseudonyms" in t for n, t in rec.items()},
-    "words_for_an_official_number": {n: {w: t.lower().count(w) for w in ("bar number", "license", "identification number")} for n, t in rec.items()},
+    "words_for_an_official_number": {n: {w: t.lower().count(w) for w in ("bar number", "license", "identification number", "cause number")}
+                                     for n, t in rec.items()},
+    "item_g_court_and_cause_number_of_a_removal_for_cause": {
+        n: "(g) The names of any counties in which the person was removed from a guardian ad litem registry pursuant to a grievance action, "
+           "and the name of the court and the cause number of any case in which the court has removed the person for cause" in t
+        for n, t in rec.items()},
+    "program_shall_maintain_the_record": {
+        n: "program shall maintain a background information record for each guardian ad litem in the program" in t for n, t in rec.items()},
+    "guardian_outside_a_program_provides_the_record_to_the_court": {
+        n: bool(re.search(r"is not a member of a guardian ad litem program .{0,80}shall provide the background information record to the court", t))
+        for n, t in rec.items()},
     "must_list_number_of_appointments_and_counties": {
         n: bool(re.search(r"Number of appointments as a guardian ad litem and (the )?county or counties of appointment", t)) for n, t in rec.items()}}
 C["T04_letters_run_a_to_j"] = all(C["T04_letters_run_a_to_j"])
@@ -152,7 +184,24 @@ V["T05_statewide_grievance_rule"] = {
     "GALR_7_record_kept_for_courts_own_reference": "For its own reference purposes, the court shall maintain a record of grievances filed" in g7,
     "GALR_7_removal_notice_to_state_courts_office": "shall send notice of such removal to the Office of the Administrator of the Courts" in g7,
     "GALR_7_forwarded_not_less_than": one(r"but not less than (\w+),", g7).group(1),
-    "GALR_7_word_public": len(re.findall(r"\bpublic", g7.lower()))}
+    "GALR_7_word_public": len(re.findall(r"\bpublic", g7.lower())),
+    "GALR_7_fair_treatment_appearance_of_fairness_and_conflict":
+        "shall establish procedures providing for fair treatment of grievances including appearance-of-fairness and conflict issues" in g7,
+    "GALR_7_accommodates_volunteer_program_grievance_procedures":
+        "local rules shall accommodate the grievance procedures of Court Appointed Special Advocate(s) (CASA) or other volunteer program(s)" in g7,
+    "GALR_7_guardian_may_respond_to_the_complaint":
+        "shall provide a procedure for any guardian ad litem or court visitor who is the subject of a complaint to respond to the complaint" in g7,
+    "GALR_7_record_includes_sanctions_issued":
+        "a record of grievances filed and of any sanctions issued pursuant to local court grievance procedure" in g7,
+    "GALR_1_also_reaches_RCW_4.08.050_and_4.08.060":
+        "These rules shall also apply to guardians ad litem appointed pursuant to RCW 4.08.050 and RCW 4.08.060" in g1,
+    "GALR_1_leaves_out_SPR_98.16W_and_chapter_11.96A":
+        "shall not be applicable to guardians ad litem appointed pursuant to Special Proceedings Rule (SPR) 98.16W and chapter 11.96A RCW" in g1,
+    "GALR_1_amended_effective": one(r"\[Adopted effective [A-Za-z]+ \d+, \d{4}; Amended effective ([A-Za-z]+ \d+, \d{4})\.\]", g1).group(1),
+    "GALR_7_amended_effective": one(r"\[Adopted effective [A-Za-z]+ \d+, \d{4}; Amended effective ([A-Za-z]+ \d+, \d{4})\.\]", g7).group(1),
+    "statute_note_2000_c_124_s_16_each_superior_court_shall_adopt_grievance_rules": bool(re.search(
+        r"Each superior court shall adopt rules establishing and governing procedures for filing, investigating, and adjudicating "
+        r"grievances made by or against guardians ad litem under Titles 11 ?, 13 ?, and 26 RCW\.\" \[ ?2000 c 124 s 16 ?\.\]", s100))}
 
 # ---- T06 state courts office pages
 aoc_files = sorted(glob.glob(os.path.join(GAL, "aoc-gal-program", "*.html")))
@@ -203,7 +252,18 @@ V["T07_training"] = {
     "statute_names_titles": one(r"persons who act as guardians ad litem under (Title [\d or]+ RCW)", rcw("RCW_2.56.030")).group(1),
     "state_page_names_trainers": {n: n in train for n in ("King County Bar Association", "Kitsap Legal Aid Services")},
     "state_page_title_11_model_training_by_dshs": "the Department of Social and Health Services is tasked with developing model training for court visitors and guardians ad litem" in train,
-    "whatcom_page_says_state_does_not_provide_training": "the state does not provide training" in squash(r456)}
+    "whatcom_page_says_state_does_not_provide_training": "the state does not provide training" in squash(r456),
+    "training_required_prior_to_appointment": {
+        n: bool(re.search(r"must comply with the training requirements established under RCW 2\.56\.030 ?\(15\), prior to their appointment in cases under Title " + ttl + " RCW", t))
+        for n, t, ttl in (("RCW_13.34.102", s102, "13"), ("RCW_26.12.177", s177, "26"))},
+    "volunteers_may_use_alternative_training_approved_by_state_courts_office": {
+        n: "may comply with alternative training requirements approved by the administrative office of the courts that meet or exceed the statewide requirements" in t
+        for n, t in (("RCW_13.34.102", s102), ("RCW_26.12.177", s177))},
+    "curriculum_shall_be_made_available_date": one(r"The curriculum shall be made available (\w+ \d+, \d{4}),", rcw("RCW_2.56.030")).group(1),
+    "curriculum_shall_be_made_available_to_judges_court_personnel_and_guardians":
+        "The curriculum shall be made available to all superior court judges, court personnel, and all persons who act as guardians ad litem" in rcw("RCW_2.56.030"),
+    "family_law_additional_training_when_it_is_available": bool(re.search(
+        r"must have additional relevant training under RCW 2\.56\.030 ?\(15\) when it is available", s177))}
 
 # ---- T08 the Whatcom pages and the second read
 pages = [r for r in receipt if r["kind"].startswith("page text")]
@@ -290,7 +350,9 @@ V["T11_whatcom_complaint_procedure"] = {
     "main_block_words": {"public": len(re.findall(r"\bpublic", c, re.I)), "appeal": len(re.findall(r"appeal", c, re.I)),
                          "anonym": len(re.findall(r"anonym", c, re.I)),
                          "twentyfive": len(re.findall(r"\b25\b|twenty-five", c, re.I)),
-                         "sixty": len(re.findall(r"\b60\b|sixty", c, re.I))}}
+                         "sixty": len(re.findall(r"\b60\b|sixty", c, re.I))},
+    "saved_reading_main_block_words": {w: len(re.findall(w, c, re.I))
+                                       for w in ("response", "conflict", "fairness", "casa", "volunteer", "sanction", "record")}}
 w2 = second["p460"]["word_counts"]
 C["T11_word_counts_agree_with_second_read"] = all(V["T11_whatcom_complaint_procedure"]["main_block_words"][k] == w2[k]
                                                   for k in ("public", "appeal", "anonym", "twentyfive", "sixty"))
