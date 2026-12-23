@@ -34,14 +34,11 @@ const ADAPTER_REGISTRY = [
     intervalMs: 24 * HOUR,
     priority: 'high',
   },
-  {
-    name: 'propublica',
-    module: '../adapters/proPublicaAdapter.js',
-    fn: 'runIngestProPublica',
-    args: {},
-    intervalMs: 24 * HOUR,
-    priority: 'high',
-  },
+  // propublica: retired from the daily runs 2026-12-22. It held every run
+  // (source metadata it can't verify) and is replaced by irs_eo_bmf (IRS
+  // exempt-organization file by EIN, PR 177) plus the Form 990 filings read
+  // from the returns themselves. The adapter file stays; restore this entry
+  // to bring it back.
   {
     name: 'cfpb_complaints',
     module: '../adapters/cfpbComplaintsAdapter.js',
