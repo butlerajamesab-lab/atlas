@@ -1,6 +1,6 @@
 import os,json,subprocess,urllib.parse as u,csv
 from concurrent.futures import ThreadPoolExecutor as T
-CV=os.environ.get('CV_DIR','/tmp/cv')   # working folder: raw files in CV/raw, results in CV
+CV='.'   # run from the working folder, like the other scripts here
 B='https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/'
 FC={'cle':['39035'],'col':['39049','39045','39041'],'det':['26163'],'hou':['48201','48157','48339'],'ind':['18097'],'lou':['21111'],'pit':['42003'],'stl':['29510']}
 def q(s,where,f,off):

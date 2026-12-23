@@ -1,5 +1,5 @@
-import openpyxl,csv,collections
-ws=openpyxl.load_workbook('/tmp/housing/inputs/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx',read_only=True).worksheets[0]
+import openpyxl,csv,collections,sys   # argument: HUD's MF-Properties-with-Assistance-Sec8-Contracts1.xlsx
+ws=openpyxl.load_workbook(sys.argv[1],read_only=True).worksheets[0]
 it=ws.iter_rows(values_only=True); h=[str(x).strip().lower() for x in next(it)]
 i={a:h.index(b) for a,b in(('id','property_id'),('name','property_name_text'),('state','state_code'))}
 C=collections.Counter()

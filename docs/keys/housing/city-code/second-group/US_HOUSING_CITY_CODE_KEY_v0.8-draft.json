@@ -8,7 +8,7 @@
   "match": "exact number with suffix, direction, street and type; ZIP equal where the city prints one; no fuzzy match (match.py, unchanged)",
   "two_details": "HUD's point and the city's mean point for that address within 250 m: public, labeled 'address and map location match, not an official ID' (Alexander, 2026-12-22)",
   "address_only": "admin edition only",
-  "in_city": "HUD's own census place field names the city; where HUD leaves it blank, HUD's standardized city name. The first eight cities used the postal city name or ZIP list instead",
+  "in_city": "HUD's own census place name equals the city's whole name (Cleveland Heights is not Cleveland); where HUD leaves it blank, HUD's standardized city name. The first eight cities used the postal city name or ZIP list instead",
   "assisted": "must be in HUD's July contracts file"
  },
  "cities": [
@@ -27,7 +27,7 @@
    "proposed_use": "public where two details match",
    "counts": {
     "assisted": {
-     "looked_up": 135,
+     "looked_up": 125,
      "two_details": {
       "hud_units": 87,
       "city_places": 91,
@@ -48,9 +48,9 @@
      },
      "how_looked_up": {
       "same address": 87,
-      "street in file, number not": 32,
-      "outside city": 44,
-      "street not in file": 13,
+      "street in file, number not": 31,
+      "outside city": 54,
+      "street not in file": 4,
       "same address, direction only in the city file": 1,
       "no street number": 1,
       "inside a city range": 1

@@ -1,11 +1,17 @@
 """Second group of cities: exact-address match and map-location check, reusing match.py's address rules unchanged (exact number with suffix, direction, street, type; ZIP equal where printed).
 Two details = HUD's point and the city's mean point for that address within 250 m. A HUD property is in a city when HUD's own census place field names that city."""
-import csv,json,re,collections,math,importlib.util,sys,time
+import csv,json,os,re,collections,math,importlib.util,sys,time
+HERE=os.path.dirname(os.path.abspath(__file__))
 C=collections.Counter; csv.field_size_limit(10**9)
-sp=importlib.util.spec_from_file_location('m','/home/user/atlas/docs/keys/housing/city-code/match.py'); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+sp=importlib.util.spec_from_file_location('m',next(p for p in (os.path.join(HERE,'..','match.py'),os.path.join(HERE,'match.py')) if os.path.exists(p))); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
 ONLY=sys.argv[1:] ; rd=lambda k:csv.DictReader(open(f'raw/{k}.csv'))
 G=json.load(open('raw/hud_geo.json')); MF={r['id'] for r in rd('hud_mf')}
-PLACE={'cle':'Cleveland','col':'Columbus','det':'Detroit','ind':'Indianapolis','lou':'Louisville','pit':'Pittsburgh','stl':'St. Louis'}
+PLACE={'cle':('CLEVELAND','Cleveland city'),'col':('COLUMBUS','Columbus city'),'det':('DETROIT','Detroit city'),'ind':('INDIANAPOLIS','Indianapolis city (balance)'),'lou':('LOUISVILLE','Louisville/Jefferson County metro govern'),'pit':('PITTSBURGH','Pittsburgh city'),'stl':('ST LOUIS','St. Louis city')}
+def incity(k,r):
+    '''The whole census place name must equal the city's: Cleveland Heights is not Cleveland. A blank place falls back to HUD's standardized city name.'''
+    p=re.sub(r'\s*\(part\)\s*$','',(r['PLACE_NM2KX'] or '').strip())
+    if p: return p==PLACE[k][1]
+    return re.sub(r'^SAINT ','ST ',(r['STD_CITY'] or '').strip().upper().replace('.',''))==PLACE[k][0]
 zp=lambda a:(re.findall(r'\b(\d{5})(?:-\d{0,4})?\s*$',a.strip()) or [''])[-1]
 STL={'Violation Letter','Notice to Secure','Certificate Denial Letter - Major Violations','Certificate Issued w/Minor Violations','Non-Compliance - Re-Send','Abandoned'}
 def rows(k):
@@ -38,7 +44,7 @@ for k in ONLY or PLACE:
         for r in G[f'{k}|{lay}']:
             pid=str(r.get('PROPERTY_ID') or r.get('NATIONAL_BLDG_ID')); z=m.z5(r['STD_ZIP5'])
             if name=='assisted' and pid not in MF: W['not in the July contracts file']+=1; continue
-            if not ((r['PLACE_NM2KX'] or '').startswith(PLACE[k]) or (not r['PLACE_NM2KX'] and (r['STD_CITY'] or '').strip().upper().replace('SAINT','ST.')==PLACE[k].upper())): W['outside city']+=1; continue
+            if not incity(k,r): W['outside city']+=1; continue
             q=pid if name=='assisted' else (r['STD_ADDR'] or '').strip()+z
             if q in seen: continue
             seen.add(q); tot+=1; w,ks=m.find(k,r['STD_ADDR'] or '',z); W[w]+=1
