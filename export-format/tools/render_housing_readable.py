@@ -117,6 +117,14 @@ for _c, _n in CITY_OF.items() if CITYL else ():
                (f'city_code_address_text_only_{_c}', f'{_n} code records matched by address text only', f'{_n} address text only')]
 
 
+# key US_HOUSING_INSPECTION_HISTORY v0.2 (2026-12-23): up to three inspections per property, when the manifest carries that layer. Printed only then.
+HISTL = man.get('inspection_history_layer') or {}
+if HISTL:
+    TITLES += [('two_successive_scores_under_60', "HUD's published score under 60 on the two latest inspections", 'Two under 60'),
+               ('latest_december_score_30_or_less', "Latest score 30 or less in HUD's file dated December 1, 2026", 'December 30 or less'),
+               ('life_threatening_letter_on_two_or_more_inspections', "HUD's life-threatening mark on two or more inspections", 'Letter c, 2+')]
+
+
 def tinfo(d):
     for i, (k, t, s) in enumerate(TITLES):
         if d.split('.')[-1].startswith(k):
@@ -488,6 +496,24 @@ def entities(f):
         return out
     if 'king_county' in d:
         return county_entities(f, d, rs)
+    if HISTL and f['definition_id'] in HISTL['finding_ids']:
+        byp = collections.defaultdict(list)
+        for r in rs:
+            byp[r['fields']['property_id']].append(r)
+        rows = []
+        for p in sorted(byp, key=int):
+            h = [r for r in byp[p] if r['stream'] == 'hud_mf_inspection_history'][0]['fields']
+            con = sorted((r['fields'] for r in byp[p] if r['stream'] == 'hud_mf_contract'), key=lambda x: x['contract_number'])
+            cells = [e(p), e(h['PROPERTY_NAME'] + (f" ({h['CITY']})" if h['CITY'] else '')), '<br>'.join(f"{e(x['HUD_PUBLISHED_POINTS'] or 'no score printed')} on {e(x['RELEASE_DATE'] or 'no date printed')}" for x in h['inspections'])]
+            if not d.startswith('life_threatening'):
+                cells.append('<br>'.join(f"{e(c['contract_number'])} ({e(c['program_type_name'])}, {e(c['assisted_units_count'])} assisted units), {e(c['tracs_status_name'])}" for c in con)
+                             or "none: not on HUD's Section 8 property file")
+            rows.append((cells, [r['record_id'] for r in byp[p]]))
+        out = ent_table(f, 'Properties', ['Property ID', 'Property, as HUD lists it', "HUD's published scores, newest first"]
+                        + ([] if d.startswith('life_threatening') else ['Rent assistance contracts']), rows)
+        out.append("<p class='note'>In HUD ID order. The date beside each score is HUD's Release Date; some are many years old. A letter is HUD's own: a, no health and safety deficiency; b, none that is "
+                   "life-threatening; c, at least one life-threatening; an asterisk, a smoke detector not working or missing. A score with no letter does not say whether hazards were found.</p>")
+        return out
     if d.startswith('score_30_or_less'):
         byp = collections.defaultdict(list)
         for r in rs:
@@ -947,8 +973,13 @@ if 'T01' in TV and 'T04' in TV:
     short.append(f"{n(TV['T01'])} {STNAME} properties hold a HUD rent assistance contract. HUD's own owner ID names {n(o[0])} owners; "
                  f"{n(o[1])} of them own two or more of these properties, {n(o[2])} in all (T01, T04).")
 if 'T07' in TV and 'T08' in TV:
-    short.append(f"HUD's published inspection file holds {n(TV['T07'])} inspections of {STNAME} multifamily properties, with HUD's score printed as HUD lists it. "
+    short.append(f"HUD's published inspection file{' of April 8, 2026' if HISTL else ''} holds {n(TV['T07'])} inspections of {STNAME} multifamily properties, with HUD's score printed as HUD lists it. "
                  f"{n(TV['T08'])} {'property is' if TV['T08'] == 1 else 'properties are'} at or below 30, where HUD's rule sends a property for enforcement review (T07, T08).")
+if HISTL and 'T101' in TV:
+    _two, _un = TV['T103'], T['T103']['split'].get('not_known_unscored_inspection_between')
+    short.append(f"HUD's newer file, dated December 1, 2026, lists up to three inspections for each of {n(TV['T101'])} {STNAME} multifamily properties. "
+                 + (f"On {n(_two)} of them HUD's published score is under 60 on the two latest inspections; HUD's rule says such a property may be referred for enforcement, and whether HUD referred "
+                    f"{'it' if _two == 1 else 'any of them'} is not in the file" if _two else "On none of them is HUD's published score shown under 60 on the two latest inspections") + ' (T101, T103).')
 if TV.get('T13'):
     short.append("Federal money was obligated on that property's contract after the inspection, and the contract was renewed. HUD's rule lets routine business "
                  "continue during the review: a fact on the record, not a finding of wrongdoing (T13)." if TV['T13'] == 1 else

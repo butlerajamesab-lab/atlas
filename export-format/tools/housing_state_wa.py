@@ -30,6 +30,7 @@ import collections, csv, re, types
 from bundle_core import BuildError, S, markup_text
 import housing_county_wa_king as KC
 import housing_names as HN
+import housing_inspection_history as HIST3
 
 NAME = 'Washington'
 TITLE = 'Housing, Washington: HUD overlay, Seattle and state records, mortgages, federal exclusions and court cases (fourth version)'
@@ -121,6 +122,13 @@ def configure(M):
     globals().update(NOPROP_MORE={**KC.NOPROP_MORE, **KC.NAMES_NOPROP, **NAMES_NOPROP},
                      ENTITIES_NOTE_MORE=KC.ENTITIES_NOTE_MORE + (' Named deed parties (one entity per entry on a sale row) and the name groups are left out too; '
                                                                  'their records are in data/records.json (0.8.0).'))
+    if HIST3.on(M):
+        # 0.12.0: the eighth version adds HUD's file of December 1, 2026 (up to three inspections per property); every record of the seventh is carried
+        TITLE = TITLE.replace('(seventh version)', '(eighth version)')
+        EDITION = 'eighth version'
+        SUPERSEDES = 'wa-housing-2026-12-v7 (seal a704789081346b3e9a14275d5c17126a9a38a9c496cc8b0f518efa5b9cd60a9e)'
+        ANSWER_KEY += ("; v0.10 (atlas 988249f, written before the eighth version) adds HUD's last three multifamily inspections per property, T101 to T106 and findings h1 to h3, and restates "
+                       'the line that said two successive scores can\'t be tested')
     # the builder calls this file's names_records, names_totals, names_findings, names_gaps, names_r01, names_synopsis and names_manifest only when the layer is on
 
 

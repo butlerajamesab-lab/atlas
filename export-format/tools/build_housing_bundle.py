@@ -131,12 +131,16 @@ grid. Every one has an empty default: a build without city inputs writes every d
 builder's version and fingerprint in manifest.json differ. 0.9.0 is kept beside this file under the first eight letters of its sha256.
 0.11.0 (2026-12-23, after Alexander's "Build all seven" of 05:59 UTC; keys US_HOUSING_CITY_CODE_KEY_v0.8.json and national v0.11 committed first): seven more cities, all in
 housing_city_code.py. This file changes only its version and the edition name "sixth" (Ohio, Pennsylvania). 0.10.0 and its module are kept beside this file under the first eight letters of their sha256.
+0.12.0 (2026-12-23, after Alexander's "Build it for every state" of 07:00 UTC; keys US_HOUSING_INSPECTION_HISTORY_KEY_v0.2.json, national v0.12 and Washington v0.10 committed first):
+HUD's file of December 1, 2026, up to three inspections per multifamily property, in housing_inspection_history.py, on in every state and in Washington when the inputs hold both of its
+editions. The April 8, 2026 file, its totals and its findings are unchanged; the lines that said two successive scores can't be compared now say where they can. 0.11.0 is kept beside this file.
 """
 import collections, csv, datetime, gzip, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bundle_core import Bundle, BuildError, S, canon, fmtv, markup_text, norm
 from slice_parts import slice_parts
 import housing_names as NAMES
+import housing_inspection_history as HIST3
 import housing_city_code as CITY
 from python_calamine import CalamineWorkbook
 
@@ -242,9 +246,9 @@ if SUPERSEDES_ARG:
     GenericProfile.SUPERSEDES = SUPERSEDES_ARG
     # the title names the edition, as Washington's does: superseding a -v1 folder makes this the second version
     _vn = re.search(r'-v(\d+) \(seal', SUPERSEDES_ARG)
-    _ord = {1: 'second', 2: 'third', 3: 'fourth', 4: 'fifth', 5: 'sixth'}.get(int(_vn.group(1))) if _vn else None
+    _ord = {1: 'second', 2: 'third', 3: 'fourth', 4: 'fifth', 5: 'sixth', 6: 'seventh'}.get(int(_vn.group(1))) if _vn else None
     if not _ord:
-        raise SystemExit('--supersedes: the folder must end in -v1 to -v5')
+        raise SystemExit('--supersedes: the folder must end in -v1 to -v6')
     GenericProfile.TITLE = GenericProfile.TITLE.replace(' (state and city', f', {_ord} version (state and city', 1)
     assert f'{_ord} version' in GenericProfile.TITLE
     GenericProfile.EDITION += f', {_ord} version'
@@ -255,7 +259,10 @@ if hasattr(PROFILE, 'configure'):
 if PROFILE is GenericProfile and CITY.on(M, st):   # 0.10.0: city code records at HUD addresses
     CITY.attach(GenericProfile, ST, STNAME, M)
 _hook = lambda name, default: getattr(PROFILE, name, default)   # 0.7.0: the optional pieces of a profile, each with an empty default
+H3 = HIST3.Layer(ST, STNAME) if HIST3.on(M) else None   # 0.12.0: HUD's last three inspections per property
 WORDING = _hook('WORDING', {})                                  # 0.7.0: lines a profile restates once county land records are held
+if H3:
+    WORDING = HIST3.wording(WORDING)
 ADDRESS_STREAMS_MORE = tuple(_hook('ADDRESS_STREAMS_MORE', ()))  # 0.7.0: address-match streams keyed by street text + ZIP
 
 # Optional national pieces: each needs a per-state pull; one not pulled yet becomes a gap, never a 0
@@ -274,13 +281,13 @@ if HAS_FJC and 'civil_codebook_1988_forward_10252023.pdf' not in M:
 if HAS_SAM and not HAS_USA:
     raise SystemExit('the exclusion check reads the award records: pull USAspending for the state first')
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.11.0',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.12.0',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
             'held': ['HUD multifamily properties with Section 8 or PRAC contracts, their contracts, owners and management agents',
                      "HUD multifamily and public housing inspections (HUD's published score, one inspection per property or development)",
-                     'HUD LIHTC tax-credit projects'] + (['USAspending award records joined by HUD contract number'] if HAS_USA else [])
+                     'HUD LIHTC tax-credit projects'] + (HIST3.HELD if H3 else []) + (['USAspending award records joined by HUD contract number'] if HAS_USA else [])
                     + PROFILE.HELD + ([f'CFPB mortgage complaints about {STNAME}'] if HAS_CFPB else [])
                     + ([f'HMDA {STNAME} lender lists and action counts (2024, 2025)'] if HAS_HMDA else [])
                     + ([f"SAM.gov's current exclusion list: HUD exclusions with a {STNAME} address {NW('(firms named, individuals counted)', '(firms and individuals named by SAM Number)')} and every award recipient UEI checked"] if HAS_SAM else [])
@@ -327,6 +334,8 @@ if HAS_FJC:
              ('usc3613', 'law/govinfo_usc42_3613.htm', 'usc_section_html', 'govinfo'), ('usc3614', 'law/govinfo_usc42_3614.htm', 'usc_section_html', 'govinfo')]
 if NAMES_ON:   # 0.8.0: the rule document the names layer rests on
     DOCS.append(NAMES.DOC)
+if H3:   # 0.12.0
+    DOCS += HIST3.DOCS
 if sorted(f for _, f, _, _ in DOCS) != sorted(M):
     raise BuildError('documents differ from the inputs manifest: ' + str(sorted(set(M) ^ {f for _, f, _, _ in DOCS})))
 for key, f, dt, party in DOCS:
@@ -473,6 +482,9 @@ for r in ph_rows:
 for s in ('hud_mf_inspection', 'hud_ph_inspection'):
     b.columns_kept[s] = f"every column of HUD's file for {ST} rows; INSPECTION_SCORE is carried as HUD_PUBLISHED_POINTS, the same value renamed because bundle field names never hold score-like words. It is HUD's published score: never used to order, rank or color."
 pts = lambda r: float(r['INSPECTION_SCORE'])
+if H3:   # 0.12.0: the December 1, 2026 file, both editions, beside the April file and never in place of it
+    H3.load(b, {r['property_id'] for r in xlsx(P('MF-Properties-with-Assistance-Sec8-Contracts1.xlsx'))},
+            {k: (int(pts(v[0][0])), v[0][0]['INSPECTION_DATE']) for k, v in mf_insp.items()})
 
 # ── LIHTC ────────────────────────────────────────────────────────────────
 REL_LI = 'HUD LIHTC database (LIHTCPUB.xlsx inside lihtcpub.zip, downloaded 2026-12-20)'
@@ -818,6 +830,9 @@ LQ['HUD OIG 2026-OE-0802'] = b.law_row('HUD OIG 2026-OE-0802', 'oig', 'page 9 (p
 GQ = {'oig_ph': b.quote('oig', 'page 9 (public housing)', 'Of the 128 properties scoring 59, 119 (93.0 percent) received a final NSPIRE score of 59 due to unit-condition threshold deductions.', 'oig_text', oig_t, R_),
       'oig_mf': b.quote('oig', 'page 12 (Multifamily Housing)', 'Of the 228 properties scoring 59, 204 properties (89.5 percent) received a final NSPIRE score of 59 due to unit-condition threshold deductions.', 'oig_text', oig_t, R_),
       'oig_scope': b.quote('oig', 'page 1', 'Our evaluation scope was from March 1, 2025, to February 28, 2026.', 'oig_text', oig_t, R_)}
+if H3:
+    H3.law(LQ, GQ, R_)
+    H3.lq = LQ['77 FR 47708']
 PROFILE.law(C, LQ, GQ, R_)   # the state's statutes (Washington: RCW sections, and the row showing RCW 36.22.179 repealed)
 # 0.6.0: the law of the exclusion check and of fair housing suits, and two passages of the court file's codebook
 if HAS_SAM:
@@ -1114,6 +1129,8 @@ if HAS_SAM or HAS_FJC:
 _hook('totals_after', lambda C, total: None)(C, total)   # 0.7.0: a profile's totals after T30 (Washington: King County, T31 to T42)
 if NAMES_ON:   # 0.8.0: T46 to T48 in every state; a profile puts its own around them (Washington: T43 to T45, T49, T50)
     _hook('names_totals', NAMES.totals)(C, total)
+if H3:   # 0.12.0: T101 to T106
+    H3.totals(total)
 
 # ── findings ─────────────────────────────────────────────────────────────
 F = {}
@@ -1305,6 +1322,11 @@ if exm_rec:
 _hook('findings_after', lambda C, F, LQ, GQ: None)(C, F, LQ, GQ)   # 0.7.0: a profile's findings after f13 (Washington: King County, f14 to f22)
 if NAMES_ON:   # 0.8.0: a profile's name-group findings (Washington: f23, f24); the federal names records make no finding of their own
     _hook('names_findings', lambda C, F, LQ, GQ: None)(C, F, LQ, GQ)
+if H3:   # 0.12.0
+    _h3con = collections.defaultdict(list)
+    for _c in st_cons:
+        _h3con[_c['property_id']].append(con_rec[_c['contract_number']])
+    H3.findings(F, LQ, _h3con)
 
 # ── gaps ─────────────────────────────────────────────────────────────────
 G = {}
@@ -1321,8 +1343,12 @@ if L30:   # 0.4.0: no referral to ask about where no property on the Section 8 f
     gap('dec', 'not_published', 'Whether HUD referred the 30-or-less property to the Departmental Enforcement Center, and the result' if len(L30) == 1 else
         f'Whether HUD referred each of the {len(L30)} properties scored 30 or less to the Departmental Enforcement Center, and the result',
         '24 CFR 5.711(i) makes the referral automatic; the file does not show it', [F1], PROFILE.HUD_REQUEST['dec_where'])
-gap('twosucc', 'source_limit', 'Two successive scores under 60 can\'t be tested: the published file holds one inspection per property',
+gap('twosucc', 'source_limit', "Two successive scores under 60 can't be tested for public housing, or for multifamily inspections older than the last three on HUD's December 1, 2026 file: no file with those inspections is held",
+    '24 CFR 5.711(i) names two successive scores under 60 as a review trigger', ['T10', 'T103'], "HUD User's yearly score files (its site answers a browser, not a scripted download)") if H3 else \
+    gap('twosucc', 'source_limit', 'Two successive scores under 60 can\'t be tested: the published file holds one inspection per property',
     '24 CFR 5.711(i) names two successive scores under 60 as a review trigger', [F1], 'HUD inspection history (not published as a file)')
+if H3:
+    H3.gaps(gap, F, G)
 gap('unitded', 'not_published', 'Unit deductions behind scores of exactly 59 are not published', f'which {STNAME} 59s were lowered by the unit-deduction rule',
     [F['f5']], PROFILE.HUD_REQUEST['unit_where'])
 if HAS_USA:
@@ -1446,7 +1472,7 @@ def r01_exclusions_courts():
 
 
 def r01():
-    _src = (["HUD's Multifamily Section 8 property and contract files and its inspection score files (dated 04/08/2026)", 'the LIHTC database']
+    _src = (["HUD's Multifamily Section 8 property and contract files and its inspection score files (dated 04/08/2026" + ("; its multifamily file of up to three inspections dated December 1, 2026" if H3 else '') + ')', 'the LIHTC database']
             + (['USAspending award records joined by contract number'] if HAS_USA else []) + PROFILE.SOURCES
             + ([('CFPB mortgage complaints and HMDA counts' if HAS_HMDA else 'CFPB mortgage complaints')] if HAS_CFPB else (['HMDA counts'] if HAS_HMDA else [])))
     out = ['# 01. The record', '',
@@ -1459,7 +1485,8 @@ def r01():
             "## HUD's published score: how it is shown", '',
             f"- HUD's published score is carried as HUD lists it, with its protocol and date, in field HUD_PUBLISHED_POINTS. It is never used to order, rank or color rows; tables are in ID order. {DI('mfinsp')} {DI('phinsp')}",
             f"- HUD's rule for the score: \"{qtext[LQ['24 CFR 5.711(i)']]['quote_text']}\" [Q:{S(LQ['24 CFR 5.711(i)'])}] [L:24 CFR 5.711(i)]",
-            f"- The published file holds one inspection per property, so two successive scores can't be compared. [G:{S(G['twosucc'])}]", '',
+            (f"- The file dated 04/08/2026 holds one inspection per property. HUD's multifamily file dated December 1, 2026 holds up to three, in its own section below; for public housing two "
+             f"successive scores can't be compared. [G:{S(G['twosucc'])}]" if H3 else f"- The published file holds one inspection per property, so two successive scores can't be compared. [G:{S(G['twosucc'])}]"), '',
             f"## {ST} multifamily properties with HUD's published score under 60, in property ID order", '',
             f"| Property ID | Name as listed | City | HUD's published score | Protocol | Inspection date | On the Section 8 file | Record ({DI('mfinsp')}) |", '|---|---|---|---|---|---|---|---|']
     for pid in sorted(u60, key=int):
@@ -1510,6 +1537,8 @@ def r01():
         for k in sorted(hm['2025']['recs'], key=int):
             out.append(f"| {k} | {hm['2025']['by_action'][k]:,} | {RI(hm['2025']['recs'][k])} |")
         out += ['', f"- Lenders are listed by LEI in the records (stream hmda_filer); none is ordered by count and no rate is computed. {DI('hmdaf25')} {DI('hmdaf24')}"]
+    if H3:   # 0.12.0
+        out += H3.r01(G, F, DI, RI, S)
     out += r01_exclusions_courts()
     out += _hook('r01_more', lambda C, G, tot: [])(C, G, tot)   # 0.7.0: a profile's own section (Washington: King County land and owners)
     if NAMES_ON:   # 0.8.0: the section People the records name (a profile adds its own lines and tables)
@@ -1740,8 +1769,8 @@ def r00():
             [f"- {n(len(at59))} multifamily {'property' if len(at59) == 1 else 'properties'} and {n(len(ph59))} public housing {'development' if len(ph59) == 1 else 'developments'} "
              f"carry HUD's published score of exactly 59. HUD's Inspector General found that most scores of exactly 59 nationally were lowered to 59 by a rule on unit deductions. "
              f"Which {STNAME} scores were lowered can't be told: unit deductions are not published. {FI('f5')}"]) + [
-            f"- HUD's published files hold one inspection per property, the latest: {n(TV['T07']['value'])} {STNAME} multifamily inspections and {n(TV['T10']['value'])} public housing "
-            f"inspections. What the inspectors found behind each score is not published. {DI('mfinsp')} {DI('phinsp')} {GI('defic')}"]
+            (f"- HUD's published files dated April 8, 2026 hold one inspection per property, the latest: " if H3 else "- HUD's published files hold one inspection per property, the latest: ") + f"{n(TV['T07']['value'])} {STNAME} multifamily inspections and {n(TV['T10']['value'])} public housing "
+            f"inspections. What the inspectors found behind each score is not published. {DI('mfinsp')} {DI('phinsp')} {GI('defic')}"] + (H3.synopsis(F, DI, FI, GI, n, _single) if H3 else [])
     # 0.5.0: the table follows the same rule as the lines above. When the score-59 finding rests on a single record it is admin-only, so its
     # property or development is not listed here either (the v1 slices listed it: found by the national v2 grading, 2026-12-20); a table with
     # no rows is not printed
@@ -1810,7 +1839,7 @@ def r00():
                 f"- Counts only: {n(mv['cfpb_complaints'])} CFPB mortgage complaints about {STNAME}" + (f" and {MX['phrase']}" if MX else '')
                 + f"; HMDA lists {n(mv['hmda_2025_records'])} home loan applications for 2025, {n(mv['hmda_2025_denied'])} of them denied. No rate is computed and no lender is listed by count. {FI('f8')}"]
     out += ['', '## What public files cannot show', '']
-    for gk in [g_ for g_ in ('defic', 'dec', 'unitded') if g_ in G] + SY['gaps'] + [x for x in ('pull_usa', 'pull_cfpb', 'pull_hmda') if x in G] + [x for x in ('exended', 'amounts', 'statecourt') if x in G] + [x for x in ('officers', 'nomatch') if x in G]:
+    for gk in [g_ for g_ in ('defic', 'dec') + (('histref', 'twosucc') if H3 else ()) + ('unitded',) if g_ in G] + SY['gaps'] + [x for x in ('pull_usa', 'pull_cfpb', 'pull_hmda') if x in G] + [x for x in ('exended', 'amounts', 'statecourt') if x in G] + [x for x in ('officers', 'nomatch') if x in G]:
         if gk in G:
             g = [x for x in b.gaps if x['gap_id'] == G[gk]][0]
             out.append(f"- {g['required_item']}. {GI(gk)}")
@@ -1907,7 +1936,7 @@ for r in b.records:
         r['visibility'], r['visibility_reason'] = 'admin', ('address_only' if r['stream'] in ADDRESS_LINK_STREAMS | set(_hook('ADDRESS_LABELED_STREAMS', ())) else 'name_only')
 
 # ── the vectors side by side (0.5.0): sealed data/cross_vector.json ───────
-PROP_STREAMS = {'hud_mf_inspection', 'hud_mf_contract', 'usaspending_transaction', 'hud_owner_participant', 'hud_mgmt_agent_participant', 'usaspending_award',
+PROP_STREAMS = {'hud_mf_inspection', HIST3.STREAM, 'hud_mf_contract', 'usaspending_transaction', 'hud_owner_participant', 'hud_mgmt_agent_participant', 'usaspending_award',
                 'lihtc_hud_address_match', 'hud_court_name_match', 'hud_excluded_name_match'} | set(PROFILE.ADDRESS_STREAMS) | set(ADDRESS_STREAMS_MORE) | set(_hook('PROP_STREAMS_MORE', ()))
 fdef = {f['finding_id']: f for f in b.findings}
 
@@ -2023,6 +2052,7 @@ for pid in sorted(st_pids, key=int):
         cv_cell('inspection', "HUD's published score, with its protocol and inspection date (HUD's figure, never used to order)",
                 '; '.join(f"{cell(pts(r))} ({r['INSPECTION_PROTOCOL']}, {r['INSPECTION_DATE']})" for r, _ in ins), [rid for _, rid in ins],
                 "no row for this property on HUD's multifamily inspection file dated 04/08/2026"),
+        *([H3.cell(pid, cv_cell)] if H3 else []),
         cv_cell('ownership', 'owner participant ID and name, as HUD lists them',
                 (fo['owner_participant_id'] + ' ' + (fo['owner_organization_name'] or fo['owner_individual_full_name'])) if fo else None,
                 [owner_rec[pid]] if fo else [],
@@ -2087,6 +2117,7 @@ res = b.write(OUT, reports, {'state_profile': _prof, **({'supersedes': PROFILE.S
                              'exact_name_rule': NAME_RULE, 'exact_address_rule': ADDR_RULE,
                              **({'court_name_key_rule': COURT_KEY_RULE, 'court_organization_rule': ORG_RULE} if HAS_FJC else {}),
                              **_hook('manifest_more', lambda C: {})(C),   # 0.7.0: a profile's own rules (Washington: the county rules)
+                             **(H3.manifest() if H3 else {}),   # 0.12.0
                              **(_hook('names_manifest', NAMES.manifest_block)(C) if NAMES_ON else {}),   # 0.8.0: the names layer's rules and streams
                              'slice_note': 'Explorer files from export-format/tools/slice_parts.py (shared with every slice): data/slim_index.json (domain housing, '
                                            f'jurisdiction {ST}, facility_entity_ids = the {len(st_pids)} HUD properties), data/spine.json (ownership by HUD owner participant ID; management_agent by HUD agent '
