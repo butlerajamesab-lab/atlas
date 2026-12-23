@@ -3,12 +3,9 @@ Writes CV/city_ties.json (every HUD address tested, how it tied or why not, its 
 import collections,csv,hashlib,json,math,os,re,importlib.util
 CV=os.environ.get('CV_DIR','/tmp/cv'); HERE=os.path.dirname(os.path.abspath(__file__))
 sp=importlib.util.spec_from_file_location('m',os.path.join(HERE,'match.py')); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
-M=json.load(open(CV+'/match.json')); O=json.load(open(CV+'/city_code_recount_v3_output.json')); P=json.load(open(CV+'/raw/lookup_city_coordinates.json')); G=json.load(open(CV+'/raw/hud_geo.json'))
-for r_c,rows in json.load(open(CV+'/raw/lookup_tied_rows.json')).items():
-    if r_c in('nyc','chi','cin'):
-        P[r_c]={}
-        for r in rows:
-            if r.get('la'): P[r_c][r['k']]=(float(r['la']),float(r['lo']))
+M=json.load(open(CV+'/match.json')); O=json.load(open(CV+'/city_code_recount_v3_output.json')); G=json.load(open(CV+'/raw/hud_geo.json'))
+sc=importlib.util.spec_from_file_location('cp',os.path.join(os.path.dirname(os.path.abspath(__file__)),'city_points.py')); cp=importlib.util.module_from_spec(sc); sc.loader.exec_module(cp)
+P=cp.load(CV,m)   # one mean point per city place
 rows=lambda c:list(csv.DictReader(open(f'{CV}/raw/rows_{c}.csv',newline='')))
 # place key and record ID of every line, by the same rule match.py uses
 L=collections.defaultdict(list)   # city -> [(dataset, place key, record id, status, row)]
@@ -24,10 +21,7 @@ for r in m.rd('aus_cases'): L['aus'].append(('6wtj-zbtb','CASES:'+r['address']+'
 for r in m.rd('aus_rop'): L['aus'].append(('cdze-ufp8','ROP:'+r['registered_address'],r['rop_registration_number']+'|'+r['violation_case_number'],'',r))
 for r in rows('cin'): L['cin'].append(('cncm-znd6',r['full_address'],r['number_key'],r['data_status_display'],r))
 nycha=[('im9z-53hg',r['bldg_id'],r['viol_seq_no'],r['issued_in_err'],r) for r in rows('nycha_rows')]
-np=collections.defaultdict(list)
-for _,k,_,_,r in nycha:
-    if r['latitude'] and float(r['latitude']): np[k].append((float(r['latitude']),float(r['longitude'])))
-NP={k:tuple(sum(x)/len(v) for x in zip(*v)) for k,v in np.items()}
+NP=P['nycha']
 dist=lambda h,p:math.hypot((h['lat']-p[0])*111320,(h['lon']-p[1])*111320*math.cos(math.radians(h['lat'])))
 dev=collections.defaultdict(set)
 for c in('nyc','chi','la','sf','bos','phl','aus','cin'):

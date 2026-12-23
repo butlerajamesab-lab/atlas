@@ -9,8 +9,8 @@ run check_complete.py
 run test_match.py
 run match.py
 run coord.py & A=$!; run coord2.py & B=$!; wait $A; wait $B
-run final.py
 run pull_rows.py
+run final.py
 run final_rows.py
-cp "$CV_DIR/city_code_recount_v3_output.json" "$CV_DIR/city_code_recount_v4_output.json"
-run make_city_code_key_v0_4.py "$CV_DIR" "$CV_DIR"
+echo "Compare $CV_DIR/city_code_rows_recount.json with US_HOUSING_CITY_CODE_KEY_v0.5.json, then run the second recount:"
+python3 -I "$S/second_recount.py" "$CV_DIR/raw" "$S/US_HOUSING_CITY_CODE_KEY_v0.5.json" "$CV_DIR/second_recount_output.json"
