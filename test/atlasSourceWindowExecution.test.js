@@ -390,3 +390,35 @@ test('CourtListener batches: a partial receipt in a later batch is returned, not
   assert.equal(store.row.next_url, more(2)); // cursor kept after the first batch
   assert.equal(posts, 2);
 });
+
+test('Resumable CourtListener: a 429 asking for a long wait stops the run instead of sleeping on it', async () => {
+  const store = memoryStore();
+  const slept = []; let posted = null; let calls = 0;
+  const result = await runResumableCourtListener({
+    token: 'fixture-token', resumeStore: store, pagesPerHour: 40, pauseMs: 0, sleep: async (ms) => { slept.push(ms); },
+    now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { calls += 1; if (calls === 1) return page(1, more(1));
+      throw new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Rate limit exceeded: 5000/day. Expected available in 41000 seconds.'); },
+    postSignals: async (p) => { posted = p; return { accepted: true, status: 'completed', ingested_count: p.signals.length }; },
+  });
+  assert.deepEqual(slept, []);
+  assert.equal(calls, 2);
+  assert.equal(posted.signals.length, 1); // the page read before the limit is stored
+  assert.equal(store.row.next_url, more(1));
+  assert.equal(result.resume_position.stopped_by, 'hourly_cap');
+  assert.equal(store.row.requests_this_hour, 40);
+});
+
+test('Resumable CourtListener: a per-minute 429 still waits and retries once', async () => {
+  const store = memoryStore();
+  const slept = []; let calls = 0;
+  await runResumableCourtListener({
+    token: 'fixture-token', resumeStore: store, pagesPerHour: 2, pauseMs: 0, sleep: async (ms) => { slept.push(ms); },
+    now: new Date('2026-12-23T07:00:00Z'),
+    fetchPage: async () => { calls += 1; if (calls === 1) throw new Error('courtlistener_request_failed endpoint=opinions status=429 detail=Request was throttled. Rate limit exceeded: 5/min. Expected available in 55 seconds.');
+      return page(calls, more(calls)); },
+    postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }),
+  });
+  assert.deepEqual(slept, [57000]);
+  assert.equal(store.row.pages_read, 2);
+});
