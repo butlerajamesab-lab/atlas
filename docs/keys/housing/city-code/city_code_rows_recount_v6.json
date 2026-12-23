@@ -1,0 +1,516 @@
+{
+ "counts": {
+  "aus|assisted": {
+   "address_only": {
+    "by_kind": {
+     "complaint case": 11
+    },
+    "records": 11,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 3,
+    "owners_unit": "HUD properties",
+    "with_a_record": 52,
+    "with_a_violation": 4
+   },
+   "two_detail": {
+    "by_kind": {
+     "complaint case": 882,
+     "repeat offender violation case": 122
+    },
+    "records": 1004,
+    "violations": 122
+   },
+   "units_address_only": 3,
+   "units_two_details": 52
+  },
+  "aus|public housing": {
+   "address_only": {
+    "by_kind": {},
+    "records": 0,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 0,
+    "owners_unit": "public housing developments",
+    "with_a_record": 0,
+    "with_a_violation": 0
+   },
+   "two_detail": {
+    "by_kind": {},
+    "records": 0,
+    "violations": 0
+   },
+   "units_address_only": 0,
+   "units_two_details": 0
+  },
+  "bos|assisted": {
+   "address_only": {
+    "by_kind": {
+     "violation": 2
+    },
+    "records": 2,
+    "violations": 2
+   },
+   "places_of": {
+    "address_only": 3,
+    "owners_unit": "HUD properties",
+    "with_a_record": 30,
+    "with_a_violation": 30
+   },
+   "two_detail": {
+    "by_kind": {
+     "violation": 46
+    },
+    "records": 46,
+    "violations": 46
+   },
+   "units_address_only": 3,
+   "units_two_details": 30
+  },
+  "bos|public housing": {
+   "address_only": {
+    "by_kind": {
+     "violation": 1
+    },
+    "records": 1,
+    "violations": 1
+   },
+   "places_of": {
+    "address_only": 1,
+    "owners_unit": "public housing developments",
+    "with_a_record": 7,
+    "with_a_violation": 7
+   },
+   "two_detail": {
+    "by_kind": {
+     "violation": 7
+    },
+    "records": 7,
+    "violations": 7
+   },
+   "units_address_only": 1,
+   "units_two_details": 8
+  },
+  "chi|assisted": {
+   "address_only": {
+    "by_kind": {
+     "violation": 40
+    },
+    "open_violations": 14,
+    "records": 40,
+    "violations": 40
+   },
+   "places_of": {
+    "address_only": 1,
+    "owners_unit": "HUD properties",
+    "with_a_record": 271,
+    "with_a_violation": 271,
+    "with_an_open_violation": 251
+   },
+   "two_detail": {
+    "by_kind": {
+     "inspection where the inspector could not get in": 64,
+     "violation": 12259
+    },
+    "open_violations": 4797,
+    "records": 12323,
+    "violations": 12259
+   },
+   "units_address_only": 1,
+   "units_two_details": 271
+  },
+  "chi|public housing": {
+   "address_only": {
+    "by_kind": {
+     "violation": 104
+    },
+    "open_violations": 53,
+    "records": 104,
+    "violations": 104
+   },
+   "places_of": {
+    "address_only": 5,
+    "owners_unit": "public housing developments",
+    "with_a_record": 97,
+    "with_a_violation": 97,
+    "with_an_open_violation": 94
+   },
+   "two_detail": {
+    "by_kind": {
+     "inspection where the inspector could not get in": 9,
+     "violation": 8638
+    },
+    "open_violations": 4768,
+    "records": 8647,
+    "violations": 8638
+   },
+   "units_address_only": 8,
+   "units_two_details": 819
+  },
+  "cin|assisted": {
+   "address_only": {
+    "by_kind": {},
+    "records": 0,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 0,
+    "owners_unit": "HUD properties",
+    "with_a_record": 61,
+    "with_a_violation": 0
+   },
+   "two_detail": {
+    "by_kind": {
+     "case the city calls a duplicate": 91,
+     "case the city closed with no violation": 190,
+     "case the city voided": 17,
+     "code enforcement case": 1495
+    },
+    "records": 1793,
+    "violations": 0
+   },
+   "units_address_only": 0,
+   "units_two_details": 61
+  },
+  "cin|public housing": {
+   "address_only": {
+    "by_kind": {
+     "case the city closed with no violation": 1,
+     "code enforcement case": 4
+    },
+    "records": 5,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 3,
+    "owners_unit": "public housing developments",
+    "with_a_record": 21,
+    "with_a_violation": 0
+   },
+   "two_detail": {
+    "by_kind": {
+     "case the city calls a duplicate": 101,
+     "case the city closed with no violation": 412,
+     "case the city voided": 30,
+     "code enforcement case": 1228
+    },
+    "records": 1771,
+    "violations": 0
+   },
+   "units_address_only": 3,
+   "units_two_details": 314
+  },
+  "la|assisted": {
+   "address_only": {
+    "by_kind": {
+     "building and safety case": 302,
+     "violation type listed on a housing department case": 186
+    },
+    "records": 488,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 167,
+    "owners_unit": "HUD properties",
+    "with_a_record": 0,
+    "with_a_violation": 0
+   },
+   "two_detail": {
+    "by_kind": {},
+    "records": 0,
+    "violations": 0
+   },
+   "units_address_only": 167,
+   "units_two_details": 0
+  },
+  "la|public housing": {
+   "address_only": {
+    "by_kind": {
+     "building and safety case": 418,
+     "violation type listed on a housing department case": 8
+    },
+    "records": 426,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 13,
+    "owners_unit": "public housing developments",
+    "with_a_record": 0,
+    "with_a_violation": 0
+   },
+   "two_detail": {
+    "by_kind": {},
+    "records": 0,
+    "violations": 0
+   },
+   "units_address_only": 240,
+   "units_two_details": 0
+  },
+  "nyc|assisted": {
+   "address_only": {
+    "by_kind": {
+     "violation": 667
+    },
+    "open_by_class": {
+     "A": 13,
+     "B": 32,
+     "C": 29
+    },
+    "open_violations": 74,
+    "records": 667,
+    "violations": 667,
+    "violations_by_class": {
+     "A": 148,
+     "B": 326,
+     "C": 185,
+     "I": 8
+    }
+   },
+   "places_of": {
+    "address_only": 4,
+    "owners_unit": "HUD properties",
+    "with_a_record": 482,
+    "with_a_violation": 482,
+    "with_an_open_class_C": 336,
+    "with_an_open_violation": 411
+   },
+   "two_detail": {
+    "by_kind": {
+     "violation": 104805
+    },
+    "open_by_class": {
+     "A": 2153,
+     "B": 6470,
+     "C": 4090,
+     "I": 139
+    },
+    "open_violations": 12852,
+    "records": 104805,
+    "violations": 104805,
+    "violations_by_class": {
+     "A": 22273,
+     "B": 55757,
+     "C": 25897,
+     "I": 878
+    }
+   },
+   "units_address_only": 4,
+   "units_two_details": 482
+  },
+  "nyc|public housing": {
+   "address_only": {
+    "by_kind": {
+     "violation": 16
+    },
+    "open_by_class": {
+     "A": 3,
+     "B": 8,
+     "C": 4
+    },
+    "open_violations": 15,
+    "records": 16,
+    "violations": 16,
+    "violations_by_class": {
+     "A": 3,
+     "B": 8,
+     "C": 4,
+     "I": 1
+    }
+   },
+   "nycha_file": {
+    "address_only": {
+     "by_kind": {
+      "violation": 55
+     },
+     "open_by_class": {},
+     "records": 55,
+     "violations": 55,
+     "violations_by_class": {
+      "A": 5,
+      "B": 37,
+      "C": 13
+     }
+    },
+    "places_of": {
+     "owners_unit": "public housing developments",
+     "with_a_record": 103,
+     "with_a_record_in_either_file": 118
+    },
+    "two_detail": {
+     "by_kind": {
+      "violation": 5766,
+      "violation the city marks as issued in error": 131
+     },
+     "open_by_class": {},
+     "records": 5897,
+     "violations": 5766,
+     "violations_by_class": {
+      "A": 1278,
+      "B": 3566,
+      "C": 922
+     }
+    },
+    "units_address_only": 6,
+    "units_two_details": 434
+   },
+   "places_of": {
+    "address_only": 4,
+    "owners_unit": "public housing developments",
+    "with_a_record": 105,
+    "with_a_violation": 105,
+    "with_an_open_class_C": 43,
+    "with_an_open_violation": 96
+   },
+   "two_detail": {
+    "by_kind": {
+     "violation": 3433
+    },
+    "open_by_class": {
+     "A": 594,
+     "B": 1317,
+     "C": 285,
+     "I": 11
+    },
+    "open_violations": 2207,
+    "records": 3433,
+    "violations": 3433,
+    "violations_by_class": {
+     "A": 781,
+     "B": 1701,
+     "C": 543,
+     "I": 408
+    }
+   },
+   "units_address_only": 4,
+   "units_two_details": 498
+  },
+  "phl|assisted": {
+   "address_only": {
+    "by_kind": {
+     "violation": 33
+    },
+    "open_violations": 5,
+    "records": 33,
+    "violations": 33
+   },
+   "places_of": {
+    "address_only": 2,
+    "owners_unit": "HUD properties",
+    "with_a_record": 134,
+    "with_a_violation": 134,
+    "with_an_open_violation": 34
+   },
+   "two_detail": {
+    "by_kind": {
+     "violation": 2883,
+     "violation with the city status ERROR": 28
+    },
+    "open_violations": 122,
+    "records": 2911,
+    "violations": 2883
+   },
+   "units_address_only": 2,
+   "units_two_details": 134
+  },
+  "phl|public housing": {
+   "address_only": {
+    "by_kind": {
+     "violation": 50,
+     "violation with the city status ERROR": 1
+    },
+    "open_violations": 4,
+    "records": 51,
+    "violations": 50
+   },
+   "places_of": {
+    "address_only": 1,
+    "owners_unit": "public housing developments",
+    "with_a_record": 66,
+    "with_a_violation": 66,
+    "with_an_open_violation": 34
+   },
+   "two_detail": {
+    "by_kind": {
+     "violation": 4205,
+     "violation with the city status ERROR": 44
+    },
+    "open_violations": 468,
+    "records": 4249,
+    "violations": 4205
+   },
+   "units_address_only": 1,
+   "units_two_details": 842
+  },
+  "sf|assisted": {
+   "address_only": {
+    "by_kind": {},
+    "open_violations": 0,
+    "records": 0,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 0,
+    "owners_unit": "HUD properties",
+    "with_a_record": 89,
+    "with_a_violation": 89,
+    "with_an_open_violation": 17
+   },
+   "two_detail": {
+    "by_kind": {
+     "item in a notice of violation": 1218
+    },
+    "open_violations": 95,
+    "records": 1218,
+    "violations": 1218
+   },
+   "units_address_only": 0,
+   "units_two_details": 89
+  },
+  "sf|public housing": {
+   "address_only": {
+    "by_kind": {},
+    "open_violations": 0,
+    "records": 0,
+    "violations": 0
+   },
+   "places_of": {
+    "address_only": 0,
+    "owners_unit": "public housing developments",
+    "with_a_record": 2,
+    "with_a_violation": 2,
+    "with_an_open_violation": 1
+   },
+   "two_detail": {
+    "by_kind": {
+     "item in a notice of violation": 118
+    },
+    "open_violations": 19,
+    "records": 118,
+    "violations": 118
+   },
+   "units_address_only": 0,
+   "units_two_details": 13
+  }
+ },
+ "inputs": {
+  "aus_cases.csv": "dfc92d1aeb0144980683ed3b9f55fee813ad00bfb1242b5d8fb72d55fc643192",
+  "aus_rop.csv": "5ec1fb5a43449a84ab49c7f3b56337724299078f7fcdfe2410e911a97729a2f5",
+  "hud_geo.json": "b0a1ea366b568cae3f04148c7d6daaaba45d63e6bdd718634ab768fbf1a74cd9",
+  "la_closed.csv": "8c7cb479f1c39d12d92130d56d55e738e4d2c47e62ceb51ae8a0c132f2edd229",
+  "la_lahd.csv": "5a8479fea00704ef3ceff0825ca92643b4e00e0384819720babb39d2c6748e7d",
+  "la_open.csv": "04f5713f1278dd14768ece6825353a1b7344286eff19789a4826aa7ae370d0ce",
+  "rows_aus_more.csv": "81c233c39611ae5aca58be3d58317782d861bfdaeeab8f64126d78d3f5115982",
+  "rows_aus_rop_more.csv": "d08f28b79cf08abbfc77d729fc52a9063c1877cf8174ae6e607c620f20d3820c",
+  "rows_bos.csv": "1a2dd73c9826e80dc3997e87d57fe6356246f0b9947e537a0feaa65a81841591",
+  "rows_chi.csv": "871275f406bc67bc2010d67924de081f18f4843ea62d060ea5b6261c37afbb7e",
+  "rows_cin.csv": "ebbb1633e2cbc5bd68e49d7826e853460e2f7e7b84f9fb3e0b8f3b85761aa810",
+  "rows_nyc.csv": "4b43bcb58e1b1b9840c9c3b4c313aaf19be69935bf901ed3b8fa25032b10e9d1",
+  "rows_nycha_rows.csv": "e140d912159aeb9e518632f300144d0262cbfa16509152c594fce91573162be6",
+  "rows_phl.csv": "bfe6da1608f6ef1c1b1631a093d23ce7cfee253b123cb97432a58f9ccd18b22d",
+  "rows_sf.csv": "b97f7992326fca89a0e9dece6939bf614250344556a2a5fd9ff175bd0d794481"
+ },
+ "pulled": "2026-12-23",
+ "ties_sha256": "a0cb66540e3e71325668ef8b62d1a224391796e2d46d378d24220b7402097908"
+}

@@ -557,3 +557,24 @@ Washington case. The v4 slices and the fifth roll-up built with it were never pl
 - Washington v7, the 51 v4 slices and roll-up v5 are in the bucket and the registry, all current (registry files 36 and 37).
 - Name check 9 was also run with the exports lane's private list, a single given name. 45 slices and the roll-up have no match. In MO, OR, RI, TX, PA and SC every match is a street, a place or a person on HUD's exclusion list (`names/name-check/`). For those six the shared checker still prints FAIL with that list; the script explains each match and is not a check 9 PASS.
 - In Washington v7, 62 rows share that given name: 47 King County deed parties, 11 Seattle rental contacts and 4 name groups. No list held by either lane can tell identity from a given name. Alexander's answer, 2026-12-22: "I want to make sure that names are named if the document names it." The rows stay as the records print them, and v7 was released exactly as built.
+
+### City code records in seven states (2026-12-23): city key v0.7, national key v0.10, builder 0.10.0, v5 slices and roll-up v6
+
+- **Go.** Alexander saw key v0.3 and its counts, chose "Public, with a label" on 2026-12-22 and said "Go." on 2026-12-23 (03:47 UTC).
+- **Order.** City keys v0.4 to v0.6 were committed before any builder code, and national key v0.10 before the final builds. A second recount,
+  written apart from the first, agrees on all 221 comparisons. City files change daily, so the raw pull is kept in project files
+  (`housing-lane/city-code-2026-12-23/raw/`).
+- **What it adds.** City code records of New York City, Chicago, Los Angeles, San Francisco, Boston, Philadelphia, Austin and Cincinnati, set beside
+  HUD's addresses. Address and map location both matching (within 250 metres) is public with the label "address and map location match, not an
+  official ID". Address alone is admin only. The other 44 slices and Washington v7 are not rebuilt.
+- **Numbers.** 1,119 of 2,031 HUD-assisted properties, and 2,778 of 9,367 public housing addresses, have a city record on both details. The 2,501
+  told to Alexander on 2026-12-22 counted each city's main file only (2,494 after the later corrections); New York's separate public housing file adds the rest.
+- **Not known, never 0.** Cincinnati's and Los Angeles's files do not say which records are violations. Los Angeles prints no map point, so no match
+  there can be checked. The city key prints 0 in those places; the national key and the bundles say "not known".
+- **Corrected after the first full pass.** Those zeros; the phrase "largest cities", which was not true of the eight; and one Los Angeles reason count
+  that key v0.6 had copied from an older recount (v0.7, found when the grader compared the California bundle with the key).
+- **Proof.** Everything outside the city layer equals the v4 slices (`city-code/split_city_layer.py`) and still passes the national grader. The city
+  layer passes 22 of 22 items in every state, and 66 of 66 altered copies were caught. Roll-up v6: 88 of 88 items, 58 of 58 altered copies.
+- **Limits.** Cincinnati's own file fell from 774,879 rows to 627,696 on 2026-12-22, and the current file is the one used. HUD gives one address for a
+  property that can have many buildings, so the counts are a floor, and an address without a record is not shown to be free of violations.
+- **Undo.** Mark the v4 slices and roll-up v5 current again (registry undo file 40). They stay sealed in the bucket.

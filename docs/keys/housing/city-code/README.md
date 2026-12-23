@@ -1,6 +1,9 @@
-# City code violations at HUD-assisted housing: answer key v0.3 (draft)
+# City code violations at HUD-assisted housing: answer key v0.7 (draft)
 
-Key first. No builder code exists for this layer, and none is written until Alexander has seen the key.
+Key first. Alexander saw v0.3 on 2026-12-22 and said "Go." on 2026-12-23 (03:47 UTC). v0.4 to v0.6 were committed before any builder code; v0.7 corrects one Los Angeles reason count that v0.6 copied from the older recount.
+
+- Current: `US_HOUSING_CITY_CODE_KEY_v0.7.json`, `city_code_rows_recount_v6.json`, `city_code_recount_v6_output.json`, and `second_recount.py`, written apart from the first.
+- The builder's layer is `export-format/tools/housing_city_code.py`; `grade_city_layer.py` grades a bundle, `split_city_layer.py` proves everything outside the layer is unchanged, `tamper_city_layer.py` runs the altered copies.
 
 - `US_HOUSING_CITY_CODE_KEY_v0.3.json`: what the layer must show, must not show, and the numbers it must reproduce.
 - `city_code_recount_v3_output.json`: the raw recount behind every number, with the sha256 of each raw file.
@@ -11,4 +14,4 @@ Key first. No builder code exists for this layer, and none is written until Alex
 
 No city file prints a HUD property number, so every tie rests on the address, and where the city prints coordinates, on the map location too. None is an official ID match.
 
-Undo: remove this folder. Nothing else reads it.
+Undo: the national key v0.10 and the fifth-version slices read this folder; go back to national key v0.9 and the fourth versions before removing it.

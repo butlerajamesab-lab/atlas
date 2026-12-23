@@ -147,7 +147,8 @@ if 'sums_over_members_v0_8' in RB:   # key v0.8 on: the members name system-side
             own = {x['doc_id'] for x in json.load(open(os.path.join(bdir, 'data', 'documents.json'), encoding='utf-8')) if x.get('doc_type') == 'lane_input_manifest'}
             return {**t, 'doc_ids': ['lane_input_manifest' if i in own else i for i in t.get('doc_ids', [])]} if t else t
         _ch = [i for i in sorted(_pm) if _roles(opt['--prev'], _pm[i]) != _roles(sys.argv[2], T.get(i))]
-        item('R_CARRY_V08', sorted(_pm) == [f'U{i:02d}' for i in range(1, 12)] and not _ch and sorted(set(T) - set(_pm)) == ['U12', 'U13'],
+        _np, _add = (13, ['U14', 'U15']) if 'city_code_v0_10' in RB else (11, ['U12', 'U13'])   # key v0.10: the superseded roll-up is the fifth, with U01 to U13
+        item('R_CARRY_V08', sorted(_pm) == [f'U{i:02d}' for i in range(1, _np + 1)] and not _ch and sorted(set(T) - set(_pm)) == _add,
              f"totals of the superseded roll-up {sorted(_pm)[0]} to {sorted(_pm)[-1]}; changed here: {_ch}; added here: {sorted(set(T) - set(_pm))}")
 # checks block
 p = T.get('U02', {}).get('value') or [None, None, None]
@@ -211,6 +212,22 @@ if 'must_not_say_v0_7' in RB:   # key v0.7 on
              if (re.search(r'county parcels', l, re.I) and not re.search(r'one county only|\bnot\b|\bno\b', l, re.I))
              or (re.search(r'business registr|manufactured-home (community )?registr|eviction filings', l, re.I) and not re.search(r'no state|\bnot\b|\bno\b', l, re.I))]
     item('R_NO_STATEWIDE_CLAIM_V07', not _over, f'{len(_lines)} sentences of the reports and gap texts read; sentences that name those records without saying one county only, no state or not: {_over[:3]}')
+if 'city_code_v0_10' in RB:   # key v0.10: the city code layer of seven members, city by city and never added up
+    _c = RB['city_code_v0_10']
+    for u in ('U14', 'U15'):
+        eq('R_CITY_' + u, [g(u), g(u, f='by_city'), list(g(u, f='by_city') or {})], [_c[u]['value'], _c[u]['by_city'], sorted(_c[u]['by_city'])])
+    _g10 = [x['required_item'] for x in data['gaps']]
+    item('R_CITY_GAPS', all(any(w in x for x in _g10) for w in _c['gaps_must_name']), f"{len(_c['gaps_must_name'])} city gaps named")
+    _m10 = [w for w in _c['synopsis_must_contain'] if w not in syn] + [c for c, x in _c['U14']['by_city'].items() if (f"- {c}: {x['looked_up']:,} HUD-assisted addresses were looked up; how many have a city record is not known" if x['with_a_city_record'] == 'not known' else
+             f"- {c}: {x['with_a_city_record']:,} of {x['looked_up']:,} ") not in syn]
+    item('R_CITY_SYN', not _m10, f'synopsis phrases and city lines missing: {_m10}')
+    _a10 = '\n'.join(rep.values()) + json.dumps(man, ensure_ascii=False) + json.dumps(data, ensure_ascii=False)
+    item('R_CITY_NOT_SAID', not [w for w in _c['must_not_say'] if w in _a10], f"wordings the key retires: {[w[:60] for w in _c['must_not_say'] if w in _a10]}")
+    _sum = [sum(x[k] for x in _c[u]['by_city'].values() if isinstance(x.get(k), int)) for u in ('U14', 'U15') for k in ('city_records', 'rows_the_city_calls_a_violation', 'still_open')]
+    item('R_CITY_NOT_ADDED', not [v for v in _sum if v and re.search(r'(?<![\d,])(' + str(v) + '|' + f'{v:,}' + r')(?![\d,])', _a10)], 'no count of city records, violations or open violations added up over cities')
+    item('R_CITY_WORDS', not re.search(r'\b(clean|cleared|worst|ranked first)\b', '\n'.join(rep.values()), re.I), 'never clean, cleared or worst')
+    _lay = {x['jurisdiction'] for x in man['pins'] if x['jurisdiction'] != 'WA' and json.load(open(os.path.join(PATTERN.replace('{st}', x['jurisdiction'].lower()), 'manifest.json'), encoding='utf-8')).get('city_code_layer')}
+    item('R_CITY_MEMBERS', sorted(_lay) == K['city_code_v0_10']['states'], f'members that hold a city layer: {sorted(_lay)}')
 item('R_NX18', '13,402' not in alltext and 'boosted' not in alltext.lower(), "never '13,402'; never scores 'boosted'")
 if 'checks_v0_9' in RB:   # key v0.9: participant ID 0 is "none listed"; the roll-up counts no owner or agent by ID, and no member still counts ID 0
     _id0 = [l[:160] for l in alltext.splitlines() if re.search(r'participant IDs? "?0"?(?!\d)|hud_(owner|mgmt_agent):0(?!\d)', l, re.I)]

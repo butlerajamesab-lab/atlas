@@ -251,3 +251,12 @@ Three new rows: `wa-housing-2026-12-v7` (32 files, 293,446,205 bytes) and `us-ho
 - The names question is settled. Alexander, 2026-12-22: "I want to make sure that names are named if the document names it." Washington v7 was released exactly as built.
 - Undo: `UNDO-37-housing-names-washington-rows.sql`, saved before the write. It deletes nothing.
 - Made by `make_registry_sql_housing_names.py --only washington`.
+
+## File 40: housing, city code records in seven states and roll-up v6 (2026-12-23)
+
+Adds `ca`, `il`, `ma`, `ny`, `oh`, `pa` and `tx-housing-federal-2026-12-v5` and `us-housing-federal-2026-12-v6` as current; the seven v4 slices and roll-up v5 are now superseded.
+
+- Before: 216 housing rows, 53 current, fingerprint `9b0df5f8a2331121f44df6864977422b`. After: 224 rows, 53 current, `e32311013aa1bbae79ac1991dade3ce3`, equal to the dry run and read back in a separate call. The live file raises if any other row of the table changes.
+- The bucket was read first: the archive thread's read-back at 05:23 UTC (94 files, all sha256 equal), and this lane's own check of every name and size in storage.objects.
+- Undo: `UNDO-40-housing-city-code-rows.sql`, saved before the write. It removes the eight new rows and marks the eight earlier ones current; the sealed files stay in the bucket.
+- Made by `make_registry_sql_40_housing_city_code.py`.

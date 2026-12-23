@@ -124,12 +124,18 @@ count, finding row, overlap or explorer row; the property's own record keeps the
 T04 and T05 carry properties_none_listed. A 0 beside a name, type, address or phone stops the build. Two additions the Prism lane asked for:
 the compact explorer files (data/explorer_index.json.gz, data/records_spine.json.gz, the same cut the elder-care slices ship), and
 visibility_reason address_only on links made by address text (explorer link key, item V09). 0.8.1 is kept as build_housing_bundle_e8085a3b.py.
+0.10.0 (2026-12-23, after Alexander's "Go." of 03:47 UTC; key US_HOUSING_CITY_CODE_KEY_v0.6.json committed first, v0.7 corrects one reason count): city code records at HUD addresses,
+in housing_city_code.py, for a state whose inputs hold city_ties_<st>.json. This builder gains only the places that module adds to: a spine of its own,
+the wording of when files were read, more streams for the property grid, more vectors, and a finding on public housing alone kept out of the property
+grid. Every one has an empty default: a build without city inputs writes every data file and report byte for byte as 0.9.0 wrote them, and only this
+builder's version and fingerprint in manifest.json differ. 0.9.0 is kept beside this file under the first eight letters of its sha256.
 """
 import collections, csv, datetime, gzip, hashlib, html, importlib, io, json, os, re, subprocess, sys, types, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bundle_core import Bundle, BuildError, S, canon, fmtv, markup_text, norm
 from slice_parts import slice_parts
 import housing_names as NAMES
+import housing_city_code as CITY
 from python_calamine import CalamineWorkbook
 
 csv.field_size_limit(1 << 30)
@@ -244,6 +250,8 @@ plural = lambda n, one, many: one if n == 1 else many
 # 0.7.0: a profile may switch its edition on what the inputs hold (Washington: King County's land records, from the fifth version)
 if hasattr(PROFILE, 'configure'):
     PROFILE.configure(M)
+if PROFILE is GenericProfile and CITY.on(M, st):   # 0.10.0: city code records at HUD addresses
+    CITY.attach(GenericProfile, ST, STNAME, M)
 _hook = lambda name, default: getattr(PROFILE, name, default)   # 0.7.0: the optional pieces of a profile, each with an empty default
 WORDING = _hook('WORDING', {})                                  # 0.7.0: lines a profile restates once county land records are held
 ADDRESS_STREAMS_MORE = tuple(_hook('ADDRESS_STREAMS_MORE', ()))  # 0.7.0: address-match streams keyed by street text + ZIP
@@ -264,7 +272,7 @@ if HAS_FJC and 'civil_codebook_1988_forward_10252023.pdf' not in M:
 if HAS_SAM and not HAS_USA:
     raise SystemExit('the exclusion check reads the award records: pull USAspending for the state first')
 
-b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.9.0',
+b = Bundle(PROFILE.TITLE, os.path.abspath(__file__), 'export.bundle_builder.housing', '0.10.0',
            {'state': ST, 'domain': 'housing',
             'decided': "Alexander, 2026-12-20 00:15 UTC: housing is one extraction system on Luminari's export and investigative side; "
                        "the spine is land and owners; HUD Section 8, public housing and tax credits are Overlay 1",
@@ -512,7 +520,7 @@ for hf in HIST:
 if HIST:
     b.columns_kept['usaspending_transaction'] = 'award_id, action_date, federal_action_obligation, action_type_description, with the HUD contract number and property ID the award ID begins with, and row_in_file (the transaction\'s place in the API response, because the API returns no transaction ID and three transactions on one award are alike in every other field)'
 
-C.b, C.keep, C.rows_csv = b, keep, rows_csv
+C.b, C.keep, C.rows_csv, C.S = b, keep, rows_csv, S
 C.M, C.st_props, C.li_rows, C.name_key, C.NAME_RULE, C.DI, C.RI, C.plural = M, st_props, li_rows, name_key, NAME_RULE, DI, RI, plural   # 0.7.0
 PROFILE.load(C)   # the state's own records (Washington: Seattle registrations and code records, Attorney General complaints)
 
@@ -1440,7 +1448,7 @@ def r01():
             + (['USAspending award records joined by contract number'] if HAS_USA else []) + PROFILE.SOURCES
             + ([('CFPB mortgage complaints and HMDA counts' if HAS_HMDA else 'CFPB mortgage complaints')] if HAS_CFPB else (['HMDA counts'] if HAS_HMDA else [])))
     out = ['# 01. The record', '',
-           f"_Housing in {STNAME}, {PROFILE.EDITION}. " + ', '.join(_src) + ", all read 2026-12-20. Each count names its rule and its source; values stand side by side and carry no comparison._", '',
+           f"_Housing in {STNAME}, {PROFILE.EDITION}. " + ', '.join(_src) + ", " + WORDING.get('read_line', 'all read 2026-12-20') + ". Each count names its rule and its source; values stand side by side and carry no comparison._", '',
            '## Totals', '']
     out += [tline(t) for t in b.totals]
     _spine, _areas = PROFILE.r01_areas(C, G, DI)
@@ -1865,14 +1873,20 @@ def address_links(r):
 roster = sorted(PE(p) for p in st_pids)
 pops = {'management_agent': {'population_total': len(roster), 'population_unit': 'properties (HUD property_id) on the Section 8 property file (T01)'},
         'shared_address': {'population_total': len(roster), 'population_unit': 'properties (HUD property_id) on the Section 8 property file (T01)'}}
+_xsp, _xlab = _hook('spines_more', lambda C: ([], ''))(C)   # 0.10.0: a spine whose rows rest on two details, not on an official ID
+for _x in _xsp:
+    pops[_x['spine_id']] = {'population_total': len(roster), 'population_unit': 'properties (HUD property_id) on the Section 8 property file (T01)'}
 slim_ents = [e for e in b.entities.values() if not e['entity_id'].startswith(('cfpb_complaint:', 'fjc_443_record:', 'court_party_org_name:') + PROFILE.SLIM_EXCLUDE)]
 parts = slice_parts(b.name, len(roster), 'properties (HUD property_id) on the Section 8 property file (T01)', b.records, b.findings, b.quotes, slim_ents, [],
                     name_only=name_only, owner_links=owner_links, populations=pops, domain='housing', jurisdiction=ST,
-                    extra_spines=[{'spine_id': 'management_agent', 'links': agent_links}, {'spine_id': 'shared_address', 'links': address_links}],
+                    extra_spines=[{'spine_id': 'management_agent', 'links': agent_links}, {'spine_id': 'shared_address', 'links': address_links}] + _xsp,
                     extra_index={'facility_entity_ids': roster, 'totals': [{'id': t['id'], 'value': t['value']} for t in b.totals],
                                  'entities_note': 'Complaint, registration and code-record entities (one per row) are left out of this list to keep it small; their records are in data/records.json.'
                                                   + (' So are court case records and court party names (0.6.0).' if HAS_FJC else '')
                                                   + _hook('ENTITIES_NOTE_MORE', '')})
+for _x in _xsp:   # slice_parts counts every public row as an official ID row; these are not
+    _sp = parts['data/slim_index.json']['spines'][_x['spine_id']]
+    _sp.update({'official_id_rows': 0, 'two_detail_rows': _sp['rows'], 'label_text': _xlab})
 # A finding labeled shared_detail_not_identity rests on address text alone: admin, reason name_only (Alexander's rule of 2026-12-19 09:21 UTC)
 for f in b.findings:
     if f.get('label') == NAMEONLY:
@@ -1888,11 +1902,11 @@ parts['data/slim_index.json']['visibility']['findings'] = _c(b.findings)
 # shared-detail records are admin wherever they are listed (their spine rows are admin through name_only)
 for r in b.records:
     if r.get('label') == NAMEONLY:
-        r['visibility'], r['visibility_reason'] = 'admin', ('address_only' if r['stream'] in ADDRESS_LINK_STREAMS else 'name_only')
+        r['visibility'], r['visibility_reason'] = 'admin', ('address_only' if r['stream'] in ADDRESS_LINK_STREAMS | set(_hook('ADDRESS_LABELED_STREAMS', ())) else 'name_only')
 
 # ── the vectors side by side (0.5.0): sealed data/cross_vector.json ───────
 PROP_STREAMS = {'hud_mf_inspection', 'hud_mf_contract', 'usaspending_transaction', 'hud_owner_participant', 'hud_mgmt_agent_participant', 'usaspending_award',
-                'lihtc_hud_address_match', 'hud_court_name_match', 'hud_excluded_name_match'} | set(PROFILE.ADDRESS_STREAMS) | set(ADDRESS_STREAMS_MORE)
+                'lihtc_hud_address_match', 'hud_court_name_match', 'hud_excluded_name_match'} | set(PROFILE.ADDRESS_STREAMS) | set(ADDRESS_STREAMS_MORE) | set(_hook('PROP_STREAMS_MORE', ()))
 fdef = {f['finding_id']: f for f in b.findings}
 
 
@@ -1912,7 +1926,7 @@ def fprops(fid):
 
 
 # a finding sits in the grid when at least one of its records points to a property or a public housing development
-GRID = [fid for fid in F.values() if any(b.rec_by_id[r]['stream'] in PROP_STREAMS | {'hud_ph_inspection'} for r in fdef[fid]['record_ids'])]
+GRID = [fid for fid in F.values() if fdef[fid]['definition_id'] not in _hook('NOPROP_MORE', {}) and any(b.rec_by_id[r]['stream'] in PROP_STREAMS | {'hud_ph_inspection'} for r in fdef[fid]['record_ids'])]
 OUTSIDE = [fid for fid in F.values() if fid not in GRID and fdef[fid]['record_ids']]
 FSET = {fid: fprops(fid) for fid in GRID}
 NOPROP = {'export.housing.mh_landlord_complaints_without_community_registry': 'the manufactured-home complaints',
@@ -1939,10 +1953,11 @@ if _np6:
 _np7 = list(dict.fromkeys(NOPROP_MORE[fdef[f]['definition_id']] for f in OUTSIDE if fdef[f]['definition_id'] in NOPROP_MORE))   # each phrase once, in finding order
 if _np7:
     CV_NOT_SHOWN.append('no property: ' + (', '.join(_np7[:-1]) + ' and ' + _np7[-1] if len(_np7) > 1 else _np7[0]) + ' sit outside the grid')
+CV_NOT_SHOWN += _hook('CV_NOT_SHOWN_MORE', [])   # 0.10.0
 _vid = lambda s_: hashlib.sha256(s_.encode('utf-8')).hexdigest()
 cross = [{'view_id': _vid('view|not_shown'), 'view': 'not_shown', 'not_shown': CV_NOT_SHOWN,
           'vectors': ['contracts', 'inspection', 'ownership', 'management', 'money'] + ['shared detail (address, not identity)']
-                     + (['exclusions'] if HAS_SAM else []) + (['shared detail (name, not identity)'] if HAS_SAM or HAS_FJC else []),
+                     + (['exclusions'] if HAS_SAM else []) + (['shared detail (name, not identity)'] if HAS_SAM or HAS_FJC else []) + _hook('VECTORS_MORE', []),
           'findings_touching_no_property': [fdef[f]['definition_id'] for f in OUTSIDE], 'layer': 'L4'}]
 
 
