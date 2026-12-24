@@ -7,8 +7,15 @@ dotenv.config();
 const OPENSECRETS_API_BASE = 'https://www.opensecrets.org/api/';
 const OPENSECRETS_API_KEY = process.env.OPENSECRETS_API_KEY || '';
 
-// Senate Lobbying Disclosure Act data (no key needed)
-const SENATE_LDA_BASE = 'https://lda.senate.gov/api/v1';
+// Federal lobbying filings (Lobbying Disclosure Act), no key needed. The
+// service moved from lda.senate.gov to lda.gov with the same paths and filing
+// ids. It serves at most 25 filings a page whatever page_size asks for, and
+// allows 15 requests a minute without a key (https://lda.gov/api/tos/).
+export const LDA_API_BASE = 'https://lda.gov/api/v1';
+export const LDA_PAGE_SIZE = 25;
+const LDA_REQUEST_SPACING_MS = 4_200;
+const DAY_MS = 86_400_000;
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 function osParams(method, extra = {}) {
   return { method, output: 'json', apikey: OPENSECRETS_API_KEY, ...extra };
@@ -17,7 +24,11 @@ function osParams(method, extra = {}) {
 export function normalizeLobbyingFiling(filing) {
   const registrantName = filing.registrant_name || filing.registrant?.name || 'Unknown';
   const clientName = filing.client_name || filing.client?.name || '';
-  const amount = parseFloat(filing.income || filing.amount || filing.expenses || 0);
+  // A firm reports income from its client; an organization lobbying for itself
+  // reports its own expenses. A filing with neither says nothing about money,
+  // which is not the same as reporting zero.
+  const amountBasis = ['income', 'expenses'].find((field) => filing[field] != null && filing[field] !== '') || null;
+  const amount = amountBasis ? parseFloat(filing[amountBasis]) : null;
   const filingDate = filing.dt_posted || filing.filing_date || filing.received || '';
   const filingId = filing.filing_uuid || filing.id || '';
   const registrantId = filing.registrant?.id || filing.registrant_id || filing.registrant_uuid || null;
@@ -37,7 +48,13 @@ export function normalizeLobbyingFiling(filing) {
     government_entities: (activity?.government_entities || [])
       .map((entity) => (typeof entity === 'string' ? entity : entity?.name))
       .filter(Boolean),
-    foreign_entity_interest: activity?.foreign_entity_interest || null,
+    foreign_entity_issues: activity?.foreign_entity_issues || null,
+    lobbyists: (activity?.lobbyists || []).map(({ lobbyist, covered_position: position, new: isNew }) => ({
+      lobbyist_source_id: lobbyist?.id ?? null,
+      name: [lobbyist?.first_name, lobbyist?.middle_name, lobbyist?.last_name, lobbyist?.suffix_display].filter(Boolean).join(' '),
+      covered_position: position || null, // the government job they held before
+      newly_listed: isNew ?? null,
+    })),
   }));
   const activityGovernmentEntities = [...new Set(
     activityDetails.flatMap((activity) => activity.government_entities),
@@ -55,7 +72,7 @@ export function normalizeLobbyingFiling(filing) {
     provenance: {
       channel: 'senate_lda',
       source_system: 'senate_lobbying_disclosure',
-      source_url: `https://lda.senate.gov/filings/public/filing/${filingId}/`,
+      source_url: filing.filing_document_url || `https://lda.gov/filings/public/filing/${filingId}/print/`,
     },
     payload: {
       external_id: `lda_${filingId}`,
@@ -63,11 +80,32 @@ export function normalizeLobbyingFiling(filing) {
       registrant_name: registrantName,
       client_name: clientName,
       amount,
+      amount_basis: amountBasis,
+      expenses_method: filing.expenses_method_display || null,
       filing_date: filingDate,
+      filing_year: filing.filing_year ?? null,
+      filing_period: filing.filing_period || null,
+      termination_date: filing.termination_date || null,
+      registrant_state: filing.registrant?.state || null,
+      client_state: filing.client?.state || null,
+      client_description: filing.client?.general_description || null,
+      client_is_government: filing.client?.client_government_entity ?? null,
+      foreign_entities: (filing.foreign_entities || []).map((entity) => ({
+        name: entity.name,
+        country: entity.country_display || entity.country || null,
+        ownership_percentage: entity.ownership_percentage ?? null,
+        contribution: entity.contribution ?? null,
+      })),
+      affiliated_organizations: (filing.affiliated_organizations || []).map((entity) => ({
+        name: entity.name,
+        state: entity.state || null,
+        country: entity.country_display || entity.country || null,
+      })),
       issues,
       activity_details: activityDetails,
       is_large: isLarge,
       filing_type: filing.filing_type || filing.type || null,
+      filing_type_label: filing.filing_type_display || null,
       government_entities: filing.government_entities?.map(e => e.name)?.join(', ')
         || (activityGovernmentEntities.length ? activityGovernmentEntities.join(', ') : null),
       registrant_source_id: registrantId,
@@ -76,7 +114,9 @@ export function normalizeLobbyingFiling(filing) {
         !clientId ? 'missing_exact_client_id' : null,
         !registrantId ? 'missing_exact_registrant_id' : null,
       ].filter(Boolean),
-      integrity_observation: clientId && registrantId && amount > 0 && filingDate ? {
+      // Only income is money moving from the client to the registrant. An
+      // organization's own expenses would read as a payment to itself.
+      integrity_observation: amountBasis === 'income' && clientId && registrantId && amount > 0 && filingDate ? {
         kind: 'lobbying_disclosure',
         transfer_id: `lda_${filingId}`,
         from_entity_id: `senate_lda:client:${clientId}`,
@@ -121,25 +161,87 @@ export function normalizeTopDonor(donor, cycle = '2024') {
   };
 }
 
-export async function fetchLobbyingFilings({ limit = 100 } = {}) {
-  try {
-    const response = await axios.get(`${SENATE_LDA_BASE}/filings/`, {
-      params: {
-        filing_dt_posted_after: new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10),
-        ordering: '-dt_posted',
-        page_size: Math.min(limit, 25),
-      },
-      timeout: 30000,
-      headers: { Accept: 'application/json' },
-    });
-    const results = response.data?.results || response.data || [];
-    return (Array.isArray(results) ? results : []).map(normalizeLobbyingFiling);
-  } catch (e) {
-    // Finding 1 (rulebook audit 2026-11-09): a failed fetch must
-    // surface as a failed run, not an empty result — this swallow
-    // is what hid the Senate LDA outage for two days.
-    throw new SourceFetchError('senate_lda', e);
+// Reads every filing posted in a window, oldest first, and stores each page as
+// it goes. If a run stops partway, what it stored is where the next one starts.
+export async function pullLobbyingFilings({
+  from,
+  to = null,
+  fromPage = 1,
+  maxPages = 1500,
+  apiBaseUrl,
+  post = postLobbyingFilings,
+  sleep = wait,
+  httpGet = (url, params) => getLdaPage(url, params, sleep),
+  log = console.log,
+} = {}) {
+  let page = fromPage;
+  let pagesPosted = 0;
+  let filingsFetched = 0;
+  let apiCount = null;
+  let exhausted = false;
+  const totals = { ingested_count: 0, replayed_count: 0, records_failed: 0 };
+
+  while (pagesPosted < maxPages) {
+    if (page > fromPage) await sleep(LDA_REQUEST_SPACING_MS);
+    const params = { filing_dt_posted_after: from, ordering: 'dt_posted', page_size: LDA_PAGE_SIZE, page };
+    if (to) params.filing_dt_posted_before = to;
+    const data = await httpGet(`${LDA_API_BASE}/filings/`, params);
+    if (!Array.isArray(data?.results)) {
+      throw new Error(`lda_unrecognised_payload: page ${page} carried no results array, refusing to read it as zero filings`);
+    }
+    apiCount = data.count ?? apiCount;
+    if (data.results.length) {
+      const result = await post(data.results.map(normalizeLobbyingFiling), apiBaseUrl);
+      for (const key of Object.keys(totals)) totals[key] += result[key] ?? 0;
+      filingsFetched += data.results.length;
+      pagesPosted += 1;
+      log(`[lda] page ${page}: ${data.results.length} filings, new=${result.ingested_count ?? 0} already held=${result.replayed_count ?? 0} failed=${result.records_failed ?? 0}`);
+    }
+    if (!data.next || !data.results.length) { exhausted = true; break; }
+    page += 1;
   }
+
+  return {
+    source: 'senate_lda',
+    window: { from, to },
+    api_count: apiCount,
+    pages_posted: pagesPosted,
+    filings_fetched: filingsFetched,
+    ...totals,
+    next_page: exhausted ? null : page,
+    exhausted,
+  };
+}
+
+async function getLdaPage(url, params, sleep) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const { data } = await axios.get(url, { params, timeout: 60_000, headers: { Accept: 'application/json' } });
+      return data;
+    } catch (e) {
+      const status = e.response?.status;
+      if (attempt === 3 || (status && status !== 429 && status < 500)) throw new SourceFetchError('senate_lda', e);
+      await sleep(Math.min(120, Number(e.response?.headers?.['retry-after']) || 30) * 1000);
+    }
+  }
+}
+
+function postLobbyingFilings(signals, apiBaseUrl) {
+  return postSignalsToAtlas({
+    sourceId: 'senate_lda',
+    jurisdictionId: 'us_federal',
+    moduleHint: 'lobbying',
+    signals,
+    apiBaseUrl,
+  });
+}
+
+async function newestStoredFilingDate() {
+  const { supabase } = await import('../lib/supabaseClient.js');
+  const { data, error } = await supabase.from('signal_events').select('timestamp')
+    .eq('stream_id', 'open_secrets').order('timestamp', { ascending: false }).limit(1);
+  if (error) throw error;
+  return data[0]?.timestamp ?? null;
 }
 
 export async function fetchTopDonors(cycle = '2024') {
@@ -159,30 +261,22 @@ export async function fetchTopDonors(cycle = '2024') {
   }
 }
 
-export async function ingestOpenSecretsSignals({ cycle = '2024', apiBaseUrl } = {}) {
-  // The currently registered canonical stream is the public Senate LDA feed:
+export async function ingestOpenSecretsSignals({ apiBaseUrl, readNewest = newestStoredFilingDate, ...options } = {}) {
+  // The currently registered canonical stream is the public federal LDA feed:
   // streams.stream_id=open_secrets, source_id=senate_lda, module_hint=lobbying.
   // Do not mix OpenSecrets donor records into that source identity. A separate
   // registered stream is required before donor records may be persisted.
-  void cycle;
-  const lobbying = await fetchLobbyingFilings({});
-
-  if (!lobbying.length) {
-    return { accepted: true, ingested_count: 0, note: 'No Senate LDA filings returned' };
-  }
-
-  return postSignalsToAtlas({
-    sourceId: 'senate_lda',
-    jurisdictionId: 'us_federal',
-    moduleHint: 'lobbying',
-    signals: lobbying,
-    apiBaseUrl,
-  });
+  //
+  // Each run starts two days before the newest filing held, so a run that
+  // failed or was missed leaves no gap behind it.
+  const newest = await readNewest();
+  const start = newest ? new Date(newest).getTime() - 2 * DAY_MS : Date.now() - 90 * DAY_MS;
+  const result = await pullLobbyingFilings({ from: new Date(start).toISOString().slice(0, 10), apiBaseUrl, ...options });
+  return { accepted: true, status: 'completed', source_window_incomplete: !result.exhausted, ...result };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const cycle = process.argv[2] || '2024';
-  console.log('Fetching Senate LDA lobbying disclosures...');
-  const result = await ingestOpenSecretsSignals({ cycle });
-  console.log(JSON.stringify({ ok: true, source: 'senate_lda', cycle, result }, null, 2));
+  console.log('Fetching federal lobbying disclosures...');
+  const result = await ingestOpenSecretsSignals();
+  console.log(JSON.stringify({ ok: true, source: 'senate_lda', result }, null, 2));
 }

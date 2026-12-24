@@ -172,7 +172,7 @@ async function runIRS() {
 
 async function runOpenSecrets() {
   console.log('[opensecrets] Fetching Senate lobbying disclosures...');
-  const r = await fetch('https://lda.senate.gov/api/v1/filings/?filing_year=2025&filing_period=Q1&ordering=-dt_posted&page_size=25', { headers: { 'Accept': 'application/json' } });
+  const r = await fetch('https://lda.gov/api/v1/filings/?filing_year=2025&filing_period=Q1&ordering=-dt_posted&page_size=25', { headers: { 'Accept': 'application/json' } });
   if (!r.ok) { console.log('  Senate LDA returned', r.status); return ingest('open_secrets', []); }
   const d = await r.json();
   return ingest('open_secrets', (d.results || []).map(f => sig('lobbying_disclosure',

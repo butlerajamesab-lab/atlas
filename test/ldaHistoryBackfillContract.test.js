@@ -47,6 +47,8 @@ function stubTransport(pages) {
   return { httpGet, calls };
 }
 
+const sleep = async () => {};
+
 function stubPost() {
   const posted = [];
   const post = async (signals) => {
@@ -62,7 +64,7 @@ test('backfill pages to exhaustion and reconciles against the API count', async 
     { count: 3, next: null, results: [FILING] },
   ]);
   const { post, posted } = stubPost();
-  const summary = await runLdaBackfill({ httpGet, post, log: () => {} });
+  const summary = await runLdaBackfill({ httpGet, post, sleep, log: () => {} });
   assert.equal(summary.exhausted, true);
   assert.equal(summary.api_count, 3);
   assert.equal(summary.filings_fetched, 3);
@@ -94,16 +96,15 @@ test('max-pages bounds the run and leaves a resume point', async () => {
   const page = { count: 9999, next: 'x', results: [FILING] };
   const { httpGet } = stubTransport([page, page, page, page]);
   const { post } = stubPost();
-  const summary = await runLdaBackfill({ httpGet, post, log: () => {}, maxPages: 2, fromPage: 3 });
+  const summary = await runLdaBackfill({ httpGet, post, sleep, log: () => {}, maxPages: 2, fromPage: 3 });
   assert.equal(summary.exhausted, false);
   assert.equal(summary.pages_posted, 2);
   assert.equal(summary.next_page, 5);
 });
 
-test('argument discipline: dates validated, flags known, page size capped', () => {
+test('argument discipline: dates validated, flags known', () => {
   assert.equal(parseLdaBackfillArgs([]).from, '2026-08-17');
   assert.equal(parseLdaBackfillArgs(['--from', '2026-01-01']).from, '2026-01-01');
-  assert.equal(parseLdaBackfillArgs(['--page-size', '500']).pageSize, 100);
   assert.throws(() => parseLdaBackfillArgs(['--from', 'Aug 17']), /bad_from_date/);
   assert.throws(() => parseLdaBackfillArgs(['--bogus']), /unknown_flag/);
 });

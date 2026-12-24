@@ -16,7 +16,7 @@ test('FEC adapter preserves exact source IDs and never labels a committee as dar
 });
 
 test('Senate LDA adapter emits a transfer only when exact client and registrant IDs exist', () => {
-  assert.match(lda, /clientId && registrantId && amount > 0 && filingDate/);
+  assert.match(lda, /amountBasis === 'income' && clientId && registrantId && amount > 0 && filingDate/);
   assert.match(lda, /senate_lda:client:/);
   assert.match(lda, /senate_lda:registrant:/);
   assert.match(lda, /missing_exact_client_id/);

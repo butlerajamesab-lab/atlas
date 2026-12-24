@@ -20,7 +20,7 @@ import test from 'node:test';
 import axios from 'axios';
 
 import { SourceFetchError } from '../src/adapters/sourceFetchError.js';
-import { fetchLobbyingFilings } from '../src/adapters/openSecretsAdapter.js';
+import { pullLobbyingFilings } from '../src/adapters/openSecretsAdapter.js';
 import { fetchFaraRegistrants } from '../src/adapters/faraForeignAgentsAdapter.js';
 import { fetch501c4Orgs } from '../src/adapters/irsExemptOrgAdapter.js';
 import { fetchRecentFilings } from '../src/adapters/secEdgarAdapter.js';
@@ -44,7 +44,7 @@ const failingGet = async () => {
 test('Senate LDA fetch failure throws SourceFetchError, not an empty array', async () => {
   stubAxiosGet(failingGet);
   try {
-    await assert.rejects(fetchLobbyingFilings({}), (error) => {
+    await assert.rejects(pullLobbyingFilings({ from: '2026-12-20', sleep: async () => {} }), (error) => {
       assert.ok(error instanceof SourceFetchError);
       assert.equal(error.source, 'senate_lda');
       assert.match(error.message, /source_fetch_failed: senate_lda/);
@@ -94,11 +94,12 @@ test('SEC filings: when search AND the RSS fallback both fail, the failure throw
   }
 });
 
-test('a successful-but-empty answer still resolves to an empty array', async () => {
+test('a successful-but-empty answer is a finished run with zero filings', async () => {
   stubAxiosGet(async () => ({ data: { results: [] } }));
   try {
-    const filings = await fetchLobbyingFilings({});
-    assert.deepEqual(filings, []);
+    const result = await pullLobbyingFilings({ from: '2026-12-20' });
+    assert.equal(result.filings_fetched, 0);
+    assert.equal(result.exhausted, true);
   } finally {
     restoreAxiosGet();
   }
