@@ -103,7 +103,7 @@ test('saves each federal file unchanged, with a receipt of where and when it cam
   assert.deepEqual([result.status, result.saved, result.failed], ['completed', 3, 0]);
   const { path, entries, sha256 } = outcomeOf(result, 'UPDATED.csv');
   assert.equal(entries, 2);
-  assert.match(path, /^federal\/UPDATED\.csv\/2026-12-10_[0-9a-f]{12}$/);
+  assert.match(path, /^federal\/UPDATED\.csv\/2026-12-10T143809Z_[0-9a-f]{12}$/);
   assert.ok(store.kept.get(`${path}/UPDATED.csv`).equals(FULL));
   assert.deepEqual(JSON.parse(store.kept.get(`${path}/receipt.json`)), {
     list: 'federal', file: 'UPDATED.csv', source_address: 'https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv',
@@ -130,9 +130,17 @@ test('a new release is saved beside the earlier copy, which stays as it was', as
   const newer = csv(HEADER, SOUTHERN, DAY_OPTICAL);
   const second = outcomeOf(await run('federal', store, source(federalFiles(newer), 'Fri, 08 Jan 2027 14:00:00 GMT')), 'UPDATED.csv');
   assert.equal(second.outcome, 'saved');
-  assert.match(second.path, /2027-01-08_/);
+  assert.match(second.path, /2027-01-08T140000Z_/);
   assert.ok(store.kept.get(`${first.path}/UPDATED.csv`).equals(FULL));
   assert.ok(store.kept.get(`${second.path}/UPDATED.csv`).equals(newer));
+});
+
+test('two releases on one day: the later one is the copy the next is measured against', async () => {
+  const store = memoryStore();
+  const at = (hour, ...lines) => run('federal', store, source(federalFiles(csv(HEADER, ...lines)), `Fri, 08 Jan 2027 ${hour}:00:00 GMT`));
+  // Six releases in one day, each with its own fingerprint and one more row than the last.
+  for (let rows = 1; rows <= 6; rows += 1) await at(10 + rows, ...Array(rows).fill(DAY_OPTICAL));
+  assert.equal(outcomeOf(await at(20, ...Array(5).fill(SOUTHERN)), 'UPDATED.csv').reason, 'much_smaller_than_last_copy:5_of_6');
 });
 
 test('a file that is cut short, empty, much smaller or laid out differently is a failure and is not kept', async () => {

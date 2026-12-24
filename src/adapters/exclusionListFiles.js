@@ -15,8 +15,8 @@
  *
  * Each published copy gets its own folder, so an earlier copy is never
  * overwritten or removed:
- *   <list>/<file>/<source's date>_<first 12 of the fingerprint>/<file>
- *                                                              /receipt.json
+ *   <list>/<file>/<source's date and time>_<first 12 of the fingerprint>/<file>
+ *                                                                       /receipt.json
  * A copy counts as held once its receipt is there, and the receipt is written
  * last, after the stored file has been read back and matches.
  */
@@ -150,7 +150,7 @@ export async function openPrivateBucket(client, bucketName) {
   };
 }
 
-/** The receipt of the newest copy held, or null. A folder with no receipt is an unfinished save. */
+/** The receipt of the newest copy held, or null. Folder names sort by the source's time. A folder with no receipt is an unfinished save. */
 async function lastCopy(store, folder) {
   for (const name of (await store.folders(folder)).sort().reverse()) {
     if ((await store.folders(`${folder}/${name}`)).includes(RECEIPT)) {
@@ -173,7 +173,7 @@ async function saveIfNew(list, source, { store, fetchFile, now }) {
 
   const readAt = now().toISOString();
   const dated = lastModified && Number.isFinite(Date.parse(lastModified)) ? new Date(lastModified).toISOString() : null;
-  const path = `${folder}/${(dated ?? readAt).slice(0, 10)}_${fingerprint.slice(0, 12)}`;
+  const path = `${folder}/${(dated ?? readAt).slice(0, 19).replaceAll(':', '')}Z_${fingerprint.slice(0, 12)}`;
   // Held already under the same date, though it isn't the copy looked at above.
   if ((await store.folders(path)).includes(RECEIPT)) return { file: source.file, outcome: 'unchanged' };
   const receipt = {
