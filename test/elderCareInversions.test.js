@@ -95,3 +95,13 @@ test('the build check fails a finding that counts pairs as homes', () => {
   const good = { ...bad, count: 1, item_unit: 'survey_pairs', by_state: { WA: 1 } };
   assert.doesNotThrow(() => assertCountUnit(good, COUNT_UNITS.repeat_grouping_then_lower_fine));
 });
+
+test('immediate jeopardy: the clause carries its own condition, and no removal date is claimed', () => {
+  const f = finding(run(), 'immediate_jeopardy_still_certified');
+  assert.ok(f.count > 0);
+  assert.ok(f.law.quote.some((q) => q.endsWith('if the immediate jeopardy has not been removed.')));
+  assert.match(f.label, /removal dates not checked/);
+  assert.match(f.label, /only if the jeopardy has not been removed/);
+  assert.doesNotMatch(f.label, /still certified/);
+  assert.ok(f.unproven.some((u) => u.startsWith('whether and when the jeopardy was removed')));
+});

@@ -1,4 +1,4 @@
-// Elder-care inversions (atlas.lanes.elder_care_inversions 1.0.0).
+// Elder-care inversions (atlas.lanes.elder_care_inversions 1.0.1).
 //
 // "Upside down" findings: places where the public record runs against
 // what the law requires, or where CMS's own records disagree with each
@@ -17,7 +17,7 @@ import { sha256 } from '../substrate/canonical.js';
 
 export const INVERSIONS_ENGINE = Object.freeze({
   engine_id: 'atlas.lanes.elder_care_inversions',
-  engine_version: '1.0.0',
+  engine_version: '1.0.1',
 });
 
 // What each finding counts. count is always distinct entities by key;
@@ -59,13 +59,14 @@ const LAW = Object.freeze({
     read_by: 'eCFR point-in-time 2026-12-09 XML (sha256 b2e2e4acea297424ea549f959b62457beb8908fda7e1524416a959e942cfc47d), read by the Atlas lane 2026-12-17: (a), (b)(1) in full and (d) verbatim. The 2026-12-10 copy cut (b)(1) short before "computed in accordance with paragraph (d)". Not yet read by Rosetta',
   },
   immediate_jeopardy: {
-    cite: '42 CFR 488.410(a)',
+    cite: '42 CFR 488.410(a), (a)(4)',
     quote: [
       'If there is immediate jeopardy to resident health or safety, the State must (and CMS does) either terminate the provider agreement within 23 calendar days of the last date of the survey or appoint a temporary manager to remove the immediate jeopardy.',
+      'CMS does and the State must terminate the provider agreement within 23 calendar days of the last day of survey if the immediate jeopardy has not been removed.',
     ],
     source_url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-488/subpart-F/section-488.410',
     read_on: '2026-12-10',
-    read_by: 'eCFR (current to 2026-12-08), read first-hand by Luminar 2026-12-10 (eCFR re-confirmation note); not yet read by Rosetta',
+    read_by: 'eCFR (current to 2026-12-08), read first-hand by Luminar 2026-12-10 (eCFR re-confirmation note); (a)(4) read verbatim 2026-12-24, eCFR point-in-time 2026-12-22; not yet read by Rosetta',
   },
   repeated_deficiency: {
     cite: '42 CFR 488.438(d)(2)-(3)',
@@ -105,13 +106,16 @@ export const INVERSION_DEFINITIONS = Object.freeze({
       'CMS lists one date per survey, not the last day of the survey',
     ],
   },
+  // The ID is an address other records point to, so it stays. Being still
+  // certified is not a missed step by itself: 488.410(a)(4) requires
+  // termination only if the jeopardy has not been removed.
   immediate_jeopardy_still_certified: {
-    label: 'Immediate jeopardy cited; the home is still certified; the public files have no field showing whether a temporary manager was appointed',
+    label: 'Immediate jeopardy cited in a health inspection; removal dates not checked; termination within 23 days is required only if the jeopardy has not been removed',
     domains: ['law_text', 'cms_record'],
     law: LAW.immediate_jeopardy,
     unproven: [
       'whether a temporary manager was appointed (no public CMS file in this run carries it)',
-      'whether the jeopardy was removed within the 23 days, which ends the termination clock',
+      'whether and when the jeopardy was removed (federal tables carry no removal date, and the CMS correction date is not one)',
     ],
   },
   top_rating_with_immediate_jeopardy: {
