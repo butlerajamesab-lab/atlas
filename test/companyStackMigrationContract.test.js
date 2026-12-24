@@ -26,3 +26,16 @@ test('migration is marked not applied and the rollback refuses to drop stored re
   assert.match(migration, /NOT APPLIED/);
   assert.match(rollback, /company_stack_rollback_refused/);
 });
+
+const disclosureMigration = readFileSync(new URL('../src/schema/20261224_company_stack_enrollment_disclosure.sql', import.meta.url), 'utf8');
+const disclosureRollback = readFileSync(new URL('../src/schema/rollback/20261224_company_stack_enrollment_disclosure.sql', import.meta.url), 'utf8');
+
+test('enrollment disclosure table is immutable, closed, scoreless, not applied, and its undo refuses stored rows', () => {
+  const table = 'company_stack_enrollment_disclosure';
+  assert.match(disclosureMigration, new RegExp(`create trigger ${table}_immutable before update or delete on atlas\\.${table}`));
+  assert.match(disclosureMigration, new RegExp(`alter table atlas\\.${table} force row level security`));
+  assert.match(disclosureMigration, new RegExp(`revoke all privileges on table atlas\\.${table} from public, anon, authenticated`));
+  assert.doesNotMatch(disclosureMigration, /\b(score|confidence|severity)\b\s+(numeric|real|double|integer|smallint|text)/i);
+  assert.match(disclosureMigration, /NOT APPLIED/);
+  assert.match(disclosureRollback, /company_stack_rollback_refused/);
+});
