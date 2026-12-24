@@ -14,6 +14,8 @@ import { projectStreamRuntimeSnapshot } from './streamRuntimeProjectionService.j
 import { assertCompleteAdapterReceipt } from './adapterReceiptAcceptance.js';
 import { pausedPull } from './pausedPulls.js';
 import { markReplacedRecords } from './replacedRecords.js';
+import { pausedSignalSearch, signalCopyingEnabled, signalSearchPausedResult } from './signalSearchSwitches.js';
+import { startupJobsStatus } from './startupJobs.js';
 import {
   createPullTurns, readLastRun, rememberRunsEnabled, FIRST_LOOK_MS, LOOK_EVERY_MS,
 } from './pullTurns.js';
@@ -325,6 +327,8 @@ function runDomain3BridgeInChild() {
 }
 
 async function runDomain3Bridge() {
+  const paused = pausedSignalSearch();
+  if (paused) return signalSearchPausedResult(paused);
   if (domain3State.running) return { status: 'already_running' };
   domain3State.running = true;
   const start = Date.now();
@@ -524,13 +528,17 @@ export function startScheduler() {
     setInterval(() => runStreamRuntimeProjection(), streamProjectionIntervalMs);
   }, streamProjectionInitialDelayMs);
 
-  const domain3IntervalMs = 24 * HOUR;
-  const domain3InitialDelayMs = 12 * 60 * 1000;
-  console.log('[scheduler] Domain 3 detection/bridge scheduled every 24h');
-  setTimeout(async () => {
-    await runDomain3Bridge();
-    setInterval(() => runDomain3Bridge(), domain3IntervalMs);
-  }, domain3InitialDelayMs);
+  if (pausedSignalSearch()) {
+    console.log('[scheduler] Domain 3 signal search paused, not scheduled');
+  } else {
+    const domain3IntervalMs = 24 * HOUR;
+    const domain3InitialDelayMs = 12 * 60 * 1000;
+    console.log('[scheduler] Domain 3 detection/bridge scheduled every 24h');
+    setTimeout(async () => {
+      await runDomain3Bridge();
+      setInterval(() => runDomain3Bridge(), domain3IntervalMs);
+    }, domain3InitialDelayMs);
+  }
 }
 
 export async function triggerLiveDataSignalBridgeNow() {
@@ -560,8 +568,14 @@ export function getSchedulerStatus() {
       paused: pausedPull(adapter.name),
       ...adapterState.get(adapter.name),
     })),
-    live_data_signal_bridge: domain3State,
+    live_data_signal_bridge: {
+      ...domain3State,
+      paused: pausedSignalSearch(),
+      copies_to_lighthouse: signalCopyingEnabled(),
+    },
     stream_runtime_projection: streamProjectionState,
+    observation_summary_refresh: { on: schedulerRunning, ...observationSummaryState },
+    startup_jobs: startupJobsStatus(),
     legacy_bridge: { scheduled: false, quarantined: true, reason: 'legacy_mixed_signal_transport_disabled' },
   };
 }
