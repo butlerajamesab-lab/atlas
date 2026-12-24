@@ -15,6 +15,12 @@ test('the migration never changes a stored record', () => {
   assert.doesNotMatch(statements, /(update|delete from|insert into|alter table|truncate)\s+(public\.signal_events|atlas\.signal_event_identity)\b/i);
 });
 
+test('rows without a record ID are never marked, and the manual runner marks too', () => {
+  assert.match(migration, /btrim\(coalesce\(event\.payload->>'external_id', ''\)\) <> ''/);
+  const runner = readFileSync(new URL('../scripts/run-all-adapters.mjs', import.meta.url), 'utf8');
+  assert.match(runner, /await markOlderCopies\(adapter\.name\)/);
+});
+
 test('a pull marks its own stream, the wage pull marks its declarations too, others mark nothing', async () => {
   const asked = [];
   const client = { rpc: async (name, args) => { asked.push(args.p_stream_id); return { data: { stream_id: args.p_stream_id, replaced: 0 }, error: null }; } };

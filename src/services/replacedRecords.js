@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 // holds the same list and refuses any other stream; a test keeps them equal.
 export const ONE_RECORD_STREAMS = Object.freeze([
   'atlas_integrity_observations',
+  'cfpb_complaints',
   'court_listener',
   'dol_whd_violations',
   'fara_foreign_agents',

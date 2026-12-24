@@ -18,6 +18,10 @@
 --   4. The two readers that count or hand out records skip marked rows: the
 --      observation summary, and the copy function Lighthouse reads.
 --
+-- Rows stored without a record ID are never marked, because nothing says which
+-- of them are the same record. 25 different federal rules read on May 10, 2026
+-- are stored that way, all under one blank key.
+--
 -- Only streams where one key is one official record are listed. Streams that
 -- keep each release on purpose, such as the monthly nursing home files, are
 -- left out: there an older row is history, not a replaced copy.
@@ -61,6 +65,7 @@ declare
 begin
   if p_stream_id is null or p_stream_id <> all (array[
     'atlas_integrity_observations',
+    'cfpb_complaints',
     'court_listener',
     'dol_whd_violations',
     'fara_foreign_agents',
@@ -78,12 +83,28 @@ begin
 
   -- The delete and the insert never touch the same row: one takes marks that
   -- no longer hold, the other takes the ones that do.
-  with repeated as (
+  --
+  -- Rows stored without a record ID all share one key, so a shared key alone
+  -- doesn't mean the same record. They are never marked. The ID is part of the
+  -- key, so reading one row of each key is enough to know.
+  with shared as (
+    -- Only the key, so this reads the index and not every row.
     select identity.source_record_key
     from atlas.signal_event_identity identity
-    where identity.stream_id = p_stream_id and identity.source_record_key is not null
+    where identity.stream_id = p_stream_id
     group by identity.source_record_key
     having count(*) > 1
+  ), repeated as (
+    select shared.source_record_key
+    from shared
+    cross join lateral (
+      select identity.canonical_offset
+      from atlas.signal_event_identity identity
+      where identity.stream_id = p_stream_id and identity.source_record_key = shared.source_record_key
+      limit 1
+    ) one_row
+    join public.signal_events event on event.stream_id = p_stream_id and event."offset" = one_row.canonical_offset
+    where btrim(coalesce(event.payload->>'external_id', '')) <> ''
   ), ranked as (
     select identity.canonical_offset, identity.signal_type, identity.module_hint, identity.jurisdiction_id,
       first_value(identity.canonical_offset) over (
