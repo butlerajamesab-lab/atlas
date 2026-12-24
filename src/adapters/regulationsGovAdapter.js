@@ -207,7 +207,9 @@ export async function fetchRegsComment(id, {
   for (let t = 0; t < tries; t += 1) {
     try {
       const data = await httpGet(`${REGULATIONS_API_BASE}/comments/${encodeURIComponent(id)}`);
-      return data?.data || null;
+      if (data?.data) return data.data;
+      lastErr = new Error(`regulations_gov_unexpected_response_shape: comment ${id} came back without its record`);
+      break;
     } catch (err) {
       lastErr = err;
       const status = err?.response?.status;
@@ -270,7 +272,13 @@ export async function ingestRegulationsDocketComments({
     held,
   };
   if (dryRun) return { ...summary, dry_run: true, record_ids: signals.map((s) => s.payload.record_id), organizations: signals.map((s) => ({ record_id: s.payload.record_id, organization: s.payload.organization })) };
-  if (!signals.length) return { ...combineIngestReceipts([]), status: 'source_empty', ...summary };
+  if (!signals.length) {
+    // Comments no organization sent are left out on purpose, so a slice can
+    // hold none to store. That is only shown by comments that were read.
+    const read = Object.values(skipped).reduce((n, count) => n + count, 0);
+    const answered = read > 0 && !held.length;
+    return { ...combineIngestReceipts([]), status: 'source_empty', ...summary, ...(answered ? { nothing_new: `${read} of ${list.length} comments read: none is filed by an organization` } : {}) };
+  }
   const result = await post(signals);
   return { ...combineIngestReceipts([result]), ...summary };
 }
