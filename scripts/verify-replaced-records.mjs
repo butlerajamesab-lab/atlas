@@ -106,14 +106,15 @@ assert.equal(save(withoutNumber), 2);
 assert.equal(mark('wa_ag_consumer_complaints'), 1);
 assert.equal(counted('wa_ag_consumer_complaints'), 3);
 
-// Opinion 11522241 was read twice on Nov 5, 2026, after it moved to another
+// One opinion was read twice on Nov 5, 2026, after it moved to another
 // case page, so its link and its record key changed. It is one opinion.
+// Its case name and numbers here are made up.
 const [beforeMove, afterMove] = JSON.parse(read('test/fixtures/court-opinion-moved-case-page-2026-11-05.json'));
 assert.equal(save([beforeMove]), 1);
 assert.equal(save([afterMove]), 1);
 assert.equal(sql("select count(distinct source_record_key) from atlas.signal_event_identity where stream_id = 'court_listener'"), '2');
 assert.equal(mark('court_listener'), 1);
-assert.equal(sql(`select payload->>'cluster_id' from public.signal_events join atlas.signal_event_replaced using (stream_id, "offset") where stream_id = 'court_listener'`), '11054454');
+assert.equal(sql(`select payload->>'cluster_id' from public.signal_events join atlas.signal_event_replaced using (stream_id, "offset") where stream_id = 'court_listener'`), '20311');
 assert.equal(counted('court_listener'), 1);
 
 assert.throws(() => mark('sec_edgar'), /stream_not_listed/);

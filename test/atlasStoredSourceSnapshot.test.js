@@ -9,12 +9,13 @@ import { normalizeProPublicaOrganization, ingestProPublicaSignals } from '../src
  * during the read-only production check on Nov 1, 2026. These are not new API
  * requests and do NOT certify the original provider's byte-for-byte response.
  * No personal complaint records or non-public data are included.
+ * The court opinion keeps its real time; its case name and numbers are made up.
  */
 const courtlistener = Object.freeze({
-  id: 11519561,
-  cluster_id: 11051775,
+  id: 10221,
+  cluster_id: 20321,
   date_created: '2026-11-01T06:02:57.942305-08:00',
-  absolute_url: '/opinion/11051775/edward-jason-settle-v-katherine-anne-adolf-valley-grown-nursery-llc-and/',
+  absolute_url: '/opinion/20321/example-v-example/',
 });
 const washingtonBill = Object.freeze({
   id: 'ocd-bill/b517f76a-2c43-4173-8141-02dce2968dc0',
@@ -34,11 +35,11 @@ const nonprofit = Object.freeze({
 
 test('stored CourtListener source fields retain original opinion identity and source time', () => {
   const event = normalizeCourtListenerOpinion(courtlistener);
-  assert.equal(event.payload.external_id, 11519561);
-  assert.equal(event.payload.cluster_id, 11051775);
+  assert.equal(event.payload.external_id, 10221);
+  assert.equal(event.payload.cluster_id, 20321);
   assert.equal(event.timestamp, '2026-11-01T14:02:57.942Z');
   assert.equal(event.provenance.source_url,
-    'https://www.courtlistener.com/opinion/11051775/edward-jason-settle-v-katherine-anne-adolf-valley-grown-nursery-llc-and/');
+    'https://www.courtlistener.com/opinion/20321/example-v-example/');
 });
 
 test('stored OpenStates WA source fields retain bill identity, date, and primary URL', () => {
