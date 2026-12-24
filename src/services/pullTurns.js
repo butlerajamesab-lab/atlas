@@ -36,23 +36,27 @@ export function rememberRunsEnabled(env = process.env) {
 }
 
 // When a pull is next due, in epoch milliseconds. No usable record means
-// it is due now. A start time ahead of this clock counts as "just now",
-// so a wrong clock can't hold a pull back longer than one interval.
+// it is due now. A start time ahead of this clock is not usable: counting
+// from it would hold the pull back until the clock caught up.
 export function nextDueAt({ lastStartedAt, intervalMs, now }) {
   const started = lastStartedAt ? Date.parse(lastStartedAt) : NaN;
-  if (!Number.isFinite(started)) return now;
-  return Math.min(started, now) + intervalMs;
+  if (!Number.isFinite(started) || started > now) return now;
+  return started + intervalMs;
 }
 
-// The newest recorded run of one pull, or null if it has never run.
+// The recorded run of one pull that started last, or null if it has none.
+// Ordered by start, not end: when two copies of Atlas overlap, an older,
+// slower run can finish after a newer one. Records dated ahead of `now`
+// are passed over, so one bad date can't hide the real last run.
 // Keyed by adapter name, because two pulls can share one stream.
-export async function readLastRun(supabase, adapterName) {
+export async function readLastRun(supabase, adapterName, now = Date.now()) {
   const { data, error } = await supabase
     .from('atlas_action_receipt')
     .select('requested_at,completed_at,result_json')
     .eq('action_type', 'adapter_run')
     .eq('request_json->>adapter_name', adapterName)
-    .order('completed_at', { ascending: false })
+    .lte('requested_at', new Date(now).toISOString())
+    .order('requested_at', { ascending: false })
     .limit(1);
   if (error) throw new Error(`last_run_read_failed:${error.message}`);
   return data?.[0] ?? null;
