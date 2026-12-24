@@ -123,3 +123,68 @@ python3 -I compare_agency_key_to_recount_v1.py WA_FOSTER_CARE_AGENCY_KEY_v0.2.js
 ### Undo v0.2
 
 Documents only. Reverting the commit leaves v0.1 as the key; nothing is built on either yet.
+
+## Key v0.3 (2026-12-24, first contact corrected)
+
+v0.2 gave the first contact rates as the department's open data file prints them. The department also prints first contact in its yearly quality assurance reports to the Legislature. Since fiscal year 2023 the two are far apart:
+
+| Fiscal year | 24 hours: yearly report | 24 hours: data file | 72 hours: yearly report | 72 hours: data file |
+|---|---|---|---|---|
+| 2021 | 98.1 | 98.1 | 98.5 | 98.4 |
+| 2022 | 96.5 | 96.6 | 97.8 | 97.9 |
+| 2023 | 81.3 | 94.6 | 89.4 | 96.8 |
+| 2024 | 80.4 | 95.0 | 90.3 | 97.5 |
+| 2025 | 80.8 | 95.8 | 91.2 | 98.0 |
+
+From 2023 on, the yearly report's 24-hour line carries the note "(As of 12/2022, time extensions and attempted contacts are no longer counted as compliant)". The lane reads this as the data file going on counting something the yearly report stopped counting. **The department has not said so.** The key marks it as the lane's reading and says what it rests on.
+
+Alexander said yes to this correction while the rest of the lane stays paused. Nothing else in the key changes: T01 to T18 are the same as in v0.2, and so are findings F02 to F11.
+
+| File | What it is |
+|---|---|
+| `WA_FOSTER_CARE_AGENCY_KEY_v0.3.json` | The key: 22 groups of totals, 12 findings, 23 named gaps, 36 traps. |
+| `make_key_agency_v0_3.py` | Writes v0.3 from v0.2 and the typed changes. |
+| `foster_care_agency_key_recount_v3_additions.py` | The second count for the three new groups (T19 to T21). |
+| `recount_agency_v3_output.json` | What it printed. |
+
+### What it corrects
+
+1. **F01** no longer gives the file's rates alone, and F12 (new) sets the two sources side by side for five years.
+2. **A line in v0.2 was wrong.** It said "nothing read says 95 was the target in fiscal year 2023". The yearly report for 2023 prints "> 95%". The reports for 2021 and 2022 print "> 98.5%" and "> 97%".
+3. **Gaps G01, G02, G07 and G18** say what is now known. G20 to G23 are new: how the file counts attempts, the missing counts behind the yearly rates, the seven other measures not yet set side by side, and two sets of calendar 2023 figures in one report that do not match.
+4. **Traps X28 to X36** stop the easy mistakes: printing the file's rate alone, giving the lane's reading as the department's words, calling either rate false, or reading the fall in 2023 as children being seen less often when the counting changed that year.
+
+### How it was checked
+
+- The key's values were typed from the pages' text and read again by eye from pictures of the pages. The second count finds each table by its ruled lines, picks rows by their first cell, and works out every difference, sum and share itself. 681 of 681 items agree.
+- 18 wrong values put into copies of the key were each caught (14 of them in the first draft as well).
+- Every quotation from the six reports was looked up in the reports' own text and found.
+- Both scripts give the same bytes when run again.
+
+### The second reading of v0.3
+
+The second reader read the six reports first and the first draft of v0.3 after (project files, `second-reader/foster-care-key-v0.3-check-2026-12-24.md`). Every rate, count and quotation held. Eight points of wording or missing text did not, and all eight are now in the key. The two that matter most:
+
+1. **The federal report says more, on pages the lane had not read.** Page 275 of the PDF says that when extensions were included, administrative data from FamLink, the department's case system, "looked very different which was deceiving to staff and leadership". Page 295 says one internal dashboard, the CW Management Dashboard, was changed so that extensions and attempts no longer count. Neither page mentions the public data file.
+2. **F01 still let the file's rates look settled.** It said the file's other 29 rates read 95.0 or more, without saying that the yearly reports' six rates for 2023 to 2025 are all under 95. It says so now.
+
+### Still not shown
+
+- Which rate is right, or why both are published. Only the department can say.
+- The counts behind the yearly reports' rates; the reports print none.
+- Fiscal year 2026 in a yearly report; none was found.
+- Most of the 412-page federal report, which was searched by word and not read.
+
+### Run v0.3 again
+
+```
+python3 -I make_key_agency_v0_3.py WA_FOSTER_CARE_AGENCY_KEY_v0.3.json
+python3 -I foster_care_agency_key_recount_v3_additions.py <pinned inputs folder> <first-contact-reports folder> recount_agency_v2_output.json recount_agency_v3_output.json
+python3 -I compare_agency_key_to_recount_v1.py WA_FOSTER_CARE_AGENCY_KEY_v0.3.json recount_agency_v3_output.json
+```
+
+The second count needs `pypdf` and `pdfplumber`.
+
+### Undo v0.3
+
+Documents only. Reverting the commit leaves v0.2 as the key. The packet built from v0.2 was never placed, and it is to be built again from v0.3 before it is used.
