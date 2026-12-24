@@ -106,6 +106,7 @@ test('Domain 3 cycle runs seed detection, population detection, then both govern
 
   const result = await executeLiveDataSignalCycle({
     atlasClient,
+    copyToLighthouse: true,
     minUniqueRecords: 12,
     minUnresolvedRate: 0.75,
     candidateLimit: 25,
@@ -145,6 +146,7 @@ test('Domain 3 population replay continues when narrow ProPublica seed detector 
 
   const result = await executeLiveDataSignalCycle({
     atlasClient,
+    copyToLighthouse: true,
     populationDetector: async () => {
       populationCalled = true;
       return emptyPopulationDetector();
@@ -167,7 +169,7 @@ test('Domain 3 cycle retains per-run transport errors without discarding success
     },
   };
 
-  const result = await executeLiveDataSignalCycle({ atlasClient, populationDetector: emptyPopulationDetector });
+  const result = await executeLiveDataSignalCycle({ atlasClient, copyToLighthouse: true, populationDetector: emptyPopulationDetector });
   assert.equal(result.status, 'partial');
   assert.equal(result.bridge.failed, 1);
   assert.match(result.bridge.errors[0].error, /encrypted bridge config unavailable/);
@@ -195,7 +197,7 @@ test('Domain 3 cycle recognizes idempotent positive replay and an empty retireme
     },
   };
 
-  const result = await executeLiveDataSignalCycle({ atlasClient, populationDetector: emptyPopulationDetector });
+  const result = await executeLiveDataSignalCycle({ atlasClient, copyToLighthouse: true, populationDetector: emptyPopulationDetector });
   assert.equal(result.bridge.bridged, 0);
   assert.equal(result.bridge.idempotent, 9);
   assert.equal(result.bridge.failed, 0);
@@ -224,6 +226,7 @@ test('Domain 3 cycle bridges each population detector run independently on both 
 
   const result = await executeLiveDataSignalCycle({
     atlasClient,
+    copyToLighthouse: true,
     candidateLimit: 10,
     populationDetector: async () => ({
       runs: [

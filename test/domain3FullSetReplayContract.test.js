@@ -251,6 +251,7 @@ test('bridge drains repeat until a run is exhausted, and a skipped cycle still d
 
   const drained = await executeLiveDataSignalCycle({
     atlasClient,
+    copyToLighthouse: true,
     candidateLimit: 250,
     populationDetector: async () => ({ status: 'completed', runs: [{ run_id: 'run-1', rule_id: 'atlas.domain3.geographic_cluster' }] }),
   });
@@ -263,6 +264,7 @@ test('bridge drains repeat until a run is exhausted, and a skipped cycle still d
   candidateCalls.clear();
   const skipped = await executeLiveDataSignalCycle({
     atlasClient,
+    copyToLighthouse: true,
     candidateLimit: 250,
     populationDetector: async () => ({ status: 'skipped_no_change', last_run_ids: ['run-1'], runs: [] }),
   });

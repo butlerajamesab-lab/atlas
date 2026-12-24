@@ -111,7 +111,7 @@ export function atlasOperatorRouter({ apiError }) {
     try {
       const result = await triggerLiveDataSignalBridgeNow();
       const completedAt = new Date().toISOString();
-      const outcomeStatus = result?.status === 'error' ? 'failed' : result?.status === 'already_running' ? 'skipped' : 'completed';
+      const outcomeStatus = result?.status === 'error' ? 'failed' : ['already_running', 'skipped'].includes(result?.status) ? 'skipped' : 'completed';
       const receipt = await recordActionReceipt({
         actionType: 'signal_candidate_derivation_run',
         initiator: 'operator',

@@ -26,6 +26,7 @@ import {
   triggerBridgeDrainNow,
   triggerLiveDataSignalBridgeNow,
 } from './services/scheduler.js';
+import { watchStartupJob } from './services/startupJobs.js';
 
 dotenv.config();
 
@@ -160,7 +161,7 @@ if (process.env.NODE_ENV !== 'test') {
     if (SCHEDULER_ENABLED) startScheduler();
     else console.log('[scheduler] Disabled via ATLAS_SCHEDULER_ENABLED=false');
 
-    void runConvergenceAcceptanceFromEnvironment()
+    void watchStartupJob('convergence_acceptance', runConvergenceAcceptanceFromEnvironment)
       .then((receipt) => {
         if (!receipt) return;
         console.log('[convergence-acceptance] completed', receipt);
@@ -172,7 +173,7 @@ if (process.env.NODE_ENV !== 'test') {
         });
       });
 
-    void runCivicGenomeLegislativeProjectionFromEnvironment()
+    void watchStartupJob('civic_genome_legislative_projection', runCivicGenomeLegislativeProjectionFromEnvironment)
       .then((receipt) => {
         if (!receipt) return;
         console.log('[civic-genome-legislative-projection] completed', receipt);
@@ -184,7 +185,7 @@ if (process.env.NODE_ENV !== 'test') {
         });
       });
 
-    void runCivicGenomeLegislativeTraitAccountingFromEnvironment()
+    void watchStartupJob('civic_genome_trait_accounting', runCivicGenomeLegislativeTraitAccountingFromEnvironment)
       .then((receipt) => {
         if (!receipt) return;
         console.log('[civic-genome-trait-accounting] completed', receipt);

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { executeDomain3FullReplay } from './domain3PopulationReplayService.js';
+import { pausedSignalSearch, signalCopyingEnabled, signalSearchPausedResult } from './signalSearchSwitches.js';
 
 function createServiceClient(url, key) {
   return createClient(url, key, {
@@ -32,6 +33,7 @@ export function resolveLiveDataSignalBridgeConfiguration(env = process.env) {
     // drain batches), not a truncation: derivation covers the full stored
     // set and every derived candidate is persisted and bridged.
     candidateLimit: Number.parseInt(env.ATLAS_DOMAIN3_CANDIDATE_LIMIT || '250', 10),
+    copyToLighthouse: signalCopyingEnabled(env),
   };
 }
 
@@ -149,6 +151,7 @@ export async function executeLiveDataSignalCycle({
   minUniqueRecords = 10,
   minUnresolvedRate = 0.5,
   candidateLimit = 250,
+  copyToLighthouse = false,
   populationDetector = executeDomain3FullReplay,
 }) {
   const boundedMinUniqueRecords = Math.max(1, Number(minUniqueRecords) || 10);
@@ -179,7 +182,9 @@ export async function executeLiveDataSignalCycle({
   const retirementBridgeReceipts = [];
   const retirementBridgeErrors = [];
 
-  for (const runId of runIds) {
+  // With copying off, results stay in Atlas: neither candidates nor retirements
+  // are sent, and the run still counts as complete.
+  for (const runId of copyToLighthouse ? runIds : []) {
     try {
       bridgeReceipts.push(await bridgeRun(atlasClient, runId, boundedCandidateLimit));
     } catch (error) {
@@ -247,6 +252,7 @@ export async function executeLiveDataSignalCycle({
     population_detection: populationDetection,
     population_rule_errors: populationRuleErrors,
     population_rule_warnings: populationRuleWarnings,
+    copied_to_lighthouse: copyToLighthouse,
     bridge,
     retirement_bridge: retirementBridge,
     completed_at: new Date().toISOString(),
@@ -255,6 +261,8 @@ export async function executeLiveDataSignalCycle({
 
 export async function runLiveDataSignalBridge(env = process.env) {
   const config = resolveLiveDataSignalBridgeConfiguration(env);
+  const paused = pausedSignalSearch();
+  if (paused) return signalSearchPausedResult(paused);
   const atlasClient = createServiceClient(config.atlasUrl, config.atlasKey);
 
   return executeLiveDataSignalCycle({
@@ -262,5 +270,6 @@ export async function runLiveDataSignalBridge(env = process.env) {
     minUniqueRecords: config.minUniqueRecords,
     minUnresolvedRate: config.minUnresolvedRate,
     candidateLimit: config.candidateLimit,
+    copyToLighthouse: config.copyToLighthouse,
   });
 }

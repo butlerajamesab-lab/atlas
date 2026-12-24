@@ -387,6 +387,28 @@ function receiptRows(receipts) {
   return receipts.map((row) => `<tr><td>${dateTime(row.completed_at)}</td><td><strong>${esc(row.action_type)}</strong><small>${esc(row.target_id ?? '—')}</small></td><td>${badge(row.outcome_status)}</td><td>${row.event_delta === null || row.event_delta === undefined ? '—' : number(row.event_delta)}</td><td class="mono">${compactHash(row.action_receipt_hash)}</td></tr>`).join('');
 }
 
+// What the server starts besides the pulls: on or off, last run, last result.
+function serverJobRows(scheduler) {
+  const search = scheduler.live_data_signal_bridge;
+  const jobs = scheduler.startup_jobs;
+  const rows = [
+    ['Signal search', search.paused ? 'paused' : 'on', search],
+    ['Stream status to Lighthouse, hourly', scheduler.running ? 'on' : 'off', scheduler.stream_runtime_projection],
+    ['Stream totals refresh, daily', scheduler.observation_summary_refresh.on ? 'on' : 'off', scheduler.observation_summary_refresh],
+    ...[
+      ['Convergence, at start-up', jobs.convergence_acceptance],
+      ['Civic Genome legislative projection, at start-up', jobs.civic_genome_legislative_projection],
+      ['Civic Genome trait accounting, at start-up', jobs.civic_genome_trait_accounting],
+    ].map(([label, job]) => [label, job.on === null ? 'not known yet' : job.on ? 'on' : 'off by its settings', job]),
+  ];
+  return rows.map(([label, state, job]) => `<tr><td><strong>${esc(label)}</strong></td><td>${badge(state)}</td><td>${job.lastRun ? dateTime(job.lastRun) : 'not since start'}</td><td>${job.running ? badge('running') : job.lastResult ? badge(job.lastResult.status) : '—'}${job.lastResult?.error ? `<small class="runtime-error">${esc(job.lastResult.error)}</small>` : ''}</td></tr>`).join('');
+}
+
+function signalSearchNote(search) {
+  const paused = search.paused ? `<strong>Signal search paused since ${esc(search.paused.since)}.</strong> ${esc(search.paused.reason)}<br><strong>Turns back on when:</strong> ${esc(search.paused.resumes_when)}<br>` : '';
+  return `<div class="section-note">${paused}<strong>Copying signals to Lighthouse:</strong> ${search.copies_to_lighthouse ? 'on' : 'off'}</div>`;
+}
+
 async function renderOperations() {
   if (!operatorToken) {
     setConnection(true, new Date().toISOString());
@@ -415,11 +437,12 @@ async function renderOperations() {
       {label:'Recent Receipts',value:number(status.recent_receipts.length),note:'latest governed actions'},
     ])}
     <section class="panel"><div class="panel-header"><div><div class="eyebrow">ENGINE ACTIONS</div><h2>Deterministic production controls</h2></div>${badge('operator unlocked')}</div><div class="panel-body detail-actions">
-      ${actionButton('Run signal derivation','data-run-signals')}
+      ${status.scheduler.live_data_signal_bridge.paused ? '' : actionButton('Run signal derivation','data-run-signals')}
       ${actionButton('Reconcile source health','data-reconcile-health','secondary')}
       ${actionButton('Refresh receipts','data-refresh-current','secondary')}
       ${actionButton('Lock controls','data-lock','danger')}
-    </div></section>
+    </div>${signalSearchNote(status.scheduler.live_data_signal_bridge)}</section>
+    <section class="panel"><div class="panel-header"><div><div class="eyebrow">SERVER JOBS</div><h2>What else starts with the server</h2></div><small>since the last restart</small></div><div class="panel-body"><div class="table-scroll"><table class="source-table"><thead><tr><th>Job</th><th>State</th><th>Last run</th><th>Last result</th></tr></thead><tbody>${serverJobRows(status.scheduler)}</tbody></table></div></div></section>
     <section class="panel"><div class="panel-header"><div><div class="eyebrow">ADAPTER RUNTIME</div><h2>Compiled stream runners</h2></div><small>observation delta is authoritative</small></div><div class="panel-body"><div class="table-scroll"><table class="source-table"><thead><tr><th>Adapter</th><th>Stream</th><th>Priority</th><th>Last run</th><th>Outcome</th><th>Observation delta</th><th></th></tr></thead><tbody>${adapters.map((row) => `<tr><td><strong>${esc(row.name)}</strong></td><td>${esc(row.stream_id ?? 'unbound')}</td><td>${esc(row.priority)}</td><td>${dateTime(row.lastRun)}</td><td>${badge(row.lastResult?.outcome ?? 'not run since start')}${row.lastResult?.error ? `<small class="runtime-error">${esc(row.lastResult.error)}</small>` : ''}</td><td>${row.lastResult?.event_delta === undefined ? '—' : number(row.lastResult.event_delta)}</td><td>${row.stream_id ? actionButton('Run',`data-run-adapter="${esc(row.name)}" data-stream-id="${esc(row.stream_id)}"`) : ''}</td></tr>`).join('')}</tbody></table></div></div></section>
     <section class="panel"><div class="panel-header"><div><div class="eyebrow">STREAM REGISTRATION</div><h2>Add compiled streams</h2></div><small>${number(missing.length)} available</small></div><div class="panel-body">${missing.length ? `<form id="streamRegistrationForm" class="registration-form"><select id="registerAdapter" class="input" required>${missing.map((row) => `<option value="${esc(row.name)}" data-stream-id="${esc(row.stream_id)}">${esc(row.name)} → ${esc(row.stream_id)}</option>`).join('')}</select><input id="registerSource" class="input" placeholder="source_id" required /><input id="registerJurisdiction" class="input" placeholder="jurisdiction_id" required /><input id="registerModule" class="input" placeholder="module_hint" required /><select id="registerThroughput" class="input"><option>medium</option><option>low</option><option>high</option><option>ultra</option></select><select id="registerSafety" class="input"><option>default</option><option>restricted</option><option>critical</option></select><input id="registerGovernance" class="input" placeholder="governance_contract_id" required /><button class="button" type="submit">Register stream</button></form>` : '<div class="section-note">All compiled adapters already have registered stream contracts. A source that has no compiled adapter cannot be mislabeled as runnable from this UI.</div>'}</div></section>
     <section class="panel"><div class="panel-header"><div><div class="eyebrow">ACTION RECEIPTS</div><h2>Recent governed actions</h2></div><small>persistent · hash-bound</small></div><div class="panel-body"><div class="table-scroll"><table class="source-table"><thead><tr><th>Completed</th><th>Action</th><th>Outcome</th><th>Observation delta</th><th>Receipt</th></tr></thead><tbody>${receiptRows(status.recent_receipts)}</tbody></table></div></div></section>`;
