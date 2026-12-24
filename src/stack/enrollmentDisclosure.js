@@ -31,6 +31,9 @@
 //     and a 5-digit ZIP) gets no listed_at_address link; those rows are counted in the
 //     run (organization_owner_rows_without_address_link), not in the holds.
 //   * The owner file's title column is not carried.
+//   * An outside_party_in_ownership_role record can still show no name: CMS sometimes
+//     prints no name for any of the outside owners (30 nursing home enrollments in the
+//     2026-11-12 files). Show it as "CMS lists an owner but prints no name".
 
 import { CMS_ROLE_GROUPS, headerIndex, normalizeListedAddress } from './cmsOwnershipSource.js';
 import { sha256 } from '../substrate/canonical.js';

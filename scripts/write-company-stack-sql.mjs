@@ -172,7 +172,7 @@ select
   (select json_object_agg(link_type, n) from (select l.link_type, count(*) n from expected e join atlas.company_stack_link l using (link_hash) group by l.link_type) t) as links_by_type${disclosureCheck};
 `;
   const rollback = `-- UNDO for run ${run.run_hash}. Run only on Alexander's word.
--- Removes this run's links and run row, nothing else. The tables block
+-- Removes this run's ${disclosures.length ? 'enrollment disclosure records, ' : ''}links and run row, nothing else. The tables block
 -- deletes by design, so the guard triggers are switched off inside this
 -- one transaction and back on before it commits.
 begin;
