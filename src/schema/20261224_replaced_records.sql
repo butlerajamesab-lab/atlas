@@ -18,16 +18,18 @@
 --   4. The two readers that count or hand out records skip marked rows: the
 --      observation summary, and the copy function Lighthouse reads.
 --
--- Rows stored without a record ID are never marked, because nothing says which
--- of them are the same record. 25 different federal rules read on May 10, 2026
--- are stored that way, all under one blank key.
+-- A row is only marked when it carries the source's own record number. Rows
+-- without one are left alone, because nothing says which of them are the same
+-- record. That covers 25 different federal rules read on May 10, 2026 and
+-- stored under one blank key, and any row where Atlas had to make up an ID from
+-- other fields, such as a complaint that arrives without its number.
 --
--- Only streams where one key is one official record are listed. Streams that
+-- Only streams where one number is one official record are listed. Streams that
 -- keep each release on purpose, such as the monthly nursing home files, are
 -- left out: there an older row is history, not a replaced copy.
 --
 -- After applying, mark what is already stored, once per listed stream, one
--- call at a time (the largest took about 30 seconds when read on Dec 24, 2026):
+-- call at a time (none took over 10 seconds when read on Dec 24, 2026):
 --   select public.atlas_mark_replaced_signal_events_v1('wa_ag_consumer_complaints');
 -- Afterwards each pull marks its own stream when it finishes.
 --
@@ -59,22 +61,29 @@ security definer
 set search_path to 'pg_catalog', 'public', 'atlas'
 as $function$
 declare
+  -- What the source's own record number looks like in each listed stream.
+  v_own_number constant text := case p_stream_id
+    when 'atlas_integrity_observations' then '^whd_decl_findings_end_[0-9]+$'
+    when 'cfpb_complaints' then '^cfpb_[0-9]+$'
+    when 'court_listener' then '^[0-9]+$'
+    when 'dol_whd_violations' then '^whd_[0-9]+$'
+    when 'fara_foreign_agents' then '^fara_[0-9]+$'
+    when 'open_secrets' then '^lda_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+    when 'or_doj_consumer_complaints' then '^or_doj_FF[0-9]+-[0-9]+$'
+    when 'osha_inspections' then '^osha_[0-9]+$'
+    when 'regulations_gov' then '^regsgov_[A-Z][A-Z0-9_]*(-[A-Z0-9_]+)*-[0-9]+$'
+    when 'wa_ag_consumer_complaints' then '^wa_ag_[0-9]+$'
+  end;
+  -- The record key is the ID plus the source link. These three streams store
+  -- the same link on every row, or none, so the key is enough and is much
+  -- faster to group by. Elsewhere a link can change while the record stays the
+  -- same: three court opinions moved to another case page.
+  v_by_key constant boolean := p_stream_id in ('atlas_integrity_observations', 'dol_whd_violations', 'wa_ag_consumer_complaints');
   v_removed integer;
   v_marked integer;
   v_total bigint;
 begin
-  if p_stream_id is null or p_stream_id <> all (array[
-    'atlas_integrity_observations',
-    'cfpb_complaints',
-    'court_listener',
-    'dol_whd_violations',
-    'fara_foreign_agents',
-    'open_secrets',
-    'or_doj_consumer_complaints',
-    'osha_inspections',
-    'regulations_gov',
-    'wa_ag_consumer_complaints'
-  ]) then
+  if v_own_number is null then
     raise exception 'replaced_records_stream_not_listed: %', p_stream_id;
   end if;
 
@@ -85,35 +94,46 @@ begin
   -- no longer hold, the other takes the ones that do.
   --
   -- Rows stored without a record ID all share one key, so a shared key alone
-  -- doesn't mean the same record. They are never marked. The ID is part of the
-  -- key, so reading one row of each key is enough to know.
-  with shared as (
+  -- doesn't mean the same record. The ID is part of the key, so reading one
+  -- row of each shared key is enough to check it.
+  with shared_key as (
     -- Only the key, so this reads the index and not every row.
     select identity.source_record_key
     from atlas.signal_event_identity identity
-    where identity.stream_id = p_stream_id
+    where v_by_key and identity.stream_id = p_stream_id
     group by identity.source_record_key
     having count(*) > 1
-  ), repeated as (
-    select shared.source_record_key
-    from shared
+  ), own_key as (
+    select shared_key.source_record_key
+    from shared_key
     cross join lateral (
       select identity.canonical_offset
       from atlas.signal_event_identity identity
-      where identity.stream_id = p_stream_id and identity.source_record_key = shared.source_record_key
+      where identity.stream_id = p_stream_id and identity.source_record_key = shared_key.source_record_key
       limit 1
     ) one_row
     join public.signal_events event on event.stream_id = p_stream_id and event."offset" = one_row.canonical_offset
-    where btrim(coalesce(event.payload->>'external_id', '')) <> ''
-  ), ranked as (
-    select identity.canonical_offset, identity.signal_type, identity.module_hint, identity.jurisdiction_id,
-      first_value(identity.canonical_offset) over (
-        partition by identity.source_record_key
-        order by identity.last_seen_at desc, identity.canonical_offset desc
-      ) as current_offset
-    from repeated
+    where event.payload->>'external_id' ~ v_own_number
+  ), copies as (
+    select own_key.source_record_key as record,
+      identity.canonical_offset, identity.signal_type, identity.module_hint, identity.jurisdiction_id, identity.last_seen_at
+    from own_key
     join atlas.signal_event_identity identity
-      on identity.stream_id = p_stream_id and identity.source_record_key = repeated.source_record_key
+      on identity.stream_id = p_stream_id and identity.source_record_key = own_key.source_record_key
+    union all
+    select event.payload->>'external_id',
+      identity.canonical_offset, identity.signal_type, identity.module_hint, identity.jurisdiction_id, identity.last_seen_at
+    from public.signal_events event
+    join atlas.signal_event_identity identity
+      on identity.stream_id = p_stream_id and identity.canonical_offset = event."offset"
+    where not v_by_key and event.stream_id = p_stream_id and event.payload->>'external_id' ~ v_own_number
+  ), ranked as (
+    select copies.*,
+      first_value(copies.canonical_offset) over (
+        partition by copies.record
+        order by copies.last_seen_at desc, copies.canonical_offset desc
+      ) as current_offset
+    from copies
   ), replaced_now as (
     select * from ranked where canonical_offset <> current_offset
   ), unmarked as (

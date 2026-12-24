@@ -1,13 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { normalizeWhdCase } from '../src/adapters/dolWhdAdapter.js';
+import { normalizeFaraRegistrant } from '../src/adapters/faraForeignAgentsAdapter.js';
+import { normalizeLobbyingFiling } from '../src/adapters/openSecretsAdapter.js';
+import { normalizeInspection } from '../src/adapters/oshaInspectionsAdapter.js';
+import { normalizeDocument } from '../src/adapters/regulationsGovAdapter.js';
+import { normalizeWaAgComplaint } from '../src/adapters/waAgConsumerComplaintsAdapter.js';
 import { ONE_RECORD_STREAMS, loadReplacedRecords, markReplacedRecords } from '../src/services/replacedRecords.js';
 
+const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 const migration = readFileSync(new URL('../src/schema/20261224_replaced_records.sql', import.meta.url), 'utf8');
 
+// What the database takes for the source's own number, per stream.
+const ownNumber = Object.fromEntries([...migration.matchAll(/^    when '([^']+)' then '([^']+)'$/gm)].map((match) => [match[1], new RegExp(match[2])]));
+
 test('the code and the database list the same streams', () => {
-  const list = /<> all \(array\[([^\]]+)\]\)/.exec(migration)[1];
-  assert.deepEqual([...list.matchAll(/'([^']+)'/g)].map((match) => match[1]), [...ONE_RECORD_STREAMS]);
+  assert.deepEqual(Object.keys(ownNumber), [...ONE_RECORD_STREAMS]);
 });
 
 test('the migration never changes a stored record', () => {
@@ -15,8 +24,42 @@ test('the migration never changes a stored record', () => {
   assert.doesNotMatch(statements, /(update|delete from|insert into|alter table|truncate)\s+(public\.signal_events|atlas\.signal_event_identity)\b/i);
 });
 
-test('rows without a record ID are never marked, and the manual runner marks too', () => {
-  assert.match(migration, /btrim\(coalesce\(event\.payload->>'external_id', ''\)\) <> ''/);
+test('only an ID that holds the source\'s own number can be marked', () => {
+  const source = fixture('source-rows-2026-12-24.json');
+  const [lobbyingFiling] = Object.values(fixture('lobbying/lda-filings-2026-12-24.json')).flat().filter((row) => row?.filing_uuid);
+  const id = (signal) => String(signal.payload.external_id);
+  const withNumber = {
+    atlas_integrity_observations: 'whd_decl_findings_end_1766129',
+    cfpb_complaints: 'cfpb_25175204',
+    court_listener: id(fixture('court-opinion-moved-case-page-2026-11-05.json')[0]),
+    dol_whd_violations: id(normalizeWhdCase(source.whd_zero_penalty_and_no_legal_name)),
+    fara_foreign_agents: id(normalizeFaraRegistrant(source.fara)),
+    open_secrets: id(normalizeLobbyingFiling(lobbyingFiling)),
+    or_doj_consumer_complaints: 'or_doj_FF0380-19',
+    osha_inspections: id(normalizeInspection(source.osha_open)),
+    regulations_gov: id(normalizeDocument(source.regulation)),
+    wa_ag_consumer_complaints: id(normalizeWaAgComplaint(source.wa_ag_complete)),
+  };
+  assert.deepEqual(Object.keys(withNumber), [...ONE_RECORD_STREAMS]);
+  for (const [stream, value] of Object.entries(withNumber)) assert.match(value, ownNumber[stream]);
+  // The other document number shapes stored on Dec 24, 2026.
+  for (const number of ['ACF_FRDOC_0001-0167', 'EPA-R01-OAR-2025-0656-0019', 'EERE-2009-BT-BC-0021-2686']) assert.match(`regsgov_${number}`, ownNumber.regulations_gov);
+
+  // The number left out of the same rows, and an ID an earlier version made up.
+  const { id: _a, ...complaint } = source.wa_ag_complete;
+  const { case_id: _b, ...wageCase } = source.whd_zero_penalty_and_no_legal_name;
+  const { activity_nr: _c, ...inspection } = source.osha_open;
+  const { Registration_Number: _d, ...registrant } = source.fara;
+  const { id: _e, ...rule } = source.regulation;
+  assert.doesNotMatch(id(normalizeWaAgComplaint(complaint)), ownNumber.wa_ag_consumer_complaints);
+  assert.doesNotMatch(id(normalizeWhdCase(wageCase)), ownNumber.dol_whd_violations);
+  assert.doesNotMatch(id(normalizeInspection(inspection)), ownNumber.osha_inspections);
+  assert.doesNotMatch(id(normalizeFaraRegistrant(registrant)), ownNumber.fara_foreign_agents);
+  assert.doesNotMatch(id(normalizeDocument(rule)), ownNumber.regulations_gov);
+  assert.doesNotMatch('atlas-cfpb-1778317220801-0', ownNumber.cfpb_complaints);
+});
+
+test('the manual runner marks too', () => {
   const runner = readFileSync(new URL('../scripts/run-all-adapters.mjs', import.meta.url), 'utf8');
   assert.match(runner, /await markOlderCopies\(adapter\.name\)/);
 });

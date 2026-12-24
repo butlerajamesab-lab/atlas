@@ -8,8 +8,9 @@
  */
 import { createHash } from 'node:crypto';
 
-// Streams where one record key is one official record. The database function
-// holds the same list and refuses any other stream; a test keeps them equal.
+// Streams where one source number is one official record. The database function
+// holds the same list, with what each source's number looks like, and refuses
+// any other stream; a test keeps them equal.
 export const ONE_RECORD_STREAMS = Object.freeze([
   'atlas_integrity_observations',
   'cfpb_complaints',

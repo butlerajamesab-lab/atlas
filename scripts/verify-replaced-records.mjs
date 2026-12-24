@@ -4,6 +4,8 @@
  * using the repository's own save functions and real source rows:
  *   - 25 different federal rules stored without a record ID all stay counted;
  *   - a corrected record is counted once, and its older copy is untouched;
+ *   - complaints that arrive without their number are never taken for copies;
+ *   - a court opinion whose link changed is still one opinion;
  *   - going back to the earlier code moves the mark back;
  *   - the undo takes the marks away and leaves every stored row identical.
  *
@@ -44,7 +46,7 @@ create table public.atlas_observation_type_summary_mat (stream_id text, observat
   jurisdiction_id text, observation_count bigint, identity_bound_observation_count bigint, first_observed_at timestamptz,
   latest_observed_at timestamptz, latest_ingested_at timestamptz, refreshed_at timestamptz not null default now());
 create table private.lighthouse_stream_export_allowlist (stream_id text primary key, export_enabled boolean not null default true);
-insert into private.lighthouse_stream_export_allowlist values ('regulations_gov'), ('wa_ag_consumer_complaints');
+insert into private.lighthouse_stream_export_allowlist values ('court_listener'), ('regulations_gov'), ('wa_ag_consumer_complaints');
 ${cut(identity, 'create or replace function atlas.signal_event_identity_hash_v1(', '$function$;')}
 ${cut(identity, 'create or replace function atlas.signal_event_source_record_key_v1(', '$function$;')}
 ${cut(identity, 'create table if not exists atlas.signal_event_identity (', '\n);')}
@@ -75,8 +77,12 @@ assert.equal(mark('regulations_gov'), 0);
 assert.equal(counted('regulations_gov'), 25);
 
 // Complaint 745402 names no business. The earlier code stored a made-up name.
-const { not_stated_by_source: _blank, ...signal } = normalizeWaAgComplaint(JSON.parse(read('test/fixtures/source-rows-2026-12-24.json')).wa_ag_no_business);
-const corrected = { ...signal, stream_id: 'wa_ag_consumer_complaints', source_id: 'wa_ag', jurisdiction_id: 'us_state_WA', module_hint: 'consumer' };
+const complaint = JSON.parse(read('test/fixtures/source-rows-2026-12-24.json')).wa_ag_no_business;
+const asStored = (record) => {
+  const { not_stated_by_source: _blank, ...signal } = normalizeWaAgComplaint(record);
+  return { ...signal, stream_id: 'wa_ag_consumer_complaints', source_id: 'wa_ag', jurisdiction_id: 'us_state_WA', module_hint: 'consumer' };
+};
+const corrected = asStored(complaint);
 const earlier = { ...corrected, payload: { ...corrected.payload, business_name: 'Unknown Business' } };
 const markedNameIsBlank = () => sql(`select payload->>'business_name' is null from public.signal_events
   join atlas.signal_event_replaced using (stream_id, "offset") where stream_id = 'wa_ag_consumer_complaints'`);
@@ -90,6 +96,26 @@ assert.equal(mark('wa_ag_consumer_complaints'), 1);
 assert.equal(markedNameIsBlank(), 't', 'the mark moves back when the earlier version is read again');
 assert.equal(counted('wa_ag_consumer_complaints'), 1);
 
+// The same complaint with its number left out: Atlas makes an ID from the date,
+// business, city and category, which another complaint could share. Two such
+// rows with different statuses stay two, though their made-up ID is the same.
+const { id: _number, ...unnumbered } = complaint;
+const withoutNumber = [asStored(unnumbered), asStored({ ...unnumbered, status: null })];
+assert.equal(withoutNumber[0].payload.external_id, withoutNumber[1].payload.external_id);
+assert.equal(save(withoutNumber), 2);
+assert.equal(mark('wa_ag_consumer_complaints'), 1);
+assert.equal(counted('wa_ag_consumer_complaints'), 3);
+
+// Opinion 11522241 was read twice on Nov 5, 2026, after it moved to another
+// case page, so its link and its record key changed. It is one opinion.
+const [beforeMove, afterMove] = JSON.parse(read('test/fixtures/court-opinion-moved-case-page-2026-11-05.json'));
+assert.equal(save([beforeMove]), 1);
+assert.equal(save([afterMove]), 1);
+assert.equal(sql("select count(distinct source_record_key) from atlas.signal_event_identity where stream_id = 'court_listener'"), '2');
+assert.equal(mark('court_listener'), 1);
+assert.equal(sql(`select payload->>'cluster_id' from public.signal_events join atlas.signal_event_replaced using (stream_id, "offset") where stream_id = 'court_listener'`), '11054454');
+assert.equal(counted('court_listener'), 1);
+
 assert.throws(() => mark('sec_edgar'), /stream_not_listed/);
 assert.equal(sql(`select has_function_privilege('anon', 'public.atlas_mark_replaced_signal_events_v1(text)', 'execute')
   or has_function_privilege('authenticated', 'public.atlas_replaced_signal_events_v1()', 'execute')`), 'f');
@@ -99,6 +125,6 @@ const before = stored();
 sql(read('src/schema/rollback/20261224_replaced_records_rollback.sql'));
 assert.equal(stored(), before);
 assert.equal(sql("select to_regclass('atlas.signal_event_replaced') is null"), 't');
-assert.equal(counted('wa_ag_consumer_complaints'), 2);
+assert.equal(counted('wa_ag_consumer_complaints'), 4);
 sql(migration);
-console.log('replaced records: 25 rules without an ID all counted; a corrected record counted once; undo leaves stored rows identical');
+console.log('replaced records: 25 rules without an ID all counted; a corrected record counted once; complaints without a number all counted; a moved opinion counted once; undo leaves stored rows identical');
