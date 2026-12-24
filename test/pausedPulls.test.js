@@ -5,6 +5,7 @@ import { PAUSED_PULLS, pausedPull } from '../src/services/pausedPulls.js';
 // The schedule's file opens a database client when it loads. Nothing here uses it.
 process.env.SUPABASE_URL ||= 'http://localhost:1';
 process.env.SUPABASE_SERVICE_ROLE_KEY ||= 'test-only';
+globalThis.WebSocket ??= class {}; // Node 18 and 20 have none, and the client asks for one
 const { ADAPTER_REGISTRY, getSchedulerStatus, triggerAdapterNow } = await import('../src/services/scheduler.js');
 
 test('every paused pull exists, and says since when, why and what turns it back on', () => {
