@@ -20,7 +20,7 @@ function opportunitySourceUrl(opportunity) {
 }
 
 function agencyFromOpportunity(opportunity) {
-  return opportunity.agencyCode || opportunity.owningAgencyCode || opportunity.agency_code || opportunity.agency || opportunity.agencyName || opportunity.agency_name || 'grants_gov';
+  return opportunity.agencyCode || opportunity.owningAgencyCode || opportunity.agency_code || opportunity.agency || opportunity.agencyName || opportunity.agency_name || null;
 }
 
 export function normalizeGrantsGovOpportunity(opportunity, { jurisdiction = 'us_federal' } = {}) {

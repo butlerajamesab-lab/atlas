@@ -1,5 +1,6 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
+import { isBlank, stated, statedNumber, notStated } from './notStated.js';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
 import { readDolV4Response } from './dolV4Paging.js';
 dotenv.config();
@@ -62,26 +63,28 @@ dotenv.config();
 // declaration.
 const DOL_WHD_ENFORCEMENT_URL = 'https://apiprod.dol.gov/v4/get/WHD/enforcement/json';
 
-function asNumber(value) {
-  const parsed = parseFloat(value ?? 0);
-  return Number.isFinite(parsed) ? parsed : 0;
+// "No violation found" is an answer, so it needs a stated 0.
+function whdSignalType(violationCount) {
+  if (violationCount === null) return 'dol_whd_violation_count_not_stated';
+  return violationCount > 0 ? 'dol_whd_violation' : 'dol_whd_no_violation_found';
 }
 
 export function normalizeWhdCase(record) {
   const caseId = record.case_id ?? '';
-  const legalName = record.legal_name || record.trade_nm || 'Unknown';
+  // The legal name the agency gives, or blank. The trade name is its own field.
+  const legalName = stated(record.legal_name);
   const tradeName = record.trade_nm || '';
   const state = record.st_cd || '';
   const city = record.cty_nm || '';
   const zip = record.zip_cd || '';
-  const violationCount = asNumber(record.case_violtn_cnt);
-  const backWages = asNumber(record.bw_atp_amt);
-  const penalties = asNumber(record.cmp_assd);
+  const violationCount = statedNumber(record.case_violtn_cnt);
+  const backWages = statedNumber(record.bw_atp_amt);
+  const penalties = statedNumber(record.cmp_assd);
   const repeatViolator = record.flsa_repeat_violator || '';
-  const isRepeatOrWillful = ['R', 'W', 'RW'].includes(repeatViolator);
+  const isRepeatOrWillful = isBlank(repeatViolator) ? null : ['R', 'W', 'RW'].includes(repeatViolator);
 
   return {
-    signal_type: violationCount > 0 ? 'dol_whd_violation' : 'dol_whd_no_violation_found',
+    signal_type: whdSignalType(violationCount),
     timestamp: toIsoTimestamp(record.findings_end_date || record.findings_start_date),
     spacetime: {
       region: state ? `us_state_${state}` : 'us_federal',
@@ -109,20 +112,24 @@ export function normalizeWhdCase(record) {
       findings_start_date: record.findings_start_date || '',
       findings_end_date: record.findings_end_date || '',
       case_violation_count: violationCount,
-      employees_violated_count: asNumber(record.ee_violtd_cnt),
+      employees_violated_count: statedNumber(record.ee_violtd_cnt),
       back_wages_agreed_amt: backWages,
-      employees_agreed_to_pay_count: asNumber(record.ee_atp_cnt),
+      employees_agreed_to_pay_count: statedNumber(record.ee_atp_cnt),
       civil_money_penalties_assd: penalties,
-      flsa_violation_count: asNumber(record.flsa_violtn_cnt),
-      flsa_back_wages_amt: asNumber(record.flsa_bw_atp_amt),
-      flsa_minimum_wage_bw_amt: asNumber(record.flsa_mw_bw_atp_amt),
-      flsa_overtime_bw_amt: asNumber(record.flsa_ot_bw_atp_amt),
+      flsa_violation_count: statedNumber(record.flsa_violtn_cnt),
+      flsa_back_wages_amt: statedNumber(record.flsa_bw_atp_amt),
+      flsa_minimum_wage_bw_amt: statedNumber(record.flsa_mw_bw_atp_amt),
+      flsa_overtime_bw_amt: statedNumber(record.flsa_ot_bw_atp_amt),
       flsa_repeat_violator: repeatViolator,
       is_repeat_or_willful: isRepeatOrWillful,
-      child_labor_violation_count: asNumber(record.flsa_cl_violtn_cnt),
-      child_labor_minors_count: asNumber(record.flsa_cl_minor_cnt),
+      child_labor_violation_count: statedNumber(record.flsa_cl_violtn_cnt),
+      child_labor_minors_count: statedNumber(record.flsa_cl_minor_cnt),
       raw: record,
     },
+    not_stated_by_source: notStated({
+      employer_legal_name: legalName, employer_trade_name: tradeName, case_violation_count: violationCount,
+      back_wages_agreed_amt: backWages, civil_money_penalties_assd: penalties, flsa_repeat_violator: repeatViolator,
+    }),
   };
 }
 
@@ -381,7 +388,7 @@ export function buildWhdFindingsDeclaration(record) {
   const expectedMax = epochDays(loadDt);
   if (!caseId || actual === null || expectedMax === null) return null;
 
-  const legalName = record.legal_name || record.trade_nm || 'Unknown';
+  const legalName = stated(record.legal_name);
   const state = record.st_cd || '';
   const jurisdictionId = state ? `us_state_${state}` : 'us_federal';
 
@@ -425,7 +432,7 @@ export function buildWhdFindingsDeclaration(record) {
         kind: 'numeric_observation',
         observation_id: `whd_findings_end:${caseId}`,
         subject_canonical_entity_id: `whd_case:${caseId}`,
-        subject_name: `${legalName} — WHD case ${caseId}`,
+        subject_name: legalName ? `${legalName} — WHD case ${caseId}` : `WHD case ${caseId}`,
         metric: 'findings_end_date',
         actual,
         expected_min: epochDays(WHD_COVERAGE_START),
@@ -434,6 +441,7 @@ export function buildWhdFindingsDeclaration(record) {
         jurisdiction_id: jurisdictionId,
       },
     },
+    not_stated_by_source: notStated({ employer_legal_name: legalName, employer_trade_name: record.trade_nm }),
   };
 }
 

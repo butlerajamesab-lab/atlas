@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { stated } from './notStated.js';
 dotenv.config();
 
 const HUD_API_BASE = 'https://www.huduser.gov/hudapi/public';
@@ -10,17 +11,19 @@ function hudHeaders() {
   return HUD_API_KEY ? { Authorization: `Bearer ${HUD_API_KEY}` } : {};
 }
 
-export function normalizeHudFmr(record, year = '2024') {
+// `askedState` is the state the request named. HUD answers for that state only
+// and doesn't always repeat it on each county.
+export function normalizeHudFmr(record, year = '2024', { askedState = null } = {}) {
   const fips = record.fips_code || record.county_code || record.fips || '';
-  const countyName = record.county_name || record.areaname || record.metro_name || 'Unknown';
-  const state = record.state_alpha || record.state || 'WA';
+  const countyName = stated(record.county_name, record.areaname, record.metro_name);
+  const state = stated(record.state_alpha, record.state, askedState);
 
   return {
     signal_type: 'housing_affordability',
     timestamp: toIsoTimestamp(`${year}-10-01`),
     spacetime: {
       region: `us_county_${fips}`,
-      jurisdiction: `us_state_${state}`,
+      jurisdiction: state ? `us_state_${state}` : 'us_federal',
       county_name: countyName,
       state,
     },
@@ -96,7 +99,7 @@ export async function fetchHudFmr(stateCode = '53', year = '2024') {
   const data = response.data?.data || response.data || {};
   const counties = data.counties ?? data.basicdata;
   if (!Array.isArray(counties)) throw new Error('hud_unexpected_response_shape: expected counties or basicdata array');
-  return counties.map((c) => normalizeHudFmr(c, year));
+  return counties.map((c) => normalizeHudFmr(c, year, { askedState: resolveStateAbbr(stateCode) }));
 }
 
 export async function ingestHudSignals({ stateCode = '53', year = '2024', apiBaseUrl } = {}) {

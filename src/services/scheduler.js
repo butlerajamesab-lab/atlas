@@ -12,6 +12,8 @@ import { supabase } from '../lib/supabaseClient.js';
 import { countStreamEvents, recordActionReceipt } from './actionReceiptService.js';
 import { projectStreamRuntimeSnapshot } from './streamRuntimeProjectionService.js';
 import { assertCompleteAdapterReceipt } from './adapterReceiptAcceptance.js';
+import { pausedPull } from './pausedPulls.js';
+import { markReplacedRecords } from './replacedRecords.js';
 import {
   createPullTurns, readLastRun, rememberRunsEnabled, FIRST_LOOK_MS, LOOK_EVERY_MS,
 } from './pullTurns.js';
@@ -20,6 +22,7 @@ const STATE = process.env.ATLAS_STATE || 'WA';
 const STATE_FIPS = STATE === 'WA' ? '53' : STATE;
 const HOUR = 60 * 60 * 1000;
 
+// A pull named in pausedPulls.js stays in this list and is not run.
 const ADAPTER_REGISTRY = [
   {
     name: 'courtlistener',
@@ -142,6 +145,8 @@ const ADAPTER_STREAM_IDS = Object.freeze({
   fara_foreign_agents: 'fara_foreign_agents',
 });
 
+const scheduledAdapters = () => ADAPTER_REGISTRY.filter((adapter) => !pausedPull(adapter.name));
+
 const adapterState = new Map();
 let schedulerRunning = false;
 let schedulerStartedAt = null;
@@ -174,6 +179,8 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
   const streamId = ADAPTER_STREAM_IDS[adapter.name];
   const state = adapterState.get(adapter.name) || { running: false, lastRun: null, lastResult: null, errors: 0 };
   if (state.running) return { status: 'already_running' };
+  const paused = pausedPull(adapter.name);
+  if (paused) return { status: 'skipped', outcome: 'pull_paused', stream_id: streamId ?? null, paused };
 
   state.running = true;
   adapterState.set(adapter.name, state);
@@ -216,6 +223,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
     const elapsed = Date.now() - start;
     const afterEventCount = await countStreamEvents(streamId);
     const eventDelta = afterEventCount - beforeEventCount;
+    const replacedRecords = await markReplacedRecords(supabase, streamId);
     const summary = summarizeAdapterResult(adapterResult);
     const outcome = eventDelta > 0 ? 'productive' : summary.replayed_count > 0 ? 'completed_no_change' : 'unexpectedly_zero';
     const completedAt = new Date().toISOString();
@@ -227,6 +235,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
       before_event_count: beforeEventCount,
       after_event_count: afterEventCount,
       event_delta: eventDelta,
+      ...(replacedRecords.length ? { replaced_records: replacedRecords } : {}),
       elapsed,
     };
     const receipt = await persistRunReceipt({
@@ -248,6 +257,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
     }
     const partialPersisted = beforeEventCount !== null && afterEventCount !== null
       && afterEventCount > beforeEventCount;
+    if (partialPersisted) await markReplacedRecords(supabase, streamId);
     const result = {
       status: 'error',
       error: message.slice(0, 500),
@@ -470,13 +480,13 @@ function restoreLastRun(adapter, last) {
 
 function startPullTurns() {
   pullTurns = createPullTurns({
-    adapters: ADAPTER_REGISTRY,
+    adapters: scheduledAdapters(),
     readLast: (name) => readLastRun(supabase, name),
     run: (adapter) => runAdapter(adapter),
     onLastRun: restoreLastRun,
     onChecked: (adapter) => noteAdapterFirstRunComplete(adapter.name),
   });
-  console.log(`[scheduler] ${ADAPTER_REGISTRY.length} pulls take turns from their last recorded run`);
+  console.log(`[scheduler] ${scheduledAdapters().length} pulls take turns from their last recorded run; ${ADAPTER_REGISTRY.length - scheduledAdapters().length} paused`);
   setTimeout(() => pullTurns.look(), FIRST_LOOK_MS);
   setInterval(() => pullTurns.look(), LOOK_EVERY_MS);
 }
@@ -485,13 +495,13 @@ export function startScheduler() {
   if (schedulerRunning) return;
   schedulerRunning = true;
   schedulerStartedAt = new Date().toISOString();
-  adaptersAwaitingFirstRun = new Set(ADAPTER_REGISTRY.map((adapter) => adapter.name));
+  adaptersAwaitingFirstRun = new Set(scheduledAdapters().map((adapter) => adapter.name));
   observationSummaryCycleStarted = false;
   if (rememberRunsEnabled()) {
     startPullTurns();
   } else {
     const tierCounters = {};
-    for (const adapter of ADAPTER_REGISTRY) {
+    for (const adapter of scheduledAdapters()) {
       const tierIndex = tierCounters[adapter.priority] ?? 0;
       tierCounters[adapter.priority] = tierIndex + 1;
       scheduleAdapter(adapter, tierIndex);
@@ -547,6 +557,7 @@ export function getSchedulerStatus() {
       priority: adapter.priority,
       interval_hours: Math.round(adapter.intervalMs / HOUR),
       next_due_at: pullTurns?.nextDue(adapter.name) ?? null,
+      paused: pausedPull(adapter.name),
       ...adapterState.get(adapter.name),
     })),
     live_data_signal_bridge: domain3State,

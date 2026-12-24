@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { readFileSync } from 'node:fs';
 import dotenv from 'dotenv';
+import { stated, statedNumber, notStated } from './notStated.js';
 import { postSignalsToAtlas, sourceUrlFrom, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 dotenv.config();
 
@@ -16,12 +17,15 @@ function apiHeaders() {
 export function normalizeDocument(doc) {
   const attrs = doc.attributes || doc;
   const id = doc.id || attrs.documentId || attrs.objectId;
-  const title = attrs.title || 'Untitled Document';
-  const agencyId = attrs.agencyId || attrs.agency_id || 'unknown';
-  const documentType = attrs.documentType || attrs.document_type || 'Rule';
+  const title = stated(attrs.title);
+  const agencyId = stated(attrs.agencyId, attrs.agency_id);
+  const documentType = stated(attrs.documentType, attrs.document_type);
   const postedDate = attrs.postedDate || attrs.posted_date;
   const docketId = attrs.docketId || attrs.docket_id || null;
-  const commentCount = attrs.numberOfCommentsReceived || 0;
+  // The list this pull reads has no comment count; only the single-document
+  // page does. Until that is read, the count is blank, not 0.
+  const commentCount = statedNumber(attrs.numberOfCommentsReceived);
+  const withdrawn = stated(attrs.withdrawn);
 
   return {
     signal_type: 'federal_rulemaking',
@@ -47,9 +51,13 @@ export function normalizeDocument(doc) {
       comment_count: commentCount,
       comment_start_date: attrs.commentStartDate || null,
       comment_end_date: attrs.commentEndDate || null,
-      withdrawn: attrs.withdrawn || false,
+      withdrawn,
       source_url: `https://www.regulations.gov/document/${id}`,
     },
+    not_stated_by_source: notStated({
+      title, agency_id: agencyId, document_type: documentType, docket_id: docketId,
+      comment_count: commentCount, withdrawn,
+    }),
   };
 }
 

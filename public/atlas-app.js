@@ -227,12 +227,15 @@ function streamDetail(row) {
     <div><span>Module</span><strong>${esc(row.module_hint)}</strong></div>
     <div><span>Governance contract</span><strong>${esc(row.governance_contract_id)}</strong></div>
   </div>
+  ${row.pull_paused ? `<div class="section-note"><strong>Pull paused since ${esc(row.pull_paused.since)}.</strong> ${esc(row.pull_paused.reason)}<br><strong>Turns back on when:</strong> ${esc(row.pull_paused.resumes_when)}</div>` : ''}
   <div class="detail-actions">
     ${row.runnable ? actionButton('Run now',`data-run-adapter="${esc(row.adapter_name)}" data-stream-id="${esc(row.stream_id)}"`) : ''}
     ${row.status === 'active' ? actionButton('Pause',`data-stream-status="paused" data-stream-id="${esc(row.stream_id)}"`,'secondary') : actionButton('Activate',`data-stream-status="active" data-stream-id="${esc(row.stream_id)}"`,'secondary')}
     ${actionButton('Quarantine',`data-stream-status="quarantined" data-stream-id="${esc(row.stream_id)}"`,'danger')}
   </div>`;
 }
+
+const runtimeLabel = (row) => (row.pull_paused ? 'pull paused' : row.runnable ? 'runnable' : 'declared only');
 
 async function renderStreams() {
   const data = await requestJson('/ui-api/streams');
@@ -241,11 +244,12 @@ async function renderStreams() {
   const runnable = streams.filter((row) => row.runnable).length;
   const observed = streams.filter((row) => Number(row.observation_count) > 0).length;
   const zero = streams.filter((row) => Number(row.observation_count) === 0).length;
-  const unavailable = streams.filter((row) => !row.runnable).length;
+  const unavailable = streams.filter((row) => !row.runnable && !row.pull_paused).length;
+  const pullsPaused = streams.filter((row) => row.pull_paused).length;
   view.innerHTML = `${pageHeader('STREAM CONTROL','Every stream state, separately.','Inspect contract registration, runtime availability, normalized observation persistence, identity coverage, and the latest observation. Signal derivation is measured on its own surface.', data.read_model_version, data.observed_at)}
     ${metrics([
       {label:'Registered',value:number(streams.length),note:'database contracts'},
-      {label:'Runnable',value:number(runnable),note:'compiled adapters'},
+      {label:'Runnable',value:number(runnable),note:pullsPaused ? `${number(pullsPaused)} more paused on purpose` : 'compiled adapters'},
       {label:'Observed',value:number(observed),note:'one or more observations'},
       {label:'Zero Observations',value:number(zero),note:'absence retained'},
       {label:'No Runtime',value:number(unavailable),note:'declared only'},
@@ -262,7 +266,7 @@ async function renderStreams() {
     document.getElementById('streamBody').innerHTML = filtered.map((row) => `<tr>
       <td><strong>${esc(row.stream_id)}</strong><small>${esc(row.module_hint)}</small></td>
       <td>${badge(row.status)}</td>
-      <td>${row.runnable ? badge('runnable') : badge('declared only')}</td>
+      <td>${badge(runtimeLabel(row))}</td>
       <td>${number(row.observation_count)}</td>
       <td>${percent(row.identity_bound_observation_count,row.observation_count)}</td>
       <td>${dateTime(row.latest_observed_at)}</td>
@@ -272,7 +276,7 @@ async function renderStreams() {
       const row = streams.find((candidate) => candidate.stream_id === button.dataset.inspectStream);
       const detail = document.getElementById('streamDetail');
       detail.hidden = false;
-      detail.innerHTML = `<div class="panel-header"><div><div class="eyebrow">STREAM RECEIPT</div><h2>${esc(row.stream_id)}</h2></div>${badge(row.runnable ? 'runnable' : 'declared only')}</div><div class="panel-body">${streamDetail(row)}</div>`;
+      detail.innerHTML = `<div class="panel-header"><div><div class="eyebrow">STREAM RECEIPT</div><h2>${esc(row.stream_id)}</h2></div>${badge(runtimeLabel(row))}</div><div class="panel-body">${streamDetail(row)}</div>`;
       bindOperatorActions();
       detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }));

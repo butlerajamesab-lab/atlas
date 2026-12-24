@@ -12,6 +12,7 @@ import {
 } from '../lenses/structuralLenses.js';
 import { ATLAS_MODULE_CONTRACT_VERSION } from '../modules/moduleDefinition.js';
 import { ADAPTER_REGISTRY, ADAPTER_STREAM_IDS } from '../services/scheduler.js';
+import { pausedPull } from '../services/pausedPulls.js';
 
 const LEGISLATIVE_STREAM_ID = 'civic_genome_legislative_versions';
 const FRONTEND_READ_MODEL_VERSION = 'atlas.frontend_read_model.v3';
@@ -26,6 +27,7 @@ const ADAPTERS_BY_STREAM = new Map(ADAPTER_REGISTRY.map((adapter) => [
 
 function safeRuntimeStream(row) {
   const adapter = ADAPTERS_BY_STREAM.get(row.stream_id);
+  const paused = adapter ? pausedPull(adapter.name) : null;
   return {
     stream_id: row.stream_id,
     source_id: row.source_id,
@@ -43,7 +45,8 @@ function safeRuntimeStream(row) {
     first_observed_at: row.first_event_at,
     latest_observed_at: row.latest_event_at,
     latest_ingested_at: row.latest_ingested_at,
-    runnable: Boolean(adapter),
+    runnable: Boolean(adapter) && !paused,
+    pull_paused: paused,
     adapter_name: adapter?.name ?? null,
     schedule_priority: adapter?.priority ?? null,
     interval_hours: adapter ? Math.round(adapter.intervalMs / 3600_000) : null,

@@ -81,7 +81,7 @@ export const NATIONAL_JURISDICTION_ID = 'us_federal';
 
 export function jurisdictionIdForState(state) {
   const value = text(state);
-  return value ? `us_state_${value}` : JURISDICTION_ID;
+  return value ? `us_state_${value}` : NATIONAL_JURISDICTION_ID;
 }
 
 function asNumber(value) {
@@ -111,7 +111,7 @@ function baseSpacetime(record) {
     region: jurisdiction,
     jurisdiction,
     city: text(record.citytown),
-    state: text(record.state) || STATE,
+    state: text(record.state) || null,
     zip: text(record.zip_code),
   };
 }

@@ -255,7 +255,8 @@ test('spacetime jurisdiction derives from the record state', async () => {
   assert.equal(signal.spacetime.jurisdiction, 'us_state_OR');
   assert.equal(signal.spacetime.region, 'us_state_OR');
   assert.equal(jurisdictionIdForState('CA'), 'us_state_CA');
-  assert.equal(jurisdictionIdForState(''), 'us_state_WA');
+  // A blank state is not Washington.
+  assert.equal(jurisdictionIdForState(''), 'us_federal');
   // WA rows read exactly as before the national change.
   assert.equal(norm(PROVIDER_ROW).spacetime.jurisdiction, 'us_state_WA');
 });

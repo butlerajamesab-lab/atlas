@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { stated } from './notStated.js';
 import { SourceFetchError } from './sourceFetchError.js';
 dotenv.config();
 
@@ -22,7 +23,7 @@ function osParams(method, extra = {}) {
 }
 
 export function normalizeLobbyingFiling(filing) {
-  const registrantName = filing.registrant_name || filing.registrant?.name || 'Unknown';
+  const registrantName = stated(filing.registrant_name, filing.registrant?.name);
   const clientName = filing.client_name || filing.client?.name || '';
   // A firm reports income from its client; an organization lobbying for itself
   // reports its own expenses. A filing with neither says nothing about money,
@@ -60,7 +61,7 @@ export function normalizeLobbyingFiling(filing) {
     activityDetails.flatMap((activity) => activity.government_entities),
   )].sort();
 
-  const isLarge = amount > 500000;
+  const isLarge = amount === null ? null : amount > 500000;
 
   return {
     signal_type: isLarge ? 'large_lobbying_expenditure' : 'lobbying_disclosure',

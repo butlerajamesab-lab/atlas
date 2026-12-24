@@ -8,6 +8,7 @@
  */
 import dotenv from 'dotenv';
 import { assertCompleteAdapterReceipt, formatAdapterRunFailure } from '../src/services/adapterReceiptAcceptance.js';
+import { pausedPull } from '../src/services/pausedPulls.js';
 dotenv.config();
 
 const STATE = process.argv.find((a, i) => process.argv[i - 1] === '--state') || 'WA';
@@ -56,6 +57,7 @@ const results = [];
 let success = 0;
 let failed = 0;
 let skipped = 0;
+let paused = 0;
 
 for (const adapter of adapters) {
   const start = Date.now();
@@ -64,6 +66,14 @@ for (const adapter of adapters) {
       console.log(`  [DRY] ${adapter.name} — would call ${adapter.fn}()`);
       skipped++;
       results.push({ name: adapter.name, status: 'dry_run' });
+      continue;
+    }
+
+    const pause = pausedPull(adapter.name);
+    if (pause) {
+      console.log(`  [PAUSED] ${adapter.name} since ${pause.since}: ${pause.reason}`);
+      paused++;
+      results.push({ name: adapter.name, status: 'paused', ...pause });
       continue;
     }
 
@@ -95,7 +105,7 @@ for (const adapter of adapters) {
 }
 
 console.log(`\n═══════════════════════════════════════════════════`);
-console.log(`  RESULTS: ${success} OK | ${failed} FAILED | ${skipped} SKIPPED`);
+console.log(`  RESULTS: ${success} OK | ${failed} FAILED | ${skipped} SKIPPED | ${paused} PAUSED`);
 console.log(`═══════════════════════════════════════════════════\n`);
 
 if (failed > 0) {

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { isBlank, stated } from './notStated.js';
 dotenv.config();
 
 // Canonical server declared by the CFPB ccdb5-api OpenAPI contract.
@@ -13,7 +14,7 @@ export function normalizeComplaint(complaint) {
   const product = complaint.product || '';
   const subProduct = complaint.sub_product || '';
   const issue = complaint.issue || '';
-  const company = complaint.company || 'Unknown';
+  const company = stated(complaint.company);
   const state = complaint.state || '';
   const dateReceived = complaint.date_received || complaint.created_date || '';
   const timely = complaint.timely || '';
@@ -48,7 +49,7 @@ export function normalizeComplaint(complaint) {
       date_received: dateReceived,
       date_sent_to_company: complaint.date_sent_to_company || null,
       submitted_via: complaint.submitted_via || null,
-      timely_response: timely === 'Yes',
+      timely_response: isBlank(timely) ? null : timely === 'Yes',
       company_public_response: complaint.company_public_response || null,
       tags: complaint.tags || null,
       narrative: narrative ? narrative.slice(0, 2000) : null,

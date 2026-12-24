@@ -137,11 +137,14 @@ test('inspection records map to the established signal shape', async () => {
   assert.equal(signal.payload.activity_nr, '1234567');
   assert.equal(signal.payload.establishment_name, 'Example Builders LLC');
   assert.equal(signal.payload.open_date, '2026-09-14');
-  assert.equal(signal.payload.close_date, '2026-10-02');
+  // The row states a closing conference, not a case closing.
+  assert.equal(signal.payload.closing_conference_date, '2026-10-02');
+  assert.equal(signal.payload.close_date, null);
   assert.equal(signal.payload.total_penalty, 4200);
   assert.equal(signal.payload.naics_code, '236118');
   assert.equal(signal.payload.inspection_type, 'Complaint');
-  assert.equal(signal.payload.is_severe, false);
+  // Its penalty is below the line, but it states no violation type or gravity.
+  assert.equal(signal.payload.is_severe, null);
 });
 
 test('a bare array payload is accepted, and a high-penalty record is severe', async () => {

@@ -2,6 +2,7 @@ import axios from 'axios';
 import crypto from 'crypto';
 import { readFileSync } from 'node:fs';
 import dotenv from 'dotenv';
+import { stated, statedNumber, notStated } from './notStated.js';
 import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 dotenv.config();
 
@@ -13,21 +14,22 @@ function fecParams(extra = {}) {
 }
 
 export function normalizeCommittee(committee) {
-  const name = committee.name || 'Unknown Committee';
+  const name = stated(committee.name);
   const id = committee.committee_id || committee.id;
-  const type = committee.committee_type_full || committee.committee_type || 'unknown';
+  const type = stated(committee.committee_type_full, committee.committee_type);
   const designation = committee.designation_full || committee.designation || '';
   const party = committee.party_full || committee.party || '';
   const state = committee.state || '';
-  const totalReceipts = committee.total_receipts || committee.receipts || 0;
-  const totalDisbursements = committee.total_disbursements || committee.disbursements || 0;
+  const totalReceipts = statedNumber(committee.total_receipts, committee.receipts);
+  const totalDisbursements = statedNumber(committee.total_disbursements, committee.disbursements);
 
   // These source classifications can justify disclosure review, but do not by
   // themselves establish hidden funding, unlawful conduct, or "dark money."
+  const typeText = String(type ?? '').toLowerCase();
   const disclosureReviewReasons = [
-    type.toLowerCase().includes('super pac') ? 'source_classifies_super_pac' : null,
+    typeText.includes('super pac') ? 'source_classifies_super_pac' : null,
     designation.toLowerCase().includes('unauthorized') ? 'source_classifies_unauthorized' : null,
-    type.toLowerCase().includes('independent') && !party ? 'independent_committee_without_declared_party' : null,
+    typeText.includes('independent') && !party ? 'independent_committee_without_declared_party' : null,
   ].filter(Boolean);
   const exactCommitteeId = id ? `fec:committee:${id}` : null;
 
@@ -64,19 +66,22 @@ export function normalizeCommittee(committee) {
         kind: 'entity_registration',
         canonical_entity_id: exactCommitteeId,
         entity_name: name,
-        status: committee.committee_status || committee.status || 'active',
+        status: stated(committee.committee_status, committee.status),
         formed_at: committee.first_file_date || null,
         exact_identifiers: { fec_committee_id: [String(id)] },
         interest_tags: [type, designation, party].filter(Boolean),
         jurisdiction_id: 'us_federal',
       } : null,
     },
+    not_stated_by_source: notStated({
+      committee_name: name, committee_type: type, total_receipts: totalReceipts, total_disbursements: totalDisbursements,
+    }),
   };
 }
 
 export function normalizeDisbursement(disbursement) {
-  const recipientName = disbursement.recipient_name || 'Unknown';
-  const amount = disbursement.disbursement_amount || 0;
+  const recipientName = stated(disbursement.recipient_name);
+  const amount = statedNumber(disbursement.disbursement_amount);
   const committeeId = disbursement.committee_id || '';
   const committeeName = disbursement.committee?.name || disbursement.committee_name || '';
   const purpose = disbursement.disbursement_description || disbursement.purpose || '';

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, sourceUrlFrom, toIsoTimestamp } from './ingestClient.js';
+import { stated, statedNumber } from './notStated.js';
 dotenv.config();
 
 const CENSUS_API_BASE = 'https://api.census.gov/data';
@@ -29,17 +30,24 @@ export function normalizeCensusCounty(row, headers) {
     const idx = headers.indexOf(varName);
     return idx >= 0 ? row[idx] : null;
   };
-  const population = Number(get('B01003_001E')) || 0;
-  const belowPoverty = Number(get('B17001_002E')) || 0;
-  const medianIncome = Number(get('B19013_001E')) || null;
-  const medianHomeValue = Number(get('B25077_001E')) || null;
-  const unemployed = Number(get('B23025_005E')) || 0;
-  const laborForce = Number(get('B23025_002E')) || 1;
-  const name = get('NAME') || 'Unknown County';
-  const state = get('state') || '53';
-  const county = get('county') || '000';
-  const povertyRate = population > 0 ? (belowPoverty / population) : 0;
-  const unemploymentRate = laborForce > 0 ? (unemployed / laborForce) : 0;
+  // The Census Bureau prints large negative codes (-666666666 and others)
+  // where it has no estimate. None of these measures can be below zero.
+  const estimate = (varName) => {
+    const value = statedNumber(get(varName));
+    return value === null || value < 0 ? null : value;
+  };
+  const population = estimate('B01003_001E');
+  const belowPoverty = estimate('B17001_002E');
+  const medianIncome = estimate('B19013_001E');
+  const medianHomeValue = estimate('B25077_001E');
+  const unemployed = estimate('B23025_005E');
+  const laborForce = estimate('B23025_002E');
+  const name = stated(get('NAME'));
+  const state = stated(get('state'));
+  const county = stated(get('county'));
+  if (!state || !county) throw new Error('census_row_without_geography: a county row must carry its state and county codes');
+  // A rate needs both of its numbers.
+  const percent = (part, whole) => (part === null || !whole ? null : Math.round((part / whole) * 10000) / 100);
   const fips = `${state}${county}`;
 
   return {
@@ -62,12 +70,12 @@ export function normalizeCensusCounty(row, headers) {
       fips,
       population,
       below_poverty: belowPoverty,
-      poverty_rate: Math.round(povertyRate * 10000) / 100,
+      poverty_rate: percent(belowPoverty, population),
       median_household_income: medianIncome,
       median_home_value: medianHomeValue,
       unemployed,
       labor_force: laborForce,
-      unemployment_rate: Math.round(unemploymentRate * 10000) / 100,
+      unemployment_rate: percent(unemployed, laborForce),
       acs_year: ACS_YEAR,
     },
   };

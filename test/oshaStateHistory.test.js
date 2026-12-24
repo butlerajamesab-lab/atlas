@@ -31,12 +31,14 @@ test('the same row with its open date removed, or set after DOL\'s load date, is
   assert.deepEqual(held.map((h) => [h.activity_nr, h.reason]), [[349332098, 'source_date_missing']]);
 });
 
-test('normalization is unchanged: same payload shape the stored rows carry', () => {
+test('the closing date is the day the case closed, and the closing conference is its own field', () => {
   const s = normalizeInspection(CLOSED);
   assert.equal(s.timestamp, '2023-08-25T00:00:00.000Z');
   assert.equal(s.signal_type, 'workplace_safety_inspection');
-  assert.equal(s.payload.close_date, '2023-09-15T00:00:00');
-  assert.equal(normalizeInspection(OPEN).payload.close_date, '');
+  assert.equal(s.payload.close_date, '2023-11-27T00:00:00');
+  assert.equal(s.payload.closing_conference_date, '2023-09-15T00:00:00');
+  assert.ok(!normalizeInspection(OPEN).payload.close_date);
+  assert.ok(!normalizeInspection(OPEN).payload.closing_conference_date);
 });
 
 test('the history draw pages to an empty page and posts every row in batches', async () => {
