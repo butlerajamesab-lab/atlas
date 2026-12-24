@@ -104,7 +104,7 @@ const ADAPTER_REGISTRY = [
   { name: 'sec_edgar', module: '../adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'usaspending_stack_awards', module: '../adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingStackAwards', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'irs_eo_bmf', module: '../adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsEoBmf', args: { state: STATE }, intervalMs: 7 * 24 * HOUR, priority: 'low' },
-  { name: 'opensecrets_lda', module: '../adapters/openSecretsAdapter.js', fn: 'ingestOpenSecretsSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
+  { name: 'opensecrets_lda', module: '../adapters/openSecretsAdapter.js', fn: 'ingestOpenSecretsSignals', args: {}, intervalMs: 7 * 24 * HOUR, priority: 'low' },
   { name: 'fara_foreign_agents', module: '../adapters/faraForeignAgentsAdapter.js', fn: 'ingestFaraSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
 ];
 

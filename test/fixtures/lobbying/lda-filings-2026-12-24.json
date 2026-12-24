@@ -1,0 +1,576 @@
+{
+ "served_by": "https://lda.gov/api/v1/filings/?filing_dt_posted_after=2026-09-25&ordering=-dt_posted&page_size=25",
+ "read": "2026-12-24",
+ "note": "Three filings as served; street addresses, phone and contact names left out.",
+ "results": [
+  {
+   "url": "https://lda.gov/api/v1/filings/c3d15be4-cfe1-49dc-a0a1-5eab18b26941/",
+   "filing_uuid": "c3d15be4-cfe1-49dc-a0a1-5eab18b26941",
+   "filing_type": "Q4",
+   "filing_type_display": "4th Quarter - Report",
+   "filing_year": 2026,
+   "filing_period": "fourth_quarter",
+   "filing_period_display": "4th Quarter (Oct 1 - Dec 31)",
+   "filing_document_url": "https://lda.gov/filings/public/filing/c3d15be4-cfe1-49dc-a0a1-5eab18b26941/print/",
+   "filing_document_content_type": "text/html",
+   "income": "36000.00",
+   "expenses": null,
+   "expenses_method": null,
+   "expenses_method_display": null,
+   "dt_posted": "2026-12-23T19:03:03-05:00",
+   "termination_date": null,
+   "registrant_country": "United States of America",
+   "registrant_ppb_country": null,
+   "registrant_different_address": false,
+   "registrant_city": "Leawood",
+   "registrant_state": "KS",
+   "registrant_zip": "66209",
+   "registrant": {
+    "id": 401110002,
+    "url": "https://lda.gov/api/v1/registrants/401110002/",
+    "house_registrant_id": 77248,
+    "name": "GOOD AND ASSOCIATES",
+    "description": null,
+    "city": "Leawood",
+    "state": "KS",
+    "state_display": "Kansas",
+    "zip": "66209",
+    "country": "US",
+    "country_display": "United States of America",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "dt_updated": "2026-12-17T12:45:32.094144-05:00"
+   },
+   "client": {
+    "id": 76458,
+    "url": "https://lda.gov/api/v1/clients/76458/",
+    "client_id": 76458,
+    "name": "SIOUX HONEY ASSOCIATION",
+    "general_description": "COOP of honey producers",
+    "client_government_entity": null,
+    "client_self_select": false,
+    "state": "IA",
+    "state_display": "Iowa",
+    "country": "US",
+    "country_display": "United States of America",
+    "ppb_state": "IA",
+    "ppb_state_display": "Iowa",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "effective_date": "2026-07-01"
+   },
+   "lobbying_activities": [
+    {
+     "general_issue_code": "AGR",
+     "general_issue_code_display": "Agriculture",
+     "description": "Farm Bill - advocated for passage including provisions requiring country of origin labeling for honey. Honey Reporting - advocated for USDA to more accurately report honey prices consistently as when contracts entered into not necessarily when delivered",
+     "foreign_entity_issues": "",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 156048,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "CHELSEA",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "GOOD",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 23,
+       "name": "Agriculture, Dept of (USDA)"
+      },
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "TRD",
+     "general_issue_code_display": "Trade (domestic/foreign)",
+     "description": "Advocated for the Trade Cheating Restitution Act of 2025 (S. 3543) to direct U.S. Customs and Border Protection (CBP) to distribute previously withheld interest on antidumping and countervailing duties to qualifying domestic producers. Advocated for exceptions to Section 338 Canadian import tariffs for contracts for honey entered into prior to the tariffs being announced in August 2026.",
+     "foreign_entity_issues": "",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 156048,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "CHELSEA",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "GOOD",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      },
+      {
+       "id": 22,
+       "name": "U.S. Trade Representative (USTR)"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "FOO",
+     "general_issue_code_display": "Food Industry (safety, labeling, etc.)",
+     "description": "Farm Bill - advocated for passage including provisions requiring country of origin labeling for honey.",
+     "foreign_entity_issues": "",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 156048,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "CHELSEA",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "GOOD",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      }
+     ]
+    }
+   ],
+   "conviction_disclosures": [],
+   "foreign_entities": [],
+   "affiliated_organizations": []
+  },
+  {
+   "url": "https://lda.gov/api/v1/filings/f5510d25-a92f-4a9b-917f-c77ed9f4cc3e/",
+   "filing_uuid": "f5510d25-a92f-4a9b-917f-c77ed9f4cc3e",
+   "filing_type": "Q4",
+   "filing_type_display": "4th Quarter - Report",
+   "filing_year": 2026,
+   "filing_period": "fourth_quarter",
+   "filing_period_display": "4th Quarter (Oct 1 - Dec 31)",
+   "filing_document_url": "https://lda.gov/filings/public/filing/f5510d25-a92f-4a9b-917f-c77ed9f4cc3e/print/",
+   "filing_document_content_type": "text/html",
+   "income": null,
+   "expenses": "40000.00",
+   "expenses_method": "A",
+   "expenses_method_display": "A",
+   "dt_posted": "2026-12-22T17:29:27-05:00",
+   "termination_date": null,
+   "registrant_country": "United States of America",
+   "registrant_ppb_country": "United States of America",
+   "registrant_different_address": false,
+   "registrant_city": "New York",
+   "registrant_state": "NY",
+   "registrant_zip": "10036",
+   "registrant": {
+    "id": 2310,
+    "url": "https://lda.gov/api/v1/registrants/2310/",
+    "house_registrant_id": 31655,
+    "name": "AMERICAN FEDERATION OF MUSICIANS",
+    "description": null,
+    "city": "New York",
+    "state": "NY",
+    "state_display": "New York",
+    "zip": "10036",
+    "country": "US",
+    "country_display": "United States of America",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "dt_updated": "2026-12-22T17:31:30.096689-05:00"
+   },
+   "client": {
+    "id": 103546,
+    "url": "https://lda.gov/api/v1/clients/103546/",
+    "client_id": 12,
+    "name": "AMERICAN FEDERATION OF MUSICIANS",
+    "general_description": null,
+    "client_government_entity": false,
+    "client_self_select": true,
+    "state": "DC",
+    "state_display": "District of Columbia",
+    "country": "US",
+    "country_display": "United States of America",
+    "ppb_state": "DC",
+    "ppb_state_display": "District of Columbia",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "effective_date": "2007-02-14"
+   },
+   "lobbying_activities": [
+    {
+     "general_issue_code": "CPT",
+     "general_issue_code_display": "Copyright/Patent/Trademark",
+     "description": "In support of the NO FAKES Act In support of the TRAIN Act In support of the CLEAR Act In support of the Protect Working Musicians Act Issues related to generative artificial intelligence Opposition to moratorium on state AI regulation",
+     "foreign_entity_issues": "The American Federation of Musicians of the United States and Canada includes the Canadian Federation of Musicians. Canadian musicians would benefit from artificial intelligence safeguards in the United States.",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147610,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "BEN",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "KESSLER",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "COM",
+     "general_issue_code_display": "Communications/Broadcasting/Radio/TV",
+     "description": "In support of the American Music Fairness Act and ensuring that radio mandates include compensation for musicians AM Radio for Every Vehicle Act",
+     "foreign_entity_issues": "The American Federation of Musicians of the United States and Canada includes the Canadian Federation of Musicians. Canadian musicians would benefit if copyright owners were compensated for terrestrial radio play.",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147610,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "BEN",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "KESSLER",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "TOU",
+     "general_issue_code_display": "Travel/Tourism",
+     "description": "TSA and airline handling of musical instruments",
+     "foreign_entity_issues": "The American Federation of Musicians of the United States and Canada includes the Canadian Federation of Musicians. Canadian musicians would benefit from the safe handling of instruments.",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147610,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "BEN",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "KESSLER",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 204,
+       "name": "Transportation Security Administration (TSA)"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "TAX",
+     "general_issue_code_display": "Taxation/Internal Revenue Code",
+     "description": "In support of the Performing Artist Tax Parity Act In support of the Motion Picture, Television, and Entertainment Revitalization Act",
+     "foreign_entity_issues": "",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147610,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "BEN",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "KESSLER",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "CSP",
+     "general_issue_code_display": "Consumer Issues/Safety/Products",
+     "description": "Issues related to live event ticketing",
+     "foreign_entity_issues": "The American Federation of Musicians of the United States and Canada includes the Canadian Federation of Musicians. Canadian musicians would benefit from true competition and consumer protection in the ticketing marketplace.",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147610,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "BEN",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "KESSLER",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "NAT",
+     "general_issue_code_display": "Natural Resources",
+     "description": "Support improvements for cross-border transport of musical instruments",
+     "foreign_entity_issues": "Canadian members of the American Federation of Musicians would benefit from the ability to cross borders with their instruments.",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147610,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "BEN",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "KESSLER",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      },
+      {
+       "id": 142,
+       "name": "U.S. Fish & Wildlife Service (USFWS)"
+      }
+     ]
+    },
+    {
+     "general_issue_code": "IMM",
+     "general_issue_code_display": "Immigration",
+     "description": "In support of efficient artist visa processing and union member mobility",
+     "foreign_entity_issues": "The American Federation of Musicians of the United States and Canada includes the Canadian Federation of Musicians. Canadian musicians will benefit from efficient artist visa processing and union member mobility.",
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147610,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "BEN",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "KESSLER",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": false
+      }
+     ],
+     "government_entities": [
+      {
+       "id": 2,
+       "name": "HOUSE OF REPRESENTATIVES"
+      },
+      {
+       "id": 1,
+       "name": "SENATE"
+      },
+      {
+       "id": 22,
+       "name": "U.S. Trade Representative (USTR)"
+      }
+     ]
+    }
+   ],
+   "conviction_disclosures": [],
+   "foreign_entities": [],
+   "affiliated_organizations": []
+  },
+  {
+   "url": "https://lda.gov/api/v1/filings/52697f4f-d0b2-4d87-9aa9-3bf27846dada/",
+   "filing_uuid": "52697f4f-d0b2-4d87-9aa9-3bf27846dada",
+   "filing_type": "RR",
+   "filing_type_display": "Registration",
+   "filing_year": 2026,
+   "filing_period": "fourth_quarter",
+   "filing_period_display": "4th Quarter (Oct 1 - Dec 31)",
+   "filing_document_url": "https://lda.gov/filings/public/filing/52697f4f-d0b2-4d87-9aa9-3bf27846dada/print/",
+   "filing_document_content_type": "text/html",
+   "income": null,
+   "expenses": null,
+   "expenses_method": null,
+   "expenses_method_display": null,
+   "dt_posted": "2026-12-23T14:58:49-05:00",
+   "termination_date": null,
+   "registrant_country": "United States of America",
+   "registrant_ppb_country": null,
+   "registrant_different_address": null,
+   "registrant_city": "Washington",
+   "registrant_state": "DC",
+   "registrant_zip": "20004",
+   "registrant": {
+    "id": 76855,
+    "url": "https://lda.gov/api/v1/registrants/76855/",
+    "house_registrant_id": 32113,
+    "name": "DLA PIPER LLP (US)",
+    "description": "Law firm.",
+    "city": "Washington",
+    "state": "DC",
+    "state_display": "District of Columbia",
+    "zip": "20004",
+    "country": "US",
+    "country_display": "United States of America",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "dt_updated": "2026-07-30T08:35:35.415773-04:00"
+   },
+   "client": {
+    "id": 76524,
+    "url": "https://lda.gov/api/v1/clients/76524/",
+    "client_id": 76524,
+    "name": "SIX CONTINENTS HOTELS, INC.",
+    "general_description": "Hotel and Lodging",
+    "client_government_entity": null,
+    "client_self_select": false,
+    "state": "GA",
+    "state_display": "Georgia",
+    "country": "US",
+    "country_display": "United States of America",
+    "ppb_state": "GA",
+    "ppb_state_display": "Georgia",
+    "ppb_country": "US",
+    "ppb_country_display": "United States of America",
+    "effective_date": "2026-11-10"
+   },
+   "lobbying_activities": [
+    {
+     "general_issue_code": "TOU",
+     "general_issue_code_display": "Travel/Tourism",
+     "description": "Federal policies and proposals impacting tourism, travel, franchising, hotel operations and finances, and military lodging.",
+     "foreign_entity_issues": null,
+     "lobbyists": [
+      {
+       "lobbyist": {
+        "id": 147290,
+        "prefix": null,
+        "prefix_display": null,
+        "first_name": "KARINA",
+        "nickname": null,
+        "middle_name": null,
+        "last_name": "LYNCH",
+        "suffix": null,
+        "suffix_display": null
+       },
+       "covered_position": null,
+       "new": true
+      }
+     ],
+     "government_entities": []
+    }
+   ],
+   "conviction_disclosures": [],
+   "foreign_entities": [
+    {
+     "name": "INTERCONTINENTAL HOTELS GROUP PLC",
+     "contribution": "0.00",
+     "ownership_percentage": "100.00",
+     "address": "1 Windsor Dials, Arthur Road, Windsor",
+     "city": "Berkshire, England, SL4 1RS",
+     "state": null,
+     "state_display": null,
+     "country": "GB",
+     "country_display": "United Kingdom",
+     "ppb_city": "Berkshire, England, SL4 1RS",
+     "ppb_state": null,
+     "ppb_state_display": null,
+     "ppb_country": "GB",
+     "ppb_country_display": "United Kingdom"
+    }
+   ],
+   "affiliated_organizations": []
+  }
+ ]
+}
