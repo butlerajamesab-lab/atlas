@@ -1,0 +1,137 @@
+{
+ "key_id": "snf-ownership-changes",
+ "version": "0.1.0",
+ "written": "2026-12-24",
+ "status": "Answer key v0.1 for the nursing-home ownership-changes lane, written before any builder code. Alexander's yes (2026-12-24 00:04 UTC) to the coordinator's rewritten request: 'For every nursing home sale we can match by official ID, show who sold it, who bought it, and what inspections and staffing looked like before and after, beside homes that weren't sold. Have it recounted independently before I see it.' The before-and-after comparison was the coordinator's addition, accepted in that yes. Expected values below come from recount_v0_1.py (Python, csv module), not from the builder. An independent recount by a separate thread is still owed.",
+ "inputs": {
+  "chow": {
+   "file": "SNF_CHOW_2026.09.29.csv",
+   "title": "Skilled Nursing Facility Change of Ownership : 2026-09-01",
+   "url": "https://data.cms.gov/sites/default/files/2026-10/89166aa5-0fb8-49d6-bef5-f970876794b5/SNF_CHOW_2026.09.29.csv",
+   "data_api": "https://data.cms.gov/data-api/v1/dataset/f557a6ed-95b3-4a22-8433-4175db2dec1c/data",
+   "last_modified": "Fri, 02 Oct 2026 16:38:10 GMT",
+   "sha256": "8214fe65ec7c9b291bf579bd9fcdd281fbf9bd8a593613e9db93b6f0d8bdbcb5"
+  },
+  "chow_npis": {
+   "file": "SNF_CHOW_NPIs_2026.09.29.csv",
+   "note": "uploaded by Alexander 2026-12-23; the extra-NPI companion of the same release",
+   "sha256": "8d3beacc6c71639d37730a2e9f478b032a09c747990d1e2f0300d92bb1d0fe73"
+  },
+  "chow_owners": {
+   "file": "SNF_CHOW_Owners_2026.09.29.csv",
+   "title": "Skilled Nursing Facility Change of Ownership - Owner Information : 2026-09-01",
+   "url": "https://data.cms.gov/sites/default/files/2026-10/69f567eb-9550-47c9-b8cb-4ffb346bf4b9/SNF_CHOW_Owners_2026.09.29.csv",
+   "last_modified": "Fri, 02 Oct 2026 16:41:47 GMT",
+   "sha256": "fd7d58beb208e17f7861985f59821aa38647cf4ea0860487657dc626ce3b3849"
+  },
+  "snf_enrollments": {
+   "file": "SNF_Enrollments_2026.11.12.csv",
+   "note": "already held; used by the national ownership stack",
+   "sha256": "21f6b282b07017f2596d9c3cb84dac3eaa100bd2ec637e0d7f03510e0f0acf89"
+  },
+  "snf_all_owners": {
+   "file": "SNF_All_Owners_2026.11.12.csv",
+   "note": "already held; the national ownership stack was built from it",
+   "sha256": "538b02368085b57139619c643ef5bad19c1c855cc6643e4a7eb2e6f098f46657"
+  },
+  "health_citations": {
+   "file": "NH_HealthCitations_Nov2026.csv",
+   "release": "2026-11-01",
+   "sha256": "3453fd86feb6dd016a177f68978c72ec43566ec60df6ce70ca4c7ad024785b35",
+   "note": "same file as the WA proof of 2026-12-23"
+  },
+  "survey_dates": {
+   "file": "NH_SurveyDates_Nov2026.csv",
+   "release": "2026-11-01",
+   "sha256": "d3dc2d29ca97e7268cce2a38da422782181783e86bd322f801debc8c134cea8d"
+  },
+  "pbj_daily_nurse": {
+   "files": "PBJ Daily Nurse Staffing, 38 quarterly files 2017 Q1 to 2026 Q2",
+   "receipts": "/mnt/project-files/atlas-staffing-pbj/national-v1/receipts.jsonl",
+   "rule": "each file's sha256 must equal its receipt before it is read"
+  }
+ },
+ "expected_counts": {
+  "rows": 5340,
+  "type_counts": {
+   "ACQUISITION/MERGER": 2,
+   "CHANGE OF OWNERSHIP": 5338
+  },
+  "effective_date_min": "2016-01-01",
+  "effective_date_max": "2026-05-08",
+  "blank_effective_dates": 0,
+  "distinct_buyer_ccn": 5338,
+  "rows_buyer_ccn_ne_seller_ccn": 6,
+  "duplicate_buyer_seller_date_keys": 0,
+  "rows_by_year": {
+   "2016": 237,
+   "2017": 336,
+   "2018": 376,
+   "2019": 541,
+   "2020": 397,
+   "2021": 555,
+   "2022": 716,
+   "2023": 867,
+   "2024": 760,
+   "2025": 508,
+   "2026": 47
+  },
+  "buyer_state_not_seller_state": 67,
+  "wa_rows_buyer_state": 87,
+  "wa_distinct_ccn": 87,
+  "wa_rows_2024_on": 29,
+  "wa_newest_effective": "2025-06-01",
+  "join_buyer_ccn_in_snf_enrollments": 5335,
+  "join_buyer_enrollment_in_snf_enrollments": 5305,
+  "join_seller_enrollment_in_snf_enrollments": 3,
+  "join_buyer_enrollment_in_snf_all_owners": 5305,
+  "npi_rows": 38,
+  "npi_rows_enrollment_in_chow": 38,
+  "multiple_npi_flag_rows": 36,
+  "owner_rows": 122191,
+  "owner_rows_enrollment_in_chow": 122191,
+  "owner_distinct_enrollments": 10678
+ },
+ "what_the_file_is_and_is_not": [
+  "One row per change that created a current enrollment: 5,340 rows, 5,338 distinct buyer CCNs. It is NOT a full sale history; a home sold twice in 2016-2026 shows only its latest change here.",
+  "Seller enrollments are mostly closed: only 3 seller enrollment IDs remain in the held SNF Enrollments, so sellers are followed by ASSOCIATE ID (PAC ID), never by name.",
+  "6 rows have a buyer CCN different from the seller CCN; 67 rows have buyer and seller enrollment states that differ. Both are kept as written and listed, not corrected."
+ ],
+ "join_rules": [
+  "Links by official ID only: CCN, enrollment ID, associate ID (PAC ID), NPI.",
+  "A shared organization name with no shared ID is labeled shared_detail_not_identity and never joined."
+ ],
+ "before_after_method": {
+  "unit": "one row of the change-of-ownership file (a sale), on the buyer CCN",
+  "windows": "before = the 365 days ending the day before EFFECTIVE DATE; after = the 365 days starting on EFFECTIVE DATE",
+  "staffing": {
+   "source": "PBJ daily nurse",
+   "measures": [
+    "total nurse hours per resident day = (RN DON + RN admin + RN + LPN admin + LPN + CNA + nurse aide in training + medication aide hours) / MDS census, summed over the window's days",
+    "RN hours per resident day = (RN DON + RN admin + RN hours) / MDS census"
+   ],
+   "coverage": "only sales whose both windows fall inside 2017-01-01..2026-06-30 (effective 2018-01-01..2025-07-01); a window with under 300 reported days for that CCN is shown as incomplete, not compared"
+  },
+  "inspections": {
+   "source": "NH_HealthCitations_Nov2026 + NH_SurveyDates_Nov2026",
+   "measures": [
+    "health surveys in the window (standard and complaint, from Survey Dates)",
+    "health citations with survey date in the window",
+    "citations at harm or worse (scope/severity G-L) in the window"
+   ],
+   "coverage": "CMS keeps about three years of health surveys per release, so only sales whose before-window starts on or after 2023-11-01 and whose after-window ends on or before the newest survey date in the release (effective 2024-11-01 onward, ending by 2026-10-22). Outside that, inspections are 'not covered by this release', never zero."
+  },
+  "comparison": "beside each sale: the same measures over the same calendar windows for homes in the same state that have no row in the change-of-ownership file (no sale recorded 2016-2026), pooled (all their hours over all their resident days; all their citations over their count of homes). Shown beside, never subtracted into a score.",
+  "wording": "'after the sale' / 'in the year following'; never 'caused', 'due to', 'because of'."
+ },
+ "must_not_appear": [
+  "Any score, rank, confidence, priority or 'worst' list.",
+  "A link between two records made on name or address alone.",
+  "Causal wording about a sale.",
+  "Inspection counts reported as 0 for windows the release does not cover.",
+  "A comparison home that itself has a row in the change-of-ownership file.",
+  "A staffing figure from a PBJ file whose sha256 does not match its receipt.",
+  "A count labeled 'homes' that counts rows of another unit."
+ ],
+ "deterministic": "same inputs, same key, same engine version -> byte-identical output and run hash; no clock read; one changed input byte changes the run hash"
+}
