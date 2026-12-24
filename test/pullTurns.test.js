@@ -35,7 +35,7 @@ test('next due is one interval after the last start; no record means now', () =>
   assert.equal(nextDueAt({ lastStartedAt: at(now - HOUR), intervalMs: 24 * HOUR, now }), now + 23 * HOUR);
   assert.equal(nextDueAt({ lastStartedAt: null, intervalMs: HOUR, now }), now);
   assert.equal(nextDueAt({ lastStartedAt: 'not a date', intervalMs: HOUR, now }), now);
-  assert.equal(nextDueAt({ lastStartedAt: at(now + 90 * HOUR), intervalMs: HOUR, now }), now + HOUR);
+  assert.equal(nextDueAt({ lastStartedAt: at(now + 90 * HOUR), intervalMs: HOUR, now }), now);
 });
 
 test('ten restarts in a row repeat no pull', async () => {
@@ -145,22 +145,70 @@ test('a pull that hangs stops holding up the others and is not started twice', a
   assert.deepEqual(started, ['stuck', 'next', 'next']);
 });
 
-test('the last run is looked up by pull name, newest first', async () => {
-  const calls = [];
-  const query = {
-    select: (...a) => { calls.push(['select', ...a]); return query; },
-    eq: (...a) => { calls.push(['eq', ...a]); return query; },
-    order: (...a) => { calls.push(['order', ...a]); return query; },
-    limit: async (n) => { calls.push(['limit', n]); return { data: [{ requested_at: 'x' }], error: null }; },
+// Answers the way the database does: filters, sorts and limits real rows.
+function recordTable(rows) {
+  const value = (row, column) => (column === 'request_json->>adapter_name' ? row.request_json.adapter_name : row[column]);
+  return {
+    from(table) {
+      assert.equal(table, 'atlas_action_receipt');
+      let found = [...rows];
+      const query = {
+        select: () => query,
+        eq: (column, wanted) => { found = found.filter((row) => value(row, column) === wanted); return query; },
+        lte: (column, limit) => { found = found.filter((row) => value(row, column) <= limit); return query; },
+        order: (column, { ascending }) => {
+          found.sort((a, b) => (value(a, column) < value(b, column) ? -1 : 1) * (ascending ? 1 : -1));
+          return query;
+        },
+        limit: async (n) => ({ data: found.slice(0, n), error: null }),
+      };
+      return query;
+    },
   };
-  const client = { from: (table) => { calls.push(['from', table]); return query; } };
-  assert.deepEqual(await readLastRun(client, 'osha_wa_history'), { requested_at: 'x' });
-  assert.deepEqual(calls[0], ['from', 'atlas_action_receipt']);
-  assert.ok(calls.some((c) => c[1] === 'request_json->>adapter_name' && c[2] === 'osha_wa_history'));
-  assert.ok(calls.some((c) => c[0] === 'order' && c[1] === 'completed_at' && c[2].ascending === false));
+}
 
+const record = (name, startedAt, completedAt) => ({
+  action_type: 'adapter_run',
+  request_json: { adapter_name: name },
+  requested_at: new Date(startedAt).toISOString(),
+  completed_at: new Date(completedAt).toISOString(),
+});
+
+test('the last run is the latest start, even when an older run finished later', async () => {
+  const MINUTE = 60 * 1000;
+  const older = record('courts', START, START + 50 * MINUTE);
+  const newer = record('courts', START + 30 * MINUTE, START + 40 * MINUTE);
+  const other = record('osha_inspections', START + 45 * MINUTE, START + 46 * MINUTE);
+  const last = await readLastRun(recordTable([newer, older, other]), 'courts', START + HOUR);
+  assert.equal(last.requested_at, newer.requested_at);
+  assert.equal(await readLastRun(recordTable([other]), 'courts', START + HOUR), null);
+});
+
+test('an unreadable record raises instead of looking like a first run', async () => {
+  const query = {};
+  for (const step of ['select', 'eq', 'lte', 'order']) query[step] = () => query;
   query.limit = async () => ({ data: null, error: { message: 'timeout' } });
-  await assert.rejects(readLastRun(client, 'a'), /last_run_read_failed:timeout/);
+  await assert.rejects(readLastRun({ from: () => query }, 'a'), /last_run_read_failed:timeout/);
+});
+
+test('a record dated 90 hours ahead neither holds the pull back nor makes it repeat', async () => {
+  const clock = { now: START };
+  const rows = [record('courts', START + 90 * HOUR, START + 90 * HOUR)];
+  const starts = [];
+  const turns = atlas({
+    clock,
+    adapters: [{ name: 'courts', intervalMs: HOUR }],
+    readLast: (name) => readLastRun(recordTable(rows), name, clock.now),
+    run: async () => {
+      starts.push(clock.now);
+      rows.push(record('courts', clock.now, clock.now));
+    },
+  });
+  while (clock.now < START + 5 * HOUR) {
+    await turns.look();
+    clock.now += 60 * 1000;
+  }
+  assert.deepEqual(starts, [0, 1, 2, 3, 4].map((h) => START + h * HOUR));
 });
 
 test('only the word false turns it off', () => {
