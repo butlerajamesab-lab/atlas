@@ -12,6 +12,9 @@ import { supabase } from '../lib/supabaseClient.js';
 import { countStreamEvents, recordActionReceipt } from './actionReceiptService.js';
 import { projectStreamRuntimeSnapshot } from './streamRuntimeProjectionService.js';
 import { assertCompleteAdapterReceipt } from './adapterReceiptAcceptance.js';
+import {
+  createPullTurns, readLastRun, rememberRunsEnabled, FIRST_LOOK_MS, LOOK_EVERY_MS,
+} from './pullTurns.js';
 
 const STATE = process.env.ATLAS_STATE || 'WA';
 const STATE_FIPS = STATE === 'WA' ? '53' : STATE;
@@ -454,17 +457,45 @@ function scheduleAdapter(adapter, tierIndex = 0) {
   console.log(`[scheduler] Scheduled ${adapter.name} (${adapter.priority})`);
 }
 
+// Pulls take turns from the recorded time of their last run (see
+// pullTurns.js). ATLAS_SCHEDULER_REMEMBER_RUNS=false brings back the
+// earlier behaviour: in-memory timers, every pull run on every start.
+let pullTurns = null;
+
+function restoreLastRun(adapter, last) {
+  const state = adapterState.get(adapter.name) || { running: false, lastRun: null, lastResult: null, errors: 0 };
+  if (state.lastRun) return;
+  adapterState.set(adapter.name, { ...state, lastRun: last.completed_at, lastResult: last.result_json ?? null });
+}
+
+function startPullTurns() {
+  pullTurns = createPullTurns({
+    adapters: ADAPTER_REGISTRY,
+    readLast: (name) => readLastRun(supabase, name),
+    run: (adapter) => runAdapter(adapter),
+    onLastRun: restoreLastRun,
+    onChecked: (adapter) => noteAdapterFirstRunComplete(adapter.name),
+  });
+  console.log(`[scheduler] ${ADAPTER_REGISTRY.length} pulls take turns from their last recorded run`);
+  setTimeout(() => pullTurns.look(), FIRST_LOOK_MS);
+  setInterval(() => pullTurns.look(), LOOK_EVERY_MS);
+}
+
 export function startScheduler() {
   if (schedulerRunning) return;
   schedulerRunning = true;
   schedulerStartedAt = new Date().toISOString();
   adaptersAwaitingFirstRun = new Set(ADAPTER_REGISTRY.map((adapter) => adapter.name));
   observationSummaryCycleStarted = false;
-  const tierCounters = {};
-  for (const adapter of ADAPTER_REGISTRY) {
-    const tierIndex = tierCounters[adapter.priority] ?? 0;
-    tierCounters[adapter.priority] = tierIndex + 1;
-    scheduleAdapter(adapter, tierIndex);
+  if (rememberRunsEnabled()) {
+    startPullTurns();
+  } else {
+    const tierCounters = {};
+    for (const adapter of ADAPTER_REGISTRY) {
+      const tierIndex = tierCounters[adapter.priority] ?? 0;
+      tierCounters[adapter.priority] = tierIndex + 1;
+      scheduleAdapter(adapter, tierIndex);
+    }
   }
 
   // Daily (2026-11-17): the refresh rebuilds the 161-row summary by scanning
@@ -508,12 +539,14 @@ export function getSchedulerStatus() {
   return {
     running: schedulerRunning,
     started_at: schedulerStartedAt,
+    remembers_last_runs: pullTurns !== null,
     state: STATE,
     adapters: ADAPTER_REGISTRY.map((adapter) => ({
       name: adapter.name,
       stream_id: ADAPTER_STREAM_IDS[adapter.name] ?? null,
       priority: adapter.priority,
       interval_hours: Math.round(adapter.intervalMs / HOUR),
+      next_due_at: pullTurns?.nextDue(adapter.name) ?? null,
       ...adapterState.get(adapter.name),
     })),
     live_data_signal_bridge: domain3State,
