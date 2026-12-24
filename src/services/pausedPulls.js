@@ -14,6 +14,12 @@ const INSPECTIONS = Object.freeze({
   resumes_when: 'A page or evidence lane asks for workplace inspections, with their citations beside them.',
 });
 
+const EXCLUSION_FILES = Object.freeze({
+  since: SINCE,
+  reason: "It is new and has never run. The private storage place for its files does not exist yet, and making one is the owner's decision.",
+  resumes_when: 'The owner approves the private storage place, it is made and shown to refuse a request without the server key, its name is set as ATLAS_EXCLUSION_FILES_BUCKET, and the coordinator says to start.',
+});
+
 export const PAUSED_PULLS = Object.freeze({
   epa_echo: Object.freeze({
     since: SINCE,
@@ -27,6 +33,8 @@ export const PAUSED_PULLS = Object.freeze({
     reason: 'The list it reads names each registered agent but not the foreign principal or the country, which is the part that matters.',
     resumes_when: "The pull also reads each registrant's foreign principals and their countries.",
   }),
+  exclusion_files_federal: EXCLUSION_FILES,
+  exclusion_files_washington: EXCLUSION_FILES,
   or_doj_consumer_complaints: Object.freeze({
     since: SINCE,
     reason: 'Oregon no longer adds to this list, so a daily read brings nothing new.',
