@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import { atlas_signin_middleware, create_lighthouse_admin_check, require_control_or_lighthouse_admin } from './atlas-signin-gate.js';
+import { atlas_signin_middleware, atlas_signin_required, create_lighthouse_admin_check, require_control_or_lighthouse_admin } from './atlas-signin-gate.js';
 import { ingestRouter } from './routes/ingest.js';
 import { streamsRouter } from './routes/streams.js';
 import { investigationsRouter } from './routes/investigations.js';
@@ -77,6 +77,7 @@ app.get('/health', (_req, res) => {
     civic_genome_trait_accounting: 'atlas.civic_genome_legislative_trait_binding_accounting@1.0.0',
     frontend_read_model_version: FRONTEND_READ_MODEL_VERSION,
     frontend_available: true,
+    lighthouse_signin_required: atlas_signin_required(),
   });
 });
 

@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import express from 'express';
-import { atlas_signin_middleware, is_atlas_people_surface } from '../src/atlas-signin-gate.js';
+import { atlas_signin_middleware, atlas_signin_required, is_atlas_people_surface } from '../src/atlas-signin-gate.js';
 
 // Lighthouse's real Supabase project; the cookie name follows from it.
 const ENV_ON = {
   ATLAS_REQUIRE_LIGHTHOUSE_SIGNIN: 'true',
   LIGHTHOUSE_SUPABASE_URL: 'https://wepxlinwbjrkqdzkqpar.supabase.co',
-  LIGHTHOUSE_SUPABASE_ANON_KEY: 'anon-key-for-test'
+  LIGHTHOUSE_SUPABASE_ANON_KEY: 'anon-key-for-test',
+  LIGHTHOUSE_ADMIN_USER_IDS: 'user-1'
 };
 const COOKIE = 'sb-wepxlinwbjrkqdzkqpar-auth-token';
 const session_cookie = (token) => `${COOKIE}.0=${encodeURIComponent(JSON.stringify({ access_token: token }))}`;
@@ -52,12 +53,41 @@ test('on: signed-out UI goes to Lighthouse sign-in; /ui-api gets 401; machine ro
   } finally { await close(); }
 });
 
-test('on: a live Lighthouse session opens the UI; a dead one does not', async () => {
+test('on: the admin session opens the UI; a dead one does not', async () => {
   const { base, close } = await serve(ENV_ON);
   try {
     assert.equal((await fetch(`${base}/ui-api/overview`, { headers: { cookie: session_cookie('good-token') } })).status, 200);
     assert.equal((await fetch(`${base}/ui-api/overview`, { headers: { cookie: session_cookie('expired') } })).status, 401);
   } finally { await close(); }
+});
+
+test('on: a signed-in account that is not an admin is refused, and is not sent round the sign-in again', async () => {
+  const { base, close } = await serve({ ...ENV_ON, LIGHTHOUSE_ADMIN_USER_IDS: 'someone-else' });
+  try {
+    const cookie = session_cookie('good-token');
+    const read = await fetch(`${base}/ui-api/overview`, { headers: { cookie } });
+    assert.equal(read.status, 403);
+    assert.deepEqual(await read.json(), { error: 'account_not_allowed' });
+    const page = await fetch(`${base}/`, { headers: { cookie, accept: 'text/html' }, redirect: 'manual' });
+    assert.equal(page.status, 403);
+    assert.match(await page.text(), /open only to admin accounts/);
+    assert.equal((await fetch(`${base}/health`)).status, 200);
+  } finally { await close(); }
+});
+
+test('on with nobody on the admin list: refuses everyone and says it is not set up', async () => {
+  const { base, close } = await serve({ ...ENV_ON, LIGHTHOUSE_ADMIN_USER_IDS: ' , ' });
+  try {
+    const read = await fetch(`${base}/ui-api/overview`, { headers: { cookie: session_cookie('good-token') } });
+    assert.equal(read.status, 503);
+    assert.deepEqual(await read.json(), { error: 'lighthouse_signin_gate_not_configured' });
+  } finally { await close(); }
+});
+
+test('the health answer can say whether the sign-in is on', () => {
+  assert.equal(atlas_signin_required({}), false);
+  assert.equal(atlas_signin_required({ ATLAS_REQUIRE_LIGHTHOUSE_SIGNIN: 'TRUE' }), false);
+  assert.equal(atlas_signin_required(ENV_ON), true);
 });
 
 test('people surfaces are the UI pages, public files and /ui-api only', () => {
@@ -100,7 +130,7 @@ test('control routes: a signed-in account that is not on the admin list is refus
   try {
     assert.equal((await fetch(`${served.base}/reservoir-api/streams`, { headers: { cookie: session_cookie('good-token') } })).status, 401);
   } finally { await served.close(); }
-  served = await serve_control(ENV_ON);
+  served = await serve_control({ ...ENV_ON, LIGHTHOUSE_ADMIN_USER_IDS: undefined });
   try {
     assert.equal((await fetch(`${served.base}/reservoir-api/streams`, { headers: { cookie: session_cookie('good-token') } })).status, 401);
   } finally { await served.close(); }
