@@ -12,7 +12,7 @@
  */
 export const PAUSED_SIGNAL_SEARCH = Object.freeze({
   since: '2026-12-24',
-  reason: 'It reads stored records in a way that is too slow to finish. Its eleven full rules have saved nothing since 2026-11-08: each start is stopped at 30 minutes, after keeping the database busy the whole time. Only its small first rule, on nonprofit filings with missing details, still finished, and it is paused with the rest.',
+  reason: 'It reads stored records in a way that is too slow to finish. Its twelve full rules have saved nothing since 2026-11-08: each start is stopped at 30 minutes, after keeping the database busy the whole time. Only its small first rule, on nonprofit filings with missing details, still finished, and it is paused with the rest.',
   resumes_when: 'Its page reading is repaired and tested, and the coordinator approves turning it on. Copying to Lighthouse stays off until the coordinator approves that separately.',
 });
 
