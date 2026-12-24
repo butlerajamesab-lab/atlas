@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.8.0';
+export const LANE_REGISTRY_VERSION = '1.9.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -89,6 +89,18 @@ export const LANES = Object.freeze([
     key_fields: ['cms_certification_number_ccn', 'work_date'],
     joinable_ids: ['cms_certification_number_ccn'],
     coverage_note: 'one CMS file per calendar quarter, 2017 Q1 onward; hours are what facilities submitted to CMS (payroll and contract records), not observed staffing; CMS does not publish file hashes, so each file is pinned by the sha256 Atlas computed when it was stored',
+  },
+  {
+    lane_id: 'cms_snf_ownership_change',
+    label: 'CMS skilled nursing facility changes of ownership (buyer, seller, effective date)',
+    streams: ['cms_snf_chow_national'],
+    date_field: 'effective_date',
+    date_meaning: 'effective date of the change of ownership as CMS gives it (written MM/DD/YYYY, read as YYYY-MM-DD)',
+    place_field: 'buyer_enrollment_state',
+    place_meaning: "state of the buyer's Medicare enrollment, as CMS writes it (67 of 5,340 rows in the 2026-09-29 file give a different seller enrollment state; both are kept)",
+    key_fields: ['buyer_enrollment_id', 'seller_enrollment_id', 'effective_date'],
+    joinable_ids: ['buyer_ccn', 'seller_ccn', 'buyer_enrollment_id', 'seller_enrollment_id', 'buyer_associate_id', 'seller_associate_id', 'buyer_npi', 'seller_npi'],
+    coverage_note: 'one row per change behind a current enrollment, effective 2016 onward; not a full sale history (a home sold twice shows its latest change). Seller enrollments are mostly closed, so sellers are followed by associate ID (PAC ID), never by name',
   },
   {
     lane_id: 'fec_schedule_a_receipt',

@@ -1,0 +1,60 @@
+{
+ "staffing": {
+  "before": {
+   "status": "complete",
+   "quarters_present": 4,
+   "days_summed": 365,
+   "resident_days": 26650,
+   "total_nurse_hours_per_resident_day": 3.6613,
+   "rn_hours_per_resident_day": 0.6535
+  },
+  "after": {
+   "status": "complete",
+   "quarters_present": 4,
+   "days_summed": 365,
+   "resident_days": 30720,
+   "total_nurse_hours_per_resident_day": 3.7903,
+   "rn_hours_per_resident_day": 0.7353
+  },
+  "comparison_before": {
+   "status": "complete",
+   "homes": 1,
+   "homes_left_out_incomplete": 0,
+   "resident_days": 71312,
+   "total_nurse_hours_per_resident_day": 5.7927,
+   "rn_hours_per_resident_day": 0.9977
+  },
+  "comparison_after": {
+   "status": "no_comparison_rows",
+   "homes_left_out_incomplete": 1
+  }
+ },
+ "inspections": {
+  "before": {
+   "status": "covered",
+   "health_surveys": 11,
+   "health_citations": 34,
+   "harm_or_worse_citations": 0
+  },
+  "after": {
+   "status": "covered",
+   "health_surveys": 9,
+   "health_citations": 19,
+   "harm_or_worse_citations": 3
+  },
+  "comparison_before": {
+   "status": "covered",
+   "homes": 1,
+   "health_surveys": 1,
+   "health_citations": 13,
+   "harm_or_worse_citations": 0
+  },
+  "comparison_after": {
+   "status": "covered",
+   "homes": 1,
+   "health_surveys": 2,
+   "health_citations": 19,
+   "harm_or_worse_citations": 0
+  }
+ }
+}
