@@ -89,6 +89,9 @@ for year, name in YEARLY.items():
 R["T19_first_contact_in_the_yearly_reports_and_the_file"] = {
     "by_fiscal_year": by_year, "state_target_as_printed": targets,
     "times_the_counting_note_appears": notes, "pages_in_each_report": pages,
+    "yearly_report_rates_for_2023_to_2025_and_how_many_are_under_95": [
+        len(late := [Decimal(v[0]) for y in ("2023", "2024", "2025") for v in by_year[y].values()]), len([x for x in late if x < 95])],
+    "file_total_rate": {y: file_rate(y, "Total") for y in ("2023", "2024")},
 }
 
 # ------------------------------------------------------------------ the federal report
@@ -118,6 +121,18 @@ with pdfplumber.open(path) as pdf:
                 assert abs(one_decimal(count, kinds[now]["total"]) - Decimal(pct)) <= Decimal("0.1"), (now, head)
                 kinds[now][LABEL[head]] = [count, pct]
     cy = re.search(r"CY 2023 (\d+)%.*?\((\d+) of (\d+)\)", flat(pdf.pages[review_page[0]].extract_text()))
+fed = {n: flat(reader.pages[n - 1].extract_text()).replace("\u2019", "'") for n in (13, 14, 16, 274, 275, 295)}
+beyond = re.search(r"beyond the control of the agency in (\d+)%", fed[13]).group(1)
+other = re.search(r"FAR intakes were completed within timeframes at ([\d.]+)%, Investigation intakes at ([\d.]+)% and Risk Only Intakes at ([\d.]+)%", fed[274]).groups()
+incomplete = re.search(r"incomplete timely IFF's with Investigations of ([\d.]+)% and the lower rate of incomplete timely IFF's with Risk-Only intakes of ([\d.]+)%", fed[16]).groups()
+# the words F12 quotes must stand on the pages it takes them from
+for n, words in ((14, "the caseworker made multiple attempts in the first 24 hours, however, did not continue these attempts"),
+                 (275, "the data looked very different which was deceiving to staff and leadership. This led staff and leadership to believe there were a higher percentage of timely "
+                       "face-to-face visits with alleged victims happening than what was occurring"),
+                 (275, "In December 2022, a policy memo was issued that eliminated IFF extensions for CW staff")):
+    assert words in fed[n], (n, words)
+for words in ("CW Management", "extensions or attempted IFFs as compliance as of", "per new memo on practice change"):
+    assert words in fed[295], words
 assert set(kinds) == {"CPS-FAR", "CPS-Investigation", "CPS-Risk Only"}, list(kinds)
 add = {"total": sum(k["total"] for k in kinds.values())}
 for part in ("within", "attempted", "late_or_none"):
@@ -131,6 +146,9 @@ R["T20_first_contact_calendar_2023_in_the_2025_federal_report"] = {
         "within_and_attempted": str(one_decimal(add["within"] + add["attempted"], add["total"])),
     },
     "case_review_calendar_2023": [int(cy.group(2)), int(cy.group(3)), cy.group(1)],
+    "case_review_percent_of_delays_beyond_the_agencys_control": beyond,
+    "within_timeframe_as_printed_on_pdf_page_274": dict(zip(("FAR", "Investigation", "Risk Only"), other)),
+    "rate_of_incomplete_timely_iffs_as_printed_on_pdf_page_16": dict(zip(("Investigations", "Risk-Only"), incomplete)),
     "pages_in_the_report": len(reader.pages),
 }
 

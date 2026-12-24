@@ -9,6 +9,10 @@ in the key while the rest of the lane stays paused (2026-12-24, 03:59 UTC). That
 No count in v0.2 changes. Nothing in v0.2 is removed; v0.2 stays in this folder as merged. Where a line of v0.2 is
 reworded, the old line is replaced here and the change is listed under changed_since_v0_2.
 
+A second reader read the six reports before opening the first draft of this version and found eight points of wording
+or missing text. Each was checked against the pages and each one held; they are in this version, listed under
+second_reading_of_v0_3.
+
 This script reads no source file: every value is typed. The rates in the five yearly reports were read from the
 pages' text and again by eye from pictures of the pages.
 The second count is foster_care_agency_key_recount_v3_additions.py, which shares no code with this file.
@@ -83,6 +87,8 @@ T["T19_first_contact_in_the_yearly_reports_and_the_file"] = {
     },
     "times_the_counting_note_appears": {"2021": 0, "2022": 0, "2023": 1, "2024": 1, "2025": 1},
     "pages_in_each_report": {"2021": 8, "2022": 6, "2023": 7, "2024": 7, "2025": 7},
+    "yearly_report_rates_for_2023_to_2025_and_how_many_are_under_95": [6, 6],
+    "file_total_rate": {"2023": "96.0", "2024": "96.7"},
 }
 T["T20_first_contact_calendar_2023_in_the_2025_federal_report"] = {
     # State column only: count, percent as printed
@@ -93,6 +99,9 @@ T["T20_first_contact_calendar_2023_in_the_2025_federal_report"] = {
                           "total_less_the_three_rows": 26},
     "worked_out_percent_of_total": {"within": "85.0", "attempted": "10.6", "within_and_attempted": "95.6"},
     "case_review_calendar_2023": [101, 116, "87"],
+    "case_review_percent_of_delays_beyond_the_agencys_control": "32",
+    "within_timeframe_as_printed_on_pdf_page_274": {"FAR": "92.2", "Investigation": "89.7", "Risk Only": "84.9"},
+    "rate_of_incomplete_timely_iffs_as_printed_on_pdf_page_16": {"Investigations": "9.6", "Risk-Only": "14.1"},
     "pages_in_the_report": 412,
 }
 T["T21_first_contact_report_files"] = {
@@ -115,15 +124,19 @@ f01["title"] = ("After a report: the rule says 24 hours and 72 hours; the depart
                 "and its yearly reports print lower rates")
 swap(f01["must_say"], "the file does not define 'Compliant'",
      "the file does not define 'Compliant' or 'Total Required'; it does not say whether one unit is a report, a child or a visit, or whether an attempt, an extension "
-     "or an exception counts as compliant; the department's yearly reports to the Legislature print lower rates for the same measure for fiscal years 2023, 2024 and 2025, "
-     "with a note that extensions and attempted contacts are no longer counted as compliant (F12)")
+     "or an exception counts as compliant; the department's yearly reports to the Legislature print lower first contact rates for fiscal years 2023, 2024 and 2025, "
+     "and their 24-hour line carries a note that extensions and attempted contacts are no longer counted as compliant (F12)")
 swap(f01["must_say"], "the same picture draws a line labeled 'State Target 95% or greater'",
      "the same picture draws a line labeled 'State Target 95% or greater' on both of its charts, across all ten fiscal years; the picture does not say where that target "
      "comes from or for which years it applied, and it is not in the rule, the statute, policy 2310 or the data file as read; the department's yearly reports print it as "
      "'> 95%' for fiscal years 2023, 2024 and 2025, and print other targets for 2021 and 2022: '> 98.5%' for emergent and '> 97%' for non-emergent referrals")
 swap(f01["must_say"], "the file's State Wide rate for 24 Hours reads 94.6",
      "the file's State Wide rate for 24 Hours reads 94.6 for fiscal year 2023 (19,149 of 20,247), which is under 95; the other 29 State Wide first contact rates in the "
-     "file, three labels over 10 years, read 95.0 or more; the department's yearly report for that same year prints 81.3 (F12)")
+     "file, three labels over 10 years, read 95.0 or more; that is the file's count only: the department's yearly reports print rates under 95 on both measures in each of fiscal years 2023, 2024 and 2025, "
+     "81.3, 80.4 and 80.8 for 24 hours and 89.4, 90.3 and 91.2 for 72 hours (F12)")
+swap(f01["must_say"], "that count is of State Wide rows only",
+     "that count is of State Wide rows only; the file's 180 region rows for first contact hold 11 that read under 95.0: 9 under the 24 Hours label, in fiscal years 2023 to 2026 "
+     "(2 of them in 2026), and 2 under Total, both in 2023; no region is named here; this too is the file's count, and the yearly reports print no region rates to set beside it")
 f01["must_say"].append(
     "every first contact rate from the file is printed as the file's 'Compliant Rate'; for fiscal years 2021 to 2025 the yearly report's rate for the same year is printed beside it; "
     "for fiscal years 2017 to 2020 and 2026 no yearly report was read, and the page says so")
@@ -146,6 +159,7 @@ F.append({
         "calendar year 2023, case review: timely, reviewed, percent as printed": [101, 116, "87"],
     },
     "must_say": [
+        "the rule read is the text in effect on the day it was saved, effective June 5, 2026; fiscal years 2021 to 2025 fall under earlier text, which was not read",
         "the yearly rates are from the department's Annual Quality Assurance Reports for fiscal years 2021 to 2025, which cite RCW 43.216.022 and RCW 74.13.260; "
         "the file's rates are its State Wide 'Compliant Rate' rows; both rates are printed for every year, side by side, in the same size",
         "for fiscal years 2021 and 2022 the two sources are within 0.1 of a point of each other on both measures; for 2023, 2024 and 2025 the file reads higher by "
@@ -154,21 +168,34 @@ F.append({
         "attempted contacts are no longer counted as compliant)'; the 72-hour line reads 'Children in non-emergent reports seen within 72 hours' and carries no such note; "
         "the reports for 2021 and 2022 call the lines 'Timely response in emergent referrals' and 'Timely response in non-emergent referrals'",
         "the yearly report's 24-hour rate goes from 96.5 for fiscal year 2022 to 81.3 for 2023, the year the counting changed; the two are not counted the same way, "
-        "so the change between them is not a measure of how practice changed",
+        "so the change between them is not a measure of how practice changed; the same holds for 72 hours, "
+        "which goes from 97.8 to 89.4; fiscal year 2023 began in July 2022, five months before the change, and the report does not say how those months were counted",
+        "the state target the reports print also changes with fiscal year 2023, from '> 98.5%' for emergent and '> 97%' for non-emergent to '> 95%' for both; the reports do not say why",
         "the department's 2025 Annual Progress and Services Report, dated June 30, 2024, says of January to May 2023 that 'the data appears to show that timeliness of IFF's was "
         "significantly reduced. This is erroneous as prior to the elimination of extensions the data showed children who were seen within the timeframes and cases where an extension "
         "was entered as compliant. The data now shows the children who were seen within the timeframe.' IFF is the initial face-to-face contact",
+        "the same report, on the department's own internal data, says that when extensions were included 'the data looked very different which was deceiving to staff and leadership. "
+        "This led staff and leadership to believe there were a higher percentage of timely face-to-face visits with alleged victims happening than what was occurring'; and that "
+        "'In December 2022, a policy memo was issued that eliminated IFF extensions for CW staff'. CW is child welfare. Those words are about the department's internal administrative data, not about the public data file",
+        "the same report lists the 'CW Management Dashboard' as modified in Apr-23: 'Update IFF performance measure to not include extensions or attempted IFFs as compliance as of December 2022, "
+        "per new memo on practice change'; that is one named internal dashboard, and nothing read says whether the public data file was changed the same way",
         "the same report has a table for calendar year 2023, 'Timeliness of IFF's by Case Type and Region'; for the State it prints, for CPS-FAR, 27,431 with 24,282 (88.5%) within timeframe, "
         "2,229 (8.1%) attempted within timeframe and 912 (3.3%) under 'Late IFF/No or Attempted IFF'; for CPS-Investigation, 21,159 with 17,728 (83.8%), 2,513 (11.9%) and 905 (4.3%); "
         "for CPS-Risk Only, 6,937 with 5,197 (74.9%), 1,162 (16.8%) and 573 (8.3%)",
         "added together by the lane, that is 47,207 within timeframe and 5,904 attempted within timeframe, of 55,527: 85.0 percent, and 95.6 percent with the attempts; "
         "the three rows add to 26 fewer than the totals, and the report does not say why; it does not say whether one unit is a report, a child or a visit",
+        "that table is split by kind of case, not by 24 and 72 hours, so neither figure can be set against one line of the yearly report; the nearest rates in the data file are its Total rows, "
+        "96.0 for fiscal year 2023 and 96.7 for 2024, which are near 95.6 and not equal to it; that the file's 24 Hours rate for fiscal year 2026 also reads 95.6 is a coincidence",
+        "the same report prints other calendar year 2023 figures, naming the same source: 'FAR intakes were completed within timeframes at 92.2%, Investigation intakes at 89.7% and Risk Only "
+        "Intakes at 84.9%', where its table prints 88.5, 83.8 and 74.9; the report does not say why they differ (G23)",
         "the same report prints a separate review of case files for calendar year 2023: 101 of 116, 87%, for 'Timeliness of Initiating Investigations of Reports of Maltreatment'; "
         "it says the data after the change 'is more consistent with the CCRT sample data'; that review is a sample of cases, not all of them",
-        "the same report says circumstances beyond the agency's control 'can include an inability to locate the alleged victim or victims despite multiple attempts at various locations'",
+        "on why contact was late, the same report says that in 32% of the delayed cases in that review the reason was beyond the agency's control, which 'can include an inability to locate the "
+        "alleged victim or victims despite multiple attempts at various locations'; it also says of 24-hour intakes that 'the caseworker made multiple attempts in the first 24 hours, however, "
+        "did not continue these attempts'; the two are printed together",
         "the lane's reading, which the department has not stated: since December 2022 the data file appears to go on counting as compliant contacts the yearly report no longer counts, "
         "such as attempts; it rests on the two sources agreeing before the change and not after it, on the report's own note, and on the calendar year 2023 table, where seen and attempted "
-        "together come to 95.6 percent; the department can say whether it is right",
+        "together come near the file's rates; other explanations are possible, and the department can say which is right",
         "the yearly reports name the department's Agency Performance Page (the 2021 report calls it the Agency Performance Dashboard), whose metrics they say are updated annually, so that 'results may vary slightly'; the data file is titled 'CW Agency Performance Dashboard Summary Data'; "
         "none of the publications read explains a difference of 6.8 to 15.0 points",
         "the dashboard picture saved on 2026-12-23 labels its axis 'Percent Seen in Timeframe', and its six region rates for fiscal year 2026 are the data file's; "
@@ -188,7 +215,7 @@ by_id(G, "G01")["gap"] = (
 by_id(G, "G02")["gap"] = (
     "The procedures for policies 2310, 4420, 2200 and 4260 are on the department's intranet, as each policy page says. The yearly reports say extensions and attempted "
     "contacts stopped counting as compliant as of 12/2022, and the 2025 Annual Progress and Services Report says a policy memo discontinued extensions for its child welfare "
-    "CPS cases while its licensing division kept some. The memo was not found or read, and neither were the rules for what counts as an attempt or an exception.")
+    "CPS cases while its licensing division kept some. It dates the memo to December 2022. The memo itself was not found or read, and neither were the rules for what counts as an attempt or an exception.")
 by_id(G, "G07")["gap"] = (
     "The file does not say what happened where a first contact or a monthly visit was not counted, or why. For first contact in calendar year 2023 only, "
     "the 2025 Annual Progress and Services Report splits the count into within timeframe, attempted within timeframe, and late, none or attempted (F12).")
@@ -198,10 +225,14 @@ by_id(G, "G18")["gap"] = (
     "The target is not in the rule, the statute, policy 2310 or the data file, and why it changed is not said in what was read.")
 G += [
     {"id": "G20", "gap": "No publication read says how the data file counts an attempted contact or an extension after December 2022, or why its rates and the yearly reports' "
-                         "rates part from fiscal year 2023 on. The department holds that answer."},
+                         "rates part from fiscal year 2023 on. The 2025 Annual Progress and Services Report says one internal dashboard, the CW Management Dashboard, stopped counting them; "
+                         "it does not mention the public file. The department holds that answer."},
     {"id": "G21", "gap": "The yearly reports print first contact as rates only, with no counts behind them, so they cannot be recounted. Reports for fiscal years 2017 to 2020 were not looked for, "
                          "none was found for 2026, and RCW 43.216.022 and RCW 74.13.260, which the reports cite, were not read for this key."},
     {"id": "G22", "gap": "The yearly reports print seven more measures. They were not set beside the file in this version, so nothing here says the file and the reports agree on them."},
+    {"id": "G23", "gap": "The 2025 Annual Progress and Services Report prints two sets of calendar year 2023 figures from the same named source: 88.5, 83.8 and 74.9 percent within timeframe in its table, "
+                         "and 92.2, 89.7 and 84.9 in its progress update; its text also gives 'incomplete timely' rates of 9.6 and 14.1 that the table does not show. "
+                         "Why they differ is not said. Most of that 412-page report was searched by word and not read."},
 ]
 
 # ---------------------------------------------------------------- traps
@@ -212,11 +243,13 @@ X += [
     {"id": "X28", "trap": "a first contact rate from the data file for fiscal years 2021 to 2025 printed anywhere, a table, a cover or a summary included, without the yearly report's rate for the same year beside it"},
     {"id": "X29", "trap": "a rate from the data file called the share of children seen, or seen in time, in this packet's own words"},
     {"id": "X30", "trap": "the lane's reading that the file counts attempts given as something the department said, or given without the word 'appears' and what it rests on"},
-    {"id": "X31", "trap": "a motive or a verdict about the two rates: inflated, hidden, concealed, misled, false, misreported, manipulated, wrong, or either rate called the true one"},
-    {"id": "X32", "trap": "the fall from 96.5 to 81.3 given as children being seen less often, or without saying the counting changed that year"},
+    {"id": "X31", "trap": "a motive or a verdict about the two rates: inflated, hidden, concealed, misled, false, misreported, manipulated, wrong, or either rate called the true one. The department's own word 'deceiving' may be printed only as the quotation in F12, "
+                          "with the statement that it is about the department's internal administrative data and not about the public data file"},
+    {"id": "X32", "trap": "the fall from 96.5 to 81.3, or from 97.8 to 89.4, given as children being seen less often, or without saying the counting changed that year"},
     {"id": "X33", "trap": "100 less a yearly report's rate given as children never seen, left unseen or harmed; or 'Late IFF/No or Attempted IFF' given as no contact"},
-    {"id": "X34", "trap": "the calendar year 2023 table run together with a fiscal year, or its 85.0 or 95.6 given as the department's own figure"},
+    {"id": "X34", "trap": "the calendar year 2023 table run together with a fiscal year, or its 85.0 or 95.6 given as the department's own figure, set against a 24-hour or 72-hour rate, or matched to the file's 95.6 for 24 Hours in fiscal year 2026"},
     {"id": "X35", "trap": "a region's number from the 2025 Annual Progress and Services Report, or a person's name from any of the six reports"},
+    {"id": "X36", "trap": "the count of the file's rates at 95.0 or more printed without saying that the yearly reports print rates under 95 for 2023, 2024 and 2025"},
 ]
 
 # ---------------------------------------------------------------- privacy, choices, cover, end
@@ -233,16 +266,33 @@ K["cover_page"]["must_show"] += [
 ]
 K["expected_end_condition"] = (
     "A builder run on the same pinned inputs reproduces every T value, prints F01 to F12 in both editions with their law, their policy and their must-say lines, F12 directly after F01, "
-    "names G01 to G22, and shows none of X01 to X35. Every test of whether a value is printed compares the whole value, not a part of it. "
+    "names G01 to G23, and shows none of X01 to X36. Every test of whether a value is printed compares the whole value, not a part of it. "
     "Every rate is printed as its source prints it. Every dashboard reading is marked as read by eye from a picture.")
 
+K["second_reading_of_v0_3"] = {
+    "who": "the same second reader, who read the six reports and wrote down their own answers before opening the first draft of v0.3",
+    "report": "project files, second-reader/foster-care-key-v0.3-check-2026-12-24.md",
+    "read": "the first draft of v0.3 (sha256 413f94b3...37e0), before any merge was asked for",
+    "what_held": "every rate, count, gap and quotation; that the lane's reading is marked as the lane's; that calendar year 2023 is kept apart from fiscal years",
+    "differences_and_what_was_done": [
+        "1. The federal report says more, on pages the lane had not read: one internal dashboard stopped counting attempts and extensions, and the department calls its earlier internal data 'deceiving to staff and leadership'. Held. F12, G02, G20, X31.",
+        "2. 'The other 29 read 95.0 or more' let 2024 and 2025 look settled. Held. F01 says the yearly reports' six rates are all under 95; X36.",
+        "3. The calendar 2023 table is by kind of case, not by 24 and 72 hours; the nearest file rates were not named; 95.6 also appears in F01 by chance. Held. F12, X34.",
+        "4. The same report prints other calendar 2023 figures. Held. F12, G23.",
+        "5. One side of the reasons for late contact was quoted. Held. Both are now printed together.",
+        "6. 'The same measure' was too much, and the note is on the 24-hour line only. Held. F01.",
+        "7. The 72-hour fall, the changed target and the months before December 2022 were not covered. Held. F12, X32.",
+        "8. F12 did not say the rule's earlier text was not read. Held.",
+    ],
+    "limit": "Most of the 412-page federal report was searched by word and not read. A second reading tests wording against the saved sources; it does not show either rate is right.",
+}
 K["changed_since_v0_2"] = [
     "No count in T01 to T18 changes.",
     "Three groups of totals added: T19 (first contact in the yearly reports beside the file), T20 (calendar year 2023 in the federal report), T21 (the six saved reports).",
-    "F01: title and three lines reworded, one line added. v0.2 said 'nothing read says 95 was the target in fiscal year 2023'; the yearly report for 2023 prints '> 95%', so that is gone.",
+    "F01: title and four lines reworded, one line added. v0.2 said 'nothing read says 95 was the target in fiscal year 2023'; the yearly report for 2023 prints '> 95%', so that is gone.",
     "F12 added.",
-    "Gaps G01, G02, G07 and G18 reworded. G20, G21 and G22 added.",
-    "Trap X24 reworded. X28 to X35 added.",
+    "Gaps G01, G02, G07 and G18 reworded. G20 to G23 added.",
+    "Trap X24 reworded. X28 to X36 added.",
     "Status, decided entries, scope, pinned inputs, privacy rule 2, the lane's choices, the cover page and the end condition updated to match.",
 ]
 

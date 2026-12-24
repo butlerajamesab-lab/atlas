@@ -2059,6 +2059,14 @@
    "2023": 7,
    "2024": 7,
    "2025": 7
+  },
+  "yearly_report_rates_for_2023_to_2025_and_how_many_are_under_95": [
+   6,
+   6
+  ],
+  "file_total_rate": {
+   "2023": "96.0",
+   "2024": "96.7"
   }
  },
  "T20_first_contact_calendar_2023_in_the_2025_federal_report": {
@@ -2124,6 +2132,16 @@
    116,
    "87"
   ],
+  "case_review_percent_of_delays_beyond_the_agencys_control": "32",
+  "within_timeframe_as_printed_on_pdf_page_274": {
+   "FAR": "92.2",
+   "Investigation": "89.7",
+   "Risk Only": "84.9"
+  },
+  "rate_of_incomplete_timely_iffs_as_printed_on_pdf_page_16": {
+   "Investigations": "9.6",
+   "Risk-Only": "14.1"
+  },
   "pages_in_the_report": 412
  },
  "T21_first_contact_report_files": {
