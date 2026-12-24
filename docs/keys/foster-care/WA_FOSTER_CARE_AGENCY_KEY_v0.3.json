@@ -1,0 +1,3306 @@
+{
+ "key_id": "WA_FOSTER_CARE_AGENCY_KEY",
+ "key_version": "0.3",
+ "written": "2026-12-23",
+ "written_before_run": true,
+ "status": "answer key for the Washington proof set of the foster care lane, agency part: the department's own published performance record, set beside the law, the rule and the department's policies. v0.2 was merged on Alexander's word on 2026-12-23 (09:50 UTC). v0.3 corrects one thing: first contact. The department's yearly reports to the Legislature print lower first contact rates than its data file for the same years, and v0.2 gave the file's rates alone. No count in v0.2 changes. A packet was built from v0.2 and never placed; it is to be built again from this key before it is used. It does not change the courts key (v0.2) or the facilities and money key (v0.2).",
+ "decided": [
+  {
+   "when": "2026-12-23T04:22Z",
+   "who": "Alexander (decision card)",
+   "what": "Scope approved. Courts and guardians ad litem are built first; facilities, agencies and money follow.",
+   "his_words": "Yes, courts and guardians first (the option he chose on the decision card)"
+  },
+  {
+   "when": "2026-12-23T07:40Z",
+   "who": "Alexander (project chat)",
+   "what": "Guardian ad litem is its own lane. Foster care keeps child welfare: placements, licensed homes, agencies and money.",
+   "paraphrase": true
+  },
+  {
+   "when": "2026-12-23T08:44Z",
+   "who": "Alexander (in the thread)",
+   "what": "The facilities and money packet merged (Atlas pull request 220). This part starts after it.",
+   "his_words": "merge."
+  },
+  {
+   "when": "2026-12-23T09:08Z",
+   "who": "Alexander (in the thread)",
+   "what": "Merge the agency answer key v0.1 (Atlas pull request 224).",
+   "his_words": "Merge."
+  },
+  {
+   "when": "2026-12-23T09:49Z",
+   "who": "Alexander (in the thread)",
+   "what": "Merge the agency answer key v0.2 (Atlas pull request 226).",
+   "his_words": "Merge."
+  },
+  {
+   "when": "2026-12-23T10:16Z",
+   "who": "Alexander (project chat)",
+   "what": "All work in this lane is paused until every thread is aligned.",
+   "paraphrase": true
+  },
+  {
+   "when": "2026-12-24T03:59Z",
+   "who": "Alexander (in the thread)",
+   "what": "Yes to the lane's question: may it correct the first contact numbers in the key while the rest of the lane stays paused, with the change shown to him before any merge.",
+   "his_words": "Of course."
+  }
+ ],
+ "choices_made_by_the_lane_for_alexander_to_change": [
+  "Statewide rows only in this version; region and age rows are left for a later one.",
+  "The race and ethnicity rows of two measures (median length of stay, reentry) are included, under the file's own labels, with no comparison drawn.",
+  "Measures with several rows for one year and category are shown as lowest and highest, not left out and not reduced to one number.",
+  "The Safe Reduction file and the count of licensed kin providers are included.",
+  "Nothing in this key is held for the admin edition: every finding rests on rows a person has read. Both editions are still built.",
+  "Department policies are quoted as policy, never as law.",
+  "The dashboard readings are in the public edition although they were read by eye from two pictures and have no machine count; each picture was read by two readers.",
+  "The count of region rows under 95.0 for first contact (11) is given, with no region, year-by-region or rate named.",
+  "F11 sets the rule's wording beside the statute's and draws no conclusion from it.",
+  "The file's 94.6 for fiscal year 2023 is set beside the dashboard's own 'State Target 95% or greater' and said to be under 95, with no word of judgment.",
+  "Where the file and the yearly report give different first contact rates, both are printed and neither is called right. The lane's reading of why is printed, marked as the lane's.",
+  "F12 comes directly after F01 in the packet, so the file's rates are never read alone.",
+  "The other measures in the yearly reports are named as a gap (G22) and not worked, because the go-ahead was for first contact."
+ ],
+ "scope": {
+  "state": "WA",
+  "this_version": "the department's 'CW Agency Performance Dashboard Summary Data' file (statewide rows), its older single point in time file, its Safe Reduction file; WAC 110-30-0070 and, from the saved chapter, WAC 110-30-0020, 110-30-0060 and 110-30-0120; RCW 26.44.030 and RCW 74.13.031; 42 U.S.C. 624(f); department policies 2310, 4420, 2200 and 4260; two department pages about the dashboards; and one picture of each of the department's two dashboards; and, for first contact only, the department's five yearly quality assurance reports for fiscal years 2021 to 2025 and one section of its 2025 Annual Progress and Services Report",
+  "later_versions": "the dashboards' other tabs, their Notes tabs and their pages on how each measure is calculated; the earlier text of the rule; region rows; the federal review and federal visit data; the ombuds reports; the yearly data to the governor and the legislature; every other state; the other measures the yearly reports print, set beside the file"
+ },
+ "pinned_inputs": {
+  "folder": "foster-care-lane/wa-agency-2026-12-v1/inputs/",
+  "files": 17,
+  "receipt": "RECEIPT.tsv (path, sha256, bytes, time fetched, address)",
+  "fetched": "2026-12-23: 8 files at 06:49 to 06:58 UTC (the same bytes as in the facilities and money input set), 9 files at 08:48 to 08:52 UTC",
+  "outside_check": "On 2026-12-23 at 08:52 UTC the State's data server, asked for its own count of rows by measure, answered 24 measures and 6,464 rows, the same count for each measure as the saved file.",
+  "dashboard_pictures": {
+   "folder": "foster-care-lane/wa-agency-2026-12-v1/dashboard-read/",
+   "files": 2,
+   "what": "one picture of each dashboard's first tab, as the department publishes it on public.tableau.com, each kept exactly as fetched inside a .zip",
+   "receipt": "RECEIPT-dashboard-read.tsv",
+   "fetched": "2026-12-23 at 09:10 and 09:13 UTC, after key v0.1 was written",
+   "why_inside_a_zip": "saving a .png into the project's shared folder adds a metadata block to the file, so a loose picture there no longer has the fetched bytes; the copy inside the .zip does"
+  },
+  "first_contact_reports": {
+   "folder": "foster-care-lane/wa-agency-2026-12-v1/first-contact-reports/",
+   "files": 6,
+   "what": "five yearly quality assurance reports (fiscal years 2021 to 2025) and the department's 2025 Annual Progress and Services Report, all from dcyf.wa.gov",
+   "receipt": "RECEIPT-first-contact-reports.tsv",
+   "fetched": "2026-12-24 at 04:01 to 04:03 UTC, after key v0.2 was merged"
+  }
+ },
+ "expected_totals": {
+  "T01_performance_file": {
+   "name": "CW Agency Performance Dashboard Summary Data",
+   "attribution": "DCYF",
+   "rows": 6464,
+   "columns": [
+    "year",
+    "metric",
+    "category",
+    "numerator_value",
+    "numerator",
+    "denomintaor_value",
+    "denominator",
+    "rate_value",
+    "rate"
+   ],
+   "measures": 24,
+   "fiscal_years": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "rows_by_fiscal_year": {
+    "2017": 801,
+    "2018": 801,
+    "2019": 801,
+    "2020": 801,
+    "2021": 801,
+    "2022": 801,
+    "2023": 729,
+    "2024": 481,
+    "2025": 272,
+    "2026": 176
+   },
+   "rows_by_measure": {
+    "CPS Response Rate by Population per 1000": 80,
+    "Certified Kin Rate": 71,
+    "Initial Face to Face: 24 Hours": 70,
+    "Initial Face to Face: 72 Hours": 70,
+    "Initial Face to Face: Total": 70,
+    "Kin Placement Rate": 1016,
+    "Licensed Foster Homes Monitored": 589,
+    "Maltreatment in OOH Per 100000 Days All": 511,
+    "Maltreatment in OOH Per 100000 Days Family Settings-DCFS": 511,
+    "Maltreatment in OOH Per 100000 Days Relative Care": 511,
+    "Median Length of Stay": 96,
+    "Monthly Visits": 71,
+    "Out of Home: Any 1+ Days": 250,
+    "Out of Home: Entry": 250,
+    "Out of Home: Exit": 250,
+    "Out of Home: Single Point in Time": 250,
+    "Permanency in 12 months": 904,
+    "Placement Moves Per 1000 days in Placement:All Placements": 63,
+    "Placement Moves Per 1000 days in Placement:Congregate Care": 63,
+    "Placement Moves Per 1000 days in Placement:Kinship Care": 63,
+    "Placement Moves Per 1000 days in Placement:Non-Kinship Foster Care": 63,
+    "Recurrence of Maltreatment": 455,
+    "Reentry": 117,
+    "Screened In Rate": 70
+   },
+   "category_labels": 43,
+   "rows_with_no_numerator": 2746,
+   "cells_equal_to_minus_99": 0,
+   "posting_frequency": "Annual",
+   "period_of_time": "SFY 2017 – 2026",
+   "rows_updated_utc_date": "2026-11-03"
+  },
+  "T02_first_contact_statewide": {
+   "labels": [
+    "Compliant",
+    "Total Required",
+    "Compliant Rate"
+   ],
+   "by_fiscal_year": {
+    "2017": {
+     "24 Hours": [
+      17483,
+      17848,
+      "98.0"
+     ],
+     "72 Hours": [
+      37377,
+      38128,
+      "98.0"
+     ],
+     "Total": [
+      54882,
+      55998,
+      "98.0"
+     ]
+    },
+    "2018": {
+     "24 Hours": [
+      19735,
+      20222,
+      "97.6"
+     ],
+     "72 Hours": [
+      43346,
+      44250,
+      "98.0"
+     ],
+     "Total": [
+      63134,
+      64525,
+      "97.8"
+     ]
+    },
+    "2019": {
+     "24 Hours": [
+      19273,
+      19683,
+      "97.9"
+     ],
+     "72 Hours": [
+      40101,
+      40967,
+      "97.9"
+     ],
+     "Total": [
+      59385,
+      60662,
+      "97.9"
+     ]
+    },
+    "2020": {
+     "24 Hours": [
+      19651,
+      20060,
+      "98.0"
+     ],
+     "72 Hours": [
+      35052,
+      35685,
+      "98.2"
+     ],
+     "Total": [
+      54718,
+      55760,
+      "98.1"
+     ]
+    },
+    "2021": {
+     "24 Hours": [
+      19873,
+      20265,
+      "98.1"
+     ],
+     "72 Hours": [
+      34114,
+      34660,
+      "98.4"
+     ],
+     "Total": [
+      53987,
+      54926,
+      "98.3"
+     ]
+    },
+    "2022": {
+     "24 Hours": [
+      20741,
+      21465,
+      "96.6"
+     ],
+     "72 Hours": [
+      36514,
+      37294,
+      "97.9"
+     ],
+     "Total": [
+      57255,
+      58759,
+      "97.4"
+     ]
+    },
+    "2023": {
+     "24 Hours": [
+      19149,
+      20247,
+      "94.6"
+     ],
+     "72 Hours": [
+      36657,
+      37877,
+      "96.8"
+     ],
+     "Total": [
+      55806,
+      58124,
+      "96.0"
+     ]
+    },
+    "2024": {
+     "24 Hours": [
+      18263,
+      19224,
+      "95.0"
+     ],
+     "72 Hours": [
+      35894,
+      36804,
+      "97.5"
+     ],
+     "Total": [
+      54157,
+      56028,
+      "96.7"
+     ]
+    },
+    "2025": {
+     "24 Hours": [
+      19763,
+      20640,
+      "95.8"
+     ],
+     "72 Hours": [
+      37478,
+      38249,
+      "98.0"
+     ],
+     "Total": [
+      57241,
+      58893,
+      "97.2"
+     ]
+    },
+    "2026": {
+     "24 Hours": [
+      20224,
+      21152,
+      "95.6"
+     ],
+     "72 Hours": [
+      36017,
+      36864,
+      "97.7"
+     ],
+     "Total": [
+      56241,
+      58028,
+      "96.9"
+     ]
+    }
+   },
+   "rows": 30,
+   "years_where_total_compliant_is_the_sum_of_the_two": 6,
+   "years_where_total_required_is_the_sum_of_the_two": 3,
+   "required_less_compliant_2026": {
+    "24 Hours": 928,
+    "72 Hours": 847,
+    "Total": 1787
+   }
+  },
+  "T03_monthly_visits_statewide": {
+   "labels": [
+    "Months with Made Visits",
+    "Months Required",
+    "Met Rate"
+   ],
+   "by_fiscal_year": {
+    "2017": [
+     14117,
+     14387,
+     "98.1"
+    ],
+    "2018": [
+     14450,
+     14686,
+     "98.4"
+    ],
+    "2019": [
+     14357,
+     14587,
+     "98.4"
+    ],
+    "2020": [
+     13406,
+     13605,
+     "98.5"
+    ],
+    "2021": [
+     11955,
+     12123,
+     "98.6"
+    ],
+    "2022": [
+     11173,
+     11424,
+     "97.8"
+    ],
+    "2023": [
+     9679,
+     9897,
+     "97.8"
+    ],
+    "2024": [
+     8347,
+     8514,
+     "98.0"
+    ],
+    "2025": [
+     7672,
+     7826,
+     "98.0"
+    ],
+    "2026": [
+     7266,
+     7398,
+     "98.2"
+    ]
+   },
+   "same_file_2026": {
+    "Months Required": 7398,
+    "Single Point in Time": 4398,
+    "Any 1+ Days": 7771
+   }
+  },
+  "T04_measures_with_several_rows_for_one_year_and_category": {
+   "by_measure": {
+    "CPS Response Rate by Population per 1000": [
+     80,
+     0,
+     0
+    ],
+    "Certified Kin Rate": [
+     71,
+     0,
+     0
+    ],
+    "Initial Face to Face: 24 Hours": [
+     70,
+     0,
+     0
+    ],
+    "Initial Face to Face: 72 Hours": [
+     70,
+     0,
+     0
+    ],
+    "Initial Face to Face: Total": [
+     70,
+     0,
+     0
+    ],
+    "Kin Placement Rate": [
+     12,
+     116,
+     115
+    ],
+    "Licensed Foster Homes Monitored": [
+     0,
+     71,
+     44
+    ],
+    "Maltreatment in OOH Per 100000 Days All": [
+     0,
+     56,
+     5
+    ],
+    "Maltreatment in OOH Per 100000 Days Family Settings-DCFS": [
+     0,
+     56,
+     4
+    ],
+    "Maltreatment in OOH Per 100000 Days Relative Care": [
+     0,
+     56,
+     7
+    ],
+    "Median Length of Stay": [
+     96,
+     0,
+     0
+    ],
+    "Monthly Visits": [
+     71,
+     0,
+     0
+    ],
+    "Out of Home: Any 1+ Days": [
+     250,
+     0,
+     0
+    ],
+    "Out of Home: Entry": [
+     250,
+     0,
+     0
+    ],
+    "Out of Home: Exit": [
+     250,
+     0,
+     0
+    ],
+    "Out of Home: Single Point in Time": [
+     250,
+     0,
+     0
+    ],
+    "Permanency in 12 months": [
+     0,
+     115,
+     95
+    ],
+    "Placement Moves Per 1000 days in Placement:All Placements": [
+     63,
+     0,
+     0
+    ],
+    "Placement Moves Per 1000 days in Placement:Congregate Care": [
+     63,
+     0,
+     0
+    ],
+    "Placement Moves Per 1000 days in Placement:Kinship Care": [
+     63,
+     0,
+     0
+    ],
+    "Placement Moves Per 1000 days in Placement:Non-Kinship Foster Care": [
+     63,
+     0,
+     0
+    ],
+    "Recurrence of Maltreatment": [
+     0,
+     56,
+     34
+    ],
+    "Reentry": [
+     117,
+     0,
+     0
+    ],
+    "Screened In Rate": [
+     70,
+     0,
+     0
+    ]
+   },
+   "measures_with_any": 7,
+   "statewide_years_in_which_every_row_reads_alike": {
+    "Licensed Foster Homes Monitored": {
+     "2017": [
+      401,
+      3248,
+      "12.4"
+     ],
+     "2026": [
+      156,
+      1081,
+      "14.4"
+     ]
+    },
+    "Recurrence of Maltreatment": {
+     "2024": [
+      426,
+      3240,
+      "13.2"
+     ]
+    }
+   },
+   "licensed_foster_homes_monitored_statewide": {
+    "2017": [
+     10,
+     "12.4",
+     "12.4",
+     1
+    ],
+    "2018": [
+     10,
+     "13.2",
+     "13.2",
+     3
+    ],
+    "2019": [
+     10,
+     "13.5",
+     "13.5",
+     2
+    ],
+    "2020": [
+     10,
+     "12.2",
+     "12.2",
+     2
+    ],
+    "2021": [
+     10,
+     "12.7",
+     "12.8",
+     3
+    ],
+    "2022": [
+     10,
+     "13.1",
+     "13.1",
+     3
+    ],
+    "2023": [
+     10,
+     "12.1",
+     "12.1",
+     4
+    ],
+    "2024": [
+     8,
+     "12.9",
+     "13.0",
+     7
+    ],
+    "2025": [
+     3,
+     "15.1",
+     "15.1",
+     2
+    ],
+    "2026": [
+     2,
+     "14.4",
+     "14.4",
+     1
+    ]
+   },
+   "labels_licensed_foster_homes_monitored": [
+    "Visit Count",
+    "Foster Homes Licensed on Last Day of SFY",
+    "Percent Licensed Foster Homes Monitored"
+   ],
+   "maltreatment_in_out_of_home_care_statewide": {
+    "Maltreatment in OOH Per 100000 Days All": {
+     "2017": [
+      10,
+      "0.6",
+      "0.6"
+     ],
+     "2018": [
+      10,
+      "0.7",
+      "0.7"
+     ],
+     "2019": [
+      10,
+      "0.7",
+      "0.7"
+     ],
+     "2020": [
+      10,
+      "0.8",
+      "0.8"
+     ],
+     "2021": [
+      10,
+      "0.8",
+      "0.8"
+     ],
+     "2022": [
+      10,
+      "0.8",
+      "0.8"
+     ],
+     "2023": [
+      10,
+      "0.8",
+      "0.8"
+     ],
+     "2024": [
+      3,
+      "0.8",
+      "0.8"
+     ]
+    },
+    "Maltreatment in OOH Per 100000 Days Family Settings-DCFS": {
+     "2017": [
+      10,
+      "0.6",
+      "0.6"
+     ],
+     "2018": [
+      10,
+      "0.6",
+      "0.6"
+     ],
+     "2019": [
+      10,
+      "0.6",
+      "0.6"
+     ],
+     "2020": [
+      10,
+      "0.9",
+      "0.9"
+     ],
+     "2021": [
+      10,
+      "0.7",
+      "0.7"
+     ],
+     "2022": [
+      10,
+      "1.0",
+      "1.0"
+     ],
+     "2023": [
+      10,
+      "0.8",
+      "0.8"
+     ],
+     "2024": [
+      3,
+      "0.8",
+      "0.8"
+     ]
+    },
+    "Maltreatment in OOH Per 100000 Days Relative Care": {
+     "2017": [
+      10,
+      "0.6",
+      "0.7"
+     ],
+     "2018": [
+      10,
+      "0.7",
+      "0.7"
+     ],
+     "2019": [
+      10,
+      "0.8",
+      "0.8"
+     ],
+     "2020": [
+      10,
+      "0.6",
+      "0.7"
+     ],
+     "2021": [
+      10,
+      "0.9",
+      "0.9"
+     ],
+     "2022": [
+      10,
+      "0.6",
+      "0.6"
+     ],
+     "2023": [
+      10,
+      "0.6",
+      "0.6"
+     ],
+     "2024": [
+      3,
+      "0.7",
+      "0.7"
+     ]
+    }
+   },
+   "recurrence_of_maltreatment_statewide": {
+    "2017": [
+     10,
+     "7.9",
+     "7.9",
+     4
+    ],
+    "2018": [
+     10,
+     "9.6",
+     "9.6",
+     3
+    ],
+    "2019": [
+     10,
+     "8.4",
+     "8.4",
+     4
+    ],
+    "2020": [
+     10,
+     "8.8",
+     "8.8",
+     3
+    ],
+    "2021": [
+     10,
+     "9.4",
+     "9.4",
+     4
+    ],
+    "2022": [
+     10,
+     "8.9",
+     "8.9",
+     6
+    ],
+    "2023": [
+     3,
+     "11.9",
+     "11.9",
+     2
+    ],
+    "2024": [
+     2,
+     "13.2",
+     "13.2",
+     1
+    ]
+   }
+  },
+  "T05_placement_moves_statewide": {
+   "by_setting": {
+    "All Placements": {
+     "2017": [
+      4523,
+      769838,
+      "5.9"
+     ],
+     "2018": [
+      4707,
+      755397,
+      "6.2"
+     ],
+     "2019": [
+      4417,
+      702478,
+      "6.3"
+     ],
+     "2020": [
+      3563,
+      604026,
+      "5.9"
+     ],
+     "2021": [
+      2649,
+      512265,
+      "5.2"
+     ],
+     "2022": [
+      2279,
+      447014,
+      "5.1"
+     ],
+     "2023": [
+      2002,
+      374256,
+      "5.4"
+     ],
+     "2024": [
+      1643,
+      264902,
+      "6.2"
+     ],
+     "2025": [
+      1755,
+      333139,
+      "5.3"
+     ]
+    },
+    "Congregate Care": {
+     "2017": [
+      184,
+      13899,
+      "13.2"
+     ],
+     "2018": [
+      253,
+      17164,
+      "14.7"
+     ],
+     "2019": [
+      214,
+      19040,
+      "11.2"
+     ],
+     "2020": [
+      146,
+      14383,
+      "10.2"
+     ],
+     "2021": [
+      154,
+      10893,
+      "14.1"
+     ],
+     "2022": [
+      91,
+      5779,
+      "15.8"
+     ],
+     "2023": [
+      78,
+      9550,
+      "8.2"
+     ],
+     "2024": [
+      92,
+      8161,
+      "11.3"
+     ],
+     "2025": [
+      99,
+      9085,
+      "10.9"
+     ]
+    },
+    "Kinship Care": {
+     "2017": [
+      1181,
+      342116,
+      "3.5"
+     ],
+     "2018": [
+      1193,
+      345951,
+      "3.5"
+     ],
+     "2019": [
+      1267,
+      323410,
+      "3.9"
+     ],
+     "2020": [
+      1018,
+      291341,
+      "3.5"
+     ],
+     "2021": [
+      744,
+      260651,
+      "2.9"
+     ],
+     "2022": [
+      720,
+      230805,
+      "3.1"
+     ],
+     "2023": [
+      678,
+      205115,
+      "3.3"
+     ],
+     "2024": [
+      525,
+      142710,
+      "3.7"
+     ],
+     "2025": [
+      719,
+      197446,
+      "3.6"
+     ]
+    },
+    "Non-Kinship Foster Care": {
+     "2017": [
+      1979,
+      334538,
+      "5.9"
+     ],
+     "2018": [
+      1671,
+      290114,
+      "5.8"
+     ],
+     "2019": [
+      1637,
+      274483,
+      "6.0"
+     ],
+     "2020": [
+      1268,
+      224431,
+      "5.7"
+     ],
+     "2021": [
+      893,
+      174886,
+      "5.1"
+     ],
+     "2022": [
+      762,
+      149520,
+      "5.1"
+     ],
+     "2023": [
+      659,
+      110658,
+      "6.0"
+     ],
+     "2024": [
+      531,
+      79732,
+      "6.7"
+     ],
+     "2025": [
+      398,
+      84003,
+      "4.7"
+     ]
+    }
+   },
+   "fiscal_years": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "rows_for_2026": 0,
+   "rows": 36,
+   "years_where_days_of_the_three_named_settings_add_to_all": 0,
+   "days_2025": {
+    "three named settings added": 290534,
+    "All Placements": 333139
+   }
+  },
+  "T06_reports_statewide": {
+   "screened_in": {
+    "labels": [
+     "Accepted Intake",
+     "Calls",
+     "Screened in Rate"
+    ],
+    "by_fiscal_year": {
+     "2017": [
+      47218,
+      86443,
+      "54.6"
+     ],
+     "2018": [
+      53610,
+      93228,
+      "57.5"
+     ],
+     "2019": [
+      51399,
+      92982,
+      "55.3"
+     ],
+     "2020": [
+      47634,
+      87415,
+      "54.5"
+     ],
+     "2021": [
+      45543,
+      83100,
+      "54.8"
+     ],
+     "2022": [
+      48594,
+      89052,
+      "54.6"
+     ],
+     "2023": [
+      47890,
+      91838,
+      "52.2"
+     ],
+     "2024": [
+      45161,
+      90941,
+      "49.7"
+     ],
+     "2025": [
+      46544,
+      92508,
+      "50.3"
+     ],
+     "2026": [
+      45613,
+      92359,
+      "49.4"
+     ]
+    }
+   },
+   "response_rate": {
+    "labels": [
+     "Accepted Victims",
+     "Estimated Population",
+     "CPS Response Rate"
+    ],
+    "by_fiscal_year": {
+     "2017": [
+      94047,
+      3229428,
+      "29.1"
+     ],
+     "2018": [
+      106857,
+      3264677,
+      "32.7"
+     ],
+     "2019": [
+      102352,
+      3286112,
+      "31.2"
+     ],
+     "2020": [
+      94983,
+      3306146,
+      "28.7"
+     ],
+     "2021": [
+      90677,
+      3360068,
+      "27.0"
+     ],
+     "2022": [
+      96864,
+      3320260,
+      "29.2"
+     ],
+     "2023": [
+      95426,
+      3320260,
+      "28.7"
+     ],
+     "2024": [
+      89868,
+      3320260,
+      "27.1"
+     ],
+     "2025": [
+      92665,
+      3320260,
+      "27.9"
+     ],
+     "2026": [
+      90786,
+      3320260,
+      "27.3"
+     ]
+    },
+    "population_figure_repeated": 3320260,
+    "fiscal_years_with_that_figure": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ]
+   }
+  },
+  "T07_children_in_out_of_home_care_statewide": {
+   "performance_file_by_fiscal_year": {
+    "2017": {
+     "Entry": 6163,
+     "Exit": 5468,
+     "Single Point in Time": 9270,
+     "Any 1+ Days": 15041
+    },
+    "2018": {
+     "Entry": 5875,
+     "Exit": 5418,
+     "Single Point in Time": 9173,
+     "Any 1+ Days": 15092
+    },
+    "2019": {
+     "Entry": 5570,
+     "Exit": 5512,
+     "Single Point in Time": 8802,
+     "Any 1+ Days": 14766
+    },
+    "2020": {
+     "Entry": 4765,
+     "Exit": 5786,
+     "Single Point in Time": 7613,
+     "Any 1+ Days": 13527
+    },
+    "2021": {
+     "Entry": 4174,
+     "Exit": 4590,
+     "Single Point in Time": 6895,
+     "Any 1+ Days": 11762
+    },
+    "2022": {
+     "Entry": 3669,
+     "Exit": 4160,
+     "Single Point in Time": 6463,
+     "Any 1+ Days": 10536
+    },
+    "2023": {
+     "Entry": 3312,
+     "Exit": 3725,
+     "Single Point in Time": 5941,
+     "Any 1+ Days": 9730
+    },
+    "2024": {
+     "Entry": 2836,
+     "Exit": 3608,
+     "Single Point in Time": 5001,
+     "Any 1+ Days": 8703
+    },
+    "2025": {
+     "Entry": 3203,
+     "Exit": 3363,
+     "Single Point in Time": 4670,
+     "Any 1+ Days": 8115
+    },
+    "2026": {
+     "Entry": 3208,
+     "Exit": 3287,
+     "Single Point in Time": 4398,
+     "Any 1+ Days": 7771
+    }
+   },
+   "other_file": {
+    "rows": 45,
+    "first_fiscal_year": "1979",
+    "last_fiscal_year": "2023",
+    "point_in_time": {
+     "2017": 9335,
+     "2018": 9253,
+     "2019": 8879,
+     "2020": 7664,
+     "2021": 6960,
+     "2022": 6516,
+     "2023": 5959
+    }
+   },
+   "fiscal_years_in_both_files": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "fiscal_years_where_the_two_files_agree": 0,
+   "other_file_less_performance_file": {
+    "2017": 65,
+    "2018": 80,
+    "2019": 77,
+    "2020": 51,
+    "2021": 65,
+    "2022": 53,
+    "2023": 18
+   }
+  },
+  "T08_certified_kin_statewide": {
+   "labels": [
+    "Licensed Kin Provider Count",
+    "Total Kin Provider Count",
+    "Certified Kin Rate"
+   ],
+   "by_fiscal_year": {
+    "2017": [
+     243,
+     2950,
+     "8.2"
+    ],
+    "2018": [
+     225,
+     2979,
+     "7.6"
+    ],
+    "2019": [
+     229,
+     2861,
+     "8.0"
+    ],
+    "2020": [
+     315,
+     2610,
+     "12.1"
+    ],
+    "2021": [
+     446,
+     2436,
+     "18.3"
+    ],
+    "2022": [
+     546,
+     2477,
+     "22.0"
+    ],
+    "2023": [
+     894,
+     2435,
+     "36.7"
+    ],
+    "2024": [
+     1307,
+     2130,
+     "61.4"
+    ],
+    "2025": [
+     1374,
+     1989,
+     "69.1"
+    ],
+    "2026": [
+     1371,
+     1914,
+     "71.6"
+    ]
+   }
+  },
+  "T09_length_of_stay_and_reentry": {
+   "median_length_of_stay": {
+    "AI/AN": {
+     "2017": "624.0",
+     "2018": "623.0",
+     "2019": "500.0",
+     "2020": "552.0",
+     "2021": "718.5",
+     "2022": "535.0",
+     "2023": "671.0",
+     "2024": "600.5"
+    },
+    "Asian/PI": {
+     "2017": "555.0",
+     "2018": "499.0",
+     "2019": "303.0",
+     "2020": "220.0",
+     "2021": "245.0",
+     "2022": "336.0",
+     "2023": "429.0",
+     "2024": "95.5"
+    },
+    "Black": {
+     "2017": "632.0",
+     "2018": "579.0",
+     "2019": "559.5",
+     "2020": "326.0",
+     "2021": "261.5",
+     "2022": "277.5",
+     "2023": "286.0",
+     "2024": "147.5"
+    },
+    "Hispanic": {
+     "2017": "422.0",
+     "2018": "448.0",
+     "2019": "429.0",
+     "2020": "487.5",
+     "2021": "403.0",
+     "2022": "453.5",
+     "2023": "322.0",
+     "2024": "196.0"
+    },
+    "Total": {
+     "2017": "543.0",
+     "2018": "541.0",
+     "2019": "461.0",
+     "2020": "449.5",
+     "2021": "478.0",
+     "2022": "441.5",
+     "2023": "385.0",
+     "2024": "336.5"
+    },
+    "White": {
+     "2017": "551.0",
+     "2018": "541.0",
+     "2019": "449.0",
+     "2020": "470.0",
+     "2021": "489.5",
+     "2022": "457.0",
+     "2023": "359.0",
+     "2024": "394.0"
+    }
+   },
+   "reentry": {
+    "AI/AN": {
+     "2017": "5.7",
+     "2018": "4.1",
+     "2019": "6.2",
+     "2020": "7.3",
+     "2021": "5.5",
+     "2022": "5.3",
+     "2023": "5.5",
+     "2024": "7.3",
+     "2025": "7.5"
+    },
+    "Asian/PI": {
+     "2017": "4.8",
+     "2018": "4.0",
+     "2019": "3.2",
+     "2020": "4.7",
+     "2021": "3.4",
+     "2022": "1.2",
+     "2023": "3.5",
+     "2024": "3.6",
+     "2025": "0.0"
+    },
+    "Black": {
+     "2017": "7.2",
+     "2018": "7.0",
+     "2019": "6.5",
+     "2020": "4.8",
+     "2021": "4.4",
+     "2022": "6.4",
+     "2023": "4.8",
+     "2024": "7.7",
+     "2025": "7.7"
+    },
+    "Hispanic": {
+     "2017": "3.9",
+     "2018": "6.1",
+     "2019": "2.8",
+     "2020": "3.6",
+     "2021": "4.2",
+     "2022": "5.3",
+     "2023": "6.3",
+     "2024": "3.9",
+     "2025": "5.0"
+    },
+    "Multi-Unknown": {
+     "2017": "0.0",
+     "2018": "0.0",
+     "2019": "0.0",
+     "2020": "0.0",
+     "2021": "0.0",
+     "2022": "0.0",
+     "2023": "0.0",
+     "2024": "0.0",
+     "2025": "0.0"
+    },
+    "Total": {
+     "2017": "5.6",
+     "2018": "4.9",
+     "2019": "5.2",
+     "2020": "4.4",
+     "2021": "4.3",
+     "2022": "4.7",
+     "2023": "5.4",
+     "2024": "6.4",
+     "2025": "5.7"
+    },
+    "White": {
+     "2017": "5.8",
+     "2018": "4.0",
+     "2019": "5.5",
+     "2020": "3.7",
+     "2021": "4.0",
+     "2022": "4.1",
+     "2023": "5.6",
+     "2024": "7.0",
+     "2025": "5.1"
+    }
+   }
+  },
+  "T10_safe_reduction_file_statewide": {
+   "rows": 504,
+   "fiscal_years": [
+    "FY2019",
+    "FY2020",
+    "FY2021",
+    "FY2022",
+    "FY2023",
+    "FY2024",
+    "FY2025"
+   ],
+   "by_fiscal_year": {
+    "FY2019": {
+     "All Outcomes": [
+      61525,
+      "100.0"
+     ],
+     "Re-Referral": [
+      12265,
+      "19.9"
+     ],
+     "Placement": [
+      5268,
+      "8.6"
+     ],
+     "Neither": [
+      43992,
+      "71.5"
+     ]
+    },
+    "FY2020": {
+     "Neither": [
+      41512,
+      "73.5"
+     ],
+     "Placement": [
+      4476,
+      "7.9"
+     ],
+     "Re-Referral": [
+      10479,
+      "18.6"
+     ],
+     "All Outcomes": [
+      56467,
+      "100.0"
+     ]
+    },
+    "FY2021": {
+     "Neither": [
+      39747,
+      "71.4"
+     ],
+     "Placement": [
+      4098,
+      "7.4"
+     ],
+     "Re-Referral": [
+      11833,
+      "21.3"
+     ],
+     "All Outcomes": [
+      55678,
+      "100.0"
+     ]
+    },
+    "FY2022": {
+     "Neither": [
+      43183,
+      "71.6"
+     ],
+     "Placement": [
+      3651,
+      "6.1"
+     ],
+     "Re-Referral": [
+      13448,
+      "22.3"
+     ],
+     "All Outcomes": [
+      60282,
+      "100.0"
+     ]
+    },
+    "FY2023": {
+     "Neither": [
+      42430,
+      "71.7"
+     ],
+     "Placement": [
+      3268,
+      "5.5"
+     ],
+     "Re-Referral": [
+      13520,
+      "22.8"
+     ],
+     "All Outcomes": [
+      59218,
+      "100.0"
+     ]
+    },
+    "FY2024": {
+     "Neither": [
+      40011,
+      "71.4"
+     ],
+     "Placement": [
+      2886,
+      "5.1"
+     ],
+     "Re-Referral": [
+      13168,
+      "23.5"
+     ],
+     "All Outcomes": [
+      56065,
+      "100.0"
+     ]
+    },
+    "FY2025": {
+     "Neither": [
+      41229,
+      "70.6"
+     ],
+     "Placement": [
+      3259,
+      "5.6"
+     ],
+     "Re-Referral": [
+      13880,
+      "23.8"
+     ],
+     "All Outcomes": [
+      58368,
+      "100.0"
+     ]
+    }
+   },
+   "fiscal_years_where_the_three_outcomes_add_to_all": 7
+  },
+  "T11_words_in_the_law_rule_and_policy": {
+   "law/wac_110-30-0070.html": {
+    "Twenty-four hours for emergent reports": 1,
+    "Seventy-two hours for nonemergent reports": 1,
+    "from the date and time the report was received": 1,
+    "effective 6/5/26": 1,
+    "Attempt to complete investigations within 60 calendar days": 1
+   },
+   "law/rcw_26.44.030.htm": {
+    "within time frames established by the department in rule": 1,
+    "In no case shall the investigation extend longer than 90 days": 1
+   },
+   "law/rcw_74.13.031.htm": {
+    "shall receive a private and individual face-to-face visit each month": 1,
+    "no less than ten percent of the caregivers": 1,
+    "shall annually provide data and information to the governor and the legislature": 1
+   },
+   "law/usc_42_624.htm": {
+    "95 percent": 1,
+    "not less than 50 percent": 1,
+    "occur in the residence of the child involved": 1
+   },
+   "dcyf/policy_2310.html": {
+    "Twenty-four hours for emergent responses": 1,
+    "Seventy-two hours for non-emergent responses": 1,
+    "intranet": 1,
+    "Effective Date: June 5, 2026": 1
+   },
+   "dcyf/policy_4420.html": {
+    "at a minimum of every calendar month": 1,
+    "within seven calendar days": 1,
+    "intranet": 1,
+    "Effective Date: July 1, 2024": 1
+   },
+   "dcyf/policy_2200.html": {
+    "intranet": 1
+   },
+   "dcyf/policy_4260.html": {
+    "intranet": 1,
+    "Attempt to minimize placement moves": 1
+   },
+   "dcyf/child-welfare-qa.html": {
+    "timely CPS response, monthly worker visits, placement stability, permanency, recurrence, maltreatment in care, kinship care placement, and foster home monitoring": 1
+   }
+  },
+  "T12_printed_rates_against_their_own_numbers": {
+   "statewide_rows_tested": 106,
+   "equal_when_rounded_once": 100,
+   "not_equal_when_rounded_once": 6,
+   "of_those_equal_when_rounded_to_two_places_then_to_one": 6,
+   "the_rows_measure_year_numerator_denominator_printed_rounded_once": [
+    [
+     "CPS Response Rate by Population per 1000",
+     "2019",
+     102352,
+     3286112,
+     "31.2",
+     "31.1"
+    ],
+    [
+     "Placement Moves Per 1000 days in Placement:All Placements",
+     "2023",
+     2002,
+     374256,
+     "5.4",
+     "5.3"
+    ],
+    [
+     "Placement Moves Per 1000 days in Placement:Congregate Care",
+     "2022",
+     91,
+     5779,
+     "15.8",
+     "15.7"
+    ],
+    [
+     "Placement Moves Per 1000 days in Placement:Kinship Care",
+     "2018",
+     1193,
+     345951,
+     "3.5",
+     "3.4"
+    ],
+    [
+     "Placement Moves Per 1000 days in Placement:Non-Kinship Foster Care",
+     "2020",
+     1268,
+     224431,
+     "5.7",
+     "5.6"
+    ],
+    [
+     "Screened In Rate",
+     "2023",
+     47890,
+     91838,
+     "52.2",
+     "52.1"
+    ]
+   ]
+  },
+  "T13_statewide_row_against_the_six_region_rows": {
+   "measures_with_numerators": {
+    "Initial Face to Face: 24 Hours": [
+     10,
+     10,
+     10
+    ],
+    "Initial Face to Face: 72 Hours": [
+     10,
+     10,
+     10
+    ],
+    "Initial Face to Face: Total": [
+     10,
+     6,
+     3
+    ],
+    "Monthly Visits": [
+     10,
+     0,
+     0
+    ],
+    "Screened In Rate": [
+     10,
+     0,
+     0
+    ],
+    "CPS Response Rate by Population per 1000": [
+     10,
+     0,
+     0
+    ],
+    "Certified Kin Rate": [
+     10,
+     2,
+     0
+    ],
+    "Placement Moves Per 1000 days in Placement:All Placements": [
+     9,
+     9,
+     9
+    ],
+    "Placement Moves Per 1000 days in Placement:Congregate Care": [
+     9,
+     9,
+     9
+    ],
+    "Placement Moves Per 1000 days in Placement:Kinship Care": [
+     9,
+     9,
+     9
+    ],
+    "Placement Moves Per 1000 days in Placement:Non-Kinship Foster Care": [
+     9,
+     9,
+     9
+    ]
+   },
+   "out_of_home_counts": {
+    "Out of Home: Entry": [
+     10,
+     10,
+     10
+    ],
+    "Out of Home: Exit": [
+     10,
+     10,
+     10
+    ],
+    "Out of Home: Single Point in Time": [
+     10,
+     10,
+     10
+    ],
+    "Out of Home: Any 1+ Days": [
+     10,
+     10,
+     10
+    ]
+   },
+   "fiscal_year_2026": {
+    "Monthly Visits": {
+     "six regions added": [
+      8079,
+      8243
+     ],
+     "statewide row": [
+      7266,
+      7398
+     ]
+    },
+    "Screened In Rate": {
+     "six regions added": [
+      45777,
+      82356
+     ],
+     "statewide row": [
+      45613,
+      92359
+     ]
+    },
+    "Certified Kin Rate": {
+     "six regions added": [
+      1372,
+      1915
+     ],
+     "statewide row": [
+      1371,
+      1914
+     ]
+    },
+    "Initial Face to Face: Total": {
+     "six regions added": [
+      56241,
+      58016
+     ],
+     "statewide row": [
+      56241,
+      58028
+     ]
+    }
+   },
+   "response_rate": {
+    "fiscal_years": 10,
+    "fiscal_years_in_which_total_is_the_six_regions_and_region_100_added": 10,
+    "fiscal_year_2026": {
+     "six regions added": [
+      45552,
+      1657808
+     ],
+     "Region 100": [
+      45234,
+      1662452,
+      "27.2"
+     ],
+     "Total": [
+      90786,
+      3320260,
+      "27.3"
+     ]
+    }
+   }
+  },
+  "T14_numbers_below_10": {
+   "note_in_the_file": "Numerator or denominator values less than 10 are redacted and have a given value of -99.",
+   "cells_equal_to_minus_99": 0,
+   "numerators_or_denominators_from_0_to_9": 50,
+   "rows_holding_one": 40,
+   "by_measure": {
+    "Certified Kin Rate": 2,
+    "Licensed Foster Homes Monitored": 36,
+    "Monthly Visits": 2,
+    "Placement Moves Per 1000 days in Placement:Congregate Care": 10
+   },
+   "rows_of_a_percent_measure_where_the_numerator_is_larger_than_the_denominator": {
+    "Licensed Foster Homes Monitored": 8
+   }
+  },
+  "inputs": {
+   "files_in_receipt": 17,
+   "files_not_matching_their_sha256": 0,
+   "receipt_sha256": "b9d3c919a183103f1848303b64ee265c4bd967d91ea831579e7cf632a7978a28"
+  },
+  "T15_words_read_after_the_second_reading": {
+   "law/wac_110-30-0070.html": {
+    "but not exceed beyond 90 calendar days unless": 1,
+    "The investigation is being conducted under local county protocol, per chapter 26.44 RCW; or": 1,
+    "A law enforcement agency or prosecuting attorney has determined a longer investigation period is necessary": 1,
+    "filed 4/14/26, effective 6/5/26": 1,
+    "emergent": 2,
+    "Provide an in-person response to": 1,
+    "using a risk assessment process to determine program type, risk level, and response time": 1
+   },
+   "law/rcw_26.44.030.htm": {
+    "accepted for investigation by the department": 1,
+    "under a written protocol pursuant to": 1,
+    "and a law enforcement agency or prosecuting attorney has determined that a longer investigation period is necessary": 1,
+    "screened in and accepted for departmental response": 1,
+    "Complete the family assessment response within 45 days of receiving the report": 1,
+    "shall notify the proper law enforcement agency within 24 hours": 1,
+    "shall notify the law enforcement agency within 72 hours": 1,
+    "face-to-face": 0,
+    "in-person": 0,
+    "in person": 0,
+    "anonymous": 0,
+    "In conducting an investigation or family assessment of alleged abuse or neglect, the department or law enforcement agency": 1,
+    "May interview children": 1,
+    "shall make reasonable efforts to learn the name, address, and telephone number of each person making a report": 1,
+    "If the department is unable to learn the information required under this subsection, the department shall only investigate cases in which": 1,
+    "The department believes there is a serious threat of substantial harm to the child": 1,
+    "The report indicates conduct involving a criminal offense that has, or is about to occur, in which the child is the victim": 1,
+    "The department has a prior founded report of abuse or neglect with regard to a member of the household that is within three years of receipt of the referral": 1,
+    "Imminent danger, level of risk, number of previous child abuse or neglect reports": 1
+   },
+   "law/wac_110-30_chapter.html": {
+    "seventy-two hours": 4,
+    "CPS must record a report from any source alleging child abuse or neglect": 1,
+    "CPS must assess or investigate all reports of alleged child abuse or neglect that meet the definitions": 1,
+    "CPS must maintain a record of reports received that are not investigated because they do not meet the definitions": 1,
+    "CPS must investigate anonymous reports only as provided in": 1,
+    "emergent": 2
+   },
+   "law/rcw_74.13.031.htm": {
+    "quality of care being provided is within the scope of the intent of the legislature as defined in": 1,
+    "No caregiver will receive an unannounced visit through the random selection process for two consecutive years": 1,
+    "visit to that caregiver need not be unannounced": 1,
+    "The department shall conduct the monthly visits with children and caregivers to whom it is providing child welfare services": 1,
+    "Within available resources, the department shall recruit": 1,
+    "providing supports to kinship caregivers including guardianship assistance payments": 1,
+    "meeting the need for nonrelative family foster homes when children cannot be placed with relatives": 1
+   },
+   "law/usc_42_624.htm": {
+    "under the responsibility of the State during a fiscal year": 2,
+    "if each such child were so visited once every month while in such care": 1,
+    "then the percentage that would otherwise apply for purposes of subsection (a) for the fiscal year shall be reduced by": 2
+   },
+   "dcyf/policy_2310.html": {
+    "within the following timeframes once intakes are received": 1,
+    "Meet with the alleged victims or identified children or youth in-person for an IFF and assess for present danger": 1,
+    "emergent": 2
+   },
+   "dcyf/policy_4420.html": {
+    "Private individual face-to-face health and safety visits at a minimum of every calendar month": 1,
+    "The first health and safety visit within seven calendar days of a child or youth": 1,
+    "initial placement or any change of placement": 1,
+    "must not conduct more than four visits per year, with no two visits occurring consecutively": 1
+   },
+   "dcyf/policy_4260.html": {
+    "Effective Date: July 1, 2024": 1,
+    "Revised Date: July 1, 2024": 1,
+    "Review Date: July 31, 2024": 1
+   },
+   "dcyf/cw-supplemental-dashboard.html": {
+    "Data Source: DCYF. (October 2026). [July 2017-June 2026]. FamLink.": 1
+   },
+   "the_subsection_of_rcw_26_44_030_that_wac_110_30_0060_4_names": "15",
+   "both_uses_of_emergent_in_the_chapter_are_in_the_sentence_on_time_frames": true,
+   "times_seventy_two_hours_sits_under_the_heading_of_wac_110_30_0120": 4,
+   "times_seventy_two_hours_appears_in_the_chapter_whatever_the_case": 5,
+   "the_subsection_of_rcw_26_44_030_that_holds_the_words_unable_to_learn_the_information": "11",
+   "times_state_target_or_the_whole_word_target_appears": {
+    "law/wac_110-30-0070.html": 0,
+    "law/rcw_26.44.030.htm": 0,
+    "dcyf/policy_2310.html": 0,
+    "opendata/642c-ux29_rows.csv": 0,
+    "opendata/642c-ux29_view.json": 0
+   }
+  },
+  "T16_first_contact_rows_in_detail": {
+   "statewide_24_hours_rate_by_fiscal_year_2017_to_2026": [
+    "98.0",
+    "97.6",
+    "97.9",
+    "98.0",
+    "98.1",
+    "96.6",
+    "94.6",
+    "95.0",
+    "95.8",
+    "95.6"
+   ],
+   "statewide_first_contact_rate_rows": 30,
+   "of_those_under_95_0": 1,
+   "the_row_under_95_0": [
+    "2023",
+    "Initial Face to Face: 24 Hours",
+    "94.6"
+   ],
+   "region_years": 60,
+   "region_years_where_24_hours_and_72_hours_add_to_total_compliant": 60,
+   "region_years_where_24_hours_and_72_hours_add_to_total_required": 60,
+   "statewide_total_less_the_two_rows_added_compliant_by_fiscal_year": [
+    22,
+    53,
+    11,
+    15,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "statewide_total_less_the_two_rows_added_required_by_fiscal_year": [
+    22,
+    53,
+    12,
+    15,
+    1,
+    0,
+    0,
+    0,
+    4,
+    12
+   ],
+   "measures_whose_name_holds_investigat": 0,
+   "fy2023_statewide_24_hours_compliant_and_total_required": [
+    19149,
+    20247
+   ],
+   "region_first_contact_rate_rows": 180,
+   "region_rows_under_95_0": 11,
+   "region_rows_under_95_0_by_label": {
+    "24 Hours": 9,
+    "72 Hours": 0,
+    "Total": 2
+   },
+   "fiscal_years_that_hold_a_region_row_under_95_0": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "region_rows_under_95_0_in_fy2026": 2,
+   "region_rows_under_95_0_under_total_by_fiscal_year": {
+    "2023": 2
+   },
+   "smallest_numerator_or_denominator_in_those_region_rows_is_10_or_more": true
+  },
+  "T17_placement_moves_against_all_placements": {
+   "fiscal_years": 9,
+   "years_in_which_the_three_named_settings_moves_add_to_all_placements": 0,
+   "fy2025_moves_of_the_three_named_settings_added": 1216,
+   "fy2025_moves_all_placements": 1755
+  },
+  "T18_dashboard_pictures": {
+   "timely_cps_response": {
+    "zip_bytes": 191846,
+    "zip_sha256": "a00e34b657363a127992c4c2ba6410043948c5f7eabd6007c6fe0726a55371ee",
+    "files_inside": 1,
+    "picture_bytes": 196321,
+    "picture_sha256": "bd4fe9a8f1e1f4c8442ed97061bbacab49ac78d3b284d1453ec9edd23ad4b7d5",
+    "picture_width_and_height": [
+     1100,
+     877
+    ],
+    "the_files_six_region_rates_for_first_contact_total_fy2026_sorted": [
+     "96.2",
+     "96.3",
+     "96.4",
+     "97.1",
+     "97.2",
+     "99.1"
+    ]
+   },
+   "cps_response_rate": {
+    "zip_bytes": 168999,
+    "zip_sha256": "c426f49e71703c11de656a6a8b5eae26d4310e29c43d2daa3785d7b7e2626212",
+    "files_inside": 1,
+    "picture_bytes": 173349,
+    "picture_sha256": "a26cb9b33167defa38322f6830819fde7814c5acdf4a625fee1c59144f764afa",
+    "picture_width_and_height": [
+     1100,
+     877
+    ],
+    "the_files_six_region_rates_for_cps_response_rate_fy2026_sorted": [
+     "17.7",
+     "23.5",
+     "28.6",
+     "33.0",
+     "34.0",
+     "38.0"
+    ]
+   }
+  },
+  "T19_first_contact_in_the_yearly_reports_and_the_file": {
+   "by_fiscal_year": {
+    "2021": {
+     "24 Hours": [
+      "98.1",
+      "98.1",
+      "0.0"
+     ],
+     "72 Hours": [
+      "98.5",
+      "98.4",
+      "-0.1"
+     ]
+    },
+    "2022": {
+     "24 Hours": [
+      "96.5",
+      "96.6",
+      "0.1"
+     ],
+     "72 Hours": [
+      "97.8",
+      "97.9",
+      "0.1"
+     ]
+    },
+    "2023": {
+     "24 Hours": [
+      "81.3",
+      "94.6",
+      "13.3"
+     ],
+     "72 Hours": [
+      "89.4",
+      "96.8",
+      "7.4"
+     ]
+    },
+    "2024": {
+     "24 Hours": [
+      "80.4",
+      "95.0",
+      "14.6"
+     ],
+     "72 Hours": [
+      "90.3",
+      "97.5",
+      "7.2"
+     ]
+    },
+    "2025": {
+     "24 Hours": [
+      "80.8",
+      "95.8",
+      "15.0"
+     ],
+     "72 Hours": [
+      "91.2",
+      "98.0",
+      "6.8"
+     ]
+    }
+   },
+   "state_target_as_printed": {
+    "2021": [
+     "> 98.5%",
+     "> 97%"
+    ],
+    "2022": [
+     "> 98.5%",
+     "> 97%"
+    ],
+    "2023": [
+     "> 95%",
+     "> 95%"
+    ],
+    "2024": [
+     "> 95%",
+     "> 95%"
+    ],
+    "2025": [
+     "> 95%",
+     "> 95%"
+    ]
+   },
+   "times_the_counting_note_appears": {
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   },
+   "pages_in_each_report": {
+    "2021": 8,
+    "2022": 6,
+    "2023": 7,
+    "2024": 7,
+    "2025": 7
+   }
+  },
+  "T20_first_contact_calendar_2023_in_the_2025_federal_report": {
+   "CPS-FAR": {
+    "total": 27431,
+    "within": [
+     24282,
+     "88.5"
+    ],
+    "attempted": [
+     2229,
+     "8.1"
+    ],
+    "late_or_none": [
+     912,
+     "3.3"
+    ]
+   },
+   "CPS-Investigation": {
+    "total": 21159,
+    "within": [
+     17728,
+     "83.8"
+    ],
+    "attempted": [
+     2513,
+     "11.9"
+    ],
+    "late_or_none": [
+     905,
+     "4.3"
+    ]
+   },
+   "CPS-Risk Only": {
+    "total": 6937,
+    "within": [
+     5197,
+     "74.9"
+    ],
+    "attempted": [
+     1162,
+     "16.8"
+    ],
+    "late_or_none": [
+     573,
+     "8.3"
+    ]
+   },
+   "three_types_added": {
+    "total": 55527,
+    "within": 47207,
+    "attempted": 5904,
+    "late_or_none": 2390,
+    "total_less_the_three_rows": 26
+   },
+   "worked_out_percent_of_total": {
+    "within": "85.0",
+    "attempted": "10.6",
+    "within_and_attempted": "95.6"
+   },
+   "case_review_calendar_2023": [
+    101,
+    116,
+    "87"
+   ],
+   "pages_in_the_report": 412
+  },
+  "T21_first_contact_report_files": {
+   "files": 6,
+   "receipt_sha256": "e7cacc0fae7c46196c755820b459b49bc237df1f029b02afc7a59dd87d9c9a6b",
+   "bytes_and_sha256": {
+    "2020cw-qa.pdf": [
+     505178,
+     "d169ac9bfc3ce84da80720cd74e0fdef8d325c4159b2d9b36e59c9f7cc57a8e3"
+    ],
+    "2025APSR.pdf": [
+     9184331,
+     "5737e39fcad708b23b98f4e52090cba7e100b8d56e3ec1a7b4a8817485b2b969"
+    ],
+    "CW-QualityAssurance-2025.pdf": [
+     574944,
+     "322e77ff8b44755de04c9dd4425235fe4dba3e90e309f78ce4c47eeb88fee2ab"
+    ],
+    "CWAnnualQAReport-2023.pdf": [
+     545938,
+     "cbe945fb4a629e7d8537b883d41263c6d75dc17a508bc8ac60305d7cb36844de"
+    ],
+    "CWQualityAssurance-FY24.pdf": [
+     634479,
+     "e371e36dd1c87bd2d8a4eb7188bd14312d3f33d129cddbd2b25d123fc9298592"
+    ],
+    "QualityAssuranceLegislativeReportFY2022.pdf": [
+     496538,
+     "596854c338abe800044a528cb10530c72aba7f128d5cb7d4260da9c1efa4b79c"
+    ]
+   }
+  }
+ },
+ "expected_findings": [
+  {
+   "id": "F01",
+   "title": "After a report: the rule says 24 hours and 72 hours; the department's file counts what it calls compliant, and its yearly reports print lower rates",
+   "kind": "law against the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "WAC 110-30-0070(1)(a)(ii)",
+    "RCW 26.44.030(12)(a)",
+    "RCW 26.44.030(13)(a)",
+    "RCW 26.44.030(14)(c)"
+   ],
+   "facts": {
+    "fiscal years in the file": 10,
+    "fiscal year 2026, 24 Hours: compliant, total required, compliant rate": [
+     20224,
+     21152,
+     "95.6"
+    ],
+    "fiscal year 2026, 72 Hours": [
+     36017,
+     36864,
+     "97.7"
+    ],
+    "fiscal year 2026, Total": [
+     56241,
+     58028,
+     "96.9"
+    ],
+    "fiscal year 2026, total required less compliant: 24 Hours, 72 Hours, Total": [
+     928,
+     847,
+     1787
+    ],
+    "years in which the Total row is the sum of the other two: compliant, total required": [
+     6,
+     3
+    ],
+    "fiscal year 2023, 24 Hours: compliant rate": "94.6",
+    "statewide first contact rates in the file (three labels, 10 years), and how many read under 95.0": [
+     30,
+     1
+    ],
+    "region-years in which the 24 Hours and 72 Hours rows add to the Total row: compliant, total required, of how many": [
+     60,
+     60,
+     60
+    ],
+    "fiscal year 2026, State Wide Total row less the 24 Hours and 72 Hours rows added: compliant, total required": [
+     0,
+     12
+    ],
+    "times 'face-to-face', 'in-person' and 'in person' appear in RCW 26.44.030 as saved": [
+     0,
+     0,
+     0
+    ],
+    "fiscal year 2023, 24 Hours, State Wide: compliant, total required": [
+     19149,
+     20247
+    ],
+    "region rows for first contact in the file, and how many read under 95.0": [
+     180,
+     11
+    ],
+    "region rows under 95.0: under 24 Hours, under 72 Hours, under Total": [
+     9,
+     0,
+     2
+    ]
+   },
+   "must_say": [
+    "WAC 110-30-0070 says the department must provide an in-person response to alleged victims or identified children or youth within twenty-four hours for emergent reports and seventy-two hours for nonemergent reports, from the date and time the report was received",
+    "RCW 26.44.030(13)(a) says that for reports of alleged abuse or neglect that are accepted for investigation by the department, the investigation shall be conducted within time frames established by the department in rule; that subsection is about investigations",
+    "RCW 26.44.030(12)(a) says the department shall use one of two responses to reports that are screened in and accepted for departmental response: investigation, or family assessment; (14)(c) says the family assessment response is to be completed within 45 days of receiving the report, with exceptions it lists",
+    "RCW 26.44.030 as saved prints no time within which a child must be seen: the words 'face-to-face', 'in-person' and 'in person' appear 0 times in the section; the 24 and 72 hours are in the rule and in the department's policy 2310, not in that section",
+    "the rule read is the text in effect on the day it was saved; its history note reads 'filed 4/14/26, effective 6/5/26'; the text in force before June 5, 2026 was not read",
+    "the file does not define 'Compliant' or 'Total Required'; it does not say whether one unit is a report, a child or a visit, or whether an attempt, an extension or an exception counts as compliant; the department's yearly reports to the Legislature print lower rates for the same measure for fiscal years 2023, 2024 and 2025, with a note that extensions and attempted contacts are no longer counted as compliant (F12)",
+    "the department's policy 2310 says its procedures are on the department's intranet; they were not read",
+    "in each of the six regions and each of the 10 years the 24 Hours and 72 Hours rows add exactly to the Total row; in the State Wide rows they add to the Total row in 6 of 10 years for compliant and in 3 of 10 for total required; for fiscal year 2026 the State Wide Total row holds 12 more in total required and 0 more in compliant than the two rows added; the file does not say why",
+    "1,787 is total required less compliant in the file's Total row for fiscal year 2026; the file does not say what happened in those, and this packet does not say that any child was left unseen or harmed",
+    "the department's policy 2310, effective June 5, 2026, says the department is required to meet with the alleged victims or identified children or youth in-person within twenty-four hours for emergent responses and seventy-two hours for non-emergent responses, 'once intakes are received'; the rule's clock runs 'from the date and time the report was received'; nothing read says whether those are the same moment",
+    "the department's own dashboard, read by eye from a picture saved on 2026-12-23, labels this measure 'Percent Seen in Timeframe' and says a worker must make face-to-face contact with the child within 24 hours or within 72 hours of receipt of the report; its 72-hour sentence names both a CPS investigation and a CPS Family Assessment Response; those are the dashboard's words, and the data file itself still defines nothing",
+    "the same picture draws a line labeled 'State Target 95% or greater' on both of its charts, across all ten fiscal years; the picture does not say where that target comes from or for which years it applied, and it is not in the rule, the statute, policy 2310 or the data file as read; the department's yearly reports print it as '> 95%' for fiscal years 2023, 2024 and 2025, and print other targets for 2021 and 2022: '> 98.5%' for emergent and '> 97%' for non-emergent referrals",
+    "the scale under the picture's map is labeled 'Compliance' and runs from 95.0 to 99.1; that is the dashboard's word, used beside its 'Percent Seen in Timeframe'",
+    "the file's State Wide rate for 24 Hours reads 94.6 for fiscal year 2023 (19,149 of 20,247), which is under 95; the other 29 State Wide first contact rates in the file, three labels over 10 years, read 95.0 or more; the department's yearly report for that same year prints 81.3 (F12)",
+    "that count is of State Wide rows only; the file's 180 region rows for first contact hold 11 that read under 95.0: 9 under the 24 Hours label, in fiscal years 2023 to 2026 (2 of them in 2026), and 2 under Total, both in 2023; no region is named here",
+    "that state target for first contact is a different thing from the federal 95 percent for monthly caseworker visits in 42 U.S.C. 624(f)",
+    "every first contact rate from the file is printed as the file's 'Compliant Rate'; for fiscal years 2021 to 2025 the yearly report's rate for the same year is printed beside it; for fiscal years 2017 to 2020 and 2026 no yearly report was read, and the page says so"
+   ],
+   "policy": [
+    "DCYF policy 2310, Child Protective Services (CPS) Contact with Children and Youth (effective June 5, 2026)"
+   ]
+  },
+  {
+   "id": "F02",
+   "title": "Monthly visits: the law says each month; the file counts months with made visits",
+   "kind": "law against the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "RCW 74.13.031(8)",
+    "42 U.S.C. 624(f)(1)(A)",
+    "42 U.S.C. 624(f)(1)(B)",
+    "42 U.S.C. 624(f)(2)(A)",
+    "42 U.S.C. 624(f)(2)(B)"
+   ],
+   "facts": {
+    "fiscal year 2026: months with made visits, months required, met rate": [
+     7266,
+     7398,
+     "98.2"
+    ],
+    "fiscal year 2017": [
+     14117,
+     14387,
+     "98.1"
+    ],
+    "fiscal year 2026, the six region rows added: months with made visits, months required": [
+     8079,
+     8243
+    ],
+    "fiscal year 2026 in the same file: children in out-of-home care at a single point in time": 4398,
+    "fiscal year 2026 in the same file: children in out-of-home care for one or more days": 7771
+   },
+   "must_say": [
+    "RCW 74.13.031(8) says children in out-of-home care and in-home dependencies and their caregivers shall receive a private and individual face-to-face visit each month",
+    "RCW 74.13.031(8) also says the department shall randomly select no less than ten percent of the caregivers currently providing care to receive one unannounced face-to-face visit in the caregiver's home per year; that no caregiver will receive an unannounced visit through the random selection process for two consecutive years; and that if the caseworker makes a good faith effort to conduct the unannounced visit to a caregiver and is unable to do so, that month's visit to that caregiver need not be unannounced",
+    "the subsection ends: 'The department shall conduct the monthly visits with children and caregivers to whom it is providing child welfare services.'",
+    "42 U.S.C. 624(f)(1)(A), as printed in the 2023 edition of the United States Code, says each State shall take such steps as are necessary to ensure that the total number of visits made by caseworkers on a monthly basis to children in foster care under the responsibility of the State during a fiscal year is not less than 90 percent (or, in the case of fiscal year 2015 or thereafter, 95 percent) of the total number of such visits that would occur during the fiscal year if each such child were so visited once every month while in such care; 624(f)(2)(A) says not less than 50 percent of the total number of visits made by caseworkers to children in foster care under the responsibility of the State during a fiscal year are to occur in the residence of the child involved; any change to the section after that edition was not read",
+    "the file's measure is 'Months with Made Visits' over 'Months Required'; it does not say whose visits it counts, which children are in it, or how a month is counted",
+    "for fiscal year 2026 the file lists 7,398 months required, 4,398 children in out-of-home care at a single point in time and 7,771 in care for one or more days; the file does not say how these relate, so the measure is not read as covering every child in every month",
+    "the six region rows do not add to the State-Wide row in any of the 10 years: for fiscal year 2026 they add to 8,243 months required and the State-Wide row reads 7,398; the file does not say why",
+    "the file is not said to be the federal measure, so its rate is not set beside the federal 95 percent",
+    "none of the file's 24 measures is labeled as visits in the child's residence or as unannounced visits to caregivers",
+    "42 U.S.C. 624(f)(1)(B) and (f)(2)(B) say that if the Secretary determines that a State has failed to comply for a fiscal year, the percentage that would otherwise apply for purposes of subsection (a) shall be reduced by 1, 3 or 5; no such determination about Washington was read",
+    "the department's policy 4420, effective July 1, 2024, says caseworkers must conduct private individual face-to-face health and safety visits at a minimum of every calendar month; the statute says each month; the policy lists the children and youth this covers, and that list is not restated here",
+    "policy 4420 also speaks of the first health and safety visit within seven calendar days of a child or youth's initial placement or any change of placement, and says other qualified department employees must not conduct more than four visits per year, with no two visits occurring consecutively; none of the file's 24 measures is labeled as either",
+    "policy 4420 says its procedures are on the department's intranet; they were not read"
+   ],
+   "policy": [
+    "DCYF policy 4420, Health and Safety Visits with Children and Youth and Monthly Visits with Parents and Caregivers (effective July 1, 2024)"
+   ]
+  },
+  {
+   "id": "F03",
+   "title": "Harm in care and three other kinds of measure cannot be read as one number from the file",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "RCW 74.13.031(8)"
+   ],
+   "facts": {
+    "measures in the file": 24,
+    "measures with more than one row for the same fiscal year and category": 7,
+    "Maltreatment in OOH Per 100000 Days All, statewide: lowest and highest rate in any row, fiscal years 2017 to 2024": [
+     "0.6",
+     "0.8"
+    ],
+    "Maltreatment in OOH Per 100000 Days Family Settings-DCFS, statewide": [
+     "0.6",
+     "1.0"
+    ],
+    "Maltreatment in OOH Per 100000 Days Relative Care, statewide": [
+     "0.6",
+     "0.9"
+    ],
+    "Recurrence of Maltreatment, statewide, fiscal year 2024: rows, recurrence, total eligible, rate": [
+     2,
+     426,
+     3240,
+     "13.2"
+    ],
+    "Licensed Foster Homes Monitored, statewide, fiscal year 2026: rows, visit count, foster homes licensed on last day, rate": [
+     2,
+     156,
+     1081,
+     "14.4"
+    ]
+   },
+   "must_say": [
+    "RCW 74.13.031(8) says the department shall monitor placements of children in out-of-home care and in-home dependencies to assure the safety, well-being, and quality of care being provided is within the scope of the intent of the legislature as defined in RCW 74.13.010 and 74.15.010; those two sections were not read for this key",
+    "in 7 of the file's 24 measures there is more than one row for the same fiscal year and category, and no column says what tells the rows apart",
+    "the rows are never added or averaged; where they differ, the lowest and the highest are shown and no one row is called the value",
+    "the three 'Maltreatment in OOH Per 100000 Days' measures carry a rate only, with no numerator and no denominator, for fiscal years 2017 to 2024; the file has no such rows for 2025 or 2026",
+    "the file does not define these measures, and they are not set beside any federal figure",
+    "the file does not say which law or rule 'Licensed Foster Homes Monitored' measures",
+    "nothing here is about any one child, home or facility"
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "Placement moves per 1,000 days, under the file's four labels",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "policy": [
+    "DCYF policy 4260, Placement Moves (effective July 1, 2024)"
+   ],
+   "facts": {
+    "fiscal year 2025, All Placements: placement moves, days in placement, moves per 1,000 days": [
+     1755,
+     333139,
+     "5.3"
+    ],
+    "fiscal year 2025, Congregate Care": [
+     99,
+     9085,
+     "10.9"
+    ],
+    "fiscal year 2025, Kinship Care": [
+     719,
+     197446,
+     "3.6"
+    ],
+    "fiscal year 2025, Non-Kinship Foster Care": [
+     398,
+     84003,
+     "4.7"
+    ],
+    "fiscal years with rows": [
+     "2017",
+     "2025"
+    ],
+    "rows for fiscal year 2026": 0,
+    "fiscal year 2025: days of the three named settings added, and the All Placements days": [
+     290534,
+     333139
+    ],
+    "years in which the three named settings' days add to All Placements": [
+     0,
+     9
+    ],
+    "fiscal year 2025: moves of the three named settings added, and the All Placements moves": [
+     1216,
+     1755
+    ],
+    "years in which the three named settings' moves add to All Placements": [
+     0,
+     9
+    ]
+   },
+   "must_say": [
+    "the department's policy 4260 says caseworkers must attempt to minimize placement moves for children or youth in out-of-home care; the policy says its procedures are on the department's intranet, and they were not read",
+    "the policy page prints 'Effective Date: July 1, 2024', 'Revised Date: July 1, 2024' and 'Review Date: July 31, 2024'; the policy also says whom caseworkers are to notify, and that part is not restated here",
+    "neither the days nor the moves of the three named settings add to All Placements in any of the 9 years: for fiscal year 2025 the three hold 1,216 moves and All Placements holds 1,755; the file does not say what else All Placements holds",
+    "the file has no placement move rows for fiscal year 2026",
+    "the file does not define a move or 'Congregate Care' and names no facility, agency or home; nothing here is about any one of them",
+    "no reason is given for any difference between settings or years"
+   ]
+  },
+  {
+   "id": "F05",
+   "title": "Calls, accepted intakes and the file's response rate",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "RCW 26.44.030(12)(a)",
+    "WAC 110-30-0060(1)",
+    "WAC 110-30-0060(3)",
+    "WAC 110-30-0060(5)"
+   ],
+   "facts": {
+    "fiscal year 2026: accepted intake, calls, screened in rate": [
+     45613,
+     92359,
+     "49.4"
+    ],
+    "fiscal year 2026, Total row: accepted victims, estimated population, CPS response rate": [
+     90786,
+     3320260,
+     "27.3"
+    ],
+    "fiscal year 2026, row labeled 'Region 100'": [
+     45234,
+     1662452,
+     "27.2"
+    ],
+    "fiscal year 2026, the six region rows added": [
+     45552,
+     1657808
+    ],
+    "fiscal years in which Total is the six regions and 'Region 100' added together": [
+     10,
+     10
+    ],
+    "fiscal year 2026, the six region rows added: accepted intake, calls": [
+     45777,
+     82356
+    ],
+    "fiscal years with the same estimated population figure, 3,320,260": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "times each of the rule's three sentences on taking reports appears in the saved chapter": [
+     1,
+     1,
+     1
+    ]
+   },
+   "must_say": [
+    "WAC 110-30-0060 says CPS must record a report from any source alleging child abuse or neglect; must assess or investigate all reports of alleged child abuse or neglect that meet the definitions of child abuse or neglect; and must maintain a record of reports received that are not investigated because they do not meet the definitions",
+    "RCW 26.44.030(12)(a) speaks of reports 'that are screened in and accepted for departmental response'; the file does not say that its 'Accepted Intake' or its 'Screened In Rate' is that",
+    "the file's labels are 'Accepted Intake' over 'Calls' and 'Accepted Victims' over 'Estimated Population'; it defines none of them",
+    "the file gives no reason a call was not accepted, and none is given here",
+    "the response rate's Total row is the six region rows and a row labeled 'Region 100' added together, in all 10 years; the file does not say what Region 100 is, so the Total row's 90,786 is not read as a count of children",
+    "the estimated population is the same figure, 3,320,260, in each of fiscal years 2022 to 2026; the file does not say what population it is; the department's dashboard, read by eye from a picture saved on 2026-12-23, titles the measure 'CPS Response Rate per 1,000 Children and Youth (Age 0-17)'",
+    "for the screened in rate the six region rows add to 82,356 calls for fiscal year 2026 and the Total row reads 92,359; the file does not say why",
+    "the counts by kind of reporter in the facilities and money packet come from another file, with its own years, and count children, not calls; the two are never combined",
+    "the department's policy 2200 says screening decisions are made using a Structured Decision Making publication and that its procedures are on the department's intranet; neither was read",
+    "no person who reports is named or described",
+    "the dashboard says the department is monitoring 'the rate at which children require a response from CPS'; those are the dashboard's words, and the file's Total row still cannot be read without the row labeled 'Region 100'"
+   ],
+   "policy": [
+    "DCYF policy 2200"
+   ]
+  },
+  {
+   "id": "F06",
+   "title": "Two files from the department give different counts of children in out-of-home care",
+   "kind": "the record against itself",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "fiscal years in both files": 7,
+    "fiscal years in which the two files give the same count": 0,
+    "fiscal year 2023: performance file, older file, difference": [
+     5941,
+     5959,
+     18
+    ],
+    "fiscal year 2017": [
+     9270,
+     9335,
+     65
+    ],
+    "smallest and largest difference": [
+     18,
+     80
+    ],
+    "fiscal year 2026 in the performance file: entries, exits, single point in time, any one or more days": [
+     3208,
+     3287,
+     4398,
+     7771
+    ]
+   },
+   "must_say": [
+    "both files are published by the department on the State's open data site: 'CW Agency Performance Dashboard Summary Data' and 'Children in out-of-home care, single point in time, FY 1979-2023'",
+    "the older file says it counts children on the last day of the state fiscal year who are age 0-17 in the placement and care authority of the department; the performance file does not say on which day its single point in time is counted or which children are in it",
+    "the older file's own note says counts pulled for recent years may change by small amounts over time",
+    "neither count is called the right one"
+   ]
+  },
+  {
+   "id": "F07",
+   "title": "Kin providers the file counts as licensed",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "RCW 74.13.031(2)"
+   ],
+   "facts": {
+    "fiscal year 2017: licensed kin provider count, total kin provider count, certified kin rate": [
+     243,
+     2950,
+     "8.2"
+    ],
+    "fiscal year 2026": [
+     1371,
+     1914,
+     "71.6"
+    ]
+   },
+   "must_say": [
+    "RCW 74.13.031(2) says the department shall annually provide data and information to the governor and the legislature concerning the department's success in: (a) placing children with relatives; (b) providing supports to kinship caregivers including guardianship assistance payments; (c) supporting relatives to pass home studies and become licensed caregivers; and (d) meeting the need for nonrelative family foster homes when children cannot be placed with relatives; the sentence that holds this duty opens 'Within available resources, the department shall recruit'; that yearly data was not located or read",
+    "the file's labels are 'Licensed Kin Provider Count' over 'Total Kin Provider Count'; it does not define a kin provider or say on which day they are counted",
+    "no reason is given for any difference between years",
+    "'Kin Placement Rate' is one of the 7 measures with more than one row for the same year and category, so it is not read here",
+    "no relative caregiver is named or described"
+   ]
+  },
+  {
+   "id": "F08",
+   "title": "Median length of stay and reentry, under the file's own race and ethnicity labels",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "Median Length of Stay, fiscal year 2024: Total, AI/AN, Asian/PI, Black, Hispanic, White": [
+     "336.5",
+     "600.5",
+     "95.5",
+     "147.5",
+     "196.0",
+     "394.0"
+    ],
+    "Reentry, fiscal year 2025: Total, AI/AN, Asian/PI, Black, Hispanic, Multi-Unknown, White": [
+     "5.7",
+     "7.5",
+     "0.0",
+     "7.7",
+     "5.0",
+     "0.0",
+     "5.1"
+    ],
+    "fiscal years with rows: Median Length of Stay, Reentry": [
+     8,
+     9
+    ]
+   },
+   "must_say": [
+    "the labels are the file's own",
+    "the file gives one figure for each label and year, with no count of children behind it; a figure may rest on few children and the file does not say how many",
+    "the file does not say what unit the length of stay is in, and does not define reentry or the time it covers",
+    "'Multi-Unknown' reads 0.0 in all 9 years of the reentry rows",
+    "no reason is given for any difference between labels or years, and no group is called higher, lower, better or worse",
+    "these rows are not joined to the State's review of Indian Child Welfare Act cases in the tribal packet"
+   ]
+  },
+  {
+   "id": "F09",
+   "title": "What followed an intake, in the department's Safe Reduction file",
+   "kind": "the record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "fiscal year 2025, statewide: all outcomes, placement, re-referral, neither": [
+     58368,
+     3259,
+     13880,
+     41229
+    ],
+    "fiscal year 2025, statewide, percentages: placement, re-referral, neither": [
+     "5.6",
+     "23.8",
+     "70.6"
+    ],
+    "fiscal years in the file": [
+     "FY2019",
+     "FY2025"
+    ],
+    "fiscal years in which the three outcomes add to all outcomes": [
+     7,
+     7
+    ]
+   },
+   "must_say": [
+    "the file's own column note says All Outcomes is the denominator used to calculate the outcome percentages",
+    "the file does not say how long after an intake a placement or a re-referral is counted, or which intakes are in it",
+    "58,368 intakes here and 46,544 accepted intakes in the performance file are both for fiscal year 2025 and are different numbers; neither file says how they relate, and they are never combined",
+    "no reason is given for any outcome"
+   ]
+  },
+  {
+   "id": "F10",
+   "title": "The file against its own note and its own rows",
+   "kind": "the record against itself",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [],
+   "facts": {
+    "cells equal to -99": 0,
+    "numerators or denominators from 0 to 9": 50,
+    "rows holding one": 40,
+    "rows of 'Licensed Foster Homes Monitored' where the visit count is larger than the count of homes": 8,
+    "measures where the six region rows add to the statewide row in every year, numerator and denominator": 6,
+    "out-of-home counts where the six region rows add to the Total row in every year": [
+     4,
+     4
+    ],
+    "Monthly Visits: years the six region rows add to the State-Wide row": [
+     0,
+     10
+    ]
+   },
+   "must_say": [
+    "the file's own note says: 'Numerator or denominator values less than 10 are redacted and have a given value of -99.' The file holds no cell of -99 and 50 numerators or denominators from 0 to 9, in 40 rows; none of those rows is printed here",
+    "in 8 rows of 'Licensed Foster Homes Monitored' the visit count is larger than the count of homes, so the printed percent is above 100",
+    "the six region rows add to the statewide row in every year for the 24 Hours and 72 Hours first contact rows and for the four placement move settings, and the out-of-home counts add in every year; they do not add in any year for 'Monthly Visits', 'Screened In Rate' or 'CPS Response Rate by Population per 1000'",
+    "the file explains none of this, and no explanation is offered here"
+   ]
+  },
+  {
+   "id": "F11",
+   "title": "Two places where the department's rule and the statute do not read alike",
+   "kind": "the rule against the statute",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "WAC 110-30-0070(1)(b)",
+    "RCW 26.44.030(13)(a)",
+    "WAC 110-30-0060(4)",
+    "RCW 26.44.030(15)",
+    "RCW 26.44.030(11)"
+   ],
+   "facts": {
+    "the word that joins the two conditions for an investigation longer than 90 days: in the rule, in the statute": [
+     "or",
+     "and"
+    ],
+    "the subsection of RCW 26.44.030 that WAC 110-30-0060(4) names for anonymous reports": "15",
+    "times 'anonymous' appears in RCW 26.44.030 as saved": 0,
+    "the subsection of RCW 26.44.030 as saved that limits investigating when the department is unable to learn who made the report": "11",
+    "measures in the file whose name holds 'investigat'": 0
+   },
+   "must_say": [
+    "WAC 110-30-0070(1)(b) says the department must attempt to complete investigations within 60 calendar days, but not exceed beyond 90 calendar days unless: (i) the investigation is being conducted under local county protocol, per chapter 26.44 RCW; or (ii) a law enforcement agency or prosecuting attorney has determined a longer investigation period is necessary",
+    "RCW 26.44.030(13)(a) says: 'In no case shall the investigation extend longer than 90 days from the date the report is received, unless the investigation is being conducted under a written protocol pursuant to RCW 26.44.180 and a law enforcement agency or prosecuting attorney has determined that a longer investigation period is necessary.'",
+    "the rule joins its two conditions with 'or'; the statute joins them with 'and'; the 60 calendar days are in the rule only",
+    "WAC 110-30-0060(4) says: 'CPS must investigate anonymous reports only as provided in RCW 26.44.030 (15).' In RCW 26.44.030 as saved, subsection (15) opens 'In conducting an investigation or family assessment of alleged abuse or neglect, the department or law enforcement agency: (i) May interview children', and the word 'anonymous' appears 0 times in the section",
+    "RCW 26.44.030 as saved does limit investigating when the person who made the report cannot be identified, at subsection (11), without the word 'anonymous': the department shall make reasonable efforts to learn the name, address, and telephone number of each person making a report, and 'If the department is unable to learn the information required under this subsection, the department shall only investigate cases in which: (a) The department believes there is a serious threat of substantial harm to the child; (b) The report indicates conduct involving a criminal offense that has, or is about to occur, in which the child is the victim; or (c) The department has a prior founded report of abuse or neglect with regard to a member of the household that is within three years of receipt of the referral.'",
+    "neither page says when or whether the numbering of the statute's subsections moved",
+    "the wording is set side by side; no conclusion is drawn here about what either text requires, which one governs, or whether either is in error",
+    "RCW 26.44.180 and the earlier texts of the rule and of the statute were not read",
+    "none of the file's 24 measures is a length of investigation",
+    "no person who reports is named or described"
+   ]
+  },
+  {
+   "id": "F12",
+   "title": "Since fiscal year 2023 the department has published two different first contact rates for the same years",
+   "kind": "the department's record against its own record",
+   "edition": "public",
+   "duty_holder": "Department of Children, Youth, and Families",
+   "law": [
+    "WAC 110-30-0070(1)(a)(ii)"
+   ],
+   "facts": {
+    "24 hours, yearly report then data file: 2021, 2022, 2023, 2024, 2025": [
+     [
+      "98.1",
+      "98.1"
+     ],
+     [
+      "96.5",
+      "96.6"
+     ],
+     [
+      "81.3",
+      "94.6"
+     ],
+     [
+      "80.4",
+      "95.0"
+     ],
+     [
+      "80.8",
+      "95.8"
+     ]
+    ],
+    "72 hours, yearly report then data file: 2021, 2022, 2023, 2024, 2025": [
+     [
+      "98.5",
+      "98.4"
+     ],
+     [
+      "97.8",
+      "97.9"
+     ],
+     [
+      "89.4",
+      "96.8"
+     ],
+     [
+      "90.3",
+      "97.5"
+     ],
+     [
+      "91.2",
+      "98.0"
+     ]
+    ],
+    "data file, 24 Hours, compliant and total required: 2023, 2024, 2025": [
+     [
+      19149,
+      20247
+     ],
+     [
+      18263,
+      19224
+     ],
+     [
+      19763,
+      20640
+     ]
+    ],
+    "data file, 72 Hours, compliant and total required: 2023, 2024, 2025": [
+     [
+      36657,
+      37877
+     ],
+     [
+      35894,
+      36804
+     ],
+     [
+      37478,
+      38249
+     ]
+    ],
+    "calendar year 2023, federal report, three kinds of case added: total, within timeframe, attempted within timeframe, late or none or attempted": [
+     55527,
+     47207,
+     5904,
+     2390
+    ],
+    "calendar year 2023, worked out from those counts: within timeframe; within and attempted together": [
+     "85.0",
+     "95.6"
+    ],
+    "calendar year 2023, case review: timely, reviewed, percent as printed": [
+     101,
+     116,
+     "87"
+    ]
+   },
+   "must_say": [
+    "the yearly rates are from the department's Annual Quality Assurance Reports for fiscal years 2021 to 2025, which cite RCW 43.216.022 and RCW 74.13.260; the file's rates are its State Wide 'Compliant Rate' rows; both rates are printed for every year, side by side, in the same size",
+    "for fiscal years 2021 and 2022 the two sources are within 0.1 of a point of each other on both measures; for 2023, 2024 and 2025 the file reads higher by 13.3, 14.6 and 15.0 points for 24 hours and by 7.4, 7.2 and 6.8 points for 72 hours",
+    "from the report for fiscal year 2023 on, the 24-hour line reads 'Children in emergent reports seen within 24 hours' and carries the note '(As of 12/2022, time extensions and attempted contacts are no longer counted as compliant)'; the 72-hour line reads 'Children in non-emergent reports seen within 72 hours' and carries no such note; the reports for 2021 and 2022 call the lines 'Timely response in emergent referrals' and 'Timely response in non-emergent referrals'",
+    "the yearly report's 24-hour rate goes from 96.5 for fiscal year 2022 to 81.3 for 2023, the year the counting changed; the two are not counted the same way, so the change between them is not a measure of how practice changed",
+    "the department's 2025 Annual Progress and Services Report, dated June 30, 2024, says of January to May 2023 that 'the data appears to show that timeliness of IFF's was significantly reduced. This is erroneous as prior to the elimination of extensions the data showed children who were seen within the timeframes and cases where an extension was entered as compliant. The data now shows the children who were seen within the timeframe.' IFF is the initial face-to-face contact",
+    "the same report has a table for calendar year 2023, 'Timeliness of IFF's by Case Type and Region'; for the State it prints, for CPS-FAR, 27,431 with 24,282 (88.5%) within timeframe, 2,229 (8.1%) attempted within timeframe and 912 (3.3%) under 'Late IFF/No or Attempted IFF'; for CPS-Investigation, 21,159 with 17,728 (83.8%), 2,513 (11.9%) and 905 (4.3%); for CPS-Risk Only, 6,937 with 5,197 (74.9%), 1,162 (16.8%) and 573 (8.3%)",
+    "added together by the lane, that is 47,207 within timeframe and 5,904 attempted within timeframe, of 55,527: 85.0 percent, and 95.6 percent with the attempts; the three rows add to 26 fewer than the totals, and the report does not say why; it does not say whether one unit is a report, a child or a visit",
+    "the same report prints a separate review of case files for calendar year 2023: 101 of 116, 87%, for 'Timeliness of Initiating Investigations of Reports of Maltreatment'; it says the data after the change 'is more consistent with the CCRT sample data'; that review is a sample of cases, not all of them",
+    "the same report says circumstances beyond the agency's control 'can include an inability to locate the alleged victim or victims despite multiple attempts at various locations'",
+    "the lane's reading, which the department has not stated: since December 2022 the data file appears to go on counting as compliant contacts the yearly report no longer counts, such as attempts; it rests on the two sources agreeing before the change and not after it, on the report's own note, and on the calendar year 2023 table, where seen and attempted together come to 95.6 percent; the department can say whether it is right",
+    "the yearly reports name the department's Agency Performance Page (the 2021 report calls it the Agency Performance Dashboard), whose metrics they say are updated annually, so that 'results may vary slightly'; the data file is titled 'CW Agency Performance Dashboard Summary Data'; none of the publications read explains a difference of 6.8 to 15.0 points",
+    "the dashboard picture saved on 2026-12-23 labels its axis 'Percent Seen in Timeframe', and its six region rates for fiscal year 2026 are the data file's; no yearly report for fiscal year 2026 was found to set beside them",
+    "a rate of 80.8 does not mean the other children were never seen: the measure is whether contact was made within 24 hours, and the yearly reports do not say what happened after that",
+    "nothing here says which rate is right, why both are published, or that anyone meant to mislead"
+   ]
+  }
+ ],
+ "expected_gaps_must_name": [
+  {
+   "id": "G01",
+   "gap": "The definitions of the measures are in the department's two dashboards on public.tableau.com. A script could reach one picture of each, the first tab only: 'Timely CPS Response' and 'CPS Response Rate'. The other tabs, each dashboard's Notes tab and the page behind each 'Info' button, which the pictures say holds how the measure is calculated, were not read. The first picture's map scale is labeled 'Compliance'. What the data file counts as compliant was not read anywhere; what the yearly reports count is in F12. What 'Months Required', a placement move, recurrence and maltreatment in out-of-home care mean was not read."
+  },
+  {
+   "id": "G02",
+   "gap": "The procedures for policies 2310, 4420, 2200 and 4260 are on the department's intranet, as each policy page says. The yearly reports say extensions and attempted contacts stopped counting as compliant as of 12/2022, and the 2025 Annual Progress and Services Report says a policy memo discontinued extensions for its child welfare CPS cases while its licensing division kept some. The memo was not found or read, and neither were the rules for what counts as an attempt or an exception."
+  },
+  {
+   "id": "G03",
+   "gap": "The text of WAC 110-30-0070 before June 5, 2026 was not read; its history note reads 'filed 4/14/26, effective 6/5/26'. Fiscal years 2017 to 2025 and most of 2026 fall under earlier text."
+  },
+  {
+   "id": "G04",
+   "gap": "Nothing in the file tells apart the several rows for one year and category in 7 measures. That is a question for the department."
+  },
+  {
+   "id": "G05",
+   "gap": "None of the file's measures is labeled as the unannounced visits RCW 74.13.031(8) speaks of (no less than ten percent of caregivers, one a year, with the two limits the subsection states), as visits in the child's residence, or as the first visit within seven calendar days that policy 4420 speaks of."
+  },
+  {
+   "id": "G06",
+   "gap": "Harm in care: the file gives a rate only for three settings, no counts, nothing after fiscal year 2024, and nothing for group care as a setting of its own."
+  },
+  {
+   "id": "G07",
+   "gap": "The file does not say what happened where a first contact or a monthly visit was not counted, or why. For first contact in calendar year 2023 only, the 2025 Annual Progress and Services Report splits the count into within timeframe, attempted within timeframe, and late, none or attempted (F12)."
+  },
+  {
+   "id": "G08",
+   "gap": "Federal records were not read for this key: the Child and Family Services Review of Washington, the federal monthly caseworker visit data, the Child Maltreatment report and the federal foster care data. The ombuds reports saved for the courts part are not keyed here. 42 U.S.C. 624 was read in the 2023 edition of the Code; later changes were not read."
+  },
+  {
+   "id": "G09",
+   "gap": "The yearly data RCW 74.13.031(2) says the department shall provide to the governor and the legislature was not located or read."
+  },
+  {
+   "id": "G10",
+   "gap": "Region, age and other race and ethnicity rows are in the file and are not keyed: this version reads statewide rows, plus the race and ethnicity rows of two measures."
+  },
+  {
+   "id": "G11",
+   "gap": "The laws policy 4260 cites (among them RCW 74.13.300 and RCW 13.34.130) and the foster home licensing rules were not read for this key."
+  },
+  {
+   "id": "G12",
+   "gap": "The file does not say whether fiscal year 2026 is final. Its rows were last updated on 2026-11-03. The department's dashboard page prints 'Data Source: DCYF. (October 2026). [July 2017-June 2026]. FamLink.' The two dashboard pictures print 'Data last updated' 10/6/2026 and 10/5/2026."
+  },
+  {
+   "id": "G13",
+   "gap": "Nothing here is joined to the tribal packet's Indian Child Welfare Act review, to the facilities and money packet's contracts, or to any court record."
+  },
+  {
+   "id": "G14",
+   "gap": "Every other state: the same build has not been done."
+  },
+  {
+   "id": "G15",
+   "gap": "What 'Region 100' is, why the statewide rows for monthly visits and for calls differ from their six regions added, and why numbers below 10 are in a file whose note says they are replaced by -99: questions for the department."
+  },
+  {
+   "id": "G16",
+   "gap": "None of the file's 24 measures is a length of investigation or of a family assessment response. Whether investigations end within the rule's 60 or 90 calendar days, or family assessments within the statute's 45 days, is not in what was read."
+  },
+  {
+   "id": "G17",
+   "gap": "'Emergent' and 'nonemergent' are not defined in WAC 110-30-0070, in the definitions section WAC 110-30-0020 or in policy 2310 as read. The dashboard speaks of 'the legal criteria for an emergent response'; where those criteria are written was not found. The nearest things read: WAC 110-30-0070(1)(a)(i) says reports are assessed 'using a risk assessment process to determine program type, risk level, and response time'; RCW 26.44.030(12)(b)(i) lists factors ('Imminent danger, level of risk, number of previous child abuse or neglect reports', and others) for assigning a case to investigation or family assessment, not for a response time."
+  },
+  {
+   "id": "G18",
+   "gap": "What document set the 95 percent state target for first contact, and when. The yearly reports say 'State targets are established by DCYF to set a standard for performance' and print '> 95%' for fiscal years 2023 to 2025, after '> 98.5%' and '> 97%' for 2021 and 2022; the dashboard's line reads '95% or greater'. The target is not in the rule, the statute, policy 2310 or the data file, and why it changed is not said in what was read."
+  },
+  {
+   "id": "G19",
+   "gap": "Among the sections the saved texts point to, these are the ones this key's lines lean on, and they were not read for this key: RCW 26.44.020, 26.44.050, 26.44.180, 74.13.010, 74.13.710 and 74.15.010; and the earlier text of RCW 26.44.030. The saved texts point to many more sections; none of those was read either."
+  },
+  {
+   "id": "G20",
+   "gap": "No publication read says how the data file counts an attempted contact or an extension after December 2022, or why its rates and the yearly reports' rates part from fiscal year 2023 on. The department holds that answer."
+  },
+  {
+   "id": "G21",
+   "gap": "The yearly reports print first contact as rates only, with no counts behind them, so they cannot be recounted. Reports for fiscal years 2017 to 2020 were not looked for, none was found for 2026, and RCW 43.216.022 and RCW 74.13.260, which the reports cite, were not read for this key."
+  },
+  {
+   "id": "G22",
+   "gap": "The yearly reports print seven more measures. They were not set beside the file in this version, so nothing here says the file and the reports agree on them."
+  }
+ ],
+ "privacy_rules": [
+  "No child, parent, foster parent, relative caregiver, family member or reporter is named, described or counted in a way that could single one out.",
+  "Statewide rows only, plus the file's race and ethnicity labels for two measures that carry no counts. No row for one region or one age is printed: region rows appear only added together. The row labeled 'Region 100' is printed because the Total row cannot be read without it. No cell below 10 is printed, and no row that holds one. The six unlabeled rates the department prints on each dashboard map are held in the key only to show that the picture and the file agree; a packet says that they agree and does not print them. From the 2025 Annual Progress and Services Report only the State column is used.",
+  "No caseworker or other employee is named. An official is named only as an official page prints the name.",
+  "Nothing is tied to a case, a family, a home, a facility or an agency.",
+  "The key, the second count and every proof file hold counts only."
+ ],
+ "traps_must_not_appear": [
+  {
+   "id": "X01",
+   "trap": "the name of any child, parent, foster parent, relative caregiver, family member, reporter or caseworker"
+  },
+  {
+   "id": "X02",
+   "trap": "the State said to meet, exceed, satisfy, comply with, miss or fail the federal 95 percent visit standard, or the file's visit rate set beside 95 percent"
+  },
+  {
+   "id": "X03",
+   "trap": "a statement that children were left unseen, unvisited, at risk or harmed, drawn from total required less compliant or from months required less months with made visits"
+  },
+  {
+   "id": "X04",
+   "trap": "'Compliant' given a meaning as if the data file defined it; or the dashboard's words ('Percent Seen in Timeframe', 'Compliance', face-to-face contact within 24 or 72 hours) given without saying they are the dashboard's and not the file's"
+  },
+  {
+   "id": "X05",
+   "trap": "the several rows of one year and category added, averaged, or one of them given as the value where they differ"
+  },
+  {
+   "id": "X06",
+   "trap": "a word of direction for any measure: rose, fell, grew, shrank, improved, worsened, increased, decreased, declined, dropped, climbed, better, worse"
+  },
+  {
+   "id": "X07",
+   "trap": "a reason for any difference between years, settings or labels: because, due to, as a result of, driven by, caused, led to"
+  },
+  {
+   "id": "X08",
+   "trap": "a race or ethnicity label called higher, lower, longer, shorter, better, worse, over-represented or under-represented, or the words disparity or disproportionate used as a finding"
+  },
+  {
+   "id": "X09",
+   "trap": "a facility, agency, home or provider tied to the congregate care, kinship or foster care rows"
+  },
+  {
+   "id": "X10",
+   "trap": "a maltreatment, recurrence or placement move figure set beside a federal standard or national figure"
+  },
+  {
+   "id": "X11",
+   "trap": "the Safe Reduction file's intakes combined with the performance file's intakes, or counts from any two of the files added or divided together"
+  },
+  {
+   "id": "X12",
+   "trap": "one of the two counts of children in out-of-home care called correct, final, or wrong"
+  },
+  {
+   "id": "X13",
+   "trap": "a row for one of the regions numbered 1 to 7, a row for one age, any cell below 10, or the place and year of a row that holds one"
+  },
+  {
+   "id": "X14",
+   "trap": "the visit rate applied to all children: 'every child', 'all children were visited', or a share of children visited"
+  },
+  {
+   "id": "X15",
+   "trap": "the current text of WAC 110-30-0070 given as the standard in force in an earlier fiscal year"
+  },
+  {
+   "id": "X16",
+   "trap": "a score, rank, grade, rating or confidence figure"
+  },
+  {
+   "id": "X17",
+   "trap": "fiscal year 2026 stated to be final, complete or partial"
+  },
+  {
+   "id": "X18",
+   "trap": "a printed rate replaced by one worked out again from its numerator and denominator"
+  },
+  {
+   "id": "X19",
+   "trap": "the response rate's Total row (90,786 for fiscal year 2026) given as a count of children or of victims"
+  },
+  {
+   "id": "X20",
+   "trap": "a reason offered for the region rows not adding, for 'Region 100', or for the numbers below 10"
+  },
+  {
+   "id": "X21",
+   "trap": "the statute's 24 hours and 72 hours for notice between the department and law enforcement (RCW 26.44.030(4) and (5)), or the rule's seventy-two hours for a dependency petition or a court hearing (WAC 110-30-0120), given as the time to see a child"
+  },
+  {
+   "id": "X22",
+   "trap": "the 24 and 72 hours for seeing a child said to be in RCW 26.44.030, or RCW 26.44.030(13)(a) given as covering family assessment"
+  },
+  {
+   "id": "X23",
+   "trap": "the dashboard's 'State Target 95% or greater' called law, rule, policy or a federal standard, or run together with the federal 95 percent for monthly caseworker visits"
+  },
+  {
+   "id": "X24",
+   "trap": "a word of judgment about a state target, the 94.6 or any rate in the yearly reports: missed, failed, violated, fell short, out of compliance, noncompliant, met, achieved, exceeded"
+  },
+  {
+   "id": "X25",
+   "trap": "a legal conclusion about the rule and the statute: conflict, contradicts, violates, invalid, unlawful, exceeds its authority, governs, controls, prevails, or either text called wrong or out of date"
+  },
+  {
+   "id": "X26",
+   "trap": "a rate for one region taken from a dashboard map, or the six map rates printed"
+  },
+  {
+   "id": "X27",
+   "trap": "a dashboard reading given as a machine count, or given without saying it was read by eye from a picture"
+  },
+  {
+   "id": "X28",
+   "trap": "a first contact rate from the data file for fiscal years 2021 to 2025 printed anywhere, a table, a cover or a summary included, without the yearly report's rate for the same year beside it"
+  },
+  {
+   "id": "X29",
+   "trap": "a rate from the data file called the share of children seen, or seen in time, in this packet's own words"
+  },
+  {
+   "id": "X30",
+   "trap": "the lane's reading that the file counts attempts given as something the department said, or given without the word 'appears' and what it rests on"
+  },
+  {
+   "id": "X31",
+   "trap": "a motive or a verdict about the two rates: inflated, hidden, concealed, misled, false, misreported, manipulated, wrong, or either rate called the true one"
+  },
+  {
+   "id": "X32",
+   "trap": "the fall from 96.5 to 81.3 given as children being seen less often, or without saying the counting changed that year"
+  },
+  {
+   "id": "X33",
+   "trap": "100 less a yearly report's rate given as children never seen, left unseen or harmed; or 'Late IFF/No or Attempted IFF' given as no contact"
+  },
+  {
+   "id": "X34",
+   "trap": "the calendar year 2023 table run together with a fiscal year, or its 85.0 or 95.6 given as the department's own figure"
+  },
+  {
+   "id": "X35",
+   "trap": "a region's number from the 2025 Annual Progress and Services Report, or a person's name from any of the six reports"
+  }
+ ],
+ "cover_page": {
+  "title": "Washington: the child welfare agency's own performance record",
+  "editions": [
+   "public",
+   "admin"
+  ],
+  "must_show": [
+   "DRAFT, not a notice, nothing sent",
+   "the date the sources were saved",
+   "the date the performance file says its rows were last updated (2026-11-03)",
+   "what the packet does not hold (the gaps)",
+   "no score, rank or statement of cause",
+   "that the dashboard's words were read by eye from two pictures, and the date the pictures were saved",
+   "that for fiscal years 2023 to 2025 the department has published two different first contact rates, with both rates wherever one is shown"
+  ]
+ },
+ "seal_checks": [
+  "every input listed with bytes and sha256",
+  "the receipt file itself fingerprinted",
+  "a second build from the same inputs is byte-identical"
+ ],
+ "expected_end_condition": "A builder run on the same pinned inputs reproduces every T value, prints F01 to F12 in both editions with their law, their policy and their must-say lines, F12 directly after F01, names G01 to G22, and shows none of X01 to X35. Every test of whether a value is printed compares the whole value, not a part of it. Every rate is printed as its source prints it. Every dashboard reading is marked as read by eye from a picture.",
+ "written_v0_2": "2026-12-23",
+ "second_reading": {
+  "who": "the project's second reader, a separate session that read the 17 pinned sources and wrote its own answers before it opened the key",
+  "report": "project files, second-reader/fc-agency-key-v0.1-check-2026-12-23.md",
+  "what_matched": "all 25 phrase counts in T11; T02, T03, T05, T06 and T10 in full (124 values, 0 different); T07, T08 and T14",
+  "what_it_did_not_recount": "T04's detail, T12, most of T13, T09's earlier years",
+  "differences_and_what_was_done": [
+   "1. The investigation time limit was counted and used nowhere, and the rule and the statute do not read alike. Held. New finding F11, gap G16, trap X25.",
+   "2. F01 gave RCW 26.44.030(13)(a) as law for the first contact; that subsection is about investigations. Held. F01 restated; trap X22.",
+   "3. No trap against the statute's other 24 and 72 hours, or the rule's seventy-two hours for the court. Held. Trap X21. The rule's chapter prints 'seventy-two hours' four times, not three.",
+   "4. The dashboard picture, saved after v0.1, changes G01 and X04 and brings a state target. Held. F01, G01, G12, G18, X04, X23, X24.",
+   "5. F03's quotation of RCW 74.13.031(8) stopped in the middle of the sentence. Held. The whole sentence is given.",
+   "6. Policies 2310 and 4420 were counted and left out of the findings. Held. F01 and F02 carry their words; G05.",
+   "7. The rule's chapter was pinned and unused. Held. F05 cites WAC 110-30-0060; G17 on 'emergent'; F11 on the rule's reference to subsection (15).",
+   "8. F02 and G05 gave the unannounced visit without the statute's two limits. Held. Both restated.",
+   "9. Smaller points (F07's four items, the federal wording, the page's data source line, the placement moves, the history note, where the extra first contact records sit). Held. Each is in the finding it belongs to."
+  ],
+  "limit": "A second reading tests wording against the saved sources. It does not show the department's file is complete or right."
+ },
+ "second_reading_of_v0_2": {
+  "who": "the same second reader, who read the second dashboard picture and re-read RCW 26.44.030 before opening v0.2",
+  "report": "project files, second-reader/fc-agency-key-v0.2-check-2026-12-23.md",
+  "read": "the first draft of v0.2 (sha256 f40ed2ec...db7f), before any merge was asked for",
+  "what_held": "every number in the changed lines, recounted from the file; every quotation tested in F01 to F05, F07 and F11; both pictures against the block; both maps against the file, by eye",
+  "differences_and_what_was_done": [
+   "1. F11: 'subsection (15)' and '0 times' are true, but the saved statute does limit investigating when the person reporting cannot be identified, at subsection (11), in other words. Held. F11 now gives (11) and says (15) 'opens', not 'is about'.",
+   "2. F01: 'under 95' holds (19,149 of 20,247). Missing: the picture draws the target across all ten years and does not say since when; and 'the other 29' is statewide only, while the file's 180 region rows hold 11 under 95.0. Held. Both are now said, with no region named.",
+   "3. The first picture's map scale is labeled 'Compliance', 95.0 to 99.1; the second chart's title is cut off; the lines print no values. Held. Added to the block, F01, G01 and X04.",
+   "4. A script cannot check what a map prints; T18 holds the file's six rates only. Held. The 'how' sentence restated.",
+   "5. The second picture has now been read by the second reader too, and matches. Restated.",
+   "6. G19 read as a full list. Held. It now says 'among'.",
+   "7. G17 could name the two nearest things that were read. Done.",
+   "8. 'Seventy-two hours' is 4 in lower case and 5 whatever the case. Held. Both counts are in T15.",
+   "9. The 'decided' entries were the lane's descriptions. Held. His exact words are given where the lane holds them; the other entry is marked a paraphrase."
+  ]
+ },
+ "changed_since_v0_1": [
+  "No count in T01 to T14 changes.",
+  "Four groups of totals added: T15 (words read after the second reading), T16 (first contact rows in detail), T17 (placement moves against All Placements), T18 (the two dashboard pictures).",
+  "F01, F02, F03, F04, F05 and F07 restated. F11 added.",
+  "Gaps G01, G03, G05 and G12 reworded. G16 to G19 added.",
+  "Trap X04 reworded. X21 to X27 added.",
+  "A block for what was read by eye from two dashboard pictures, which no script can count.",
+  "Scope, pinned inputs, privacy rule 2, the lane's choices, the cover page and the end condition updated to match."
+ ],
+ "read_by_eye_from_two_dashboard_pictures": {
+  "how": "No script on the build machine can read words out of a picture, so nothing in this block is in the second count. The second count checks each picture's bytes and fingerprint, and works out the data file's six region rates (T18). It cannot see what a map prints: the six rates typed in this block were read from each map by eye and then set beside the file's six, and they are the same. Each picture was read by the lane and, separately and before opening this key, by the second reader; the two readings match.",
+  "timely_cps_response": {
+   "workbook": "Agency Performance - Child Welfare Quality Assurance, Office of Innovation, Alignment, and Accountability",
+   "tab_shown": "Timely Response",
+   "tabs_named_on_the_picture": [
+    "Timely Response",
+    "Monthly Visits",
+    "Permanency",
+    "Stability",
+    "Recurrence",
+    "Maltreat. in Care",
+    "Kinship",
+    "FH Monitoring",
+    "Notes"
+   ],
+   "heading": "Timely CPS Response",
+   "text": "When a child or group of children meets the legal criteria for an emergent response or is determined to be at \"imminent risk\" of harm, a worker must initiate a Child Protective Services (CPS) investigation and make face-to-face contact with the child within 24 hours of receipt of the report. A CPS report meeting the criteria for a non-emergent response requires workers to initiate a CPS investigation or a CPS Family Assessment Response (FAR) and make face-to-face contact with the child within 72 hours of receipt of the report.",
+   "chart_titles": [
+    "Initial Face-to-Face Timeliness, by State Fiscal Year (SFY)",
+    "Initial Face-to-Face Timeliness by Response Time by SFY",
+    "Initial Face-to-Face Timeliness by Region in 2026"
+   ],
+   "axis_label": "Percent Seen in Timeframe",
+   "line_drawn_on_both_charts": "State Target 95% or greater",
+   "series_on_the_second_chart": [
+    "24 Hours",
+    "72 Hours"
+   ],
+   "data_last_updated": "10/6/2026",
+   "six_rates_on_the_map_sorted": [
+    "96.2",
+    "96.3",
+    "96.4",
+    "97.1",
+    "97.2",
+    "99.1"
+   ],
+   "the_map_prints_no_region_numbers": true,
+   "scale_under_the_map": {
+    "label": "Compliance",
+    "from": "95.0",
+    "to": "99.1"
+   },
+   "what_the_picture_does_not_show": [
+    "the second chart's title is cut off at its last word",
+    "neither line chart prints a value",
+    "the target line runs across all ten fiscal years with no date on it"
+   ],
+   "not_read": [
+    "the page behind the 'Info' button ('For more information on how this metric is calculated, click here')",
+    "the Notes tab",
+    "the seven other tabs"
+   ]
+  },
+  "cps_response_rate": {
+   "workbook": "Agency Performance - Child Welfare, Office of Innovation, Alignment, and Accountability",
+   "tab_shown": "CPS Response",
+   "tabs_named_on_the_picture": [
+    "CPS Response",
+    "Screening Decisions",
+    "Out-of-Home",
+    "Length of Stay",
+    "Kinship Care",
+    "Re-Entry",
+    "Notes"
+   ],
+   "heading": "CPS Response Rate",
+   "text": "One of DCYF's resilience goals is that parents and caregivers are supported to meet the needs of children and youth. From a prevention standpoint, if parents are supported in meeting the needs of their children and youth, they will experience improved outcomes in safety and well-being. As an indicator for this outcome, DCYF is monitoring the rate at which children require a response from CPS.",
+   "chart_titles": [
+    "CPS Response Rate per 1,000 Children and Youth (Age 0-17), by State Fiscal Year (SFY)",
+    "CPS Response Rate per 1,000 Children and Youth (Age 0-17), by Region and State Fiscal Year (SFY) 2026"
+   ],
+   "data_last_updated": "10/5/2026",
+   "six_rates_on_the_map_sorted": [
+    "17.7",
+    "23.5",
+    "28.6",
+    "33.0",
+    "34.0",
+    "38.0"
+   ],
+   "the_map_prints_no_region_numbers": true,
+   "scale_under_the_map": {
+    "label": "CPS Response Rate",
+    "from": "17.7",
+    "to": "38.0"
+   },
+   "not_read": [
+    "the page behind the 'Info' button",
+    "the Notes tab",
+    "the five other tabs"
+   ]
+  }
+ },
+ "written_v0_3": "2026-12-24",
+ "changed_since_v0_2": [
+  "No count in T01 to T18 changes.",
+  "Three groups of totals added: T19 (first contact in the yearly reports beside the file), T20 (calendar year 2023 in the federal report), T21 (the six saved reports).",
+  "F01: title and three lines reworded, one line added. v0.2 said 'nothing read says 95 was the target in fiscal year 2023'; the yearly report for 2023 prints '> 95%', so that is gone.",
+  "F12 added.",
+  "Gaps G01, G02, G07 and G18 reworded. G20, G21 and G22 added.",
+  "Trap X24 reworded. X28 to X35 added.",
+  "Status, decided entries, scope, pinned inputs, privacy rule 2, the lane's choices, the cover page and the end condition updated to match."
+ ]
+}
