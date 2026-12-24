@@ -165,7 +165,7 @@ Alexander said yes to this correction while the rest of the lane stays paused. N
 
 The second reader read the six reports first and the first draft of v0.3 after (project files, `second-reader/foster-care-key-v0.3-check-2026-12-24.md`). Every rate, count and quotation held. Eight points of wording or missing text did not, and all eight are now in the key. The two that matter most:
 
-1. **The federal report says more, on pages the lane had not read.** Page 275 of the PDF says that when extensions were included, the department's internal data "looked very different which was deceiving to staff and leadership". Page 295 says one internal dashboard, the CW Management Dashboard, was changed so that extensions and attempts no longer count. Neither page mentions the public data file.
+1. **The federal report says more, on pages the lane had not read.** Page 275 of the PDF says that when extensions were included, administrative data from FamLink, the department's case system, "looked very different which was deceiving to staff and leadership". Page 295 says one internal dashboard, the CW Management Dashboard, was changed so that extensions and attempts no longer count. Neither page mentions the public data file.
 2. **F01 still let the file's rates look settled.** It said the file's other 29 rates read 95.0 or more, without saying that the yearly reports' six rates for 2023 to 2025 are all under 95. It says so now.
 
 ### Still not shown

@@ -127,7 +127,9 @@ other = re.search(r"FAR intakes were completed within timeframes at ([\d.]+)%, I
 incomplete = re.search(r"incomplete timely IFF's with Investigations of ([\d.]+)% and the lower rate of incomplete timely IFF's with Risk-Only intakes of ([\d.]+)%", fed[16]).groups()
 # the words F12 quotes must stand on the pages it takes them from
 for n, words in ((14, "the caseworker made multiple attempts in the first 24 hours, however, did not continue these attempts"),
-                 (275, "the data looked very different which was deceiving to staff and leadership. This led staff and leadership to believe there were a higher percentage of timely "
+                 (275, "Administrative data reports were updated to indicate if the child had been seen or not seen"),
+                 (275, "administrative data from FamLink"),
+                 (275, "without the extensions factored in, the data looked nearly identical. When extensions were included, the data looked very different which was deceiving to staff and leadership. This led staff and leadership to believe there were a higher percentage of timely "
                        "face-to-face visits with alleged victims happening than what was occurring"),
                  (275, "In December 2022, a policy memo was issued that eliminated IFF extensions for CW staff")):
     assert words in fed[n], (n, words)

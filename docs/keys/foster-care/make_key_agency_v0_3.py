@@ -174,9 +174,10 @@ F.append({
         "the department's 2025 Annual Progress and Services Report, dated June 30, 2024, says of January to May 2023 that 'the data appears to show that timeliness of IFF's was "
         "significantly reduced. This is erroneous as prior to the elimination of extensions the data showed children who were seen within the timeframes and cases where an extension "
         "was entered as compliant. The data now shows the children who were seen within the timeframe.' IFF is the initial face-to-face contact",
-        "the same report, on the department's own internal data, says that when extensions were included 'the data looked very different which was deceiving to staff and leadership. "
+        "the same report compares case reviews with 'administrative data from FamLink', the department's case system, before extensions were removed: 'without the extensions factored in, the data looked "
+        "nearly identical. When extensions were included, the data looked very different which was deceiving to staff and leadership. "
         "This led staff and leadership to believe there were a higher percentage of timely face-to-face visits with alleged victims happening than what was occurring'; and that "
-        "'In December 2022, a policy memo was issued that eliminated IFF extensions for CW staff'. CW is child welfare. Those words are about the department's internal administrative data, not about the public data file",
+        "'In December 2022, a policy memo was issued that eliminated IFF extensions for CW staff'. CW is child welfare. Those words are about extensions, not attempts, and the page does not mention the public data file",
         "the same report lists the 'CW Management Dashboard' as modified in Apr-23: 'Update IFF performance measure to not include extensions or attempted IFFs as compliance as of December 2022, "
         "per new memo on practice change'; that is one named internal dashboard, and nothing read says whether the public data file was changed the same way",
         "the same report has a table for calendar year 2023, 'Timeliness of IFF's by Case Type and Region'; for the State it prints, for CPS-FAR, 27,431 with 24,282 (88.5%) within timeframe, "
@@ -192,7 +193,7 @@ F.append({
         "it says the data after the change 'is more consistent with the CCRT sample data'; that review is a sample of cases, not all of them",
         "on why contact was late, the same report says that in 32% of the delayed cases in that review the reason was beyond the agency's control, which 'can include an inability to locate the "
         "alleged victim or victims despite multiple attempts at various locations'; it also says of 24-hour intakes that 'the caseworker made multiple attempts in the first 24 hours, however, "
-        "did not continue these attempts'; the two are printed together",
+        "did not continue these attempts'; that 32% is a share of a small number of cases, and the count is left out because this packet prints no number under 10; the two statements are printed together",
         "the lane's reading, which the department has not stated: since December 2022 the data file appears to go on counting as compliant contacts the yearly report no longer counts, "
         "such as attempts; it rests on the two sources agreeing before the change and not after it, on the report's own note, and on the calendar year 2023 table, where seen and attempted "
         "together come near the file's rates; other explanations are possible, and the department can say which is right",
@@ -225,7 +226,7 @@ by_id(G, "G18")["gap"] = (
     "The target is not in the rule, the statute, policy 2310 or the data file, and why it changed is not said in what was read.")
 G += [
     {"id": "G20", "gap": "No publication read says how the data file counts an attempted contact or an extension after December 2022, or why its rates and the yearly reports' "
-                         "rates part from fiscal year 2023 on. The 2025 Annual Progress and Services Report says one internal dashboard, the CW Management Dashboard, stopped counting them; "
+                         "rates part from fiscal year 2023 on. The 2025 Annual Progress and Services Report says one internal dashboard, the CW Management Dashboard, stopped counting them, and that 'Administrative data reports were updated to indicate if the child had been seen or not seen'; "
                          "it does not mention the public file. The department holds that answer."},
     {"id": "G21", "gap": "The yearly reports print first contact as rates only, with no counts behind them, so they cannot be recounted. Reports for fiscal years 2017 to 2020 were not looked for, "
                          "none was found for 2026, and RCW 43.216.022 and RCW 74.13.260, which the reports cite, were not read for this key."},
@@ -244,7 +245,7 @@ X += [
     {"id": "X29", "trap": "a rate from the data file called the share of children seen, or seen in time, in this packet's own words"},
     {"id": "X30", "trap": "the lane's reading that the file counts attempts given as something the department said, or given without the word 'appears' and what it rests on"},
     {"id": "X31", "trap": "a motive or a verdict about the two rates: inflated, hidden, concealed, misled, false, misreported, manipulated, wrong, or either rate called the true one. The department's own word 'deceiving' may be printed only as the quotation in F12, "
-                          "with the statement that it is about the department's internal administrative data and not about the public data file"},
+                          "with the statement that it is about administrative data from FamLink before extensions were removed and that the page does not mention the public data file"},
     {"id": "X32", "trap": "the fall from 96.5 to 81.3, or from 97.8 to 89.4, given as children being seen less often, or without saying the counting changed that year"},
     {"id": "X33", "trap": "100 less a yearly report's rate given as children never seen, left unseen or harmed; or 'Late IFF/No or Attempted IFF' given as no contact"},
     {"id": "X34", "trap": "the calendar year 2023 table run together with a fiscal year, or its 85.0 or 95.6 given as the department's own figure, set against a 24-hour or 72-hour rate, or matched to the file's 95.6 for 24 Hours in fiscal year 2026"},
@@ -275,7 +276,7 @@ K["second_reading_of_v0_3"] = {
     "read": "the first draft of v0.3 (sha256 413f94b3...37e0), before any merge was asked for",
     "what_held": "every rate, count, gap and quotation; that the lane's reading is marked as the lane's; that calendar year 2023 is kept apart from fiscal years",
     "differences_and_what_was_done": [
-        "1. The federal report says more, on pages the lane had not read: one internal dashboard stopped counting attempts and extensions, and the department calls its earlier internal data 'deceiving to staff and leadership'. Held. F12, G02, G20, X31.",
+        "1. The federal report says more, on pages the lane had not read: one internal dashboard stopped counting attempts and extensions, and the department says its FamLink data with extensions included was 'deceiving to staff and leadership'. Held. F12, G02, G20, X31.",
         "2. 'The other 29 read 95.0 or more' let 2024 and 2025 look settled. Held. F01 says the yearly reports' six rates are all under 95; X36.",
         "3. The calendar 2023 table is by kind of case, not by 24 and 72 hours; the nearest file rates were not named; 95.6 also appears in F01 by chance. Held. F12, X34.",
         "4. The same report prints other calendar 2023 figures. Held. F12, G23.",
@@ -283,6 +284,8 @@ K["second_reading_of_v0_3"] = {
         "6. 'The same measure' was too much, and the note is on the 24-hour line only. Held. F01.",
         "7. The 72-hour fall, the changed target and the months before December 2022 were not covered. Held. F12, X32.",
         "8. F12 did not say the rule's earlier text was not read. Held.",
+        "The changed lines were read once more. One phrase went past the page ('not about the public data file'; the page does not mention that file) and is corrected; "
+        "the sentence before the quotation, the note on the 32% and a line in G20 were added.",
     ],
     "limit": "Most of the 412-page federal report was searched by word and not read. A second reading tests wording against the saved sources; it does not show either rate is right.",
 }

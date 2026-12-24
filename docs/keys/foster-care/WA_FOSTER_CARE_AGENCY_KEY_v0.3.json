@@ -2900,14 +2900,14 @@
     "the yearly report's 24-hour rate goes from 96.5 for fiscal year 2022 to 81.3 for 2023, the year the counting changed; the two are not counted the same way, so the change between them is not a measure of how practice changed; the same holds for 72 hours, which goes from 97.8 to 89.4; fiscal year 2023 began in July 2022, five months before the change, and the report does not say how those months were counted",
     "the state target the reports print also changes with fiscal year 2023, from '> 98.5%' for emergent and '> 97%' for non-emergent to '> 95%' for both; the reports do not say why",
     "the department's 2025 Annual Progress and Services Report, dated June 30, 2024, says of January to May 2023 that 'the data appears to show that timeliness of IFF's was significantly reduced. This is erroneous as prior to the elimination of extensions the data showed children who were seen within the timeframes and cases where an extension was entered as compliant. The data now shows the children who were seen within the timeframe.' IFF is the initial face-to-face contact",
-    "the same report, on the department's own internal data, says that when extensions were included 'the data looked very different which was deceiving to staff and leadership. This led staff and leadership to believe there were a higher percentage of timely face-to-face visits with alleged victims happening than what was occurring'; and that 'In December 2022, a policy memo was issued that eliminated IFF extensions for CW staff'. CW is child welfare. Those words are about the department's internal administrative data, not about the public data file",
+    "the same report compares case reviews with 'administrative data from FamLink', the department's case system, before extensions were removed: 'without the extensions factored in, the data looked nearly identical. When extensions were included, the data looked very different which was deceiving to staff and leadership. This led staff and leadership to believe there were a higher percentage of timely face-to-face visits with alleged victims happening than what was occurring'; and that 'In December 2022, a policy memo was issued that eliminated IFF extensions for CW staff'. CW is child welfare. Those words are about extensions, not attempts, and the page does not mention the public data file",
     "the same report lists the 'CW Management Dashboard' as modified in Apr-23: 'Update IFF performance measure to not include extensions or attempted IFFs as compliance as of December 2022, per new memo on practice change'; that is one named internal dashboard, and nothing read says whether the public data file was changed the same way",
     "the same report has a table for calendar year 2023, 'Timeliness of IFF's by Case Type and Region'; for the State it prints, for CPS-FAR, 27,431 with 24,282 (88.5%) within timeframe, 2,229 (8.1%) attempted within timeframe and 912 (3.3%) under 'Late IFF/No or Attempted IFF'; for CPS-Investigation, 21,159 with 17,728 (83.8%), 2,513 (11.9%) and 905 (4.3%); for CPS-Risk Only, 6,937 with 5,197 (74.9%), 1,162 (16.8%) and 573 (8.3%)",
     "added together by the lane, that is 47,207 within timeframe and 5,904 attempted within timeframe, of 55,527: 85.0 percent, and 95.6 percent with the attempts; the three rows add to 26 fewer than the totals, and the report does not say why; it does not say whether one unit is a report, a child or a visit",
     "that table is split by kind of case, not by 24 and 72 hours, so neither figure can be set against one line of the yearly report; the nearest rates in the data file are its Total rows, 96.0 for fiscal year 2023 and 96.7 for 2024, which are near 95.6 and not equal to it; that the file's 24 Hours rate for fiscal year 2026 also reads 95.6 is a coincidence",
     "the same report prints other calendar year 2023 figures, naming the same source: 'FAR intakes were completed within timeframes at 92.2%, Investigation intakes at 89.7% and Risk Only Intakes at 84.9%', where its table prints 88.5, 83.8 and 74.9; the report does not say why they differ (G23)",
     "the same report prints a separate review of case files for calendar year 2023: 101 of 116, 87%, for 'Timeliness of Initiating Investigations of Reports of Maltreatment'; it says the data after the change 'is more consistent with the CCRT sample data'; that review is a sample of cases, not all of them",
-    "on why contact was late, the same report says that in 32% of the delayed cases in that review the reason was beyond the agency's control, which 'can include an inability to locate the alleged victim or victims despite multiple attempts at various locations'; it also says of 24-hour intakes that 'the caseworker made multiple attempts in the first 24 hours, however, did not continue these attempts'; the two are printed together",
+    "on why contact was late, the same report says that in 32% of the delayed cases in that review the reason was beyond the agency's control, which 'can include an inability to locate the alleged victim or victims despite multiple attempts at various locations'; it also says of 24-hour intakes that 'the caseworker made multiple attempts in the first 24 hours, however, did not continue these attempts'; that 32% is a share of a small number of cases, and the count is left out because this packet prints no number under 10; the two statements are printed together",
     "the lane's reading, which the department has not stated: since December 2022 the data file appears to go on counting as compliant contacts the yearly report no longer counts, such as attempts; it rests on the two sources agreeing before the change and not after it, on the report's own note, and on the calendar year 2023 table, where seen and attempted together come near the file's rates; other explanations are possible, and the department can say which is right",
     "the yearly reports name the department's Agency Performance Page (the 2021 report calls it the Agency Performance Dashboard), whose metrics they say are updated annually, so that 'results may vary slightly'; the data file is titled 'CW Agency Performance Dashboard Summary Data'; none of the publications read explains a difference of 6.8 to 15.0 points",
     "the dashboard picture saved on 2026-12-23 labels its axis 'Percent Seen in Timeframe', and its six region rates for fiscal year 2026 are the data file's; no yearly report for fiscal year 2026 was found to set beside them",
@@ -2995,7 +2995,7 @@
   },
   {
    "id": "G20",
-   "gap": "No publication read says how the data file counts an attempted contact or an extension after December 2022, or why its rates and the yearly reports' rates part from fiscal year 2023 on. The 2025 Annual Progress and Services Report says one internal dashboard, the CW Management Dashboard, stopped counting them; it does not mention the public file. The department holds that answer."
+   "gap": "No publication read says how the data file counts an attempted contact or an extension after December 2022, or why its rates and the yearly reports' rates part from fiscal year 2023 on. The 2025 Annual Progress and Services Report says one internal dashboard, the CW Management Dashboard, stopped counting them, and that 'Administrative data reports were updated to indicate if the child had been seen or not seen'; it does not mention the public file. The department holds that answer."
   },
   {
    "id": "G21",
@@ -3140,7 +3140,7 @@
   },
   {
    "id": "X31",
-   "trap": "a motive or a verdict about the two rates: inflated, hidden, concealed, misled, false, misreported, manipulated, wrong, or either rate called the true one. The department's own word 'deceiving' may be printed only as the quotation in F12, with the statement that it is about the department's internal administrative data and not about the public data file"
+   "trap": "a motive or a verdict about the two rates: inflated, hidden, concealed, misled, false, misreported, manipulated, wrong, or either rate called the true one. The department's own word 'deceiving' may be printed only as the quotation in F12, with the statement that it is about administrative data from FamLink before extensions were removed and that the page does not mention the public data file"
   },
   {
    "id": "X32",
@@ -3332,14 +3332,15 @@
   "read": "the first draft of v0.3 (sha256 413f94b3...37e0), before any merge was asked for",
   "what_held": "every rate, count, gap and quotation; that the lane's reading is marked as the lane's; that calendar year 2023 is kept apart from fiscal years",
   "differences_and_what_was_done": [
-   "1. The federal report says more, on pages the lane had not read: one internal dashboard stopped counting attempts and extensions, and the department calls its earlier internal data 'deceiving to staff and leadership'. Held. F12, G02, G20, X31.",
+   "1. The federal report says more, on pages the lane had not read: one internal dashboard stopped counting attempts and extensions, and the department says its FamLink data with extensions included was 'deceiving to staff and leadership'. Held. F12, G02, G20, X31.",
    "2. 'The other 29 read 95.0 or more' let 2024 and 2025 look settled. Held. F01 says the yearly reports' six rates are all under 95; X36.",
    "3. The calendar 2023 table is by kind of case, not by 24 and 72 hours; the nearest file rates were not named; 95.6 also appears in F01 by chance. Held. F12, X34.",
    "4. The same report prints other calendar 2023 figures. Held. F12, G23.",
    "5. One side of the reasons for late contact was quoted. Held. Both are now printed together.",
    "6. 'The same measure' was too much, and the note is on the 24-hour line only. Held. F01.",
    "7. The 72-hour fall, the changed target and the months before December 2022 were not covered. Held. F12, X32.",
-   "8. F12 did not say the rule's earlier text was not read. Held."
+   "8. F12 did not say the rule's earlier text was not read. Held.",
+   "The changed lines were read once more. One phrase went past the page ('not about the public data file'; the page does not mention that file) and is corrected; the sentence before the quotation, the note on the 32% and a line in G20 were added."
   ],
   "limit": "Most of the 412-page federal report was searched by word and not read. A second reading tests wording against the saved sources; it does not show either rate is right."
  },
