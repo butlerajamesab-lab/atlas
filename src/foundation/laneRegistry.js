@@ -280,8 +280,6 @@ export const NOT_ADMITTED = Object.freeze({
   cms_nh_provider_info: 'facility snapshot (ratings, counts), not dated events',
   wa_dshs_afh_directory: 'licensing directory snapshot, not dated events',
   wa_dshs_alf_directory: 'licensing directory snapshot, not dated events',
-  wa_dshs_nh_directory: 'licensing directory, one row each time a home changes, not dated events',
-  wa_dshs_nh_reports: 'state report files with their page text; the citations inside them are already events in cms_nh_health_deficiencies and cms_nh_fire_safety_deficiencies',
   pro_publica: 'source dates were stamped at ingest (Atlas audit 2026-11-01); not admitted until rows carry a real source date',
   irs_exempt_orgs: 'reads ProPublica, not the IRS (Atlas audit 2026-11-01)',
   irs_eo_bmf: 'IRS exempt-organization master-file listing, one row per EIN (dated by its ruling month); a registry for joining by EIN, not dated events',
