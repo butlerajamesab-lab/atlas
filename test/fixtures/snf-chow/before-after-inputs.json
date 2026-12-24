@@ -1,0 +1,2012 @@
+{
+"pbj": [
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2017Q1",
+"days_summed": 90,
+"resident_days": 7880.0,
+"rn_hours": 7551.8,
+"total_nurse_hours": 26112.4
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2017Q2",
+"days_summed": 91,
+"resident_days": 7709.0,
+"rn_hours": 7914.2,
+"total_nurse_hours": 24623.2
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2017Q3",
+"days_summed": 92,
+"resident_days": 7920.0,
+"rn_hours": 8092.5,
+"total_nurse_hours": 25926.7
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2018Q1",
+"days_summed": 90,
+"resident_days": 7830.0,
+"rn_hours": 7475.19,
+"total_nurse_hours": 26317.89
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2018Q2",
+"days_summed": 91,
+"resident_days": 8001.0,
+"rn_hours": 6769.51,
+"total_nurse_hours": 26202.2
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2018Q3",
+"days_summed": 92,
+"resident_days": 7634.0,
+"rn_hours": 6576.28,
+"total_nurse_hours": 24821.07
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2018Q4",
+"days_summed": 92,
+"resident_days": 7561.0,
+"rn_hours": 6090.46,
+"total_nurse_hours": 25260.7
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2019Q1",
+"days_summed": 90,
+"resident_days": 7203.0,
+"rn_hours": 4799.36,
+"total_nurse_hours": 20649.44
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2019Q2",
+"days_summed": 91,
+"resident_days": 7996.0,
+"rn_hours": 6916.87,
+"total_nurse_hours": 28732.41
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2019Q3",
+"days_summed": 92,
+"resident_days": 7538.0,
+"rn_hours": 6889.34,
+"total_nurse_hours": 22715.17
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2019Q4",
+"days_summed": 92,
+"resident_days": 7265.0,
+"rn_hours": 7353.29,
+"total_nurse_hours": 21945.74
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2020Q2",
+"days_summed": 91,
+"resident_days": 7232.0,
+"rn_hours": 6190.68,
+"total_nurse_hours": 22499.51
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2020Q3",
+"days_summed": 92,
+"resident_days": 7136.0,
+"rn_hours": 6289.88,
+"total_nurse_hours": 21850.48
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2020Q4",
+"days_summed": 92,
+"resident_days": 7469.0,
+"rn_hours": 5879.17,
+"total_nurse_hours": 21461.31
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2021Q1",
+"days_summed": 90,
+"resident_days": 7265.0,
+"rn_hours": 5685.59,
+"total_nurse_hours": 21360.5
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2021Q2",
+"days_summed": 91,
+"resident_days": 7053.0,
+"rn_hours": 5213.16,
+"total_nurse_hours": 20893.53
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2021Q3",
+"days_summed": 92,
+"resident_days": 6984.0,
+"rn_hours": 5520.98,
+"total_nurse_hours": 19648.43
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2021Q4",
+"days_summed": 92,
+"resident_days": 6912.0,
+"rn_hours": 4102.1,
+"total_nurse_hours": 19880.22
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2022Q1",
+"days_summed": 90,
+"resident_days": 6585.0,
+"rn_hours": 4883.89,
+"total_nurse_hours": 21842.37
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2022Q2",
+"days_summed": 91,
+"resident_days": 6662.0,
+"rn_hours": 5099.21,
+"total_nurse_hours": 19747.19
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2022Q3",
+"days_summed": 92,
+"resident_days": 6708.0,
+"rn_hours": 3827.95,
+"total_nurse_hours": 19836.19
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2022Q4",
+"days_summed": 92,
+"resident_days": 6731.0,
+"rn_hours": 4287.99,
+"total_nurse_hours": 19666.77
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2023Q1",
+"days_summed": 90,
+"resident_days": 6920.0,
+"rn_hours": 4327.17,
+"total_nurse_hours": 21101.8
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2023Q2",
+"days_summed": 91,
+"resident_days": 6319.0,
+"rn_hours": 4340.37,
+"total_nurse_hours": 20825.33
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2023Q3",
+"days_summed": 92,
+"resident_days": 6764.0,
+"rn_hours": 3014.91,
+"total_nurse_hours": 20766.77
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2023Q4",
+"days_summed": 92,
+"resident_days": 6671.0,
+"rn_hours": 3565.23,
+"total_nurse_hours": 20575.07
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2024Q1",
+"days_summed": 91,
+"resident_days": 7001.0,
+"rn_hours": 3783.54,
+"total_nurse_hours": 21119.3
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2024Q2",
+"days_summed": 91,
+"resident_days": 6953.0,
+"rn_hours": 4227.41,
+"total_nurse_hours": 21445.47
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2024Q3",
+"days_summed": 92,
+"resident_days": 6468.0,
+"rn_hours": 4361.38,
+"total_nurse_hours": 23713.93
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2024Q4",
+"days_summed": 92,
+"resident_days": 6220.0,
+"rn_hours": 4642.63,
+"total_nurse_hours": 26434.26
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2025Q1",
+"days_summed": 90,
+"resident_days": 7009.0,
+"rn_hours": 4183.44,
+"total_nurse_hours": 25978.69
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2025Q2",
+"days_summed": 91,
+"resident_days": 6920.0,
+"rn_hours": 3751.5,
+"total_nurse_hours": 28197.06
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2025Q3",
+"days_summed": 92,
+"resident_days": 6614.0,
+"rn_hours": 3865.75,
+"total_nurse_hours": 27981.6
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2025Q4",
+"days_summed": 92,
+"resident_days": 7609.0,
+"rn_hours": 5398.68,
+"total_nurse_hours": 27189.24
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2026Q1",
+"days_summed": 90,
+"resident_days": 8186.0,
+"rn_hours": 6173.36,
+"total_nurse_hours": 28715.94
+},
+{
+"ccn": "505185",
+"state": "WA",
+"quarter": "2026Q2",
+"days_summed": 91,
+"resident_days": 8311.0,
+"rn_hours": 7149.16,
+"total_nurse_hours": 32551.38
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2017Q1",
+"days_summed": 90,
+"resident_days": 17704.0,
+"rn_hours": 20046.5,
+"total_nurse_hours": 92931.5
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2017Q2",
+"days_summed": 91,
+"resident_days": 17878.0,
+"rn_hours": 20530.75,
+"total_nurse_hours": 93507.0
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2017Q3",
+"days_summed": 92,
+"resident_days": 17885.0,
+"rn_hours": 19827.25,
+"total_nurse_hours": 94559.0
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2017Q4",
+"days_summed": 92,
+"resident_days": 18082.0,
+"rn_hours": 21049.25,
+"total_nurse_hours": 95005.5
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2018Q1",
+"days_summed": 90,
+"resident_days": 17573.0,
+"rn_hours": 20468.0,
+"total_nurse_hours": 93671.25
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2018Q2",
+"days_summed": 91,
+"resident_days": 17522.0,
+"rn_hours": 19365.25,
+"total_nurse_hours": 93240.25
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2018Q3",
+"days_summed": 92,
+"resident_days": 17924.0,
+"rn_hours": 18161.72,
+"total_nurse_hours": 95509.97
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2018Q4",
+"days_summed": 92,
+"resident_days": 18018.0,
+"rn_hours": 18747.82,
+"total_nurse_hours": 95273.57
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2019Q1",
+"days_summed": 90,
+"resident_days": 17268.0,
+"rn_hours": 18391.75,
+"total_nurse_hours": 94118.0
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2019Q2",
+"days_summed": 91,
+"resident_days": 17490.0,
+"rn_hours": 18905.25,
+"total_nurse_hours": 96483.25
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2019Q3",
+"days_summed": 92,
+"resident_days": 18073.0,
+"rn_hours": 17541.25,
+"total_nurse_hours": 99702.5
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2019Q4",
+"days_summed": 92,
+"resident_days": 18186.0,
+"rn_hours": 17347.25,
+"total_nurse_hours": 99783.75
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2020Q1",
+"days_summed": 91,
+"resident_days": 17484.0,
+"rn_hours": 16454.5,
+"total_nurse_hours": 95548.75
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2020Q2",
+"days_summed": 91,
+"resident_days": 15706.0,
+"rn_hours": 14320.0,
+"total_nurse_hours": 90892.75
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2020Q3",
+"days_summed": 92,
+"resident_days": 16530.0,
+"rn_hours": 15064.25,
+"total_nurse_hours": 95350.25
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2020Q4",
+"days_summed": 92,
+"resident_days": 14566.0,
+"rn_hours": 14173.5,
+"total_nurse_hours": 87553.0
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2021Q1",
+"days_summed": 90,
+"resident_days": 15272.0,
+"rn_hours": 13549.75,
+"total_nurse_hours": 88632.0
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2021Q2",
+"days_summed": 91,
+"resident_days": 17282.0,
+"rn_hours": 15425.75,
+"total_nurse_hours": 96318.75
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2021Q3",
+"days_summed": 92,
+"resident_days": 17620.0,
+"rn_hours": 14129.0,
+"total_nurse_hours": 97681.5
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2021Q4",
+"days_summed": 92,
+"resident_days": 17532.0,
+"rn_hours": 11577.75,
+"total_nurse_hours": 98432.75
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2022Q1",
+"days_summed": 90,
+"resident_days": 16825.0,
+"rn_hours": 12808.25,
+"total_nurse_hours": 94351.0
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2022Q2",
+"days_summed": 91,
+"resident_days": 17097.0,
+"rn_hours": 13714.25,
+"total_nurse_hours": 93837.5
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2022Q3",
+"days_summed": 92,
+"resident_days": 17601.0,
+"rn_hours": 13490.0,
+"total_nurse_hours": 98360.5
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2022Q4",
+"days_summed": 92,
+"resident_days": 17792.0,
+"rn_hours": 16873.25,
+"total_nurse_hours": 99308.25
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2023Q1",
+"days_summed": 90,
+"resident_days": 17367.0,
+"rn_hours": 18694.75,
+"total_nurse_hours": 97712.0
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2023Q2",
+"days_summed": 91,
+"resident_days": 16816.0,
+"rn_hours": 18146.25,
+"total_nurse_hours": 99282.75
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2023Q3",
+"days_summed": 92,
+"resident_days": 17727.0,
+"rn_hours": 18034.75,
+"total_nurse_hours": 101361.25
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2023Q4",
+"days_summed": 92,
+"resident_days": 17866.0,
+"rn_hours": 18750.5,
+"total_nurse_hours": 99576.6
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2024Q1",
+"days_summed": 91,
+"resident_days": 17695.0,
+"rn_hours": 18733.52,
+"total_nurse_hours": 100487.6
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2024Q2",
+"days_summed": 91,
+"resident_days": 17641.0,
+"rn_hours": 17595.77,
+"total_nurse_hours": 101240.03
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2024Q3",
+"days_summed": 92,
+"resident_days": 17842.0,
+"rn_hours": 17020.97,
+"total_nurse_hours": 104022.23
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2024Q4",
+"days_summed": 92,
+"resident_days": 17984.0,
+"rn_hours": 19135.1,
+"total_nurse_hours": 105630.63
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2025Q1",
+"days_summed": 90,
+"resident_days": 17845.0,
+"rn_hours": 17393.83,
+"total_nurse_hours": 102194.16
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2025Q2",
+"days_summed": 91,
+"resident_days": 17924.0,
+"rn_hours": 19183.06,
+"total_nurse_hours": 106173.41
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2025Q3",
+"days_summed": 92,
+"resident_days": 18018.0,
+"rn_hours": 21700.58,
+"total_nurse_hours": 110446.63
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2026Q1",
+"days_summed": 90,
+"resident_days": 17391.0,
+"rn_hours": 22539.86,
+"total_nurse_hours": 108077.8
+},
+{
+"ccn": "505442",
+"state": "WA",
+"quarter": "2026Q2",
+"days_summed": 91,
+"resident_days": 17539.0,
+"rn_hours": 20528.34,
+"total_nurse_hours": 106807.55
+}
+],
+"citations": [
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2023-12-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2023-12-04",
+"scope_severity_code": "G",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2023-12-15",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2023-12-15",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2023-12-15",
+"scope_severity_code": "G",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-04-11",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-04-11",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-05-15",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-01",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-01",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-01",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-11",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-11",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-07-26",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-09-27",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-10-18",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-10-18",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-10-18",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-11-08",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2024-11-08",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-01-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-01-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-03-07",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-03-07",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-04-03",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-04-03",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-04-03",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-04-08",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-04-25",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-05-13",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-08-01",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-08-01",
+"scope_severity_code": "G",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-08-12",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-08-12",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-09-17",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-09-17",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-12-03",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2025-12-03",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-01-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-01-21",
+"scope_severity_code": "G",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-02-26",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-02-26",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-02-26",
+"scope_severity_code": "F",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-02-26",
+"scope_severity_code": "F",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-03-16",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-03-16",
+"scope_severity_code": "G",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-04-17",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-04-17",
+"scope_severity_code": "F",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-05-21",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-08",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-08",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-07-24",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-08-20",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-08-20",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-09-28",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"state": "WA",
+"survey_date": "2026-09-28",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2023-08-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2023-08-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2023-08-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2024-11-21",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "D",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-03-04",
+"scope_severity_code": "E",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"state": "WA",
+"survey_date": "2026-05-28",
+"scope_severity_code": "F",
+"release": "2026-11-01"
+}
+],
+"surveys": [
+{
+"ccn": "505185",
+"survey_date": "2023-12-04",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2023-12-15",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-04-11",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-05-15",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-07-01",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-07-11",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-07-26",
+"type": "Fire Safety Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-07-26",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-07-26",
+"type": "Health Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-09-27",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-10-18",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2024-11-08",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-01-13",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-03-07",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-04-03",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-04-08",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-04-25",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-05-13",
+"type": "Fire Safety Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-05-13",
+"type": "Health Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-08-01",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-08-12",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-09-17",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2025-12-03",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-01-21",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-02-26",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-03-16",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-04-17",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-05-21",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-07-08",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-07-24",
+"type": "Fire Safety Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-07-24",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-07-24",
+"type": "Health Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-08-18",
+"type": "Fire Safety Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-08-20",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505185",
+"survey_date": "2026-09-28",
+"type": "Health Complaint",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"survey_date": "2023-08-04",
+"type": "Fire Safety Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"survey_date": "2023-08-04",
+"type": "Health Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"survey_date": "2024-11-21",
+"type": "Fire Safety Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"survey_date": "2024-11-21",
+"type": "Health Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"survey_date": "2026-03-04",
+"type": "Fire Safety Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"survey_date": "2026-03-04",
+"type": "Health Standard",
+"release": "2026-11-01"
+},
+{
+"ccn": "505442",
+"survey_date": "2026-05-28",
+"type": "Health Complaint",
+"release": "2026-11-01"
+}
+],
+"releaseHomes": [
+[
+"505185",
+"WA"
+],
+[
+"505442",
+"WA"
+]
+]
+}
