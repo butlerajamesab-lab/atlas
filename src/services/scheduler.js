@@ -95,6 +95,10 @@ const ADAPTER_REGISTRY = [
   { name: 'cms_nh_health_deficiencies', module: '../adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsHealthDeficiencySignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'cms_nh_fire_safety_deficiencies', module: '../adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsFireSafetySignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'cms_nh_penalties', module: '../adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsPenaltySignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
+  // Washington's own list and reports, from the state's locator. Every two
+  // weeks: the state posts about 100 reports a month.
+  { name: 'wa_dshs_nh_directory', module: '../adapters/waDshsNursingHomeAdapter.js', fn: 'ingestWaNursingHomeDirectory', args: {}, intervalMs: 14 * 24 * HOUR, priority: 'low' },
+  { name: 'wa_dshs_nh_reports', module: '../adapters/waDshsNursingHomeAdapter.js', fn: 'ingestWaNursingHomeReports', args: {}, intervalMs: 14 * 24 * HOUR, priority: 'low' },
   { name: 'epa_echo', module: '../adapters/epaEchoAdapter.js', fn: 'ingestEpaSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'medium' },
   { name: 'census_acs', module: '../adapters/censusAcsAdapter.js', fn: 'ingestCensusSignals', args: { state: STATE_FIPS }, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'usda_snap', module: '../adapters/usdaSnapAdapter.js', fn: 'ingestSnapSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'low' },
@@ -128,6 +132,8 @@ const ADAPTER_STREAM_IDS = Object.freeze({
   cms_nh_health_deficiencies: 'cms_nh_health_deficiencies',
   cms_nh_fire_safety_deficiencies: 'cms_nh_fire_safety_deficiencies',
   cms_nh_penalties: 'cms_nh_penalties',
+  wa_dshs_nh_directory: 'wa_dshs_nh_directory',
+  wa_dshs_nh_reports: 'wa_dshs_nh_reports',
   epa_echo: 'epa_echo',
   census_acs: 'census_acs',
   usda_snap: 'usda_snap',

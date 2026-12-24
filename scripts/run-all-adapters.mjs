@@ -44,6 +44,8 @@ const adapters = [
   { name: 'cms_nh_health_deficiencies', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsHealthDeficiencySignals' },
   { name: 'cms_nh_fire_safety_deficiencies', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsFireSafetySignals' },
   { name: 'cms_nh_penalties', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsPenaltySignals' },
+  { name: 'wa_dshs_nh_directory', module: '../src/adapters/waDshsNursingHomeAdapter.js', fn: 'ingestWaNursingHomeDirectory' },
+  { name: 'wa_dshs_nh_reports', module: '../src/adapters/waDshsNursingHomeAdapter.js', fn: 'ingestWaNursingHomeReports' },
 ];
 
 console.log(`\n═══════════════════════════════════════════════════`);

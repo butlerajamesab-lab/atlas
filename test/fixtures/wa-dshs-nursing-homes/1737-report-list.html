@@ -1,0 +1,489 @@
+
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <title>
+      
+	NH Reports
+
+    </title>
+
+    <!-- Meta Tag Section -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="NOODP" />
+
+    <!-- End Meta Tag Section -->
+
+    <!-- Styles Section -->
+    <link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/bootstrap_barrio/css/components/media.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/bootstrap_barrio/css/components/site-footer.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/bootstrap_barrio/css/components/table.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/bootstrap_barrio/css/components/views.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov//cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_barrio/assets/css/bs-variables.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_barrio/assets/css/style.css?tlrqmb" />
+<link rel="stylesheet" media="print" href="https://dshs.wa.gov/themes/drupalbase_barrio/assets/css/print.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css?family=Open+Sans&amp;display=swap" />
+<link rel="stylesheet" media="print" href="https://dshs.wa.gov/themes/bootstrap_barrio/css/print.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_uswds/assets/css/usptostrap.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&amp;family=Public+Sans:wght@300;400;700&amp;display=swap" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/global.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/colors.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/alert.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/print.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/components.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/table.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/navigation.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://dshs.wa.gov/themes/drupalbase_custom/assets/styles/style.css?tlrqmb" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;display=swap" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css2?family=Rosario:ital,wght@0,300..700;1,300..700&amp;display=swap" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&amp;display=swap" />
+
+<link rel="stylesheet"  media="screen" href="https://fortress.wa.gov/dshs/adsaapps/css/custom_styles2026.css" />
+
+
+
+	<style type="text/css" media="screen">
+#definitions
+{
+    background: transparent;
+    padding: 0 10px;
+    margin: 0 10px 10px 10px;
+    font-size: .9em;
+}
+
+#def_list
+{
+  height: 150px;
+  overflow-y: auto;
+  border: 1px #ccc solid;
+  padding: 10px;
+  background: #ffe;
+  margin: -11px 0 0 0;
+}
+
+#def_link
+{
+    display: block;
+    width: 145px;
+    border: 1px #ccc solid;
+    padding: 2px 0 2px 15px;
+    text-align: left;
+    text-decoration: underline;
+    background: #eee;
+}
+
+#def_link.closed
+{
+    background-image: url(/dshs/adsaapps/images/view_more.png);
+    background-position: 130px 50%;
+    background-repeat: no-repeat;
+}
+
+#def_link.opened
+{
+    background-image: url(/dshs/adsaapps/images/view_less.png);
+    background-position: 130px 50%;
+    background-repeat: no-repeat;
+}
+
+@media only screen and (max-device-width: 960px)
+{
+   #definitions
+   {
+       float: none;
+       width: 100%;
+       height: auto;
+       overflow: auto;
+   }
+
+}
+</style>
+
+	<style type="text/css" media="print">
+#definitions
+{
+   float: none;
+   width: 100%;
+   height: auto;
+   overflow: auto;
+
+}
+</style>
+
+    <!-- End Styles Section -->
+
+    <!-- Scripts Section -->
+    
+<script type="text/javascript" src="/dshs/adsaapps/scripts/js/jquery.3.5.0.js"></script>
+<script type="text/javascript" src="/dshs/adsaapps/scripts/js/jquery.accordion.js"></script>
+<script type="text/javascript" src="/dshs/adsaapps/scripts/js/jquery.scrolltop.js"></script>
+<script type="text/javascript" src="/dshs/adsaapps/scripts/js/jquery.tabs.js"></script>
+<script type="text/javascript" src="/dshs/adsaapps/scripts/js/jquery.cookie.js"></script>
+
+<!-- NOTE:  Fortress automatically appends "/dshs/adsaapps/" to src and href attributes it finds in uncommented HTML,
+    so we need to manually set them here to assure that scripts get loaded properly.
+	make sure to remove the appended URL for dev
+-->
+<!--[if IE 8]>
+	<script type="text/javascript" src="/dshs/adsaapps/dshs/adsaapps/scripts/js/html5shim.min.js"></script>
+	<script type="text/javascript" src="/dshs/adsaapps/dshs/adsaapps/scripts/js/respond.src.js"></script>
+	<![endif]-->
+
+<!--[if lte IE 7]>
+	<script type="text/javascript" src="/dshs/adsaapps/dshs/adsaapps/scripts/js/html5shim.min.js"></script>
+<![endif]-->
+	<script type="text/javascript">
+		$(document).ready(function ()
+		{
+			$('#def_list').hide();
+			$('#def_link').click(function ()
+			{
+				if ($('#def_list').is(':visible'))
+				{
+					$('#def_list').slideUp(200);
+					$('#def_link').removeClass('opened');
+				}
+				else
+				{
+					$('#def_list').slideDown(200);
+					$('#def_link').addClass('opened');
+				}
+				return false;
+			});
+
+		});
+	</script>
+
+    <!-- End Scripts Section -->
+  </head>
+  <body>
+
+<div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+
+  <div id="page-wrapper">
+    <div id="page">
+      <header id="header" aria-label="Site header">
+        <a id="top"></a>
+        <a href="#main-content" class="visually-hidden focusable skip-link">
+          Skip to main content
+        </a>
+        <div class="header-wrapper position-relative border-0">
+          <div class="container">
+            <div class="row">
+              <div class="hlside col-6 col-md-4 col-lg-2 justify-content-lg-start d-flex align-items-center py-0">
+                <section class="row region region-header-start">
+
+                  <a href="https://www.dshs.wa.gov/" title="Home" rel="home" class="navbar-brand">
+                    <img src="https://www.dshs.wa.gov/sites/default/files/DSHS_new_logo_2024_home.png" alt="Home" class="img-fluid d-inline-block align-top w-100" />
+                  </a>
+
+                </section>
+
+              </div>
+              <div class="hrside col-6 col-md-8 col-lg-12 justify-content-end d-flex align-items-center py-0 py-lg-3">
+                <button id="pmenu-toggle" class="d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainnav" aria-controls="mainnav" aria-expanded="false" aria-label="Toggle navigation">
+                  <span>MENU</span>
+                </button>
+                <div class="d-none d-lg-flex align-items-center">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-outer-wrapper">
+          <div class="nav-wrapper">
+            <div class="container nav-container">
+              <div class="navbar navbar-expand-xl justify-content-end navbar-default" id="navbar-main" id="navbar">
+                <div class="navbar" id="navbar-top">
+
+                  <div class="navbar-header">
+
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wrapper-banner">
+          <div class="container">
+            <section class="row region region-banner">
+              <div id="block-drupalbase-custom-breadcrumbs" class="block block-system block-system-breadcrumb-block container-fluid py-2">
+                <div class="container">
+
+
+                  <div class="content">
+
+
+
+                    <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb menu">
+
+                      <!-- BEGIN BREADCRUMB NAVIGATION -->
+
+		<ul class="breadcrumb">
+			<li><a href="https://www.dshs.wa.gov/">Home</a></li>
+			<li><a href="https://www.dshs.wa.gov/adult-and-aging-services">Adult &amp; Aging Services</a></li>
+			<li><a href="https://www.dshs.wa.gov/adult-and-aging-services/information-long-term-care-professionals-and-providersl/">Information for Providers</a></li>
+<li><a href="/dshs/adsaapps/lookup/NHAdvLookup.aspx">NH Locator</a></li>
+
+			<li class="current">
+				Nursing Home Reports</li>
+		</ul>
+
+                          
+ <!-- END BREADCRUMB NAVIGATION -->
+
+</nav>
+
+
+</div>
+</div>
+</div>
+
+</section>
+
+</div>
+</div>
+
+</header>
+<main id="main-wrapper">
+  <div class="layout-main-wrapper clearfix">
+    <div id="main" class="container py-5">
+      <div class="row row-offcanvas row-offcanvas-left clearfix">
+        <div class="main-content col" id="content">
+          <a id="main-content" tabindex="-1"></a>
+          <div class="region-content-top-wrapper">
+            <div class="container">
+
+            </div>
+          </div>
+          <div class="container row">
+            <div class="col">
+              <section class="row region region-content">
+                <div data-drupal-messages-fallback class="hidden"></div>
+                <div id="block-drupalbase-custom-content" class="block block-system block-system-main-block">
+
+
+                  <div class="content">
+
+                    <!-- BEGIN CONTENT AREA -->
+
+    <h1>Nursing Home Reports for: Clarkston Health And Rehabilitation Of Cascadia</h1>
+	<p><a class="accordion" href="#">Understanding these Reports</a></p>
+    <div class="accordion_info">
+	<p><em>The length of time for completion and posting of final documents, including amended documents, will vary.  If you are looking for specific information not currently posted, please contact <a href="mailto:pdd@dshs.wa.gov">pdd@dshs.wa.gov</a></em></p>
+	<p><strong>Types of reports</strong></p>
+	<ul>
+		<li><strong>Inspections</strong> - Referred to as ‘surveys’, this is the process by which the department evaluates the facility’s compliance with applicable statutes and regulations</li>
+		<li><strong>Investigations</strong> - In response to reported concerns, the department checks to ensure the facility is in compliance with applicable rules and regulations</li>
+		<li><strong>Enforcement Actions</strong> - Letters summarizing action taken by the Department to compel a return to compliance</li>
+		<li><strong>Fire Inspections</strong> -  Conducted by the State Fire Marshal in coordination with the DSHS Survey Team to ensure compliance with <a href="https://www.cms.gov/Medicare/Provider-Enrollment-and-Certification/CertificationandComplianc/LSC.html">Life Safety Code</a> (e.g. sprinklers, alarms, evacuation)</li>
+		<li><strong>RN Exception Letter</strong> - Indicates facility has been granted an exception to have an RN on duty 24/7</li>
+	</ul>
+
+	<p><a href="documents/NH Definition of Terms.doc">Definition of terms used in reports</a>.</p>
+	<p><a href="https://fortress.wa.gov/dshs/adsaapps/about/factsheets/RCS/2020 Fact Sheet Nursing Homes.docx">Learn more about Nursing Facilities</a>.</p>
+	<p><em>NOTE: To protect residents’ privacy, information in these reports may be blocked out if it is confidential or could identify a resident.</em></p>
+    </div>
+	<div id="content_results"><h3>Enforcement Letters</h3>
+<ul>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/enforcement letters/2026/Clarkston Health and Rehabilitation of Cascadia Health BIC LSC OOC 11 13 26.pdf">11/2026 - Enforcement Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/enforcement letters/2026/Clarkston Health and Rehabilitation of Cascadia COOC Hx Ltr F prior E 9 20 26.pdf">10/2026 - Enforcement Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/enforcement letters/2025/Clarkston Health and Rehabilitation of Cascadia Rescission of CF 4 15 25.pdf">05/2025 - Enforcement Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/enforcement letters/2025/Clarkston Health and Rehabilitation of Cascadia DCH CF 4 15 25.pdf">04/2025 - Enforcement Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/enforcement letters/2024/Clarkston Health and Rehabilitation of Cascadia COOC Hx Ltr E prior E 11 07 2024.pdf">11/2024 - Enforcement Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/enforcement letter/2024/Clarkston Health and Rehabilitation of Cascadia (GG Hx G prior D w CF) 01 26 24.pdf">02/2024 - Enforcement Letters</a></li>
+</ul>
+<h3>Fire Inspections</h3>
+<ul>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/fire inspections/2025/R CLARKSTON HEALTH AND REHAB OF CASCADIA 819N21 819N-L2 - SW.pdf">11/2025 - Fire Inspections</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/fire inspections/2024/R Clarkston Health and Rehab of Cascadia FIRE 3PQ621 02-06-2024 -SW.pdf">04/2024 - Fire Inspections</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/fire inspection/2024/R CLARKSTON HEALTH AND REHAB OF CASCADIA FIRE 3W8T21 01-23-2024 - CS.pdf">01/2024 - Fire Inspections</a></li>
+</ul>
+<h3>Informal Dispute Resolution Letters</h3>
+<ul>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/informal dispute resolution letters/2025/Clarkston Health and Rehab 505283 1D479C 081825 IDR Results Letterdelete 1125.pdf">11/2025 - Informal Dispute Resolution Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/informal dispute resolution letters/2025/Clarkston HR of Cascadia 505283 1D479C-H1 081825 Fed Shutdown Ltr.doc.pdf">10/2025 - Informal Dispute Resolution Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/informal dispute resolution letters/2025/Clarkston HR of Cascadia 505283 1D479C-H1 081825 Re-Scheduling Ltr.pdf">09/2025 - Informal Dispute Resolution Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/informal dispute resolution letters/2025/Clarkston HR of Cascadia 505283 1D479C-H1 081825 Sch Ltr.pdf">09/2025 - Informal Dispute Resolution Letters</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/informal dispute resolution letter/2023/Clarkston Health and Rehab of Cascadia 505283 P19M11 9-25-23 IDR Panel Results 1223.pdf">12/2023 - Informal Dispute Resolution Letters</a></li>
+</ul>
+<h3>Inspections</h3>
+<ul>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/inspections/2025/R Clarkston Health and Rehabilitation of Cascadia Amended 1D479C-H1 1D479C-H2-ew.pdf">11/2025 - Inspections</a></li>
+</ul>
+<h3>Investigations</h3>
+<ul>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/investigations/2025/R CLARKSTON HEALTH AND REHAB OF CASCADIA ZUSQ11 ZUSQ12 - SI.pdf">06/2025 - Investigations</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/investigations/2024/R Clarkston Health and Rehab of Cascadia Complaint TJ4V11 11-01-2024 - KP.pdf">12/2024 - Investigations</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/investigations/2024/R Clarkston Health and Rehab of Cascadia O6GG11 O6GG12- KP.pdf">12/2024 - Investigations</a></li>
+<li><a href="/dshs/adsaapps/lookup/RCSForms/NH/1737/investigation/2024/R CLARKSTON HEALTH AND REHAB OF CASCADIA complaint 515Q11 01-16-2024 - CS.pdf">03/2024 - Investigations</a></li>
+</ul>
+</div>
+
+<script type="text/javascript">
+	$(document).ready(function ()
+	{
+		$('#def_list').hide();
+		$('#def_link').click(function ()
+		{
+			if ($('#def_list').is(':visible'))
+			{
+				$('#def_list').slideUp(200);
+				$('#def_link').removeClass('opened');
+			}
+			else
+			{
+				$('#def_list').slideDown(200);
+				$('#def_link').addClass('opened');
+			}
+			return false;
+		});
+
+	});
+</script>
+
+
+
+<!-- END CONTEBT AREA --->
+
+<p id="techhelp">To report technical issues with ths website, contact <a href="mailto:webservices@dshs.wa.gov">webservices@dshs.wa.gov</a></p>
+</div>
+</div>
+
+</section>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<!-- BEGIN FOOTER SECTION -->
+
+<footer class="site-footer" aria-label="Footer">
+  <div class="wrapper-footer-top container-fluid pt-3 py-lg-5">
+    <div class="container footer-top clearfix">
+      <section class="row region region-footer">
+        <div id="block-drupalbase-custom-footer1" class="col-lg-3 col-md-6 col-sm-6 col-xs-12 block-content-basic block block-block-content block-block-content056b448f-d00e-4781-b2d6-5903107de9ee">
+
+          <h2>Partner information</h2>
+
+          <div class="content">
+
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+              <ul>
+                <li><a href="https://dshs.wa.gov/node/2065">Healthcare professionals</a></li>
+                <li><a href="https://dshs.wa.gov/node/760">Research and data</a></li>
+                <li><a href="https://dshs.wa.gov/node/1739" data-entity-type="node" data-entity-uuid="df91d571-97d2-4de4-a828-f84482785cc0" data-entity-substitution="canonical">Employee background check</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+        <div id="block-drupalbase-custom-footer2" class="col-lg-3 col-md-6 col-sm-6 col-xs-12 block-content-basic block block-block-content block-block-contentd6f7d4a7-99f3-475f-85ec-c1f97dcc99e4">
+
+          <h2>Resources</h2>
+
+          <div class="content">
+
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+              <ul>
+                <li><a href="https://dshs.wa.gov/node/2167">Find a DSHS form</a></li>
+                <li><a href="https://dshs.wa.gov/node/1792">Eligibility for DSHS Services</a></li>
+                <li><a href="https://dshs.wa.gov/node/1776">How to apply for services</a></li>
+                <li><a href="https://dshs.wa.gov/administrations-and-offices/dshs-administrations/office-secretary/rules-and-policies-assistance-unit/electronic-notification-dshs-rulemaking" data-entity-type="node" data-entity-uuid="85e3226b-87e1-4737-b2b5-fd8ec7774481" data-entity-substitution="canonical">Rulemaking</a></li>
+                <li><a href="https://dshs.wa.gov/administrations-and-offices/dshs-administrations/office-secretary/office-communications-and-government-affairs" data-entity-type="node" data-entity-uuid="707b7885-c6f2-4842-9e9d-992b1f6f07ca" data-entity-substitution="canonical">Media</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+        <div id="block-drupalbase-custom-footer3" class="col-lg-3 col-md-6 col-sm-6 col-xs-12 block-content-basic block block-block-content block-block-contentb863acea-75cf-4d12-90c4-5c82a36558bb">
+
+          <h2>Join on social</h2>
+
+          <div class="content">
+
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+              <ul>
+                <li><a href="https://www.facebook.com/WaStateDSHS"><i class="fa-brands fa-square-facebook"></i> DSHS on Facebook</a></li>
+                <li><a href="https://www.instagram.com/wa_dshs/"><i class="fa-brands fa-square-instagram"></i> DSHS on Instagram</a></li>
+                <li><a href="https://www.linkedin.com/company/washingtondepartmentofsocialandhealthservices"><i class="fa-brands fa-linkedin"></i> DSHS on LinkedIn</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+        <div id="block-drupalbase-custom-footer4" class="col-lg-3 col-md-6 col-sm-6 col-xs-12 block-content-basic block block-block-content block-block-content80cdc4af-54f5-4f24-9819-27bf6eaf6232">
+
+          <h2>Connect with us</h2>
+
+          <div class="content">
+
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+              <ul>
+                <li><a href="https://dshs.wa.gov/contact-department-social-and-health-services" data-entity-type="node" data-entity-uuid="4f89fc39-d09a-4f30-8b11-1c17dc918676" data-entity-substitution="canonical">Contact us</a></li>
+                <li><a href="https://dshs.wa.gov/office-locations"><span>Locate a service office</span></a></li>
+                <li><a href="https://dshs.wa.gov/node/227"><span>Report neglect or abuse</span></a></li>
+                <li><a href="https://dshs.wa.gov/node/2090">Administrations and offices</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+  <div class="wrapper-footer-bottom container-fluid">
+    <div class="container footer-bottom py-3">
+      <section class="row region region-footer-bottom">
+        <div id="block-drupalbase-custom-footerblock" class="col-12 pe-5 me-5 block-content-basic block block-block-content block-block-content2483fb1a-e1f8-4f82-b0dc-9ae0b4308037">
+
+
+          <div class="content">
+
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+              <div class="align-right">
+
+
+                <div class="field field--name-field-media-image field--type-image field--label-hidden field__item"> <img loading="lazy" src="https://dshs.wa.gov/sites/default/files/styles/max_650x650/public/2026-04/DSHS_new_logo_2024_home.png?itok=Q9rYvyXx" width="650" height="260" alt="DSHS Logo" typeof="foaf:Image" class="image-style-max-650x650">
+
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div id="block-drupalbase-custom-copyright" class="col-lg-12 col-md-12 col-sm-12 col-xs-12 block-content-basic block block-block-content block-block-content89f91154-e9a9-45d2-a31c-51ea97610cb2">
+
+
+          <div class="content">
+
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+              <p class="text-align-left">&copy;  DSHS | <a href="https://dshs.wa.gov/administrations-and-offices/reports-publications-and-manuals/publications-library?title=non-discrimination&amp;field_program_or_topic_target_id=All" data-entity-type="node" data-entity-uuid="9fe70453-12bb-459a-a83f-d53b1c59bfe1" data-entity-substitution="canonical">Nondiscrimination Policy</a> | <a href="https://dshs.wa.gov/accessibility-statement" data-entity-type="node" data-entity-uuid="cb81a7d3-ddb5-44a3-9b13-c6df04e72a79" data-entity-substitution="canonical">Accessibility Statement</a> | <a href="https://dshs.wa.gov/sites/default/files/2026-06/03-387a.pdf" data-entity-type="media" data-entity-uuid="4ed67bd1-e180-4b76-b319-1ebadc9743f3" data-entity-substitution="media">Notice of Privacy Practices</a> | <a href="https://dshs.wa.gov/privacy-notice" data-entity-type="node" data-entity-uuid="30be20d5-e832-4b2a-acc9-2192b36d0c6e" data-entity-substitution="canonical">Privacy Notice</a></p>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+</footer>
+  </body>
+  </html>
