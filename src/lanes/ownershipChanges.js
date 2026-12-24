@@ -18,7 +18,7 @@
 
 import crypto from 'node:crypto';
 
-export const OWNERSHIP_CHANGES_ENGINE = Object.freeze({ id: 'atlas.lanes.ownership_changes', version: '0.4.0' });
+export const OWNERSHIP_CHANGES_ENGINE = Object.freeze({ id: 'atlas.lanes.ownership_changes', version: '0.4.1' });
 
 export const HARM_OR_WORSE = new Set(['G', 'H', 'I', 'J', 'K', 'L']);
 export const MIN_SUMMED_DAYS = 300;

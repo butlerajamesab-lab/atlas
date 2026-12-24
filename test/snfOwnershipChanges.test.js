@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { readChowRecords, readChowNpis, readCmsText, gradeLane, readProviderInfo } from '../scripts/build-snf-ownership-changes.mjs';
+import { readChowRecords, readChowNpis, readCmsText, gradeLane, readProviderInfo, gapsForRow } from '../scripts/build-snf-ownership-changes.mjs';
 import { chowDate, chowHeaderIndex, CHOW_HEADERS } from '../src/adapters/cmsChowAdapter.js';
 import { laneForStream } from '../src/foundation/laneRegistry.js';
 import { runGate } from '../src/foundation/gate.js';
@@ -223,4 +223,19 @@ test('labels: owner IDs on both sides and other changes in the span are carried,
   const r = buildOwnershipChanges({ sales, ...beforeAfterInputs(), labels: new Map([[key, { owner_ids_on_both_sides: ['0000000000'] }]]) }).rows[0];
   assert.deepEqual(r.labels.owner_ids_on_both_sides_5pct_or_more, ['0000000000']);
   assert.deepEqual(r.labels.other_ownership_changes_in_span_this_file, []);
+});
+
+test('the key\'s known gaps travel with each row that they touch', async () => {
+  const key = JSON.parse(readFileSync(new URL('../docs/keys/owner-changes/SNF_OWNERSHIP_CHANGES_KEY_v0.4.1.json', import.meta.url), 'utf8'));
+  assert.ok(key.known_gaps.length >= 6);
+  const r = buildOwnershipChanges({ sales: await waSales(), ...beforeAfterInputs() }).rows[0];
+  const ids = gapsForRow(r, key.known_gaps);
+  // 505185, sold 2025-06-01 (2025Q2): inspections covered on both sides, so the shutdown applies.
+  assert.ok(ids.includes('older_chow_releases_not_read'));
+  assert.ok(ids.includes('other_change_label_current_file_only'));
+  assert.ok(ids.includes('federal_shutdown_fall_2025'));
+  assert.ok(!ids.includes('september_2026_surveys_incomplete'));
+  assert.ok(!ids.includes('pbj_2020q1_thin'));
+  const wa = key.known_gaps.find((g) => g.id === 'older_chow_releases_not_read').text;
+  for (const c of ['505092', '505128', '505195', '505240']) assert.ok(wa.includes(c));
 });

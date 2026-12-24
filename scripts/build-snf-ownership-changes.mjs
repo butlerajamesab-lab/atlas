@@ -8,7 +8,7 @@
 //   --snf-enrollments SNF_Enrollments_2026.11.12.csv --snf-owners SNF_All_Owners_2026.11.12.csv \
 //   --chow-owners SNF_CHOW_Owners_2026.09.29.csv --provider-info NH_ProviderInfo_Nov2026.csv \
 //   --pbj-dir DIR_OF_PBJ_LANE_QUARTER_CSVS --health NH_HealthCitations_Nov2026.csv \
-//   --survey-dates NH_SurveyDates_Nov2026.csv --key docs/keys/owner-changes/SNF_OWNERSHIP_CHANGES_KEY_v0.4.json \
+//   --survey-dates NH_SurveyDates_Nov2026.csv --key docs/keys/owner-changes/SNF_OWNERSHIP_CHANGES_KEY_v0.4.1.json \
 //   --as-of 2026-12-24 --out-dir OUT
 //
 // The PBJ quarter CSVs are the output of Atlas's existing PBJ lane
@@ -144,10 +144,24 @@ const csvCell = (v) => {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
+// Which of the key's known gaps touch this row (ids from key.known_gaps).
+export function gapsForRow(r, gaps) {
+  const ids = new Set(gaps.map((g) => g.id));
+  const out = [];
+  const add = (id) => { if (ids.has(id)) out.push(id); };
+  add('older_chow_releases_not_read'); add('other_change_label_current_file_only');
+  if (r.inspections.after.status === 'covered') add('federal_shutdown_fall_2025');
+  if (r.windows.sale_quarter === '2025Q3') add('september_2026_surveys_incomplete');
+  if ([...r.windows.before.quarters, ...r.windows.after.quarters].includes('2020Q1')) add('pbj_2020q1_thin');
+  add('change_of_ownership_not_control');
+  return out;
+}
+
 function flatten(r) {
   const s = r.staffing; const i = r.inspections;
   return {
-    buyer_ccn: r.buyer_ccn, state: r.state, effective_date: r.effective_date, sale_quarter: r.windows.sale_quarter, chow_type: r.chow_type,
+    buyer_ccn: r.buyer_ccn, joined_ccn: r.joined_ccn, ccn_join: r.ccn_join, longer_ccn_zip_check: r.longer_ccn_zip_check ?? '',
+    state: r.state, effective_date: r.effective_date, sale_quarter: r.windows.sale_quarter, chow_type: r.chow_type,
     seller_organization: r.seller.organization_name, seller_associate_id: r.seller.associate_id, seller_enrollment_id: r.seller.enrollment_id,
     buyer_organization: r.buyer.organization_name, buyer_associate_id: r.buyer.associate_id, buyer_enrollment_id: r.buyer.enrollment_id,
     staffing_before_status: s.before.status, staffing_before_total_hprd: s.before.total_nurse_hours_per_resident_day ?? '', staffing_before_rn_hprd: s.before.rn_hours_per_resident_day ?? '',
@@ -157,6 +171,9 @@ function flatten(r) {
     inspections_before_status: i.before.status, health_surveys_before: i.before.health_surveys ?? '', health_citations_before: i.before.health_citations ?? '', harm_or_worse_before: i.before.harm_or_worse_citations ?? '',
     inspections_after_status: i.after.status, health_surveys_after: i.after.health_surveys ?? '', health_citations_after: i.after.health_citations ?? '', harm_or_worse_after: i.after.harm_or_worse_citations ?? '',
     comparison_homes_inspections: i.comparison_before.homes ?? '', comparison_citations_before: i.comparison_before.health_citations ?? '', comparison_citations_after: i.comparison_after.health_citations ?? '',
+    owner_ids_on_both_sides_5pct_or_more: r.labels.owner_ids_on_both_sides_5pct_or_more.join(' '),
+    other_ownership_changes_in_span_this_file: r.labels.other_ownership_changes_in_span_this_file.join(' '),
+    known_gaps: r.known_gaps.join(' '),
   };
 }
 
@@ -266,16 +283,18 @@ export async function main(argv) {
     zipChecks.set(c, !ez || !pz ? 'no_zip_to_compare' : ez === pz ? 'same_zip' : 'zip_differs');
   }
   const view = buildOwnershipChanges({ sales: admitted, pbj: pbj.rows, citations, surveys: sv.surveys, releaseHomes, labels, zipChecks });
+  const knownGaps = key.known_gaps ?? [];
+  for (const r of view.rows) r.known_gaps = gapsForRow(r, knownGaps);
   inputs.health_citations = { file: basename(a.health), sha256: readCmsText(a.health).sha256, release: [...releases][0] };
   inputs.survey_dates = { file: basename(a['survey-dates']), sha256: sv.sha256 };
   inputs.provider_information = { file: basename(a['provider-info']), sha256: pi.sha256, release: pi.releases[0], homes: pi.homes.size };
   inputs.pbj_lane_csvs = pbj.files.map((f) => ({ file: f, sha256: sha256Bytes(readFileSync(join(a['pbj-dir'], f))) }));
-  const runHash = sha256({ engine: OWNERSHIP_CHANGES_ENGINE, key: key.version, inputs, rows_hash: view.rows_hash });
-  writeFileSync(join(a['out-dir'], 'before-after.json'), `${JSON.stringify({ engine: OWNERSHIP_CHANGES_ENGINE, key: { id: key.key_id, version: key.version }, method: key.before_after_method, inputs, summary: view.summary, run_hash: runHash, rows: view.rows }, null, 1)}\n`);
+  const runHash = sha256({ engine: OWNERSHIP_CHANGES_ENGINE, key: key.version, inputs, rows_hash: sha256(view.rows), known_gaps: knownGaps });
+  writeFileSync(join(a['out-dir'], 'before-after.json'), `${JSON.stringify({ engine: OWNERSHIP_CHANGES_ENGINE, key: { id: key.key_id, version: key.version }, method: key.before_after_method, known_gaps: knownGaps, inputs, summary: view.summary, run_hash: runHash, rows: view.rows }, null, 1)}\n`);
   const flat = view.rows.map(flatten);
   const cols = Object.keys(flat[0] ?? {});
   writeFileSync(join(a['out-dir'], 'before-after.csv'), `${[cols.join(','), ...flat.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\n')}\n`);
-  writeFileSync(join(a['out-dir'], 'run.json'), `${JSON.stringify({ engine: OWNERSHIP_CHANGES_ENGINE, run_hash: runHash, rows_hash: view.rows_hash, lane_run_hash: gate.run_hash, summary: view.summary, inputs }, null, 1)}\n`);
+  writeFileSync(join(a['out-dir'], 'run.json'), `${JSON.stringify({ engine: OWNERSHIP_CHANGES_ENGINE, run_hash: runHash, rows_hash: sha256(view.rows), lane_run_hash: gate.run_hash, summary: view.summary, known_gaps: knownGaps, inputs }, null, 1)}\n`);
   console.log(JSON.stringify({ run_hash: runHash, summary: view.summary }));
 }
 
