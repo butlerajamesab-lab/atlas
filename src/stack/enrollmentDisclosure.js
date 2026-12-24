@@ -28,8 +28,9 @@
 //     in the ownership group (for example a director with 100) is never shown as
 //     ownership.
 //   * An organization owner row without a complete listed address (line 1, city, state
-//     and a 5-digit ZIP) gets no listed_at_address link; those rows are counted in the
-//     run (organization_owner_rows_without_address_link), not in the holds.
+//     and a 5-digit ZIP) gets no listed_at_address link; those rows, for the enrollments
+//     in scope, are counted in the run (organization_owner_rows_without_address_link),
+//     not in the holds.
 //   * The owner file's title column is not carried.
 //   * An outside_party_in_ownership_role record can still show no name: CMS sometimes
 //     prints no name for any of the outside owners (30 nursing home enrollments in the
@@ -74,6 +75,7 @@ export async function enrollmentDisclosures(enrollmentRows, ownerRows, { enrollm
       enrollment_state: get(row, 'ENROLLMENT STATE'),
     });
   });
+  const wanted = enrollmentIds ? new Set(enrollmentIds) : null;
   const owners = new Map();
   let addressRowsWithoutLink = 0;
   await readRows(ownerRows, OWNER_HEADERS, 'owners', (get, row) => {
@@ -81,7 +83,9 @@ export async function enrollmentDisclosures(enrollmentRows, ownerRows, { enrollm
     if (!owners.has(id)) owners.set(id, []);
     const ownerType = get(row, 'TYPE - OWNER');
     const linkable = ownerType === 'O' && get(row, 'ASSOCIATE ID') && get(row, 'ASSOCIATE ID - OWNER') && get(row, 'ASSOCIATE ID') !== get(row, 'ASSOCIATE ID - OWNER');
-    if (linkable && !normalizeListedAddress({
+    // Counted only for the enrollments in scope, so a state or CCN run does not carry
+    // the rest of the national file's omissions.
+    if (linkable && (!wanted || wanted.has(id)) && !normalizeListedAddress({
       line1: get(row, 'ADDRESS LINE 1 - OWNER'), line2: get(row, 'ADDRESS LINE 2 - OWNER'),
       city: get(row, 'CITY - OWNER'), state: get(row, 'STATE - OWNER'), zip: get(row, 'ZIP CODE - OWNER'),
     })) addressRowsWithoutLink += 1;
@@ -100,7 +104,6 @@ export async function enrollmentDisclosures(enrollmentRows, ownerRows, { enrollm
     });
   });
   const unknown = [...owners.keys()].filter((id) => !enrollments.has(id));
-  const wanted = enrollmentIds ? new Set(enrollmentIds) : null;
   const source = { enrollments: fileSource(enrollmentMeta), owners: fileSource(ownerMeta) };
   const records = [];
   for (const [id, e] of [...enrollments].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))) {

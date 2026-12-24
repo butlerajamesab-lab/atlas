@@ -58,6 +58,10 @@ test('records are deterministic, scoped by enrollment ID, and free of scores', a
   const scoped = await read({ enrollmentIds: two });
   assert.deepEqual(scoped.records.map((r) => r.enrollment_id), two);
   assert.deepEqual(scoped.records.map((r) => r.record_hash), a.records.slice(0, 2).map((r) => r.record_hash));
+  const none = await read({ enrollmentIds: [] });
+  assert.equal(none.records.length, 0);
+  assert.equal(none.organization_owner_rows_without_address_link, 0);
+  assert.ok(a.organization_owner_rows_without_address_link >= 0);
   for (const r of a.records) assert.doesNotMatch(JSON.stringify(r), /"(score|confidence|severity|rank)"/);
 });
 
