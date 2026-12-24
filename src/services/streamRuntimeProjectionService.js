@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { supabase } from '../lib/supabaseClient.js';
+import { pausedPull } from './pausedPulls.js';
 
 const READ_RETRY_DELAYS_MS = Object.freeze([0, 1_000, 3_000]);
 
@@ -67,7 +68,7 @@ export async function buildStreamRuntimeSnapshot({ adapterRegistry, adapterStrea
       module_hint: row.module_hint,
       status: row.status,
       governance_contract_id: row.governance_contract_id || null,
-      runnable: Boolean(adapter),
+      runnable: Boolean(adapter) && !pausedPull(adapter.name),
       adapter_name: adapter?.name || null,
       schedule_priority: adapter?.priority || null,
       interval_hours: adapter ? Math.round(adapter.intervalMs / 3_600_000) : null,

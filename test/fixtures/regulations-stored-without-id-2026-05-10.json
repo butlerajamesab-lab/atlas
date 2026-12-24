@@ -1,0 +1,627 @@
+[
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Implementing PATRIOT Act Improvements: Contraband Cigarettes and Smokeless Tobacco",
+   "agency": "ATF",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Implementing PATRIOT Act Improvements: Contraband Cigarettes and Smokeless Tobacco",
+   "document_id": "ATF_FRDOC_0001-0085"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Changes to National Firearms Act Tax Remittance Provisions",
+   "agency": "ATF",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Changes to National Firearms Act Tax Remittance Provisions",
+   "document_id": "ATF_FRDOC_0001-0078"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Airspace Designations and Reporting Points: Pullman, MI",
+   "agency": "FAA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Airspace Designations and Reporting Points: Pullman, MI",
+   "document_id": "FAA-2025-5244-0002"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Updated Staple Food Stocking Standards for Retailers in the Supplemental Nutrition Assistance Program",
+   "agency": "FNS",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Updated Staple Food Stocking Standards for Retailers in the Supplemental Nutrition Assistance Program",
+   "document_id": "FNS-2025-0018-0234"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Safety Zone; Fireworks Displays, Willamette River, Portland, OR",
+   "agency": "USCG",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Safety Zone; Fireworks Displays, Willamette River, Portland, OR",
+   "document_id": "USCG-2026-0482-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Updating Class I Rail Carrier Reporting Requirements",
+   "agency": "STB",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Updating Class I Rail Carrier Reporting Requirements",
+   "document_id": "STB-2026-1321-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Airworthiness Directives: Airbus SAS Airplanes",
+   "agency": "FAA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Airworthiness Directives: Airbus SAS Airplanes",
+   "document_id": "FAA-2025-3989-0006"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Airspace Designations and Reporting Points: Honesdale, PA",
+   "agency": "FAA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Airspace Designations and Reporting Points: Honesdale, PA",
+   "document_id": "FAA-2026-0901-0003"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Airworthiness Directives: Embraer S.A. Airplanes",
+   "agency": "FAA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Airworthiness Directives: Embraer S.A. Airplanes",
+   "document_id": "FAA-2026-3877-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Implementation of the Administrative False Claims Act; Correction",
+   "agency": "FLRA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Implementation of the Administrative False Claims Act; Correction",
+   "document_id": "FLRA-2026-0100-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Security Zone; Portland Rose Festival on Willamette River",
+   "agency": "USCG",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Security Zone; Portland Rose Festival on Willamette River",
+   "document_id": "USCG-2026-0476-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Airworthiness Directives: Gulfstream Aerospace LP Airplanes",
+   "agency": "FAA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Airworthiness Directives: Gulfstream Aerospace LP Airplanes",
+   "document_id": "FAA-2025-5404-0003"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: 25-Hour Cockpit Voice Recorder Requirement, New Aircraft Production; Correcting Amendment",
+   "agency": "FAA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "25-Hour Cockpit Voice Recorder Requirement, New Aircraft Production; Correcting Amendment",
+   "document_id": "FAA-2023-2270-0123"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Medical Devices; Obstetrical and Gynecological Devices; Classification of the External Condom for Anal Intercourse or Vaginal Intercourse",
+   "agency": "FDA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Medical Devices; Obstetrical and Gynecological Devices; Classification of the External Condom for Anal Intercourse or Vaginal Intercourse",
+   "document_id": "FDA-2026-N-4659-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Expanding Fluid Milk Options in Child Nutrition Programs",
+   "agency": "FNS",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Expanding Fluid Milk Options in Child Nutrition Programs",
+   "document_id": "FNS-2026-0067-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Updated Staple Food Stocking Standards for Retailers in the Supplemental Nutrition Assistance Program",
+   "agency": "FNS",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Updated Staple Food Stocking Standards for Retailers in the Supplemental Nutrition Assistance Program",
+   "document_id": "FNS-2025-0401-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Special Local Regulations; Marine Events Within the USCG East District",
+   "agency": "USCG",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Special Local Regulations; Marine Events Within the USCG East District",
+   "document_id": "USCG-2025-1108-0007"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Safety Zone; Inner Harbor, Baltimore, MD",
+   "agency": "USCG",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Safety Zone; Inner Harbor, Baltimore, MD",
+   "document_id": "USCG-2026-0018-0003"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Airworthiness Directives: Airbus SAS Airplanes",
+   "agency": "FAA",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Airworthiness Directives: Airbus SAS Airplanes",
+   "document_id": "FAA-2026-3871-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Safety Zone; Hudson River, Manhattan, NY",
+   "agency": "USCG",
+   "posted": "2026-05-08T04:00:00Z",
+   "description": "Safety Zone; Hudson River, Manhattan, NY",
+   "document_id": "USCG-2026-0336-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Venezuela Sanctions Regulations Web General Licenses 47, 48, 49, and 50",
+   "agency": "OFAC",
+   "posted": "2026-05-07T04:00:00Z",
+   "description": "Venezuela Sanctions Regulations Web General Licenses 47, 48, 49, and 50",
+   "document_id": "OFAC_FRDOC_0001-2235"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Fisheries of the Northeastern United States; Framework Adjustment 17 to the Mackerel, Squid, and Butterfish Fishery Management Plan",
+   "agency": "NOAA",
+   "posted": "2026-05-07T04:00:00Z",
+   "description": "Fisheries of the Northeastern United States; Framework Adjustment 17 to the Mackerel, Squid, and Butterfish Fishery Management Plan",
+   "document_id": "NOAA-NMFS-2026-0793-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Publication of a Belarus Sanctions Regulations Web General License",
+   "agency": "OFAC",
+   "posted": "2026-05-07T04:00:00Z",
+   "description": "Publication of a Belarus Sanctions Regulations Web General License",
+   "document_id": "OFAC_FRDOC_0001-2234"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Special Local Regulation; Lake Erie, Cleveland, OH",
+   "agency": "USCG",
+   "posted": "2026-05-07T04:00:00Z",
+   "description": "Special Local Regulation; Lake Erie, Cleveland, OH",
+   "document_id": "USCG-2026-0419-0001"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ },
+ {
+  "stream_id": "regulations_gov",
+  "timestamp": "2026-05-10T00:28:09.353Z",
+  "signal_type": "federal_rulemaking",
+  "spacetime": {
+   "region": "federal",
+   "jurisdiction": "federal"
+  },
+  "provenance": {
+   "run_ts": "2026-05-10T00:28:09.353Z",
+   "adapter": "regulations_gov",
+   "channel": "internal",
+   "source_system": "atlas_streaming_engine"
+  },
+  "payload": {
+   "title": "Rule: Airspace Designations and Reporting Points: Jacqueline Cochran Regional Airport, Palm Springs, CA",
+   "agency": "FAA",
+   "posted": "2026-05-07T04:00:00Z",
+   "description": "Airspace Designations and Reporting Points: Jacqueline Cochran Regional Airport, Palm Springs, CA",
+   "document_id": "FAA-2025-2244-0002"
+  },
+  "source_id": "regulations_gov",
+  "jurisdiction_id": "federal",
+  "module_hint": "federal_rulemaking"
+ }
+]

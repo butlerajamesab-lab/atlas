@@ -1,5 +1,6 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
+import { stated, statedNumber, notStated } from './notStated.js';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
 import { SourceFetchError } from './sourceFetchError.js';
 dotenv.config();
@@ -9,12 +10,14 @@ dotenv.config();
 const FARA_API_BASE = 'https://efile.fara.gov/api/v1';
 
 export function normalizeFaraRegistrant(registrant) {
-  const name = registrant.Name || registrant.registrant_name || registrant.name || 'Unknown';
+  const name = stated(registrant.Name, registrant.registrant_name, registrant.name);
   const id = registrant.Registration_Number || registrant.reg_number || registrant.id || '';
-  const foreignPrincipal = registrant.Foreign_Principal || registrant.foreign_principal || '';
-  const country = registrant.Country || registrant.country || '';
+  // The active-registrant list names neither; each registrant's own filings do.
+  const foreignPrincipal = stated(registrant.Foreign_Principal, registrant.foreign_principal);
+  const country = stated(registrant.Country, registrant.country);
   const state = registrant.State || registrant.state || '';
   const regDate = registrant.Registration_Date || registrant.date || '';
+  // Every row comes from the Department of Justice's list of active registrants.
   const status = registrant.Status || registrant.status || 'Active';
   const exactRegistrantId = id ? `fara:registrant:${id}` : null;
 
@@ -50,6 +53,7 @@ export function normalizeFaraRegistrant(registrant) {
         jurisdiction_id: 'us_federal',
       } : null,
     },
+    not_stated_by_source: notStated({ registrant_name: name, foreign_principal: foreignPrincipal, country, state }),
   };
 }
 
@@ -58,11 +62,11 @@ export function normalizeFaraActivity(activity) {
   const foreignPrincipal = activity.foreign_principal || activity.Foreign_Principal || '';
   const country = activity.country || activity.Country || '';
   const description = activity.description || activity.Description || '';
-  const amount = parseFloat(activity.amount || activity.payment || 0);
+  const amount = statedNumber(activity.amount, activity.payment);
   const date = activity.date || activity.Date || '';
   const id = activity.id || `${registrantName}_${date}`.replace(/\s+/g, '_');
 
-  const isLarge = amount > 100000;
+  const isLarge = amount === null ? null : amount > 100000;
 
   return {
     signal_type: isLarge ? 'large_foreign_influence_payment' : 'foreign_influence_activity',

@@ -125,6 +125,7 @@ function fakeClient(rows, persisted) {
       return query;
     },
     async rpc(name, args) {
+      if (name === 'atlas_replaced_signal_events_v1') return { data: {}, error: null };
       if (name === 'register_domain3_population_rules_v1') return { data: { rules_registered: args.p_rules.length }, error: null };
       if (name === 'persist_domain3_population_run_v1') {
         persisted.push(...args.p_candidates);

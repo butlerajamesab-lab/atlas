@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, sourceUrlFrom, toIsoTimestamp } from './ingestClient.js';
+import { stated } from './notStated.js';
 dotenv.config();
 
 const USDA_FNS_API = 'https://usda-fns-snap-retailer-locator.hub.arcgis.com/api/v3/datasets';
@@ -9,9 +10,9 @@ const SNAP_RETAILER_URL = 'https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/
 export function normalizeSnapRetailer(feature, { retrievedAt } = {}) {
   const attrs = feature.attributes || feature;
   const geo = feature.geometry || {};
-  const name = attrs.Store_Name || attrs.store_name || 'Unknown Retailer';
+  const name = stated(attrs.Store_Name, attrs.store_name);
   const city = attrs.City || attrs.city || '';
-  const state = attrs.State || attrs.state || 'WA';
+  const state = stated(attrs.State, attrs.state);
   const zip = attrs.Zip5 || attrs.zip || '';
   const address = attrs.Address || attrs.address || '';
   const lat = geo.y || attrs.latitude || attrs.Latitude || null;
@@ -26,8 +27,8 @@ export function normalizeSnapRetailer(feature, { retrievedAt } = {}) {
     // rather than fabricating a time (PR #87 contract, Codex P2 on #122).
     timestamp: toIsoTimestamp(retrievedAt),
     spacetime: {
-      region: `us_state_${state}`,
-      jurisdiction: `us_state_${state}`,
+      region: state ? `us_state_${state}` : 'us_federal',
+      jurisdiction: state ? `us_state_${state}` : 'us_federal',
       city,
       zip,
       latitude: lat,

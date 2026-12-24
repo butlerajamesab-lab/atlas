@@ -1,5 +1,6 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
+import { stated, notStated } from './notStated.js';
 import { postSignalsToAtlas, sourceUrlFrom, toIsoTimestamp } from './ingestClient.js';
 import { heldSourceWindow } from './sourceWindow.js';
 import { evaluateAdapterCliReceipt } from '../services/adapterReceiptAcceptance.js';
@@ -66,7 +67,11 @@ export function normalizeCourtListenerOpinion(opinion, { jurisdiction = 'us_fede
   const sourceUrl = opinionSourceUrl(opinion);
   const region = jurisdictionFromOpinion(opinion, jurisdiction);
   const courtName = opinion.cluster?.docket?.court?.full_name || opinion.cluster?.docket?.court || opinion.court || null;
-  const title = opinion.cluster?.case_name || opinion.case_name || opinion.name || 'CourtListener opinion';
+  // The opinions list gives the cluster as a link, not as a record, so the
+  // case name, court, docket number and decision date are usually absent.
+  const title = stated(opinion.cluster?.case_name, opinion.case_name, opinion.name);
+  const docketNumber = stated(opinion.cluster?.docket?.docket_number, opinion.docket_number);
+  const decisionDate = stated(opinion.cluster?.date_filed, opinion.date_filed);
 
   return {
     signal_type: signalType,
@@ -75,7 +80,7 @@ export function normalizeCourtListenerOpinion(opinion, { jurisdiction = 'us_fede
       region,
       jurisdiction: region,
       court: courtName,
-      date_filed: opinion.cluster?.date_filed || opinion.date_filed || null,
+      date_filed: decisionDate,
     },
     provenance: {
       channel: 'court_listener',
@@ -86,11 +91,14 @@ export function normalizeCourtListenerOpinion(opinion, { jurisdiction = 'us_fede
       external_id: opinion.id,
       title,
       court: courtName,
-      docket_number: opinion.cluster?.docket?.docket_number || opinion.docket_number || null,
+      docket_number: docketNumber,
+      // The record's time is this date, not the day the court decided.
+      date_added_to_courtlistener: opinion.date_created || null,
       cluster_id: opinion.cluster_id || opinion.cluster?.id || null,
       source_url: sourceUrl,
       raw: opinion,
     },
+    not_stated_by_source: notStated({ title, court: courtName, docket_number: docketNumber, date_filed: decisionDate }),
   };
 }
 

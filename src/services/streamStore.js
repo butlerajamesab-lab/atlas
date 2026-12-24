@@ -268,6 +268,11 @@ export async function buildRowsForIngest(body) {
           governance_contract_id: stream.governance_contract_id ?? null,
           ingested_via: 'atlas-streaming-engine',
           received_at: new Date().toISOString(),
+          // Fields the source left blank (see src/adapters/notStated.js). Kept
+          // here because provenance_tracking is not part of a record's identity.
+          ...(Array.isArray(incoming.not_stated_by_source) && incoming.not_stated_by_source.length
+            ? { not_stated_by_source: incoming.not_stated_by_source }
+            : {}),
         },
       },
       source_id: stream.source_id,

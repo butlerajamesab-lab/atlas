@@ -124,6 +124,7 @@ function makeDb() {
   db.client = {
     from: (table) => new FakeQuery(db, table),
     async rpc(name, args) {
+      if (name === 'atlas_replaced_signal_events_v1') return { data: db.replaced ?? {}, error: null };
       if (name === 'register_domain3_population_rules_v1') {
         return { data: { rules_registered: args.p_rules.length }, error: null };
       }
@@ -267,4 +268,18 @@ test('bridge drains repeat until a run is exhausted, and a skipped cycle still d
   });
   assert.equal(skipped.status, 'skipped_no_change');
   assert.equal(candidateCalls.get('run-1'), 3); // recorded runs still drain
+});
+
+test('an older copy of a record is not counted, and a moved mark counts as a change', async () => {
+  const db = makeDb();
+  // City Alpha has 30 rows in stream A; all but five are older copies.
+  db.replaced = { stream_a: Array.from({ length: 25 }, (_, i) => i + 1) };
+  const first = await executeDomain3FullReplay({ atlasClient: db.client, candidateChunkSize: 250 });
+  assert.equal(first.status, 'completed');
+  const clusters = JSON.stringify(db.persistCalls.filter((call) => call.p_rule.rule_id === 'atlas.domain3.geographic_cluster').flatMap((call) => call.p_candidates));
+  assert.ok(clusters.includes('Beta') || clusters.includes('beta'));
+  assert.ok(!/alpha/i.test(clusters));
+  assert.equal((await executeDomain3FullReplay({ atlasClient: db.client })).status, 'skipped_no_change');
+  db.replaced = { stream_a: Array.from({ length: 25 }, (_, i) => i + 2) };
+  assert.notEqual((await executeDomain3FullReplay({ atlasClient: db.client })).status, 'skipped_no_change');
 });

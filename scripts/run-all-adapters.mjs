@@ -8,6 +8,7 @@
  */
 import dotenv from 'dotenv';
 import { assertCompleteAdapterReceipt, formatAdapterRunFailure } from '../src/services/adapterReceiptAcceptance.js';
+import { pausedPull } from '../src/services/pausedPulls.js';
 dotenv.config();
 
 const STATE = process.argv.find((a, i) => process.argv[i - 1] === '--state') || 'WA';
@@ -52,10 +53,28 @@ console.log(`  State: ${STATE} | Dry Run: ${DRY_RUN}`);
 console.log(`  Adapters: ${adapters.length}`);
 console.log(`═══════════════════════════════════════════════════\n`);
 
+// The server marks older copies of a record after its own scheduled pulls. This
+// runner posts records without going through that schedule, so it marks them
+// itself. That needs the database settings; without them it says so once.
+let markOlderCopies = async () => {};
+if (!DRY_RUN && process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  const { supabase } = await import('../src/lib/supabaseClient.js');
+  const { ADAPTER_STREAM_IDS } = await import('../src/services/scheduler.js');
+  const { markReplacedRecords } = await import('../src/services/replacedRecords.js');
+  markOlderCopies = async (name) => {
+    for (const receipt of await markReplacedRecords(supabase, ADAPTER_STREAM_IDS[name])) {
+      console.log(`  [MARK] ${receipt.stream_id} — ${receipt.error ? `failed: ${receipt.error}` : `older copies marked=${receipt.replaced}`}`);
+    }
+  };
+} else if (!DRY_RUN) {
+  console.log('  [NOTE] No database settings here, so older copies are not marked now. The next scheduled pull of each stream marks them.\n');
+}
+
 const results = [];
 let success = 0;
 let failed = 0;
 let skipped = 0;
+let paused = 0;
 
 for (const adapter of adapters) {
   const start = Date.now();
@@ -64,6 +83,14 @@ for (const adapter of adapters) {
       console.log(`  [DRY] ${adapter.name} — would call ${adapter.fn}()`);
       skipped++;
       results.push({ name: adapter.name, status: 'dry_run' });
+      continue;
+    }
+
+    const pause = pausedPull(adapter.name);
+    if (pause) {
+      console.log(`  [PAUSED] ${adapter.name} since ${pause.since}: ${pause.reason}`);
+      paused++;
+      results.push({ name: adapter.name, status: 'paused', ...pause });
       continue;
     }
 
@@ -92,10 +119,12 @@ for (const adapter of adapters) {
     failed++;
     results.push(failure);
   }
+  // Also after a failed pull, which may have stored part of its records.
+  await markOlderCopies(adapter.name);
 }
 
 console.log(`\n═══════════════════════════════════════════════════`);
-console.log(`  RESULTS: ${success} OK | ${failed} FAILED | ${skipped} SKIPPED`);
+console.log(`  RESULTS: ${success} OK | ${failed} FAILED | ${skipped} SKIPPED | ${paused} PAUSED`);
 console.log(`═══════════════════════════════════════════════════\n`);
 
 if (failed > 0) {

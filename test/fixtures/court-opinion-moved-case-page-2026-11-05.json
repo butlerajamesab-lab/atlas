@@ -1,0 +1,56 @@
+[
+ {
+  "stream_id": "court_listener",
+  "timestamp": "2026-11-05T00:03:17.872Z",
+  "signal_type": "new_court_opinion",
+  "spacetime": {
+   "court": null,
+   "region": "us_federal",
+   "date_filed": null,
+   "jurisdiction": "us_federal"
+  },
+  "provenance": {
+   "channel": "court_listener",
+   "source_url": "https://www.courtlistener.com/opinion/11054454/leslie-r-wright-v-george-m-dropik/",
+   "source_system": "court_listener"
+  },
+  "payload": {
+   "court": null,
+   "title": "CourtListener opinion",
+   "cluster_id": 11054454,
+   "source_url": "https://www.courtlistener.com/opinion/11054454/leslie-r-wright-v-george-m-dropik/",
+   "external_id": 11522241,
+   "docket_number": null
+  },
+  "source_id": "court_listener",
+  "jurisdiction_id": "us_federal",
+  "module_hint": "judicial"
+ },
+ {
+  "stream_id": "court_listener",
+  "timestamp": "2026-11-05T00:03:17.872Z",
+  "signal_type": "new_court_opinion",
+  "spacetime": {
+   "court": null,
+   "region": "us_federal",
+   "date_filed": null,
+   "jurisdiction": "us_federal"
+  },
+  "provenance": {
+   "channel": "court_listener",
+   "source_url": "https://www.courtlistener.com/opinion/11054465/leslie-r-wright-v-george-m-dropik/",
+   "source_system": "court_listener"
+  },
+  "payload": {
+   "court": null,
+   "title": "CourtListener opinion",
+   "cluster_id": 11054465,
+   "source_url": "https://www.courtlistener.com/opinion/11054465/leslie-r-wright-v-george-m-dropik/",
+   "external_id": 11522241,
+   "docket_number": null
+  },
+  "source_id": "court_listener",
+  "jurisdiction_id": "us_federal",
+  "module_hint": "judicial"
+ }
+]

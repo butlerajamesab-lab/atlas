@@ -1,5 +1,6 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
+import { stated, statedNumber, notStated } from './notStated.js';
 import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 import { readDolV4Response, fetchAllDolPages, withDolRetries } from './dolV4Paging.js';
 dotenv.config();
@@ -43,19 +44,29 @@ const DOL_OSHA_INSPECTION_URL = 'https://apiprod.dol.gov/v4/get/OSHA/inspection/
 
 export function normalizeInspection(inspection) {
   const id = inspection.activity_nr || inspection.inspection_id || '';
-  const estabName = inspection.estab_name || inspection.establishment_name || 'Unknown';
+  const estabName = stated(inspection.estab_name, inspection.establishment_name);
   const state = inspection.site_state || inspection.state || '';
   const city = inspection.site_city || inspection.city || '';
   const zip = inspection.site_zip || '';
   const openDate = inspection.open_date || inspection.inspection_date || '';
-  const closeDate = inspection.close_date || inspection.close_conf_date || '';
-  const violationType = inspection.viol_type || inspection.violation_type || '';
-  const penalty = parseFloat(inspection.total_current_penalty || inspection.penalty || 0);
-  const gravity = inspection.gravity || '';
+  // Two different dates: the closing conference is a meeting during the
+  // inspection; the case closes later, sometimes years later.
+  const closeDate = stated(inspection.close_case_date, inspection.close_date);
+  const closingConferenceDate = stated(inspection.close_conf_date);
+  // The inspection dataset has none of these three, nor a case status. They
+  // are blank unless a row really carries them.
+  const violationType = stated(inspection.viol_type, inspection.violation_type);
+  const penalty = statedNumber(inspection.total_current_penalty, inspection.penalty);
+  const gravity = stated(inspection.gravity);
+  const caseStatus = stated(inspection.case_status);
   const sic = inspection.sic_code || '';
   const naics = inspection.naics_code || '';
 
-  const isSevere = penalty > 50000 || gravity === 'High' || violationType === 'Willful';
+  // Yes when a stated value says so, no only when all three are stated and none
+  // does, and otherwise unanswered.
+  const severeByStatedValue = penalty > 50000 || gravity === 'High' || violationType === 'Willful';
+  const allStated = penalty !== null && gravity !== null && violationType !== null;
+  const isSevere = severeByStatedValue || (allStated ? false : null);
 
   return {
     signal_type: isSevere ? 'severe_workplace_violation' : 'workplace_safety_inspection',
@@ -81,6 +92,7 @@ export function normalizeInspection(inspection) {
       zip,
       open_date: openDate,
       close_date: closeDate,
+      closing_conference_date: closingConferenceDate,
       violation_type: violationType,
       total_penalty: penalty,
       gravity,
@@ -88,8 +100,12 @@ export function normalizeInspection(inspection) {
       naics_code: naics,
       is_severe: isSevere,
       inspection_type: inspection.insp_type || null,
-      case_status: inspection.case_status || null,
+      case_status: caseStatus,
     },
+    not_stated_by_source: notStated({
+      establishment_name: estabName, close_date: closeDate, closing_conference_date: closingConferenceDate,
+      violation_type: violationType, total_penalty: penalty, gravity, is_severe: isSevere, case_status: caseStatus,
+    }),
   };
 }
 
@@ -231,8 +247,8 @@ export async function fetchInspectionRows({ state = 'WA', limit = 100, offset = 
 //   OSHA_inspection  id 10334  api_url "inspection"  daily
 //   OSHA_violation   id 10338  api_url "violation"   daily
 // The inspection dataset has NO penalty or violation-type field (its 36
-// fields end at close_case_date and load_dt), so normalizeInspection's
-// total_penalty is always 0 on v4 data. Penalties and violation types
+// fields end at close_case_date and load_dt), so normalizeInspection leaves
+// total_penalty blank on v4 data. Penalties and violation types
 // live in OSHA_violation (current_penalty, initial_penalty, viol_type,
 // gravity), keyed by activity_nr.
 export const DOL_OSHA_DATASET_URLS = Object.freeze({

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
+import { stated } from './notStated.js';
 import { SourceFetchError } from './sourceFetchError.js';
 dotenv.config();
 
@@ -19,7 +20,7 @@ function secHeaders() {
 
 export function normalizeSecFiling(filing) {
   const form = filing.form || filing.formType || '';
-  const company = filing.companyName || filing.entity_name || filing.display_names?.[0] || 'Unknown';
+  const company = stated(filing.companyName, filing.entity_name, filing.display_names?.[0]);
   const cik = filing.entity_id || filing.cik || '';
   const filedDate = filing.file_date || filing.filed || filing.dateFiled || '';
   const description = filing.display_description || filing.description || '';

@@ -22,10 +22,11 @@ import {
   summarizeIntegrityPatternReadiness,
   summarizeIntegrityPatternReadinessFromInput,
 } from './integrityPatternDetectorService.js';
+import { loadReplacedRecords } from './replacedRecords.js';
 
 // Bump whenever derivation code changes in a way that can change outputs
 // without changing a rule contract; part of the no-change watermark key.
-const DERIVATION_BUILD = '2026-11-08-fullset-v1';
+const DERIVATION_BUILD = '2026-12-24-one-count-per-record';
 
 const ENGINE_ID = 'atlas.domain3_population_exact';
 const ENGINE_VERSION = '1.1.0';
@@ -347,7 +348,9 @@ export async function executeDomain3FullReplay({
   // derivation is provably a no-op (Y = F_v(X, R); X and R unchanged) and
   // is skipped. The caller still drains the recorded runs' bridging.
   const state = await readDerivationState(atlasClient);
-  const currentWatermark = await queryReservoirWatermark(atlasClient);
+  // Marks can move without a new row arriving, so they count as a change too.
+  const replaced = await loadReplacedRecords(atlasClient);
+  const currentWatermark = { ...(await queryReservoirWatermark(atlasClient)), __replaced: replaced.fingerprint };
   if (state
     && state.build === DERIVATION_BUILD
     && state.rule_set_hash === ruleSetHash
@@ -385,8 +388,12 @@ export async function executeDomain3FullReplay({
     const key = `${event.stream_id}\u0000${event.offset}`;
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
-    accumulatePopulationEvent(populationAcc, event);
-    accumulateIntegrityEvent(integrityAcc, event);
+    // An older copy of a record stays in the watermark, which tracks stored
+    // rows, but only the current copy counts toward a signal.
+    if (!replaced.has(event)) {
+      accumulatePopulationEvent(populationAcc, event);
+      accumulateIntegrityEvent(integrityAcc, event);
+    }
     const entry = seenWatermark[event.stream_id] || [0, null];
     entry[0] += 1;
     const offset = Number(event.offset);
@@ -399,6 +406,7 @@ export async function executeDomain3FullReplay({
     Object.entries(seenWatermark).sort(([a], [b]) => a.localeCompare(b)),
   );
   seenWatermarkSorted.__total = seenTotal;
+  seenWatermarkSorted.__replaced = replaced.fingerprint;
 
   const baseCandidates = finalizePopulationCandidates(populationAcc).map((candidate) => ({
     ...candidate,
