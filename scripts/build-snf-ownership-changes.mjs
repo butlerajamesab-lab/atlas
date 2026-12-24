@@ -159,6 +159,27 @@ function flatten(r) {
   };
 }
 
+// CMS Provider Information (same release as the citations): every certified home with its
+// official CCN and State. Fails on a missing column or a repeated CCN.
+export async function readProviderInfo(path) {
+  const { text, sha256: digest } = readCmsText(path);
+  const rows = [];
+  for await (const values of parseCsvRows([text])) rows.push(values);
+  const head = rows[0];
+  const ccnI = head.indexOf('CMS Certification Number (CCN)');
+  const stI = head.indexOf('State');
+  const relI = head.indexOf('Processing Date');
+  if (ccnI < 0 || stI < 0 || relI < 0) throw new Error('cms_provider_info_header_mismatch');
+  const homes = new Map(); const releases = new Set();
+  for (const r of rows.slice(1)) {
+    if (r.length === 1 && r[0] === '') continue;
+    const ccn = r[ccnI].trim();
+    if (homes.has(ccn)) throw new Error(`cms_provider_info_duplicate_ccn ${ccn}`);
+    homes.set(ccn, r[stI].trim()); releases.add(r[relI].trim());
+  }
+  return { homes: new Map([...homes.entries()].sort(([x], [y]) => x.localeCompare(y))), releases: [...releases].sort(), sha256: digest };
+}
+
 export async function main(argv) {
   const a = {};
   for (let k = 0; k < argv.length; k += 2) a[argv[k].replace(/^--/, '')] = argv[k + 1];
@@ -199,6 +220,7 @@ export async function main(argv) {
   console.log(JSON.stringify({ lane_checks: `${grade.passed} of ${grade.of}`, failed: grade.checks.filter((c) => !c.pass) }));
 
   if (!a['pbj-dir'] || !a.health || !a['survey-dates']) return;
+  if (!a['provider-info']) throw new Error('--provider-info (the same release\'s NH_ProviderInfo file) is required: it is the comparison population');
   const pbj = await readPbjLaneDir(a['pbj-dir']);
   const healthRecords = await readFileRecords('health', a.health);
   const citations = healthRecords.map((r) => ({ ccn: r.payload.cms_certification_number_ccn, state: r.payload.state, survey_date: r.payload.survey_date, scope_severity_code: r.payload.scope_severity_code, release: r.payload.processing_date }));
@@ -207,12 +229,14 @@ export async function main(argv) {
   const sv = await readSurveyDates(a['survey-dates']);
   const svReleases = new Set(sv.surveys.map((s) => s.release));
   if (svReleases.size !== 1 || [...svReleases][0] !== [...releases][0]) throw new Error('survey dates and citations are from different releases');
-  const releaseHomes = new Map();
-  for (const c of [...citations].sort((x, y) => x.ccn.localeCompare(y.ccn))) if (!releaseHomes.has(c.ccn) && c.state) releaseHomes.set(c.ccn, c.state);
+  const pi = await readProviderInfo(a['provider-info']);
+  if (pi.releases.length !== 1 || pi.releases[0] !== [...releases][0]) throw new Error(`provider information release ${pi.releases.join(',')} is not the citations release ${[...releases][0]}`);
+  const releaseHomes = pi.homes;
 
   const view = buildOwnershipChanges({ sales: admitted, pbj: pbj.rows, citations, surveys: sv.surveys, releaseHomes });
   inputs.health_citations = { file: basename(a.health), sha256: readCmsText(a.health).sha256, release: [...releases][0] };
   inputs.survey_dates = { file: basename(a['survey-dates']), sha256: sv.sha256 };
+  inputs.provider_information = { file: basename(a['provider-info']), sha256: pi.sha256, release: pi.releases[0], homes: pi.homes.size };
   inputs.pbj_lane_csvs = pbj.files.map((f) => ({ file: f, sha256: sha256Bytes(readFileSync(join(a['pbj-dir'], f))) }));
   const runHash = sha256({ engine: OWNERSHIP_CHANGES_ENGINE, key: key.version, inputs, rows_hash: view.rows_hash });
   writeFileSync(join(a['out-dir'], 'before-after.json'), `${JSON.stringify({ engine: OWNERSHIP_CHANGES_ENGINE, key: { id: key.key_id, version: key.version }, method: key.before_after_method, inputs, summary: view.summary, run_hash: runHash, rows: view.rows }, null, 1)}\n`);

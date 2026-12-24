@@ -18,7 +18,7 @@
 
 import crypto from 'node:crypto';
 
-export const OWNERSHIP_CHANGES_ENGINE = Object.freeze({ id: 'atlas.lanes.ownership_changes', version: '0.2.0' });
+export const OWNERSHIP_CHANGES_ENGINE = Object.freeze({ id: 'atlas.lanes.ownership_changes', version: '0.3.0' });
 
 export const HARM_OR_WORSE = new Set(['G', 'H', 'I', 'J', 'K', 'L']);
 export const MIN_SUMMED_DAYS = 300;
@@ -80,23 +80,36 @@ function staffingFor(pbjRows, ccn, quarters) {
   };
 }
 
-function pooledStaffing(stateQuarterSums, state, quarters) {
-  let residentDays = 0; let rn = 0; let total = 0; let homeQuarters = 0; const homes = new Set();
-  for (const q of quarters) {
-    const s = stateQuarterSums.get(`${state}|${q}`);
-    if (!s) continue;
-    residentDays += s.resident_days; rn += s.rn_hours; total += s.total_nurse_hours; homeQuarters += s.ccns.size;
-    for (const c of s.ccns) homes.add(c);
+// Each comparison home is pooled only when its own window is complete (the same
+// rule as the sold home: all 4 quarters, at least MIN_SUMMED_DAYS summed days).
+// Incomplete home-windows are left out and counted, never mixed in.
+function pooledStaffing(compPbjByState, cache, state, quarters) {
+  const key = `${state}|${quarters[0]}`;
+  if (cache.has(key)) return cache.get(key);
+  let residentDays = 0; let rn = 0; let total = 0; let homes = 0; let leftOut = 0;
+  for (const [, byQ] of compPbjByState.get(state) ?? []) {
+    if (!quarters.some((q) => byQ.has(q))) continue;
+    let days = 0; let rd = 0; let r1 = 0; let t1 = 0; let n = 0;
+    for (const q of quarters) {
+      const r = byQ.get(q);
+      if (!r) continue;
+      n += 1; days += r.days_summed; rd += r.resident_days; r1 += r.rn_hours; t1 += r.total_nurse_hours;
+    }
+    if (n < 4 || days < MIN_SUMMED_DAYS || rd <= 0) { leftOut += 1; continue; }
+    homes += 1; residentDays += rd; rn += r1; total += t1;
   }
-  if (residentDays <= 0) return { status: 'no_comparison_rows' };
-  return {
-    status: 'complete',
-    homes: homes.size,
-    home_quarters: homeQuarters,
-    resident_days: round4(residentDays),
-    total_nurse_hours_per_resident_day: round4(total / residentDays),
-    rn_hours_per_resident_day: round4(rn / residentDays),
-  };
+  const out = residentDays <= 0
+    ? { status: 'no_comparison_rows', homes_left_out_incomplete: leftOut }
+    : {
+      status: 'complete',
+      homes,
+      homes_left_out_incomplete: leftOut,
+      resident_days: round4(residentDays),
+      total_nurse_hours_per_resident_day: round4(total / residentDays),
+      rn_hours_per_resident_day: round4(rn / residentDays),
+    };
+  cache.set(key, out);
+  return out;
 }
 
 function inspectionCovered(window) {
@@ -131,24 +144,27 @@ function pooledInspections(compHomesByState, surveysBy, citesBy, state, window) 
 // pbj: array of PBJ lane rows { ccn, state, quarter, days_summed, resident_days, rn_hours, total_nurse_hours }.
 // citations: [{ ccn, state, survey_date, scope_severity_code }] from one CMS release.
 // surveys: [{ ccn, survey_date, type }] from the same release's Inspection Dates file.
-// releaseHomes: Map ccn -> state for homes in that release (comparison set for inspections).
+// releaseHomes: Map ccn -> state for every home in that release's Provider Information file\n// (comparison set for inspections; membership never depends on having a citation).
 export function buildOwnershipChanges({ sales, pbj, citations, surveys, releaseHomes }) {
   const soldCcns = new Set();
   for (const s of sales) { soldCcns.add(s.buyer_ccn); if (s.seller_ccn) soldCcns.add(s.seller_ccn); }
 
   const pbjRows = new Map();
-  const stateQuarterSums = new Map();
   const pbjState = new Map();
-  for (const r of pbj) {
+  for (const r of [...pbj].sort((a, b) => a.ccn.localeCompare(b.ccn) || a.quarter.localeCompare(b.quarter))) {
     if (!pbjRows.has(r.ccn)) pbjRows.set(r.ccn, new Map());
     pbjRows.get(r.ccn).set(r.quarter, r);
     if (r.state) pbjState.set(r.ccn, r.state);
-    if (soldCcns.has(r.ccn) || !r.state) continue;
-    const k = `${r.state}|${r.quarter}`;
-    if (!stateQuarterSums.has(k)) stateQuarterSums.set(k, { resident_days: 0, rn_hours: 0, total_nurse_hours: 0, ccns: new Set() });
-    const s = stateQuarterSums.get(k);
-    s.resident_days += r.resident_days; s.rn_hours += r.rn_hours; s.total_nurse_hours += r.total_nurse_hours; s.ccns.add(r.ccn);
   }
+  // Unsold homes by their PBJ state, each with its own quarters, for per-home completeness.
+  const compPbjByState = new Map();
+  for (const [ccn, byQ] of pbjRows) {
+    const state = pbjState.get(ccn);
+    if (soldCcns.has(ccn) || !state) continue;
+    if (!compPbjByState.has(state)) compPbjByState.set(state, new Map());
+    compPbjByState.get(state).set(ccn, byQ);
+  }
+  const staffingPoolCache = new Map();
 
   const citesBy = new Map();
   for (const c of citations) { if (!citesBy.has(c.ccn)) citesBy.set(c.ccn, []); citesBy.get(c.ccn).push(c); }
@@ -169,7 +185,7 @@ export function buildOwnershipChanges({ sales, pbj, citations, surveys, releaseH
       return {
         buyer_ccn: s.buyer_ccn,
         state,
-        state_source: releaseHomes.has(s.buyer_ccn) ? 'cms_release_citation_or_survey_rows' : pbjState.has(s.buyer_ccn) ? 'pbj_rows' : 'buyer_enrollment_state',
+        state_source: releaseHomes.has(s.buyer_ccn) ? 'cms_release_provider_information' : pbjState.has(s.buyer_ccn) ? 'pbj_rows' : 'buyer_enrollment_state',
         effective_date: s.effective_date,
         chow_type: s.chow_type_text,
         seller: { organization_name: s.seller_organization_name, doing_business_as: s.seller_doing_business_as_name, enrollment_id: s.seller_enrollment_id, associate_id: s.seller_associate_id, npi: s.seller_npi, ccn: s.seller_ccn },
@@ -178,8 +194,8 @@ export function buildOwnershipChanges({ sales, pbj, citations, surveys, releaseH
         staffing: {
           before: staffingFor(pbjRows, s.buyer_ccn, w.before.quarters),
           after: staffingFor(pbjRows, s.buyer_ccn, w.after.quarters),
-          comparison_before: pooledStaffing(stateQuarterSums, state, w.before.quarters),
-          comparison_after: pooledStaffing(stateQuarterSums, state, w.after.quarters),
+          comparison_before: pooledStaffing(compPbjByState, staffingPoolCache, state, w.before.quarters),
+          comparison_after: pooledStaffing(compPbjByState, staffingPoolCache, state, w.after.quarters),
         },
         inspections: {
           before: inspectionsFor(surveysBy, citesBy, s.buyer_ccn, w.before),

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { readChowRecords, readChowNpis, readCmsText, gradeLane } from '../scripts/build-snf-ownership-changes.mjs';
+import { readChowRecords, readChowNpis, readCmsText, gradeLane, readProviderInfo } from '../scripts/build-snf-ownership-changes.mjs';
 import { chowDate, chowHeaderIndex, CHOW_HEADERS } from '../src/adapters/cmsChowAdapter.js';
 import { laneForStream } from '../src/foundation/laneRegistry.js';
 import { runGate } from '../src/foundation/gate.js';
@@ -113,6 +113,27 @@ test('505185 (sold 2025-06-01): staffing and inspections before and after, with 
   assert.deepEqual(r.staffing, expected.staffing);
   assert.deepEqual(r.inspections, expected.inspections);
   assert.equal(r.staffing.comparison_before.homes, 1);
+  assert.equal(r.inspections.comparison_before.homes, 1);
+});
+
+test('a comparison home whose own staffing window is incomplete is left out and counted, never pooled', async () => {
+  const r = buildOwnershipChanges({ sales: await waSales(), ...beforeAfterInputs() }).rows[0];
+  // 505442 has only 3 of the 4 after-window quarters in the real PBJ rows.
+  assert.equal(r.staffing.comparison_after.status, 'no_comparison_rows');
+  assert.equal(r.staffing.comparison_after.homes_left_out_incomplete, 1);
+  assert.equal(r.staffing.comparison_after.total_nurse_hours_per_resident_day, undefined);
+  assert.equal(r.staffing.comparison_before.homes_left_out_incomplete, 0);
+});
+
+test('the inspection comparison population comes from Provider Information, not from having a citation', async () => {
+  const pi = await readProviderInfo(fx('provider-info-nov2026-rows.csv'));
+  assert.deepEqual(pi.releases, ['2026-11-01']);
+  assert.deepEqual([...pi.homes.entries()], [['345001', 'NC'], ['505185', 'WA'], ['505442', 'WA']]);
+  // 345001 has survey rows but no health citation in the Nov 2026 release; it is still a home.
+  const cites = new Set(beforeAfterInputs().citations.map((c) => c.ccn));
+  assert.equal(cites.has('345001'), false);
+  const r = buildOwnershipChanges({ sales: await waSales(), ...beforeAfterInputs(), releaseHomes: pi.homes }).rows[0];
+  assert.equal(r.state_source, 'cms_release_provider_information');
   assert.equal(r.inspections.comparison_before.homes, 1);
 });
 

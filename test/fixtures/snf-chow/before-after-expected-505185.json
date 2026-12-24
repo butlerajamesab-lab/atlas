@@ -19,18 +19,14 @@
   "comparison_before": {
    "status": "complete",
    "homes": 1,
-   "home_quarters": 4,
+   "homes_left_out_incomplete": 0,
    "resident_days": 71312,
    "total_nurse_hours_per_resident_day": 5.7927,
    "rn_hours_per_resident_day": 0.9977
   },
   "comparison_after": {
-   "status": "complete",
-   "homes": 1,
-   "home_quarters": 3,
-   "resident_days": 52948,
-   "total_nurse_hours_per_resident_day": 6.1444,
-   "rn_hours_per_resident_day": 1.2233
+   "status": "no_comparison_rows",
+   "homes_left_out_incomplete": 1
   }
  },
  "inspections": {
