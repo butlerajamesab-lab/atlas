@@ -2,6 +2,7 @@ import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, sourceUrlFrom, toIsoTimestamp } from './ingestClient.js';
 import { stated } from './notStated.js';
+import { SourceFetchError } from './sourceFetchError.js';
 dotenv.config();
 
 const USDA_FNS_API = 'https://usda-fns-snap-retailer-locator.hub.arcgis.com/api/v3/datasets';
@@ -53,7 +54,7 @@ export function normalizeSnapRetailer(feature, { retrievedAt } = {}) {
   };
 }
 
-export async function fetchSnapRetailers(state = 'WA', limit = 500) {
+export async function fetchSnapRetailers(state = 'WA', limit = 500, { httpGet = axios.get } = {}) {
   const where = `State = '${state}'`;
   const params = {
     where,
@@ -62,8 +63,10 @@ export async function fetchSnapRetailers(state = 'WA', limit = 500) {
     f: 'json',
     returnGeometry: true,
   };
-  const response = await axios.get(SNAP_RETAILER_URL, { params, timeout: 30000 });
-  const features = response.data?.features || [];
+  const response = await httpGet(SNAP_RETAILER_URL, { params, timeout: 30000 });
+  // The service refuses with "200 OK" and the reason in the body.
+  const { error, features } = response.data ?? {};
+  if (error || !Array.isArray(features)) throw new SourceFetchError('usda_snap', error ? `${error.code} ${error.message}` : 'no store list in the answer');
   const retrievedAt = new Date().toISOString();
   return features.map((feature) => normalizeSnapRetailer(feature, { retrievedAt }));
 }

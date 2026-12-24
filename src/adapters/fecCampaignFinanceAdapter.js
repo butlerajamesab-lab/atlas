@@ -340,7 +340,8 @@ export async function fetchFecReceiptsForName(name, {
     const data = await fecGetWithRetry(`${FEC_API_BASE}/schedules/schedule_a/`, params, { httpGet, sleep });
     pages += 1;
     if (count === null) count = data?.pagination?.count ?? null;
-    const results = data?.results || [];
+    if (!Array.isArray(data?.results)) throw new Error(`fec_unexpected_response_shape: ${String(data?.error?.message ?? data?.message ?? 'no results list').slice(0, 200)}`);
+    const results = data.results;
     rows.push(...results);
     last = data?.pagination?.last_indexes || null;
     if (!results.length || !last || (count !== null && rows.length >= count)) {
@@ -404,7 +405,10 @@ export async function ingestFecOrgReceipts({
     held,
   };
   if (dryRun) return { ...summary, dry_run: true, record_ids: [...bySubId.keys()].sort(), queries };
-  if (!signals.length) return { ...combineIngestReceipts([]), status: 'source_empty', ...summary };
+  if (!signals.length) {
+    const answered = queries.length > 0 && !held.length && !summary.names_truncated.length;
+    return { ...combineIngestReceipts([]), status: 'source_empty', ...summary, ...(answered ? { nothing_new: `the FEC answered for ${queries.length} organization names: no receipt in any of those exact names` } : {}) };
+  }
   const result = await post(signals);
   return { ...combineIngestReceipts([result]), ...summary };
 }

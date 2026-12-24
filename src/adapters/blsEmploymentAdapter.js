@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { SourceFetchError } from './sourceFetchError.js';
 dotenv.config();
 
 const BLS_API_BASE = 'https://api.bls.gov/publicAPI/v2/timeseries/data/';
@@ -53,7 +54,7 @@ export function normalizeBlsSeries(seriesId, seriesName, dataPoints) {
   });
 }
 
-export async function fetchBlsData(seriesIds, startYear = '2023', endYear = '2024') {
+export async function fetchBlsData(seriesIds, startYear = '2023', endYear = '2024', { httpPost = axios.post } = {}) {
   const body = {
     seriesid: seriesIds,
     startyear: startYear,
@@ -61,12 +62,17 @@ export async function fetchBlsData(seriesIds, startYear = '2023', endYear = '202
   };
   if (BLS_API_KEY) body.registrationkey = BLS_API_KEY;
 
-  const response = await axios.post(BLS_API_BASE, body, {
+  const response = await httpPost(BLS_API_BASE, body, {
     timeout: 30000,
     headers: { 'Content-Type': 'application/json' },
   });
 
-  return response.data?.Results?.series || [];
+  // BLS refuses with "200 OK", for instance past its daily limit.
+  const { status, message, Results } = response.data ?? {};
+  if (status !== 'REQUEST_SUCCEEDED' || !Array.isArray(Results?.series)) {
+    throw new SourceFetchError('bls', `${status ?? 'no status'}: ${[].concat(message ?? []).join(' ') || 'no series in the answer'}`);
+  }
+  return Results.series;
 }
 
 export async function ingestBlsSignals({ startYear = '2023', endYear = '2024', apiBaseUrl } = {}) {

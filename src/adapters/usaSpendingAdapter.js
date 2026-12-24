@@ -148,13 +148,19 @@ async function usasPost(path, body, { httpPost, sleep, tries = 5 }) {
   throw lastErr;
 }
 
+// An answer without its results list is not an answer of "none".
+function usasResults(data) {
+  if (!Array.isArray(data?.results)) throw new Error(`usaspending_unexpected_response_shape: ${String(data?.detail ?? data?.message ?? 'no results list').slice(0, 200)}`);
+  return data.results;
+}
+
 const defaultHttpPost = async (url, body) => (await axios.post(url, body, { timeout: 90000, headers: { 'Content-Type': 'application/json' } })).data;
 const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Recipients whose name matches the stack name; returns { kept, read, truncated }.
 export async function findUsasRecipients(name, { httpPost = defaultHttpPost, sleep = defaultSleep } = {}) {
   const data = await usasPost('/recipient/', { keyword: name, limit: 100, page: 1 }, { httpPost, sleep });
-  const rows = data?.results || [];
+  const rows = usasResults(data);
   const kept = [];
   for (const r of rows) {
     const basis = fecNameMatchBasis(r.name, name);
@@ -174,7 +180,7 @@ export async function fetchUsasAwardsForUei(uei, { httpPost = defaultHttpPost, s
         fields: USAS_FIELDS, limit: 100, page, sort: 'Award ID', order: 'asc',
       };
       const data = await usasPost('/search/spending_by_award/', body, { httpPost, sleep });
-      for (const row of data?.results || []) out.push({ group, row });
+      for (const row of usasResults(data)) out.push({ group, row });
       if (pauseMs) await sleep(pauseMs);
       if (!data?.page_metadata?.hasNext) break;
       if (page === maxPages) truncated = true;
@@ -275,7 +281,10 @@ export async function ingestUsaSpendingStackAwards({
     held,
   };
   if (dryRun) return { ...summary, dry_run: true, record_ids: [...byGid.keys()].sort() };
-  if (!signals.length) return { ...combineIngestReceipts([]), status: 'source_empty', ...summary };
+  if (!signals.length) {
+    const answered = list.length > 0 && !held.length && !truncated.length;
+    return { ...combineIngestReceipts([]), status: 'source_empty', ...summary, ...(answered ? { nothing_new: `USAspending answered for ${list.length} organization names: no award in any of those exact names` } : {}) };
+  }
   const result = await post(signals);
   return { ...combineIngestReceipts([result]), ...summary };
 }

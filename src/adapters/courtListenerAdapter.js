@@ -400,7 +400,8 @@ export async function runResumableCourtListener({
       if (opinions.length) parts.push(await ingestCourtListenerSignals({ opinions, jurisdiction: region, signalType, apiBaseUrl, postSignals }));
     }
     result = parts.length === 0
-      ? { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0 }
+      // Every page's shape was checked above, so this is the source's answer.
+      ? { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0, nothing_new: `${pages} page(s) answered; no opinion added since ${windowSince} in the courts read` }
       : parts.length === 1 ? parts[0] : combineReceipts(parts);
   } catch (e) {
     await resumeStore.save(streamId, keepPosition());

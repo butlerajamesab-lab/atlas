@@ -50,9 +50,9 @@ function badge(value) {
     ? 'verified'
     : normalized === 'verified_with_findings'
       ? 'verified_with_findings'
-      : normalized.includes('fail') || normalized === 'blocked' || normalized === 'quarantined'
+      : normalized.includes('fail') || normalized === 'error' || normalized === 'unexpectedly_zero' || normalized === 'blocked' || normalized === 'quarantined'
         ? 'failed'
-        : ['degraded','unexpectedly_zero','paused','skipped'].includes(normalized)
+        : ['degraded','paused','skipped'].includes(normalized)
           ? 'degraded'
           : normalized === 'not_active'
             ? 'not_active'
@@ -433,7 +433,7 @@ async function renderOperations() {
       {label:'Scheduler',value:status.scheduler.running ? 'RUNNING' : 'STOPPED',note:`started ${dateTime(status.scheduler.started_at)}`},
       {label:'Compiled Adapters',value:number(adapters.length),note:`${running} running now`},
       {label:'Last-run Failures',value:number(failures),note:'explicit runtime errors'},
-      {label:'Unexpected Zero',value:number(zero),note:'completed without production'},
+      {label:'Unexpected Zero',value:number(zero),note:'stored nothing; counted as failures'},
       {label:'Recent Receipts',value:number(status.recent_receipts.length),note:'latest governed actions'},
     ])}
     <section class="panel"><div class="panel-header"><div><div class="eyebrow">ENGINE ACTIONS</div><h2>Deterministic production controls</h2></div>${badge('operator unlocked')}</div><div class="panel-body detail-actions">

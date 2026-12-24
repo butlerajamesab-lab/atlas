@@ -12,6 +12,7 @@ import { supabase } from '../lib/supabaseClient.js';
 import { countStreamEvents, recordActionReceipt } from './actionReceiptService.js';
 import { projectStreamRuntimeSnapshot } from './streamRuntimeProjectionService.js';
 import { assertCompleteAdapterReceipt } from './adapterReceiptAcceptance.js';
+import { pullOutcome, recordsFromSource } from './pullOutcome.js';
 import { pausedPull } from './pausedPulls.js';
 import { markReplacedRecords } from './replacedRecords.js';
 import { pausedSignalSearch, signalCopyingEnabled, signalSearchPausedResult } from './signalSearchSwitches.js';
@@ -169,7 +170,7 @@ function summarizeAdapterResult(result) {
   return {
     ingested_count: Number(result?.ingested_count ?? result?.events_inserted ?? result?.count ?? 0),
     replayed_count: Number(result?.replayed_count ?? result?.replays_suppressed ?? 0),
-    source_count: Number(result?.source_count ?? result?.records_fetched ?? result?.fetched_count ?? 0),
+    source_count: recordsFromSource(result),
     status: result?.status ?? null,
   };
 }
@@ -270,7 +271,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
     const eventDelta = afterEventCount - beforeEventCount;
     const replacedRecords = await markReplacedRecords(supabase, streamId);
     const summary = summarizeAdapterResult(adapterResult);
-    const outcome = eventDelta > 0 ? 'productive' : summary.replayed_count > 0 ? 'completed_no_change' : 'unexpectedly_zero';
+    const { outcome, nothing_new: nothingNew } = pullOutcome(adapterResult, eventDelta);
     const completedAt = new Date().toISOString();
     const result = {
       status: 'ok', outcome, stream_id: streamId,
@@ -280,6 +281,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
       before_event_count: beforeEventCount,
       after_event_count: afterEventCount,
       event_delta: eventDelta,
+      ...(nothingNew ? { nothing_new: nothingNew } : {}),
       ...(replacedRecords.length ? { replaced_records: replacedRecords } : {}),
       elapsed,
     };
@@ -308,7 +310,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
       error: message.slice(0, 500),
       stream_id: streamId ?? null,
       elapsed: Date.now() - start,
-      outcome: error?.source_hold ? (partialPersisted ? 'partial_held' : 'held') : 'failed',
+      outcome: error?.outcome ?? (error?.source_hold ? (partialPersisted ? 'partial_held' : 'held') : 'failed'),
       source_hold: error?.source_hold ?? null,
     };
     const receipt = await persistRunReceipt({

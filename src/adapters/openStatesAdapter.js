@@ -70,7 +70,7 @@ export async function fetchStatutes(jurisdiction = 'ca', apiKey = OPENSTATES_API
   const pagination = response.data?.pagination;
   if (!Array.isArray(bills) || !pagination
     || !Number.isSafeInteger(pagination.max_page) || !Number.isSafeInteger(pagination.page)
-    || pagination.max_page < pagination.page || pagination.page !== page) {
+    || (pagination.max_page < pagination.page && !(pagination.total_items === 0 && bills.length === 0)) || pagination.page !== page) {
     throw new Error('openstates_unverifiable_pagination_response');
   }
   return {
@@ -115,6 +115,9 @@ export async function ingestOpenStatesSignals({ bills, jurisdiction = 'us_states
       page = res.next;
       if (pauseMs > 0) await sleep(pauseMs);
     }
+  }
+  if (bills === undefined && sourceBills.length === 0) {
+    return { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0, nothing_new: `Open States answered: no ${jurisdiction} bill updated since ${updatedSince}` };
   }
   const signals = sourceBills.map((bill) => normalizeOpenStatesBill(bill, { jurisdiction }));
   return postSignals({

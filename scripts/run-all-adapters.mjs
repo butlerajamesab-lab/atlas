@@ -8,6 +8,7 @@
  */
 import dotenv from 'dotenv';
 import { assertCompleteAdapterReceipt, formatAdapterRunFailure } from '../src/services/adapterReceiptAcceptance.js';
+import { pullOutcome } from '../src/services/pullOutcome.js';
 import { pausedPull } from '../src/services/pausedPulls.js';
 dotenv.config();
 
@@ -108,7 +109,8 @@ for (const adapter of adapters) {
     const elapsed = Date.now() - start;
     const inserted = Number(result?.ingested_count ?? result?.events_inserted ?? 0);
     const replayed = Number(result?.replayed_count ?? result?.replays_suppressed ?? 0);
-    console.log(`  [OK]   ${adapter.name} — observations_inserted=${inserted} replayed=${replayed} (${elapsed}ms)`);
+    const { nothing_new: nothingNew } = pullOutcome(result, inserted);
+    console.log(`  [OK]   ${adapter.name} — observations_inserted=${inserted} replayed=${replayed}${nothingNew ? ` (${nothingNew})` : ''} (${elapsed}ms)`);
     success++;
     results.push({ name: adapter.name, status: 'ok', observations_inserted: inserted, replayed, ms: elapsed });
   } catch (e) {
