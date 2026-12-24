@@ -1,5 +1,9 @@
 // Atlas's use of the shared Lighthouse sign-in gate (login plan step 4).
 // Off unless ATLAS_REQUIRE_LIGHTHOUSE_SIGNIN is exactly "true".
+//
+// Who may open Atlas, Alexander 2026-12-24: "Atlas will be accessible through
+// admin and professional." Lighthouse doesn't grant a professional level yet,
+// so for now the pages open to the accounts in LIGHTHOUSE_ADMIN_USER_IDS.
 import {
   access_token_from_cookies,
   create_lighthouse_signin_gate,
@@ -56,12 +60,20 @@ export function is_atlas_people_surface(method, pathname) {
   return spellings.some((spelling) => is_people_surface_spelling(method, spelling));
 }
 
+export function atlas_signin_required(env = process.env) {
+  return lighthouse_signin_gate_config(ATLAS_SIGNIN_SITE, env).enabled;
+}
+
 export function atlas_signin_middleware(env = process.env, fetch_impl = globalThis.fetch) {
   const config = lighthouse_signin_gate_config(ATLAS_SIGNIN_SITE, env);
+  const admins = lighthouse_admin_user_ids(env);
   const gate = create_lighthouse_signin_gate({
-    config,
+    // On with nobody on the admin list is a setup mistake: refuse and say so.
+    config: { ...config, configured: Boolean(config.configured && admins.size > 0) },
     is_exempt: (method, pathname) => !is_atlas_people_surface(method, pathname),
-    verify: config.enabled ? create_session_verifier(config, fetch_impl) : async () => null
+    verify: config.enabled ? create_session_verifier(config, fetch_impl) : async () => null,
+    is_allowed: (user) => admins.has(user.id),
+    not_allowed_message: 'You are signed in, but Atlas is open only to admin accounts for now.'
   });
   return lighthouse_signin_middleware(gate);
 }

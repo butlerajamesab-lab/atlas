@@ -128,8 +128,10 @@ export function signin_redirect_url(config, request_url) {
  * Returns null when the request may continue, or the response to send:
  * { status, headers, body }. is_exempt(method, pathname) names the routes
  * machines call; each of those keeps its own token or signature check.
+ * is_allowed(user) decides whether a signed-in account may open this site; one
+ * that may not is told so, and is not sent back to the sign-in it already has.
  */
-export function create_lighthouse_signin_gate({ config, is_exempt, verify }) {
+export function create_lighthouse_signin_gate({ config, is_exempt, verify, is_allowed = () => true, not_allowed_message = "This account can't open this site." }) {
   return async function gate(req) {
     if (!config.enabled) return null;
     const pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
@@ -145,9 +147,16 @@ export function create_lighthouse_signin_gate({ config, is_exempt, verify }) {
 
     const token = access_token_from_cookies(req.headers?.cookie, config.cookie_name);
     const user = token ? await verify(token) : null;
-    if (user) return null;
+    if (user && is_allowed(user)) return null;
 
     const accepts_html = String(req.headers?.accept ?? '').includes('text/html');
+    if (user) {
+      return {
+        status: 403,
+        headers: { 'content-type': `${accepts_html ? 'text/plain' : 'application/json'}; charset=utf-8`, 'cache-control': 'no-store' },
+        body: accepts_html ? not_allowed_message : JSON.stringify({ error: 'account_not_allowed' })
+      };
+    }
     if (req.method === 'GET' && accepts_html) {
       return {
         status: 302,

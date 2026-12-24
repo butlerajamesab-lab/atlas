@@ -33,7 +33,32 @@ jobs:
           cat /tmp/atlas-health.json || true
           exit 1
 
+      - name: Read whether the sign-in is on
+        id: signin
+        shell: bash
+        run: |
+          set -euo pipefail
+          required="$(jq -r '.lighthouse_signin_required // false' /tmp/atlas-health.json)"
+          echo "Sign-in required: $required"
+          echo "required=$required" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the pages need a sign-in
+        if: steps.signin.outputs.required == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://atlas.columbiacitycustomllc.com"
+          for path in /ui-api/overview /ui-api/streams /ui-api/signal-derivation /ui-api/legislative-history /ui-api/contracts /atlas-app.js; do
+            code="$(curl -sS -o /dev/null -w '%{http_code}' --connect-timeout 5 --max-time 30 "$base$path" || true)"
+            echo "$path $code"
+            [[ "$code" == "401" ]] || { echo "Expected 401 without a sign-in"; exit 1; }
+          done
+          read -r code location < <(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' -H 'accept: text/html' --connect-timeout 5 --max-time 30 "$base/")
+          echo "/ $code"
+          [[ "$code" == "302" && "$location" == https://lighthouse.columbiacitycustomllc.com/login* ]] || { echo "Expected the Lighthouse sign-in"; exit 1; }
+
       - name: Verify bounded public read models
+        if: steps.signin.outputs.required != 'true'
         shell: bash
         run: |
           set -euo pipefail
