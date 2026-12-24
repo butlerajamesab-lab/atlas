@@ -196,6 +196,9 @@ export async function pullLobbyingFilings({
       filingsFetched += data.results.length;
       pagesPosted += 1;
       log(`[lda] page ${page}: ${data.results.length} filings, new=${result.ingested_count ?? 0} already held=${result.replayed_count ?? 0} failed=${result.records_failed ?? 0}`);
+      // Newer pages must not be stored past a gap: the next run starts from
+      // the newest filing held and would never come back for what failed.
+      if (result.records_failed > 0 || result.partial_completion) break;
     }
     if (!data.next || !data.results.length) { exhausted = true; break; }
     page += 1;

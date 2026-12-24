@@ -44,6 +44,16 @@ test('a run that stops before the last page is not reported as complete', async 
   assert.throws(() => assertCompleteAdapterReceipt(receipt), /source_window_incomplete=true/);
 });
 
+test('a page Atlas stored only in part stops the run there', async () => {
+  const { receipt, requests } = await run({
+    pages: PAGES,
+    post: async () => ({ ingested_count: 0, records_failed: 1, partial_completion: true }),
+  });
+  assert.deepEqual(requests.map(({ page }) => page), [1]);
+  assert.equal(receipt.next_page, 1);
+  assert.throws(() => assertCompleteAdapterReceipt(receipt), /records_failed=1/);
+});
+
 test('money: income and own expenses are told apart, and blank is not zero', () => {
   assert.deepEqual([paidByClient.payload.amount, paidByClient.payload.amount_basis], [36000, 'income']);
   assert.deepEqual([ownExpenses.payload.amount, ownExpenses.payload.amount_basis], [40000, 'expenses']);
