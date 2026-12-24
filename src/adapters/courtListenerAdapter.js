@@ -206,6 +206,10 @@ export async function runIngestCourtListener(_supabase = null, token = COURTLIST
     nextUrl = next;
     if (pauseMs > 0) await sleep(pauseMs);
   }
+  // Every page's shape was checked above, so this is the source's answer.
+  if (all.length === 0) {
+    return { accepted: true, status: 'source_empty', ingested_count: 0, records_seen: 0, nothing_new: `CourtListener answered: no opinion added since ${since} in the courts read` };
+  }
   // Forward the caller's options: a custom Atlas endpoint or signal type
   // must survive the live-fetch path (Codex P2 on PR #122).
   return ingestCourtListenerSignals({ opinions: all, jurisdiction, signalType, apiBaseUrl, postSignals });

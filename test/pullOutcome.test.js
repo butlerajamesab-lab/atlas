@@ -42,7 +42,7 @@ const { ingestFecOrgReceipts } = await import('../src/adapters/fecCampaignFinanc
 const { ingestRegulationsDocketComments, fetchRegsComment } = await import('../src/adapters/regulationsGovAdapter.js');
 const { ingestUsaSpendingStackAwards, findUsasRecipients } = await import('../src/adapters/usaSpendingAdapter.js');
 const { ingestOpenStatesSignals } = await import('../src/adapters/openStatesAdapter.js');
-const { runCourtListenerInBatches } = await import('../src/adapters/courtListenerAdapter.js');
+const { runCourtListenerInBatches, runIngestCourtListener } = await import('../src/adapters/courtListenerAdapter.js');
 
 // Every source answers "200 OK" with this body. The waits between a pull's own
 // retries are skipped.
@@ -113,6 +113,12 @@ test('courts: every court answered and nothing was added, so nothing new is a su
   const resumeStore = { load: async () => row, save: async (_id, next) => { row = next; } };
   const receipt = await runCourtListenerInBatches({ resumeStore, now: NOW, pauseMs: 0, postSignals: mustNotPost, fetchPage: async () => ({ results: [], next: null }) });
   isNothingNew(receipt, /5 page\(s\) answered; no opinion added since/);
+});
+
+test('courts, run by hand: an answered empty window is a success; an answer without its list is an error', async () => {
+  const run = (page) => runIngestCourtListener({}, 'test-only', 'us_federal', async () => page, mustNotPost, { now: NOW, pauseMs: 0 });
+  isNothingNew(await run({ results: [], next: null }), /no opinion added since 2026-12-21/);
+  await assert.rejects(run({}), /courtlistener_unverifiable_pagination_response/);
 });
 
 test('state bills: a verified empty window is a success, also when the source counts zero pages', async () => {
