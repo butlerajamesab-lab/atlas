@@ -6,8 +6,9 @@
 // node --max-old-space-size=8192 scripts/build-snf-ownership-changes.mjs \
 //   --chow SNF_CHOW_2026.09.29.csv --npis SNF_CHOW_NPIs_2026.09.29.csv --release 2026-09-29 \
 //   --snf-enrollments SNF_Enrollments_2026.11.12.csv --snf-owners SNF_All_Owners_2026.11.12.csv \
+//   --chow-owners SNF_CHOW_Owners_2026.09.29.csv --provider-info NH_ProviderInfo_Nov2026.csv \
 //   --pbj-dir DIR_OF_PBJ_LANE_QUARTER_CSVS --health NH_HealthCitations_Nov2026.csv \
-//   --survey-dates NH_SurveyDates_Nov2026.csv --key docs/keys/owner-changes/SNF_OWNERSHIP_CHANGES_KEY_v0.2.json \
+//   --survey-dates NH_SurveyDates_Nov2026.csv --key docs/keys/owner-changes/SNF_OWNERSHIP_CHANGES_KEY_v0.4.json \
 //   --as-of 2026-12-24 --out-dir OUT
 //
 // The PBJ quarter CSVs are the output of Atlas's existing PBJ lane
@@ -169,15 +170,16 @@ export async function readProviderInfo(path) {
   const ccnI = head.indexOf('CMS Certification Number (CCN)');
   const stI = head.indexOf('State');
   const relI = head.indexOf('Processing Date');
-  if (ccnI < 0 || stI < 0 || relI < 0) throw new Error('cms_provider_info_header_mismatch');
-  const homes = new Map(); const releases = new Set();
+  const zipI = head.indexOf('ZIP Code');
+  if (ccnI < 0 || stI < 0 || relI < 0 || zipI < 0) throw new Error('cms_provider_info_header_mismatch');
+  const homes = new Map(); const releases = new Set(); const zips = new Map();
   for (const r of rows.slice(1)) {
     if (r.length === 1 && r[0] === '') continue;
     const ccn = r[ccnI].trim();
     if (homes.has(ccn)) throw new Error(`cms_provider_info_duplicate_ccn ${ccn}`);
-    homes.set(ccn, r[stI].trim()); releases.add(r[relI].trim());
+    homes.set(ccn, r[stI].trim()); releases.add(r[relI].trim()); zips.set(ccn, (r[zipI] || '').trim().slice(0, 5));
   }
-  return { homes: new Map([...homes.entries()].sort(([x], [y]) => x.localeCompare(y))), releases: [...releases].sort(), sha256: digest };
+  return { homes: new Map([...homes.entries()].sort(([x], [y]) => x.localeCompare(y))), zips, releases: [...releases].sort(), sha256: digest };
 }
 
 export async function main(argv) {
@@ -194,6 +196,7 @@ export async function main(argv) {
   const admitted = gate.admitted.map((x) => byRef.get(String(x.ref.offset)));
 
   const extra = {};
+  const enrollmentZipByCcn = new Map();
   const inputs = { chow: { file: basename(a.chow), sha256: chow.sha256, encoding: chow.encoding }, chow_npis: { file: basename(a.npis), sha256: npis.sha256 } };
   if (a['snf-enrollments']) {
     const enr = await readRows(a['snf-enrollments']);
@@ -203,6 +206,8 @@ export async function main(argv) {
     extra.join_buyer_enrollment_in_snf_enrollments = admitted.filter((p) => ids.has(p.buyer_enrollment_id)).length;
     extra.join_seller_enrollment_in_snf_enrollments = admitted.filter((p) => ids.has(p.seller_enrollment_id)).length;
     inputs.snf_enrollments = { file: basename(a['snf-enrollments']), sha256: enr.sha256 };
+    const zipI = enr.header.indexOf('ZIP CODE');
+    for (const r of enr.rows) if (r[ccnI] && zipI >= 0) enrollmentZipByCcn.set(r[ccnI], (r[zipI] || '').slice(0, 5));
   }
   if (a['snf-owners']) {
     const own = await readKeyed(a['snf-owners'], 'ENROLLMENT ID');
@@ -233,7 +238,34 @@ export async function main(argv) {
   if (pi.releases.length !== 1 || pi.releases[0] !== [...releases][0]) throw new Error(`provider information release ${pi.releases.join(',')} is not the citations release ${[...releases][0]}`);
   const releaseHomes = pi.homes;
 
-  const view = buildOwnershipChanges({ sales: admitted, pbj: pbj.rows, citations, surveys: sv.surveys, releaseHomes });
+  if (!a['chow-owners']) throw new Error('--chow-owners (SNF_CHOW_Owners file, same release as the change-of-ownership file) is required for the owner-on-both-sides label');
+  const co = await readRows(a['chow-owners']);
+  const coI = (h) => { const i = co.header.indexOf(h); if (i < 0) throw new Error(`cms_chow_owners_header_mismatch ${h}`); return i; };
+  // CMS's own role codes: 34 = 5% or greater direct ownership interest, 35 = 5% or greater
+  // indirect. The percentage column is blank on many rows, so it is not used.
+  const eI = coI('ENROLLMENT ID'); const oI = coI('ASSOCIATE ID - OWNER'); const rI = coI('ROLE CODE - OWNER');
+  const owners5 = new Map();
+  for (const r of co.rows) {
+    if (!(r[rI] === '34' || r[rI] === '35') || !r[oI]) continue;
+    if (!owners5.has(r[eI])) owners5.set(r[eI], new Set());
+    owners5.get(r[eI]).add(r[oI]);
+  }
+  const labels = new Map();
+  for (const p of admitted) {
+    const b = owners5.get(p.buyer_enrollment_id) ?? new Set(); const sl = owners5.get(p.seller_enrollment_id) ?? new Set();
+    labels.set(`${p.buyer_enrollment_id}|${p.seller_enrollment_id}`, { owner_ids_on_both_sides: [...b].filter((x) => sl.has(x)).sort() });
+  }
+  inputs.chow_owners = { file: basename(a['chow-owners']), sha256: co.sha256 };
+  // ZIP check for CCNs joined by their first six characters: the enrollment file's ZIP for the
+  // as-written CCN against Provider Information's ZIP for the six-character home.
+  const zipChecks = new Map();
+  for (const p of admitted) {
+    const c = p.buyer_ccn;
+    if (c.length <= 6) continue;
+    const ez = enrollmentZipByCcn.get(c); const pz = pi.zips.get(c.slice(0, 6));
+    zipChecks.set(c, !ez || !pz ? 'no_zip_to_compare' : ez === pz ? 'same_zip' : 'zip_differs');
+  }
+  const view = buildOwnershipChanges({ sales: admitted, pbj: pbj.rows, citations, surveys: sv.surveys, releaseHomes, labels, zipChecks });
   inputs.health_citations = { file: basename(a.health), sha256: readCmsText(a.health).sha256, release: [...releases][0] };
   inputs.survey_dates = { file: basename(a['survey-dates']), sha256: sv.sha256 };
   inputs.provider_information = { file: basename(a['provider-info']), sha256: pi.sha256, release: pi.releases[0], homes: pi.homes.size };

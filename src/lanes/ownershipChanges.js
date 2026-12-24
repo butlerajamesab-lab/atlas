@@ -18,7 +18,7 @@
 
 import crypto from 'node:crypto';
 
-export const OWNERSHIP_CHANGES_ENGINE = Object.freeze({ id: 'atlas.lanes.ownership_changes', version: '0.3.0' });
+export const OWNERSHIP_CHANGES_ENGINE = Object.freeze({ id: 'atlas.lanes.ownership_changes', version: '0.4.0' });
 
 export const HARM_OR_WORSE = new Set(['G', 'H', 'I', 'J', 'K', 'L']);
 export const MIN_SUMMED_DAYS = 300;
@@ -116,8 +116,9 @@ function inspectionCovered(window) {
   return window.first_day >= INSPECTION_COVERAGE.first_day && window.last_day <= INSPECTION_COVERAGE.last_day;
 }
 
-function inspectionsFor(surveysBy, citesBy, ccn, window) {
+function inspectionsFor(surveysBy, citesBy, ccn, window, releaseHomes) {
   if (!inspectionCovered(window)) return { status: 'not_covered_by_this_release' };
+  if (releaseHomes && !releaseHomes.has(ccn)) return { status: 'home_not_in_this_release' };
   const inW = (d) => d >= window.first_day && d <= window.last_day;
   const surveys = (surveysBy.get(ccn) ?? []).filter((s) => inW(s.survey_date) && s.type.startsWith('Health'));
   const cites = (citesBy.get(ccn) ?? []).filter((c) => inW(c.survey_date));
@@ -145,9 +146,35 @@ function pooledInspections(compHomesByState, surveysBy, citesBy, state, window) 
 // citations: [{ ccn, state, survey_date, scope_severity_code }] from one CMS release.
 // surveys: [{ ccn, survey_date, type }] from the same release's Inspection Dates file.
 // releaseHomes: Map ccn -> state for every home in that release's Provider Information file\n// (comparison set for inspections; membership never depends on having a citation).
-export function buildOwnershipChanges({ sales, pbj, citations, surveys, releaseHomes }) {
+// The change-of-ownership file writes some CCNs with 7 or 9 characters (a letter suffix);
+// PBJ, surveys, citations and Provider Information write the same home with its first six.
+// A CCN is joined as written when the release knows it, else by its first six characters
+// when the release knows those, else it is marked not found. The rule used is on every row.
+export function joinCcn(ccn, knownCcns) {
+  if (!ccn) return { ccn: '', rule: 'blank' };
+  if (knownCcns.has(ccn)) return { ccn, rule: 'as_written' };
+  if (ccn.length > 6 && knownCcns.has(ccn.slice(0, 6))) return { ccn: ccn.slice(0, 6), rule: 'first_six_characters' };
+  return { ccn, rule: 'not_found_in_these_files' };
+}
+
+// labels (optional): Map buyer_enrollment_id|seller_enrollment_id -> { owner_ids_on_both_sides: [...] }
+// zipChecks (optional): Map as-written longer CCN -> 'same_zip' | 'zip_differs' | 'no_zip_to_compare'
+export function buildOwnershipChanges({ sales, pbj, citations, surveys, releaseHomes, labels = new Map(), zipChecks = new Map() }) {
+  const knownCcns = new Set([...releaseHomes.keys(), ...pbj.map((r) => r.ccn), ...surveys.map((x) => x.ccn), ...citations.map((c) => c.ccn)]);
   const soldCcns = new Set();
-  for (const s of sales) { soldCcns.add(s.buyer_ccn); if (s.seller_ccn) soldCcns.add(s.seller_ccn); }
+  for (const s of sales) {
+    for (const c of [s.buyer_ccn, s.seller_ccn]) {
+      if (!c) continue;
+      soldCcns.add(c); soldCcns.add(joinCcn(c, knownCcns).ccn);
+    }
+  }
+  // Every change-of-ownership row per joined home, for the second-change-in-span label.
+  const changesByHome = new Map();
+  for (const s of sales) {
+    const j = joinCcn(s.buyer_ccn, knownCcns).ccn;
+    if (!changesByHome.has(j)) changesByHome.set(j, []);
+    changesByHome.get(j).push(s.effective_date);
+  }
 
   const pbjRows = new Map();
   const pbjState = new Map();
@@ -181,29 +208,44 @@ export function buildOwnershipChanges({ sales, pbj, citations, surveys, releaseH
     .sort((a, b) => a.buyer_ccn.localeCompare(b.buyer_ccn) || a.effective_date.localeCompare(b.effective_date) || a.buyer_enrollment_id.localeCompare(b.buyer_enrollment_id))
     .map((s) => {
       const w = saleWindows(s.effective_date);
-      const state = releaseHomes.get(s.buyer_ccn) || pbjState.get(s.buyer_ccn) || s.buyer_enrollment_state;
+      const j = joinCcn(s.buyer_ccn, knownCcns);
+      const home = j.ccn;
+      const state = releaseHomes.get(home) || pbjState.get(home) || s.buyer_enrollment_state;
+      // Inspections are shown only when the release covers BOTH windows (key: sale quarters 2025 Q1-Q3).
+      const bothCovered = inspectionCovered(w.before) && inspectionCovered(w.after);
+      const insp = (win) => (bothCovered ? inspectionsFor(surveysBy, citesBy, home, win, releaseHomes) : { status: 'not_covered_by_this_release' });
+      const spanStart = w.before.first_day; const spanEnd = w.after.last_day;
+      const otherChanges = (changesByHome.get(home) ?? []).filter((d) => d !== s.effective_date && d >= spanStart && d <= spanEnd).sort();
+      const owners = labels.get(`${s.buyer_enrollment_id}|${s.seller_enrollment_id}`)?.owner_ids_on_both_sides ?? [];
       return {
         buyer_ccn: s.buyer_ccn,
+        joined_ccn: home,
+        ccn_join: j.rule,
+        ...(j.rule === 'first_six_characters' ? { longer_ccn_zip_check: zipChecks.get(s.buyer_ccn) ?? 'not_checked' } : {}),
         state,
-        state_source: releaseHomes.has(s.buyer_ccn) ? 'cms_release_provider_information' : pbjState.has(s.buyer_ccn) ? 'pbj_rows' : 'buyer_enrollment_state',
+        state_source: releaseHomes.has(home) ? 'cms_release_provider_information' : pbjState.has(home) ? 'pbj_rows' : 'buyer_enrollment_state',
         effective_date: s.effective_date,
         chow_type: s.chow_type_text,
         seller: { organization_name: s.seller_organization_name, doing_business_as: s.seller_doing_business_as_name, enrollment_id: s.seller_enrollment_id, associate_id: s.seller_associate_id, npi: s.seller_npi, ccn: s.seller_ccn },
         buyer: { organization_name: s.buyer_organization_name, doing_business_as: s.buyer_doing_business_as_name, enrollment_id: s.buyer_enrollment_id, associate_id: s.buyer_associate_id, npi: s.buyer_npi, ccn: s.buyer_ccn },
+        labels: {
+          other_ownership_changes_in_span_this_file: otherChanges,
+          owner_ids_on_both_sides_5pct_or_more: owners,
+        },
         windows: w,
         staffing: {
-          before: staffingFor(pbjRows, s.buyer_ccn, w.before.quarters),
-          after: staffingFor(pbjRows, s.buyer_ccn, w.after.quarters),
+          before: staffingFor(pbjRows, home, w.before.quarters),
+          after: staffingFor(pbjRows, home, w.after.quarters),
           comparison_before: pooledStaffing(compPbjByState, staffingPoolCache, state, w.before.quarters),
           comparison_after: pooledStaffing(compPbjByState, staffingPoolCache, state, w.after.quarters),
         },
         inspections: {
-          before: inspectionsFor(surveysBy, citesBy, s.buyer_ccn, w.before),
-          after: inspectionsFor(surveysBy, citesBy, s.buyer_ccn, w.after),
-          comparison_before: pooledInspections(compHomesByState, surveysBy, citesBy, state, w.before),
-          comparison_after: pooledInspections(compHomesByState, surveysBy, citesBy, state, w.after),
+          before: insp(w.before),
+          after: insp(w.after),
+          comparison_before: bothCovered ? pooledInspections(compHomesByState, surveysBy, citesBy, state, w.before) : { status: 'not_covered_by_this_release' },
+          comparison_after: bothCovered ? pooledInspections(compHomesByState, surveysBy, citesBy, state, w.after) : { status: 'not_covered_by_this_release' },
         },
-        not_proven: 'what changed after the sale, not that the sale caused it; inspection counts depend on when surveys happened; PBJ hours are what homes submitted',
+        not_proven: 'what changed after the change of ownership, not that it caused anything; a listed change of ownership may not move day-to-day control (see labels); inspection counts depend on when surveys happened; PBJ hours are what homes submitted',
       };
     });
 
@@ -215,6 +257,10 @@ export function buildOwnershipChanges({ sales, pbj, citations, surveys, releaseH
     staffing_after_status: tally((r) => r.staffing.after.status),
     inspections_both_windows_covered: rows.filter((r) => r.inspections.before.status === 'covered' && r.inspections.after.status === 'covered').length,
     comparison_homes_never_in_chow_file: [...compHomesByState.values()].reduce((n, l) => n + l.length, 0),
+    ccn_join: tally((r) => r.ccn_join),
+    inspections_home_not_in_release: rows.filter((r) => r.inspections.before.status === 'home_not_in_this_release').length,
+    with_other_change_in_span_this_file: rows.filter((r) => r.labels.other_ownership_changes_in_span_this_file.length > 0).length,
+    with_owner_id_on_both_sides: rows.filter((r) => r.labels.owner_ids_on_both_sides_5pct_or_more.length > 0).length,
   };
   const rowsHash = sha256(rows);
   return { engine: OWNERSHIP_CHANGES_ENGINE, summary, rows, rows_hash: rowsHash };

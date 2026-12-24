@@ -6,7 +6,7 @@ import { readChowRecords, readChowNpis, readCmsText, gradeLane, readProviderInfo
 import { chowDate, chowHeaderIndex, CHOW_HEADERS } from '../src/adapters/cmsChowAdapter.js';
 import { laneForStream } from '../src/foundation/laneRegistry.js';
 import { runGate } from '../src/foundation/gate.js';
-import { buildOwnershipChanges, saleWindows, quarterOf, shiftQuarter } from '../src/lanes/ownershipChanges.js';
+import { buildOwnershipChanges, saleWindows, quarterOf, shiftQuarter, joinCcn } from '../src/lanes/ownershipChanges.js';
 
 // Real rows cut from CMS files (no invented text):
 //   SNF_CHOW_2026.09.29.csv (sha256 8214fe65...): both rows holding a
@@ -161,4 +161,66 @@ test('same inputs give byte-identical output; no score, rank or causal wording',
   const b = JSON.stringify(buildOwnershipChanges({ sales: await waSales(), ...beforeAfterInputs() }));
   assert.equal(a, b);
   assert.doesNotMatch(a, /score|rank|confidence|priority|worst|caused by|due to|because of/i);
+});
+
+async function moreSales() {
+  const { records } = await readChowRecords(fx('chow-2026.09.29-more-rows.csv'), { release: '2026-09-29' });
+  return records.map((r) => r.payload);
+}
+function longerInputs() {
+  const j = JSON.parse(readFileSync(fx('longer-ccn-inputs.json'), 'utf8'));
+  return { ...j, releaseHomes: new Map(j.releaseHomes) };
+}
+
+test('a longer CCN in the change-of-ownership file joins by its first six characters, and the rule is on the row', async () => {
+  assert.deepEqual(joinCcn('505417B', new Set(['505417'])), { ccn: '505417', rule: 'first_six_characters' });
+  assert.deepEqual(joinCcn('505185', new Set(['505185'])), { ccn: '505185', rule: 'as_written' });
+  assert.deepEqual(joinCcn('155857', new Set(['505417'])), { ccn: '155857', rule: 'not_found_in_these_files' });
+  const sale = (await moreSales()).filter((p) => p.buyer_ccn === '505417B');
+  const r = buildOwnershipChanges({ sales: sale, ...longerInputs(), zipChecks: new Map([['505417B', 'same_zip']]) }).rows[0];
+  assert.equal(r.buyer_ccn, '505417B');
+  assert.equal(r.joined_ccn, '505417');
+  assert.equal(r.ccn_join, 'first_six_characters');
+  assert.equal(r.longer_ccn_zip_check, 'same_zip');
+  assert.equal(r.state, 'WA');
+  // Sold 2024-10-01: staffing 2023Q4-2024Q3 and 2025Q1-2025Q4 from 505417's real PBJ rows.
+  assert.equal(r.staffing.before.status, 'complete');
+  assert.equal(r.staffing.after.status, 'complete');
+});
+
+test('the six-character home of a longer CCN is never in the unsold comparison', async () => {
+  const sale = (await moreSales()).filter((p) => p.buyer_ccn === '505417B');
+  const r = buildOwnershipChanges({ sales: sale, ...longerInputs() }).rows[0];
+  assert.equal(r.staffing.comparison_before.status, 'no_comparison_rows');
+  assert.equal(r.staffing.comparison_before.homes_left_out_incomplete, 0);
+});
+
+test('a home the release does not hold says so; it is never shown as covered with zeros', async () => {
+  const sale = (await moreSales()).filter((p) => p.buyer_ccn === '155857');
+  assert.equal(sale[0].effective_date, '2025-04-01');
+  const r = buildOwnershipChanges({ sales: sale, ...longerInputs() }).rows[0];
+  assert.equal(r.ccn_join, 'not_found_in_these_files');
+  assert.equal(r.inspections.before.status, 'home_not_in_this_release');
+  assert.equal(r.inspections.after.status, 'home_not_in_this_release');
+  assert.equal(r.inspections.before.health_citations, undefined);
+});
+
+test('inspections are shown only when both windows are covered; never one side alone', async () => {
+  const all = [...(await lane()).records.map((x) => x.payload), ...(await moreSales())];
+  const v = buildOwnershipChanges({ sales: all, ...beforeAfterInputs() });
+  for (const r of v.rows) {
+    const b = r.inspections.before.status === 'not_covered_by_this_release';
+    const a = r.inspections.after.status === 'not_covered_by_this_release';
+    assert.equal(b, a, `${r.buyer_ccn} ${r.effective_date}`);
+  }
+  const r = v.rows.find((x) => x.buyer_ccn === '505417B');
+  assert.equal(r.inspections.after.status, 'not_covered_by_this_release');
+});
+
+test('labels: owner IDs on both sides and other changes in the span are carried, not judged', async () => {
+  const sales = await waSales();
+  const key = `${sales[0].buyer_enrollment_id}|${sales[0].seller_enrollment_id}`;
+  const r = buildOwnershipChanges({ sales, ...beforeAfterInputs(), labels: new Map([[key, { owner_ids_on_both_sides: ['0000000000'] }]]) }).rows[0];
+  assert.deepEqual(r.labels.owner_ids_on_both_sides_5pct_or_more, ['0000000000']);
+  assert.deepEqual(r.labels.other_ownership_changes_in_span_this_file, []);
 });
