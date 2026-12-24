@@ -81,3 +81,21 @@ test('SQL writes every disclosure once after the links, verifies them, and the u
   const noDisclosures = buildSql({ run, links });
   assert.doesNotMatch(noDisclosures.verify + noDisclosures.rollback + noDisclosures.parts.join(''), /enrollment_disclosure/);
 });
+
+test('disclosure-only SQL for a stored run adds records without touching the run or its links', async () => {
+  const { disclosureOnlySql, scopedEnrollmentIds } = await import('../scripts/write-enrollment-disclosure-sql.mjs');
+  const { records } = await read();
+  const runHash = 'c'.repeat(64);
+  const sql = disclosureOnlySql(runHash, records);
+  const all = sql.parts.join('\n');
+  for (const r of records) assert.equal(all.split(`('${r.record_hash}', '${runHash}', `).length - 1, 1);
+  assert.doesNotMatch(all + sql.rollback, /company_stack_link\b|insert into atlas\.company_stack_run|delete from atlas\.company_stack_run/);
+  assert.match(all, /run c{64} is not stored/);
+  assert.match(sql.verify, new RegExp(`disclosures_present ${records.length}, disclosures_missing 0`));
+  assert.match(sql.rollback, /delete from atlas\.company_stack_enrollment_disclosure where first_run_hash = 'c{64}'\n  and record_hash in \(/);
+  const ids = scopedEnrollmentIds([
+    JSON.stringify({ link_type: 'facility_enrollment', to: 'cms_enrollment:O2' }),
+    JSON.stringify({ link_type: 'disclosed_party', to: 'cms_associate:1' }),
+    JSON.stringify({ link_type: 'facility_enrollment', to: 'cms_enrollment:O1' }), ''].join('\n'));
+  assert.deepEqual(ids, ['O1', 'O2']);
+});

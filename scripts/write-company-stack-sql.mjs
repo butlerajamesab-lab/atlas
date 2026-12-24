@@ -92,7 +92,7 @@ function linkRow(link, runHash) {
   ].join(', ')})`;
 }
 
-function disclosureRow(record, runHash) {
+export function disclosureRow(record, runHash) {
   return `(${[
     sqlText(record.record_hash), sqlText(runHash), sqlText(record.enrollment_id), sqlText(record.ccn),
     sqlText(record.organization_associate_id), sqlText(record.disclosure),
@@ -102,7 +102,7 @@ function disclosureRow(record, runHash) {
   ].join(', ')})`;
 }
 
-function chunkRows(rows) {
+export function chunkRows(rows) {
   const parts = [];
   let current = [];
   let size = 0;
