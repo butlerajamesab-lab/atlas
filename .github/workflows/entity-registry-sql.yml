@@ -1,0 +1,35 @@
+name: Organization list SQL
+on:
+  pull_request:
+    paths:
+      - 'src/schema/20261224_entity_registry_trigger_off.sql'
+      - 'src/schema/rollback/20261224_entity_registry_trigger_off_rollback.sql'
+      - 'src/schema/record/2026-06-search-order-change.sql'
+      - 'scripts/verify-entity-registry-trigger.mjs'
+      - '.github/workflows/entity-registry-sql.yml'
+permissions:
+  contents: read
+jobs:
+  organization-list-writable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - name: Add an organization on an empty test database
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:55432/postgres
+        run: node scripts/verify-entity-registry-trigger.mjs
