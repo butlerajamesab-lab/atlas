@@ -12,6 +12,8 @@ Never writes to any database. No score, confidence, rank or weight field.
 import csv, hashlib, io, json, os, re, sys, zipfile, collections, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from jeopardy_wording import CONDITION, DEFINITION as JEOPARDY, KIND as JEOPARDY_KIND, READ as JEOPARDY_READ, SECTION as JEOPARDY_SECTION, jeopardy_wording
 ROOT = os.path.dirname(HERE)
 CMS_DIR, OUT = sys.argv[1], sys.argv[2]
 STATE = os.environ.get('BUNDLE_STATE', 'WA')   # national: one builder for every state; WA-only sources are guarded by WA_ONLY
@@ -802,7 +804,7 @@ LABELS = {
  'atlas.inversion.standard_survey_overdue': ('documented_contradiction', 'candidate', 'CMS lists one date per survey, not its last day; the 15-month clock runs from the last day'),
  'atlas.inversion.standard_survey_gap_over_15_months': ('documented_contradiction', 'candidate', 'same date-precision limit as above'),
  'atlas.inversion.state_average_interval_over_12_months': ('documented_anomaly', 'candidate', 'Atlas proxy, not the 488.308(d) fiscal-year computation; internal lead only'),
- 'atlas.inversion.immediate_jeopardy_still_certified': ('accountability_gap', 'candidate', 'public files do not show whether a temporary manager was appointed'),
+ JEOPARDY: (JEOPARDY_KIND, 'candidate', ''),   # caveat, sentence and limits come from jeopardy_wording, by state
  'atlas.inversion.top_rating_with_immediate_jeopardy': ('documented_anomaly', 'found', ''),
  'atlas.inversion.high_performing_icon_with_harm': ('documented_anomaly', 'found', ''),
  'atlas.inversion.harm_without_penalty_in_window': ('documented_anomaly', 'found', 'law does not require a fine for every harm citation'),
@@ -880,11 +882,12 @@ def bind(def_id, it):
     flags.append('definition_without_binding'); return []
 
 findings, not_raised = [], []
-def add_finding(def_id, ver, domains, law_qids, rec_ids, count, unit, statement, unproven):
+def add_finding(def_id, ver, domains, law_qids, rec_ids, count, unit, statement, unproven, caveat_for_state=None):
     kind, status, caveat = LABELS[def_id]
     if not WA_ONLY and not count and not rec_ids:
         not_raised.append(def_id); return   # nothing in this state's records meets the definition: listed, not shown as a zero finding
     not_shown = [u for u in unproven if u] + ([caveat] if caveat else [])
+    caveat = caveat_for_state or caveat
     findings.append({'finding_id': sha_s(def_id + '|' + ver + '|' + STATE), 'definition_id': def_id, 'definition_version': ver,
                      'status': status, 'kinds': [kind], 'label_rule': {'kind': KIND_RULE[kind], 'status': STATUS_RULE[status] + ((': ' + caveat) if status == 'candidate' and caveat else '')}, 'domains': sorted(set(domains)), 'layer': 'L3',
                      'statement': statement, 'law_quote_ids': sorted(q for q in law_qids if q),
@@ -913,6 +916,14 @@ for f in inv['findings']:
                 flags.append('upstream_count_unit_mismatch:' + f['definition_id'].split('.')[-1])
             extra = f" ({len(items)} instances at {homes_n} homes; an instance is one {(f.get('item_unit') or 'item').replace('_', ' ').rstrip('s')}; some homes appear more than once)"
             n = homes_n
+    if f['definition_id'] == JEOPARDY:
+        # 488.410(a)(4) holds the condition: termination only if the jeopardy has not been removed. The pinned report quotes (a) alone.
+        _hids = {r['record_id'] for r in health}
+        jw = jeopardy_wording(STATE, n, [r for r in rec_ids if r in _hids])
+        if STATE in JEOPARDY_READ and not jw['checked']: flags.append('jeopardy_removal_dates_read_for_other_citations')
+        add_finding(JEOPARDY, f['definition_version'], [DOMAIN[d] for d in f['domains']], sorted({*filter(None, qids), *filter(None, [add_quote(JEOPARDY_SECTION, CONDITION)])}),
+                    rec_ids, n, unit, jw['statement'], jw['not_shown'], jw['caveat'])
+        continue
     label = f['label'].rstrip('.')
     add_finding(f['definition_id'], f['definition_version'], [DOMAIN[d] for d in f['domains']], qids, rec_ids,
                 n, unit, f'In {STATE}, {n} {unit[:-1] if n == 1 else unit}: {label if label.split()[0] in ("Atlas", "CMS") else label[0].lower() + label[1:]}{extra}.', f.get('unproven', []))
@@ -929,8 +940,6 @@ for f in findings:
                          f'{len(_inw)} of them have a G-to-L citation dated on or after {pen_start}, the earliest penalty date in the file (the file covers a rolling three-year window); '
                          f'the other {len(_nop) - len(_inw)} have G-to-L citations only before that date, where no penalty could be on file.')
         f['not_shown'].append(f'state fines: {STATE_NAME}\'s own civil fines are not in the federal penalty file')
-    if f['definition_id'].endswith('immediate_jeopardy_still_certified'):
-        f['not_shown'].append('a termination imposed and later lifted would not show: the provider file gives certification as of the Nov 2026 release only')
     if f['definition_id'].endswith('standard_survey_overdue'):
         f['not_shown'].append('as of the Nov 2026 release: a survey done after the release date is not in these files')
 # two first counts, from the health file alone (law text for F600/F609 not yet read)
@@ -1321,7 +1330,7 @@ totals = [
  total('T42', 'Homes in the MDS stream / homes in the claims stream', [len({r['entity_id'] for r in qm_mds}), len({r['entity_id'] for r in qm_clm})], 'homes (CCN)', 'distinct CCN', 'NH_QualityMsr_MDS_Nov2026.csv'),
  total('T43', 'Distinct measure codes: MDS / claims', [len({r['fields']['Measure Code'] for r in qm_mds}), len({r['fields']['Measure Code'] for r in qm_clm})], 'measure codes', 'distinct Measure Code', 'NH_QualityMsr_MDS_Nov2026.csv'),
  total('T44', 'Cross-vector rows (one per home) / homes with: health citations, PBJ staffing, a declared owner organisation, a CMS chain ID, ' + ('a DSHS Medicaid rate' if WA_ONLY else 'a state Medicaid rate (not held for ' + STATE + ')') + ', an MDS four-quarter value, a claims adjusted value, home-level ombudsman records held (none: not published, confidential by law under 45 CFR 1324.11(e); statewide NORS figures are in T49)', cov44, 'homes (CCN)', 'cells with at least one cited record, per vector; ombudsman is not held at the home level', 'prov'),
- total('T45', 'Pairs of home-level findings / homes in both: abuse graded no harm AND below case-mix expected staffing; RN under 8 hours AND harm without penalty; abuse+failure-to-report same survey AND immediate jeopardy still certified', t45, 'pairs / homes', 'distinct CCN in both record sets', 'health'),
+ total('T45', 'Pairs of home-level findings / homes in both: abuse graded no harm AND below case-mix expected staffing; RN under 8 hours AND harm without penalty; abuse+failure-to-report same survey AND immediate jeopardy cited', t45, 'pairs / homes', 'distinct CCN in both record sets', 'health'),
  total('T46', 'Measure 410 (long-stay falls with major injury) and measure 479 (long-stay pressure ulcers), four-quarter average, beside the abuse-graded-no-harm set: homes in the set with a value, median; other homes with a value, median', t46, 'homes, percent of residents', 'median over homes with a value; blanks left out', 'NH_QualityMsr_MDS_Nov2026.csv'),
  total('T47', 'Ownership stack links: total / facility_enrollment / enrollment_organization / affiliated_with / disclosed_party / listed_at_address',
        [len(stack)] + [sum(1 for r in stack if r['fields']['link_type'] == t) for t in ('facility_enrollment', 'enrollment_organization', 'affiliated_with', 'disclosed_party', 'listed_at_address')], 'links', "one record per Atlas link_hash; every owner, person or organization, is named as CMS lists it", 'stack'),
@@ -1391,7 +1400,7 @@ gaps = [
      '488.438(d)(2) speaks of per-day amounts for repeated deficiencies in the same regulatory grouping; the public file has totals and categories',
      [fid.get('atlas.inversion.repeat_grouping_then_lower_fine', 'atlas.inversion.repeat_grouping_then_lower_fine (not raised in this state)')], 'CMS enforcement records (not public)'),
  gap('field_not_published', 'Whether a temporary manager was appointed after each immediate jeopardy',
-     '488.410(a) allows termination or a temporary manager; the public files show neither',
+     '488.410(a) names termination or a temporary manager, and (a)(4) requires termination within 23 days only if the jeopardy has not been removed; federal tables show neither a temporary manager nor a removal date',
      [fid.get('atlas.inversion.immediate_jeopardy_still_certified', 'atlas.inversion.immediate_jeopardy_still_certified (not raised in this state)')], 'CMS or the state survey agency'),
  gap('method_stand_in', 'The 488.308(d) statewide-average computation (fiscal-year end, last day of each survey)',
      'The bundle holds an Atlas stand-in, so the finding stays a candidate and an internal lead',
@@ -2031,7 +2040,8 @@ def r00():
     pc = lambda a, b: f'{round(100 * a / b)}%' if b else ''
     def den(d, rx):
         m = re.search(rx, FD[d]['statement']); return m.group(1) if m else 'none'
-    MISS = {'atlas.inversion.immediate_jeopardy_still_certified': 'no public field shows a temporary manager, or a termination imposed and later lifted',
+    jw = jeopardy_wording(STATE, FD[JEOPARDY]['count'], [r for r in FD[JEOPARDY]['record_ids'] if rec_by_id[r]['stream'] == 'cms_health_citations']) if JEOPARDY in FD else None
+    MISS = {JEOPARDY: jw and jw['missing'],
             'atlas.inversion.repeat_grouping_then_lower_fine': "the file gives total fines, not per-day amounts, and CMS's deficiency category only stands in for the law's grouping",
             'atlas.inversion.standard_survey_gap_over_15_months': "CMS gives one date per survey, while the law counts from the survey's last day",
             'atlas.inversion.standard_survey_overdue': 'CMS gives one date per survey, and a later survey may not be in this release',
@@ -2066,7 +2076,7 @@ def r00():
     d = 'export.staffing.below_case_mix_expected'
     if d in FD: L.append(f"- Below CMS's own expected hours: {FD[d]['count']} of {den(d, r' of (\d+) homes report')} homes reported fewer nurse hours than CMS's figure for their residents' needs. {FC(d)}")
     L += ['', '## 3. Enforcement and oversight', '']
-    for d, txt in (('atlas.inversion.immediate_jeopardy_still_certified', 'homes cited for immediate jeopardy are still certified; the rule is termination within 23 days or a temporary manager'),
+    for d, txt in ((JEOPARDY, jw and jw['short']),
                    ('atlas.inversion.high_performing_icon_with_harm', "homes carry CMS's \"High Performing\" icon while a harm-level citation is on file"),
                    ('atlas.inversion.repeat_grouping_then_lower_fine', 'homes were cited in the same category on two standard surveys in a row and fined less the second time'),
                    ('atlas.inversion.standard_survey_gap_over_15_months', 'homes went more than 15 months between their last two standard inspections'),
@@ -2120,7 +2130,7 @@ def r00():
                 elif r['stream'] == 'cms_provider_info':
                     own[c] = fd.get('Ownership Type', ''); city[c] = fd.get('City/Town', '')
             L += ['', '## Homes in more than one finding', '',
-                  f"- {len(both)} homes are in both \"abuse and failure to report on the same inspection\" and \"immediate jeopardy, still certified\"; their names follow as CMS lists them, and being in both is a fact about the record, not a judgment of the home. {FC(da)} {FC(db)}" + (f" {D('T45')}" if 'T45' in TT else '')]
+                  f"- {len(both)} homes are in both \"abuse and failure to report on the same inspection\" and \"immediate jeopardy cited in a health inspection\"; their names follow as CMS lists them, and being in both is a fact about the record, not a judgment of the home. {FC(da)} {FC(db)}" + (f" {D('T45')}" if 'T45' in TT else '')]
             for c in both:
                 L.append(f"- {names.get(c, c)} ({city.get(c, '').title()}{', ' + own[c] if own.get(c, '').lower().startswith('government') else ''}, CCN {c}): {g[c]} harm-level citation{'' if g[c] == 1 else 's'} ({j[c]} immediate jeopardy), ${fn[c]:,} in fines on record. [R:{S(pv_row(c)[0])}] {FC(da)} {FC(db)}")
     L += ['', "## What public files can't show", '',
@@ -2141,6 +2151,7 @@ manifest = {'bundle': f'Elder care, {STATE}, CMS release 2026-11-01', 'format_ve
             'seal_rule': 'seal = sha256 of SHA256SUMS bytes; SHA256SUMS lists manifest.json, data/*, report/*; the seal itself lives in export_meta.json and the append-only seal table (spec open gap E, proposed answer)',
             'supersedes': sys.argv[3] if len(sys.argv) > 3 else None,
             'build_engine': {'builder_file': 'export-format/tools/build_wa_bundle.py', 'builder_sha256': sha_f(os.path.abspath(__file__)),
+                             'jeopardy_wording_sha256': sha_f(os.path.join(HERE, 'jeopardy_wording.py')),
                              'definitions': sorted({f['definition_id'] + ' ' + f['definition_version'] for f in findings}),
                              'label_rules': {'kind': KIND_RULE, 'status': STATUS_RULE}},
             'status_note': 'DRAFT bundle under a DRAFT format. Not a notice. Nothing has been sent.'}

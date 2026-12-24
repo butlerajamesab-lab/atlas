@@ -8,6 +8,8 @@ Edition (Alexander's call): "public" leaves out every quote the bundle marks vis
 (the admin and agency edition, the default) keeps them, labeled "OCR, not checkable".
 """
 import collections, hashlib, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jeopardy_wording import DEFINITION as JEOPARDY, TITLE as JEOPARDY_TITLE, jeopardy_wording
 
 B, OUT = sys.argv[1], sys.argv[2]
 EDITION = sys.argv[3] if len(sys.argv) > 3 else 'admin'
@@ -42,7 +44,7 @@ S = lambda x: x[:12]
 TITLE = {
  'atlas.first_count.abuse_graded_no_actual_harm': 'Abuse citations graded "no actual harm"',
  'atlas.first_count.abuse_and_failure_to_report_same_survey': 'Abuse (F600) and failure to report (F609) cited on the same survey',
- 'atlas.inversion.immediate_jeopardy_still_certified': 'Immediate jeopardy cited; CMS provider file shows the home certified (Nov 2026 release)',
+ JEOPARDY: JEOPARDY_TITLE,
  'atlas.inversion.harm_without_penalty_in_window': 'Harm cited (G or worse); no fine or payment denial in the federal penalty file',
  'atlas.inversion.repeat_grouping_then_lower_fine': 'Same deficiency category cited again, then a lower total fine',
  'atlas.inversion.citation_without_plan_of_correction': 'Citation with no plan of correction',
@@ -228,17 +230,18 @@ if all(k in _T for k in ('T52', 'T65')):
 if 'T55' in _T:
     _sum.append((f"<li><b>Money to related companies.</b> The homes' own Medicare cost reports list ${_T['T55'][5]:,} paid to related organizations and home offices, in {_T['T55'][4]} reports (self-reported, allowed at cost). {_c('T55')}</li>") if _T['T55'][4] else
                 (f"<li><b>Money to related companies.</b> None of the {_T['T55'][0]} fiscal-year 2024 Medicare cost reports held for these homes lists an allowable amount paid to related organizations above zero. {_c('T55')}</li>"))
+_jw = jeopardy_wording(ST, _FV[JEOPARDY]['count'], [r for r in _FV[JEOPARDY]['record_ids'] if R[r]['stream'] == 'cms_health_citations']) if JEOPARDY in _FV else None
 _ov = [d for d in ('atlas.inversion.immediate_jeopardy_still_certified', 'atlas.inversion.standard_survey_gap_over_15_months', 'atlas.inversion.standard_survey_overdue', 'atlas.inversion.high_performing_icon_with_harm') if d in _FV]
 if _ov:
     _sum.append("<li><b>Oversight.</b> " + ' '.join([
-        f"{_fv('atlas.inversion.immediate_jeopardy_still_certified')} homes were cited for immediate jeopardy and are still certified ({_st('atlas.inversion.immediate_jeopardy_still_certified')}: no public field shows a temporary manager).",
+        f"{_fv(JEOPARDY)} {_jw['short']}." if _jw else '',
         f"{_fv('atlas.inversion.standard_survey_gap_over_15_months')} homes went more than 15 months between their last two standard inspections; {_fv('atlas.inversion.standard_survey_overdue')} are overdue now.",
         f"CMS shows its \"High Performing\" icon on {_fv('atlas.inversion.high_performing_icon_with_harm')} homes that have a harm-level citation."]) + "</li>")
 if 'T63' in _T:
     _sum.append(f"<li><b>Checked and not found.</b> None of the {_T['T63'][0]:,} nursing-home enrollments in the country is on the federal exclusion list (current exclusions only)." + (" The witness check of every inspector passage found no one identifiable." if WAB else '') + f" {_c('T63')}</li>")
 
 # --- Synopsis (Alexander 2026-12-20: every vertical lane carries a plain, easily readable synopsis at the front). Sealed totals and findings only; candidates carry their missing piece on the same line.
-_MISS = {'atlas.inversion.immediate_jeopardy_still_certified': 'no public field shows a temporary manager, or a termination imposed and later lifted',
+_MISS = {JEOPARDY: _jw and _jw['missing'],
          'atlas.inversion.repeat_grouping_then_lower_fine': "the file gives total fines, not per-day amounts, and CMS's deficiency category only stands in for the law's grouping",
          'atlas.inversion.standard_survey_gap_over_15_months': "CMS gives one date per survey, while the law counts from the survey's last day",
          'atlas.inversion.standard_survey_overdue': "CMS gives one date per survey, and a later survey may not be in this release",
@@ -276,7 +279,7 @@ if 'export.staffing.below_case_mix_expected' in _FV:
     _s2.append(f"<li><b>Below CMS's own expected hours.</b> {_fv('export.staffing.below_case_mix_expected')} of {_den('export.staffing.below_case_mix_expected', r' of (\d+) homes report')} homes reported fewer nurse hours than CMS's figure for their residents' needs.</li>")
 if _s2: _syn.append("<h3>2. Staffing</h3><ul>" + ''.join(_s2) + "</ul>")
 _s3 = []
-for d, txt in (('atlas.inversion.immediate_jeopardy_still_certified', "homes cited for immediate jeopardy are still certified. The rule is termination within 23 days or a temporary manager."),
+for d, txt in ((JEOPARDY, _jw and _jw['short'] + '.'),
                ('atlas.inversion.high_performing_icon_with_harm', "homes carry CMS's \"High Performing\" icon while a harm-level citation is on file."),
                ('atlas.inversion.repeat_grouping_then_lower_fine', "homes were cited in the same category on two standard surveys in a row and fined less the second time."),
                ('atlas.inversion.standard_survey_gap_over_15_months', "homes went more than 15 months between their last two standard inspections."),
@@ -316,7 +319,7 @@ if _da in _FV and _db in _FV:
             elif r['stream'] == 'cms_provider_info':
                 _own[c] = fd.get('Ownership Type', ''); _city[c] = fd.get('City/Town', '')
         rows = ''.join(f"<li><b>{e(E.get(c, c))}</b> ({e(_city.get(c, '').title())}{', ' + e(_own[c]) if _own.get(c, '').lower().startswith('government') else ''}): {_g[c]} harm-level citation{'' if _g[c] == 1 else 's'} ({_j[c]} immediate jeopardy), ${_fn[c]:,} in fines on record <span class='cite'>{c}</span></li>" for c in _both)
-        _syn.append(f"<h3>Homes in more than one finding</h3><p>{len(_both)} homes are in both \"abuse and failure to report on the same inspection\" and \"immediate jeopardy, still certified\". Their names follow as CMS lists them; being in both is a fact about the record, not a judgment of the home. {_c('T45')}</p><ul>{rows}</ul>")
+        _syn.append(f"<h3>Homes in more than one finding</h3><p>{len(_both)} homes are in both \"abuse and failure to report on the same inspection\" and \"immediate jeopardy cited in a health inspection\". Their names follow as CMS lists them; being in both is a fact about the record, not a judgment of the home. {_c('T45')}</p><ul>{rows}</ul>")
 _syn.append("<h3>What public files can't show</h3><ul><li>A missing fine or correction date may reflect an appeal, a survey still being processed, or a state action that federal tables don't hold.</li>"
             "<li>Ombudsman complaints about individual homes are confidential under federal law.</li>"
             "<li>Records tied to a home or owner only by a shared name, not an official ID, are kept out of the public totals" + (" and printed only in the admin and agency edition." if EDITION == 'public' else ", and are labeled where they appear in this edition.") + "</li></ul>")
@@ -419,7 +422,7 @@ _cvp = os.path.join(B, 'data', 'cross_vector.json')
 CV = json.load(open(_cvp, encoding='utf-8')) if os.path.exists(_cvp) else []
 SHORT = {d: t for d, t in [
  ('atlas.first_count.abuse_graded_no_actual_harm', 'Abuse graded no harm'), ('atlas.first_count.abuse_and_failure_to_report_same_survey', 'Abuse + not reported'),
- ('atlas.inversion.immediate_jeopardy_still_certified', 'IJ, still certified'), ('atlas.inversion.harm_without_penalty_in_window', 'Harm, no penalty'),
+ ('atlas.inversion.immediate_jeopardy_still_certified', 'Immediate jeopardy cited'), ('atlas.inversion.harm_without_penalty_in_window', 'Harm, no penalty'),
  ('atlas.inversion.repeat_grouping_then_lower_fine', 'Repeat, lower fine'), ('atlas.inversion.citation_without_plan_of_correction', 'No plan of correction'),
  ('atlas.inversion.high_performing_icon_with_harm', 'High Performing + harm'), ('atlas.inversion.standard_survey_overdue', 'Inspection overdue'),
  ('atlas.inversion.standard_survey_gap_over_15_months', '15+ month gap'), ('export.staffing.rn_under_8_hours_with_residents', 'RN under 8 h'),
