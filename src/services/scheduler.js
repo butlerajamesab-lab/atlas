@@ -147,7 +147,16 @@ const ADAPTER_STREAM_IDS = Object.freeze({
   fara_foreign_agents: 'fara_foreign_agents',
 });
 
-const scheduledAdapters = () => ADAPTER_REGISTRY.filter((adapter) => !pausedPull(adapter.name));
+// Pulls that save a source's published files and load no records, so they have
+// no stream. They take turns with the others and can be paused the same way.
+// The file's own check for a new release makes a weekly look cheap.
+const FILE_PULLS = [
+  { name: 'exclusion_files_federal', module: '../adapters/exclusionListFiles.js', fn: 'saveExclusionListFiles', args: { list: 'federal' }, intervalMs: 7 * 24 * HOUR, priority: 'low', filesOnly: true },
+  { name: 'exclusion_files_washington', module: '../adapters/exclusionListFiles.js', fn: 'saveExclusionListFiles', args: { list: 'washington' }, intervalMs: 7 * 24 * HOUR, priority: 'low', filesOnly: true },
+];
+const ALL_PULLS = [...ADAPTER_REGISTRY, ...FILE_PULLS];
+
+const scheduledAdapters = () => ALL_PULLS.filter((adapter) => !pausedPull(adapter.name));
 
 const adapterState = new Map();
 let schedulerRunning = false;
@@ -175,6 +184,39 @@ async function persistRunReceipt(params) {
   }
 }
 
+// One run of a pull that saves files only: no stream, no event counts.
+export async function runFilePull(adapter, state, initiator) {
+  const start = Date.now();
+  let run;
+  try {
+    const mod = await import(adapter.module);
+    run = await mod[adapter.fn](adapter.args);
+  } catch (error) {
+    run = { status: 'failed', error: error instanceof Error ? error.message : String(error) };
+  }
+  const [status, outcomeStatus, outcome] = {
+    completed: ['ok', 'completed', run.saved > 0 ? 'files_saved' : 'no_new_files'],
+    held: ['skipped', 'skipped', run.reason],
+  }[run.status] ?? ['error', 'failed', 'failed'];
+  const failures = (run.files ?? []).filter((file) => file.outcome === 'failed').map((file) => `${file.file ?? 'storage'}: ${file.reason}`);
+  const error = run.error ?? (failures.join('; ') || null);
+  const completedAt = new Date().toISOString();
+  const result = {
+    status, outcome, ...(error ? { error: error.slice(0, 500) } : {}),
+    saved: run.saved ?? 0, unchanged: run.unchanged ?? 0, failed: run.failed ?? 0, files: run.files ?? [],
+    elapsed: Date.now() - start,
+  };
+  const receipt = await persistRunReceipt({
+    actionType: 'adapter_run', initiator, targetId: adapter.name, requestedAt: new Date(start).toISOString(), completedAt,
+    outcomeStatus, request: { adapter_name: adapter.name }, result,
+  });
+  state.lastRun = completedAt;
+  state.lastResult = { ...result, action_receipt_hash: receipt.action_receipt_hash, receipt_error: receipt.receipt_error ?? null };
+  state.errors = status === 'error' ? (state.errors || 0) + 1 : 0;
+  console.log(`[scheduler] [files] ${adapter.name} outcome=${outcome} saved=${result.saved} unchanged=${result.unchanged} failed=${result.failed}`);
+  return state.lastResult;
+}
+
 async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
   const start = Date.now();
   const requestedAt = new Date(start).toISOString();
@@ -189,6 +231,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
   let beforeEventCount = null;
 
   try {
+    if (adapter.filesOnly) return await runFilePull(adapter, state, initiator);
     if (!streamId) throw new Error(`Adapter ${adapter.name} has no canonical stream binding`);
     const { data: stream, error: streamError } = await supabase
       .from('streams')
@@ -490,7 +533,7 @@ function startPullTurns() {
     onLastRun: restoreLastRun,
     onChecked: (adapter) => noteAdapterFirstRunComplete(adapter.name),
   });
-  console.log(`[scheduler] ${scheduledAdapters().length} pulls take turns from their last recorded run; ${ADAPTER_REGISTRY.length - scheduledAdapters().length} paused`);
+  console.log(`[scheduler] ${scheduledAdapters().length} pulls take turns from their last recorded run; ${ALL_PULLS.length - scheduledAdapters().length} paused`);
   setTimeout(() => pullTurns.look(), FIRST_LOOK_MS);
   setInterval(() => pullTurns.look(), LOOK_EVERY_MS);
 }
@@ -559,8 +602,9 @@ export function getSchedulerStatus() {
     started_at: schedulerStartedAt,
     remembers_last_runs: pullTurns !== null,
     state: STATE,
-    adapters: ADAPTER_REGISTRY.map((adapter) => ({
+    adapters: ALL_PULLS.map((adapter) => ({
       name: adapter.name,
+      files_only: adapter.filesOnly === true,
       stream_id: ADAPTER_STREAM_IDS[adapter.name] ?? null,
       priority: adapter.priority,
       interval_hours: Math.round(adapter.intervalMs / HOUR),
@@ -581,7 +625,7 @@ export function getSchedulerStatus() {
 }
 
 export function triggerAdapterNow(adapterName, options = {}) {
-  const adapter = ADAPTER_REGISTRY.find((candidate) => candidate.name === adapterName);
+  const adapter = ALL_PULLS.find((candidate) => candidate.name === adapterName);
   if (!adapter) throw new Error(`Unknown adapter: ${adapterName}`);
   return runAdapter(adapter, { initiator: options.initiator ?? 'operator' });
 }
