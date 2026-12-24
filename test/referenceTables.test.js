@@ -13,6 +13,8 @@ import {
 // 2024Q1/2026Q2 NDC rows and every 2025Q2 and 2025Q4 class row). Each test
 // entry is the real registry entry re-pinned to the fixture's sha256,
 // so the loader's checks run exactly as on the full file.
+// The one change to those rows: a report is given by its report number
+// ("report RENX11 RENX12"), not by its file name.
 const bytes = (name) => readFileSync(new URL(`./fixtures/reference/${name}`, import.meta.url));
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const pinned = (id, name) => {
