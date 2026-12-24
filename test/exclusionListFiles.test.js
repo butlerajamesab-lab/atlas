@@ -23,6 +23,7 @@ const HEADER = 'LASTNAME,FIRSTNAME,MIDNAME,BUSNAME,GENERAL,SPECIALTY,UPIN,NPI,DO
 const DAY_OPTICAL = '"","","","DAY OPTICAL","OPTOMETRIC PRACTICE","","","0000000000","","","SHERMAN","TX","75401","1128a1","19880331","00000000","00000000",""';
 const SOUTHERN = '"","","","SOUTHERN TRANSFER SERVICE","TRANSPORTATION CO","","","0000000000","","","DEQUEENS","OK","72956","1128a1","19900325","00000000","00000000",""';
 const csv = (...lines) => Buffer.from(lines.map((line) => `${line}\r\n`).join(''));
+const fingerprintOf = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const FULL = csv(HEADER, DAY_OPTICAL, SOUTHERN);
 const PAGE = Buffer.from('<a href="https://oig.hhs.gov/exclusions/downloadables/2026/2611rein.csv">Reinstatements</a> <a href="https://oig.hhs.gov/exclusions/downloadables/2026/2611excl.csv">Exclusions</a>');
 
@@ -108,9 +109,9 @@ test('saves each federal file unchanged, with a receipt of where and when it cam
   assert.deepEqual(JSON.parse(store.kept.get(`${path}/receipt.json`)), {
     list: 'federal', file: 'UPDATED.csv', source_address: 'https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv',
     last_modified: DATED, read_at: '2026-12-24T14:00:00.000Z', bytes: FULL.length, entries: 2,
-    sha256: createHash('sha256').update(FULL).digest('hex'),
+    sha256: fingerprintOf(FULL),
   });
-  assert.equal(sha256, createHash('sha256').update(FULL).digest('hex'));
+  assert.equal(sha256, fingerprintOf(FULL));
 });
 
 test('a second look saves nothing, whether the source says so or sends the same file again', async () => {
@@ -137,10 +138,15 @@ test('a new release is saved beside the earlier copy, which stays as it was', as
 
 test('two releases on one day: the later one is the copy the next is measured against', async () => {
   const store = memoryStore();
-  const at = (hour, ...lines) => run('federal', store, source(federalFiles(csv(HEADER, ...lines)), `Fri, 08 Jan 2027 ${hour}:00:00 GMT`));
-  // Six releases in one day, each with its own fingerprint and one more row than the last.
-  for (let rows = 1; rows <= 6; rows += 1) await at(10 + rows, ...Array(rows).fill(DAY_OPTICAL));
-  assert.equal(outcomeOf(await at(20, ...Array(5).fill(SOUTHERN)), 'UPDATED.csv').reason, 'much_smaller_than_last_copy:5_of_6');
+  const at = (hour, bytes) => run('federal', store, source(federalFiles(bytes), `Fri, 08 Jan 2027 ${hour}:00:00 GMT`));
+  const four = csv(HEADER, ...Array(4).fill(DAY_OPTICAL));
+  // The later release has the lower fingerprint, so an order that looks at the
+  // day and the fingerprint alone would pick the earlier one.
+  const six = [0, 1, 2, 3, 4, 5, 6].map((n) => csv(HEADER, ...Array(n).fill(SOUTHERN), ...Array(6 - n).fill(DAY_OPTICAL)))
+    .find((bytes) => fingerprintOf(bytes) < fingerprintOf(four));
+  await at(10, four);
+  await at(11, six);
+  assert.equal(outcomeOf(await at(12, csv(HEADER, ...Array(5).fill(SOUTHERN))), 'UPDATED.csv').reason, 'much_smaller_than_last_copy:5_of_6');
 });
 
 test('a file that is cut short, empty, much smaller or laid out differently is a failure and is not kept', async () => {
