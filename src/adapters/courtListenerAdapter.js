@@ -228,10 +228,13 @@ export async function runIngestCourtListener(_supabase = null, token = COURTLIST
 // Decided by the coordinator 2026-12-23 06:59 UTC (Alexander's card withdrawn,
 // reversible): keep every court, resume instead of narrowing or pausing.
 // To reverse: point the scheduler back at runIngestCourtListener.
-// 5 an hour (2026-12-23): the account is also capped at 125 requests a day
-// (live log 09:11 UTC: "Rate limit exceeded: 125/day"); 5 in any rolling
-// hour is at most 120 in a day.
-export const COURTLISTENER_PAGES_PER_HOUR = Number(process.env.COURTLISTENER_PAGES_PER_HOUR || 5);
+// The account is also capped at 125 requests a day (live log 2026-12-23
+// 09:11 UTC: "Rate limit exceeded: 125/day").
+// Once a day (2026-12-24): one run may read 40 pages, 800 opinions, inside
+// both caps. The most these courts added on one day, Dec 21 to 24, was 196.
+// Past 40 pages the run keeps what it read and its bookmark; the next day's
+// run finishes that window first, then reads the new one.
+export const COURTLISTENER_PAGES_PER_HOUR = Number(process.env.COURTLISTENER_PAGES_PER_HOUR || 40);
 
 // Courts read (Alexander's card, 2026-12-23 09:49 UTC: "Courts we use, within
 // the day"): federal appellate courts, which in CourtListener include the
@@ -253,6 +256,17 @@ export const COURTLISTENER_SCOPES = [
 // its position before the next batch starts.
 export const COURTLISTENER_PAGES_PER_BATCH = Number(process.env.COURTLISTENER_PAGES_PER_BATCH || 10);
 const HOUR_MS = 3600000;
+
+// CourtListener reads a bare date as midnight in its own time zone, Pacific:
+// asked for 2026-12-24, it left out four opinions added at 06:07 UTC that day.
+// So the day a window starts from is the Pacific one. The hour before it is
+// included too, for an opinion still being saved when that window was read.
+const PACIFIC_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
+export function courtListenerDayFor(startedAt) {
+  return PACIFIC_DAY.format(new Date(Date.parse(startedAt) - HOUR_MS));
+}
+// Noon Pacific or 1 PM: a stored start time that reads back as the same day.
+const startOfWindowFrom = (day) => `${day}T20:00:00.000Z`;
 
 export function courtListenerIsRejectedCursor(error) {
   return /status=(400|404)\b/.test(String(error?.message ?? ''));
@@ -304,7 +318,7 @@ export async function runResumableCourtListener({
   const windowSince = continuing
     ? prior.window_since
     : (prior?.window_started_at
-      ? String(prior.window_started_at).slice(0, 10)
+      ? courtListenerDayFor(prior.window_started_at)
       : new Date(now.getTime() - COURTLISTENER_LOOKBACK_DAYS * 86400000).toISOString().slice(0, 10));
   const windowStartedAt = continuing ? prior.window_started_at : nowIso;
   let nextUrl = continuing ? prior.next_url : null;
@@ -368,7 +382,7 @@ export async function runResumableCourtListener({
     window_since: prior ? prior.window_since : windowSince,
     // After a refused cursor, or for an unstarted window, the next run must
     // begin at this window's lower bound, so the start is set to it.
-    window_started_at: prior && !cursorRejected ? prior.window_started_at : `${windowSince}T00:00:00.000Z`,
+    window_started_at: prior && !cursorRejected ? prior.window_started_at : startOfWindowFrom(windowSince),
     next_url: prior && !cursorRejected ? (prior.next_url ?? null) : null,
     scope: prior && !cursorRejected ? (prior.scope ?? scopes[0].key) : scopes[cursorRejected && priorScopeIndex >= 0 ? priorScopeIndex : 0].key,
     hour_started_at: hourStartedAt,
@@ -453,13 +467,19 @@ export async function runScheduledCourtListener(args = {}) {
   return runCourtListenerInBatches({ ...args, resumeStore: supabaseResumeStore(supabase) });
 }
 
-// One scheduled run = batches of `pagesPerBatch` pages until the hour's
-// budget is spent or the window ends. Every batch stores and saves its
-// position before the next starts, so a restart loses at most one batch.
+// One scheduled run = batches of `pagesPerBatch` pages until the run's page
+// budget is spent or everything added up to now is read: a window left open
+// by an earlier run is finished first, then a new one is read. Every batch
+// stores and saves its position before the next starts, so a restart loses at
+// most one batch.
 // Returns the batches' combined counts; a held first batch is returned as is.
 export async function runCourtListenerInBatches({ pagesPerBatch = COURTLISTENER_PAGES_PER_BATCH, now, ...args } = {}) {
   const pagesPerHour = args.pagesPerHour ?? COURTLISTENER_PAGES_PER_HOUR;
-  const maxBatches = Math.ceil(pagesPerHour / Math.max(1, pagesPerBatch)) + 1;
+  const maxBatches = Math.ceil(pagesPerHour / Math.max(1, pagesPerBatch)) + 2;
+  const runStartedAt = (now ?? new Date()).getTime();
+  // The setting on the server can override the default and can't be read from
+  // outside, so each run prints the limit it is using.
+  console.log(`[courtlistener] run started: at most ${pagesPerHour} pages this run, ${pagesPerBatch} pages a batch`);
   const done = [];
   const pauseMs = args.pauseMs ?? COURTLISTENER_PAGE_PAUSE_MS;
   const sleep = args.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
@@ -478,7 +498,9 @@ export async function runCourtListenerInBatches({ pagesPerBatch = COURTLISTENER_
     }
     done.push(result);
     console.log(`[courtlistener] batch ${done.length} stored: ingested=${result.ingested_count ?? 0} stopped_by=${result.resume_position?.stopped_by}`);
-    if (result.resume_position?.stopped_by !== 'batch_full') break;
+    const { stopped_by: stoppedBy, window_started_at: windowStartedAt } = result.resume_position ?? {};
+    const finishedOlderWindow = stoppedBy === 'window_complete' && Date.parse(windowStartedAt) < runStartedAt;
+    if (stoppedBy !== 'batch_full' && !finishedOlderWindow) break;
   }
   const last = done[done.length - 1];
   const sum = (k) => done.reduce((n, r) => n + Number(r[k] ?? 0), 0);

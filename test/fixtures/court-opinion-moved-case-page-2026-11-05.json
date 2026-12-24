@@ -11,15 +11,15 @@
   },
   "provenance": {
    "channel": "court_listener",
-   "source_url": "https://www.courtlistener.com/opinion/11054454/leslie-r-wright-v-george-m-dropik/",
+   "source_url": "https://www.courtlistener.com/opinion/20311/example-v-example/",
    "source_system": "court_listener"
   },
   "payload": {
    "court": null,
    "title": "CourtListener opinion",
-   "cluster_id": 11054454,
-   "source_url": "https://www.courtlistener.com/opinion/11054454/leslie-r-wright-v-george-m-dropik/",
-   "external_id": 11522241,
+   "cluster_id": 20311,
+   "source_url": "https://www.courtlistener.com/opinion/20311/example-v-example/",
+   "external_id": 10211,
    "docket_number": null
   },
   "source_id": "court_listener",
@@ -38,15 +38,15 @@
   },
   "provenance": {
    "channel": "court_listener",
-   "source_url": "https://www.courtlistener.com/opinion/11054465/leslie-r-wright-v-george-m-dropik/",
+   "source_url": "https://www.courtlistener.com/opinion/20312/example-v-example/",
    "source_system": "court_listener"
   },
   "payload": {
    "court": null,
    "title": "CourtListener opinion",
-   "cluster_id": 11054465,
-   "source_url": "https://www.courtlistener.com/opinion/11054465/leslie-r-wright-v-george-m-dropik/",
-   "external_id": 11522241,
+   "cluster_id": 20312,
+   "source_url": "https://www.courtlistener.com/opinion/20312/example-v-example/",
+   "external_id": 10211,
    "docket_number": null
   },
   "source_id": "court_listener",
