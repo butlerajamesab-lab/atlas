@@ -24,6 +24,18 @@ import { fileSha256 } from './build-company-stack.mjs';
 import { sqlText, disclosureRow, chunkRows } from './write-company-stack-sql.mjs';
 import { enrollmentDisclosures, disclosureCounts } from '../src/stack/enrollmentDisclosure.js';
 import { sha256 } from '../src/substrate/canonical.js';
+import { linkSetHash } from '../src/stack/companyStack.js';
+
+// The link export must be the stored run's own link set: same link count and
+// same link set hash. Another scoped export made from the same CMS files would
+// pass the file checks and silently change which enrollments get records.
+export function assertLinksAreStoredRun(linksText, stored) {
+  const links = linksText.split('\n').filter(Boolean).map((line) => JSON.parse(line));
+  const hash = linkSetHash(links);
+  if (links.length !== stored.link_count || hash !== stored.link_set_hash) {
+    throw new Error(`enrollment_disclosure_sql_links_are_not_the_run_link_set: ${links.length} links, set ${hash}; run has ${stored.link_count}, set ${stored.link_set_hash}`);
+  }
+}
 
 export function scopedEnrollmentIds(linksText) {
   const ids = new Set();
@@ -94,7 +106,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (enrollmentMeta.file_sha256 !== stored.inputs.enrollments.file_sha256) throw new Error('enrollment_disclosure_sql_enrollment_file_is_not_the_run_input');
   if (ownerMeta.file_sha256 !== stored.inputs.owners.file_sha256) throw new Error('enrollment_disclosure_sql_owner_file_is_not_the_run_input');
   const raw = readFileSync(args.links);
-  const ids = scopedEnrollmentIds((args.links.endsWith('.gz') ? gunzipSync(raw) : raw).toString('utf8'));
+  const linksText = (args.links.endsWith('.gz') ? gunzipSync(raw) : raw).toString('utf8');
+  assertLinksAreStoredRun(linksText, stored);
+  const ids = scopedEnrollmentIds(linksText);
   const { records, organization_owner_rows_without_address_link: noAddress } = await enrollmentDisclosures(
     parseCsvRows(createReadStream(args.enrollments)), parseCsvRows(createReadStream(args.owners)),
     { enrollmentMeta, ownerMeta, enrollmentIds: ids },

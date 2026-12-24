@@ -103,3 +103,15 @@ test('disclosure-only SQL for a stored run adds records without touching the run
     JSON.stringify({ link_type: 'facility_enrollment', to: 'cms_enrollment:O1' }), ''].join('\n'));
   assert.deepEqual(ids, ['O1', 'O2']);
 });
+
+test('disclosure-only writer refuses a link export that is not the stored run\'s link set', async () => {
+  const { assertLinksAreStoredRun } = await import('../scripts/write-enrollment-disclosure-sql.mjs');
+  const { linkSetHash } = await import('../src/stack/companyStack.js');
+  const links = [{ link_hash: 'b'.repeat(64) }, { link_hash: 'a'.repeat(64) }];
+  const text = links.map((l) => JSON.stringify(l)).join('\n') + '\n';
+  const stored = { link_count: 2, link_set_hash: linkSetHash(links) };
+  assert.doesNotThrow(() => assertLinksAreStoredRun(text, stored));
+  const oneLink = JSON.stringify(links[0]) + '\n';
+  assert.throws(() => assertLinksAreStoredRun(oneLink, stored), /links_are_not_the_run_link_set: 1 links/);
+  assert.throws(() => assertLinksAreStoredRun(text, { ...stored, link_set_hash: 'f'.repeat(64) }), /links_are_not_the_run_link_set/);
+});
