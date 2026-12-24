@@ -16,6 +16,7 @@ process.env.SUPABASE_URL ||= 'http://localhost:1';
 process.env.SUPABASE_SERVICE_ROLE_KEY ||= 'test-only';
 globalThis.WebSocket ??= class {};
 const { openPrivateBucket, saveExclusionListFiles, supplementFiles } = await import('../src/adapters/exclusionListFiles.js');
+const { crc32 } = await import('../src/services/workbookRows.js');
 const { runFilePull, triggerAdapterNow } = await import('../src/services/scheduler.js');
 
 const HEADER = 'LASTNAME,FIRSTNAME,MIDNAME,BUSNAME,GENERAL,SPECIALTY,UPIN,NPI,DOB,ADDRESS,CITY,STATE,ZIP,EXCLTYPE,EXCLDATE,REINDATE,WAIVERDATE,WVRSTATE';
@@ -34,7 +35,7 @@ const HCA_ROWS = [
 const DSHS_COLUMNS = ['Name ', 'Location Address', 'DSHS License Number', 'Date of Exclusion', 'P1 ID'];
 
 // A workbook laid out the way Washington's is: shared text, empty cells.
-function workbook(rows) {
+function workbook(rows, damage = (bytes) => bytes) {
   const shared = [];
   const sheet = rows.map((row, r) => `<row r="${r + 1}" spans="1:5">${row.map((value, c) => {
     const ref = `${'ABCDE'[c]}${r + 1}`;
@@ -49,11 +50,12 @@ function workbook(rows) {
   const directory = [];
   let offset = 0;
   for (const [name, text] of Object.entries(parts)) {
-    const packed = deflateRawSync(Buffer.from(text));
+    const whole = Buffer.from(text);
+    const packed = deflateRawSync(damage(whole));
     const local = Buffer.alloc(30);
     local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(8, 8); local.writeUInt32LE(packed.length, 18); local.writeUInt16LE(name.length, 26);
     const entry = Buffer.alloc(46);
-    entry.writeUInt32LE(0x02014b50, 0); entry.writeUInt16LE(8, 10); entry.writeUInt32LE(packed.length, 20); entry.writeUInt16LE(name.length, 28); entry.writeUInt32LE(offset, 42);
+    entry.writeUInt32LE(0x02014b50, 0); entry.writeUInt16LE(8, 10); entry.writeUInt32LE(crc32(whole), 16); entry.writeUInt32LE(whole.length, 24); entry.writeUInt32LE(packed.length, 20); entry.writeUInt16LE(name.length, 28); entry.writeUInt32LE(offset, 42);
     locals.push(local, Buffer.from(name), packed);
     directory.push(entry, Buffer.from(name));
     offset += 30 + name.length + packed.length;
@@ -167,11 +169,17 @@ test('Washington is read from its workbooks and kept in its own place', async ()
   assert.ok([...store.kept.keys()].every((key) => key.startsWith('washington/')));
   assert.ok(web.asked.every((url) => url.startsWith('https://www.hca.wa.gov/')));
 
-  const moved = workbook([HCA_COLUMNS.toReversed(), ...HCA_ROWS.slice(4)]);
+  const moved = workbook([[...HCA_COLUMNS].reverse(), ...HCA_ROWS.slice(4)]);
   const later = await run('washington', memoryStore(), source({ ...files, 'termination-exclusion.xlsx': moved }));
   assert.equal(outcomeOf(later, 'termination-exclusion.xlsx').reason, 'columns_changed');
   const cut = await run('washington', memoryStore(), source({ ...files, 'termination-exclusion.xlsx': workbook(HCA_ROWS).subarray(0, 300) }));
   assert.equal(outcomeOf(cut, 'termination-exclusion.xlsx').reason, 'workbook_unreadable');
+
+  // One changed letter in a name, with the zip's own checksum left as it was.
+  const altered = workbook(HCA_ROWS, (bytes) => Buffer.from(bytes.toString().replace('King Pharmacy', 'Ring Pharmacy')));
+  const damaged = await run('washington', memoryStore(), source({ ...files, 'termination-exclusion.xlsx': altered }));
+  assert.equal(outcomeOf(damaged, 'termination-exclusion.xlsx').reason, 'workbook_unreadable');
+  assert.equal(crc32(Buffer.from('123456789')), 0xcbf43926, 'the published check value for this checksum');
 });
 
 test('nothing from inside a file reaches the run record or an error', async () => {

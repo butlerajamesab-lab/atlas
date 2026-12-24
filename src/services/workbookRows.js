@@ -6,6 +6,24 @@ import { inflateRawSync } from 'node:zlib';
 
 const MAX_PART_BYTES = 50 * 1024 * 1024;
 
+// Node 18 has no zlib.crc32.
+const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c;
+});
+export function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) crc = CRC_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function unpack(method, packed) {
+  if (method === 0) return packed;
+  if (method === 8) return inflateRawSync(packed, { maxOutputLength: MAX_PART_BYTES });
+  throw new Error('workbook_zip_method_unknown');
+}
+
 function readPart(bytes, wanted) {
   let end = bytes.length - 22;
   while (end >= 0 && bytes.readUInt32LE(end) !== 0x06054b50) end -= 1;
@@ -21,10 +39,10 @@ function readPart(bytes, wanted) {
     if (name === wanted) {
       const local = bytes.readUInt32LE(at + 42);
       const start = local + 30 + bytes.readUInt16LE(local + 26) + bytes.readUInt16LE(local + 28);
-      const packed = bytes.subarray(start, start + size);
-      if (method === 0) return packed.toString('utf8');
-      if (method === 8) return inflateRawSync(packed, { maxOutputLength: MAX_PART_BYTES }).toString('utf8');
-      throw new Error('workbook_zip_method_unknown');
+      const part = unpack(method, bytes.subarray(start, start + size));
+      // The zip's own checksum and size: a damaged part can still unpack.
+      if (part.length !== bytes.readUInt32LE(at + 24) || crc32(part) !== bytes.readUInt32LE(at + 16)) throw new Error('workbook_zip_part_damaged');
+      return part.toString('utf8');
     }
     at += 46 + nameLength + bytes.readUInt16LE(at + 30) + bytes.readUInt16LE(at + 32);
   }
