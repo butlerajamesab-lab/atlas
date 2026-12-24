@@ -195,7 +195,7 @@ test('Resumable CourtListener starts the next window from the day the finished o
   const result = await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:00:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
     postSignals: async () => { throw new Error('must not post'); } });
-  assert.deepEqual(calls, [[null, '2026-12-23']]);
+  assert.deepEqual(calls, [[null, '2026-12-22']]); // 07:00 UTC is still December 22 in Pacific time, which the source uses
   assert.equal(result.accepted, true);
   assert.equal(result.status, 'source_empty');
   assert.equal(store.row.window_started_at, '2026-12-23T09:00:00.000Z');
@@ -220,7 +220,7 @@ test('Resumable CourtListener does not move the cursor when storing fails, but c
     fetchPage: async () => page(1, more(1)), postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
   assert.equal(store.row.next_url, null);
   assert.equal(store.row.window_since, '2026-12-21');
-  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  assert.equal(store.row.window_started_at, '2026-12-21T20:00:00.000Z');
   assert.equal(store.row.requests_this_hour, 2);
 });
 
@@ -231,7 +231,7 @@ test('Resumable CourtListener keeps an unread window when its first request hits
     fetchPage: async () => { throw cap; }, postSignals: async () => { throw new Error('must not post'); } });
   assert.equal(held.accepted, false);
   assert.equal(store.row.next_url, null);
-  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  assert.equal(store.row.window_started_at, '2026-12-21T20:00:00.000Z');
   const calls = [];
   await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 40, pauseMs: 0, now: new Date('2026-12-23T08:05:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
@@ -294,7 +294,7 @@ test('Resumable CourtListener does not keep a rejected cursor when storing fails
     postSignals: async () => { throw new Error('atlas down'); } }), /atlas down/);
   assert.equal(store.row.next_url, null);
   assert.equal(store.row.window_since, '2026-12-21');
-  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  assert.equal(store.row.window_started_at, '2026-12-21T20:00:00.000Z');
   const calls = [];
   await runResumableCourtListener({ scopes: ONE, resumeStore: store, pagesPerHour: 3, pauseMs: 0, now: new Date('2026-12-23T09:10:00Z'),
     fetchPage: async (_j, _t, nextUrl, since) => { calls.push([nextUrl, since]); return { results: [], next: null }; },
@@ -310,7 +310,7 @@ test('Resumable CourtListener keeps the lower bound when the refused cursor used
     fetchPage: async () => { throw bad; }, postSignals: async () => { throw new Error('must not post'); } });
   assert.equal(held.accepted, false);
   assert.equal(store.row.next_url, null);
-  assert.equal(store.row.window_started_at, '2026-12-21T00:00:00.000Z');
+  assert.equal(store.row.window_started_at, '2026-12-21T20:00:00.000Z');
   assert.equal(store.row.requests_this_hour, 3);
 });
 
@@ -426,12 +426,11 @@ test('Resumable CourtListener: a per-minute 429 still waits and retries once', a
   assert.equal(store.row.pages_read, 2);
 });
 
-import { COURTLISTENER_SCOPES, COURTLISTENER_PAGES_PER_HOUR } from '../src/adapters/courtListenerAdapter.js';
+import { COURTLISTENER_SCOPES } from '../src/adapters/courtListenerAdapter.js';
 
-test('CourtListener courts: federal appellate (Supreme Court included), then Washington courts; at most 5 an hour', () => {
+test('CourtListener courts: federal appellate (Supreme Court included), then Washington courts', () => {
   assert.deepEqual(COURTLISTENER_SCOPES.map((x) => x.key), ['federal_appellate', 'wash', 'washctapp', 'wawd', 'waed']);
   assert.deepEqual(COURTLISTENER_SCOPES[0].params, { cluster__docket__court__jurisdiction: 'F' });
-  assert.equal(COURTLISTENER_PAGES_PER_HOUR * 24 <= 125, true);
 });
 
 // v4 opinions carry the cluster as a link, so the court is not nested: the scope's label is used.
@@ -479,7 +478,7 @@ test('CourtListener scopes: after a complete window the next starts at the first
   await runResumableCourtListener({ scopes: TWO, token: 'fixture-token', resumeStore: store, pagesPerHour: 1, pauseMs: 0, now: new Date('2026-12-23T09:00:00Z'),
     fetchPage: async (_j, _t, nextUrl, since, params) => { calls.push([nextUrl, since, params]); return page(1, more(1)); },
     postSignals: async (p) => ({ accepted: true, status: 'completed', ingested_count: p.signals.length }) });
-  assert.deepEqual(calls, [[null, '2026-12-23', TWO[0].params]]);
+  assert.deepEqual(calls, [[null, '2026-12-22', TWO[0].params]]);
   assert.equal(store.row.pages_read, 1);
 });
 

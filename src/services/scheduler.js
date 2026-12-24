@@ -30,11 +30,11 @@ const ADAPTER_REGISTRY = [
   {
     name: 'courtlistener',
     module: '../adapters/courtListenerAdapter.js',
-    // Resumable since 2026-12-23: at most 40 pages in any rolling hour,
-    // continuing from the saved cursor (see courtListenerAdapter.js).
+    // Once a day since 2026-12-24: at most 40 pages a run, continuing from the
+    // saved cursor when there is more (see courtListenerAdapter.js).
     fn: 'runScheduledCourtListener',
     args: {},
-    intervalMs: 1 * HOUR,
+    intervalMs: 24 * HOUR,
     priority: 'high',
   },
   {
