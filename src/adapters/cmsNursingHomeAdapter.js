@@ -2,6 +2,7 @@ import axios from 'axios';
 import dotenv from 'dotenv';
 import { combineIngestReceipts, postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
 import { notStated, stated, statedNumber } from './notStated.js';
+import { withoutRequest } from './sourceFetchError.js';
 dotenv.config();
 
 // CMS nursing home data via the Provider Data Catalog API
@@ -313,7 +314,7 @@ function cmsRequestError(error, datasetId) {
     ` detail=${String(detail).slice(0, 300)}`
   );
   wrapped.status = status;
-  wrapped.cause = error;
+  wrapped.cause = withoutRequest(error);
   return wrapped;
 }
 

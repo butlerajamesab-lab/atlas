@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import { stated, statedNumber, notStated } from './notStated.js';
 import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 import { readDolV4Response, fetchAllDolPages, withDolRetries } from './dolV4Paging.js';
+import { withoutRequest } from './sourceFetchError.js';
 dotenv.config();
 
 // OSHA enforcement data via the DOL Open Data API (v4)
@@ -195,7 +196,7 @@ function dolRequestError(error) {
     ` detail=${String(detail).slice(0, 300)}`
   );
   wrapped.status = status;
-  wrapped.cause = error;
+  wrapped.cause = withoutRequest(error);
   return wrapped;
 }
 
@@ -298,7 +299,7 @@ export async function fetchOshaFilteredRecords({
       `osha_dol_request_failed url=${url}${status ? ` status=${status}` : ''} detail=${String(detail).slice(0, 300)}`
     );
     wrapped.status = status;
-    wrapped.cause = error;
+    wrapped.cause = withoutRequest(error);
     throw wrapped;
   }
   let results = null;

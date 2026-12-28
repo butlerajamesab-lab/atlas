@@ -1,5 +1,6 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
+import { withoutRequest } from './sourceFetchError.js';
 
 dotenv.config();
 
@@ -50,7 +51,7 @@ function atlasIngestError(error, batchIndex) {
     `atlas_ingest_failed batch=${batchIndex}${status ? ` status=${status}` : ''} detail=${serialized.slice(0, 700)}`,
   );
   wrapped.status = status;
-  wrapped.cause = error;
+  wrapped.cause = withoutRequest(error);
   return wrapped;
 }
 

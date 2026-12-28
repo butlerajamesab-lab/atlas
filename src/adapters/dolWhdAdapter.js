@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import { isBlank, stated, statedNumber, notStated } from './notStated.js';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
 import { readDolV4Response } from './dolV4Paging.js';
+import { withoutRequest } from './sourceFetchError.js';
 dotenv.config();
 
 // WHD enforcement data via the DOL Open Data API v4.
@@ -251,7 +252,7 @@ function whdRequestError(error) {
     ` detail=${String(detail).slice(0, 300)}`
   );
   wrapped.status = status;
-  wrapped.cause = error;
+  wrapped.cause = withoutRequest(error);
   return wrapped;
 }
 

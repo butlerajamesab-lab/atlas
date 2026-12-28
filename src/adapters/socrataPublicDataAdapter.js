@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { withoutRequest } from './sourceFetchError.js';
 
 function cleanText(value) {
   if (value === undefined || value === null) return null;
@@ -33,7 +34,7 @@ function socrataError(error, apiUrl) {
   const detail = typeof body === 'string' ? body : body?.message || body?.errorCode || null;
   const suffix = [status ? `status=${status}` : null, detail ? `detail=${String(detail).slice(0, 240)}` : null].filter(Boolean).join(' ');
   const wrapped = new Error(`socrata_request_failed url=${apiUrl}${suffix ? ` ${suffix}` : ''}`);
-  wrapped.cause = error;
+  wrapped.cause = withoutRequest(error);
   return wrapped;
 }
 
