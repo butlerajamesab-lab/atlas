@@ -28,7 +28,7 @@ const adapters = [
   { name: 'usda_snap', module: '../src/adapters/usdaSnapAdapter.js', fn: 'ingestSnapSignals', args: { state: STATE } },
   { name: 'hud_fmr', module: '../src/adapters/hudHousingAdapter.js', fn: 'ingestHudSignals', args: { stateCode: STATE === 'WA' ? '53' : STATE } },
   { name: 'bls_employment', module: '../src/adapters/blsEmploymentAdapter.js', fn: 'ingestBlsSignals' },
-  { name: 'regulations_gov', module: '../src/adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsSignals' },
+  { name: 'regulations_gov', module: '../src/adapters/federalRegisterAdapter.js', fn: 'runScheduledFederalRules' },
   { name: 'regulations_gov_comments', module: '../src/adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsDocketComments', args: {} },
   { name: 'fec_campaign_finance', module: '../src/adapters/fecCampaignFinanceAdapter.js', fn: 'runScheduledFecOrgReceipts', args: {} },
   { name: 'sec_edgar', module: '../src/adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings' },

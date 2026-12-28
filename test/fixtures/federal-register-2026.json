@@ -1,0 +1,93 @@
+{
+ "_source": "federalregister.gov API, 2026-12-28: documents as returned, each agency cut to its names",
+ "documents": [
+  {
+   "document_number": "2026-26347",
+   "type": "Rule",
+   "title": "Establishment of Class E Airspace; Peoria, IL",
+   "abstract": "This action corrects a final rule published by the FAA in the Federal Register on October 6, 2026, establishing Class E airspace at OSF St Francis Medical Center Heliport, Peoria, IL. Specifically, this action corrects an inaccurate statement in the preamble made by the FAA in response to comments.",
+   "action": "Final rule; correction.",
+   "agencies": [
+    {
+     "name": "Transportation Department",
+     "raw_name": "DEPARTMENT OF TRANSPORTATION"
+    },
+    {
+     "name": "Federal Aviation Administration",
+     "raw_name": "Federal Aviation Administration"
+    }
+   ],
+   "publication_date": "2026-12-28",
+   "effective_on": "2026-10-06",
+   "comments_close_on": null,
+   "dates": "The effective date of the final rule published in the Federal Register on October 6, 2026, remains 0901 UTC, December 24, 2026. The Director of the Federal Register approves this incorporation by reference action under 1 CFR part 51, subject to the annual revision of FAA Order JO 7400.11 and publication of conforming amendments.",
+   "docket_ids": [
+    "Docket No. FAA-2026-8054",
+    "Airspace Docket No. 26-AGL-15"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "71",
+     "title": 14
+    }
+   ],
+   "regulation_id_numbers": [
+    "2120-AA66"
+   ],
+   "regulations_dot_gov_info": {
+    "checked_regulationsdotgov_at": "2026-12-24T16:26:12Z"
+   },
+   "citation": "91 FR 86017",
+   "correction_of": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/28/2026-26347/establishment-of-class-e-airspace-peoria-il"
+  },
+  {
+   "document_number": "2026-00396",
+   "type": "Rule",
+   "title": "Regulations Governing the Taking and Importing of Marine Mammals",
+   "abstract": null,
+   "action": null,
+   "agencies": [
+    {
+     "name": "Commerce Department",
+     "raw_name": "DEPARTMENT OF COMMERCE"
+    },
+    {
+     "name": "National Oceanic and Atmospheric Administration",
+     "raw_name": "National Oceanic and Atmospheric Administration"
+    }
+   ],
+   "publication_date": "2026-01-12",
+   "effective_on": null,
+   "comments_close_on": null,
+   "dates": null,
+   "docket_ids": [],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "218",
+     "title": 50
+    }
+   ],
+   "regulation_id_numbers": [],
+   "regulations_dot_gov_info": {
+    "supporting_documents": [],
+    "comments_count": 0,
+    "agency_id": "NOAA",
+    "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=NOAA-NMFS-2026-0100",
+    "supporting_documents_count": 0,
+    "docket_id": "NOAA-NMFS-2026-0100",
+    "document_id": "NOAA-NMFS-2026-0100-0005",
+    "regulation_id_number": null,
+    "title": "Pacific Halibut Fisheries of the West Coast; 2026 Annual Management Measures for the Area 2A Pacific Halibut Directed Commercial Fishery",
+    "checked_regulationsdotgov_at": "2026-08-08T19:55:03Z"
+   },
+   "citation": "91 FR 1094",
+   "correction_of": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/01/12/2026-00396/regulations-governing-the-taking-and-importing-of-marine-mammals"
+  }
+ ]
+}

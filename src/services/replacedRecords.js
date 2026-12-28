@@ -2,7 +2,8 @@
  * Replaced records: older stored copies of a record Atlas has read again since.
  *
  * The marks live in atlas.signal_event_replaced and are worked out by the
- * database (src/schema/20261224_replaced_records.sql). Stored records are never
+ * database (src/schema/20261224_replaced_records.sql, list and matching as of
+ * 20261228_replaced_records_more_streams.sql). Stored records are never
  * changed. This file asks for the marks after a pull, and reads them for the
  * signal search so it counts each record once.
  */
@@ -13,14 +14,21 @@ import { createHash } from 'node:crypto';
 // any other stream; a test keeps them equal.
 export const ONE_RECORD_STREAMS = Object.freeze([
   'atlas_integrity_observations',
+  'bls_employment',
+  'census_acs',
   'cfpb_complaints',
   'court_listener',
   'dol_whd_violations',
   'fara_foreign_agents',
+  'fec_schedule_a_receipts',
+  'federal_audits',
+  'grants_gov',
+  'hud_housing',
   'open_secrets',
   'or_doj_consumer_complaints',
   'osha_inspections',
   'regulations_gov',
+  'sam_entities',
   'wa_ag_consumer_complaints',
 ]);
 
