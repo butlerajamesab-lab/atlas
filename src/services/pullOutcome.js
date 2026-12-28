@@ -37,6 +37,27 @@ export class StoredNothingError extends Error {
   }
 }
 
+const NAMES_KEPT = 100;
+
+/**
+ * What a finished run did not get, for its run record. A pull that asks name by
+ * name can store records and still have names the source never answered, so
+ * "completed" alone would say more than is true. Null when nothing is missing.
+ */
+export function notReached(receipt) {
+  const list = (value) => (Array.isArray(value) ? value : []);
+  const unanswered = list(receipt?.names_unanswered);
+  const cutShort = list(receipt?.names_truncated);
+  const missing = {
+    ...(receipt?.stopped_early ? { stopped_early: String(receipt.stopped_early).slice(0, 300) } : {}),
+    ...(receipt?.next_name ? { continues_from: receipt.next_name } : {}),
+    ...(unanswered.length ? { unanswered_count: unanswered.length, unanswered: unanswered.slice(0, NAMES_KEPT) } : {}),
+    ...(cutShort.length ? { cut_short_count: cutShort.length, cut_short: cutShort.slice(0, NAMES_KEPT) } : {}),
+    ...(whole(receipt?.held_count) ? { held_count: whole(receipt.held_count) } : {}),
+  };
+  return Object.keys(missing).length ? missing : null;
+}
+
 /** Throws when the run stored nothing and can't show that nothing was due. */
 export function pullOutcome(receipt, stored) {
   if (stored > 0) return { outcome: 'productive' };
