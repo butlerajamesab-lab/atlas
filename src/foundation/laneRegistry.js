@@ -25,7 +25,7 @@
 // A stream that cannot meet that bar is listed as not admitted, with
 // the reason. Nothing is silently left out.
 
-export const LANE_REGISTRY_VERSION = '1.9.0';
+export const LANE_REGISTRY_VERSION = '1.10.0';
 
 const cmsDeficiency = (laneId, label, streams) => ({
   lane_id: laneId,
@@ -137,6 +137,18 @@ export const LANES = Object.freeze([
     key_fields: ['record_id'],
     joinable_ids: ['recipient_uei'],
     coverage_note: 'Only awards to recipients found by searching USAspending for ownership-stack organization names (src/reference/fecStackOrgNames.json, one slice a day), FY2008 on, every award group; a UEI with more than 10 pages in a group is reported truncated; not all federal money. The award joins to other records by recipient_uei (an official ID); the recipient joins to a CMS owner by name only, labeled shared_detail_not_identity: never a finding until an official ID ties them',
+  },
+  {
+    lane_id: 'federal_single_audit',
+    label: 'Federal single audits of nonprofits, Tribes and public bodies, with every award and finding (Federal Audit Clearinghouse)',
+    streams: ['federal_audits'],
+    date_field: 'fac_accepted_date',
+    date_meaning: 'day the Clearinghouse accepted the report, not the fiscal year it covers (fy_start_date, fy_end_date)',
+    place_field: 'auditee_state',
+    place_meaning: 'state in the audited organization\'s address',
+    key_fields: ['report_id'],
+    joinable_ids: ['auditee_ein', 'auditee_uei', 'additional_eins', 'additional_ueis', 'auditor_ein'],
+    coverage_note: 'Washington reports accepted since 2023-10-01. Only bodies that spend enough federal money in a year must file, so no report is not a finding. Reports a Tribe keeps off the public site are not stored. Payers are named by the auditor as typed, so a join by payer name is not proof of identity',
   },
   {
     lane_id: 'wa_pdc_contribution',
