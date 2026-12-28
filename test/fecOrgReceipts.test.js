@@ -1,6 +1,7 @@
 // FEC Schedule A receipts by organization name. Real FEC rows only:
 // the NAIR LLC query as FEC returned it on 2026-12-21, and the Baker
 // Tilly name pair from the filed v2 money file (record 4011520221388624239).
+import { notReached } from '../src/services/pullOutcome.js';
 import { assertCompleteAdapterReceipt } from '../src/services/adapterReceiptAcceptance.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -209,6 +210,8 @@ test('a group the FEC cannot answer is asked again in halves, then by period, an
   });
   assert.equal(out.receipts, 2);
   assert.deepEqual(out.names_unanswered, [{ name: 'C', reason: 'too_short' }]);
+  // The run record says so too: "completed" doesn't mean every name was answered.
+  assert.deepEqual(notReached(out), { unanswered_count: 1, unanswered: [{ name: 'C', reason: 'too_short' }] });
   assert.equal(asked.filter(([names, periods]) => names === 1 && periods === 1).length, 3);
 });
 

@@ -12,7 +12,7 @@ import { supabase } from '../lib/supabaseClient.js';
 import { countStreamEvents, recordActionReceipt } from './actionReceiptService.js';
 import { projectStreamRuntimeSnapshot } from './streamRuntimeProjectionService.js';
 import { assertCompleteAdapterReceipt } from './adapterReceiptAcceptance.js';
-import { pullOutcome, recordsFromSource } from './pullOutcome.js';
+import { notReached, pullOutcome, recordsFromSource } from './pullOutcome.js';
 import { pausedPull } from './pausedPulls.js';
 import { markReplacedRecords } from './replacedRecords.js';
 import { pausedSignalSearch, signalCopyingEnabled, signalSearchPausedResult } from './signalSearchSwitches.js';
@@ -281,6 +281,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
     const replacedRecords = await markReplacedRecords(supabase, streamId);
     const summary = summarizeAdapterResult(adapterResult);
     const { outcome, nothing_new: nothingNew } = pullOutcome(adapterResult, eventDelta);
+    const missing = notReached(adapterResult);
     const completedAt = new Date().toISOString();
     const result = {
       status: 'ok', outcome, stream_id: streamId,
@@ -291,6 +292,7 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
       after_event_count: afterEventCount,
       event_delta: eventDelta,
       ...(nothingNew ? { nothing_new: nothingNew } : {}),
+      ...(missing ? { not_reached: missing } : {}),
       ...(replacedRecords.length ? { replaced_records: replacedRecords } : {}),
       elapsed,
     };

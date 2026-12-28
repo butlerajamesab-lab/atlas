@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
 import axios from 'axios';
-import { pullOutcome, recordsFromSource } from '../src/services/pullOutcome.js';
+import { notReached, pullOutcome, recordsFromSource } from '../src/services/pullOutcome.js';
 
 // Node's test runner reads results from stdout, and this many log lines mixed
 // into it can break its reader under load, so they go to stderr here.
@@ -160,4 +160,18 @@ test('a pull whose key is not set is recorded as not run, never as a failure or 
   assert.equal(receipts.length, 1);
   assert.equal(receipts[0].outcome_status, 'skipped');
   assert.equal(receipts[0].result_json.missing_key, 'FAC_API_KEY');
+});
+
+test('a run that stopped early keeps why, and where the next one starts', () => {
+  // As the campaign receipts pull stopped on Dec 28, 2026, after 894 of its 900 requests.
+  const run = { ingested_count: 2537, names_unanswered: [], names_truncated: [], held_count: 0, next_name: 'FMR LLC', stopped_early: null };
+  assert.deepEqual(notReached(run), { continues_from: 'FMR LLC' });
+  assert.deepEqual(notReached({ ...run, stopped_early: 'the FEC refused a request for asking too fast' }), { stopped_early: 'the FEC refused a request for asking too fast', continues_from: 'FMR LLC' });
+  assert.equal(notReached({ ingested_count: 39, source_count: 39 }), null);
+});
+
+test('the scheduler puts what was not reached in the run record', () => {
+  const scheduler = readFileSync(new URL('../src/services/scheduler.js', import.meta.url), 'utf8');
+  assert.match(scheduler, /const missing = notReached\(adapterResult\);/);
+  assert.match(scheduler, /\.\.\.\(missing \? \{ not_reached: missing \} : \{\}\)/);
 });
