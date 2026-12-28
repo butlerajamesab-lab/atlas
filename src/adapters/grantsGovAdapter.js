@@ -1,126 +1,69 @@
 import axios from 'axios';
-import dotenv from 'dotenv';
-import { asArray, postSignalsToAtlas, sourceUrlFrom, toIsoTimestamp } from './ingestClient.js';
+import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { stated, notStated } from './notStated.js';
 
-dotenv.config();
+const GRANTS_GOV_SEARCH_URL = 'https://api.grants.gov/v1/api/search2';
+const PAGE_SIZE = 1000;
+const MAX_PAGES = 10;
 
-const GRANTS_GOV_API_BASE_URL = process.env.GRANTS_GOV_API_BASE_URL || 'https://api.grants.gov/v1/api';
-
-function opportunitySourceUrl(opportunity) {
-  return sourceUrlFrom(
-    opportunity.source_url,
-    opportunity.url,
-    opportunity.synopsisUrl,
-    opportunity.synopsis_url,
-    opportunity.oppNumber ? `https://www.grants.gov/search-results-detail/${opportunity.oppNumber}` : null,
-    opportunity.opportunityNumber ? `https://www.grants.gov/search-results-detail/${opportunity.opportunityNumber}` : null,
-    opportunity.id ? `https://www.grants.gov/search-results-detail/${opportunity.id}` : null,
-    opportunity.opportunityId ? `https://www.grants.gov/search-results-detail/${opportunity.opportunityId}` : null,
-  );
-}
-
-function agencyFromOpportunity(opportunity) {
-  return opportunity.agencyCode || opportunity.owningAgencyCode || opportunity.agency_code || opportunity.agency || opportunity.agencyName || opportunity.agency_name || null;
-}
-
-export function normalizeGrantsGovOpportunity(opportunity, { jurisdiction = 'us_federal' } = {}) {
-  const sourceUrl = opportunitySourceUrl(opportunity);
-  const agency = agencyFromOpportunity(opportunity);
-  const closeDate = opportunity.closeDate || opportunity.close_date || opportunity.archiveDate || null;
-
+export function normalizeGrantsGovOpportunity(opportunity) {
+  if (!opportunity?.id) throw new Error('grants_gov_opportunity_without_id');
+  const sourceUrl = `https://www.grants.gov/search-results-detail/${opportunity.id}`;
+  const agency = stated(opportunity.agency);
+  // Some notices have no closing date, because they stay open or don't say.
+  const closeDate = stated(opportunity.closeDate);
   return {
     signal_type: 'grant_opportunity',
-    timestamp: toIsoTimestamp(opportunity.postedDate, opportunity.posted_date, opportunity.postDate, opportunity.openDate, opportunity.lastUpdatedDate, opportunity.last_updated_date),
-    spacetime: {
-      region: jurisdiction,
-      jurisdiction,
-      agency,
-      close_date: closeDate,
-    },
-    provenance: {
-      channel: 'grants_gov',
-      source_system: 'grants_gov',
-      source_url: sourceUrl,
-    },
+    timestamp: toIsoTimestamp(opportunity.openDate),
+    spacetime: { region: 'us_federal', jurisdiction: 'us_federal', agency, close_date: closeDate },
+    provenance: { channel: 'grants_gov', source_system: 'grants_gov', source_url: sourceUrl },
     payload: {
-      external_id: opportunity.id || opportunity.opportunityId || opportunity.opportunity_id,
-      opportunity_number: opportunity.oppNumber || opportunity.opportunityNumber || opportunity.opportunity_number || null,
-      title: opportunity.title || opportunity.opportunityTitle || opportunity.opportunity_title || null,
+      external_id: String(opportunity.id),
+      opportunity_number: stated(opportunity.number),
+      title: stated(opportunity.title),
       agency,
-      category: opportunity.fundingInstrumentType || opportunity.funding_instrument_type || opportunity.oppCategory || null,
-      eligibility: asArray(opportunity.eligibility || opportunity.eligibleApplicants || opportunity.eligible_applicants),
+      agency_code: stated(opportunity.agencyCode),
+      open_date: stated(opportunity.openDate),
       close_date: closeDate,
+      status: stated(opportunity.oppStatus),
+      // Federal program numbers, e.g. 93.777. They tie a notice to its awards.
+      assistance_listings: opportunity.cfdaList ?? [],
       source_url: sourceUrl,
-      raw: opportunity,
     },
+    not_stated_by_source: notStated({ close_date: closeDate }),
   };
 }
 
-export function normalizeToGrant(opportunity, jurisdiction = 'us_federal') {
-  return normalizeGrantsGovOpportunity(opportunity, { jurisdiction });
+async function defaultHttpPost(body) {
+  return (await axios.post(GRANTS_GOV_SEARCH_URL, body, { timeout: 60000 })).data;
 }
 
-export async function searchOpportunities(keyword = '', startRecord = 1, rows = 25) {
-  const response = await axios.post(
-    `${GRANTS_GOV_API_BASE_URL}/search2`,
-    {
-      keyword,
-      rows,
-      startRecord,
-      oppStatuses: 'posted',
-    },
-    { timeout: 20000 },
-  );
-
-  return {
-    oppHits: response.data?.data?.oppHits || response.data?.oppHits || [],
-    hitCount: response.data?.data?.hitCount || response.data?.hitCount || 0,
-  };
+// Every grant notice open today. Grants.gov says how many there are; reading
+// fewer is an error, not a shorter list.
+export async function fetchOpenGrants({ httpPost = defaultHttpPost, pageSize = PAGE_SIZE } = {}) {
+  const byId = new Map();
+  let listed = 0;
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const answer = await httpPost({ oppStatuses: 'posted', rows: pageSize, startRecordNum: page * pageSize });
+    const hits = answer?.data?.oppHits;
+    if (answer?.errorcode !== 0 || !Array.isArray(hits)) throw new Error(`grants_gov_unexpected_response_shape: ${String(answer?.msg ?? 'no list of grants').slice(0, 200)}`);
+    listed = Number(answer.data.hitCount);
+    for (const hit of hits) byId.set(String(hit.id), hit);
+    if (hits.length < pageSize) break;
+  }
+  if (!(byId.size >= listed)) throw new Error(`grants_gov_reading_cut_short: Grants.gov lists ${listed} open grants and ${byId.size} were read`);
+  return [...byId.values()];
 }
 
-export async function fetchOpportunityDetail(opportunityNumber) {
-  const response = await axios.post(
-    `${GRANTS_GOV_API_BASE_URL}/fetchOpportunity`,
-    { opportunityNumber },
-    { timeout: 20000 },
-  );
-  return response.data?.data?.opportunity || response.data?.opportunity || response.data?.data || response.data;
-}
-
-export async function ingestGrantsGovSignals({ opportunities, jurisdiction = 'us_federal', apiBaseUrl } = {}) {
-  const sourceOpportunities = opportunities || (await searchOpportunities()).oppHits;
-  const signals = sourceOpportunities.map((opportunity) => normalizeGrantsGovOpportunity(opportunity, { jurisdiction }));
-  return postSignalsToAtlas({
-    sourceId: 'grants_gov',
-    jurisdictionId: 'us_federal',
-    moduleHint: 'grants',
-    signals,
-    apiBaseUrl,
+export async function ingestGrantsGovSignals({ httpPost, pageSize, post = postSignalsToAtlas, apiBaseUrl } = {}) {
+  const grants = await fetchOpenGrants({ httpPost, pageSize });
+  const receipt = await post({
+    sourceId: 'grants_gov', jurisdictionId: 'us_federal', moduleHint: 'grants',
+    signals: grants.map(normalizeGrantsGovOpportunity), apiBaseUrl,
   });
-}
-
-export async function runIngestGrantsGov(_supabase = null, keyword = '') {
-  const { oppHits } = await searchOpportunities(keyword);
-  return ingestGrantsGovSignals({ opportunities: oppHits });
-}
-
-function sampleOpportunities() {
-  return [
-    {
-      id: 'grants-gov-sample-1',
-      oppNumber: 'ATLAS-2026-001',
-      title: 'Sample public accountability grant opportunity',
-      agencyCode: 'DOJ',
-      postedDate: new Date().toISOString().slice(0, 10),
-      closeDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
-      synopsisUrl: 'https://www.grants.gov/search-results-detail/ATLAS-2026-001',
-    },
-  ];
+  return { ...receipt, source_count: grants.length };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const useSample = process.argv.includes('--sample');
-  const opportunities = useSample ? sampleOpportunities() : (await searchOpportunities()).oppHits;
-  const result = await ingestGrantsGovSignals({ opportunities });
-  console.log(JSON.stringify({ ok: true, source: 'grants_gov', mode: useSample ? 'sample' : 'live', result }, null, 2));
+  console.log(JSON.stringify({ ok: true, source: 'grants_gov', result: await ingestGrantsGovSignals() }, null, 2));
 }
