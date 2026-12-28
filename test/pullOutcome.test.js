@@ -34,7 +34,7 @@ db.unref();
 Object.assign(process.env, {
   NODE_ENV: 'test', SUPABASE_URL: `http://127.0.0.1:${db.address().port}`, SUPABASE_SERVICE_ROLE_KEY: 'test-only', ATLAS_INGEST_TOKEN: 'test-only',
 });
-for (const key of ['OPENSTATES_API_KEY', 'REGULATIONS_GOV_API_KEY', 'HUD_API_KEY', 'DOL_API_KEY', 'FEC_API_KEY', 'COURTLISTENER_API_KEY']) process.env[key] ||= 'test-only';
+for (const key of ['OPENSTATES_API_KEY', 'REGULATIONS_GOV_API_KEY', 'HUD_API_KEY', 'DOL_API_KEY', 'FEC_API_KEY', 'COURTLISTENER_API_KEY', 'FAC_API_KEY']) process.env[key] ||= 'test-only';
 globalThis.WebSocket ??= class {};
 
 const { getSchedulerStatus, triggerAdapterNow } = await import('../src/services/scheduler.js');
@@ -150,4 +150,14 @@ test('rule comments: comments read and none from an organization is a success; n
   const missing = await run(async () => null);
   assert.throws(() => pullOutcome(missing, 0), /pull_stored_nothing/);
   await assert.rejects(fetchRegsComment(personal.id, { httpGet: async () => ({}), sleep: async () => {} }), /came back without its record/);
+});
+
+test('a pull whose key is not set is recorded as not run, never as a failure or an empty success', async () => {
+  delete process.env.FAC_API_KEY;
+  receipts.length = 0;
+  const result = await triggerAdapterNow('federal_audits');
+  assert.deepEqual([result.status, result.outcome, result.missing_key], ['skipped', 'not_run_key_missing', 'FAC_API_KEY']);
+  assert.equal(receipts.length, 1);
+  assert.equal(receipts[0].outcome_status, 'skipped');
+  assert.equal(receipts[0].result_json.missing_key, 'FAC_API_KEY');
 });

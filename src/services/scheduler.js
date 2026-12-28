@@ -25,7 +25,8 @@ const STATE = process.env.ATLAS_STATE || 'WA';
 const STATE_FIPS = STATE === 'WA' ? '53' : STATE;
 const HOUR = 60 * 60 * 1000;
 
-// A pull named in pausedPulls.js stays in this list and is not run.
+// A pull named in pausedPulls.js stays in this list and is not run. A pull
+// whose `needsKey` is not set on the server is recorded as not run.
 const ADAPTER_REGISTRY = [
   {
     name: 'courtlistener',
@@ -110,6 +111,7 @@ const ADAPTER_REGISTRY = [
   { name: 'fec_campaign_finance', module: '../adapters/fecCampaignFinanceAdapter.js', fn: 'runScheduledFecOrgReceipts', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'sec_edgar', module: '../adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'usaspending_stack_awards', module: '../adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingStackAwards', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
+  { name: 'federal_audits', module: '../adapters/federalAuditAdapter.js', fn: 'runScheduledFederalAudits', args: { state: STATE }, needsKey: 'FAC_API_KEY', intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'irs_eo_bmf', module: '../adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsEoBmf', args: { state: STATE }, intervalMs: 7 * 24 * HOUR, priority: 'low' },
   { name: 'opensecrets_lda', module: '../adapters/openSecretsAdapter.js', fn: 'ingestOpenSecretsSignals', args: {}, intervalMs: 7 * 24 * HOUR, priority: 'low' },
   { name: 'fara_foreign_agents', module: '../adapters/faraForeignAgentsAdapter.js', fn: 'ingestFaraSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
@@ -145,6 +147,7 @@ const ADAPTER_STREAM_IDS = Object.freeze({
   sec_edgar: 'sec_edgar',
   usa_spending: 'usa_spending',
   usaspending_stack_awards: 'usaspending_stack_awards',
+  federal_audits: 'federal_audits',
   irs_eo_bmf: 'irs_eo_bmf',
   opensecrets_lda: 'open_secrets',
   fara_foreign_agents: 'fara_foreign_agents',
@@ -243,12 +246,14 @@ async function runAdapter(adapter, { initiator = 'scheduler' } = {}) {
       .maybeSingle();
     if (streamError) throw streamError;
 
-    if (!stream || stream.status !== 'active') {
+    const missingKey = adapter.needsKey && !process.env[adapter.needsKey] ? adapter.needsKey : null;
+    if (!stream || stream.status !== 'active' || missingKey) {
       beforeEventCount = stream ? await countStreamEvents(streamId) : null;
       const completedAt = new Date().toISOString();
       const result = {
         status: 'skipped',
-        outcome: stream ? `stream_${stream.status}` : 'stream_not_registered',
+        outcome: !stream ? 'stream_not_registered' : stream.status !== 'active' ? `stream_${stream.status}` : 'not_run_key_missing',
+        ...(missingKey ? { missing_key: missingKey } : {}),
         stream_id: streamId,
         elapsed: Date.now() - start,
       };

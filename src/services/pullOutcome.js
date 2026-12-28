@@ -13,8 +13,8 @@
  * - A few ask only for what is new, or about named records, and a true answer
  *   can be "none". Such a pull says so itself, in `nothing_new`, and only after
  *   checking that every request was answered. Today: courtlistener,
- *   openstates, fec_campaign_finance, usaspending_stack_awards and
- *   regulations_gov_comments.
+ *   openstates, fec_campaign_finance, usaspending_stack_awards,
+ *   regulations_gov_comments and federal_audits.
  */
 const whole = (value) => (Number.isFinite(Number(value)) ? Number(value) : 0);
 
