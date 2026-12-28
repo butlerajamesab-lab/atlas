@@ -1,0 +1,56 @@
+{
+ "_source": "data.wa.gov gpri-47xz, 3 rows as returned 2026-12-28",
+ "rows": [
+  {
+   "openeddate": "2026-03-02T00:00:00.000",
+   "openedyear": "2026",
+   "status": "Closed",
+   "estimatedsavings": "0.00",
+   "actualsavings": "0.00",
+   "businesscategory": "Electronic Shopping",
+   "naics": "454100-Electronic Shopping & Mail Order Houses",
+   "business": "Amazon.com",
+   "businessstreetline1": "PO Box 81226",
+   "businessstreetline2": "",
+   "businesscity": "Seattle",
+   "businessstate": "WA",
+   "businesszip": "98108-1226",
+   "business_id": "120419",
+   "id": "715848"
+  },
+  {
+   "openeddate": "2026-12-24T00:00:00.000",
+   "openedyear": "2026",
+   "status": "New",
+   "estimatedsavings": "0.00",
+   "actualsavings": "0.00",
+   "businesscategory": "Government Agencies",
+   "naics": "920000-Public Administration",
+   "business": "King County",
+   "businessstreetline1": "",
+   "businessstreetline2": "",
+   "businesscity": "",
+   "businessstate": "WA",
+   "businesszip": "         ",
+   "business_id": "323068",
+   "id": "745461"
+  },
+  {
+   "openeddate": "2026-03-02T00:00:00.000",
+   "openedyear": "2026",
+   "status": "Closed",
+   "estimatedsavings": "0.00",
+   "actualsavings": "54.73",
+   "businesscategory": "Electronic Shopping",
+   "naics": "454100-Electronic Shopping & Mail Order Houses",
+   "business": "Amazon.com",
+   "businessstreetline1": "PO Box 81226",
+   "businessstreetline2": "",
+   "businesscity": "Seattle",
+   "businessstate": "WA",
+   "businesszip": "98108-1226",
+   "business_id": "120419",
+   "id": "715785"
+  }
+ ]
+}

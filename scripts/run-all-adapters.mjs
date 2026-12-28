@@ -20,7 +20,7 @@ const adapters = [
   { name: 'openstates', module: '../src/adapters/openStatesAdapter.js', fn: 'ingestOpenStatesSignals' },
   { name: 'grants_gov', module: '../src/adapters/grantsGovAdapter.js', fn: 'ingestGrantsGovSignals' },
   // propublica retired 2026-12-22 (see scheduler.js); restore both entries together.
-  { name: 'wa_ag_consumer_complaints', module: '../src/adapters/waAgConsumerComplaintsAdapter.js', fn: 'ingestWaAgComplaints', args: { limit: 5000 } },
+  { name: 'wa_ag_consumer_complaints', module: '../src/adapters/waAgConsumerComplaintsAdapter.js', fn: 'runScheduledWaAgComplaints', args: {} },
   { name: 'or_doj_consumer_complaints', module: '../src/adapters/oregonConsumerComplaintsAdapter.js', fn: 'ingestOregonConsumerComplaints', args: { limit: 5000 } },
   { name: 'nyc_311_service_requests', module: '../src/adapters/nyc311ServiceRequestsAdapter.js', fn: 'ingestNyc311ServiceRequests', args: { limit: 5000 } },
   { name: 'chicago_311_service_requests', module: '../src/adapters/chicago311ServiceRequestsAdapter.js', fn: 'ingestChicago311ServiceRequests', args: { limit: 5000 } },
