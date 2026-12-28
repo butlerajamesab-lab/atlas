@@ -1,0 +1,56 @@
+{
+ "_source": "CFPB complaint search API, 2026-12-28, product Mortgage, state WA: 3 of 10,583 records as returned",
+ "rows": [
+  {
+   "product": "Mortgage",
+   "date_sent_to_company": "2026-12-22T20:55:41.000Z",
+   "issue": "Trouble during payment process",
+   "sub_product": "Conventional home mortgage",
+   "zip_code": "98118",
+   "tags": null,
+   "complaint_id": "36241565",
+   "timely": "Yes",
+   "company_response": "In progress",
+   "submitted_via": "Web",
+   "company": "BOEING EMPLOYEES' CREDIT UNION",
+   "date_received": "2026-12-22T20:48:40.000Z",
+   "state": "WA",
+   "company_public_response": null,
+   "sub_issue": "Trying to communicate with the company to fix an issue while managing or servicing your loan"
+  },
+  {
+   "product": "Mortgage",
+   "date_sent_to_company": "2026-12-15T21:57:39.000Z",
+   "issue": "Trouble during payment process",
+   "sub_product": "Conventional home mortgage",
+   "zip_code": "98225",
+   "tags": null,
+   "complaint_id": "35613530",
+   "timely": "Yes",
+   "company_response": "Closed with explanation",
+   "submitted_via": "Web",
+   "company": "TRUIST FINANCIAL CORPORATION",
+   "date_received": "2026-12-15T21:32:10.000Z",
+   "state": "WA",
+   "company_public_response": "Company has responded to the consumer and the CFPB and chooses not to provide a public response",
+   "sub_issue": "Payment process"
+  },
+  {
+   "product": "Mortgage",
+   "date_sent_to_company": "2011-12-06T05:00:00.000Z",
+   "issue": "Loan servicing, payments, escrow account",
+   "sub_product": "Conventional fixed mortgage",
+   "zip_code": "98101",
+   "tags": null,
+   "complaint_id": "2717",
+   "timely": "Yes",
+   "company_response": "Closed without relief",
+   "submitted_via": "Web",
+   "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+   "date_received": "2011-12-03T01:14:40.000Z",
+   "state": "WA",
+   "company_public_response": null,
+   "sub_issue": null
+  }
+ ]
+}

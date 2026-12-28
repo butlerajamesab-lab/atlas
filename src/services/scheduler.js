@@ -53,8 +53,8 @@ const ADAPTER_REGISTRY = [
   {
     name: 'cfpb_complaints',
     module: '../adapters/cfpbComplaintsAdapter.js',
-    fn: 'ingestCfpbSignals',
-    args: { state: null, limit: 1000 },
+    fn: 'runScheduledCfpbComplaints',
+    args: {},
     intervalMs: 24 * HOUR,
     priority: 'high',
   },
