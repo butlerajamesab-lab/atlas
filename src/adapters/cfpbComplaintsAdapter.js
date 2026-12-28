@@ -122,3 +122,7 @@ export async function runScheduledCfpbComplaints(args = {}) {
   const { supabase } = await import('../lib/supabaseClient.js');
   return ingestCfpbMortgageComplaints({ ...args, resumeStore: supabaseResumeStore(supabase) });
 }
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  console.log(JSON.stringify({ ok: true, source: 'cfpb', result: await runScheduledCfpbComplaints() }, null, 2));
+}
