@@ -3,7 +3,7 @@
  *
  * The marks live in atlas.signal_event_replaced and are worked out by the
  * database (src/schema/20261224_replaced_records.sql, list and matching as of
- * 20261228_replaced_records_more_streams.sql). Stored records are never
+ * 20261228_replaced_records_without_identity.sql). Stored records are never
  * changed. This file asks for the marks after a pull, and reads them for the
  * signal search so it counts each record once.
  */
