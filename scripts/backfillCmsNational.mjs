@@ -77,7 +77,7 @@ export function parseBackfillArgs(argv) {
 
 function summarize(results) {
   const totals = { ingested_count: 0, replayed_count: 0, records_failed: 0 };
-  for (const key of ['providers', 'health_deficiencies', 'fire_safety', 'penalties']) {
+  for (const key of ['health_deficiencies', 'fire_safety', 'penalties']) {
     const r = results?.[key] ?? {};
     totals.ingested_count += r.ingested_count ?? 0;
     totals.replayed_count += r.replayed_count ?? 0;
