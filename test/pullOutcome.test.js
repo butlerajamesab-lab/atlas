@@ -34,7 +34,7 @@ db.unref();
 Object.assign(process.env, {
   NODE_ENV: 'test', SUPABASE_URL: `http://127.0.0.1:${db.address().port}`, SUPABASE_SERVICE_ROLE_KEY: 'test-only', ATLAS_INGEST_TOKEN: 'test-only',
 });
-for (const key of ['OPENSTATES_API_KEY', 'REGULATIONS_GOV_API_KEY', 'HUD_API_KEY', 'DOL_API_KEY', 'FEC_API_KEY', 'COURTLISTENER_API_KEY', 'FAC_API_KEY']) process.env[key] ||= 'test-only';
+for (const key of ['OPENSTATES_API_KEY', 'REGULATIONS_GOV_API_KEY', 'HUD_API_KEY', 'DOL_API_KEY', 'FEC_API_KEY', 'COURTLISTENER_API_KEY', 'FAC_API_KEY', 'SAM_API_KEY']) process.env[key] ||= 'test-only';
 globalThis.WebSocket ??= class {};
 
 const { getSchedulerStatus, triggerAdapterNow } = await import('../src/services/scheduler.js');
