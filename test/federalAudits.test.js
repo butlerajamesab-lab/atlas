@@ -7,6 +7,7 @@ import { inspect } from 'node:util';
 import axios from 'axios';
 import { fetchFederalAudits, ingestFederalAudits, normalizeFederalAudit } from '../src/adapters/federalAuditAdapter.js';
 import { LANES } from '../src/foundation/laneRegistry.js';
+import { pullOutcome } from '../src/services/pullOutcome.js';
 
 // Two Washington audits as the Clearinghouse returned them.
 const source = JSON.parse(readFileSync(new URL('./fixtures/fac-washington-audits.json', import.meta.url), 'utf8'));
@@ -96,6 +97,19 @@ test('everything is read once a week, and a part-stored reading is read again', 
   await run('2026-12-28', 'partial');
   for (const day of ['2026-12-29', '2026-12-30', '2027-01-05']) await run(day, 'completed');
   assert.deepEqual(since, ['2023-10-01', '2023-10-01', '2026-11-30', '2023-10-01']);
+});
+
+test('a month with no new public audit is nothing new, and an empty whole list is a failure', async () => {
+  const run = (last) => ingestFederalAudits({
+    now: new Date('2026-12-28T09:00:00Z'), read: async () => ({ signals: [], notPublic: 2 }),
+    resumeStore: { load: async () => last, save: async () => {} },
+    post: async () => ({ accepted: true, status: 'completed', ingested_count: 0 }),
+  });
+  const daily = await run({ window_since: '2023-10-01', window_started_at: '2026-12-27T09:00:00Z' });
+  assert.match(pullOutcome(daily).nothing_new, /since 2026-11-28/);
+  assert.throws(() => pullOutcome({ ...daily, nothing_new: undefined }));
+  const whole = await run(null);
+  assert.throws(() => pullOutcome(whole));
 });
 
 test('the lane reads fields the record has', async () => {

@@ -151,6 +151,11 @@ export async function ingestFederalAudits({ state = 'WA', coverageSince = '2023-
   const wholeReading = !await recentWholeReading(resumeStore, STREAM_ID, { now, since: coverageSince });
   const since = wholeReading ? coverageSince : daysAgo(now, 30);
   const { signals, notPublic } = await read({ state, since });
+  // A month can pass with no new public audit. The whole list is never empty,
+  // so an empty weekly reading stays a failure.
+  if (!wholeReading && !signals.length) {
+    return { accepted: true, ingested_count: 0, source_count: notPublic, not_public: notPublic, accepted_since: since, nothing_new: `no public audit was accepted since ${since}` };
+  }
   const receipt = await post({ sourceId: STREAM_ID, jurisdictionId: 'us_federal', moduleHint: 'public_money', signals, apiBaseUrl });
   if (wholeReading && isFullyStored(receipt)) await saveWholeReading(resumeStore, STREAM_ID, { now, since, records: signals.length });
   return { ...receipt, source_count: signals.length + notPublic, not_public: notPublic, accepted_since: since };
