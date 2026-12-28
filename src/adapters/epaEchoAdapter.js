@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
 import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { withoutRequest } from './sourceFetchError.js';
 dotenv.config();
 
 // EPA ECHO replacement (2026-11-01): the ECHO REST two-step retrieval
@@ -124,7 +125,7 @@ export async function dmapGraphql(query, { httpPost = axios.post } = {}) {
       `epa_dmap_request_failed${status ? ` status=${status}` : ''} detail=${String(detail).slice(0, 700)}`,
     );
     wrapped.status = status;
-    wrapped.cause = error;
+    wrapped.cause = withoutRequest(error);
     throw wrapped;
   }
   const payload = response?.data;

@@ -15,12 +15,26 @@
 // [] — empty is a data fact; failure is an event. Never conflate
 // them.
 
+// A failed axios request keeps the whole request on the error: headers and
+// address, and so any key sent in them. Printing such an error, or any error
+// whose `cause` it is, prints the key. This keeps what explains the failure
+// (message, code, status) and leaves the request and response behind.
+export function withoutRequest(error) {
+  if (!(error instanceof Error) || !(error.isAxiosError || error.config || error.request || error.response)) return error;
+  const safe = new Error(error.message);
+  safe.name = error.name;
+  if (error.code !== undefined) safe.code = error.code;
+  const status = error.response?.status ?? error.status;
+  if (status !== undefined) safe.status = status;
+  return safe;
+}
+
 export class SourceFetchError extends Error {
   constructor(source, cause) {
     const causeMessage = cause instanceof Error ? cause.message : String(cause ?? 'unknown');
     super(`source_fetch_failed: ${source}: ${causeMessage}`);
     this.name = 'SourceFetchError';
     this.source = source;
-    this.cause = cause;
+    this.cause = withoutRequest(cause);
   }
 }

@@ -4,6 +4,7 @@ import { stated, notStated } from './notStated.js';
 import { postSignalsToAtlas, sourceUrlFrom, toIsoTimestamp } from './ingestClient.js';
 import { heldSourceWindow } from './sourceWindow.js';
 import { evaluateAdapterCliReceipt } from '../services/adapterReceiptAcceptance.js';
+import { withoutRequest } from './sourceFetchError.js';
 
 dotenv.config();
 
@@ -39,7 +40,7 @@ function courtListenerError(error, endpoint) {
     `${status ? ` status=${status}` : ''}` +
     `${detail ? ` detail=${String(detail).slice(0, 240)}` : ''}`
   );
-  wrapped.cause = error;
+  wrapped.cause = withoutRequest(error);
   return wrapped;
 }
 
