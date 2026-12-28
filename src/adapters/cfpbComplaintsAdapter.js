@@ -1,12 +1,14 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
-import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { supabaseResumeStore } from './courtListenerAdapter.js';
+import { isFullyStored, postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
 import { isBlank, stated } from './notStated.js';
+import { daysAgo, recentWholeReading, saveWholeReading } from './weeklyReading.js';
 dotenv.config();
 
 // Canonical server declared by the CFPB ccdb5-api OpenAPI contract.
 const CFPB_API_URL = process.env.CFPB_API_URL || 'https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/';
-const CFPB_PAGE_SIZE = 100;
+const CFPB_PAGE_SIZE = 1000;
 
 export function normalizeComplaint(complaint) {
   const id = complaint.complaint_id || complaint._id || complaint.id || '';
@@ -19,7 +21,6 @@ export function normalizeComplaint(complaint) {
   const dateReceived = complaint.date_received || complaint.created_date || '';
   const timely = complaint.timely || '';
   const response = complaint.company_response || '';
-  const narrative = complaint.complaint_what_happened || '';
 
   return {
     signal_type: 'consumer_complaint',
@@ -52,71 +53,72 @@ export function normalizeComplaint(complaint) {
       timely_response: isBlank(timely) ? null : timely === 'Yes',
       company_public_response: complaint.company_public_response || null,
       tags: complaint.tags || null,
-      narrative: narrative ? narrative.slice(0, 2000) : null,
       disclaimer: 'A published consumer complaint is not by itself evidence of wrongdoing.',
     },
   };
 }
 
-function extractHits(data) {
-  if (Array.isArray(data)) return data;
-  if (Array.isArray(data?.results)) return data.results;
-  if (Array.isArray(data?.hits?.hits)) return data.hits.hits.map((hit) => hit?._source || hit);
-  return [];
+const STREAM_ID = 'cfpb_complaints';
+const DAYS_REREAD = 90;
+const MAX_PAGES = 100;
+
+async function defaultHttpGet(params) {
+  const response = await axios.get(CFPB_API_URL, { params, timeout: 90000, headers: { Accept: 'application/json' } });
+  return response.data;
 }
 
-async function fetchComplaintPage({ state, product, minDate, frm, size }) {
-  const params = {
-    frm,
-    size,
-    sort: 'created_date_desc',
-    no_aggs: true,
-  };
-  if (state) params.state = state;
-  if (product) params.product = product;
-  if (minDate) params.date_received_min = minDate;
-
-  const response = await axios.get(CFPB_API_URL, {
-    params,
-    timeout: 30000,
-    headers: { Accept: 'application/json' },
-  });
-  return extractHits(response.data);
-}
-
-export async function fetchComplaints({ state = null, product = null, minDate = null, limit = 1000 } = {}) {
-  const desired = Math.min(Math.max(Number(limit) || 1000, 1), 10000);
-  const effectiveMinDate = minDate || new Date(Date.now() - 180 * 86400000).toISOString().slice(0, 10);
-  const complaints = [];
-
-  for (let frm = 0; frm < desired; frm += CFPB_PAGE_SIZE) {
-    const pageSize = Math.min(CFPB_PAGE_SIZE, desired - frm);
-    const page = await fetchComplaintPage({ state, product, minDate: effectiveMinDate, frm, size: pageSize });
-    if (!page.length) break;
-    complaints.push(...page);
-    if (page.length < pageSize) break;
+// Every complaint the CFPB lists for one question, page by page, following the
+// source's own page marks. It must end with as many complaints as the source
+// says there are; fewer is an error, not a shorter list.
+export async function fetchComplaints(question, { httpGet = defaultHttpGet, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 3 } = {}) {
+  const byId = new Map();
+  let after = null;
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const params = { ...question, size: CFPB_PAGE_SIZE, sort: 'created_date_desc', no_aggs: true, ...(after ? { frm: page * CFPB_PAGE_SIZE, search_after: after } : {}) };
+    let data;
+    for (let attempt = 1; ; attempt += 1) {
+      try { data = await httpGet(params); break; } catch (error) {
+        const status = error?.response?.status;
+        if (attempt >= tries || (status && status < 500 && status !== 429)) throw new Error(`cfpb_request_failed: ${error.message}`);
+        await sleep(attempt * 20000);
+      }
+    }
+    const hits = data?.hits?.hits;
+    const listed = data?.hits?.total?.value;
+    if (!Array.isArray(hits) || !Number.isFinite(listed)) throw new Error('cfpb_unexpected_response_shape: no list of complaints');
+    for (const hit of hits) byId.set(String(hit._source.complaint_id), hit._source);
+    if (hits.length < CFPB_PAGE_SIZE) {
+      if (byId.size < listed) throw new Error(`cfpb_reading_cut_short: the CFPB lists ${listed} complaints and ${byId.size} were read`);
+      return [...byId.values()];
+    }
+    after = hits.at(-1).sort.join('_');
   }
-
-  return complaints.map(normalizeComplaint);
+  throw new Error(`cfpb_reading_cut_short: more than ${MAX_PAGES} pages`);
 }
 
-export async function ingestCfpbSignals({ state = null, product = null, limit = 1000, apiBaseUrl } = {}) {
-  const signals = await fetchComplaints({ state, product, limit });
-  if (!signals.length) {
-    return { accepted: true, ingested_count: 0, source_count: 0, note: 'No CFPB complaints returned' };
+// Mortgage complaints, once a week: every one from Washington, and every
+// state's from the last 90 days, read again because the company's answer
+// arrives weeks after the complaint is published.
+export async function ingestCfpbMortgageComplaints({ now = new Date(), resumeStore = null, read = fetchComplaints, post = postSignalsToAtlas, apiBaseUrl } = {}) {
+  const recent = await recentWholeReading(resumeStore, STREAM_ID, { now });
+  if (recent) {
+    return { accepted: true, ingested_count: 0, source_count: 0, nothing_new: `mortgage complaints were read in full on ${String(recent.window_started_at).slice(0, 10)}; they are read once a week` };
   }
-  const result = await postSignalsToAtlas({
-    sourceId: 'cfpb_complaints',
-    jurisdictionId: state ? `us_state_${String(state).toLowerCase()}` : 'us_federal',
-    moduleHint: 'consumer_protection',
-    signals,
-    apiBaseUrl,
+  const since = daysAgo(now, DAYS_REREAD);
+  const byId = new Map();
+  for (const question of [{ product: 'Mortgage', state: 'WA' }, { product: 'Mortgage', date_received_min: since }]) {
+    for (const complaint of await read(question)) byId.set(String(complaint.complaint_id), complaint);
+  }
+  const receipt = await post({
+    sourceId: 'cfpb_complaints', jurisdictionId: 'us_federal', moduleHint: 'consumer_protection',
+    signals: [...byId.values()].map(normalizeComplaint), apiBaseUrl,
   });
-  return { ...result, source_count: signals.length };
+  if (isFullyStored(receipt)) await saveWholeReading(resumeStore, STREAM_ID, { now, since, records: byId.size });
+  return { ...receipt, source_count: byId.size, all_states_since: since };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const state = process.argv[2] || null;
-  const result = await ingestCfpbSignals({ state });
-  console.log(JSON.stringify({ ok: true, source: 'cfpb', state, result }, null, 2));
+// Scheduler entry point.
+export async function runScheduledCfpbComplaints(args = {}) {
+  const { supabase } = await import('../lib/supabaseClient.js');
+  return ingestCfpbMortgageComplaints({ ...args, resumeStore: supabaseResumeStore(supabase) });
 }
