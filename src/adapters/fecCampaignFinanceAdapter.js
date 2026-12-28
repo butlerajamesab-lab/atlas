@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import dotenv from 'dotenv';
 import { stated, statedNumber, notStated } from './notStated.js';
 import { supabaseResumeStore } from './courtListenerAdapter.js';
-import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
+import { isFullyStored, postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 dotenv.config();
 
 const FEC_API_BASE = 'https://api.open.fec.gov/v1';
@@ -367,6 +367,10 @@ export async function fetchFecReceiptsForName(name, {
   return { rows, count, pages, truncated: true };
 }
 
+class RequestLimitReached extends Error {
+  constructor() { super('this run used all the requests it may make'); }
+}
+
 // Reads the whole name list, ten names to a request, and starts again a week
 // after the last reading began. Each request's receipts are stored before the
 // next request, and the next name is saved, so a run that ends early loses
@@ -421,11 +425,16 @@ export async function ingestFecOrgReceipts({
     });
   };
 
-  // One request for a group of names. A group with more pages than one name may
-  // have is asked again in halves, so a common name can't cut off the others.
+  // One group of names. A group with more pages than one name may have is asked
+  // again in halves, so a common name can't cut off the others. A group that
+  // would pass the run's request limit is left whole for the next run.
   const read = async (group) => {
-    const got = await fetchForName(group, { cycles, pauseMs });
+    const left = requestsPerRun - requests;
+    const maxPages = Math.min(FEC_MAX_PAGES_PER_NAME, left);
+    if (maxPages < 1) throw new RequestLimitReached();
+    const got = await fetchForName(group, { cycles, pauseMs, maxPages });
     requests += got.pages;
+    if (got.truncated && maxPages < FEC_MAX_PAGES_PER_NAME) throw new RequestLimitReached();
     if (got.truncated && group.length > 1) {
       const half = Math.ceil(group.length / 2);
       if (pauseMs) await sleep(pauseMs);
@@ -443,9 +452,10 @@ export async function ingestFecOrgReceipts({
     try {
       answers = await read(group);
     } catch (err) {
-      // Refused for asking too fast: what was read is stored, the rest waits.
-      if (err?.response?.status !== 429 || next === start) throw err;
-      stoppedEarly = 'the FEC refused a request for asking too fast';
+      // What was read is stored; the rest waits for the next run.
+      const refused = err?.response?.status === 429;
+      if (!(refused || err instanceof RequestLimitReached) || next === start) throw err;
+      stoppedEarly = refused ? 'the FEC refused a request for asking too fast' : err.message;
       break;
     }
     for (const { group: asked, got } of answers) {
@@ -467,7 +477,12 @@ export async function ingestFecOrgReceipts({
         });
       }
     }
-    if (signals.length && !dryRun) receipts.push(await post(signals));
+    if (signals.length && !dryRun) {
+      const receipt = await post(signals);
+      receipts.push(receipt);
+      // The place isn't saved, so the next run sends this group again.
+      if (!isFullyStored(receipt)) break;
+    }
     next += group.length;
     await save();
     if (pauseMs && next < list.length) await sleep(pauseMs);

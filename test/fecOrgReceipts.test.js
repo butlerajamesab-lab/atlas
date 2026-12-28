@@ -166,6 +166,32 @@ test('a group with too many pages is asked again in halves, so no name is cut of
   assert.deepEqual([out.receipts, out.names_truncated], [1, []]);
 });
 
+test('a run never passes its request limit, and leaves the unfinished group for the next run', async () => {
+  const store = savedPlace();
+  let made = 0;
+  const out = await ingestFecOrgReceipts({
+    ...quick, names: eleven, resumeStore: store, requestsPerRun: 5, post: async (signals) => accepted(signals),
+    fetchForName: async (group, { maxPages }) => {
+      const needs = group.includes('NAIR LLC') ? 7 : 1;
+      const pages = Math.min(needs, maxPages);
+      made += pages;
+      return { ...await answer(group), pages, truncated: pages < needs };
+    },
+  });
+  assert.equal(made, 5);
+  assert.equal(out.ingested_count, 1);
+  assert.equal(store.saved.at(-1).scope, 'NAIR LLC');
+});
+
+test('a group Atlas stored only in part is sent again', async () => {
+  const store = savedPlace();
+  await ingestFecOrgReceipts({
+    ...quick, names: eleven, resumeStore: store, fetchForName: answer,
+    post: async () => ({ accepted: true, status: 'partial', records_failed: 1 }),
+  });
+  assert.equal(store.saved.length, 0);
+});
+
 test('the filer\'s own label is kept, and a blank one stays blank', () => {
   const [labelled] = two.response.results.filter((row) => row.receipt_type_full);
   assert.equal(normalizeFecReceipt(labelled).payload.filer_label, labelled.receipt_type_full);
