@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { inspect } from 'node:util';
+import axios from 'axios';
 import { fetchFederalAudits, ingestFederalAudits, normalizeFederalAudit } from '../src/adapters/federalAuditAdapter.js';
 import { LANES } from '../src/foundation/laneRegistry.js';
 
@@ -98,4 +102,26 @@ test('the lane reads fields the record has', async () => {
   const lane = LANES.find((entry) => entry.lane_id === 'federal_single_audit');
   const { payload } = (await read()).signals[0];
   for (const field of [lane.date_field, lane.place_field, ...lane.key_fields, ...lane.joinable_ids]) assert.ok(field in payload, field);
+});
+
+test('a refused request never shows the key', async (t) => {
+  const key = 'a-key-that-must-not-show';
+  const received = [];
+  const server = createServer((request, response) => {
+    received.push(request.headers['x-api-key']);
+    response.writeHead(429).end('{"error":{"code":"OVER_RATE_LIMIT"}}');
+  }).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const toServer = axios.interceptors.request.use((config) => ({ ...config, url: `http://127.0.0.1:${server.address().port}/general`, proxy: false }));
+  const before = process.env.FAC_API_KEY;
+  process.env.FAC_API_KEY = key;
+  t.after(() => {
+    axios.interceptors.request.eject(toServer);
+    server.close();
+    if (before === undefined) delete process.env.FAC_API_KEY; else process.env.FAC_API_KEY = before;
+  });
+  const error = await fetchFederalAudits({ state: 'WA', since: '2023-10-01' }).then(() => null, (thrown) => thrown);
+  assert.deepEqual(received, [key]);
+  assert.match(error.message, /federal_audits: 429: /);
+  assert.ok(!inspect(error, { depth: null, showHidden: true }).includes(key));
 });

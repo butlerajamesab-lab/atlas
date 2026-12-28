@@ -99,7 +99,12 @@ export function normalizeFederalAudit(report, parts = {}) {
 async function defaultHttpGet(url) {
   await pause(PAUSE_MS);
   if (!process.env.FAC_API_KEY) throw new SourceFetchError('federal_audits', 'FAC_API_KEY is not set');
-  return (await axios.get(url, { timeout: 90000, headers: { 'X-Api-Key': process.env.FAC_API_KEY } })).data;
+  try {
+    return (await axios.get(url, { timeout: 90000, headers: { 'X-Api-Key': process.env.FAC_API_KEY } })).data;
+  } catch (error) {
+    // The whole error holds the request, key included. Only these words go on.
+    throw new SourceFetchError('federal_audits', `${error?.response?.status ?? error?.code ?? 'no answer'}: ${error?.message}`);
+  }
 }
 
 async function ask(table, query, httpGet) {
