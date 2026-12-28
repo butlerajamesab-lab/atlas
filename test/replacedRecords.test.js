@@ -6,11 +6,12 @@ import { normalizeFaraRegistrant } from '../src/adapters/faraForeignAgentsAdapte
 import { normalizeLobbyingFiling } from '../src/adapters/openSecretsAdapter.js';
 import { normalizeInspection } from '../src/adapters/oshaInspectionsAdapter.js';
 import { normalizeDocument } from '../src/adapters/regulationsGovAdapter.js';
+import { normalizeFederalRegisterDocument } from '../src/adapters/federalRegisterAdapter.js';
 import { normalizeWaAgComplaint } from '../src/adapters/waAgConsumerComplaintsAdapter.js';
 import { ONE_RECORD_STREAMS, loadReplacedRecords, markReplacedRecords } from '../src/services/replacedRecords.js';
 
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
-const migration = readFileSync(new URL('../src/schema/20261224_replaced_records.sql', import.meta.url), 'utf8');
+const migration = readFileSync(new URL('../src/schema/20261228_replaced_records_more_streams.sql', import.meta.url), 'utf8');
 
 // What the database takes for the source's own number, per stream.
 const ownNumber = Object.fromEntries([...migration.matchAll(/^    when '([^']+)' then '([^']+)'$/gm)].map((match) => [match[1], new RegExp(match[2])]));
@@ -30,20 +31,35 @@ test('only an ID that holds the source\'s own number can be marked', () => {
   const id = (signal) => String(signal.payload.external_id);
   const withNumber = {
     atlas_integrity_observations: 'whd_decl_findings_end_1766129',
+    bls_employment: 'bls_LASST530000000000003_2023_01',
+    census_acs: 'census_acs_2022_53001',
     cfpb_complaints: 'cfpb_25175204',
     court_listener: id(fixture('court-opinion-moved-case-page-2026-11-05.json')[0]),
     dol_whd_violations: id(normalizeWhdCase(source.whd_zero_penalty_and_no_legal_name)),
     fara_foreign_agents: id(normalizeFaraRegistrant(source.fara)),
+    fec_schedule_a_receipts: 'fec_sa_1111920250265862517',
+    federal_audits: '2024-06-GSAFAC-0000359788',
+    grants_gov: '103313',
+    hud_housing: 'hud_fmr_fy2027_5303399999',
     open_secrets: id(normalizeLobbyingFiling(lobbyingFiling)),
     or_doj_consumer_complaints: 'or_doj_FF0380-19',
     osha_inspections: id(normalizeInspection(source.osha_open)),
     regulations_gov: id(normalizeDocument(source.regulation)),
+    sam_entities: 'sam_CR7HBC9EBCM1_1803',
     wa_ag_consumer_complaints: id(normalizeWaAgComplaint(source.wa_ag_complete)),
   };
   assert.deepEqual(Object.keys(withNumber), [...ONE_RECORD_STREAMS]);
   for (const [stream, value] of Object.entries(withNumber)) assert.match(value, ownNumber[stream]);
   // The other document number shapes stored on Dec 24, 2026.
   for (const number of ['ACF_FRDOC_0001-0167', 'EPA-R01-OAR-2025-0656-0019', 'EERE-2009-BT-BC-0021-2686']) assert.match(`regsgov_${number}`, ownNumber.regulations_gov);
+  // The same federal rule from the Federal Register, its newer and its older kind of number.
+  const { federal_register: rule2027, stored_from_regulations_gov: olderRow } = fixture('federal-rule-held-both-ways.json');
+  const fromRegister = normalizeFederalRegisterDocument(rule2027).payload;
+  assert.match(fromRegister.external_id, ownNumber.regulations_gov);
+  assert.match('fr_C1-2026-00147', ownNumber.regulations_gov);
+  assert.equal(`regsgov_${fromRegister.regulations_gov_document_id}`, olderRow.payload.external_id);
+  // The earlier HUD row held another year's studio rent only. It is a different record.
+  assert.doesNotMatch('hud_fmr_2024_5300199999', ownNumber.hud_housing);
 
   // The number left out of the same rows, and an ID an earlier version made up.
   const { id: _a, ...complaint } = source.wa_ag_complete;

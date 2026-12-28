@@ -1,0 +1,84 @@
+{
+  "_source": "One HUD rule held both ways: the row Atlas stored from Regulations.gov on 2026-09-28, and the same rule as the Federal Register API gave it on 2026-12-28 (documents/2026-19743).",
+  "stored_from_regulations_gov": {
+    "stream_id": "regulations_gov",
+    "timestamp": "2026-09-28T04:00:00Z",
+    "source_id": "regulations_gov",
+    "signal_type": "federal_rulemaking",
+    "module_hint": "rulemaking",
+    "jurisdiction_id": "us_federal",
+    "spacetime": {
+      "agency": "HUD",
+      "region": "us_federal",
+      "jurisdiction": "us_federal"
+    },
+    "provenance": {
+      "channel": "regulations_gov",
+      "source_url": "https://www.regulations.gov/document/HUD-2026-1585-0001",
+      "source_system": "regulations_gov_api"
+    },
+    "payload": {
+      "title": "FR-6561-N-03 Section 108 Loan Guarantee Program: Announcement of Fee To Cover Credit Subsidy Costs for FY 2027",
+      "agency_id": "HUD",
+      "docket_id": "HUD-2026-1585",
+      "withdrawn": false,
+      "source_url": "https://www.regulations.gov/document/HUD-2026-1585-0001",
+      "document_id": "HUD-2026-1585-0001",
+      "external_id": "regsgov_HUD-2026-1585-0001",
+      "posted_date": "2026-09-28T04:00:00Z",
+      "comment_count": 0,
+      "document_type": "Rule",
+      "comment_end_date": null,
+      "comment_start_date": "2026-09-28T04:00:00Z"
+    }
+  },
+  "federal_register": {
+    "document_number": "2026-19743",
+    "type": "Rule",
+    "title": "Section 108 Loan Guarantee Program: Announcement of Fee To Cover Credit Subsidy Costs for FY 2027",
+    "abstract": "This document announces the fee that HUD will collect from borrowers of loans guaranteed under HUD's Section 108 Loan Guarantee Program (Section 108 Program) to offset the credit subsidy costs of the guaranteed loans pursuant to commitments awarded in Fiscal Year 2027 in the event HUD is required or authorized by statute to do so, notwithstanding subsection (m) of section 108 of the Housing and Community Development Act of 1974. The fee to offset credit subsidy costs is changing from 0.58 percent in Fiscal Year 2026 to 1.05 percent in Fiscal Year 2027.",
+    "action": "Announcement of fee.",
+    "agencies": [
+      {
+        "raw_name": "DEPARTMENT OF HOUSING AND URBAN DEVELOPMENT",
+        "name": "Housing and Urban Development Department",
+        "id": 228,
+        "url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+        "json_url": "https://www.federalregister.gov/api/v1/agencies/228",
+        "parent_id": null,
+        "slug": "housing-and-urban-development-department"
+      }
+    ],
+    "publication_date": "2026-09-28",
+    "effective_on": null,
+    "comments_close_on": null,
+    "dates": "Applicability date: October 28, 2026.",
+    "docket_ids": [
+      "Docket No. FR-6561-N-03"
+    ],
+    "cfr_references": [
+      {
+        "chapter": null,
+        "citation_url": null,
+        "part": "570",
+        "title": 24
+      }
+    ],
+    "regulation_id_numbers": [],
+    "regulations_dot_gov_info": {
+      "supporting_documents": [],
+      "comments_count": 0,
+      "agency_id": "HUD",
+      "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=HUD-2026-1585",
+      "supporting_documents_count": 0,
+      "docket_id": "HUD-2026-1585",
+      "document_id": "HUD-2026-1585-0001",
+      "regulation_id_number": null,
+      "title": "Section 108 Loan Guarantee Program: Announcement of Fee To Cover Credit Subsidy Costs for FY 2027",
+      "checked_regulationsdotgov_at": "2026-09-29T15:55:04Z"
+    },
+    "citation": "91 FR 61136",
+    "correction_of": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/09/28/2026-19743/section-108-loan-guarantee-program-announcement-of-fee-to-cover-credit-subsidy-costs-for-fy-2027"
+  }
+}
