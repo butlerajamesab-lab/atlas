@@ -43,6 +43,7 @@ const adapters = [
   { name: 'fara_foreign_agents', module: '../src/adapters/faraForeignAgentsAdapter.js', fn: 'ingestFaraSignals' },
   { name: 'dol_whd_violations', module: '../src/adapters/dolWhdAdapter.js', fn: 'ingestWhdSignals' },
   { name: 'cms_nh_provider_info', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsProviderInfoSignals' },
+  { name: 'cms_nh_provider_info_national', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsProviderInfoSignals', args: { national: true } },
   { name: 'cms_nh_health_deficiencies', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsHealthDeficiencySignals' },
   { name: 'cms_nh_fire_safety_deficiencies', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsFireSafetySignals' },
   { name: 'cms_nh_penalties', module: '../src/adapters/cmsNursingHomeAdapter.js', fn: 'ingestCmsPenaltySignals' },

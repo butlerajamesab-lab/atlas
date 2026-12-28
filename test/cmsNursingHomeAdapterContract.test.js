@@ -148,13 +148,12 @@ test('datastore URL carries the WA condition, paging, and stable sort', () => {
   assert.equal(parsed.searchParams.get('sorts[1][property]'), 'survey_date');
 });
 
-test('provider mapping keeps identity, ratings, and penalty totals', () => {
+test('provider mapping keeps identity and penalty totals, and no star rating', () => {
   const signal = normalizeCmsProvider(PROVIDER_ROW);
   assert.equal(signal.signal_type, 'cms_nursing_home_provider');
   assert.equal(signal.payload.external_id, 'cms_nh_provider_505442');
   assert.equal(signal.payload.canonical_entity_id, 'cms_provider:505442');
-  assert.equal(signal.payload.overall_rating, 3);
-  assert.equal(signal.payload.health_inspection_rating, 2);
+  assert.deepEqual(Object.keys(signal.payload).filter((field) => /rating$|score|icon_high/.test(field)), []);
   assert.equal(signal.payload.number_of_certified_beds, 205);
   assert.equal(signal.payload.total_amount_of_fines_in_dollars, 0);
   assert.equal(signal.spacetime.jurisdiction, 'us_state_WA');
@@ -266,11 +265,11 @@ test('national ingest posts under the us_federal tuple (the WHD pattern)', () =>
   assert.match(adapterSource, /jurisdictionId: NATIONAL_JURISDICTION_ID/);
 });
 
-test('a state draw with an empty fetch takes the no-post branch on all four datasets', async () => {
+test('a state draw with an empty fetch takes the no-post branch on all three datasets', async () => {
   const { ingestCmsStateSignals } = await import('../src/adapters/cmsNursingHomeAdapter.js');
   const { httpGet } = stubTransport(async () => ({ results: [], count: '0' }));
   const results = await ingestCmsStateSignals('OR', { httpGet });
-  for (const key of ['providers', 'health_deficiencies', 'fire_safety', 'penalties']) {
+  for (const key of ['health_deficiencies', 'fire_safety', 'penalties']) {
     assert.equal(results[key].accepted, true);
     assert.equal(results[key].ingested_count, 0);
   }

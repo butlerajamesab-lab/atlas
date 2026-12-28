@@ -36,9 +36,12 @@
 // service: nothing imports it; only an explicit job runs it.
 //
 // Usage:
-//   node scripts/loadCmsNationalBulk.mjs [--dataset providers|
-//        health|fire|penalties|all] [--states CA,TX]
+//   node scripts/loadCmsNationalBulk.mjs [--dataset health|
+//        fire|penalties|all] [--states CA,TX]
 //        [--concurrency 4] [--keep-files]
+//
+// The homes themselves (provider information) are read by the scheduled
+// pull cms_nh_provider_info_national since 2026-12-28.
 //
 
 import { createHash } from 'node:crypto';
@@ -56,14 +59,12 @@ import {
   normalizeCmsFireSafetyDeficiency,
   normalizeCmsHealthDeficiency,
   normalizeCmsPenalty,
-  normalizeCmsProvider,
 } from '../src/adapters/cmsNursingHomeAdapter.js';
 import { postSignalsToAtlas } from '../src/adapters/ingestClient.js';
 
 const METASTORE_BASE = 'https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items';
 
 export const BULK_KINDS = Object.freeze({
-  providers: { datasetId: CMS_DATASETS.provider_info, moduleHint: 'nursing_home_provider', normalize: normalizeCmsProvider },
   health: { datasetId: CMS_DATASETS.health_deficiencies, moduleHint: 'nursing_home_deficiency', normalize: normalizeCmsHealthDeficiency },
   fire: { datasetId: CMS_DATASETS.fire_safety_deficiencies, moduleHint: 'nursing_home_fire_safety', normalize: normalizeCmsFireSafetyDeficiency },
   penalties: { datasetId: CMS_DATASETS.penalties, moduleHint: 'nursing_home_penalty', normalize: normalizeCmsPenalty },
@@ -107,6 +108,7 @@ const DEFICIENCY_HEADERS = {
 };
 
 export const BULK_HEADER_MAPS = Object.freeze({
+  // Read by scripts/build-pbj-survey-lanes.mjs; not loaded from here.
   providers: {
     ...SHARED_HEADERS,
     'Legal Business Name': 'legal_business_name',
@@ -397,12 +399,12 @@ export async function loadBulkKind(kind, { apiBaseUrl, states = null, concurrenc
 }
 
 export function parseBulkArgs(argv) {
-  const args = { datasets: ['providers', 'health', 'fire', 'penalties'], states: null, concurrency: 4 };
+  const args = { datasets: ['health', 'fire', 'penalties'], states: null, concurrency: 4 };
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     const value = argv[i + 1];
     if (flag === '--dataset' && value) {
-      args.datasets = value === 'all' ? ['providers', 'health', 'fire', 'penalties'] : [value];
+      args.datasets = value === 'all' ? ['health', 'fire', 'penalties'] : [value];
       for (const d of args.datasets) if (!BULK_KINDS[d]) throw new Error(`cms_bulk_unknown_dataset: ${d}`);
       i += 1;
     } else if (flag === '--states' && value) {

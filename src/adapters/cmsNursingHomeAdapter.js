@@ -1,6 +1,7 @@
 import axios from 'axios';
 import dotenv from 'dotenv';
-import { postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { combineIngestReceipts, postSignalsToAtlas, toIsoTimestamp } from './ingestClient.js';
+import { notStated, stated, statedNumber } from './notStated.js';
 dotenv.config();
 
 // CMS nursing home data via the Provider Data Catalog API
@@ -60,7 +61,9 @@ dotenv.config();
 // penalties. The national streams are job-driven through
 // scripts/backfillCmsNational.mjs (state-legged, resumable), not
 // scheduler-driven: the source is monthly and a full national
-// cycle is ~632k posts beyond WA.
+// cycle is ~632k posts beyond WA. The exception, since 2026-12-28, is
+// cms_nh_provider_info_national (one row a home, ~14,500 a release),
+// which is scheduled and reads a release once.
 
 const CMS_PDC_BASE = 'https://data.cms.gov/provider-data/api/1';
 
@@ -124,8 +127,46 @@ function baseProvenance(datasetId) {
   };
 }
 
+// What Atlas asks Medicare for about each home, the same for every state.
+// Star ratings, Medicare's scores and its case-mix or adjusted hours are not
+// asked for: those are Medicare's own grades and estimates, not records.
+// Until 2026-12-28 homes outside Washington were stored from a shorter list
+// that left out the phone, the county and the ownership-change mark.
+const PROVIDER_TEXT_FIELDS = Object.freeze([
+  'provider_name', 'legal_business_name', 'provider_address', 'citytown', 'state', 'zip_code',
+  'countyparish', 'provider_ssa_county_code', 'telephone_number', 'geocoding_footnote',
+  'ownership_type', 'provider_changed_ownership_in_last_12_months', 'chain_name', 'chain_id',
+  'provider_type', 'provider_resides_in_hospital', 'continuing_care_retirement_community',
+  'date_first_approved_to_provide_medicare_and_medicaid_services',
+  'with_a_resident_and_family_council', 'automatic_sprinkler_systems_in_all_required_areas',
+  'special_focus_status', 'abuse_icon', 'most_recent_health_inspection_more_than_2_years_ago',
+  'rating_cycle_1_standard_survey_health_date', 'rating_cycle_2_standard_health_survey_date',
+  'processing_date',
+]);
+const PROVIDER_NUMBER_FIELDS = Object.freeze([
+  'latitude', 'longitude', 'number_of_facilities_in_chain',
+  'number_of_certified_beds', 'average_number_of_residents_per_day',
+  'reported_nurse_aide_staffing_hours_per_resident_per_day', 'reported_lpn_staffing_hours_per_resident_per_day',
+  'reported_rn_staffing_hours_per_resident_per_day', 'reported_licensed_staffing_hours_per_resident_per_day',
+  'reported_total_nurse_staffing_hours_per_resident_per_day',
+  'registered_nurse_hours_per_resident_per_day_on_the_weekend',
+  'reported_physical_therapist_staffing_hours_per_resident_per_day',
+  'total_nursing_staff_turnover', 'registered_nurse_turnover', 'number_of_administrators_who_have_left_the_nursing_home',
+  'number_of_fines', 'total_amount_of_fines_in_dollars', 'number_of_payment_denials', 'total_number_of_penalties',
+  'rating_cycle_1_total_number_of_health_deficiencies', 'rating_cycle_23_total_number_of_health_deficiencies',
+]);
+export const PROVIDER_FIELDS = Object.freeze(['cms_certification_number_ccn', ...PROVIDER_TEXT_FIELDS, ...PROVIDER_NUMBER_FIELDS]);
+
+// Named on every record, so a release read with an older list can be told from
+// one read with this list. Change it when the list above changes.
+export const PROVIDER_FIELD_LIST = 'home-facts-2026-12-28';
+
 export function normalizeCmsProvider(record) {
   const ccn = text(record.cms_certification_number_ccn);
+  const facts = {
+    ...Object.fromEntries(PROVIDER_TEXT_FIELDS.map((field) => [field, stated(record[field])])),
+    ...Object.fromEntries(PROVIDER_NUMBER_FIELDS.map((field) => [field, statedNumber(record[field])])),
+  };
   return {
     signal_type: 'cms_nursing_home_provider',
     timestamp: toIsoTimestamp(record.processing_date),
@@ -135,39 +176,17 @@ export function normalizeCmsProvider(record) {
       external_id: `cms_nh_provider_${ccn}`,
       canonical_entity_id: cmsProviderEntityId(ccn),
       cms_certification_number_ccn: ccn,
-      provider_name: text(record.provider_name),
-      legal_business_name: text(record.legal_business_name),
-      provider_address: text(record.provider_address),
-      city: text(record.citytown),
-      state: text(record.state),
-      zip: text(record.zip_code),
-      latitude: asNumber(record.latitude),
-      longitude: asNumber(record.longitude),
-      ownership_type: text(record.ownership_type),
-      number_of_certified_beds: asNumber(record.number_of_certified_beds),
-      average_number_of_residents_per_day: asNumber(record.average_number_of_residents_per_day),
-      provider_type: text(record.provider_type),
-      overall_rating: asNumber(record.overall_rating),
-      health_inspection_rating: asNumber(record.health_inspection_rating),
-      staffing_rating: asNumber(record.staffing_rating),
-      qm_rating: asNumber(record.qm_rating),
-      reported_total_nurse_staffing_hours: asNumber(record.reported_total_nurse_staffing_hours_per_resident_per_day),
-      total_nursing_staff_turnover: asNumber(record.total_nursing_staff_turnover),
-      registered_nurse_turnover: asNumber(record.registered_nurse_turnover),
-      number_of_fines: asNumber(record.number_of_fines),
-      total_amount_of_fines_in_dollars: asNumber(record.total_amount_of_fines_in_dollars),
-      number_of_payment_denials: asNumber(record.number_of_payment_denials),
-      total_number_of_penalties: asNumber(record.total_number_of_penalties),
-      abuse_icon: text(record.abuse_icon),
-      special_focus_status: text(record.special_focus_status),
-      most_recent_health_inspection_more_than_2_years_ago: text(record.most_recent_health_inspection_more_than_2_years_ago),
-      rating_cycle_1_standard_survey_health_date: text(record.rating_cycle_1_standard_survey_health_date),
-      rating_cycle_1_total_number_of_health_deficiencies: asNumber(record.rating_cycle_1_total_number_of_health_deficiencies),
-      rating_cycle_1_total_health_score: asNumber(record.rating_cycle_1_total_health_score),
-      total_weighted_health_survey_score: asNumber(record.total_weighted_health_survey_score),
-      processing_date: text(record.processing_date),
-      raw: record,
+      field_list: PROVIDER_FIELD_LIST,
+      ...facts,
+      // The names other CMS records in Atlas use for the same two facts.
+      city: facts.citytown,
+      zip: facts.zip_code,
     },
+    not_stated_by_source: notStated({
+      telephone_number: facts.telephone_number,
+      countyparish: facts.countyparish,
+      provider_changed_ownership_in_last_12_months: facts.provider_changed_ownership_in_last_12_months,
+    }),
   };
 }
 
@@ -255,15 +274,16 @@ export function normalizeCmsPenalty(record) {
 // (CCN, survey date, tag — properties that exist on the deficiency
 // datasets; CCN alone on the others) keeps offset paging stable
 // within a run against a monthly-static release.
-export function buildCmsDatastoreUrl(datasetId, { state = STATE, limit = 500, offset = 0, sortProperties = ['cms_certification_number_ccn'] } = {}) {
+export function buildCmsDatastoreUrl(datasetId, { state = STATE, everyStateBut = null, limit = 500, offset = 0, sortProperties = ['cms_certification_number_ccn'], properties = [] } = {}) {
   const params = new URLSearchParams();
   params.set('limit', String(limit));
   params.set('offset', String(offset));
   params.set('count', 'true');
   params.set('results', 'true');
   params.set('conditions[0][property]', 'state');
-  params.set('conditions[0][value]', state);
-  params.set('conditions[0][operator]', '=');
+  params.set('conditions[0][value]', everyStateBut ?? state);
+  params.set('conditions[0][operator]', everyStateBut ? '<>' : '=');
+  properties.forEach((property, index) => params.set(`properties[${index}]`, property));
   sortProperties.forEach((property, index) => {
     params.set(`sorts[${index}][property]`, property);
     params.set(`sorts[${index}][order]`, 'asc');
@@ -351,17 +371,76 @@ async function ingestStream({ datasetId, moduleHint, normalize, sortProperties, 
   });
 }
 
-export async function ingestCmsProviderInfoSignals({ httpGet, apiBaseUrl, state, jurisdictionId, maxPages } = {}) {
-  return ingestStream({
-    datasetId: CMS_DATASETS.provider_info,
-    moduleHint: 'nursing_home_provider',
-    normalize: normalizeCmsProvider,
-    httpGet,
-    apiBaseUrl,
-    ...(state ? { state } : {}),
-    ...(jurisdictionId ? { jurisdictionId } : {}),
-    ...(maxPages ? { maxPages } : {}),
-  });
+// How many homes of one release are already stored with today's field list.
+async function countStoredHomes(streamId, release) {
+  const { supabase } = await import('../lib/supabaseClient.js');
+  const { count, error } = await supabase.from('signal_events')
+    .select('offset', { count: 'exact', head: true })
+    .eq('stream_id', streamId).eq('timestamp', toIsoTimestamp(release)).eq('payload->>field_list', PROVIDER_FIELD_LIST);
+  if (error) throw new Error(`cms_nh_stored_count_failed: ${error.message}`);
+  return count ?? 0;
+}
+
+async function tryThreeTimes(work, sleep) {
+  for (let attempt = 1; ; attempt += 1) {
+    try { return await work(); } catch (error) {
+      if (attempt === 3) throw error;
+      await sleep(attempt * 5000);
+    }
+  }
+}
+
+// Medicare replaces this file about once a month. One small request asks which
+// release is out and how many homes it lists; the homes are read only when that
+// release isn't fully stored. Each page is stored before the next is read, so
+// a run that is cut off is finished by the next one.
+//
+// Washington and the other states are separate streams, so each call reads one
+// or the other and no home is stored in both.
+export async function ingestCmsProviderInfoSignals({
+  national = false,
+  httpGet = defaultHttpGet, apiBaseUrl, pageSize = 500, countStored = countStoredHomes, post = postSignalsToAtlas,
+  sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }),
+} = {}) {
+  const [streamId, jurisdictionId] = national
+    ? ['cms_nh_provider_info_national', NATIONAL_JURISDICTION_ID] : ['cms_nh_provider_info', JURISDICTION_ID];
+  const ask = async (options) => {
+    const url = buildCmsDatastoreUrl(CMS_DATASETS.provider_info, { ...(national ? { everyStateBut: STATE } : {}), ...options });
+    let payload;
+    try {
+      payload = await tryThreeTimes(() => httpGet(url), sleep);
+    } catch (e) {
+      throw cmsRequestError(e, CMS_DATASETS.provider_info);
+    }
+    if (!Array.isArray(payload?.results)) throw new Error('cms_nh_unexpected_payload: the answer carried no results array');
+    return payload;
+  };
+
+  const first = await ask({ limit: 1, properties: ['processing_date'] });
+  const release = stated(first.results[0]?.processing_date);
+  const homes = Number(first.count);
+  if (!release || !(homes > 0)) throw new Error('cms_nh_unexpected_payload: the answer named no release date or no homes');
+  if (await countStored(streamId, release) >= homes) {
+    return { ...combineIngestReceipts([]), nothing_new: `the ${release} release is already stored for all ${homes} homes` };
+  }
+
+  const receipts = [];
+  const read = new Set();
+  for (let offset = 0; offset < homes; offset += pageSize) {
+    const { results } = await ask({ limit: pageSize, offset, properties: PROVIDER_FIELDS });
+    for (const row of results) {
+      if (row.processing_date !== release) throw new Error(`cms_nh_release_changed: ${release} became ${row.processing_date} during the read`);
+      read.add(row.cms_certification_number_ccn);
+    }
+    if (!results.length) break;
+    const signals = results.map(normalizeCmsProvider);
+    // 25 a batch, as for the other CMS records: wide rows time out in larger ones.
+    receipts.push(await tryThreeTimes(() => post({
+      sourceId: 'cms_nh', jurisdictionId, moduleHint: 'nursing_home_provider', signals, apiBaseUrl, batchSize: 25,
+    }), sleep));
+  }
+  if (read.size !== homes) throw new Error(`cms_nh_incomplete_read: Medicare lists ${homes} homes and ${read.size} were read`);
+  return { ...combineIngestReceipts(receipts), source_count: homes, release };
 }
 
 export async function ingestCmsHealthDeficiencySignals({ httpGet, apiBaseUrl, state, jurisdictionId, maxPages } = {}) {
@@ -406,14 +485,13 @@ export async function ingestCmsPenaltySignals({ httpGet, apiBaseUrl, state, juri
   });
 }
 
-// One state's full draw (all four datasets) under the national
-// tuple. Used by scripts/backfillCmsNational.mjs, which legs the
+// One state's full draw (the three dated datasets) under the national
+// tuple. The homes themselves are read by ingestCmsProviderInfoSignals. Used by scripts/backfillCmsNational.mjs, which legs the
 // country state by state. maxPages 200 (100k rows) clears the
 // largest state's deficiency files with headroom.
 export async function ingestCmsStateSignals(state, { httpGet, apiBaseUrl } = {}) {
   const options = { httpGet, apiBaseUrl, state, jurisdictionId: NATIONAL_JURISDICTION_ID, maxPages: 200 };
   const results = {};
-  results.providers = await ingestCmsProviderInfoSignals(options);
   results.health_deficiencies = await ingestCmsHealthDeficiencySignals(options);
   results.fire_safety = await ingestCmsFireSafetySignals(options);
   results.penalties = await ingestCmsPenaltySignals(options);

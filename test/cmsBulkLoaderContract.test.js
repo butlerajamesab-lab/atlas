@@ -118,7 +118,7 @@ test('bulk args refuse WA and unknown datasets', () => {
   assert.throws(() => parseBulkArgs(['--states', 'WA,OR']), /wa_excluded/);
   assert.throws(() => parseBulkArgs(['--dataset', 'bogus']), /unknown_dataset/);
   assert.deepEqual(parseBulkArgs(['--dataset', 'health']).datasets, ['health']);
-  assert.deepEqual(parseBulkArgs([]).datasets, ['providers', 'health', 'fire', 'penalties']);
+  assert.deepEqual(parseBulkArgs([]).datasets, ['health', 'fire', 'penalties']);
 });
 
 test('concurrent poster slices are disjoint and complete, receipts aggregate', async () => {
