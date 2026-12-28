@@ -142,12 +142,12 @@ async function openSamFile(month) {
   }
 }
 
-// Once a month, because the file is monthly.
+// Once a month for each state, because the file is monthly.
 export async function ingestSamEntities({ state = 'WA', now = new Date(), resumeStore = null, open = openSamFile, post = postSignalsToAtlas, apiBaseUrl } = {}) {
   const month = `${now.toISOString().slice(0, 7)}-01`;
   const nothing = (reason) => ({ accepted: true, ingested_count: 0, source_count: 0, nothing_new: reason });
   const last = resumeStore ? await resumeStore.load(STREAM_ID) : null;
-  if (last && String(last.window_since).slice(0, 10) === month) return nothing(`the file for ${month.slice(0, 7)} is already stored`);
+  if (last?.scope === state && String(last.window_since).slice(0, 10) === month) return nothing(`the file for ${month.slice(0, 7)} is already stored`);
   const file = await open(month);
   if (!file) {
     if (now.getUTCDate() <= LAST_DAY_TO_WAIT) return nothing(`SAM.gov has not published the file for ${month.slice(0, 7)} yet`);
@@ -157,7 +157,7 @@ export async function ingestSamEntities({ state = 'WA', now = new Date(), resume
   const receipt = await post({ sourceId: STREAM_ID, jurisdictionId: 'us_federal', moduleHint: 'public_money', signals, apiBaseUrl });
   if (isFullyStored(receipt)) {
     await resumeStore?.save(STREAM_ID, {
-      window_since: month, window_started_at: now.toISOString(), next_url: null, scope: null, hour_started_at: now.toISOString(),
+      window_since: month, window_started_at: now.toISOString(), next_url: null, scope: state, hour_started_at: now.toISOString(),
       requests_this_hour: 0, pages_read: 1, records_read: signals.length, stopped_by: 'window_complete',
     });
   }

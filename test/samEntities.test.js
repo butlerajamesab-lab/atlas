@@ -63,8 +63,8 @@ test('a short file or a changed layout is an error', async () => {
 test('one file a month, and a missing file is a failure only once it is overdue', async () => {
   const saved = [];
   let asked = 0;
-  const run = (day, { open = async () => { asked += 1; return samFile(); }, status = 'completed' } = {}) => ingestSamEntities({
-    now: new Date(`${day}T09:00:00Z`), open,
+  const run = (day, { open = async () => { asked += 1; return samFile(); }, status = 'completed', state = 'WA' } = {}) => ingestSamEntities({
+    state, now: new Date(`${day}T09:00:00Z`), open,
     resumeStore: { load: async () => saved.at(-1) ?? null, save: async (_id, row) => { saved.push(row); } },
     post: async () => ({ accepted: true, status, ingested_count: 3, records_failed: status === 'partial' ? 1 : 0 }),
   });
@@ -72,6 +72,8 @@ test('one file a month, and a missing file is a failure only once it is overdue'
   assert.equal((await run('2026-12-29')).source_count, 3, 'a part-stored file is read again');
   assert.match((await run('2026-12-30')).nothing_new, /already stored/);
   assert.equal(asked, 2);
+  await run('2026-12-30', { state: 'OR' });
+  assert.equal(asked, 3, 'another state is read from the file, not taken as already stored');
   assert.match((await run('2027-01-02', { open: async () => null })).nothing_new, /not published the file for 2027-01/);
   await assert.rejects(run('2027-01-11', { open: async () => null }), /no file for 2027-01/);
 });
