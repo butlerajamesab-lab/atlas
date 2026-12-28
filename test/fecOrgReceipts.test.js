@@ -88,6 +88,7 @@ test('paging past the page cap is reported as truncated, not hidden', async () =
 test('ingest de-duplicates by FEC record id and posts only kept rows', async () => {
   let posted = null;
   const out = await ingestFecOrgReceipts({
+    ...quick,
     names: ['NAIR LLC', 'NAIR LLC'],
     fetchForName: async () => ({ rows, count: 2, pages: 1, truncated: false }),
     post: async (signals) => { posted = signals; return { accepted: true }; },
@@ -96,6 +97,79 @@ test('ingest de-duplicates by FEC record id and posts only kept rows', async () 
   assert.equal(posted.length, 1);
   assert.equal(posted[0].payload.record_id, '4012020261302797823');
   assert.equal(assertCompleteAdapterReceipt(out).accepted, true);
+});
+
+// The FEC's answer to one request naming both, 2026-12-28: one row for each.
+const two = JSON.parse(readFileSync(new URL('./fixtures/fec-schedule-a-two-names.json', import.meta.url), 'utf8'));
+function savedPlace(row = null) {
+  const saved = [];
+  return { saved, load: async () => saved.at(-1) ?? row, save: async (id, { stopped_by, ...cols }) => { saved.push({ stream_id: id, ...cols, last_stopped_by: stopped_by }); } };
+}
+const quick = { pauseMs: 0, sleep: async () => {}, now: new Date('2026-12-28T09:00:00Z') };
+const accepted = (signals) => ({ accepted: true, status: 'completed', ingested_count: signals.length, records_seen: signals.length });
+// Eleven names in list order, so they take two requests.
+const eleven = ['AAA LLC', 'BBB LLC', 'CCC LLC', 'DDD LLC', 'ENSIGN SERVICES, INC.', 'FFF LLC', 'GGG LLC', 'HHH LLC', 'III LLC', 'JJJ LLC', 'NAIR LLC'];
+const answer = async (group) => {
+  const kept = two.response.results.filter((row) => group.some((name) => fecNameMatchBasis(row.contributor_name, name)));
+  return { rows: kept, count: kept.length, pages: 1, truncated: false };
+};
+
+test('ten names go in one request, each request is stored before the next, and the place is saved', async () => {
+  const store = savedPlace();
+  const steps = [];
+  const out = await ingestFecOrgReceipts({
+    ...quick, names: eleven, resumeStore: store,
+    fetchForName: async (group) => { steps.push(`ask ${group.length}`); return answer(group); },
+    post: async (signals) => { steps.push(`store ${signals.map((s) => s.payload.contributor_name)}`); return accepted(signals); },
+  });
+  assert.deepEqual(steps, ['ask 10', 'store ENSIGN SERVICES INC.', 'ask 1', 'store NAIR LLC']);
+  assert.equal(out.ingested_count, 2);
+  assert.deepEqual(store.saved.map((row) => [row.scope, row.last_stopped_by]), [['NAIR LLC', 'hourly_budget'], [null, 'window_complete']]);
+});
+
+test('a refusal for asking too fast keeps what was stored, and the next run continues there', async () => {
+  const store = savedPlace();
+  const refused = Object.assign(new Error('Request failed with status code 429'), { response: { status: 429 } });
+  const first = await ingestFecOrgReceipts({
+    ...quick, names: eleven, resumeStore: store, post: async (signals) => accepted(signals),
+    fetchForName: async (group) => { if (group.includes('NAIR LLC')) throw refused; return answer(group); },
+  });
+  assert.equal(first.ingested_count, 1);
+  assert.match(first.stopped_early, /too fast/);
+  const asked = [];
+  const second = await ingestFecOrgReceipts({
+    ...quick, names: eleven, resumeStore: store, post: async (signals) => accepted(signals),
+    fetchForName: async (group) => { asked.push(...group); return answer(group); },
+  });
+  assert.deepEqual(asked, ['NAIR LLC']);
+  assert.equal(second.ingested_count, 1);
+  // Refused on the very first request: nothing was read, so it is a failure.
+  await assert.rejects(ingestFecOrgReceipts({ ...quick, names: eleven, resumeStore: savedPlace(), fetchForName: async () => { throw refused; } }), /429/);
+});
+
+test('the list is read again a week after the last reading began, not before', async () => {
+  const done = { last_stopped_by: 'window_complete', window_started_at: '2026-12-28T09:00:00Z', scope: null, pages_read: 2, records_read: 2 };
+  const early = await ingestFecOrgReceipts({ ...quick, now: new Date('2027-01-03T09:00:00Z'), names: eleven, resumeStore: savedPlace(done), fetchForName: async () => { throw new Error('must not ask'); } });
+  assert.match(early.nothing_new, /the next begins 2027-01-04/);
+  const store = savedPlace(done);
+  await ingestFecOrgReceipts({ ...quick, now: new Date('2027-01-04T09:00:00Z'), names: eleven, resumeStore: store, fetchForName: answer, post: async (signals) => accepted(signals) });
+  assert.equal(store.saved[0].window_started_at, '2027-01-04T09:00:00.000Z');
+});
+
+test('a group with too many pages is asked again in halves, so no name is cut off by another', async () => {
+  const asked = [];
+  const out = await ingestFecOrgReceipts({
+    ...quick, names: eleven.slice(0, 10), post: async (signals) => accepted(signals),
+    fetchForName: async (group) => { asked.push(group.length); return { ...await answer(group), truncated: group.length === 10 }; },
+  });
+  assert.deepEqual(asked, [10, 5, 5]);
+  assert.deepEqual([out.receipts, out.names_truncated], [1, []]);
+});
+
+test('the filer\'s own label is kept, and a blank one stays blank', () => {
+  const [labelled] = two.response.results.filter((row) => row.receipt_type_full);
+  assert.equal(normalizeFecReceipt(labelled).payload.filer_label, labelled.receipt_type_full);
+  assert.equal(normalizeFecReceipt({ ...labelled, receipt_type_full: null }).payload.filer_label, null);
 });
 
 test('a run with no kept receipts is an accepted empty run, not a failure', async () => {

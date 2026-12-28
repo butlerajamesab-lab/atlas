@@ -107,7 +107,7 @@ const ADAPTER_REGISTRY = [
   { name: 'usda_snap', module: '../adapters/usdaSnapAdapter.js', fn: 'ingestSnapSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'hud_fmr', module: '../adapters/hudHousingAdapter.js', fn: 'ingestHudSignals', args: { stateCode: STATE_FIPS }, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'bls_employment', module: '../adapters/blsEmploymentAdapter.js', fn: 'ingestBlsSignals', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
-  { name: 'fec_campaign_finance', module: '../adapters/fecCampaignFinanceAdapter.js', fn: 'ingestFecOrgReceipts', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
+  { name: 'fec_campaign_finance', module: '../adapters/fecCampaignFinanceAdapter.js', fn: 'runScheduledFecOrgReceipts', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'sec_edgar', module: '../adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'usaspending_stack_awards', module: '../adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingStackAwards', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'irs_eo_bmf', module: '../adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsEoBmf', args: { state: STATE }, intervalMs: 7 * 24 * HOUR, priority: 'low' },

@@ -112,7 +112,7 @@ export const LANES = Object.freeze([
     place_meaning: 'state in the contributor address on the filing (not the committee and not the facility)',
     key_fields: ['record_id'],
     joinable_ids: ['committee_id'],
-    coverage_note: 'Only receipts found by querying FEC for ownership-stack organization names, 2022-2026 cycles: the filed WA file (523 WA-stack names and listed variants) and the live pull (every organization in the national stack run, src/reference/fecStackOrgNames.json, one slice a day); a name with more than 20 result pages is reported truncated; not all FEC money. The receipt joins to a CMS owner ONLY through the money name-match reference table, labeled shared_detail_not_identity: never a finding until an official ID ties them',
+    coverage_note: 'Only receipts found by querying FEC for ownership-stack organization names, 2022-2026 cycles: the filed WA file (523 WA-stack names and listed variants) and the live pull (every organization in the national stack run, src/reference/fecStackOrgNames.json, read whole once a week); filer_label holds the words the filer used, so INTEREST INCOME or NON-CONTRIBUTION is not a gift; a name with more than 20 result pages is reported truncated; not all FEC money. The receipt joins to a CMS owner ONLY through the money name-match reference table, labeled shared_detail_not_identity: never a finding until an official ID ties them',
   },
   {
     lane_id: 'regulations_gov_comment',
