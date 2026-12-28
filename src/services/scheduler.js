@@ -61,8 +61,8 @@ const ADAPTER_REGISTRY = [
   {
     name: 'wa_ag_consumer_complaints',
     module: '../adapters/waAgConsumerComplaintsAdapter.js',
-    fn: 'ingestWaAgComplaints',
-    args: { limit: 5000 },
+    fn: 'runScheduledWaAgComplaints',
+    args: {},
     intervalMs: 24 * HOUR,
     priority: 'high',
   },
