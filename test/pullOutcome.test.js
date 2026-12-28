@@ -80,7 +80,7 @@ for (const [label, body] of [['an empty object', {}], ['an empty list', []]]) {
 }
 
 test('a list that comes back well formed and empty is a failure for a pull that always expects records', async () => {
-  const result = await withAnswer({ data: [], meta: { totalElements: 0 } }, () => triggerAdapterNow('regulations_gov'));
+  const result = await withAnswer({ count: 0, total_pages: 0, results: [] }, () => triggerAdapterNow('regulations_gov'));
   assert.deepEqual([result.status, result.outcome], ['error', 'unexpectedly_zero']);
   assert.match(result.error, /the source sent no records, and this pull always expects some/);
 });

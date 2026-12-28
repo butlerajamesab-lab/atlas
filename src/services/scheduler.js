@@ -90,7 +90,7 @@ const ADAPTER_REGISTRY = [
     intervalMs: 24 * HOUR,
     priority: 'medium',
   },
-  { name: 'regulations_gov', module: '../adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsSignals', args: {}, intervalMs: 24 * HOUR, priority: 'medium' },
+  { name: 'regulations_gov', module: '../adapters/federalRegisterAdapter.js', fn: 'runScheduledFederalRules', args: {}, intervalMs: 24 * HOUR, priority: 'medium' },
   { name: 'regulations_gov_comments', module: '../adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsDocketComments', args: {}, intervalMs: 24 * HOUR, priority: 'low' },
   { name: 'grants_gov', module: '../adapters/grantsGovAdapter.js', fn: 'ingestGrantsGovSignals', args: {}, intervalMs: 24 * HOUR, priority: 'medium' },
   { name: 'osha_inspections', module: '../adapters/oshaInspectionsAdapter.js', fn: 'ingestOshaSignals', args: { state: STATE }, intervalMs: 24 * HOUR, priority: 'medium' },
