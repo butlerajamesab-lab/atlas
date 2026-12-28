@@ -1,0 +1,74 @@
+{
+ "_source": "HUD USER fair market rent API, read 2026-12-28: fmr/statedata/WA (2 of its 39 counties) and fmr/data/5303399999 (3 of its 154 rows). Values as HUD printed them.",
+ "statedata/WA": {
+  "year": "2027",
+  "counties": [
+   {
+    "town_name": null,
+    "county_name": "King County",
+    "metro_name": "Seattle-Bellevue, WA HUD Metro FMR Area",
+    "fips_code": "5303399999",
+    "Efficiency": 2091,
+    "One-Bedroom": 2180,
+    "Two-Bedroom": 2549,
+    "Three-Bedroom": 3324,
+    "Four-Bedroom": 3954,
+    "FMR Percentile": 40,
+    "statename": "Washington",
+    "statecode": "WA",
+    "smallarea_status": "1"
+   },
+   {
+    "town_name": null,
+    "county_name": "Yakima County",
+    "metro_name": "Yakima, WA MSA",
+    "fips_code": "5307799999",
+    "Efficiency": 997,
+    "One-Bedroom": 1004,
+    "Two-Bedroom": 1313,
+    "Three-Bedroom": 1818,
+    "Four-Bedroom": 2049,
+    "FMR Percentile": 40,
+    "statename": "Washington",
+    "statecode": "WA",
+    "smallarea_status": "0"
+   }
+  ]
+ },
+ "data/5303399999?year=2027": {
+  "county_name": "King County, WA",
+  "counties_msa": "",
+  "town_name": "",
+  "metro_status": "1.0",
+  "metro_name": "Seattle-Tacoma-Bellevue, WA",
+  "area_name": "Seattle-Bellevue, WA HUD Metro FMR Area",
+  "smallarea_status": "1",
+  "year": "2027",
+  "basicdata": [
+   {
+    "zip_code": "MSA level",
+    "Efficiency": 2091,
+    "One-Bedroom": 2180,
+    "Two-Bedroom": 2549,
+    "Three-Bedroom": 3324,
+    "Four-Bedroom": 3954
+   },
+   {
+    "zip_code": "98001",
+    "Efficiency": 2130,
+    "One-Bedroom": 2220,
+    "Two-Bedroom": 2600,
+    "Three-Bedroom": 3390,
+    "Four-Bedroom": 4030
+   },
+   {
+    "zip_code": "98002",
+    "Efficiency": 1670,
+    "One-Bedroom": 1740,
+    "Two-Bedroom": 2040,
+    "Three-Bedroom": 2660,
+    "Four-Bedroom": 3160
+   }
+  ]
+ }
+}
