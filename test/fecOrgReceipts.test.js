@@ -192,6 +192,32 @@ test('a group Atlas stored only in part is sent again', async () => {
   assert.equal(store.saved.length, 0);
 });
 
+// On 2026-12-28 the FEC timed out (504) on the ten names from BANK OF AMERICA
+// CORPORATION on, answered them five at a time, and refused the name "C" (422).
+const failure = (status) => Object.assign(new Error(`Request failed with status code ${status}`), { response: { status } });
+
+test('a group the FEC cannot answer is asked again in halves, then by period, and one bad name never stops the list', async () => {
+  const asked = [];
+  const out = await ingestFecOrgReceipts({
+    ...quick, names: ['C', ...eleven.slice(4)], post: async (signals) => accepted(signals),
+    fetchForName: async (group, { cycles }) => {
+      asked.push([group.length, cycles.length]);
+      if (group.includes('C')) throw failure(422);
+      if (group.length > 4 || (group.includes('NAIR LLC') && cycles.length > 1)) throw failure(504);
+      return answer(group);
+    },
+  });
+  assert.equal(out.receipts, 2);
+  assert.deepEqual(out.names_unanswered, [{ name: 'C', reason: 'too_short' }]);
+  assert.equal(asked.filter(([names, periods]) => names === 1 && periods === 1).length, 3);
+});
+
+test('when the FEC answers nothing at all the run fails and the place stays', async () => {
+  const store = savedPlace();
+  await assert.rejects(ingestFecOrgReceipts({ ...quick, names: eleven, resumeStore: store, fetchForName: async () => { throw failure(503); } }), /fec_not_answering/);
+  assert.equal(store.saved.length, 0);
+});
+
 test('the filer\'s own label is kept, and a blank one stays blank', () => {
   const [labelled] = two.response.results.filter((row) => row.receipt_type_full);
   assert.equal(normalizeFecReceipt(labelled).payload.filer_label, labelled.receipt_type_full);

@@ -215,6 +215,7 @@ const FEC_MAX_PAGES_PER_NAME = 20;
 const FEC_NAMES_PER_REQUEST = 10;
 const FEC_REQUESTS_PER_RUN = 900;
 const FEC_PAUSE_MS = 1100;
+const FEC_TRIES = 2;
 const FEC_DAYS_BETWEEN_READINGS = 7;
 
 export const fecNameExact = (s) => String(s || '').toUpperCase().split(/\s+/).filter(Boolean).join(' ');
@@ -329,7 +330,7 @@ async function fecGetWithRetry(url, params, { httpGet, sleep, tries = 6 }) {
       const status = err?.response?.status;
       // Asking again while refused for asking too fast only extends the refusal.
       if (status && status < 500) throw err;
-      await sleep(15000);
+      if (t < tries - 1) await sleep(15000);
     }
   }
   throw lastErr;
@@ -344,6 +345,7 @@ export async function fetchFecReceiptsForName(name, {
   httpGet = async (url, params) => (await axios.get(url, { params, timeout: 90000, paramsSerializer: { indexes: null } })).data,
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   pauseMs = FEC_PAUSE_MS,
+  tries = 6,
 } = {}) {
   const base = fecParams({ contributor_name: name, sort: '-contribution_receipt_date', two_year_transaction_period: [...cycles] });
   const rows = [];
@@ -352,7 +354,7 @@ export async function fetchFecReceiptsForName(name, {
   let pages = 0;
   while (pages < maxPages) {
     const params = { ...base, ...(last || {}) };
-    const data = await fecGetWithRetry(`${FEC_API_BASE}/schedules/schedule_a/`, params, { httpGet, sleep });
+    const data = await fecGetWithRetry(`${FEC_API_BASE}/schedules/schedule_a/`, params, { httpGet, sleep, tries });
     pages += 1;
     if (!Array.isArray(data?.results)) throw new Error(`fec_unexpected_response_shape: ${String(data?.error?.message ?? data?.message ?? 'no results list').slice(0, 200)}`);
     if (count === null) count = data?.pagination?.count ?? null;
@@ -404,6 +406,7 @@ export async function ingestFecOrgReceipts({
   const seen = new Set();
   const held = [];
   const queries = [];
+  const unanswered = [];
   const receipts = [];
   let requests = 0;
   let stoppedEarly = null;
@@ -428,21 +431,37 @@ export async function ingestFecOrgReceipts({
   // One group of names. A group with more pages than one name may have is asked
   // again in halves, so a common name can't cut off the others. A group that
   // would pass the run's request limit is left whole for the next run.
-  const read = async (group) => {
+  // The same goes for a group the FEC can't answer: a search that takes it too
+  // long, or a name it finds too short.
+  const read = async (group, periods = cycles) => {
     const left = requestsPerRun - requests;
     const maxPages = Math.min(FEC_MAX_PAGES_PER_NAME, left);
     if (maxPages < 1) throw new RequestLimitReached();
-    const got = await fetchForName(group, { cycles, pauseMs, maxPages });
+    let got;
+    try {
+      got = await fetchForName(group, { cycles: periods, pauseMs, maxPages, tries: FEC_TRIES });
+    } catch (err) {
+      const status = err?.response?.status;
+      const tooShort = status === 422;
+      if (!tooShort && status && status < 500) throw err;
+      requests += tooShort ? 1 : FEC_TRIES;
+      if (pauseMs) await sleep(pauseMs);
+      if (group.length > 1) return readHalves(group);
+      if (!tooShort && periods.length > 1) {
+        const parts = [];
+        for (const period of periods) parts.push(...await read(group, [period]));
+        return parts;
+      }
+      return [{ group, unanswered: tooShort ? 'too_short' : `no answer: ${err.message}` }];
+    }
     requests += got.pages;
     if (got.truncated && maxPages < FEC_MAX_PAGES_PER_NAME) throw new RequestLimitReached();
-    if (got.truncated && group.length > 1) {
-      const half = Math.ceil(group.length / 2);
-      if (pauseMs) await sleep(pauseMs);
-      const first = await read(group.slice(0, half));
-      if (pauseMs) await sleep(pauseMs);
-      return [...first, ...await read(group.slice(half))];
-    }
-    return [{ group, got }];
+    if (pauseMs) await sleep(pauseMs);
+    return got.truncated && group.length > 1 ? readHalves(group) : [{ group, got }];
+  };
+  const readHalves = async (group) => {
+    const half = Math.ceil(group.length / 2);
+    return [...await read(group.slice(0, half)), ...await read(group.slice(half))];
   };
 
   while (next < list.length && requests < requestsPerRun) {
@@ -451,6 +470,9 @@ export async function ingestFecOrgReceipts({
     let answers;
     try {
       answers = await read(group);
+      // Nothing answered at all means the FEC is down, not that names are hard.
+      const down = answers.every((answer) => answer.unanswered) && answers.find((answer) => answer.unanswered !== 'too_short');
+      if (down) throw new Error(`fec_not_answering: ${down.unanswered}`);
     } catch (err) {
       // What was read is stored; the rest waits for the next run.
       const refused = err?.response?.status === 429;
@@ -458,7 +480,8 @@ export async function ingestFecOrgReceipts({
       stoppedEarly = refused ? 'the FEC refused a request for asking too fast' : err.message;
       break;
     }
-    for (const { group: asked, got } of answers) {
+    for (const { group: asked, got, unanswered: reason } of answers) {
+      if (reason) { unanswered.push({ name: asked[0], reason }); continue; }
       for (const name of asked) {
         const f = filterFecRowsForName(got.rows, name);
         for (const { row } of f.kept) {
@@ -485,7 +508,6 @@ export async function ingestFecOrgReceipts({
     }
     next += group.length;
     await save();
-    if (pauseMs && next < list.length) await sleep(pauseMs);
   }
 
   const summary = {
@@ -498,12 +520,13 @@ export async function ingestFecOrgReceipts({
     stopped_early: stoppedEarly,
     names_truncated: queries.filter((q) => q.truncated).map((q) => q.name),
     receipts: seen.size - held.length,
+    names_unanswered: unanswered,
     held_count: held.length,
     held,
   };
   if (dryRun) return { ...summary, dry_run: true, record_ids: [...seen].sort(), queries };
   if (!receipts.length) {
-    const answered = !held.length && !summary.names_truncated.length;
+    const answered = !held.length && !summary.names_truncated.length && unanswered.every(({ reason }) => reason === 'too_short');
     return { ...combineIngestReceipts([]), status: 'source_empty', ...summary, ...(answered ? { nothing_new: `the FEC answered for ${queries.length} organization names: no receipt in any of those exact names` } : {}) };
   }
   return { ...combineIngestReceipts(receipts), ...summary };
