@@ -13,7 +13,9 @@ export async function recentWholeReading(store, streamId, { now, since = null, d
   return now - new Date(row.window_started_at) < days * DAY ? row : null;
 }
 
+// A whole list with nothing in it is a failed reading: it stays due tomorrow.
 export async function saveWholeReading(store, streamId, { now, since, records }) {
+  if (!records) return;
   await store?.save(streamId, {
     window_since: since, window_started_at: now.toISOString(), next_url: null, scope: null,
     hour_started_at: now.toISOString(), requests_this_hour: 0, pages_read: 0, records_read: records,
