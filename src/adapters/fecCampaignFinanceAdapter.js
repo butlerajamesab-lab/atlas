@@ -544,7 +544,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const dryRun = argv.includes('--dry-run');
   const i = argv.indexOf('--names-file');
   const names = i >= 0 ? JSON.parse(readFileSync(argv[i + 1], 'utf8')) : null;
-  const result = await ingestFecOrgReceipts({ names, dryRun });
+  // The whole list continues from the saved place, like the scheduled run.
+  const result = names || dryRun ? await ingestFecOrgReceipts({ names, dryRun }) : await runScheduledFecOrgReceipts();
   const { queries, ...rest } = result;
   console.log(JSON.stringify({ ok: true, source: FEC_RECEIPTS_SOURCE_ID, ...rest, queries_with_matches: (queries || []).filter((q) => q.kept_exact + q.kept_punctuation_only > 0) }, null, 2));
 }
