@@ -107,10 +107,11 @@ test('a court opinion without a case name gets no made-up title', () => {
 
 test("the Census Bureau's no-estimate code is blank, and no rate is worked out from it", () => {
   const headers = ['NAME', 'B01003_001E', 'B17001_002E', 'B19013_001E', 'B25077_001E', 'B23025_005E', 'B23025_002E', 'state', 'county'];
-  const { payload } = normalizeCensusCounty(['A county', '100', '0', '-666666666', null, null, '50', '53', '001'], headers);
+  const { payload } = normalizeCensusCounty(['A county', '100', '0', '-666666666', null, null, '50', '53', '001'], headers, '2022');
   assert.equal(payload.median_household_income, null);
   assert.equal(payload.below_poverty, 0);
-  assert.equal(payload.poverty_rate, 0);
+  // No rate without the number it is out of, which this answer doesn't hold.
+  assert.equal(payload.poverty_rate, null);
   assert.equal(payload.unemployed, null);
   assert.equal(payload.unemployment_rate, null);
   assert.throws(() => normalizeCensusCounty(['x', '1', '1', '1', '1', '1', '1', null, '001'], headers), /census_row_without_geography/);
