@@ -30,7 +30,7 @@ const adapters = [
   { name: 'bls_employment', module: '../src/adapters/blsEmploymentAdapter.js', fn: 'ingestBlsSignals' },
   { name: 'regulations_gov', module: '../src/adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsSignals' },
   { name: 'regulations_gov_comments', module: '../src/adapters/regulationsGovAdapter.js', fn: 'ingestRegulationsDocketComments', args: {} },
-  { name: 'fec_campaign_finance', module: '../src/adapters/fecCampaignFinanceAdapter.js', fn: 'ingestFecOrgReceipts', args: {} },
+  { name: 'fec_campaign_finance', module: '../src/adapters/fecCampaignFinanceAdapter.js', fn: 'runScheduledFecOrgReceipts', args: {} },
   { name: 'sec_edgar', module: '../src/adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings' },
   { name: 'usaspending_stack_awards', module: '../src/adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingStackAwards', args: {} },
   { name: 'cfpb_complaints', module: '../src/adapters/cfpbComplaintsAdapter.js', fn: 'ingestCfpbSignals', args: { state: STATE } },

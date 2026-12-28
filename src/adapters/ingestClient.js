@@ -181,3 +181,10 @@ export function combineIngestReceipts(receipts) {
   }
   return out;
 }
+
+// Whether every record sent was stored. Atlas can accept a batch in part, and a
+// pull that saves its place must not move on past records that were refused.
+export function isFullyStored(receipt) {
+  return receipt?.accepted === true && !['partial', 'failed'].includes(receipt.status)
+    && !receipt.partial_completion && !(Number(receipt.records_failed) > 0);
+}

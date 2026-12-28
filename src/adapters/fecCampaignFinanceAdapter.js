@@ -3,7 +3,8 @@ import crypto from 'crypto';
 import { readFileSync } from 'node:fs';
 import dotenv from 'dotenv';
 import { stated, statedNumber, notStated } from './notStated.js';
-import { postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
+import { supabaseResumeStore } from './courtListenerAdapter.js';
+import { isFullyStored, postSignalsToAtlas, toIsoTimestamp, combineIngestReceipts } from './ingestClient.js';
 dotenv.config();
 
 const FEC_API_BASE = 'https://api.open.fec.gov/v1';
@@ -209,6 +210,13 @@ export async function ingestFecSignals({ state = 'WA', cycle = 2024, minDisburse
 export const FEC_RECEIPTS_SOURCE_ID = 'fec_schedule_a_receipts';
 export const FEC_RECEIPT_CYCLES = Object.freeze([2022, 2024, 2026]);
 const FEC_MAX_PAGES_PER_NAME = 20;
+// The FEC takes at most 10 names in one request, 60 requests a minute and
+// 1,000 an hour. A run stays under all three.
+const FEC_NAMES_PER_REQUEST = 10;
+const FEC_REQUESTS_PER_RUN = 900;
+const FEC_PAUSE_MS = 1100;
+const FEC_TRIES = 2;
+const FEC_DAYS_BETWEEN_READINGS = 7;
 
 export const fecNameExact = (s) => String(s || '').toUpperCase().split(/\s+/).filter(Boolean).join(' ');
 export const fecNameNoPunct = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).join(' ');
@@ -267,6 +275,12 @@ export function normalizeFecReceipt(row) {
       fec_line_label: row.line_number_label || null,
       receipt_type: row.receipt_type || null,
       receipt_type_desc: row.receipt_type_desc || null,
+      // The filer's own words for the receipt, e.g. INTEREST INCOME: a bank
+      // paying interest on a campaign's account isn't giving to the campaign.
+      filer_label: stated(row.receipt_type_full),
+      memo_text: stated(row.memo_text),
+      amendment_indicator: stated(row.amendment_indicator),
+      filing_form: stated(row.filing_form),
       memo_code: row.memo_code || null,
       report: [row.report_type, row.report_year].filter(Boolean).join(' ') || null,
       image_number: row.image_number || null,
@@ -296,7 +310,7 @@ export function readFecStackNames() {
   return JSON.parse(readFileSync(new URL('../reference/fecStackOrgNames.json', import.meta.url), 'utf8'));
 }
 
-// The scheduled run takes one slice of the list a day, in list order, so the
+// Used by the federal awards pull, which takes one slice of the list a day, in list order, so the
 // whole list is covered every ceil(N / sliceSize) days. Day 0 is 1970-01-01 UTC.
 export function fecNameSlice(names, { sliceSize = 1000, now = new Date() } = {}) {
   if (!names.length) return { start: 0, names: [] };
@@ -314,21 +328,24 @@ async function fecGetWithRetry(url, params, { httpGet, sleep, tries = 6 }) {
     } catch (err) {
       lastErr = err;
       const status = err?.response?.status;
-      if (status && status < 500 && status !== 429) throw err;
-      await sleep(status === 429 ? 60000 : 15000);
+      // Asking again while refused for asking too fast only extends the refusal.
+      if (status && status < 500) throw err;
+      if (t < tries - 1) await sleep(15000);
     }
   }
   throw lastErr;
 }
 
-// All Schedule A rows FEC returns for one contributor_name query, following
-// last_indexes, up to maxPages. Returns { rows, count, pages, truncated }.
+// All Schedule A rows FEC returns for the names in one request (one name, or a
+// list of up to 10), following last_indexes, up to maxPages.
+// Returns { rows, count, pages, truncated }.
 export async function fetchFecReceiptsForName(name, {
   cycles = FEC_RECEIPT_CYCLES,
   maxPages = FEC_MAX_PAGES_PER_NAME,
   httpGet = async (url, params) => (await axios.get(url, { params, timeout: 90000, paramsSerializer: { indexes: null } })).data,
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
-  pauseMs = 1000,
+  pauseMs = FEC_PAUSE_MS,
+  tries = 6,
 } = {}) {
   const base = fecParams({ contributor_name: name, sort: '-contribution_receipt_date', two_year_transaction_period: [...cycles] });
   const rows = [];
@@ -337,10 +354,10 @@ export async function fetchFecReceiptsForName(name, {
   let pages = 0;
   while (pages < maxPages) {
     const params = { ...base, ...(last || {}) };
-    const data = await fecGetWithRetry(`${FEC_API_BASE}/schedules/schedule_a/`, params, { httpGet, sleep });
+    const data = await fecGetWithRetry(`${FEC_API_BASE}/schedules/schedule_a/`, params, { httpGet, sleep, tries });
     pages += 1;
-    if (count === null) count = data?.pagination?.count ?? null;
     if (!Array.isArray(data?.results)) throw new Error(`fec_unexpected_response_shape: ${String(data?.error?.message ?? data?.message ?? 'no results list').slice(0, 200)}`);
+    if (count === null) count = data?.pagination?.count ?? null;
     const results = data.results;
     rows.push(...results);
     last = data?.pagination?.last_indexes || null;
@@ -352,65 +369,173 @@ export async function fetchFecReceiptsForName(name, {
   return { rows, count, pages, truncated: true };
 }
 
+class RequestLimitReached extends Error {
+  constructor() { super('this run used all the requests it may make'); }
+}
+
+// Reads the whole name list, ten names to a request, and starts again a week
+// after the last reading began. Each request's receipts are stored before the
+// next request, and the next name is saved, so a run that ends early loses
+// nothing and the next run continues there.
 export async function ingestFecOrgReceipts({
   names = null,
-  sliceSize = 1000,
   now = new Date(),
   cycles = FEC_RECEIPT_CYCLES,
+  requestsPerRun = FEC_REQUESTS_PER_RUN,
+  pauseMs = FEC_PAUSE_MS,
   fetchForName = fetchFecReceiptsForName,
   post = (signals) => postSignalsToAtlas({ sourceId: FEC_RECEIPTS_SOURCE_ID, jurisdictionId: 'us_federal', moduleHint: 'campaign_finance', signals }),
+  resumeStore = null,
+  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
   dryRun = false,
 } = {}) {
-  let list = names;
-  let sliceStart = 0;
-  let listSource = null;
-  if (!list) {
-    const ref = readFecStackNames();
-    listSource = ref.source;
-    const slice = fecNameSlice(ref.names, { sliceSize, now });
-    list = slice.names;
-    sliceStart = slice.start;
+  const ref = names ? null : readFecStackNames();
+  const list = names ?? ref.names;
+  const position = resumeStore ? await resumeStore.load(FEC_RECEIPTS_SOURCE_ID) : null;
+  const finished = position?.last_stopped_by === 'window_complete';
+  const nextReading = finished ? new Date(new Date(position.window_started_at).getTime() + FEC_DAYS_BETWEEN_READINGS * 86400000) : null;
+  if (nextReading && now < nextReading) {
+    return { ...combineIngestReceipts([]), status: 'source_empty', nothing_new: `the FEC was asked for all ${list.length} organization names in the reading that began ${String(position.window_started_at).slice(0, 10)}; the next begins ${nextReading.toISOString().slice(0, 10)}` };
   }
-  const bySubId = new Map();
+  const continuing = Boolean(position && !finished && position.scope);
+  const readingStarted = continuing ? position.window_started_at : now.toISOString();
+  const found = continuing ? list.findIndex((name) => name >= position.scope) : 0;
+  const start = found < 0 ? list.length : found;
+  const earlier = continuing ? position : { pages_read: 0, records_read: 0 };
+
+  const seen = new Set();
   const held = [];
   const queries = [];
-  for (const name of list) {
-    const got = await fetchForName(name, { cycles });
-    const f = filterFecRowsForName(got.rows, name);
-    for (const { row } of f.kept) {
-      const reason = fecReceiptDateHold(row);
-      if (reason) { held.push({ record_id: String(row.sub_id), reason, contribution_receipt_date: row.contribution_receipt_date ?? null, load_date: row.load_date ?? null }); continue; }
-      if (!bySubId.has(String(row.sub_id))) bySubId.set(String(row.sub_id), row);
-    }
-    queries.push({
-      name,
-      fec_result_count: got.count,
-      rows_read: got.rows.length,
-      pages: got.pages,
-      truncated: got.truncated,
-      kept_exact: f.kept.filter((k) => k.basis === 'exact_name').length,
-      kept_punctuation_only: f.kept.filter((k) => k.basis === 'same_name_apart_from_punctuation').length,
-      dropped_individual: f.dropped_individual,
-      dropped_other_name: f.dropped_other_name,
+  const unanswered = [];
+  const receipts = [];
+  let requests = 0;
+  let stoppedEarly = null;
+  let next = start;
+
+  const save = async () => {
+    if (!resumeStore || dryRun) return;
+    const complete = next >= list.length;
+    await resumeStore.save(FEC_RECEIPTS_SOURCE_ID, {
+      window_since: String(readingStarted).slice(0, 10),
+      window_started_at: readingStarted,
+      next_url: null,
+      scope: complete ? null : list[next],
+      hour_started_at: now.toISOString(),
+      requests_this_hour: requests,
+      pages_read: earlier.pages_read + requests,
+      records_read: earlier.records_read + seen.size,
+      stopped_by: complete ? 'window_complete' : 'hourly_budget',
     });
+  };
+
+  // One group of names. A group with more pages than one name may have is asked
+  // again in halves, so a common name can't cut off the others. A group that
+  // would pass the run's request limit is left whole for the next run.
+  // The same goes for a group the FEC can't answer: a search that takes it too
+  // long, or a name it finds too short.
+  const read = async (group, periods = cycles) => {
+    const left = requestsPerRun - requests;
+    const maxPages = Math.min(FEC_MAX_PAGES_PER_NAME, left);
+    if (maxPages < 1) throw new RequestLimitReached();
+    let got;
+    try {
+      got = await fetchForName(group, { cycles: periods, pauseMs, maxPages, tries: FEC_TRIES });
+    } catch (err) {
+      const status = err?.response?.status;
+      const tooShort = status === 422;
+      if (!tooShort && status && status < 500) throw err;
+      requests += tooShort ? 1 : FEC_TRIES;
+      if (pauseMs) await sleep(pauseMs);
+      if (group.length > 1) return readHalves(group);
+      if (!tooShort && periods.length > 1) {
+        const parts = [];
+        for (const period of periods) parts.push(...await read(group, [period]));
+        return parts;
+      }
+      return [{ group, unanswered: tooShort ? 'too_short' : `no answer: ${err.message}` }];
+    }
+    requests += got.pages;
+    if (got.truncated && maxPages < FEC_MAX_PAGES_PER_NAME) throw new RequestLimitReached();
+    if (pauseMs) await sleep(pauseMs);
+    return got.truncated && group.length > 1 ? readHalves(group) : [{ group, got }];
+  };
+  const readHalves = async (group) => {
+    const half = Math.ceil(group.length / 2);
+    return [...await read(group.slice(0, half)), ...await read(group.slice(half))];
+  };
+
+  while (next < list.length && requests < requestsPerRun) {
+    const group = list.slice(next, next + FEC_NAMES_PER_REQUEST);
+    const signals = [];
+    let answers;
+    try {
+      answers = await read(group);
+      // Nothing answered at all means the FEC is down, not that names are hard.
+      const down = answers.every((answer) => answer.unanswered) && answers.find((answer) => answer.unanswered !== 'too_short');
+      if (down) throw new Error(`fec_not_answering: ${down.unanswered}`);
+    } catch (err) {
+      // What was read is stored; the rest waits for the next run.
+      const refused = err?.response?.status === 429;
+      if (!(refused || err instanceof RequestLimitReached) || next === start) throw err;
+      stoppedEarly = refused ? 'the FEC refused a request for asking too fast' : err.message;
+      break;
+    }
+    for (const { group: asked, got, unanswered: reason } of answers) {
+      if (reason) { unanswered.push({ name: asked[0], reason }); continue; }
+      for (const name of asked) {
+        const f = filterFecRowsForName(got.rows, name);
+        for (const { row } of f.kept) {
+          const id = String(row.sub_id);
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const reason = fecReceiptDateHold(row);
+          if (reason) held.push({ record_id: id, reason, contribution_receipt_date: row.contribution_receipt_date ?? null, load_date: row.load_date ?? null });
+          else signals.push(normalizeFecReceipt(row));
+        }
+        queries.push({
+          name,
+          truncated: got.truncated,
+          kept_exact: f.kept.filter((k) => k.basis === 'exact_name').length,
+          kept_punctuation_only: f.kept.filter((k) => k.basis === 'same_name_apart_from_punctuation').length,
+        });
+      }
+    }
+    if (signals.length && !dryRun) {
+      const receipt = await post(signals);
+      receipts.push(receipt);
+      // The place isn't saved, so the next run sends this group again.
+      if (!isFullyStored(receipt)) break;
+    }
+    next += group.length;
+    await save();
   }
-  const signals = [...bySubId.values()].map(normalizeFecReceipt);
+
   const summary = {
-    list_source: listSource,
-    slice_start: sliceStart,
+    list_source: ref?.source ?? null,
+    names_total: list.length,
+    slice_start: start,
     names_queried: queries.length,
+    next_name: list[next] ?? null,
+    requests,
+    stopped_early: stoppedEarly,
     names_truncated: queries.filter((q) => q.truncated).map((q) => q.name),
-    receipts: signals.length,
+    receipts: seen.size - held.length,
+    names_unanswered: unanswered,
     held_count: held.length,
     held,
   };
-  if (dryRun) return { ...summary, dry_run: true, record_ids: [...bySubId.keys()].sort(), queries };
-  if (!signals.length) {
-    const answered = queries.length > 0 && !held.length && !summary.names_truncated.length;
+  if (dryRun) return { ...summary, dry_run: true, record_ids: [...seen].sort(), queries };
+  if (!receipts.length) {
+    const answered = !held.length && !summary.names_truncated.length && unanswered.every(({ reason }) => reason === 'too_short');
     return { ...combineIngestReceipts([]), status: 'source_empty', ...summary, ...(answered ? { nothing_new: `the FEC answered for ${queries.length} organization names: no receipt in any of those exact names` } : {}) };
   }
-  const result = await post(signals);
-  return { ...combineIngestReceipts([result]), ...summary };
+  return { ...combineIngestReceipts(receipts), ...summary };
+}
+
+// Scheduler entry point.
+export async function runScheduledFecOrgReceipts(args = {}) {
+  const { supabase } = await import('../lib/supabaseClient.js');
+  return ingestFecOrgReceipts({ ...args, resumeStore: supabaseResumeStore(supabase) });
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -419,7 +544,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const dryRun = argv.includes('--dry-run');
   const i = argv.indexOf('--names-file');
   const names = i >= 0 ? JSON.parse(readFileSync(argv[i + 1], 'utf8')) : null;
-  const result = await ingestFecOrgReceipts({ names, dryRun });
+  // The whole list continues from the saved place, like the scheduled run.
+  const result = names || dryRun ? await ingestFecOrgReceipts({ names, dryRun }) : await runScheduledFecOrgReceipts();
   const { queries, ...rest } = result;
   console.log(JSON.stringify({ ok: true, source: FEC_RECEIPTS_SOURCE_ID, ...rest, queries_with_matches: (queries || []).filter((q) => q.kept_exact + q.kept_punctuation_only > 0) }, null, 2));
 }
