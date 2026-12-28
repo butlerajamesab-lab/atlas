@@ -70,3 +70,13 @@ export async function loadReplacedRecords(client) {
     has: (row) => marks.get(row.stream_id)?.has(Number(row.offset)) ?? false,
   };
 }
+
+// Pages that list stored records show older copies too, except here: an audit
+// its owner has taken off the public site must not stay on show.
+const NEWEST_COPY_ONLY = Object.freeze(['federal_audits']);
+
+export async function withoutHiddenCopies(client, streamId, rows) {
+  if (!NEWEST_COPY_ONLY.includes(streamId) || !rows.length) return rows;
+  const replaced = await loadReplacedRecords(client);
+  return rows.filter((row) => !replaced.has({ stream_id: streamId, offset: row.offset }));
+}

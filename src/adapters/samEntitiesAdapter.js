@@ -127,6 +127,21 @@ export async function readSamFile(chunks, { state }) {
   return signals;
 }
 
+// SAM.gov answers 400 both for a month it hasn't published and for a wrong
+// request, and says which in a short JSON answer. Null when it can't be read.
+async function answerOf(stream) {
+  try {
+    let text = '';
+    for await (const chunk of stream) {
+      text += chunk;
+      if (text.length > 10000) return null;
+    }
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
 // The month's file as a stream, or null when it isn't published yet. The key
 // travels in the address, so a failure is reported by its status alone.
 async function openSamFile(month) {
@@ -137,8 +152,10 @@ async function openSamFile(month) {
     return (await axios.get(FILE_URL, { params, responseType: 'stream', timeout: 600000 })).data;
   } catch (error) {
     const status = error?.response?.status;
-    if (status === 400) return null;
-    throw new SourceFetchError('sam_entities', `the monthly file was not returned (${status ?? error?.code ?? 'no answer'})`);
+    const why = status === 400 ? await answerOf(error.response.data) : null;
+    if (/^The File does not exist/i.test(why?.detail ?? '')) return null;
+    const code = /^[A-Z]{2,5}$/.test(why?.errorCode ?? '') ? `, SAM.gov's code ${why.errorCode}` : '';
+    throw new SourceFetchError('sam_entities', `the monthly file was not returned (${status ?? error?.code ?? 'no answer'}${code})`);
   }
 }
 

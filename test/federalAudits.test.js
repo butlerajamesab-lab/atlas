@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { inspect } from 'node:util';
 import axios from 'axios';
-import { fetchFederalAudits, ingestFederalAudits, normalizeFederalAudit } from '../src/adapters/federalAuditAdapter.js';
+import { fetchFederalAudits, heldReports, ingestFederalAudits, normalizeFederalAudit, reportsNoLongerPublic } from '../src/adapters/federalAuditAdapter.js';
 import { LANES } from '../src/foundation/laneRegistry.js';
 import { pullOutcome } from '../src/services/pullOutcome.js';
 
@@ -106,12 +106,57 @@ test('a month with no new public audit is nothing new, and an empty whole list i
     resumeStore: { load: async () => last, save: async (_id, row) => { saved.push(row); } },
     post: async () => ({ accepted: true, status: 'completed', ingested_count: 0 }),
   });
-  const daily = await run({ window_since: '2023-10-01', window_started_at: '2026-12-27T09:00:00Z' });
+  const daily = await run({ scope: 'WA', window_since: '2023-10-01', window_started_at: '2026-12-27T09:00:00Z' });
   assert.match(pullOutcome(daily).nothing_new, /since 2026-11-28/);
   assert.throws(() => pullOutcome({ ...daily, nothing_new: undefined }));
-  const whole = await run(null);
-  assert.throws(() => pullOutcome(whole));
+  await assert.rejects(run(null), /whole list came back empty/);
   assert.deepEqual(saved, [], 'an empty whole list is asked for again the next day');
+});
+
+test('a report its owner takes off the public site is replaced by its number and the day', async () => {
+  const id = peninsula.report_id;
+  // One held and one never held are now kept off the site.
+  const hidden = [{ report_id: id, is_public: false }, { report_id: '2024-06-GSAFAC-0000000000', is_public: false }];
+  const answer = async (url) => {
+    assert.match(url, /auditee_state=eq\.WA&is_public=eq\.false&select=report_id,is_public&/);
+    return hidden;
+  };
+  const check = (held, day, httpGet = answer) => reportsNoLongerPublic({ state: 'WA', held, now: new Date(`${day}T09:00:00Z`), httpGet });
+  const first = await check(new Map([[greatRivers.report_id, null], [id, null]]), '2027-01-04');
+  assert.deepEqual(first.map((signal) => signal.payload), [{ external_id: id, not_public_seen_on: '2027-01-04' }]);
+  // The next day it is the same record again, so nothing new is stored.
+  assert.deepEqual(await check(new Map([[id, '2027-01-04']]), '2027-01-05'), first);
+  assert.deepEqual(await check(new Map([[greatRivers.report_id, null]]), '2027-01-05'), []);
+  // An answer that ignored the question would hide public reports.
+  await assert.rejects(check(new Map([[id, null]]), '2027-01-05', async () => [{ report_id: id, is_public: true }]), /not what was asked for/);
+
+  let posted;
+  const receipt = await ingestFederalAudits({
+    now: new Date('2027-01-04T09:00:00Z'), read: async () => ({ signals: [normalizeFederalAudit(greatRivers)], notPublic: 2 }),
+    readHeld: async () => new Map([[id, null]]), readNoLongerPublic: (question) => reportsNoLongerPublic({ ...question, httpGet: answer }),
+    post: async ({ signals }) => { posted = signals; return { accepted: true, status: 'completed', ingested_count: signals.length }; },
+  });
+  assert.deepEqual(posted.map((signal) => signal.payload.external_id), [greatRivers.report_id, id]);
+  assert.equal(receipt.no_longer_public, 1);
+  assert.ok(!JSON.stringify([posted, receipt]).includes('0000000000'), 'a report never held is not named');
+});
+
+test('every held report number is read, page by page, with the day it left the site', async () => {
+  const rows = [...Array(1000).keys()].map((n) => ({ report_id: `r${n}`, seen_on: null }));
+  rows.push({ report_id: 'r7', seen_on: '2027-01-04' }, { report_id: 'r7', seen_on: null });
+  const query = { select: () => query, eq: () => query, order: () => query, range: async (from, to) => ({ data: rows.slice(from, to + 1), error: null }) };
+  const held = await heldReports({ from: () => query });
+  assert.deepEqual([held.size, held.get('r7'), held.get('r8')], [1000, '2027-01-04', null]);
+});
+
+test('the weekly reading of one state does not stand for another', async () => {
+  const since = [];
+  await ingestFederalAudits({
+    state: 'OR', now: new Date('2026-12-28T09:00:00Z'), read: async (question) => { since.push(question.since); return { signals: [normalizeFederalAudit(greatRivers)], notPublic: 0 }; },
+    resumeStore: { load: async () => ({ scope: 'WA', window_since: '2023-10-01', window_started_at: '2026-12-27T09:00:00Z' }), save: async () => {} },
+    post: async () => ({ accepted: true, status: 'completed', ingested_count: 1 }),
+  });
+  assert.deepEqual(since, ['2023-10-01']);
 });
 
 test('the lane reads fields the record has', async () => {

@@ -15,6 +15,7 @@ const STREAM_ID = 'federal_audits';
 // The most rows the Clearinghouse returns for one question.
 const ROW_CAP = 20000;
 const REPORTS_PER_QUESTION = 60;
+const HELD_PAGE = 1000;
 // The Clearinghouse refuses (429) questions asked back to back.
 const PAUSE_MS = 1500;
 const pause = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
@@ -145,24 +146,63 @@ export async function fetchFederalAudits({ state, since, httpGet = defaultHttpGe
   return { signals, notPublic: listed.length - reports.length };
 }
 
+// Reports Atlas holds that their owner has since taken off the public site. The
+// list of all reports kept off the site is compared here and goes no further:
+// only a report Atlas already holds gets a record, with its number and the day
+// this was first seen. That record is then the newest copy, so the full one
+// stops counting. It is sent again each day, in case the report was public for
+// a while in between.
+export async function reportsNoLongerPublic({ state, held, now, httpGet = defaultHttpGet }) {
+  if (!held.size) return [];
+  const listed = await ask('general', `auditee_state=eq.${state}&is_public=eq.false&select=report_id,is_public&order=report_id`, httpGet);
+  if (listed.length >= ROW_CAP || listed.some((report) => report.is_public !== false)) {
+    throw new SourceFetchError('federal_audits', 'the list of reports kept off the public site is not what was asked for');
+  }
+  return listed.filter((report) => held.has(report.report_id)).map(({ report_id: reportId }) => {
+    const seenOn = held.get(reportId) ?? now.toISOString().slice(0, 10);
+    return {
+      signal_type: 'federal_audit_no_longer_public',
+      timestamp: `${seenOn}T00:00:00.000Z`,
+      spacetime: { jurisdiction: 'us_federal' },
+      provenance: { channel: 'federal_audit_clearinghouse', source_system: 'fac_api' },
+      payload: { external_id: reportId, not_public_seen_on: seenOn },
+    };
+  });
+}
+
+// Every report number Atlas holds, with the day it was seen to be off the
+// public site, if it was.
+export async function heldReports(db) {
+  const held = new Map();
+  for (let start = 0; ; start += HELD_PAGE) {
+    const { data, error } = await db.from('signal_events')
+      .select('report_id:payload->>external_id, seen_on:payload->>not_public_seen_on')
+      .eq('stream_id', STREAM_ID).order('offset', { ascending: true }).range(start, start + HELD_PAGE - 1);
+    if (error) throw new Error(`federal_audits_held_read_failed: ${error.message}`);
+    for (const { report_id: reportId, seen_on: seenOn } of data) held.set(reportId, held.get(reportId) ?? seenOn);
+    if (data.length < HELD_PAGE) return held;
+  }
+}
+
 // Every day: reports accepted in the last 30 days. Once a week: all of them
 // since the Clearinghouse moved to its present site in October 2023.
-export async function ingestFederalAudits({ state = 'WA', coverageSince = '2023-10-01', now = new Date(), resumeStore = null, read = fetchFederalAudits, post = postSignalsToAtlas, apiBaseUrl } = {}) {
-  const wholeReading = !await recentWholeReading(resumeStore, STREAM_ID, { now, since: coverageSince });
+export async function ingestFederalAudits({ state = 'WA', coverageSince = '2023-10-01', now = new Date(), resumeStore = null, readHeld = async () => new Map(), read = fetchFederalAudits, readNoLongerPublic = reportsNoLongerPublic, post = postSignalsToAtlas, apiBaseUrl } = {}) {
+  const wholeReading = !await recentWholeReading(resumeStore, STREAM_ID, { now, since: coverageSince, scope: state });
   const since = wholeReading ? coverageSince : daysAgo(now, 30);
   const { signals, notPublic } = await read({ state, since });
-  // A month can pass with no new public audit. The whole list is never empty,
-  // so an empty weekly reading stays a failure.
-  if (!wholeReading && !signals.length) {
+  if (wholeReading && !signals.length) throw new SourceFetchError('federal_audits', 'the whole list came back empty');
+  const noLongerPublic = await readNoLongerPublic({ state, held: await readHeld(), now });
+  // A month can pass with no new public audit.
+  if (!signals.length && !noLongerPublic.length) {
     return { accepted: true, ingested_count: 0, source_count: notPublic, not_public: notPublic, accepted_since: since, nothing_new: `no public audit was accepted since ${since}` };
   }
-  const receipt = await post({ sourceId: STREAM_ID, jurisdictionId: 'us_federal', moduleHint: 'public_money', signals, apiBaseUrl });
-  if (wholeReading && isFullyStored(receipt)) await saveWholeReading(resumeStore, STREAM_ID, { now, since, records: signals.length });
-  return { ...receipt, source_count: signals.length + notPublic, not_public: notPublic, accepted_since: since };
+  const receipt = await post({ sourceId: STREAM_ID, jurisdictionId: 'us_federal', moduleHint: 'public_money', signals: [...signals, ...noLongerPublic], apiBaseUrl });
+  if (wholeReading && isFullyStored(receipt)) await saveWholeReading(resumeStore, STREAM_ID, { now, since, scope: state, records: signals.length });
+  return { ...receipt, source_count: signals.length + notPublic, not_public: notPublic, no_longer_public: noLongerPublic.length, accepted_since: since };
 }
 
 // Scheduler entry point.
 export async function runScheduledFederalAudits(args = {}) {
   const { supabase } = await import('../lib/supabaseClient.js');
-  return ingestFederalAudits({ ...args, resumeStore: supabaseResumeStore(supabase) });
+  return ingestFederalAudits({ ...args, resumeStore: supabaseResumeStore(supabase), readHeld: () => heldReports(supabase) });
 }

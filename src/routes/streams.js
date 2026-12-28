@@ -2,6 +2,7 @@ import express from 'express';
 import { customAlphabet } from 'nanoid';
 import { supabase } from '../lib/supabaseClient.js';
 import { assertCreateCursorRequest, validateSchema } from '../lib/validators.js';
+import { withoutHiddenCopies } from '../services/replacedRecords.js';
 import { requireStream, toPublicSignalEvent } from '../services/streamStore.js';
 
 const nanoid = customAlphabet('0123456789abcdefghijklmnopqrstuvwxyz', 14);
@@ -40,8 +41,8 @@ export function streamsRouter({ apiError }) {
       const { data, error } = await query;
       if (error) throw error;
 
-      const events = (data ?? []).map(toPublicSignalEvent);
-      const nextOffset = events.length ? Number(events.at(-1).offset) + 1 : fromOffset;
+      const events = (await withoutHiddenCopies(supabase, streamId, data ?? [])).map(toPublicSignalEvent);
+      const nextOffset = data?.length ? Number(data.at(-1).offset) + 1 : fromOffset;
 
       if (cursor && nextOffset !== null && !Number.isNaN(nextOffset)) {
         await supabase.from('cursors').update({ current_offset: nextOffset }).eq('cursor_id', cursor.cursor_id);

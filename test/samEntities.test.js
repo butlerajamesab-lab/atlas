@@ -78,11 +78,14 @@ test('one file a month, and a missing file is a failure only once it is overdue'
   await assert.rejects(run('2027-01-11', { open: async () => null }), /no file for 2027-01/);
 });
 
-test('a refused file, or one cut off part way, never shows the key', async (t) => {
+test('a refused file, a wrong request, or a file cut off part way never shows the key', async (t) => {
   const key = 'a-key-that-must-not-show';
   const received = [];
   const answers = [
     (response) => response.writeHead(403).end('refused'),
+    // SAM.gov's own answers on 2026-12-28, to a wrong request and to a month not yet published.
+    (response) => response.writeHead(400).end('{"detail":"The parameter fileType provided in input is invalid.","errorCode":"DNS","httpStatus":"400 BAD_REQUEST","source":"Extracts Download API","title":"IIP"}'),
+    (response) => response.writeHead(400).end('not an answer SAM.gov gives'),
     (response) => {
       response.writeHead(200, { 'content-length': '5000' });
       response.write(zipEntry('file.dat', Buffer.from(lines[0]), 0), () => response.destroy());
@@ -101,10 +104,13 @@ test('a refused file, or one cut off part way, never shows the key', async (t) =
     server.close();
     if (before === undefined) delete process.env.SAM_API_KEY; else process.env.SAM_API_KEY = before;
   });
-  for (const said of [/not returned \(403\)/, /aborted/]) {
+  answers.push((response) => response.writeHead(400).end('{"detail":"The File does not exist with the provided parameters.","errorCode":"IIE","httpStatus":"400 BAD_REQUEST","source":"Extracts Download API","title":"Invalid Parameters"}'));
+  for (const said of [/not returned \(403\)/, /not returned \(400, SAM\.gov's code DNS\)/, /not returned \(400\)/, /aborted/]) {
     const error = await ingestSamEntities({ post: async () => assert.fail('nothing may be stored') }).then(() => null, (thrown) => thrown);
     assert.match(error.message, said);
     assert.ok(!inspect(error, { depth: null, showHidden: true }).includes(key));
   }
-  assert.deepEqual(received, [key, key]);
+  const early = await ingestSamEntities({ now: new Date('2027-01-02T09:00:00Z'), post: async () => assert.fail('nothing may be stored') });
+  assert.match(early.nothing_new, /not published the file for 2027-01/);
+  assert.deepEqual(received, Array(5).fill(key));
 });
