@@ -34,6 +34,7 @@ const adapters = [
   { name: 'sec_edgar', module: '../src/adapters/secEdgarAdapter.js', fn: 'ingestSecCompanyFilings' },
   { name: 'usaspending_stack_awards', module: '../src/adapters/usaSpendingAdapter.js', fn: 'ingestUsaSpendingStackAwards', args: {} },
   { name: 'federal_audits', module: '../src/adapters/federalAuditAdapter.js', fn: 'runScheduledFederalAudits', args: {} },
+  { name: 'sam_entities', module: '../src/adapters/samEntitiesAdapter.js', fn: 'runScheduledSamEntities', args: {} },
   { name: 'cfpb_complaints', module: '../src/adapters/cfpbComplaintsAdapter.js', fn: 'runScheduledCfpbComplaints', args: {} },
   { name: 'epa_echo', module: '../src/adapters/epaEchoAdapter.js', fn: 'ingestEpaSignals', args: { state: STATE } },
   { name: 'irs_eo_bmf', module: '../src/adapters/irsExemptOrgAdapter.js', fn: 'ingestIrsEoBmf', args: { state: STATE } },
