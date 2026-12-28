@@ -7,6 +7,11 @@
 // Mounted only behind the Atlas control token (see routes/reservoir.js
 // and server.js). Raw payloads from complaint/benefit/enforcement
 // streams never cross the public-safe frontend boundary.
+//
+// One exception: an audit its owner has since taken off the public
+// site is counted as stored and not shown (see withoutHiddenCopies).
+
+import { withoutHiddenCopies } from './replacedRecords.js';
 
 // The shared supabase client throws at import time when env is
 // absent; resolve it lazily so this module stays importable (and
@@ -197,13 +202,14 @@ export async function listReservoirRecords(
     .eq('stream_id', streamId);
   if (countError) throw countError;
 
-  const records = (data ?? []).map(shapeRecordSummary);
+  const page = data ?? [];
+  const records = (await withoutHiddenCopies(client, streamId, page)).map(shapeRecordSummary);
   return {
     stream_id: streamId,
     total_records: count ?? records.length,
     records,
-    next_before_offset: records.length ? records[records.length - 1].offset : null,
-    has_more: records.length === pageLimit,
+    next_before_offset: page.length ? Number(page.at(-1).offset) : null,
+    has_more: page.length === pageLimit,
   };
 }
 
@@ -218,6 +224,6 @@ export async function getReservoirRecord(injectedClient, streamId, offset) {
     p_offset: parsedOffset,
   });
   if (error) throw error;
-  const row = Array.isArray(data) ? data[0] : data;
+  const [row] = await withoutHiddenCopies(client, streamId, [data].flat().filter(Boolean));
   return row ? shapeRecordDetail(row) : null;
 }

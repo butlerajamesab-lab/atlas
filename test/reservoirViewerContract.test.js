@@ -245,3 +245,28 @@ test('census: batching preserves order and exactness across more streams than th
   assert.deepEqual(census.streams.map((s) => s.stream_id), manyStreams.map((s) => s.stream_id));
   assert.ok(census.streams.every((s) => s.record_count === 2 && s.latest_offset === 2));
 });
+
+test('an audit taken off the public site is not listed or opened, and paging goes on past it', async () => {
+  const stored = [9, 8, 7].map((offset) => ({ stream_id: 'federal_audits', offset, payload: { external_id: `a${offset}` } }));
+  const asked = [];
+  const client = {
+    from: (table) => {
+      const query = { select: () => query, eq: () => query, maybeSingle: async () => ({ data: { stream_id: 'federal_audits' }, error: null }), then: (done) => done({ count: 3, error: null, table }) };
+      return query;
+    },
+    rpc: async (name, args) => {
+      asked.push(name);
+      if (name === 'atlas_replaced_signal_events_v1') return { data: { federal_audits: [7, 8], other_stream: [9] }, error: null };
+      if (name === 'atlas_reservoir_record') return { data: stored.filter((row) => row.offset === args.p_offset), error: null };
+      return { data: stored.slice(0, args.p_limit), error: null };
+    },
+  };
+  const page = await listReservoirRecords(client, 'federal_audits', { limit: 2 });
+  assert.deepEqual(page.records.map((record) => record.offset), [9]);
+  assert.deepEqual([page.next_before_offset, page.has_more], [8, true]);
+  assert.equal(await getReservoirRecord(client, 'federal_audits', 8), null);
+  assert.equal((await getReservoirRecord(client, 'federal_audits', 9)).offset, 9);
+  // When the marks can't be read, nothing is shown.
+  const unread = { ...client, rpc: async (name, args) => (name === 'atlas_replaced_signal_events_v1' ? { data: null, error: { message: 'down' } } : client.rpc(name, args)) };
+  await assert.rejects(getReservoirRecord(unread, 'federal_audits', 8), /replaced_records_read_failed/);
+});
