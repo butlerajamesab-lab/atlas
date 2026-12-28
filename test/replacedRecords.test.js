@@ -11,7 +11,7 @@ import { normalizeWaAgComplaint } from '../src/adapters/waAgConsumerComplaintsAd
 import { ONE_RECORD_STREAMS, loadReplacedRecords, markReplacedRecords } from '../src/services/replacedRecords.js';
 
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
-const migration = readFileSync(new URL('../src/schema/20261228_replaced_records_more_streams.sql', import.meta.url), 'utf8');
+const migration = readFileSync(new URL('../src/schema/20261228_replaced_records_without_identity.sql', import.meta.url), 'utf8');
 
 // What the database takes for the source's own number, per stream.
 const ownNumber = Object.fromEntries([...migration.matchAll(/^    when '([^']+)' then '([^']+)'$/gm)].map((match) => [match[1], new RegExp(match[2])]));
@@ -58,8 +58,9 @@ test('only an ID that holds the source\'s own number can be marked', () => {
   assert.match(fromRegister.external_id, ownNumber.regulations_gov);
   assert.match('fr_C1-2026-00147', ownNumber.regulations_gov);
   assert.equal(`regsgov_${fromRegister.regulations_gov_document_id}`, olderRow.payload.external_id);
-  // The earlier HUD row held another year's studio rent only. It is a different record.
-  assert.doesNotMatch('hud_fmr_2024_5300199999', ownNumber.hud_housing);
+  // The HUD rows of Nov 1, 2026 say 2024 and hold 2027's studio rent. No other year was stored that way.
+  assert.match('hud_fmr_2024_5300199999', ownNumber.hud_housing);
+  assert.doesNotMatch('hud_fmr_2023_5300199999', ownNumber.hud_housing);
 
   // The number left out of the same rows, and an ID an earlier version made up.
   const { id: _a, ...complaint } = source.wa_ag_complete;
@@ -73,6 +74,22 @@ test('only an ID that holds the source\'s own number can be marked', () => {
   assert.doesNotMatch(id(normalizeFaraRegistrant(registrant)), ownNumber.fara_foreign_agents);
   assert.doesNotMatch(id(normalizeDocument(rule)), ownNumber.regulations_gov);
   assert.doesNotMatch('atlas-cfpb-1778317220801-0', ownNumber.cfpb_complaints);
+});
+
+test('rows without an identity record are marked too, and never lower the identity count', () => {
+  assert.match(migration, /left join atlas\.signal_event_identity identity\s+on identity\.stream_id = p_stream_id and identity\.canonical_offset = event\."offset"/);
+  assert.match(migration, /order by one_record\.last_seen_at desc, one_record\.has_identity desc, one_record\.canonical_offset desc/);
+  assert.match(migration, /stored\.identity_count - coalesce\(replaced\.identity_count, 0\)/);
+});
+
+test('the undo puts both functions back as they were', () => {
+  const read = (path) => readFileSync(new URL(`../src/schema/${path}`, import.meta.url), 'utf8');
+  const body = (sql, name) => sql.slice(sql.indexOf(`create or replace function public.${name}`)).split('$function$')[1];
+  const undo = read('rollback/20261228_replaced_records_without_identity_rollback.sql');
+  for (const [name, before] of [
+    ['atlas_mark_replaced_signal_events_v1', '20261228_replaced_records_more_streams.sql'],
+    ['refresh_atlas_observation_type_summary_v1', '20261224_replaced_records.sql'],
+  ]) assert.equal(body(undo, name), body(read(before), name));
 });
 
 test('the manual runner marks too', () => {
