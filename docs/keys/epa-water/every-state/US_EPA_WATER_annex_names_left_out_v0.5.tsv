@@ -1,4 +1,5 @@
 permit	group	kind	holder_name_left_out	facility_name_left_out
+AL0045861	not clear	other small property	1	0
 AL0058271	not clear	name in the facility field	0	1
 AL0081108	not clear	name in the facility field	0	1
 AL0083062	not clear	name in the facility field	0	1
@@ -16,6 +17,7 @@ IA0053218	not clear	farm	1	1
 IA0053261	not clear	farm	1	1
 IA0053601	not clear	farm	1	1
 IA0053623	one home	home	1	1
+IA0074080	not clear	other small property	1	0
 IA0077615	not clear	farm	1	1
 IA0077640	not clear	farm	1	1
 IA0077810	not clear	farm	1	1
@@ -60,7 +62,6 @@ IA0083062	not clear	farm	1	1
 IA0083119	not clear	farm	1	1
 IA0083151	not clear	farm	1	1
 IA0083224	not clear	farm	1	1
-IA0083321	not clear	farm	1	1
 IA0083381	not clear	farm	1	1
 IA0083682	not clear	farm	1	1
 IA0083712	not clear	farm	1	1
@@ -97,8 +98,12 @@ INR10L907	not clear	name in the facility field	1	1
 INR10M098	one home	home	1	1
 INRA01190	not clear	name in the facility field	1	1
 INRA03276	one home	home	1	1
+INRA03560	not clear	land work	1	1
+INRA03576	not clear	land work	1	1
+INRA03685	not clear	land work	1	1
 INRA04803	not clear	name in the facility field	0	1
 INRA04818	not clear	land work	1	0
+INRA05019	not clear	land work	1	0
 INRA05854	not clear	land work	1	1
 INRA05916	not clear	land work	1	1
 INRA06010	not clear	land work	1	1
@@ -131,6 +136,8 @@ INRA07689	not clear	farm	1	1
 INRA07697	one home	home	1	1
 INRA07738	not clear	land work	1	1
 INRA07747	not clear	farm	1	1
+INRA07759	not clear	land work	1	1
+INRA07764	not clear	farm	1	0
 INRA07782	not clear	land work	1	1
 INRA07837	not clear	other small property	1	1
 INRA07839	not clear	farm	1	1
@@ -174,7 +181,9 @@ KS0097462	not clear	farm	1	1
 KS0097543	not clear	farm	1	1
 KS0098540	not clear	farm	1	1
 KS0099961	not clear	farm	1	1
+KS0100587	not clear	other small property	1	1
 KS0101052	not clear	farm	1	1
+KS0101206	not clear	farm	1	0
 KS0101354	not clear	farm	1	1
 KS0101559	not clear	farm	1	1
 KS0101648	not clear	farm	1	1
@@ -215,6 +224,7 @@ MO0121622	not clear	other small property	1	1
 MO0122319	not clear	other small property	1	1
 MO0124494	not clear	land work	1	1
 MO0124583	not clear	land work	1	1
+MO0125113	not clear	other small property	1	1
 MO0125261	not clear	name in the facility field	0	1
 MO0128180	one home	home	1	1
 MO0129097	not clear	land work	1	1
@@ -233,6 +243,7 @@ NE0136603	not clear	farm	1	1
 NE0139700	one home	home	1	1
 NV0022781	one home	home	1	1
 NY0029947	not clear	land work	1	1
+NY0091057	not clear	other small property	1	0
 NY0100897	one home	home	1	1
 NY0124451	one home	home	1	1
 NY0159620	one home	home	1	1
@@ -448,6 +459,7 @@ PA0232319	one home	home	1	1
 PA0232360	one home	home	1	1
 PA0232378	one home	home	1	1
 PA0232475	not clear	farm	1	1
+PA0232661	not clear	name in the facility field	0	1
 PA0232670	one home	home	1	1
 PA0232696	not clear	farm	1	1
 PA0232718	one home	home	1	1
@@ -485,6 +497,7 @@ PA0233498	one home	home	0	1
 PA0233501	one home	home	1	1
 PA0233510	one home	home	1	1
 PA0233528	one home	home	1	1
+PA0233544	not clear	farm	1	0
 PA0233579	not clear	farm	1	1
 PA0233641	one home	home	1	1
 PA0233668	one home	home	1	1
@@ -609,6 +622,7 @@ PA0248053	one home	home	1	1
 PA0248118	one home	home	1	1
 PA0248223	one home	home	1	1
 PA0248452	one home	home	1	1
+PA0248478	not clear	other small property	1	0
 PA0248568	one home	home	1	1
 PA0252727	one home	home	1	1
 PA0252778	one home	home	1	1
@@ -1502,6 +1516,7 @@ PAD050010	not clear	farm	1	1
 PAD050020	not clear	farm	1	1
 PAD050023	not clear	farm	1	1
 PAD050025	not clear	farm	1	1
+PAD060030	not clear	other small property	1	0
 PAD060074	one home	home	1	1
 PAD060077	not clear	name in the facility field	0	1
 PAD060118	one home	home	1	1
@@ -1512,12 +1527,14 @@ PAD060149	not clear	other small property	1	1
 PAD060152	one home	home	1	1
 PAD090015	not clear	land work	1	1
 PAD090026	not clear	land work	1	1
+PAD090028	not clear	other small property	1	1
 PAD090041	not clear	land work	1	1
 PAD090043	not clear	land work	1	1
 PAD090056	not clear	land work	1	1
 PAD090073	not clear	land work	1	1
 PAD090079	one home	home	1	1
 PAD090081	one home	home	1	1
+PAD090083	not clear	land work	1	0
 PAD090099	not clear	land work	1	1
 PAD090102	one home	home	1	1
 PAD090106	one home	home	1	1
@@ -1528,6 +1545,7 @@ PAD090125	one home	home	1	1
 PAD120005	one home	home	1	1
 PAD130033	not clear	other small property	1	0
 PAD140009	not clear	land work	1	1
+PAD140017	not clear	name in the facility field	0	1
 PAD140018	not clear	land work	1	1
 PAD140035	not clear	land work	1	1
 PAD140091	not clear	other small property	1	1
@@ -1535,6 +1553,7 @@ PAD140095	one home	home	1	1
 PAD140104	not clear	farm	1	1
 PAD140116	not clear	farm	1	1
 PAD140144	one home	home	1	1
+PAD150009	not clear	other small property	1	1
 PAD150013	not clear	other small property	1	1
 PAD150053	not clear	land work	1	1
 PAD150081	not clear	name in the facility field	0	1
@@ -1544,8 +1563,10 @@ PAD150204	one home	home	1	1
 PAD150218	one home	home	1	1
 PAD150225	one home	home	1	1
 PAD150226	one home	home	1	1
+PAD150236	not clear	other small property	1	0
 PAD150244	one home	home	1	1
 PAD150247	not clear	other small property	1	1
+PAD150264	not clear	name in the facility field	0	1
 PAD150277	one home	home	1	1
 PAD150289	one home	home	1	1
 PAD150294	one home	home	1	1
@@ -1573,8 +1594,10 @@ PAD150411	not clear	other small property	1	1
 PAD150413	not clear	farm	1	1
 PAD150417	one home	home	1	1
 PAD150420	not clear	other small property	1	1
+PAD150421	not clear	land work	1	1
 PAD170005	not clear	farm	1	1
 PAD180012	not clear	other small property	1	1
+PAD180030	not clear	other small property	1	1
 PAD180037	not clear	farm	1	1
 PAD180039	one home	home	1	1
 PAD190006	not clear	farm	1	1
@@ -1584,6 +1607,7 @@ PAD210024	not clear	farm	1	1
 PAD210057	not clear	farm	1	1
 PAD210061	one home	home	1	1
 PAD210062	not clear	farm	1	1
+PAD210068	not clear	farm	1	1
 PAD210117	not clear	farm	1	1
 PAD210119	not clear	farm	1	1
 PAD210122	one home	home	1	1
@@ -1598,12 +1622,15 @@ PAD310009	not clear	farm	1	1
 PAD310014	not clear	farm	1	1
 PAD310021	not clear	farm	1	1
 PAD340005	one home	home	1	1
+PAD350023	not clear	other small property	1	1
 PAD360006	one home	home	1	1
+PAD360008	not clear	farm	1	0
 PAD360014	one home	home	1	1
 PAD360029	not clear	farm	1	1
 PAD360035	not clear	farm	1	1
 PAD360039	not clear	farm	1	1
 PAD360050	not clear	farm	1	1
+PAD360054	not clear	land work	1	1
 PAD360060	not clear	farm	1	1
 PAD360068	not clear	other small property	1	1
 PAD360074	not clear	farm	1	1
@@ -1647,20 +1674,24 @@ PAD390076	one home	home	1	1
 PAD390240	one home	home	1	1
 PAD390272	one home	home	1	1
 PAD390281	not clear	land work	1	0
+PAD390290	not clear	other small property	1	0
 PAD390304	one home	home	1	1
 PAD390315	one home	home	1	1
+PAD390326	not clear	land work	1	1
 PAD390329	one home	home	1	1
 PAD390330	not clear	name in the facility field	0	1
 PAD390338	one home	home	1	1
 PAD390342	one home	home	1	1
 PAD390354	one home	home	1	1
 PAD390378	one home	home	1	1
+PAD400001	not clear	farm	1	0
 PAD400054	one home	home	1	1
 PAD400058	one home	home	1	1
 PAD400081	one home	home	1	1
 PAD410023	one home	home	1	1
 PAD410035	not clear	farm	1	1
 PAD440029	not clear	other small property	1	1
+PAD450026	not clear	other small property	1	0
 PAD450030	not clear	land work	1	1
 PAD450065	one home	home	1	1
 PAD450075	one home	home	1	1
@@ -1735,10 +1766,13 @@ PAD670132	one home	home	1	1
 PAD670135	not clear	land work	1	1
 PAD670137	one home	home	1	1
 PAD670141	one home	home	1	1
+SC0046892	not clear	other small property	1	0
+SC0049374	not clear	other small property	1	0
 TN0070713	not clear	name in the facility field	0	1
 TN0070733	not clear	land work	1	1
 TN0070740	not clear	name in the facility field	0	1
 TN0070771	not clear	name in the facility field	0	1
+TN0074888	not clear	farm	1	1
 TN0074934	not clear	farm	1	1
 TN0074942	not clear	farm	1	1
 TN0079375	not clear	name in the facility field	0	1
@@ -1778,6 +1812,7 @@ VI0080098	not clear	name in the facility field	0	1
 VI0080128	not clear	other small property	1	1
 VTS002111	not clear	name in the facility field	0	1
 VTS004724	not clear	farm	1	1
+VTS006778	not clear	other small property	1	0
 VTS007625	not clear	land work	1	1
 WI0062898	not clear	farm	1	1
 WI0065528	not clear	farm	1	1
@@ -1791,3 +1826,4 @@ WY0096636	not clear	farm	1	1
 WY0097020	not clear	other small property	1	0
 WY0097025	one home	home	1	1
 WYTW10030	not clear	name in the facility field	0	1
+WYTW10046	not clear	name in the facility field	0	1

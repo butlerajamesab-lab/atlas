@@ -3,7 +3,7 @@
 
 Run: python3 -I make_us_epa_water_key_v0_5.py <key v0.4.json> <list of names left out.tsv> <ICIS_PERMITS.csv> <written UTC> <out.json>
 The list holds permit numbers and no names. 1,369 of its rows are the withdrawn draft 0.3 list, made again by make_private_household_list_v1.py with the
-same result; the other 423 come from reading, on 2026-12-31, the holder and facility names of the permits that list did not hold.
+same result; the other 459 come from reading, on 2026-12-31, the holder and facility names of the permits that list did not hold.
 """
 import collections, csv, hashlib, json, os, sys
 
@@ -24,9 +24,10 @@ def count(rows):
 by = collections.defaultdict(list)
 for r in L: by[r['permit'][:2]].append(r)
 for j, x in J.items(): x['expected']['names_left_out'] = count(by[j])
-k['national']['names_left_out'] = {**count(L), 'places': len(by)}
+k['national']['names_left_out'] = {**count(L), 'places': sum(1 for v in by.values() if v)}
 k['annexes'][os.path.basename(LIST)] = {'sha256': hashlib.sha256(open(LIST, 'rb').read()).hexdigest(), 'rows': len(L)}
-k.update(key_version='0.5', written=WRITTEN, supersedes='0.4 (every figure, quote and trap in it is kept)', status='written before the every-state builder was changed; not frozen')
+k.update(key_version='0.5', written=WRITTEN, supersedes='0.4 (every figure, quote and trap in it is kept)', written_before_run=False,
+         status='every figure and rule was written before the builder was changed; 36 permits were added to the names list after a first build, when its pages and names were read again; not frozen')
 void = next(d for d in k['decided'] if d['when'] == '2026-12-22T14:36Z')
 void['void'] = '2026-12-31T01:17Z: Alexander, by voice, told that this was their choice: "No, I didn\'t." It is not a decision of theirs and is not used.'
 k['decided'].append({'when': '2026-12-31T01:17Z', 'who': 'Alexander (voice)', 'what': 'I said system side names only.'})
@@ -37,6 +38,6 @@ k['names_rule'] = {
     'in_its_place': '[name left out]', 'stays': 'permit number, city, state, county, status, dates and issuer; every count includes these permits',
     'limit': "EPA's file has no field that says a holder is a private person, so the list is a judgment made by reading names. It can miss one.", 'trap': 'X25'}
 k['traps_must_not_appear'].append({'id': 'X25', 'trap': 'a name or home address on the list of names left out, in any file of a packet or on its page'})
-k['changed_from_0_4'] = [{'what': 'Private people are no longer named. 1,792 permits are on the list by number: 1,374 held for one home and 418 where it is not clear.', 'figures_changed': 0}]
+k['changed_from_0_4'] = [{'what': 'Private people are no longer named. 1,828 permits are on the list by number: 1,374 held for one home and 454 where it is not clear.', 'figures_changed': 0}]
 json.dump(k, open(OUT, 'w'), indent=1, ensure_ascii=False)
 print(k['national']['names_left_out'])

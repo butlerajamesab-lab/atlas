@@ -65,13 +65,15 @@ What differs from Washington:
 ## Version 0.5 (December 31, 2026): private people are not named
 
 Alexander, by voice, 2026-12-31 01:17 UTC: "I said system side names only." The decision card of 2026-12-22 14:36 UTC, quoted in version 0.4, was not their choice and is marked void in the key.
-No figure changed. The key adds a list of 1,792 permits, by number and without names, where the holder's name, the facility name or both are left out.
+No figure changed. The key adds a list of 1,828 permits, by number and without names, where the holder's name, the facility name or both are left out.
 
 | File | What it is |
 |---|---|
 | US_EPA_WATER_KEY_v0.5.json | version 0.4 plus the names rule, a count for each place, and trap X25 |
-| US_EPA_WATER_annex_names_left_out_v0.5.tsv | 1,374 permits held for one home; 418 where EPA's file does not show which side the name is on, in four kinds |
+| US_EPA_WATER_annex_names_left_out_v0.5.tsv | 1,374 permits held for one home; 454 where EPA's file does not show which side the name is on, in four kinds |
 | make_private_household_list_v1.py | makes 1,369 of the 1,374; the other rows were added by reading, by permit number |
 | make_us_epa_water_key_v0_5.py | writes the key |
+
+The first list had 1,792 permits. 36 were added the same day, after the first build: 2 on a recount and 34 when the names still standing were read again.
 
 A judgment made by reading names can miss one. Mines, quarries, mobile home parks, shops and other clear businesses stay named even when one person runs them.

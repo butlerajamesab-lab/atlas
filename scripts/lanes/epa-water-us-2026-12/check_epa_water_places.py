@@ -13,7 +13,8 @@ Exit 0 only when every item passes at every place. Needs poppler (pdftotext).
 import collections, csv, datetime, hashlib, html, io, json, multiprocessing, os, re, subprocess, sys
 
 csv.field_size_limit(1 << 30)
-KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.4.json', '2026-12-20'
+KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.5.json', '2026-12-20'
+LEFT, NAME_OUT = 'US_EPA_WATER_annex_names_left_out_v0.5.tsv', '[name left out]'                  # key v0.5, X25
 sha_file = lambda p: hashlib.file_digest(open(p, 'rb'), 'sha256').hexdigest()
 tsv = lambda p: list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
 iso = lambda s: f'{s[6:]}-{s[:2]}-{s[3:5]}' if s else ''
@@ -176,6 +177,21 @@ visible = lambda t: flat(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<sty
 squash = lambda s: re.sub(r'[\s"|]+', '', s)      # all characters except spacing, quotation marks and table bars
 
 
+words_of = lambda s: re.findall(r'[^\W_]+', s.upper())
+
+
+def runs_of_words(text, look):
+    """Which of these runs of words stand in the text, whatever spacing or punctuation is between the words."""
+    by, w, out = collections.defaultdict(list), words_of(text), set()
+    for x in look:
+        by[x[:2]].append(x)
+    for i, two in enumerate(zip(w, w[1:])):
+        for x in by.get(two, ()):
+            if tuple(w[i:i + len(x)]) == x:
+                out.add(x)
+    return out
+
+
 class Place:
     def __init__(self, pl, S, bdir, pages, replay):
         self.pl, self.S, self.rows = pl, S, []
@@ -190,7 +206,7 @@ class Place:
 
     def run(self):
         try:
-            self.load(); self.seal(); self.totals(); self.records(); self.findings(); self.must_say(); self.printed(); self.prose(); self.page()
+            self.load(); self.seal(); self.totals(); self.records(); self.findings(); self.must_say(); self.printed(); self.names(); self.prose(); self.page()
         except Exception as e:                                          # a stop is a failure with its own name, never a silent pass
             self.put('the checker finished', False, f'{type(e).__name__}: {e}')
         else:
@@ -611,6 +627,26 @@ class Place:
                 bad.append(c)
         self.put("F09: EPA's own summary of every order is printed whole", not bad, bad[:3])
 
+    def names(self):
+        """Key v0.5, X25: no private person's name and no home address on the list, in any file of the packet or on its page."""
+        S = self.S; H = {p: r for p, r in S['left'].items() if p in self.per}
+        held = {(r['fields'].get('EXTERNAL_PERMIT_NMBR') or r['fields'].get('NPDES_ID'), c) for r in self.R for c in ('PERMIT_NAME', 'FACILITY_NAME') if r['fields'].get(c) == NAME_OUT}
+        self.same('names: the marker stands at the permits and in the columns the list gives, and nowhere else', sorted(held), sorted((p, c) for p, r in H.items() for c, x in (('PERMIT_NAME', 'holder_name_left_out'), ('FACILITY_NAME', 'facility_name_left_out')) if r[x] == '1'))
+        files = [os.path.join(d, f) for d, _, fs in os.walk(self.B) for f in fs] + ([self.pages] if self.pages else [])
+        named = '\n'.join(x for p, r in self.per.items() for x in (r['PERMIT_NAME'], S['facilities'][p]['FACILITY_NAME']))                # names EPA also gives a permit that stays named
+        look = {tuple(words_of(x)) for p in H for x in S['left_out'][p]}
+        self.shared_names = runs_of_words(named, {x for x in look if len(x) > 1})
+        look = {x for x in look if len(x) > 1} - self.shared_names
+        there = set().union(*(runs_of_words(html.unescape(open(f, encoding='utf-8').read()), look) for f in files))
+        found = sorted(p for p in H if any(tuple(words_of(x)) in there for x in S['left_out'][p]))
+        self.put('names: none of the names left out is in any file of the packet or on its page (X25)', not found, found[:5])
+        one, unc = (sum(r['group'] == g for r in H.values()) for g in ('one home', 'not clear'))
+        want = [] if not H else [f"At {n(len(H))} of the permits in this packet a name is left out, because only the system side is named here: agencies, companies, facilities and the people who run them. "
+                + (('It is' if len(H) == 1 else 'They are') + ' held for one home.' if not unc else (f"{n(one)} {'is' if one == 1 else 'are'} held for one home. " if one else '')
+                   + f"At {n(unc) if len(H) > 1 else 'it'} EPA's file does not show whether the name is a private person's or a business's, so it is left out until that is known.")]
+        self.same('names: report 01 says how many permits this touches, and why', re.findall(r"(?m)^- (At [\d,]+ of the permits in this packet a name is left out, .*?) The words \[name left out\] stand in its place", self.rep['01-record.md']), want)
+        self.same('names: the list is a source of the packet, by its sha256', S['left_sha'] in {d['doc_id'] for d in self.docs}, bool(H))
+
     def prose(self):
         """The sentences between the tables: no trap, no number the key does not give, every line cited."""
         X = self.X
@@ -683,9 +719,16 @@ def shared(facts_path, kd, pin):
         if sha_file(os.path.join(kd, x)) != a['sha256']:
             raise SystemExit('annex is not the one the key names: ' + x)
     S['runs'], S['orders'], S['vios'] = annexes(kd); S['newer'] = newer(kd)
+    S['left'] = {r['permit']: r for r in tsv(os.path.join(kd, LEFT))}; S['left_sha'] = sha_file(os.path.join(kd, LEFT))
     g = lambda x: F[x + '.csv']['rows']
     S.update(permits=g('ICIS_PERMITS'), facilities=g('ICIS_FACILITIES'), systems=g('SDWA_PUB_WATER_SYSTEMS'), geo=g('SDWA_GEOGRAPHIC_AREAS'), violations=g('SDWA_VIOLATIONS_ENFORCEMENT'), pn=g('SDWA_PN_VIOLATION_ASSOC'), registry=g('SDWA_SYSTEM_SEARCH'), visits=g('NPDES_INSPECTIONS'), actions=g('NPDES_FORMAL_ENFORCEMENT_ACTIONS'), surveys=g('SDWA_SITE_VISITS'),
              cases={r['CASE_NUMBER']: r for r in g('CASE_ENFORCEMENTS')}, at={(r['REGISTRY_ID'], r['ACTIVITY_ID']) for r in g('CASE_FACILITIES')})
+    # EPA's own names at the listed permits are kept aside to look for, and the marker takes their place in what every record and row must say
+    S['left_out'] = {}
+    for p, h in S['left'].items():
+        for rows, col, flag in ((S['permits'], 'PERMIT_NAME', 'holder_name_left_out'), (S['facilities'], 'FACILITY_NAME', 'facility_name_left_out')):
+            if h[flag] == '1':
+                S['left_out'].setdefault(p, []).append(flat(rows[p][col])); rows[p][col] = NAME_OUT
     S['kinds'], S['final'], S['words'] = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(dict)
     for r in g('CASE_ENFORCEMENT_TYPE'): S['kinds'][r['ACTIVITY_ID']].add(r['ENF_TYPE_DESC'])
     for r in g('CASE_MILESTONES'): S['final'][r['ACTIVITY_ID']].update({iso(r['ACTUAL_DATE'])} - {''})

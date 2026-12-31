@@ -16,6 +16,9 @@ C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 PER, FAC, SYS, GEO, VIO, ORD = ('epa_icis_npdes_individual_permit', 'epa_icis_npdes_permit_facility', 'epa_sdwis_public_water_system', 'epa_sdwis_areas_served', 'epa_sdwis_health_based_violation_open_status', 'epa_federal_drinking_water_order')
 R1, R2, R3, SYN = 'report/01-record.md', 'report/02-findings.md', 'report/03-gaps-and-conflicts.md', 'report/00-synopsis.md'
 
+KEY = json.load(open(os.path.join(KD, C.KEYFILE), encoding='utf-8'))
+LEFT = lambda pl: KEY['jurisdictions'][pl]['expected']['names_left_out']['permits']
+
 
 class Copy:
     def __init__(self, i, pl):
@@ -97,6 +100,25 @@ t('a percentage made a headline where the counts are far apart', 'PA', 'trap U05
 t("EPA's 2025 figure dated 2026", 'PA', 'records: EPA\'s report lines', lambda c: c.js('data/records.json', lambda v: next(r for r in v if r['stream'] == 'epa_npdes_backlog_report_fy2025')['fields'].update(Universe='9')))
 for words, x in (('These permits are illegal.', 'traps'), ('The backlog has risen since 2025.', 'traps'), ('These violations were ignored.', 'traps'), ('The Archived violations were resolved.', 'traps'), ('Each order covers the listed violations.', 'traps'), ('Residents were exposed.', 'traps'), ('Illegal discharges followed.', 'traps'), ('This is the worst record of any state.', 'traps')):
     t(f'a sentence added: {words}', 'NM', 'traps: none of the words', lambda c, w=words: c.say(w))
+def put_back(c, stream, col):
+    """EPA's own name written back at the first permit where it was left out."""
+    def fn(f):
+        p = f.get('EXTERNAL_PERMIT_NMBR') or f['NPDES_ID']
+        f[col] = S['left_out'][p][0 if col == 'PERMIT_NAME' else -1]
+    c.rec(stream, fn, lambda f: f[col] == C.NAME_OUT and len(C.words_of(S['left_out'][f.get('EXTERNAL_PERMIT_NMBR') or f['NPDES_ID']][0 if col == 'PERMIT_NAME' else -1])) > 1)
+
+
+a_name = lambda c: next(x for p, v in sorted(S['left_out'].items()) if p[:2] == c.pl for x in v if len(C.words_of(x)) > 1)
+t("a name left out put back in a record", 'NY', 'names: none of the names', lambda c: put_back(c, PER, 'PERMIT_NAME'))
+t("a name left out put back in a record, seen against EPA's row", 'NY', 'records: each permit record', lambda c: put_back(c, PER, 'PERMIT_NAME'))
+t("a facility name left out put back in a record", 'NY', 'names: none of the names', lambda c: put_back(c, FAC, 'FACILITY_NAME'))
+t("a name left out put back in a page row", 'NY', 'F02: every permit is on its page', lambda c: c.text(R2, r'^(\| NY\w{7} \| )\[name left out\]', lambda m: m.group(1) + a_name(c)))
+t("a name left out in the entity list only", 'NY', 'names: none of the names', lambda c: c.js('data/entities.json', lambda v: next(e for e in v if e['name_as_listed'] == C.NAME_OUT).update(name_as_listed=a_name(c))))
+t("a name left out on the readable page only", 'NY', 'names: none of the names', lambda c: c.text('', r'</body>', lambda m: f'<p>{a_name(c)}</p></body>', True), 'page')
+t('a company turned into a name left out', 'NY', 'names: the marker stands', lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=C.NAME_OUT), lambda f: f['PERMIT_NAME'] != C.NAME_OUT))
+t('the sentence on names left out dropped', 'NY', 'names: report 01 says how many', lambda c: c.text(R1, f'^- At {LEFT("NY"):,} of the permits in this packet a name is left out.*\n', ''))
+t('the sentence on names left out with a wrong number', 'PA', 'names: report 01 says how many', lambda c: c.text(R1, f'^- At {LEFT("PA"):,} of the permits', '- At 1,440 of the permits'))
+t('a wrong count of names left out in the total', 'PA', 'totals: names_left_out', total('names_left_out', lambda v: v.update(permits=v['permits'] - 1)))
 t('a line without its citation', 'NM', 'reports: every line carries', lambda c: c.text(R3, r'^(- .*?) \[G:[0-9a-f]+\]$', r'\1'))
 t('the wrong EPA source file named', 'NM', "sources: every cut names", lambda c: c.js('manifest.json', lambda m: next(iter(m['extract']['files'].values())).update(from_sha256='0' * 64)))
 t('a sealed file changed and not sealed again', 'NM', 'seal: every file is listed', lambda c: c.text(R3, r'^## What', '## What now'), 'unsealed')

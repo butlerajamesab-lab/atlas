@@ -1,9 +1,9 @@
 {
  "key_id": "US_EPA_WATER_KEY",
  "key_version": "0.5",
- "written": "2026-12-31T01:30Z",
- "written_before_run": true,
- "status": "written before the every-state builder was changed; not frozen",
+ "written": "2026-12-31T01:41Z",
+ "written_before_run": false,
+ "status": "every figure and rule was written before the builder was changed; 36 permits were added to the names list after a first build, when its pages and names were read again; not frozen",
  "decided": [
   {
    "when": "2026-12-21T10:06Z",
@@ -1086,14 +1086,14 @@
    }
   },
   "names_left_out": {
-   "permits": 1792,
+   "permits": 1828,
    "held_for_one_home": 1374,
-   "not_clear": 418,
-   "holder_name_left_out": 1735,
-   "facility_name_left_out": 1769,
-   "marked_continued": 131,
-   "marked_expired": 254,
-   "places": 57
+   "not_clear": 454,
+   "holder_name_left_out": 1767,
+   "facility_name_left_out": 1787,
+   "marked_continued": 135,
+   "marked_expired": 263,
+   "places": 27
   }
  },
  "jurisdictions": {
@@ -2092,10 +2092,10 @@
      "visits_without_a_usable_date": 0
     },
     "names_left_out": {
-     "permits": 7,
+     "permits": 8,
      "held_for_one_home": 0,
-     "not_clear": 7,
-     "holder_name_left_out": 0,
+     "not_clear": 8,
+     "holder_name_left_out": 1,
      "facility_name_left_out": 7,
      "marked_continued": 0,
      "marked_expired": 0
@@ -8694,8 +8694,8 @@
      "held_for_one_home": 1,
      "not_clear": 64,
      "holder_name_left_out": 65,
-     "facility_name_left_out": 65,
-     "marked_continued": 0,
+     "facility_name_left_out": 64,
+     "marked_continued": 1,
      "marked_expired": 0
     }
    },
@@ -10276,12 +10276,12 @@
      "visits_without_a_usable_date": 1
     },
     "names_left_out": {
-     "permits": 68,
+     "permits": 74,
      "held_for_one_home": 8,
-     "not_clear": 60,
-     "holder_name_left_out": 64,
-     "facility_name_left_out": 62,
-     "marked_continued": 48,
+     "not_clear": 66,
+     "holder_name_left_out": 70,
+     "facility_name_left_out": 66,
+     "marked_continued": 50,
      "marked_expired": 4
     }
    },
@@ -10802,13 +10802,13 @@
      "visits_without_a_usable_date": 2
     },
     "names_left_out": {
-     "permits": 20,
+     "permits": 22,
      "held_for_one_home": 0,
-     "not_clear": 20,
-     "holder_name_left_out": 20,
-     "facility_name_left_out": 20,
+     "not_clear": 22,
+     "holder_name_left_out": 22,
+     "facility_name_left_out": 21,
      "marked_continued": 1,
-     "marked_expired": 3
+     "marked_expired": 5
     }
    },
    "epa_known_data_problems": {
@@ -14893,13 +14893,13 @@
      "visits_without_a_usable_date": 2
     },
     "names_left_out": {
-     "permits": 22,
+     "permits": 23,
      "held_for_one_home": 6,
-     "not_clear": 16,
-     "holder_name_left_out": 20,
-     "facility_name_left_out": 22,
+     "not_clear": 17,
+     "holder_name_left_out": 21,
+     "facility_name_left_out": 23,
      "marked_continued": 3,
-     "marked_expired": 3
+     "marked_expired": 4
     }
    },
    "epa_known_data_problems": {
@@ -21060,10 +21060,10 @@
      "visits_without_a_usable_date": 6
     },
     "names_left_out": {
-     "permits": 54,
+     "permits": 55,
      "held_for_one_home": 48,
-     "not_clear": 6,
-     "holder_name_left_out": 53,
+     "not_clear": 7,
+     "holder_name_left_out": 54,
      "facility_name_left_out": 53,
      "marked_continued": 0,
      "marked_expired": 3
@@ -23233,13 +23233,13 @@
      "visits_without_a_usable_date": 44
     },
     "names_left_out": {
-     "permits": 1444,
+     "permits": 1464,
      "held_for_one_home": 1279,
-     "not_clear": 165,
-     "holder_name_left_out": 1412,
-     "facility_name_left_out": 1436,
-     "marked_continued": 67,
-     "marked_expired": 219
+     "not_clear": 185,
+     "holder_name_left_out": 1429,
+     "facility_name_left_out": 1447,
+     "marked_continued": 68,
+     "marked_expired": 225
     }
    },
    "epa_known_data_problems": {
@@ -24672,10 +24672,10 @@
      "visits_without_a_usable_date": 0
     },
     "names_left_out": {
-     "permits": 0,
+     "permits": 2,
      "held_for_one_home": 0,
-     "not_clear": 0,
-     "holder_name_left_out": 0,
+     "not_clear": 2,
+     "holder_name_left_out": 2,
      "facility_name_left_out": 0,
      "marked_continued": 0,
      "marked_expired": 0
@@ -25690,11 +25690,11 @@
      "visits_without_a_usable_date": 0
     },
     "names_left_out": {
-     "permits": 8,
+     "permits": 9,
      "held_for_one_home": 0,
-     "not_clear": 8,
-     "holder_name_left_out": 4,
-     "facility_name_left_out": 8,
+     "not_clear": 9,
+     "holder_name_left_out": 5,
+     "facility_name_left_out": 9,
      "marked_continued": 0,
      "marked_expired": 1
     }
@@ -28221,10 +28221,10 @@
      "visits_without_a_usable_date": 0
     },
     "names_left_out": {
-     "permits": 3,
+     "permits": 4,
      "held_for_one_home": 0,
-     "not_clear": 3,
-     "holder_name_left_out": 2,
+     "not_clear": 4,
+     "holder_name_left_out": 3,
      "facility_name_left_out": 3,
      "marked_continued": 0,
      "marked_expired": 2
@@ -30371,11 +30371,11 @@
      "visits_without_a_usable_date": 0
     },
     "names_left_out": {
-     "permits": 6,
+     "permits": 7,
      "held_for_one_home": 1,
-     "not_clear": 5,
+     "not_clear": 6,
      "holder_name_left_out": 4,
-     "facility_name_left_out": 5,
+     "facility_name_left_out": 6,
      "marked_continued": 0,
      "marked_expired": 2
     }
@@ -30421,8 +30421,8 @@
    "rows": 4221
   },
   "US_EPA_WATER_annex_names_left_out_v0.5.tsv": {
-   "sha256": "eb99047039771a6b7513a9fa5601d6bb086e6dc795f2d1dc507baaf76bc27fcf",
-   "rows": 1792
+   "sha256": "80f3d6d57a7ad1d17a4e85202cfbdb0220a491be8d14557977c7f7a5780baee6",
+   "rows": 1828
   }
  },
  "checks_against_epa_report": {
@@ -30923,7 +30923,7 @@
  },
  "changed_from_0_4": [
   {
-   "what": "Private people are no longer named. 1,792 permits are on the list by number: 1,374 held for one home and 418 where it is not clear.",
+   "what": "Private people are no longer named. 1,828 permits are on the list by number: 1,374 held for one home and 454 where it is not clear.",
    "figures_changed": 0
   }
  ]
