@@ -24,9 +24,9 @@ H = 'Hrs_RNDON Hrs_RNadmin Hrs_RN Hrs_LPNadmin Hrs_LPN Hrs_CNA Hrs_NAtrn Hrs_Med
 def staffing(path):
     low, S = [], defaultdict(lambda: [0, 0, 0, 0]); wk = {}
     for x in rd(path, 'cp1252'):
-        x = {k.upper(): v for k, v in x.items()}; n = float(x['MDSCENSUS'] or 0)
+        x = {k.upper().replace('_', '').replace('RNDONADMIN', 'RNDON'): v for k, v in x.items()}; n = float(x['MDSCENSUS'] or 0)
         if n <= 0: continue
-        h = [round(float(x[k.upper()] or 0) * 100) for k in H]; d = x['WORKDATE']
+        h = [round(float(x[k.upper().replace('_', '')] or 0) * 100) for k in H]; d = x['WORKDATE']
         if d not in wk: wk[d] = dt.date(int(d[:4]), int(d[4:6]), int(d[6:])).weekday() > 4
         if sum(h[:3]) < 800: low.append((x['PROVNUM'], d, sum(h[:3]), wk[d]))
         s = S[x['PROVNUM']]; w = 0 if wk[d] else 2; s[w] += sum(h); s[w + 1] += n

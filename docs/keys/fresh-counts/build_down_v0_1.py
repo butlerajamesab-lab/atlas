@@ -43,12 +43,12 @@ g = lambda k: f"read_parquet('{PQ}/{k}_*.parquet')"
 Y = {}
 if os.path.isdir(PQ):
     q.sql(f"create table last_list as select ccn, date, left(std,1) k, max(snap) snap from {g('cit')} group by all")
-    q.sql(f"create table hc as select distinct c.ccn, left(c.date,10) d, left(c.std,1) k, ltrim(c.tag,'0') tag, c.sev, c.snap, c.file, min(c.row) r from {g('cit')} c join last_list l on c.ccn=l.ccn and c.date=l.date and left(c.std,1)=l.k and c.snap=l.snap group by all")
+    q.sql(f"create table hc as select distinct c.ccn, left(c.date,10) d, left(c.std,1) k, ltrim(c.tag,'0') tag, c.sev, c.snap, c.snap||'/'||c.file file, min(c.row) r from {g('cit')} c join last_list l on c.ccn=l.ccn and c.date=l.date and left(c.std,1)=l.k and c.snap=l.snap group by all")
     q.sql(f"create table who as select ccn, arg_max(name,snap) \"name\", arg_max(state,snap) state from (select ccn,name,state,snap from {g('prov')} union all select ccn,name,state,snap from {g('cit')} union all select ccn,name,state,snap from {g('sum')}) group by 1")
-    q.sql(f"create table sd as select ccn, left(date,10)::date d, max(snap) snap, arg_max(file,snap) file, arg_max(row,snap) r from {g('sum')} where date<>'' group by 1,2")
+    q.sql(f"create table sd as select ccn, left(date,10)::date d, max(snap) snap, arg_max(snap||'/'||file,snap) file, arg_max(row,snap) r from {g('sum')} where date<>'' group by 1,2")
     q.sql("create table gap as select *, lag(d) over (partition by ccn order by d) p from sd")
     q.sql(f"create table pl as select ccn,date,max(snap) snap from {g('pen')} where type='Fine' group by all")
-    q.sql(f"create table fn as select p.ccn, left(p.date,10) d, try_cast(p.amt as double) amt, p.snap, p.file, p.row r from {g('pen')} p join pl l on p.ccn=l.ccn and p.date=l.date and p.snap=l.snap where p.type='Fine'")
+    q.sql(f"create table fn as select p.ccn, left(p.date,10) d, try_cast(p.amt as double) amt, p.snap, p.snap||'/'||p.file file, p.row r from {g('pen')} p join pl l on p.ccn=l.ccn and p.date=l.date and p.snap=l.snap where p.type='Fine'")
     YS = {'Y002': "select ccn, d, d ev, 'Cited at level '||string_agg(distinct sev, ', ' order by sev)||' on '||d why, file, min(r) r from hc where sev between 'G' and 'L' group by ccn,d,file",
           'Y013': "select ccn, d, d ev, 'Cited for immediate jeopardy, level '||string_agg(distinct sev, ', ' order by sev)||', on '||d why, file, min(r) r from hc where sev between 'J' and 'L' group by ccn,d,file",
           'Y000': "select ccn, d, d ev, 'Cited under F600 and F609 on '||d why, max(file) file, arg_max(r,file) r from hc where tag in ('600','609') group by ccn,d having count(distinct tag)=2",
