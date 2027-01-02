@@ -1,60 +1,108 @@
 {
- "key": "US_EPA_WATER_KEY_v0.5.json",
+ "key": "US_EPA_WATER_KEY_v0.6.json",
  "run": "2027-01-02",
  "note": "A full rebuild from EPA's own files, downloaded again on 2027-01-02. All 18 national files match the pinned sha256. Seven web pages did not give back the pinned bytes that day (EPA's two download summaries, permit status reports, known data problems, program authority and drinking water FAQ pages, and Washington's WAC 173-220-180), so this run used that day's copies, with their sha256 put in a scratch copy of the scripts only. The pins in this repository are unchanged. The seals of this run are therefore not the seals of the packets to be filed, and none is recorded here. Build the packets to be filed with the saved pages.",
  "places": {
   "places": 57,
-  "items": 11092,
-  "passed": 11092
+  "items": 11434,
+  "passed": 11434
  },
  "roll_up": {
   "items": 126,
   "passed": 126
  },
  "altered_copies_places": {
-  "tests": 116,
-  "caught": 116
+  "tests": 124,
+  "caught": 124
  },
  "altered_copies_roll_up": {
   "tests": 72,
   "caught": 72
  },
  "two_builds": "byte-identical, places and roll-up",
- "shared_bundle_check": "run on PA, MO and WA (every-state form): all pass except item 9, which needs the blocked-name list another lane holds",
+ "shared_bundle_check": "run on NC, MT and the Washington packet: all pass except item 9, which needs the blocked-name list another lane holds",
  "names_check": {
-  "how": "separate code that shares nothing with the checker: every name on the list, read from EPA's files, looked for in every packet, page, the roll-up and Washington's own packet, ignoring case and punctuation; permit numbers only are printed",
-  "permits_on_the_list": 1831,
-  "names_looked_for": 3482,
-  "files_read": 1238,
-  "strings_also_found_elsewhere": 13,
-  "what_the_13_are": {
-   "two one-word facility names that are ordinary words": [
-    "PA0269131",
-    "WY0097025"
-   ],
-   "the same name as a water system's own listed contact in another state": [
-    "INRA07360",
-    "MO0117978",
-    "PA0233064",
-    "PA0293997",
-    "PAD150226"
-   ],
-   "words that meet by chance, or a place or company name": [
-    "PAD210140",
-    "PAD090028",
-    "VTS002111"
-   ],
-   "the same name printed at a business's own permit, which the rule keeps": [
-    "TX0127949",
-    "INRA03276",
-    "INRA08893"
-   ]
+  "how": "separate code that shares nothing with the checker: every name at every number on the two lists, read from EPA's files, looked for in every packet, page, the roll-up and Washington's own packet, ignoring case and punctuation; permit numbers only are printed",
+  "permits_on_the_list": 2142,
+  "water_systems_on_the_list": 52,
+  "explorer_numbers_missing_from_the_lists": 0,
+  "names_looked_for": 4124,
+  "files_read": 1240,
+  "names_whose_words_still_appear": 49,
+  "what_the_49_are": {
+   "the full name EPA also gives a permit or water system that stays named: the same company or town, an unrelated place or person, or someone named there as a system contact": {
+    "names": 34,
+    "listed_numbers": [
+     "041210002",
+     "AL0060771",
+     "IA0079227",
+     "ID7190005",
+     "INRA07360",
+     "INRA07610",
+     "INRA07922",
+     "INRA07978",
+     "INRA08044",
+     "MI0060078",
+     "MO0116360",
+     "MO0117978",
+     "MO0123340",
+     "PA0101940",
+     "PA0103136",
+     "PA0233064",
+     "PA0269131",
+     "PA0293997",
+     "PA0609781",
+     "PAC700014",
+     "PAD090028",
+     "PAD130018",
+     "PAD150226",
+     "PAD210140",
+     "PAD480138",
+     "RI0022942",
+     "SC0032018",
+     "SC0035700",
+     "SC0045993",
+     "TX0097985",
+     "TX0130044",
+     "TX0140511",
+     "VAM082005",
+     "VTS002319",
+     "WA5318650",
+     "WY0024953"
+    ]
+   },
+   "the words stand inside a longer name that stays: a company, a public body, or a person named with the company or county they act for": {
+    "names": 15,
+    "listed_numbers": [
+     "INRA07560",
+     "INRA07970",
+     "INRA07972",
+     "INRA08044",
+     "INRA08374",
+     "INRA08893",
+     "LA0109452",
+     "NY0156370",
+     "PA0114596",
+     "TX0004961",
+     "TX0071145",
+     "TX0126373",
+     "VT0000051",
+     "VTS002111",
+     "WY0097025"
+    ]
+   }
   },
-  "found_and_added_this_day": [
-   "MO0128228",
-   "PA0284874",
-   "PAD060021"
-  ],
-  "still_open": "Prism's key private-names-withheld v0.1 (merged 2026-12-31, after this list was made) keeps back 287 permits and 52 water systems whose names these packets print. No decision has been made to match it here."
+  "still_open": "The Explorer lists only permits past their end date. Several hundred permits in force still print a bare personal name as the holder (estimated from a random sample of 70, not counted). They are on neither list. 24 numbers on the list carry a name that reads as a town, an agency or a company; the key README gives them."
+ },
+ "washington_own_packet": {
+  "bundle": "wa-epa-water-2026-12-v4",
+  "key": "WA_EPA_WATER_KEY_v0.7.json",
+  "items": 449,
+  "passed": 449,
+  "altered_copies": {
+   "tests": 76,
+   "caught": 76
+  },
+  "two_builds": "byte-identical"
  }
 }

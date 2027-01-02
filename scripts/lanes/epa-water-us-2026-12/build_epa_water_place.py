@@ -5,7 +5,7 @@ Subjects: individual discharge permits, with the visits and formal enforcement a
 water systems and their complete sanitary surveys (EPA's SDWIS file), and federal drinking water orders at the systems with an Unaddressed
 health-based violation (EPA's case file). Different dates, never added together.
 
-Key: docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.5.json; its counts were committed before this builder used them. This builder shares no
+Key: docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.6.json; its counts were committed before this builder used them. This builder shares no
 code with the key's counts and does not read the key. It reads the per-place cuts made by extract_us_inputs_v1.py.
 Washington has a richer packet of its own (build_epa_water_bundle.py); this builder runs on WA too, as a cross-check only.
 
@@ -206,6 +206,8 @@ CODES = collections.defaultdict(dict)
 for r in rows('codes'):
     CODES[r['VALUE_TYPE']][r['VALUE_CODE']] = r['VALUE_DESCRIPTION']
 
+NAME_OUT = '[name left out]'
+
 # who runs what, from EPA's own pages and files ------------------------------------------------------
 html_page = open(b.doc_paths['authority'], encoding='utf-8', errors='replace').read()
 authorized = None
@@ -227,12 +229,21 @@ PROGRAM = f'EPA Region {REGION}' if EPA_RUNS else {'State': f"{THE}'s drinking w
 if EPA_RUNS != (WHERE in WORDS['EPA primacy'][2] and PLACE != 'NN'):
     raise bc.BuildError("EPA's sentence on where it has primacy does not say what this packet would")
 
+# A water system whose name may be a private person's is listed by its number: its name, organization and contact are left out, and so are the names on a federal order at it.
+SYS_LIST, SYS_LIST_SHA = os.path.join(PIN, 'us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv'), '455262f3810a6628900bf7dd76df9921cb9d9d5a8821c55d68856783fef0d9b3'
+if hashlib.sha256(open(SYS_LIST, 'rb').read()).hexdigest() != SYS_LIST_SHA:
+    raise bc.BuildError('not the pinned list of water system names left out')
+LEFT_S = {r['system']: r for r in csv.DictReader(open(SYS_LIST, encoding='utf-8'), delimiter='\t')}
+for p in set(LEFT_S) & set(SYS):
+    for c, flag in (('PWS_NAME', 'system_name_left_out'), ('ORG_NAME', 'organization_left_out'), ('ADMIN_NAME', 'contact_left_out')):
+        if LEFT_S[p][flag] == '1':
+            SYS[p][c] = NAME_OUT
+
 # discharge permits ------------------------------------------------------------------------------------
 PER = {r['EXTERNAL_PERMIT_NMBR']: r for r in rows('permits')}
 FAC = {r['NPDES_ID']: r for r in rows('facilities')}
 # Only the system side is named. A private person's name, and a home address in the facility name, is left out here, before anything is counted or written, so no later step sees it.
-NAME_OUT = '[name left out]'
-LIST_FILE, LIST_SHA = os.path.join(PIN, 'us/US_EPA_WATER_annex_names_left_out_v0.5.tsv'), 'b462059949c51b89968ede84eb4c95b24b7953465e9e54fa0c96fd2b05b8088c'
+LIST_FILE, LIST_SHA = os.path.join(PIN, 'us/US_EPA_WATER_annex_names_left_out_v0.6.tsv'), '488ed354f3eead71bd382baf1779aea28f62e2f5f1d7a0d6df8fcebdd2351490'
 if hashlib.sha256(open(LIST_FILE, 'rb').read()).hexdigest() != LIST_SHA:
     raise bc.BuildError('not the pinned list of names left out')
 LEFT = {r['permit']: r for r in csv.DictReader(open(LIST_FILE, encoding='utf-8'), delimiter='\t') if r['permit'][:2] == PLACE}
@@ -635,6 +646,8 @@ for g in GR.values():
         f = {**{x: CASE[c][x] for x in CC}, 'ENF_SUMMARY_TEXT': words}
         f.update({'PWSID': p, 'REGISTRY_ID': FACILITY[p], 'Water Systems With That REGISTRY_ID': str(SAME_ID[FACILITY[p]]), 'Case Facility Name': ON[FACILITY[p]][c], 'ENF_TYPE_DESC': sorted(KIND[c]), 'Final Order Issued Date': d_.isoformat(),
                   'Earliest Listed Violation Period Began': first.isoformat(), 'Order Is Dated Before Every Listed Violation Began': yes(before)})
+        if p in LEFT_S:
+            f.update({'CASE_NAME': NAME_OUT, 'Case Facility Name': NAME_OUT})
         OREC[(p, c)] = b.record(ST_O, REL_C, 'pws:' + p, ID_S, SYS[p]['PWS_NAME'], f, 'cases', extra={'quote_ids': [SUMQ[c]] if c in SUMQ else []})
 STATUSES = ['Resolved', 'Archived', 'Addressed', 'Unaddressed']
 if any(set(g.status) - set(STATUSES) for g in GR.values()):
@@ -657,8 +670,14 @@ LO = {'permits': len(LEFT), 'held_for_one_home': sum(r['group'] == 'one home' fo
       'marked_continued': sum(st(p) == 'ADC' for p in LEFT), 'marked_expired': sum(st(p) == 'EXP' for p in LEFT)}
 if LEFT:
     b.doc('names', LIST_FILE, "List of the permits where a name is left out, by permit number and kind, made from EPA's files and read by eye; it holds no names", 'Luminari (EPA water lane)',
-          'docs/keys/epa-water/every-state/US_EPA_WATER_annex_names_left_out_v0.5.tsv in the Atlas repository', 'answer key version 0.5', '2026-12-31', expect_sha=LIST_SHA)
+          'docs/keys/epa-water/every-state/US_EPA_WATER_annex_names_left_out_v0.6.tsv in the Atlas repository', 'answer key version 0.6', '2027-01-02', expect_sha=LIST_SHA)
 b.total('names_left_out', 'Permits where the name of a private person, or a name that may be one, is left out', LO, 'permits', 'counted from the list of names left out; the permits stay in every other count', ['permits', 'names'] if LEFT else ['permits'])
+LEFT_S = {p: r for p, r in LEFT_S.items() if p in SREC}          # the ones this packet carries
+if LEFT_S:
+    b.doc('system_names', SYS_LIST, "List of the water systems where a name is left out, by system number; it holds no names", 'Luminari (EPA water lane)',
+          'docs/keys/epa-water/every-state/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv in the Atlas repository', 'answer key version 0.6', '2027-01-02', expect_sha=SYS_LIST_SHA)
+b.total('system_names_left_out', 'Water systems where a name that may be a private person\'s is left out', {'systems': len(LEFT_S), **{c: sum(r[c] == '1' for r in LEFT_S.values()) for c in ('system_name_left_out', 'organization_left_out', 'contact_left_out')}}, 'water systems',
+        'counted from the list of system names left out; the systems stay in every other count', ['systems', 'system_names'] if LEFT_S else ['systems'])
 b.total('permits', f'Individual discharge permits with numbers beginning {PLACE}, current version', P, "permits, by EPA's status, issuer code, whole years past the end date and number series",
         'PERMIT_TYPE_CODE NPD, VERSION_NMBR 0. In force = EFF or ADC. Continued (ADC) and Expired (EXP) are two EPA status words, counted side by side and never merged', ['permits', 'facilities'])
 b.total('visits', f'Visits recorded at the permits with numbers beginning {PLACE}', V, 'permits; distinct visits (ACTIVITY_ID)', f'visits to industrial users (types ending (IU)) are left out; windows run back from {AS_OF}; a date that is blank or before {PROGRAM_BEGAN} is not usable and is never corrected; permits in force unless the line says Expired', ['permits', 'inspections'])
@@ -1008,8 +1027,8 @@ rec += [f"| {w} | {fo(x)} | {d_} |" for w, x, d_ in (('Systems looked up', 'syst
         ("Orders for which EPA's file gives no summary", 'orders_without_a_summary', D('cases')), ('Systems with an order whose EPA facility ID is shared with another water system', 'systems_whose_facility_id_is_shared', D('search_ids')),
         ('Drinking water order cases left out because the file gives no single final order date', 'order_cases_without_one_final_date', D('case_milestones')))]
 rec += ['', '## Which edition prints what', '', f"- Everything in this version is public: each finding rests on more than one official record. {D('permits')} {D('systems')}",
-        f"- Permits and water systems EPA marks as tribal are listed like every other, as EPA's file names them. Nothing here is text from a tribe's own pages, so nothing here waits for a council. {D('facilities')} {D('systems')}",
-        f"- A water system's organization and administrative contact name are printed as EPA's file prints them. The contact's e-mail, phone, fax and street address were not cut from EPA's file. {D('systems')} {D('extract')}",
+        f"- Permits and water systems EPA marks as tribal are listed like every other, as EPA's file names them{', except where a name is left out, as said below' if LEFT or LEFT_S else ''}. Nothing here is text from a tribe's own pages, so nothing here waits for a council. {D('facilities')} {D('systems')}",
+        f"- A water system's organization and administrative contact name are printed as EPA's file prints them{', except where a name is left out, as said below' if LEFT_S else ''}. The contact's e-mail, phone, fax and street address were not cut from EPA's file. {D('systems')} {D('extract')}",
         f"- EPA's summary of an order can hold a water system's own mailing address, and it is printed as EPA wrote it. An e-mail address in a summary is left out and marked. {D('cases')}"]
 if LEFT:
     one, unc, some = LO['held_for_one_home'], LO['not_clear'], LO['permits']
@@ -1018,6 +1037,10 @@ if LEFT:
     rec += [f"- At {n(some)} of the permits in this packet a name is left out, because only the system side is named here: agencies, companies, facilities and the people who run them. {why} The words {NAME_OUT} stand in its place, and in place of a facility name that holds a "
             f"person's name or a home address. The permit number leads to EPA's own public record. Every count includes these permits. {D('names')} {D('permits')}",
             f"- EPA's file has no field that says a permit holder is a private person, so the list is a judgment made by reading the names. {D('names')}"]
+if LEFT_S:
+    some = len(LEFT_S)
+    rec += [f"- At {n(some)} of the water systems in this packet the name, the organization and the contact are left out, because EPA's file does not show whether the name is a private person's. The words {NAME_OUT} stand in their place. "
+            f"The system number leads to EPA's own public record. Every count includes {'this system' if some == 1 else 'these systems'}. {D('system_names')} {D('systems')}"]
 rec += ['', '## Sources', '']
 size = {b.doc_by_key[k]: os.path.getsize(p) for k, p in b.doc_paths.items()}
 rec += [f"- {x['file_name']}: {x['doc_type']}; {x['source_party']}; {x['release']}; {x['source_url']}; {size[x['doc_id']]:,} bytes; sha256 {x['doc_id']} [D:{S(x['doc_id'])}]" for x in sorted(b.documents, key=lambda x: x['file_name'])]
@@ -1184,16 +1207,16 @@ cover = {'what': f"This is a collection of public records about water in {THE}, 
          'short': [FND[k]['title'] + '.' for k in ORDER] or ['No count in this packet is above zero.'],
          'who': [permit_program, re.sub(r'\s*\[Q:[^\]]+\]', '', water_program)] + ([f'{region_words(LISTED + list(TIED))} for the systems EPA runs directly.'] if LISTED or TIED else []), 'subject_place': WHERE}
 res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}, {
-    'key': 'US_EPA_WATER_KEY_v0.5.json', 'form': 'every_state', 'cover': cover, 'finding_ids': {k: FND[k]['id'] for k in ORDER}, 'gap_ids': GID,
+    'key': 'US_EPA_WATER_KEY_v0.6.json', 'form': 'every_state', 'cover': cover, 'finding_ids': {k: FND[k]['id'] for k in ORDER}, 'gap_ids': GID,
     'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'drinking_water_quarter_ends': QEND.isoformat(), 'federal_cases': CASES, 'water_system_search': SEARCHED, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'},
     'program': {'state_permit_program_authorized': authorized, 'drinking_water_run_by': 'EPA' if EPA_RUNS else {'State': 'the state', 'Territory': 'the territory', 'Tribal': 'Navajo Nation'}[kind], 'state_issued_records_differ_from_epa_report': APART, 'epa_region': REGION},
     'decided': ['Alexander, 2026-12-21 10:06 UTC (decision card): water first, Washington, then every state.', 'Alexander, 2026-12-21 08:59 UTC: only the Recognition cards wait for tribal council approval; the rest of the tribal material stays in public view.',
                 'Alexander, 2026-12-21 09:13 UTC: names an official record prints for system-side people and bodies are not hidden.', 'Alexander, 2026-12-21 11:49 UTC (decision card): the systems EPA runs directly are named with their violations, the same way as state systems.',
                 'Alexander, 2026-12-22 12:19 UTC (decision card): federal orders at systems with Unaddressed violations are shown.',
                 "Alexander, 2026-12-22 18:05 UTC (decision card): inspections, enforcement and water system surveys are added, Washington first; inspectors' free-text comments stay out.", 'Alexander, 2026-12-22 18:54 UTC (decision card): the same three pieces for every other place.',
-                'Alexander, 2026-12-31 01:17 UTC (voice): "I said system side names only."'],
+                'Alexander, 2026-12-31 01:17 UTC (voice): "I said system side names only."', 'Alexander, 2027-01-02 09:28 UTC (decision card): the water packets also leave out every name the Explorer withholds.'],
     'visibility_rule': 'public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on two or more records from EPA files.',
-    'privacy': {'columns_not_cut': man_in['columns_not_cut'], 'contact_names': "ORG_NAME and ADMIN_NAME are carried as EPA's file prints them (the names rule)", 'order_summaries': 'e-mail addresses left out and marked; a water system\'s own mailing address stays',
+    'privacy': {'columns_not_cut': man_in['columns_not_cut'], 'contact_names': "ORG_NAME and ADMIN_NAME are carried as EPA's file prints them (the names rule), except at a system on the list of system names left out", 'order_summaries': 'e-mail addresses left out and marked; a water system\'s own mailing address stays',
                 'names_left_out': f"where the holder is a private person, or may be, the name is replaced by {NAME_OUT}; so is a facility name that holds a person's name or a home address. The permit number, city, county, status, dates and issuer stay"},
     'extract': {'script': 'extract_us_inputs_v1.py', 'files': man_in['files']}}, extra_files=parts)
 mp = os.path.join(OUT, 'export_meta.json')

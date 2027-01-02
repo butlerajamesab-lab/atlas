@@ -241,7 +241,7 @@ cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view 
          "<h2>In short</h2><ul>" + ''.join(f'<li>{html.escape(x)}</li>' for x in short) + "</ul>" + tribal + ed_note +
          "<h2>What is missing</h2><ul>" + gap_names + "</ul>"
          "<p class='note'>Agencies, permit holders and water systems are named as EPA's files name them, and a water system's organization and administrative contact name are "
-         "printed as EPA's file prints them. The contact's e-mail, phone, fax and street address are not carried anywhere in the bundle. No person served by a water system is named. "
+         "printed as EPA's file prints them. Where a name may be a private person's, the words [name left out] stand in its place, and the system number leads to EPA's own record. The contact's e-mail, phone, fax and street address are not carried anywhere in the bundle. No person served by a water system is named. "
          "The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the bundle's own files.</p></div>")
 
 parts = [cover]

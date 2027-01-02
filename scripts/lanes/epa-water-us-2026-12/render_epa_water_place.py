@@ -124,7 +124,7 @@ def page(B, out):
              f"<tr><th>Status</th><td>Draft. Not a notice. Nothing has been sent.</td></tr></table><h2>What this is</h2><p class='synopsis'>{html.escape(C['what'])}</p><h2>In short</h2>{li(C['short'])}<h2>Who holds the duty</h2>{li(C['who'])}"
              "<p class='edition'><b>Listed as EPA's file names them.</b> Permits and water systems that EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them. The duty shown beside them is the regulator's.</p>"
              f"<h2>What is missing</h2>{li(sorted(g['required_item'] for g in gaps))}"
-             "<p class='note'>Agencies, companies, facilities and water systems are named as EPA's files name them" + named + ". Private people are not named: where a permit holder is a private person, or may be, the words [name left out] stand in place of the name, and the permit number leads to EPA's own record. "
+             "<p class='note'>Agencies, companies, facilities and water systems are named as EPA's files name them" + named + ". Private people are not named: where a permit holder or a water system carries the name of a private person, or may, the words [name left out] stand in place of the name, and the permit or system number leads to EPA's own record. "
              "Anyone holding the bundle can recompute the seal above from its files.</p></div>")
     how = ("# How to read this, and how to check it\n\n"
            "- Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The first 12 characters of an ID are printed; the full ID is in the bundle's data files.\n"
