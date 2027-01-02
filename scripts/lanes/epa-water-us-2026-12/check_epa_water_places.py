@@ -13,8 +13,8 @@ Exit 0 only when every item passes at every place. Needs poppler (pdftotext).
 import collections, csv, datetime, hashlib, html, io, json, multiprocessing, os, re, subprocess, sys
 
 csv.field_size_limit(1 << 30)
-KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.6.json', '2026-12-20'
-LEFT, NAME_OUT = 'US_EPA_WATER_annex_names_left_out_v0.6.tsv', '[name left out]'                  # key v0.6, X25
+KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.7.json', '2026-12-20'
+LEFT, NAME_OUT = 'US_EPA_WATER_annex_names_left_out_v0.7.tsv', '[name left out]'                  # key v0.7, X25
 LEFT_SYSTEMS = 'US_EPA_WATER_annex_system_names_left_out_v0.6.tsv'
 SYSTEM_COLS = (('PWS_NAME', 'system_name_left_out'), ('ORG_NAME', 'organization_left_out'), ('ADMIN_NAME', 'contact_left_out'))
 sha_file = lambda p: hashlib.file_digest(open(p, 'rb'), 'sha256').hexdigest()
@@ -649,7 +649,7 @@ class Place:
         self.same('system names: the list is a source of the packet, by its sha256', S['left_systems_sha'] in {d['doc_id'] for d in self.docs}, bool(H))
 
     def names(self):
-        """Key v0.6, X25: no private person's name and no home address on the list, in any file of the packet or on its page."""
+        """Key v0.7, X25: no private person's name and no home address on the list, in any file of the packet or on its page."""
         S = self.S; H = {p: r for p, r in S['left'].items() if p in self.per}
         held = {(r['fields'].get('EXTERNAL_PERMIT_NMBR') or r['fields'].get('NPDES_ID'), c) for r in self.R for c in ('PERMIT_NAME', 'FACILITY_NAME') if r['fields'].get(c) == NAME_OUT}
         self.same('names: the marker stands at the permits and in the columns the list gives, and nowhere else', sorted(held), sorted((p, c) for p, r in H.items() for c, x in (('PERMIT_NAME', 'holder_name_left_out'), ('FACILITY_NAME', 'facility_name_left_out')) if r[x] == '1'))
@@ -663,7 +663,7 @@ class Place:
         found = sorted(p for p in H if any(tuple(words_of(x)) in there for x in S['left_out'][p]))
         self.put('names: none of the names left out is in any file of the packet or on its page (X25)', not found, found[:5])
         one, unc = (sum(r['group'] == g for r in H.values()) for g in ('one home', 'not clear'))
-        want = [] if not H else [f"At {n(len(H))} of the permits in this packet a name is left out, because only the system side is named here: agencies, companies, facilities and the people who run them. "
+        want = [] if not H else [f"At {n(len(H))} of the permits in this packet a name is left out, because only the system side is named here: agencies, companies and facilities, and people EPA names together with them. "
                 + (('It is' if len(H) == 1 else 'They are') + ' held for one home.' if not unc else (f"{n(one)} {'is' if one == 1 else 'are'} held for one home. " if one else '')
                    + f"At {n(unc) if len(H) > 1 else 'it'} EPA's file does not show whether the name is a private person's or a business's, so it is left out until that is known.")]
         self.same('names: report 01 says how many permits this touches, and why', re.findall(r"(?m)^- (At [\d,]+ of the permits in this packet a name is left out, .*?) The words \[name left out\] stand in its place", self.rep['01-record.md']), want)

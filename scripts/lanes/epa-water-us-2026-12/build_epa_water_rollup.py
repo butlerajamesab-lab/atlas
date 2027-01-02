@@ -8,7 +8,7 @@ systems shown in more than one place, so that none is counted twice.
 Washington's packet carries visits and formal actions for its permits in force only, so those of its Expired permits are read from the same cut.
 A formal action that names permits in two places is in both packets and is counted once here.
 
-Key: the `national` part and every place's part of US_EPA_WATER_KEY_v0.6.json. Does not read the key. Never reads the clock.
+Key: the `national` part and every place's part of US_EPA_WATER_KEY_v0.7.json. Does not read the key. Never reads the clock.
 
 Usage: python3 -I build_epa_water_rollup.py <dir with XX/ sealed packets> <Washington sealed bundle dir> <cuts dir> <pinned documents dir> <export-format tools dir> <out_dir>
 """
@@ -495,7 +495,7 @@ cover = {'what': "This is a collection of public records about water in 57 place
                  "Each place has a sealed packet of its own, where every permit, system, violation and order is listed. This roll-up adds them up and sets the places side by side in alphabetical order. EPA's files are the national copy, and each state enters its records its own way, so the places are not compared. Nothing here is an opinion.",
          'short': [x['title'] + '.' for x in FND], 'who': ["The permitting authority and the primacy agency are named in each place's packet, from the record itself.", 'EPA, by region, for the permits it issues and the water systems directly under it.'], 'subject_place': 'United States'}
 res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}, {
-    'key': 'US_EPA_WATER_KEY_v0.6.json', 'form': 'national_roll_up', 'cover': cover, 'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'federal_cases': CASES, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'}, 'order': 'alphabetical by place name',
+    'key': 'US_EPA_WATER_KEY_v0.7.json', 'form': 'national_roll_up', 'cover': cover, 'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'federal_cases': CASES, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'}, 'order': 'alphabetical by place name',
     'visibility_rule': 'public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on two or more sealed packets.', 'extract': {'script': 'extract_us_inputs_v1.py', 'files': man_in['files']}}, extra_files=parts)
 mp = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(mp)); meta['built_by'] = 'Claude (EPA water lane)'

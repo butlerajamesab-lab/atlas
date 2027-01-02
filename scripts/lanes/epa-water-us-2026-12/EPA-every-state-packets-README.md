@@ -7,11 +7,12 @@ here in the every-state form, only as a cross-check, and that build is never pla
 Version 2 keeps everything in version 1 and adds three parts: visits EPA's file records at each permit, formal enforcement actions with their penalties, and complete
 sanitary surveys of water systems. Inspectors' free-text comments are left out (Alexander, decision card, 2026-12-22 18:05 UTC).
 
-Version 3 keeps every figure in version 2 and leaves out private people's names (Alexander, by voice, 2026-12-31 01:17 UTC). The words `[name left out]` stand in place of a name at 2,142 permits and 52 water systems, listed by number
-in the key's two annexes. They cover every name the Explorer withholds (Alexander, decision card, 2027-01-02 09:28 UTC). At a water system its name, organization and contact are left out, and the names on a federal order at it.
-Copies of both annexes go in the pinned documents folder as `us/US_EPA_WATER_annex_names_left_out_v0.6.tsv` and `us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv`; the builder stops if one is missing or changed.
+Version 3 keeps every figure in version 2 and leaves out private people's names (Alexander, by voice, 2026-12-31 01:17 UTC). The words `[name left out]` stand in place of a name at 2,991 permits and 52 water systems, listed by number
+in the key's two annexes. They cover every name the Explorer withholds (Alexander, decision card, 2027-01-02 09:28 UTC)
+and a bare personal name on a permit still in force (849 permits; the choice of the project's coordinator, a Claude session, which Alexander can reverse). At a water system its name, organization and contact are left out, and the names on a federal order at it.
+Copies of both annexes go in the pinned documents folder as `us/US_EPA_WATER_annex_names_left_out_v0.7.tsv` and `us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv`; the builder stops if one is missing or changed.
 
-Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.6.json`. Its figures are version 0.4's, counted twice by separate code and committed before these builders.
+Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.7.json`. Its figures are version 0.4's, counted twice by separate code and committed before these builders.
 
 | Step | Script | Notes |
 |---|---|---|
