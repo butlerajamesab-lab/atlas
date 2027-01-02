@@ -28,7 +28,7 @@ for y in(2019,2021,2022,2023,2024,2025,2026):
     for x in L:
         ag=re.sub(r'^\d+\s*-\s*','',x[a]); ag=re.sub(r'\s*\([^)]*\)$','',ag); put(ag,'2 State agency named in the same contract file',x[a])
         if x[a].startswith('307') or 'DCYF' in x[a]: rows.append((y,x[n].strip(),x))
-v1={r['name'] for r in rd(V1)}
+v1r=[(int(r['fiscal_year']),r['name']) for r in rd(V1)]; v1={n for _,n in v1r}; v1y=set(v1r)
 names={n for _,n,_ in rows if n not in v1}; cs={n for n in names if all((x.get('purpose_of_the_contract_1')or'').strip() in CS for _,m,x in rows if m==n)}
 v1n={norm(n):n for n in v1}
 PUB=re.compile(r"(?i)(school dist|school district|educational service dist|^county of|county (health|human|public|department|council|school)|^city of|indian tribe|\btribes?\b|tribal council|tribal counsel|^department of|state (department|office|board|school|employment|secretary|auditors|community college|caseload)|^office of|administrative office of (the )?courts|housing authority|health district|hospital district|parks district|community colleges?\b|^(university|regents|harvard)|regents of|air force base|^joint base|social security administration|department of (health|human))")
@@ -57,9 +57,10 @@ def pur(x): return (x.get('purpose_of_the_contract') or '').strip()
 Y=collections.defaultdict(lambda:[collections.Counter(),collections.Counter()])
 cost=lambda x:(x.get('cost_of_contract') or '').strip()
 w=csv.writer(open(O+'/R082-contractors-settled-from-government-records.csv','w',newline='',encoding='utf-8')); w.writerow('fiscal_year,name,why_it_is_named,record,record_prints,purpose_as_printed,contract_number,cost_of_contract_as_printed'.split(','))
+for n in v1: out.setdefault(n,('1','marked as an organization in another year',n))
 c=0
 for y,n,x in sorted(rows,key=lambda t:(t[0],t[1])):
-    if n in out:
+    if n in out and (y,n) not in v1y:
         g=out[n]; c+=1
         p=pur(x) or (x.get('explanation_of_costs_optional') or '')
         hide=bool(NB.match(pur(x))) or not pur(x)
