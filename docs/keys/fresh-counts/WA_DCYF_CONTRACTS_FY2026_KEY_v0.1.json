@@ -1,0 +1,6 @@
+{"key_id":"wa-dcyf-contracts-rerun","version":"0.1","written":"2027-01-02","status":"draft, not frozen. December's figures for fiscal years 2022 to 2025 were known. The fiscal year 2026 figures were not.",
+"source":"Washington's Agency Contracts files on data.wa.gov, fiscal years 2023 to 2026 (2026 is sdx6-a8b8, updated 2026-11-17)",
+"rows":"agency_number_agency_name begins with 307 (Department of Children, Youth, and Families)",
+"R081":"rows, rows with any words in purpose_of_the_contract_1, rows with any statewide_vendor_number",
+"R082":"rows whose purpose_of_the_contract begins with 'NB ', and the net sum of cost_of_contract as printed. Parentheses or a minus sign are negative, a dash alone is zero.",
+"privacy":"Same as the foster care facilities key: contractor names are counted and never printed, because a name may be a person or a foster parent."}
