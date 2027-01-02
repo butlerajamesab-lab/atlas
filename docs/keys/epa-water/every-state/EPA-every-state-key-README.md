@@ -101,3 +101,22 @@ At the 15 the company stays named and only the facility name is left out.
 AL0060771, LA0109452, MD0000311, MI0060078, MS0020176, MS0024163, MS0024295, NY0036994, NY0268208, NY0284122, OK0036161, PA0114596, PA0609781, PAC700014, RI0022942, TX0132471, VAM082005, VT0000051, VT0101168, VTS002319, WV1021818, WV1021940, WV1028472, WY0024953.
 
 Undo: point the builder and checker back at version 0.5, which is unchanged.
+
+## Version 0.7 (January 2, 2027): bare personal names on permits still in force
+
+The project's coordinator (a Claude session) made this choice on 2027-01-02 09:58 UTC. It is not Alexander's, and Alexander can reverse it. No water figure changed.
+
+| File | What it is |
+|---|---|
+| US_EPA_WATER_KEY_v0.7.json | version 0.6 plus the longer permits list and its counts |
+| US_EPA_WATER_annex_names_left_out_v0.7.tsv | 2,991 permits: the 2,142 of version 0.6 and 849 permits in force whose holder field is a personal name and nothing else |
+| make_names_left_out_list_v0_7.py | makes the list |
+| make_us_epa_water_key_v0_7.py | writes the key |
+
+The Explorer lists only permits past their end date, so version 0.6 left these in. At 778 of the 849 the facility stays named and only the holder's name is left out.
+At the other 71 the facility name carries the same person's name, and both are left out. A company that only shares the surname stays named (46 permits).
+
+This is narrower than the earlier rule, which named the people who run a site. 260 of the 849 are in South Carolina, where the holder field often holds a plant's contact person. A person EPA names
+together with a company or agency stays named. Names were picked by reading, so the list can miss one, and it can hold a business that is named like a person.
+
+Undo: point the builder and checker back at version 0.6, which is unchanged. The water systems list is still version 0.6.
