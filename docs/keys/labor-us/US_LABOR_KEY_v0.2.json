@@ -1,6 +1,6 @@
 {
  "key_id": "US_LABOR_KEY",
- "version": "0.2",
+ "version": "0.3",
  "written": "2027-01-02",
  "committed_before": "the builder",
  "basis": [
@@ -38,13 +38,18 @@
    "id": "F01",
    "kind_id": "labor.F01",
    "group": "marked",
-   "title": "Overtime back wages agreed to pay",
-   "why": "Extra pay is owed after 40 hours in a week. In these cases the Labor Department's file prints an overtime amount as back wages agreed to pay.",
-   "what": "Cases with overtime back wages agreed.",
+   "title": "Unpaid overtime that employers agreed to pay back",
+   "why": "When someone works more than 40 hours in a week, the extra hours must be paid at one and a half times their regular rate, with some exceptions. In these cases the employer agreed to pay back overtime it had not paid.",
+   "what": "Wage cases where the file prints an overtime amount the employer agreed to pay back.",
    "when": "Wage cases DOL has concluded and published. Findings periods mostly end from 2004 on; 1,389 cases print no date.",
-   "cant_show": "Whether the money was paid, or that a court found a violation.",
+   "cant_show": "Whether the workers ever received the money. The file prints what was agreed, not what was paid.",
    "rule": "flsa_ot_bw_atp_amt > 0",
    "law": [
+    {
+     "cite": "29 CFR § 778.101",
+     "quote": "section 7(a) of the Act provides 40 hours as the maximum number that an employee subject to its provisions may work for an employer in any workweek without receiving additional compensation at not less than the statutory rate for overtime",
+     "url": "https://www.ecfr.gov/current/title-29/section-778.101"
+    },
     {
      "cite": "29 CFR § 778.107",
      "quote": "The general overtime pay standard in section 7(a) requires that overtime must be compensated at a rate not less than one and one-half times the regular rate at which the employee is actually employed.",
@@ -66,11 +71,11 @@
    "id": "F02",
    "kind_id": "labor.F02",
    "group": "marked",
-   "title": "Minors found working in violation of child labor rules",
-   "why": "The law limits what work minors can do, and when.",
-   "what": "Cases with a child labor violation, and the number of minors.",
+   "title": "Children and teenagers found working in ways the child labor rules do not allow",
+   "why": "Federal rules set the youngest age for a job, and a higher age for dangerous jobs. In these cases the Labor Department recorded minors working against those rules.",
+   "what": "Wage cases where the file counts at least one child labor violation, and how many minors it counts.",
    "when": "Wage cases DOL has concluded and published. Findings periods mostly end from 2004 on; 1,389 cases print no date.",
-   "cant_show": "Which rule was broken (age, hours or dangerous work), any age, or any harm. Some cases print no number of minors.",
+   "cant_show": "How old the minors were, what the work was, or whether anyone was hurt. Some cases do not print how many minors there were.",
    "rule": "flsa_cl_violtn_cnt > 0",
    "law": [
     {
@@ -108,16 +113,26 @@
    "id": "F03",
    "kind_id": "labor.F03",
    "group": "open",
-   "title": "Marked repeat or willful, and no penalty shown",
-   "why": "The Labor Department marked the employer repeat, willful or both, and its file prints $0 in penalties.",
-   "what": "Cases marked R, W or RW with $0 in both the wage-law penalty and the total penalty.",
+   "title": "Repeat or willful violators with a $0 penalty",
+   "why": "\"Repeat\" means the employer had broken the minimum wage or overtime rules before, and had been told so or a court had found it. \"Willful\" means it knew, or recklessly ignored the rules. The Labor Department is allowed to fine these employers, but the rule does not require it to. In these cases its file shows a $0 penalty.",
+   "what": "Wage cases marked repeat, willful or both, where every penalty in the file is $0.",
    "when": "Wage cases DOL has concluded and published. Findings periods mostly end from 2004 on; 1,389 cases print no date.",
-   "cant_show": "Why there is no penalty. The rule says \"may\", so this is not a broken rule. The dollar limit quoted is the current one; older cases fell under earlier limits.",
+   "cant_show": "Why there was no penalty. The file gives no reason. The $2,515 limit is today's; older cases had lower limits.",
    "rule": "flsa_repeat_violator in R, W, RW and flsa_cmp_assd_amt = 0 and cmp_assd = 0",
    "law": [
     {
      "cite": "29 CFR § 578.3(a)(2)",
      "quote": "A penalty of up to $2,515 per violation may be assessed against any person who repeatedly or willfully violates section 6 (minimum wage) or section 7 (overtime) of the Act.",
+     "url": "https://www.ecfr.gov/current/title-29/section-578.3"
+    },
+    {
+     "cite": "29 CFR § 578.3(b)(1)",
+     "quote": "Where the employer has previously violated section 6 or section 7 of the Act, provided the employer has previously received notice",
+     "url": "https://www.ecfr.gov/current/title-29/section-578.3"
+    },
+    {
+     "cite": "29 CFR § 578.3(c)(1)",
+     "quote": "where the employer knew that its conduct was prohibited by the Act or showed reckless disregard for the requirements of the Act",
      "url": "https://www.ecfr.gov/current/title-29/section-578.3"
     }
    ],
@@ -150,22 +165,17 @@
    "id": "F04",
    "kind_id": "labor.F04",
    "group": "marked",
-   "title": "Serious, repeat or willful citations after a fatality or catastrophe inspection",
-   "why": "The agency coded the inspection fatality or catastrophe, and its file prints a final order date on a serious, repeat or willful citation.",
-   "what": "Inspections of type M with at least one serious, repeat or willful citation that has a final order date.",
+   "title": "Serious, repeat or willful safety citations after a fatality or catastrophe",
+   "why": "After a death or a catastrophe at work, safety inspectors can cite the employer for what they find. A citation counts here only once it is final, which means the employer did not contest it, or it was settled or upheld.",
+   "what": "Inspections the agency coded \"Fat/Cat\" that have at least one serious, repeat or willful citation with a final date.",
    "when": "Inspection records opened from 2011 to December 2026. DOL uses type M from April 2011 on, so earlier deaths are not here.",
-   "cant_show": "That the cited problem caused the event, or that a death happened each time: the type covers both.",
+   "cant_show": "Whether what was cited caused the death or injury. The code covers both deaths and catastrophes, and the file does not say which.",
    "rule": "insp_type M; viol_type S, R or W; final_order_date present; not deleted",
    "law": [
     {
      "cite": "29 CFR § 1903.14(e)",
      "quote": "the issuance of a citation does not constitute a finding that a violation of the Act has occurred unless there is a failure to contest as provided for in the Act or, if contested, unless the citation is affirmed by the Review Commission",
      "url": "https://www.ecfr.gov/current/title-29/section-1903.14"
-    },
-    {
-     "cite": "29 CFR § 1910.212(a)(1)",
-     "quote": "One or more methods of machine guarding shall be provided to protect the operator and other employees in the machine area",
-     "url": "https://www.ecfr.gov/current/title-29/section-1910.212"
     }
    ],
    "unit": "inspections",
@@ -204,17 +214,27 @@
    "id": "F05",
    "kind_id": "labor.F05",
    "group": "open",
-   "title": "Penalties lowered after they were first proposed",
-   "why": "The penalty on file now is smaller than the one first proposed.",
-   "what": "Inspections of type M whose current penalties add up to less than the first ones.",
+   "title": "Safety penalties that came down",
+   "why": "Inspectors propose a penalty. The employer can contest it or meet with the agency about it, and the amount can change. In these cases the amount in the file now is lower than the first one.",
+   "what": "Inspections coded \"Fat/Cat\" where the penalties now add up to less than the ones first proposed.",
    "when": "Inspection records opened from 2011 to December 2026. DOL uses type M from April 2011 on, so earlier deaths are not here.",
-   "cant_show": "Why it changed, or whether it was paid. The law allows a lower penalty.",
+   "cant_show": "Why it came down, or whether it was paid. The file also does not show what happened in court. A company showing $0 here may have been prosecuted.",
    "rule": "per inspection, sum(current_penalty) < sum(initial_penalty), not deleted",
    "law": [
     {
      "cite": "29 CFR § 1903.15(b)",
      "quote": "giving due consideration to the appropriateness of the penalty with respect to the size of the business of the employer being charged, the gravity of the violation, the good faith of the employer, and the history of previous violations",
      "url": "https://www.ecfr.gov/current/title-29/section-1903.15"
+    },
+    {
+     "cite": "29 CFR § 1903.17(a)",
+     "quote": "Any employer to whom a citation or notice of proposed penalty has been issued may, under section 10(a) of the Act, notify the Area Director in writing that he intends to contest such citation or proposed penalty before the Review Commission.",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.17"
+    },
+    {
+     "cite": "29 CFR § 1903.20",
+     "quote": "the Assistant Regional Director may hold an informal conference for the purpose of discussing any issues raised by an inspection, citation, notice of proposed penalty, or notice of intention to contest",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.20"
     }
    ],
    "unit": "inspections",
@@ -239,11 +259,11 @@
    "id": "F06",
    "kind_id": "labor.F06",
    "group": "gap",
-   "title": "Cited problems closed as \"Not Completed\"",
-   "why": "The rule says the employer must certify that each cited problem was fixed. The agency's own code says the fix was not completed.",
-   "what": "Final citations with fix code 4, 5, 6 or 7.",
+   "title": "Cited hazards where the file says the fix was \"Not Completed\"",
+   "why": "When an employer is cited for a hazard, it must tell the agency within 10 days of the deadline that the hazard is fixed. For these citations the agency's own code says \"Not Completed\", with the reason beside it, such as \"Employer out of business\".",
+   "what": "Final citations that carry one of the agency's four \"Not Completed\" codes.",
    "when": "Inspection records opened from 2011 to December 2026. DOL uses type M from April 2011 on, so earlier deaths are not here.",
-   "cant_show": "That the danger is still there: the business or worksite may be gone. DOL does not define the \"AD\" in code 7.",
+   "cant_show": "Whether the hazard is still there. The business or the worksite may be gone. The Labor Department does not explain what \"AD\" means in \"AD discretion\".",
    "rule": "abate_complete in 4, 5, 6, 7 (or the older letters E, W, S, A); final_order_date present; not deleted",
    "law": [
     {
@@ -254,7 +274,7 @@
    ],
    "unit": "citations",
    "state_run_group": "open",
-   "state_run_note": "State-run programs follow their own rules, which were not read, so a state-run count is shown with no broken rule.",
+   "state_run_note": "State-run programs follow their own rules. Nobody has read those yet for this work, so no rule is shown beside this count.",
    "agency_text": [
     {
      "table": "OSHA_violation",
@@ -5395,9 +5415,22 @@
   "Every name and address is printed as the agency printed it. Names that may be a person's are marked, so they can be obscured later. The rows stay out of this public repository.",
   "Name, city and state matches are leads, never links.",
   "Counts are not compared between states: bigger states have more of everything.",
-  "Washington runs its own program, and none of its own inspections carry type M here. Its zero is a gap in the file, not a clean record."
+  "Washington runs its own program, and none of its own inspections carry type M here. Its zero is a gap in the file, not a clean record.",
+  "A $0 penalty is not the end of the story. Nebraska Railcar Cleaning Services shows $963,000 first proposed and $0 now (inspection 340554633). The company and its owners were sentenced in federal court in January 2022: https://www.justice.gov/usao-ne/pr/omaha-railcar-cleaning-company-and-its-owners-sentenced-violating-environmental-and"
  ],
  "record_shape": "numbers, records, record_numbers and money follow the layout agreed for the fresh Explorer (explorer-housing-money). finding_kinds, findings and finding_records are added.",
  "not_read": "U.S. Code text, and each state program's own rules. No lawyer has reviewed the match of rule to record.",
- "vessel_rule": "Alexander, 2027-01-02: \"We do not judge, we do not jury, we do not execute. All we do is present the facts as they are.\" So every finding sets the rule word for word beside the agency's own field words and the values it printed."
+ "vessel_rule": "Alexander, 2027-01-02: \"We do not judge, we do not jury, we do not execute. All we do is present the facts as they are.\" So every finding sets the rule word for word beside the agency's own field words and the values it printed.",
+ "group_words": {
+  "marked": "The agency recorded the violation itself.",
+  "gap": "The rule asks for one thing, and the agency's record shows another.",
+  "open": "The rule leaves this to the agency, so the record shows what it did and not that a rule was broken."
+ },
+ "replaces": "v0.2 of the same day, in this file name. No count changed.",
+ "changed_from_v0.2": [
+  "Every title and explanation was rewritten in plain words after Alexander said one could not be understood.",
+  "F04 no longer quotes 29 CFR 1910.212 (machine guarding). It was the rule in one sample case and does not apply to most of these citations.",
+  "F05 said the law allows a lower penalty, but quoted a rule about setting the first one. It now quotes the rules on contesting a penalty and on meeting with the agency.",
+  "F01 now quotes the 40-hour rule, and F03 quotes what \"repeated\" and \"willful\" mean."
+ ]
 }
