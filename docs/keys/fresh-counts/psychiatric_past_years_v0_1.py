@@ -40,7 +40,7 @@ for y in range(2019,2027):
     for m in up:
         out.append([m,y,len(up[m]),of[m],len(dn[m]),'agree' if up[m]==dn[m] else 'DIFFER',sd,ed,nr,nq,len(have)]); print(*out[-1])
     for r in s:
-        if r['State'] in up['R030']: names.append(['R030',y,'state','',r['State'],'','',f"restraint {r['S '+R]} (national {nr}); seclusion {r['S '+Q]} (national {nq})",sd,ed])
+        if r['State'] in up['R030']: names.append(['R030',y,r['State'],'',r['State'],'','',f"restraint {r['S '+R]} (national {nr}); seclusion {r['S '+Q]} (national {nq})",sd,ed])
     for m,L in(('R031',psy),('R032',unit)):
         for r in L:
             if r['PRVDR_NUM'] in up[m]: names.append([m,y,r['STATE_CD'],r['PRVDR_NUM'],r['FAC_NAME'],r.get('ST_ADR',''),r['CITY_NAME'],'no row in the quality file',sd,ed])
