@@ -232,7 +232,7 @@ PER = {r['EXTERNAL_PERMIT_NMBR']: r for r in rows('permits')}
 FAC = {r['NPDES_ID']: r for r in rows('facilities')}
 # Only the system side is named. A private person's name, and a home address in the facility name, is left out here, before anything is counted or written, so no later step sees it.
 NAME_OUT = '[name left out]'
-LIST_FILE, LIST_SHA = os.path.join(PIN, 'us/US_EPA_WATER_annex_names_left_out_v0.5.tsv'), '80f3d6d57a7ad1d17a4e85202cfbdb0220a491be8d14557977c7f7a5780baee6'
+LIST_FILE, LIST_SHA = os.path.join(PIN, 'us/US_EPA_WATER_annex_names_left_out_v0.5.tsv'), 'b462059949c51b89968ede84eb4c95b24b7953465e9e54fa0c96fd2b05b8088c'
 if hashlib.sha256(open(LIST_FILE, 'rb').read()).hexdigest() != LIST_SHA:
     raise bc.BuildError('not the pinned list of names left out')
 LEFT = {r['permit']: r for r in csv.DictReader(open(LIST_FILE, encoding='utf-8'), delimiter='\t') if r['permit'][:2] == PLACE}

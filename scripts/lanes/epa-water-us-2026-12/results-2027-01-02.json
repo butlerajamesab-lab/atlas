@@ -1,0 +1,60 @@
+{
+ "key": "US_EPA_WATER_KEY_v0.5.json",
+ "run": "2027-01-02",
+ "note": "A full rebuild from EPA's own files, downloaded again on 2027-01-02. All 18 national files match the pinned sha256. Seven web pages did not give back the pinned bytes that day (EPA's two download summaries, permit status reports, known data problems, program authority and drinking water FAQ pages, and Washington's WAC 173-220-180), so this run used that day's copies, with their sha256 put in a scratch copy of the scripts only. The pins in this repository are unchanged. The seals of this run are therefore not the seals of the packets to be filed, and none is recorded here. Build the packets to be filed with the saved pages.",
+ "places": {
+  "places": 57,
+  "items": 11092,
+  "passed": 11092
+ },
+ "roll_up": {
+  "items": 126,
+  "passed": 126
+ },
+ "altered_copies_places": {
+  "tests": 116,
+  "caught": 116
+ },
+ "altered_copies_roll_up": {
+  "tests": 72,
+  "caught": 72
+ },
+ "two_builds": "byte-identical, places and roll-up",
+ "shared_bundle_check": "run on PA, MO and WA (every-state form): all pass except item 9, which needs the blocked-name list another lane holds",
+ "names_check": {
+  "how": "separate code that shares nothing with the checker: every name on the list, read from EPA's files, looked for in every packet, page, the roll-up and Washington's own packet, ignoring case and punctuation; permit numbers only are printed",
+  "permits_on_the_list": 1831,
+  "names_looked_for": 3482,
+  "files_read": 1238,
+  "strings_also_found_elsewhere": 13,
+  "what_the_13_are": {
+   "two one-word facility names that are ordinary words": [
+    "PA0269131",
+    "WY0097025"
+   ],
+   "the same name as a water system's own listed contact in another state": [
+    "INRA07360",
+    "MO0117978",
+    "PA0233064",
+    "PA0293997",
+    "PAD150226"
+   ],
+   "words that meet by chance, or a place or company name": [
+    "PAD210140",
+    "PAD090028",
+    "VTS002111"
+   ],
+   "the same name printed at a business's own permit, which the rule keeps": [
+    "TX0127949",
+    "INRA03276",
+    "INRA08893"
+   ]
+  },
+  "found_and_added_this_day": [
+   "MO0128228",
+   "PA0284874",
+   "PAD060021"
+  ],
+  "still_open": "Prism's key private-names-withheld v0.1 (merged 2026-12-31, after this list was made) keeps back 287 permits and 52 water systems whose names these packets print. No decision has been made to match it here."
+ }
+}
