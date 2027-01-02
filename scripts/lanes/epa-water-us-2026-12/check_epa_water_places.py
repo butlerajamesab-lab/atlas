@@ -13,10 +13,7 @@ Exit 0 only when every item passes at every place. Needs poppler (pdftotext).
 import collections, csv, datetime, hashlib, html, io, json, multiprocessing, os, re, subprocess, sys
 
 csv.field_size_limit(1 << 30)
-KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.7.json', '2026-12-20'
-LEFT, NAME_OUT = 'US_EPA_WATER_annex_names_left_out_v0.7.tsv', '[name left out]'                  # key v0.7, X25
-LEFT_SYSTEMS = 'US_EPA_WATER_annex_system_names_left_out_v0.6.tsv'
-SYSTEM_COLS = (('PWS_NAME', 'system_name_left_out'), ('ORG_NAME', 'organization_left_out'), ('ADMIN_NAME', 'contact_left_out'))
+KEYFILE, AS_OF = 'US_EPA_WATER_KEY_v0.8.json', '2026-12-20'
 sha_file = lambda p: hashlib.file_digest(open(p, 'rb'), 'sha256').hexdigest()
 tsv = lambda p: list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
 iso = lambda s: f'{s[6:]}-{s[:2]}-{s[3:5]}' if s else ''
@@ -124,7 +121,6 @@ def facts(src, kd, out):
 # step 2 --------------------------------------------------------------------------------------------------------------------------
 flat = lambda s: ' '.join(s.split())
 PLAIN = str.maketrans({'\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"'})
-no_mail = lambda s: re.sub(r'[A-Za-z0-9._+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]*[A-Za-z0-9]', '[e-mail address left out]', s)      # key v0.2, X12
 CODE = re.compile(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]')
 n = lambda x: f'{x:,}'
 ALLOWED = {
@@ -179,21 +175,6 @@ visible = lambda t: flat(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<sty
 squash = lambda s: re.sub(r'[\s"|]+', '', s)      # all characters except spacing, quotation marks and table bars
 
 
-words_of = lambda s: re.findall(r'[^\W_]+', s.upper())
-
-
-def runs_of_words(text, look):
-    """Which of these runs of words stand in the text, whatever spacing or punctuation is between the words."""
-    by, w, out = collections.defaultdict(list), words_of(text), set()
-    for x in look:
-        by[x[:2]].append(x)
-    for i, two in enumerate(zip(w, w[1:])):
-        for x in by.get(two, ()):
-            if tuple(w[i:i + len(x)]) == x:
-                out.add(x)
-    return out
-
-
 class Place:
     def __init__(self, pl, S, bdir, pages, replay):
         self.pl, self.S, self.rows = pl, S, []
@@ -208,7 +189,7 @@ class Place:
 
     def run(self):
         try:
-            self.load(); self.seal(); self.totals(); self.records(); self.findings(); self.must_say(); self.printed(); self.names(); self.system_names(); self.prose(); self.page()
+            self.load(); self.seal(); self.totals(); self.records(); self.findings(); self.must_say(); self.printed(); self.names(); self.prose(); self.page()
         except Exception as e:                                          # a stop is a failure with its own name, never a silent pass
             self.put('the checker finished', False, f'{type(e).__name__}: {e}')
         else:
@@ -224,7 +205,6 @@ class Place:
         for r in self.R:
             self.by[r['stream']].append(r)
         self.rid = {r['record_id']: r for r in self.R}
-        self.entity = {e['entity_id']: e['name_as_listed'] for e in J('data/entities.json')}
         S, pl = self.S, self.pl
         self.per = {p: r for p, r in S['permits'].items() if p[:2] == pl}
         self.runs = {r['PWSID']: r for r in S['runs'] if r['jurisdiction'] == pl}
@@ -302,7 +282,7 @@ class Place:
             c, a = S['cases'].get(f['CASE_NUMBER'], {}), self.ords.get(k)
             reg, share = S['registry'].get(f['PWSID'], ['', 0])
             aid = c.get('ACTIVITY_ID')
-            if not a or any((flat(no_mail(c[x])) if x == 'ENF_SUMMARY_TEXT' else NAME_OUT if x == 'CASE_NAME' and f['PWSID'] in S['left_systems'] else c[x]) != v for x, v in f.items() if x in c) or f['Final Order Issued Date'] != a['final_order_date'] or S['final'].get(aid) != [a['final_order_date']] or f['Case Facility Name'] != (NAME_OUT if f['PWSID'] in S['left_systems'] else S['at'].get((reg, aid))) or f['REGISTRY_ID'] != reg or (reg, aid) not in S['at'] \
+            if not a or any((flat(c[x]) if x == 'ENF_SUMMARY_TEXT' else c[x]) != v for x, v in f.items() if x in c) or f['Final Order Issued Date'] != a['final_order_date'] or S['final'].get(aid) != [a['final_order_date']] or f['REGISTRY_ID'] != reg or (reg, aid) not in S['at'] \
                     or f['Water Systems With That REGISTRY_ID'] != str(share) or f['ENF_TYPE_DESC'] != S['kinds'].get(aid) or not set(f['ENF_TYPE_DESC']) & WATER_ORDERS \
                     or f['Order Is Dated Before Every Listed Violation Began'] != ('yes' if a['dated_against_first_listed_violation'] == 'before' else 'no') or f['Earliest Listed Violation Period Began'] != self.first(f['PWSID']):
                 bad.append(k)
@@ -486,7 +466,7 @@ class Place:
         self.put('report 01: says what EPA prints about data problems here', ('has a note on this place' if notes else f'has an entry for this place, about {about}.' if about else 'has no entry for this place') in self.rep['01-record.md'], '')
         self.put('quotes: the ones every packet carries', all(flat(Q[q]['text']).translate(PLAIN) in set(text.values()) for q in ('Q26', 'Q30', 'Q31', 'Q32')), '')
         self.put('quotes: every key sentence used is word for word in the pinned source', all(flat(q['text']).translate(PLAIN) in S['pintext'][q['source']] for q in Q.values()), '')
-        summ = {flat(no_mail(c['ENF_SUMMARY_TEXT'])) for c in S['cases'].values()}
+        summ = {flat(c['ENF_SUMMARY_TEXT']) for c in S['cases'].values()}
         bad = [q['quote_text'][:60] for q in self.Q if flat(q['quote_text']) not in summ and not any(flat(q['quote_text']).translate(PLAIN) in t_ for t_ in S['pintext'].values())]
         self.put("quotes: every quotation in the bundle is in a pinned source or is EPA's case summary, whole", not bad, bad[:2])
         self.same('gaps: the twelve, in the key\'s words', sorted(g['required_item'] for g in self.G), sorted(g['gap'] for g in S['key']['gaps_every_packet_names']))
@@ -625,49 +605,25 @@ class Place:
         sec = self.section.get(next((f['title'] for f in self.F if f['key_item'] == 'F09'), ''), '')
         bad = []
         for c in {k[1] for k in self.ords}:
-            words = flat(no_mail(S['cases'][c]['ENF_SUMMARY_TEXT']))
+            words = flat(S['cases'][c]['ENF_SUMMARY_TEXT'])
             if (f'- {c}: "{words}" [Q:' if words else f"- {c}: EPA's file gives no summary.") not in sec:
                 bad.append(c)
         self.put("F09: EPA's own summary of every order is printed whole", not bad, bad[:3])
 
-    def system_names(self):
-        """Key v0.6, X25: a listed water system stands by its number alone, in every file of the packet and on its page."""
-        S = self.S; mine = {r['fields']['PWSID'] for r in self.by['epa_sdwis_public_water_system']}; H = {p: r for p, r in S['left_systems'].items() if p in mine}
-        held = sorted((r['fields']['PWSID'], c) for r in self.by['epa_sdwis_public_water_system'] for c, _ in SYSTEM_COLS if r['fields'].get(c) == NAME_OUT)
-        self.same('system names: the marker stands at the systems and in the columns the list gives, and nowhere else', held, sorted((p, c) for p, r in H.items() for c, x in SYSTEM_COLS if r[x] == '1'))
-        self.put('system names: every record of a listed system carries the marker as its name', all(r['entity_id'][4:] not in H for r in self.R if r['entity_id'][:4] == 'pws:' and self.entity.get(r['entity_id']) != NAME_OUT), '')
-        # a run of words EPA also gives a system or permit that stays named is not looked for
-        named = '\n'.join([*(S['systems'][p][c] for p in mine if p in S['systems'] for c, _ in SYSTEM_COLS), *(x for p, r in self.per.items() for x in (r['PERMIT_NAME'], S['facilities'][p]['FACILITY_NAME']))])
-        look = {tuple(words_of(x)) for p in H for x in S['system_left_out'][p]}; look = {x for x in look if len(x) > 1}
-        look -= runs_of_words(named, look)
-        files = [os.path.join(d, f) for d, _, fs in os.walk(self.B) for f in fs] + ([self.pages] if self.pages else [])
-        there = set().union(*(runs_of_words(html.unescape(open(f, encoding='utf-8').read()), look) for f in files)) if look else set()
-        found = sorted(p for p in H if any(tuple(words_of(x)) in there for x in S['system_left_out'][p]))
-        self.put('system names: none of the names left out is in any file of the packet or on its page (X25)', not found, found[:5])
-        want = [] if not H else [f"{n(len(H))} of the water systems in this packet the name, the organization and the contact are left out, because EPA's file does not show whether the name is a private person's."]
-        self.same('system names: report 01 says how many systems this touches, and why', re.findall(r"(?m)^- At ([\d,]+ of the water systems in this packet the name, .*? a private person's\.) The words \[name left out\] stand in their place", self.rep['01-record.md']), want)
-        self.same('system names: the list is a source of the packet, by its sha256', S['left_systems_sha'] in {d['doc_id'] for d in self.docs}, bool(H))
-
     def names(self):
-        """Key v0.7, X25: no private person's name and no home address on the list, in any file of the packet or on its page."""
-        S = self.S; H = {p: r for p, r in S['left'].items() if p in self.per}
-        held = {(r['fields'].get('EXTERNAL_PERMIT_NMBR') or r['fields'].get('NPDES_ID'), c) for r in self.R for c in ('PERMIT_NAME', 'FACILITY_NAME') if r['fields'].get(c) == NAME_OUT}
-        self.same('names: the marker stands at the permits and in the columns the list gives, and nowhere else', sorted(held), sorted((p, c) for p, r in H.items() for c, x in (('PERMIT_NAME', 'holder_name_left_out'), ('FACILITY_NAME', 'facility_name_left_out')) if r[x] == '1'))
+        """Key v0.8, X25: every name is printed as EPA's file prints it, and nothing stands in place of one."""
+        S = self.S; said = collections.Counter(); wrong = []
+        for r in self.R:
+            f = r['fields']; p = f.get('EXTERNAL_PERMIT_NMBR') or f.get('NPDES_ID'); y = f.get('PWSID')
+            for col, row in (('PERMIT_NAME', S['permits'].get(p)), ('FACILITY_NAME', S['facilities'].get(p)), *((c, S['systems'].get(y)) for c in ('PWS_NAME', 'ORG_NAME', 'ADMIN_NAME'))):
+                if col in f and row:
+                    said[col] += 1
+                    if flat(f[col]) != flat(row[col]):
+                        wrong.append((p or y, col))
+        self.put("names: every permit holder, facility, water system, organization and contact is named as EPA's file names it (X25)", not wrong and said['PERMIT_NAME'] == said['FACILITY_NAME'] == len(self.per), (wrong[:5], dict(said)))
         files = [os.path.join(d, f) for d, _, fs in os.walk(self.B) for f in fs] + ([self.pages] if self.pages else [])
-        named = '\n'.join([*(x for p, r in self.per.items() for x in (r['PERMIT_NAME'], S['facilities'][p]['FACILITY_NAME'])),                # names EPA also gives a permit or a water system that stays named
-                           *(S['systems'][r['fields']['PWSID']][c] for r in self.by['epa_sdwis_public_water_system'] if r['fields']['PWSID'] in S['systems'] for c, _ in SYSTEM_COLS)])
-        look = {tuple(words_of(x)) for p in H for x in S['left_out'][p]}
-        self.shared_names = runs_of_words(named, {x for x in look if len(x) > 1})
-        look = {x for x in look if len(x) > 1} - self.shared_names
-        there = set().union(*(runs_of_words(html.unescape(open(f, encoding='utf-8').read()), look) for f in files))
-        found = sorted(p for p in H if any(tuple(words_of(x)) in there for x in S['left_out'][p]))
-        self.put('names: none of the names left out is in any file of the packet or on its page (X25)', not found, found[:5])
-        one, unc = (sum(r['group'] == g for r in H.values()) for g in ('one home', 'not clear'))
-        want = [] if not H else [f"At {n(len(H))} of the permits in this packet a name is left out, because only the system side is named here: agencies, companies and facilities, and people EPA names together with them. "
-                + (('It is' if len(H) == 1 else 'They are') + ' held for one home.' if not unc else (f"{n(one)} {'is' if one == 1 else 'are'} held for one home. " if one else '')
-                   + f"At {n(unc) if len(H) > 1 else 'it'} EPA's file does not show whether the name is a private person's or a business's, so it is left out until that is known.")]
-        self.same('names: report 01 says how many permits this touches, and why', re.findall(r"(?m)^- (At [\d,]+ of the permits in this packet a name is left out, .*?) The words \[name left out\] stand in its place", self.rep['01-record.md']), want)
-        self.same('names: the list is a source of the packet, by its sha256', S['left_sha'] in {d['doc_id'] for d in self.docs}, bool(H))
+        self.put('names: nothing stands in place of a name, in any file of the packet or on its page (X25)', not (x := [f for f in files if re.search(r'name[^\]\n]{0,20} left out\]|\[(?:name|redacted|withheld)', open(f, encoding='utf-8').read(), re.I)]), x[:3])
+        self.put('names: report 01 says that private people are among the names', "Every permit holder, facility and water system is named as EPA's file names it, and so is an address standing in a name. Some of them are private people. No name is left out or shortened." in self.rep['01-record.md'], '')
 
     def prose(self):
         """The sentences between the tables: no trap, no number the key does not give, every line cited."""
@@ -698,7 +654,9 @@ class Place:
     def scan(self, where, lines):
         text = [CODE.sub('', l) for l in lines]
         contact = [m.group(0) for l in lines for m in re.finditer(r'[\w.+-]+@[\w-]+\.\w+|\(\d{3}\) ?\d{3}-\d{4}|(?<![\d-])\d{3}-\d{3}-\d{4}(?!\d)', l)]
-        self.put(f'trap X12: no e-mail or phone number in the {where}', not contact, contact[:3])
+        epa = ' '.join(self.S['cases'][r['fields']['CASE_NUMBER']]['ENF_SUMMARY_TEXT'] for r in self.by['epa_federal_drinking_water_order'])          # EPA's own words, printed whole
+        contact = [x for x in contact if '@' not in x or x not in epa]
+        self.put(f"trap X12: no e-mail or phone number in the {where}, but an e-mail address EPA's own order summary holds", not contact, contact[:3])
         prose = [re.sub(r'"[^"]*"', ' ', l) for l in text if not l.startswith('|')]
         prose = [l for l in prose if not re.match(r'- \d\d-\d{4}-\d{4}:', l)]
         hits = []
@@ -741,22 +699,9 @@ def shared(facts_path, kd, pin):
         if sha_file(os.path.join(kd, x)) != a['sha256']:
             raise SystemExit('annex is not the one the key names: ' + x)
     S['runs'], S['orders'], S['vios'] = annexes(kd); S['newer'] = newer(kd)
-    S['left'] = {r['permit']: r for r in tsv(os.path.join(kd, LEFT))}; S['left_sha'] = sha_file(os.path.join(kd, LEFT))
     g = lambda x: F[x + '.csv']['rows']
     S.update(permits=g('ICIS_PERMITS'), facilities=g('ICIS_FACILITIES'), systems=g('SDWA_PUB_WATER_SYSTEMS'), geo=g('SDWA_GEOGRAPHIC_AREAS'), violations=g('SDWA_VIOLATIONS_ENFORCEMENT'), pn=g('SDWA_PN_VIOLATION_ASSOC'), registry=g('SDWA_SYSTEM_SEARCH'), visits=g('NPDES_INSPECTIONS'), actions=g('NPDES_FORMAL_ENFORCEMENT_ACTIONS'), surveys=g('SDWA_SITE_VISITS'),
-             cases={r['CASE_NUMBER']: r for r in g('CASE_ENFORCEMENTS')}, at={(r['REGISTRY_ID'], r['ACTIVITY_ID']): r['FACILITY_NAME'] for r in g('CASE_FACILITIES')})
-    # EPA's own names at the listed permits are kept aside to look for, and the marker takes their place in what every record and row must say
-    S['left_out'] = {}
-    for p, h in S['left'].items():
-        for rows, col, flag in ((S['permits'], 'PERMIT_NAME', 'holder_name_left_out'), (S['facilities'], 'FACILITY_NAME', 'facility_name_left_out')):
-            if h[flag] == '1':
-                S['left_out'].setdefault(p, []).append(flat(rows[p][col])); rows[p][col] = NAME_OUT
-    S['left_systems'] = {r['system']: r for r in tsv(os.path.join(kd, LEFT_SYSTEMS))}; S['left_systems_sha'] = sha_file(os.path.join(kd, LEFT_SYSTEMS))
-    S['system_left_out'] = collections.defaultdict(list)
-    for p, h in S['left_systems'].items():
-        for col, flag in SYSTEM_COLS:
-            if h[flag] == '1':
-                S['system_left_out'][p].append(flat(S['systems'][p][col])); S['systems'][p][col] = NAME_OUT
+             cases={r['CASE_NUMBER']: r for r in g('CASE_ENFORCEMENTS')}, at={(r['REGISTRY_ID'], r['ACTIVITY_ID']) for r in g('CASE_FACILITIES')})
     S['kinds'], S['final'], S['words'] = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(dict)
     for r in g('CASE_ENFORCEMENT_TYPE'): S['kinds'][r['ACTIVITY_ID']].add(r['ENF_TYPE_DESC'])
     for r in g('CASE_MILESTONES'): S['final'][r['ACTIVITY_ID']].update({iso(r['ACTUAL_DATE'])} - {''})

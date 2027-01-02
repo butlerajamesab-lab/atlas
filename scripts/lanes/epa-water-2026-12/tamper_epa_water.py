@@ -8,7 +8,7 @@ every item first.
 
 Usage: python3 -I tamper_epa_water.py <grader.py> <key.json> <bundle_dir> <public.html> <admin.html> <pinned inputs dir> <work_dir> <results.json> [workers]
 """
-import concurrent.futures, csv, hashlib, json, os, re, shutil, subprocess, sys
+import concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys
 
 GRADER, KEY, BUNDLE, PUB, ADM, INPUTS, WORK, OUT = sys.argv[1:9]
 WORKERS = int(sys.argv[9]) if len(sys.argv) > 9 else 4
@@ -236,12 +236,6 @@ def unsealed(w):
     jedit(w, 'gaps.json', lambda v: v[1:], seal=False)
 
 
-def left_name(col):
-    """EPA's own name at a listed system, read from the pinned file; it is never written here."""
-    with open(os.path.join(INPUTS, 'WA', 'SDWA_PUB_WATER_SYSTEMS_WA.csv'), newline='', encoding='utf-8') as fh:
-        return next(r[col] for r in csv.DictReader(fh) if r['PWSID'] == 'WA5319001')
-
-
 OLD = "only that EPA's drinking water file links no formal action to these violations"
 WIDE = "only that EPA's record holds no formal action"
 # name, what is altered, the change, words that must be in the name of a newly failing item
@@ -317,10 +311,6 @@ TESTS = [
     ('70', "a permit's record of formal actions names the inspection file as its source", wrong_source, 'formal actions: each record names the file'),
     ('71', "a formal action's row on the page points to the record of visits", wrong_pointer, "F11's page: each row points to the record"),
     ('72', "a permit's record of formal actions is left out", lambda w: jedit(w, 'records.json', lambda v: [r for r in v if not (r['stream'] == ACTIONS and r['fields']['NPDES_ID'] == 'WA0000361')]), 'formal actions: one record per permit in force'),
-    ('73', 'a system name left out is put back in its record', set_field('epa_sdwis_public_water_system', 'PWS_NAME', left_name('PWS_NAME'), PWSID='WA5319001'), 'names: none of the names left out'),
-    ('74', "a listed system's contact is put back in its record", set_field('epa_sdwis_public_water_system', 'ADMIN_NAME', left_name('ADMIN_NAME'), PWSID='WA5319001'), 'names: none of the names left out'),
-    ('75', 'a system name left out is put back in the public edition only', lambda w: tedit(w, 'public.html', '</body>', f"<p>{left_name('PWS_NAME')}</p></body>"), 'names: none of the names left out'),
-    ('76', 'a system that stays named is turned into a name left out', set_field('epa_sdwis_public_water_system', 'PWS_NAME', '[name left out]', PWSID='105300018'), 'names: the marker stands'),
     ('28', 'a file is changed and the seal is not', unsealed, 'sealed: every listed file matches'),
 ]
 

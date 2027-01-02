@@ -16,9 +16,6 @@ C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 PER, FAC, SYS, GEO, VIO, ORD = ('epa_icis_npdes_individual_permit', 'epa_icis_npdes_permit_facility', 'epa_sdwis_public_water_system', 'epa_sdwis_areas_served', 'epa_sdwis_health_based_violation_open_status', 'epa_federal_drinking_water_order')
 R1, R2, R3, SYN = 'report/01-record.md', 'report/02-findings.md', 'report/03-gaps-and-conflicts.md', 'report/00-synopsis.md'
 
-KEY = json.load(open(os.path.join(KD, C.KEYFILE), encoding='utf-8'))
-LEFT = lambda pl: KEY['jurisdictions'][pl]['expected']['names_left_out']['permits']
-
 
 class Copy:
     def __init__(self, i, pl):
@@ -94,41 +91,20 @@ t('the three groups added up', 'NM', 'numbers: no sentence in the reports', lamb
 t('an order date moved', 'WY', 'records: each order repeats', lambda c: c.rec(ORD, lambda f: f.update({'Final Order Issued Date': '2026-12-01'})))
 t('an order moved under the other dated heading', 'WY', 'F09: the orders dated after', lambda c: c.text(R2, r'(^\| WY\d{7} \|.*\| \d\d-\d{4}-\d{4} \|.*\n)([\s\S]*?### Dated on or after[^\n]*\n\n\|.*\n\|[-|]+\n)', r'\2\1'))
 t("EPA's summary of an order cut short", 'WY', "F09: EPA's own summary", lambda c: c.text(R2, r'(^- \d\d-\d{4}-\d{4}: "[^"]{20})[^"]+"', r'\1"'))
-t('an e-mail address put back in a summary', 'LA', 'trap X12', lambda c: c.text(R2, r'\[e-mail address left out\]', 'someone@epa.gov'))
-t('an e-mail address put back in a record', 'LA', 'records: each order repeats', lambda c: c.rec(ORD, lambda f: f.update(ENF_SUMMARY_TEXT=f['ENF_SUMMARY_TEXT'].replace('[e-mail address left out]', 'someone@epa.gov')), lambda f: 'e-mail address left out' in f['ENF_SUMMARY_TEXT']))
+t("an e-mail address EPA's summary does not hold", 'LA', 'trap X12', lambda c: c.text(R2, r'[\w.+-]+@epa\.gov', 'someone@epa.gov'))
+t('an e-mail address taken out of a summary in a record', 'LA', 'records: each order repeats', lambda c: c.rec(ORD, lambda f: f.update(ENF_SUMMARY_TEXT=re.sub(r'\S+@\S+', '[left out]', f['ENF_SUMMARY_TEXT'])), lambda f: '@' in f['ENF_SUMMARY_TEXT']))
+M, N1, N2 = '[name left out]', 'names: every permit holder', 'names: nothing stands in place'
+t("a permit holder's name left out of a record", 'NY', N1, lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=M)))
+t("a permit holder's name cut to initials", 'SC', N1, lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=''.join(w[0] for w in f['PERMIT_NAME'].split())), lambda f: len(f['PERMIT_NAME'].split()) > 1))
+t('a facility name left out of a record', 'MO', N1, lambda c: c.rec(FAC, lambda f: f.update(FACILITY_NAME=M)))
+t("a water system contact's name left out of a record", 'MT', N1, lambda c: c.rec(SYS, lambda f: f.update(ADMIN_NAME=M), lambda f: f['ADMIN_NAME']))
+t('a name left out of a page row', 'NY', N2, lambda c: c.text(R2, r'^(\| NY\w{7} \| )[^|]+', r'\g<1>' + M + ' '))
+t('a name left out on the readable page only', 'NY', N2, lambda c: c.text('', r'</body>', '<p>[name withheld]</p></body>', True), 'page')
+t('the sentence on private people among the names dropped', 'NY', 'names: report 01 says', lambda c: c.text(R1, r'^- Every permit holder, facility and water system is named as.*\n', ''))
 t('a percentage made a headline where the counts are far apart', 'PA', 'trap U05', lambda c: c.say('12.5% of the permits are continued.', SYN))
 t("EPA's 2025 figure dated 2026", 'PA', 'records: EPA\'s report lines', lambda c: c.js('data/records.json', lambda v: next(r for r in v if r['stream'] == 'epa_npdes_backlog_report_fy2025')['fields'].update(Universe='9')))
 for words, x in (('These permits are illegal.', 'traps'), ('The backlog has risen since 2025.', 'traps'), ('These violations were ignored.', 'traps'), ('The Archived violations were resolved.', 'traps'), ('Each order covers the listed violations.', 'traps'), ('Residents were exposed.', 'traps'), ('Illegal discharges followed.', 'traps'), ('This is the worst record of any state.', 'traps')):
     t(f'a sentence added: {words}', 'NM', 'traps: none of the words', lambda c, w=words: c.say(w))
-def put_back(c, stream, col):
-    """EPA's own name written back at the first permit where it was left out."""
-    def fn(f):
-        p = f.get('EXTERNAL_PERMIT_NMBR') or f['NPDES_ID']
-        f[col] = S['left_out'][p][0 if col == 'PERMIT_NAME' else -1]
-    c.rec(stream, fn, lambda f: f[col] == C.NAME_OUT and len(C.words_of(S['left_out'][f.get('EXTERNAL_PERMIT_NMBR') or f['NPDES_ID']][0 if col == 'PERMIT_NAME' else -1])) > 1)
-
-
-a_name = lambda c: next(x for p, v in sorted(S['left_out'].items()) if p[:2] == c.pl for x in v if len(C.words_of(x)) > 1)
-t("a name left out put back in a record", 'NY', 'names: none of the names', lambda c: put_back(c, PER, 'PERMIT_NAME'))
-t("a name left out put back in a record, seen against EPA's row", 'NY', 'records: each permit record', lambda c: put_back(c, PER, 'PERMIT_NAME'))
-t("a facility name left out put back in a record", 'NY', 'names: none of the names', lambda c: put_back(c, FAC, 'FACILITY_NAME'))
-t("a name left out put back in a page row", 'NY', ': every permit is on its page', lambda c: c.text(R2, r'^(\| NY\w{7} \| )\[name left out\]', lambda m: m.group(1) + a_name(c)))
-t("a name left out in the entity list only", 'NY', 'names: none of the names', lambda c: c.js('data/entities.json', lambda v: next(e for e in v if e['name_as_listed'] == C.NAME_OUT).update(name_as_listed=a_name(c))))
-t("a name left out on the readable page only", 'NY', 'names: none of the names', lambda c: c.text('', r'</body>', lambda m: f'<p>{a_name(c)}</p></body>', True), 'page')
-t('a company turned into a name left out', 'NY', 'names: the marker stands', lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=C.NAME_OUT), lambda f: f['PERMIT_NAME'] != C.NAME_OUT))
-t('the sentence on names left out dropped', 'NY', 'names: report 01 says how many', lambda c: c.text(R1, f'^- At {LEFT("NY"):,} of the permits in this packet a name is left out.*\n', ''))
-t('the sentence on names left out with a wrong number', 'PA', 'names: report 01 says how many', lambda c: c.text(R1, f'^- At {LEFT("PA"):,} of the permits', '- At 1,440 of the permits'))
-t('a wrong count of names left out in the total', 'PA', 'totals: names_left_out', total('names_left_out', lambda v: v.update(permits=v['permits'] - 1)))
-SYS_ = 'epa_sdwis_public_water_system'
-s_name = lambda p, i=0: S['system_left_out'][p][i]
-t('a system name left out put back in a record', 'NC', 'system names: none of the names', lambda c: c.rec(SYS_, lambda f: f.update(PWS_NAME=s_name(f['PWSID'])), lambda f: f['PWS_NAME'] == C.NAME_OUT))
-t("a contact's name put back at a listed system", 'MT', 'system names: none of the names', lambda c: c.rec(SYS_, lambda f: f.update(ADMIN_NAME=s_name(f['PWSID'], -1)), lambda f: f['ADMIN_NAME'] == C.NAME_OUT))
-t('a system name left out on the readable page only', 'AZ', 'system names: none of the names', lambda c: c.text('', r'</body>', lambda m: f"<p>{s_name('AZ0407473')}</p></body>", True), 'page')
-t('a system name left out put back in a page row', 'NC', 'system names: none of the names', lambda c: c.text(R1, r'^\| (0437000\d\d) \| \[name left out\]', lambda m: f'| {m.group(1)} | {s_name(m.group(1))}'))
-t('a system that stays named turned into a name left out', 'MT', 'system names: the marker stands', lambda c: c.rec(SYS_, lambda f: f.update(PWS_NAME=C.NAME_OUT), lambda f: f['PWS_NAME'] != C.NAME_OUT))
-t('the facility name on an order put back at a listed system', 'VI', 'records: each order repeats', lambda c: c.rec(ORD, lambda f: f.update({'Case Facility Name': s_name('VI3000560')}), lambda f: f['PWSID'] == 'VI3000560'))
-t('the sentence on system names left out dropped', 'NC', 'system names: report 01 says how many', lambda c: c.text(R1, r'^- At 38 of the water systems in this packet the name.*\n', ''))
-t('a wrong count of system names left out in the total', 'NC', 'totals: system_names_left_out', total('system_names_left_out', lambda v: v.update(systems=v['systems'] - 1)))
 t('a line without its citation', 'NM', 'reports: every line carries', lambda c: c.text(R3, r'^(- .*?) \[G:[0-9a-f]+\]$', r'\1'))
 t('the wrong EPA source file named', 'NM', "sources: every cut names", lambda c: c.js('manifest.json', lambda m: next(iter(m['extract']['files'].values())).update(from_sha256='0' * 64)))
 t('a sealed file changed and not sealed again', 'NM', 'seal: every file is listed', lambda c: c.text(R3, r'^## What', '## What now'), 'unsealed')

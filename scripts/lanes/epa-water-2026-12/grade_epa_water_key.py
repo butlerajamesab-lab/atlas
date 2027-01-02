@@ -137,11 +137,6 @@ SYSF = {r['PWSID']: r for r in read(f'SDWA_PUB_WATER_SYSTEMS_{STATE}.csv')}
 d12k = KEY['expected_totals'].get('D12_not_listed_as_serving_the_state')      # key v0.5: EPA-run systems the file does not list as serving the state
 UNLF = {r['PWSID']: r for r in read(f'SDWA_PUB_WATER_SYSTEMS_{STATE}_UNLISTED.csv')} if d12k else {}
 ALLF = {**SYSF, **UNLF}
-# key v0.7: EPA's own names at the listed systems are kept aside to look for, and the marker takes their place in what every record and row must say
-LO = KEY.get('names_left_out', {'systems': [], 'columns': [], 'in_its_place': ''})
-LEFT_NAMES = {p: [' '.join(ALLF[p][c].split()) for c in LO['columns'] if ALLF[p][c].strip()] for p in LO['systems']}
-for p in LO['systems']:
-    ALLF[p].update({c: LO['in_its_place'] for c in LO['columns'] if ALLF[p][c].strip()})
 ADC_IDS = sorted(r['EXTERNAL_PERMIT_NMBR'] for r in PERM if r['PERMIT_STATUS_CODE'] == 'ADC')
 TRB_IDS = [p for p in ADC_IDS if FACS[p]['FACILITY_TYPE_CODE'] == 'TRB']
 OUT_IDS = sorted(r['EXTERNAL_PERMIT_NMBR'] for r in PERM if FACS[r['EXTERNAL_PERMIT_NMBR']]['STATE_CODE'] != STATE)
@@ -157,7 +152,7 @@ put('records: one per individual permit in EPA\'s file', sorted(P_REC) == sorted
 put('records: each permit record repeats EPA\'s row', all(P_REC[r['EXTERNAL_PERMIT_NMBR']]['fields'].get(c) == r[c] for r in PERM for c in ('PERMIT_STATUS_CODE', 'EXPIRATION_DATE', 'PERMIT_NAME', 'AGENCY_TYPE_CODE', 'MAJOR_MINOR_STATUS_FLAG')),
     'status, end date, name, issuer code and major flag compared on every row')
 put('records: every active state-primacy system and every Region 10 system has one, and every system EPA does not list as serving the state', sorted(S_REC) == sorted(ST_ACTIVE + REG_IDS + list(UNLF)), f'{len(S_REC)} records; {len(ST_ACTIVE)} + {len(REG_IDS)} + {len(UNLF)} in the pinned files')
-put('records: each water system record repeats EPA\'s row', all(p in ALLF and S_REC[p]['fields'].get(c) == ALLF[p][c] for p in S_REC for c in ('PWS_NAME', 'ORG_NAME', 'ADMIN_NAME', 'PRIMACY_AGENCY_CODE', 'OWNER_TYPE_CODE', 'POPULATION_SERVED_COUNT', 'ORG_NAME', 'ADMIN_NAME')),
+put('records: each water system record repeats EPA\'s row', all(p in ALLF and S_REC[p]['fields'].get(c) == ALLF[p][c] for p in S_REC for c in ('PWS_NAME', 'PRIMACY_AGENCY_CODE', 'OWNER_TYPE_CODE', 'POPULATION_SERVED_COUNT', 'ORG_NAME', 'ADMIN_NAME')),
     'name, primacy agency, owner type, population, organization and contact name compared on every row')
 
 # 3. findings -----------------------------------------------------------------------------------------------------------
@@ -491,16 +486,6 @@ put('privacy: no contact street address is in a water system record or the publi
 bad_fields = sorted({k for r in records for k in r['fields'] if k.replace('Facility Row: ', '') in CONTACT + ('CITY_NAME', 'ZIP_CODE') or (r['stream'].startswith('epa_sdwis') and k == 'STATE_CODE')})
 put('privacy: no record carries a contact field or the mailing state', not bad_fields, bad_fields or 'none')
 put('names: organization and contact names are carried as EPA prints them (the names rule)', all('ORG_NAME' in r['fields'] and 'ADMIN_NAME' in r['fields'] for r in by_stream['epa_sdwis_public_water_system']), '')
-
-words_in = lambda s: ' ' + ' '.join(re.findall(r'[^\W_]+', s.upper())) + ' '
-EVERY_FILE = [words_in(html.unescape(open(os.path.join(d, f), encoding='utf-8').read())) for d, _, fs in os.walk(B) for f in fs] + [words_in(html.unescape(open(x, encoding='utf-8').read())) for x in (a.public, a.admin)]
-STAYS = {words_in(ALLF[p][c]) for p in ALLF for c in ('PWS_NAME', 'ORG_NAME', 'ADMIN_NAME')}          # a name EPA also gives a system that stays named, such as one manager of several systems
-found = sorted(p for p, v in LEFT_NAMES.items() if any(words_in(x) in t for x in v if words_in(x) not in STAYS for t in EVERY_FILE))
-put('names: none of the names left out is in any file of the bundle or in either edition', LO['systems'] and not found, found)
-marked = sorted(r['fields']['PWSID'] for r in by_stream['epa_sdwis_public_water_system'] if r['fields']['PWS_NAME'] == LO['in_its_place'])
-put('names: the marker stands at the systems the key lists, and nowhere else', marked == LO['systems'], marked)
-put('names: report 01 says at how many systems a name is left out', f"- At {len(LO['systems'])} of the water systems in this packet the name, the organization and the contact are left out," in REP['01-record.md'], '')
-put('names: the list is a source of the bundle, by its sha256', LO.get('list_sha256') in {d['doc_id'] for d in J('data/documents.json')}, '')
 
 # 9. traps -----------------------------------------------------------------------------------------------------------------------
 KEY_SENTENCES = [s for f in KEY['expected_findings'] for s in f['must_say']] + [g['gap'] for g in KEY['expected_gaps_must_name']]

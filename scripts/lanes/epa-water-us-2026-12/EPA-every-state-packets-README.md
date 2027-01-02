@@ -1,18 +1,17 @@
 # EPA lane: every-state water packets and the national roll-up
 
-56 sealed packets (`xx-epa-water-2026-12-v3`: 49 states, the District of Columbia, five territories, the Navajo Nation) and one roll-up (`us-epa-water-2026-12-v3`).
-Washington keeps its own, longer packet (`wa-epa-water-2026-12-v4`, built by `../epa-water-2026-12/`); the roll-up reads that one. Washington is also built
+56 sealed packets (`xx-epa-water-2026-12-v4`: 49 states, the District of Columbia, five territories, the Navajo Nation) and one roll-up (`us-epa-water-2026-12-v4`).
+Washington keeps its own, longer packet (`wa-epa-water-2026-12-v3`, built by `../epa-water-2026-12/`); the roll-up reads that one. Washington is also built
 here in the every-state form, only as a cross-check, and that build is never placed.
 
 Version 2 keeps everything in version 1 and adds three parts: visits EPA's file records at each permit, formal enforcement actions with their penalties, and complete
 sanitary surveys of water systems. Inspectors' free-text comments are left out (Alexander, decision card, 2026-12-22 18:05 UTC).
 
-Version 3 keeps every figure in version 2 and leaves out private people's names (Alexander, by voice, 2026-12-31 01:17 UTC). The words `[name left out]` stand in place of a name at 2,991 permits and 52 water systems, listed by number
-in the key's two annexes. They cover every name the Explorer withholds (Alexander, decision card, 2027-01-02 09:28 UTC)
-and a bare personal name on a permit still in force (849 permits; the choice of the project's coordinator, a Claude session, which Alexander can reverse). At a water system its name, organization and contact are left out, and the names on a federal order at it.
-Copies of both annexes go in the pinned documents folder as `us/US_EPA_WATER_annex_names_left_out_v0.7.tsv` and `us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv`; the builder stops if one is missing or changed.
+Version 4 keeps every figure in version 2. Every name is printed as EPA's file prints it, private people's included, and EPA's summaries of orders are verbatim, with the e-mail addresses two of them hold
+(Alexander, 2027-01-02 11:04 and 11:06 UTC). Report 01 says so. Version 3 left names out; it was never filed. Its code is commit a983f66, and the lists it read stay with the key, so names can be obscured later.
+This repository is public: the packets are not kept in it, and no name from those lists is written in it.
 
-Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.7.json`. Its figures are version 0.4's, counted twice by separate code and committed before these builders.
+Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.8.json`. Its figures are version 0.4's, counted twice by separate code and committed before these builders.
 
 | Step | Script | Notes |
 |---|---|---|
@@ -23,8 +22,8 @@ Reference: `docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.7.json`. Its fig
 | 5 | `check_epa_water_places.py`, `check_epa_water_rollup.py` | read the key and EPA's national files; import nothing from the builders |
 | 6 | `tamper_epa_water_places.py`, `tamper_epa_water_rollup.py` | one alteration at a time; caught only when the item aimed at fails |
 
-Version 3, run of 2027-01-02, is in `results-2027-01-02.json`: 11,434 of 11,434 items at 57 places, 126 of 126 on the roll-up, two builds byte-identical, 124 of 124 and 72 of 72 altered copies caught. That run
-used fresh copies of seven web pages, so its seals are not the ones to file; the file says which. No version 3 packet has been filed or published.
+Version 4, run of 2027-01-02, is in `results-2027-01-02.json`: 10,978 of 10,978 items at 57 places, 126 of 126 on the roll-up, two builds byte-identical, 113 of 113 and 72 of 72 altered copies caught. That run
+used fresh copies of seven web pages, so its seals are not the ones to file; the file says which. No version 4 packet has been filed or published.
 
 Version 2, results of 2026-12-22, are in `results-2026-12-22.json`: 10,807 of 10,807 items at 57 places, 126 of 126 on the roll-up, two builds byte-identical, 106 of 106 and 72 of 72
 altered copies caught, with every seal. The first run of the places' altered copies caught 97 of 105 and showed two gaps in the checker, both fixed: a finding could carry

@@ -5,11 +5,10 @@ Subjects: individual discharge permits (EPA's ICIS-NPDES file) and public drinki
 The two have different as-of dates and are never added together or dated the same.
 
 Shape: the elder-care v24 packet (Alexander, 2026-12-20 18:31 UTC: "All lanes should be like this").
-Key: docs/keys/epa-water/WA_EPA_WATER_KEY_v0.7.json. Key v0.3 was committed before this builder was written; v0.4 (the formal-action sentence
+Key: docs/keys/epa-water/WA_EPA_WATER_KEY_v0.6.json. Key v0.3 was committed before this builder was written; v0.4 (the formal-action sentence
 corrected, the federal orders added) was committed before this builder was changed to match it.
 v0.5 (the EPA-run systems EPA does not list as serving the state, shown apart) was also committed before this builder was changed to match it.
 v0.6 (permit visits, formal enforcement under the permits, sanitary surveys) likewise. Everything version 2 of the packet held is kept.
-v0.7 (the names of two water systems left out, no count changed) likewise.
 This builder shares no code with the key's recount (epa_water_key_recount_v1.py) and does not read the key file:
 it reads the same pinned public inputs with its own code. The sentences the key requires are typed in here.
 
@@ -39,7 +38,7 @@ import slice_parts as sp  # noqa: E402
 csv.field_size_limit(1 << 30)
 BUILDER_VERSION = '0.4.0'
 STATE_TABLE = {
-    'WA': {'name': 'Washington', 'bundle': 'wa-epa-water-2026-12-v4', 'epa_region': '10',
+    'WA': {'name': 'Washington', 'bundle': 'wa-epa-water-2026-12-v3', 'epa_region': '10',
            'permit_agency': 'Washington Department of Ecology', 'water_agency': 'Washington Department of Health, Office of Drinking Water',
            'state_issuer_code': 'ST6', 'epa_issuer_code': 'EP6', 'quarter': '2026Q3', 'quarter_words': 'fiscal 2026 third quarter',
            'quarter_months': 'April to June 2026', 'quarter_end': '2026-06-30',
@@ -126,8 +125,6 @@ DOCS = [
      'https://www.epa.gov/sites/default/files/2013-09/documents/npdescms.pdf', f'document as read {READ_OVERSIGHT}'),
     ('known_problems', 'ref/echo-known-data-problems.html', '48554964997cc4f27f3e8a9d7ab019ad0395eedf164c64e7f2e0d48737f773e8', "EPA's Known Data Problems page (Washington permit data)", EPA_ECHO,
      'https://echo.epa.gov/resources/echo-data/known-data-problems', f'page as read {READ_OVERSIGHT}'),
-    ('system_names', 'us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv', '455262f3810a6628900bf7dd76df9921cb9d9d5a8821c55d68856783fef0d9b3', 'List of the water systems where a name is left out, by system number; it holds no names', 'Luminari (EPA water lane)',
-     'docs/keys/epa-water/every-state/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv in the Atlas repository', 'answer key version 0.7'),
 ]
 OVERSIGHT_DOCS = ('inspections', 'formal_actions', 'site_visits', 'oversight_extract', 'cfr_123_26', 'cfr_142_16', 'strategy', 'known_problems')
 for k, rel, sha, typ, party, url, release in DOCS:
@@ -369,11 +366,6 @@ for dk, ent, title in (('backlog_state', SI, 'State-issued existing individual p
 
 # drinking water -------------------------------------------------------------------------------
 SYS = {r['PWSID']: r for r in rows_of('systems')}
-NAME_OUT = '[name left out]'          # key v0.7: a system whose name may be a private person's is listed by its number; its name, organization and contact go before anything is counted or written
-with open(P('us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv'), encoding='utf-8') as fh:
-    LEFT = sorted(r['system'] for r in csv.DictReader(fh, delimiter='\t') if r['system'] in SYS)
-for p in LEFT:
-    SYS[p].update({c: NAME_OUT for c in ('PWS_NAME', 'ORG_NAME', 'ADMIN_NAME') if SYS[p][c].strip()})
 if {r['SUBMISSIONYEARQUARTER'] for r in SYS.values()} != {ST['quarter']}:
     raise bc.BuildError('the water system file is not all ' + ST['quarter'])
 STATE_SYS = sorted(p for p, r in SYS.items() if r['PRIMACY_AGENCY_CODE'] == STATE)          # primacy agency, never the mailing STATE_CODE
@@ -1280,7 +1272,6 @@ rec += ['', '## Which edition prints what', '',
         f"- Everything in this version is public: each finding rests on more than one official record. The admin edition prints the same pages. {D('permits')} {D('systems')}",
         f"- Permits and water systems EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them. Nothing in this packet is text from a tribe's own pages, so nothing here waits for a council. {D('facilities')} {D('systems')}",
         f"- A water system's organization and administrative contact name are carried in the system's record as EPA's file prints them. The contact's e-mail, phone, fax, street address, mailing city and ZIP code are never read into any file of this bundle. {D('systems')}",
-        f"- At {len(LEFT)} of the water systems in this packet the name, the organization and the contact are left out, because EPA's file does not show whether the name is a private person's. The words {NAME_OUT} stand in their place. The system number leads to EPA's own public record. Every count includes these systems. {D('system_names')} {D('systems')}",
         f"- No person served by a water system is named, described or counted in a way that could single anyone out; the only population figures are EPA's per-system estimates. {D('systems')}",
         '', '## Sources', '']
 for d_ in sorted(b.documents, key=lambda x: x['file_name']):
@@ -1530,7 +1521,7 @@ parts = sp.slice_parts(NAME, len(IND), REG_UNIT, b.records, b.findings, b.quotes
 
 reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
 res = b.write(OUT, reports, {
-    'key': f'{STATE}_EPA_WATER_KEY_v0.7.json',
+    'key': f'{STATE}_EPA_WATER_KEY_v0.6.json',
     'finding_ids': FID, 'gap_ids': G,
     'as_of': {'permits': AS_OF, 'drinking_water': ST['quarter'], 'federal_cases': CASES_AS_OF, 'note': 'The two subjects have different as-of dates. No figure combines them.'},
     'decided': ["Alexander, 2026-12-21 10:06 UTC (decision card): the first EPA set leads with water: discharge permits and drinking water.",
@@ -1539,12 +1530,10 @@ res = b.write(OUT, reports, {
                 "Alexander, 2026-12-21 11:49 UTC (decision card): the Region 10 water systems that carry Unaddressed violations are named, the same as state systems.",
                 "Alexander, 2026-12-22 12:19 UTC (decision card): the sentence about formal action is corrected and the federal orders at the named systems are shown.",
                 "Alexander, 2026-12-22 18:05 UTC (decision card): inspections, enforcement and water system surveys are added, Washington first; inspectors' free-text comments stay out.",
-                'Alexander, 2026-12-31 01:17 UTC (voice): "I said system side names only."',
-                "Alexander, 2027-01-02 09:28 UTC (decision card): the water packets also leave out every name the Explorer withholds.",
                 "The project's coordinator, 2026-12-22 13:02 UTC, on this lane's recommendation (Alexander's to change): the EPA-run systems EPA's file does not list as serving the state are shown in their own labeled group."],
     'visibility_rule': "public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on more than one official record, so both editions print the same pages. "
                        "Permits and water systems EPA marks as tribal are listed like every other.",
-    'privacy': {'contact_fields_never_read': NEVER_READ, 'contact_names': "ORG_NAME and ADMIN_NAME are carried as EPA's file prints them (the names rule), except at a system on the list of system names left out; lane choice on the rest, Alexander's to change"},
+    'privacy': {'contact_fields_never_read': NEVER_READ, 'contact_names': "ORG_NAME and ADMIN_NAME are carried as EPA's file prints them (the names rule); lane choice on the rest, Alexander's to change"},
     'law_caution': {'F08': R10_LAW_CAUTION, 'F09': R10_LAW_CAUTION},
     'issuer_codes': {'state': SI, 'epa': EI}, 'epa_region': REGION, 'quarter_months': ST['quarter_months'], 'quarter_end': ST['quarter_end'],
     'issuer_code_reading': {'note': "EPA's dictionary gives ST6 as State and EP6 as U.S. EPA; the ISSUING_AGENCY column of the same rows is printed beside it", 'issuing_agency_values': ISSUER_WORDS},
