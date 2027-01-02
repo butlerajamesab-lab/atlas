@@ -31363,7 +31363,7 @@
   },
   {
    "id": "G10",
-   "gap": "What a visit or a survey found is not carried, apart from an inspector's free-text comment on a complete survey. Those are printed in report 05 as EPA has them, without the name of any private person."
+   "gap": "What a visit or a survey found is not carried, apart from an inspector's free-text comment on a complete survey. Those are printed in the last part of report 01 as EPA has them, without the name of any private person."
   },
   {
    "id": "G11",
@@ -31421,7 +31421,7 @@
   },
   {
    "id": "X12",
-   "trap": "an e-mail address, phone number or street address in reports 00 to 04 that EPA's own order summary does not hold; in report 05 or a record, one that differs from EPA's file"
+   "trap": "an e-mail address, phone number or street address in the reports that EPA's own order summary does not hold; in the last part of report 01 or a record, one that differs from EPA's file"
   },
   {
    "id": "X13",
@@ -31591,7 +31591,7 @@
   }
  ],
  "contacts_and_comments": {
-  "report": "05-contacts-and-comments.md",
+  "report": "01-record.md, its last part",
   "contact_details": "one record for each water system record in the packet, with EPA's e-mail, phone, fax and mailing address columns",
   "facility_addresses": "one record for each permit in the packet",
   "comments": "one record for each row of SDWA_SITE_VISITS with VISIT_REASON_CODE SNSV and a comment, at a system that has a record of surveys",

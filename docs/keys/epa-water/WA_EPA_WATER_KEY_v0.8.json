@@ -4401,7 +4401,7 @@
     "EPA's file does not say which community systems the state allows five years, so no system is said to be past its own limit",
     "a blank in EPA's file does not show that no survey was done; the Department of Health's own system may hold surveys EPA's file does not",
     "the count runs back from 2026-06-30, the last day of the quarter EPA's file covers, so a survey only days older than five years is on the list",
-    "inspectors' comments are in report 05; what each survey found is not otherwise carried"
+    "inspectors' comments are in the last part of report 01; what each survey found is not otherwise carried"
    ]
   }
  ],
@@ -4716,7 +4716,7 @@
   },
   {
    "id": "G14",
-   "gap": "What a visit or a survey found is not carried, apart from an inspector's free-text comment on a complete survey. Those are printed in report 05 as EPA has them, without the name of any private person."
+   "gap": "What a visit or a survey found is not carried, apart from an inspector's free-text comment on a complete survey. Those are printed in the last part of report 01 as EPA has them, without the name of any private person."
   },
   {
    "id": "G15",
@@ -4730,7 +4730,7 @@
  "privacy_rules": [
   "People harmed by a system are never named, described or counted in a way that could single one out.",
   "System-side names an official record gives are named: permit holders, water systems, agencies, and a water system's administrative contact name as EPA's file prints it.",
-  "A water system contact's e-mail, phone, fax and mailing address are printed as EPA's file prints them, in report 05 and its records.",
+  "A water system contact's e-mail, phone, fax and mailing address are printed as EPA's file prints them, in the last part of report 01 and its records.",
   "Systems and facilities EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them, in both editions. Nothing in this lane is Recognition-card text, so nothing here waits for a council."
  ],
  "traps_must_not_appear": [
@@ -4804,7 +4804,7 @@
   },
   {
    "id": "X18",
-   "trap": "an e-mail address, phone number or street address in reports 00 to 04 that EPA's own order summary does not hold; in report 05 or a record, one that differs from EPA's file"
+   "trap": "an e-mail address, phone number or street address in the reports that EPA's own order summary does not hold; in the last part of report 01 or a record, one that differs from EPA's file"
   },
   {
    "id": "X19",

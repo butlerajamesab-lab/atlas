@@ -159,6 +159,8 @@ No earlier water figure changed.
 
 Added: a water system contact's e-mail, phone, fax and mailing address; a facility's street address; inspectors' comments on complete sanitary surveys. Still not carried: the evaluation codes of a site visit, the security one among them.
 
+Where it is printed: the last part of report 01. The first wording of this version gave it a report of its own, and a trial build showed that the shared bundle check allows no sixth report file. The keys' wording changed to fit; no count, quote or name rule did.
+
 Limits: EPA has no field that says a permit is for one home or that a person in a comment is a resident. Both lists were made by rules and by reading, and can miss a name.
 
 Undo: point the builders and checkers back at key v0.8 (and v0.6 for Washington), which are unchanged.
