@@ -1,0 +1,5 @@
+{"key_id":"us-hud-owners-managers","version":"0.1","written":"2027-01-02","status":"draft, not frozen. Written before the count; the old figures were known.",
+ "source":"HUD MF-Properties-with-Assistance-Sec8-Contracts1.xlsx, posted 2026-12-08",
+ "measures":{"R055":"owner_participant_id printed on 2 or more property_id in the same state_code","R056":"mgmt_agent_participant_id printed on 2 or more property_id in the same state_code","R092":"the same numbers printed on properties in two or more states"},
+ "old":{"R055_sum_of_places":718,"R056_sum_of_places":3185,"R055_WA":"33 owners, 89 of 431 properties","R056_WA":"64 agents, 367 properties"},
+ "rule":"Grouped by HUD's number, never by name."}
