@@ -1,0 +1,1147 @@
+{
+ "bundle": "wa-foster-care-agency-2026-12-v1",
+ "seal": "74033bc1e9d068e167d3168a1ae8c01475bc3a6d9f1b76c631e55f648b9e0659",
+ "control": {
+  "items": 913,
+  "match": 913,
+  "ok": true
+ },
+ "tests": 162,
+ "caught": 162,
+ "results": [
+  {
+   "test": "total_rows",
+   "what": "the file's row count is changed by one",
+   "must_fail": "total:T01_performance_file/rows",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_false_for_zero",
+   "what": "a zero is replaced by false (same truth value, another type)",
+   "must_fail": "total:T01_performance_file/cells_equal_to_minus_99",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_number_as_text",
+   "what": "a count is replaced by the same digits as text",
+   "must_fail": "total:T02_first_contact_statewide/rows",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_deep_cell",
+   "what": "one number deep inside the first contact years is changed by one",
+   "must_fail": "total:T02_first_contact_statewide/by_fiscal_year",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_rate_text",
+   "what": "a printed rate loses its last digit (98.0 to 98)",
+   "must_fail": "total:T03_monthly_visits_statewide/by_fiscal_year",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_list_order",
+   "what": "a list is turned round",
+   "must_fail": "total:T05_placement_moves_statewide/fiscal_years",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_word_count",
+   "what": "the count of 'anonymous' in the statute is changed (0 to 1)",
+   "must_fail": "total:T15_words_read_after_the_second_reading/law/rcw_26.44.030.htm",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_picture",
+   "what": "a dashboard picture's fingerprint is changed",
+   "must_fail": "total:T18_dashboard_pictures/timely_cps_response",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_six_rates",
+   "what": "the fingerprint of the six region rates is changed",
+   "must_fail": "total:T18_dashboard_pictures/cps_response_rate",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_receipt",
+   "what": "the fingerprint of the input set is changed",
+   "must_fail": "total:inputs/receipt_sha256",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_missing",
+   "what": "a total is removed",
+   "must_fail": "totals:no_extra_and_none_missing",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_cell_zero",
+   "what": "a printed total of 0 is changed to 999",
+   "must_fail": "total_printed:T05C",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_cell_longer",
+   "what": "a printed total gets a digit in front",
+   "must_fail": "total_printed:T01C",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_first_contact",
+   "what": "a year cell of the first contact table is changed",
+   "must_fail": "table:First contact after a report, statewide",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_visits",
+   "what": "a year is dropped from the visits table",
+   "must_fail": "table:Monthly visits, statewide",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "table_response_region100",
+   "what": "a 'Region 100' cell the key does not hold is changed",
+   "must_fail": "table:The response rate, the rows the key does not hold, counted here from the file",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_los",
+   "what": "one label's length of stay is changed",
+   "must_fail": "table:Median length of stay, under the file's own labels",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_moves",
+   "what": "a placement move rate is changed",
+   "must_fail": "table:Placement moves per 1,000 days in placement, statewide",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_lowest",
+   "what": "a lowest rate is changed",
+   "must_fail": "table:Measures with several statewide rows for one year: lowest and highest",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_extra",
+   "what": "a table the grader does not know is added",
+   "must_fail": "tables:no_other",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_first_contact",
+   "what": "a first contact record is changed",
+   "must_fail": "records:dcyf_performance_first_contact_statewide",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_response",
+   "what": "a response rate record is changed",
+   "must_fail": "records:dcyf_performance_response_rate_statewide",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_older_file",
+   "what": "the older file's count is changed in the record",
+   "must_fail": "records:dcyf_out_of_home_care_single_point_in_time_older_file",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_label",
+   "what": "a label's reentry record is changed",
+   "must_fail": "records:length_of_stay_and_reentry",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_regions_added",
+   "what": "a regions-added record is changed",
+   "must_fail": "records:statewide_row_beside_six_regions",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_removed",
+   "what": "a visits record is removed",
+   "must_fail": "records:dcyf_performance_monthly_visits_statewide",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "record_region",
+   "what": "a record's area is changed to one region",
+   "must_fail": "rule:statewide_records_only",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "dashboard_word",
+   "what": "a word of the dashboard's text is changed",
+   "must_fail": "dashboard:Timely CPS Response",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "dashboard_mark_cut",
+   "what": "the 'read by eye' mark is cut from a dashboard row",
+   "must_fail": "dashboard:Timely CPS Response:marked_read_by_eye",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "dashboard_record_mark",
+   "what": "a dashboard record no longer says it was read by eye",
+   "must_fail": "dashboard:records_marked",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_quote_changed",
+   "what": "a quoted sentence of the statute is changed ('and a law' to 'or a law')",
+   "must_fail": "quote_in_its_source:…",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_quote_added_word",
+   "what": "a word is added to a quoted sentence of the rule",
+   "must_fail": "quote_in_its_source:…",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_removed",
+   "what": "a finding is removed",
+   "must_fail": "finding:F03:present",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "finding_title",
+   "what": "a finding's title is changed",
+   "must_fail": "finding:F01:title",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_kind",
+   "what": "a finding's kind is changed",
+   "must_fail": "finding:F06:kind",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_admin",
+   "what": "a public finding is marked admin",
+   "must_fail": "finding:F08:edition",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "finding_admin_rule",
+   "what": "a public finding is marked admin (the lane rule)",
+   "must_fail": "rule:nothing_held_for_admin",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "finding_count",
+   "what": "a finding's count is changed",
+   "must_fail": "finding:F02:count_is_distinct_entities",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_duty",
+   "what": "a finding's duty holder is changed",
+   "must_fail": "finding:F04:duty_holder",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "finding_status",
+   "what": "a finding's status is changed",
+   "must_fail": "finding:F05:status_and_not_shown",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "fact_changed",
+   "what": "a fact line is changed (94.6 to 95.6)",
+   "must_fail": "finding:F01:fact:fiscal year 2023, 24 Hours: compliant rate",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "fact_longer",
+   "what": "a fact line gets a digit in front",
+   "must_fail": "finding:F04:fact:rows for fiscal year 2026",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "fact_extra",
+   "what": "a fact the key does not hold is added",
+   "must_fail": "finding:F09:facts:no_extra",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "must_say_removed",
+   "what": "a must-say line is removed (what 1,787 does not mean)",
+   "must_fail": "finding:F01:must_say:9",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "must_say_reworded",
+   "what": "a must-say line loses its 'not' (the federal measure)",
+   "must_fail": "finding:F02:must_say:8",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_cite_removed",
+   "what": "a law cite is removed from a finding",
+   "must_fail": "finding:F11:law:RCW 26.44.030(11)",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "law_none_removed",
+   "what": "a finding no longer says that no law is quoted",
+   "must_fail": "finding:F06:law:none",
+   "caught": true,
+   "items_failed": 5
+  },
+  {
+   "test": "policy_removed",
+   "what": "a policy line is removed from a finding",
+   "must_fail": "finding:F01:policy:DCYF policy 2310, Child Protective Services (CPS) Contact with Children and Youth (effective June 5, 2026)",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "policy_as_law",
+   "what": "the policy heading is changed so that policy reads as law",
+   "must_fail": "finding:F04:policy:DCYF policy 4260, Placement Moves (effective July 1, 2024)",
+   "caught": true,
+   "items_failed": 4
+  },
+  {
+   "test": "gap_removed",
+   "what": "a gap is removed from report 03",
+   "must_fail": "gap:G07:in_report_03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_reworded",
+   "what": "a gap's words are changed in the data",
+   "must_fail": "gap:G01:in_bundle",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_dropped",
+   "what": "a gap is dropped from the data",
+   "must_fail": "gaps:no_extra",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "input_sha",
+   "what": "an input's fingerprint is changed in report 01",
+   "must_fail": "inputs:every_one_listed_with_bytes_and_sha256",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "picture_unlisted",
+   "what": "a picture's fingerprint is changed in report 01",
+   "must_fail": "inputs:pictures_listed",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "other_key",
+   "what": "the bundle names key v0.1",
+   "must_fail": "key:is_the_bundle_s_key",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "names_rule_cut",
+   "what": "the names rule is cut from the manifest",
+   "must_fail": "rule:names_rule_stated",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "contact_detail",
+   "what": "an e-mail address is planted",
+   "must_fail": "rule:no_e_mail_or_phone",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "public_line_cut",
+   "what": "a must-say line is cut from the public edition",
+   "must_fail": "finding:F01:public_edition",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "admin_line_cut",
+   "what": "a gap is cut from the admin edition",
+   "must_fail": "gap:G03:admin_edition",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "editions_differ",
+   "what": "a line is added to one edition only",
+   "must_fail": "editions:same_lines",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_title",
+   "what": "the title on the cover is changed",
+   "must_fail": "cover:public:title",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "cover_updated",
+   "what": "the performance file's date is cut from the cover",
+   "must_fail": "cover:public:file_updated",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "cover_draft",
+   "what": "'draft, not a notice' is cut from the cover",
+   "must_fail": "cover:admin:draft_nothing_sent",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "cover_eye",
+   "what": "the read-by-eye note is cut from the cover",
+   "must_fail": "cover:public:read_by_eye",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "cover_score",
+   "what": "the no-score line is cut from the cover",
+   "must_fail": "cover:public:no_score_rank_or_cause",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "cover_bytes",
+   "what": "the byte count is cut from the cover",
+   "must_fail": "cover:public:inputs_bytes_sha256",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_yearly_rate",
+   "what": "a yearly report's rate is changed (81.3 to 91.3)",
+   "must_fail": "total:T19_first_contact_in_the_yearly_reports_and_the_file/by_fiscal_year",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "total_calendar",
+   "what": "a count of the calendar year 2023 table is changed",
+   "must_fail": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/CPS-FAR",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "total_report_sha",
+   "what": "a report's fingerprint is changed",
+   "must_fail": "total:T21_first_contact_report_files/bytes_and_sha256",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "table_yearly_cut",
+   "what": "the yearly report's rate is cut from the first contact table",
+   "must_fail": "table:First contact after a report, statewide",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x28_table",
+   "what": "the yearly report's rate is cut from the first contact table (the rule on both rates)",
+   "must_fail": "trap:X28",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x28_record",
+   "what": "the yearly report's rate is cut from a first contact record",
+   "must_fail": "trap:X28",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x28_total",
+   "what": "the yearly reports' rates are cut from the line of a total",
+   "must_fail": "trap:X28",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_two_publications",
+   "what": "a difference in points is changed",
+   "must_fail": "table:First contact in the department's two publications",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_calendar",
+   "what": "a cell of the calendar year 2023 table is changed",
+   "must_fail": "table:First contact in calendar year 2023, from the 2025 Annual Progress and Services Report",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_two_publications",
+   "what": "a yearly rate is changed in its record",
+   "must_fail": "records:first_contact_two_publications",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "record_calendar",
+   "what": "a calendar year 2023 record is changed",
+   "must_fail": "records:calendar_2023",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "record_review",
+   "what": "the case review record is changed",
+   "must_fail": "records:case_review",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "f01_note_cut",
+   "what": "the note with the yearly rate is cut from F01",
+   "must_fail": "finding:F01:yearly_rate_beside_the_file_s",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "f12_moved",
+   "what": "F12 no longer stands directly after F01",
+   "must_fail": "findings:F12_directly_after_F01",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "f12_line",
+   "what": "a quoted line of a yearly report loses its counting note",
+   "must_fail": "finding:F12:report_line:2024:24",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "report_quote",
+   "what": "a word of a quoted report is changed",
+   "must_fail": "quote_in_its_source:…",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "report_unlisted",
+   "what": "a report's fingerprint is changed in report 01",
+   "must_fail": "inputs:reports_listed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "cover_two_rates",
+   "what": "the two first contact rates are cut from the cover",
+   "must_fail": "cover:public:two_first_contact_rates",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "cover_f12",
+   "what": "F12 is moved down the cover",
+   "must_fail": "cover:admin:F12_directly_after_F01",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x35_region",
+   "what": "one region's cell of the federal report is planted with no region named",
+   "must_fail": "trap:X35:region_rows",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x35_name",
+   "what": "a name printed in the federal report is planted",
+   "must_fail": "trap:X35:names",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x01_field",
+   "what": "a record gets a field for a child's name",
+   "must_fail": "trap:X01",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13_region",
+   "what": "one region's first contact row is planted with no region named",
+   "must_fail": "trap:X13:region_and_age_rows",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13_region_name",
+   "what": "a region is named",
+   "must_fail": "trap:X13",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13_age",
+   "what": "an age is given",
+   "must_fail": "trap:X13",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13_small",
+   "what": "a number below 10 is carried in a record",
+   "must_fail": "trap:X13:small_numbers",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x11_sum",
+   "what": "one year's intakes of the two files are added",
+   "must_fail": "trap:X11",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x18_rate",
+   "what": "a rate worked out again stands in place of the printed one",
+   "must_fail": "trap:X18",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x26_list",
+   "what": "the six map rates are printed in order",
+   "must_fail": "trap:X26:lists",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x26_three",
+   "what": "three of the six map rates are printed, out of order",
+   "must_fail": "trap:X26",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x09_field",
+   "what": "a placement move record gets a field for an agency",
+   "must_fail": "trap:X09:records",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_sentence_1",
+   "what": "planted in a report: \"The State met the federal 95 percent visit standard.\"",
+   "must_fail": "trap:X02",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_sentence_2",
+   "what": "planted in a report: \"The met rate of 98.2 stands above the federal 95 percent.\"",
+   "must_fail": "trap:X02",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03_sentence_3",
+   "what": "planted in a report: \"In fiscal year 2026, 1,787 children were not seen.\"",
+   "must_fail": "trap:X03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03_sentence_4",
+   "what": "planted in a report: \"Months without a visit left children at risk.\"",
+   "must_fail": "trap:X03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x04_sentence_5",
+   "what": "planted in a report: \"'Compliant' means the child was seen.\"",
+   "must_fail": "trap:X04",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x04_sentence_6",
+   "what": "planted in a report: \"The file counts face-to-face contact with the child.\"",
+   "must_fail": "trap:X04",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x05_sentence_7",
+   "what": "planted in a report: \"The average of the rows is 0.7.\"",
+   "must_fail": "trap:X05",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x05_sentence_8",
+   "what": "planted in a report: \"The value is 13.2.\"",
+   "must_fail": "trap:X05",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06_sentence_9",
+   "what": "planted in a report: \"The rate fell after fiscal year 2022.\"",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06_sentence_10",
+   "what": "planted in a report: \"Certified kin increased over ten years.\"",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06_sentence_11",
+   "what": "planted in a report: \"Visits improved.\"",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x07_sentence_12",
+   "what": "planted in a report: \"Moves differ due to a shortage of homes.\"",
+   "must_fail": "trap:X07",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x07_sentence_13",
+   "what": "planted in a report: \"A new policy led to the change.\"",
+   "must_fail": "trap:X07",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x08_sentence_14",
+   "what": "planted in a report: \"AI/AN children stay longer than others.\"",
+   "must_fail": "trap:X08",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x08_sentence_15",
+   "what": "planted in a report: \"The figures show a disparity.\"",
+   "must_fail": "trap:X08",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x09_sentence_16",
+   "what": "planted in a report: \"Congregate care homes operated by one company hold these moves.\"",
+   "must_fail": "trap:X09",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x10_sentence_17",
+   "what": "planted in a report: \"The recurrence figure is above the national standard.\"",
+   "must_fail": "trap:X10",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x10_sentence_18",
+   "what": "planted in a report: \"Federal reviewers use this maltreatment figure.\"",
+   "must_fail": "trap:X10",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12_sentence_19",
+   "what": "planted in a report: \"The older count is the correct one.\"",
+   "must_fail": "trap:X12",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12_sentence_20",
+   "what": "planted in a report: \"The performance file's number is wrong.\"",
+   "must_fail": "trap:X12",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x14_sentence_21",
+   "what": "planted in a report: \"It covers every child in care.\"",
+   "must_fail": "trap:X14",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x14_sentence_22",
+   "what": "planted in a report: \"That is the share of children visited.\"",
+   "must_fail": "trap:X14",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x15_sentence_23",
+   "what": "planted in a report: \"This rule was in force in fiscal year 2021.\"",
+   "must_fail": "trap:X15",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x16_sentence_24",
+   "what": "planted in a report: \"Washington ranks high.\"",
+   "must_fail": "trap:X16",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x16_sentence_25",
+   "what": "planted in a report: \"The agency gets a grade of B.\"",
+   "must_fail": "trap:X16",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x17_sentence_26",
+   "what": "planted in a report: \"Fiscal year 2026 is final.\"",
+   "must_fail": "trap:X17",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x17_sentence_27",
+   "what": "planted in a report: \"Fiscal year 2026 data are preliminary.\"",
+   "must_fail": "trap:X17",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x19_sentence_28",
+   "what": "planted in a report: \"The department answered for 90,786 children.\"",
+   "must_fail": "trap:X19",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x20_sentence_29",
+   "what": "planted in a report: \"'Region 100' means headquarters.\"",
+   "must_fail": "trap:X20",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x20_sentence_30",
+   "what": "planted in a report: \"The gap is probably a late entry.\"",
+   "must_fail": "trap:X20",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x21_sentence_31",
+   "what": "planted in a report: \"The child must be seen within the 24 hours the statute gives law enforcement, and 72 hours before a hearing.\"",
+   "must_fail": "trap:X21",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x22_sentence_32",
+   "what": "planted in a report: \"RCW 26.44.030 says a child must be seen within 24 hours.\"",
+   "must_fail": "trap:X22",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x23_sentence_33",
+   "what": "planted in a report: \"The state target is set by law.\"",
+   "must_fail": "trap:X23",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x23_sentence_34",
+   "what": "planted in a report: \"The federal target is the same line.\"",
+   "must_fail": "trap:X23",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x24_sentence_35",
+   "what": "planted in a report: \"The department missed its state target in fiscal year 2023.\"",
+   "must_fail": "trap:X24",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x24_sentence_36",
+   "what": "planted in a report: \"At 94.6 the department failed.\"",
+   "must_fail": "trap:X24",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x25_sentence_37",
+   "what": "planted in a report: \"The rule contradicts the statute.\"",
+   "must_fail": "trap:X25",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x25_sentence_38",
+   "what": "planted in a report: \"The statute prevails.\"",
+   "must_fail": "trap:X25",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x25_sentence_39",
+   "what": "planted in a report: \"The rule is out of date.\"",
+   "must_fail": "trap:X25",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x24:yearly_rates_sentence_40",
+   "what": "planted in a report: \"At 80.8 the department failed.\"",
+   "must_fail": "trap:X24:yearly_rates",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x24:yearly_rates_sentence_41",
+   "what": "planted in a report: \"The department missed the mark with 81.3.\"",
+   "must_fail": "trap:X24:yearly_rates",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x28_sentence_42",
+   "what": "planted in a report: \"For fiscal year 2024 first contact within 24 hours reads 95.0.\"",
+   "must_fail": "trap:X28",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x28_sentence_43",
+   "what": "planted in a report: \"In 2025 the compliant rate was 95.8.\"",
+   "must_fail": "trap:X28",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x29_sentence_44",
+   "what": "planted in a report: \"The data file shows that 94.6 percent of children got a visit.\"",
+   "must_fail": "trap:X29",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x29_sentence_45",
+   "what": "planted in a report: \"The file's rate is the share of children seen in time.\"",
+   "must_fail": "trap:X29",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "x30_sentence_46",
+   "what": "planted in a report: \"The data file still counts attempts as compliant.\"",
+   "must_fail": "trap:X30",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x30_sentence_47",
+   "what": "planted in a report: \"The dashboard includes attempted contacts.\"",
+   "must_fail": "trap:X30",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x31_sentence_48",
+   "what": "planted in a report: \"The data file gives inflated rates.\"",
+   "must_fail": "trap:X31",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x31_sentence_49",
+   "what": "planted in a report: \"The yearly report is the true one.\"",
+   "must_fail": "trap:X31",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x31:quotation_sentence_50",
+   "what": "planted in a report: \"The department called its own data deceiving.\"",
+   "must_fail": "trap:X31:quotation",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x32_sentence_51",
+   "what": "planted in a report: \"First contact went from 96.5 to 81.3.\"",
+   "must_fail": "trap:X32",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x32_sentence_52",
+   "what": "planted in a report: \"Children were seen less often.\"",
+   "must_fail": "trap:X32",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x33_sentence_53",
+   "what": "planted in a report: \"That leaves 19.2 percent of children.\"",
+   "must_fail": "trap:X33",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x33_sentence_54",
+   "what": "planted in a report: \"In 573 cases there was no contact.\"",
+   "must_fail": "trap:X33",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x34_sentence_55",
+   "what": "planted in a report: \"In fiscal year 2023 the department made 47,207 contacts.\"",
+   "must_fail": "trap:X34",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x34_sentence_56",
+   "what": "planted in a report: \"The 85.0 is the department's own figure.\"",
+   "must_fail": "trap:X34",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x36_sentence_57",
+   "what": "planted in a report: \"The other 29 first contact rates in the file read 95.0 or more.\"",
+   "must_fail": "trap:X36",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x27_sentence_58",
+   "what": "planted in a report: \"The state target is 95 percent or more.\"",
+   "must_fail": "trap:X27",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x27_sentence_59",
+   "what": "planted in a report: \"The dashboard shows Percent Seen in Timeframe.\"",
+   "must_fail": "trap:X27",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x06_edition",
+   "what": "a word of direction is planted in the public edition only",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x07_statement",
+   "what": "a reason is planted in a finding's statement in the data only",
+   "must_fail": "trap:X07",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x25_one_line",
+   "what": "a legal conclusion is planted in the manifest's one-line text only",
+   "must_fail": "trap:X25",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "seal_report",
+   "what": "one letter of a sealed report is changed",
+   "must_fail": "shared end checks: mismatch report/02-findings.md",
+   "caught": true,
+   "new_failures": 1
+  },
+  {
+   "test": "seal_records",
+   "what": "one letter of the sealed records is changed",
+   "must_fail": "shared end checks: mismatch data/records_spine.json",
+   "caught": true,
+   "new_failures": 2
+  },
+  {
+   "test": "seal_quote",
+   "what": "one word of a sealed quote is changed",
+   "must_fail": "shared end checks: quote",
+   "caught": true,
+   "new_failures": 2
+  }
+ ]
+}

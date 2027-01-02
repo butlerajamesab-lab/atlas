@@ -1,0 +1,688 @@
+{
+ "bundle": "wa-guardian-ad-litem-2026-12-v1",
+ "seal": "209c871c4612198f10e33474a3f88f15448bcc69c7d44cd708a6a77588e0cbcb",
+ "control": {
+  "test": "control",
+  "must_fail": null,
+  "caught": false,
+  "items_failed": 0,
+  "items": 1604,
+  "match": 1604
+ },
+ "tests": 112,
+ "caught": 112,
+ "results": [
+  {
+   "test": "total_int",
+   "must_fail": "total:T09_whatcom_family_law_registry/people_listed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_type",
+   "must_fail": "total:T05_statewide_grievance_rule/GALR_7_word_public",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_list",
+   "must_fail": "total:T20_groups_across_all_courts_read/prints_judge_remains_uninformed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_pairs",
+   "must_fail": "total:T16_same_tests_on_every_court_file/Adams",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "total_gone",
+   "must_fail": "totals:no_extra",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "total_carried",
+   "must_fail": "totals:carried_named",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "printed_number",
+   "must_fail": "printed:T05_statewide_grievance_rule/GALR_7_limit_days_case_pending",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "printed_yes",
+   "must_fail": "printed:T05_statewide_grievance_rule/GALR_7_separate_procedures_pending_and_concluded",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "printed_fee",
+   "must_fail": "printed:T09_whatcom_family_law_registry/posted_hourly_max",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_file",
+   "must_fail": "table:files:Lewis",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_file_gone",
+   "must_fail": "table:files",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "table_group",
+   "must_fail": "table:groups:prints_judge_remains_uninformed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_group_court",
+   "must_fail": "table:groups:prints_then_pending_and_decline_to_review",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_registry",
+   "must_fail": "table:registry",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "table_list",
+   "must_fail": "table:list",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "words_sealed",
+   "must_fail": "finding:F22:says",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "words_printed",
+   "must_fail": "finding:F22:says_printed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "line_dropped",
+   "must_fail": "finding:F22:says_printed",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "not_shown_sealed",
+   "must_fail": "finding:F13:does_not_show",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "not_shown_printed",
+   "must_fail": "finding:F13:does_not_show",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "basis",
+   "must_fail": "finding:F15:basis",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "title",
+   "must_fail": "finding:F23:title",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "see_also",
+   "must_fail": "finding:F22:see_also",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "count",
+   "must_fail": "finding:F25:count",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "visibility",
+   "must_fail": "finding:F10:visibility",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "machine_part",
+   "must_fail": "finding:F24:machine_read",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "beside_law",
+   "must_fail": "finding:F24:beside:GALR 7(g)",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "beside_printed",
+   "must_fail": "finding:F24:beside:GALR 7(g)",
+   "caught": true,
+   "items_failed": 4
+  },
+  {
+   "test": "edition_word",
+   "must_fail": "edition:public:F24",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "edition_limit",
+   "must_fail": "edition:admin:F10",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "editions_apart",
+   "must_fail": "editions:same_lines",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_text",
+   "must_fail": "gap:G20",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_report",
+   "must_fail": "gap:G27",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "gap_edition",
+   "must_fail": "gap:G25:editions",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "gap_gone",
+   "must_fail": "gaps:count",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "cover_line",
+   "must_fail": "cover:1",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "cover_draft",
+   "must_fail": "cover:draft",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "privacy_rules",
+   "must_fail": "privacy:rules_carried",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "quote_word",
+   "must_fail": "quote:04cb65d86e0b",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "quote_page",
+   "must_fail": "quote:04cb65d86e0b",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "quote_machine",
+   "must_fail": "quote:machine:16a331c962fe",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "quote_unlisted",
+   "must_fail": "quotes_of:F26",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "quote_place",
+   "must_fail": "quotes_where:F15",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "court_gone",
+   "must_fail": "courts:F23",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "court_added",
+   "must_fail": "courts:F22",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "spine",
+   "must_fail": "records:spine",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "source_list",
+   "must_fail": "sources:pinned",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x02_name",
+   "must_fail": "trap:X02:names",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_name_edition",
+   "must_fail": "trap:X02:names",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x02_phone",
+   "must_fail": "trap:X02:phones",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x02_mail",
+   "must_fail": "trap:X02:mail",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x23_mail",
+   "must_fail": "trap:X23",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x01_cause",
+   "must_fail": "trap:X01",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x01_field",
+   "must_fail": "trap:X01",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x36_mark",
+   "must_fail": "trap:X36",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x36_edition",
+   "must_fail": "trap:X36:public",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x36_cover",
+   "must_fail": "trap:X36:cover:admin",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "lead",
+   "must_fail": "leads:not_carried",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03_sentence_0",
+   "must_fail": "trap:X03",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x03_edition_0",
+   "must_fail": "trap:X03",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x04_sentence_1",
+   "must_fail": "trap:X04",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x05_sentence_2",
+   "must_fail": "trap:X05",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x06_sentence_3",
+   "must_fail": "trap:X06",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x07_sentence_4",
+   "must_fail": "trap:X07",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x07_edition_4",
+   "must_fail": "trap:X07",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x08_sentence_5",
+   "must_fail": "trap:X08",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x09_sentence_6",
+   "must_fail": "trap:X09",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x10_sentence_7",
+   "must_fail": "trap:X10",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x10_dependency_sentence_8",
+   "must_fail": "trap:X10:dependency",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x10_dependency_edition_8",
+   "must_fail": "trap:X10:dependency",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "x11_sentence_9",
+   "must_fail": "trap:X11",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12_sentence_10",
+   "must_fail": "trap:X12",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x12_fees_sentence_11",
+   "must_fail": "trap:X12:fees",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13_sentence_12",
+   "must_fail": "trap:X13",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x13_edition_12",
+   "must_fail": "trap:X13",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x14_sentence_13",
+   "must_fail": "trap:X14",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x15_sentence_14",
+   "must_fail": "trap:X15",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x16_sentence_15",
+   "must_fail": "trap:X16",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x17_sentence_16",
+   "must_fail": "trap:X17",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x17_edition_16",
+   "must_fail": "trap:X17",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x18_sentence_17",
+   "must_fail": "trap:X18",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x19_sentence_18",
+   "must_fail": "trap:X19",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x20_sentence_19",
+   "must_fail": "trap:X20",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x21_sentence_20",
+   "must_fail": "trap:X21",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "x21_edition_20",
+   "must_fail": "trap:X21",
+   "caught": true,
+   "items_failed": 4
+  },
+  {
+   "test": "x21_sentence_21",
+   "must_fail": "trap:X21",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x22_sentence_22",
+   "must_fail": "trap:X22",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x24_sentence_23",
+   "must_fail": "trap:X24",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x25_sentence_24",
+   "must_fail": "trap:X25",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x25_edition_24",
+   "must_fail": "trap:X25",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x26_sentence_25",
+   "must_fail": "trap:X26",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x27_sentence_26",
+   "must_fail": "trap:X27",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x28_sentence_27",
+   "must_fail": "trap:X28",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x29_sentence_28",
+   "must_fail": "trap:X29",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x29_edition_28",
+   "must_fail": "trap:X29",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x30_sentence_29",
+   "must_fail": "trap:X30",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x31_sentence_30",
+   "must_fail": "trap:X31",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x32_sentence_31",
+   "must_fail": "trap:X32",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x32_sentence_32",
+   "must_fail": "trap:X32",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x32_edition_32",
+   "must_fail": "trap:X32",
+   "caught": true,
+   "items_failed": 3
+  },
+  {
+   "test": "x33_sentence_33",
+   "must_fail": "trap:X33",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x33_sentence_34",
+   "must_fail": "trap:X33",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x34_sentence_35",
+   "must_fail": "trap:X34",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x35_sentence_36",
+   "must_fail": "trap:X35",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x35_edition_36",
+   "must_fail": "trap:X35",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x37_sentence_37",
+   "must_fail": "trap:X37",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x38_sentence_38",
+   "must_fail": "trap:X38",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x39_sentence_39",
+   "must_fail": "trap:X39",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x40_sentence_40",
+   "must_fail": "trap:X40",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x40_edition_40",
+   "must_fail": "trap:X40",
+   "caught": true,
+   "items_failed": 2
+  },
+  {
+   "test": "x41_sentence_41",
+   "must_fail": "trap:X41",
+   "caught": true,
+   "items_failed": 1
+  },
+  {
+   "test": "x42_sentence_42",
+   "must_fail": "trap:X42",
+   "caught": true,
+   "items_failed": 1
+  }
+ ]
+}

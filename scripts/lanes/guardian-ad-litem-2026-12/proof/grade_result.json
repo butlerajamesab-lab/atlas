@@ -1,0 +1,8030 @@
+{
+ "key": "WA_GUARDIAN_AD_LITEM_KEY_v0.5.json",
+ "key_sha256": "129ebb25a5d92910b98271301564bd641922b5d5e6b21154e63896121e17f496",
+ "bundle": "wa-guardian-ad-litem-2026-12-v1",
+ "seal": "209c871c4612198f10e33474a3f88f15448bcc69c7d44cd708a6a77588e0cbcb",
+ "items": 1604,
+ "match": 1604,
+ "results": [
+  {
+   "item": "editions:same_lines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T01_two_case_types/family_law_RCW_26.12.175",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T01_two_case_types/family_law_RCW_26.12.175",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T01_two_case_types/dependency_RCW_13.34.100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T01_two_case_types/dependency_RCW_13.34.100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T02_registry_rule/family_law_RCW_26.12.177",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T02_registry_rule/family_law_RCW_26.12.177",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T02_registry_rule/dependency_RCW_13.34.102",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T02_registry_rule/dependency_RCW_13.34.102",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/family_law_RCW_26.12.175",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/family_law_RCW_26.12.175",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/dependency_sections_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/dependency_sections_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/dependency_word_counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/dependency_word_counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/court_sets_hourly_rate_and_maximum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/court_sets_hourly_rate_and_maximum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/except_as_provided_by_local_court_rule",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/except_as_provided_by_local_court_rule",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/maximum_is_the_amount_chargeable_without_additional_court_review_and_approval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/maximum_is_the_amount_chargeable_without_additional_court_review_and_approval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/rates_set_in_the_order_of_appointment_or_earliest_date_and_before_billing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/rates_set_in_the_order_of_appointment_or_earliest_date_and_before_billing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/opens_with_an_exception_for_the_subregistry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/opens_with_an_exception_for_the_subregistry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T03_who_pays/covers_an_investigator",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T03_who_pays/covers_an_investigator",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/lettered_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/lettered_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/home_address_and_home_telephone_left_out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/home_address_and_home_telephone_left_out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/volunteer_may_use_maiden_name_or_pseudonym",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/volunteer_may_use_maiden_name_or_pseudonym",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/words_for_an_official_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/words_for_an_official_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/item_g_court_and_cause_number_of_a_removal_for_cause",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/item_g_court_and_cause_number_of_a_removal_for_cause",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/program_shall_maintain_the_record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/program_shall_maintain_the_record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/guardian_outside_a_program_provides_the_record_to_the_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/guardian_outside_a_program_provides_the_record_to_the_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T04_background_record/must_list_number_of_appointments_and_counties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T04_background_record/must_list_number_of_appointments_and_counties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_1_titles_covered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_1_titles_covered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_1_defines_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_1_defines_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_lettered_minimums",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_lettered_minimums",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_limit_days_case_pending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_limit_days_case_pending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_limit_days_case_concluded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_limit_days_case_concluded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_separate_procedures_pending_and_concluded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_separate_procedures_pending_and_concluded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_confidential_until_merit_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_confidential_until_merit_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_record_kept_for_courts_own_reference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_record_kept_for_courts_own_reference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_removal_notice_to_state_courts_office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_removal_notice_to_state_courts_office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_forwarded_not_less_than",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_forwarded_not_less_than",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_word_public",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_word_public",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_fair_treatment_appearance_of_fairness_and_conflict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_fair_treatment_appearance_of_fairness_and_conflict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_accommodates_volunteer_program_grievance_procedures",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_accommodates_volunteer_program_grievance_procedures",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_guardian_may_respond_to_the_complaint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_guardian_may_respond_to_the_complaint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_record_includes_sanctions_issued",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_record_includes_sanctions_issued",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_1_also_reaches_RCW_4.08.050_and_4.08.060",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_1_also_reaches_RCW_4.08.050_and_4.08.060",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_1_leaves_out_SPR_98.16W_and_chapter_11.96A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_1_leaves_out_SPR_98.16W_and_chapter_11.96A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_1_amended_effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_1_amended_effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/GALR_7_amended_effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/GALR_7_amended_effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T05_statewide_grievance_rule/statute_note_2000_c_124_s_16_each_superior_court_shall_adopt_grievance_rules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T05_statewide_grievance_rule/statute_note_2000_c_124_s_16_each_superior_court_shall_adopt_grievance_rules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/pages_pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/pages_pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/each_superior_court_maintains_a_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/each_superior_court_maintains_a_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/each_superior_court_has_a_grievance_procedure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/each_superior_court_has_a_grievance_procedure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/application_to_each_superior_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/application_to_each_superior_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/training_does_not_place_a_name_on_a_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/training_does_not_place_a_name_on_a_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/grievance_procedures_vary_by_county",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/grievance_procedures_vary_by_county",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/words_statewide_registry_or_statewide_list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/words_statewide_registry_or_statewide_list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/larger_courts_linked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/larger_courts_linked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T06_state_courts_office_pages/volunteer_program_pointed_to",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T06_state_courts_office_pages/volunteer_program_pointed_to",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/statute_RCW_2.56.030_15_statewide_curriculum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/statute_RCW_2.56.030_15_statewide_curriculum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/statute_names_titles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/statute_names_titles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/state_page_names_trainers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/state_page_names_trainers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/state_page_title_11_model_training_by_dshs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/state_page_title_11_model_training_by_dshs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/whatcom_page_says_state_does_not_provide_training",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/whatcom_page_says_state_does_not_provide_training",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/training_required_prior_to_appointment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/training_required_prior_to_appointment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/volunteers_may_use_alternative_training_approved_by_state_courts_office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/volunteers_may_use_alternative_training_approved_by_state_courts_office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/curriculum_shall_be_made_available_date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/curriculum_shall_be_made_available_date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/curriculum_shall_be_made_available_to_judges_court_personnel_and_guardians",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/curriculum_shall_be_made_available_to_judges_court_personnel_and_guardians",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T07_training/family_law_additional_training_when_it_is_available",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T07_training/family_law_additional_training_when_it_is_available",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T08_whatcom_pages/pages_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T08_whatcom_pages/pages_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T08_whatcom_pages/documents_fingerprinted_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T08_whatcom_pages/documents_fingerprinted_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T08_whatcom_pages/documents_bytes_together",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T08_whatcom_pages/documents_bytes_together",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T08_whatcom_pages/second_read_sentences_asked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T08_whatcom_pages/second_read_sentences_asked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T08_whatcom_pages/second_read_sentences_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T08_whatcom_pages/second_read_sentences_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T08_whatcom_pages/second_read_pages_with_same_sha256_as_first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T08_whatcom_pages/second_read_pages_with_same_sha256_as_first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T08_whatcom_pages/second_read_pages_with_same_bytes_as_first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T08_whatcom_pages/second_read_pages_with_same_bytes_as_first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/page_marked_updated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/page_marked_updated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/people_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/people_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/columns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/columns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/columns_holding_an_official_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/columns_holding_an_official_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/marked_inactive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/marked_inactive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/marked_mentor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/marked_mentor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/education",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/education",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/posted_retainer_dollars_sorted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/posted_retainer_dollars_sorted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/posted_retainer_min",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/posted_retainer_min",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/posted_retainer_max",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/posted_retainer_max",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/posted_hourly_dollars_sorted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/posted_hourly_dollars_sorted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/posted_hourly_min",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/posted_hourly_min",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/posted_hourly_max",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/posted_hourly_max",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T09_whatcom_family_law_registry/other_registries_named_in_the_page_menu",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T09_whatcom_family_law_registry/other_registries_named_in_the_page_menu",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/family_law_from_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/family_law_from_registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/parties_may_stipulate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/parties_may_stipulate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/strike_list_of_next",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/strike_list_of_next",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/dependency_rotational_and_caseload_through_juvenile_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/dependency_rotational_and_caseload_through_juvenile_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/dependency_preference_for_volunteers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/dependency_preference_for_volunteers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/parties_pay_equal_share_presumed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/parties_pay_equal_share_presumed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/privately_represented_presumed_able_to_pay",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/privately_represented_presumed_able_to_pay",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/county_pays_only_if_indigent_and_presumption_rebutted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/county_pays_only_if_indigent_and_presumption_rebutted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T10_whatcom_appointment_and_fees/named_guardian_may_decline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T10_whatcom_appointment_and_fees/named_guardian_may_decline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/goes_to_the_courts_own_advisory_committee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/goes_to_the_courts_own_advisory_committee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/months_after_discharge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/months_after_discharge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/must_bear_signature_name_and_address",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/must_bear_signature_name_and_address",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/may_forward_to_assigned_judicial_officer_if_case_ongoing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/may_forward_to_assigned_judicial_officer_if_case_ongoing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/pending_case_complaint_declined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/pending_case_complaint_declined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/trial_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/trial_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/choices_the_committee_has_on_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/choices_the_committee_has_on_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/guardian_response_business_days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/guardian_response_business_days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/merit_grounds_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/merit_grounds_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/outcomes_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/outcomes_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/complainant_and_guardian_notified_in_writing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/complainant_and_guardian_notified_in_writing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/main_block_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/main_block_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T11_whatcom_complaint_procedure/saved_reading_main_block_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T11_whatcom_complaint_procedure/saved_reading_main_block_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/pages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/pages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/guardian_rules_WCGALR_rescinded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/guardian_rules_WCGALR_rescinded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/rescinded_page_points_to",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/rescinded_page_points_to",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/grievance_rules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/grievance_rules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.2_months_after_discharge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.2_months_after_discharge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.2_must_bear_signature_name_and_address",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.2_must_bear_signature_name_and_address",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.3_may_forward_to_assigned_judicial_officer_if_case_ongoing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.3_may_forward_to_assigned_judicial_officer_if_case_ongoing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.3_choices_on_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.3_choices_on_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.3_pending_case_complaint_declined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.3_pending_case_complaint_declined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.3_trial_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.3_trial_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.3_guardian_response_business_days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.3_guardian_response_business_days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.3_merit_grounds_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.3_merit_grounds_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.3_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.3_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.4_outcomes_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.4_outcomes_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.4_recommendation_goes_to_the_presiding_judge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.4_recommendation_goes_to_the_presiding_judge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.4_complainant_and_guardian_notified_in_writing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.4_complainant_and_guardian_notified_in_writing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.5_confidential_unless_committee_finds_merit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.5_confidential_unless_committee_finds_merit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.5_no_merit_records_not_disclosed_except_by_court_order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.5_no_merit_records_not_disclosed_except_by_court_order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.6_days_if_case_pending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.6_days_if_case_pending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.6_days_if_case_concluded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.6_days_if_case_concluded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.6_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.6_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/grievance_rule_brackets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/grievance_rule_brackets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.7_removal_notice_to_state_courts_office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.7_removal_notice_to_state_courts_office",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCGAL_7.7_incoming_removal_notice_goes_to_presiding_judge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCGAL_7.7_incoming_removal_notice_goes_to_presiding_judge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/grievance_section_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/grievance_section_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_appointed_from_registry_under_RCW_26.12.175",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_appointed_from_registry_under_RCW_26.12.175",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_registry_list_on_the_courts_website",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_registry_list_on_the_courts_website",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_parties_encouraged_to_stipulate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_parties_encouraged_to_stipulate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_strike_list_of_next",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_strike_list_of_next",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_each_party_may_strike",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_each_party_may_strike",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_monthly_itemized_accounting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_monthly_itemized_accounting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_payment_due_days_after_billing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_payment_due_days_after_billing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_enforced_by_contempt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_enforced_by_contempt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_words_jail_time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_words_jail_time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCSPR_94.01_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCSPR_94.01_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCJuCR_2.4_first_seeks_a_volunteer_from_the_courts_casa_program",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCJuCR_2.4_first_seeks_a_volunteer_from_the_courts_casa_program",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCJuCR_2.4_casa_program_managed_by_judicial_GR_29_employees",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCJuCR_2.4_casa_program_managed_by_judicial_GR_29_employees",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCJuCR_2.4_otherwise_a_suitable_person_who_may_be_a_judicial_employee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCJuCR_2.4_otherwise_a_suitable_person_who_may_be_a_judicial_employee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCJuCR_2.4_court_does_not_have_a_guardian_ad_litem_program_as_defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCJuCR_2.4_court_does_not_have_a_guardian_ad_litem_program_as_defined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCJuCR_2.4_definition_cited",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCJuCR_2.4_definition_cited",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/WCJuCR_2.4_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/WCJuCR_2.4_bracket",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/whole_document_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/whole_document_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T12_whatcom_local_rules/county_web_summary_saved_reading_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T12_whatcom_local_rules/county_web_summary_saved_reading_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/pages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/pages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/policies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/policies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.00_committee_composition_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.00_committee_composition_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.00_guardians_on_committee_at_least",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.00_guardians_on_committee_at_least",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.00_grievances_resolved_pursuant_to_local_rules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.00_grievances_resolved_pursuant_to_local_rules",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_application_lettered_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_application_lettered_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_application_asks_license_or_professional_enrollment_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_application_asks_license_or_professional_enrollment_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_application_statement_of_no_criminal_history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_application_statement_of_no_criminal_history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_supporting_documentation_lettered_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_supporting_documentation_lettered_items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_state_patrol_forms_including_fingerprinting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_state_patrol_forms_including_fingerprinting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_recertification_education_hours_in_prior_12_months",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_recertification_education_hours_in_prior_12_months",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_mentor_years_experience",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_mentor_years_experience",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_mentor_completed_cases",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_mentor_completed_cases",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_no_one_with_aps_cps_finding_or_criminal_conviction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_no_one_with_aps_cps_finding_or_criminal_conviction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_no_license_suspension_or_pending_action_within_years",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_no_license_suspension_or_pending_action_within_years",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_cites_RCW_11.88.090",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.01_cites_RCW_11.88.090",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_registry_kept_under",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_registry_kept_under",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_registries_shall_not_include_volunteer_or_casa_programs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_registries_shall_not_include_volunteer_or_casa_programs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_adoption_and_minor_settlement_registries_informational_only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_adoption_and_minor_settlement_registries_informational_only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_annual_update_deadline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_annual_update_deadline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_removed_or_suspended_for_cause_after_committee_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_removed_or_suspended_for_cause_after_committee_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_emergency_suspension_by_court_administrator",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_emergency_suspension_by_court_administrator",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_reapply_no_sooner_than_months",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.02_reapply_no_sooner_than_months",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.03_title_11_strict_rotation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.03_title_11_strict_rotation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.03_court_may_but_is_not_obligated_to_appoint_stipulated_person",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.03_court_may_but_is_not_obligated_to_appoint_stipulated_person",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.03_court_employees_not_eligible_for_private_pay_cases",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.03_court_employees_not_eligible_for_private_pay_cases",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_heading_A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_heading_A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_application_cv_and_certificates_available_to_parties_on_request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_application_cv_and_certificates_available_to_parties_on_request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_separate_file_holds_complaints_and_evaluations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_separate_file_holds_complaints_and_evaluations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_that_file_not_available_for_public_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.04_that_file_not_available_for_public_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_no_guardian_required_to_serve_without_payment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_no_guardian_required_to_serve_without_payment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_indigency_bench_may_adopt_a_fee_scale",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_indigency_bench_may_adopt_a_fee_scale",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_order_maximum_wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_order_maximum_wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_retainer_replenished_when_balance_falls_to_dollars",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_retainer_replenished_when_balance_falls_to_dollars",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_work_suspended_if_not_replenished_within_days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_work_suspended_if_not_replenished_within_days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_words_jail_time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_words_jail_time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_private_pay_governed_by",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.05_private_pay_governed_by",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/WCO_9.07_access_to_sealed_court_files_within_scope",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/WCO_9.07_access_to_sealed_court_files_within_scope",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T13_whatcom_guardian_ad_litem_policy/whole_document_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T13_whatcom_guardian_ad_litem_policy/whole_document_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_first_order_form_word_maximum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_first_order_form_word_maximum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_retainer_order_form_word_maximum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_retainer_order_form_word_maximum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_total_amount_at_the_discretion_of_the_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_total_amount_at_the_discretion_of_the_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_prints_county_shall_bear_the_cost",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_prints_county_shall_bear_the_cost",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/statute_who_pays_sentence_is_in_subsection",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/statute_who_pays_sentence_is_in_subsection",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/local_rule_WCSPR_94.01_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/local_rule_WCSPR_94.01_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/local_rules_whole_document_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/local_rules_whole_document_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/statute_13.34.100_2_another_party_or_employee_shall_not_be_appointed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/statute_13.34.100_2_another_party_or_employee_shall_not_be_appointed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/GALR_7_opening_by_or_against_guardians_or_court_visitors_titles_11_13_26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/GALR_7_opening_by_or_against_guardians_or_court_visitors_titles_11_13_26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/GALR_7_word_month",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/GALR_7_word_month",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/GALR_7_adopted_effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/GALR_7_adopted_effective",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/WCGAL_7.1_administers_complaints_about_guardians_ad_litem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/WCGAL_7.1_administers_complaints_about_guardians_ad_litem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/grievance_section_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/grievance_section_words",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/WCGAL_7.3_investigation_begins_when_notice_sent_to_committee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/WCGAL_7.3_investigation_begins_when_notice_sent_to_committee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/WCGAL_7.4_removal_may_apply_to_each_registry_at_discretion_of_the_committee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/WCGAL_7.4_removal_may_apply_to_each_registry_at_discretion_of_the_committee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_WCO_9.01_registry_within_sole_discretion_of_committee_and_or_bench",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_WCO_9.01_registry_within_sole_discretion_of_committee_and_or_bench",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_WCO_9.02_G_last_sentence_stops_at",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_WCO_9.02_G_last_sentence_stops_at",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_WCO_9.01_shall_not_have_been_convicted_of_a_felony",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_WCO_9.01_shall_not_have_been_convicted_of_a_felony",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_word_felony",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_word_felony",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/statute_26.12.175_3_upon_appointment_shall_provide_the_parties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/statute_26.12.175_3_upon_appointment_shall_provide_the_parties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/statute_13.34.100_upon_appointment_shall_provide_the_parties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/statute_13.34.100_upon_appointment_shall_provide_the_parties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/local_rule_WCSPR_98.16_d_8_heading",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/local_rule_WCSPR_98.16_d_8_heading",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/local_rule_WCSPR_98.16_d_10_heading",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/local_rule_WCSPR_98.16_d_10_heading",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T14_whatcom_second_reading_additions/policy_pdf_producer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T14_whatcom_second_reading_additions/policy_pdf_producer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/superior_courts_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/superior_courts_listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/counties_named_in_the_list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/counties_named_in_the_list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/courts_with_rules_hosted_on_the_state_site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/courts_with_rules_hosted_on_the_state_site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/courts_marked_link_to_local_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/courts_marked_link_to_local_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/courts_marked_link_to_local_court_names",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/courts_marked_link_to_local_court_names",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/counties_in_the_link_out_courts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/counties_in_the_link_out_courts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/courts_listed_as_more_than_one_county",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/courts_listed_as_more_than_one_county",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/king_sub_page_rules_files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/king_sub_page_rules_files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/page_says_questions_go_to_the_local_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/page_says_questions_go_to_the_local_court",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/page_says_not_always_made_aware_of_local_changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/page_says_not_always_made_aware_of_local_changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/whatcom_link_on_the_list_ends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/whatcom_link_on_the_list_ends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/whatcom_link_on_the_list_is_document_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/whatcom_link_on_the_list_is_document_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T15_state_courts_site_list_of_local_rules/spokane_link_on_the_list_ends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T15_state_courts_site_list_of_local_rules/spokane_link_on_the_list_ends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Adams",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Adams",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Asotin_Garfield_Columbia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Asotin_Garfield_Columbia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Chelan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Chelan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Clallam",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Clallam",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Clark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Clark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Cowlitz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Cowlitz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Douglas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Douglas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Ferry_Pend_Oreille_Stevens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Ferry_Pend_Oreille_Stevens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Grant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Grant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Grays_Harbor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Grays_Harbor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Island",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Island",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Jefferson",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Jefferson",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/King",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/King",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/King_ER01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/King_ER01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/King_ER02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/King_ER02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Kitsap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Kitsap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Kittitas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Kittitas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Klickitat_Skamania",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Klickitat_Skamania",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Lincoln",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Lincoln",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Mason",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Mason",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Okanogan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Okanogan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Pacific_Wahkiakum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Pacific_Wahkiakum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Pierce",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Pierce",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/San_Juan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/San_Juan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Skagit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Skagit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Snohomish",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Snohomish",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Walla_Walla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Walla_Walla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Whatcom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Whatcom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T16_same_tests_on_every_court_file/Yakima",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T16_same_tests_on_every_court_file/Yakima",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/rules_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/rules_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/counties_in_the_courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/counties_in_the_courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/counties_in_the_courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/counties_in_the_courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/pages_in_the_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/pages_in_the_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/files_that_are_page_pictures",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/files_that_are_page_pictures",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/no_mention_of_guardian_ad_litem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/no_mention_of_guardian_ad_litem",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/guardian_ad_litem_named_but_word_grievance_absent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/guardian_ad_litem_named_but_word_grievance_absent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_then_pending_and_decline_to_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_then_pending_and_decline_to_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_then_pending_and_either_decline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_then_pending_and_either_decline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_decline_and_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_decline_and_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_decline_and_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_decline_and_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_a_60_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_a_60_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/prints_60_but_no_25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/prints_60_but_no_25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/guardian_named_and_neither_25_nor_60_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/guardian_named_and_neither_25_nor_60_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/quoted_sentences_checked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/quoted_sentences_checked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T17_groups_across_the_courts_read/quoted_sentences_from_machine_reading",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T17_groups_across_the_courts_read/quoted_sentences_from_machine_reading",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/rules_files_saved_from_a_county_site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/rules_files_saved_from_a_county_site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/every_saved_file_answered_http_200",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/every_saved_file_answered_http_200",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/courts_whose_county_site_refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/courts_whose_county_site_refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/refusal_http_code",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/refusal_http_code",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/benton_franklin_page_says_complete_set_effective_9_1_2026",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/benton_franklin_page_says_complete_set_effective_9_1_2026",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/lewis_page_links_file_named_effective_september_1_2026",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/lewis_page_links_file_named_effective_september_1_2026",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/thurston_page_names_rules_eff_9_1_2026",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/thurston_page_names_rules_eff_9_1_2026",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/whitman_page_links_local_court_rules_document_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/whitman_page_links_local_court_rules_document_number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T18_county_sites_for_the_link_out_courts/file_prints_effective_date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T18_county_sites_for_the_link_out_courts/file_prints_effective_date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T19_same_tests_on_the_four_county_site_files/Benton_Franklin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T19_same_tests_on_the_four_county_site_files/Benton_Franklin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T19_same_tests_on_the_four_county_site_files/Lewis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T19_same_tests_on_the_four_county_site_files/Lewis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T19_same_tests_on_the_four_county_site_files/Thurston",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T19_same_tests_on_the_four_county_site_files/Thurston",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T19_same_tests_on_the_four_county_site_files/Whitman",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T19_same_tests_on_the_four_county_site_files/Whitman",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/counties_in_the_courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/counties_in_the_courts_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/counties_in_the_courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/counties_in_the_courts_not_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/rules_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/rules_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/pages_in_the_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/pages_in_the_files_tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/prints_then_pending_and_decline_to_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/prints_then_pending_and_decline_to_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/prints_decline_and_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/prints_decline_and_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/prints_decline_and_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/prints_decline_and_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/prints_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/prints_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/prints_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/prints_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/prints_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/prints_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/guardian_named_and_neither_25_nor_60_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/guardian_named_and_neither_25_nor_60_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T20_groups_across_all_courts_read/quoted_sentences_checked_for_the_four_courts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T20_groups_across_all_courts_read/quoted_sentences_checked_for_the_four_courts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Asotin_Garfield_Columbia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Asotin_Garfield_Columbia",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Benton_Franklin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Benton_Franklin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Chelan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Chelan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Clallam",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Clallam",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Cowlitz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Cowlitz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Grant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Grant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Island",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Island",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Jefferson",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Jefferson",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/King",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/King",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Kitsap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Kitsap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Klickitat_Skamania",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Klickitat_Skamania",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Mason",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Mason",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Pacific_Wahkiakum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Pacific_Wahkiakum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Pierce",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Pierce",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Skagit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Skagit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Snohomish",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Snohomish",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Thurston",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Thurston",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "total:T21_sentences_added_after_the_second_reading/Yakima",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "printed:T21_sentences_added_after_the_second_reading/Yakima",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "totals:no_extra",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "totals:carried_named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "totals:carried_only_those",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Adams",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Asotin/Columbia/Garfield",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Chelan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Clallam",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Clark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Cowlitz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Douglas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Ferry/Pend Oreille/Stevens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Grant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Grays Harbor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Island",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Jefferson",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:King",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:King, ER01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:King, ER02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Kitsap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Kittitas",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Klickitat/Skamania",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Lincoln",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Mason",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Okanogan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Pacific/Wahkiakum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Pierce",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:San Juan",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Skagit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Snohomish",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Walla Walla",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Whatcom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Yakima",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Benton/Franklin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Lewis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Thurston",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:files:Whitman",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:groups:prints_then_pending_and_decline_to_review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:groups:prints_decline_and_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:groups:prints_decline_and_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:groups:prints_judge_remains_uninformed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:groups:prints_a_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:groups:prints_no_25_day_sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:groups:guardian_named_and_neither_25_nor_60_found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:registry",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "table:list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "findings:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F01:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F02:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F03:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F04:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F05:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F06:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F06",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F06",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F07:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F08:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F09:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F10:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F11:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F12:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F13:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F14:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F14",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F14",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F15:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F16:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F17:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F17",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F17",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F18:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F19:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F20:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F21:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F21",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F21",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:beside:GALR 7(b)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F22:beside:GALR 7(g)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F23:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:beside:GALR 7(g)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F24:beside:GALR 7(e)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:beside:GALR 7 opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F25:beside:GALR 7(g)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:beside:GALR 7 opening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F26:beside:GALR 7(g)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:says_printed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:does_not_show",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:basis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:see_also",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:visibility",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "finding:F27:machine_read",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:public:F27",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "edition:admin:F27",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gaps:count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G01:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G02:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G03:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G04:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G05:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G06",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G06:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G07:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G08:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G09:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G10:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G11:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G12:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G13:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G14",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G14:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G15:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G16:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G17",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G17:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G18:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G19:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G20:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G21",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G21:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G22:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G23:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G24:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G25:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G26:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G27",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "gap:G27:editions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "cover:draft",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "privacy:rules_carried",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "sources:pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "sources:only_ours_beside",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "sources:unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0464e9340df0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0464e9340df0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:04c456aa08be",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:04c456aa08be",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:04cb65d86e0b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:04cb65d86e0b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0508fb10e9f6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0508fb10e9f6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:059df83c4cc1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:059df83c4cc1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:08fb4ab3fa18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:08fb4ab3fa18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0a275154946a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0a275154946a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0af37bb8cdf7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0af37bb8cdf7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0c5e76262a8b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0c5e76262a8b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0e43353a6ff7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0e43353a6ff7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0edf4b0798b6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0edf4b0798b6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0f29c7234915",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0f29c7234915",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:0f70df1edfbb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:0f70df1edfbb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:107196f9b252",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:107196f9b252",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:10cbe0cea4eb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:10cbe0cea4eb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:10cc18e4074c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:10cc18e4074c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1100c1fb273c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1100c1fb273c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:12fb64e99229",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:12fb64e99229",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:138eb667f214",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:138eb667f214",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1455c3aec514",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1455c3aec514",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:14761803f0d5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:14761803f0d5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:14d323697b44",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:14d323697b44",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:15729a1b862e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:15729a1b862e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:162d0a9a822a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:162d0a9a822a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:16a331c962fe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:16a331c962fe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1a940ac38c23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1a940ac38c23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1b7565609e52",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1b7565609e52",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1c13932546d4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1c13932546d4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1c87424e6618",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1c87424e6618",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1caf7e21de09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1caf7e21de09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1d0435b06731",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1d0435b06731",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1e09c0b1fed4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1e09c0b1fed4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1e331b523452",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1e331b523452",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1e56ac4f4ec1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1e56ac4f4ec1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1e61ae0151a7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1e61ae0151a7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:1f0f620ebac6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:1f0f620ebac6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:20e778aa7ada",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:20e778aa7ada",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:21f6ef49b555",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:21f6ef49b555",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:221393f829ec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:221393f829ec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:224a07caba5c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:224a07caba5c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2606d18f8db1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2606d18f8db1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:26ce812d9966",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:26ce812d9966",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:27e9390a6482",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:27e9390a6482",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2815f581c4c0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2815f581c4c0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2974e828ac30",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2974e828ac30",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2997fdc82ead",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2997fdc82ead",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2a1e64c87f97",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2a1e64c87f97",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2a78fd21fdac",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2a78fd21fdac",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2a892612f874",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2a892612f874",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2b9a3d74bf9d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2b9a3d74bf9d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2c7aff8d2ddc",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2c7aff8d2ddc",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:2d9523d9f3ae",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:2d9523d9f3ae",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:32221b9edc8e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:32221b9edc8e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:333cea428106",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:333cea428106",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:33b5ad11913a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:33b5ad11913a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:348fdc25fa81",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:348fdc25fa81",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:3506b38da97f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:3506b38da97f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:3584bbf7b7f2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:3584bbf7b7f2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:35c59169c38a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:35c59169c38a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:3666065d2198",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:3666065d2198",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:37074cd70c07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:37074cd70c07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:384b3f5c9073",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:384b3f5c9073",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:3889e70d0c8a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:3889e70d0c8a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:3c69b3a35522",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:3c69b3a35522",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:3d2b6a55c764",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:3d2b6a55c764",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:3fec12252865",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:3fec12252865",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:400b5be4c369",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:400b5be4c369",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:400ebb30bab0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:400ebb30bab0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:431f9c575bd1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:431f9c575bd1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:440713d30cbd",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:440713d30cbd",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:44fb97222418",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:44fb97222418",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:45edb56fcbae",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:45edb56fcbae",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:46af521e667a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:46af521e667a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:47936b30ca03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:47936b30ca03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:48f1262fe334",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:48f1262fe334",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:4a1fecb8e983",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:4a1fecb8e983",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:4c7a4c2765d4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:4c7a4c2765d4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:4da7b8245119",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:4da7b8245119",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:4e001f611ee9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:4e001f611ee9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:4e2ac60c3fa1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:4e2ac60c3fa1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:4e708edbb140",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:4e708edbb140",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:50ee526a80bf",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:50ee526a80bf",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:52c890032789",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:52c890032789",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:52e62e7e9cc4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:52e62e7e9cc4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:550f95b3b224",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:550f95b3b224",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:55c7966158de",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:55c7966158de",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:5781034042da",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:5781034042da",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:5d26489520d3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:5d26489520d3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:5d8457115086",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:5d8457115086",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:5e385eed9993",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:5e385eed9993",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:5fbdf545b55c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:5fbdf545b55c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:6212a5f73d4a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:6212a5f73d4a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:62b0fb3d2778",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:62b0fb3d2778",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:62c4334f2298",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:62c4334f2298",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:62cb4c191871",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:62cb4c191871",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:63ba72a0db47",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:63ba72a0db47",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:63bfe0dc04d6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:63bfe0dc04d6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:648abcff1e70",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:648abcff1e70",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:64e2a136995f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:64e2a136995f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:656b153ae1de",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:656b153ae1de",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:65ea06119ad4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:65ea06119ad4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:675218e89906",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:675218e89906",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:67d5d2094fbf",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:67d5d2094fbf",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:688226baf6a5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:688226baf6a5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:6d0c0aebd4c5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:6d0c0aebd4c5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:6f504b65ad2a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:6f504b65ad2a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:70df4c904f48",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:70df4c904f48",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:732c59ab564f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:732c59ab564f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:73d90d3d0400",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:73d90d3d0400",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:7481ed83516c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:7481ed83516c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:74ee981ed8ac",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:74ee981ed8ac",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:77950fc9e8d6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:77950fc9e8d6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:7a7c75563f60",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:7a7c75563f60",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:7b187a4dccbd",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:7b187a4dccbd",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:7bdfa737f89f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:7bdfa737f89f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:7bf05d9d3800",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:7bf05d9d3800",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:7cab571b2341",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:7cab571b2341",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:7f227646a571",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:7f227646a571",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8196f3c68f68",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8196f3c68f68",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8371be2fd369",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8371be2fd369",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:839f7b44d21c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:839f7b44d21c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:85be1afe0ae4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:85be1afe0ae4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:86cababe3cc4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:86cababe3cc4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8736f5cbb44d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8736f5cbb44d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:87a5958e465e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:87a5958e465e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:87f15b34923d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:87f15b34923d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8872660cbeec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8872660cbeec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8899dfc6ec87",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8899dfc6ec87",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8a36b0ed901b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8a36b0ed901b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8b01c20d4eba",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8b01c20d4eba",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8b0d99e5095f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8b0d99e5095f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8c23a2a22267",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8c23a2a22267",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8ca3a774d594",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8ca3a774d594",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8cb2edd0efab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8cb2edd0efab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8d134cebc21f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8d134cebc21f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8d45bb0118f7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8d45bb0118f7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8f0cc4affcc1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8f0cc4affcc1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:8f4e4cf60989",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:8f4e4cf60989",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:90b110f933d8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:90b110f933d8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:9146efe49a63",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:9146efe49a63",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:94b567504069",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:94b567504069",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:97b2871d1018",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:97b2871d1018",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:981dfe8da7ec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:981dfe8da7ec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:992c667e25ea",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:992c667e25ea",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:9934ded5d70c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:9934ded5d70c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:995edb4cbee9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:995edb4cbee9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:9fdec36ba0f2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:9fdec36ba0f2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a05549e96242",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a05549e96242",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a1ec0deb1a08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a1ec0deb1a08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a32a00dc7e8c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a32a00dc7e8c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a4b3a9140c25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a4b3a9140c25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a4e605711e50",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a4e605711e50",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a5f9229a38c7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a5f9229a38c7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a6691d358eee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a6691d358eee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:a967fdd78285",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:a967fdd78285",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:aa9e4ab4eb72",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:aa9e4ab4eb72",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:abdd00c03aeb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:abdd00c03aeb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:aca22948aa72",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:aca22948aa72",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ae2b47851c57",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ae2b47851c57",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:af4975b38bf9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:af4975b38bf9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:af9f5228e978",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:af9f5228e978",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b3d66587e288",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b3d66587e288",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b403dd35133e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b403dd35133e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b4204eba56d1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b4204eba56d1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b43c0996a920",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b43c0996a920",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b464f0a93c3a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b464f0a93c3a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b47c09600ebb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b47c09600ebb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b4aa0016af6c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b4aa0016af6c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:b7bd92fa2365",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:b7bd92fa2365",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:bb34d639b35b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:bb34d639b35b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:bb4608d58258",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:bb4608d58258",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:bc302d962b03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:bc302d962b03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:bcf4b1de598a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:bcf4b1de598a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:bd0e117164e9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:bd0e117164e9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:bd73a063a792",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:bd73a063a792",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c0452758f1ed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c0452758f1ed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c27ac6bc94a8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c27ac6bc94a8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c42ef07e3a0d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c42ef07e3a0d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c4c953f691fe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c4c953f691fe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c4da292b7ffe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c4da292b7ffe",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c6f1cb37f9e3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c6f1cb37f9e3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c82ff560c43b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c82ff560c43b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c88eaede1351",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c88eaede1351",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:c93231a79fcf",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:c93231a79fcf",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:cb6b4d39d54b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:cb6b4d39d54b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ce0f63fdf58f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ce0f63fdf58f",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ce5ef1bd852c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ce5ef1bd852c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d16b39727b13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d16b39727b13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d2942b716b97",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d2942b716b97",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d32493392aec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d32493392aec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d3e5fc235a7b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d3e5fc235a7b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d4b67fcd8b0d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d4b67fcd8b0d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d4dcac090f64",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d4dcac090f64",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d721a6afaf4e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d721a6afaf4e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:d83a0d04e868",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:d83a0d04e868",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:dba5d376b9c9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:dba5d376b9c9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ddc1bc1505b3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ddc1bc1505b3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:dfe222c81fb5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:dfe222c81fb5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e03762e77aff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e03762e77aff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e05bd005a42c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e05bd005a42c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e1e5c38ec715",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e1e5c38ec715",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e1f5ec044695",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e1f5ec044695",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e21bec01d5ec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e21bec01d5ec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e277d0edb96c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e277d0edb96c",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e3b1239cc27d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e3b1239cc27d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e4534194b0c8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e4534194b0c8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e48a788b8506",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e48a788b8506",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:e9b4230c2a44",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:e9b4230c2a44",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ea048b0a1a56",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ea048b0a1a56",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ebd363906844",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ebd363906844",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ee87ece88960",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ee87ece88960",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:eea85e7230bb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:eea85e7230bb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:f3a13a36094a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:f3a13a36094a",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:f494e5451eb5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:f494e5451eb5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:f8374b57d225",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:f8374b57d225",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:f8702705d700",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:f8702705d700",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:f8e8562e7c01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:f8e8562e7c01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:fa0c11129a99",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:fa0c11129a99",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:fa2aba5ef383",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:fa2aba5ef383",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:fa4c90312174",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:fa4c90312174",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:fa7be41b8914",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:fa7be41b8914",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:fd0de4f1e856",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:fd0de4f1e856",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:fe4173424c7b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:fe4173424c7b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:fecdad9af815",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:fecdad9af815",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:ff198b7e793e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quote:machine:ff198b7e793e",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F06",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F06",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F14",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F14",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F17",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F17",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F21",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F21",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_of:F27",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "quotes_where:F27",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "courts:F22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "courts:F23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "courts:F25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "courts:F24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "courts:F26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "records:spine",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X02:tested",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X02:phones",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X02:mail",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X02:names",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X01",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X03",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X06",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X07",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X08",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X09",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X10:dependency",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X12",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X12:fees",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X14",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X15",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X17",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X18",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X19",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X21",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X22",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X24",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X26",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X27",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X28",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X29",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X30",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X31",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X33",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X34",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X35",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X36",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X36:public",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X36:cover:public",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X36:admin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X36:cover:admin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X37",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X38",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X39",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X40",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X41",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "trap:X42",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "item": "leads:not_carried",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
