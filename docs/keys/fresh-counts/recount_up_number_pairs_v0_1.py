@@ -60,6 +60,9 @@ for p in glob.glob(f'{A}/fac_*.json'):
         for k, v in x.items():
             if k.endswith('_ein'): te('S-6', v, '')
             if k.endswith('_uei'): ue('S-6', (v or '').strip().upper())
+for x in rows(f'{X}/sam.csv'):  # key v0.2
+    npi('S-8', x['NPI'].strip()); ue('S-8', x['Unique Entity ID'].strip().upper())
+for x in rows(f'{X}/ebsa.csv'): te('V-06', x['EIN'], x['PLAN_ADMIN'])
 for t in ('ein', 'uei'): L[t, 'S-9'] = set(L[t, 'S-6'])
 P = {}
 for (t, a), (s, b) in itertools.combinations(sorted(L), 2):
