@@ -1,0 +1,20 @@
+{
+ "key_id": "us-facility-number-pairs",
+ "version": "0.1",
+ "written": "2027-01-02",
+ "status": "draft, not frozen. Written before the pair counts; list sizes and December's pair counts were known.",
+ "rule": "Distinct Medicare facility numbers (CCN, first six characters for enrollment files) present in both lanes. Every match keeps the name each file prints.",
+ "lanes": {
+  "V-0a": "nursing home enrollments 2026.11.12, plus provider file (iQIES Q3 2026) type 20",
+  "V-0b": "provider file (QIES Q3 2026) subtype 04, 24, 25; hospital enrollments marked psychiatric or psychiatric unit, or with S or M in the third position; iQIES type 4 (youth residential)",
+  "V-07": "hospital enrollments 2026.11.12 plus QIES Q3 2026",
+  "V-10": "rural clinic and health center enrollments, plus iQIES types 9, 11, 15",
+  "V-25": "home health and hospice enrollments 2026.09.29, plus iQIES types 3, 12",
+  "V-26": "iQIES type 8",
+  "S-0": "homes with a drug citation in NH_HealthCitations Nov 2026, tags 0605, 0755 to 0761",
+  "S-2": "daily nurse staffing 2026Q2",
+  "S-5": "accreditation code other than 0 (QIES) or a printed code number (iQIES)",
+  "S-9": "hospital, nursing home (SNF10 FY2024) and home health cost reports 2024"
+ },
+ "not_run": "S-10: December's list came from inspection findings marked private. Left out. R-pairs run through a bridge are also left out."
+}
