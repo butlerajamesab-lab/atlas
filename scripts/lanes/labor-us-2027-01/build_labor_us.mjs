@@ -120,24 +120,24 @@ export function build({ whd, insp, viol, key }) {
       const a = got(f, p, 'all'); const b = got(f, p, 'base'); const splitOf = (xs) => ({ federal_run: xs.filter((x) => x.run === 'federal_run').length, state_run: xs.filter((x) => x.run === 'state_run').length });
       const plan = key.state_plans.private_and_public[p] ?? null;
       const note = plan && !b.some((x) => x.run === 'state_run') && 'F04F05'.includes(f) ? `${plan} runs its own safety program, and none of its own inspections carry this type in the federal file. Only federal inspections are counted here.` : '';
-      if (f === 'F01') emit(a, { overtime_back_wages_agreed: Math.round(sum(a, 'ot')) }, `${where}, the file prints ${usd(sum(a, 'ot'))} in overtime back wages agreed to pay, in ${many(a.length, 'case')}.`);
+      if (f === 'F01') emit(a, { overtime_back_wages_agreed: Math.round(sum(a, 'ot')) }, `${where}, employers agreed to pay back ${usd(sum(a, 'ot'))} in unpaid overtime, in ${many(a.length, 'case')}.`);
       if (f === 'F02') {
         const m = sum(a, 'm'); const q = a.filter((x) => !x.p).length;
-        emit(a, { minors: m, child_labor_penalties: Math.round(sum(a, 'p')), cases_no_child_labor_penalty_shown: q }, `${where}, ${many(a.length, 'case')} ${a.length === 1 ? 'prints' : 'print'} a child labor violation. The file counts ${many(m, 'minor')} and ${usd(sum(a, 'p'))} in child labor penalties.`);
+        emit(a, { minors: m, child_labor_penalties: Math.round(sum(a, 'p')), cases_no_child_labor_penalty_shown: q }, `${where}, the Labor Department recorded child labor violations in ${many(a.length, 'case')}. Its file counts ${many(m, 'minor')} and ${usd(sum(a, 'p'))} in penalties for them.`);
       }
-      if (f === 'F03') emit(a, { cases_marked_repeat_or_willful: b.length, no_penalty_shown_with_flsa_back_wages: a.filter((x) => x.bw).length }, `${where}, ${int(a.length)} of the ${many(b.length, 'case')} marked repeat or willful ${a.length === 1 ? 'prints' : 'print'} $0 in penalties.`);
+      if (f === 'F03') emit(a, { cases_marked_repeat_or_willful: b.length, no_penalty_shown_with_flsa_back_wages: a.filter((x) => x.bw).length }, `${where}, the Labor Department marked ${many(b.length, 'wage case')} repeat or willful. In ${int(a.length)} of them, its file shows a $0 penalty.`);
       if (f === 'F04') {
         const made = b.filter((x) => x.made).length;
-        emit(a, { inspections_made: made, records_with_no_inspection: b.length - made, citations: sum(a, 'n'), ...splitOf(a) }, `${where}, ${int(a.length)} of ${many(made, 'fatality or catastrophe inspection')} ended with a final serious, repeat or willful citation.`, { note });
+        emit(a, { inspections_made: made, records_with_no_inspection: b.length - made, citations: sum(a, 'n'), ...splitOf(a) }, `${where}, ${int(a.length)} of ${many(made, 'fatality or catastrophe inspection')} ended with at least one serious, repeat or willful citation that became final.`, { note });
       }
       if (f === 'F05') {
         const w = b.filter((x) => x.first > 0).length;
-        emit(a, { inspections_with_a_first_penalty: w, raised: b.filter((x) => x.now > x.first).length, first_total: Math.round(sum(b, 'first')), current_total: Math.round(sum(b, 'now')), ...splitOf(a) }, `${where}, penalties came down at ${int(a.length)} of ${many(w, 'fatality or catastrophe inspection')} that started with one. All of them together went from ${usd(sum(b, 'first'))} to ${usd(sum(b, 'now'))}.`, { note });
+        emit(a, { inspections_with_a_first_penalty: w, raised: b.filter((x) => x.now > x.first).length, first_total: Math.round(sum(b, 'first')), current_total: Math.round(sum(b, 'now')), ...splitOf(a) }, `${where}, ${many(w, 'fatality or catastrophe inspection')} started with a penalty. At ${int(a.length)} of them, the penalty is lower now. Counting all of them, the total went from ${usd(sum(b, 'first'))} to ${usd(sum(b, 'now'))}.`, { note });
       }
       if (f === 'F06') {
         for (const [run, suffix, group, who] of [['federal_run', '', kinds.F06.group, 'federal inspectors'], ['state_run', '.state-run', kinds.F06.state_run_group, 'state-run programs']]) {
           const xs = got(f, p, run); const n = sum(xs, 'n'); const c = (k) => xs.reduce((s, x) => s + (x.c[k] ?? 0), 0);
-          emit(xs, { inspections: xs.length, code_4_out_of_business: c(4), code_5_worksite_changed: c(5), code_6_solicitor_advised: c(6), code_7_ad_discretion: c(7), run_by: run }, `${where}, ${many(n, 'final citation')} from ${who} at ${many(xs.length, 'fatality or catastrophe inspection')} ${n === 1 ? 'is' : 'are'} closed as "Not Completed".`, { suffix, group, count: n, note: run === 'state_run' ? kinds.F06.state_run_note : '' });
+          emit(xs, { inspections: xs.length, code_4_out_of_business: c(4), code_5_worksite_changed: c(5), code_6_solicitor_advised: c(6), code_7_ad_discretion: c(7), run_by: run }, `${where}, the file says the fix was "Not Completed" for ${many(n, 'citation')} from ${who}, at ${many(xs.length, 'fatality or catastrophe inspection')}.`, { suffix, group, count: n, note: run === 'state_run' ? kinds.F06.state_run_note : '' });
         }
       }
     }
