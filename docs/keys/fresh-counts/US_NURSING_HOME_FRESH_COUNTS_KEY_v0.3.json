@@ -1,0 +1,68 @@
+{
+ "key_id": "us-nursing-home-fresh-counts",
+ "version": "0.3",
+ "written": "2027-01-02",
+ "status": "draft, not frozen (Alexander's to freeze)",
+ "basis": [
+  "Alexander, 2027-01-02 10:45 UTC: 'I think that these all need to be ran fresh. All these things.'",
+  "Alexander, 2027-01-02 10:46 UTC: 'we want this run through every era ... We're seeing trends.'",
+  "Alexander, 2027-01-02 10:44 UTC: no count that can't be opened, and no deadline without its number."
+ ],
+ "sources": {
+  "newest": "Medicare nursing home files dated November 2026, released 2026-12-02: HealthCitations, FireSafetyCitations, Penalties, ProviderInfo, SurveyDates",
+  "past": "Medicare's monthly archive, January 2019 to December 2026, from data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/",
+  "staffing": "Medicare Payroll Based Journal, daily nurse staffing, every quarter 2017 to April-June 2026 (Windows-1252 text)",
+  "owners": "Medicare SNF All Owners and SNF Enrollments, 2026.11.12, and one release a year back to 2022",
+  "cost_reports": "Medicare skilled nursing facility cost reports, form 2540-10, SNF10FY2011 to SNF10FY2025, worksheet A-8-1 part II (A810002)",
+  "substandard_tags": "CMS List of Revised FTags, June 21, 2021: tags printed in red. F684 is red but has no asterisk; 42 CFR 488.301 covers all of 483.25, so it counts."
+ },
+ "dates_and_months": "15 months means 15 calendar months. A day that does not exist in the later month becomes that month's last day.",
+ "current_measures": {
+  "R000": "homes with an F600 and an F609 citation on the same inspection date",
+  "R001": "homes with an F600 citation at level A to F; second figure: those citations",
+  "R002": "homes with a citation at level G to L",
+  "R003": "homes with a citation whose status is 'Deficient, Provider has no plan of correction'",
+  "R004": "homes with a G to L citation dated 2023-11-18 or later and no row in the penalty file",
+  "R005": "homes cited in the same category on two standard health inspections in a row, among the last three, where the first fine dated on or after the later inspection (and before the one after it) is smaller than the last fine dated from the earlier inspection up to the day before the later one. An inspection with no citations still counts as the next inspection.",
+  "R006": "homes whose last two standard health inspections are both on or after 2022-01-01 and the later is more than 15 months after the earlier",
+  "R007": "homes whose last standard health inspection plus 15 months falls before the newest inspection of any kind Medicare shows for the home's state",
+  "R011": "homes with a fire safety citation at level G to L",
+  "R013": "homes with a citation at level J to L",
+  "R017": "homes with a chain ID",
+  "R020": "homes marked SFF; second figure: homes marked SFF Candidate",
+  "R005t": "the same homes test, using the total of the fines in each period instead of the nearest fine",
+  "R008": "states where the average days between each home's last two standard health inspections (the earlier on or after 2022-01-01) is over 365.25. One row per home.",
+  "R009": "home-days with residents in the building and under 8 registered nurse hours (RN + RN admin + director of nursing); second figures: days at zero, days on a Saturday or Sunday. One row per day.",
+  "R010": "homes with substandard quality of care (a standard citation on a listed tag at F, H, I, J, K or L) on each of the last three standard health inspections",
+  "R014": "nonprofit homes listing an organization with role 43, operational or managerial control, that is not marked nonprofit",
+  "R015": "homes whose Reported Total Nurse Staffing Hours per Resident per Day is below the Case-Mix Total",
+  "R016": "homes whose nurse hours per resident-day (hours summed, divided by residents summed) are lower on Saturdays and Sundays than on other days. Nurse hours are director of nursing, RN admin, RN, LPN admin, LPN, aide, aide in training, medication aide.",
+  "R018a": "listed homes whose cost report names a related organization with type of business exactly one of the ten landlord words in the real estate key v0.3",
+  "R018b": "R018a homes where the landlord row's related organization or interest holder has the same normalized name as an owner Medicare lists for that home",
+  "R018w": "the same as R018a, with any type of business containing REAL EST, REALTY, LANDLORD, LESSOR, LEASE, PROPERT, RENT or BUILDING. Wide on purpose: it can catch equipment leases, so it is a ceiling and not a landlord count.",
+  "R019a": "homes with an owner marked private equity",
+  "R019b": "homes with an owner marked real estate investment trust"
+ },
+ "yearly_measures": {
+  "final_version_rule": "An inspection is a home, a date, and the standard or complaint mark. Its citations are read from the last monthly copy that lists that inspection, so a citation Medicare later removed or re-graded is not counted at its old level. An inspection whose every citation was removed can't be told from one that aged out, so it stays at its last printed version.",
+  "Y002": "homes with a G to L citation, by year of inspection",
+  "Y013": "homes with a J to L citation, by year of inspection",
+  "Y000": "homes with F600 and F609 on the same date, by year of inspection",
+  "Y006": "standard health inspections that came more than 15 months after that home's previous one, by year of the later inspection; dates gathered from every monthly copy",
+  "Y004": "fines: the rows for a home and date in the last monthly copy that lists them; count, dollars and homes, by penalty year",
+  "Y009": "R009 by quarter",
+  "Y016": "R016 by quarter",
+  "Y018a": "R018a by cost report file year, every home that filed",
+  "Y019": "R019a and R019b by yearly owner release"
+ },
+ "breaks": [
+  "Tag F600 and F609 began 2017-11-28. Earlier abuse citations used other tags, so Y000 starts in 2018.",
+  "Medicare paused most standard inspections in March 2020. Late inspections finishing in 2020, 2021 and 2022 carry that pause.",
+  "A yearly total is complete only if every home's inspections in that year were still listed in the first copy, January 2019. Early years are marked partly covered."
+ ],
+ "checks": "Two runs that share no code. Up: from each raw row to the count. Down: from the rule to the rows. They are compared only after both finish. Every difference is listed.",
+ "traps": [
+  "An enrollment CCN can carry a trailing letter (105219B). Join on the first six characters."
+ ],
+ "change_from_v0_2": "Adds the eight remaining nursing home questions. v0.2 rules are unchanged. Exploration against the old counts came before this key, so the key is not blind to them."
+}

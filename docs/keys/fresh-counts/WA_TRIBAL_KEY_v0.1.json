@@ -1,0 +1,7 @@
+{"key_id":"wa-tribal-rerun","version":"0.1","written":"2027-01-02","status":"draft, not frozen. December's figures were known when this was written. Written before the script was run.",
+"R085_to_R087":"The statewide 'Count of Fully Achieved' cell for Questions 19 to 25, 27 and 28 in DCYF's Statewide 2025 ICW Case Review Report, as printed.",
+"R088":"The review years DCYF names in the same report, and the longest gap between two in a row.",
+"R089":"Questions where the six regional cells do not add up to the statewide cell. Every question with a statewide count is tested.",
+"R090":"Rows in the BIA designated agent layer, and rows whose printed mailing state is Washington. Federal Register list 90 FR 30950: entries under Northwest Region, and entries with a Washington address.",
+"R091":"IHS facility layer: rows, distinct ASUFAC, and who runs the site by three printed fields (ITU_CODE, OPERATED_BY, LOCATION_TYPE), with the field mapping in WA_TRIBAL_HEALTH_ICWA_KEY. Medicare: Hospital General Information ownership 'Tribal', and Provider of Services control code 10 with termination code 00.",
+"method":"Statewide report read by text layout, regional counts read again from each region's own report. Lists counted by a row-by-row script and by SQL."}

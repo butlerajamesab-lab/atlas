@@ -1,0 +1,12 @@
+{
+ "key_id": "us-wrong-state-and-epa-backlog",
+ "version": "0.1",
+ "written": "2027-01-02",
+ "status": "draft, not frozen. December's figures were known; written before these counts.",
+ "R058": "HUD property contracts file joined to USAspending FY2026 HUD assistance (archive of 2026-12-11): an award belongs to a property when its award number begins with the 11-character contract number. Count awards (award number) whose printed place-of-performance state is not the property's state. December's WA figure: 34 of 489; sum 2,564.",
+ "R047": {
+  "rule": "EPA: 'backlogged if the permit is in need of reissuance but the permitting authority does not reissue the permit by or before 180 days after the expiration date.'",
+  "count": "ICIS_PERMITS, individual (NPD), version 0, status EFF, ADC or EXP, by the two letters of the permit number and by issuer (AGENCY_TYPE_CODE EP6 or EPA = EPA, else state). Backlogged = ADC or EXP and expired more than 180 days before the file date 2026-12-20. Shown beside EPA's own FY2025 report. Different dates, so no difference is called an error.",
+  "december": "WA report 268 of 382 state-issued, 23 of 48 EPA-issued; file 236 of 387 and 27 of 49. Ten places with permit counts more than 10 percent and at least 10 permits apart."
+ }
+}

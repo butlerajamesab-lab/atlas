@@ -1,0 +1,22 @@
+{
+ "key_id": "us-past-years",
+ "version": "0.5",
+ "written": "2027-01-02",
+ "status": "draft, not frozen. Written before the script was run.",
+ "R021": "By inspection year 2017-11-28 on: citations F605 or F755 to F761 at level G to L. Each inspection is read once, from the last monthly copy that lists it, as in the nursing home trend.",
+ "R022": "Same, F605 or F758 at level A to F. Medicare moved unnecessary mind-altering drug citations from F758 to F605 in 2025, so F605 and F758 are always counted together.",
+ "R081_R082": "DCYF rows (agency name begins 307) in the Agency Contracts files for fiscal years 2019 to 2022, same columns and rules as WA_DCYF_CONTRACTS_FY2026_KEY. DCYF began July 1, 2018.",
+ "R084": "Statewide, Under 18, by reporter type and decision, every intake year in the file. Types are never added together, because one child can be reported by more than one kind of person.",
+ "R062": "Manufactured home landlord complaints by the year opened, by a group query and by downloaded rows.",
+ "R030_to_R032": "Medicare's psychiatric quality files kept in its yearly archive, the last edition in each year 2019 to 2026, beside the provider file closest to it. R030: states whose restraint (HBIPS-2) or seclusion (HBIPS-3) rate is above the national rate in the same edition. R031 and R032: same rules as US_WATER_AND_PSYCHIATRIC_KEY v0.2. The year of care is the Start Date and End Date printed in the file, not the edition year.",
+ "change_from_v0_1": "Added R030 to R032 before counting them. After a first run, the provider code is matched on its first two letters, because the 2019 file prints 'NB-' and later files print 'NB - '.",
+ "R026": "Same rule as WA_DRUG_DATA_KEY v0.1 for each year 2019 to 2025: Washington rows of that year's Medicaid State Drug Utilization Data, schedule from today's FDA lists, no record for the code and quarter in the state monitoring file (human = y). Drugs that left FDA's lists before today have no schedule here and are missed, so older years may be undercounted.",
+ "R067": "The percent and median the courts' own yearly reports print for 2007 to 2021. Copied from the charts, not counted. Where two reports print different figures for one year, both are kept.",
+ "change_from_v0_2": "Added R026 before counting it, and R067 after reading the reports.",
+ "R024": "For 2022, 2023 and 2024: prescribers in that year's Part D file whose Medicare associate number is printed as an owner or controller, in the last owner file of that year, of a nursing home or hospital with a drug citation. Nursing homes: tags F605, F755 to F761 in that November's citation file. Hospitals: the hospital tags of US_HOSPITAL_INSPECTIONS_KEY with an inspection date on or before December 31 of that year. Associate numbers are joined to prescriber numbers through today's Medicare enrollment file, because no older one is kept, so people who have left Medicare are missed. Medicare's owner files begin in September 2022. The January 2 count used the 2026 owner files with 2024 prescribers, so it is not a point on this line.",
+ "R025": "For 2023 and 2024: that year's Part D prescribers printed as an owner or controller in any of the six owner files, last edition of that year, and paid in that year's Open Payments general payments, matched by prescriber number. 2022 is run for nursing homes and hospitals only, because the other four files begin in 2023; the same two-file figure is given for 2023 and 2024 so the three years compare.",
+ "R058": "Same rule as US_WRONG_STATE_AND_BACKLOG_KEY v0.1, for each earlier fiscal year of HUD assistance USAspending posts. Properties and contract numbers come from today's HUD file, so awards for properties that have left the file are missed. The place code starts with either the state's letters or its census number (35 is New Mexico); both mean the same state. Where the code is blank, the printed state name is used. Where neither is printed, the award is counted as 'no state printed' and not as a wrong state.",
+ "R068": "The yearly complaint and placement exception figures the ombuds' 2026 report prints for 2016 to 2026. Copied from the charts by eye, not counted.",
+ "change_from_v0_3": "Added R024, R025, R058 and R068 before counting them.",
+ "change_from_v0_4": "R058's place rule, after a first run called nearly every 2008 award wrong. Both runs had agreed on that, because both read the code as letters only."
+}

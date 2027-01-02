@@ -1,0 +1,19 @@
+{
+ "key_id": "wa-dcyf-named-organizations",
+ "version": "0.3",
+ "written": "2027-01-02",
+ "status": "draft, not frozen. Written before the match was run. v0.1 stays as it was.",
+ "rule": "A contractor v0.1 left unnamed is named only when a government record shows it is an organization. Every other name stays out and is counted.",
+ "grounds_in_order": {
+  "1": "The State's own contract file marks the same name as an organization in another year (v0.1 types).",
+  "2": "The same name, after removing case, punctuation and the legal ending, is in a government register of organizations: the IRS list of exempt organizations, the federal single audit list of auditees, L&I contractors whose business type is a corporation, LLC or partnership, DCYF's licensed child care centers, or the department names the contract file itself prints as agencies. Washington records are used first.",
+  "4": "The name as the State prints it is a public body's: a school or educational service district, county, city, tribe, state department or office, housing authority, health or hospital district, public college or university, or military base.",
+  "3": "The name as the State prints it carries a legal ending only a registered entity has: Inc, Incorporated, LLC, PLLC, Corp, Corporation, LLP, Ltd.",
+  "5": "The same name is on the IRS list in another state only. It is shown as 'same name, other state', because it may be a different organization."
+ },
+ "held_back": "A name in the form 'Last, First', or one that reads as a person's name without a legal ending, even if a register has the same words. The state vendor bid list is not used as proof, because it accepts people trading under their own names.",
+ "child_specific": "A name whose only rows are child-specific contracts stays out.",
+ "amounts": "No amount is printed beside a name when the purpose is client services and the State's type is blank, because the contract could be for a placement agency. The amount stays in the yearly total.",
+ "limits": "A match on words alone is not proof the two are the same organization, only that an organization by that name is on record. The matches are read by eye before saving.",
+ "change_from_v0_2": "Written after seeing the first result. Ground 4 added, because names like 'Aberdeen School District #5' were not in any register in that spelling. Ground 5 split off ground 2. Nobody was named as a person by either change."
+}

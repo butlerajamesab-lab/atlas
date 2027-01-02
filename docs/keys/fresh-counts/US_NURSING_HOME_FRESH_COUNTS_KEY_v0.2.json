@@ -1,0 +1,46 @@
+{
+ "key_id": "us-nursing-home-fresh-counts",
+ "version": "0.2",
+ "written": "2027-01-02",
+ "status": "draft, not frozen (Alexander's to freeze)",
+ "basis": [
+  "Alexander, 2027-01-02 10:45 UTC: 'I think that these all need to be ran fresh. All these things.'",
+  "Alexander, 2027-01-02 10:46 UTC: 'we want this run through every era ... We're seeing trends.'",
+  "Alexander, 2027-01-02 10:44 UTC: no count that can't be opened, and no deadline without its number."
+ ],
+ "sources": {
+  "newest": "Medicare nursing home files dated November 2026, released 2026-12-02: HealthCitations, FireSafetyCitations, Penalties, ProviderInfo, SurveyDates",
+  "past": "Medicare's monthly archive, January 2019 to December 2026, from data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/"
+ },
+ "dates_and_months": "15 months means 15 calendar months. A day that does not exist in the later month becomes that month's last day.",
+ "current_measures": {
+  "R000": "homes with an F600 and an F609 citation on the same inspection date",
+  "R001": "homes with an F600 citation at level A to F; second figure: those citations",
+  "R002": "homes with a citation at level G to L",
+  "R003": "homes with a citation whose status is 'Deficient, Provider has no plan of correction'",
+  "R004": "homes with a G to L citation dated 2023-11-18 or later and no row in the penalty file",
+  "R005": "homes cited in the same category on two standard health inspections in a row, among the last three, where the first fine dated on or after the later inspection (and before the one after it) is smaller than the last fine dated from the earlier inspection up to the day before the later one. An inspection with no citations still counts as the next inspection.",
+  "R006": "homes whose last two standard health inspections are both on or after 2022-01-01 and the later is more than 15 months after the earlier",
+  "R007": "homes whose last standard health inspection plus 15 months falls before the newest inspection of any kind Medicare shows for the home's state",
+  "R011": "homes with a fire safety citation at level G to L",
+  "R013": "homes with a citation at level J to L",
+  "R017": "homes with a chain ID",
+  "R020": "homes marked SFF; second figure: homes marked SFF Candidate",
+  "R005t": "the same homes test, using the total of the fines in each period instead of the nearest fine"
+ },
+ "yearly_measures": {
+  "final_version_rule": "An inspection is a home, a date, and the standard or complaint mark. Its citations are read from the last monthly copy that lists that inspection, so a citation Medicare later removed or re-graded is not counted at its old level. An inspection whose every citation was removed can't be told from one that aged out, so it stays at its last printed version.",
+  "Y002": "homes with a G to L citation, by year of inspection",
+  "Y013": "homes with a J to L citation, by year of inspection",
+  "Y000": "homes with F600 and F609 on the same date, by year of inspection",
+  "Y006": "standard health inspections that came more than 15 months after that home's previous one, by year of the later inspection; dates gathered from every monthly copy",
+  "Y004": "fines: the rows for a home and date in the last monthly copy that lists them; count, dollars and homes, by penalty year"
+ },
+ "breaks": [
+  "Tag F600 and F609 began 2017-11-28. Earlier abuse citations used other tags, so Y000 starts in 2018.",
+  "Medicare paused most standard inspections in March 2020. Late inspections finishing in 2020, 2021 and 2022 carry that pause.",
+  "A yearly total is complete only if every home's inspections in that year were still listed in the first copy, January 2019. Early years are marked partly covered."
+ ],
+ "checks": "Two runs that share no code. Up: from each raw row to the count. Down: from the rule to the rows. They are compared only after both finish. Every difference is listed.",
+ "change_from_v0_1": "After the first up run, R005 was widened from the last two inspections to any two in a row of the last three, and its fine rule was written out. Nothing else changed."
+}

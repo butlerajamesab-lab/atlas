@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Writes the finished counts as small files. Usage: write_files_v0_1.py <down folder> <guide.json> <findings.json> <folder of old lists> <out folder>"""
+import duckdb, json, sys, os, csv
+DN, G, FN, OLD, OUT = sys.argv[1:6]; q = duckdb.connect(); g = json.load(open(G)); L = g['laws']; RUN = '2027-01-02'
+q.sql(f"create table n as select * from read_csv('{DN}/now_full.csv', all_varchar=true, header=true) union all by name select * from read_csv('{DN}/items_rest.csv', all_varchar=true, header=true)")
+q.sql(f"create table y as select * from read_csv('{DN}/year_full.csv', all_varchar=true, header=true)")
+for t, sub in (('n', 'now'), ('y', 'by-year')):
+    for (m, yr) in q.sql(f"select distinct measure, {'year' if t == 'y' else 'null'} from {t} order by 1,2").fetchall():
+        w = f"measure='{m}'" + (f" and year='{yr}'" if yr else '')
+        q.sql(f"copy (select * from {t} where {w} order by state,\"name\",event) to '{OUT}/{sub}/{m}{'-' + yr if yr else ''}.csv' (header)")
+q.sql(f"copy (select measure, year, state, count(distinct number) homes, count(*) rows from y group by all order by 1,2,3) to '{OUT}/counts-by-year-and-state.csv' (header)")
+q.sql(f"copy (select measure, state, count(distinct number) homes, count(*) rows from n group by all order by 1,2) to '{OUT}/counts-now-by-state.csv' (header)")
+NOTE = {'R009': 'The law says 8 hours in a row. The file gives only the day total, so a day at 8 or more can still fall short. Some homes hold a waiver, which the file does not show.', 'R010': 'Nothing here says whether payment for new residents was stopped.', 'R014': 'The box is simply not marked. Some of these organizations are churches, hospitals and senior care groups that may be nonprofit. Others are service vendors.', 'R018w': 'Wide on purpose. It can include equipment leases, so it is a ceiling and not a landlord count.', 'R018a': 'Counts ten exact wordings only, so homes that wrote it another way, such as REALTY, are left out. See R018w.', 'R019a': 'The owner marks the box.', 'R019b': 'The owner marks the box.', 'R005': "The file prints one fine amount, not whether it was per day. The law's words are about per day amounts.", 'R004': 'State penalties are not in this file.', 'R008': 'The legal average is worked out by the agency once a year. This is a stand-in.'}
+up_down = 'two runs that share no code gave the same homes'
+M = [('R000', 'Cited for abuse or neglect, and for not reporting, on the same inspection', ['free', 'report2h']), ('R001', 'Abuse or neglect citations listed below actual harm', ['free', 'cat2']), ('R002', 'Cited for actual harm or immediate jeopardy', ['free', 'cat2', 'cat3', 'ij23']), ('R003', 'No plan to fix it on file', ['poc']), ('R004', 'Actual harm or immediate jeopardy, and no federal penalty shown', ['cat2', 'cat3']), ('R005', 'Same kind of problem at the next inspection, and a smaller fine (nearest fines compared)', ['higher', 'repeat']), ('R005t', 'Same kind of problem at the next inspection, and smaller fines in total', ['higher', 'repeat']), ('R006', 'More than 15 months between the last two full inspections', ['m15']), ('R007', "The 15-month date has passed with no newer full inspection in Medicare's file", ['m15']), ('R011', 'Fire safety citations for actual harm or immediate jeopardy', ['fire']), ('R013', 'Cited for immediate jeopardy', ['ij23']), ('R017', 'Homes that belong to a chain', []), ('R020a', "On Medicare's Special Focus Facility list", []), ('R020b', 'Candidates for the Special Focus Facility list', []),
+     ('R008', "States whose average time between a home's last two full inspections is over 12 months (one row per home)", ['avg12']), ('R009', 'Days with under eight registered nurse hours', ['rn8']), ('R010', 'Substandard care on three full inspections in a row', ['sqc3']), ('R014', 'Nonprofit homes run by an organization not marked nonprofit', ['owners']), ('R015', "Fewer nursing hours than Medicare's own figure for those residents", []), ('R016', 'Fewer nursing hours on weekends', []), ('R018a', 'Homes that rent from a company they are related to', ['related']), ('R018b', "Homes whose related landlord's name is also in Medicare's owner list for that home", ['related', 'owners']), ('R018w', 'Homes reporting a related company with any property or lease word', ['related']), ('R019a', 'Homes with an owner marked private equity', ['owners']), ('R019b', 'Homes with an owner marked real estate investment trust', ['owners']),
+     ('Y000', 'By year: cited for abuse or neglect, and for not reporting, on the same inspection', ['free', 'report2h']), ('Y002', 'By year: cited for actual harm or immediate jeopardy', ['free', 'cat2', 'cat3', 'ij23']), ('Y004', 'By year: fines', []), ('Y006', "By year: full inspections more than 15 months after that home's previous one", ['m15']), ('Y013', 'By year: cited for immediate jeopardy', ['ij23'])]
+n = {m: (h, r) for m, h, r in q.sql("select measure,count(distinct number),count(*) from (select measure, number from n union all select measure, number from y) group by 1").fetchall()}
+with open(f'{OUT}/measures.csv', 'w', newline='') as f:
+    w = csv.writer(f); w.writerow('measure question homes rows law_or_limit law_links run_date files_dated years_full years_partly years_not_covered check how_to_read'.split())
+    for m, t, ls in M:
+        yr = m[0] == 'Y'
+        full, part, no = ('2019 to 2025' if m != 'Y000' else '2019 to 2025', '2018 (homes closed before January 2019 are missing); 2026 (still being inspected and posted)' if m == 'Y000' else '2016 to 2018 (homes closed before January 2019 are missing); 2026 (still being inspected and posted)', 'before 2018 (these tags began 2017-11-28)' if m == 'Y000' else '2015 and earlier') if yr else ('', "about the last three years: each home's latest inspections only", 'earlier years')
+        w.writerow([m, t, *n[m], '; '.join(('more than 15 months, ' if l == 'm15' else '') + L[l]['c'] for l in ls) or 'no law cited; this is a listing', ' | '.join(L[l]['c'] + ': "' + L[l]['q'] + '"' for l in ls), '; '.join(L[l]['u'] for l in ls), RUN, 'Medicare monthly copies, January 2019 to December 2026' if yr else 'November 2026, released 2026-12-02', full, part, no, up_down, NOTE.get(m, '')])
+F = json.load(open(FN))
+WHY = {'R010': 'The old tag list left out F684. The agency prints it in red, like the others, but without the asterisk. The home added is the one cited on it.', 'R014': 'Two homes were left out of the old list, though the owner file prints an organization with control that is not marked nonprofit. Why is not known.', 'R015': 'One Puerto Rico home was left out. The old count had no Puerto Rico row.', 'R016': 'Sand Springs, Oklahoma, was left out. Its two figures agree to three decimals (2.9531 and 2.9533).', 'R018b': 'One more home matches. The old list printed no names, so which one is not known.', 'R001': 'The old list left out one citation Medicare prints: level F, 2025-09-09. Why it was left out is not known.', 'R005': 'The old count skipped an inspection that had no citations, so it compared inspections that were not back to back.', 'R007': "The old count used the state's newest citation date. Its own wording says newest inspection of any kind, which is later.", 'R020': 'One candidate on Medicare\'s list was left out of the old count.'}
+with open(f'{OUT}/old-and-new.csv', 'w', newline='') as f, open(f'{OUT}/old-and-new-homes-that-changed.csv', 'w', newline='') as f2:
+    w = csv.writer(f); w.writerow('measure question old_homes new_homes change reason'.split()); w2 = csv.writer(f2); w2.writerow('measure change state number name reason'.split())
+    for m, t, _ in M:
+        if m[0] == 'Y' or m in ('R005t', 'R020b', 'R018w'): continue
+        mm = 'R020' if m == 'R020a' else m; i = int(mm[1:4]); sel = "measure in ('R020a','R020b')" if mm == 'R020' else f"measure='{m}'"
+        new = {a: (b, c) for a, b, c in q.sql(f"select distinct number,state,\"name\" from n where {sel}").fetchall()}
+        if mm == 'R008': new = {a: (a, a) for a in {b[0] for b in new.values()}}
+        old, oldn = {}, {}
+        for r in F:
+            if r[1] == i and r[0] != 'us':
+                oldn[r[0]] = r[3] or 0
+                for x in json.load(open(f'{OLD}/{r[0]}.json'))[0].get(r[4], []): old[x[2]] = (r[0].upper(), x[0])
+        us = [r[3] for r in F if r[1] == i and r[0] == 'us']; tot = {'R018b': 744, 'R019a': 98, 'R019b': 612, 'R009': 3002, 'R008': 51}.get(mm) or (us[0] if us and us[0] and mm != 'R018a' else sum(oldn.values()))
+        if not old: old = {}
+        t = "Homes on Medicare's special watch list (on the list, or candidates)" if mm == 'R020' else t
+        w.writerow([mm, t, tot, len(new), len(new) - tot, WHY.get(mm, '') if len(new) != tot or mm in WHY else 'no change'])
+        print(mm, 'place sum', sum(oldn.values()), 'us', us, 'old named', len(old), 'used', tot, 'new', len(new), 'in', sorted(set(new) - set(old))[:5] if old else '', 'out', sorted(set(old) - set(new))[:9])
+        if old and len(new) != tot:
+            for k in sorted(set(new) - set(old)): w2.writerow([mm, 'added', *(new[k][0], k, new[k][1]), 'not named in the old list' if mm == 'R020' and k != '105762' else WHY[mm]])
+            for k in sorted(set(old) - set(new)): w2.writerow([mm, 'removed', old[k][0], k, old[k][1], WHY[mm]])

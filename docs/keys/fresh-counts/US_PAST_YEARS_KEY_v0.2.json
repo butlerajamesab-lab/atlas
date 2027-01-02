@@ -1,0 +1,13 @@
+{
+ "key_id": "us-past-years",
+ "version": "0.2",
+ "written": "2027-01-02",
+ "status": "draft, not frozen. Written before the script was run.",
+ "R021": "By inspection year 2017-11-28 on: citations F605 or F755 to F761 at level G to L. Each inspection is read once, from the last monthly copy that lists it, as in the nursing home trend.",
+ "R022": "Same, F605 or F758 at level A to F. Medicare moved unnecessary mind-altering drug citations from F758 to F605 in 2025, so F605 and F758 are always counted together.",
+ "R081_R082": "DCYF rows (agency name begins 307) in the Agency Contracts files for fiscal years 2019 to 2022, same columns and rules as WA_DCYF_CONTRACTS_FY2026_KEY. DCYF began July 1, 2018.",
+ "R084": "Statewide, Under 18, by reporter type and decision, every intake year in the file. Types are never added together, because one child can be reported by more than one kind of person.",
+ "R062": "Manufactured home landlord complaints by the year opened, by a group query and by downloaded rows.",
+ "R030_to_R032": "Medicare's psychiatric quality files kept in its yearly archive, the last edition in each year 2019 to 2026, beside the provider file closest to it. R030: states whose restraint (HBIPS-2) or seclusion (HBIPS-3) rate is above the national rate in the same edition. R031 and R032: same rules as US_WATER_AND_PSYCHIATRIC_KEY v0.2. The year of care is the Start Date and End Date printed in the file, not the edition year.",
+ "change_from_v0_1": "Added R030 to R032 before counting them. After a first run, the provider code is matched on its first two letters, because the 2019 file prints 'NB-' and later files print 'NB - '."
+}

@@ -1,0 +1,4 @@
+{"key_id":"us-dated-records-by-year","version":"0.1","written":"2027-01-02","status":"draft, not frozen. Written before the script was run.",
+"what_it_is":"Today's records sorted by the year printed on each one. It is not what an older edition of the file showed. A list of what is open or in force now always leans toward recent years.",
+"year_used":{"R028":"TRMNTN_EXPRTN_DT","R034":"exclusion_date","R093":"exclusion_date","R044":"end_date_printed","R048":"newest_date","R049":"newest_date","R051 multifamily":"newest_date","R052 and R053":"filed","R054":"Active Date","R057 CFPB":"received","R057 WA Attorney General":"openedyear","R040":"final_order_issued"},
+"two_ways":"Row by row, then SQL, on the same named lists."}
