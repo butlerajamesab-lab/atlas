@@ -1,0 +1,76 @@
+ok   whd2024.json sha256: "2708c2469490c71246cb574204c6a61d4ee2fb5831c646b3d955b2f21ea25670"
+ok   whd2024.json rows: 8378
+ok   insp.json sha256: "276309add355203fb830392605aa403a050a176ad23241a7c40397717bf47791"
+ok   insp.json rows: 152
+ok   viol.json sha256: "fdba79d463e2e1d7ec176848a6f7add84d5c787bb863780fda2d5502c507f351"
+ok   viol.json rows: 327
+ok   one row per case: 8378
+ok   F01: {"cases":3175,"overtime_back_wages_agreed":98266492,"states_and_territories":53}
+ok   F01 example row found: 1
+ok   F01 example legal_name: "HomePlus Care"
+ok   F01 example cty_nm: "UPPER DARBY"
+ok   F01 example st_cd: "PA"
+ok   F01 example findings_start_date: "2022-04-10T00:00:00"
+ok   F01 example findings_end_date: "2024-03-24T00:00:00"
+ok   F01 example flsa_ot_bw_atp_amt: 1990231
+ok   F01 example flsa_ee_atp_cnt: 223
+ok   F01 29 CFR § 778.107 quote is word for word: true
+ok   F02: {"cases":674,"minors":3123,"child_labor_penalties":22154060,"cases_no_child_labor_penalty_shown":125}
+ok   F02 example row found: 1
+ok   F02 example legal_name: "Damouni of Hall Rd, Inc."
+ok   F02 example cty_nm: "MACOMB"
+ok   F02 example st_cd: "MI"
+ok   F02 example findings_start_date: "2022-03-04T00:00:00"
+ok   F02 example findings_end_date: "2024-03-03T00:00:00"
+ok   F02 example trade_nm: "Tim Horton's"
+ok   F02 example flsa_cl_minor_cnt: 111
+ok   F02 example flsa_cl_cmp_assd_amt: 145518
+ok   F02 29 CFR § 570.2(a)(1) quote is word for word: true
+ok   F03: {"cases_marked_repeat_or_willful":449,"no_penalty_shown":98,"no_penalty_shown_with_flsa_back_wages":74}
+ok   F03 example row found: 1
+ok   F03 example legal_name: "Judy B Haymon Homes, Inc."
+ok   F03 example cty_nm: "FYFFE"
+ok   F03 example st_cd: "AL"
+ok   F03 example findings_start_date: "2022-09-15T00:00:00"
+ok   F03 example findings_end_date: "2024-09-17T00:00:00"
+ok   F03 example flsa_repeat_violator: "R"
+ok   F03 example flsa_bw_atp_amt: 344194
+ok   F03 example flsa_ee_atp_cnt: 65
+ok   F03 example flsa_cmp_assd_amt: 0
+ok   F03 29 CFR § 578.3(a)(2) quote is word for word: true
+ok   F04: {"inspections":152,"inspections_with_final_serious_repeat_or_willful":80,"citations":234}
+ok   F04 example row found: 1
+ok   F04 example estab_name: "JINDAL TUBULAR USA LLC"
+ok   F04 example site_city: "BAY SAINT LOUIS"
+ok   F04 example site_state: "MS"
+ok   F04 example insp_type: "M"
+ok   F04 example open_date: "2024-01-19T00:00:00"
+ok   F04 example close_case_date: "2025-07-16T00:00:00"
+ok   F04 example final_serious_repeat_or_willful: 25
+ok   F04 29 CFR § 1903.14(e) quote is word for word: true
+ok   F04 29 CFR § 1910.212(a)(1) quote is word for word: true
+ok   F05: {"inspections_with_a_first_penalty":98,"lowered":61,"raised":3,"first_total":3497877,"current_total":2646920}
+ok   F05 example row found: 1
+ok   F05 example estab_name: "JINDAL TUBULAR USA LLC"
+ok   F05 example site_city: "BAY SAINT LOUIS"
+ok   F05 example site_state: "MS"
+ok   F05 example insp_type: "M"
+ok   F05 example open_date: "2024-01-19T00:00:00"
+ok   F05 example close_case_date: "2025-07-16T00:00:00"
+ok   F05 example first_penalty: 536262
+ok   F05 example current_penalty: 388658
+ok   F05 29 CFR § 1903.15(b) quote is word for word: true
+ok   F06: {"citations":41,"inspections":12,"code_4_out_of_business":11,"code_5_worksite_changed":2,"code_6_solicitor_advised":3,"code_7_ad_discretion":25}
+ok   F06 example row found: 1
+ok   F06 example estab_name: "NOR-D LLC"
+ok   F06 example site_city: "MACON"
+ok   F06 example site_state: "GA"
+ok   F06 example insp_type: "M"
+ok   F06 example open_date: "2024-01-29T00:00:00"
+ok   F06 example close_case_date: "2025-02-19T00:00:00"
+ok   F06 example marked_not_completed: 6
+ok   F06 29 CFR § 1903.19(c)(1) quote is word for word: true
+ok   T1 serious items at $0: [45,45]
+ok   T2 citations issued over six months after opening: 0
+ok   shared name, city and state with the Explorer: 95
+all equal

@@ -1,0 +1,304 @@
+{
+ "key_id": "US_LABOR_SAMPLE_KEY",
+ "version": "0.1",
+ "written": "2027-01-02",
+ "status": "Proposed. Alexander has not approved these findings. No builder exists.",
+ "scope": "A sample: wage cases whose findings period ended in calendar 2024, all states; and fatality or catastrophe inspections opened January to March 2024 in 23 states with no OSHA-approved state plan.",
+ "held": {
+  "checked": "2027-01-02, live DOL API and the two databases, read only",
+  "wage_cases": {
+   "workbook": 370964,
+   "dol_live": 370964,
+   "atlas_table_rows": 372576,
+   "note": "Atlas holds more rows than DOL has cases; the extra rows are repeat copies of some cases (wa-dol-labor-records key, 2026-12-19)."
+  },
+  "inspections": {
+   "workbook": 5218739,
+   "dol_live_at_least": 5218740,
+   "atlas_table_rows": 820,
+   "note": "The national file is a compressed file in the Prism archive (LABOR/1-DATASETS/DOL/OSHA/inspection.csv.gz, 270 MB). It is not in a table. Its rows were not opened here."
+  },
+  "violations": {
+   "workbook": 13308094,
+   "dol_live": null,
+   "note": "Not recounted. Held as violation.csv.gz, 174 MB, in the same folder."
+  }
+ },
+ "sources": {
+  "whd2024.json": {
+   "table": "WHD_enforcement",
+   "rows": 8378,
+   "sha256": "2708c2469490c71246cb574204c6a61d4ee2fb5831c646b3d955b2f21ea25670",
+   "what": "findings_end_date in 2024"
+  },
+  "insp.json": {
+   "table": "OSHA_inspection",
+   "rows": 152,
+   "sha256": "276309add355203fb830392605aa403a050a176ad23241a7c40397717bf47791",
+   "what": "insp_type M, opened 2024-01-01 to 2024-03-31, 23 states"
+  },
+  "viol.json": {
+   "table": "OSHA_violation",
+   "rows": 327,
+   "sha256": "fdba79d463e2e1d7ec176848a6f7add84d5c787bb863780fda2d5502c507f351",
+   "what": "every violation row of those inspections; 24 marked deleted are left out of every count"
+  }
+ },
+ "source_urls": {
+  "WHD_enforcement": "https://apiprod.dol.gov/v4/get/WHD/enforcement/json",
+  "OSHA_inspection": "https://apiprod.dol.gov/v4/get/OSHA/inspection/json",
+  "OSHA_violation": "https://apiprod.dol.gov/v4/get/OSHA/violation/json"
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "group": "marked",
+   "title": "Overtime pay the employer agreed it owed",
+   "law": [
+    {
+     "cite": "29 CFR § 778.107",
+     "quote": "The general overtime pay standard in section 7(a) requires that overtime must be compensated at a rate not less than one and one-half times the regular rate at which the employee is actually employed.",
+     "url": "https://www.ecfr.gov/current/title-29/section-778.107"
+    }
+   ],
+   "rule": "flsa_ot_bw_atp_amt > 0",
+   "counts": {
+    "cases": 3175,
+    "overtime_back_wages_agreed": 98266492,
+    "states_and_territories": 53
+   },
+   "example": {
+    "table": "WHD_enforcement",
+    "id": 1991654,
+    "id_field": "case_id",
+    "fields": {
+     "legal_name": "HomePlus Care",
+     "cty_nm": "UPPER DARBY",
+     "st_cd": "PA",
+     "findings_start_date": "2022-04-10T00:00:00",
+     "findings_end_date": "2024-03-24T00:00:00",
+     "flsa_ot_bw_atp_amt": 1990231.0,
+     "flsa_ee_atp_cnt": 223
+    }
+   },
+   "unproven": "The file says the money was agreed to. It does not say it was paid, or that a court found a violation."
+  },
+  {
+   "id": "F02",
+   "group": "marked",
+   "title": "Minors found working in violation of child labor rules",
+   "law": [
+    {
+     "cite": "29 CFR § 570.2(a)(1)",
+     "quote": "sets a general 16-year minimum age which applies to all employment subject to its child labor provisions in any occupation other than in agriculture",
+     "url": "https://www.ecfr.gov/current/title-29/section-570.2"
+    }
+   ],
+   "rule": "flsa_cl_violtn_cnt > 0",
+   "counts": {
+    "cases": 674,
+    "minors": 3123,
+    "child_labor_penalties": 22154060,
+    "cases_no_child_labor_penalty_shown": 125
+   },
+   "example": {
+    "table": "WHD_enforcement",
+    "id": 1990589,
+    "id_field": "case_id",
+    "fields": {
+     "legal_name": "Damouni of Hall Rd, Inc.",
+     "cty_nm": "MACOMB",
+     "st_cd": "MI",
+     "findings_start_date": "2022-03-04T00:00:00",
+     "findings_end_date": "2024-03-03T00:00:00",
+     "trade_nm": "Tim Horton's",
+     "flsa_cl_minor_cnt": 111,
+     "flsa_cl_cmp_assd_amt": 145518.0
+    }
+   },
+   "unproven": "The file does not say which rule was broken: age, hours or dangerous work. The quoted section also allows some work at 14 and 15. It gives no ages and no harm."
+  },
+  {
+   "id": "F03",
+   "group": "open",
+   "title": "Marked repeat or willful, and no penalty shown",
+   "law": [
+    {
+     "cite": "29 CFR § 578.3(a)(2)",
+     "quote": "A penalty of up to $2,515 per violation may be assessed against any person who repeatedly or willfully violates section 6 (minimum wage) or section 7 (overtime) of the Act.",
+     "url": "https://www.ecfr.gov/current/title-29/section-578.3"
+    }
+   ],
+   "rule": "flsa_repeat_violator in R, W, RW and flsa_cmp_assd_amt = 0 and cmp_assd = 0",
+   "counts": {
+    "cases_marked_repeat_or_willful": 449,
+    "no_penalty_shown": 98,
+    "no_penalty_shown_with_flsa_back_wages": 74
+   },
+   "example": {
+    "table": "WHD_enforcement",
+    "id": 1993881,
+    "id_field": "case_id",
+    "fields": {
+     "legal_name": "Judy B Haymon Homes, Inc.",
+     "cty_nm": "FYFFE",
+     "st_cd": "AL",
+     "findings_start_date": "2022-09-15T00:00:00",
+     "findings_end_date": "2024-09-17T00:00:00",
+     "flsa_repeat_violator": "R",
+     "flsa_bw_atp_amt": 344194.0,
+     "flsa_ee_atp_cnt": 65,
+     "flsa_cmp_assd_amt": 0.0
+    }
+   },
+   "unproven": "The rule says \"may\", so no penalty is not a broken rule. The file gives no reason. The dollar figure is the current one; 2024 cases may fall under an earlier figure."
+  },
+  {
+   "id": "F04",
+   "group": "marked",
+   "title": "Serious, repeat or willful citations after a fatality or catastrophe inspection",
+   "law": [
+    {
+     "cite": "29 CFR § 1903.14(e)",
+     "quote": "the issuance of a citation does not constitute a finding that a violation of the Act has occurred unless there is a failure to contest as provided for in the Act or, if contested, unless the citation is affirmed by the Review Commission",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.14"
+    },
+    {
+     "cite": "29 CFR § 1910.212(a)(1)",
+     "quote": "One or more methods of machine guarding shall be provided to protect the operator and other employees in the machine area",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.212"
+    }
+   ],
+   "rule": "insp_type M; viol_type S, R or W; final_order_date present; not deleted",
+   "counts": {
+    "inspections": 152,
+    "inspections_with_final_serious_repeat_or_willful": 80,
+    "citations": 234
+   },
+   "example": {
+    "table": "OSHA_inspection",
+    "id": 347219552,
+    "id_field": "activity_nr",
+    "fields": {
+     "estab_name": "JINDAL TUBULAR USA LLC",
+     "site_city": "BAY SAINT LOUIS",
+     "site_state": "MS",
+     "insp_type": "M",
+     "open_date": "2024-01-19T00:00:00",
+     "close_case_date": "2025-07-16T00:00:00"
+    },
+    "citation_totals": {
+     "final_serious_repeat_or_willful": 25
+    }
+   },
+   "unproven": "DOL's type M means fatality or catastrophe, so a death is not shown for each one. DOL's injury table would say, and it returned an error on 2027-01-02. No record here says the cited problem caused the event."
+  },
+  {
+   "id": "F05",
+   "group": "open",
+   "title": "Penalties lowered after they were first proposed",
+   "law": [
+    {
+     "cite": "29 CFR § 1903.15(b)",
+     "quote": "giving due consideration to the appropriateness of the penalty with respect to the size of the business of the employer being charged, the gravity of the violation, the good faith of the employer, and the history of previous violations",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.15"
+    }
+   ],
+   "rule": "per inspection, sum(current_penalty) < sum(initial_penalty), not deleted",
+   "counts": {
+    "inspections_with_a_first_penalty": 98,
+    "lowered": 61,
+    "raised": 3,
+    "first_total": 3497877,
+    "current_total": 2646920
+   },
+   "example": {
+    "table": "OSHA_inspection",
+    "id": 347219552,
+    "id_field": "activity_nr",
+    "fields": {
+     "estab_name": "JINDAL TUBULAR USA LLC",
+     "site_city": "BAY SAINT LOUIS",
+     "site_state": "MS",
+     "insp_type": "M",
+     "open_date": "2024-01-19T00:00:00",
+     "close_case_date": "2025-07-16T00:00:00"
+    },
+    "citation_totals": {
+     "first_penalty": 536262,
+     "current_penalty": 388658
+    }
+   },
+   "unproven": "The law allows a lower penalty. The file does not say why it changed, and does not show that it was paid."
+  },
+  {
+   "id": "F06",
+   "group": "gap",
+   "title": "Cited problems closed as \"Not Completed\"",
+   "law": [
+    {
+     "cite": "29 CFR § 1903.19(c)(1)",
+     "quote": "Within 10 calendar days after the abatement date, the employer must certify to OSHA (the Agency) that each cited violation has been abated, except as provided in paragraph (c)(2) of this section.",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.19"
+    }
+   ],
+   "rule": "abate_complete in 4, 5, 6, 7; final_order_date present; not deleted",
+   "counts": {
+    "citations": 41,
+    "inspections": 12,
+    "code_4_out_of_business": 11,
+    "code_5_worksite_changed": 2,
+    "code_6_solicitor_advised": 3,
+    "code_7_ad_discretion": 25
+   },
+   "example": {
+    "table": "OSHA_inspection",
+    "id": 347237034,
+    "id_field": "activity_nr",
+    "fields": {
+     "estab_name": "NOR-D LLC",
+     "site_city": "MACON",
+     "site_state": "GA",
+     "insp_type": "M",
+     "open_date": "2024-01-29T00:00:00",
+     "close_case_date": "2025-02-19T00:00:00"
+    },
+    "citation_totals": {
+     "marked_not_completed": 6
+    }
+   },
+   "unproven": "The code says the fix was not completed on file. It does not say the danger is still there: a business or worksite may be gone. DOL spells code 7 \"Not completed - AD discretion\" and does not define AD; reading it as Area Director is a guess."
+  }
+ ],
+ "connections": {
+  "official_ids": {
+   "case_id": "Wage cases only. Found in no other file checked.",
+   "activity_nr": "Joins an OSHA inspection to its violations, penalty history and related inspections, and to injury records through rel_insp_nr. OSHA only.",
+   "host_est_key": "Filled with the placeholder text HOST_EST_KEY_VALUE in the rows pulled. Not usable.",
+   "ein": "In neither file. OSHA's yearly injury summaries (Form 300A) do list an employer tax number (ein), per OSHA's data dictionary. That file was not found by name in the Prism archive. It could join to nonprofit filings and benefit plans by official number. Joining it back to an inspection or wage case would still rest on name and address."
+  },
+  "shared_detail": {
+   "label": "shared_detail_not_identity",
+   "cases": 95,
+   "rule": "Same name (capitals, periods and commas ignored), city and state as a place already in the public Explorer. Never proof of the same company."
+  }
+ },
+ "traps": {
+  "T1": {
+   "items": 45,
+   "grouped": 45,
+   "why": "Serious items showing $0 are not \"no penalty\". All 45 are lettered parts of a grouped citation, where the penalty sits on another part."
+  },
+  "T2": {
+   "citations": 0,
+   "why": "Looked for citations issued more than six months after the inspection opened. None in the sample, so no finding is proposed."
+  },
+  "T3": {
+   "why": "DOL changed how it counts wage violations on 2025-10-01 and says the counts are not comparable across that date. No violation count is used as a total."
+  },
+  "T4": {
+   "why": "Any employer name that may be a person is withheld by the existing rule in src/lanes/dolLaborRecords.js. Every example here is an organization."
+  }
+ },
+ "not_read": "The U.S. Code text. uscode.house.gov is blocked from this environment, so the quotes are from the Code of Federal Regulations as of 2026-12-01. No lawyer has reviewed the match of rule to record."
+}
