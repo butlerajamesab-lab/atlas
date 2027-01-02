@@ -81,3 +81,23 @@ company's site (PAD060021, MO0128228, both "not clear"), and one home's street a
 called Airport, a word it takes for a works. Rows of the same kinds were already on the list.
 
 A judgment made by reading names can miss one. Mines, quarries, mobile home parks, shops and other clear businesses stay named even when one person runs them.
+
+## Version 0.6 (January 2, 2027): the same names stay out as on the Explorer
+
+Alexander, decision card, 2027-01-02 09:28 UTC: the water packets also leave out every name the Explorer withholds. No water figure changed.
+
+| File | What it is |
+|---|---|
+| US_EPA_WATER_KEY_v0.6.json | version 0.5 plus the longer lists, a count for each place, and trap X25 widened to water systems |
+| US_EPA_WATER_annex_names_left_out_v0.6.tsv | 2,142 permits: the 1,831 of version 0.5, 287 more from Prism's key `private-names-withheld` v0.1, 9 permits that carry the same bare personal name as one of those, and 15 unclear facility names at sites a company holds |
+| US_EPA_WATER_annex_system_names_left_out_v0.6.tsv | the 52 water systems of that key. A system's name, organization and contact are left out |
+| make_names_left_out_lists_v0_6.py | makes both lists |
+| make_us_epa_water_key_v0_6.py | writes the key |
+
+At the 287 both the holder's and the facility's name are left out, because the Explorer shows no name at those numbers. The 9 are in force, and the Explorer lists only permits past their end date, so its key could not hold them; they were found by looking for every withheld name in the built packets.
+At the 15 the company stays named and only the facility name is left out.
+
+24 of the 287 carry a name that reads as a town, a public agency or a company. They stay out because the choice was to match the Explorer, and they can come back once judged, in both places at once:
+AL0060771, LA0109452, MD0000311, MI0060078, MS0020176, MS0024163, MS0024295, NY0036994, NY0268208, NY0284122, OK0036161, PA0114596, PA0609781, PAC700014, RI0022942, TX0132471, VAM082005, VT0000051, VT0101168, VTS002319, WV1021818, WV1021940, WV1028472, WY0024953.
+
+Undo: point the builder and checker back at version 0.5, which is unchanged.

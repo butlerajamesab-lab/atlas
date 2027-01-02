@@ -168,3 +168,10 @@ given (G03); Washington Health's Sentry (G05); monitoring reports and enforcemen
 why a violation at a Region 10 system stands Unaddressed, since EPA Region 10's own files were not read (G09);
 the Indian country reading of 300g-3 (G10); an EPA-run system in Washington that carries no state, no tribe code
 and no 1053 number (G12).
+
+## Version 0.7 (January 2, 2027): two system names left out
+
+Alexander, decision card, 2027-01-02 09:28 UTC: the water packets also leave out every name the Explorer withholds. Two Washington water systems are on that list (WA5318650, WA5319001).
+`make_wa_epa_water_key_v0_7.py` writes v0.7 from v0.6: every count is the same, and `[name left out]` stands where those two names stood. The list is pinned as
+`us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv` (kept in `every-state/`). `compare_key_to_recount_v1.py` still belongs with v0.6: the recount prints EPA's names, so it would differ from v0.7 at those two rows only.
+Version 0.6, the recount output and the packets already in the private archive still hold both names.
