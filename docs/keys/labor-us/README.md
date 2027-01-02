@@ -1,11 +1,13 @@
-# Wages and workplace safety, national: first sample (v0.1, proposed)
+# Wages and workplace safety, national
 
-Written 2027-01-02, before any builder code. Alexander has not approved these findings, and nothing here is on the Explorer.
+Alexander chose "Build all six" on 2027-01-02: every state, as a draft, with nothing on the Explorer until they say so.
 
-- `US_LABOR_SAMPLE_KEY_v0.1.json`: six proposed findings. Each has the rule's own words, the counting rule, the counts, one example row from the Department of Labor (DOL), and what it doesn't prove. It also holds the counts of what is really held, the official IDs, and the traps.
-- `pull_labor_us_sample_v0.1.py`: pulls the sample rows from DOL. Files only, no database.
-- `key_recount_labor_us_v0.1.mjs` and its output: a second count that shares no code with the first, plus a word-for-word check of each quote.
+**Nationwide (v0.2)**
+- `US_LABOR_KEY_v0.2.json`: the six findings, each with the rule's own words beside the Department of Labor's (DOL) own field text, the counting rule, what it can't show, and the counts for the nation and every place. It also fingerprints the three source files.
+- `pull_labor_us_v0.2.py`: pulls every wage case, every fatality or catastrophe inspection, and every citation from those inspections.
+- `key_count_labor_us_v0.2.py`: the first count. `key_recount_labor_us_v0.2.mjs` and its output: a second count that shares no code with it, plus a word-for-word check of each quote.
+- The builder and its checker are in `scripts/lanes/labor-us-2027-01/`. Tests: `test/laborUsRecords.test.js`.
 
-The raw rows are in the project files, under `labor-us-sample-2027-01-02/`, not in this public repository, because some employer names are people's names.
+**First sample (v0.1)**, kept as it was: `US_LABOR_SAMPLE_KEY_v0.1.json`, `pull_labor_us_sample_v0.1.py`, `key_recount_labor_us_v0.1.mjs` and its output. One correction: v0.1 said 152 inspections, but 21 of those records are coded "no inspection". Its finding counts stand.
 
-**Sample.** 8,378 wage cases whose findings period ended in 2024, in every state. 152 fatality or catastrophe inspections opened January to March 2024, in 23 states with no OSHA-approved state plan. That list of states is from Claude's own knowledge and was not checked against OSHA's page.
+The raw rows and built records are in the project files, not in this public repository, because some employer names are people's names. The records print every name and address as DOL printed them, and mark the names that may be a person's.
