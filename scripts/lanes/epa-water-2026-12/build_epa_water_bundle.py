@@ -5,10 +5,11 @@ Subjects: individual discharge permits (EPA's ICIS-NPDES file) and public drinki
 The two have different as-of dates and are never added together or dated the same.
 
 Shape: the elder-care v24 packet (Alexander, 2026-12-20 18:31 UTC: "All lanes should be like this").
-Key: docs/keys/epa-water/WA_EPA_WATER_KEY_v0.6.json. Key v0.3 was committed before this builder was written; v0.4 (the formal-action sentence
+Key: docs/keys/epa-water/WA_EPA_WATER_KEY_v0.8.json. Key v0.3 was committed before this builder was written; v0.4 (the formal-action sentence
 corrected, the federal orders added) was committed before this builder was changed to match it.
 v0.5 (the EPA-run systems EPA does not list as serving the state, shown apart) was also committed before this builder was changed to match it.
 v0.6 (permit visits, formal enforcement under the permits, sanitary surveys) likewise. Everything version 2 of the packet held is kept.
+Key v0.8 adds contact details, facility addresses and inspectors' comments (the last part of report 01, contacts_and_comments.py); it was committed before this change too.
 This builder shares no code with the key's recount (epa_water_key_recount_v1.py) and does not read the key file:
 it reads the same pinned public inputs with its own code. The sentences the key requires are typed in here.
 
@@ -19,26 +20,28 @@ Decided by Alexander:
   2026-12-22 12:19 UTC  the sentence about formal action is corrected and the federal orders at the named systems are shown.
   2026-12-22 18:05 UTC  inspections, enforcement and water system surveys are added, Washington first; inspectors' free-text comments stay out.
 So every permit and water system EPA marks as tribal is listed like every other, as EPA's file prints it.
-A water system contact's e-mail, phone, fax and street address are never read into a record (lane choice, his to change).
+  2027-01-02 12:55 UTC  "If the government prints it, we print it." Contact details and comments go in; no private person is named.
 
 The state is a parameter from the start. Only WA has a state table so far; any other state stops with a plain error.
 The script never reads the clock: the permit file's date is an argument and must equal the date in the extract manifest.
 
-Usage: python3 -I build_epa_water_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <out_dir> <permits_as_of YYYY-MM-DD>
+Usage: python3 -I build_epa_water_bundle.py <STATE> <pinned inputs dir> <export-format tools dir> <out_dir> <permits_as_of YYYY-MM-DD> <dir of the second cut>
        <pinned inputs dir> holds <STATE>/, law/, dict/ and ref/ (docs/keys/epa-water/pinned_inputs_sha256.txt lists them)
 Needs poppler (pdftotext) on PATH.
 """
 import collections, csv, datetime, html, json, os, re, subprocess, sys
 
 STATE, IN, TOOLS, OUT, AS_OF = sys.argv[1].upper(), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
-sys.path.insert(0, TOOLS)
+CUTS2, LANE_US = sys.argv[6], os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'epa-water-us-2026-12')      # the second cut, and the code that prints it, shared with the every-state packets
+sys.path[:0] = [TOOLS, LANE_US]
+import contacts_and_comments as cc  # noqa: E402
 import bundle_core as bc  # noqa: E402
 import slice_parts as sp  # noqa: E402
 
 csv.field_size_limit(1 << 30)
-BUILDER_VERSION = '0.4.0'
+BUILDER_VERSION = '0.5.0'
 STATE_TABLE = {
-    'WA': {'name': 'Washington', 'bundle': 'wa-epa-water-2026-12-v3', 'epa_region': '10',
+    'WA': {'name': 'Washington', 'bundle': 'wa-epa-water-2026-12-v5', 'epa_region': '10',
            'permit_agency': 'Washington Department of Ecology', 'water_agency': 'Washington Department of Health, Office of Drinking Water',
            'state_issuer_code': 'ST6', 'epa_issuer_code': 'EP6', 'quarter': '2026Q3', 'quarter_words': 'fiscal 2026 third quarter',
            'quarter_months': 'April to June 2026', 'quarter_end': '2026-06-30',
@@ -531,7 +534,7 @@ SYS_COLS = ['SUBMISSIONYEARQUARTER', 'PWSID', 'PWS_NAME', 'PRIMACY_AGENCY_CODE',
 NEVER_READ = ['EMAIL_ADDR', 'PHONE_NUMBER', 'PHONE_EXT_NUMBER', 'FAX_NUMBER', 'ALT_PHONE_NUMBER', 'ADDRESS_LINE1', 'ADDRESS_LINE2', 'CITY_NAME', 'ZIP_CODE', 'COUNTRY_CODE', 'STATE_CODE']
 ID_S, ST_S = 'epa_sdwis_pwsid', 'epa_sdwis_public_water_system'
 b.columns_kept[ST_S] = {'SDWA_PUB_WATER_SYSTEMS.csv': SYS_COLS, 'SDWA_GEOGRAPHIC_AREAS.csv': ['COUNTY_SERVED', 'CITY_SERVED'],
-                        'never read into a record (the contact\'s mailing address and contact details)': NEVER_READ}
+                        'in the contact details record (the last part of report 01)': NEVER_READ}
 SREC = {}
 for p in STATE_ACT + REG_SYS:      # every active state-primacy system, and every Region 10 primacy system, active or not
     f = {c: SYS[p][c] for c in SYS_COLS}
@@ -640,6 +643,7 @@ for p in STATE_ACT + REG_ACT + UACT:
     f = {'PWSID': p, 'PWS_TYPE_CODE': ANYSYS[p]['PWS_TYPE_CODE'], 'SUBMISSIONYEARQUARTER': ST['quarter'], 'Complete Sanitary Surveys (VISIT_DATE)': [d_.isoformat() for d_ in SURVEYS.get(p, [])],
          'Latest Complete Sanitary Survey': last_survey(p)}
     YREC[p] = b.record(ST_Y, REL_D, 'pws:' + p, ID_S, ANYSYS[p]['PWS_NAME'], f, 'site_visits')
+R05, CC = cc.add(b, bc, CUTS2, STATE, {p: ANYSYS[p]['PWS_NAME'] for p in SREC}, {num(r): r['PERMIT_NAME'] for r in IND}, set(YREC), sorted(num(r) for r in ADC), REL_D, REL_P, READ_OVERSIGHT)
 UN_BEGAN = {k[0]: day(v['COMPL_PER_BEGIN_DATE']) for k, v in sorted(U_UN.items(), key=lambda kv: day(kv[1]['COMPL_PER_BEGIN_DATE']), reverse=True)}
 first_open = lambda p: min(OPEN_BEGAN[p]) if p in OPEN_BEGAN else UN_BEGAN[p]
 survey_after = lambda p: bool(SURVEYS.get(p)) and SURVEYS[p][-1] > first_open(p)
@@ -1024,7 +1028,7 @@ finding('F12', f"EPA's file records no complete sanitary survey in the last five
          "EPA's file does not say which community systems the state allows five years, so no system is said to be past its own limit",
          "a blank in EPA's file does not show that no survey was done; the Department of Health's own system may hold surveys EPA's file does not",
          f"the count runs back from {QEND}, the last day of the quarter EPA's file covers, so a survey only days older than five years is on the list",
-         "inspectors' comments and what each survey found are not carried"],
+         "inspectors' comments are in the last part of report 01; what each survey found is not otherwise carried"],
         ["surveys the state holds that EPA's file does not: the Department of Health's own system (Sentry) was not read", 'which community systems the state allows five years between surveys', 'what any survey found',
          f"anything after {QEND}: the file covers EPA's quarter ending that day"],
         {'facts': {'community_systems': W13['systems'], 'surveyed_in_three_years': W13['in_three_years'], 'surveyed_in_five_years': W13['in_five_years'], 'not_in_five_years': len(NOT5), 'latest_is_older_than_five_years': W13['latest_is_older_than_five_years'],
@@ -1062,8 +1066,8 @@ GAPS = [   # (id, type, the gap as the key words it, why it matters, what it hol
      "a count by state misses a system whose state EPA left blank", f"any statement that every EPA-run system in {ST['name']} is listed here", f"EPA Region {REGION}'s own inventory"),
     ('G13', 'not_in_files', "EPA's file can lack a visit, an action or a survey that a state's own record holds. A blank is printed as none recorded in EPA's file, never as none done.",
      "EPA itself tells users to check its Washington permit data against the state's PARIS database", 'any statement that nobody went to a facility or surveyed a system', "Washington Department of Ecology (PARIS) and Washington Department of Health (Sentry)"),
-    ('G14', 'by_design', "Inspectors' free-text comments are left out on purpose: they name private people and describe problems at specific wells. What a visit or a survey found is not carried either.",
-     'a comment can point to a private person', 'any account of what an inspector saw', "not a missing file: Alexander's decision of 2026-12-22 for this packet"),
+    ('G14', 'by_design', "What a visit or a survey found is not carried, apart from an inspector's free-text comment on a complete survey. Those are printed in the last part of report 01 as EPA has them, without the name of any private person.",
+     'a date says that someone went, not what they saw', 'any account of what was found beyond those comments', "the inspecting agency's own report"),
     ('G15', 'not_in_files', "EPA's file does not say which community water systems the state allows five years between surveys, so the three-year and five-year counts are printed side by side and no system is said to be past its own limit.",
      'the rule sets three years for community systems and allows five for some', 'any statement that a named system is past the time the rule allows it', 'Washington Department of Health, Office of Drinking Water'),
     ('G16', 'not_in_files', "Whether a permit visit was a comprehensive inspection, and which major facilities a state plan lets go three years, is not tested.",
@@ -1131,7 +1135,7 @@ synopsis = [
     f"- Any system in {ST['name']} that EPA runs and lists with no state, no tribe code and no {UPREFIX} number. {Gt('G12')}",
     f"- What each federal order requires in full, and whether its terms were met: the orders themselves were not read. {Gt('G11')}",
     f"- Any link between a water system and a permit: they are not joined in this version. {Gt('G08')}",
-    f"- What a visit or a survey found; inspectors' comments are left out on purpose. {Gt('G14')}",
+    f"- What a visit or a survey found, apart from the inspectors' comments in the last part of report 01. {Gt('G14')}",
     f"- Whether a permit visit was a comprehensive inspection, and which water systems the state allows five years between surveys. {Gt('G16')} {Gt('G15')}",
     f"- Hazardous waste, toxics releases and air are later versions. {Gt('G07')}", '',
     '_This synopsis is sealed inside the bundle, ahead of the reports._']
@@ -1271,7 +1275,7 @@ for c in sorted(OWNER):
 rec += ['', '## Which edition prints what', '',
         f"- Everything in this version is public: each finding rests on more than one official record. The admin edition prints the same pages. {D('permits')} {D('systems')}",
         f"- Permits and water systems EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them. Nothing in this packet is text from a tribe's own pages, so nothing here waits for a council. {D('facilities')} {D('systems')}",
-        f"- A water system's organization and administrative contact name are carried in the system's record as EPA's file prints them. The contact's e-mail, phone, fax, street address, mailing city and ZIP code are never read into any file of this bundle. {D('systems')}",
+        f"- A water system's organization and administrative contact name are carried in the system's record as EPA's file prints them, and the contact's e-mail, phone, fax and mailing address are in the last part of report 01. {D('systems')} {D('contacts')}",
         f"- No person served by a water system is named, described or counted in a way that could single anyone out; the only population figures are EPA's per-system estimates. {D('systems')}",
         '', '## Sources', '']
 for d_ in sorted(b.documents, key=lambda x: x['file_name']):
@@ -1283,7 +1287,7 @@ rec += ['', f"- The two EPA zips the state's rows were cut from: npdes_downloads
         f"- The two EPA zips the federal case rows and facility IDs were cut from: case_downloads.zip, {cases_in['sources']['case_downloads.zip']['bytes']:,} bytes, sha256 {cases_in['sources']['case_downloads.zip']['sha256']}; SDWA_system_search_download.zip, "
         f"{cases_in['sources']['SDWA_system_search_download.zip']['bytes']:,} bytes, sha256 {cases_in['sources']['SDWA_system_search_download.zip']['sha256']}. {D('case_extract')}",
         f"- The rows of the systems EPA does not list as serving {ST['name']} were cut from the same zips. {D('unl_extract')}",
-        f"- The visits, formal actions and site visits were cut from the first two zips. Two columns of the site visit file were left out at the cut, the inspectors' free-text comments and a security evaluation code, so they are in no file of this bundle. {D('oversight_extract')} {Gt('G14')}"]
+        f"- The visits, formal actions and site visits were cut from the first two zips. Two columns of the site visit file were left out of that cut: the inspectors' free-text comments, which a second cut adds and the last part of report 01 prints, and a security evaluation code, which is in no file of this bundle. {D('oversight_extract')} {D('contacts_extract')} {Gt('G14')}"]
 
 # report 02 ---------------------------------------------------------------------------------------------------
 fx = {f['finding_id']: f for f in b.findings}
@@ -1519,9 +1523,9 @@ parts = sp.slice_parts(NAME, len(IND), REG_UNIT, b.records, b.findings, b.quotes
                                                   "EPA's water system search gives them the same kind of ID, and that join is left for a later version. Their records are in data/records.json.",
                                     'separate_subjects': 'Permits and water systems have different as-of dates and are never added together.'})
 
-reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
+reports = {'report/00-synopsis.md': synopsis, 'report/01-record.md': rec + [''] + R05, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}
 res = b.write(OUT, reports, {
-    'key': f'{STATE}_EPA_WATER_KEY_v0.6.json',
+    'key': f'{STATE}_EPA_WATER_KEY_v0.8.json',
     'finding_ids': FID, 'gap_ids': G,
     'as_of': {'permits': AS_OF, 'drinking_water': ST['quarter'], 'federal_cases': CASES_AS_OF, 'note': 'The two subjects have different as-of dates. No figure combines them.'},
     'decided': ["Alexander, 2026-12-21 10:06 UTC (decision card): the first EPA set leads with water: discharge permits and drinking water.",
@@ -1530,10 +1534,11 @@ res = b.write(OUT, reports, {
                 "Alexander, 2026-12-21 11:49 UTC (decision card): the Region 10 water systems that carry Unaddressed violations are named, the same as state systems.",
                 "Alexander, 2026-12-22 12:19 UTC (decision card): the sentence about formal action is corrected and the federal orders at the named systems are shown.",
                 "Alexander, 2026-12-22 18:05 UTC (decision card): inspections, enforcement and water system surveys are added, Washington first; inspectors' free-text comments stay out.",
+                'Alexander, 2027-01-02 12:55 UTC (project chat): "If the government prints it, we print it." And: "Essentially all system side names. Anybody not on system side being squashed by system not named."',
                 "The project's coordinator, 2026-12-22 13:02 UTC, on this lane's recommendation (Alexander's to change): the EPA-run systems EPA's file does not list as serving the state are shown in their own labeled group."],
     'visibility_rule': "public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on more than one official record, so both editions print the same pages. "
                        "Permits and water systems EPA marks as tribal are listed like every other.",
-    'privacy': {'contact_fields_never_read': NEVER_READ, 'contact_names': "ORG_NAME and ADMIN_NAME are carried as EPA's file prints them (the names rule); lane choice on the rest, Alexander's to change"},
+    'privacy': {'contact_fields': NEVER_READ, 'where': "the last part of report 01 and its records, as EPA's file prints them"},
     'law_caution': {'F08': R10_LAW_CAUTION, 'F09': R10_LAW_CAUTION},
     'issuer_codes': {'state': SI, 'epa': EI}, 'epa_region': REGION, 'quarter_months': ST['quarter_months'], 'quarter_end': ST['quarter_end'],
     'issuer_code_reading': {'note': "EPA's dictionary gives ST6 as State and EP6 as U.S. EPA; the ISSUING_AGENCY column of the same rows is printed beside it", 'issuing_agency_values': ISSUER_WORDS},

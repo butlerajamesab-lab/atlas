@@ -79,7 +79,7 @@ t('the two order columns swapped for one place', 'table: Federal drinking water 
 t("EPA's report line changed", "table: EPA's own backlog report", lambda c: c.text(R1, r'(## EPA\'s own backlog.*?\| Alabama \| )139', r'\g<1>140'))
 t('an unplaced system taken off the page', 'could be given no place', lambda c: c.text(R1, r'^\| 020000002 \|[^\n]*\n', ''))
 t('a permit outside the 57 places taken off the page', 'table: Individual permits numbered outside', lambda c: c.text(R1, r'^\| GM0000001 \|[^\n]*\n', ''))
-t('a seal changed in the packet table', 'table: Each packet', lambda c: c.text(R1, r'(\| or-epa-water-2026-12-v2 \| )\w{8}', r'\g<1>00000000'))
+t('a seal changed in the packet table', 'table: Each packet', lambda c: c.text(R1, r'(\| or-epa-water-2026-12-v5 \| )\w{8}', r'\g<1>00000000'))
 t('a finding counts one place too many', 'N02: the count', lambda c: c.find('N02', lambda f: f.update(count=f['count'] + 1)))
 t('a finding title changed', 'N03: the title', lambda c: c.find('N03', lambda f: f.update(title=f['title'].replace('5,983', '5,984'))))
 t('a finding statement changed', 'N05: every number', lambda c: c.find('N05', lambda f: f.update(statement=f['statement'].replace('617', '618'))))

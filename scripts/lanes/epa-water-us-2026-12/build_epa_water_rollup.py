@@ -8,7 +8,7 @@ systems shown in more than one place, so that none is counted twice.
 Washington's packet carries visits and formal actions for its permits in force only, so those of its Expired permits are read from the same cut.
 A formal action that names permits in two places is in both packets and is counted once here.
 
-Key: the `national` part and every place's part of US_EPA_WATER_KEY_v0.4.json. Does not read the key. Never reads the clock.
+Key: the `national` part and every place's part of US_EPA_WATER_KEY_v0.9.json. Does not read the key. Never reads the clock.
 
 Usage: python3 -I build_epa_water_rollup.py <dir with XX/ sealed packets> <Washington sealed bundle dir> <cuts dir> <pinned documents dir> <export-format tools dir> <out_dir>
 """
@@ -19,7 +19,7 @@ sys.path.insert(0, TOOLS)
 import bundle_core as bc  # noqa: E402
 import slice_parts as sp  # noqa: E402
 
-VERSION, NAME = '0.2.0', 'us-epa-water-2026-12-v2'
+VERSION, NAME = '0.5.0', 'us-epa-water-2026-12-v5'
 AS_OF, QUARTER, QW, CASES, REPORTED, READ = '2026-12-20', '2026Q3', 'the third quarter of fiscal 2026 (April to June 2026)', '2026-12-19', '2025-10-01', '2026-12-22'
 S, n = bc.S, (lambda x: f'{x:,}')
 QEND, PROGRAM_BEGAN = '2026-06-30', '1972-10-18'      # survey windows run back from the last day of EPA's fiscal quarter; an earlier visit date is not usable
@@ -326,7 +326,7 @@ for k, typ, item, why, blocks, where in (
     ('nowhere', 'not_placed', f'{len(NOWHERE)} systems directly under an EPA region, none active, list no state and have no usable tribe code or ID number. They are named here and in no place\'s packet.', 'they belong somewhere, and the file does not say where', 'any statement that every one of them is shown under its place', "EPA's regional drinking water programs"),
     ('later', 'later_version', 'Discharge monitoring reports, effluent violations and informal enforcement actions are not in this version.', 'they say what a permit holder released and what was done short of a formal action', 'any statement about discharges or about informal enforcement', "EPA's ICIS-NPDES and discharge monitoring files"),
     ('blank', 'not_in_files', "EPA's file can lack a visit, an action or a survey that a state's own record holds. A blank is counted as none recorded in EPA's file, never as none done.", 'each state sends its records to EPA its own way', 'any statement that nobody went to a facility or surveyed a system', "each place's own agencies"),
-    ('found', 'left_out', 'What a visit or a survey found is not carried, and inspectors\' free-text comments are left out on purpose: they name private people and describe problems at specific wells.', 'a date says that someone went, not what they saw', 'any statement about the condition of a facility or a water system', "the inspecting agency's own report"),
+    ('found', 'left_out', "What a visit or a survey found is not carried. Inspectors' free-text comments on complete surveys are in the last part of report 01 of each place's packet, without the name of any private person.", 'a date says that someone went, not what they saw', 'any statement about the condition of a facility or a water system', "the inspecting agency's own report"),
     ('limits', 'not_in_files', "EPA's file does not say which community water systems a state allows five years between surveys, so the three-year and five-year counts are printed side by side and no system is said to be past its own limit.", 'the rule allows some community systems five years', 'any statement about a system and its own limit', "each primacy agency's records"),
     ('type', 'not_tested', 'Whether a permit visit was a comprehensive inspection, and which major facilities a state plan lets go three years, is not tested.', "EPA's goal is about comprehensive inspections", 'any statement that a goal was or was not met', "each state's compliance monitoring plan"),
     ('fifteen', 'not_looked_up', f'The {len(OUTSIDE)} permits numbered outside the 57 places were not looked up for visits or formal actions.', "no place's packet holds them", 'any statement about visits at those permits', "EPA's ICIS-NPDES files")):
@@ -465,7 +465,7 @@ rec += [f"| {p} | {cell(SYS[p]['PWS_NAME'])} | {int(SYS[p]['PRIMACY_AGENCY_CODE'
 rec += ['', '## Individual permits numbered outside the 57 places', '', f"_Their numbers begin with other letters. They are in the national permit counts and in no place's packet. {D('permits')}_", '', f"| Permit | Name as EPA prints it | Facility, city, state | EPA status | Issuer code | End date | Record {D('permits')} |", '|---|---|---|---|---|---|---|']
 us = lambda s: f'{s[6:]}-{s[:2]}-{s[3:5]}' if s else '(blank)'
 rec += [f"| {p} | {cell(r['PERMIT_NAME'])} | {cell(', '.join(x for x in (OFAC[p]['FACILITY_NAME'], OFAC[p]['CITY'], OFAC[p]['STATE_CODE']) if x))} | {r['PERMIT_STATUS_CODE']} | {r['AGENCY_TYPE_CODE'] or '(blank)'} | {us(r['EXPIRATION_DATE'])} | [R:{S(RO[p][0])}] [R:{S(RO[p][1])}] |" for p, r in sorted(OUTSIDE.items())]
-rec += ['', '## Each packet and its seal', '', f"_Every permit, system, violation and order is named in the place's own packet. Washington's packet is in its own, longer form. {d0}_", '', f"| Place | Packet | Seal | Source {d0} |", '|---|---|---|---|'] + [f"| {nm(c)} | {P[c]['bundle']} | {P[c]['seal']} | {D('m_' + c)} |" for c in ORDER]
+rec += ['', '## Each packet and its seal', '', f"_Every permit, system, violation and order is listed in the place's own packet, where a permit for one home is listed without its name. Washington's packet is in its own, longer form. {d0}_", '', f"| Place | Packet | Seal | Source {d0} |", '|---|---|---|---|'] + [f"| {nm(c)} | {P[c]['bundle']} | {P[c]['seal']} | {D('m_' + c)} |" for c in ORDER]
 rec += ['', '## Sources read here directly', ''] + [f"- {x['file_name']}: {x['doc_type']}; {x['source_party']}; {x['release']}; sha256 {x['doc_id']} [D:{S(x['doc_id'])}]" for x in sorted(b.documents, key=lambda x: x['file_name']) if x['file_name'] != 'manifest.json']
 cap = lambda s: s[0].upper() + s[1:] + '.'
 fin = ['# Report 02: findings', '', '## The findings at a glance', '', f"| Finding | How many | Status | Kind | Duty-holder | Source {d0} |", '|---|---|---|---|---|---|'] + [f"| {x['title']} | {x['count']} places | found | Documented anomaly | {x['duty']} | {F(x)} |" for x in FND]
@@ -492,10 +492,10 @@ parts = sp.slice_parts(NAME, 57, 'places', b.records, b.findings, b.quotes, list
 if any(f['visibility'] != 'public' for f in b.findings):
     raise bc.BuildError('a finding rests on a single record')
 cover = {'what': "This is a collection of public records about water in 57 places, drawn from files the U.S. Environmental Protection Agency publishes: its record of discharge permits, with the visits and formal enforcement actions under them, its record of public drinking water systems, with the health-based violations and sanitary surveys logged for them, and its file of federal enforcement cases. "
-                 "Each place has a sealed packet of its own, where every permit, system, violation and order is named. This roll-up adds them up and sets the places side by side in alphabetical order. EPA's files are the national copy, and each state enters its records its own way, so the places are not compared. Nothing here is an opinion.",
+                 "Each place has a sealed packet of its own, where every permit, system, violation and order is listed. This roll-up adds them up and sets the places side by side in alphabetical order. EPA's files are the national copy, and each state enters its records its own way, so the places are not compared. Nothing here is an opinion.",
          'short': [x['title'] + '.' for x in FND], 'who': ["The permitting authority and the primacy agency are named in each place's packet, from the record itself.", 'EPA, by region, for the permits it issues and the water systems directly under it.'], 'subject_place': 'United States'}
 res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}, {
-    'key': 'US_EPA_WATER_KEY_v0.4.json', 'form': 'national_roll_up', 'cover': cover, 'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'federal_cases': CASES, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'}, 'order': 'alphabetical by place name',
+    'key': 'US_EPA_WATER_KEY_v0.9.json', 'form': 'national_roll_up', 'cover': cover, 'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'federal_cases': CASES, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'}, 'order': 'alphabetical by place name',
     'visibility_rule': 'public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on two or more sealed packets.', 'extract': {'script': 'extract_us_inputs_v1.py', 'files': man_in['files']}}, extra_files=parts)
 mp = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(mp)); meta['built_by'] = 'Claude (EPA water lane)'

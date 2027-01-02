@@ -22,6 +22,8 @@ B = a.bundle
 J = lambda p: json.load(open(os.path.join(B, p), encoding='utf-8'))
 man, records, findings, quotes, law, gaps, slim = J('manifest.json'), J('data/records.json'), J('data/findings.json'), J('data/quotes.json'), J('data/law.json'), J('data/gaps.json'), J('data/slim_index.json')
 REP = {r: open(os.path.join(B, 'report', r), encoding='utf-8').read() for r in ('00-synopsis.md', '01-record.md', '02-findings.md', '03-gaps-and-conflicts.md', '04-findings-packet.md')}
+LAST = "Report 01, last part: contact details, addresses and inspectors' comments"      # what follows it in report 01 is EPA's own rows, set aside below
+REP['01-record.md'], _ = REP['01-record.md'].split('# ' + LAST, 1)
 STATE = KEY['scope']['state']
 rows = []
 
@@ -40,7 +42,30 @@ def visible(path):
     return html.unescape(re.sub(r'<[^>]+>', ' ', t))
 
 
-PUB, ADM = visible(a.public), visible(a.admin)
+# Key v0.8: contact details, addresses and comments stand in the last part of report 01 and three kinds of record, checked by ../epa-water-us-2026-12/check_contacts_and_comments.py.
+# Everywhere else the traps hold as before, so those parts are set aside here.
+NEW = ('epa_sdwis_water_system_contact_details', 'epa_icis_npdes_facility_address', 'epa_sdwis_sanitary_survey_comments')
+set_aside = [r for r in records if r['stream'] in NEW]
+records = [r for r in records if r['stream'] not in NEW]
+
+
+def set_apart(fn, text):
+    if fn == '01-record.md':
+        return REP[fn]
+    if fn == 'records.json':
+        return json.dumps(records, ensure_ascii=False)
+    return text
+
+
+def edition(path):
+    t = visible(path)
+    i, j = t.find(LAST), t.find('Report 02: findings')
+    if not 0 < i < j:
+        raise SystemExit('the last part of report 01 is not in its place in ' + path)
+    return t[:i] + '\n' + t[j:]
+
+
+PUB, ADM = edition(a.public), edition(a.admin)
 flat = lambda s: ' '.join(s.split())
 PLAIN = str.maketrans({'\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"'})
 low1 = lambda s: flat(s).translate(PLAIN).lower()
@@ -465,7 +490,7 @@ blob_files = []
 for root, _, fs in os.walk(B):
     for fn in fs:
         if not fn.endswith('.zip'):
-            blob_files.append(open(os.path.join(root, fn), encoding='utf-8', errors='replace').read())
+            blob_files.append(set_apart(fn, open(os.path.join(root, fn), encoding='utf-8', errors='replace').read()))
 BLOB = '\n'.join(blob_files + [PUB, ADM])
 BL = BLOB.lower()
 CONTACT = ('EMAIL_ADDR', 'PHONE_NUMBER', 'FAX_NUMBER', 'ALT_PHONE_NUMBER', 'ADDRESS_LINE1', 'ADDRESS_LINE2')
@@ -646,9 +671,9 @@ if p11k:
     iu = p11k['majors_if_iu_visits_were_counted']['visited_in_last_year']
     h = lines_with(rf"(?<![\d,.-]){iu} of the {p11k['majors']['permits']}\b")
     trap('X26 (visits to industrial users counted as visits to the permit holder)', not h and T['P11']['majors']['visited_in_last_year'] == p11k['majors']['visited_in_last_year'] != iu, h[:3])
-    left_out = ('VISIT_COMMENTS', 'SECURITY_EVAL_CODE')
-    h = sorted({k for r in records for k in r['fields'] if any(x in k.upper() for x in left_out + ('COMMENT',))}) + [c for c in left_out if c in site_rows[0]]
-    trap('X27 (an inspector\'s comment or the security evaluation code carried)', not h, h[:3])
+    left_out = ('VISIT_COMMENTS', 'SECURITY_EVAL_CODE')      # the first cut still holds neither; the comments are in the last part of report 01's own records
+    h = sorted({k for r in records for k in r['fields'] if any(x in k.upper() for x in left_out + ('COMMENT',))}) + sorted({k for r in set_aside for k in r['fields'] if 'EVAL_CODE' in k}) + [c for c in left_out if c in site_rows[0]]
+    trap('X27 (an inspector\'s comment outside the last part of report 01 and its records, or the security evaluation code anywhere)', not h, h[:3])
     c3, c5 = (f'{x:,}' for x in d13k['wrong_counts_if_the_quarter_were_read_as_a_calendar_quarter'])
     h = lines_with(rf'(?<![\d,.-])({c3}|{c5})(?![\d,.-])', where=lambda l: re.search('survey', l, re.I))
     trap('X28 (survey counts taken from the wrong quarter end)', not h and T['D13']['window_end'] == '2026-06-30', h[:3])

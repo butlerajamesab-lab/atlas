@@ -1,0 +1,1220 @@
+{
+ "AK": {
+  "contacts_and_comments": {
+   "comments": 234,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 89,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 89,
+   "names_left_out_of_comments": 0,
+   "systems": 104,
+   "systems_with_a_comment": 91,
+   "with_a_fax": 23,
+   "with_a_phone": 99,
+   "with_a_street_or_box_address": 104,
+   "with_an_email": 100
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "AL": {
+  "contacts_and_comments": {
+   "comments": 27,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1266,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 1266,
+   "names_left_out_of_comments": 0,
+   "systems": 15,
+   "systems_with_a_comment": 11,
+   "with_a_fax": 2,
+   "with_a_phone": 12,
+   "with_a_street_or_box_address": 14,
+   "with_an_email": 11
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "AR": {
+  "contacts_and_comments": {
+   "comments": 207,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 784,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 783,
+   "names_left_out_of_comments": 0,
+   "systems": 162,
+   "systems_with_a_comment": 34,
+   "with_a_fax": 7,
+   "with_a_phone": 97,
+   "with_a_street_or_box_address": 160,
+   "with_an_email": 41
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "AS": {
+  "contacts_and_comments": {
+   "comments": 6,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 5,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 5,
+   "names_left_out_of_comments": 0,
+   "systems": 2,
+   "systems_with_a_comment": 2,
+   "with_a_fax": 0,
+   "with_a_phone": 2,
+   "with_a_street_or_box_address": 2,
+   "with_an_email": 0
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "AZ": {
+  "contacts_and_comments": {
+   "comments": 937,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 169,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 169,
+   "names_left_out_of_comments": 0,
+   "systems": 347,
+   "systems_with_a_comment": 191,
+   "with_a_fax": 127,
+   "with_a_phone": 260,
+   "with_a_street_or_box_address": 320,
+   "with_an_email": 248
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "CA": {
+  "contacts_and_comments": {
+   "comments": 5312,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 388,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 388,
+   "names_left_out_of_comments": 0,
+   "systems": 1180,
+   "systems_with_a_comment": 910,
+   "with_a_fax": 235,
+   "with_a_phone": 1114,
+   "with_a_street_or_box_address": 1155,
+   "with_an_email": 1109
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "CO": {
+  "contacts_and_comments": {
+   "comments": 14,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 477,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 477,
+   "names_left_out_of_comments": 0,
+   "systems": 133,
+   "systems_with_a_comment": 10,
+   "with_a_fax": 9,
+   "with_a_phone": 131,
+   "with_a_street_or_box_address": 133,
+   "with_an_email": 131
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "CT": {
+  "contacts_and_comments": {
+   "comments": 445,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 150,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 150,
+   "names_left_out_of_comments": 0,
+   "systems": 375,
+   "systems_with_a_comment": 257,
+   "with_a_fax": 106,
+   "with_a_phone": 371,
+   "with_a_street_or_box_address": 375,
+   "with_an_email": 371
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "DC": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 9,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 9,
+   "names_left_out_of_comments": 0,
+   "systems": 1,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 0,
+   "with_a_phone": 1,
+   "with_a_street_or_box_address": 1,
+   "with_an_email": 1
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "DE": {
+  "contacts_and_comments": {
+   "comments": 2,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 41,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 41,
+   "names_left_out_of_comments": 0,
+   "systems": 2,
+   "systems_with_a_comment": 1,
+   "with_a_fax": 0,
+   "with_a_phone": 2,
+   "with_a_street_or_box_address": 2,
+   "with_an_email": 2
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "FL": {
+  "contacts_and_comments": {
+   "comments": 43,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 626,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 626,
+   "names_left_out_of_comments": 0,
+   "systems": 24,
+   "systems_with_a_comment": 6,
+   "with_a_fax": 1,
+   "with_a_phone": 24,
+   "with_a_street_or_box_address": 24,
+   "with_an_email": 5
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "GA": {
+  "contacts_and_comments": {
+   "comments": 3,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 692,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 692,
+   "names_left_out_of_comments": 0,
+   "systems": 21,
+   "systems_with_a_comment": 3,
+   "with_a_fax": 11,
+   "with_a_phone": 18,
+   "with_a_street_or_box_address": 21,
+   "with_an_email": 20
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "GU": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 11,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 11,
+   "names_left_out_of_comments": 0,
+   "systems": 0,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 0,
+   "with_a_phone": 0,
+   "with_a_street_or_box_address": 0,
+   "with_an_email": 0
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "HI": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 59,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 59,
+   "names_left_out_of_comments": 0,
+   "systems": 9,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 1,
+   "with_a_phone": 9,
+   "with_a_street_or_box_address": 9,
+   "with_an_email": 6
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "IA": {
+  "contacts_and_comments": {
+   "comments": 3,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1515,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 1514,
+   "names_left_out_of_comments": 0,
+   "systems": 21,
+   "systems_with_a_comment": 3,
+   "with_a_fax": 4,
+   "with_a_phone": 20,
+   "with_a_street_or_box_address": 21,
+   "with_an_email": 17
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "ID": {
+  "contacts_and_comments": {
+   "comments": 22,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 169,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 169,
+   "names_left_out_of_comments": 0,
+   "systems": 109,
+   "systems_with_a_comment": 19,
+   "with_a_fax": 18,
+   "with_a_phone": 107,
+   "with_a_street_or_box_address": 109,
+   "with_an_email": 98
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "IL": {
+  "contacts_and_comments": {
+   "comments": 303,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1439,
+   "facilities_where_it_is_left_out": 20,
+   "facilities_with_a_street_address_printed": 1419,
+   "names_left_out_of_comments": 0,
+   "systems": 171,
+   "systems_with_a_comment": 79,
+   "with_a_fax": 36,
+   "with_a_phone": 141,
+   "with_a_street_or_box_address": 171,
+   "with_an_email": 131
+  },
+  "names_left_out": {
+   "facility_name_left_out": 20,
+   "holder_name_left_out": 20,
+   "permits": 20
+  }
+ },
+ "IN": {
+  "contacts_and_comments": {
+   "comments": 67,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 3969,
+   "facilities_where_it_is_left_out": 8,
+   "facilities_with_a_street_address_printed": 3961,
+   "names_left_out_of_comments": 0,
+   "systems": 152,
+   "systems_with_a_comment": 51,
+   "with_a_fax": 10,
+   "with_a_phone": 151,
+   "with_a_street_or_box_address": 152,
+   "with_an_email": 137
+  },
+  "names_left_out": {
+   "facility_name_left_out": 8,
+   "holder_name_left_out": 7,
+   "permits": 8
+  }
+ },
+ "KS": {
+  "contacts_and_comments": {
+   "comments": 47,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1341,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 1341,
+   "names_left_out_of_comments": 0,
+   "systems": 24,
+   "systems_with_a_comment": 19,
+   "with_a_fax": 8,
+   "with_a_phone": 21,
+   "with_a_street_or_box_address": 23,
+   "with_an_email": 17
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "KY": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1178,
+   "facilities_where_it_is_left_out": 3,
+   "facilities_with_a_street_address_printed": 1175,
+   "names_left_out_of_comments": 0,
+   "systems": 2,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 0,
+   "with_a_phone": 2,
+   "with_a_street_or_box_address": 2,
+   "with_an_email": 2
+  },
+  "names_left_out": {
+   "facility_name_left_out": 3,
+   "holder_name_left_out": 3,
+   "permits": 3
+  }
+ },
+ "LA": {
+  "contacts_and_comments": {
+   "comments": 29,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1176,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 1176,
+   "names_left_out_of_comments": 0,
+   "systems": 262,
+   "systems_with_a_comment": 29,
+   "with_a_fax": 39,
+   "with_a_phone": 230,
+   "with_a_street_or_box_address": 261,
+   "with_an_email": 259
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "MA": {
+  "contacts_and_comments": {
+   "comments": 50,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 118,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 117,
+   "names_left_out_of_comments": 0,
+   "systems": 56,
+   "systems_with_a_comment": 14,
+   "with_a_fax": 22,
+   "with_a_phone": 55,
+   "with_a_street_or_box_address": 55,
+   "with_an_email": 55
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "MD": {
+  "contacts_and_comments": {
+   "comments": 325,
+   "comments_with_a_name_left_out": 2,
+   "facilities": 412,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 412,
+   "names_left_out_of_comments": 6,
+   "systems": 35,
+   "systems_with_a_comment": 30,
+   "with_a_fax": 5,
+   "with_a_phone": 30,
+   "with_a_street_or_box_address": 33,
+   "with_an_email": 29
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "ME": {
+  "contacts_and_comments": {
+   "comments": 46,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 375,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 375,
+   "names_left_out_of_comments": 0,
+   "systems": 47,
+   "systems_with_a_comment": 32,
+   "with_a_fax": 9,
+   "with_a_phone": 45,
+   "with_a_street_or_box_address": 47,
+   "with_an_email": 43
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "MI": {
+  "contacts_and_comments": {
+   "comments": 283,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 913,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 913,
+   "names_left_out_of_comments": 0,
+   "systems": 230,
+   "systems_with_a_comment": 149,
+   "with_a_fax": 41,
+   "with_a_phone": 206,
+   "with_a_street_or_box_address": 230,
+   "with_an_email": 190
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "MN": {
+  "contacts_and_comments": {
+   "comments": 49,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 612,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 611,
+   "names_left_out_of_comments": 0,
+   "systems": 79,
+   "systems_with_a_comment": 29,
+   "with_a_fax": 17,
+   "with_a_phone": 66,
+   "with_a_street_or_box_address": 78,
+   "with_an_email": 58
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "MO": {
+  "contacts_and_comments": {
+   "comments": 59,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 2710,
+   "facilities_where_it_is_left_out": 6,
+   "facilities_with_a_street_address_printed": 2704,
+   "names_left_out_of_comments": 0,
+   "systems": 52,
+   "systems_with_a_comment": 25,
+   "with_a_fax": 2,
+   "with_a_phone": 38,
+   "with_a_street_or_box_address": 52,
+   "with_an_email": 42
+  },
+  "names_left_out": {
+   "facility_name_left_out": 6,
+   "holder_name_left_out": 6,
+   "permits": 6
+  }
+ },
+ "MP": {
+  "contacts_and_comments": {
+   "comments": 3,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 5,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 5,
+   "names_left_out_of_comments": 0,
+   "systems": 1,
+   "systems_with_a_comment": 1,
+   "with_a_fax": 0,
+   "with_a_phone": 1,
+   "with_a_street_or_box_address": 1,
+   "with_an_email": 1
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "MS": {
+  "contacts_and_comments": {
+   "comments": 42,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1172,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 1172,
+   "names_left_out_of_comments": 0,
+   "systems": 37,
+   "systems_with_a_comment": 9,
+   "with_a_fax": 18,
+   "with_a_phone": 35,
+   "with_a_street_or_box_address": 37,
+   "with_an_email": 30
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "MT": {
+  "contacts_and_comments": {
+   "comments": 136,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 170,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 169,
+   "names_left_out_of_comments": 0,
+   "systems": 164,
+   "systems_with_a_comment": 80,
+   "with_a_fax": 15,
+   "with_a_phone": 154,
+   "with_a_street_or_box_address": 162,
+   "with_an_email": 113
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "NC": {
+  "contacts_and_comments": {
+   "comments": 499,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1307,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 1306,
+   "names_left_out_of_comments": 0,
+   "systems": 208,
+   "systems_with_a_comment": 53,
+   "with_a_fax": 11,
+   "with_a_phone": 173,
+   "with_a_street_or_box_address": 199,
+   "with_an_email": 102
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "ND": {
+  "contacts_and_comments": {
+   "comments": 57,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 104,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 104,
+   "names_left_out_of_comments": 0,
+   "systems": 45,
+   "systems_with_a_comment": 11,
+   "with_a_fax": 6,
+   "with_a_phone": 32,
+   "with_a_street_or_box_address": 39,
+   "with_an_email": 26
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "NE": {
+  "contacts_and_comments": {
+   "comments": 13,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 477,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 476,
+   "names_left_out_of_comments": 0,
+   "systems": 30,
+   "systems_with_a_comment": 8,
+   "with_a_fax": 1,
+   "with_a_phone": 21,
+   "with_a_street_or_box_address": 28,
+   "with_an_email": 15
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "NH": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 55,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 55,
+   "names_left_out_of_comments": 0,
+   "systems": 30,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 0,
+   "with_a_phone": 0,
+   "with_a_street_or_box_address": 30,
+   "with_an_email": 0
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "NJ": {
+  "contacts_and_comments": {
+   "comments": 605,
+   "comments_with_a_name_left_out": 1,
+   "facilities": 445,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 445,
+   "names_left_out_of_comments": 1,
+   "systems": 174,
+   "systems_with_a_comment": 137,
+   "with_a_fax": 54,
+   "with_a_phone": 164,
+   "with_a_street_or_box_address": 174,
+   "with_an_email": 25
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "NM": {
+  "contacts_and_comments": {
+   "comments": 756,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 95,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 95,
+   "names_left_out_of_comments": 0,
+   "systems": 405,
+   "systems_with_a_comment": 263,
+   "with_a_fax": 52,
+   "with_a_phone": 352,
+   "with_a_street_or_box_address": 376,
+   "with_an_email": 299
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "NN": {
+  "contacts_and_comments": {
+   "comments": 277,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 20,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 20,
+   "names_left_out_of_comments": 0,
+   "systems": 43,
+   "systems_with_a_comment": 42,
+   "with_a_fax": 21,
+   "with_a_phone": 43,
+   "with_a_street_or_box_address": 43,
+   "with_an_email": 37
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "NV": {
+  "contacts_and_comments": {
+   "comments": 169,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 89,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 88,
+   "names_left_out_of_comments": 0,
+   "systems": 79,
+   "systems_with_a_comment": 37,
+   "with_a_fax": 21,
+   "with_a_phone": 68,
+   "with_a_street_or_box_address": 76,
+   "with_an_email": 67
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "NY": {
+  "contacts_and_comments": {
+   "comments": 307,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 2183,
+   "facilities_where_it_is_left_out": 48,
+   "facilities_with_a_street_address_printed": 2135,
+   "names_left_out_of_comments": 0,
+   "systems": 180,
+   "systems_with_a_comment": 85,
+   "with_a_fax": 27,
+   "with_a_phone": 140,
+   "with_a_street_or_box_address": 176,
+   "with_an_email": 96
+  },
+  "names_left_out": {
+   "facility_name_left_out": 48,
+   "holder_name_left_out": 48,
+   "permits": 48
+  }
+ },
+ "OH": {
+  "contacts_and_comments": {
+   "comments": 7,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 3144,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 3144,
+   "names_left_out_of_comments": 0,
+   "systems": 62,
+   "systems_with_a_comment": 7,
+   "with_a_fax": 11,
+   "with_a_phone": 59,
+   "with_a_street_or_box_address": 62,
+   "with_an_email": 60
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "OK": {
+  "contacts_and_comments": {
+   "comments": 252,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 432,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 432,
+   "names_left_out_of_comments": 0,
+   "systems": 141,
+   "systems_with_a_comment": 36,
+   "with_a_fax": 65,
+   "with_a_phone": 128,
+   "with_a_street_or_box_address": 138,
+   "with_an_email": 124
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "OR": {
+  "contacts_and_comments": {
+   "comments": 119,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 312,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 312,
+   "names_left_out_of_comments": 0,
+   "systems": 94,
+   "systems_with_a_comment": 61,
+   "with_a_fax": 5,
+   "with_a_phone": 92,
+   "with_a_street_or_box_address": 92,
+   "with_an_email": 82
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "PA": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 8184,
+   "facilities_where_it_is_left_out": 1280,
+   "facilities_with_a_street_address_printed": 6904,
+   "names_left_out_of_comments": 0,
+   "systems": 282,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 0,
+   "with_a_phone": 280,
+   "with_a_street_or_box_address": 282,
+   "with_an_email": 0
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1280,
+   "holder_name_left_out": 1259,
+   "permits": 1280
+  }
+ },
+ "PR": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 177,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 177,
+   "names_left_out_of_comments": 0,
+   "systems": 253,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 2,
+   "with_a_phone": 234,
+   "with_a_street_or_box_address": 253,
+   "with_an_email": 1
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "RI": {
+  "contacts_and_comments": {
+   "comments": 24,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 63,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 63,
+   "names_left_out_of_comments": 0,
+   "systems": 11,
+   "systems_with_a_comment": 9,
+   "with_a_fax": 4,
+   "with_a_phone": 11,
+   "with_a_street_or_box_address": 11,
+   "with_an_email": 10
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "SC": {
+  "contacts_and_comments": {
+   "comments": 0,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 732,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 732,
+   "names_left_out_of_comments": 0,
+   "systems": 8,
+   "systems_with_a_comment": 0,
+   "with_a_fax": 1,
+   "with_a_phone": 8,
+   "with_a_street_or_box_address": 8,
+   "with_an_email": 8
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "SD": {
+  "contacts_and_comments": {
+   "comments": 87,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 234,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 234,
+   "names_left_out_of_comments": 0,
+   "systems": 124,
+   "systems_with_a_comment": 46,
+   "with_a_fax": 27,
+   "with_a_phone": 93,
+   "with_a_street_or_box_address": 108,
+   "with_an_email": 69
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "TN": {
+  "contacts_and_comments": {
+   "comments": 78,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 989,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 989,
+   "names_left_out_of_comments": 0,
+   "systems": 12,
+   "systems_with_a_comment": 8,
+   "with_a_fax": 1,
+   "with_a_phone": 11,
+   "with_a_street_or_box_address": 12,
+   "with_an_email": 12
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "TX": {
+  "contacts_and_comments": {
+   "comments": 2643,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 3729,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 3728,
+   "names_left_out_of_comments": 0,
+   "systems": 596,
+   "systems_with_a_comment": 368,
+   "with_a_fax": 107,
+   "with_a_phone": 570,
+   "with_a_street_or_box_address": 594,
+   "with_an_email": 413
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "UT": {
+  "contacts_and_comments": {
+   "comments": 47,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 211,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 211,
+   "names_left_out_of_comments": 0,
+   "systems": 45,
+   "systems_with_a_comment": 26,
+   "with_a_fax": 4,
+   "with_a_phone": 42,
+   "with_a_street_or_box_address": 45,
+   "with_an_email": 43
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "VA": {
+  "contacts_and_comments": {
+   "comments": 18,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1050,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 1049,
+   "names_left_out_of_comments": 0,
+   "systems": 38,
+   "systems_with_a_comment": 14,
+   "with_a_fax": 8,
+   "with_a_phone": 32,
+   "with_a_street_or_box_address": 38,
+   "with_an_email": 36
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ },
+ "VI": {
+  "contacts_and_comments": {
+   "comments": 1,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 61,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 61,
+   "names_left_out_of_comments": 0,
+   "systems": 157,
+   "systems_with_a_comment": 1,
+   "with_a_fax": 0,
+   "with_a_phone": 17,
+   "with_a_street_or_box_address": 29,
+   "with_an_email": 4
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "VT": {
+  "contacts_and_comments": {
+   "comments": 12,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 355,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 355,
+   "names_left_out_of_comments": 0,
+   "systems": 24,
+   "systems_with_a_comment": 10,
+   "with_a_fax": 6,
+   "with_a_phone": 24,
+   "with_a_street_or_box_address": 24,
+   "with_an_email": 22
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "WA": {
+  "contacts_and_comments": {
+   "comments": 90,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 447,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 447,
+   "names_left_out_of_comments": 0,
+   "systems": 410,
+   "systems_with_a_comment": 59,
+   "with_a_fax": 67,
+   "with_a_phone": 167,
+   "with_a_street_or_box_address": 400,
+   "with_an_email": 147
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "WA_own_packet": {
+  "contacts_and_comments": {
+   "comments": 90,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 647,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 647,
+   "names_left_out_of_comments": 0,
+   "systems": 4760,
+   "systems_with_a_comment": 59,
+   "with_a_fax": 67,
+   "with_a_phone": 167,
+   "with_a_street_or_box_address": 4739,
+   "with_an_email": 147
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "WI": {
+  "contacts_and_comments": {
+   "comments": 112,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1257,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 1257,
+   "names_left_out_of_comments": 0,
+   "systems": 112,
+   "systems_with_a_comment": 41,
+   "with_a_fax": 24,
+   "with_a_phone": 50,
+   "with_a_street_or_box_address": 112,
+   "with_an_email": 47
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "WV": {
+  "contacts_and_comments": {
+   "comments": 69,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 1972,
+   "facilities_where_it_is_left_out": 0,
+   "facilities_with_a_street_address_printed": 1972,
+   "names_left_out_of_comments": 0,
+   "systems": 201,
+   "systems_with_a_comment": 44,
+   "with_a_fax": 40,
+   "with_a_phone": 186,
+   "with_a_street_or_box_address": 201,
+   "with_an_email": 121
+  },
+  "names_left_out": {
+   "facility_name_left_out": 0,
+   "holder_name_left_out": 0,
+   "permits": 0
+  }
+ },
+ "WY": {
+  "contacts_and_comments": {
+   "comments": 57,
+   "comments_with_a_name_left_out": 0,
+   "facilities": 552,
+   "facilities_where_it_is_left_out": 1,
+   "facilities_with_a_street_address_printed": 551,
+   "names_left_out_of_comments": 0,
+   "systems": 60,
+   "systems_with_a_comment": 23,
+   "with_a_fax": 6,
+   "with_a_phone": 55,
+   "with_a_street_or_box_address": 58,
+   "with_an_email": 55
+  },
+  "names_left_out": {
+   "facility_name_left_out": 1,
+   "holder_name_left_out": 1,
+   "permits": 1
+  }
+ }
+}
