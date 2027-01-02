@@ -175,3 +175,6 @@ Alexander, decision card, 2027-01-02 09:28 UTC: the water packets also leave out
 `make_wa_epa_water_key_v0_7.py` writes v0.7 from v0.6: every count is the same, and `[name left out]` stands where those two names stood. The list is pinned as
 `us/US_EPA_WATER_annex_system_names_left_out_v0.6.tsv` (kept in `every-state/`). `compare_key_to_recount_v1.py` still belongs with v0.6: the recount prints EPA's names, so it would differ from v0.7 at those two rows only.
 Version 0.6, the recount output and the packets already in the private archive still hold both names.
+
+Later on January 2, 2027: version 0.7 is not in use. Alexander (project thread, 2027-01-02 11:04 UTC) wants no name left out of the exported audits, so Washington's packet is again version 3, built and checked with key v0.6.
+Version 0.7 and its list stay so names can be obscured later; commit a983f66 holds the scripts that go with them.

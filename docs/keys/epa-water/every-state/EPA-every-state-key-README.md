@@ -120,3 +120,24 @@ This is narrower than the earlier rule, which named the people who run a site. 2
 together with a company or agency stays named. Names were picked by reading, so the list can miss one, and it can hold a business that is named like a person.
 
 Undo: point the builder and checker back at version 0.6, which is unchanged. The water systems list is still version 0.6.
+
+## Version 0.8 (January 2, 2027): every name is printed again
+
+Alexander, project thread, 2027-01-02 11:04 UTC, about the whole body of work: "Make sure not to leave out any names, addresses, places, or things. We can always obscure stuff later if we need to, but it has to be in the
+audits that are being exported. This has to be transparent straight through for any inspector of our work to corroborate." The project's coordinator (a Claude session) reads this as covering these packets. It replaces the
+names rules of versions 0.5, 0.6 and 0.7. No water figure changed.
+
+| File | What it is |
+|---|---|
+| US_EPA_WATER_KEY_v0.8.json | version 0.7 without the left-out counts, and with the new names rule. Its figures, quotes and findings equal version 0.4's |
+| make_us_epa_water_key_v0_8.py | writes the key, and stops if a figure differs from version 0.4 |
+
+The lists stay, by number only: `US_EPA_WATER_annex_names_left_out_v0.7.tsv` (2,991 permits) and `US_EPA_WATER_annex_system_names_left_out_v0.6.tsv` (52 water systems). No packet reads them now.
+To obscure names later: commit a983f66 holds the builders and checkers that read these lists, and key v0.7 is the key they answer to.
+
+Still not carried: a water system contact's e-mail, phone, fax and street address; inspectors' free-text comments (Alexander, decision card, 2026-12-22 18:05 UTC).
+
+Alexander, project chat, 2027-01-02 11:06 UTC: "The only way this works is if we're using the verbatim text, setting it side by side to the verbatim text of other agencies." So EPA's two order summaries that hold e-mail
+addresses (06-2011-1240, 04-2025-5008) are verbatim again. Versions 0.2 to 0.7 replaced those addresses.
+
+This repository is public. It holds no name from the lists, and the packets that print them are not kept here.
