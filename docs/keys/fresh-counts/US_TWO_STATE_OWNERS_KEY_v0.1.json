@@ -1,0 +1,3 @@
+{"key_id":"us-two-state-owners","version":"0.1","written":"2027-01-02","status":"draft, not frozen. Written after a first look at the totals, before the saved list and the like-for-like comparison.",
+"rule":"Distinct Medicare owner numbers (ASSOCIATE ID - OWNER) printed on enrollments in two or more states, in Medicare's six owner files (nursing homes and hospitals 2026.11.12; home health, hospice, rural clinics, health centers 2026.09.29). State is the facility's enrollment state. Role words kept as printed.",
+"like_for_like":"December used nursing homes plus psychiatric hospitals, and HUD participants: 3,016 people, 2,176 companies, 547 HUD participants, 5,739 in all."}
