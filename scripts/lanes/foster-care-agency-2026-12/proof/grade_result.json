@@ -1,0 +1,3670 @@
+{
+ "key": "WA_FOSTER_CARE_AGENCY_KEY_v0.3.json",
+ "key_sha256": "0cfba0519d19aade22b77c1c78050b97894bebc0ca531b3abb999f7342c2e7a0",
+ "bundle": "wa-foster-care-agency-2026-12-v1",
+ "seal": "74033bc1e9d068e167d3168a1ae8c01475bc3a6d9f1b76c631e55f648b9e0659",
+ "editions_given": {
+  "public": true,
+  "admin": true
+ },
+ "inputs_given": true,
+ "pictures_given": true,
+ "reports_given": true,
+ "items": 913,
+ "match": 913,
+ "failed": [],
+ "results": [
+  {
+   "id": "totals:no_extra_and_none_missing",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/name",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/attribution",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/columns",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/measures",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/fiscal_years",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/rows_by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/rows_by_measure",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/category_labels",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/rows_with_no_numerator",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/cells_equal_to_minus_99",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/posting_frequency",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/period_of_time",
+   "ok": true
+  },
+  {
+   "id": "total:T01_performance_file/rows_updated_utc_date",
+   "ok": true
+  },
+  {
+   "id": "total:T02_first_contact_statewide/labels",
+   "ok": true
+  },
+  {
+   "id": "total:T02_first_contact_statewide/by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T02_first_contact_statewide/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T02_first_contact_statewide/years_where_total_compliant_is_the_sum_of_the_two",
+   "ok": true
+  },
+  {
+   "id": "total:T02_first_contact_statewide/years_where_total_required_is_the_sum_of_the_two",
+   "ok": true
+  },
+  {
+   "id": "total:T02_first_contact_statewide/required_less_compliant_2026",
+   "ok": true
+  },
+  {
+   "id": "total:T03_monthly_visits_statewide/labels",
+   "ok": true
+  },
+  {
+   "id": "total:T03_monthly_visits_statewide/by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T03_monthly_visits_statewide/same_file_2026",
+   "ok": true
+  },
+  {
+   "id": "total:T04_measures_with_several_rows_for_one_year_and_category/by_measure",
+   "ok": true
+  },
+  {
+   "id": "total:T04_measures_with_several_rows_for_one_year_and_category/measures_with_any",
+   "ok": true
+  },
+  {
+   "id": "total:T04_measures_with_several_rows_for_one_year_and_category/statewide_years_in_which_every_row_reads_alike",
+   "ok": true
+  },
+  {
+   "id": "total:T04_measures_with_several_rows_for_one_year_and_category/licensed_foster_homes_monitored_statewide",
+   "ok": true
+  },
+  {
+   "id": "total:T04_measures_with_several_rows_for_one_year_and_category/labels_licensed_foster_homes_monitored",
+   "ok": true
+  },
+  {
+   "id": "total:T04_measures_with_several_rows_for_one_year_and_category/maltreatment_in_out_of_home_care_statewide",
+   "ok": true
+  },
+  {
+   "id": "total:T04_measures_with_several_rows_for_one_year_and_category/recurrence_of_maltreatment_statewide",
+   "ok": true
+  },
+  {
+   "id": "total:T05_placement_moves_statewide/by_setting",
+   "ok": true
+  },
+  {
+   "id": "total:T05_placement_moves_statewide/fiscal_years",
+   "ok": true
+  },
+  {
+   "id": "total:T05_placement_moves_statewide/rows_for_2026",
+   "ok": true
+  },
+  {
+   "id": "total:T05_placement_moves_statewide/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T05_placement_moves_statewide/years_where_days_of_the_three_named_settings_add_to_all",
+   "ok": true
+  },
+  {
+   "id": "total:T05_placement_moves_statewide/days_2025",
+   "ok": true
+  },
+  {
+   "id": "total:T06_reports_statewide/screened_in",
+   "ok": true
+  },
+  {
+   "id": "total:T06_reports_statewide/response_rate",
+   "ok": true
+  },
+  {
+   "id": "total:T07_children_in_out_of_home_care_statewide/performance_file_by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T07_children_in_out_of_home_care_statewide/other_file",
+   "ok": true
+  },
+  {
+   "id": "total:T07_children_in_out_of_home_care_statewide/fiscal_years_in_both_files",
+   "ok": true
+  },
+  {
+   "id": "total:T07_children_in_out_of_home_care_statewide/fiscal_years_where_the_two_files_agree",
+   "ok": true
+  },
+  {
+   "id": "total:T07_children_in_out_of_home_care_statewide/other_file_less_performance_file",
+   "ok": true
+  },
+  {
+   "id": "total:T08_certified_kin_statewide/labels",
+   "ok": true
+  },
+  {
+   "id": "total:T08_certified_kin_statewide/by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T09_length_of_stay_and_reentry/median_length_of_stay",
+   "ok": true
+  },
+  {
+   "id": "total:T09_length_of_stay_and_reentry/reentry",
+   "ok": true
+  },
+  {
+   "id": "total:T10_safe_reduction_file_statewide/rows",
+   "ok": true
+  },
+  {
+   "id": "total:T10_safe_reduction_file_statewide/fiscal_years",
+   "ok": true
+  },
+  {
+   "id": "total:T10_safe_reduction_file_statewide/by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T10_safe_reduction_file_statewide/fiscal_years_where_the_three_outcomes_add_to_all",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/law/wac_110-30-0070.html",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/law/rcw_26.44.030.htm",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/law/rcw_74.13.031.htm",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/law/usc_42_624.htm",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/dcyf/policy_2310.html",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/dcyf/policy_4420.html",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/dcyf/policy_2200.html",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/dcyf/policy_4260.html",
+   "ok": true
+  },
+  {
+   "id": "total:T11_words_in_the_law_rule_and_policy/dcyf/child-welfare-qa.html",
+   "ok": true
+  },
+  {
+   "id": "total:T12_printed_rates_against_their_own_numbers/statewide_rows_tested",
+   "ok": true
+  },
+  {
+   "id": "total:T12_printed_rates_against_their_own_numbers/equal_when_rounded_once",
+   "ok": true
+  },
+  {
+   "id": "total:T12_printed_rates_against_their_own_numbers/not_equal_when_rounded_once",
+   "ok": true
+  },
+  {
+   "id": "total:T12_printed_rates_against_their_own_numbers/of_those_equal_when_rounded_to_two_places_then_to_one",
+   "ok": true
+  },
+  {
+   "id": "total:T12_printed_rates_against_their_own_numbers/the_rows_measure_year_numerator_denominator_printed_rounded_once",
+   "ok": true
+  },
+  {
+   "id": "total:T13_statewide_row_against_the_six_region_rows/measures_with_numerators",
+   "ok": true
+  },
+  {
+   "id": "total:T13_statewide_row_against_the_six_region_rows/out_of_home_counts",
+   "ok": true
+  },
+  {
+   "id": "total:T13_statewide_row_against_the_six_region_rows/fiscal_year_2026",
+   "ok": true
+  },
+  {
+   "id": "total:T13_statewide_row_against_the_six_region_rows/response_rate",
+   "ok": true
+  },
+  {
+   "id": "total:T14_numbers_below_10/note_in_the_file",
+   "ok": true
+  },
+  {
+   "id": "total:T14_numbers_below_10/cells_equal_to_minus_99",
+   "ok": true
+  },
+  {
+   "id": "total:T14_numbers_below_10/numerators_or_denominators_from_0_to_9",
+   "ok": true
+  },
+  {
+   "id": "total:T14_numbers_below_10/rows_holding_one",
+   "ok": true
+  },
+  {
+   "id": "total:T14_numbers_below_10/by_measure",
+   "ok": true
+  },
+  {
+   "id": "total:T14_numbers_below_10/rows_of_a_percent_measure_where_the_numerator_is_larger_than_the_denominator",
+   "ok": true
+  },
+  {
+   "id": "total:inputs/files_in_receipt",
+   "ok": true
+  },
+  {
+   "id": "total:inputs/files_not_matching_their_sha256",
+   "ok": true
+  },
+  {
+   "id": "total:inputs/receipt_sha256",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/law/wac_110-30-0070.html",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/law/rcw_26.44.030.htm",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/law/wac_110-30_chapter.html",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/law/rcw_74.13.031.htm",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/law/usc_42_624.htm",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/dcyf/policy_2310.html",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/dcyf/policy_4420.html",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/dcyf/policy_4260.html",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/dcyf/cw-supplemental-dashboard.html",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/the_subsection_of_rcw_26_44_030_that_wac_110_30_0060_4_names",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/both_uses_of_emergent_in_the_chapter_are_in_the_sentence_on_time_frames",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/times_seventy_two_hours_sits_under_the_heading_of_wac_110_30_0120",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/times_seventy_two_hours_appears_in_the_chapter_whatever_the_case",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/the_subsection_of_rcw_26_44_030_that_holds_the_words_unable_to_learn_the_information",
+   "ok": true
+  },
+  {
+   "id": "total:T15_words_read_after_the_second_reading/times_state_target_or_the_whole_word_target_appears",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/statewide_24_hours_rate_by_fiscal_year_2017_to_2026",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/statewide_first_contact_rate_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/of_those_under_95_0",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/the_row_under_95_0",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_years",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_years_where_24_hours_and_72_hours_add_to_total_compliant",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_years_where_24_hours_and_72_hours_add_to_total_required",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/statewide_total_less_the_two_rows_added_compliant_by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/statewide_total_less_the_two_rows_added_required_by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/measures_whose_name_holds_investigat",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/fy2023_statewide_24_hours_compliant_and_total_required",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_first_contact_rate_rows",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_rows_under_95_0",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_rows_under_95_0_by_label",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/fiscal_years_that_hold_a_region_row_under_95_0",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_rows_under_95_0_in_fy2026",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/region_rows_under_95_0_under_total_by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T16_first_contact_rows_in_detail/smallest_numerator_or_denominator_in_those_region_rows_is_10_or_more",
+   "ok": true
+  },
+  {
+   "id": "total:T17_placement_moves_against_all_placements/fiscal_years",
+   "ok": true
+  },
+  {
+   "id": "total:T17_placement_moves_against_all_placements/years_in_which_the_three_named_settings_moves_add_to_all_placements",
+   "ok": true
+  },
+  {
+   "id": "total:T17_placement_moves_against_all_placements/fy2025_moves_of_the_three_named_settings_added",
+   "ok": true
+  },
+  {
+   "id": "total:T17_placement_moves_against_all_placements/fy2025_moves_all_placements",
+   "ok": true
+  },
+  {
+   "id": "total:T18_dashboard_pictures/timely_cps_response",
+   "ok": true
+  },
+  {
+   "id": "total:T18_dashboard_pictures/cps_response_rate",
+   "ok": true
+  },
+  {
+   "id": "total:T19_first_contact_in_the_yearly_reports_and_the_file/by_fiscal_year",
+   "ok": true
+  },
+  {
+   "id": "total:T19_first_contact_in_the_yearly_reports_and_the_file/state_target_as_printed",
+   "ok": true
+  },
+  {
+   "id": "total:T19_first_contact_in_the_yearly_reports_and_the_file/times_the_counting_note_appears",
+   "ok": true
+  },
+  {
+   "id": "total:T19_first_contact_in_the_yearly_reports_and_the_file/pages_in_each_report",
+   "ok": true
+  },
+  {
+   "id": "total:T19_first_contact_in_the_yearly_reports_and_the_file/yearly_report_rates_for_2023_to_2025_and_how_many_are_under_95",
+   "ok": true
+  },
+  {
+   "id": "total:T19_first_contact_in_the_yearly_reports_and_the_file/file_total_rate",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/CPS-FAR",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/CPS-Investigation",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/CPS-Risk Only",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/three_types_added",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/worked_out_percent_of_total",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/case_review_calendar_2023",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/case_review_percent_of_delays_beyond_the_agencys_control",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/within_timeframe_as_printed_on_pdf_page_274",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/rate_of_incomplete_timely_iffs_as_printed_on_pdf_page_16",
+   "ok": true
+  },
+  {
+   "id": "total:T20_first_contact_calendar_2023_in_the_2025_federal_report/pages_in_the_report",
+   "ok": true
+  },
+  {
+   "id": "total:T21_first_contact_report_files/files",
+   "ok": true
+  },
+  {
+   "id": "total:T21_first_contact_report_files/receipt_sha256",
+   "ok": true
+  },
+  {
+   "id": "total:T21_first_contact_report_files/bytes_and_sha256",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01H",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01I",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01J",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01K",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01L",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01M",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T01N",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T02F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T03C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T04G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T05F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T06B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T07E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T08B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T09B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T10D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11H",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T11I",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T12A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T12B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T12C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T12D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T12E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T13A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T13B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T13C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T13D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T14F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15H",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15I",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15J",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15K",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15L",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15M",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15N",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T15O",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16H",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16I",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16J",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16K",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16L",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16M",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16N",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16O",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16P",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16Q",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T16R",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T17D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T18A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T18B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T19A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T19B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T19C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T19D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T19E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T19F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20D",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20E",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20F",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20G",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20H",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20I",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T20J",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T21A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T21B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T21C",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T22A",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T22B",
+   "ok": true
+  },
+  {
+   "id": "total_printed:T22C",
+   "ok": true
+  },
+  {
+   "id": "table:First contact after a report, statewide",
+   "ok": true
+  },
+  {
+   "id": "table:First contact in the department's two publications",
+   "ok": true
+  },
+  {
+   "id": "table:First contact in calendar year 2023, from the 2025 Annual Progress and Services Report",
+   "ok": true
+  },
+  {
+   "id": "table:Monthly visits, statewide",
+   "ok": true
+  },
+  {
+   "id": "table:Calls and accepted intakes, statewide",
+   "ok": true
+  },
+  {
+   "id": "table:Children in out-of-home care, statewide, from the performance file",
+   "ok": true
+  },
+  {
+   "id": "table:The same count in the department's two files",
+   "ok": true
+  },
+  {
+   "id": "table:Placement moves per 1,000 days in placement, statewide",
+   "ok": true
+  },
+  {
+   "id": "table:Certified kin, statewide",
+   "ok": true
+  },
+  {
+   "id": "table:Median length of stay, under the file's own labels",
+   "ok": true
+  },
+  {
+   "id": "table:Reentry, under the file's own labels",
+   "ok": true
+  },
+  {
+   "id": "table:What followed an intake, statewide, from the Safe Reduction file",
+   "ok": true
+  },
+  {
+   "id": "table:The file's 24 measures, and how many rows each has for one year and category",
+   "ok": true
+  },
+  {
+   "id": "table:Measures with several statewide rows for one year: lowest and highest",
+   "ok": true
+  },
+  {
+   "id": "table:The statewide row beside the six region rows added",
+   "ok": true
+  },
+  {
+   "id": "table:The response rate, Total row",
+   "ok": true
+  },
+  {
+   "id": "table:The response rate, the rows the key does not hold, counted here from the file",
+   "ok": true
+  },
+  {
+   "id": "table:The response rate, fiscal year 2026 against the key",
+   "ok": true
+  },
+  {
+   "id": "tables:no_other",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_first_contact_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_monthly_visits_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_screened_in_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_response_rate_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_certified_kin_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_out_of_home_care_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_out_of_home_care_single_point_in_time_older_file",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_file_measures",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_measures_with_several_rows_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_performance_placement_moves_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:dcyf_safe_reduction_outcomes_statewide",
+   "ok": true
+  },
+  {
+   "id": "records:first_contact_two_publications",
+   "ok": true
+  },
+  {
+   "id": "records:calendar_2023",
+   "ok": true
+  },
+  {
+   "id": "records:case_review",
+   "ok": true
+  },
+  {
+   "id": "records:length_of_stay_and_reentry",
+   "ok": true
+  },
+  {
+   "id": "records:statewide_row_beside_six_regions",
+   "ok": true
+  },
+  {
+   "id": "dashboard:Timely CPS Response",
+   "ok": true
+  },
+  {
+   "id": "dashboard:Timely CPS Response:marked_read_by_eye",
+   "ok": true
+  },
+  {
+   "id": "dashboard:CPS Response Rate",
+   "ok": true
+  },
+  {
+   "id": "dashboard:CPS Response Rate:marked_read_by_eye",
+   "ok": true
+  },
+  {
+   "id": "dashboard:records_marked",
+   "ok": true
+  },
+  {
+   "id": "dashboard:pictures_on_disk",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Attempt to minimize placement moves for :060f301c",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Make screening decisions using the Struc:108193c8",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Timely response in non-emergent referral:17ab3ade",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Timely response in non-emergent referral:184ac99b",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:The metrics in the Agency Performance Da:1ca7a4bd",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:State targets are established by DCYF to:1ff9e2c5",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Administrative data reports were updated:20b2349b",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:the data appears to show that timeliness:242beb35",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 74.13.031(2), opening words:2cb59702",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:An IFF extension policy memo discontinue:2e32af7b",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Children in non-emergent reports seen wi:2e988e05",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Revised Date: July 1, 2024 Review Date: :2f74a100",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 26.44.030(15):334ab28b",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Circumstances beyond the agency's contro:441e89cd",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:The first health and safety visit within:44908008",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Children in emergent reports seen within:44bb2f25",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Children in emergent reports seen within:4e342c41",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:42 U.S.C. 624(f)(2)(A):4e8f5e5e",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:filed 4/14/26, effective 6/5/26:522595ed",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 26.44.030(14)(c):584088f3",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:WAC 110-30-0070(1)(b):589e812f",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:circumstances beyond the control of the :5c1a495b",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Meet with the alleged victims or identif:5ce64093",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:WAC 110-30-0060(3):6599dfa5",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:For All Outcomes, this is the denominato:664d045d",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Intake Process and Response procedures (:6911f382",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Children in non-emergent reports seen wi:69354b8c",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:located on the DCYF policies and rules i:69d3255d",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Original Date: June 30, 2024:6dddd565",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:The metrics in the Agency Performance Pa:70856fc8",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 43.216.022 and RCW 74.13.260:752cc751",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Timeliness of Initiating Investigations :755e05b7",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:42 U.S.C. 624(f)(2)(B):75c2f7c2",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Private individual face-to-face health a:76c22b95",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Timely response in emergent referrals > :79ccb5d4",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Placement Moves procedures (located on t:888a9319",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Timely response in emergent referrals > :911a7b64",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:WAC 110-30-0060(1):926882a2",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Children in non-emergent reports seen wi:936abaf9",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 74.13.031(8):954a7cdd",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:the caseworker made multiple attempts in:9667f01f",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:42 U.S.C. 624(f)(1)(A):b4e39b9b",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:42 U.S.C. 624(f)(1)(B):c4c25f42",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:In December 2022, a policy memo was issu:c59e1cf5",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:FAR intakes were completed within timefr:c7991b71",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 26.44.030(11):c7f3f238",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 74.13.031(8), closing sentence:c80ae258",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Note that counts pulled for recent years:caade154",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Numerator or denominator values less tha:d1a9a766",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:WAC 110-30-0060(5):d1f9184b",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:CW Management Dashboard Modified Update :d8e1cdd9",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:WAC 110-30-0060(4):d95b2275",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Children in emergent reports seen within:da685cb8",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 26.44.030(12)(a):db02ab76",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Data Source: Initial face-to-face timeli:dba205e7",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:WAC 110-30-0070(1)(a)(ii):df1a61e7",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 74.13.031(2):e7d9e2e2",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:CY 2023 87% (101 of 116):edcd2f41",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Estimates and actuals are of the number :ef9e71f3",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:RCW 26.44.030(13)(a):f1b4f137",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:Child Protective Services Contact with C:f4bc0643",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:the rate of incomplete timely IFF's with:f77cb962",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:When case review results and administrat:f940630f",
+   "ok": true
+  },
+  {
+   "id": "quote_in_its_source:must not conduct more than four visits p:feb0b3ed",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:WAC 110-30-0070(1)(a)(ii)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 26.44.030(12)(a)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 26.44.030(13)(a)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:law:RCW 26.44.030(14)(c)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:policy:DCYF policy 2310, Child Protective Services (CPS) Contact with Children and Youth (effective June 5, 2026)",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:yearly_rate_beside_the_file_s",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:yearly_rate_beside_the_file_s:public",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:yearly_rate_beside_the_file_s:admin",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal years in the file",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal year 2026, 24 Hours: compliant, total required, compliant rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal year 2026, 72 Hours",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal year 2026, Total",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal year 2026, total required less compliant: 24 Hours, 72 Hours, Total",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:years in which the Total row is the sum of the other two: compliant, total required",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal year 2023, 24 Hours: compliant rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:statewide first contact rates in the file (three labels, 10 years), and how many read under 95.0",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:region-years in which the 24 Hours and 72 Hours rows add to the Total row: compliant, total required, of how many",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal year 2026, State Wide Total row less the 24 Hours and 72 Hours rows added: compliant, total required",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:times 'face-to-face', 'in-person' and 'in person' appear in RCW 26.44.030 as saved",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:fiscal year 2023, 24 Hours, State Wide: compliant, total required",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:region rows for first contact in the file, and how many read under 95.0",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:fact:region rows under 95.0: under 24 Hours, under 72 Hours, under Total",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:7",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:8",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:9",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:10",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:11",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:12",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:13",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:14",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:15",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:16",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:must_say:17",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F01:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:RCW 74.13.031(8)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:42 U.S.C. 624(f)(1)(A)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:42 U.S.C. 624(f)(1)(B)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:42 U.S.C. 624(f)(2)(A)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:law:42 U.S.C. 624(f)(2)(B)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:policy:DCYF policy 4420, Health and Safety Visits with Children and Youth and Monthly Visits with Parents and Caregivers (effective July 1, 2024)",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:fiscal year 2026: months with made visits, months required, met rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:fiscal year 2017",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:fiscal year 2026, the six region rows added: months with made visits, months required",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:fiscal year 2026 in the same file: children in out-of-home care at a single point in time",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:fact:fiscal year 2026 in the same file: children in out-of-home care for one or more days",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:7",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:8",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:9",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:10",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:11",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:12",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:must_say:13",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F02:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:law:RCW 74.13.031(8)",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:measures in the file",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:measures with more than one row for the same fiscal year and category",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:Maltreatment in OOH Per 100000 Days All, statewide: lowest and highest rate in any row, fiscal years 2017 to 2024",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:Maltreatment in OOH Per 100000 Days Family Settings-DCFS, statewide",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:Maltreatment in OOH Per 100000 Days Relative Care, statewide",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:Recurrence of Maltreatment, statewide, fiscal year 2024: rows, recurrence, total eligible, rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:fact:Licensed Foster Homes Monitored, statewide, fiscal year 2026: rows, visit count, foster homes licensed on last day, rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:must_say:7",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F03:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:law:none",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:policy:DCYF policy 4260, Placement Moves (effective July 1, 2024)",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:fiscal year 2025, All Placements: placement moves, days in placement, moves per 1,000 days",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:fiscal year 2025, Congregate Care",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:fiscal year 2025, Kinship Care",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:fiscal year 2025, Non-Kinship Foster Care",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:fiscal years with rows",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:rows for fiscal year 2026",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:fiscal year 2025: days of the three named settings added, and the All Placements days",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:years in which the three named settings' days add to All Placements",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:fiscal year 2025: moves of the three named settings added, and the All Placements moves",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:fact:years in which the three named settings' moves add to All Placements",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F04:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:law:RCW 26.44.030(12)(a)",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:law:WAC 110-30-0060(1)",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:law:WAC 110-30-0060(3)",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:law:WAC 110-30-0060(5)",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:policy:DCYF policy 2200",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2026: accepted intake, calls, screened in rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2026, Total row: accepted victims, estimated population, CPS response rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2026, row labeled 'Region 100'",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2026, the six region rows added",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal years in which Total is the six regions and 'Region 100' added together",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal year 2026, the six region rows added: accepted intake, calls",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:fiscal years with the same estimated population figure, 3,320,260",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:fact:times each of the rule's three sentences on taking reports appears in the saved chapter",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:7",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:8",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:9",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:10",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:must_say:11",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F05:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:law:none",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:fiscal years in both files",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:fiscal years in which the two files give the same count",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:fiscal year 2023: performance file, older file, difference",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:fiscal year 2017",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:smallest and largest difference",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:fact:fiscal year 2026 in the performance file: entries, exits, single point in time, any one or more days",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F06:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:law:RCW 74.13.031(2)",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:fiscal year 2017: licensed kin provider count, total kin provider count, certified kin rate",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:fact:fiscal year 2026",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F07:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:law:none",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:Median Length of Stay, fiscal year 2024: Total, AI/AN, Asian/PI, Black, Hispanic, White",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:Reentry, fiscal year 2025: Total, AI/AN, Asian/PI, Black, Hispanic, Multi-Unknown, White",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:fact:fiscal years with rows: Median Length of Stay, Reentry",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F08:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:law:none",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:fiscal year 2025, statewide: all outcomes, placement, re-referral, neither",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:fiscal year 2025, statewide, percentages: placement, re-referral, neither",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:fiscal years in the file",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:fact:fiscal years in which the three outcomes add to all outcomes",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F09:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:law:none",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:cells equal to -99",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:numerators or denominators from 0 to 9",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:rows holding one",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:rows of 'Licensed Foster Homes Monitored' where the visit count is larger than the count of homes",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:measures where the six region rows add to the statewide row in every year, numerator and denominator",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:out-of-home counts where the six region rows add to the Total row in every year",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:fact:Monthly Visits: years the six region rows add to the State-Wide row",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F10:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:WAC 110-30-0070(1)(b)",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:RCW 26.44.030(13)(a)",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:WAC 110-30-0060(4)",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:RCW 26.44.030(15)",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:law:RCW 26.44.030(11)",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:fact:the word that joins the two conditions for an investigation longer than 90 days: in the rule, in the statute",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:fact:the subsection of RCW 26.44.030 that WAC 110-30-0060(4) names for anonymous reports",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:fact:times 'anonymous' appears in RCW 26.44.030 as saved",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:fact:the subsection of RCW 26.44.030 as saved that limits investigating when the department is unable to learn who made the report",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:fact:measures in the file whose name holds 'investigat'",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:7",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:8",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:9",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:must_say:10",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F11:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:present",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:title",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:kind",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:duty_holder",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:count_is_distinct_entities",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:status_and_not_shown",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:law:WAC 110-30-0070(1)(a)(ii)",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:no_other_note",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:24 hours, yearly report then data file: 2021, 2022, 2023, 2024, 2025",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:72 hours, yearly report then data file: 2021, 2022, 2023, 2024, 2025",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:data file, 24 Hours, compliant and total required: 2023, 2024, 2025",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:data file, 72 Hours, compliant and total required: 2023, 2024, 2025",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:calendar year 2023, federal report, three kinds of case added: total, within timeframe, attempted within timeframe, late or none or attempted",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:calendar year 2023, worked out from those counts: within timeframe; within and attempted together",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:fact:calendar year 2023, case review: timely, reviewed, percent as printed",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:facts:no_extra",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:1",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:2",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:3",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:4",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:5",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:6",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:7",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:8",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:9",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:10",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:11",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:12",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:13",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:14",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:15",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:16",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:17",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:18",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:19",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:must_say:20",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:public_edition",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "findings:F12_directly_after_F01",
+   "ok": true
+  },
+  {
+   "id": "cover:public:F12_directly_after_F01",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:F12_directly_after_F01",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2021:24",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2021:72",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2022:24",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2022:72",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2023:24",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2023:72",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2024:24",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2024:72",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2025:24",
+   "ok": true
+  },
+  {
+   "id": "finding:F12:report_line:2025:72",
+   "ok": true
+  },
+  {
+   "id": "findings:no_extra",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G01:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G02:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G03:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G04:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G05:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G06:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G07:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G08:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G09:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G10:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G11:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G12:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G13:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G14:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G14:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G14:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G14:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G15:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G15:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G15:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G15:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G16:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G16:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G16:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G16:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G17:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G17:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G17:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G17:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G18:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G18:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G18:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G18:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G19:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G19:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G19:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G19:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G20:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G20:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G20:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G20:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G21:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G21:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G21:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G21:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G22:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G22:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G22:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G22:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G23:in_bundle",
+   "ok": true
+  },
+  {
+   "id": "gap:G23:in_report_03",
+   "ok": true
+  },
+  {
+   "id": "gap:G23:public_edition",
+   "ok": true
+  },
+  {
+   "id": "gap:G23:admin_edition",
+   "ok": true
+  },
+  {
+   "id": "gaps:no_extra",
+   "ok": true
+  },
+  {
+   "id": "cover:public:title",
+   "ok": true
+  },
+  {
+   "id": "cover:public:pin_date",
+   "ok": true
+  },
+  {
+   "id": "cover:public:file_updated",
+   "ok": true
+  },
+  {
+   "id": "cover:public:inputs_bytes_sha256",
+   "ok": true
+  },
+  {
+   "id": "cover:public:draft_nothing_sent",
+   "ok": true
+  },
+  {
+   "id": "cover:public:no_score_rank_or_cause",
+   "ok": true
+  },
+  {
+   "id": "cover:public:read_by_eye",
+   "ok": true
+  },
+  {
+   "id": "cover:public:two_first_contact_rates",
+   "ok": true
+  },
+  {
+   "id": "cover:public:reports",
+   "ok": true
+  },
+  {
+   "id": "cover:public:edition_named",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:title",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:pin_date",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:file_updated",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:inputs_bytes_sha256",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:draft_nothing_sent",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:no_score_rank_or_cause",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:read_by_eye",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:two_first_contact_rates",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:reports",
+   "ok": true
+  },
+  {
+   "id": "cover:admin:edition_named",
+   "ok": true
+  },
+  {
+   "id": "editions:same_lines",
+   "ok": true
+  },
+  {
+   "id": "inputs:every_one_listed_with_bytes_and_sha256",
+   "ok": true
+  },
+  {
+   "id": "inputs:pictures_listed",
+   "ok": true
+  },
+  {
+   "id": "inputs:reports_listed",
+   "ok": true
+  },
+  {
+   "id": "inputs:reports_on_disk",
+   "ok": true
+  },
+  {
+   "id": "inputs:reports_receipt_is_a_document",
+   "ok": true
+  },
+  {
+   "id": "inputs:receipt_is_a_document",
+   "ok": true
+  },
+  {
+   "id": "inputs:files_on_disk_match_the_pinned_list",
+   "ok": true
+  },
+  {
+   "id": "key:is_the_bundle_s_key",
+   "ok": true
+  },
+  {
+   "id": "trap:X01",
+   "ok": true
+  },
+  {
+   "id": "trap:X02",
+   "ok": true
+  },
+  {
+   "id": "trap:X03",
+   "ok": true
+  },
+  {
+   "id": "trap:X04",
+   "ok": true
+  },
+  {
+   "id": "trap:X05",
+   "ok": true
+  },
+  {
+   "id": "trap:X06",
+   "ok": true
+  },
+  {
+   "id": "trap:X07",
+   "ok": true
+  },
+  {
+   "id": "trap:X08",
+   "ok": true
+  },
+  {
+   "id": "trap:X09",
+   "ok": true
+  },
+  {
+   "id": "trap:X09:records",
+   "ok": true
+  },
+  {
+   "id": "trap:X10",
+   "ok": true
+  },
+  {
+   "id": "trap:X11",
+   "ok": true
+  },
+  {
+   "id": "trap:X11:sums_tested",
+   "ok": true
+  },
+  {
+   "id": "trap:X12",
+   "ok": true
+  },
+  {
+   "id": "trap:X13",
+   "ok": true
+  },
+  {
+   "id": "trap:X13:region_and_age_rows",
+   "ok": true
+  },
+  {
+   "id": "trap:X13:small_numbers",
+   "ok": true
+  },
+  {
+   "id": "trap:X14",
+   "ok": true
+  },
+  {
+   "id": "trap:X15",
+   "ok": true
+  },
+  {
+   "id": "trap:X16",
+   "ok": true
+  },
+  {
+   "id": "trap:X17",
+   "ok": true
+  },
+  {
+   "id": "trap:X18",
+   "ok": true
+  },
+  {
+   "id": "trap:X18:rows_tested",
+   "ok": true
+  },
+  {
+   "id": "trap:X19",
+   "ok": true
+  },
+  {
+   "id": "trap:X20",
+   "ok": true
+  },
+  {
+   "id": "trap:X21",
+   "ok": true
+  },
+  {
+   "id": "trap:X22",
+   "ok": true
+  },
+  {
+   "id": "trap:X23",
+   "ok": true
+  },
+  {
+   "id": "trap:X24",
+   "ok": true
+  },
+  {
+   "id": "trap:X24:yearly_rates",
+   "ok": true
+  },
+  {
+   "id": "trap:X25",
+   "ok": true
+  },
+  {
+   "id": "trap:X26",
+   "ok": true
+  },
+  {
+   "id": "trap:X26:lists",
+   "ok": true
+  },
+  {
+   "id": "trap:X27",
+   "ok": true
+  },
+  {
+   "id": "trap:X28",
+   "ok": true
+  },
+  {
+   "id": "trap:X28:rates_tested",
+   "ok": true
+  },
+  {
+   "id": "trap:X29",
+   "ok": true
+  },
+  {
+   "id": "trap:X30",
+   "ok": true
+  },
+  {
+   "id": "trap:X31",
+   "ok": true
+  },
+  {
+   "id": "trap:X31:quotation",
+   "ok": true
+  },
+  {
+   "id": "trap:X32",
+   "ok": true
+  },
+  {
+   "id": "trap:X33",
+   "ok": true
+  },
+  {
+   "id": "trap:X34",
+   "ok": true
+  },
+  {
+   "id": "trap:X35:region_rows",
+   "ok": true
+  },
+  {
+   "id": "trap:X35:names",
+   "ok": true
+  },
+  {
+   "id": "trap:X36",
+   "ok": true
+  },
+  {
+   "id": "rule:nothing_held_for_admin",
+   "ok": true
+  },
+  {
+   "id": "rule:names_rule_stated",
+   "ok": true
+  },
+  {
+   "id": "rule:statewide_records_only",
+   "ok": true
+  },
+  {
+   "id": "rule:no_e_mail_or_phone",
+   "ok": true
+  }
+ ]
+}
