@@ -227,6 +227,7 @@ MO0124583	not clear	land work	1	1
 MO0125113	not clear	other small property	1	1
 MO0125261	not clear	name in the facility field	0	1
 MO0128180	one home	home	1	1
+MO0128228	not clear	name in the facility field	0	1
 MO0129097	not clear	land work	1	1
 MO0130575	not clear	land work	1	1
 MO0133337	one home	home	1	1
@@ -1064,6 +1065,7 @@ PA0284777	one home	home	1	1
 PA0284815	one home	home	1	1
 PA0284831	one home	home	1	1
 PA0284866	one home	home	1	1
+PA0284874	one home	home	0	1
 PA0284882	one home	home	1	1
 PA0284891	one home	home	1	1
 PA0284904	one home	home	1	1
@@ -1516,6 +1518,7 @@ PAD050010	not clear	farm	1	1
 PAD050020	not clear	farm	1	1
 PAD050023	not clear	farm	1	1
 PAD050025	not clear	farm	1	1
+PAD060021	not clear	name in the facility field	0	1
 PAD060030	not clear	other small property	1	0
 PAD060074	one home	home	1	1
 PAD060077	not clear	name in the facility field	0	1

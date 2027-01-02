@@ -1,9 +1,9 @@
 {
  "key_id": "US_EPA_WATER_KEY",
  "key_version": "0.5",
- "written": "2026-12-31T01:41Z",
+ "written": "2027-01-02T05:58Z",
  "written_before_run": false,
- "status": "every figure and rule was written before the builder was changed; 36 permits were added to the names list after a first build, when its pages and names were read again; not frozen",
+ "status": "every figure and rule was written before the builder was changed; 36 permits were added to the names list after a first build, when its pages and names were read again, and 3 more on 2027-01-02, when a separate check read the names still standing; not frozen",
  "decided": [
   {
    "when": "2026-12-21T10:06Z",
@@ -1086,13 +1086,13 @@
    }
   },
   "names_left_out": {
-   "permits": 1828,
-   "held_for_one_home": 1374,
-   "not_clear": 454,
+   "permits": 1831,
+   "held_for_one_home": 1375,
+   "not_clear": 456,
    "holder_name_left_out": 1767,
-   "facility_name_left_out": 1787,
+   "facility_name_left_out": 1790,
    "marked_continued": 135,
-   "marked_expired": 263,
+   "marked_expired": 264,
    "places": 27
   }
  },
@@ -14893,13 +14893,13 @@
      "visits_without_a_usable_date": 2
     },
     "names_left_out": {
-     "permits": 23,
+     "permits": 24,
      "held_for_one_home": 6,
-     "not_clear": 17,
+     "not_clear": 18,
      "holder_name_left_out": 21,
-     "facility_name_left_out": 23,
+     "facility_name_left_out": 24,
      "marked_continued": 3,
-     "marked_expired": 4
+     "marked_expired": 5
     }
    },
    "epa_known_data_problems": {
@@ -23233,11 +23233,11 @@
      "visits_without_a_usable_date": 44
     },
     "names_left_out": {
-     "permits": 1464,
-     "held_for_one_home": 1279,
-     "not_clear": 185,
+     "permits": 1466,
+     "held_for_one_home": 1280,
+     "not_clear": 186,
      "holder_name_left_out": 1429,
-     "facility_name_left_out": 1447,
+     "facility_name_left_out": 1449,
      "marked_continued": 68,
      "marked_expired": 225
     }
@@ -30421,8 +30421,8 @@
    "rows": 4221
   },
   "US_EPA_WATER_annex_names_left_out_v0.5.tsv": {
-   "sha256": "80f3d6d57a7ad1d17a4e85202cfbdb0220a491be8d14557977c7f7a5780baee6",
-   "rows": 1828
+   "sha256": "b462059949c51b89968ede84eb4c95b24b7953465e9e54fa0c96fd2b05b8088c",
+   "rows": 1831
   }
  },
  "checks_against_epa_report": {
@@ -30923,7 +30923,7 @@
  },
  "changed_from_0_4": [
   {
-   "what": "Private people are no longer named. 1,828 permits are on the list by number: 1,374 held for one home and 454 where it is not clear.",
+   "what": "Private people are no longer named. 1,831 permits are on the list by number: 1,375 held for one home and 456 where it is not clear.",
    "figures_changed": 0
   }
  ]
