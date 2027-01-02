@@ -18,7 +18,7 @@ if '--made' in args:
     i = args.index('--made'); made = args[i + 1]; del args[i:i + 2]
 args = [a for a in args if a != '--pdf']
 TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
-NOWRAP = re.compile(r'[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|\d\d-\d{4}-\d{4}|\$?[\d,]+(?:\.\d\d)?|[A-Z]{2}\d|yes|no')   # IDs, dates, counts, amounts and codes stay on one line
+NOWRAP = re.compile(r'\(blank\)|\d{3}-\d{3}-\d{4}|[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|\d\d-\d{4}-\d{4}|\$?[\d,]+(?:\.\d\d)?|[A-Z]{2}\d|yes|no')   # IDs, dates, counts, amounts and codes stay on one line
 CSS = """
 @page { size: Letter; margin: 0.6in 0.55in; }
 body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1b1f24; }
@@ -116,7 +116,7 @@ def page(B, out):
     title = rep[names[0]].split('\n')[0][2:]
     li = lambda xs: '<ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in xs) + '</ul>'
     US = man.get('form') == 'national_roll_up'
-    named = ("" if US else ", and a water system's organization and administrative contact name are printed as EPA's file prints them. The contact's e-mail, phone, fax and street address were not cut from EPA's file")
+    named = ("" if US else ", and a water system's organization, contact and contact details are printed as EPA's file prints them")
     cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view of a sealed bundle</p>"
              f"<div class='ctitle'>{html.escape(title)}</div><table class='covermeta'><tr><th>Scope</th><td>{html.escape(man['scope']['what'])}</td></tr>"
              f"<tr><th>Data as of</th><td>Discharge permits: {asof['permits']} (EPA's ICIS-NPDES file). Drinking water: {qw} (EPA's SDWIS file). Federal cases: {asof['federal_cases']} (EPA's ICIS case file). No figure combines two dates.</td></tr>"
@@ -124,7 +124,7 @@ def page(B, out):
              f"<tr><th>Status</th><td>Draft. Not a notice. Nothing has been sent.</td></tr></table><h2>What this is</h2><p class='synopsis'>{html.escape(C['what'])}</p><h2>In short</h2>{li(C['short'])}<h2>Who holds the duty</h2>{li(C['who'])}"
              "<p class='edition'><b>Listed as EPA's file names them.</b> Permits and water systems that EPA marks as tribal are listed like every other, by ID and name as EPA's file prints them. The duty shown beside them is the regulator's.</p>"
              f"<h2>What is missing</h2>{li(sorted(g['required_item'] for g in gaps))}"
-             "<p class='note'>Permit holders and water systems are named as EPA's files name them" + named + ". "
+             "<p class='note'>Permit holders and water systems are named as EPA's files name them" + named + ". Private people are not named: where a permit is for one home, or an inspector's comment names a resident, a customer or someone who complained, the words [name left out] stand in place of the name. "
              "Anyone holding the bundle can recompute the seal above from its files.</p></div>")
     how = ("# How to read this, and how to check it\n\n"
            "- Each line ends with its citation: D = document, R = record, Q = quote, L = law cite, F = finding, G = gap. The first 12 characters of an ID are printed; the full ID is in the bundle's data files.\n"
@@ -136,7 +136,7 @@ def page(B, out):
            "- A visit is an inspection EPA's permit file records, whatever its type, leaving out visits to industrial users. A survey is a complete sanitary survey in EPA's drinking water file. A blank means none is recorded in EPA's file, not that nobody went.\n"
            "- A penalty is counted once per action, however many permits the action names. Federal and state amounts are never added together.\n"
            + ("" if US else "- A population figure is EPA's estimate for one system. Where estimates are added up the page says so, and the sum is not a count of people.\n")
-           + ("- Places are in alphabetical order, never by size. Every permit, system, violation and order is named in the place's own packet.\n" if US else "- Lists are in permit number or system ID order, never by size.\n"))
+           + ("- Places are in alphabetical order, never by size. Every permit, system, violation and order is listed in the place's own packet.\n" if US else "- Lists are in permit number or system ID order, never by size.\n"))
     body = [cover, "<div class='synopsispage'>" + md(re.sub(r'\s*\[(?:Q|R|L|F|D|G|C):[^\]]+\]', '', rep[names[0]])) + '</div>', md(how)] + [md(rep[x], {f['title'] for f in finds}) for x in names[1:]]
     open(out, 'w', encoding='utf-8').write(f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>{html.escape(title)}</title><style>{CSS}</style></head><body>" + '\n'.join(body) + '</body></html>')
     foot = (f"<div style='font-size:7px;width:100%;text-align:center;color:#777;font-family:sans-serif'>Draft, not a notice. {html.escape(C['subject_place'])}: water permits ({asof['permits']}) and drinking water ({q}). "

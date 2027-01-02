@@ -5,7 +5,7 @@ Subjects: individual discharge permits, with the visits and formal enforcement a
 water systems and their complete sanitary surveys (EPA's SDWIS file), and federal drinking water orders at the systems with an Unaddressed
 health-based violation (EPA's case file). Different dates, never added together.
 
-Key: docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.8.json; its counts were committed before this builder used them. This builder shares no
+Key: docs/keys/epa-water/every-state/US_EPA_WATER_KEY_v0.9.json; its counts were committed before this builder used them. This builder shares no
 code with the key's counts and does not read the key. It reads the per-place cuts made by extract_us_inputs_v1.py.
 Washington has a richer packet of its own (build_epa_water_bundle.py); this builder runs on WA too, as a cross-check only.
 
@@ -19,13 +19,14 @@ Needs poppler (pdftotext) on PATH.
 """
 import collections, csv, datetime, decimal, hashlib, html, json, os, re, subprocess, sys
 
-PLACE, CUTS, PIN, TOOLS, OUT = sys.argv[1].upper(), *sys.argv[2:6]
-sys.path.insert(0, TOOLS)
+PLACE, CUTS, PIN, TOOLS, OUT, CUTS2 = sys.argv[1].upper(), *sys.argv[2:7]
+sys.path[:0] = [TOOLS, os.path.dirname(os.path.abspath(__file__))]
+import contacts_and_comments as cc  # noqa: E402
 import bundle_core as bc  # noqa: E402
 import slice_parts as sp  # noqa: E402
 
 csv.field_size_limit(1 << 30)
-VERSION = '0.4.0'
+VERSION = '0.5.0'
 AS_OF, QUARTER, QW, CASES, SEARCHED, REPORTED, READ = '2026-12-20', '2026Q3', 'the third quarter of fiscal 2026 (April to June 2026)', '2026-12-19', '2026-10-23', '2025-10-01', '2026-12-22'
 as_of = datetime.date.fromisoformat(AS_OF)
 QEND = datetime.date(2026, 6, 30)            # the last day of EPA's fiscal quarter: survey windows run back from here
@@ -33,7 +34,7 @@ PROGRAM_BEGAN = datetime.date(1972, 10, 18)   # the day the permit program becam
 man_in = json.load(open(os.path.join(CUTS, PLACE, 'EXTRACT_MANIFEST.json')))
 WHERE = man_in['name']
 THE = {'DC': 'the District of Columbia', 'MP': 'the Northern Mariana Islands', 'VI': 'the Virgin Islands', 'NN': 'the Navajo Nation'}.get(PLACE, WHERE)
-NAME = f'{PLACE.lower()}-epa-water-2026-12-v4'
+NAME = f'{PLACE.lower()}-epa-water-2026-12-v5'
 b = bc.Bundle(NAME, os.path.abspath(__file__), 'epa.water_place_bundle', VERSION,
               {'state': PLACE, 'domain': 'environment_water',
                'what': f"Individual discharge permits with permit numbers beginning {PLACE}, and the visits and formal enforcement actions under them; public drinking water systems whose primacy code in EPA's file is {PLACE}; and, each shown apart, the water systems EPA runs itself that its "
@@ -287,6 +288,23 @@ def duty_permits(ps):
         if k in c:
             out.append(f"the bodies EPA's file names under issuer code {k} for {n(c[k])}")
     return '; '.join(out)
+
+
+# A permit for one home is listed by its number: the name of the person, and a home address in the facility name, are left out here, before anything is counted or written.
+NAME_OUT, HOMES, HOMES_SHA = '[name left out]', os.path.join(PIN, 'us/US_EPA_WATER_annex_home_permits_v0.9.tsv'), '5e7cb6d12a40ea5d7774a2888840e11b184253d0bf6ce7669626bb38f62fd982'
+if hashlib.sha256(open(HOMES, 'rb').read()).hexdigest() != HOMES_SHA:
+    raise bc.BuildError('not the pinned list of permits for one home')
+HOME = {r['permit']: r for r in csv.DictReader(open(HOMES, encoding='utf-8'), delimiter='\t') if r['permit'] in KEPT}
+for p, r in HOME.items():
+    if r['holder_name_left_out'] == '1':
+        PER[p]['PERMIT_NAME'] = NAME_OUT
+    if r['facility_name_left_out'] == '1':
+        FAC[p]['FACILITY_NAME'] = NAME_OUT
+if HOME:
+    b.doc('homes', HOMES, "List of the permits for one home, by permit number, made from EPA's files and read by eye; it holds no names", 'Luminari (EPA water lane)',
+          'docs/keys/epa-water/every-state/US_EPA_WATER_annex_home_permits_v0.9.tsv in the Atlas repository', 'answer key version 0.9', '2027-01-02', expect_sha=HOMES_SHA)
+b.total('names_left_out', 'Permits for one home, where the name is left out', {'permits': len(HOME), 'holder_name_left_out': sum(r['holder_name_left_out'] == '1' for r in HOME.values()), 'facility_name_left_out': sum(r['facility_name_left_out'] == '1' for r in HOME.values())},
+        'permits', 'counted from the list of permits for one home; the permits stay in every other count', ['permits', 'homes'] if HOME else ['permits'])
 
 
 # records of permits
@@ -622,6 +640,7 @@ for g in GR.values():
         f.update({'PWSID': p, 'REGISTRY_ID': FACILITY[p], 'Water Systems With That REGISTRY_ID': str(SAME_ID[FACILITY[p]]), 'Case Facility Name': ON[FACILITY[p]][c], 'ENF_TYPE_DESC': sorted(KIND[c]), 'Final Order Issued Date': d_.isoformat(),
                   'Earliest Listed Violation Period Began': first.isoformat(), 'Order Is Dated Before Every Listed Violation Began': yes(before)})
         OREC[(p, c)] = b.record(ST_O, REL_C, 'pws:' + p, ID_S, SYS[p]['PWS_NAME'], f, 'cases', extra={'quote_ids': [SUMQ[c]] if c in SUMQ else []})
+R05, CC = cc.add(b, bc, CUTS2, PLACE, {p: SYS[p]['PWS_NAME'] for p in SREC}, {p: PER[p]['PERMIT_NAME'] for p in KEPT}, set(YREC), PAST, REL_D, REL_P, READ)
 STATUSES = ['Resolved', 'Archived', 'Addressed', 'Unaddressed']
 if any(set(g.status) - set(STATUSES) for g in GR.values()):
     raise bc.BuildError('a violation status EPA does not define')
@@ -662,7 +681,7 @@ for gk, typ, item, why, blocks, where in (
     ('G07', 'not_placed', '40 EPA-run systems, none active, list no state and have no usable tribe code or ID number. They are listed in the national roll-up only.', 'one of them could belong here', f'any statement that every EPA-run system in {THE} is shown', "EPA's regional drinking water programs"),
     ('G08', 'later_version', 'Discharge monitoring reports, effluent violations and informal enforcement actions are not in this version.', 'they say what a permit holder released, and which warnings came before a formal action', 'any statement about discharges, or that no warning was given', "EPA's ICIS-NPDES and discharge monitoring files"),
     ('G09', 'not_in_files', "EPA's file can lack a visit, an action or a survey that the state's own record holds. A blank is printed as none recorded in EPA's file, never as none done.", "EPA's own page says some data in its national files are inaccurate or underreported", 'any statement that nobody went to a facility or surveyed a system', f'the permitting and drinking water agencies of {THE}'),
-    ('G10', 'by_design', "Inspectors' free-text comments are left out on purpose: they name private people and describe problems at specific wells. What a visit or a survey found is not carried either.", 'a comment can point to a private person', 'any account of what an inspector saw', "not a missing file: a choice made for this packet on 2026-12-22"),
+    ('G10', 'by_design', "What a visit or a survey found is not carried, apart from an inspector's free-text comment on a complete survey. Those are printed in the last part of report 01 as EPA has them, without the name of any private person.", 'a date says that someone went, not what they saw', 'any account of what was found beyond those comments', "the inspecting agency's own report"),
     ('G11', 'not_in_files', "EPA's file does not say which community water systems the state allows five years between surveys, so the three-year and five-year counts are printed side by side and no system is said to be past its own limit.", 'the federal rule for states sets three years for community systems and allows five for some', 'any statement that a named system is past the time a rule allows it', 'the primacy agency'),
     ('G12', 'not_in_files', 'Whether a permit visit was a comprehensive inspection, and which major facilities a state plan lets go three years, is not tested.', "EPA's goal is written for comprehensive inspections and allows alternatives", "any statement that EPA's two-year goal was or was not met at a named facility", "the permitting agency's compliance monitoring plan")):
     GID[gk] = b.gap(typ, item, why, blocks, where)
@@ -988,8 +1007,10 @@ rec += [f"| {w} | {fo(x)} | {d_} |" for w, x, d_ in (('Systems looked up', 'syst
         ('Drinking water order cases left out because the file gives no single final order date', 'order_cases_without_one_final_date', D('case_milestones')))]
 rec += ['', '## Which edition prints what', '', f"- Everything in this version is public: each finding rests on more than one official record. {D('permits')} {D('systems')}",
         f"- Permits and water systems EPA marks as tribal are listed like every other, as EPA's file names them. Nothing here is text from a tribe's own pages, so nothing here waits for a council. {D('facilities')} {D('systems')}",
-        f"- Every permit holder, facility and water system is named as EPA's file names it, and so is an address standing in a name. Some of them are private people. No name is left out or shortened. {D('permits')} {D('facilities')} {D('systems')}",
-        f"- A water system's organization and administrative contact name are printed as EPA's file prints them. The contact's e-mail, phone, fax and street address were not cut from EPA's file. {D('systems')} {D('extract')}",
+        *([f"- At {n(len(HOME))} of the permits in this packet a name is left out, because the permit is for one home. The words {NAME_OUT} stand in its place, and in place of a facility name that holds the home's address or a private person's name. The permit number leads to EPA's own public record. Every count includes these permits. {D('homes')} {D('permits')}",
+           f"- EPA's file has no field that says a permit is for one home, so the list is a judgment made from EPA's industry codes and by reading the names. {D('homes')}"] if HOME else []),
+        f"- Every {'other ' if HOME else ''}permit holder, facility and water system is named as EPA's file names it. {D('permits')} {D('facilities')} {D('systems')}",
+        f"- A water system's organization and administrative contact name are printed as EPA's file prints them, and the contact's e-mail, phone, fax and mailing address are in the last part of report 01. {D('systems')} {D('contacts')}",
         f"- EPA's summary of an order can hold a water system's own mailing address or an e-mail address, and it is printed whole, as EPA wrote it. {D('cases')}", '', '## Sources', '']
 size = {b.doc_by_key[k]: os.path.getsize(p) for k, p in b.doc_paths.items()}
 rec += [f"- {x['file_name']}: {x['doc_type']}; {x['source_party']}; {x['release']}; {x['source_url']}; {size[x['doc_id']]:,} bytes; sha256 {x['doc_id']} [D:{S(x['doc_id'])}]" for x in sorted(b.documents, key=lambda x: x['file_name'])]
@@ -1015,7 +1036,7 @@ def tail(k):
 
 
 def permit_table(k, ps):
-    out = ['', f'### The permits, in number order', '', f"| Permit | Name as EPA prints it | Facility, city, state | Issuer code | Major facility | End date | Whole years past | Record {F(k)} |", '|---|---|---|---|---|---|---|---|']
+    out = ['', f'### The permits, in number order', ''] + ([f"_{NAME_OUT} stands in place of the name at a permit for one home. {D('homes')} {F(k)}_", ''] if set(ps) & set(HOME) else []) + [f"| Permit | Name as EPA prints it | Facility, city, state | Issuer code | Major facility | End date | Whole years past | Record {F(k)} |", '|---|---|---|---|---|---|---|---|']
     return out + [f"| {p} | {cell(PER[p]['PERMIT_NAME'])} | {cell(', '.join(x for x in (FAC[p]['FACILITY_NAME'], FAC[p]['CITY'], FAC[p]['STATE_CODE']) if x))} | {who(p)} | {yes(major(p))} | {ends(p).isoformat()} | {whole_years(p)} | {R(PREC[p])} {R(FREC[p])} {F(k)} |" for p in ps]
 
 
@@ -1155,8 +1176,8 @@ cover = {'what': f"This is a collection of public records about water in {THE}, 
                  "EPA's files are the national copy: no state or territorial system was read, and the record says so wherever that matters. Every fact points back to its file. Nothing here is an opinion, and lists are in ID order, never by size.",
          'short': [FND[k]['title'] + '.' for k in ORDER] or ['No count in this packet is above zero.'],
          'who': [permit_program, re.sub(r'\s*\[Q:[^\]]+\]', '', water_program)] + ([f'{region_words(LISTED + list(TIED))} for the systems EPA runs directly.'] if LISTED or TIED else []), 'subject_place': WHERE}
-res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}, {
-    'key': 'US_EPA_WATER_KEY_v0.8.json', 'form': 'every_state', 'cover': cover, 'finding_ids': {k: FND[k]['id'] for k in ORDER}, 'gap_ids': GID,
+res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec + [''] + R05, 'report/02-findings.md': fin, 'report/03-gaps-and-conflicts.md': gap, 'report/04-findings-packet.md': pk}, {
+    'key': 'US_EPA_WATER_KEY_v0.9.json', 'form': 'every_state', 'cover': cover, 'finding_ids': {k: FND[k]['id'] for k in ORDER}, 'gap_ids': GID,
     'as_of': {'permits': AS_OF, 'drinking_water': QUARTER, 'drinking_water_quarter_ends': QEND.isoformat(), 'federal_cases': CASES, 'water_system_search': SEARCHED, 'epa_backlog_report': REPORTED, 'note': 'No figure combines two dates.'},
     'program': {'state_permit_program_authorized': authorized, 'drinking_water_run_by': 'EPA' if EPA_RUNS else {'State': 'the state', 'Territory': 'the territory', 'Tribal': 'Navajo Nation'}[kind], 'state_issued_records_differ_from_epa_report': APART, 'epa_region': REGION},
     'decided': ['Alexander, 2026-12-21 10:06 UTC (decision card): water first, Washington, then every state.', 'Alexander, 2026-12-21 08:59 UTC: only the Recognition cards wait for tribal council approval; the rest of the tribal material stays in public view.',
@@ -1164,9 +1185,11 @@ res = b.write(OUT, {'report/00-synopsis.md': syn, 'report/01-record.md': rec, 'r
                 'Alexander, 2026-12-22 12:19 UTC (decision card): federal orders at systems with Unaddressed violations are shown.',
                 "Alexander, 2026-12-22 18:05 UTC (decision card): inspections, enforcement and water system surveys are added, Washington first; inspectors' free-text comments stay out.", 'Alexander, 2026-12-22 18:54 UTC (decision card): the same three pieces for every other place.',
                 "Alexander, 2027-01-02 11:04 UTC (project thread): \"Make sure not to leave out any names, addresses, places, or things. We can always obscure stuff later if we need to, but it has to be in the audits that are being exported.\"",
-                'Alexander, 2027-01-02 11:06 UTC (project chat): "All we do is present the facts as they are. The only way this works is if we\'re using the verbatim text, setting it side by side to the verbatim text of other agencies."'],
+                'Alexander, 2027-01-02 11:06 UTC (project chat): "All we do is present the facts as they are. The only way this works is if we\'re using the verbatim text, setting it side by side to the verbatim text of other agencies."',
+                'Alexander, 2027-01-02 12:55 UTC (project chat): "If the government prints it, we print it." And: "Essentially all system side names. Anybody not on system side being squashed by system not named."',
+                'Alexander, 2027-01-02 12:58 UTC (project chat): "No naming done to ours."'],
     'visibility_rule': 'public by default; admin only where an item rests on a single piece of evidence (Alexander, 2026-12-19 09:21 UTC). Every finding here rests on two or more records from EPA files.',
-    'privacy': {'columns_not_cut': man_in['columns_not_cut'], 'contact_names': "ORG_NAME and ADMIN_NAME are carried as EPA's file prints them (the names rule)", 'order_summaries': 'printed whole, as EPA wrote them'},
+    'privacy': {'columns_not_cut_first': man_in['columns_not_cut'], 'second_cut': "contact columns, facility addresses and inspectors' comments, in the last part of report 01 and its records", 'not_named': 'the holder of a permit for one home, and a resident, a tenant, a customer or a person who complained in an inspector\'s comment', 'order_summaries': 'printed whole, as EPA wrote them'},
     'extract': {'script': 'extract_us_inputs_v1.py', 'files': man_in['files']}}, extra_files=parts)
 mp = os.path.join(OUT, 'export_meta.json')
 meta = json.load(open(mp)); meta['built_by'] = 'Claude (EPA water lane)'

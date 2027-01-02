@@ -93,14 +93,18 @@ t('an order moved under the other dated heading', 'WY', 'F09: the orders dated a
 t("EPA's summary of an order cut short", 'WY', "F09: EPA's own summary", lambda c: c.text(R2, r'(^- \d\d-\d{4}-\d{4}: "[^"]{20})[^"]+"', r'\1"'))
 t("an e-mail address EPA's summary does not hold", 'LA', 'trap X12', lambda c: c.text(R2, r'[\w.+-]+@epa\.gov', 'someone@epa.gov'))
 t('an e-mail address taken out of a summary in a record', 'LA', 'records: each order repeats', lambda c: c.rec(ORD, lambda f: f.update(ENF_SUMMARY_TEXT=re.sub(r'\S+@\S+', '[left out]', f['ENF_SUMMARY_TEXT'])), lambda f: '@' in f['ENF_SUMMARY_TEXT']))
-M, N1, N2 = '[name left out]', 'names: every permit holder', 'names: nothing stands in place'
-t("a permit holder's name left out of a record", 'NY', N1, lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=M)))
+M, N1, N2, N3 = '[name left out]', 'names: every permit holder', 'names: the marker stands at the permits', 'names: no name or address from a permit for one home'
+OUT_PA = lambda col: lambda f: f[col] == M
+held = lambda p, col: S['home_names'][p][0 if col == 'PERMIT_NAME' else -1]                     # EPA's own name at a permit for one home, which the checker keeps aside
+t("a permit holder's name left out of a record it belongs in", 'NM', N1, lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=M)))
 t("a permit holder's name cut to initials", 'SC', N1, lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=''.join(w[0] for w in f['PERMIT_NAME'].split())), lambda f: len(f['PERMIT_NAME'].split()) > 1))
-t('a facility name left out of a record', 'MO', N1, lambda c: c.rec(FAC, lambda f: f.update(FACILITY_NAME=M)))
+t('a facility name left out of a record it belongs in', 'MO', N2, lambda c: c.rec(FAC, lambda f: f.update(FACILITY_NAME=M)))
 t("a water system contact's name left out of a record", 'MT', N1, lambda c: c.rec(SYS, lambda f: f.update(ADMIN_NAME=M), lambda f: f['ADMIN_NAME']))
-t('a name left out of a page row', 'NY', N2, lambda c: c.text(R2, r'^(\| NY\w{7} \| )[^|]+', r'\g<1>' + M + ' '))
-t('a name left out on the readable page only', 'NY', N2, lambda c: c.text('', r'</body>', '<p>[name withheld]</p></body>', True), 'page')
-t('the sentence on private people among the names dropped', 'NY', 'names: report 01 says', lambda c: c.text(R1, r'^- Every permit holder, facility and water system is named as.*\n', ''))
+t("the name put back in a home permit's record", 'NY', N3, lambda c: c.rec(PER, lambda f: f.update(PERMIT_NAME=held(f['EXTERNAL_PERMIT_NMBR'], 'PERMIT_NAME')), OUT_PA('PERMIT_NAME')))
+t("the facility name put back in a home permit's record", 'IL', N2, lambda c: c.rec(FAC, lambda f: f.update(FACILITY_NAME=held(f['NPDES_ID'], 'FACILITY_NAME')), OUT_PA('FACILITY_NAME')))
+t('the name of a home permit holder on the readable page only', 'NY', N3, lambda c: c.text('', r'</body>', '<p>' + held(next(q for q, h in sorted(S['homes'].items()) if q.startswith('NY') and h['holder_name_left_out'] == '1' and len(S['home_names'][q][0].split()) > 1), 'PERMIT_NAME') + '</p></body>', True), 'page')
+t('the sentence saying how many names are left out dropped', 'NY', 'names: report 01 says', lambda c: c.text(R1, r'^- At [\d,]+ of the permits in this packet a name is left out.*\n', ''))
+t('the number of names left out changed', 'NY', 'names: report 01 says', lambda c: c.text(R1, r'^- At [\d,]+ of the permits', '- At 3 of the permits'))
 t('a percentage made a headline where the counts are far apart', 'PA', 'trap U05', lambda c: c.say('12.5% of the permits are continued.', SYN))
 t("EPA's 2025 figure dated 2026", 'PA', 'records: EPA\'s report lines', lambda c: c.js('data/records.json', lambda v: next(r for r in v if r['stream'] == 'epa_npdes_backlog_report_fy2025')['fields'].update(Universe='9')))
 for words, x in (('These permits are illegal.', 'traps'), ('The backlog has risen since 2025.', 'traps'), ('These violations were ignored.', 'traps'), ('The Archived violations were resolved.', 'traps'), ('Each order covers the listed violations.', 'traps'), ('Residents were exposed.', 'traps'), ('Illegal discharges followed.', 'traps'), ('This is the worst record of any state.', 'traps')):
@@ -109,7 +113,8 @@ t('a line without its citation', 'NM', 'reports: every line carries', lambda c: 
 t('the wrong EPA source file named', 'NM', "sources: every cut names", lambda c: c.js('manifest.json', lambda m: next(iter(m['extract']['files'].values())).update(from_sha256='0' * 64)))
 t('a sealed file changed and not sealed again', 'NM', 'seal: every file is listed', lambda c: c.text(R3, r'^## What', '## What now'), 'unsealed')
 t('a file added that the seal does not list', 'NM', 'seal: every file is listed', lambda c: open(os.path.join(c.b, 'data', 'extra.json'), 'w').write('{}'), 'unsealed')
-t('a table row taken off the readable page', 'NM', 'page: 02-findings.md', lambda c: c.text('', r'<tr><td class=nw>NM\w{7}</td>.*?</tr>', '', True), 'page')
+t('a contact row taken off the readable page', 'NM', 'page: 01-record.md, last part', lambda c: c.text('', r'<tr><td class=nw>NM\w{7}</td>.*?</tr>', '', True), 'page')
+t('a table row of report 02 taken off the readable page', 'NM', 'page: 02-findings.md', lambda c: c.text('', r'(?s)(<h1>Report 02.*?)<tr><td class=nw>NM\w{7}</td>.*?</tr>', r'\1', True), 'page')
 t('a number changed on the readable page', 'NM', 'page: 01-record.md', lambda c: c.text('', r'(<td>Marked Expired</td><td class=nw>)[\d,]+', r'\g<1>0', True), 'page')
 t('a sentence added to the cover', 'NM', 'traps: none of the words', lambda c: c.text('', r'(<h2>In short</h2>)', r'<p>This state ranks among the worst.</p>\1', True), 'page')
 t('a sentence added after the reports', 'NM', 'page: nothing is added', lambda c: c.text('', r'</body>', '<p>More to follow.</p></body>', True), 'page')

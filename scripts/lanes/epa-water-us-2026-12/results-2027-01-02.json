@@ -1,41 +1,63 @@
 {
- "key": "US_EPA_WATER_KEY_v0.8.json",
+ "key": "US_EPA_WATER_KEY_v0.9.json",
  "run": "2027-01-02",
  "note": "A full rebuild from EPA's own files, downloaded again on 2027-01-02. All 18 national files match the pinned sha256. Seven web pages did not give back the pinned bytes that day (EPA's two download summaries, permit status reports, known data problems, program authority and drinking water FAQ pages, and Washington's WAC 173-220-180), so this run used that day's copies, with their sha256 put in a scratch copy of the scripts only. The pins in this repository are unchanged. The seals of this run are therefore not the seals of the packets to be filed, and none is recorded here. Build the packets to be filed with the saved pages.",
  "places": {
   "places": 57,
-  "items": 10978,
-  "passed": 10978
+  "items": 11263,
+  "passed": 11263
  },
  "roll_up": {
   "items": 126,
   "passed": 126
  },
  "altered_copies_places": {
-  "tests": 113,
-  "caught": 113
+  "tests": 116,
+  "caught": 116
  },
  "altered_copies_roll_up": {
   "tests": 72,
   "caught": 72
  },
  "two_builds": "byte-identical: places, roll-up and Washington",
- "shared_bundle_check": "run on NC, LA and the Washington packet: all pass except item 9, which needs the blocked-name list another lane holds",
- "names_check": {
-  "how": "separate code that shares nothing with the checker: every name EPA's files give at every number on the two lists of names once left out, compared with the packets' records; and every packet file and page searched for a marker standing in place of a name or an address",
-  "permits": 2991,
-  "water_systems": 52,
-  "names_on_record_at_these_numbers": 6138,
-  "printed_as_epa_prints_them": 6138,
-  "files_searched_for_a_marker": 1238,
-  "files_with_a_marker": 0
- },
+ "shared_bundle_check": "run on NC, LA, PA, MD and the Washington packet: all pass except item 9, which needs the blocked-name list another lane holds",
  "washington_own_packet": {
-  "bundle": "wa-epa-water-2026-12-v3",
-  "key": "WA_EPA_WATER_KEY_v0.6.json",
+  "bundle": "wa-epa-water-2026-12-v5",
+  "key": "WA_EPA_WATER_KEY_v0.8.json",
   "items": 445,
   "passed": 445,
-  "note": "scripts and key are the ones on main; its altered copies were not run again"
+  "altered_copies": {"tests": 72, "caught": 72}
  },
- "names_left_out_run": "The run of the same day that left names out (key v0.7) is in this file at commit a983f66."
+ "contacts_and_comments": {
+  "packets": 58,
+  "items": 754,
+  "passed": 754
+ },
+ "altered_copies_contacts_and_comments": {
+  "tests": 15,
+  "caught": 15
+ },
+ "left_out": {
+  "permits_for_one_home": 1375,
+  "holder_names": 1353,
+  "facility_names": 1375,
+  "street_addresses": 1375,
+  "names_in_comments": 7,
+  "comments_with_a_name_left_out": 3,
+  "note": "Searched for in every packet file and page: none found. One-word names and a road name with no number are not searched for, because they match ordinary words."
+ },
+ "printed_at_57_places": {
+  "water_systems_with_contact_details": 7641,
+  "with_an_email": 5188,
+  "with_a_phone": 6494,
+  "with_a_fax": 1337,
+  "with_a_mailing_address": 7362,
+  "facility_street_addresses": 49340,
+  "inspectors_comments": 14993,
+  "systems_with_a_comment": 3474
+ },
+ "earlier_runs": {
+  "version 4, every name printed (key v0.8)": "this file at commit ca51d4c",
+  "version 3, names left out (key v0.7)": "this file at commit a983f66"
+ }
 }

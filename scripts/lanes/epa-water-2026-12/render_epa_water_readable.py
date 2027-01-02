@@ -34,7 +34,7 @@ ED = 'Public edition' if EDITION == 'public' else 'Admin edition'
 KEYFILE = man['key']
 TOK = re.compile(r'(\[(?:Q|R|L|F|D|G|C):[^\]]+\])')
 FINDING_TITLES = set()
-NOWRAP = re.compile(r'[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|[\d,]+|[A-Z]{2}\d|yes|no')   # IDs, dates, counts and codes stay on one line in a table cell
+NOWRAP = re.compile(r'\(blank\)|\d{3}-\d{3}-\d{4}|[A-Z0-9]{7,12}|\d{4}-\d{2}-\d{2}|[\d,]+|[A-Z]{2}\d|yes|no')   # IDs, dates, counts and codes stay on one line in a table cell
 HELD = {'lines': 0, 'places': 0}
 
 
@@ -78,7 +78,7 @@ def md(text):
         if s.startswith('|'):
             cells = [c.strip() for c in s.strip('|').split('|')]
             if not in_table:
-                h.append(('<table class="wide"><tr>' if len(cells) > 9 else '<table><tr>') + ''.join(f'<th>{inline(c)}</th>' for c in cells) + '</tr>'); in_table = True
+                h.append(('<table class="wide"><tr>' if len(cells) > 9 else '<table class="contacts"><tr>' if 'E-mail' in cells else '<table><tr>') + ''.join(f'<th>{inline(c)}</th>' for c in cells) + '</tr>'); in_table = True
             else:
                 h.append('<tr>' + ''.join(f'<td class="nw">{inline(c)}</td>' if NOWRAP.fullmatch(c) else f'<td>{inline(c)}</td>' for c in cells) + '</tr>')
             continue
@@ -173,7 +173,7 @@ p.note { color: #555; font-style: italic; }
 table { border-collapse: collapse; width: 100%; font-size: 7.4pt; margin: 4pt 0 8pt; }
 th, td { border: 1px solid #c9d1da; padding: 2pt 3pt; vertical-align: top; text-align: left; }
 td.nw { white-space: nowrap; } td .tok, table.wide th .tok { white-space: normal; overflow-wrap: anywhere; }
-table.wide { font-size: 6.6pt; } table.wide th, table.wide td { padding: 2pt; } table.wide .tok { font-size: 6pt; }
+table.contacts { font-size: 6.6pt; } table.contacts th, table.contacts td { padding: 2pt; overflow-wrap: anywhere; } table.wide { font-size: 6.6pt; } table.wide th, table.wide td { padding: 2pt; } table.wide .tok { font-size: 6pt; }
 th { background: #eef2f6; } tr { page-break-inside: avoid; } thead { display: table-header-group; }
 .cover { page-break-after: always; padding-top: 4pt; }
 .ctitle { font-size: 21pt; font-weight: 700; color: #2b4a6f; margin: 6pt 0; line-height: 1.2; }
@@ -241,7 +241,7 @@ cover = ("<div class='cover'><p class='kicker'>Luminari export · readable view 
          "<h2>In short</h2><ul>" + ''.join(f'<li>{html.escape(x)}</li>' for x in short) + "</ul>" + tribal + ed_note +
          "<h2>What is missing</h2><ul>" + gap_names + "</ul>"
          "<p class='note'>Agencies, permit holders and water systems are named as EPA's files name them, and a water system's organization and administrative contact name are "
-         "printed as EPA's file prints them. The contact's e-mail, phone, fax and street address are not carried anywhere in the bundle. No person served by a water system is named. "
+         "printed as EPA's file prints them. The contact's e-mail, phone, fax and mailing address are in the last part of report 01. No person served by a water system is named. "
          "The seal above names the exact sealed bundle this view was made from; anyone holding the bundle can recompute it from the bundle's own files.</p></div>")
 
 parts = [cover]

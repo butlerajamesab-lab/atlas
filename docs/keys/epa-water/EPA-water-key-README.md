@@ -178,3 +178,9 @@ Version 0.6, the recount output and the packets already in the private archive s
 
 Later on January 2, 2027: version 0.7 is not in use. Alexander (project thread, 2027-01-02 11:04 UTC) wants no name left out of the exported audits, so Washington's packet is again version 3, built and checked with key v0.6.
 Version 0.7 and its list stay so names can be obscured later; commit a983f66 holds the scripts that go with them.
+
+## Version 0.8 (January 2, 2027): contact details and inspectors' comments added
+
+In use. Washington's packet is version 5, built and checked with `WA_EPA_WATER_KEY_v0.8.json`, which `every-state/make_us_epa_water_key_v0_9.py` writes from v0.6 with every count kept. It adds
+water system contact details, facility street addresses and inspectors' comments on complete surveys. None of Washington's permits is on the list of permits for one home, and none of its comments holds a listed name.
+The words behind it, the counts and how to undo it are in `every-state/EPA-every-state-key-README.md`, version 0.9.
