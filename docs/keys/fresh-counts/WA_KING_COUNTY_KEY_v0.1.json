@@ -1,0 +1,8 @@
+{"key_id":"wa-king-county-rental","version":"0.1","written":"2027-01-02","status":"draft, not frozen. December's figures were known; written before these counts.",
+"source":"King County Assessor data download, files posted 2026-12-25 (December used those posted 2026-12-19)",
+"roster":"every parcel on the apartment complex file, plus every parcel whose present use is Mobile Home Park (lookup 102, code 38)",
+"R063":"apartment complexes with at least one tax account marked X (Exempt), and whether all or some accounts are",
+"R064":"sales (excise tax numbers) on the roster with a sale warning or sale reason the county words as bankruptcy, sheriff or tax sale, forced sale, short sale or foreclosure",
+"R065":"sales on the roster with sale warning 11, corporate affiliates","R066":"sales on the roster with sale warning 59, bulk portfolio sale",
+"old":{"R063":"1,411 complexes, 113,828 units; 870 all, 541 some","R064":"555 sales, 616 records, 505 parcels","R065":"6,413 sales, 7,033 records, 4,498 parcels","R066":"153 sales, 178 records, 161 parcels"},
+"names":"Buyer and seller names stay as the county prints them in the project's files. None are in this repository. The county's download page bars using the files as lists of individuals for commercial purposes."}
