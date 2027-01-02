@@ -1,0 +1,48 @@
+{
+ "key_id": "us-hospital-inspections",
+ "version": "0.2",
+ "written": "2027-01-02",
+ "status": "draft, not frozen. Written before the count; the old figures were known.",
+ "source": "CMS QCOR Hospital 2567 workbook, built 2026-12-30 (the old count used the release of 2026-12-16)",
+ "measures": {
+  "R023": "hospitals with a citation under a drug provision",
+  "R029": "psychiatric hospitals with a citation under tags A0154 to A0214"
+ },
+ "drug_tags": [
+  "A0405",
+  "A0406",
+  "A0407",
+  "A0408",
+  "A0409",
+  "A0410",
+  "A0412",
+  "A0489",
+  "A0490",
+  "A0491",
+  "A0492",
+  "A0493",
+  "A0494",
+  "A0500",
+  "A0501",
+  "A0502",
+  "A0503",
+  "A0505",
+  "A0506",
+  "A0508",
+  "A0509",
+  "C0203",
+  "C0276",
+  "C0277",
+  "C0297",
+  "C0886",
+  "C1049"
+ ],
+ "psychiatric": "Hospital Subtype contains the word Psychiatric",
+ "leave_out": "Rows typed Memo or described as not a deficiency citation. The inspectors' narrative is not copied into any output, because it can describe patients.",
+ "old": {
+  "R023_sum_of_places": 3341,
+  "R023_WA": "74 hospitals, 242 citations, 161 surveys",
+  "R029": "383 hospitals, 1,714 citations; WA 8 and 54"
+ },
+ "change_from_v0_1": "v0.1 said begins with Psychiatric and missed one hospital typed Medicaid Only Children's Psychiatric (Evansville Psychiatric Children's Center, 15J200), giving 382 and 1,713. Found by comparing names with the old list."
+}
