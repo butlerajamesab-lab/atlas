@@ -1,0 +1,5436 @@
+{
+ "key_id": "US_LABOR_KEY",
+ "version": "0.3",
+ "written": "2027-01-02",
+ "committed_before": "the builder",
+ "basis": [
+  "Alexander chose \"Build all six\" on the decision card of 2027-01-02: nationwide, as a draft, nothing on the Explorer until they say so.",
+  "Alexander, 2027-01-02: add to the current setup and keep what exists unless the new piece supersedes it. This adds a subject and six kinds and replaces none.",
+  "Alexander, 2027-01-02: the fresh Explorer reads Supabase, so the output is plain records, not data packed in a page."
+ ],
+ "scope": "Every wage case in DOL's file and every OSHA inspection record of type M (fatality or catastrophe), all states and territories.",
+ "changed_from_v0.1": [
+  "v0.1 counted 152 inspections in its sample. 21 of those records are coded \"no inspection\" (insp_scope D): OSHA looked and did not inspect. v0.2 counts inspections made and lists the others apart. None of the 21 had a citation, so F04 to F06 counts in v0.1 stand.",
+  "Counts for F04 to F06 are split between federal OSHA and state-run programs. The quoted federal rules bind federal OSHA; a state program has its own rules, which were not read."
+ ],
+ "sources": {
+  "whd_all.json": {
+   "table": "WHD_enforcement",
+   "rows": 370964,
+   "sha256": "6bfbd4f732059e55e7d72569bf84445030bd3876e7cb647b6564611b9e3a9c13",
+   "what": "every row"
+  },
+  "insp_all.json": {
+   "table": "OSHA_inspection",
+   "rows": 29327,
+   "sha256": "5c78d59b656c7b221a161d4ee3116db27d7559a2be9fc0668e6e67ab5e47bc36",
+   "what": "every row with insp_type M"
+  },
+  "viol_all.json": {
+   "table": "OSHA_violation",
+   "rows": 58140,
+   "sha256": "8af75197df08d6595946d91009badfff88ed8dd2374ae37f8de2d17dc669d237",
+   "what": "every violation row of those inspections; rows marked deleted are left out of every count"
+  }
+ },
+ "kinds": [
+  {
+   "id": "F01",
+   "kind_id": "labor.F01",
+   "group": "marked",
+   "title": "Unpaid overtime that employers agreed to pay back",
+   "why": "When someone works more than 40 hours in a week, the extra hours must be paid at one and a half times their regular rate, with some exceptions. In these cases the employer agreed to pay back overtime it had not paid.",
+   "what": "Wage cases where the file prints an overtime amount the employer agreed to pay back.",
+   "when": "Wage cases DOL has concluded and published. Findings periods mostly end from 2004 on; 1,389 cases print no date.",
+   "cant_show": "Whether the workers ever received the money. The file prints what was agreed, not what was paid.",
+   "rule": "flsa_ot_bw_atp_amt > 0",
+   "law": [
+    {
+     "cite": "29 CFR § 778.101",
+     "quote": "section 7(a) of the Act provides 40 hours as the maximum number that an employee subject to its provisions may work for an employer in any workweek without receiving additional compensation at not less than the statutory rate for overtime",
+     "url": "https://www.ecfr.gov/current/title-29/section-778.101"
+    },
+    {
+     "cite": "29 CFR § 778.107",
+     "quote": "The general overtime pay standard in section 7(a) requires that overtime must be compensated at a rate not less than one and one-half times the regular rate at which the employee is actually employed.",
+     "url": "https://www.ecfr.gov/current/title-29/section-778.107"
+    }
+   ],
+   "unit": "cases",
+   "agency_text": [
+    {
+     "table": "WHD_enforcement",
+     "field": "flsa_ot_bw_atp_amt",
+     "name": "FLSA OT BW ATP Amount",
+     "description": "BW Agreed to under FLSA (Fair Labor Standards Act) Overtime",
+     "codes": ""
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "kind_id": "labor.F02",
+   "group": "marked",
+   "title": "Children and teenagers found working in ways the child labor rules do not allow",
+   "why": "Federal rules set the youngest age for a job, and a higher age for dangerous jobs. In these cases the Labor Department recorded minors working against those rules.",
+   "what": "Wage cases where the file counts at least one child labor violation, and how many minors it counts.",
+   "when": "Wage cases DOL has concluded and published. Findings periods mostly end from 2004 on; 1,389 cases print no date.",
+   "cant_show": "How old the minors were, what the work was, or whether anyone was hurt. Some cases do not print how many minors there were.",
+   "rule": "flsa_cl_violtn_cnt > 0",
+   "law": [
+    {
+     "cite": "29 CFR § 570.2(a)(1)",
+     "quote": "sets a general 16-year minimum age which applies to all employment subject to its child labor provisions in any occupation other than in agriculture",
+     "url": "https://www.ecfr.gov/current/title-29/section-570.2"
+    }
+   ],
+   "unit": "cases",
+   "agency_text": [
+    {
+     "table": "WHD_enforcement",
+     "field": "flsa_cl_violtn_cnt",
+     "name": "FLSA CL Violation Count",
+     "description": "Violations found under FLSA - CL (Fair Labor Standards Act - Child Labor)",
+     "codes": ""
+    },
+    {
+     "table": "WHD_enforcement",
+     "field": "flsa_cl_minor_cnt",
+     "name": "FLSA CL Minor Count",
+     "description": "Minors found employed in violation of FLSA - CL (Fair Labor Standards Act - Child Labor)",
+     "codes": ""
+    },
+    {
+     "table": "WHD_enforcement",
+     "field": "flsa_cl_cmp_assd_amt",
+     "name": "FLSA CL CMP Assessed Amount",
+     "description": "CMP's assessed under FLSA - CL (Fair Labor Standards Act - Child Labor)",
+     "codes": ""
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "kind_id": "labor.F03",
+   "group": "open",
+   "title": "Repeat or willful violators with a $0 penalty",
+   "why": "\"Repeat\" means the employer had broken the minimum wage or overtime rules before, and had been told so or a court had found it. \"Willful\" means it knew, or recklessly ignored the rules. The Labor Department is allowed to fine these employers, but the rule does not require it to. In these cases its file shows a $0 penalty.",
+   "what": "Wage cases marked repeat, willful or both, where every penalty in the file is $0.",
+   "when": "Wage cases DOL has concluded and published. Findings periods mostly end from 2004 on; 1,389 cases print no date.",
+   "cant_show": "Why there was no penalty. The file gives no reason. The $2,515 limit is today's; older cases had lower limits.",
+   "rule": "flsa_repeat_violator in R, W, RW and flsa_cmp_assd_amt = 0 and cmp_assd = 0",
+   "law": [
+    {
+     "cite": "29 CFR § 578.3(a)(2)",
+     "quote": "A penalty of up to $2,515 per violation may be assessed against any person who repeatedly or willfully violates section 6 (minimum wage) or section 7 (overtime) of the Act.",
+     "url": "https://www.ecfr.gov/current/title-29/section-578.3"
+    },
+    {
+     "cite": "29 CFR § 578.3(b)(1)",
+     "quote": "Where the employer has previously violated section 6 or section 7 of the Act, provided the employer has previously received notice",
+     "url": "https://www.ecfr.gov/current/title-29/section-578.3"
+    },
+    {
+     "cite": "29 CFR § 578.3(c)(1)",
+     "quote": "where the employer knew that its conduct was prohibited by the Act or showed reckless disregard for the requirements of the Act",
+     "url": "https://www.ecfr.gov/current/title-29/section-578.3"
+    }
+   ],
+   "unit": "cases",
+   "agency_text": [
+    {
+     "table": "WHD_enforcement",
+     "field": "flsa_repeat_violator",
+     "name": "FLSA Repeat Violator",
+     "description": "FLSA Repeat/Willful violator. R=Repeat; W=Willful; RW=Repeat and Willful.",
+     "codes": "R;Repeat|W;Willful|RW;Repeat and Willful|N/A;Not Applicable"
+    },
+    {
+     "table": "WHD_enforcement",
+     "field": "flsa_cmp_assd_amt",
+     "name": "FLSA CMP Assessed Amount",
+     "description": "CMP's assessed under FLSA (Fair Labor Standards Act)",
+     "codes": ""
+    },
+    {
+     "table": "WHD_enforcement",
+     "field": "cmp_assd",
+     "name": "Total CMP Assessments",
+     "description": "Total CMP (Civil Monetary Penalties) assessments",
+     "codes": ""
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "kind_id": "labor.F04",
+   "group": "marked",
+   "title": "Serious, repeat or willful safety citations after a fatality or catastrophe",
+   "why": "After a death or a catastrophe at work, safety inspectors can cite the employer for what they find. A citation counts here only once it is final, which means the employer did not contest it, or it was settled or upheld.",
+   "what": "Inspections the agency coded \"Fat/Cat\" that have at least one serious, repeat or willful citation with a final date.",
+   "when": "Inspection records opened from 2011 to December 2026. DOL uses type M from April 2011 on, so earlier deaths are not here.",
+   "cant_show": "Whether what was cited caused the death or injury. The code covers both deaths and catastrophes, and the file does not say which.",
+   "rule": "insp_type M; viol_type S, R or W; final_order_date present; not deleted",
+   "law": [
+    {
+     "cite": "29 CFR § 1903.14(e)",
+     "quote": "the issuance of a citation does not constitute a finding that a violation of the Act has occurred unless there is a failure to contest as provided for in the Act or, if contested, unless the citation is affirmed by the Review Commission",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.14"
+    }
+   ],
+   "unit": "inspections",
+   "agency_text": [
+    {
+     "table": "OSHA_inspection",
+     "field": "insp_type",
+     "name": "Inspection Type",
+     "description": "A=Accident. B=Complaint. C=Referral. D=Monitoring. E=Variance. F=FollowUp. G=Unprog Rel. H=Planned. I=Prog Related. J=Unprog Other. K=Prog Other. L=Other-L. M=Fat/Cat. N=Unprog Emph",
+     "codes": "A;Accident|B;Complaint|C;Referral|D;Monitoring|E;Variance|F;FollowUp|G;Unprog Rel|H;Planned|I;Prog Related|J;Unprog Other|K;Prog Other|L;Other-L|M;Fat/Cat"
+    },
+    {
+     "table": "OSHA_inspection",
+     "field": "insp_scope",
+     "name": "Inspection Scope",
+     "description": "A=Complete.B=Partial.C=Records.D=NoInspection",
+     "codes": "A;Complete|B;Partial|C;Records|D;NoInspection"
+    },
+    {
+     "table": "OSHA_violation",
+     "field": "viol_type",
+     "name": "Violation Type",
+     "description": "Violation Type",
+     "codes": "S;Serious|W;Willful|R;Repeat|O;Other|U;Unclassified"
+    },
+    {
+     "table": "OSHA_violation",
+     "field": "final_order_date",
+     "name": "Final Order Date",
+     "description": "Final Order Date",
+     "codes": ""
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "kind_id": "labor.F05",
+   "group": "open",
+   "title": "Safety penalties that came down",
+   "why": "Inspectors propose a penalty. The employer can contest it or meet with the agency about it, and the amount can change. In these cases the amount in the file now is lower than the first one.",
+   "what": "Inspections coded \"Fat/Cat\" where the penalties now add up to less than the ones first proposed.",
+   "when": "Inspection records opened from 2011 to December 2026. DOL uses type M from April 2011 on, so earlier deaths are not here.",
+   "cant_show": "Why it came down, or whether it was paid. The file also does not show what happened in court. A company showing $0 here may have been prosecuted.",
+   "rule": "per inspection, sum(current_penalty) < sum(initial_penalty), not deleted",
+   "law": [
+    {
+     "cite": "29 CFR § 1903.15(b)",
+     "quote": "giving due consideration to the appropriateness of the penalty with respect to the size of the business of the employer being charged, the gravity of the violation, the good faith of the employer, and the history of previous violations",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.15"
+    },
+    {
+     "cite": "29 CFR § 1903.17(a)",
+     "quote": "Any employer to whom a citation or notice of proposed penalty has been issued may, under section 10(a) of the Act, notify the Area Director in writing that he intends to contest such citation or proposed penalty before the Review Commission.",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.17"
+    },
+    {
+     "cite": "29 CFR § 1903.20",
+     "quote": "the Assistant Regional Director may hold an informal conference for the purpose of discussing any issues raised by an inspection, citation, notice of proposed penalty, or notice of intention to contest",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.20"
+    }
+   ],
+   "unit": "inspections",
+   "agency_text": [
+    {
+     "table": "OSHA_violation",
+     "field": "initial_penalty",
+     "name": "Initial Penalty",
+     "description": "Initial Penalty Amount",
+     "codes": ""
+    },
+    {
+     "table": "OSHA_violation",
+     "field": "current_penalty",
+     "name": "Current Penalty",
+     "description": "Current Penalty Amount",
+     "codes": ""
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "kind_id": "labor.F06",
+   "group": "gap",
+   "title": "Cited hazards where the file says the fix was \"Not Completed\"",
+   "why": "When an employer is cited for a hazard, it must tell the agency within 10 days of the deadline that the hazard is fixed. For these citations the agency's own code says \"Not Completed\", with the reason beside it, such as \"Employer out of business\".",
+   "what": "Final citations that carry one of the agency's four \"Not Completed\" codes.",
+   "when": "Inspection records opened from 2011 to December 2026. DOL uses type M from April 2011 on, so earlier deaths are not here.",
+   "cant_show": "Whether the hazard is still there. The business or the worksite may be gone. The Labor Department does not explain what \"AD\" means in \"AD discretion\".",
+   "rule": "abate_complete in 4, 5, 6, 7 (or the older letters E, W, S, A); final_order_date present; not deleted",
+   "law": [
+    {
+     "cite": "29 CFR § 1903.19(c)(1)",
+     "quote": "Within 10 calendar days after the abatement date, the employer must certify to OSHA (the Agency) that each cited violation has been abated, except as provided in paragraph (c)(2) of this section.",
+     "url": "https://www.ecfr.gov/current/title-29/section-1903.19"
+    }
+   ],
+   "unit": "citations",
+   "state_run_group": "open",
+   "state_run_note": "State-run programs follow their own rules. Nobody has read those yet for this work, so no rule is shown beside this count.",
+   "agency_text": [
+    {
+     "table": "OSHA_violation",
+     "field": "abate_complete",
+     "name": "Abate Complete",
+     "description": "Abatement Completion Code",
+     "codes": "Q/1;Quick Fix|X/2;Abatement Completed|I/3;Corrected During Inspection|E/4;Not Completed - Employer out of business|W/5;Not Completed - Worksite changed|S/6;Not Completed - Solicitor advised|A/7;Not completed - AD discretion"
+    },
+    {
+     "table": "OSHA_violation",
+     "field": "abate_date",
+     "name": "Abate Date",
+     "description": "Abatement Due Date",
+     "codes": ""
+    }
+   ]
+  }
+ ],
+ "state_plans": {
+  "source": "29 CFR part 1952 as of 2026-12-01",
+  "private_and_public": {
+   "SC": "South Carolina",
+   "OR": "Oregon",
+   "UT": "Utah",
+   "WA": "Washington",
+   "NC": "North Carolina",
+   "IA": "Iowa",
+   "CA": "California",
+   "MN": "Minnesota",
+   "MD": "Maryland",
+   "TN": "Tennessee",
+   "KY": "Kentucky",
+   "AK": "Alaska",
+   "MI": "Michigan",
+   "VT": "Vermont",
+   "NV": "Nevada",
+   "HI": "Hawaii",
+   "IN": "Indiana",
+   "WY": "Wyoming",
+   "AZ": "Arizona",
+   "NM": "New Mexico",
+   "VA": "Virginia",
+   "PR": "Puerto Rico"
+  },
+  "state_and_local_government_only": {
+   "CT": "Connecticut",
+   "NY": "New York",
+   "NJ": "New Jersey",
+   "VI": "Virgin Islands",
+   "IL": "Illinois",
+   "ME": "Maine",
+   "MA": "Massachusetts"
+  },
+  "how_a_record_is_sorted": "The third digit of reporting_id is 5 for a state-run office. DOL does not define this. It was read from the data: it appears almost only in states on this list (6 records fall outside it, and 8 old records print the state as UK)."
+ },
+ "counts": {
+  "nation": {
+   "F01": {
+    "cases": 161148,
+    "overtime_back_wages_agreed": 3045666435
+   },
+   "F02": {
+    "cases": 18111,
+    "minors": 68111,
+    "child_labor_penalties": 139455606,
+    "cases_no_child_labor_penalty_shown": 5545
+   },
+   "F03": {
+    "cases_marked_repeat_or_willful": 21818,
+    "no_penalty_shown": 8502,
+    "no_penalty_shown_with_flsa_back_wages": 7232
+   },
+   "F04": {
+    "all": {
+     "inspections_made": 25351,
+     "records_with_no_inspection": 3976,
+     "inspections_with_final_serious_repeat_or_willful": 12374,
+     "citations": 35812
+    },
+    "federal_run": {
+     "inspections_made": 14751,
+     "records_with_no_inspection": 1612,
+     "inspections_with_final_serious_repeat_or_willful": 8265,
+     "citations": 25092
+    },
+    "state_run": {
+     "inspections_made": 10600,
+     "records_with_no_inspection": 2364,
+     "inspections_with_final_serious_repeat_or_willful": 4109,
+     "citations": 10720
+    }
+   },
+   "F05": {
+    "all": {
+     "inspections_with_a_first_penalty": 15219,
+     "lowered": 8699,
+     "raised": 365,
+     "first_total": 392452802,
+     "current_total": 299094256
+    },
+    "federal_run": {
+     "inspections_with_a_first_penalty": 9451,
+     "lowered": 6240,
+     "raised": 251,
+     "first_total": 280472672,
+     "current_total": 211080276
+    },
+    "state_run": {
+     "inspections_with_a_first_penalty": 5768,
+     "lowered": 2459,
+     "raised": 114,
+     "first_total": 111980130,
+     "current_total": 88013980
+    }
+   },
+   "F06": {
+    "all": {
+     "citations": 4214,
+     "inspections": 1220,
+     "code_4_out_of_business": 1111,
+     "code_5_worksite_changed": 1816,
+     "code_6_solicitor_advised": 61,
+     "code_7_ad_discretion": 1226
+    },
+    "federal_run": {
+     "citations": 3316,
+     "inspections": 970,
+     "code_4_out_of_business": 813,
+     "code_5_worksite_changed": 1450,
+     "code_6_solicitor_advised": 59,
+     "code_7_ad_discretion": 994
+    },
+    "state_run": {
+     "citations": 898,
+     "inspections": 250,
+     "code_4_out_of_business": 298,
+     "code_5_worksite_changed": 366,
+     "code_6_solicitor_advised": 2,
+     "code_7_ad_discretion": 232
+    }
+   }
+  },
+  "places": {
+   "AK": {
+    "F01": {
+     "cases": 105,
+     "overtime_back_wages_agreed": 3268055
+    },
+    "F02": {
+     "cases": 56,
+     "minors": 325,
+     "child_labor_penalties": 426701,
+     "cases_no_child_labor_penalty_shown": 10
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 6,
+     "no_penalty_shown": 1,
+     "no_penalty_shown_with_flsa_back_wages": 1
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 104,
+      "records_with_no_inspection": 8,
+      "inspections_with_final_serious_repeat_or_willful": 49,
+      "citations": 165
+     },
+     "federal_run": {
+      "inspections_made": 22,
+      "records_with_no_inspection": 1,
+      "inspections_with_final_serious_repeat_or_willful": 13,
+      "citations": 49
+     },
+     "state_run": {
+      "inspections_made": 82,
+      "records_with_no_inspection": 7,
+      "inspections_with_final_serious_repeat_or_willful": 36,
+      "citations": 116
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 60,
+      "lowered": 37,
+      "raised": 0,
+      "first_total": 2348805,
+      "current_total": 1330689
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 12,
+      "lowered": 7,
+      "raised": 0,
+      "first_total": 443074,
+      "current_total": 402934
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 48,
+      "lowered": 30,
+      "raised": 0,
+      "first_total": 1905731,
+      "current_total": 927755
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 28,
+      "inspections": 8,
+      "code_4_out_of_business": 12,
+      "code_5_worksite_changed": 9,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 6
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 28,
+      "inspections": 8,
+      "code_4_out_of_business": 12,
+      "code_5_worksite_changed": 9,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 6
+     }
+    }
+   },
+   "AL": {
+    "F01": {
+     "cases": 2957,
+     "overtime_back_wages_agreed": 36090214
+    },
+    "F02": {
+     "cases": 469,
+     "minors": 1868,
+     "child_labor_penalties": 4340880,
+     "cases_no_child_labor_penalty_shown": 101
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 511,
+     "no_penalty_shown": 165,
+     "no_penalty_shown_with_flsa_back_wages": 123
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 401,
+      "records_with_no_inspection": 51,
+      "inspections_with_final_serious_repeat_or_willful": 251,
+      "citations": 769
+     },
+     "federal_run": {
+      "inspections_made": 401,
+      "records_with_no_inspection": 51,
+      "inspections_with_final_serious_repeat_or_willful": 251,
+      "citations": 769
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 274,
+      "lowered": 194,
+      "raised": 5,
+      "first_total": 13411160,
+      "current_total": 11147419
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 274,
+      "lowered": 194,
+      "raised": 5,
+      "first_total": 13411160,
+      "current_total": 11147419
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 72,
+      "inspections": 18,
+      "code_4_out_of_business": 12,
+      "code_5_worksite_changed": 12,
+      "code_6_solicitor_advised": 31,
+      "code_7_ad_discretion": 17
+     },
+     "federal_run": {
+      "citations": 72,
+      "inspections": 18,
+      "code_4_out_of_business": 12,
+      "code_5_worksite_changed": 12,
+      "code_6_solicitor_advised": 31,
+      "code_7_ad_discretion": 17
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "AR": {
+    "F01": {
+     "cases": 2458,
+     "overtime_back_wages_agreed": 65396212
+    },
+    "F02": {
+     "cases": 202,
+     "minors": 447,
+     "child_labor_penalties": 974830,
+     "cases_no_child_labor_penalty_shown": 78
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 245,
+     "no_penalty_shown": 122,
+     "no_penalty_shown_with_flsa_back_wages": 98
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 287,
+      "records_with_no_inspection": 26,
+      "inspections_with_final_serious_repeat_or_willful": 159,
+      "citations": 419
+     },
+     "federal_run": {
+      "inspections_made": 287,
+      "records_with_no_inspection": 26,
+      "inspections_with_final_serious_repeat_or_willful": 159,
+      "citations": 419
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 187,
+      "lowered": 119,
+      "raised": 3,
+      "first_total": 5167391,
+      "current_total": 3426057
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 187,
+      "lowered": 119,
+      "raised": 3,
+      "first_total": 5167391,
+      "current_total": 3426057
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 37,
+      "inspections": 19,
+      "code_4_out_of_business": 6,
+      "code_5_worksite_changed": 15,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 16
+     },
+     "federal_run": {
+      "citations": 37,
+      "inspections": 19,
+      "code_4_out_of_business": 6,
+      "code_5_worksite_changed": 15,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 16
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "AS": {
+    "F01": {
+     "cases": 99,
+     "overtime_back_wages_agreed": 3308449
+    },
+    "F02": {
+     "cases": 5,
+     "minors": 21,
+     "child_labor_penalties": 21605,
+     "cases_no_child_labor_penalty_shown": 2
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 13,
+     "no_penalty_shown": 3,
+     "no_penalty_shown_with_flsa_back_wages": 3
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 9,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 6,
+      "citations": 37
+     },
+     "federal_run": {
+      "inspections_made": 9,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 6,
+      "citations": 37
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 7,
+      "lowered": 4,
+      "raised": 0,
+      "first_total": 251619,
+      "current_total": 230531
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 7,
+      "lowered": 4,
+      "raised": 0,
+      "first_total": 251619,
+      "current_total": 230531
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "AZ": {
+    "F01": {
+     "cases": 2638,
+     "overtime_back_wages_agreed": 72382831
+    },
+    "F02": {
+     "cases": 181,
+     "minors": 1224,
+     "child_labor_penalties": 2118513,
+     "cases_no_child_labor_penalty_shown": 50
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 596,
+     "no_penalty_shown": 161,
+     "no_penalty_shown_with_flsa_back_wages": 112
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 285,
+      "records_with_no_inspection": 13,
+      "inspections_with_final_serious_repeat_or_willful": 104,
+      "citations": 258
+     },
+     "federal_run": {
+      "inspections_made": 35,
+      "records_with_no_inspection": 1,
+      "inspections_with_final_serious_repeat_or_willful": 24,
+      "citations": 56
+     },
+     "state_run": {
+      "inspections_made": 250,
+      "records_with_no_inspection": 12,
+      "inspections_with_final_serious_repeat_or_willful": 80,
+      "citations": 202
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 123,
+      "lowered": 32,
+      "raised": 1,
+      "first_total": 1377420,
+      "current_total": 1198368
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 10,
+      "lowered": 4,
+      "raised": 1,
+      "first_total": 182407,
+      "current_total": 175198
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 113,
+      "lowered": 28,
+      "raised": 0,
+      "first_total": 1195013,
+      "current_total": 1023170
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 11,
+      "inspections": 5,
+      "code_4_out_of_business": 2,
+      "code_5_worksite_changed": 1,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 8
+     },
+     "federal_run": {
+      "citations": 2,
+      "inspections": 2,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 1,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 1
+     },
+     "state_run": {
+      "citations": 9,
+      "inspections": 3,
+      "code_4_out_of_business": 2,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 7
+     }
+    }
+   },
+   "CA": {
+    "F01": {
+     "cases": 10779,
+     "overtime_back_wages_agreed": 293214494
+    },
+    "F02": {
+     "cases": 943,
+     "minors": 2857,
+     "child_labor_penalties": 5535875,
+     "cases_no_child_labor_penalty_shown": 282
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 2104,
+     "no_penalty_shown": 553,
+     "no_penalty_shown_with_flsa_back_wages": 444
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 3418,
+      "records_with_no_inspection": 267,
+      "inspections_with_final_serious_repeat_or_willful": 912,
+      "citations": 1759
+     },
+     "federal_run": {
+      "inspections_made": 63,
+      "records_with_no_inspection": 5,
+      "inspections_with_final_serious_repeat_or_willful": 36,
+      "citations": 98
+     },
+     "state_run": {
+      "inspections_made": 3355,
+      "records_with_no_inspection": 262,
+      "inspections_with_final_serious_repeat_or_willful": 876,
+      "citations": 1661
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 2059,
+      "lowered": 960,
+      "raised": 13,
+      "first_total": 43954355,
+      "current_total": 33790836
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 22,
+      "lowered": 11,
+      "raised": 2,
+      "first_total": 477398,
+      "current_total": 367060
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 2037,
+      "lowered": 949,
+      "raised": 11,
+      "first_total": 43476957,
+      "current_total": 33423776
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 150,
+      "inspections": 44,
+      "code_4_out_of_business": 116,
+      "code_5_worksite_changed": 1,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 33
+     },
+     "federal_run": {
+      "citations": 1,
+      "inspections": 1,
+      "code_4_out_of_business": 1,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 149,
+      "inspections": 43,
+      "code_4_out_of_business": 115,
+      "code_5_worksite_changed": 1,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 33
+     }
+    }
+   },
+   "CO": {
+    "F01": {
+     "cases": 2988,
+     "overtime_back_wages_agreed": 42600935
+    },
+    "F02": {
+     "cases": 349,
+     "minors": 1119,
+     "child_labor_penalties": 2464463,
+     "cases_no_child_labor_penalty_shown": 112
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 343,
+     "no_penalty_shown": 158,
+     "no_penalty_shown_with_flsa_back_wages": 130
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 370,
+      "records_with_no_inspection": 57,
+      "inspections_with_final_serious_repeat_or_willful": 191,
+      "citations": 584
+     },
+     "federal_run": {
+      "inspections_made": 370,
+      "records_with_no_inspection": 57,
+      "inspections_with_final_serious_repeat_or_willful": 191,
+      "citations": 584
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 213,
+      "lowered": 100,
+      "raised": 14,
+      "first_total": 5464034,
+      "current_total": 4227055
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 213,
+      "lowered": 100,
+      "raised": 14,
+      "first_total": 5464034,
+      "current_total": 4227055
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 60,
+      "inspections": 21,
+      "code_4_out_of_business": 15,
+      "code_5_worksite_changed": 28,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 17
+     },
+     "federal_run": {
+      "citations": 60,
+      "inspections": 21,
+      "code_4_out_of_business": 15,
+      "code_5_worksite_changed": 28,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 17
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "CT": {
+    "F01": {
+     "cases": 1649,
+     "overtime_back_wages_agreed": 27960520
+    },
+    "F02": {
+     "cases": 109,
+     "minors": 269,
+     "child_labor_penalties": 643179,
+     "cases_no_child_labor_penalty_shown": 22
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 188,
+     "no_penalty_shown": 59,
+     "no_penalty_shown_with_flsa_back_wages": 48
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 203,
+      "records_with_no_inspection": 50,
+      "inspections_with_final_serious_repeat_or_willful": 112,
+      "citations": 434
+     },
+     "federal_run": {
+      "inspections_made": 176,
+      "records_with_no_inspection": 50,
+      "inspections_with_final_serious_repeat_or_willful": 107,
+      "citations": 424
+     },
+     "state_run": {
+      "inspections_made": 27,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 5,
+      "citations": 10
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 127,
+      "lowered": 80,
+      "raised": 2,
+      "first_total": 3932588,
+      "current_total": 2250122
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 121,
+      "lowered": 77,
+      "raised": 2,
+      "first_total": 3909746,
+      "current_total": 2233171
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 6,
+      "lowered": 3,
+      "raised": 0,
+      "first_total": 22842,
+      "current_total": 16951
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 78,
+      "inspections": 18,
+      "code_4_out_of_business": 22,
+      "code_5_worksite_changed": 16,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 40
+     },
+     "federal_run": {
+      "citations": 78,
+      "inspections": 18,
+      "code_4_out_of_business": 22,
+      "code_5_worksite_changed": 16,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 40
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "DC": {
+    "F01": {
+     "cases": 124,
+     "overtime_back_wages_agreed": 3956943
+    },
+    "F02": {
+     "cases": 1,
+     "minors": 1,
+     "child_labor_penalties": 0,
+     "cases_no_child_labor_penalty_shown": 1
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 6,
+     "no_penalty_shown": 3,
+     "no_penalty_shown_with_flsa_back_wages": 3
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 53,
+      "records_with_no_inspection": 3,
+      "inspections_with_final_serious_repeat_or_willful": 26,
+      "citations": 52
+     },
+     "federal_run": {
+      "inspections_made": 53,
+      "records_with_no_inspection": 3,
+      "inspections_with_final_serious_repeat_or_willful": 26,
+      "citations": 52
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 36,
+      "lowered": 19,
+      "raised": 1,
+      "first_total": 606426,
+      "current_total": 473357
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 36,
+      "lowered": 19,
+      "raised": 1,
+      "first_total": 606426,
+      "current_total": 473357
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 7,
+      "inspections": 4,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 7
+     },
+     "federal_run": {
+      "citations": 7,
+      "inspections": 4,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 7
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "DE": {
+    "F01": {
+     "cases": 233,
+     "overtime_back_wages_agreed": 5687994
+    },
+    "F02": {
+     "cases": 32,
+     "minors": 85,
+     "child_labor_penalties": 279771,
+     "cases_no_child_labor_penalty_shown": 9
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 17,
+     "no_penalty_shown": 7,
+     "no_penalty_shown_with_flsa_back_wages": 7
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 68,
+      "records_with_no_inspection": 6,
+      "inspections_with_final_serious_repeat_or_willful": 36,
+      "citations": 83
+     },
+     "federal_run": {
+      "inspections_made": 68,
+      "records_with_no_inspection": 6,
+      "inspections_with_final_serious_repeat_or_willful": 36,
+      "citations": 83
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 41,
+      "lowered": 26,
+      "raised": 3,
+      "first_total": 1220853,
+      "current_total": 979151
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 41,
+      "lowered": 26,
+      "raised": 3,
+      "first_total": 1220853,
+      "current_total": 979151
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 13,
+      "inspections": 6,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 12,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 1
+     },
+     "federal_run": {
+      "citations": 13,
+      "inspections": 6,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 12,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 1
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "FL": {
+    "F01": {
+     "cases": 13018,
+     "overtime_back_wages_agreed": 185954339
+    },
+    "F02": {
+     "cases": 881,
+     "minors": 2380,
+     "child_labor_penalties": 5039707,
+     "cases_no_child_labor_penalty_shown": 293
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 1300,
+     "no_penalty_shown": 582,
+     "no_penalty_shown_with_flsa_back_wages": 495
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 1473,
+      "records_with_no_inspection": 175,
+      "inspections_with_final_serious_repeat_or_willful": 877,
+      "citations": 2399
+     },
+     "federal_run": {
+      "inspections_made": 1472,
+      "records_with_no_inspection": 175,
+      "inspections_with_final_serious_repeat_or_willful": 877,
+      "citations": 2399
+     },
+     "state_run": {
+      "inspections_made": 1,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 964,
+      "lowered": 595,
+      "raised": 14,
+      "first_total": 25346716,
+      "current_total": 19669455
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 964,
+      "lowered": 595,
+      "raised": 14,
+      "first_total": 25346716,
+      "current_total": 19669455
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 307,
+      "inspections": 97,
+      "code_4_out_of_business": 93,
+      "code_5_worksite_changed": 90,
+      "code_6_solicitor_advised": 2,
+      "code_7_ad_discretion": 122
+     },
+     "federal_run": {
+      "citations": 307,
+      "inspections": 97,
+      "code_4_out_of_business": 93,
+      "code_5_worksite_changed": 90,
+      "code_6_solicitor_advised": 2,
+      "code_7_ad_discretion": 122
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "GA": {
+    "F01": {
+     "cases": 4868,
+     "overtime_back_wages_agreed": 66259671
+    },
+    "F02": {
+     "cases": 484,
+     "minors": 2123,
+     "child_labor_penalties": 6518256,
+     "cases_no_child_labor_penalty_shown": 161
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 601,
+     "no_penalty_shown": 293,
+     "no_penalty_shown_with_flsa_back_wages": 251
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 687,
+      "records_with_no_inspection": 47,
+      "inspections_with_final_serious_repeat_or_willful": 446,
+      "citations": 1268
+     },
+     "federal_run": {
+      "inspections_made": 687,
+      "records_with_no_inspection": 46,
+      "inspections_with_final_serious_repeat_or_willful": 446,
+      "citations": 1268
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 1,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 487,
+      "lowered": 300,
+      "raised": 0,
+      "first_total": 13637029,
+      "current_total": 10075614
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 487,
+      "lowered": 300,
+      "raised": 0,
+      "first_total": 13637029,
+      "current_total": 10075614
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 139,
+      "inspections": 46,
+      "code_4_out_of_business": 46,
+      "code_5_worksite_changed": 54,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 38
+     },
+     "federal_run": {
+      "citations": 139,
+      "inspections": 46,
+      "code_4_out_of_business": 46,
+      "code_5_worksite_changed": 54,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 38
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "GU": {
+    "F01": {
+     "cases": 329,
+     "overtime_back_wages_agreed": 15137890
+    },
+    "F02": {
+     "cases": 9,
+     "minors": 18,
+     "child_labor_penalties": 96580,
+     "cases_no_child_labor_penalty_shown": 1
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 88,
+     "no_penalty_shown": 19,
+     "no_penalty_shown_with_flsa_back_wages": 17
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 16,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 12,
+      "citations": 38
+     },
+     "federal_run": {
+      "inspections_made": 16,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 12,
+      "citations": 38
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 13,
+      "lowered": 9,
+      "raised": 0,
+      "first_total": 523576,
+      "current_total": 356716
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 13,
+      "lowered": 9,
+      "raised": 0,
+      "first_total": 523576,
+      "current_total": 356716
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "HI": {
+    "F01": {
+     "cases": 1057,
+     "overtime_back_wages_agreed": 19340409
+    },
+    "F02": {
+     "cases": 123,
+     "minors": 410,
+     "child_labor_penalties": 618979,
+     "cases_no_child_labor_penalty_shown": 15
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 251,
+     "no_penalty_shown": 46,
+     "no_penalty_shown_with_flsa_back_wages": 35
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 75,
+      "records_with_no_inspection": 10,
+      "inspections_with_final_serious_repeat_or_willful": 59,
+      "citations": 242
+     },
+     "federal_run": {
+      "inspections_made": 13,
+      "records_with_no_inspection": 5,
+      "inspections_with_final_serious_repeat_or_willful": 10,
+      "citations": 31
+     },
+     "state_run": {
+      "inspections_made": 62,
+      "records_with_no_inspection": 5,
+      "inspections_with_final_serious_repeat_or_willful": 49,
+      "citations": 211
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 60,
+      "lowered": 30,
+      "raised": 0,
+      "first_total": 1751619,
+      "current_total": 1488109
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 10,
+      "lowered": 4,
+      "raised": 0,
+      "first_total": 186728,
+      "current_total": 163821
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 50,
+      "lowered": 26,
+      "raised": 0,
+      "first_total": 1564891,
+      "current_total": 1324288
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 3,
+      "inspections": 2,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 1,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 2
+     },
+     "federal_run": {
+      "citations": 1,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 1,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 2,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 2
+     }
+    }
+   },
+   "IA": {
+    "F01": {
+     "cases": 1879,
+     "overtime_back_wages_agreed": 19018230
+    },
+    "F02": {
+     "cases": 544,
+     "minors": 2001,
+     "child_labor_penalties": 4023523,
+     "cases_no_child_labor_penalty_shown": 183
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 168,
+     "no_penalty_shown": 94,
+     "no_penalty_shown_with_flsa_back_wages": 92
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 269,
+      "records_with_no_inspection": 25,
+      "inspections_with_final_serious_repeat_or_willful": 154,
+      "citations": 508
+     },
+     "federal_run": {
+      "inspections_made": 3,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 1,
+      "citations": 6
+     },
+     "state_run": {
+      "inspections_made": 266,
+      "records_with_no_inspection": 23,
+      "inspections_with_final_serious_repeat_or_willful": 153,
+      "citations": 502
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 190,
+      "lowered": 82,
+      "raised": 16,
+      "first_total": 2932922,
+      "current_total": 2453906
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 1,
+      "lowered": 1,
+      "raised": 0,
+      "first_total": 14700,
+      "current_total": 10500
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 189,
+      "lowered": 81,
+      "raised": 16,
+      "first_total": 2918222,
+      "current_total": 2443406
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 46,
+      "inspections": 10,
+      "code_4_out_of_business": 1,
+      "code_5_worksite_changed": 40,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 5
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 46,
+      "inspections": 10,
+      "code_4_out_of_business": 1,
+      "code_5_worksite_changed": 40,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 5
+     }
+    }
+   },
+   "ID": {
+    "F01": {
+     "cases": 1028,
+     "overtime_back_wages_agreed": 11715907
+    },
+    "F02": {
+     "cases": 250,
+     "minors": 1376,
+     "child_labor_penalties": 3503680,
+     "cases_no_child_labor_penalty_shown": 36
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 219,
+     "no_penalty_shown": 57,
+     "no_penalty_shown_with_flsa_back_wages": 55
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 170,
+      "records_with_no_inspection": 11,
+      "inspections_with_final_serious_repeat_or_willful": 109,
+      "citations": 276
+     },
+     "federal_run": {
+      "inspections_made": 170,
+      "records_with_no_inspection": 11,
+      "inspections_with_final_serious_repeat_or_willful": 109,
+      "citations": 276
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 114,
+      "lowered": 64,
+      "raised": 5,
+      "first_total": 1787799,
+      "current_total": 1495445
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 114,
+      "lowered": 64,
+      "raised": 5,
+      "first_total": 1787799,
+      "current_total": 1495445
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 42,
+      "inspections": 16,
+      "code_4_out_of_business": 16,
+      "code_5_worksite_changed": 9,
+      "code_6_solicitor_advised": 13,
+      "code_7_ad_discretion": 4
+     },
+     "federal_run": {
+      "citations": 42,
+      "inspections": 16,
+      "code_4_out_of_business": 16,
+      "code_5_worksite_changed": 9,
+      "code_6_solicitor_advised": 13,
+      "code_7_ad_discretion": 4
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "IL": {
+    "F01": {
+     "cases": 4817,
+     "overtime_back_wages_agreed": 93877743
+    },
+    "F02": {
+     "cases": 409,
+     "minors": 938,
+     "child_labor_penalties": 2574234,
+     "cases_no_child_labor_penalty_shown": 114
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 520,
+     "no_penalty_shown": 201,
+     "no_penalty_shown_with_flsa_back_wages": 179
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 1123,
+      "records_with_no_inspection": 85,
+      "inspections_with_final_serious_repeat_or_willful": 555,
+      "citations": 1663
+     },
+     "federal_run": {
+      "inspections_made": 852,
+      "records_with_no_inspection": 83,
+      "inspections_with_final_serious_repeat_or_willful": 421,
+      "citations": 1368
+     },
+     "state_run": {
+      "inspections_made": 271,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 134,
+      "citations": 295
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 497,
+      "lowered": 316,
+      "raised": 14,
+      "first_total": 17191091,
+      "current_total": 13853868
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 477,
+      "lowered": 311,
+      "raised": 14,
+      "first_total": 16994191,
+      "current_total": 13685528
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 20,
+      "lowered": 5,
+      "raised": 0,
+      "first_total": 196900,
+      "current_total": 168340
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 208,
+      "inspections": 56,
+      "code_4_out_of_business": 27,
+      "code_5_worksite_changed": 74,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 107
+     },
+     "federal_run": {
+      "citations": 207,
+      "inspections": 55,
+      "code_4_out_of_business": 27,
+      "code_5_worksite_changed": 74,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 106
+     },
+     "state_run": {
+      "citations": 1,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 1
+     }
+    }
+   },
+   "IN": {
+    "F01": {
+     "cases": 2107,
+     "overtime_back_wages_agreed": 35201575
+    },
+    "F02": {
+     "cases": 245,
+     "minors": 1173,
+     "child_labor_penalties": 3395819,
+     "cases_no_child_labor_penalty_shown": 87
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 212,
+     "no_penalty_shown": 104,
+     "no_penalty_shown_with_flsa_back_wages": 89
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 473,
+      "records_with_no_inspection": 97,
+      "inspections_with_final_serious_repeat_or_willful": 182,
+      "citations": 491
+     },
+     "federal_run": {
+      "inspections_made": 8,
+      "records_with_no_inspection": 1,
+      "inspections_with_final_serious_repeat_or_willful": 5,
+      "citations": 17
+     },
+     "state_run": {
+      "inspections_made": 465,
+      "records_with_no_inspection": 96,
+      "inspections_with_final_serious_repeat_or_willful": 177,
+      "citations": 474
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 241,
+      "lowered": 122,
+      "raised": 17,
+      "first_total": 4127647,
+      "current_total": 2303081
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 5,
+      "lowered": 3,
+      "raised": 0,
+      "first_total": 146619,
+      "current_total": 125420
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 236,
+      "lowered": 119,
+      "raised": 17,
+      "first_total": 3981028,
+      "current_total": 2177661
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 42,
+      "inspections": 13,
+      "code_4_out_of_business": 7,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 35
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 42,
+      "inspections": 13,
+      "code_4_out_of_business": 7,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 35
+     }
+    }
+   },
+   "KS": {
+    "F01": {
+     "cases": 2145,
+     "overtime_back_wages_agreed": 26571851
+    },
+    "F02": {
+     "cases": 501,
+     "minors": 2274,
+     "child_labor_penalties": 5328009,
+     "cases_no_child_labor_penalty_shown": 106
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 330,
+     "no_penalty_shown": 131,
+     "no_penalty_shown_with_flsa_back_wages": 120
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 246,
+      "records_with_no_inspection": 36,
+      "inspections_with_final_serious_repeat_or_willful": 137,
+      "citations": 450
+     },
+     "federal_run": {
+      "inspections_made": 246,
+      "records_with_no_inspection": 36,
+      "inspections_with_final_serious_repeat_or_willful": 137,
+      "citations": 450
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 169,
+      "lowered": 118,
+      "raised": 2,
+      "first_total": 4665960,
+      "current_total": 3420363
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 169,
+      "lowered": 118,
+      "raised": 2,
+      "first_total": 4665960,
+      "current_total": 3420363
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 76,
+      "inspections": 10,
+      "code_4_out_of_business": 36,
+      "code_5_worksite_changed": 19,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 21
+     },
+     "federal_run": {
+      "citations": 76,
+      "inspections": 10,
+      "code_4_out_of_business": 36,
+      "code_5_worksite_changed": 19,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 21
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "KY": {
+    "F01": {
+     "cases": 1699,
+     "overtime_back_wages_agreed": 21781061
+    },
+    "F02": {
+     "cases": 223,
+     "minors": 1941,
+     "child_labor_penalties": 3683496,
+     "cases_no_child_labor_penalty_shown": 69
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 218,
+     "no_penalty_shown": 120,
+     "no_penalty_shown_with_flsa_back_wages": 110
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 439,
+      "records_with_no_inspection": 32,
+      "inspections_with_final_serious_repeat_or_willful": 187,
+      "citations": 632
+     },
+     "federal_run": {
+      "inspections_made": 8,
+      "records_with_no_inspection": 3,
+      "inspections_with_final_serious_repeat_or_willful": 6,
+      "citations": 29
+     },
+     "state_run": {
+      "inspections_made": 431,
+      "records_with_no_inspection": 29,
+      "inspections_with_final_serious_repeat_or_willful": 181,
+      "citations": 603
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 295,
+      "lowered": 149,
+      "raised": 2,
+      "first_total": 5835813,
+      "current_total": 4546151
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 4,
+      "lowered": 3,
+      "raised": 0,
+      "first_total": 184413,
+      "current_total": 133241
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 291,
+      "lowered": 146,
+      "raised": 2,
+      "first_total": 5651400,
+      "current_total": 4412910
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 87,
+      "inspections": 21,
+      "code_4_out_of_business": 44,
+      "code_5_worksite_changed": 28,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 14
+     },
+     "federal_run": {
+      "citations": 12,
+      "inspections": 2,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 12
+     },
+     "state_run": {
+      "citations": 75,
+      "inspections": 19,
+      "code_4_out_of_business": 44,
+      "code_5_worksite_changed": 28,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 2
+     }
+    }
+   },
+   "LA": {
+    "F01": {
+     "cases": 2690,
+     "overtime_back_wages_agreed": 55825874
+    },
+    "F02": {
+     "cases": 139,
+     "minors": 758,
+     "child_labor_penalties": 783213,
+     "cases_no_child_labor_penalty_shown": 65
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 271,
+     "no_penalty_shown": 126,
+     "no_penalty_shown_with_flsa_back_wages": 107
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 474,
+      "records_with_no_inspection": 21,
+      "inspections_with_final_serious_repeat_or_willful": 221,
+      "citations": 449
+     },
+     "federal_run": {
+      "inspections_made": 474,
+      "records_with_no_inspection": 21,
+      "inspections_with_final_serious_repeat_or_willful": 221,
+      "citations": 449
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 288,
+      "lowered": 162,
+      "raised": 2,
+      "first_total": 5398701,
+      "current_total": 3889252
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 288,
+      "lowered": 162,
+      "raised": 2,
+      "first_total": 5398701,
+      "current_total": 3889252
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 81,
+      "inspections": 31,
+      "code_4_out_of_business": 17,
+      "code_5_worksite_changed": 32,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 32
+     },
+     "federal_run": {
+      "citations": 81,
+      "inspections": 31,
+      "code_4_out_of_business": 17,
+      "code_5_worksite_changed": 32,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 32
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "MA": {
+    "F01": {
+     "cases": 2851,
+     "overtime_back_wages_agreed": 69008154
+    },
+    "F02": {
+     "cases": 309,
+     "minors": 993,
+     "child_labor_penalties": 2133791,
+     "cases_no_child_labor_penalty_shown": 79
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 305,
+     "no_penalty_shown": 65,
+     "no_penalty_shown_with_flsa_back_wages": 56
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 343,
+      "records_with_no_inspection": 67,
+      "inspections_with_final_serious_repeat_or_willful": 191,
+      "citations": 764
+     },
+     "federal_run": {
+      "inspections_made": 332,
+      "records_with_no_inspection": 65,
+      "inspections_with_final_serious_repeat_or_willful": 189,
+      "citations": 759
+     },
+     "state_run": {
+      "inspections_made": 11,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 2,
+      "citations": 5
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 208,
+      "lowered": 149,
+      "raised": 9,
+      "first_total": 15235346,
+      "current_total": 12375716
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 208,
+      "lowered": 149,
+      "raised": 9,
+      "first_total": 15235346,
+      "current_total": 12375716
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 202,
+      "inspections": 26,
+      "code_4_out_of_business": 42,
+      "code_5_worksite_changed": 75,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 85
+     },
+     "federal_run": {
+      "citations": 202,
+      "inspections": 26,
+      "code_4_out_of_business": 42,
+      "code_5_worksite_changed": 75,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 85
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "MD": {
+    "F01": {
+     "cases": 1214,
+     "overtime_back_wages_agreed": 52763267
+    },
+    "F02": {
+     "cases": 175,
+     "minors": 1578,
+     "child_labor_penalties": 1555263,
+     "cases_no_child_labor_penalty_shown": 42
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 74,
+     "no_penalty_shown": 31,
+     "no_penalty_shown_with_flsa_back_wages": 25
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 340,
+      "records_with_no_inspection": 19,
+      "inspections_with_final_serious_repeat_or_willful": 179,
+      "citations": 631
+     },
+     "federal_run": {
+      "inspections_made": 24,
+      "records_with_no_inspection": 1,
+      "inspections_with_final_serious_repeat_or_willful": 11,
+      "citations": 36
+     },
+     "state_run": {
+      "inspections_made": 316,
+      "records_with_no_inspection": 18,
+      "inspections_with_final_serious_repeat_or_willful": 168,
+      "citations": 595
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 176,
+      "lowered": 110,
+      "raised": 5,
+      "first_total": 1437349,
+      "current_total": 1158735
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 10,
+      "lowered": 5,
+      "raised": 2,
+      "first_total": 152413,
+      "current_total": 165091
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 166,
+      "lowered": 105,
+      "raised": 3,
+      "first_total": 1284936,
+      "current_total": 993644
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 177,
+      "inspections": 34,
+      "code_4_out_of_business": 22,
+      "code_5_worksite_changed": 117,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 38
+     },
+     "federal_run": {
+      "citations": 23,
+      "inspections": 6,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 23
+     },
+     "state_run": {
+      "citations": 154,
+      "inspections": 28,
+      "code_4_out_of_business": 22,
+      "code_5_worksite_changed": 117,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 15
+     }
+    }
+   },
+   "ME": {
+    "F01": {
+     "cases": 694,
+     "overtime_back_wages_agreed": 5608249
+    },
+    "F02": {
+     "cases": 150,
+     "minors": 424,
+     "child_labor_penalties": 565714,
+     "cases_no_child_labor_penalty_shown": 42
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 77,
+     "no_penalty_shown": 23,
+     "no_penalty_shown_with_flsa_back_wages": 20
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 135,
+      "records_with_no_inspection": 23,
+      "inspections_with_final_serious_repeat_or_willful": 76,
+      "citations": 214
+     },
+     "federal_run": {
+      "inspections_made": 98,
+      "records_with_no_inspection": 21,
+      "inspections_with_final_serious_repeat_or_willful": 51,
+      "citations": 127
+     },
+     "state_run": {
+      "inspections_made": 37,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 25,
+      "citations": 87
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 82,
+      "lowered": 59,
+      "raised": 0,
+      "first_total": 2917353,
+      "current_total": 2294123
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 63,
+      "lowered": 45,
+      "raised": 0,
+      "first_total": 2841353,
+      "current_total": 2255853
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 19,
+      "lowered": 14,
+      "raised": 0,
+      "first_total": 76000,
+      "current_total": 38270
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 21,
+      "inspections": 4,
+      "code_4_out_of_business": 1,
+      "code_5_worksite_changed": 20,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 21,
+      "inspections": 4,
+      "code_4_out_of_business": 1,
+      "code_5_worksite_changed": 20,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "MI": {
+    "F01": {
+     "cases": 4719,
+     "overtime_back_wages_agreed": 60240711
+    },
+    "F02": {
+     "cases": 697,
+     "minors": 2780,
+     "child_labor_penalties": 5756546,
+     "cases_no_child_labor_penalty_shown": 240
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 429,
+     "no_penalty_shown": 172,
+     "no_penalty_shown_with_flsa_back_wages": 159
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 790,
+      "records_with_no_inspection": 28,
+      "inspections_with_final_serious_repeat_or_willful": 296,
+      "citations": 702
+     },
+     "federal_run": {
+      "inspections_made": 10,
+      "records_with_no_inspection": 1,
+      "inspections_with_final_serious_repeat_or_willful": 4,
+      "citations": 20
+     },
+     "state_run": {
+      "inspections_made": 780,
+      "records_with_no_inspection": 27,
+      "inspections_with_final_serious_repeat_or_willful": 292,
+      "citations": 682
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 362,
+      "lowered": 178,
+      "raised": 5,
+      "first_total": 6816111,
+      "current_total": 5117379
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 5,
+      "lowered": 4,
+      "raised": 0,
+      "first_total": 288971,
+      "current_total": 155604
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 357,
+      "lowered": 174,
+      "raised": 5,
+      "first_total": 6527140,
+      "current_total": 4961775
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 47,
+      "inspections": 12,
+      "code_4_out_of_business": 3,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 44
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 47,
+      "inspections": 12,
+      "code_4_out_of_business": 3,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 44
+     }
+    }
+   },
+   "MN": {
+    "F01": {
+     "cases": 1475,
+     "overtime_back_wages_agreed": 33089590
+    },
+    "F02": {
+     "cases": 246,
+     "minors": 957,
+     "child_labor_penalties": 1928119,
+     "cases_no_child_labor_penalty_shown": 70
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 106,
+     "no_penalty_shown": 36,
+     "no_penalty_shown_with_flsa_back_wages": 34
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 325,
+      "records_with_no_inspection": 58,
+      "inspections_with_final_serious_repeat_or_willful": 163,
+      "citations": 388
+     },
+     "federal_run": {
+      "inspections_made": 7,
+      "records_with_no_inspection": 4,
+      "inspections_with_final_serious_repeat_or_willful": 4,
+      "citations": 6
+     },
+     "state_run": {
+      "inspections_made": 318,
+      "records_with_no_inspection": 54,
+      "inspections_with_final_serious_repeat_or_willful": 159,
+      "citations": 382
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 198,
+      "lowered": 81,
+      "raised": 2,
+      "first_total": 9509853,
+      "current_total": 7884373
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 3,
+      "lowered": 2,
+      "raised": 0,
+      "first_total": 24448,
+      "current_total": 18030
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 195,
+      "lowered": 79,
+      "raised": 2,
+      "first_total": 9485405,
+      "current_total": 7866343
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 45,
+      "inspections": 16,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 45
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 45,
+      "inspections": 16,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 45
+     }
+    }
+   },
+   "MO": {
+    "F01": {
+     "cases": 3770,
+     "overtime_back_wages_agreed": 43335351
+    },
+    "F02": {
+     "cases": 475,
+     "minors": 1285,
+     "child_labor_penalties": 3386364,
+     "cases_no_child_labor_penalty_shown": 118
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 452,
+     "no_penalty_shown": 209,
+     "no_penalty_shown_with_flsa_back_wages": 181
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 384,
+      "records_with_no_inspection": 50,
+      "inspections_with_final_serious_repeat_or_willful": 225,
+      "citations": 1015
+     },
+     "federal_run": {
+      "inspections_made": 384,
+      "records_with_no_inspection": 50,
+      "inspections_with_final_serious_repeat_or_willful": 225,
+      "citations": 1015
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 264,
+      "lowered": 197,
+      "raised": 8,
+      "first_total": 9738808,
+      "current_total": 6279702
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 264,
+      "lowered": 197,
+      "raised": 8,
+      "first_total": 9738808,
+      "current_total": 6279702
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 95,
+      "inspections": 27,
+      "code_4_out_of_business": 20,
+      "code_5_worksite_changed": 39,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 36
+     },
+     "federal_run": {
+      "citations": 95,
+      "inspections": 27,
+      "code_4_out_of_business": 20,
+      "code_5_worksite_changed": 39,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 36
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "MP": {
+    "F01": {
+     "cases": 449,
+     "overtime_back_wages_agreed": 16563396
+    },
+    "F02": {
+     "cases": 12,
+     "minors": 17,
+     "child_labor_penalties": 14956,
+     "cases_no_child_labor_penalty_shown": 2
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 163,
+     "no_penalty_shown": 40,
+     "no_penalty_shown_with_flsa_back_wages": 26
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 3,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 2,
+      "citations": 16
+     },
+     "federal_run": {
+      "inspections_made": 3,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 2,
+      "citations": 16
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 3,
+      "lowered": 2,
+      "raised": 0,
+      "first_total": 111966,
+      "current_total": 99409
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 3,
+      "lowered": 2,
+      "raised": 0,
+      "first_total": 111966,
+      "current_total": 99409
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "MS": {
+    "F01": {
+     "cases": 2063,
+     "overtime_back_wages_agreed": 27463566
+    },
+    "F02": {
+     "cases": 240,
+     "minors": 692,
+     "child_labor_penalties": 2480107,
+     "cases_no_child_labor_penalty_shown": 75
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 337,
+     "no_penalty_shown": 123,
+     "no_penalty_shown_with_flsa_back_wages": 105
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 255,
+      "records_with_no_inspection": 21,
+      "inspections_with_final_serious_repeat_or_willful": 164,
+      "citations": 556
+     },
+     "federal_run": {
+      "inspections_made": 255,
+      "records_with_no_inspection": 21,
+      "inspections_with_final_serious_repeat_or_willful": 164,
+      "citations": 556
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 174,
+      "lowered": 112,
+      "raised": 4,
+      "first_total": 5029757,
+      "current_total": 3614302
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 174,
+      "lowered": 112,
+      "raised": 4,
+      "first_total": 5029757,
+      "current_total": 3614302
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 70,
+      "inspections": 27,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 44,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 26
+     },
+     "federal_run": {
+      "citations": 70,
+      "inspections": 27,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 44,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 26
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "MT": {
+    "F01": {
+     "cases": 197,
+     "overtime_back_wages_agreed": 2741160
+    },
+    "F02": {
+     "cases": 117,
+     "minors": 544,
+     "child_labor_penalties": 643465,
+     "cases_no_child_labor_penalty_shown": 40
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 13,
+     "no_penalty_shown": 2,
+     "no_penalty_shown_with_flsa_back_wages": 2
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 82,
+      "records_with_no_inspection": 10,
+      "inspections_with_final_serious_repeat_or_willful": 42,
+      "citations": 125
+     },
+     "federal_run": {
+      "inspections_made": 82,
+      "records_with_no_inspection": 10,
+      "inspections_with_final_serious_repeat_or_willful": 42,
+      "citations": 125
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 53,
+      "lowered": 40,
+      "raised": 1,
+      "first_total": 876563,
+      "current_total": 706887
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 53,
+      "lowered": 40,
+      "raised": 1,
+      "first_total": 876563,
+      "current_total": 706887
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "NC": {
+    "F01": {
+     "cases": 6400,
+     "overtime_back_wages_agreed": 85985809
+    },
+    "F02": {
+     "cases": 575,
+     "minors": 2270,
+     "child_labor_penalties": 5559790,
+     "cases_no_child_labor_penalty_shown": 202
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 803,
+     "no_penalty_shown": 404,
+     "no_penalty_shown_with_flsa_back_wages": 333
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 733,
+      "records_with_no_inspection": 1622,
+      "inspections_with_final_serious_repeat_or_willful": 393,
+      "citations": 1003
+     },
+     "federal_run": {
+      "inspections_made": 27,
+      "records_with_no_inspection": 3,
+      "inspections_with_final_serious_repeat_or_willful": 16,
+      "citations": 47
+     },
+     "state_run": {
+      "inspections_made": 706,
+      "records_with_no_inspection": 1619,
+      "inspections_with_final_serious_repeat_or_willful": 377,
+      "citations": 956
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 466,
+      "lowered": 180,
+      "raised": 32,
+      "first_total": 7428002,
+      "current_total": 6762724
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 11,
+      "lowered": 9,
+      "raised": 0,
+      "first_total": 296807,
+      "current_total": 207163
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 455,
+      "lowered": 171,
+      "raised": 32,
+      "first_total": 7131195,
+      "current_total": 6555561
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 78,
+      "inspections": 24,
+      "code_4_out_of_business": 31,
+      "code_5_worksite_changed": 47,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 4,
+      "inspections": 1,
+      "code_4_out_of_business": 4,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 74,
+      "inspections": 23,
+      "code_4_out_of_business": 27,
+      "code_5_worksite_changed": 47,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "ND": {
+    "F01": {
+     "cases": 217,
+     "overtime_back_wages_agreed": 4421888
+    },
+    "F02": {
+     "cases": 82,
+     "minors": 368,
+     "child_labor_penalties": 519234,
+     "cases_no_child_labor_penalty_shown": 17
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 11,
+     "no_penalty_shown": 5,
+     "no_penalty_shown_with_flsa_back_wages": 5
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 158,
+      "records_with_no_inspection": 22,
+      "inspections_with_final_serious_repeat_or_willful": 104,
+      "citations": 228
+     },
+     "federal_run": {
+      "inspections_made": 158,
+      "records_with_no_inspection": 22,
+      "inspections_with_final_serious_repeat_or_willful": 104,
+      "citations": 228
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 109,
+      "lowered": 69,
+      "raised": 7,
+      "first_total": 2283602,
+      "current_total": 1829515
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 109,
+      "lowered": 69,
+      "raised": 7,
+      "first_total": 2283602,
+      "current_total": 1829515
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 39,
+      "inspections": 12,
+      "code_4_out_of_business": 18,
+      "code_5_worksite_changed": 10,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 11
+     },
+     "federal_run": {
+      "citations": 39,
+      "inspections": 12,
+      "code_4_out_of_business": 18,
+      "code_5_worksite_changed": 10,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 11
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "NE": {
+    "F01": {
+     "cases": 1539,
+     "overtime_back_wages_agreed": 13576447
+    },
+    "F02": {
+     "cases": 553,
+     "minors": 1792,
+     "child_labor_penalties": 2588454,
+     "cases_no_child_labor_penalty_shown": 201
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 193,
+     "no_penalty_shown": 112,
+     "no_penalty_shown_with_flsa_back_wages": 104
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 181,
+      "records_with_no_inspection": 36,
+      "inspections_with_final_serious_repeat_or_willful": 119,
+      "citations": 491
+     },
+     "federal_run": {
+      "inspections_made": 180,
+      "records_with_no_inspection": 36,
+      "inspections_with_final_serious_repeat_or_willful": 118,
+      "citations": 490
+     },
+     "state_run": {
+      "inspections_made": 1,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 1,
+      "citations": 1
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 126,
+      "lowered": 104,
+      "raised": 2,
+      "first_total": 6538127,
+      "current_total": 3882135
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 125,
+      "lowered": 103,
+      "raised": 2,
+      "first_total": 6457742,
+      "current_total": 3817135
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 1,
+      "lowered": 1,
+      "raised": 0,
+      "first_total": 80385,
+      "current_total": 65000
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 70,
+      "inspections": 8,
+      "code_4_out_of_business": 45,
+      "code_5_worksite_changed": 17,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 8
+     },
+     "federal_run": {
+      "citations": 70,
+      "inspections": 8,
+      "code_4_out_of_business": 45,
+      "code_5_worksite_changed": 17,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 8
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "NH": {
+    "F01": {
+     "cases": 1216,
+     "overtime_back_wages_agreed": 13466245
+    },
+    "F02": {
+     "cases": 338,
+     "minors": 1100,
+     "child_labor_penalties": 1793569,
+     "cases_no_child_labor_penalty_shown": 70
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 99,
+     "no_penalty_shown": 28,
+     "no_penalty_shown_with_flsa_back_wages": 25
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 105,
+      "records_with_no_inspection": 19,
+      "inspections_with_final_serious_repeat_or_willful": 46,
+      "citations": 123
+     },
+     "federal_run": {
+      "inspections_made": 105,
+      "records_with_no_inspection": 19,
+      "inspections_with_final_serious_repeat_or_willful": 46,
+      "citations": 123
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 52,
+      "lowered": 27,
+      "raised": 1,
+      "first_total": 703600,
+      "current_total": 567609
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 52,
+      "lowered": 27,
+      "raised": 1,
+      "first_total": 703600,
+      "current_total": 567609
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 18,
+      "inspections": 5,
+      "code_4_out_of_business": 9,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 9
+     },
+     "federal_run": {
+      "citations": 18,
+      "inspections": 5,
+      "code_4_out_of_business": 9,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 9
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "NJ": {
+    "F01": {
+     "cases": 3978,
+     "overtime_back_wages_agreed": 96469791
+    },
+    "F02": {
+     "cases": 458,
+     "minors": 2299,
+     "child_labor_penalties": 3724261,
+     "cases_no_child_labor_penalty_shown": 101
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 381,
+     "no_penalty_shown": 105,
+     "no_penalty_shown_with_flsa_back_wages": 95
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 805,
+      "records_with_no_inspection": 146,
+      "inspections_with_final_serious_repeat_or_willful": 356,
+      "citations": 1150
+     },
+     "federal_run": {
+      "inspections_made": 694,
+      "records_with_no_inspection": 121,
+      "inspections_with_final_serious_repeat_or_willful": 330,
+      "citations": 1076
+     },
+     "state_run": {
+      "inspections_made": 111,
+      "records_with_no_inspection": 25,
+      "inspections_with_final_serious_repeat_or_willful": 26,
+      "citations": 74
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 429,
+      "lowered": 261,
+      "raised": 12,
+      "first_total": 10262591,
+      "current_total": 8490735
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 390,
+      "lowered": 261,
+      "raised": 12,
+      "first_total": 9576691,
+      "current_total": 7804835
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 39,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 685900,
+      "current_total": 685900
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 173,
+      "inspections": 54,
+      "code_4_out_of_business": 36,
+      "code_5_worksite_changed": 39,
+      "code_6_solicitor_advised": 4,
+      "code_7_ad_discretion": 94
+     },
+     "federal_run": {
+      "citations": 173,
+      "inspections": 54,
+      "code_4_out_of_business": 36,
+      "code_5_worksite_changed": 39,
+      "code_6_solicitor_advised": 4,
+      "code_7_ad_discretion": 94
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "NM": {
+    "F01": {
+     "cases": 1359,
+     "overtime_back_wages_agreed": 19807531
+    },
+    "F02": {
+     "cases": 218,
+     "minors": 482,
+     "child_labor_penalties": 839017,
+     "cases_no_child_labor_penalty_shown": 68
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 160,
+     "no_penalty_shown": 55,
+     "no_penalty_shown_with_flsa_back_wages": 41
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 164,
+      "records_with_no_inspection": 22,
+      "inspections_with_final_serious_repeat_or_willful": 72,
+      "citations": 201
+     },
+     "federal_run": {
+      "inspections_made": 9,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 2,
+      "citations": 4
+     },
+     "state_run": {
+      "inspections_made": 155,
+      "records_with_no_inspection": 20,
+      "inspections_with_final_serious_repeat_or_willful": 70,
+      "citations": 197
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 93,
+      "lowered": 33,
+      "raised": 1,
+      "first_total": 2686384,
+      "current_total": 1717023
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 93,
+      "lowered": 33,
+      "raised": 1,
+      "first_total": 2686384,
+      "current_total": 1717023
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 5,
+      "inspections": 3,
+      "code_4_out_of_business": 1,
+      "code_5_worksite_changed": 4,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 5,
+      "inspections": 3,
+      "code_4_out_of_business": 1,
+      "code_5_worksite_changed": 4,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "NV": {
+    "F01": {
+     "cases": 1142,
+     "overtime_back_wages_agreed": 27959737
+    },
+    "F02": {
+     "cases": 90,
+     "minors": 595,
+     "child_labor_penalties": 1849230,
+     "cases_no_child_labor_penalty_shown": 23
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 197,
+     "no_penalty_shown": 84,
+     "no_penalty_shown_with_flsa_back_wages": 59
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 158,
+      "records_with_no_inspection": 17,
+      "inspections_with_final_serious_repeat_or_willful": 57,
+      "citations": 134
+     },
+     "federal_run": {
+      "inspections_made": 3,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 1,
+      "citations": 5
+     },
+     "state_run": {
+      "inspections_made": 155,
+      "records_with_no_inspection": 17,
+      "inspections_with_final_serious_repeat_or_willful": 56,
+      "citations": 129
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 84,
+      "lowered": 38,
+      "raised": 1,
+      "first_total": 1500799,
+      "current_total": 1272422
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 1,
+      "lowered": 0,
+      "raised": 1,
+      "first_total": 36000,
+      "current_total": 42000
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 83,
+      "lowered": 38,
+      "raised": 0,
+      "first_total": 1464799,
+      "current_total": 1230422
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "NY": {
+    "F01": {
+     "cases": 10022,
+     "overtime_back_wages_agreed": 244229140
+    },
+    "F02": {
+     "cases": 827,
+     "minors": 2492,
+     "child_labor_penalties": 3721559,
+     "cases_no_child_labor_penalty_shown": 201
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 2019,
+     "no_penalty_shown": 465,
+     "no_penalty_shown_with_flsa_back_wages": 388
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 1626,
+      "records_with_no_inspection": 201,
+      "inspections_with_final_serious_repeat_or_willful": 689,
+      "citations": 2140
+     },
+     "federal_run": {
+      "inspections_made": 1216,
+      "records_with_no_inspection": 197,
+      "inspections_with_final_serious_repeat_or_willful": 622,
+      "citations": 1942
+     },
+     "state_run": {
+      "inspections_made": 410,
+      "records_with_no_inspection": 4,
+      "inspections_with_final_serious_repeat_or_willful": 67,
+      "citations": 198
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 735,
+      "lowered": 508,
+      "raised": 26,
+      "first_total": 21679918,
+      "current_total": 16958758
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 735,
+      "lowered": 508,
+      "raised": 26,
+      "first_total": 21679918,
+      "current_total": 16958758
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 154,
+      "inspections": 52,
+      "code_4_out_of_business": 39,
+      "code_5_worksite_changed": 37,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 77
+     },
+     "federal_run": {
+      "citations": 153,
+      "inspections": 51,
+      "code_4_out_of_business": 39,
+      "code_5_worksite_changed": 37,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 76
+     },
+     "state_run": {
+      "citations": 1,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 1
+     }
+    }
+   },
+   "OH": {
+    "F01": {
+     "cases": 4722,
+     "overtime_back_wages_agreed": 77740508
+    },
+    "F02": {
+     "cases": 649,
+     "minors": 2419,
+     "child_labor_penalties": 6156585,
+     "cases_no_child_labor_penalty_shown": 210
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 388,
+     "no_penalty_shown": 165,
+     "no_penalty_shown_with_flsa_back_wages": 134
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 820,
+      "records_with_no_inspection": 102,
+      "inspections_with_final_serious_repeat_or_willful": 450,
+      "citations": 1498
+     },
+     "federal_run": {
+      "inspections_made": 820,
+      "records_with_no_inspection": 102,
+      "inspections_with_final_serious_repeat_or_willful": 450,
+      "citations": 1498
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 511,
+      "lowered": 372,
+      "raised": 12,
+      "first_total": 19079797,
+      "current_total": 13164272
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 511,
+      "lowered": 372,
+      "raised": 12,
+      "first_total": 19079797,
+      "current_total": 13164272
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 132,
+      "inspections": 32,
+      "code_4_out_of_business": 59,
+      "code_5_worksite_changed": 45,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 28
+     },
+     "federal_run": {
+      "citations": 132,
+      "inspections": 32,
+      "code_4_out_of_business": 59,
+      "code_5_worksite_changed": 45,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 28
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "OK": {
+    "F01": {
+     "cases": 2850,
+     "overtime_back_wages_agreed": 39187850
+    },
+    "F02": {
+     "cases": 196,
+     "minors": 429,
+     "child_labor_penalties": 882872,
+     "cases_no_child_labor_penalty_shown": 73
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 297,
+     "no_penalty_shown": 142,
+     "no_penalty_shown_with_flsa_back_wages": 116
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 404,
+      "records_with_no_inspection": 14,
+      "inspections_with_final_serious_repeat_or_willful": 225,
+      "citations": 677
+     },
+     "federal_run": {
+      "inspections_made": 404,
+      "records_with_no_inspection": 14,
+      "inspections_with_final_serious_repeat_or_willful": 225,
+      "citations": 677
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 272,
+      "lowered": 190,
+      "raised": 3,
+      "first_total": 7683787,
+      "current_total": 5078361
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 272,
+      "lowered": 190,
+      "raised": 3,
+      "first_total": 7683787,
+      "current_total": 5078361
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 83,
+      "inspections": 29,
+      "code_4_out_of_business": 35,
+      "code_5_worksite_changed": 47,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 1
+     },
+     "federal_run": {
+      "citations": 83,
+      "inspections": 29,
+      "code_4_out_of_business": 35,
+      "code_5_worksite_changed": 47,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 1
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "OR": {
+    "F01": {
+     "cases": 984,
+     "overtime_back_wages_agreed": 16094452
+    },
+    "F02": {
+     "cases": 152,
+     "minors": 497,
+     "child_labor_penalties": 1065756,
+     "cases_no_child_labor_penalty_shown": 35
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 229,
+     "no_penalty_shown": 96,
+     "no_penalty_shown_with_flsa_back_wages": 89
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 553,
+      "records_with_no_inspection": 20,
+      "inspections_with_final_serious_repeat_or_willful": 215,
+      "citations": 467
+     },
+     "federal_run": {
+      "inspections_made": 9,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 3,
+      "citations": 3
+     },
+     "state_run": {
+      "inspections_made": 544,
+      "records_with_no_inspection": 18,
+      "inspections_with_final_serious_repeat_or_willful": 212,
+      "citations": 464
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 256,
+      "lowered": 28,
+      "raised": 0,
+      "first_total": 2034764,
+      "current_total": 1924737
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 2,
+      "lowered": 1,
+      "raised": 0,
+      "first_total": 4600,
+      "current_total": 4280
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 254,
+      "lowered": 27,
+      "raised": 0,
+      "first_total": 2030164,
+      "current_total": 1920457
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 12,
+      "inspections": 7,
+      "code_4_out_of_business": 8,
+      "code_5_worksite_changed": 2,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 2
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 12,
+      "inspections": 7,
+      "code_4_out_of_business": 8,
+      "code_5_worksite_changed": 2,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 2
+     }
+    }
+   },
+   "PA": {
+    "F01": {
+     "cases": 6587,
+     "overtime_back_wages_agreed": 143272767
+    },
+    "F02": {
+     "cases": 1305,
+     "minors": 4950,
+     "child_labor_penalties": 9567344,
+     "cases_no_child_labor_penalty_shown": 313
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 982,
+     "no_penalty_shown": 400,
+     "no_penalty_shown_with_flsa_back_wages": 355
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 771,
+      "records_with_no_inspection": 88,
+      "inspections_with_final_serious_repeat_or_willful": 467,
+      "citations": 1419
+     },
+     "federal_run": {
+      "inspections_made": 771,
+      "records_with_no_inspection": 88,
+      "inspections_with_final_serious_repeat_or_willful": 467,
+      "citations": 1419
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 533,
+      "lowered": 377,
+      "raised": 18,
+      "first_total": 13449377,
+      "current_total": 10121580
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 533,
+      "lowered": 377,
+      "raised": 18,
+      "first_total": 13449377,
+      "current_total": 10121580
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 192,
+      "inspections": 59,
+      "code_4_out_of_business": 16,
+      "code_5_worksite_changed": 155,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 20
+     },
+     "federal_run": {
+      "citations": 192,
+      "inspections": 59,
+      "code_4_out_of_business": 16,
+      "code_5_worksite_changed": 155,
+      "code_6_solicitor_advised": 1,
+      "code_7_ad_discretion": 20
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "PR": {
+    "F01": {
+     "cases": 1819,
+     "overtime_back_wages_agreed": 136878404
+    },
+    "F02": {
+     "cases": 38,
+     "minors": 42,
+     "child_labor_penalties": 51930,
+     "cases_no_child_labor_penalty_shown": 26
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 428,
+     "no_penalty_shown": 198,
+     "no_penalty_shown_with_flsa_back_wages": 163
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 164,
+      "records_with_no_inspection": 13,
+      "inspections_with_final_serious_repeat_or_willful": 51,
+      "citations": 193
+     },
+     "federal_run": {
+      "inspections_made": 10,
+      "records_with_no_inspection": 4,
+      "inspections_with_final_serious_repeat_or_willful": 7,
+      "citations": 19
+     },
+     "state_run": {
+      "inspections_made": 154,
+      "records_with_no_inspection": 9,
+      "inspections_with_final_serious_repeat_or_willful": 44,
+      "citations": 174
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 70,
+      "lowered": 49,
+      "raised": 0,
+      "first_total": 1482773,
+      "current_total": 827906
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 7,
+      "lowered": 7,
+      "raised": 0,
+      "first_total": 170530,
+      "current_total": 106722
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 63,
+      "lowered": 42,
+      "raised": 0,
+      "first_total": 1312243,
+      "current_total": 721184
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 35,
+      "inspections": 5,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 23,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 12
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 35,
+      "inspections": 5,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 23,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 12
+     }
+    }
+   },
+   "RI": {
+    "F01": {
+     "cases": 802,
+     "overtime_back_wages_agreed": 12977651
+    },
+    "F02": {
+     "cases": 155,
+     "minors": 550,
+     "child_labor_penalties": 813349,
+     "cases_no_child_labor_penalty_shown": 43
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 122,
+     "no_penalty_shown": 26,
+     "no_penalty_shown_with_flsa_back_wages": 22
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 63,
+      "records_with_no_inspection": 17,
+      "inspections_with_final_serious_repeat_or_willful": 23,
+      "citations": 67
+     },
+     "federal_run": {
+      "inspections_made": 63,
+      "records_with_no_inspection": 17,
+      "inspections_with_final_serious_repeat_or_willful": 23,
+      "citations": 67
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 31,
+      "lowered": 26,
+      "raised": 0,
+      "first_total": 423150,
+      "current_total": 261141
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 31,
+      "lowered": 26,
+      "raised": 0,
+      "first_total": 423150,
+      "current_total": 261141
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 9,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 9
+     },
+     "federal_run": {
+      "citations": 9,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 9
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "SC": {
+    "F01": {
+     "cases": 2731,
+     "overtime_back_wages_agreed": 35842916
+    },
+    "F02": {
+     "cases": 286,
+     "minors": 1254,
+     "child_labor_penalties": 3236228,
+     "cases_no_child_labor_penalty_shown": 103
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 253,
+     "no_penalty_shown": 138,
+     "no_penalty_shown_with_flsa_back_wages": 124
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 389,
+      "records_with_no_inspection": 52,
+      "inspections_with_final_serious_repeat_or_willful": 211,
+      "citations": 477
+     },
+     "federal_run": {
+      "inspections_made": 10,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 6,
+      "citations": 7
+     },
+     "state_run": {
+      "inspections_made": 379,
+      "records_with_no_inspection": 52,
+      "inspections_with_final_serious_repeat_or_willful": 205,
+      "citations": 470
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 240,
+      "lowered": 93,
+      "raised": 3,
+      "first_total": 1505122,
+      "current_total": 1122379
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 4,
+      "lowered": 3,
+      "raised": 1,
+      "first_total": 236542,
+      "current_total": 163257
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 236,
+      "lowered": 90,
+      "raised": 2,
+      "first_total": 1268580,
+      "current_total": 959122
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 78,
+      "inspections": 33,
+      "code_4_out_of_business": 11,
+      "code_5_worksite_changed": 67,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 78,
+      "inspections": 33,
+      "code_4_out_of_business": 11,
+      "code_5_worksite_changed": 67,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "SD": {
+    "F01": {
+     "cases": 801,
+     "overtime_back_wages_agreed": 4879351
+    },
+    "F02": {
+     "cases": 208,
+     "minors": 524,
+     "child_labor_penalties": 707690,
+     "cases_no_child_labor_penalty_shown": 69
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 110,
+     "no_penalty_shown": 39,
+     "no_penalty_shown_with_flsa_back_wages": 36
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 75,
+      "records_with_no_inspection": 9,
+      "inspections_with_final_serious_repeat_or_willful": 55,
+      "citations": 261
+     },
+     "federal_run": {
+      "inspections_made": 75,
+      "records_with_no_inspection": 9,
+      "inspections_with_final_serious_repeat_or_willful": 55,
+      "citations": 261
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 61,
+      "lowered": 49,
+      "raised": 0,
+      "first_total": 2073476,
+      "current_total": 1630319
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 61,
+      "lowered": 49,
+      "raised": 0,
+      "first_total": 2073476,
+      "current_total": 1630319
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 5,
+      "inspections": 2,
+      "code_4_out_of_business": 2,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 3
+     },
+     "federal_run": {
+      "citations": 5,
+      "inspections": 2,
+      "code_4_out_of_business": 2,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 3
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "TN": {
+    "F01": {
+     "cases": 3702,
+     "overtime_back_wages_agreed": 53156798
+    },
+    "F02": {
+     "cases": 392,
+     "minors": 1237,
+     "child_labor_penalties": 4191705,
+     "cases_no_child_labor_penalty_shown": 140
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 567,
+     "no_penalty_shown": 232,
+     "no_penalty_shown_with_flsa_back_wages": 206
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 489,
+      "records_with_no_inspection": 34,
+      "inspections_with_final_serious_repeat_or_willful": 299,
+      "citations": 987
+     },
+     "federal_run": {
+      "inspections_made": 12,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 9,
+      "citations": 27
+     },
+     "state_run": {
+      "inspections_made": 477,
+      "records_with_no_inspection": 34,
+      "inspections_with_final_serious_repeat_or_willful": 290,
+      "citations": 960
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 334,
+      "lowered": 59,
+      "raised": 15,
+      "first_total": 6677268,
+      "current_total": 6471908
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 7,
+      "lowered": 6,
+      "raised": 0,
+      "first_total": 348743,
+      "current_total": 196506
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 327,
+      "lowered": 53,
+      "raised": 15,
+      "first_total": 6328525,
+      "current_total": 6275402
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 9,
+      "inspections": 2,
+      "code_4_out_of_business": 9,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 9,
+      "inspections": 2,
+      "code_4_out_of_business": 9,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "TX": {
+    "F01": {
+     "cases": 21802,
+     "overtime_back_wages_agreed": 385366830
+    },
+    "F02": {
+     "cases": 1330,
+     "minors": 3309,
+     "child_labor_penalties": 5660125,
+     "cases_no_child_labor_penalty_shown": 638
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 3275,
+     "no_penalty_shown": 1698,
+     "no_penalty_shown_with_flsa_back_wages": 1457
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 2885,
+      "records_with_no_inspection": 126,
+      "inspections_with_final_serious_repeat_or_willful": 1601,
+      "citations": 4236
+     },
+     "federal_run": {
+      "inspections_made": 2882,
+      "records_with_no_inspection": 126,
+      "inspections_with_final_serious_repeat_or_willful": 1601,
+      "citations": 4236
+     },
+     "state_run": {
+      "inspections_made": 3,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 1930,
+      "lowered": 1254,
+      "raised": 55,
+      "first_total": 46335432,
+      "current_total": 34119171
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 1929,
+      "lowered": 1254,
+      "raised": 55,
+      "first_total": 46329132,
+      "current_total": 34112871
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 1,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 6300,
+      "current_total": 6300
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 692,
+      "inspections": 236,
+      "code_4_out_of_business": 123,
+      "code_5_worksite_changed": 473,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 96
+     },
+     "federal_run": {
+      "citations": 692,
+      "inspections": 236,
+      "code_4_out_of_business": 123,
+      "code_5_worksite_changed": 473,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 96
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "UK": {
+    "F01": {
+     "cases": 0,
+     "overtime_back_wages_agreed": 0
+    },
+    "F02": {
+     "cases": 0,
+     "minors": 0,
+     "child_labor_penalties": 0,
+     "cases_no_child_labor_penalty_shown": 0
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 0,
+     "no_penalty_shown": 0,
+     "no_penalty_shown_with_flsa_back_wages": 0
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 8,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     },
+     "federal_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     },
+     "state_run": {
+      "inspections_made": 8,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "UT": {
+    "F01": {
+     "cases": 2011,
+     "overtime_back_wages_agreed": 33618836
+    },
+    "F02": {
+     "cases": 492,
+     "minors": 4543,
+     "child_labor_penalties": 6965432,
+     "cases_no_child_labor_penalty_shown": 125
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 167,
+     "no_penalty_shown": 52,
+     "no_penalty_shown_with_flsa_back_wages": 46
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 180,
+      "records_with_no_inspection": 5,
+      "inspections_with_final_serious_repeat_or_willful": 106,
+      "citations": 231
+     },
+     "federal_run": {
+      "inspections_made": 1,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 1,
+      "citations": 1
+     },
+     "state_run": {
+      "inspections_made": 179,
+      "records_with_no_inspection": 5,
+      "inspections_with_final_serious_repeat_or_willful": 105,
+      "citations": 230
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 102,
+      "lowered": 4,
+      "raised": 2,
+      "first_total": 558688,
+      "current_total": 481356
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 102,
+      "lowered": 4,
+      "raised": 2,
+      "first_total": 558688,
+      "current_total": 481356
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 7,
+      "inspections": 4,
+      "code_4_out_of_business": 2,
+      "code_5_worksite_changed": 5,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 1,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 1,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 6,
+      "inspections": 3,
+      "code_4_out_of_business": 2,
+      "code_5_worksite_changed": 4,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "VA": {
+    "F01": {
+     "cases": 3659,
+     "overtime_back_wages_agreed": 81785476
+    },
+    "F02": {
+     "cases": 228,
+     "minors": 875,
+     "child_labor_penalties": 1893825,
+     "cases_no_child_labor_penalty_shown": 101
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 364,
+     "no_penalty_shown": 146,
+     "no_penalty_shown_with_flsa_back_wages": 119
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 503,
+      "records_with_no_inspection": 6,
+      "inspections_with_final_serious_repeat_or_willful": 251,
+      "citations": 802
+     },
+     "federal_run": {
+      "inspections_made": 34,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 20,
+      "citations": 51
+     },
+     "state_run": {
+      "inspections_made": 469,
+      "records_with_no_inspection": 4,
+      "inspections_with_final_serious_repeat_or_willful": 231,
+      "citations": 751
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 297,
+      "lowered": 178,
+      "raised": 4,
+      "first_total": 8930459,
+      "current_total": 7045230
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 24,
+      "lowered": 11,
+      "raised": 2,
+      "first_total": 805224,
+      "current_total": 815288
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 273,
+      "lowered": 167,
+      "raised": 2,
+      "first_total": 8125235,
+      "current_total": 6229942
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 62,
+      "inspections": 16,
+      "code_4_out_of_business": 12,
+      "code_5_worksite_changed": 28,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 22
+     },
+     "federal_run": {
+      "citations": 13,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 13,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 49,
+      "inspections": 15,
+      "code_4_out_of_business": 12,
+      "code_5_worksite_changed": 15,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 22
+     }
+    }
+   },
+   "VI": {
+    "F01": {
+     "cases": 43,
+     "overtime_back_wages_agreed": 726123
+    },
+    "F02": {
+     "cases": 7,
+     "minors": 9,
+     "child_labor_penalties": 24677,
+     "cases_no_child_labor_penalty_shown": 1
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 9,
+     "no_penalty_shown": 3,
+     "no_penalty_shown_with_flsa_back_wages": 2
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 11,
+      "records_with_no_inspection": 3,
+      "inspections_with_final_serious_repeat_or_willful": 5,
+      "citations": 14
+     },
+     "federal_run": {
+      "inspections_made": 8,
+      "records_with_no_inspection": 3,
+      "inspections_with_final_serious_repeat_or_willful": 4,
+      "citations": 13
+     },
+     "state_run": {
+      "inspections_made": 3,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 1,
+      "citations": 1
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 6,
+      "lowered": 5,
+      "raised": 0,
+      "first_total": 161084,
+      "current_total": 120712
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 6,
+      "lowered": 5,
+      "raised": 0,
+      "first_total": 161084,
+      "current_total": 120712
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 5,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 5,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 5,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 5,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "VT": {
+    "F01": {
+     "cases": 560,
+     "overtime_back_wages_agreed": 5149832
+    },
+    "F02": {
+     "cases": 106,
+     "minors": 422,
+     "child_labor_penalties": 556334,
+     "cases_no_child_labor_penalty_shown": 23
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 37,
+     "no_penalty_shown": 10,
+     "no_penalty_shown_with_flsa_back_wages": 10
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 81,
+      "records_with_no_inspection": 3,
+      "inspections_with_final_serious_repeat_or_willful": 49,
+      "citations": 124
+     },
+     "federal_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 1,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     },
+     "state_run": {
+      "inspections_made": 81,
+      "records_with_no_inspection": 2,
+      "inspections_with_final_serious_repeat_or_willful": 49,
+      "citations": 124
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 63,
+      "lowered": 54,
+      "raised": 3,
+      "first_total": 1049198,
+      "current_total": 619957
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 63,
+      "lowered": 54,
+      "raised": 3,
+      "first_total": 1049198,
+      "current_total": 619957
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 4,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 4,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 4,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 4,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "WA": {
+    "F01": {
+     "cases": 1615,
+     "overtime_back_wages_agreed": 50081912
+    },
+    "F02": {
+     "cases": 239,
+     "minors": 686,
+     "child_labor_penalties": 2097937,
+     "cases_no_child_labor_penalty_shown": 43
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 252,
+     "no_penalty_shown": 70,
+     "no_penalty_shown_with_flsa_back_wages": 64
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 24,
+      "records_with_no_inspection": 7,
+      "inspections_with_final_serious_repeat_or_willful": 6,
+      "citations": 29
+     },
+     "federal_run": {
+      "inspections_made": 24,
+      "records_with_no_inspection": 7,
+      "inspections_with_final_serious_repeat_or_willful": 6,
+      "citations": 29
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 7,
+      "lowered": 4,
+      "raised": 0,
+      "first_total": 327232,
+      "current_total": 234762
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 7,
+      "lowered": 4,
+      "raised": 0,
+      "first_total": 327232,
+      "current_total": 234762
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 2,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 2,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 2,
+      "inspections": 1,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 2,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "WI": {
+    "F01": {
+     "cases": 1458,
+     "overtime_back_wages_agreed": 26003674
+    },
+    "F02": {
+     "cases": 359,
+     "minors": 1512,
+     "child_labor_penalties": 3397960,
+     "cases_no_child_labor_penalty_shown": 98
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 103,
+     "no_penalty_shown": 47,
+     "no_penalty_shown_with_flsa_back_wages": 43
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 427,
+      "records_with_no_inspection": 59,
+      "inspections_with_final_serious_repeat_or_willful": 237,
+      "citations": 880
+     },
+     "federal_run": {
+      "inspections_made": 427,
+      "records_with_no_inspection": 59,
+      "inspections_with_final_serious_repeat_or_willful": 237,
+      "citations": 880
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 257,
+      "lowered": 171,
+      "raised": 11,
+      "first_total": 11591183,
+      "current_total": 9680640
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 257,
+      "lowered": 171,
+      "raised": 11,
+      "first_total": 11591183,
+      "current_total": 9680640
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 95,
+      "inspections": 17,
+      "code_4_out_of_business": 54,
+      "code_5_worksite_changed": 29,
+      "code_6_solicitor_advised": 4,
+      "code_7_ad_discretion": 8
+     },
+     "federal_run": {
+      "citations": 95,
+      "inspections": 17,
+      "code_4_out_of_business": 54,
+      "code_5_worksite_changed": 29,
+      "code_6_solicitor_advised": 4,
+      "code_7_ad_discretion": 8
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "WV": {
+    "F01": {
+     "cases": 1582,
+     "overtime_back_wages_agreed": 16437568
+    },
+    "F02": {
+     "cases": 144,
+     "minors": 246,
+     "child_labor_penalties": 378720,
+     "cases_no_child_labor_penalty_shown": 71
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 171,
+     "no_penalty_shown": 66,
+     "no_penalty_shown_with_flsa_back_wages": 61
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 179,
+      "records_with_no_inspection": 18,
+      "inspections_with_final_serious_repeat_or_willful": 126,
+      "citations": 427
+     },
+     "federal_run": {
+      "inspections_made": 179,
+      "records_with_no_inspection": 18,
+      "inspections_with_final_serious_repeat_or_willful": 126,
+      "citations": 427
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 139,
+      "lowered": 100,
+      "raised": 8,
+      "first_total": 2434290,
+      "current_total": 1804668
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 139,
+      "lowered": 100,
+      "raised": 8,
+      "first_total": 2434290,
+      "current_total": 1804668
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 84,
+      "inspections": 22,
+      "code_4_out_of_business": 19,
+      "code_5_worksite_changed": 38,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 27
+     },
+     "federal_run": {
+      "citations": 84,
+      "inspections": 22,
+      "code_4_out_of_business": 19,
+      "code_5_worksite_changed": 38,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 27
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "WY": {
+    "F01": {
+     "cases": 446,
+     "overtime_back_wages_agreed": 5063489
+    },
+    "F02": {
+     "cases": 108,
+     "minors": 331,
+     "child_labor_penalties": 376385,
+     "cases_no_child_labor_penalty_shown": 45
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 38,
+     "no_penalty_shown": 10,
+     "no_penalty_shown_with_flsa_back_wages": 8
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 95,
+      "records_with_no_inspection": 15,
+      "inspections_with_final_serious_repeat_or_willful": 38,
+      "citations": 166
+     },
+     "federal_run": {
+      "inspections_made": 2,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     },
+     "state_run": {
+      "inspections_made": 93,
+      "records_with_no_inspection": 15,
+      "inspections_with_final_serious_repeat_or_willful": 38,
+      "citations": 166
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 51,
+      "lowered": 20,
+      "raised": 1,
+      "first_total": 966069,
+      "current_total": 768065
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 51,
+      "lowered": 20,
+      "raised": 1,
+      "first_total": 966069,
+      "current_total": 768065
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 27,
+      "inspections": 3,
+      "code_4_out_of_business": 22,
+      "code_5_worksite_changed": 5,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 27,
+      "inspections": 3,
+      "code_4_out_of_business": 22,
+      "code_5_worksite_changed": 5,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   },
+   "not stated": {
+    "F01": {
+     "cases": 2,
+     "overtime_back_wages_agreed": 120769
+    },
+    "F02": {
+     "cases": 0,
+     "minors": 0,
+     "child_labor_penalties": 0,
+     "cases_no_child_labor_penalty_shown": 0
+    },
+    "F03": {
+     "cases_marked_repeat_or_willful": 0,
+     "no_penalty_shown": 0,
+     "no_penalty_shown_with_flsa_back_wages": 0
+    },
+    "F04": {
+     "all": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     },
+     "federal_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     },
+     "state_run": {
+      "inspections_made": 0,
+      "records_with_no_inspection": 0,
+      "inspections_with_final_serious_repeat_or_willful": 0,
+      "citations": 0
+     }
+    },
+    "F05": {
+     "all": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "federal_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     },
+     "state_run": {
+      "inspections_with_a_first_penalty": 0,
+      "lowered": 0,
+      "raised": 0,
+      "first_total": 0,
+      "current_total": 0
+     }
+    },
+    "F06": {
+     "all": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "federal_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     },
+     "state_run": {
+      "citations": 0,
+      "inspections": 0,
+      "code_4_out_of_business": 0,
+      "code_5_worksite_changed": 0,
+      "code_6_solicitor_advised": 0,
+      "code_7_ad_discretion": 0
+     }
+    }
+   }
+  },
+  "places_note": "Wage cases by employer state, inspections by site state, as DOL prints them."
+ },
+ "traps": [
+  "Serious items at $0 are usually parts of a grouped citation, with the penalty on another part. Never shown as \"no penalty\".",
+  "DOL changed how it counts wage violations on 2025-10-01. No violation count is used as a total.",
+  "Every name and address is printed as the agency printed it. Names that may be a person's are marked, so they can be obscured later. The rows stay out of this public repository.",
+  "Name, city and state matches are leads, never links.",
+  "Counts are not compared between states: bigger states have more of everything.",
+  "Washington runs its own program, and none of its own inspections carry type M here. Its zero is a gap in the file, not a clean record.",
+  "A $0 penalty is not the end of the story. Nebraska Railcar Cleaning Services shows $963,000 first proposed and $0 now (inspection 340554633). The company and its owners were sentenced in federal court in January 2022: https://www.justice.gov/usao-ne/pr/omaha-railcar-cleaning-company-and-its-owners-sentenced-violating-environmental-and"
+ ],
+ "record_shape": "numbers, records, record_numbers and money follow the layout agreed for the fresh Explorer (explorer-housing-money). finding_kinds, findings and finding_records are added.",
+ "not_read": "U.S. Code text, and each state program's own rules. No lawyer has reviewed the match of rule to record.",
+ "vessel_rule": "Alexander, 2027-01-02: \"We do not judge, we do not jury, we do not execute. All we do is present the facts as they are.\" So every finding sets the rule word for word beside the agency's own field words and the values it printed.",
+ "group_words": {
+  "marked": "The agency recorded the violation itself.",
+  "gap": "The rule asks for one thing, and the agency's record shows another.",
+  "open": "The rule leaves this to the agency, so the record shows what it did and not that a rule was broken."
+ },
+ "replaces": "v0.2 of the same day, in this file name. No count changed.",
+ "changed_from_v0.2": [
+  "Every title and explanation was rewritten in plain words after Alexander said one could not be understood.",
+  "F04 no longer quotes 29 CFR 1910.212 (machine guarding). It was the rule in one sample case and does not apply to most of these citations.",
+  "F05 said the law allows a lower penalty, but quoted a rule about setting the first one. It now quotes the rules on contesting a penalty and on meeting with the agency.",
+  "F01 now quotes the 40-hour rule, and F03 quotes what \"repeated\" and \"willful\" mean."
+ ]
+}
