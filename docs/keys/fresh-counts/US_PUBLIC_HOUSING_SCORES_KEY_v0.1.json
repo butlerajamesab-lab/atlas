@@ -1,0 +1,4 @@
+{"key_id":"us-public-housing-scores","version":"0.1","written":"2027-01-02","status":"draft, not frozen. December's figure (201) was known.",
+"source":"HUD public_housing_physical_inspection_scores_04082026.xlsx, April 8, 2026 edition, added by Alexander. Older than the December 1, 2026 file used for multifamily.",
+"R051_public_housing":"public housing developments (DEVELOPMENT_ID) whose latest listed inspection score is exactly 59, by state",
+"also":"developments at 30 or less, which the Explorer's R048 does not count; and, for multifamily, properties at 30 or less and at exactly 59 in the April edition beside the December file"}
