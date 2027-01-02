@@ -141,3 +141,24 @@ Alexander, project chat, 2027-01-02 11:06 UTC: "The only way this works is if we
 addresses (06-2011-1240, 04-2025-5008) are verbatim again. Versions 0.2 to 0.7 replaced those addresses.
 
 This repository is public. It holds no name from the lists, and the packets that print them are not kept here.
+
+## Version 0.9 (January 2, 2027): the system side in full, and no one else named
+
+Alexander, project chat, 2027-01-02: "If the government prints it, we print it." (12:55:22 UTC). "Essentially all system side names. Anybody not on system side being squashed by system not named." (12:55:39 UTC).
+"No naming done to ours." (12:58:16 UTC). The project's coordinator (a Claude session) reads the first two as adding contact details and inspectors' comments, and the last as leaving out the names on permits for one home.
+No earlier water figure changed.
+
+| File | What it is |
+|---|---|
+| US_EPA_WATER_KEY_v0.9.json, ../WA_EPA_WATER_KEY_v0.8.json | the keys, with the new counts and names rule |
+| US_EPA_WATER_annex_home_permits_v0.9.tsv | 1,375 permits for one home, by number (the "home" rows of the v0.7 list) |
+| US_EPA_WATER_annex_comment_names_left_out_v0.9.tsv | 7 places in 3 comments where a resident, tenant, customer or person who complained is named: system, visit and position, never the name |
+| count_contacts_and_comments_v1.py, recount_contacts_and_comments_v1.py | two counts by separate code; they agree at all 58 packets |
+| US_EPA_WATER_contacts_and_comments_counts_v0.9.json | the counts |
+| make_us_epa_water_key_v0_9.py | writes both keys, and stops if an earlier figure changes |
+
+Added: a water system contact's e-mail, phone, fax and mailing address; a facility's street address; inspectors' comments on complete sanitary surveys. Still not carried: the evaluation codes of a site visit, the security one among them.
+
+Limits: EPA has no field that says a permit is for one home or that a person in a comment is a resident. Both lists were made by rules and by reading, and can miss a name.
+
+Undo: point the builders and checkers back at key v0.8 (and v0.6 for Washington), which are unchanged.

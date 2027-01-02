@@ -1,0 +1,8 @@
+system	visit	start	end	who
+MD0010001	21	18	24	resident
+MD0010001	21	261	267	customer
+MD0100203	22	153	167	complained
+MD0100203	22	172	185	complained
+MD0100203	22	265	279	complained
+MD0100203	22	348	361	complained
+NJ1432343	8	463	480	tenant
